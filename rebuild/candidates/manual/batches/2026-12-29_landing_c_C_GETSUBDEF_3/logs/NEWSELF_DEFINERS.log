@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 17911 landed candidate objects
+orphan check: preprocessor cache 19707 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 17911 hits (1796 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetAllThingsInRoughArea@$$CBVCThingBuilding@@V?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_None@@AAV?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$GetDef@VCCreatureGenerationFamilyDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@@Z: 12 landed objects define or reference it, 12 not cleared
+  ??$GetDef@VCSoundThemeDef@@@CDefinitionManager@@QBE_NABVCCharString@@JPAV?$CDefPointer@$$CBVCSoundThemeDef@@@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??$GetSubDef@VCObjectAugmentationsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z: 41 landed objects define or reference it, 41 not cleared

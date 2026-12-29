@@ -1,0 +1,12 @@
+??$?4$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEAAV0@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Assign@?$CDefPointer@$$CBVCSoundThemeDef@@@@AAEXPAVCDefPointeeBase@@@Z
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ

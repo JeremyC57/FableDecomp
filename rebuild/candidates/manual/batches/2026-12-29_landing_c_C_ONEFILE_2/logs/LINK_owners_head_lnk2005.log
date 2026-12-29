@@ -1,0 +1,34 @@
+0099af20.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099af70.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099b240.obj : error LNK2005: "public: long __thiscall CWideString::GetLength(void)const " (?GetLength@CWideString@@QBEJXZ) already defined in 0099b220.obj
+0099b2c0.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099b2c0.obj : error LNK2005: "public: long __thiscall CWideString::GetLength(void)const " (?GetLength@CWideString@@QBEJXZ) already defined in 0099b220.obj
+0099b8d0.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099b8d0.obj : error LNK2005: "public: __thiscall CWideString::operator unsigned short const * (void)const " (??BCWideString@@QBEPBGXZ) already defined in 0099af00.obj
+0099be70.obj : error LNK2005: "public: __thiscall CWideString::CWideString(unsigned short const *)" (??0CWideString@@QAE@PBG@Z) already defined in 0099b6b0.obj
+0099be70.obj : error LNK2005: "protected: void __thiscall CWideString::UnassignString(void)" (?UnassignString@CWideString@@IAEXXZ) already defined in 0099b4d0.obj
+0099be70.obj : error LNK2005: "protected: void __thiscall CWideString::MakeOwnCopyOfData(void)" (?MakeOwnCopyOfData@CWideString@@IAEXXZ) already defined in 0099b560.obj
+0099be70.obj : error LNK2005: "public: class CWideString const & __thiscall CWideString::operator+=(class CWideString const &)" (??YCWideString@@QAEABV0@ABV0@@Z) already defined in 0099b8d0.obj
+0099be70.obj : error LNK2005: "public: __thiscall CWideString::CWideString(class CWideString const &)" (??0CWideString@@QAE@ABV0@@Z) already defined in 0099b720.obj
+0099bf30.obj : error LNK2005: "public: class CWideStringData * __thiscall CWideString::AllocStringData(unsigned short const *,long)" (?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z) already defined in 0099be70.obj
+0099bf30.obj : error LNK2005: "public: __thiscall CWideString::CWideString(unsigned short const *)" (??0CWideString@@QAE@PBG@Z) already defined in 0099b6b0.obj
+0099bf30.obj : error LNK2005: "protected: void __thiscall CWideString::UnassignString(void)" (?UnassignString@CWideString@@IAEXXZ) already defined in 0099b4d0.obj
+0099bf30.obj : error LNK2005: "protected: void __thiscall CWideString::MakeOwnCopyOfData(void)" (?MakeOwnCopyOfData@CWideString@@IAEXXZ) already defined in 0099b560.obj
+0099bf30.obj : error LNK2005: "public: class CWideString const & __thiscall CWideString::operator+=(class CWideString const &)" (??YCWideString@@QAEABV0@ABV0@@Z) already defined in 0099b8d0.obj
+0099bf30.obj : error LNK2005: "public: class CWideString const & __thiscall CWideString::operator+=(unsigned short const *)" (??YCWideString@@QAEABV0@PBG@Z) already defined in 0099b940.obj
+0099bf30.obj : error LNK2005: "public: __thiscall CWideString::CWideString(class CWideString const &)" (??0CWideString@@QAE@ABV0@@Z) already defined in 0099b720.obj
+0099bff0.obj : error LNK2005: "public: class CWideStringData * __thiscall CWideString::AllocStringData(unsigned short const *,long)" (?AllocStringData@CWideString@@QAEPAVCWideStringData@@PBGJ@Z) already defined in 0099be70.obj
+0099bff0.obj : error LNK2005: "public: __thiscall CWideString::CWideString(unsigned short const *)" (??0CWideString@@QAE@PBG@Z) already defined in 0099b6b0.obj
+0099bff0.obj : error LNK2005: "protected: void __thiscall CWideString::UnassignString(void)" (?UnassignString@CWideString@@IAEXXZ) already defined in 0099b4d0.obj
+0099bff0.obj : error LNK2005: "protected: void __thiscall CWideString::MakeOwnCopyOfData(void)" (?MakeOwnCopyOfData@CWideString@@IAEXXZ) already defined in 0099b560.obj
+0099bff0.obj : error LNK2005: "public: class CWideString const & __thiscall CWideString::operator+=(class CWideString const &)" (??YCWideString@@QAEABV0@ABV0@@Z) already defined in 0099b8d0.obj
+0099bff0.obj : error LNK2005: "public: __thiscall CWideString::CWideString(class CWideString const &)" (??0CWideString@@QAE@ABV0@@Z) already defined in 0099b720.obj
+0099c120.obj : error LNK2005: "protected: class CWideStringData * __thiscall CWideString::AllocStringData(unsigned short const *,long)" (?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z) already defined in 0099b3c0.obj
+0099c120.obj : error LNK2005: "protected: void __thiscall CWideString::MakeOwnCopyOfData(void)" (?MakeOwnCopyOfData@CWideString@@IAEXXZ) already defined in 0099b560.obj
+0099c120.obj : error LNK2005: "public: class CWideString const & __thiscall CWideString::operator+=(unsigned short)" (??YCWideString@@QAEABV0@G@Z) already defined in 0099b9a0.obj
+0099c120.obj : error LNK2005: "public: __thiscall CWideString::CWideString(class CWideString const &)" (??0CWideString@@QAE@ABV0@@Z) already defined in 0099b720.obj
+0099c1e0.obj : error LNK2005: "public: unsigned short const * __thiscall CWideString::GetAsCharArray(void)const " (?GetAsCharArray@CWideString@@QBEPBGXZ) already defined in 0099af10.obj
+0099c1e0.obj : error LNK2005: "public: __thiscall CWideString::operator unsigned short const * (void)const " (??BCWideString@@QBEPBGXZ) already defined in 0099af00.obj
+0099cc40.obj : error LNK2005: "public: __thiscall CWideStringData::CWideStringData(unsigned short const *,long)" (??0CWideStringData@@QAE@PBGJ@Z) already defined in 0099b3c0.obj
+0122a550.obj : error LNK2005: "public: __thiscall CWideString::~CWideString(void)" (??1CWideString@@QAE@XZ) already defined in 0099b510.obj
+0122a550.obj : error LNK2005: "public: static class CWideString CWideString::NullString" (?NullString@CWideString@@2V1@A) already defined in 01223da0.obj

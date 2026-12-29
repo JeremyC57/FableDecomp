@@ -1,0 +1,17 @@
+# leaf ?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Dot@@YAMABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+NEQ	NEQ	0042b1a6	a,b	strong	25	162	y	y	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefClassPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefClassPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefClassPointer@@QBEPAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCarrying@@@CThing@@QBE_NPAPAVCTCCarrying@@J@Z

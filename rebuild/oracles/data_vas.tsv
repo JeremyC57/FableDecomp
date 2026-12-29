@@ -2244,7 +2244,7 @@ va	section	kind	evidence
 0x0129A7C4	.rdata	vftable	RTTI .?AVCBaseClassNonCopyable@@
 0x0129A7CC	.rdata	vftable	RTTI .?AVCInitBaseClass@@
 0x0129A7D8	.rdata	vftable	RTTI .?AVCBaseObject@@
-0x0129A8E0	.rdata	bound	?g_FableEmptyWideString_0129A8E0@@3PAGA (witness 0099af10)
+0x0129A8E0	.rdata	bound	?g_emptyWideString@@3PAGA (witness 0099b070)
 0x0129AAF4	.rdata	bound	?NullChar@CCharString@@1DB (witness 00ae8d50)
 0x0129AB30	.rdata	bound	?g_RegisteredEntryCount@@3KA (witness 009a60d0)
 0x0129AB38	.rdata	vftable	RTTI .?AVCFontBank@@
@@ -5689,7 +5689,7 @@ va	section	kind	evidence
 0x013BCA14	.data	bound	?GNoInitClassesInitialised@@3KA (witness 0099a360)
 0x013BCA18	.data	bound	?GNoInitClassesInstantiated@@3KA (witness 0099a310)
 0x013BCA20	.data	bound	?NoStrings@CWideString@@1JA (witness 0099aed0)
-0x013BCA24	.data	bound	?NullString@CWideString@@2V1@A (witness 0122a550)
+0x013BCA24	.data	bound	?NullString@CWideString@@2V1@A (witness 01223da0)
 0x013BCA28	.data	bound	?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B (witness 01223dc0)
 0x013BCA2C	.data	bound	?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B (witness 01223e00)
 0x013BCA30	.data	bound	?GAME_LOCAL_MACHINE_REG_KEY@CSystemRegistry@@2VCWideString@@B (witness 01223e40)

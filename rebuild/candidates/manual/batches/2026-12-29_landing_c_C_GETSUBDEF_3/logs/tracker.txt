@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00593666	split_fixable	->	agree_pdb	1	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z
+MOVE	007bed30	split_unknown	->	split_fixable	2	?M@C_007bed30@@QAEXE@Z
+MOVE	007c0e80	split_fixable	->	agree_pdb	1	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z
+MOVE	007ea960	split_fixable	->	agree_pdb	1	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z
+MOVE	0084b010	split_fixable	->	agree_pdb	1	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

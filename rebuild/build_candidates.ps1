@@ -2865,6 +2865,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_CopyConstructor_0099b720.cpp'
         TestSource = '00/99/CWideString_CopyConstructor_0099b720_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_WIDE_STRING_COPY_CONSTRUCTOR_BEHAVIOR PASS'
     }
     [pscustomobject]@{
@@ -32240,6 +32241,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operatorconstwcharptr_0099af00.cpp'
         TestSource = '00/99/CWideString_operatorconstwcharptr_0099af00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'CCHARSTRING_OPERATOR_CHARPTR_0099AF00_TEST PASS'
     }
     [pscustomobject]@{
@@ -32247,6 +32249,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_GetLength_0099b220.cpp'
         TestSource = '00/99/CWideString_GetLength_0099b220_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b220_TEST PASS'
     }
     [pscustomobject]@{
@@ -32268,6 +32271,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operatorassign_0099b7d0.cpp'
         TestSource = '00/99/CWideString_operatorassign_0099b7d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_CWIDESTRING_OPASSIGN_BEHAVIOR PASS'
     }
     [pscustomobject]@{
@@ -32303,6 +32307,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_GetAsCharArray_0099af10.cpp'
         TestSource = '00/99/CWideString_GetAsCharArray_0099af10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099af10_TEST PASS'
     }
     [pscustomobject]@{
@@ -32310,6 +32315,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_UnassignString_0099b4d0.cpp'
         TestSource = '00/99/CWideString_UnassignString_0099b4d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'UNASSIGN_STRING_OK'
     }
     [pscustomobject]@{
@@ -32324,6 +32330,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_Destructor_0099b510.cpp'
         TestSource = '00/99/CWideString_Destructor_0099b510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_WIDE_STRING_DESTRUCTOR_BEHAVIOR PASS'
     }
     [pscustomobject]@{
@@ -32380,6 +32387,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operatorwchartconst_0099b800.cpp'
         TestSource = '00/99/CWideString_operatorwchartconst_0099b800_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_WIDE_ASSIGN_LITERAL_BEHAVIOR PASS'
     }
     [pscustomobject]@{
@@ -32401,6 +32409,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operatorplusequalswchar_0099b940.cpp'
         TestSource = '00/99/CWideString_operatorplusequalswchar_0099b940_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_WIDESTRING_APPEND_LITERAL PASS'
     }
     [pscustomobject]@{
@@ -32416,6 +32425,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_CWideString_0099b6b0.cpp'
         TestSource = '00/99/CWideString_CWideString_0099b6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'FABLETLC_WIDE_LITERAL_CONSTRUCTOR_BEHAVIOR PASS'
     }
     [pscustomobject]@{
@@ -148923,6 +148933,7 @@ $catalog = @(
         Module = '_static_init'
         Source = '01/22/staticinit_CWideStringNullString_01223da0.cpp'
         TestSource = '01/22/staticinit_CWideStringNullString_01223da0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '01223da0_TEST PASS'
     }
     [pscustomobject]@{
@@ -194128,6 +194139,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_GetDataSize_0099b240.cpp'
         TestSource = '00/99/CWideString_GetDataSize_0099b240_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b240_TEST PASS'
     }
     [pscustomobject]@{
@@ -223703,6 +223715,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_AllocStringData_0099b3c0.cpp'
         TestSource = '00/99/CWideString_AllocStringData_0099b3c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b3c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -223710,6 +223723,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_MakeOwnCopyOfData_0099b560.cpp'
         TestSource = '00/99/CWideString_MakeOwnCopyOfData_0099b560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b560_TEST PASS'
     }
     [pscustomobject]@{
@@ -223717,6 +223731,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operator_0099b860.cpp'
         TestSource = '00/99/CWideString_operator_0099b860_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b860_TEST PASS'
     }
     [pscustomobject]@{
@@ -235668,6 +235683,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operator_0099b8d0.cpp'
         TestSource = '00/99/CWideString_operator_0099b8d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b8d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -239651,6 +239667,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_ToCharString_0099b2c0.cpp'
         TestSource = '00/99/CWideString_ToCharString_0099b2c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b2c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -299445,6 +299462,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_operator_0099bff0.cpp'
         TestSource = '00/99/global_operator_0099bff0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099bff0_TEST PASS'
     }
     [pscustomobject]@{
@@ -313041,6 +313059,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_Contains_0099af20.cpp'
         TestSource = '00/99/CWideString_Contains_0099af20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099af20_TEST PASS'
     }
     [pscustomobject]@{
@@ -313048,6 +313067,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_operator_0099af70.cpp'
         TestSource = '00/99/CWideString_operator_0099af70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099af70_TEST PASS'
     }
     [pscustomobject]@{
@@ -314559,6 +314579,7 @@ $catalog = @(
         Module = 'CWideStringData'
         Source = '00/99/CWideStringData_CWideStringData_0099cc40.cpp'
         TestSource = '00/99/CWideStringData_CWideStringData_0099cc40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099cc40_TEST PASS'
     }
     [pscustomobject]@{
@@ -349043,6 +349064,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_CWideString_0099aed0.cpp'
         TestSource = '00/99/CWideString_CWideString_0099aed0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099aed0_TEST PASS'
     }
     [pscustomobject]@{
@@ -366082,6 +366104,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_operator_0099bf30.cpp'
         TestSource = '00/99/global_operator_0099bf30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099bf30_TEST PASS'
     }
     [pscustomobject]@{
@@ -366089,6 +366112,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/99/global_operator_0099be70.cpp'
         TestSource = '00/99/global_operator_0099be70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099be70_TEST PASS'
     }
     [pscustomobject]@{
@@ -371415,6 +371439,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '01/22/CWideString_DestroyNullString_0122a550.cpp'
         TestSource = '01/22/CWideString_DestroyNullString_0122a550_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0122a550_TEST PASS'
     }
     [pscustomobject]@{
@@ -415547,6 +415572,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_Replace_0099c1e0.cpp'
         TestSource = '00/99/CWideString_Replace_0099c1e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099c1e0_TEST PASS'
     }
     [pscustomobject]@{

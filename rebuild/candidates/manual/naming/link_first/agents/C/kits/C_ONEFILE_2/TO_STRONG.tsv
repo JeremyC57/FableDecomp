@@ -1,0 +1,7 @@
+address	reason
+0099aed0	written in lib_wide_string.cpp, lines 33-39 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now
+0099b3c0	written in lib_wide_string.cpp, lines 598-615 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now
+0099b510	written in lib_wide_string.cpp, lines 43-46 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now
+0099b560	written in lib_wide_string.cpp, lines 517-529 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now
+0099b7d0	written in lib_wide_string.cpp, lines 134-138 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now
+0099b8d0	written in lib_wide_string.cpp, lines 204-224 in FableWin.pdb (srclines.py); no other source file of Fable.exe expands it, all rows that held a copy stand in this file now

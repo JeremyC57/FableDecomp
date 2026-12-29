@@ -1,0 +1,8 @@
+old	new	address	note
+?g_FableEmptyWideString_0129A8E0@@3PAGA	?NullChar@CWideString@@1GB	0099af00	the call / reference to 0x0129A8E0 (respell_batch)
+?g_FableEmptyWideString_0129A8E0@@3PAGA	?NullChar@CWideString@@1GB	0099af10	the call / reference to 0x0129A8E0 (respell_batch)
+?g_FableEmptyWideString_0129A8E0@@3PAGA	?NullChar@CWideString@@1GB	0099af20	the call / reference to 0x0129A8E0 (respell_batch)
+?g_FableEmptyWideString_0129A8E0@@3PAGA	?NullChar@CWideString@@1GB	0099af70	the call / reference to 0x0129A8E0 (respell_batch)
+??_C@_11LOCGONAA@?$AA?$AA@	?NullChar@CWideString@@1GB	0099b2c0	the call / reference to 0x0129A8E0 (respell_batch)
+??_C@_11LOCGONAA@?$AA?$AA@	?NullChar@CWideString@@1GB	0099b8d0	the call / reference to 0x0129A8E0 (respell_batch)
+??_C@_11LOCGONAA@?$AA?$AA@	?NullChar@CWideString@@1GB	0099c1e0	the call / reference to 0x0129A8E0 (respell_batch)

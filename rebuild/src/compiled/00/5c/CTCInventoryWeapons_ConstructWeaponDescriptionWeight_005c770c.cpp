@@ -57,12 +57,12 @@
 
 // Fidelity: scaffolding, not retail. Fable.exe kept the size-compiled copies of these two lookups (homes 0x0042B1A6 and 0x0042AF9E, frame pointer) beside the
 // /O2 copies of vector<long>; an explicit specialisation takes the optimize state at its place. The body is the template's of engine/CDefinitionManager.h.
-// Both are strong definitions as before: seven other rows define the lookup of CWeaponDef strongly too, and all of them have to turn to inline copies together.
+// Both are pick-any copies, as the homes are.
 #if defined(_MSC_VER)
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #endif
-template<> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+template<> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
     if (info) {
@@ -72,7 +72,7 @@ template<> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDe
     }
     return false;
 }
-template<> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+template<> inline bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CObjectAugmentationsDef::StatGetTypeName());
     if (info) {
@@ -112,9 +112,9 @@ void CTCInventoryWeapons::ConstructWeaponDescriptionWeight(CWideString& text, lo
     const NGameText::CDataBank& bank = CMainGameComponent::Get()->GetTextBank();
     if (CTCWeapon::IsMeleeWeaponClass(weaponDef->Class)) {
         text += bank.GetTextBySymbol("TEXT_GUI_MENU_WEAPON_WEIGHT") + miscDef->SpaceSeparator;
-        if (weaponDef->Class == 2)
+        if (weaponDef->Class == WC_HEAVY)
             text += bank.GetTextBySymbol("TEXT_GUI_MENU_HEAVY");
-        else if (weaponDef->Class == 1)
+        else if (weaponDef->Class == WC_LIGHT)
             text += bank.GetTextBySymbol("TEXT_GUI_MENU_LIGHT");
     }
 }

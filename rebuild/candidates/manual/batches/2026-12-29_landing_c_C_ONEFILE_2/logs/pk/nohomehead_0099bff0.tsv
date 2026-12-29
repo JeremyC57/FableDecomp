@@ -1,0 +1,9 @@
+??0CBasicStringW@@QAE@PBGK@Z
+??0CWideStringData@@QAE@PBGK@Z
+??0forward_iterator_tag@@QAE@XZ
+??1CBasicStringW@@QAE@XZ
+??1CWideStringData@@QAE@XZ
+??_GCWideStringData@@QAEPAXI@Z
+?GetText@CWideString@@QBEPBGXZ
+?append@CBasicStringW@@QAEAAU1@PBG@Z
+?length@CBasicStringW@@SAKPBG@Z

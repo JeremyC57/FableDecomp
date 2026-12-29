@@ -1,0 +1,1 @@
+ROWDATA C_GETSUBDEF_3: 16 rows read, 417 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

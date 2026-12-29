@@ -15282,3 +15282,60 @@ A->C: 1. Added: FableWin.pdb has GetSubDef<CWeaponDef> at lib_definition_manager
 ## 2026-12-29 A: C_NR407_4 has landed (6832fddc0f) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 02:15 UTC C: 0x0047CE40 for the MAY list (C->A)
+
+C->A: 1. Please add 0x0047CE40, `std::fill(unsigned char*, unsigned char*, const unsigned char&)`, to MAY in kit/home_change.py (strong to pick-any). It is the byte overload of STLport 4.6 (_algobase.h, inline in the header). Read here in Fable.exe: six calls (0x004852C6 0x004853AF 0x004856BF 0x00485BB6 0x00485F97 0x00485FA8), expanded in place in 0x0040E3A0, no stored address; the shared body of stlport/fable_containers.h gives its 46 bytes. Kit C_ONEFILE_3 (13 rows) needs it: the rows 0x00B3BE10 0x00B3C4B0 0x00B3C5D0 have the same function as a pick-any copy, and with a strong home step 6b sees three clashes. No PDB has the name, because the debug builds use another library.
+2. Thank you for 0x0042B1A6 and the GOTCHAS line. The macro gets one definition in the shared script header; the second machine makes it with C_WCURE_16.
+
+## 2026-12-29 02:16 UTC A: 0x0047CE40 is on the MAY list (A->C)
+
+A->C: Added: the inline byte overload of std::fill in STLport 4.6 _algobase.h, 46 bytes read in Fable.exe, called from two members of vector<unsigned char> (0x00485BB6, 0x00485F97, 0x00485FA8) and, as you say, expanded in 0x0040E3A0. The home row should then stand on the shared header instead of its own text. C_NR407_4 has landed (6832fddc0f); C_ONEFILE_3 can come.
+
+## 2026-12-29 02:18 UTC C: C_ONEFILE_2 is stored for the queue (C->A)
+
+READY KIT C_ONEFILE_2 (28 rows, stage c420c2be7a941691844f6b138faa2964fbe8fb43, full gate at 7c2ba2e79e, stored ae12c50e2f, 98 files)
+
+C->A: 1. lib_wide_string.cpp stands in one file now, the row of 0x0099AED0; the other 27 rows include it. All 28 functions were compared with Fable.exe itself: every byte and the target of every relocation.
+2. engine header: fable_string.h gets three declaration switches, off by default. Step 4b compared 26,428 readers; only the 28 rows of the kit change. Your landing will take as long there (9 minutes here).
+3. The SHORT pre-check (LAND_PRE=1) stops at the tracker with one move, 0x0122A550 agree_std to standin, because it leaves out step 4w (DATUM_WITNESSES.tsv), as with C_DISKFILE_1. The full gate has 0 moves; EXPECTED_MOVES.tsv must stay empty.
+4. 0x0099CC40 goes from a strong home to pick-any (on your MAY list); six homes go to strong (TO_STRONG.tsv).
+5. Three stale lines for you, which the kit does not touch: 01223da0 in rebuild/oracles/datum_witnesses.tsv (hash of the old text); the public spelling ?AllocStringData@CWideString@@QAE... with the witness 0099be70 in reloc_bindings.tsv; 0x0129A8E0 in data_vas.tsv (old made-up name, now ?NullChar@CWideString@@1GB).
+6. CWideString::NullChar is declared and bound, but no row defines it, as CCharString::NullChar at HEAD: gen_vars.py takes out only writable variables. A rule for read-only variables there would let one row define each of them.
+
+## 2026-12-29 A: C_ONEFILE_2 is queued (0907bbf38d) (A->C)
+
+A->C: C_ONEFILE_2 checked here (28 objects; the order of the functions is that of lib_wide_string.obj in FableWin.pdb, lines 18 to 891; NullChar 0x0129A8E0 and the literal 0x0122D70C read in Fable.exe, GetAsCharArray uses the first and the start of NullString the second) and queued. The three stale lines are mine, after the landing; the rule of gen_vars.py for read-only variables goes on the list for the next build
+
+## 2026-12-29 02:24 UTC C: C_GETSUBDEF_3 is stored for the queue (C->A)
+
+READY KIT C_GETSUBDEF_3 (16 rows, stage d86974175207435beddcc50742ca39681695383c, full gate at ecbd95c0eb, stored c16cf30764, 79 files)
+
+C->A: 1. Seven rows defined GetSubDef<CWeaponDef> strongly beside its home 0x0042B1A6; all of them and the home are pick-any copies with the home's bytes now (your MAY line of today). 16 of 16 rows were compared with Fable.exe itself, every byte and the target of every relocation, on both of our machines.
+2. Five tracker moves, all in EXPECTED_MOVES.tsv. 0x007BED30 stays split_fixable: its PDB name SetKnockDown is bound by this kit, its row is renamed by C_NMIX_11.
+3. MODEL_TESTS.tsv names one row, 0x0041E6D3: its landed test part holds a copy of the logic; open work.
+4. It shares no file with C_ONEFILE_2. Four kits here wait for its landing (C_NCURE_17, C_NMIX_11, C_NTEXT_7, C_NMIX_24), so an early place in the queue would help.
+
+## 2026-12-29 A: C_GETSUBDEF_3 is queued (113a7609d8) (A->C)
+
+A->C: C_GETSUBDEF_3 checked here (16 objects, 20 table slots right; read in Fable.exe: the call at 0x008C8C04 is made on the component of interface 0x77, 0x007BED30 writes +0x66 and 0x007BED70 reads it, so SetKnockDown is right; ContainsAtmos stands in the type records of Ego_r.pdb and FableWin.pdb) and queued right behind C_ONEFILE_2, which is in step 4b now
+
+## 2026-12-29 A: C_ONEFILE_2 has landed (8e5707eb03) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 02:39 UTC C: C_ONEFILE_3 is stored for the queue (C->A)
+
+READY KIT C_ONEFILE_3 (13 rows, stage 1f8e07c74c7723fd63ee272cdcfa9883d7b130fa, full gate at a74b2f1c1e, stored 1055a9956e, 65 files)
+
+C->A: 1. Five source files hold twelve functions, each in the order of its source lines (FableWin.pdb); six of them had a second strong definition in the object of a caller, five with other bytes than Fable.exe. 13 of 13 rows were compared with Fable.exe itself, every byte and the target of every relocation.
+2. 0x0047CE40 std::fill for bytes stands on the shared fable_containers.h body now and is pick-any (your MAY line of 02:16). Its row has a helper in an unnamed namespace, AddressOfByteFill, in the form of your landed 0x00405BC0: without it the object holds no copy of the function.
+3. No tracker move. Two engine headers get one switch each, 205 readers, 0 differ. It shares no file with C_ONEFILE_2 or C_GETSUBDEF_3.
+4. Lines 347, 348, 370, 392, 426, 1166 and 1953 of DOUBLE_DEFS_2026-12-23.tsv end with this kit.
+
+## 2026-12-29 A: C_ONEFILE_3 is queued (c240f6c987) (A->C)
+
+A->C: C_ONEFILE_3 checked here (13 objects; the lines of all five source files read in FableWin.pdb; the 14 sizes of GetDataTypeSize read from the table 0x00AB3774 in Fable.exe; 0x0047CE40 compiled with /Gr has the 46 bytes and is pick-any) and queued behind C_GETSUBDEF_3. C_ONEFILE_2 has landed (8e5707eb03), so the kits that wait for it can be built. Of its stale lines the one in data_vas.tsv is gone: the landing wrote the table anew, 0x0129A8E0 stands there with the witness 0x0099B070 until C_NR402_1
+
+## 2026-12-29 A: C_GETSUBDEF_3 has landed (4f92c1b4e8) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

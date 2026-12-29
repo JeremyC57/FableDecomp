@@ -1,0 +1,16 @@
+??$GetInterface@UCTCBanditKingWeapons@@@CThing@@QAE_NPAPAUCTCBanditKingWeapons@@J@Z
+??$GetInterface@UCTCPhysicsNavigator@@@CThing@@QAE_NPAPAUCTCPhysicsNavigator@@J@Z
+??$GetInterface@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@J@Z
+??0?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+??1?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPhysics@CThing@@QBEPAVCTCPhysicsBase@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+?ReleaseTemporary@CMeleeCombatAbilityDef@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

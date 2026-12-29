@@ -1,0 +1,1131 @@
+# C_GETSUBDEF_3: every changed line against 6f19eb851e: 16 source files, 1508 lines. X is the class the row declares.
+# lines	files	pattern
+94	11	- };
+36	10	- }
+28	9	- (empty line)
+25	9	- public:
+25	10	- {
+10	10	+ (empty line)
+8	8	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+8	8	+ #define FABLE_RETAIL_CRESOURCELIST
+7	7	+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+7	7	+ #include "fable_string.h"
+7	5	- virtual void v00();
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+6	6	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+6	6	+ #define FABLE_RETAIL_CTHING
+6	6	+ #include "engine/CThing.h"
+6	5	- virtual void Destroy(); // ...
+5	5	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+5	5	+ #define FABLE_RETAIL_CTCBASE
+5	5	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+5	5	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+5	5	+ #include "engine/CGameDefinitionManager.h"
+5	5	+ #include "engine/CThingBaseDef.h"
+5	5	+ #include "engine/CWeaponDef.h"
+4	4	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY // ...
+4	4	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+4	4	+ #define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+4	4	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+4	4	+ #include "engine/CIntelligentPointer.h"
+4	4	+ #include "engine/CSoundThemeDef.h"
+4	4	+ #include "engine/CThingCreatureBase.h"
+4	4	+ #include "engine/ETCInterfaceType.h"
+4	4	+ #include "engine/ThingAlive.h"
+4	4	- private:
+4	3	- protected:
+3	3	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+3	3	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+3	3	+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY // ...
+3	3	+ #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+3	3	+ #define FABLE_RETAIL_IS_THING_ALIVE
+3	3	+ #include "engine/CDefinitionManager.h"
+3	3	+ #include "engine/CTCBase.h"
+3	3	- #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_BODY
+3	3	- class CBaseObject;
+3	3	- class CThing;
+3	2	- virtual void PerformAction();
+3	3	- virtual ~X(); // ...
+2	2	+ #define FABLE_RETAIL_BASE_OBJECT
+2	2	+ #define FABLE_RETAIL_CATMOSPROCESS_DAYNIGHTSTATE
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+2	2	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+2	2	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY // ...
+2	2	+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+2	2	+ #define FABLE_RETAIL_CREATE_SHOT_PASS32
+2	2	+ #define FABLE_RETAIL_CRESOURCE
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_GETSHOTACCURACYPERCENTAGE
+2	2	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+2	2	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+2	2	+ #define FABLE_RETAIL_CTHING_HASBASEDEF
+2	2	+ #include "engine/C3DVector.h"
+2	2	+ #include "engine/CAtmosProcess.h"
+2	2	+ #include "engine/CDefClassBase.h"
+2	2	+ #include "engine/CDefClassBase_GetSubDef.h"
+2	2	+ #include "engine/CMeleeCombatAbilityDef.h"
+2	2	+ #include "engine/CTCCarrying.h"
+2	2	+ #include "engine/NThingShotHelpers.h"
+2	2	+ #include "rebuild_abi.h"
+2	2	+ #include "stlport/fable_containers.h"
+2	2	- #include "engine/CVectorMap.h"
+2	2	- #include "fable_compiler.h"
+2	2	- class CBaseObjectPointer;
+2	2	- class CTCBase;
+2	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+2	2	- virtual ~X();
+1	1	+ #define FABLE_RETAIL_CAIGAMECAMERABASE
+1	1	+ #define FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
+1	1	+ #define FABLE_RETAIL_CCHARSTRING // ...
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_BANDITKINGTHROWWEAPONS
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_DRAGONFLIGHT_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_CEXPRESSIONDEF_SIZE_BODY
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_CTARGETINGDEF_RELEASE_SIZE_BODY // ...
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD // ...
+1	1	+ #define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_CTOR_BODY
+1	1	+ #define FABLE_RETAIL_CEVENTEXPRESSIONPERFORMEDTO_GETLIFETIME
+1	1	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_GLOBALDEF
+1	1	+ #define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+1	1	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+1	1	+ #define FABLE_RETAIL_CREGION
+1	1	+ #define FABLE_RETAIL_CREGION_PREGIONDEF
+1	1	+ #define FABLE_RETAIL_CSOUNDTHEMEDEF_CONTAINSATMOS
+1	1	+ #define FABLE_RETAIL_CTCBOSS_SETNEXTWEAPON
+1	1	+ #define FABLE_RETAIL_CTCCARRYING_SLOTACCESS
+1	1	+ #define FABLE_RETAIL_CTCENTITYEVENTS
+1	1	+ #define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYWEAPONS_METHODS
+1	1	+ #define FABLE_RETAIL_CTCMAPWHO
+1	1	+ #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+1	1	+ #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SETKNOCKDOWN
+1	1	+ #define FABLE_RETAIL_CTHINGBASEDEF
+1	1	+ #define FABLE_RETAIL_CTHINGBUILDINGDEF
+1	1	+ #define FABLE_RETAIL_CTHINGBUILDING_DEFINITION // ...
+1	1	+ #define FABLE_RETAIL_CTHINGBUILDING_TYPEFLAGS
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS // ...
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+1	1	+ #define FABLE_RETAIL_CTHING_MOREACCESS
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_CWORLDMAP
+1	1	+ #define FABLE_RETAIL_IS_THING_ALIVE_THINGPTR_SPEED_OWNER
+1	1	+ #define FABLE_RETAIL_NSCRIPT
+1	1	+ #define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+1	1	+ #define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
+1	1	+ #define FABLE_RETAIL_STLP_LIST
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+1	1	+ #include "engine/C2DBoxI.h"
+1	1	+ #include "engine/CBaseObject.h"
+1	1	+ #include "engine/CCamera.h"
+1	1	+ #include "engine/CCombatActionBase.h"
+1	1	+ #include "engine/CCombatManager.h"
+1	1	+ #include "engine/CCreatureAction_BanditKingThrowWeapons.h"
+1	1	+ #include "engine/CCreatureAction_DragonFlight.h"
+1	1	+ #include "engine/CCreatureGenerationFamilyDef.h"
+1	1	+ #include "engine/CDefPointer.h"
+1	1	+ #include "engine/CGameScriptInterface.h"
+1	1	+ #include "engine/CGameTimeManager.h"
+1	1	+ #include "engine/CGlobalDef.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CScriptThing.h"
+1	1	+ #include "engine/CSoundAtmospheresDef.h"
+1	1	+ #include "engine/CTCBoss.h"
+1	1	+ #include "engine/CTCEntityEvents.h"
+1	1	+ #include "engine/CTCInventoryWeapons.h"
+1	1	+ #include "engine/CTCMapwho.h"
+1	1	+ #include "engine/CTCPhysicsBase.h"
+1	1	+ #include "engine/CTCTargetingSpirit.h"
+1	1	+ #include "engine/CTargetingDef.h"
+1	1	+ #include "engine/CThingBuilding.h"
+1	1	+ #include "engine/CThingFilter_None.h"
+1	1	+ #include "engine/CThingSearchTools.h"
+1	1	+ #include "engine/CThingShotDef.h"
+1	1	+ #include "engine/ETargetingType.h"
+1	1	+ #include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
+1	1	+ #include "engine/NThingMap_CThingMap.h"
+1	1	+ #include "engine/NThingShot_CTCShotDefinitionBase.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ class CTCMapwho;
+1	1	+ private:
+1	1	+ protected:
+1	1	+ virtual float GetGain(const CCharString& name) = 0; // ...
+1	1	+ }
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #include "engine/CDefPointeeBase.h" // ...
+1	1	- #include "engine/CDefinitionManager.h"
+1	1	- #include "engine/CThingSearchTools.h"
+1	1	- #undef CAIGameCameraBase
+1	1	- #undef CDefinitionManager
+1	1	- #undef CRegion
+1	1	- #undef CThingSearchTools
+1	1	- #undef CWorld
+1	1	- #undef CWorldMap
+1	1	- class C3DVector;
+1	1	- class CCreatureAction_BanditKingThrowWeapons;
+1	1	- class CDefClassBase;
+1	1	- class CGameDefinitionManager;
+1	1	- class CRightHandedSet;
+1	1	- namespace NEntityEvents {
+1	1	- namespace std {
+1	1	- virtual C3DVector GetGameLODCentre() const; // ...
+1	1	- virtual CCamera GetCurrentRenderCamera() const; // ...
+1	1	- virtual CCamera GetCurrentRenderCamera(const CInterpolationInfo& info) const; // ...
+1	1	- virtual CCamera GetRenderCamera(float interpolation) const = 0; // ...
+1	1	- virtual CThing* GetThing() const; // ...
+1	1	- virtual CThingManager& GetThingManager(); // ...
+1	1	- virtual CWorldMap& GetWorldMap(); // ...
+1	1	- virtual bool IsAlive() const; // ...
+1	1	- virtual const CThingManager& PeekThingManager() const; // ...
+1	1	- virtual float GetGain(const CCharString& name); // ...
+1	1	- virtual long GetBlockValue(const class C2DCoordI& block); // ...
+1	1	- virtual unsigned long GetSizeofClass(); // ...
+1	1	- virtual void Copy(const CDefClassBase*); // ...
+1	1	- virtual void DestroyDef(); // ...
+1	1	- virtual void EntityFollowThing(const CScriptThing& follower, const CScriptThing& target, float distance, bool keepUp) const; // ...
+1	1	- virtual void EntitySetAsAllowedToFollowHero(const CScriptThing& thing, bool allowed) const; // ...
+1	1	- virtual void Init(); // ...
+1	1	- virtual void LoadWorldFromFile(CAFile& file, long version); // ...
+1	1	- virtual void OnInitialActivate();
+1	1	- virtual void OnInitialActivate(); // ...
+1	1	- virtual void PostInit(CDisplayEngine& display); // ...
+1	1	- virtual void PostLoadInit(); // ...
+1	1	- virtual void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info); // ...
+1	1	- virtual void SetPhysicsState(long state); // ...
+1	1	- virtual void Transfer(CPersistContext&); // ...
+1	1	- virtual void Uninitialise(); // ...
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v000();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+1	1	- virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+1	1	- virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+1	1	- virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+1	1	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+1	1	- virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+1	1	- virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+1	1	- virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043();
+1	1	- virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+1	1	- virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055();
+1	1	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+1	1	- virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+1	1	- virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063();
+1	1	- virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067();
+1	1	- virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+1	1	- virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
+1	1	- virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+1	1	- virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087();
+1	1	- virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095();
+1	1	- virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103();
+1	1	- virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+1	1	- virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void v109(); virtual void v110(); virtual void v111();
+1	1	- virtual void v112(); virtual void v113(); virtual void v114(); virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119();
+1	1	- virtual void v120(); virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126(); virtual void v127();
+1	1	- virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132(); virtual void v133(); virtual void v134(); virtual void v135();
+1	1	- virtual void v136(); virtual void v137(); virtual void v138(); virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+1	1	- virtual void v144(); virtual void v145(); virtual void v146(); virtual void v147(); virtual void v148(); virtual void v149(); virtual void v150(); virtual void v151();
+1	1	- virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+1	1	- virtual void v152(); virtual void v153(); virtual void v154(); virtual void v155(); virtual void v156(); virtual void v157(); virtual void v158(); virtual void v159();
+1	1	- virtual void v160(); virtual void v161(); virtual void v162(); virtual void v163(); virtual void v164(); virtual void v165(); virtual void v166(); virtual void v167();
+1	1	- virtual void v168(); virtual void v169(); virtual void v170(); virtual void v171(); virtual void v172(); virtual void v173(); virtual void v174(); virtual void v175();
+1	1	- virtual void v176(); virtual void v177(); virtual void v178(); virtual void v179(); virtual void v180(); virtual void v181(); virtual void v182(); virtual void v183();
+1	1	- virtual void v184(); virtual void v185(); virtual void v186(); virtual void v187(); virtual void v188(); virtual void v189(); virtual void v190(); virtual void v191();
+1	1	- virtual void v192(); virtual void v193(); virtual void v194(); virtual void v195(); virtual void v196(); virtual void v197(); virtual void v198(); virtual void v199();
+1	1	- virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+1	1	- virtual void v200(); virtual void v201(); virtual void v202(); virtual void v203(); virtual void v204(); virtual void v205(); virtual void v206(); virtual void v207();
+1	1	- virtual void v208(); virtual void v209(); virtual void v210(); virtual void v211(); virtual void v212(); virtual void v213(); virtual void v214(); virtual void v215();
+1	1	- virtual void v216(); virtual void v217(); virtual void v218(); virtual void v219(); virtual void v220(); virtual void v221(); virtual void v222(); virtual void v223();
+1	1	- virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228(); virtual void v229(); virtual void v230(); virtual void v231();
+1	1	- virtual void v232(); virtual void v233(); virtual void v234();
+1	1	- virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+1	1	- virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+1	1	- virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+1	1	- virtual void v40(); virtual void v41(); virtual void v42();
+
+# lines that fit no pattern, in full: 865
+0041e6d3	- template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+0041e6d3	+ template <> inline bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+0041e6d3	- template <> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+0041e6d3	+ template <> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+0042b1a6	- class CWeaponDef : public CSubDefClassBase {                    // RTTI .?AVCWeaponDef@@ : CSubDefClassBase
+0042b1a6	-     static CCharString __fastcall StatGetTypeName() { return CCharString("CWeaponDef", -1); }   // ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (inline)
+0042b1a6	- class CDefinitionManager {
+0042b1a6	-     friend class CDefClassBase;
+0042b1a6	-     CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+0042b1a6	- template <>
+0042b1a6	+ template <> inline
+0042b1a6	+ namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+0042b1a6	+ typedef bool (CDefClassBase::*GetSubDefCWeaponDefPtr)(CDefPointer<const CWeaponDef>*) const;
+0042b1a6	+ GetSubDefCWeaponDefPtr AddressOfGetSubDefCWeaponDef() { return &CDefClassBase::GetSubDef<CWeaponDef>; }
+005c3180	+ // Leaf: ?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ
+005c3180	- // Callees: IS_THING_ALIVE<CIntelligentPointer<const CThingPhysical>> @ 0x004CC340 (`__fastcall`, by reference), CBaseIntelligentPointer::GetPItem
+005c3180	+ // Callees: IS_THING_ALIVE<CIntelligentPointer<CThing>> @ 0x004CC340 (`__fastcall`, by reference), CBaseIntelligentPointer::GetPItem
+005c3180	- // Layout: retail CTCInventoryWeapons PActiveRangedWeapon +0x141 (PDB +0x159; an 8-byte intelligent pointer at an odd offset, hence pack(1));
+005c3180	- // CThing::PDef +0x70; the weapon def's projectile def index at +0xA0 and the projectile def's damage at +0x54 (retail; the PDB CWeaponDef has
+005c3180	- // MissileLoadCarrySlot at +0xA0 -- the retail def is the projectile-weapon variant).
+005c3180	- // Shape: the result lives in [ebp-8] (zeroed with `fldz ; fstp`, read back for the return); the weapon-def out slot ([ebp-4]) is the landed
+005c3180	- // OnCreate dance (owner addref / GetSubDef / owner release by hand, all null-tested) with the same-TU GetSubDef stand-in (the out word does
+005c3180	- // not escape, so the manager's by-value temporary shares it once the weapon def is in edi); the projectile def is a CDefPointerCopy local
+005c3180	- // copy-initialised from that temporary (add-ref through the returned pointer, the temporary released with the long form and zeroed) and
+005c3180	- // released by its destructor through the `DecRefToZero(long&)` helper (`mov eax,[esi+54h] ; dec [esi+4] ; mov [ebp-8],eax ; jne`: the
+005c3180	- // damage load is scheduled before the decrement only with the by-reference helper), then the weapon def by hand.
+005c3180	- // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+005c3180	- //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+005c3180	+ // Layout: retail CTCInventoryWeapons PActiveRangedWeapon +0x141 (engine/CTCInventoryWeapons.h); CThing::PBaseDef +0x70; CWeaponDef::Shot +0xA0 and
+005c3180	+ // CThingShotDef::HitThingDamage +0x54 (Ego_r.pdb members).
+005c3180	- struct CRefCounted {                                 // the count sits at +4 behind the vptr
+005c3180	-     long m_count;
+005c3180	-     void DecRef() { --m_count; }
+005c3180	-     long GetRefCount() const { return m_count; }
+005c3180	- struct CDefVirtual {
+005c3180	- struct CDefBase : CDefVirtual, CRefCounted {
+005c3180	-     void ReleaseTemporary()                          // inlined into ~CDefPointerTemp
+005c3180	-         DecRef();
+005c3180	-         if (GetRefCount() == 0)
+005c3180	-             Destroy();
+005c3180	- template <class T> class CDefPointer { public:              // the out slot the definition lookups fill (released by hand, as the landed OnCreate twins)
+005c3180	-     CDefBase* Object;                                // the pointee as its non-const base (engine/CDefPointer.h)
+005c3180	-     T* operator->() const { return static_cast<T*>(Object); }
+005c3180	- template <> class CDefPointer<const CDefClassBase> { public:   // the manager's by-value def reference (released by its destructor)
+005c3180	-     CDefBase* m_p;
+005c3180	-     FABLE_FORCEINLINE ~CDefPointer()
+005c3180	-         if (m_p) {
+005c3180	-             m_p->ReleaseTemporary();
+005c3180	-             m_p = 0;
+005c3180	- FABLE_FORCEINLINE bool DecRefToZero(long& c) { return --c == 0; }
+005c3180	- template <class T> struct CDefPointerCopy {          // a def copied (add-ref) out of the manager's by-value temporary, released by its destructor
+005c3180	-     T* Object;
+005c3180	-     CDefPointerCopy(const CDefPointer<const CDefClassBase>& temp) : Object((T*)temp.m_p) { if (Object) ++Object->m_count; }
+005c3180	-     ~CDefPointerCopy() { if (DecRefToZero(Object->m_count)) Object->Destroy(); }
+005c3180	-     T* operator->() const { return Object; }
+005c3180	- struct CProjectileDef : CDefBase {
+005c3180	-     unsigned char _pad08[0x54 - 0x08];
+005c3180	-     float Damage;                                    // +0x54
+005c3180	- class CWeaponDef : public CDefBase { public:
+005c3180	-     unsigned char _pad08[0xa0 - 0x08];
+005c3180	-     long ProjectileDefIndex;                         // +0xa0
+005c3180	- class CDefClassBase : public CDefBase { public:
+005c3180	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0042B1A6 GetSubDef<CWeaponDef> (Ego_r / FableWin template)
+005c3180	- class CThingBaseDef : public CDefClassBase { public: };
+005c3180	- void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
+005c3180	- // Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
+005c3180	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+005c3180	- #pragma auto_inline(off)
+005c3180	- template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
+005c3180	-     void* def = Find_CDefClassBase_GetSubDef(this);
+005c3180	-     if (!def)
+005c3180	-         return false;
+005c3180	-     out->Object = (CDefBase*)def;
+005c3180	-     return true;
+005c3180	- #pragma auto_inline(on)
+005c3180	- class CDefinitionManager { public:
+005c3180	-     CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (Ego_r.pdb QBE; hidden result pointer)
+005c3180	- class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+005c3180	- class CThing { public:
+005c3180	-     unsigned char _pad00[0x70];
+005c3180	-     CDefPointer<const CThingBaseDef> PBaseDef;       // +0x70
+005c3180	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+005c3180	-     CBaseIntelligentPointer();                           // 0x00A01B10
+005c3180	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+005c3180	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+005c3180	-     CBaseObjectPointer* PData;                           // +0x04
+005c3180	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+005c3180	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+005c3180	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+005c3180	- template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x004CC340 for CIntelligentPointer
+005c3180	- class CTCBase { public:                              // the component base (members this row reads)
+005c3180	-     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+005c3180	- #pragma pack(push, 1)
+005c3180	- class CTCInventoryWeapons : public CTCBase { public:
+005c3180	-     unsigned char       _pad004[0x141 - 0x4];
+005c3180	-     CIntelligentPointer<CThing> PActiveRangedWeapon;         // +0x141
+005c3180	-     float GetActiveProjectileWeaponDamage() const;   // Ego_r.pdb ?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ
+005c3180	- #pragma pack(pop)
+005c3180	-         CDefPointer<const CWeaponDef> def;
+005c3180	-         def.Object = 0;
+005c3180	-         CThingBaseDef* thingDef = static_cast<CThingBaseDef*>(PActiveRangedWeapon.GetPItem()->PBaseDef.Object);
+005c3180	-         if (thingDef)
+005c3180	-             ++thingDef->m_count;
+005c3180	-         thingDef->GetSubDef(&def);
+005c3180	-         if (thingDef && --thingDef->m_count == 0)
+005c3180	-             thingDef->Destroy();
+005c3180	-         CWeaponDef* weaponDef = static_cast<CWeaponDef*>(def.Object);
+005c3180	-             CDefPointerCopy<CProjectileDef> projectileDef = GetDefinitionManager().GetPDefFromGlobalIndex(weaponDef->ProjectileDefIndex);
+005c3180	-             damage = projectileDef->Damage;
+005c3180	-         if (--weaponDef->m_count == 0)
+005c3180	-             weaponDef->Destroy();
+005c3180	+         CDefPointer<const CWeaponDef> weapon_def;
+005c3180	+         PActiveRangedWeapon->GetPBaseDef()->GetSubDef(&weapon_def);
+005c3180	+         CDefPointer<const CThingShotDef> shot_def(GetDefinitionManager().GetPDefFromGlobalIndex(weapon_def->Shot));
+005c3180	+         damage = shot_def->HitThingDamage;
+005c770c	- // Both are strong definitions as before: seven other rows define the lookup of CWeaponDef strongly too, and all of them have to turn to inline copies together.
+005c770c	+ // Both are pick-any copies, as the homes are.
+005c770c	- template<> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+005c770c	+ template<> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+005c770c	- template<> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+005c770c	+ template<> inline bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const
+005c770c	-         if (weaponDef->Class == 2)
+005c770c	+         if (weaponDef->Class == WC_HEAVY)
+005c770c	-         else if (weaponDef->Class == 1)
+005c770c	+         else if (weaponDef->Class == WC_LIGHT)
+006b1a20	- //   EDayNightState word +0x00 the landed ctor 0x006B1960 zeroes (1 day, 2 night) and tests AtmosSoundsMuted +0x09 (the byte
+006b1a20	+ //   EDayNightState word +0x00 the landed ctor 0x006B1960 zeroes (NONE; DAY 1, NIGHT 2) and tests AtmosSoundsMuted +0x09 (the byte
+006b1a20	- // Shape: the GetDef<T> body sits in the TU (engine/CDefinitionManager.h FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_BODY, the
+006b1a20	+ // Shape: the GetDef<T> body sits in the TU (engine/CDefinitionManager.h FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY, the
+006b1a20	- // Layout: no shared header for CAtmosProcess / CGameTimeManager / CSoundThemeDef; the declarations below carry only what this
+006b1a20	- //   body touches, at the landed ctor's offsets (DayNightState +0x00, the CMyAtmosMap +0x04, AtmosSoundsMuted +0x09).
+006b1a20	+ // Layout: engine/CAtmosProcess.h (DayNightState +0x00, AtmosMap +0x04, AtmosSoundsMuted +0x09), engine/CGameTimeManager.h, engine/CSoundThemeDef.h.
+006b1a20	- class CSoundThemeDef : public CDefClassBase { };               // RTTI .?AVCSoundThemeDef@@ (no members read here)
+006b1a20	- class CGameTimeManager {
+006b1a20	-     bool IsDaySounds() const;                                   // 0x006BB1E0 ?IsDaySounds@CGameTimeManager@@QBE_NXZ
+006b1a20	-     bool IsNightSounds() const;                                 // 0x006BB790 ?IsNightSounds@CGameTimeManager@@QBE_NXZ
+006b1a20	- class CMyAtmosMap {                                             // CAtmosProcess::CMyAtmosMap, vtable 0x0125D47C (landed ctor)
+006b1a20	- class CAtmosProcess {
+006b1a20	-     void MixAtmos(const CCharString& from, const CCharString& to, float mix, float time);   // 0x006B1900
+006b1a20	-     void UpdateDayNightAtmosSounds();
+006b1a20	-     long        DayNightState;                                  // +0x00 EDayNightState (1 day, 2 night)
+006b1a20	-     CMyAtmosMap AtmosMap;                                       // +0x04
+006b1a20	-     bool        RainCurrentlyPlaying;                           // +0x08
+006b1a20	-     bool        AtmosSoundsMuted;                               // +0x09
+006b1a20	-         if (DayNightState != 1 && time.IsDaySounds()) {
+006b1a20	+         if (DayNightState != DAY && time.IsDaySounds()) {
+006b1a20	-             DayNightState = 1;
+006b1a20	-         } else if (DayNightState != 2 && time.IsNightSounds()) {
+006b1a20	+             DayNightState = DAY;
+006b1a20	+         } else if (DayNightState != NIGHT && time.IsNightSounds()) {
+006b1a20	-             DayNightState = 2;
+006b1a20	+             DayNightState = NIGHT;
+006b1d30	- class CSoundThemeDef : public CDefClassBase { };               // RTTI .?AVCSoundThemeDef@@ (no members read here)
+006b1d30	-         DayNightState = (EDayNightState)0;
+006b1d30	+         DayNightState = NONE;
+006b1f30	- // Layout (local models; the shared headers differ from retail):
+006b1f30	+ // Layout (local models where the shared header cannot serve this row):
+006b1f30	- //     one more dword ahead of them). No engine header exists.
+006b1f30	- //   CRegion: PDef +0x24 (Ego_r +0x2c past two 16-byte vectors; engine/CRegion.h carries the Ego_r offsets).
+006b1f30	- //   CRegionDef: ReverbEnvironmentType +0x7c, ReverbEnvironmentLevel +0x80 (Ego_r +0x88/+0x8c, CSoundMap 0xc smaller).
+006b1f30	- //   CGameDefinitionManager: PGlobalDef +0xd0 (landed CTCFollowed rows); CGlobalDef SoundGainLowerValueWhenInsideOutside
+006b1f30	+ //     one more dword ahead of them): engine/CAtmosProcess.h.
+006b1f30	+ //   CRegion: PDef +0x24 (Ego_r +0x2c past two 16-byte vectors): engine/CRegion.h.
+006b1f30	+ //   CRegionDef: ReverbEnvironmentType +0x7c, ReverbEnvironmentLevel +0x80 (Ego_r +0x88/+0x8c, CSoundMap 0xc smaller);
+006b1f30	+ //     a local model: engine/CRegionDef.h has the type as four bytes.
+006b1f30	+ //   CGameDefinitionManager: PGlobalDef +0xd0 (landed CTCFollowed rows); engine/CGlobalDef.h: SoundGainLowerValueWhenInsideOutside
+006b1f30	- //   CWorld / CAIGameCameraBase: the engine headers flatten the vptr, so local models carry the retail virtual slots.
+006b1f30	- //   CWorldMap / CThingSearchTools / CDefinitionManager / CRegion: the engine headers are included under the layout-define
+006b1f30	- //     pattern; the local models carry only what this row touches (methods, PDef at its retail offset).
+006b1f30	+ //   CWorld, CWorldMap, CAIGameCameraBase, CMainGameComponent: engine/CWorld.h, engine/CWorldMap.h, engine/CAIGameCameraBase.h, engine/CMainGameComponent.h.
+006b1f30	+ // SetGainFader: the group masks are NSoundDefines::EGainBits of the three PDBs, GAIN_BITS_EFFECT_INSIDE 0x800, _OUTSIDE 0x1000, _LOWERVOLUME_INSIDE 0x2000,
+006b1f30	+ //   _LOWERVOLUME_OUTSIDE 0x4000; written as numbers, because no shared header has the enum yet.
+006b1f30	- //   - the camera query is GetRenderCamera(1.0f).WorldPosition: a whole 0x38-byte CCamera return temporary sits above the
+006b1f30	+ //   - the camera query is GetRenderCamera(1.0f).PeekWorldPos(): a whole 0x38-byte CCamera return temporary sits above the
+006b1f30	- //   - GetAllThingsInRoughArea<.., CThingFilter_None> is a same-TU stand-in body (not a reconstruction; the real instance is
+006b1f30	- //     the landed 0x006B2720 in this retail TU). It never reads the empty filter, as the real instance's inline
+006b1f30	- //     CThingFilter_None::operator() does not; VC7.1 then homes the filter at the `checked` byte (+0x13) as retail does.
+006b1f30	- //   - The region def is held as a raw pointer with the counted-pointee AddRef/Release written out (`inc [ebp+4]` ...
+006b1f30	- //     `dec [ebp+4] ; jne`). A CDefPointer<const CRegionDef> copy, or its pointer constructor over PDef.Get(), leaves a dead
+006b1f30	- //     `add eax,24h` (the PDef address) after GetRegion: retail reads the member word directly.
+006b1f30	- //   - GetDef<CSoundThemeDef> is a same-TU stand-in body too (it only fills the out-parameter), which keeps the SOUND_THEME
+006b1f30	- //     loop's CCharString and CDefPointer in retail's slots; the loop's def handle is the local CDefPointer model.
+006b1f30	- #include <stdlib.h>
+006b1f30	- // CDefPointer: a local model of engine/CDefPointer.h over the shared engine/CDefPointeeBase.h (header debt: the shared
+006b1f30	- // Release() holds the pointee in a local and stores Object = 0, which VC7.1 compiles to `mov edx,[eax+4] ; dec edx ;
+006b1f30	- // mov [eax],edx` here; retail's two releases are `dec dword ptr [ecx+4] ; jne`).
+006b1f30	+ //   - GetAllThingsInRoughArea<.., CThingFilter_None> is the visible shared template of engine/CThingSearchTools.h with the switch set of
+006b1f30	+ //     its home 0x006B2720. It never reads the empty filter; VC7.1 then homes the filter at the `checked` byte (+0x13) as retail does.
+006b1f30	+ //   - The region def is the counted handle that CRegion::GetPRegionDef gives by value (in line: `inc [ebp+4]` ... `dec [ebp+4] ; jne`);
+006b1f30	+ //     FableWin.exe 0x02468960 calls it there.
+006b1f30	+ //   - GetDef<CSoundThemeDef> is the visible by-class-index template of engine/CDefinitionManager.h with the switch set of its home
+006b1f30	+ //     0x006B25E0, which keeps the SOUND_THEME loop's CCharString and CDefPointer in retail's slots.
+006b1f30	+ // Inline-budget: noinline (shared-header switch _STLP_VECTOR_OVERFLOW_OUTOFLINE) -- _M_insert_overflow in the copy of 0x006B2720, which calls it in Fable.exe.
+006b1f30	- template <class T> class CDefPointer { public:
+006b1f30	-     CDefPointer() : Object(0) { }
+006b1f30	-     CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->IVRefCount; }
+006b1f30	-     ~CDefPointer() { if (Object) { if (--Object->IVRefCount == 0) Object->Delete(); } }
+006b1f30	-     bool IsNull() const { return Object == 0; }
+006b1f30	-     T* operator->() const { return static_cast<T*>(Object); }
+006b1f30	-     CDefPointeeBase* Object;                                // +0x00
+006b1f30	+ #include <stddef.h>
+006b1f30	- class CRightHandedSet { public: C3DVector Up, Forward; };
+006b1f30	- class CCamera { public:                                   // 0x38 bytes (Ego_r.pdb)
+006b1f30	-     C3DVector       WorldPosition;                 // +0x00
+006b1f30	-     CRightHandedSet RHSet;                         // +0x0c
+006b1f30	-     bool            HeightLocked;                  // +0x24
+006b1f30	-     bool            ViewVecZLocked;                // +0x25
+006b1f30	-     unsigned long   FOVFlags;                      // +0x28
+006b1f30	-     float           HorizontalFOV;                 // +0x2c
+006b1f30	-     float           VerticalFOV;                   // +0x30
+006b1f30	-     float           Zoom;                          // +0x34
+006b1f30	- class C2DBoxI { public:                            // the model of the landed 0x006B2720 (same retail TU)
+006b1f30	-     long X0, Y0, X1, Y1;
+006b1f30	-     C2DBoxI() { }
+006b1f30	- class CCharString { public:
+006b1f30	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+006b1f30	-     ~CCharString();                                     // 0x0099EAE0
+006b1f30	-     void* PStringData;
+006b1f30	- template <class _Tp> class allocator {
+006b1f30	-     void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+006b1f30	- template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+006b1f30	-     _Value _M_data;
+006b1f30	- template <class _Tp, class _Alloc> class _Vector_base {
+006b1f30	-     _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
+006b1f30	-     ~_Vector_base() { if (_M_start != 0) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+006b1f30	-     _Tp* _M_start;                                          // +0x00
+006b1f30	-     _Tp* _M_finish;                                         // +0x04
+006b1f30	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+006b1f30	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+006b1f30	-     typedef _Tp* iterator;
+006b1f30	-     vector() { }
+006b1f30	-     iterator begin() { return this->_M_start; }
+006b1f30	-     iterator end() { return this->_M_finish; }
+006b1f30	- enum EReverbEnvironmentType { REVERB_ENVIRONMENT_TYPE_UNPROVEN_0 };   // Ego_r.pdb enum; enumerators unused here
+006b1f30	- class CThingBuilding { public:
+006b1f30	-     bool IsPointInside(const C3DVector& point) const;                                          // 0x0082D000
+006b1f30	-     void GetReverbSettings(EReverbEnvironmentType& type, float& level) const;                  // 0x0082D8C0
+006b1f30	- class CThingFilter_None { };
+006b1f30	- // Shared layout: engine/CThingSearchTools.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
+006b1f30	- #define CThingSearchTools CThingSearchToolsLayout
+006b1f30	- class CThingSearchTools { public:
+006b1f30	-     template <class TThing, class TContainer, class TFilter>
+006b1f30	-     void GetAllThingsInRoughArea(const C2DBoxI& area, const TFilter& filter, TContainer& things) const;
+006b1f30	- // Same-TU stand-in for 0x006B2720 (see the header): the result vector's words go out by value so it does not escape.
+006b1f30	- void GetAllThingsInRoughAreaStandIn_006b2720(const CThingSearchTools* tools, const C2DBoxI* area, const CThingBuilding** start,
+006b1f30	-                                              const CThingBuilding** finish, const CThingBuilding** end);
+006b1f30	- const CThingBuilding** GetAllThingsInRoughAreaStandInResult_006b2720(long word);
+006b1f30	- #pragma auto_inline(off)
+006b1f30	- template <> __declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea<const CThingBuilding,
+006b1f30	-     std::vector<const CThingBuilding*>, CThingFilter_None>(const C2DBoxI& area, const CThingFilter_None&,
+006b1f30	-                                                             std::vector<const CThingBuilding*>& things) const
+006b1f30	-     GetAllThingsInRoughAreaStandIn_006b2720(this, &area, things._M_start, things._M_finish, things._M_end_of_storage._M_data);
+006b1f30	-     things._M_start = GetAllThingsInRoughAreaStandInResult_006b2720(0);
+006b1f30	-     things._M_finish = GetAllThingsInRoughAreaStandInResult_006b2720(1);
+006b1f30	-     things._M_end_of_storage._M_data = GetAllThingsInRoughAreaStandInResult_006b2720(2);
+006b1f30	- #pragma auto_inline(on)
+006b1f30	- // Shared layout: engine/CRegion.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
+006b1f30	- #define CRegion CRegionLayout
+006b1f30	- class CRegion { public:
+006b1f30	-     unsigned char                 _pad00[0x24];
+006b1f30	-     CDefPointer<const CRegionDef> PDef;                     // +0x24
+006b1f30	- // Shared layout: engine/CWorldMap.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
+006b1f30	- #define CWorldMap CWorldMapLayout
+006b1f30	- class CWorldMap { public:
+006b1f30	-     long GetLoadedRegion() const;                           // 0x004FB150
+006b1f30	-     CRegion& GetRegion(long region);                        // 0x004FB490
+006b1f30	- // Shared layout: engine/CAIGameCameraBase.h (layout-define pattern); the local model below keeps header flattens the vptr into `void* __vftable`.
+006b1f30	- #define CAIGameCameraBase CAIGameCameraBaseLayout
+006b1f30	- class CAIGameCameraBase { public:
+006b1f30	- class CAFile; class CThingManager; class CInterpolationInfo; class CDisplayEngine; class CEnginePrimitivePrepareInfo;
+006b1f30	- // Shared layout: engine/CWorld.h (layout-define pattern); the local model below keeps header flattens the vptr into `void* __vftable`.
+006b1f30	- #define CWorld CWorldLayout
+006b1f30	- class CWorld { public:
+006b1f30	-     static long __fastcall GetFrame();                                          // 0x0049D870
+006b1f30	-     unsigned char      _pad04[0x20 - 0x04];
+006b1f30	-     CThingSearchTools* PThingSearchTools;                                       // +0x20
+006b1f30	-     unsigned char      _pad24[0x34 - 0x24];
+006b1f30	-     CAIGameCameraBase* PCurrentGameCamera;                                      // +0x34
+006b1f30	- class CMainGameComponent {
+006b1f30	-     static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+006b1f30	-     static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+006b1f30	- private: public:
+006b1f30	-     unsigned char _pad00[0x24];
+006b1f30	-     CWorld*       PWorld;                                   // +0x24 (scoped_ptr<CWorld>)
+006b1f30	-     CWorld& GetWorld() { return *PWorld; }
+006b1f30	- class CGlobalDef : public CDefPointeeBase { public:
+006b1f30	-     unsigned char _pad1c[0x138 - 0x1c];
+006b1f30	-     float         SoundGainLowerValueWhenInsideOutside;     // +0x138
+006b1f30	- class CSoundThemeDef : public CDefPointeeBase { };
+006b1f30	- // Shared layout: engine/CDefinitionManager.h (layout-define pattern); the local model below keeps only the members/methods this row touches.
+006b1f30	- #define CDefinitionManager CDefinitionManagerLayout
+006b1f30	- class CDefinitionManager { public:
+006b1f30	-     long GetNoInstantiatedDefsOfType(const CCharString& typeName) const;                                       // 0x009AD3B0 (Ego_r.pdb / FableWin.pdb)
+006b1f30	-     template <class T> bool GetDef(const CCharString& name, long index, CDefPointer<const T>* def) const;   // <CSoundThemeDef> 0x006B25E0
+006b1f30	- class CGameDefinitionManager : public CDefinitionManager { public:
+006b1f30	-     static CGameDefinitionManager& __fastcall Get();        // 0x0044C6B0
+006b1f30	-     unsigned char _pad00[0xd0];
+006b1f30	-     CGlobalDef*   PGlobalDef;                               // +0xd0
+006b1f30	- // Same-TU stand-in for GetDef<CSoundThemeDef> 0x006B25E0 (not a reconstruction): it only fills its out-parameter.
+006b1f30	- CDefPointeeBase* GetDefStandIn_006b25e0(const CDefinitionManager* manager, const CCharString* name, long index);
+006b1f30	- #pragma auto_inline(off)
+006b1f30	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CSoundThemeDef>(const CCharString& name, long index,
+006b1f30	-                                                                                 CDefPointer<const CSoundThemeDef>* def) const
+006b1f30	-     def->Object = GetDefStandIn_006b25e0(this, &name, index);
+006b1f30	-     return true;
+006b1f30	- #pragma auto_inline(on)
+006b1f30	- class CAtmosProcess { public:
+006b1f30	-     unsigned char          _pad00[0x14];
+006b1f30	-     long                   InsideBuilding;                  // +0x14
+006b1f30	-     EReverbEnvironmentType ReverbType;                      // +0x18
+006b1f30	-     float                  ReverbLevel;                     // +0x1c
+006b1f30	-     void UpdateInsideBuildings();
+006b1f30	-     void ApplyReverbSettings();                             // 0x006B1600
+006b1f30	-     const CRegionDef* def = static_cast<const CRegionDef*>(world.GetWorldMap().GetRegion(world.GetWorldMap().GetLoadedRegion()).PDef.Object);
+006b1f30	-     if (def) {
+006b1f30	-         ++def->IVRefCount;
+006b1f30	+     CDefPointer<const CRegionDef> def = world.GetWorldMap().GetRegion(world.GetWorldMap().GetLoadedRegion()).GetPRegionDef();
+006b1f30	+     if (!def.IsNull()) {
+006b1f30	-         C3DVector pos = world.PCurrentGameCamera->GetRenderCamera(1.0f).WorldPosition;
+006b1f30	+         C3DVector pos = world.GetGameCamera()->GetRenderCamera(1.0f).PeekWorldPos();
+006b1f30	-         area.X0 = x - 3;
+006b1f30	-         area.Y0 = y - 3;
+006b1f30	-         area.X1 = x + 3;
+006b1f30	-         area.Y1 = y + 3;
+006b1f30	+         area.TLX = x - 3;
+006b1f30	+         area.TLY = y - 3;
+006b1f30	+         area.BRX = x + 3;
+006b1f30	+         area.BRY = y + 3;
+006b1f30	-         world.PThingSearchTools->GetAllThingsInRoughArea<const CThingBuilding>(area, filter, buildings);
+006b1f30	+         world.GetThingSearchTools().GetAllThingsInRoughArea<const CThingBuilding>(area, filter, buildings);
+006b1f30	-     if (def) {
+006b1f30	-         if (--def->IVRefCount == 0)
+006b1f30	-             def->Delete();
+006ea5f0	- // Leaf: IsTargetOverriddenByAttemptedFacingDirection
+006ea5f0	+ // Leaf: ?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z
+006ea5f0	- //          CVectorMap::LowerBound 0x004365B0 (inlined GetInterface, type 0x46 = CTCCarrying, bit 6 of the bitset byte
+006ea5f0	- //          +0x28), CTCCarrying::GetThingInPrimarySlot 0x006A1440, CDefClassBase::GetSubDef<T> 0x0042B1A6 (same-TU
+006ea5f0	- //          stand-in below), the defs' virtual slot 1 on release; the fcos intrinsic. Globals: 1e-4f 0x0129BA3C,
+006ea5f0	+ //          CVectorMap::LowerBound 0x004365B0 (PeekTC in line: TCI_CARRYING 0x46, bit 6 of the bitset byte
+006ea5f0	+ //          +0x28), CTCCarrying::GetThingInPrimarySlot 0x006A1440, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6 (engine/
+006ea5f0	+ //          CDefinitionManager.h), the defs' virtual slot 1 on release; the fcos intrinsic. Globals: 1e-4f 0x0129BA3C,
+006ea5f0	- // Layout: CThing interface bitset +0x20 and map +0x44 (landed GetInterface model), dead bit +0x91, PBaseDef +0x70
+006ea5f0	- // (landed 0x006E3780); the sub-def's override angle +0xcc (descriptive name).
+006ea5f0	+ // Layout: engine/CThing.h (component bitset +0x20, map +0x44, PBaseDef +0x70, dead bit +0x91); CWeaponDef MeleeTargetingArc +0xcc.
+006ea5f0	- class CDefPointeeBase { public:                    // a counted definition object
+006ea5f0	-     long m_refCount;                        // +4
+006ea5f0	- class CWeaponDef : public CDefPointeeBase { public:    // the controller's CWeaponDef sub-def (GetSubDef<CWeaponDef> 0x0042B1A6, string "CWeaponDef")
+006ea5f0	-     unsigned char _pad08[0xc4];
+006ea5f0	-     float TargetOverrideAngle;              // +0xcc (degrees)
+006ea5f0	- template <class T> class CDefPointer;
+006ea5f0	- template <> class CDefPointer<const CWeaponDef> { public:   // the GetSubDef out slot (Ego_r.pdb CDefPointer<const CWeaponDef>)
+006ea5f0	-     CWeaponDef* Object;
+006ea5f0	-     CDefPointer() : Object(0) {}
+006ea5f0	-     ~CDefPointer()
+006ea5f0	-         if (Object && --Object->m_refCount == 0)
+006ea5f0	-             Object->DestroyDef();
+006ea5f0	-     CWeaponDef* operator->() const { return Object; }
+006ea5f0	- class CDefClassBase : public CDefPointeeBase { public:
+006ea5f0	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0042B1A6 GetSubDef<CWeaponDef> (Ego_r.pdb member template)
+006ea5f0	- void* FindDef_GetSubDef_0042b1a6();         // stand-in callee of the stand-in body below
+006ea5f0	- #pragma auto_inline(off)
+006ea5f0	- // Same-TU stand-in for the GetSubDef<T> instantiation 0x0042B1A6: it writes the out slot only inline, so VC7.1 knows
+006ea5f0	- // the def pointer's address does not escape the call (the landed 0x005DA6E0 idiom).
+006ea5f0	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+006ea5f0	-     void* def = FindDef_GetSubDef_0042b1a6();
+006ea5f0	-     if (!def)
+006ea5f0	-         return false;
+006ea5f0	-     *(void**)out = def;
+006ea5f0	-     return true;
+006ea5f0	- #pragma auto_inline(on)
+006ea5f0	- struct CDefClassPointer {                   // CDefPointer<const CDefClassBase>, copied with an add-ref
+006ea5f0	-     CDefClassBase* Object;
+006ea5f0	-     CDefClassPointer(const CDefClassPointer& o) : Object(o.Object)
+006ea5f0	-         if (Object)
+006ea5f0	-             ++Object->m_refCount;
+006ea5f0	-     ~CDefClassPointer()
+006ea5f0	-         if (Object && --Object->m_refCount == 0)
+006ea5f0	-             Object->DestroyDef();
+006ea5f0	-     CDefClassBase* operator->() const { return Object; }
+006ea5f0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+006ea5f0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+006ea5f0	- class CTCCarrying { public:                        // interface type 0x46
+006ea5f0	-     CThing* GetThingInPrimarySlot() const;   // 0x006A1440
+006ea5f0	- class CThing { public:
+006ea5f0	-     unsigned char _pad0[0x20];
+006ea5f0	-     unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
+006ea5f0	-     CInterfaceMap m_interfaces;             // +0x44
+006ea5f0	-     unsigned char _pad54[0x1c];
+006ea5f0	-     CDefClassPointer PBaseDef;              // +0x70
+006ea5f0	-     unsigned char _pad74[0x1d];
+006ea5f0	-     unsigned char m_flags91;                // +0x91 bit 0: dead
+006ea5f0	-     const C3DVector& GetPos() const;   // 0x004C73D0
+006ea5f0	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+006ea5f0	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+006ea5f0	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+006ea5f0	-             const CInterfaceMap* map = (const CInterfaceMap*)&m_interfaces;
+006ea5f0	-             const CInterfaceMap::value_type* it = map->LowerBound(type);
+006ea5f0	-             if (it == map->end() || interfaceType < it->first)
+006ea5f0	-                 it = map->end();
+006ea5f0	-             *ppOut = (T*)it->second;
+006ea5f0	-             return true;
+006ea5f0	-         return false;
+006ea5f0	- class CThingCreatureBase : public CThing { public: };
+006ea5f0	- class CCombatManager { public:
+006ea5f0	-     bool IsTargetOverriddenByAttemptedFacingDirection(const CThingCreatureBase& creature, const CThing& target,
+006ea5f0	-                                                       const C3DVector& facing) const;
+006ea5f0	-         CTCCarrying* carrying;
+006ea5f0	-         if (creature.GetInterface(&carrying, 0x46)) {
+006ea5f0	+         const CTCCarrying* carrying;
+006ea5f0	+         if (creature.PeekTC(TCI_CARRYING, &carrying)) {
+006ea5f0	-             if (carried && !(carried->m_flags91 & 1))
+006ea5f0	+             if (IS_THING_ALIVE(carried))
+006ea5f0	-             CDefClassPointer def = controller->PBaseDef;
+006ea5f0	+             CDefPointer<const CThingBaseDef> def = controller->GetPBaseDef();
+006ea5f0	-             angle = overrideDef->TargetOverrideAngle;
+006ea5f0	+             angle = overrideDef->MeleeTargetingArc;
+007f53b0	- // Shape: the atmos-group test is an inline taking the layer name BY VALUE: retail copy-constructs CCharString(*it) (0x007F5482),
+007f53b0	+ // Shape: the atmos-group test is CSoundThemeDef::ContainsAtmos, in line, which takes the layer name BY VALUE: retail copy-constructs CCharString(*it) (0x007F5482),
+007f53b0	- //   (`cmp ebp,ebx`). An explicit temporary at the call site reads end() before the copy (graded 422 v 424). The helper's original
+007f53b0	- //   name is in neither PDB (both list no such CSoundThemeDef member): HasAtmosGroup is a descriptive name. The tree's const find
+007f53b0	+ //   (`cmp ebp,ebx`). An explicit temporary at the call site reads end() before the copy (graded 422 v 424). The name and the
+007f53b0	+ //   signature are in the class records of the three PDBs (public, const); there is no public symbol of it. The tree's const find
+007f53b0	- //   registers; with the GetDef<T> body visible (.._GETDEF_INDEX_BODY) the theme handle stays uncaptured: the def lives in esi, the
+007f53b0	+ //   registers; with the GetDef<T> body visible (.._PASS22_GETDEF_INDEX_BODY) the theme handle stays uncaptured: the def lives in esi, the
+007f53b0	- // Layout: no shared header for CTCSoundAtmosphere / CSoundAtmospheresDef / CSoundThemeDef (the latter two exist only under
+007f53b0	- //   engine/_quarantine): local declarations on the shared CTCBase / CDefClassBase with the Ego_r.pdb member names at the retail
+007f53b0	- //   offsets -- TimeUntilNextUpdate +0x0C, PDef +0x10; CSoundAtmospheresDef::SoundAtmospheres (vector<CCharString>) +0x28;
+007f53b0	- //   CSoundThemeDef::AtmosGroupMap (multimap<CCharString,long>) +0x54.
+007f53b0	+ // Layout: no shared header for CTCSoundAtmosphere: a local declaration on the shared CTCBase with the Ego_r.pdb member names at the retail
+007f53b0	+ //   offsets -- TimeUntilNextUpdate +0x0C, PDef +0x10. engine/CSoundAtmospheresDef.h: SoundAtmospheres (vector<CCharString>) +0x28;
+007f53b0	+ //   engine/CSoundThemeDef.h: AtmosGroupMap (multimap<CCharString,long>) +0x54.
+007f53b0	- class CSoundThemeDef : public CDefClassBase {
+007f53b0	-     unsigned char _pad[0x54 - sizeof(CDefClassBase)];
+007f53b0	-     // Inline, layer name by value (see Shape); descriptive name -- the original is in neither PDB.
+007f53b0	-     bool HasAtmosGroup(CCharString name) const { return AtmosGroupMap.find(name) != AtmosGroupMap.end(); }
+007f53b0	-     std::multimap<CCharString, long> AtmosGroupMap;         // +0x54
+007f53b0	- FABLE_STATIC_ASSERT(offsetof(CSoundThemeDef, AtmosGroupMap) == 0x54);
+007f53b0	- class CSoundAtmospheresDef : public CDefClassBase {
+007f53b0	-     unsigned char _pad[0x28 - sizeof(CDefClassBase)];
+007f53b0	-     std::vector<CCharString> SoundAtmospheres;              // +0x28
+007f53b0	-                 if (theme->HasAtmosGroup(*it)) {
+007f53b0	+                 if (theme->ContainsAtmos(*it)) {
+007f98e0	- // CTCTargetingSpirit::OnInitialActivate() -- the base targeting activation, then take the maximum targeting distance from the owner's targeting sub-def (its per-type distance map entry for key 0x10, 0 when absent)
+007f98e0	+ // CTCTargetingSpirit::OnInitialActivate() -- the base targeting activation, then take the maximum targeting distance from the owner's targeting sub-def (its per-type distance map entry for TARGETING_MELEE, 0 when absent)
+007f98e0	- // Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0 (fills PTargetingDef +0x30; manifest label "CTCTargetingAI::OnInitialActivate" is the
+007f98e0	- // shared body), CDefClassBase::GetSubDef<T>(CDefPointer<const T>*) @ 0x007EA960 (owner def +0x70; manifest instantiation
+007f98e0	- // "<CAICreatureWillPowerIndicatorDef>" is a byte twin), std::map<long,float>::find(const long&) @ 0x007F9830 (iterator returned through the
+007f98e0	- // hidden pointer; manifest "std::map<int,int>::find"), the def's virtual slot 1 (destroy). Constant 0.0f @ 0x0122DEDC.
+007f98e0	- // Layout: Ego_r.pdb CTCTargetingSpirit (0x58): CTCTargetingBase 0x38, MaxTargetingDistance +0x38. The sub-def's map sits at +0x74 (STLport
+007f98e0	- // _Rb_tree: header node pointer first; the value of a node at +0x14 after the 16-byte node links and the key).
+007f98e0	- // Shape: the def pointer local is zeroed and filled by GetSubDef, read once into a named pointer (ebx) and released by hand at the end;
+007f98e0	- // `it._M_node != map._M_header` compared directly; the float is a ternary stored once.
+007f98e0	+ // Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0, CDefClassBase::GetSubDef<CTargetingDef> @ 0x007EA960 (owner def +0x70; the body is
+007f98e0	+ // the shared one of engine/CDefinitionManager.h, in sight as in retail: the def pointer's address is not captured by the call),
+007f98e0	+ // std::map<ETargetingType, float>'s find @ 0x007F9830 (iterator returned through the hidden pointer), the def's virtual slot 1 (Delete).
+007f98e0	+ // Constant 0.0f @ 0x0122DEDC.
+007f98e0	+ // Layout: engine/CTCTargetingSpirit.h (MaxTargetingDistance +0x38), engine/CTargetingDef.h (TargetingRanges +0x74, inline GetTargetingRange).
+007f98e0	- enum ETargetingType { TARGETING_TYPE_ANY };
+007f98e0	- static FABLE_FORCEINLINE float FindDistance(const std::map<ETargetingType, float>& map, ETargetingType key)
+007f98e0	-     std::map<ETargetingType, float>::const_iterator it = map.find(key);
+007f98e0	-     return it != map.end() ? it->second : 0.0f;
+007f98e0	- struct CTargetingSpiritDef {
+007f98e0	-     long RefCount;                              // +0x04
+007f98e0	-     unsigned char _pad08[0x74 - 0x08];
+007f98e0	-     std::map<ETargetingType, float> Distances;  // +0x74 (CTargetingDef::TargetingRanges)
+007f98e0	- template<class T> class CDefPointer { public:
+007f98e0	-     T* Object;
+007f98e0	-     CDefPointer() : Object(0) { }
+007f98e0	- class CDefClassBase { public:
+007f98e0	-     bool GetSubDef(CDefPointer<CTargetingSpiritDef>* out) const;   // 0x007EA960
+007f98e0	- void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
+007f98e0	- // Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+007f98e0	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+007f98e0	- #pragma auto_inline(off)
+007f98e0	- __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CTargetingSpiritDef>* out) const
+007f98e0	-     void* def = FindDef_CDefClassBase_GetSubDef_0();
+007f98e0	-     if (!def)
+007f98e0	-         return false;
+007f98e0	-     *(void**)out = def;
+007f98e0	-     return true;
+007f98e0	- #pragma auto_inline(on)
+007f98e0	- struct CThingDefHolder {
+007f98e0	-     unsigned char _pad00[0x70];
+007f98e0	-     CDefClassBase* PDef;                        // +0x70
+007f98e0	- class CTCTargetingBase { public:
+007f98e0	-     CThingDefHolder* ParentThing;               // +0x04
+007f98e0	-     unsigned char _pad08[0x38 - 0x08];
+007f98e0	- struct CTCTargetingSpirit : CTCTargetingBase {
+007f98e0	-     float MaxTargetingDistance;                 // +0x38
+007f98e0	-     CDefPointer<CTargetingSpiritDef> def;
+007f98e0	-     ParentThing->PDef->GetSubDef(&def);
+007f98e0	-     CTargetingSpiritDef* d = def.Object;
+007f98e0	-     MaxTargetingDistance = FindDistance(d->Distances, (ETargetingType)0x10);
+007f98e0	-     if (--d->RefCount == 0)
+007f98e0	-         d->Destroy();
+007f98e0	+     CDefPointer<const CTargetingDef> def;
+007f98e0	+     ParentThing->PeekBaseDef().GetSubDef(&def);
+007f98e0	+     MaxTargetingDistance = def->GetTargetingRange(TARGETING_MELEE);
+008954a0	- // Callees: CScriptThing slots 75 IsAlive and 11 GetThing, CGameDefinitionManager::Get @ 0x0044C6B0 (__fastcall),
+008954a0	- //   CDefinitionManager::GetDef<CExpressionDef>(const CCharString&, CDefPointer*) @ 0x00593666, CCharString(const char*,
+008954a0	+ // Callees: CScriptThing slots 75 IsAlive and 11 GetPThing (engine/CScriptThing.h), CGameDefinitionManager::Get @ 0x0044C6B0 (__fastcall),
+008954a0	+ //   CDefinitionManager::GetDef<CExpressionDef>(const CCharString&, CDefPointer<const CExpressionDef>*) const @ 0x00593666, CCharString(const char*,
+008954a0	- //   lookup is the HasTC + one-ternary GetTC form; the def is released through the pointee's Release (`dec [ecx+4]`).
+008954a0	+ //   lookup is CThing::GetTC<CTCEntityEvents>, in line (FableWin.exe 0x02A6A35A calls it, and has the cast of the target at 0x02A6A18C); the def is released through the pointee's Release (`dec [ecx+4]`).
+008954a0	- //   slot's address escapes it: same-TU noinline stand-ins for GetDef (out pointer) and the event ctor (const
+008954a0	- //   CDefPointer&) -- either alone leaves 17 lines.
+008954a0	+ //   slot's address escapes it: both bodies are in sight (the shared CDefinitionManager::GetDef<CExpressionDef> and the
+008954a0	+ //   event's constructor, engine/CDefinitionManager.h and engine/NEntityEvents_CEventExpressionPerformedTo.h) -- either alone leaves 17 lines.
+008954a0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+008954a0	- class CThingCreatureBase : public CThing {};
+008954a0	- class CScriptThing { public:
+008954a0	-     void* PImp[2];
+008954a0	- class CExpressionDef { public:
+008954a0	-     long RefCount;                                      // +0x04
+008954a0	- static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+008954a0	- struct CDefPointerExpressionDef {
+008954a0	-     CExpressionDef* Object;
+008954a0	-     CDefPointerExpressionDef() : Object(0) {}
+008954a0	-     ~CDefPointerExpressionDef() { CExpressionDef* p = Object; if (p) { if (DecRefToZero(p->RefCount)) p->Destroy(); } }
+008954a0	- class CGameDefinitionManager { public:
+008954a0	-     static CGameDefinitionManager& __fastcall Get();    // 0x0044C6B0
+008954a0	-     bool GetDef(const CCharString& name, CDefPointerExpressionDef* out);   // 0x00593666
+008954a0	- class CEventBase { public:};
+008954a0	- class CEventExpressionPerformedTo : public CEventBase { public:       // 0x20 bytes
+008954a0	-     unsigned char _body[0x20];
+008954a0	-     CEventExpressionPerformedTo(CThingCreatureBase* performer, long frame, const CDefPointerExpressionDef& expression,
+008954a0	-                                 long distance, long keepUp);   // 0x0084B010
+008954a0	- class CTCEntityEvents { public:
+008954a0	-     void AddEvent(NEntityEvents::CEventBase* event);    // 0x008113C0
+008954a0	- struct CGameScriptInterface_Base {
+008954a0	- class CGameScriptInterface : public CGameScriptInterface_Base { public:
+008954a0	- // Same-TU stand-ins for the two callees that receive the def slot's address (bodies are not the retail ones).
+008954a0	- CExpressionDef* LookupDef_00593666(CGameDefinitionManager* m, const CCharString& name);
+008954a0	- #pragma auto_inline(off)
+008954a0	- __declspec(noinline) bool CGameDefinitionManager::GetDef(const CCharString& name, CDefPointerExpressionDef* out)
+008954a0	-     CExpressionDef* d = LookupDef_00593666(this, name);
+008954a0	-     if (!d) return false;
+008954a0	-     out->Object = d;
+008954a0	-     return true;
+008954a0	- #pragma auto_inline(on)
+008954a0	- void InitEvent_0084b010(void* e, CThingCreatureBase* p, long f, CExpressionDef* d, long dist, long k);
+008954a0	- #pragma auto_inline(off)
+008954a0	- __declspec(noinline) NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* performer, long frame,
+008954a0	-     const CDefPointerExpressionDef& expression, long distance, long keepUp)
+008954a0	-     InitEvent_0084b010(this, performer, frame, expression.Object, distance, keepUp);
+008954a0	- #pragma auto_inline(on)
+008954a0	-     CThing* targetThing = target.GetThing();
+008954a0	-     CThing* followerThing = follower.GetThing();
+008954a0	-     CDefPointerExpressionDef def;
+008954a0	+     CThingCreatureBase* targetCreature = static_cast<CThingCreatureBase*>(target.GetPThing());
+008954a0	+     CThing* followerThing = follower.GetPThing();
+008954a0	+     CDefPointer<const CExpressionDef> def;
+008954a0	-     if (followerThing->HasTC(TCI_ENTITY_EVENTS)) {
+008954a0	-         CTCEntityEvents* events = ((CTCEntityEvents*)&followerThing->GetTC(TCI_ENTITY_EVENTS));
+008954a0	+     CTCEntityEvents* events;
+008954a0	+     if (followerThing->GetTC(&events)) {
+008954a0	-         events->AddEvent(new NEntityEvents::CEventExpressionPerformedTo((CThingCreatureBase*)targetThing, 0, def,
+008954a0	+         events->AddEvent(new NEntityEvents::CEventExpressionPerformedTo(targetCreature, 0, def,
+008c0900	- // The unit emits its own copy of the callee: retail's compiler saw this body (declared only, the row does not match). The text is the header's size body
+008c0900	- // (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY) without `inline`: like at HEAD the definition is strong, because the home 0x0042B1A6 and five more
+008c0900	- // landed rows define the name strongly; a pick-any copy would clash with them in the link. The opt-in replaces it when those rows are cured.
+008c0900	- #pragma optimize("y", off)
+008c0900	- #pragma optimize("s", on)
+008c0900	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* def) const   // 0x0042B1A6
+008c0900	-     const CSubDefInfo* psub_def_info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
+008c0900	-     if (psub_def_info) {
+008c0900	-         CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+008c0900	-         def->SetDynamicCast(pbase);
+008c0900	-         return true;
+008c0900	-     return false;
+008c0900	- #pragma optimize("", on)
+008c4fd0	+ // The GetDef<T> body (landed 0x0074D220) is the shared header's, visible and kept out of line, so VC7.1 sees that the family CDefPointer does
+008c4fd0	+ // not escape (retail's in-place `dec dword ptr [ecx+4]` release with no null store, and the name temporary's frame slot shared with it).
+008c4fd0	+ // Inline-budget: noinline through the next switch -- the one GetDef<CCreatureGenerationFamilyDef> call, out of line in retail.
+008c4fd0	- // No shared header: Ego_r.pdb CCreatureGenerationFamilyDef (Creatures vector<long> at Ego_r +0x40, retail +0x3C after the 0x39-byte
+008c4fd0	- // CParentDefClassBase). Only the member this row reads.
+008c4fd0	- class CCreatureGenerationFamilyDef : public CParentDefClassBase {
+008c4fd0	-     std::vector<long> Creatures;                                         // +0x3c
+008c4fd0	- // Same-TU instance (as the landed CreateMinion 0x0079ACC0 does for GetDef<CBrainDef>): the GetDef<T> body (landed 0x0074D220, the COMDAT
+008c4fd0	- // copy the linker kept) visible and kept out of line, so VC7.1 sees that the family CDefPointer does not escape (retail's in-place
+008c4fd0	- // `dec dword ptr [ecx+4]` release with no null store, and the name temporary's frame slot shared with it).
+008c4fd0	- template<> __declspec(noinline) bool CDefinitionManager::GetDef<CCreatureGenerationFamilyDef>(long index, CDefPointer<const CCreatureGenerationFamilyDef>* out) const
+008c4fd0	-     if (index > 0) {
+008c4fd0	-         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+008c4fd0	-         if (def.Get()) {
+008c4fd0	-             out->SetDynamicCast(def);
+008c4fd0	-             return true;
+008c4fd0	-     return false;
+008c89d0	- // CCreatureAction_BanditKingThrowWeapons::PerformAction() -- a living bandit king takes the things out of its right and left hand carry slots and throws each living one at the target as a shot (the right-hand weapon's def index is remembered by the boss component); the thrown thing gets physics state 2 and its navigator enabled
+008c89d0	+ // CCreatureAction_BanditKingThrowWeapons::PerformAction() -- a living bandit king takes the things out of the carry slots of his right and left hand and throws each living one at the target as a shot that knocks down; the next weapon of the right-hand weapon's definition is kept by the boss component
+008c89d0	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+008c89d0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x008C89D0, 595 bytes (+ int3 padding), virtual PerformAction, plain `ret`.
+008c89d0	- // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PCreature +8, PTarget +0xa8), CVectorMap::LowerBound 0x0040F020
+008c89d0	- //   (inlined GetInterface: 0x46 CTCCarrying bit 6 of +0x28, 0xAD boss weapons component bit 13 of +0x34, 0x77
+008c89d0	- //   CTCPhysicsNavigator bit 23 of +0x2c), CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0,
+008c89d0	- //   CCreatureActionBase::GetPDefinitionManager 0x00692910, CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410,
+008c89d0	- //   CTCCarrying::RemoveThingInCarrySlot(long, bool) 0x006A16A0, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6 (manifest
+008c89d0	- //   "<CAbilityDef>" is propagated; the landed 0x0042B1A6 body names 'CWeaponDef'), CThingCreatureBase::
+008c89d0	- //   GetShotAccuracyPercentage 0x00663B10, CreateShot(CThing*, CThing*, CThing*, CThing*, float, float, float,
+008c89d0	- //   CDefPointer<CMeleeCombatAbilityDef>*, long) 0x007C0E80 (__fastcall, ret 0x1c), the physics TC's slot 43 (+0xac),
+008c89d0	- //   CTCPhysicsNavigator::EnableNavigator 0x007BED30. Strings "CARRY_SLOT_RIGHT_HAND" 0x01265440, "CARRY_SLOT_LEFT_HAND"
+008c89d0	- //   0x01265428.
+008c89d0	- // Layout: retail CCreatureActionBase: PCreature +0x08, PTarget +0xa8 (modelled locally). CThing: interface bitset +0x20,
+008c89d0	- //   map +0x44, PhysicsTC +0x60, def +0x70, dead bit +0x91. CWeaponDef's global index +0xc8 is stored at +0x1c of the 0xAD
+008c89d0	- //   component (the word the landed BanditKingChangeWeapons 0x008C8960 recreates the weapons from).
+008c89d0	- // Shape: the slot names are block-scoped named CCharStrings (their address pushed, not the ctor's return); the slot
+008c89d0	- //   indices are a two-long array indexed by the memory-held loop counter; the weapon def pointer is zeroed after the
+008c89d0	- //   PBaseDef load and released in the `i == 0` block (GetSubDef has a same-TU out-only stand-in, non-template); the
+008c89d0	- //   ability pointer lives in a block around the CreateShot call only, so it is released (TrollProjectileAttack
+008c89d0	- //   ReleaseTemporary model, null store kept) before the shot is touched; target and creature are named locals fetched
+008c89d0	- //   before the argument pushes, the accuracy converted inline at its argument.
+008c89d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C89D0, 595 bytes (+ int3 padding), virtual, plain `ret`.
+008c89d0	+ // Text: FableWin.pdb has it in combat_action_bandit_king.cpp, lines 446-511; the order of the calls is that of FableWin.exe 0x02A0A0F0. Its two debug
+008c89d0	+ //   messages (no carrying component, not a weapon) are not in Fable.exe.
+008c89d0	+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::LowerBound 0x0040F020 (GetTC in line: TCI_CARRYING, TCI_BOSS, TCI_SHOT_DEFINITION),
+008c89d0	+ //   CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CCreatureActionBase::PeekDefinitionManager 0x00692910,
+008c89d0	+ //   CDefinitionManager::GetDefGlobalIndexFromName 0x009AD410, CTCCarrying::RemoveThingInCarrySlot 0x006A16A0,
+008c89d0	+ //   CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6, CThingCreatureBase::GetShotAccuracyPercentage 0x00663B10, NThingShot::CreateShot(CThing&, ..)
+008c89d0	+ //   0x007C0E80, slot 43 of the physics component (SetInteractionFlags), NThingShot::CTCShotDefinitionBase::SetKnockDown 0x007BED30.
+008c89d0	+ // SetInteractionFlags: 2 is PHYSICS_COLLIDE_LANDSCAPE of EPhysicsInteractionType in the three PDBs; written as a number, because no shared header has the enum yet.
+008c89d0	+ // Shape: the body of GetSubDef<CWeaponDef> has to be in sight: VC7.1 then knows that the address of the handle is not kept.
+008c89d0	- class CCharString { public:
+008c89d0	-     void* m_pData;
+008c89d0	-     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+008c89d0	-     ~CCharString();                                    // 0x0099EAE0
+008c89d0	- class CDefinitionManager { public:
+008c89d0	-     long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+008c89d0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+008c89d0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+008c89d0	- struct CDefBase {
+008c89d0	-     long RefCount;                                      // +0x04
+008c89d0	- class CWeaponDef : public CDefBase { public:
+008c89d0	-     unsigned char _pad08[0xc8 - 0x08];
+008c89d0	-     long          GlobalIndex;                          // +0xc8
+008c89d0	- // agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+008c89d0	- //   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+008c89d0	- template <class T> struct CDefNonConst { typedef T Type; };
+008c89d0	- template <class T> struct CDefNonConst<const T> { typedef T Type; };
+008c89d0	- template<class T> class CDefPointer { public:
+008c89d0	-     typename CDefNonConst<T>::Type* Object;
+008c89d0	-     CDefPointer() : Object(0) { }
+008c89d0	-     ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
+008c89d0	-     typename CDefNonConst<T>::Type* operator->() const { return Object; }
+008c89d0	- class CDefClassBase : public CDefBase { public:
+008c89d0	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0042B1A6 GetSubDef<CWeaponDef> (Ego_r.pdb member template)
+008c89d0	- void* FindSubDef_CWeaponDef(const CDefClassBase* defClass);  // stand-in callee of the stand-in body below
+008c89d0	- #pragma auto_inline(off)
+008c89d0	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+008c89d0	-     void* def = FindSubDef_CWeaponDef(this);
+008c89d0	-     if (!def)
+008c89d0	-         return false;
+008c89d0	-     out->Object = (CWeaponDef*)def;
+008c89d0	-     return true;
+008c89d0	- #pragma auto_inline(on)
+008c89d0	- struct CRefCounted {                                    // second base of the ability def: the count at +4
+008c89d0	-     long m_count;
+008c89d0	-     void DecRef() { --m_count; }
+008c89d0	-     long GetRefCount() const { return m_count; }
+008c89d0	- struct CDefVirtual {
+008c89d0	- class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
+008c89d0	-     void ReleaseTemporary()
+008c89d0	-         DecRef();
+008c89d0	-         if (GetRefCount() == 0)
+008c89d0	-             Destroy();
+008c89d0	- template <class T> struct CAbilityPointer {
+008c89d0	-     T* m_p;
+008c89d0	-     CAbilityPointer() : m_p(0) { }
+008c89d0	-     ~CAbilityPointer()
+008c89d0	-         if (m_p) {
+008c89d0	-             m_p->ReleaseTemporary();
+008c89d0	-             m_p = 0;
+008c89d0	- class CTCPhysicsBase { public:
+008c89d0	- struct CTCPhysicsNavigator {                            // interface 0x77
+008c89d0	-     void EnableNavigator(bool enable);                  // 0x007BED30
+008c89d0	- struct CTCBanditKingWeapons {                           // interface 0xAD
+008c89d0	-     unsigned char _pad[0x1c];
+008c89d0	-     long m_weaponDef;                                   // +0x1c
+008c89d0	- class CThing { public:
+008c89d0	-     unsigned char   _pad0[0x20];
+008c89d0	-     unsigned long   m_presentBits[9];                   // +0x20
+008c89d0	-     CInterfaceMap   m_interfaces;                       // +0x44
+008c89d0	-     unsigned char   _pad54[0xc];
+008c89d0	-     CTCPhysicsBase* m_pPhysics;                         // +0x60
+008c89d0	-     unsigned char   _pad64[0x70 - 0x64];
+008c89d0	-     CDefClassBase*  m_pDef;                             // +0x70
+008c89d0	-     unsigned char   _pad74[0x91 - 0x74];
+008c89d0	-     unsigned char   m_flags91;                          // +0x91 bit 0: dead
+008c89d0	-     CTCPhysicsBase* GetPhysics() const { return m_pPhysics; }
+008c89d0	-     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+008c89d0	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+008c89d0	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+008c89d0	-             CInterfaceMap* map = &m_interfaces;
+008c89d0	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+008c89d0	-             if (it == map->end() || interfaceType < it->first)
+008c89d0	-                 it = map->end();
+008c89d0	-             *ppOut = (T*)it->second;
+008c89d0	-             return true;
+008c89d0	-         return false;
+008c89d0	- class CThingCreatureBase : public CThing { public:
+008c89d0	-     long GetShotAccuracyPercentage() const;   // 0x00663B10
+008c89d0	- class CTCCarrying { public:                                    // interface 0x46
+008c89d0	-     CThing* RemoveThingInCarrySlot(long slot, bool drop);   // 0x006A16A0
+008c89d0	- CThing* __fastcall CreateShot(CThing* shot, CThing* shooter, CThing* origin, CThing* target, float accuracy, float a, float b,
+008c89d0	-                               CAbilityPointer<CMeleeCombatAbilityDef>* ability, long d);   // 0x007C0E80
+008c89d0	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+008c89d0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+008c89d0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+008c89d0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+008c89d0	-     CBaseObjectPointer* PData;                           // +0x04
+008c89d0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+008c89d0	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+008c89d0	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+008c89d0	- FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointer<CThingCreatureBase>& p)
+008c89d0	-     return p.GetPItem() && !(p.GetPItem()->m_flags91 & 1);
+008c89d0	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+008c89d0	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+008c89d0	- //   0x00692910 ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ (was ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ)
+008c89d0	- class CCreatureActionBase {
+008c89d0	-     unsigned char           _pad04[4];
+008c89d0	-     CIntelligentPointer<CThingCreatureBase> PCreature;                  // +0x08
+008c89d0	-     unsigned char           _pad10[0xa8 - 0x10];
+008c89d0	-     CIntelligentPointer<CThingCreatureBase> PTarget;                    // +0xa8
+008c89d0	-  protected: CGameDefinitionManager const& PeekDefinitionManager() const; public: friend class ::CCreatureAction_BanditKingThrowWeapons; };
+008c89d0	- class CCreatureAction_BanditKingThrowWeapons : public CCreatureActionBase {
+008c89d0	-     PCreature.GetPItem()->GetInterface(&carrying, 0x46);
+008c89d0	+     PCreature->GetTC(&carrying);
+008c89d0	-         slots[0] = ((CDefinitionManager*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()))->GetDefGlobalIndexFromName(name);
+008c89d0	+         slots[0] = PeekDefinitionManager().GetDefGlobalIndexFromName(name);
+008c89d0	-         slots[1] = ((CDefinitionManager*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()))->GetDefGlobalIndexFromName(name);
+008c89d0	+         slots[1] = PeekDefinitionManager().GetDefGlobalIndexFromName(name);
+008c89d0	-         if (weapon && !(weapon->m_flags91 & 1)) {
+008c89d0	+         if (IS_THING_ALIVE(weapon)) {
+008c89d0	-                 CDefClassBase* defClass = weapon->m_pDef;
+008c89d0	-                 if (defClass && defClass->GetSubDef(&def)) {
+008c89d0	-                     CTCBanditKingWeapons* boss;
+008c89d0	-                     if (PCreature.GetPItem()->GetInterface(&boss, 0xad))
+008c89d0	-                         boss->m_weaponDef = def->GlobalIndex;
+008c89d0	+                 if (weapon->HasBaseDef() && weapon->PeekBaseDef().GetSubDef(&def)) {
+008c89d0	+                     CTCBoss* boss;
+008c89d0	+                     if (PCreature->GetTC(&boss))
+008c89d0	+                         boss->SetNextWeapon(def->NextWeaponForBoss);
+008c89d0	-                 CAbilityPointer<CMeleeCombatAbilityDef> ability;
+008c89d0	-                 CThing* target = PTarget.GetPItem();
+008c89d0	-                 CThing* creature = PCreature.GetPItem();
+008c89d0	-                 shot = CreateShot(weapon, creature, weapon, target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(),
+008c89d0	-                                   1.0f, 1.0f, &ability, -1);
+008c89d0	+                 CDefPointer<const CMeleeCombatAbilityDef> ability;
+008c89d0	+                 shot = NThingShot::CreateShot(*weapon, PCreature.Get(), weapon, Target.Get(), (float)PCreature->GetShotAccuracyPercentage(), 1.0f, 1.0f, ability, -1);
+008c89d0	-                 shot->GetPhysics()->SetPhysicsState(2);
+008c89d0	-                 CTCPhysicsNavigator* navigator;
+008c89d0	-                 if (shot->GetInterface(&navigator, 0x77))
+008c89d0	-                     navigator->EnableNavigator(true);
+008c89d0	+                 shot->GetPhysicsTC()->SetInteractionFlags(2);
+008c89d0	+                 NThingShot::CTCShotDefinitionBase* shot_definition;
+008c89d0	+                 if (shot->GetTC(TCI_SHOT_DEFINITION, &shot_definition))
+008c89d0	+                     shot_definition->SetKnockDown(true);
+008f3020	- // CCreatureAction_DragonFlight::PerformAction() -- with a target, fetch the owner's ability def and fire its shot at the target (accuracy from the owner's shot-accuracy percentage)
+008f3020	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F3020, length 212 bytes (+ int3 padding), plain `ret` (virtual, no arguments).
+008f3020	- // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer*) 0x0042B1A6 (on the
+008f3020	- // owner's def-class base at +0x70), CThingCreatureBase::GetShotAccuracyPercentage 0x00663B10, CreateShot(long, CThing*, CThing*,
+008f3020	- // CThing*, float, float, float, CDefPointer<CMeleeCombatAbilityDef>*, C3DVector*, CRightHandedSet*) 0x007C0AD0 (`__fastcall`),
+008f3020	- // the defs' virtual slot 1 on the last release.
+008f3020	- // Shape: the owner argument goes through the intelligent pointer's inline conversion (fetched before the stack arguments);
+008f3020	- // the melee def pointer releases through the def's inline ReleaseTemporary (ref-count base at +4).
+008f3020	- // GetSubDef gets a same-TU `auto_inline(off)` stand-in body that writes only the out slot: VC7.1 then knows the ability
+008f3020	- //   holder does not escape and keeps the def in ebx from the call to the release (8-byte frame, the slot reused); the
+008f3020	- //   def-class base is a named local so GetPItem is called before the out pointer is pushed, as retail.
+008f3020	+ // CCreatureAction_DragonFlight::PerformAction() -- with a target: fires the shot of the creature's weapon definition at it, with the creature's shot accuracy
+008f3020	+ // Leaf: ?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ
+008f3020	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008F3020, 212 bytes (+ int3 padding), virtual (slot 3), plain `ret`.
+008f3020	+ // Text: the order of the calls is that of FableWin.exe 0x02AF5BE0. That build first calls CCombatActionBase::PerformAction; Fable.exe has no such call here.
+008f3020	+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CDefClassBase::GetSubDef<CWeaponDef> 0x0042B1A6, CThingCreatureBase::GetShotAccuracyPercentage
+008f3020	+ //   0x00663B10, NThingShot::CreateShot(long, ..) 0x007C0AD0, the definitions' virtual slot 1 on the last release.
+008f3020	+ // Shape: the body of GetSubDef<CWeaponDef> has to be in sight: VC7.1 then knows that the address of the handle is not kept.
+008f3020	- struct CRefCounted {
+008f3020	-     long m_count;
+008f3020	-     void DecRef() { --m_count; }
+008f3020	-     long GetRefCount() const { return m_count; }
+008f3020	- struct CDefVirtual {
+008f3020	- class CWeaponDef : public CDefVirtual, public CRefCounted { public:
+008f3020	-     unsigned char _pad08[0xa0 - 0x08];
+008f3020	-     long ShotDefIndex;                           // +0xa0
+008f3020	- class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
+008f3020	-     void ReleaseTemporary()
+008f3020	-         DecRef();
+008f3020	-         if (GetRefCount() == 0)
+008f3020	-             Destroy();
+008f3020	- template <class T> class CDefPointer;
+008f3020	- template <> class CDefPointer<const CWeaponDef> { public:   // the GetSubDef<CWeaponDef> out slot (Ego_r.pdb CDefPointer<const CWeaponDef>)
+008f3020	-     CWeaponDef* m_p;
+008f3020	-     CDefPointer() : m_p(0) { }
+008f3020	-     ~CDefPointer() { if (m_p && --m_p->m_count == 0) m_p->Destroy(); }
+008f3020	-     CWeaponDef* operator->() const { return m_p; }
+008f3020	- struct CDefPointerMelee {                        // CDefPointer<const CMeleeCombatAbilityDef>
+008f3020	-     CMeleeCombatAbilityDef* m_p;
+008f3020	-     CDefPointerMelee() : m_p(0) { }
+008f3020	-     ~CDefPointerMelee() { if (m_p) m_p->ReleaseTemporary(); }
+008f3020	- class CDefClassBase { public:
+008f3020	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0042B1A6 GetSubDef<CWeaponDef> (Ego_r.pdb member template)
+008f3020	- void* FindSubDef_CDefClassBase_GetSubDef(const CDefClassBase* def);   // stand-in callee of the stand-in body below
+008f3020	- // Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
+008f3020	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+008f3020	- #pragma auto_inline(off)
+008f3020	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
+008f3020	-     void* def = FindSubDef_CDefClassBase_GetSubDef(this);
+008f3020	-     if (!def)
+008f3020	-         return false;
+008f3020	-     out->m_p = (CWeaponDef*)def;
+008f3020	-     return true;
+008f3020	- #pragma auto_inline(on)
+008f3020	- class CThing { public:
+008f3020	-     unsigned char _pad00[0x70];
+008f3020	-     CDefClassBase* PhysicsTC;                    // +0x70 (the def-class base queried for the sub def)
+008f3020	- CThing* __fastcall CreateShot(long shotDef, CThing* owner, CThing* parent, CThing* target, float accuracy, float a, float b,
+008f3020	-                               CDefPointerMelee* meleeDef, C3DVector* offset, CRightHandedSet* hands);   // 0x007C0AD0
+008f3020	- struct CBaseIntelligentPointer {
+008f3020	-     void*   __vftable;
+008f3020	-     CThing* m_pItem;                             // +0x04
+008f3020	-     CBaseObject* GetPItem() const;                    // 0x00A01B50
+008f3020	-     operator CThing*() const { return ((CThing*)GetPItem()); }
+008f3020	- class CCombatActionBase {
+008f3020	-     unsigned char           _pad04[4];
+008f3020	-     CBaseIntelligentPointer PCreature;           // +0x08
+008f3020	-     unsigned char           _pad10[0xa8 - 0x10];
+008f3020	-     CBaseIntelligentPointer PTarget;             // +0xa8
+008f3020	-     unsigned char           _padb0[0x114 - 0xb0];
+008f3020	- class CCreatureAction_DragonFlight : public CCombatActionBase {
+008f3020	-     bool  FaceTarget;                            // +0x114 (PDB +0x12c)
+008f3020	-     float TurnRate;                              // +0x118 (PDB +0x130)
+008f3020	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+008f3020	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+008f3020	- //   0x00663B10 ?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ (was ?GetShotAccuracyPercentage@CThing@@QAEJXZ)
+008f3020	- class CThingCreatureBase { public: long GetShotAccuracyPercentage() const; };
+008f3020	-     if (PTarget.GetPItem()) {
+008f3020	-         CDefPointer<const CWeaponDef> ability;
+008f3020	-         CDefClassBase* defClass = ((CThing*)PCreature.GetPItem())->PhysicsTC;
+008f3020	-         if (defClass->GetSubDef(&ability)) {
+008f3020	-             long shotDef = ability->ShotDefIndex;
+008f3020	-             long accuracy = reinterpret_cast<const CThingCreatureBase*>(((CThing*)PCreature.GetPItem()))->GetShotAccuracyPercentage();
+008f3020	-             CDefPointerMelee melee;
+008f3020	-             CreateShot(shotDef, PCreature, 0, ((CThing*)PTarget.GetPItem()), (float)accuracy, 1.0f, 1.0f, &melee, 0, 0);
+008f3020	+     if (PTarget.Get()) {
+008f3020	+         CDefPointer<const CWeaponDef> weapon_def;
+008f3020	+         if (PCreature->PeekBaseDef().GetSubDef(&weapon_def)) {
+008f3020	+             long shot = weapon_def->Shot;
+008f3020	+             long accuracy = PCreature->GetShotAccuracyPercentage();
+008f3020	+             CDefPointer<const CMeleeCombatAbilityDef> ability;
+008f3020	+             NThingShot::CreateShot(shot, PCreature.Get(), 0, PTarget.Get(), (float)accuracy, 1.0f, 1.0f, ability, 0, 0);
+008f3100	- // The unit emits its own copy of the callee: retail's compiler saw this body (declared only, the row does not match). The text is the header's size body
+008f3100	- // (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CWEAPONDEF_SIZE_BODY) without `inline`: like at HEAD the definition is strong, because the home 0x0042B1A6 and five more
+008f3100	- // landed rows define the name strongly; a pick-any copy would clash with them in the link. The opt-in replaces it when those rows are cured.
+008f3100	- #pragma optimize("y", off)
+008f3100	- #pragma optimize("s", on)
+008f3100	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* def) const   // 0x0042B1A6
+008f3100	-     const CSubDefInfo* psub_def_info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
+008f3100	-     if (psub_def_info) {
+008f3100	-         CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+008f3100	-         def->SetDynamicCast(pbase);
+008f3100	-         return true;
+008f3100	-     return false;
+008f3100	- #pragma optimize("", on)
+CAtmosProcess.h	(header) see README
+CSoundThemeDef.h	(header) see README
+CTCBoss.h	(header) see README
+NThingShot_CTCShotDefinitionBase.h	(header) see README

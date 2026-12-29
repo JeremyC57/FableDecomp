@@ -1,0 +1,12 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCSoundThemeDef@@@@QBEPBVCSoundThemeDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetWorld@CMainGameComponent@@QAEAAVCWorld@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ
+?PeekGameTimeManager@CWorld@@QBEABVCGameTimeManager@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ

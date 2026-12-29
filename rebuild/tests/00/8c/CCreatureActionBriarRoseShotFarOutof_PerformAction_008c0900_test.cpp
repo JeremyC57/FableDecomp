@@ -1,258 +1,74 @@
-// Behaviour test for 0x008C0900 CCreatureAction_BriarRoseShotFarOutof::PerformAction: runs the reconstructed body over stubbed
-// callees; checks the def lookups, the dummy lookup, the Create arguments, PShot, the AddTC name, every Init argument and the
-// def releases (both on the created path and when Create returns null).
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-
-class C3DVector { public: float X, Y, Z; };
-class CRightHandedSet { public: C3DVector First; C3DVector Second; };
-
-static int g_strings = 0;
-static char g_lastString[64];
-class CCharString { public:
-    char m_text[64];
-    CCharString(const char* text, long = -1) { std::strcpy(m_text, text); ++g_strings; }
-    CCharString(const CCharString& o) { std::strcpy(m_text, o.m_text); ++g_strings; }
-    ~CCharString() { --g_strings; }
-};
-struct CDefStringTable {
-    CCharString GetString(long index)
-    {
-        std::sprintf(g_lastString, "TC_%ld", index);
-        return CCharString(g_lastString);
-    }
-};
-static CDefStringTable g_DefStringTable;
-
-static int g_destroyed = 0;
-struct CDefBase {
-    virtual void v00() { }
-    virtual void Destroy() { ++g_destroyed; }
-    long RefCount;
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-class CWeaponDef : public CDefBase { public: long Shot; };
-class CThingShotDef : public CDefBase { public: long TCName; long Thing; };
-
-template <class T> struct CDefPointerByValue {
-    T* m_p;
-    CDefPointerByValue(T* p) : m_p(p) { ++p->RefCount; }
-    CDefPointerByValue(const CDefPointerByValue& o) : m_p(o.m_p) { ++m_p->RefCount; }
-    ~CDefPointerByValue() { m_p->Release(); }
-};
-
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-static int g_abilityDestroyed = 0;
-struct CDefVirtual {
-    virtual void v00() { }
-    virtual void Destroy() { ++g_abilityDestroyed; }
-};
-class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
-    void ReleaseTemporary() { DecRef(); if (GetRefCount() == 0) Destroy(); }
-};
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-    ~CDefPointer() { if (m_p) { m_p->ReleaseTemporary(); m_p = 0; } }
-};
-
-static CWeaponDef g_weaponDef;
-static CThingShotDef g_shotDef;
-class CDefClassBase { public:
-    bool GetSubDef(CWeaponDef** out) { ++g_weaponDef.RefCount; *out = &g_weaponDef; return true; }
-};
-static long g_getDefIndex = 0;
-class CDefinitionManager { public:
-    bool GetDef(long index, CThingShotDef** out) { g_getDefIndex = index; ++g_shotDef.RefCount; *out = &g_shotDef; return true; }
-};
-class CWorld { public: CDefinitionManager* PDefinitionManager; };
-
-static char g_dummyName[64];
-static C3DVector* g_dummyPos = 0;
-static CRightHandedSet* g_dummySet = 0;
-static float g_dummyScale = 0;
-class CTCBase { public: };
-class CTCParamsBase;
-struct CTCGraphicAppearance {
-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
-                        CRightHandedSet* orientation, float scale)
-    {
-        std::strcpy(g_dummyName, name.m_text);
-        g_dummyPos = position; g_dummySet = orientation; g_dummyScale = scale;
-        if (index != 0 || flags != 0) return false;
-        position->X += 1.0f;       // the dummy moves the position
-        return true;
-    }
-};
-
-struct CThingShotTC;
-static char g_tcName[64];
-static bool g_tcInit = false;
-class CThing { public:
-    CTCGraphicAppearance* PGraphicAppearance;
-    CDefClassBase*        PDef;
-    signed char           PlayerNumber;
-    C3DVector             m_pos;
-    CTCBase*              m_tc;
-    const C3DVector& GetPosition() const { return m_pos; }
-    CTCBase* AddTC(const CCharString& name, bool init, const CTCParamsBase* params)
-    {
-        std::strcpy(g_tcName, name.m_text); g_tcInit = init && params == 0; return m_tc;
-    }
-};
-FABLE_FORCEINLINE bool GetDummyObject(const CThing* thing, const CCharString& name, C3DVector* position, CRightHandedSet* orientation)
+// Behaviour test for 0x008C0900: CCreatureAction_BriarRoseShotFarOutof::PerformAction() -- makes the object of the shot of the weapon definition at WEAPON_FOCUS_01 and starts it at the target
+// The object is made or not; other holders of the two definitions or none; every argument of the callees.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_Unused")
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CWeaponDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the wanted definition; 0 = the row's own handle is the last
 {
-    CTCGraphicAppearance* appearance = thing->PGraphicAppearance;
-    return appearance->GetDummyObject(name, 0, 0, position, orientation, 1.0f);
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-class CThingCreatureBase : public CThing { public:
-    long m_accuracy;
-    long GetShotAccuracyPercentage() { return m_accuracy; }
-};
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-static CThing* g_created = 0;
-static long g_createIndex, g_createPlayer;
-static C3DVector g_createPos;
-static char g_createName[64];
-CThing* Create(long defIndex, const C3DVector* position, long player, const CRightHandedSet* orientation,
-               unsigned long flags, const CCharString& scriptName)
-{
-    g_createIndex = defIndex; g_createPos = *position; g_createPlayer = player; std::strcpy(g_createName, scriptName.m_text);
-    if (orientation != 0 || flags != 0) return 0;
-    return g_created;
-}
-FABLE_FORCEINLINE CThing* CreateThingObject(const long& defIndex, const C3DVector& position, const CThing* creature, const CCharString& name)
-{
-    return Create(defIndex, &position, creature->PlayerNumber, 0, 0, name);
-}
+extern "C" void** __fastcall GetConstDefinition(void* manager, void*, void** result, long index) { CHECK(manager == g_manager && index == 0x777); *result = g_def[1]; ++At<long>(g_def[1], 4); return result; }
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z=@GetConstDefinition@16")
+static int g_pointers;
+extern "C" void* __fastcall MakePointer(void** self) { self[0] = 0; self[1] = 0; ++g_pointers; return self; }
+extern "C" void __fastcall FreePointer(void** self) { --g_pointers; }
+extern "C" void __fastcall SetItem(void** self, void*, void* item) { self[1] = item; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreePointer@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
 
-static CMeleeCombatAbilityDef g_ability;
-static long g_initRef = 0;
-static CThing* g_initShooter; static CThing* g_initOrigin; static CThing* g_initTarget;
-static float g_initAcc, g_initA, g_initB;
-static int g_inits = 0;
-struct CTCShotDefinitionBase : CTCBase {
-    void Init(CDefPointerByValue<CThingShotDef> def, CThing* shooter, CThing* origin, CThing* target, float accuracy,
-              float a, float b, CDefPointer<CMeleeCombatAbilityDef>* ability)
-    {
-        ++g_inits; g_initRef = def.m_p->RefCount; g_initShooter = shooter; g_initOrigin = origin; g_initTarget = target;
-        g_initAcc = accuracy; g_initA = a; g_initB = b;
-        g_ability.m_count = 1; ability->m_p = &g_ability;
-    }
-};
-
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) { }
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* item) { m_pItem = item; }
-};
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    CIntelligentPointer() { }
-    CIntelligentPointer(CThing* item) { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-struct CCreatureBaseIntelligentPointer {
-    CThingCreatureBase* m_pItem;
-    CThingCreatureBase* GetPItem() const { return m_pItem; }
-};
-
-class CCombatActionBase { public:
-    virtual void PerformAction() { }
-    CCreatureBaseIntelligentPointer PCreature;
-    CBaseIntelligentPointer PTarget;
-    CWorld* m_world;
-    CWorld* GetPWorld() const { return m_world; }
-};
-class CCreatureAction_BriarRoseShotFarOutof : public CCombatActionBase { public:
-    CIntelligentPointer PShot;
-    virtual void PerformAction();
-};
-
-void CCreatureAction_BriarRoseShotFarOutof::PerformAction()
-{
-    CWeaponDef* weaponDef = 0;
-    CDefClassBase* creatureDef = PCreature.GetPItem()->PDef;
-    creatureDef->GetSubDef(&weaponDef);
-    CThingShotDef* shotDef;
-    {
-        CThingShotDef* out = 0;
-        CDefinitionManager* manager = GetPWorld()->PDefinitionManager;
-        manager->GetDef(weaponDef->Shot, &out);
-        shotDef = out;
-    }
-    C3DVector position = PCreature.GetPItem()->GetPosition();
-    CRightHandedSet orientation;
-    GetDummyObject(PCreature.GetPItem(), "WEAPON_FOCUS_01", &position, &orientation);
-    CThing* thing = CreateThingObject(shotDef->Thing, position, PCreature.GetPItem(), "");
-    if (thing) {
-        long accuracy;
-        PShot = CIntelligentPointer(thing);
-        accuracy = PCreature.GetPItem()->GetShotAccuracyPercentage();
-        CTCShotDefinitionBase* shot;
-        {
-            CCharString name = g_DefStringTable.GetString(shotDef->TCName);
-            shot = (CTCShotDefinitionBase*)PShot.GetPItem()->AddTC(name, true, 0);
-        }
-        {
-            CDefPointer<CMeleeCombatAbilityDef> ability;
-            CThing* creature = PCreature.GetPItem();
-            shot->Init(shotDef, creature, 0, PTarget.GetPItem(), (float)accuracy, 1.0f, 0.0f, &ability);
-        }
-    }
-    shotDef->Release();
-    weaponDef->Release();
-}
-
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ")
+static char g_self[0x120], g_creature[0xC0], g_target[0xC0], g_object[0xC0], g_world[0x20], g_appearance[4], g_component[4]; static bool g_made; extern "C" { char g_table[4]; }
+extern "C" void* __fastcall GetItem(void** pointer) { return pointer[1]; }
+extern "C" void* __fastcall GetWorld(void* self) { CHECK(self == g_self); return g_world; }
+extern "C" const float* __fastcall GetPos(const void* thing) { static const float pos[3] = { 1.5f, 2.5f, 3.5f }; CHECK(thing == g_creature); return pos; }
+extern "C" bool __fastcall GetDummy(void* appearance, void*, Text** name, long a, unsigned long b, float* pos, float* orientation, float scale) { CHECK(appearance == g_appearance && !strcmp((*name)->Chars, "WEAPON_FOCUS_01") && a == 0 && b == 0 && scale == 1.0f && pos[0] == 1.5f && pos[1] == 2.5f && pos[2] == 3.5f); pos[2] = 9.0f; Log("dummy"); return true; }
+extern "C" void* __fastcall Create(long def, const float* pos, long player, void* orientation, unsigned long flags, Text** name) { CHECK(def == 0x4321 && pos[0] == 1.5f && pos[1] == 2.5f && pos[2] == 9.0f && player == -3 && orientation == 0 && flags == 0 && !(*name)->Chars[0]); Log("create"); return g_made ? g_object : 0; }
+extern "C" long __fastcall GetAccuracy(const void* creature) { CHECK(creature == g_creature); return 37; }
+extern "C" void* __fastcall GetText(void* table, void*, Text** result, long index) { CHECK(table == g_table && index == 55); Text* t = new Text; t->Chars = "CTCShotX"; t->Length = 8; *result = t; ++g_strings; return result; }
+extern "C" void* __fastcall AddTC(void* thing, void*, Text** name, bool active, void* params) { CHECK(thing == g_object && !strcmp((*name)->Chars, "CTCShotX") && active && params == 0); Log("add"); return g_component; }
+extern "C" void __fastcall Init(void* self, void*, char* def, void* shooter, void* weapon, void* target, float accuracy, float damage, float time, void** ability) { CHECK(self == g_component && def == g_def[1] && shooter == g_creature && weapon == 0 && target == g_target && accuracy == 37.0f && damage == 1.0f && time == 0.0f && *ability == 0); --At<long>(def, 4); Log("init"); }            // a handle passed by value: the callee gives it back
+#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_g_table")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ=@GetWorld@4")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
+#pragma comment(linker, "/alternatename:?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z=@GetDummy@32")
+#pragma comment(linker, "/alternatename:?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z=@Create@24")
+#pragma comment(linker, "/alternatename:?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ=@GetAccuracy@4")
+#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@GetText@16")
+#pragma comment(linker, "/alternatename:?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z=@AddTC@20")
+#pragma comment(linker, "/alternatename:?Init@CTCShotDefinitionBase@NThingShot@@QAEXV?$CDefPointer@$$CBVCThingShotDef@@@@PAVCThing@@1PBV4@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z=@Init@40")
 int main()
 {
-    bool ok = true;
-    CDefinitionManager manager; CWorld world; world.PDefinitionManager = &manager;
-    CTCGraphicAppearance appearance; CDefClassBase creatureDef;
-    CThingCreatureBase creature;
-    creature.PGraphicAppearance = &appearance; creature.PDef = &creatureDef; creature.PlayerNumber = -3;
-    creature.m_pos.X = 10.0f; creature.m_pos.Y = 20.0f; creature.m_pos.Z = 30.0f; creature.m_accuracy = 65; creature.m_tc = 0;
-    CThing target; target.m_tc = 0;
-    CTCShotDefinitionBase shotTC;
-    CThing shot; shot.m_tc = &shotTC;
-    g_weaponDef.RefCount = 1; g_weaponDef.Shot = 77;
-    g_shotDef.RefCount = 1; g_shotDef.TCName = 12; g_shotDef.Thing = 404;
-
-    CCreatureAction_BriarRoseShotFarOutof action;
-    action.PCreature.m_pItem = &creature; action.PTarget.m_pItem = &target; action.m_world = &world;
-    g_created = &shot;
-    action.PerformAction();
-    ok = ok && g_getDefIndex == 77 && std::strcmp(g_dummyName, "WEAPON_FOCUS_01") == 0 && g_dummyScale == 1.0f;
-    ok = ok && g_createIndex == 404 && g_createPlayer == -3 && g_createPos.X == 11.0f && g_createPos.Z == 30.0f;
-    ok = ok && std::strcmp(g_createName, "") == 0 && action.PShot.GetPItem() == &shot;
-    ok = ok && std::strcmp(g_tcName, "TC_12") == 0 && g_tcInit && g_inits == 1 && g_initRef == 3;
-    ok = ok && g_initShooter == &creature && g_initOrigin == 0 && g_initTarget == &target;
-    ok = ok && g_initAcc == 65.0f && g_initA == 1.0f && g_initB == 0.0f;
-    ok = ok && g_ability.m_count == 0 && g_abilityDestroyed == 1 && g_strings == 0;
-    ok = ok && g_weaponDef.RefCount == 1 && g_shotDef.RefCount == 1 && g_destroyed == 0;
-
-    // Create fails: no PShot change, no Init, defs still released
-    CCreatureAction_BriarRoseShotFarOutof action2;
-    action2.PCreature.m_pItem = &creature; action2.PTarget.m_pItem = &target; action2.m_world = &world;
-    g_created = 0;
-    action2.PerformAction();
-    ok = ok && action2.PShot.GetPItem() == 0 && g_inits == 1 && g_strings == 0;
-    ok = ok && g_weaponDef.RefCount == 1 && g_shotDef.RefCount == 1 && g_destroyed == 0;
-
-    // last references: both defs destroyed
-    g_weaponDef.RefCount = 0; g_shotDef.RefCount = 0;
-    action2.PerformAction();
-    ok = ok && g_destroyed == 2;
-
-    if (!ok) { std::printf("008c0900_TEST FAIL\n"); return 1; }
-    std::printf("008c0900_TEST PASS\n");
-    return 0;
+    for (int k = 0; k < 8; ++k) {
+        g_made = (k & 1) != 0; int count = k >> 1 & 1, count2 = k >> 2; SetLookup(true, count); At<long>(g_def[1], 4) = count2; At<long>(g_def[0], 0xA0) = 0x777; At<long>(g_def[1], 0x7C) = 0x4321; At<long>(g_def[1], 0x60) = 55; g_pointers = 0;
+        memset(g_self, 0, sizeof g_self); At<void*>(g_self, 0xC) = g_creature; At<void*>(g_self, 0xAC) = g_target; At<void*>(g_world, 0x10) = g_manager; At<void*>(g_creature, 0x70) = g_base[0]; At<void*>(g_creature, 0x64) = g_appearance; At<char>(g_creature, 0x90) = -3;
+        char want[100]; sprintf(want, "dummy create %s%s%s", g_made ? "add init " : "", count2 ? "" : "def2-gone ", count ? "" : "def-gone "); Function(g_self); EXPECT(want); LOOKED(1, count); CHECK(At<long>(g_def[1], 4) == count2 && g_pointers == 0 && At<void*>(g_self, 0x118) == (g_made ? g_object : 0));
+    }
+    printf(g_fails ? "008c0900_TEST FAIL\n" : "008c0900_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

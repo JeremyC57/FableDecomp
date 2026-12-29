@@ -1,0 +1,10 @@
+orphan check: 5 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13627 live self addresses added)
+orphan check: 5 symbols lose their last address
+orphan check: 17234 landed candidate objects
+orphan check: preprocessor cache 18563 hits, 440 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 17234 hits (1769 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared

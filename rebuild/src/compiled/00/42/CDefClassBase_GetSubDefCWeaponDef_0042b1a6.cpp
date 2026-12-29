@@ -20,26 +20,17 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
-#include "fable_string.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
 #include "engine/CSubDefClassBase.h"
 #include "engine/CDefPointer.h"
+#include "engine/CWeaponDef.h"
+#include "engine/CDefinitionManager.h"
 
-class CWeaponDef : public CSubDefClassBase {                    // RTTI .?AVCWeaponDef@@ : CSubDefClassBase
-public:
-    static CCharString __fastcall StatGetTypeName() { return CCharString("CWeaponDef", -1); }   // ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (inline)
-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CWeaponDef@@UAEXAAVCPersistContext@@@Z
-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CWeaponDef@@UAEXPBVCDefClassBase@@@Z
-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CWeaponDef@@UAEKXZ
-};
-
-class CDefinitionManager {
-    friend class CDefClassBase;
-protected:
-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
-};
-
-template <>
+template <> inline
 bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const
 {
     const CSubDefInfo* info = GetPSubDefInfo(CWeaponDef::StatGetTypeName());
@@ -49,4 +40,8 @@ bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) co
         return true;
     }
     return false;
+}
+namespace {   // Fidelity: scaffolding, not retail (emits the inline specialization's pick-any COMDAT, as its callers' copies; never called; r16's form)
+typedef bool (CDefClassBase::*GetSubDefCWeaponDefPtr)(CDefPointer<const CWeaponDef>*) const;
+GetSubDefCWeaponDefPtr AddressOfGetSubDefCWeaponDef() { return &CDefClassBase::GetSubDef<CWeaponDef>; }
 }

@@ -1,0 +1,11 @@
+# leaf ?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CMeleeCombatAbilityDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointerMelee@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CDefPointerMelee@@QAE@XZ
+NEQ	NEQ	0042b1a6	a,b	strong	29	162	y	y	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??BCBaseIntelligentPointer@@QBEPAVCThing@@XZ

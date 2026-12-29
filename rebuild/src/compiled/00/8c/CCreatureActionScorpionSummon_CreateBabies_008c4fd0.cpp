@@ -23,6 +23,11 @@
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+// The GetDef<T> body (landed 0x0074D220) is the shared header's, visible and kept out of line, so VC7.1 sees that the family CDefPointer does
+// not escape (retail's in-place `dec dword ptr [ecx+4]` release with no null store, and the name temporary's frame slot shared with it).
+// Inline-budget: noinline through the next switch -- the one GetDef<CCreatureGenerationFamilyDef> call, out of line in retail.
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CTCBASE
@@ -58,6 +63,7 @@
 #include "engine/CThingAICreatureInit.h"
 #include "engine/CDefPointer.h"
 #include "engine/CParentDefClassBase.h"
+#include "engine/CCreatureGenerationFamilyDef.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CWorld.h"
 #include "engine/CTCBoss.h"
@@ -67,28 +73,6 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_RiseUp.h"
 #include "engine/CCreatureAction_ScorpionSummon.h"
-
-// No shared header: Ego_r.pdb CCreatureGenerationFamilyDef (Creatures vector<long> at Ego_r +0x40, retail +0x3C after the 0x39-byte
-// CParentDefClassBase). Only the member this row reads.
-class CCreatureGenerationFamilyDef : public CParentDefClassBase {
-public:
-    std::vector<long> Creatures;                                         // +0x3c
-};
-
-// Same-TU instance (as the landed CreateMinion 0x0079ACC0 does for GetDef<CBrainDef>): the GetDef<T> body (landed 0x0074D220, the COMDAT
-// copy the linker kept) visible and kept out of line, so VC7.1 sees that the family CDefPointer does not escape (retail's in-place
-// `dec dword ptr [ecx+4]` release with no null store, and the name temporary's frame slot shared with it).
-template<> __declspec(noinline) bool CDefinitionManager::GetDef<CCreatureGenerationFamilyDef>(long index, CDefPointer<const CCreatureGenerationFamilyDef>* out) const
-{
-    if (index > 0) {
-        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
-        if (def.Get()) {
-            out->SetDynamicCast(def);
-            return true;
-        }
-    }
-    return false;
-}
 
 void CCreatureAction_ScorpionSummon::CreateBabies()
 {

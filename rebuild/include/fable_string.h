@@ -534,9 +534,20 @@ public:
     // Retail opt-in (NF80, q10939: row 0x0099B2C0 CWideString::ToCharString): Ego_r.pdb / FableWin.pdb ?GetAsCharArray@CWideString@@QBEPB_WXZ
     // (out of line at 0x0099AF10) and ?GetLength@CWideString@@QBEJXZ, defined in the CWideString TU and expanded there: ToCharString
     // tests the data pointer for each length (0x0099B2C4..0x0099B2D5, `xor eax,eax` when null) and reads the text through the null
-    // select (0x0099B31A..0x0099B32E: L"" at 0x0129A8E0 when null, else the string's start).
+    // select (0x0099B31A..0x0099B32E: NullChar 0x0129A8E0 when null, else the string's start).
+#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
+    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declaration only; the file defines the function at its place, lib_wide_string.cpp 82-92.
+    const wchar_t* GetAsCharArray() const;                     // 0x0099AF10
+#else
     const wchar_t* GetAsCharArray() const { return !PStringData ? L"" : PStringData->PeekStringData(); }   // 0x0099AF10
+#endif
+#ifdef FABLE_RETAIL_CWIDESTRING_GETLENGTH_DECL
+    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declarations only; the file defines both at their place, lib_wide_string.cpp 268-283.
+    long GetLength() const;                                    // 0x0099B220
+    long GetByteLength() const;                                // 0x0099B240 ?GetByteLength@CWideString@@QBEJXZ
+#else
     long GetLength() const { return !PStringData ? 0 : PStringData->GetLength(); }
+#endif
 #else
     const wchar_t* GetAsCharArray() const;                     // 0x0099AF10 ?GetAsCharArray@CWideString@@QBEPBGXZ
     long GetLength() const;
@@ -650,10 +661,18 @@ protected:
 #ifdef FABLE_RETAIL_CWIDESTRING
 #ifdef FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
     // Retail opt-in (Codex pass18): original02f66a00 protected SetString, debug bookkeeping excluded in native.
+#ifdef FABLE_RETAIL_CWIDESTRING_SETSTRING_DECL
+    // Opt-in (the file of lib_wide_string.cpp, row 0x0099AED0): declaration only; the file defines the function at its place, lib_wide_string.cpp 458-484.
+    void SetString(const wchar_t* string,long length=-1);
+#else
     void SetString(const wchar_t* string,long length=-1) {
         if(PStringData)UnassignString();
         if(!PStringData && string && *string)PStringData=AllocStringData(string,length);
     }
+#endif
+#endif
+#ifdef FABLE_RETAIL_CWIDESTRING_GETASCHARARRAY_DECL
+    static const wchar_t NullChar;                             // 0x0129A8E0, all three PDBs ?NullChar@CWideString@@1_WB (protected); declaration only, no row defines it
 #endif
     static long NoStrings;
     // FableWin ?UnassignString@CWideString@@IAEXXZ (protected; inline in retail)

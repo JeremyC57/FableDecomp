@@ -1,0 +1,15 @@
+addr       parity           behav  name
+005c770c   RELOCATION_MATCH PASS   ConstructWeaponDescriptionWeight
+
+WINS: 1
+  005c770c RELOCATION_MATCH CTCInventoryWeapons::?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
+addr       parity           behav  name
+008c0900   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 1
+  008c0900 RELOCATION_MATCH CCreatureAction_BriarRoseShotFarOutof::?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
+addr       parity           behav  name
+008f3100   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 1
+  008f3100 RELOCATION_MATCH CCreatureAction_DragonLandFireball::?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ

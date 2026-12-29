@@ -14,17 +14,16 @@
 //   CDefString::GetString (CDefStringTable::GetString 0x009D49B0 on GDefStringTable 0x013CA828); CAtmosProcess::MixAtmos 0x006B1900;
 //   the def's virtual Delete (slot 1) on the last release. Globals: PSoundManager 0x013B8394, CMainGameComponent::ConstantFPS
 //   0x01375550 (inline GetConstantFPS); floats -1.0f 0x0122DEE0, 1.0f 0x0122DED8.
-// Shape: the atmos-group test is an inline taking the layer name BY VALUE: retail copy-constructs CCharString(*it) (0x007F5482),
+// Shape: the atmos-group test is CSoundThemeDef::ContainsAtmos, in line, which takes the layer name BY VALUE: retail copy-constructs CCharString(*it) (0x007F5482),
 //   only then reads the theme's map header word (end(), 0x007F548B), calls _M_find on the copy and destroys it before the compare
-//   (`cmp ebp,ebx`). An explicit temporary at the call site reads end() before the copy (graded 422 v 424). The helper's original
-//   name is in neither PDB (both list no such CSoundThemeDef member): HasAtmosGroup is a descriptive name. The tree's const find
+//   (`cmp ebp,ebx`). An explicit temporary at the call site reads end() before the copy (graded 422 v 424). The name and the
+//   signature are in the class records of the three PDBs (public, const); there is no public symbol of it. The tree's const find
 //   body must be visible (FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY) so only _M_find is called and the nodes are compared in
-//   registers; with the GetDef<T> body visible (.._GETDEF_INDEX_BODY) the theme handle stays uncaptured: the def lives in esi, the
+//   registers; with the GetDef<T> body visible (.._PASS22_GETDEF_INDEX_BODY) the theme handle stays uncaptured: the def lives in esi, the
 //   handle's frame word is reused for `gain`, and the release is `dec dword ptr [esi+4] ; jne` with no null test (0x007F5508).
-// Layout: no shared header for CTCSoundAtmosphere / CSoundAtmospheresDef / CSoundThemeDef (the latter two exist only under
-//   engine/_quarantine): local declarations on the shared CTCBase / CDefClassBase with the Ego_r.pdb member names at the retail
-//   offsets -- TimeUntilNextUpdate +0x0C, PDef +0x10; CSoundAtmospheresDef::SoundAtmospheres (vector<CCharString>) +0x28;
-//   CSoundThemeDef::AtmosGroupMap (multimap<CCharString,long>) +0x54.
+// Layout: no shared header for CTCSoundAtmosphere: a local declaration on the shared CTCBase with the Ego_r.pdb member names at the retail
+//   offsets -- TimeUntilNextUpdate +0x0C, PDef +0x10. engine/CSoundAtmospheresDef.h: SoundAtmospheres (vector<CCharString>) +0x28;
+//   engine/CSoundThemeDef.h: AtmosGroupMap (multimap<CCharString,long>) +0x54.
 // Headers: overlay stlport/fable_map.h FABLE_RETAIL_STLP_MULTIMAP_CONSTFIND (multimap's inline const find / end).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -35,7 +34,8 @@
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CASOUNDMANAGER_ATMOSMAP
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY   // with _SETDYNAMICCAST_REREAD: the copy of GetDef<CSoundThemeDef> equals its home 0x006B25E0
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
@@ -54,26 +54,19 @@
 #include "engine/CMainGameComponent.h"
 #include "engine/CTCBase.h"
 
-class CSoundThemeDef : public CDefClassBase {
-public:
-    unsigned char _pad[0x54 - sizeof(CDefClassBase)];
-    // Inline, layer name by value (see Shape); descriptive name -- the original is in neither PDB.
-    bool HasAtmosGroup(CCharString name) const { return AtmosGroupMap.find(name) != AtmosGroupMap.end(); }
-    std::multimap<CCharString, long> AtmosGroupMap;         // +0x54
-};
-FABLE_STATIC_ASSERT(offsetof(CSoundThemeDef, AtmosGroupMap) == 0x54);
-class CSoundAtmospheresDef : public CDefClassBase {
-public:
-    unsigned char _pad[0x28 - sizeof(CDefClassBase)];
-    std::vector<CCharString> SoundAtmospheres;              // +0x28
-};
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_CONTAINSATMOS
+#include "engine/CSoundThemeDef.h"
+#include "engine/CSoundAtmospheresDef.h"
 FABLE_STATIC_ASSERT(offsetof(CSoundAtmospheresDef, SoundAtmospheres) == 0x28);
 
 class CTCSoundAtmosphere : public CTCBase {
 public:
     virtual void FrameUpdate();                             // 0x007F53B0
-    virtual float GetGain(const CCharString& name);         // slot 28
+    virtual float GetGain(const CCharString& name) = 0;     // slot 28
+protected:
     float TimeUntilNextUpdate;                              // +0x0C
+private:
     CDefPointer<const CSoundAtmospheresDef> PDef;           // +0x10
 };
 
@@ -86,7 +79,7 @@ void CTCSoundAtmosphere::FrameUpdate()
             for (long i = 1; i < count; ++i) {
                 CDefPointer<const CSoundThemeDef> theme;
                 CGameDefinitionManager::Get().GetDef<CSoundThemeDef>("SOUND_THEME", i, &theme);
-                if (theme->HasAtmosGroup(*it)) {
+                if (theme->ContainsAtmos(*it)) {
                     float gain = GetGain(*it);
                     if (gain != -1.0f)
                         atmos->MixAtmos(theme->GetInstantiationName().GetString(), *it, gain, 0.0f);

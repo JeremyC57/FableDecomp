@@ -1,0 +1,12 @@
+??0CWideString@@QAE@XZ
+??0CWideStringData@@QAE@PBGJ@Z
+??BCWideString@@QBEPBGXZ
+??H@YI?AVCWideString@@ABV0@G@Z
+??MCWideString@@QBE_NABV0@@Z
+?Contains@CWideString@@QBE_NABV1@@Z
+?GetAsCharArray@CWideString@@QBEPBGXZ
+?GetLength@CWideString@@QBEJXZ
+?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+?UnassignString@CWideString@@IAEXXZ
+_$E1
+_$E2

@@ -1,0 +1,6 @@
+005c3180 no-home debt copy changed: ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+006ea5f0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+008954a0 no-home debt copy changed: ?__stl_throw_out_of_range@std@@YAXPBD@Z
+008c4fd0 no-home debt copy changed: ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+008c89d0 no-home debt copy changed: ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ
+008f3020 no-home debt copy changed: ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ

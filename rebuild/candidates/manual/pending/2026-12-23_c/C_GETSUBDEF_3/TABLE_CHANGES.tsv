@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	0084b010	008954a0	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (008954a0)
+delete	?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z	007c0ad0	008f3020	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (008f3020)
+delete	?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	007c0e80	008c89d0	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (008c89d0)
+delete	?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	007bed30	008c89d0	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (008c89d0)
+delete	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	00593666	008954a0	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (008954a0)
+delete	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z	007ea960	007f98e0	respell_batch C_GETSUBDEF_3: every binder of this spelling is respelt (007f98e0)
+add	?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z	007bed30	008c89d0	respell_batch C_GETSUBDEF_3: the PDB spelling, bound by 008c89d0

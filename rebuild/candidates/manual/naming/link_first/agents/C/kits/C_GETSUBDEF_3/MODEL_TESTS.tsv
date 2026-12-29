@@ -1,0 +1,2 @@
+address	test	what
+0041e6d3	rebuild/tests/00/41/NUISystemCManager_Action_0041e6d3_test.cpp	its landed first part holds a copy of the logic; a second part of the same test runs the row's own function from its object (the head and the two cases that call the lookups)

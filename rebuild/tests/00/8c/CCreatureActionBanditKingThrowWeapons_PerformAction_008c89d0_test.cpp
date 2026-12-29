@@ -1,381 +1,66 @@
-// Behaviour test for 0x008C89D0 CCreatureAction_BanditKingThrowWeapons::PerformAction: runs the reconstructed body over
-// stub things, carry slots, defs and shots; checks the dead/absent creature early outs, the right- then left-hand slot
-// lookups by name, the throw of each living removed thing (CreateShot arguments: thing, shooter, origin = thing, target,
-// accuracy as float, 1, 1, ability out, -1), the right-hand weapon def index stored into the boss component (only for
-// slot 0, only when the def and the component exist), the def and ability releases, and the shot's physics state 2 and
-// navigator enable.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
-
-static int g_failures = 0;
-#define CHECK(c) do { if (!(c)) { std::printf("FAIL line %d: %s\n", __LINE__, #c); ++g_failures; } } while (0)
-
-class CTCBase { public: };
-class CCharString { public:
-    char Text[64];
-    CCharString(const char* text, long length = -1) { (void)length; std::strncpy(Text, text, 63); Text[63] = 0; }
-};
-class CDefinitionManager { public:
-    long GetDefGlobalIndexFromName(const CCharString& name)
-    {
-        if (std::strcmp(name.Text, "CARRY_SLOT_RIGHT_HAND") == 0) return 11;
-        if (std::strcmp(name.Text, "CARRY_SLOT_LEFT_HAND") == 0) return 22;
-        return -5;
-    }
-};
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry  entries[8];
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type)
-            ++it;
-        return it;
-    }
-};
-struct CDefBase {
-    int  Destroyed;
-    long RefCount;
-    CDefBase() : Destroyed(0), RefCount(1) { }
-    virtual ~CDefBase() { }
-    virtual void Destroy() { ++Destroyed; }
-};
-class CWeaponDef : public CDefBase { public:
-    long GlobalIndex;
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-};
-class CDefClassBase : public CDefBase { public:
-    CWeaponDef* Weapon;
-    CDefClassBase() : Weapon(0) { }
-    bool GetSubDef(CDefPointer<CWeaponDef>* out)
-    {
-        if (!Weapon) return false;
-        ++Weapon->RefCount;
-        out->Object = Weapon;
-        return true;
-    }
-};
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    int Destroyed;
-    CDefVirtual() : Destroyed(0) { }
-    virtual ~CDefVirtual() { }
-    virtual void Destroy() { ++Destroyed; }
-};
-class CMeleeCombatAbilityDef : public CDefVirtual, public CRefCounted { public:
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template <class T> struct CAbilityPointer {
-    T* m_p;
-    CAbilityPointer() : m_p(0) { }
-    ~CAbilityPointer()
-    {
-        if (m_p) {
-            m_p->ReleaseTemporary();
-            m_p = 0;
-        }
-    }
-};
-class CTCPhysicsBase { public:
-    long State;
-    int  Calls;
-    CTCPhysicsBase() : State(0), Calls(0) { }
-    virtual ~CTCPhysicsBase() { }
-    virtual void SetPhysicsState(long state) { ++Calls; State = state; }
-};
-struct CTCPhysicsNavigator : CTCBase {
-    int  Calls;
-    bool Enabled;
-    CTCPhysicsNavigator() : Calls(0), Enabled(false) { }
-    void EnableNavigator(bool enable) { ++Calls; Enabled = enable; }
-};
-struct CTCBanditKingWeapons : CTCBase {
-    long m_weaponDef;
-    CTCBanditKingWeapons() : m_weaponDef(-99) { }
-};
-class CThing { public:
-    unsigned long   m_presentBits[9];
-    CInterfaceMap   m_interfaces;
-    CTCPhysicsBase* m_pPhysics;
-    CDefClassBase*  m_pDef;
-    unsigned char   m_flags91;
-    CThing() : m_pPhysics(0), m_pDef(0), m_flags91(0)
-    {
-        std::memset(m_presentBits, 0, sizeof(m_presentBits));
-        m_interfaces.first = m_interfaces.last = m_interfaces.entries;
-    }
-    void AddInterface(long type, CTCBase* component)
-    {
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        CInterfaceMap::SEntry* it = m_interfaces.last++;
-        while (it != m_interfaces.first && (it - 1)->type > type) { *it = *(it - 1); --it; }
-        it->type = type;
-        it->component = component;
-    }
-    CTCPhysicsBase* GetPhysics() const { return m_pPhysics; }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase : public CThing { public:
-    long Accuracy;
-    CThingCreatureBase() : Accuracy(0) { }
-    long GetShotAccuracyPercentage() { return Accuracy; }
-};
-class CTCCarrying : public CTCBase { public:
-    CThing* Slot11;
-    CThing* Slot22;
-    int     Calls;
-    long    Order[4];
-    CTCCarrying() : Slot11(0), Slot22(0), Calls(0) { }
-    CThing* RemoveThingInCarrySlot(long slot, bool drop)
-    {
-        CHECK(!drop);
-        Order[Calls++ & 3] = slot;
-        CThing* t = 0;
-        if (slot == 11) { t = Slot11; Slot11 = 0; }
-        if (slot == 22) { t = Slot22; Slot22 = 0; }
-        return t;
-    }
-};
-
-struct SShotCall {
-    CThing* Shot; CThing* Shooter; CThing* Origin; CThing* Target;
-    float Accuracy, A, B; long D;
-};
-static SShotCall g_shots[4];
-static int       g_shotCalls = 0;
-static CThing*   g_shotResult[4];
-static CMeleeCombatAbilityDef* g_ability = 0;   // when set, CreateShot hands out one reference to it
-CThing* __fastcall CreateShot(CThing* shot, CThing* shooter, CThing* origin, CThing* target, float accuracy, float a, float b,
-                              CAbilityPointer<CMeleeCombatAbilityDef>* ability, long d)
+// Behaviour test for 0x008C89D0: CCreatureAction_BanditKingThrowWeapons::PerformAction() -- the bandit king throws what he has in his right and left hand at the target; the next weapon of the right one is kept
+// A king who is absent, dead or alive, with and without a boss component; each hand empty, with a dead or a living thing, with and without a definition; a shot that is not made, one with and one without a shot component.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CWeaponDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the wanted definition; 0 = the row's own handle is the last
 {
-    SShotCall c = { shot, shooter, origin, target, accuracy, a, b, d };
-    int n = g_shotCalls++;
-    g_shots[n & 3] = c;
-    if (g_ability) {
-        ++g_ability->m_count;
-        ability->m_p = g_ability;
-    }
-    return g_shotResult[n & 3];
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-struct CBaseIntelligentPointer {
-    CThingCreatureBase* m_pItem;
-    CThingCreatureBase* GetPItem() const { return m_pItem; }
-};
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    return p.GetPItem() && !(p.GetPItem()->m_flags91 & 1);
-}
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n) { memset(thing + 0x20, 0, 36); for (int i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n; }
 
-static CDefinitionManager g_manager;
-class CCreatureActionBase {
-public:
-    CBaseIntelligentPointer PCreature;
-    CBaseIntelligentPointer PTarget;
-    virtual ~CCreatureActionBase() { }
-    virtual void PerformAction() { }
-    CDefinitionManager* GetPDefinitionManager() const { return &g_manager; }
-};
-class CCreatureAction_BanditKingThrowWeapons : public CCreatureActionBase {
-public:
-    virtual void PerformAction();
-};
+static char g_self[0x120], g_creature[0xC0], g_target[0xC0];
+extern "C" void* __fastcall GetItem(void** pointer) { CHECK((char*)pointer == g_self + 8 || (char*)pointer == g_self + 0xA8); return pointer[1]; }
+extern "C" long __fastcall GetAccuracy(const void* creature) { CHECK(creature == g_creature); return 37; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?GetShotAccuracyPercentage@CThingCreatureBase@@QBEJXZ=@GetAccuracy@4")
 
-// ---- reconstructed body (src/008c89d0.cpp) ----
-void CCreatureAction_BanditKingThrowWeapons::PerformAction()
-{
-    if (!IS_THING_ALIVE(PCreature))
-        return;
-    CTCCarrying* carrying;
-    PCreature.GetPItem()->GetInterface(&carrying, 0x46);
-    long slots[2];
-    {
-        CCharString name("CARRY_SLOT_RIGHT_HAND");
-        slots[0] = GetPDefinitionManager()->GetDefGlobalIndexFromName(name);
-    }
-    {
-        CCharString name("CARRY_SLOT_LEFT_HAND");
-        slots[1] = GetPDefinitionManager()->GetDefGlobalIndexFromName(name);
-    }
-    for (long i = 0; i < 2; ++i) {
-        CThing* weapon = carrying->RemoveThingInCarrySlot(slots[i], false);
-        if (weapon && !(weapon->m_flags91 & 1)) {
-            if (i == 0) {
-                CDefPointer<CWeaponDef> def;
-                CDefClassBase* defClass = weapon->m_pDef;
-                if (defClass && defClass->GetSubDef(&def)) {
-                    CTCBanditKingWeapons* boss;
-                    if (PCreature.GetPItem()->GetInterface(&boss, 0xad))
-                        boss->m_weaponDef = def->GlobalIndex;
-                }
-            }
-            CThing* shot;
-            {
-                CAbilityPointer<CMeleeCombatAbilityDef> ability;
-                CThing* target = PTarget.GetPItem();
-                CThing* creature = PCreature.GetPItem();
-                shot = CreateShot(weapon, creature, weapon, target, (float)PCreature.GetPItem()->GetShotAccuracyPercentage(),
-                                  1.0f, 1.0f, &ability, -1);
-            }
-            if (shot) {
-                shot->GetPhysics()->SetPhysicsState(2);
-                CTCPhysicsNavigator* navigator;
-                if (shot->GetInterface(&navigator, 0x77))
-                    navigator->EnableNavigator(true);
-            }
-        }
-    }
-}
-// ---- end body ----
-
-static void Reset()
-{
-    g_shotCalls = 0;
-    g_ability = 0;
-    for (int i = 0; i < 4; ++i) g_shotResult[i] = 0;
-}
-
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ")
+static char g_weapon[2][0xC0], g_shot[0xC0], g_carrying[4], g_boss[0x20], g_shotComponent[4]; static void* g_hand[2]; static bool g_made; static void* g_physicsTable[48]; static void* g_physics[1] = { g_physicsTable };
+extern "C" void* __fastcall PeekManager(const void* self) { CHECK(self == g_self); return g_manager; }
+extern "C" long __fastcall GetIndex(void* manager, void*, Text** name) { int left = !strcmp((*name)->Chars, "CARRY_SLOT_LEFT_HAND"); CHECK(manager == g_manager && (left || !strcmp((*name)->Chars, "CARRY_SLOT_RIGHT_HAND"))); return 70 + left; }
+extern "C" void* __fastcall Take(void* carrying, void*, long slot, bool immediately) { CHECK(carrying == g_carrying && (slot == 70 || slot == 71) && !immediately); Log(slot == 70 ? "right" : "left"); return g_hand[slot - 70]; }
+extern "C" void* __fastcall Shoot(char* weapon, void* shooter, void* origin, void* target, float accuracy, float a, float b, void** ability, long last) { CHECK((weapon == g_weapon[0] || weapon == g_weapon[1]) && shooter == g_creature && origin == weapon && target == g_target && accuracy == 37.0f && a == 1.0f && b == 1.0f && *ability == 0 && last == -1); Log("shoot"); return g_made ? g_shot : 0; }
+static void __fastcall SetFlags(void* physics, void*, long flags) { CHECK(physics == g_physics && flags == 2); Log("flags"); }
+extern "C" void __fastcall KnockDown(void* component, void*, bool on) { CHECK(component == g_shotComponent && on); Log("knock"); }
+#pragma comment(linker, "/alternatename:?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ=@PeekManager@4")
+#pragma comment(linker, "/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=@GetIndex@12")
+#pragma comment(linker, "/alternatename:?RemoveThingInCarrySlot@CTCCarrying@@QAEPAVCThing@@J_N@Z=@Take@16")
+#pragma comment(linker, "/alternatename:?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z=@Shoot@36")
+#pragma comment(linker, "/alternatename:?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z=@KnockDown@12")
 int main()
 {
-    // 1: dead creature / no creature: nothing happens.
-    {
-        Reset();
-        CThingCreatureBase king;
-        king.m_flags91 = 1;
-        CTCCarrying carrying;
-        king.AddInterface(0x46, &carrying);
-        CThing sword;
-        carrying.Slot11 = &sword;
-        CCreatureAction_BanditKingThrowWeapons action;
-        action.PCreature.m_pItem = &king;
-        action.PTarget.m_pItem = 0;
-        action.PerformAction();
-        CHECK(carrying.Calls == 0 && g_shotCalls == 0 && carrying.Slot11 == &sword);
-        action.PCreature.m_pItem = 0;
-        action.PerformAction();
-        CHECK(carrying.Calls == 0 && g_shotCalls == 0);
+    int i; for (i = 0; i < 48; ++i) g_physicsTable[i] = (void*)Wrong; g_physicsTable[43] = (void*)SetFlags; Part parts[2] = { { 0x46, g_carrying }, { 0xAD, g_boss } }; Part shotParts[2] = { { 0x46, 0 }, { 0x77, g_shotComponent } };
+    for (int k = 0; k < 2304; ++k) {
+        int king = k % 4, hand[2]; hand[0] = k / 4 % 3; hand[1] = k / 12 % 3; bool boss = k / 36 % 2 != 0, hasDef = k / 72 % 2 != 0, has = k / 144 % 2 != 0, component = k / 288 % 2 != 0; g_made = k / 576 % 2 != 0; int count = k / 1152; SetLookup(has, count); At<long>(g_def[0], 0xC8) = 0x5678;
+        memset(g_self, 0, sizeof g_self); memset(g_creature, 0, sizeof g_creature); memset(g_weapon, 0, sizeof g_weapon); At<void*>(g_self, 0xC) = king ? g_creature : 0; At<void*>(g_self, 0xAC) = g_target; SetParts(g_creature, parts, 1 + boss); At<unsigned char>(g_creature, 0x91) = king == 1 ? 0xFF : 0xFE; At<long>(g_boss, 0x1C) = -9;
+        for (i = 0; i < 2; ++i) { g_hand[i] = hand[i] ? g_weapon[i] : 0; At<unsigned char>(g_weapon[i], 0x91) = hand[i] == 1; At<void*>(g_weapon[i], 0x70) = hasDef ? g_base[0] : 0; } SetParts(g_shot, shotParts, 1 + component); At<void*>(g_shot, 0x60) = g_physics;
+        bool alive = king > 1, asks = alive && hand[0] == 2 && hasDef; char want[200] = ""; if (alive) for (i = 0; i < 2; ++i) { strcat(want, i ? "left " : "right "); if (hand[i] == 2) { if (i == 0 && asks && has && !count) strcat(want, "def-gone "); strcat(want, "shoot "); if (g_made) strcat(want, component ? "flags knock " : "flags "); } }
+        Function(g_self); EXPECT(want); LOOKED(asks, count); CHECK(At<long>(g_boss, 0x1C) == (asks && has && boss ? 0x5678 : -9));
     }
-    // 2: both hands hold living weapons; right-hand def recorded; both shots get physics + navigator.
-    {
-        Reset();
-        CThingCreatureBase king, hero;
-        king.Accuracy = 75;
-        CTCCarrying carrying;
-        CTCBanditKingWeapons boss;
-        king.AddInterface(0xad, &boss);
-        king.AddInterface(0x46, &carrying);
-        CThing right, left;
-        CDefClassBase rightClass;
-        CWeaponDef rightDef; rightDef.GlobalIndex = 1234; rightDef.RefCount = 1;
-        rightClass.Weapon = &rightDef;
-        right.m_pDef = &rightClass;
-        CDefClassBase leftClass;
-        CWeaponDef leftDef; leftDef.GlobalIndex = 999;
-        leftClass.Weapon = &leftDef;
-        left.m_pDef = &leftClass;
-        carrying.Slot11 = &right;
-        carrying.Slot22 = &left;
-        CThing shot0, shot1;
-        CTCPhysicsBase phys0, phys1;
-        shot0.m_pPhysics = &phys0; shot1.m_pPhysics = &phys1;
-        CTCPhysicsNavigator nav0;
-        shot0.AddInterface(0x77, &nav0);
-        g_shotResult[0] = &shot0; g_shotResult[1] = &shot1;
-        CMeleeCombatAbilityDef ability; ability.m_count = 0;
-        g_ability = &ability;
-        CCreatureAction_BanditKingThrowWeapons action;
-        action.PCreature.m_pItem = &king;
-        action.PTarget.m_pItem = &hero;
-        action.PerformAction();
-        CHECK(carrying.Calls == 2 && carrying.Order[0] == 11 && carrying.Order[1] == 22);
-        CHECK(boss.m_weaponDef == 1234);
-        CHECK(rightDef.RefCount == 1 && rightDef.Destroyed == 0);
-        CHECK(leftDef.RefCount == 1);                  // slot 1's def is never looked up
-        CHECK(g_shotCalls == 2);
-        CHECK(g_shots[0].Shot == &right && g_shots[0].Shooter == &king && g_shots[0].Origin == &right && g_shots[0].Target == &hero);
-        CHECK(g_shots[0].Accuracy == 75.0f && g_shots[0].A == 1.0f && g_shots[0].B == 1.0f && g_shots[0].D == -1);
-        CHECK(g_shots[1].Shot == &left && g_shots[1].Origin == &left && g_shots[1].Target == &hero);
-        CHECK(ability.m_count == 0 && ability.Destroyed == 2);   // each throw's reference released to zero
-        CHECK(phys0.Calls == 1 && phys0.State == 2 && phys1.Calls == 1 && phys1.State == 2);
-        CHECK(nav0.Calls == 1 && nav0.Enabled);
-    }
-    // 3: right hand empty, left hand dead weapon, no boss component; then right weapon whose def has no weapon sub-def.
-    {
-        Reset();
-        CThingCreatureBase king;
-        CTCCarrying carrying;
-        king.AddInterface(0x46, &carrying);
-        CThing deadLeft; deadLeft.m_flags91 = 1;
-        carrying.Slot22 = &deadLeft;
-        CCreatureAction_BanditKingThrowWeapons action;
-        action.PCreature.m_pItem = &king;
-        action.PTarget.m_pItem = 0;
-        action.PerformAction();
-        CHECK(carrying.Calls == 2 && g_shotCalls == 0);
-
-        Reset();
-        CThing right;
-        CDefClassBase noWeapon;
-        right.m_pDef = &noWeapon;
-        carrying.Slot11 = &right;
-        CTCBanditKingWeapons boss;
-        king.AddInterface(0xad, &boss);
-        action.PerformAction();
-        CHECK(boss.m_weaponDef == -99);
-        CHECK(g_shotCalls == 1 && g_shots[0].Shot == &right && g_shots[0].Target == 0 && g_shots[0].Accuracy == 0.0f);
-
-        Reset();
-        CThing bare;                                    // no def class at all; def released to zero on the way out
-        carrying.Slot11 = &bare;
-        action.PerformAction();
-        CHECK(g_shotCalls == 1 && boss.m_weaponDef == -99);
-
-        Reset();
-        CThing right2;
-        CDefClassBase cls2;
-        CWeaponDef wdef; wdef.GlobalIndex = 7; wdef.RefCount = 0;
-        cls2.Weapon = &wdef;
-        right2.m_pDef = &cls2;
-        carrying.Slot11 = &right2;
-        action.PerformAction();
-        CHECK(boss.m_weaponDef == 7 && wdef.RefCount == 0 && wdef.Destroyed == 1);
-    }
-    if (g_failures == 0)
-        std::printf("008c89d0_TEST PASS\n");
-    return g_failures ? 1 : 0;
+    printf(g_fails ? "008c89d0_TEST FAIL\n" : "008c89d0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

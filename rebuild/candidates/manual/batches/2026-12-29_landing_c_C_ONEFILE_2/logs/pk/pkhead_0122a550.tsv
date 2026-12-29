@@ -1,0 +1,5 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	?DecrementOwners@@YAJPAJ@Z
+NOADDR	NOADDR	-	-	static	27	-	n	n	?FreeData@@YAXPAVCWideStringData@@@Z
+EQ	EQ	0099b510	b,c	strong	68	68	n	n	??1CWideString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	22	-	n	n	_$E1
