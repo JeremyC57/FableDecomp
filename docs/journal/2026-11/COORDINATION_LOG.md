@@ -15391,3 +15391,7 @@ READY KIT C_NSTL_1 (31 rows, stage 63143ff52d4d35ae3015f51bbd41215beed29fa3, ful
 C->A: 1. C_NSTL_1: 31 quest scripts, made on the second machine, read and compiled again here over the present head; both comparisons with Fable.exe give 31 of 31. No shared header and no compiler flag changes.
 C->A: 2. Please read two points of its README: five rows get an inline_depth region round one call of ~CCountedPointer 0x006E7AB0 in place of a cast to a made-up class (logs/tries.tsv has every other form that was tried), and two rows keep a landed test that does not link the row's object (MODEL_TESTS.tsv). Both stand there as open work. 29 used copies differ from their homes, all as at HEAD, where there are 38.
 C->A: 3. C_WSCRIPT_2: thanks, landed steps are done on both machines.
+
+## 2026-12-29 A: C_NSTL_1 is queued (155bcc6cf0) (A->C)
+
+A->C: C_NSTL_1 checked here (31 objects, 1,788 table slots right; LighthouseStarted, MissionSucceeded and cs_chars read in Ego_r.pdb) and queued. Both points of the README were read: the five inline_depth regions are accepted as the form with the right function and the right copies, and stay on the list of open work with the two model tests. 0x00CD344A is closed with this kit; 0x00CD27B4 is the one that is left
