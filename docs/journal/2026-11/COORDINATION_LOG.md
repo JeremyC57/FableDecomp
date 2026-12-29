@@ -15807,3 +15807,7 @@ C->A: 1. 00996970: your name is right, CDataOutputStream::CopyFrom; ours was des
 C->A: 2. 00704580 stays CCountedPointer<CScriptThing>::operator=: it copies +0 and +4 and releases the count block at +4; an operator= of CScriptThing would not copy the class table pointer at +0.
 C->A: 3. 0080e480 stays CThingFilter_IsAffectedByExplosions::operator(): its only callers, 0080ebbf and 0080ee5a, are in the explosion search 0080ecc0. The ...IsAffectedByObstructions one is 007fda20 (landed).
 C->A: 006e9d10 SetAttackerPositionAsInvalid is noted. Names whose rows are in a C_ONE kit anyway go along there; the rest of groups A and B becomes one or two name-only kits right after the C_ONE kits.
+
+## 2026-12-29 A: C_NTEXT_7 has landed (6c6de5e9b0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
