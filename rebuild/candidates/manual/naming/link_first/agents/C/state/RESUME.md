@@ -1156,3 +1156,35 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 15:25 C_NTEXT_9 LANDED e8f365da8d (refill done, folders deleted). C_NR407_1 stored 11cc27805c + announced. C_NSOUND_2 (76) + C_NSOUND_3 (64) ACCEPTED (texts, 28 header diffs), claims written; draftread/ has them. Watchers biwbgw99b, b792dvehg (832).
 - 15:26 real: C_NR3P3_1 LANDED a032c31571, compared, claims done, census filled (landed.sh)
 - 15:27 C_NR3P3_1 LANDED a032c31571, refill done, marker, folders deleted. C_NFAULT_1 (6) accepted 7adbe9aa80, gate by a4922. C_NCURE_18: table line __real@3f666666 wrong (01253af0 right; 0125fedc = NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE), 006e11f0 joins; 005954ad + 004321e0 keep HEAD's text. a47950 later makes kitwork/REAL_LITERALS.tsv. Watchers b7gucc95l, b792dvehg.
+- 15:32 B2 C_NHEAD_3: 4 answers (00c16900+01211d52 move in from C_NSOUND_2; EXPECTED_ADD 34; line 00c29af0 out; 00c20340 gets a DESCRIPTIVE line). Built sha to come.
+- 15:37 C_NR407_1 LANDED 0d157c7d7a (293 functions), landed.sh running -> marker swarm/landed/C_NR407_1, then delchk and delete lanes/CB1/{run_,run_pre_,s56_}C_NR407_1. C_NFAULT_1 gate FULL END 15:37, agent finishes README. Log watcher bqkocxgr4 (next 835), result watcher b7gucc95l. Deleted for disk: research/C3/tmp/ov (links to a gone tree), lanes/CB1/run_pre_C_NTEXT_9.
+- 15:37 B2 C_NHEAD_3: 00c16900 ONLY own name changed there (cast + callee names as HEAD), full text stays in C_NSOUND_2 (76).
+- 15:43 C_NFAULT_1 stored 9728a5add3 + announced (store needs SHIP_BEFORE=C_WCURE_16 AND --before=C_WCURE_16). C_WCURE_16 (B2) must lay its header NScript_CV_RandomPopulationSimScript.h on the landed text of C_NFAULT_1. landed.sh C_NR407_1 restarted (waits for G.lock).
+- 15:44 real: C_NR407_1 LANDED 0d157c7d7a, compared, claims done, census filled (landed.sh)
+- 15:44 C_NR407_1 LANDED_DONE, marker, folders deleted. C_NTEXT_10 chain done (120/120), being packed. C_NR402_3 drafts 55/55.
+- 15:55 C_NFAULT_1 LANDED 707dbcc440 (299 functions). landed.sh running -> marker, folders lanes/CB1/{run_,run_pre_,s56_}C_NFAULT_1 after delchk. Log watcher bprn7h4a5 (next 837), result watcher bi2w4xk7p.
+- 15:56 B2 C_NMIX_11: six answers yes (ps_constants, optimize lines out, EXPECTED_ADD, ?A0x numbers, TWONAME number-only pairs); accepted texts now in research/draftread/C_NMIX_11. General yes to B2 for number-only pairs, head-status changes, tool lines of kept descriptive addresses.
+- 15:56 real: C_NFAULT_1 LANDED 707dbcc440, compared, claims done, census filled (landed.sh)
+- 15:57 **NEW USER REQUEST (29 Dec ~15:58):** "Figure out this issue with an extra high effort agent" = the 29 dead asserts of RunCutsceneMacro 0x00CBFB7D. Agent (effort xhigh) works in research/cutscene29 (STATE.md there), builds nothing official. Its result comes to main -> tell the user; a kit from it only after reading.
+- 15:58 C_NFAULT_1 refill done + marker. C_NIPT2_1: 00911630 joins (63 rows), draft to me, then build. 
+- s56_C_NFAULT_1 stays until the cutscene29 agent is done.
+- 15:58 **NEW USER REQUEST (29 Dec):** "Once current workflows are done, switch to using 2 agents instead". = OWNER DECISION 18: no new workflow after wf_4eda977e-e9d (here) and B2's build workflow end; the kits put off (23 here, 32 on B2) and what is left are done by 2 agents per machine (Agent tool, one per lane), as before the swarm. The running workflows finish their kits first. The cutscene29 agent is separate (owner's own request).
+- 16:07 **NEW USER REQUEST:** "My goal for now is having one name per . I don't mind placeholders or best guesses for now. Recalculate …" Measured at bf7ddb14c0: 2,916 addresses with 2+ names (of 65,574 = 95.6% have one), 895 in the prepared kits, 1,766 in the 55 put off, 190 in 14 older kits that stand in NO present list (C_NHARD_8..15,19, C_NENGINE_2/3, C_NIPT2_3, …: must go into the two agents' list), 65 in none; 46 function names shared by 108 functions (62 too many). Files research/naming_now/.
+- 16:10 C_NIPT2_1 63 rows accepted (00911630), GO. C_NTEXT_10: sd7.sh one line installed, chainend.py asks for ' 1'. OPEN QUESTION to owner: names first, 14 copy kits (C_NCURE_19 C_WCURE_9 C_NCURE_5 C_NCURE_10 C_NCURE_20 C_WSCRIPT_4 C_NCURE_7 C_WSCRIPT_3 C_NCURE_1 C_NCURE_11 C_WCURE_3 C_WCURE_4 C_NCURE_12 C_WSCRIPT_5) to the end? No answer yet.
+- 16:11 **USER (29 Dec):** "Yes, fix names first, then the clean up groups at the end. Ensure the remaining names are done in the fastest most efficient way possible". = OWNER DECISION 19: goal = ONE NAME PER ADDRESS (placeholders/best guesses are fine); after the workflows 2 agents per machine; the 14 copy kits (+C_NCURE_15) at the very end. Planning agent makes swarm/names1/PLAN.md meanwhile.
+- 16:12 Planning agent a622760c0e2bc05f5 (swarm/names1/). C_NR402_3 four yes, agent a309d builds. C_NHEAD_5 started in the workflow (a38162). Deleted: v12/nk1/kt, nt9/kt, nt9/base (landed kits). B2 told: names first, 10 copy kits at the end, no preparing until the plan.
+- 16:20 C_NCURE_17 (B2) sha 4ff94db59e accepted, its gate next. C_NCURE_18 lists accepted, GO behind C_NIPT2_1.
+- 16:37 C_NHEAD_3 (B2) sha c557f5ab90 accepted (88), gate after C_NCURE_17. research/exesrc.sh now compiles rtm-vs2003 rows with their toolset.
+- 16:49 C_NCURE_17 STORED a64e492672 + announced; when landed: landed.sh. C_NHEAD_5 lays its Spike/Recover header hunk on it (yes file).
+- 16:49 C_NCURE_17 announced. names1/PLAN.md first version: 2,021 addresses, 1,960 decided, 899 done by script; C_ONE_01.. kits; agent goes on. Result watcher = bhwp35rs3.
+- 16:52 C_NCURE_17 queued by A (66638aaae8). C_NIPT2_1 accepted f5f80ae67b, gate by a47950. Next log watcher number 838.
+- 17:00 C_NHEAD_3 STORED ef130bc974 + announced. stagecheck.sh + exesrc.sh know rtm-vs2003. mktab.sh installed for C_NTEXT_10.
+- 17:01 C_NCURE_17 LANDED 5ef15245b0, landed.sh runs. Next log watcher number 839.
+- 17:08 real: C_NCURE_17 LANDED 5ef15245b0, compared, claims done, census filled (landed.sh)
+- 17:11 C_NCURE_17 landed.sh done. C_NIPT2_1 STORED d8299b72f2 + announced. C_NHEAD_3 queued by A 6ae27e4526.
+- 17:20 C_NHEAD_3 LANDED f3a70b9285, landed.sh runs. C_NIPT2_1 queued 8ef867dd52. Next log watcher number 842.
+- 17:25 C_NIPT2_1 LANDED e3e8cfd2e1; landed.sh waits behind C_NHEAD_3's. Next log watcher number 843.
+- 17:26 new tool swarm/tool/aligncheck.py OBJDIR SRCDIR (template row + trailing optimize s = alignment 1; found in B2's C_WSCRIPT_1). Lane 1 folders nc8 n75 nh2 wc13 nip nc14: 0.
+- 17:28 real: C_NHEAD_3 LANDED f3a70b9285, compared, claims done, census filled (landed.sh)
+- 17:29 real: C_NIPT2_1 LANDED e3e8cfd2e1, compared, claims done, census filled (landed.sh)
+- 17:29 B2's LISTS_AHEAD answered (joins 00594f78 0094c900 maybe 006b6560 00c259c0; name-only callers join without asking). TO CLAIM: 00594f78 0094c900 004e7683 (C_NCURE_18; out of C_NGDEL_1).
