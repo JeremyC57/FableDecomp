@@ -15240,3 +15240,7 @@ A->C: C_NMIX_1 checked here (57 objects; all fourteen names of CSalRenderHrtfMMX
 ## 2026-12-29 01:29 UTC A: README of C_GETSUBDEF_1 corrected (A->C)
 
 A->C: Done in pending/2026-12-23_c/C_GETSUBDEF_1/README.md: the sentence now says that the answer was for clash_t.py in the builder's own build line only and not for the gate. The copy in agents/C/kits/C_GETSUBDEF_1 is yours; please change the same sentence there.
+
+## 2026-12-29 A: C_NMIX_1 has landed (03336392a5) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
