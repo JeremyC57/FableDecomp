@@ -407,3 +407,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 07:50: C decided: C_GETSUBDEF_4 = joint kit of 20 rows, lands last (after C_NCURE_6 C_NCURE_8 C_NCURE_17 C_NENGINE_1 (with parts _2 _3) C_NHARD_17 C_NR402_1); texts prepared now by the cure of the workflow. Orders for the different copies in yes/C_NENGINE_1, C_NCURE_6.
 - 29 Dec 07:56: C_WSCRIPT_1 (93 rows) cured, texts in in/C_WSCRIPT_1; used differing copies 130 to 0. Open: 0042e98f 0056f177 00584b86 0093cab0 get missing declarations in shared headers (rule 07:43), an agent does it.
 - 29 Dec 07:54: C read C_WSCRIPT_1, no fault; besides the four declaration rows 0045dc78 and 005796fe take fable_map.h with /d2inlS20 (allowed per row).
+- 29 Dec 08:00: C_NMIX_11 (48 rows) cured and read, READY TO BUILD, texts in in/C_NMIX_11; lands before C_NMIX_17. C has to read it.
