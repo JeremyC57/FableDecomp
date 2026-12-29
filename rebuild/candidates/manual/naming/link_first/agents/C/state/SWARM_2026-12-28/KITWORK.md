@@ -36,3 +36,6 @@ Owner's order of 08:15: the prepared kits are built now. You hold your lane alon
 
 - 29 Dec 19:07 (main, after account A read C_NHEAD_5): every NEW `#pragma optimize`/`inline_depth`/`auto_inline` line in a row source or header stands between `#ifdef _MSC_VER` and `#endif` (as in the shared headers). Pragmas that HEAD already has stay as they are. Check: python3 -I $S/swarm/tool/msvcguard.py KIT
 - (19:38, main) New self v landed object: gate step 6b (strongdef_check.py line 325/332) STOPS on every pair with one strong side and on every referenced differing copy, also when the landed object had it at HEAD. No sd7.ok / outclash.ok list helps. Cure: the caller joins as thin row of the same file, or its copy becomes equal, or the home leaves the kit (its bound name stays). Run the reader on the trial objects BEFORE the build: 0 CLASH.
+
+## Words that step 1 refuses (29 Dec 20:20)
+Before every build: `grep -rnE '__asm|\bnaked\b|\b_emit\b' <sources> <tests>` must print nothing, comments and variable names included (C_NCURE_8 lost its pre-check to `bool naked` in a test). For the word volatile the rule of the owner holds (only where retail used it).

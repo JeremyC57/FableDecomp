@@ -1228,3 +1228,26 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 19:44 C_NR402_3 c252c46968 ACCEPTED; a309d55a88cb23b0a gates it (wt_cb4_t, gate.lock shared). C_NCURE_8 builds in lane 1.
 - 19:45 C_WSCRIPT_1 QUEUED 90ad962861. A: 006b1580 006b15c0 006b2260 -> CAtmosProcess::CMyAtmosMap in a C_ONE kit. Watcher log_seen849 b1kbmo8pm.
 - 19:49 CUTSCENE done: draft EQUAL by own compile, saved state/CUTSCENE_00cbfb7d; kit C_CUTSCENE_1 first in the clean-up round (names first).
+- 19:50 C_NCURE_2 85 rows YES (4 ctors implicit, thin rows of Alloc); MAY asked from A; claims written. C_NCURE_18 71 rows, chain, GO by itself when 0.
+- 19:52 C_NTEXT_10 f4784805a4 built, not accepted: table line _c_dfDIJoystick YES, two noinline out; new sha comes.
+- 19:54 C_NTEXT_7 STORED + announced.
+- 19:54 C_WSCRIPT_1 LANDED 14c03fe52b (landed.sh runs); MAY has the four ctors (403a75a8bb); B2 told -> C_NTEXT_8. This round 15 kits, 690 functions. Watcher log_seen850 b5faq6yjd.
+- 19:57 B2 C_NCURE_6: 33 old unused GetTC<CTCVillageMember> copies outside may stay (checked: 0 code refs), DIFFCOPY_OK 33 lines.
+- 19:57 real: C_WSCRIPT_1 LANDED 14c03fe52b, compared, claims done, census filled (landed.sh)
+- 19:57 C_WSCRIPT_1 LANDED_DONE (181 same).
+- 20:02 B2 C_NCURE_6: preb.sh list (DIFFCOPY_OK exact) YES; link order pairs 00660dd8:005eb9e0 00660dd8:006592e2 NOT in the kit: README Landing + announcement ask A to run order_link.py --write.
+- 20:06 C_NR402_3 gates passed, store runs with --before=C_NTEXT_10 (b24m4d0fs); then announce. C_NTEXT_7 queued 2011b2972e. A's two name leads noted in names1/ANSWERS.md.
+- 20:08 6b reader: C_NCURE_18 -> 66 rows (file of 005eeff2 leaves, later kit with 005ede37 005ede93 005edfd9 005f1b10 005ee99d 005f6a6f); 0 clashes: nc8 n75 nip; C_WCURE_13 29 (cures ordered: 00f3bdd0 00f3d320 thin rows of 00f3e120; pairs 00a8b6c0/00a8b990, 00ac8170/00ac8540, three ctor/dtor), C_NHARD_2 1 (005da7f0/005daa40). TODO claim 00c60a00 after the store. C_NR402_1 79 rows in.txt.
+- 20:08 C_NR402_3 STORED + announced; claim 00c60a00 written.
+- 20:11 A's sweep lists -> names1/from_a, decisions in ANSWERS.md, answer in the log.
+- 20:12 B2 C_NMIX_17: PK_DEBT line 0066126b/0065b598 YES, builds after C_NCURE_6 (lane 3); C_NTEXT_8 in lane 4.
+- 20:15 C_ONE_01: 179 rows, pre-check PASS (265/265), control C_NHEAD_3 OK -> pre-check proven; header proof runs; 6b reader on trial objects ordered; build gap after C_NCURE_8. second_names.tsv 41 + 16 late + 4 file-local written.
+- 20:16 C_NTEXT_7 LANDED 6c6de5e9b0 (landed.sh runs); C_NR402_3 queued 44bf2b9bad. Round: 16 kits, 728 functions.
+- 20:16 C_WCURE_13 80 rows YES, C_NHARD_2 cure YES; TODO after landed.sh: ask A for MAY 00a695c0 (log). Lane 1 order: C_NCURE_8, C_ONE_01, C_NR407_5, C_NHARD_2, C_WCURE_13 (after C_NCURE_18 landed), C_NIPT2_2, C_NCURE_14.
+- 20:17 B2: C_NMIX_17 builds next in lane 3, C_NCURE_6 after it (CTCInventoryAbilities.h laid again); C_NTEXT_8 lane 4.
+- 20:18 real: C_NTEXT_7 LANDED 6c6de5e9b0, compared, claims done, census filled (landed.sh)
+- 20:19 C_NTEXT_10 ACCEPTED 56d79030cb; waits for landing of C_NR402_3, then hunk out + exclusive gate (yes file).
+- 20:20 C_NCURE_8 pre-check stop = word 'naked' in test 00706290 (yes file: rename, stage by hand, pre-check again). a309d55 done (C_NR402_3, censuspre stops on rc 2).
+- 20:25 C_NR402_3 LANDED a376496034 (landed.sh runs); B2 told -> C_NTEXT_8 builds; gate agent a07e7272bbd9afa1a resumed for C_NTEXT_10; MAY has 00a695c0; A's FOREIGN_BODIES list (173) in names1/from_a. Round: 17 kits, 782 functions. Watcher log_seen855 bbc1kck6c.
+- 20:27 real: C_NR402_3 LANDED a376496034, compared, claims done, census filled (landed.sh)
+- 20:27 C_NR402_3 LANDED_DONE (96 same), build folders deleted (465 MB).
