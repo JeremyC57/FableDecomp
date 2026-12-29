@@ -1,0 +1,7 @@
+# leaf ?ConsoleAddKeyBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetString@CGenericVar@@QBE?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?AddKeyBinding@CConsole@@AAEXDABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEPBVCGenericVar@@XZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@QBEABVCGenericVar@@I@Z

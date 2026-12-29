@@ -1,0 +1,4 @@
+# leaf ?Add@CThingComponentSet@@QAEXABUCEntry@@@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?back@?$CSmallVector@UCEntry@@$07@@QAEAAUCEntry@@XZ

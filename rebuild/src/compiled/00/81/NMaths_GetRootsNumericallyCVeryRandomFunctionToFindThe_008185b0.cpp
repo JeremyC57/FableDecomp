@@ -1,5 +1,5 @@
 // NMaths::GetRootsNumerically<CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint>(float range_start, float range_end, const F& func, long num_roots, long num_asymptotes) -- the roots of the ellipse closest-point function Ca*cos + Cb*sin + Cc*cos*sin (angles in turns) in [range_start, range_end): step the widened range in ever finer equal steps until enough sign changes bracket roots, bisect each bracket to 0.001, keep the roots whose both sides converged, then drop those outside the range
-// Leaf: ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x
+// Leaf: ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x09b2838e@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x09b2838e@@JJ@Z
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008185B0, 1360 bytes, __fastcall (/Gr: the result pointer in ecx, func in edx), `ret 10h`.
 // Identity: Ego_d.pdb NMaths::GetRootsNumerically<`anonymous namespace'::CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint>
@@ -53,7 +53,8 @@
 #endif
 extern "C" { double __cdecl sin(double);double __cdecl cos(double);double __cdecl tan(double);double __cdecl fabs(double); }
 #pragma intrinsic(sin,cos,tan,fabs)
-const double TWO_PI=6.283185482025146484375;             // 0x0124F2B8 ?TWO_PI@@3NB (ESTABLISHED_SPELLINGS.tsv): a namespace-scope const (internal linkage, decorated name)
+#define FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
+#include "engine/GFTwoPi_Flee.h"   // 0x0124F2B8 ?TWO_PI@@3NB: the shared pick-any definition, value visible (a namespace-scope const here was internal: _TWO_PI)
 extern const float DELTA_NOTIONAL_ZERO;
 inline double __fastcall GFSin(float angle){return sin(angle*TWO_PI);}
 inline double __fastcall GFCos(float angle){return cos(angle*TWO_PI);}

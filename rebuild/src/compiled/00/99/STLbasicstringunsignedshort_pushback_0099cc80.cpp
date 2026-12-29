@@ -1,6 +1,6 @@
 // std::basic_string<unsigned short>::push_back(unsigned short c) -- append one wide character through the inline append(1, c)
 // Bounds: int3-after-noreturn row: RELOCATION_MATCH against the 141-byte row read straight from Fable.exe (byte 140 is the 0xCC VC7.1 emits after the final noreturn _M_throw_length_error call; the chunk row and q.py strip it as padding). Land against an N+1 oracle row (GOTCHAS: int3-after-noreturn rows).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0099CC80, 140 bytes, thiscall . The function ends in the noreturn
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0099CC80, 141 bytes with the int3 after the last call, thiscall. The function ends in the noreturn
 // length-error call.
 // Callees: basic_string<unsigned short>::reserve @ 0x0099C990, uninitialized_fill_n<unsigned short*, unsigned int,
 // unsigned short> @ 0x005123A0 (/Gr copy: first in ecx, count in edx = 0, &value pushed),
@@ -27,34 +27,37 @@ public:
 
 template<class _Tp> class allocator { };
 
+template<class _CharT, class _Alloc> class _String_base { public:
+    _CharT* _M_start;
+    _CharT* _M_finish;
+    _CharT* _M_end_of_storage;
+    __declspec(noreturn) void _M_throw_length_error() const;
+};
 template<class _CharT, class _Traits = char_traits<_CharT>, class _Alloc = allocator<_CharT> >
-class basic_string {
+class basic_string : public _String_base<_CharT, _Alloc> {
 public:
     typedef _CharT* pointer;
     typedef _CharT* iterator;
     typedef size_t  size_type;
 
-    pointer _M_start;            // +0x00
-    pointer _M_finish;           // +0x04
-    pointer _M_end_of_storage;   // +0x08
+
 
     iterator end() { return _M_finish; }
     size_type size() const { return _M_finish - _M_start; }
     size_type max_size() const { return size_type(-1) / sizeof(_CharT) - 1; }
     size_type capacity() const { return (_M_end_of_storage - _M_start) - 1; }
-    __declspec(noreturn) void _M_throw_length_error() const;   // 0x0099C550
     void _M_construct_null(pointer __p) { *__p = 0; }
     void reserve(size_type __res_arg);                         // 0x0099C990
 
-    basic_string& append(size_type __n, _CharT __c);
-    void push_back(_CharT __c) { append(1, __c); }
+    void push_back(_CharT __c);
 };
 
+// The body of append(1, __c), written in place: an inline append here would leave its own differing copy of 0x0099CB00 in the object.
 template<class _CharT, class _Traits, class _Alloc>
-inline basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _Alloc>::append(size_type __n, _CharT __c)
+inline void basic_string<_CharT, _Traits, _Alloc>::push_back(_CharT __c)
 {
     _CharT __fill = __c;
-    size_type __count = __n;
+    size_type __count = 1;
     if (__count > max_size() || size() > max_size() - __count)
         _M_throw_length_error();
     if (size() + __count > capacity())
@@ -65,7 +68,6 @@ inline basic_string<_CharT, _Traits, _Alloc>& basic_string<_CharT, _Traits, _All
         _Traits::assign(*end(), __c);
         _M_finish += __count;
     }
-    return *this;
 }
 
 template void basic_string<unsigned short>::push_back(unsigned short);

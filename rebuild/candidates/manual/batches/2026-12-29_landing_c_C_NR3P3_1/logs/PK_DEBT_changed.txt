@@ -1,0 +1,6 @@
+008158d0 no-home debt copy changed: ?GFCos@@YINM@Z
+008158d0 no-home debt copy changed: ?GFSin@@YINM@Z
+008158d0 no-home debt copy changed: ?GetValue@CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x93c440e8@@QBEMM@Z
+009c71a0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z
+009c71a0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCActiveFile@CFileInstaller@@@2@I@Z
+009c71a0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@I@Z

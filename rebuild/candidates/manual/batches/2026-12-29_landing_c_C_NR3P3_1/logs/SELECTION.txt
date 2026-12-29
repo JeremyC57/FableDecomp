@@ -1,0 +1,6 @@
+SELECTION_CHANGE 007646c0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 0077f270 NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z
+SELECTION_CHANGE 0083af60 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+SELECTION_CHANGE 008702d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEntry@CThingComponentSet@@QAE@XZ
+SELECTION_CHANGE 00870480 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z
+SELECTION_CHANGE summary: 46 rows measured, 41 unchanged, 5 changed, 0 not measured

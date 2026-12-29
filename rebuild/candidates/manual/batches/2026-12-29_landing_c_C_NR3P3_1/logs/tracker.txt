@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	004b02f0	split_fixable	->	agree_pdb	1	?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z
+MOVE	004b9250	split_fixable	->	agree_pdb	1	??$remove_if@VCIsQuestCardWithDefName@@@?$list@VCQuestCard@CQuestManager@@V?$allocator@VCQuestCard@CQuestManager@@@std@@@std@@QAEXVCIsQuestCardWithDefName@@@Z
+MOVE	005df530	-	->	agree_pdb	1	
+MOVE	00706000	split_fixable	->	agree_pdb	1	?IsWearingAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QBE_NJW4EHeroAttachableAppearanceModifierType@@@Z
+MOVE	007646c0	split_unknown	->	agree_std	1	??$__copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	0077f130	split_unknown	->	agree_std	1	?push_back@?$vector@U?$pair@VCCharString@@VC3DVector@@@std@@V?$allocator@U?$pair@VCCharString@@VC3DVector@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VC3DVector@@@2@@Z
+MOVE	0077f270	agree_unverified	->	agree_pdb	1	?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z
+MOVE	00786580	split_fixable	->	agree_pdb	1	?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z
+MOVE	00786ec0	split_unknown	->	agree_std	1	??$__copy@PAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@H@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	007e35f0	split_fixable	->	agree_pdb	1	?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z
+MOVE	0082a230	split_fixable	->	agree_pdb	1	?IsRotatedOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
+MOVE	0083af60	split_fixable	->	agree_pdb	1	?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+MOVE	008702d0	split_unknown	->	agree_pdb	1	??0CEntry@CThingComponentSet@@QAE@XZ
+MOVE	00870370	split_unknown	->	agree_pdb	1	?resize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXJABVCEntry@CThingComponentSet@@@Z
+MOVE	00870480	split_unknown	->	agree_pdb	1	?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z
+MOVE	008ae660	split_fixable	->	agree_pdb	1	?AddGossip@CTCAIScratchpad@@SIXVCCharString@@@Z
+MOVE	00910cf0	split_fixable	->	agree_pdb	1	??$FindMostRecentMessage@V?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z
+MOVE	00910d50	agree_unverified	->	agree_pdb	1	?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@AAEPBVCMessageEvent@@XZ
+MOVE	0099c550	split_unknown	->	agree_std	1	?_M_throw_length_error@?$_String_base@GV?$allocator@G@std@@@std@@QBEXXZ
+MOVE	009c3330	split_fixable	->	agree_pdb	1	?FreeBuffer@CFileInstaller@@IAEXPAVCBufferChunk@1@@Z
+MOVE	009c3a60	split_fixable	->	agree_pdb	1	?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z
+MOVE	009c7eb0	agree_unverified	->	agree_pdb	1	?UnloadResource@CGroupEntry@NGameText@@UAE_NXZ
+MOVE	009d5060	split_pdb_multi	->	agree_pdb	1	?SetString@CDefString@@QAEXABVCCharString@@@Z
+MOVE	009f4d40	split_unknown	->	agree_pdb	1	?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z
+MOVE	009f6a70	split_pdb_multi	->	agree_pdb	1	??1CInputEventPackage@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

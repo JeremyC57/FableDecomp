@@ -1,94 +1,46 @@
-// Behaviour test for 0x009AD580 CDefinitionManager::GetPDefClassInfo(const CCharString&): the class name's crc0 is
-// looked up in the sorted DefClassInfo map; a hit returns the entry's record, a miss (or an empty name not present) null.
-#include <cstdio>
-#include <cstring>
-
-static unsigned int g_table[256];
-static void InitTable()
-{
-    for (unsigned int i = 0; i < 256; ++i) {
-        unsigned int c = i;
-        for (int k = 0; k < 8; ++k) c = (c & 1) ? (c >> 1) ^ 0xEDB88320u : (c >> 1);
-        g_table[i] = c;
-    }
-}
-static unsigned int Calc(unsigned int seed, const void* data, unsigned int n)
-{
-    const unsigned char* p = (const unsigned char*)data;
-    unsigned int crc = seed;
-    for (unsigned int i = 0; i < n; ++i) crc = g_table[(crc ^ p[i]) & 0xFF] ^ (crc >> 8);
-    return crc;
-}
-
-class CCharStringData { public: const char* PData; unsigned int StringLength; };
+// Behaviour test for 0x009AD580 CDefinitionManager::GetPDefClassInfo(const CCharString& name), linked with the row's object (the test only declares the
+// function): the CRC of the name's characters, begun with 0, is looked up in the sorted array of {key, 20-byte class info} at +0x78; the address of the class
+// info comes back, or null when the key is not there. A name without data gives CCharString::NullChar and length 0 to the CRC.
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
+class CCharStringData { public: char* PData; unsigned long StringLength; };
 class CCharString { public:
     CCharStringData* PStringData;
-    unsigned int GetLength() const { return PStringData == 0 ? 0 : PStringData->StringLength; }
-    const char* GetPString() const { return PStringData == 0 ? "" : PStringData->PData; }
-    unsigned int GetCRC() const { return Calc(0, GetPString(), GetLength()); }
+    static const char* Empty() { return &NullChar; }
+protected:
+    static const char NullChar;                                 // the row reads this byte's address, 0x0129AAF4 in retail
 };
-
-struct CDefClassInfo { int Data[5]; };
-struct SEntry { unsigned int first; CDefClassInfo second; };
-struct CDefClassInfoMap {
-    SEntry* First; SEntry* Last;
-    SEntry* LowerBound(const unsigned int& key)
-    {
-        SEntry* first = First;
-        int count = (int)(Last - First);
-        while (count > 0) {
-            int half = count / 2;
-            SEntry* middle = first + half;
-            if (middle->first < key) { first = middle + 1; count -= half + 1; }
-            else count = half;
-        }
-        return first;
-    }
-    SEntry* end() { return Last; }
-    SEntry* Find(const unsigned int& key)
-    {
-        SEntry* it = LowerBound(key);
-        if (it == end() || key < it->first) it = end();
-        return it;
-    }
-};
+const char CCharString::NullChar = 0;
+class CCRC { public: static unsigned long __fastcall Calc(unsigned long seed, const void* data, unsigned long count); };
+static unsigned long g_key = 0; static unsigned long g_seed = 9; static const void* g_data = 0; static unsigned long g_count = 9; static int g_calls = 0;
+unsigned long __fastcall CCRC::Calc(unsigned long seed, const void* data, unsigned long count) { ++g_calls; g_seed = seed; g_data = data; g_count = count; return g_key; }   // 0x004014A0
+struct SPair { unsigned long Key; unsigned char Info[20]; };
 class CDefinitionManager { public:
-    CDefClassInfoMap DefClassInfo;
-    CDefClassInfo* GetPDefClassInfo(unsigned int key)
-    {
-        SEntry* it = DefClassInfo.Find(key);
-        if (it == DefClassInfo.end()) return 0;
-        return &it->second;
-    }
-    CDefClassInfo* GetPDefClassInfo(const CCharString& name)
-    {
-        unsigned int crc = name.GetCRC();
-        return GetPDefClassInfo(crc);
-    }
+    class CDefClassInfo { public: long Data[5]; };
+    unsigned char Pad[0x78]; SPair* First; SPair* Last; SPair* EndOfStorage; unsigned char Rest[0x40];
+    static CDefClassInfo* Ask(CDefinitionManager& m, const CCharString& name) { return m.GetPDefClassInfo(name); }
+protected:
+    CDefClassInfo* GetPDefClassInfo(const CCharString& name);
 };
-
 int main()
 {
-    InitTable();
-    const char* names[3] = { "CThingDef", "CCreatureDef", "CObjectDef" };
-    SEntry e[3];
-    for (int i = 0; i < 3; ++i) { e[i].first = Calc(0, names[i], (unsigned int)std::strlen(names[i])); e[i].second.Data[0] = i; }
-    // sort the three entries by key
-    for (int i = 0; i < 3; ++i) for (int j = i + 1; j < 3; ++j) if (e[j].first < e[i].first) { SEntry t = e[i]; e[i] = e[j]; e[j] = t; }
-    CDefinitionManager m; m.DefClassInfo.First = e; m.DefClassInfo.Last = e + 3;
-    int bad = 0;
-    for (int i = 0; i < 3; ++i) {
-        CCharStringData d = { names[i], (unsigned int)std::strlen(names[i]) };
-        CCharString s; s.PStringData = &d;
-        CDefClassInfo* info = m.GetPDefClassInfo(s);
-        if (info == 0 || std::strcmp(names[info->Data[0]], names[i]) != 0) bad = 1;
+    static SPair pairs[7]; static const unsigned long keys[7] = { 0, 10, 20, 35, 1000, 0x7fffffff, 0xF0000000ul };
+    static const unsigned long absent[6] = { 1, 19, 36, 999, 0x80000000ul, 0xFFFFFFFFul };
+    static CDefinitionManager m; char text[] = "CThingDef"; CCharStringData data = { text, 9 }; CCharString name, null; int i, n;
+    memset(&m, 0x11, sizeof(m)); name.PStringData = &data; null.PStringData = 0;
+    for (i = 0; i < 7; ++i) { pairs[i].Key = keys[i]; memset(pairs[i].Info, i, 20); }
+    for (n = 1; n <= 7; ++n) {
+        m.First = pairs; m.Last = pairs + n;
+        for (i = 0; i < 7; ++i) { g_key = keys[i]; CHECK((void*)CDefinitionManager::Ask(m, name) == (i < n ? pairs[i].Info : 0)); }
+        for (i = 0; i < 6; ++i) { g_key = absent[i]; CHECK(CDefinitionManager::Ask(m, name) == 0); }
+        CHECK(g_seed == 0 && g_data == text && g_count == 9);
     }
-    CCharStringData miss = { "CMissingDef", 11 };
-    CCharString sm; sm.PStringData = &miss;
-    if (m.GetPDefClassInfo(sm) != 0) bad = 1;
-    CCharString empty; empty.PStringData = 0;         // crc0 of "" is 0: absent
-    if (m.GetPDefClassInfo(empty) != 0) bad = 1;
-    if (bad) { std::printf("009ad580_TEST FAIL\n"); return 1; }
-    std::printf("009ad580_TEST PASS\n");
+    CHECK(g_calls == 7 * 13);
+    g_key = 0; CHECK((void*)CDefinitionManager::Ask(m, null) == pairs[0].Info && g_seed == 0 && g_data == CCharString::Empty() && g_count == 0);
+    data.StringLength = 0; CHECK((void*)CDefinitionManager::Ask(m, name) == pairs[0].Info && g_data == text && g_count == 0);
+    m.First = pairs + 1; g_key = 0; CHECK(CDefinitionManager::Ask(m, null) == 0);                    // the empty name's key is not there
+    m.Last = m.First; g_key = 10; CHECK(CDefinitionManager::Ask(m, name) == 0);                      // an empty map
+    printf("009ad580_TEST PASS\n");
     return 0;
 }

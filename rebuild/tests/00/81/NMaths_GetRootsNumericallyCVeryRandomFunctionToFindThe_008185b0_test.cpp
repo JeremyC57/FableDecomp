@@ -1,14 +1,12 @@
 // Behaviour test for 0x008185B0 NMaths::GetRootsNumerically<CVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint>.
-// The row is a template instance over an anonymous-namespace class: its symbol carries a per-TU hash of the row's file path
-// (`?A0x........`, measured: it changes with the directory and the file name), so no other TU can name it, and a plain link
-// drops the unreferenced COMDAT. Two modes, told apart at run time and printed:
-//   REAL OBJECT (the row object linked with /OPT:NOREF: tools/trun.py / tools/mut2.py with LINK_EXTRA=/OPT:NOREF): the function is
-//     found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row object does; its first reference
-//     is in the first 16 bytes, 0x008185BB `fsub dword ptr [DELTA_NOTIONAL_ZERO]`) and called through a pointer with the row's
-//     calling convention (/Gr: result vector in ecx, the functor in edx, the two floats and two longs on the stack, `ret 10h`).
-//     Every case is compared float for float with the reference model.
-//   MODEL ONLY (a plain link, as the landing verifier does, like the landed 0x0087AA10 / 0x0087AFF0 / 0x0078B7C0 tests): the
-//     reference model is checked against the mathematics (each root brackets a sign change within the accuracy).
+// The row is a template instance over a class of an unnamed namespace: its symbol carries a hash of the row's file path (`?A0x........`), so no other file can
+// name it, and a plain link drops it, because nothing refers to it. The test therefore takes TWO_PI from the row's object (it does not link without it), checks
+// its value and computes with it, and has two modes, told apart at run time and printed:
+//   REAL OBJECT (linked with /OPT:NOREF): the function is found in the test's own image as the code that refers to DELTA_NOTIONAL_ZERO (only the row's
+//     object does; its first reference is in the first 16 bytes) and called through a pointer (/Gr: result vector in ecx, the functor in edx, the two floats and
+//     two longs on the stack). Every case is compared float for float with the reference model.
+//   MODEL ONLY (a plain link, as the landing verifier does): the reference model alone is checked against the mathematics (each root brackets a sign change
+//     within the accuracy). This mode does not run the row's function.
 // Fixtures: the functor is three floats Ca, Cb, Cc (value = Ca*cos + Cb*sin + Cc*cos*sin of 2*pi*x, TWO_PI 0x0124F2B8); the result
 //   is an STLport vector<float> (start, finish, end of storage; malloc / free). DELTA_NOTIONAL_ZERO 0x0129BA3C = 0.0001f.
 // Reference model (independent; rounding points read from the retail code): the range is widened by DELTA at both ends
@@ -37,7 +35,7 @@ __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(long (__stdcal
 extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
 static const float* g_delta_ptr = &DELTA_NOTIONAL_ZERO;                 // read from data: the test's code never names the constant
 static const double kDelta = (double)0.0001f;
-static const double kTwoPi = 6.283185482025146484375;
+extern const double TWO_PI;                                                // 0x0124F2B8, from the row's object
 
 struct Functor { float Ca, Cb, Cc; };
 struct VecF { float* start; float* finish; float* eos; };
@@ -54,7 +52,7 @@ static float RndF(long range, float div) { return (float)((long)(Rnd() % (unsign
 
 static double Value(const Functor& f, double x)
 {
-    double a = x * kTwoPi; double c = cos(a), s = sin(a);
+    double a = x * TWO_PI; double c = cos(a), s = sin(a);
     return (double)f.Ca * c + (double)f.Cb * s + (double)f.Cc * c * s;
 }
 
@@ -82,7 +80,7 @@ static void RunModel(const Functor& f, float range_start, float range_end, long 
             if ((va >= 0.0 && vb <= 0.0) || (va <= 0.0 && vb >= 0.0)) { ++found; if (nb < 4096) { bs[nb] = a; be[nb] = b; ++nb; } }
             va = vb; a = b; b = (float)((double)b + (double)step);
         }
-        if (steps > 400) { m.robust = false; m.n = -1; break; }           // not asked of the row: the caller keeps the count reachable
+        if (steps > 400) { m.robust = false; m.n = -1; return; }           // not asked of the row: the caller keeps the count reachable
     } while (found < num_roots + num_asymptotes);
     m.steps = steps;
     float kept[MAXR * 4]; int nk = 0;
@@ -251,12 +249,13 @@ int main()
 {
     SetUnhandledExceptionFilter(Crash);
     CreateThread(0, 0, Watchdog, 0, 0, 0);
+    if (TWO_PI != 6.283185482025146484375) Fail("TWO_PI", TWO_PI, 6.283185482025146484375);
     g_row = FindRow();
     Anchors();
     RandomCases(4000);
     if (g_row && g_compared < 2500) Fail("too few comparable cases", g_compared, 2500);
     if (g_fail) { printf("008185b0_TEST FAIL (%d failures in %d cases)\n", g_fail, g_cases); return 1; }
     if (g_row) printf("008185b0_TEST PASS (REAL OBJECT: %d cases, %d compared float for float, %d skipped as knife-edge)\n", g_cases, g_compared, g_skipped);
-    else printf("008185b0_TEST PASS (MODEL ONLY, %d cases: the row's anonymous-namespace instance is not in this link; real-object run needs /OPT:NOREF)\n", g_cases);
+    else printf("008185b0_TEST PASS (MODEL ONLY, %d cases: the row's anonymous-namespace instance is not in this link; a real-object run needs /OPT:NOREF)\n", g_cases);
     return 0;
 }

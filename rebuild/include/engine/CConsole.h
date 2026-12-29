@@ -51,8 +51,17 @@ public:
     bool IsActive() const { return Active; }
     void SetActive(bool active) { Active = active; }
 #endif
+#ifdef FABLE_RETAIL_CCONSOLE_KEYBINDINGS
+    // Opt-in (row 0x009ECC70; needs FABLE_RETAIL_CCONSOLE_STRINGBINDINGS): KeyBindingMap as the map<char,CCharString> of the PDBs (12 bytes in
+    // retail, same offset), the handler of the command BindKey and AddKeyBinding, whose body retail expands in it. No layout change.
+    static void FABLE_FASTCALL ConsoleAddKeyBinding(CConsole& console, const std::vector<CGenericVar>& args);   // 0x009ECC70
+private:
+    void AddKeyBinding(char key, const CCharString& binding) { KeyBindingMap[key] = binding; }
+    std::map<char, CCharString> KeyBindingMap;  // +0x04 TKeyBindingMap
+#else
 private:
     unsigned char KeyBindingMap[0xC];           // +0x04 TKeyBindingMap
+#endif
 #ifdef FABLE_RETAIL_CCONSOLE_STRINGBINDINGS
     // Opt-in (agent DEF, 2026-12-06, row 0x009ECD40 CConsole::ConsoleRunStringBinding): StringBindingMap typed as Ego_r.pdb types it,
     // map<CCharString,CCharString> (the retail STLport map, 12 bytes, same offset +0x10; the row looks a name up in it with the out-of-line

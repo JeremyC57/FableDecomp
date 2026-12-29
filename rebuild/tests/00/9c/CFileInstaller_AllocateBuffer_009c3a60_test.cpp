@@ -1,44 +1,41 @@
-// Behaviour test for 0x009C3A60 CFileInstaller::AllocateBuffer.
-#include <cstdio>
-struct CBufferChunk { unsigned char* Mem; bool Used; bool IsInput; };
-struct CBufferChunkArray {
-    CBufferChunk* _M_start; CBufferChunk* _M_finish; CBufferChunk* _M_end_of_storage;
-    CBufferChunk* begin() { return _M_start; }
-    unsigned int size() { return (unsigned int)(_M_finish - _M_start); }
-    CBufferChunk& operator[](unsigned int n) { return *(begin() + n); }
-};
+// Behaviour test for 0x009C3A60 CFileInstaller::AllocateBuffer(bool), linked with the row's object (the test only declares the function): the first chunk that is
+// not in use is taken (+4), its input flag (+5) set, the free chunks (+0x30) counted down and, for input, the input chunks (+0x34) counted up.
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
 class CFileInstaller { public:
-    CBufferChunkArray BufferChunks; int AvailableBuffers; int AllocatedInputBuffers;
-    CBufferChunk* AllocateBuffer(bool pending)
-    {
-        if (AvailableBuffers) {
-            for (unsigned int i = 0; i < BufferChunks.size(); ++i) {
-                if (!BufferChunks[i].Used) {
-                    BufferChunks[i].Used = true;
-                    BufferChunks[i].IsInput = pending;
-                    --AvailableBuffers;
-                    AllocatedInputBuffers += (pending ? 1 : 0);
-                    return &BufferChunks[i];
-                }
-            }
-        }
-        return 0;
-    }
+    class CBufferChunk { public: unsigned char* Mem; bool Used, IsInput; unsigned char Pad[2]; };
+    unsigned long Word[0x80 / 4];
+    static CBufferChunk* Run(CFileInstaller& installer, bool input) { return installer.AllocateBuffer(input); }
+protected:
+    CBufferChunk* AllocateBuffer(bool input);
 };
-static int Fail() { std::printf("009c3a60_TEST FAIL\n"); return 1; }
+static CFileInstaller g_installer; static CFileInstaller::CBufferChunk g_chunk[5];
+static bool Is(int chunks, unsigned long free, unsigned long input)                // the three words of the vector, the two counts and nothing else
+{
+    for (int i = 0; i < 0x80 / 4; ++i) {
+        unsigned long want = i == 0x1c / 4 ? (unsigned long)g_chunk : i == 0x20 / 4 ? (unsigned long)(g_chunk + chunks) : i == 0x30 / 4 ? free : i == 0x34 / 4 ? input : 0x5A5A5A00 + i;
+        if (g_installer.Word[i] != want) return false;
+    }
+    return true;
+}
+static void Prepare(int chunks, unsigned long free, unsigned long input)
+{
+    int i; for (i = 0; i < 0x80 / 4; ++i) g_installer.Word[i] = 0x5A5A5A00 + i; memset(g_chunk, 0, sizeof(g_chunk));
+    g_installer.Word[0x1c / 4] = (unsigned long)g_chunk; g_installer.Word[0x20 / 4] = (unsigned long)(g_chunk + chunks); g_installer.Word[0x30 / 4] = free; g_installer.Word[0x34 / 4] = input;
+}
 int main()
 {
-    CBufferChunk c[3];
-    for (int i = 0; i < 3; ++i) { c[i].Mem = 0; c[i].Used = false; c[i].IsInput = false; }
-    c[0].Used = true;
-    CFileInstaller f; f.BufferChunks._M_start = c; f.BufferChunks._M_finish = c + 3; f.BufferChunks._M_end_of_storage = c + 3;
-    f.AvailableBuffers = 0; f.AllocatedInputBuffers = 0;
-    if (f.AllocateBuffer(true) != 0) return Fail();
-    f.AvailableBuffers = 2;
-    if (f.AllocateBuffer(true) != &c[1] || !c[1].Used || !c[1].IsInput || f.AvailableBuffers != 1 || f.AllocatedInputBuffers != 1) return Fail();
-    if (f.AllocateBuffer(false) != &c[2] || c[2].IsInput || f.AvailableBuffers != 0 || f.AllocatedInputBuffers != 1) return Fail();
-    f.AvailableBuffers = 1;
-    if (f.AllocateBuffer(false) != 0) return Fail();
-    std::printf("009c3a60_TEST PASS\n");
+    CHECK(sizeof(g_chunk[0]) == 8);
+    Prepare(4, 0, 2); CHECK(CFileInstaller::Run(g_installer, true) == 0 && Is(4, 0, 2) && !g_chunk[0].Used);                                          // none free
+    Prepare(4, 4, 0); CHECK(CFileInstaller::Run(g_installer, true) == &g_chunk[0] && Is(4, 3, 1) && g_chunk[0].Used && !g_chunk[1].Used);                   // the first one
+    Prepare(4, 3, 0); g_chunk[0].Used = true; g_chunk[1].Mem = (unsigned char*)7;
+    CHECK(CFileInstaller::Run(g_installer, true) == &g_chunk[1] && Is(4, 2, 1) && g_chunk[1].Used && g_chunk[1].IsInput && g_chunk[1].Mem == (unsigned char*)7);
+    CHECK(!g_chunk[2].Used && !g_chunk[2].IsInput && !g_chunk[0].IsInput);
+    g_chunk[2].IsInput = true; CHECK(CFileInstaller::Run(g_installer, false) == &g_chunk[2] && Is(4, 1, 1) && g_chunk[2].Used && !g_chunk[2].IsInput);
+    CHECK(CFileInstaller::Run(g_installer, true) == &g_chunk[3] && Is(4, 0, 2) && !g_chunk[4].Used);
+    g_installer.Word[0x30 / 4] = 1; CHECK(CFileInstaller::Run(g_installer, true) == 0 && Is(4, 1, 2) && !g_chunk[4].Used);                             // the count is wrong: nothing found
+    Prepare(0, 1, 0); CHECK(CFileInstaller::Run(g_installer, false) == 0 && Is(0, 1, 0) && !g_chunk[0].Used);                                          // no chunks
+    printf("009c3a60_TEST PASS\n");
     return 0;
 }

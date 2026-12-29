@@ -1,86 +1,39 @@
-// Behaviour test for CInputManager::IsEventInQueue (0x009F4D40): matching per device type.
-#include <cstdio>
+// Behaviour test for 0x009F4D40 CInputManager::IsEventInQueue(const CInputEvent&) const, linked with the row's object (the test only declares the function): a
+// stored event matches with the same type and device number; a keyboard event (device type 2) also needs the same key, or the same character for the
+// types 15 and 16; an event of any device type but 1, 2 and 3 never matches. Only the counted events are looked at.
+#include <stdio.h>
 #include <string.h>
-class CInputEvent {                                // 0x34 bytes (PDB): Data +0, DeviceType +0x20, DeviceNumber +0x24, Type +0x28
-public:
-    unsigned char _data[0x20];
-    long          DeviceType;                      // +0x20
-    long          DeviceNumber;                    // +0x24
-    long          Type;                            // +0x28
-    float         CurrentTime;                     // +0x2c
-    float         StartTime;                       // +0x30
-    long GetType() const { return Type; }
-    long GetDeviceType() const { return DeviceType; }
-    long GetDeviceNumber() const { return DeviceNumber; }
-    long GetKey() const { return *(const long*)_data; }
-    unsigned short GetChar() const { return *(const unsigned short*)_data; }
-    long GetJoystickButton() const { return _data[8]; }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); return 1; } } while (0)
+enum EInputEventType { kType0 }; enum EInputDeviceType { kDevice0 }; enum EInputKey { kKey0 };
+class CInputEvent { public:                                // 0x34 bytes; the test's own order of the members, only the accessors read them
+    long Type, Device, Number, Key, Char, Rest[8];
+    EInputEventType GetType() const; EInputDeviceType GetDeviceType() const; long GetDeviceNumber() const; EInputKey GetKey() const; unsigned short GetChar() const;
 };
-template <class T> struct CRetailVector {          // STLport vector: first / last / end
-    T* m_first; T* m_last; T* m_end;
-    T* begin() { return m_first; }
-    T& operator[](long n) { return *(begin() + n); }
+EInputEventType CInputEvent::GetType() const { return (EInputEventType)Type; }
+EInputDeviceType CInputEvent::GetDeviceType() const { return (EInputDeviceType)Device; }
+long CInputEvent::GetDeviceNumber() const { return Number; }
+EInputKey CInputEvent::GetKey() const { return (EInputKey)Key; }
+unsigned short CInputEvent::GetChar() const { return (unsigned short)Char; }
+class CInputManager { public:
+    long Pad[4]; CInputEvent* First; CInputEvent* Last; CInputEvent* End; long Count;                  // EventStore +0x10, NoStoredEvents +0x1c
+    static bool Run(const CInputManager& m, const CInputEvent& e) { return m.IsEventInQueue(e); }
+protected:
+    bool IsEventInQueue(const CInputEvent& event) const;
 };
-class CInputManager {
-public:
-    virtual void v00() {}
-    CRetailVector<CInputEvent> ProcessedEvents;    // +0x04
-    CRetailVector<CInputEvent> EventStore;         // +0x10
-    long                       NoStoredEvents;     // +0x1c
-    bool IsEventInQueue(const CInputEvent& event);
-};
-
-bool CInputManager::IsEventInQueue(const CInputEvent& event)
-{
-    for (long i = 0; i < NoStoredEvents; ++i) {
-        if (EventStore[i].GetType() == event.GetType() && EventStore[i].GetDeviceNumber() == event.GetDeviceNumber()) {
-            switch (event.GetDeviceType()) {
-            case 1:
-                return true;
-            case 2:
-                if (event.GetType() == 0x0f || event.GetType() == 0x10) {
-                    if (event.GetChar() == EventStore[i].GetChar())
-                        return true;
-                } else {
-                    if (event.GetKey() == EventStore[i].GetKey())
-                        return true;
-                }
-                break;
-            case 3:
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-static CInputEvent Ev(long deviceType, long type, long device, long key, unsigned char button)
-{
-    CInputEvent e; memset(&e, 0, sizeof(e));
-    e.DeviceType = deviceType; e.Type = type; e.DeviceNumber = device;
-    memcpy(e._data, &key, 4); e._data[8] = button;
-    return e;
-}
+static CInputEvent Ev(long device, long type, long number, long key, long ch) { CInputEvent e; memset(&e, 0x5A, sizeof(e)); e.Device = device; e.Type = type; e.Number = number; e.Key = key; e.Char = ch; return e; }
 int main()
 {
-    static CInputEvent store[6];
-    store[0] = Ev(1, 0x13, 2, 0, 5); store[1] = Ev(1, 0x11, 2, 0, 1); store[2] = Ev(2, 0x0f, 1, 'a', 0);
-    store[3] = Ev(2, 0x07, 1, 0x41, 0); store[4] = Ev(3, 0x22, 0, 0, 0); store[5] = Ev(4, 0x22, 0, 0, 0);
-    CInputManager m;
-    m.EventStore.m_first = store; m.EventStore.m_last = store + 6; m.EventStore.m_end = store + 6; m.NoStoredEvents = 6;
-    m.ProcessedEvents.m_first = m.ProcessedEvents.m_last = 0;
-    int bad = 0;
-    if (!m.IsEventInQueue(Ev(1, 0x13, 2, 0, 6))) bad = 1;          // joystick: type/device only
-    if (m.IsEventInQueue(Ev(1, 0x13, 3, 0, 5))) bad = 2;
-    if (!m.IsEventInQueue(Ev(2, 0x0f, 1, 'a', 0))) bad = 4;
-    if (m.IsEventInQueue(Ev(2, 0x0f, 1, 'b', 0))) bad = 5;
-    if (!m.IsEventInQueue(Ev(2, 0x07, 1, 0x41, 0))) bad = 6;
-    if (m.IsEventInQueue(Ev(2, 0x07, 1, 0x42, 0))) bad = 7;
-    if (!m.IsEventInQueue(Ev(3, 0x22, 0, 0, 0))) bad = 8;
-    if (m.IsEventInQueue(Ev(4, 0x22, 0, 0, 0))) bad = 9;
-    m.NoStoredEvents = 2;
-    if (m.IsEventInQueue(Ev(3, 0x22, 0, 0, 0))) bad = 10;          // only the first two are searched
-    if (bad) { std::printf("009f4d40_TEST FAIL\n"); return 1; }
-    std::printf("009f4d40_TEST PASS\n");
+    static CInputEvent store[8]; CInputManager m; memset(&m, 0x5A, sizeof(m)); CHECK(sizeof(CInputEvent) == 0x34);
+    store[0] = Ev(1, 19, 2, 5, 5); store[1] = Ev(2, 15, 1, 0x41, 'a'); store[2] = Ev(2, 7, 1, 0x41, 'x'); store[3] = Ev(3, 34, 0, 1, 1); store[4] = Ev(4, 34, 9, 0, 0); store[5] = Ev(2, 16, 1, 0x43, 'c'); store[6] = Ev(2, 7, 1, 0x44, 'x');
+    m.First = store; m.Last = m.End = store + 7; m.Count = 7; CInputManager before = m;
+    CHECK(CInputManager::Run(m, Ev(1, 19, 2, 6, 6)) && !CInputManager::Run(m, Ev(1, 19, 3, 5, 5)) && !CInputManager::Run(m, Ev(1, 20, 2, 5, 5)));           // type and device number
+    CHECK(CInputManager::Run(m, Ev(2, 15, 1, 0x99, 'a')) && !CInputManager::Run(m, Ev(2, 15, 1, 0x41, 'b')) && CInputManager::Run(m, Ev(2, 15, 1, 0, 0x10000 + 'a')));   // a character, 16 bits
+    CHECK(CInputManager::Run(m, Ev(2, 16, 1, 0x99, 'c')) && !CInputManager::Run(m, Ev(2, 16, 1, 0x43, 'a')));
+    CHECK(CInputManager::Run(m, Ev(2, 7, 1, 0x41, 'q')) && !CInputManager::Run(m, Ev(2, 7, 1, 0x42, 'x')) && CInputManager::Run(m, Ev(2, 7, 1, 0x44, 'q')));   // a key; the second one with this type matches too
+    CHECK(CInputManager::Run(m, Ev(3, 34, 0, 7, 7)) && !CInputManager::Run(m, Ev(4, 34, 9, 0, 0)) && !CInputManager::Run(m, Ev(0, 19, 2, 5, 5)));
+    CHECK(CInputManager::Run(m, Ev(1, 7, 1, 0, 0)));                                                    // the device type asked for counts, not the stored one
+    m.Count = 3; CHECK(!CInputManager::Run(m, Ev(3, 34, 0, 1, 1)) && CInputManager::Run(m, Ev(2, 7, 1, 0x41, 0)));
+    m.Count = 0; CHECK(!CInputManager::Run(m, Ev(1, 19, 2, 5, 5))); m.Count = 7; CHECK(memcmp(&m, &before, sizeof(m)) == 0);
+    printf("009f4d40_TEST PASS\n");
     return 0;
 }

@@ -1,148 +1,57 @@
-// Behaviour test for 0x0099CC80 basic_string<unsigned short>::push_back(c) = append(1, c): capacity doubles from a full
-// string and the terminator follows the new character.
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-
-typedef unsigned short wchar16;
-static int g_failed = 0;
-#define CHECK(cond) do { if (!(cond)) { std::printf("check failed at line %d\n", __LINE__); g_failed = 1; } } while (0)
-
-// Test-side value strings (plain C++98 stand-ins for CWideString / CCharString).
-static unsigned WLen(const wchar16* s) { unsigned n = 0; if (s) while (s[n]) ++n; return n; }
-class WStr {
-public:
-    wchar16* d;
-    WStr() : d(0) { }
-    WStr(const char* s) : d(0) { SetA(s); }
-    WStr(const wchar16* s) : d(0) { SetW(s); }
-    WStr(const WStr& o) : d(0) { SetW(o.d); }
-    ~WStr() { std::free(d); }
-    WStr& operator=(const WStr& o) { if (this != &o) { wchar16* old = d; d = 0; SetW(o.d); std::free(old); } return *this; }
-    WStr& operator=(const wchar16* s) { wchar16* old = d; d = 0; SetW(s); std::free(old); return *this; }
-    void SetW(const wchar16* s)
-    {
-        unsigned n = WLen(s);
-        if (n == 0) { d = 0; return; }
-        d = (wchar16*)std::malloc((n + 1) * sizeof(wchar16));
-        for (unsigned i = 0; i < n; ++i) d[i] = s[i];
-        d[n] = 0;
-    }
-    void SetA(const char* s)
-    {
-        unsigned n = s ? (unsigned)std::strlen(s) : 0;
-        if (n == 0) { d = 0; return; }
-        d = (wchar16*)std::malloc((n + 1) * sizeof(wchar16));
-        for (unsigned i = 0; i < n; ++i) d[i] = (unsigned char)s[i];
-        d[n] = 0;
-    }
-    const wchar16* Text() const { static const wchar16 empty = 0; return d ? d : &empty; }
-    unsigned Length() const { return WLen(d); }
-    WStr operator+(const WStr& o) const
-    {
-        unsigned a = Length(), b = o.Length();
-        wchar16* t = (wchar16*)std::malloc((a + b + 1) * sizeof(wchar16));
-        for (unsigned i = 0; i < a; ++i) t[i] = d[i];
-        for (unsigned j = 0; j < b; ++j) t[a + j] = o.d[j];
-        t[a + b] = 0;
-        WStr r(t);
-        std::free(t);
-        return r;
-    }
-    bool Eq(const char* s) const
-    {
-        unsigned n = (unsigned)std::strlen(s);
-        if (Length() != n) return false;
-        for (unsigned i = 0; i < n; ++i) if (d[i] != (unsigned char)s[i]) return false;
-        return true;
-    }
-};
-class CStr {
-public:
-    char* d;
-    CStr() : d(0) { }
-    CStr(const char* s) : d(0) { Set(s); }
-    CStr(const CStr& o) : d(0) { Set(o.d); }
-    ~CStr() { std::free(d); }
-    CStr& operator=(const CStr& o) { if (this != &o) { char* old = d; d = 0; Set(o.d); std::free(old); } return *this; }
-    void Set(const char* s)
-    {
-        unsigned n = s ? (unsigned)std::strlen(s) : 0;
-        if (n == 0) { d = 0; return; }
-        d = (char*)std::malloc(n + 1);
-        std::memcpy(d, s, n + 1);
-    }
-    const char* Text() const { return d ? d : ""; }
-    bool Eq(const char* s) const { return std::strcmp(Text(), s) == 0; }
-};
-static WStr Widen(const CStr& s) { return WStr(s.Text()); }
-static CStr Narrow(const WStr& s)
-{
-    unsigned n = s.Length();
-    char* t = (char*)std::malloc(n + 1);
-    for (unsigned i = 0; i < n; ++i) t[i] = (char)s.d[i];
-    t[n] = 0;
-    CStr r(t);
-    std::free(t);
-    return r;
+// Behaviour test for 0x0099CC80 std::basic_string<unsigned short>::push_back(c), linked with the row's object (the test only declares the function and
+// defines the three it calls): the length check (_M_throw_length_error does not come back), reserve(size + max(size, 1)) when the string is full, the fill
+// of no characters behind the end, the new end mark, the character over the old one, and the end moved by one.
+#include <stdio.h>
+#include <string.h>
+#include <setjmp.h>
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s log %s\n", __LINE__, #c, g_log); return 1; } } while (0)
+static char g_log[32]; static void Log(char c) { int n = (int)strlen(g_log); if (n < 31) { g_log[n] = c; g_log[n + 1] = 0; } }
+namespace std {
+template <class T> class allocator; template <class T> class char_traits;
+template <class T, class A> class _String_base { public: T* _M_start; T* _M_finish; T* _M_end_of_storage; void _M_throw_length_error() const; };
+template <class T, class Traits = char_traits<T>, class A = allocator<T> > class basic_string : public _String_base<T, A> { public: void reserve(unsigned int n); void push_back(T c); };
+template <class It, class Size, class T> It __fastcall uninitialized_fill_n(It first, Size n, const T& x);
 }
-
-// Path stand-ins shared by the CAFile tests: the current path is C:\Game; ExpandPath joins a relative path onto it.
-static WStr GetCurrentPath() { return WStr("C:\\Game"); }
-static WStr ExpandPath(const WStr& path, const WStr& base)
+typedef std::basic_string<unsigned short> WideString;
+static jmp_buf g_jump; static const void* g_this = 0; static unsigned int g_reserved = 0; static unsigned short* g_first = 0; static unsigned int g_n = 9; static unsigned short g_value = 0;
+static unsigned short g_new[64]; static unsigned short g_endAtFill = 0;
+template <> void std::_String_base<unsigned short, std::allocator<unsigned short> >::_M_throw_length_error() const { Log('E'); g_this = this; longjmp(g_jump, 1); }   // 0x0099C550
+template <> void std::basic_string<unsigned short>::reserve(unsigned int n)                                                              // 0x0099C990
 {
-    const wchar16* p = path.Text();
-    if (WLen(p) >= 2 && p[1] == ':')
-        return path;
-    return base + WStr("\\") + path;
+    Log('R'); g_this = this; g_reserved = n; unsigned int size = (unsigned int)(_M_finish - _M_start);
+    for (unsigned int i = 0; i < 64; ++i) g_new[i] = i < size ? _M_start[i] : (unsigned short)0xCDCD;
+    g_new[size] = 0; _M_start = g_new; _M_finish = g_new + size; _M_end_of_storage = g_new + n + 1;
 }
-
-// STLport basic_string<unsigned short> model (12 bytes: start, finish, end of storage).
-struct WideStringRep {
-    wchar16* _M_start;
-    wchar16* _M_finish;
-    wchar16* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    unsigned int capacity() const { return (unsigned int)(_M_end_of_storage - _M_start) - 1; }
-    void _M_allocate_block(unsigned int n)
-    {
-        _M_start = (wchar16*)std::malloc(n * sizeof(wchar16));
-        _M_finish = _M_start;
-        _M_end_of_storage = _M_start + n;
-    }
-    void reserve(unsigned int res_arg)
-    {
-        unsigned int sz = size();
-        unsigned int n = (res_arg < sz ? sz : res_arg) + 1;
-        wchar16* p = (wchar16*)std::malloc(n * sizeof(wchar16));
-        for (unsigned int i = 0; i < sz; ++i) p[i] = _M_start[i];
-        p[sz] = 0;
-        std::free(_M_start);
-        _M_start = p; _M_finish = p + sz; _M_end_of_storage = p + n;
-    }
-    WideStringRep& append(unsigned int n, wchar16 c)
-    {
-        if (size() + n > capacity())
-            reserve(size() + (size() < n ? n : size()));
-        if (n > 0) {
-            for (unsigned int i = 1; i < n; ++i) _M_finish[i] = c;
-            _M_finish[n] = 0;
-            *_M_finish = c;
-            _M_finish += n;
-        }
-        return *this;
-    }
-};
+template <> unsigned short* __fastcall std::uninitialized_fill_n(unsigned short* first, unsigned int n, const unsigned short& x)              // 0x005123A0
+{
+    Log('F'); g_first = first; g_n = n; g_value = x; g_endAtFill = first[-1];
+    return first + n;
+}
+static WideString s; static unsigned short g_old[16];
+static void Set(int size, int capacity)
+{
+    int i; g_log[0] = 0; g_reserved = 0; g_n = 9; g_first = 0;
+    for (i = 0; i < 16; ++i) g_old[i] = (unsigned short)(i < size ? 0x100 + i : 0xCDCD);
+    g_old[size] = 0; s._M_start = g_old; s._M_finish = g_old + size; s._M_end_of_storage = g_old + capacity + 1;
+}
 int main()
 {
-    WideStringRep s;
-    s._M_allocate_block(1);
-    s._M_start[0] = 0;
-    const char* word = "push";
-    for (unsigned i = 0; word[i]; ++i) s.append(1, (unsigned char)word[i]);
-    CHECK(WStr(s._M_start).Eq("push") && s.size() == 4 && s.capacity() >= 4 && *s._M_finish == 0);
-    std::free(s._M_start);
-    if (g_failed) { std::printf("0099cc80_TEST FAIL\n"); return 1; }
-    std::printf("0099cc80_TEST PASS\n");
+    int size, i;
+    for (size = 0; size < 6; ++size) {                          // room is left, the last time for exactly one character
+        Set(size, 6); s.push_back(0xABCD);
+        CHECK(strcmp(g_log, "F") == 0 && g_first == g_old + size + 1 && g_n == 0 && g_value == 0xABCD && g_endAtFill == 0);
+        CHECK(s._M_start == g_old && s._M_finish == g_old + size + 1 && s._M_end_of_storage == g_old + 7 && g_old[size] == 0xABCD && g_old[size + 1] == 0 && g_old[size + 2] == 0xCDCD);
+        for (i = 0; i < size; ++i) CHECK(g_old[i] == 0x100 + i);
+    }
+    for (size = 0; size < 6; ++size) {                          // full: twice the size, one for an empty string
+        Set(size, size); s.push_back(0x20AC);
+        CHECK(strcmp(g_log, "RF") == 0 && g_this == &s && g_reserved == (unsigned int)(size == 0 ? 1 : 2 * size) && g_first == g_new + size + 1 && g_n == 0 && g_value == 0x20AC);
+        CHECK(s._M_start == g_new && s._M_finish == g_new + size + 1 && g_new[size] == 0x20AC && g_new[size + 1] == 0 && g_new[size + 2] == 0xCDCD && g_old[size] == 0);
+        for (i = 0; i < size; ++i) CHECK(g_new[i] == 0x100 + i);
+    }
+    Set(0, 6); s._M_finish = g_old; s._M_start = g_old + 1; s._M_end_of_storage = g_old + 9;     // a size beyond the greatest (-1): the length error, and nothing after it
+    if (setjmp(g_jump) == 0) { s.push_back(1); CHECK(!"came back"); }
+    CHECK(strcmp(g_log, "E") == 0 && g_this == &s && s._M_finish == g_old && s._M_start == g_old + 1 && g_old[0] == 0 && g_old[1] == 0xCDCD);
+    printf("0099cc80_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,51 @@
+addr       parity           behav  name
+004b1d30   RELOCATION_MATCH PASS   SetQuestAsCompleted
+00786580   WARN STANDIN_LEAF ?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z (catalog CSkeletalMorph::ClearByTag; names another function)
+00786580   RELOCATION_MATCH PASS   ClearByTag
+008185b0   WARN STANDIN_LEAF ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x28da8249@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x28da8249@@JJ@Z (catalog ::; names another function)
+008185b0   RELOCATION_MATCH PASS   ::
+00870370   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00870370   RELOCATION_MATCH PASS   resize
+008a9db0   RELOCATION_MATCH PASS   AddRumourCategory
+009ad350   RELOCATION_MATCH PASS   GetPDefClassInfo
+00910da0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 7
+  004b1d30 RELOCATION_MATCH CQuestManager::?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z
+  00786580 RELOCATION_MATCH CSkeletalMorph::?ClearSkeletalMorphs@CTCSkeletalMorph@@QAEXJ@Z
+  008185b0 RELOCATION_MATCH ::??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x09b2838e@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x09b2838e@@JJ@Z
+  00870370 RELOCATION_MATCH CSmallVector<Entry9>::?resize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXJABVCEntry@CThingComponentSet@@@Z
+  008a9db0 RELOCATION_MATCH CGameScriptInterface::?AddRumourCategory@CGameScriptInterface@@UBEXABVCCharString@@@Z
+  009ad350 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
+  00910da0 RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::?IsRunnable@CAIStateGroup_MinionGuardHeardYellForHelp@@UAE_NXZ
+addr       parity           behav  name
+004b2280   RELOCATION_MATCH PASS   SetQuestAsFailed
+008158d0   RELOCATION_MATCH PASS   GetCylinderBaseAndTop
+0086bb60   RELOCATION_MATCH PASS   AddSkeletalMorph
+0087aa10   RELOCATION_MATCH PASS   CTanMethod>
+00910df0   RELOCATION_MATCH PASS   Update
+004b02f0   RELOCATION_MATCH PASS   RemoveAvailableQuestCardType
+
+WINS: 6
+  004b2280 RELOCATION_MATCH CQuestManager::?SetQuestAsFailed@CQuestManager@@QAE_NABVCCharString@@_NABVCWideString@@1@Z
+  008158d0 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetCylinderBaseAndTop@CPhysicalPrimitiveCylinder@NHitLocations@@QBEXABVCThing@@AAVC3DVector@@1@Z
+  0086bb60 RELOCATION_MATCH CRandomAppearanceMorph::?AddSkeletalMorph@CRandomAppearanceMorph@@QAEXKABVCCharString@@_N@Z
+  0087aa10 RELOCATION_MATCH NMaths::??$GetRootsNumerically@VCTanMethod@?A0xedabe112@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0xedabe112@@JJ@Z
+  00910df0 RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::?Update@CAIStateGroup_MinionGuardHeardYellForHelp@@UAEXXZ
+  004b02f0 RELOCATION_MATCH CQuestManager::?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z
+addr       parity           behav  name
+0077f270   WARN STANDIN_LEAF ?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z (catalog CVectorMap_TargetPoints::Add; names another function)
+0077f270   RELOCATION_MATCH PASS   Add
+00816410   RELOCATION_MATCH PASS   GetClosestPointToPos2D
+008702d0   MATCH            PASS   CEntry
+0087aff0   RELOCATION_MATCH PASS   CCotMethod>
+0099cc80   RELOCATION_MATCH PASS   push_back
+00910d50   RELOCATION_MATCH PASS   FindYellForHelpEvent
+
+WINS: 6
+  0077f270 RELOCATION_MATCH CVectorMap_TargetPoints::?Insert@?$CVectorMap@VCCharString@@VC3DVector@@V?$CKeyPairCompareLess@VCCharString@@VC3DVector@@@@@@QAEXABVCCharString@@ABVC3DVector@@@Z
+  00816410 RELOCATION_MATCH NHitLocations::CPhysicalPrimitiveCylinder::?GetClosestPointToPos2D@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AVC3DVector@@ABVCThing@@ABV3@AAV3@@Z
+  008702d0 MATCH _global::??0CEntry@CThingComponentSet@@QAE@XZ
+  0087aff0 RELOCATION_MATCH NMaths::??$GetRootsNumerically@VCCotMethod@?A0x142e7368@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x142e7368@@JJ@Z
+  0099cc80 RELOCATION_MATCH std::basic_string<unsigned short>::?push_back@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXG@Z
+  00910d50 RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@AAEPBVCMessageEvent@@XZ

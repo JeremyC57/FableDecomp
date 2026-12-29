@@ -2,6 +2,7 @@
 // Leaf: ?Update@CAIStateGroup_MinionGuardHeardYellForHelp@@UAEXXZ
 // Retail: 00910df0,500 bytes; thiscall virtual.
 // Flags: none
+// One unit with 0x00910D50 FindYellForHelpEvent and 0x00910DA0 IsRunnable, whose rows include this file: both callers have the finder inline.
 #define FABLE_RETAIL_YELLFORHELP_UPDATE
 #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_BASE_OBJECT
@@ -61,6 +62,10 @@
 const CMessageEvent* CAIStateGroup_MinionGuardHeardYellForHelp::FindYellForHelpEvent()
 {
  return PeekWorld().GetMessageEventManager().FindMostRecentMessage(GFFilter_Bind3(CMessageEventFilter_IsOfType((EMessageEventType)11),CMessageEventFilter_IsOriginatorAlive(),CMessageEventFilter_CanBeSeenOrHeard(GetCreature())));
+}
+bool CAIStateGroup_MinionGuardHeardYellForHelp::IsRunnable()
+{
+ return FindYellForHelpEvent()?true:false;
 }
 void CAIStateGroup_MinionGuardHeardYellForHelp::Update()
 {

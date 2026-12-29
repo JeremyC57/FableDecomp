@@ -1,0 +1,9 @@
+??$_Destroy@PAVCActiveRead@CFileInstaller@@@std@@YAXPAPAVCActiveRead@CFileInstaller@@@Z
+??$_Destroy@VCActiveFile@CFileInstaller@@@std@@YAXPAVCActiveFile@CFileInstaller@@@Z
+??$_Destroy@VCPendingWrite@CFileInstaller@@@std@@YAXPAVCPendingWrite@CFileInstaller@@@Z
+??1?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@XZ
+?clear@?$_List_base@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXXZ
+?clear@?$_List_base@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCActiveFile@CFileInstaller@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@I@Z

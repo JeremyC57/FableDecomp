@@ -1,0 +1,6 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+?GetAsCArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEPAVCEntry@CThingComponentSet@@XZ
+?GetByteSize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ
+?GetZeroSizeArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEPAVCEntry@CThingComponentSet@@XZ
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ

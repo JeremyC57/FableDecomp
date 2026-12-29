@@ -1,0 +1,7 @@
+# leaf ??1?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCInputEvent@@@std@@QAEXPAVCInputEvent@@I@Z
+EQ	EQ	009f61c0	c	pickany	30	30	n	n	??_GCInputEvent@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCInputEvent@@@std@@YAXPAVCInputEvent@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCInputEvent@@@std@@YAXPAVCInputEvent@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCInputEvent@@@std@@YAXPAVCInputEvent@@0@Z

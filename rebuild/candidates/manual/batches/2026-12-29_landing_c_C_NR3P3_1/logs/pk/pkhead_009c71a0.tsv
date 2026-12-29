@@ -1,0 +1,16 @@
+# leaf ?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCActiveFile@CFileInstaller@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@$$CBVCFileInfo@CFileInstaller@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCPendingWrite@CFileInstaller@@@std@@YAXPAVCPendingWrite@CFileInstaller@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCActiveRead@CFileInstaller@@@std@@YAXPAPAVCActiveRead@CFileInstaller@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXXZ
+EQ	EQ	009c6730	a2	pickany	62	62	n	n	??1?$_List_base@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+EQ	EQ	009c67d0	a2	pickany	62	62	n	n	??1?$_List_base@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+NEQ	NEQ	009c6730	b,c	pickany	5	62	n	n	??1?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE@XZ
+NEQ	NEQ	009c67d0	b,c	pickany	5	62	n	n	??1?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE@XZ
+EQ	EQ	009c6de0	a2,b	pickany	79	79	n	n	??1CActiveFile@CFileInstaller@@QAE@XZ
+EQ	EQ	009c6ee0	b,c	pickany	30	30	n	n	??_GCActiveFile@CFileInstaller@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCActiveFile@CFileInstaller@@@std@@YAXPAVCActiveFile@CFileInstaller@@@Z

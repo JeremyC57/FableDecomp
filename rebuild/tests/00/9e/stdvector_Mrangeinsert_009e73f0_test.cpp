@@ -1,117 +1,59 @@
-// Behaviour test for 0x009E73F0 vector<pair<CCharString, CSymbolInfo> >::_M_range_insert (STLport forward range insert, destroying the old block).
+// Behaviour test for 0x009E73F0 std::vector<std::pair<CCharString, CSymbolMap::CSymbolInfo> >::_M_range_insert(pos, first, last, tag), linked with the row object: every
+// size, place, range length and spare room up to 5, compared with a plain list. The stubs of CCharString note which strings are alive: a string is built only in raw
+// memory, assigned and destroyed only while it lives, and at the end the strings of the vector and of the range live and no others.
 #include <cstdio>
-#include <cstdlib>
-#include <new>
-
-static int g_live = 0;
-struct CSubDefInfo { unsigned int Index; unsigned int Count; unsigned int Val; };   // stands in for CSymbolInfo
-struct Pair {
-    unsigned int first;
-    CSubDefInfo second;
-    Pair(unsigned int a, const CSubDefInfo& b) : first(a), second(b) { ++g_live; }
-    Pair(const Pair& o) : first(o.first), second(o.second) { ++g_live; }
-    ~Pair() { --g_live; }
-};
-
-template <class T> T* UninitCopy(const T* first, const T* last, T* result)
+#include <cstring>
+static bool g_ok = true; static int g_live = 0, g_mallocs = 0, g_frees = 0; static unsigned int g_size = 0; static void* g_freed = 0;
+static unsigned long g_heap[4096]; static unsigned int g_used = 0;                    // room for the blocks of one case
+static unsigned long g_start[0x40000]; static unsigned int g_started = 0;             // room for the start-up code, which calls malloc too
+static unsigned char g_alive[4096]; static bool g_count = false;
+extern "C" void* __cdecl malloc(unsigned int size)    // 0x00BFEA0E
 {
-    for (; first != last; ++first, ++result) new (result) T(*first);
-    return result;
+    unsigned int words = (size + 3) / 4 + 2;
+    if (!g_count) { if (g_started + words > 0x40000) return 0; g_started += words; return g_start + g_started - words; }
+    if (g_used + words > 4096) return 0;
+    ++g_mallocs; g_size = size; g_used += words; return g_heap + g_used - words;
 }
-template <class T> T* CopyBackward(const T* first, const T* last, T* result)
-{
-    for (int n = (int)(last - first); n > 0; --n) *--result = *--last;
-    return result;
+extern "C" void __cdecl free(void* p) { if (g_count) { ++g_frees; g_freed = p; } }    // 0x00BFEA14
+class CCharString { public: long Text; CCharString(const CCharString& other); ~CCharString(); const CCharString& operator=(const CCharString& other); };
+static unsigned char& Alive(const CCharString* s) { long d = (const unsigned long*)s - g_heap; if (d < 0 || d >= 4096) { g_ok = false; d = 4095; } return g_alive[d]; }
+CCharString::CCharString(const CCharString& other) { g_ok &= Alive(&other) == 1 && Alive(this) == 0; Text = other.Text; Alive(this) = 1; ++g_live; }
+CCharString::~CCharString() { g_ok &= Alive(this) == 1; Alive(this) = 0; Text = -1; --g_live; }
+const CCharString& CCharString::operator=(const CCharString& other) { g_ok &= Alive(&other) == 1 && Alive(this) == 1; Text = other.Text; return *this; }
+class CSymbolMap { public: class CSymbolInfo { public: CCharString GroupName; CCharString EntryName; long Val; }; };
+namespace std {
+struct forward_iterator_tag { };
+template <class A, class B> struct pair { A first; B second; };
+template <class T> class allocator;
+template <class T, class A> class vector { public: T* First; T* Last; T* End; template <class I> void _M_range_insert(I position, I first, I last, const forward_iterator_tag& tag); };   // the row
 }
-template <class T> T* Copy(const T* first, const T* last, T* result)
+typedef std::pair<CCharString, CSymbolMap::CSymbolInfo> TEntry;
+typedef std::vector<TEntry, std::allocator<TEntry> > TVector;
+static void Put(TEntry* e, long id) { long* w = (long*)e; w[0] = id; w[1] = id + 1000; w[2] = id + 2000; w[3] = id + 3000; for (int i = 0; i < 3; ++i) Alive((CCharString*)(w + i)) = 1; g_live += 3; }
+static bool Is(const TEntry* e, long id) { const long* w = (const long*)e; return w[0] == id && w[1] == id + 1000 && w[2] == id + 2000 && w[3] == id + 3000; }
+
+static bool Run(int size, int at, int n, int spare)
 {
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-
-template <class T> struct Vec {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_range_insert(T* pos, const T* first, const T* last)
-    {
-        if (first != last) {
-            unsigned int n = (unsigned int)(last - first);
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= n) {
-                const unsigned int elems_after = (unsigned int)(_M_finish - pos);
-                T* old_finish = _M_finish;
-                if (elems_after > n) {
-                    UninitCopy(_M_finish - n, _M_finish, _M_finish);
-                    _M_finish += n;
-                    CopyBackward<T>(pos, old_finish - n, old_finish);
-                    Copy(first, last, pos);
-                } else {
-                    const T* mid = first + elems_after;
-                    UninitCopy(mid, last, _M_finish);
-                    _M_finish += n - elems_after;
-                    UninitCopy<T>(pos, old_finish, _M_finish);
-                    _M_finish += elems_after;
-                    Copy(first, mid, pos);
-                }
-            } else {
-                const unsigned int old_size = size();
-                const unsigned int len = old_size + (old_size < n ? n : old_size);
-                T* new_start = len != 0 ? (T*)std::malloc(len * sizeof(T)) : 0;
-                T* new_finish = UninitCopy<T>(_M_start, pos, new_start);
-                new_finish = UninitCopy(first, last, new_finish);
-                new_finish = UninitCopy<T>(pos, _M_finish, new_finish);
-                for (T* d = _M_start; d != _M_finish; ++d) d->~T();
-                if (_M_start) std::free(_M_start);
-                _M_start = new_start;
-                _M_finish = new_finish;
-                _M_end_of_storage = new_start + len;
-            }
-        }
-    }
-};
-
-static Pair P(unsigned int k) { CSubDefInfo i; i.Index = k * 10; i.Count = k * 100; i.Val = k; return Pair(k, i); }
-
-static int Check(const Vec<Pair>& v, const unsigned int* want, unsigned int n, unsigned int cap)
-{
-    if (v.size() != n || (unsigned int)(v._M_end_of_storage - v._M_start) != cap) return 0;
-    for (unsigned int i = 0; i < n; ++i)
-        if (v._M_start[i].first != want[i] || v._M_start[i].second.Index != want[i] * 10 ||
-            v._M_start[i].second.Count != want[i] * 100) return 0;
-    return 1;
-}
-
-static void Make(Vec<Pair>& v, unsigned int n, unsigned int cap)
-{
-    v._M_start = (Pair*)std::malloc(cap * sizeof(Pair));
-    for (unsigned int i = 0; i < n; ++i) new (v._M_start + i) Pair(P(i + 1));
-    v._M_finish = v._M_start + n;
-    v._M_end_of_storage = v._M_start + cap;
+    int i; g_live = 0; g_mallocs = g_frees = 0; g_freed = 0; g_ok = true; memset(g_alive, 0, sizeof(g_alive));
+    TEntry* range = (TEntry*)g_heap; TEntry* block = range + 6; g_used = 4 * (6 + size + spare + 1);
+    TVector v; v.First = block; v.Last = block + size; v.End = block + size + spare;
+    for (i = 0; i < size; ++i) Put(block + i, 10 + i);
+    for (i = 0; i < n; ++i) Put(range + i, 50 + i);
+    g_count = true; v._M_range_insert(block + at, range, range + n, std::forward_iterator_tag()); g_count = false;
+    bool ok = g_ok && v.Last - v.First == size + n && g_live == 3 * (size + n + n);
+    if (n <= spare) ok = ok && v.First == block && v.End == block + size + spare && g_mallocs == 0 && g_frees == 0;             // in place
+    else { int len = size + (size > n ? size : n); ok = ok && v.First != block && v.End - v.First == len && g_mallocs == 1 && g_size == (unsigned int)len * 16 && g_frees == 1 && g_freed == block; }   // a new block
+    for (i = 0; ok && i < size + n; ++i) ok = Is(v.First + i, i < at ? 10 + i : i < at + n ? 50 + i - at : 10 + i - n);
+    for (i = 0; ok && i < n; ++i) ok = Is(range + i, 50 + i);                                                                   // the range is only read
+    return ok;
 }
 
 int main()
 {
-    Pair src[3] = { P(7), P(8), P(9) };
-    int ok = 1;
-    Vec<Pair> v;
-    Make(v, 4, 8);                                       // in place, elems_after 3 > n 2
-    v._M_range_insert(v._M_start + 1, src, src + 2);
-    { unsigned int w[] = { 1, 7, 8, 2, 3, 4 }; ok &= Check(v, w, 6, 8); }
-    for (Pair* d = v._M_start; d != v._M_finish; ++d) d->~Pair();
-    std::free(v._M_start);
-    Make(v, 4, 8);                                       // in place, elems_after 1 <= n 3
-    v._M_range_insert(v._M_start + 3, src, src + 3);
-    { unsigned int w[] = { 1, 2, 3, 7, 8, 9, 4 }; ok &= Check(v, w, 7, 8); }
-    for (Pair* d = v._M_start; d != v._M_finish; ++d) d->~Pair();
-    std::free(v._M_start);
-    Make(v, 2, 3);                                       // reallocate: 2 + max(2, 3) = 5
-    v._M_range_insert(v._M_start + 1, src, src + 3);
-    { unsigned int w[] = { 1, 7, 8, 9, 2 }; ok &= Check(v, w, 5, 5); }
-    v._M_range_insert(v._M_start, src, src);             // empty range: untouched
-    { unsigned int w[] = { 1, 7, 8, 9, 2 }; ok &= Check(v, w, 5, 5); }
-    std::free(v._M_start);
-    for (Pair* d = v._M_start; d != v._M_finish; ++d) d->~Pair();
-    if (g_live != 3) ok = 0;                             // only src[3] remains alive
-    if (!ok) { std::printf("009e73f0_TEST FAIL\n"); return 1; }
-    std::printf("009e73f0_TEST PASS\n");
-    return 0;
+    int cases = 0, bad = 0;
+    for (int size = 0; size <= 5; ++size) for (int at = 0; at <= size; ++at) for (int n = 0; n <= 5; ++n) for (int spare = 0; spare <= 5; ++spare)
+        if (size + spare > 0) { ++cases; if (!Run(size, at, n, spare)) ++bad; }
+    bool ok = sizeof(TEntry) == 16 && bad == 0 && cases == 750;
+    std::printf(ok ? "009e73f0_TEST PASS\n" : "009e73f0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

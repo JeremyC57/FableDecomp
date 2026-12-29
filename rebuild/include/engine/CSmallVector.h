@@ -46,6 +46,15 @@ public:
     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
     T* begin() { return Start; }
     T* end() { return Start + Size; }
+#ifdef FABLE_RETAIL_CSMALLVECTOR_CARRAY
+    // Opt-in (row 0x008707A0 CThingComponentSet::TransferBinaryIn): FableWin.pdb ?GetAsCArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEPAVCEntry@CThingComponentSet@@XZ,
+    // ?GetByteSize@..QBEJXZ and ?GetZeroSizeArray@..IAEPAVCEntry@CThingComponentSet@@XZ, inline in retail: an empty vector gives its own address. Members only: no layout change.
+    T* GetAsCArray() { return Size > 0 ? Start : GetZeroSizeArray(); }
+    long GetByteSize() const { return Size * sizeof(T); }
+protected:
+    T* GetZeroSizeArray() { return (T*)this; }
+public:
+#endif
 #ifdef FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
     // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
     // ?size@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ and ??A?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEABVCEntry@CThingComponentSet@@K@Z,

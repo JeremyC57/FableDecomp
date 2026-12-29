@@ -62,6 +62,18 @@ public:
     // pushes the record's address, 0x00416F79 `lea eax,[ebp-40h] ; push eax`). Declaration only.
     void UpdateChecksum(long time_stamp, const CChecksum& checksum);    // 0x009F4A90
 #endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_KEYBOARDQUEUE
+    // Opt-in (row 0x009F50A0): ?IsKeyboardEventInQueue@CInputManager@@QBE_NW4EInputEventType@@W4EInputKey@@AAVCInputEvent@@@Z in all three PDBs.
+    // Declaration only; the includer includes engine/CInputEvent.h first.
+    bool IsKeyboardEventInQueue(EInputEventType type, EInputKey key, CInputEvent& event) const;             // 0x009F50A0
+#endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_EVENTQUEUE
+    // Opt-in (rows 0x009F4D40, 0x009F5D70): declarations with the names and the access of Ego_r.pdb / FableWin.pdb, no layout change.
+protected:
+    bool IsEventInQueue(const CInputEvent& event) const;                 // 0x009F4D40
+    void LoadAllEventPackages(const class CVersion& version, class CAFile& file);   // 0x009F5D70
+public:
+#endif
 #if defined(FABLE_RETAIL_CINPUTMANAGER_UPDATE_PASS29)
 protected:
     bool AddEventToStore(const CInputEvent&);

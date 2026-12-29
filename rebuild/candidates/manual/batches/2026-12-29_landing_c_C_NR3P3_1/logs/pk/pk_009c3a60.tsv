@@ -1,0 +1,4 @@
+# leaf ?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEPAVCBufferChunk@CFileInstaller@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCBufferChunk@CFileInstaller@@@@QAEAAVCBufferChunk@CFileInstaller@@I@Z

@@ -1,0 +1,4 @@
+# leaf ??$__copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShape@NShape@@@@QAEXXZ
+EQ	EQ	00763d30	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCShape@NShape@@@@QAEXPAVCShape@NShape@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00764400	b,c	pickany	72	72	n	n	??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z

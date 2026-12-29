@@ -1,10 +1,22 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-struct SIcons { unsigned char _pad[0x18]; long m_iconA, m_iconB, m_iconC, m_iconD, m_iconE; }; static SIcons g_icons; struct CGuiDef { unsigned char _pad[0x958]; SIcons* m_pMarkerIcons; }; static CGuiDef g_def; static CGuiDef* PeekGuiDef() { g_def.m_pMarkerIcons = &g_icons; return &g_def; }
-struct CMarkerInfo { unsigned char _pad[8]; long m_icon; bool IsRotatedOnMap() { SIcons* icons = PeekGuiDef()->m_pMarkerIcons; if (m_icon == icons->m_iconE || m_icon == icons->m_iconA || m_icon == icons->m_iconB || m_icon == icons->m_iconC || m_icon == icons->m_iconD) return false; return true; } };
-
-int main() {
-    g_icons.m_iconA = 1; g_icons.m_iconB = 2; g_icons.m_iconC = 3; g_icons.m_iconD = 4; g_icons.m_iconE = 5; CMarkerInfo m; m.m_icon = 7; if (!m.IsRotatedOnMap()) { std::printf("0082a230_TEST FAIL\n"); return 1; } for (long i = 1; i <= 5; ++i) { m.m_icon = i; if (m.IsRotatedOnMap()) { std::printf("0082a230_TEST FAIL\n"); return 1; } }
-    std::printf("0082a230_TEST PASS\n"); return 0;
+// Behaviour test for 0x0082A230 CMiniMapDisplay::CMarkerInfo::IsRotatedOnMap() const, linked with the row's object (the test only declares the function): a marker
+// is not rotated if its graphic (+8) is one of the numbers 6 to 10 of the marker graphics in the GUI definition (+0x958).
+#include <stdio.h>
+#include <string.h>
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s, %d\n", __LINE__, #c, i); return 1; } } while (0)
+class CPlayerGuiDef { public: unsigned char Data[0x958]; const long* First; const long* Last; const long* End; };
+static CPlayerGuiDef g_def; static int g_asked = 0;
+class CPlayerGui { public: static const CPlayerGuiDef& __fastcall PeekGuiDef(); };
+const CPlayerGuiDef& __fastcall CPlayerGui::PeekGuiDef() { ++g_asked; return g_def; }                                // 0x00438570
+class CMiniMapDisplay { public: class CMarkerInfo { public: long Pad[2]; long Graphic; long Pad2[5]; bool IsRotatedOnMap() const; }; };
+int main()
+{
+    int i; static long graphics[14]; for (i = 0; i < 14; ++i) graphics[i] = 100 + i * 7;
+    memset(&g_def, 0x5A, sizeof(g_def)); g_def.First = graphics; g_def.Last = g_def.End = graphics + 14;
+    for (i = 0; i < 300; ++i) {
+        CMiniMapDisplay::CMarkerInfo m, before; memset(&m, 0x5A, sizeof(m)); m.Graphic = i; before = m;
+        bool fixed = i == 142 || i == 149 || i == 156 || i == 163 || i == 170;                                         // the numbers 6, 7, 8, 9 and 10
+        CHECK(m.IsRotatedOnMap() == !fixed && memcmp(&m, &before, sizeof(m)) == 0 && g_asked == i + 1);
+    }
+    printf("0082a230_TEST PASS\n");
+    return 0;
 }

@@ -1,0 +1,81 @@
+addr       parity           behav  name
+004b02f0   RELOCATION_MATCH PASS   RemoveAvailableQuestCardType
+007f9ff0   RELOCATION_MATCH PASS   __unguarded_partition<CThing **, CThing *, CThingCompare_BestForTargeting2>
+0082a230   RELOCATION_MATCH PASS   IsRotatedOnMap
+00870750   WARN RELOC_NAME: ?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z -> 00870480 labelled 'CThingComponentSet::Add'
+00870750   RELOCATION_MATCH PASS   Add
+008fe983   RELOCATION_MATCH PASS   CIntelligentPointer
+009959f0   RELOCATION_MATCH PASS   WriteString
+009ad580   RELOCATION_MATCH PASS   GetPDefClassInfo
+009c4f20   RELOCATION_MATCH PASS   ProcessAlways
+009e73f0   WARN RELOC_NAME: ??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABU__false_type@0@@Z -> 009e6270 labelled '_global::UninitCopy_PairCharStringSymbolInfo_009e6270'
+009e73f0   WARN RELOC_NAME: ??$__copy_backward@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z -> 009e6410 labelled 'std::__copy_backward<struct_std::pair<class_CCharString,_class_CSymbolMap::CSymbolInfo>_*,_struct_std::pair<class_CCharString,_class_CSymbolMap::CSymbolInfo>_*,_int>'
+009e73f0   RELOCATION_MATCH PASS   _M_range_insert
+009f50a0   RELOCATION_MATCH PASS   IsKeyboardEventInQueue
+008702d0   MATCH            PASS   CEntry
+
+WINS: 11
+  004b02f0 RELOCATION_MATCH CQuestManager::?RemoveAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@@Z
+  007f9ff0 RELOCATION_MATCH std::??$__unguarded_partition@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIPAPAVCThing@@PAPAV1@0PAV1@VCThingCompare_BestForTargeting2@@@Z
+  0082a230 RELOCATION_MATCH CMarkerInfo::?IsRotatedOnMap@CMarkerInfo@CMiniMapDisplay@@QBE_NXZ
+  00870750 RELOCATION_MATCH CThingComponentSet::?Add@CThingComponentSet@@QAEXABVCCharString@@_N@Z
+  008fe983 RELOCATION_MATCH CIntelligentPointer<const CThingTrackNode>::??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@XZ
+  009959f0 RELOCATION_MATCH CDataOutputStream::?WriteString@CDataOutputStream@@QAEXABVCCharString@@@Z
+  009ad580 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@ABVCCharString@@@Z
+  009c4f20 RELOCATION_MATCH CFileInstaller::?ProcessAlways@CFileInstaller@@IAEXXZ
+  009e73f0 RELOCATION_MATCH std::vector::??$_M_range_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@00ABUforward_iterator_tag@1@@Z
+  009f50a0 RELOCATION_MATCH CInputManager::?IsKeyboardEventInQueue@CInputManager@@QBE_NW4EInputEventType@@W4EInputKey@@AAVCInputEvent@@@Z
+  008702d0 MATCH _global::??0CEntry@CThingComponentSet@@QAE@XZ
+addr       parity           behav  name
+007646c0   RELOCATION_MATCH PASS   Move_CountedPointer_007646c0
+008124a0   RELOCATION_MATCH PASS   CIntelligentPointer
+0083af60   WARN STANDIN_LEAF ?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ (catalog CThing::GetPBaseDef; names another function)
+0083af60   MATCH            PASS   GetPBaseDef
+008707a0   RELOCATION_MATCH PASS   TransferBinaryIn
+00910d50   RELOCATION_MATCH PASS   FindYellForHelpEvent
+00995a20   RELOCATION_MATCH PASS   WriteStringNewLine
+009c3a60   MATCH            PASS   AllocateBuffer
+009c71a0   RELOCATION_MATCH PASS   clear
+009ecc70   RELOCATION_MATCH PASS   ConsoleAddKeyBinding
+009f5d70   WARN RELOC_NAME: ??1CInputEventPackage@@QAE@XZ -> 009f6a70 labelled 'std::vector<CInputEvent, std::allocator<CInputEvent>>::~vector'
+009f5d70   RELOCATION_MATCH PASS   LoadAllEventPackages
+009ad350   RELOCATION_MATCH PASS   GetPDefClassInfo
+
+WINS: 11
+  007646c0 RELOCATION_MATCH _global::??$__copy@PAV?$CCountedPointer@VCShape@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCShape@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008124a0 RELOCATION_MATCH CIntelligentPointer<const CThingAICreature>::??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@ABV0@@Z
+  0083af60 MATCH CThing::?GetPHitMaterialDef@CHitParameters@@QBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+  008707a0 RELOCATION_MATCH CThingComponentSet::?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z
+  00910d50 RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::?FindYellForHelpEvent@CAIStateGroup_MinionGuardHeardYellForHelp@@AAEPBVCMessageEvent@@XZ
+  00995a20 RELOCATION_MATCH CDataOutputStream::?WriteStringNewLine@CDataOutputStream@@QAEXABVCCharString@@@Z
+  009c3a60 MATCH CFileInstaller::?AllocateBuffer@CFileInstaller@@IAEPAVCBufferChunk@1@_N@Z
+  009c71a0 RELOCATION_MATCH std::_List_base::?clear@?$_List_base@VCActiveFile@CFileInstaller@@V?$allocator@VCActiveFile@CFileInstaller@@@std@@@std@@QAEXXZ
+  009ecc70 RELOCATION_MATCH CConsole::?ConsoleAddKeyBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009f5d70 RELOCATION_MATCH CInputManager::?LoadAllEventPackages@CInputManager@@IAEXABVCVersion@@AAVCAFile@@@Z
+  009ad350 RELOCATION_MATCH CDefinitionManager::?GetPDefClassInfo@CDefinitionManager@@IAEPAVCDefClassInfo@1@K@Z
+addr       parity           behav  name
+007e35f0   WARN STANDIN_LEAF ?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z (catalog CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion; names another function)
+007e35f0   MATCH            PASS   AskHeroQuestion
+00812550   RELOCATION_MATCH PASS   CIntelligentPointer
+00870480   WARN STANDIN_LEAF ?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z (catalog CThingComponentSet::Add; names another function)
+00870480   RELOCATION_MATCH PASS   Add
+0089b530   RELOCATION_MATCH PASS   IsWearingHairstyle
+00910da0   RELOCATION_MATCH PASS   IsRunnable
+00995a80   RELOCATION_MATCH PASS   WritePresizedString
+009c3ae0   RELOCATION_MATCH PASS   ProcessActiveFileForRead
+009c7eb0   RELOCATION_MATCH PASS   UnloadResource
+009f4d40   RELOCATION_MATCH PASS   IsEventInQueue
+009f6a70   WARN STANDIN_LEAF ??1CInputEventPackage@@QAE@XZ (catalog std::vector<CInputEvent, std::allocator<CInputEvent>>::~vector; names another function)
+009f6a70   RELOCATION_MATCH PASS   ~vector
+
+WINS: 10
+  007e35f0 MATCH CScriptGameResourceObjectScriptedThingBase::?SetPos@CTCAtmosPlayer@@QAEXABVC3DVector@@@Z
+  00812550 RELOCATION_MATCH CIntelligentPointer<const CThingAICreature>::??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@PBVCThingAICreature@@@Z
+  00870480 RELOCATION_MATCH CThingComponentSet::?push_back@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEXABVCEntry@CThingComponentSet@@@Z
+  0089b530 RELOCATION_MATCH CGameScriptInterface::?IsWearingHairstyle@CGameScriptInterface@@UBE_NAAVCScriptThing@@ABVCCharString@@@Z
+  00910da0 RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::?IsRunnable@CAIStateGroup_MinionGuardHeardYellForHelp@@UAE_NXZ
+  00995a80 RELOCATION_MATCH CDataOutputStream::?WritePresizedString@CDataOutputStream@@QAEXABVCCharString@@@Z
+  009c3ae0 RELOCATION_MATCH CFileInstaller::?ProcessActiveFileForRead@CFileInstaller@@IAEXAAVCActiveFile@1@@Z
+  009c7eb0 RELOCATION_MATCH NGameText::CGroupEntry::?UnloadResource@CGroupEntry@NGameText@@UAE_NXZ
+  009f4d40 RELOCATION_MATCH CInputManager::?IsEventInQueue@CInputManager@@IBE_NABVCInputEvent@@@Z
+  009f6a70 RELOCATION_MATCH std::vector::??1CInputEventPackage@@QAE@XZ

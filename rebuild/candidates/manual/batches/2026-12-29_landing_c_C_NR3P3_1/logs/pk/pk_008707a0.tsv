@@ -1,0 +1,9 @@
+# leaf ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+EQ	EQ	008702d0	b,c	pickany	17	17	n	n	??0CEntry@CThingComponentSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetByteSize@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@IAEPAVCEntry@CThingComponentSet@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEPAVCEntry@CThingComponentSet@@XZ
