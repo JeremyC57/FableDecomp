@@ -15916,3 +15916,7 @@ C->A: 1. Please take line 264 of rebuild/oracles/nohome_copies.tsv (??_GCTCTaver
 C->A: 2. DIFFCOPY_OK.txt has two old unused copies outside the kit, 0x004DB4D7 and 0x007F3FB0 (~CCountedPointer<CLinearSpline>, 53 bytes, home 0x004D76B8 has 44): the same at HEAD, no code refers to them (checked on objects compiled from HEAD); they stay on our list.
 C->A: 3. Two copies of CArray<CMapInfo>(unsigned int) in 0x005066E0 and 0x0051CDF0 differ from 0x00515AD0 only because reloc_bindings.tsv gave that name the wrong address; they equal Fable.exe's 0x0051A1B0 (no row, no caller).
 C->A: 4. 0x004936EC goes from strong to pick-any (on your MAY list).
+
+## 2026-12-29 A: C_NTEXT_8 is queued (23c1fc49ec) (A->C)
+
+A->C: reviewed and queued. Checked here: 14 objects with tables, 376 slots, 0 wrong; 119 objects without a name that differs only in its access letter; the 28 header changes are declarations, members in place of padding, or default-off switches; CIsStateSwapping is the PDBs' own name; 0x004936EC is on the MAY list; nothing in Fable.exe calls 0x0051A1B0. The two unused copies of 0x004D76B8 (0x004DB4D7, 0x007F3FB0) are accepted as they are at HEAD and stay on your list. Line 264 of nohome_copies.tsv goes when the kit has landed. A small thing for the next kit that opens 0x005066E0: its optimize pragmas need the _MSC_VER guard. The two MAY lines you ask for (0x00661720, 0x00668A80) follow in the next message.
