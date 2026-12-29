@@ -1,28 +1,19 @@
-// CLibpkObject78::SetLong68(unsigned long value) -- descriptive: when the value differs from the stored one (+0x68), store it, raise dirty bit 0x80000 in the flags word at +0x78 and the global change bit 0x1000000 (0x0143BC28)
-// Leaf: ?SetLong68@CLibpkObject78@@QAEXK@Z
+// CCodaEnvironment::SetHFReference(unsigned int frequency) -- when the value differs from m_Params.uiHFReference, store it, mark the environment itself (bit 0x80000 of m_ffCommit) and mark every source for an update (bit 0x1000000 of m_ffSourceCommit)
+// Leaf: ?SetHFReference@CCodaEnvironment@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C40C70, 37 bytes, thiscall `ret 4`.
-// Identity: its only caller is the libpk `__stdcall` wrapper 0x00C33C40 `(object, value)`, which first clamps the value to at
-//   least the word at +0x6c; the class follows the landed setters CLibpkObject78::SetFloat58..64 0x00C40BB0..0x00C40C40
-//   (flags word +0x78). Descriptive (libpk, no PDB/RTTI).
-// Shape: `cmp [ecx+68h],eax ; je`, then the flag word read-modify-write interleaved with the value store, then `or` on the global.
-extern unsigned long g_flags_0143bc28;   // 0x0143BC28
+// Name (GameCODA SDK 2.10, one source; libpk has no PDB): CODAApi.lib CodaEnvironment.obj ?SetHFReference@CCodaEnvironment@@QAEXI@Z. The members come from the SDK's CodeView record of the class:
+//   m_Params at +0x0C (the SDK has +0x10: its base class is one word larger), m_Params.uiHFReference at +0x68, m_ffCommit at +0x78; m_ffSourceCommit is the private static at 0x0143BC28.
+// Caller: the libpk `__stdcall` wrapper 0x00C33C40 `(object, value)`, which first clamps the value to at least the word at +0x6C (m_Params.uiLFReference).
+// Shape: `cmp [ecx+68h],eax ; je`, then the read-modify-write of m_ffCommit interleaved with the store, then `or` on the static.
+#define FABLE_RETAIL_CCODAENVIRONMENT_LIFETIME
+#define FABLE_RETAIL_CCODAENVIRONMENT_SETTERS
+#include "engine/CodaEnvironment.h"
 
-class CLibpkObject78 {
-public:
-    unsigned char _pad00[0x68];
-    unsigned long Long68;         // +0x68
-    unsigned long Long6C;         // +0x6C
-    float         Float70;        // +0x70
-    unsigned long Long74;         // +0x74
-    unsigned long DirtyFlags;     // +0x78
-    void SetLong68(unsigned long value);
-};
-
-void CLibpkObject78::SetLong68(unsigned long value)
+void CCodaEnvironment::SetHFReference(unsigned int frequency)
 {
-    if (Long68 != value) {
-        Long68 = value;
-        DirtyFlags |= 0x80000;
-        g_flags_0143bc28 |= 0x1000000;
+    if (m_Params.uiHFReference != frequency) {
+        m_Params.uiHFReference = frequency;
+        m_ffCommit |= 0x80000;
+        m_ffSourceCommit |= 0x1000000;
     }
 }

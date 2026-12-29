@@ -1,0 +1,7 @@
+# leaf ?HomeUsersAreAsleep@CTCVillage@@AAE_NPAVCThingBuilding@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CPeopleList@@QBEPAUSPeopleNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CPeopleList@@QBEPAUSPeopleNode@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z

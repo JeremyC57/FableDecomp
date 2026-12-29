@@ -1,105 +1,92 @@
-// Behaviour test for CTCVillage::~CTCVillage (0x0065B598): every live villager with a village-member component gets
-// SetPVillage(0), dead villagers are skipped, the village def is released (destroyed at refcount 0, pointer cleared),
-// the member containers are destroyed in reverse declaration order and the CTCBase destructor runs last.
-#include <cstdio>
+// Behaviour test for 0x0065B598: CTCVillage::~CTCVillage() -- takes the village from every living villager, then ends the members in reverse order
+// Villagers absent, dead and alive; the component in the map and behind its end; the definition absent, shared and held last; every list, the order and the freed heads.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCVillage@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnKill@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unused")
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 
-class CTCBase;
-class CTCVillage;
-static int g_order[32];
-static int g_n = 0;
-static int g_setCalls = 0, g_setNonNull = 0, g_destroyed = 0;
+// a village with a list of people; the node of a list is {next, previous, intelligent pointer}
+struct Node { Node* Next; Node* Prev; char Pointer[8]; };
+static Node* NewList(int count) { Node* head = (Node*)malloc(sizeof(Node)); head->Next = head->Prev = head; for (int i = 0; i < count; ++i) { Node* n = (Node*)calloc(1, sizeof(Node)); n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; } return head; }
+static Node* Nth(Node* head, int k) { Node* n = head->Next; while (k--) n = n->Next; return n; }
+static char g_self[0x100], g_things[8][0x200]; static void* g_components[8][6];
+static void SetComponent(int k, int type, void* component) { char* t = g_things[k]; memset(t + 0x20, 0, 0x34); At<unsigned long>(t, 0x20 + (type >> 5) * 4) |= 1UL << (type & 31); g_components[k][0] = (void*)(type - 1); g_components[k][1] = g_self; g_components[k][2] = (void*)type; g_components[k][3] = component; g_components[k][4] = (void*)(type + 1); g_components[k][5] = g_self; At<void*>(t, 0x44) = g_components[k]; At<void*>(t, 0x48) = g_components[k] + 6; }
+// the bit of the thing stays set, but its map lacks the entry, which lies behind the end now: the function takes the word behind the last entry
+static void LoseComponent(int k) { void** e = g_components[k]; void *type = e[2], *component = e[3]; e[2] = e[4]; e[3] = e[5]; e[4] = type; e[5] = component; At<void*>(g_things[k], 0x48) = e + 4; }
 
-class CThing {
-public:
-    bool alive;
-    bool hasMember;
-    CTCBase* member;
-    bool HasTC(long type) const { return type == 35 && hasMember; }
-    CTCBase* GetTC(long) { return member; }
-};
-class CThingAICreature : public CThing {};
-bool IS_THING_ALIVE(CThing* const& thing) { return thing != 0 && thing->alive; }
-
-class CTCVillageMember { public:
-    CTCVillage* village;
-    void SetPVillage(CTCVillage* v) { ++g_setCalls; if (v) ++g_setNonNull; village = v; }
-};
-
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-};
-struct SPersonNode { SPersonNode* _M_next; SPersonNode* _M_prev; CBaseIntelligentPointer _M_data; };
-
-template <int ID> struct CMemberList { void* _M_node; ~CMemberList() { g_order[g_n++] = ID; } };
-struct CCreaturePointerList { SPersonNode* _M_node; ~CCreaturePointerList() { g_order[g_n++] = 2; } };
-
-struct CDefPointee {
-    long RefCount;
-    virtual void Destroy() { ++g_destroyed; }
-    virtual ~CDefPointee() {}
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-struct CVillageDefPointer {
-    CDefPointee* Object;
-    ~CVillageDefPointer() { if (Object) { Object->Release(); Object = 0; } g_order[g_n++] = 100; }
-};
-
-class CTCBase {
-public:
-    virtual ~CTCBase() { g_order[g_n++] = 999; }
-};
-
-class CTCVillage : public CTCBase { public:
-    CMemberList<1>  VillageBuildings;
-    CCreaturePointerList VillagePeople;
-    CMemberList<3>  VillageTorches;
-    CMemberList<16> PlayersCrimes;
-    CMemberList<18> VillageDummies;
-    CVillageDefPointer PDef;
-    virtual ~CTCVillage();
-};
-
-CTCVillage::~CTCVillage()
-{
-    for (SPersonNode* node = VillagePeople._M_node->_M_next; node != VillagePeople._M_node; node = node->_M_next) {
-        CThingAICreature* person = (CThingAICreature*)node->_M_data.GetPItem();
-        if (IS_THING_ALIVE(person)) {
-            CTCVillageMember* member = 0;
-            if (person->HasTC(35))
-                member = (CTCVillageMember*)person->GetTC(35);
-            member->SetPVillage(0);
-        }
-    }
-}
-
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??1CTCVillage@@UAE@XZ")
+static int g_state[3]; static Node* g_head; static char g_members[3]; static long g_def[2]; static void* g_defTable[2];
+extern "C" void* __fastcall GetItem(const char* pointer) { int k = 0; for (Node* n = g_head->Next; n != g_head; n = n->Next, ++k) if (pointer == n->Pointer) return g_state[k] ? g_things[k] : 0; CHECK(!"pointer"); return 0; }
+extern "C" void __fastcall SetVillage(void* member, void*, void* village) { CHECK(village == 0); LogF("leave%d", (char*)member - g_members); }
+extern "C" void __fastcall Clear(void* list) { int at = (char*)list - g_self; LogF("%x", at); CHECK(at >= 0x28 && at <= 0x74); }
+extern "C" void __fastcall EndTree(void* tree) { LogF("tree%x", (char*)tree - g_self); }
+extern "C" void __fastcall EndPointer(void* pointer) { LogF("pointer%x", (char*)pointer - g_self); }
+extern "C" void __fastcall EndBase(void* self) { CHECK(self == g_self); Log("base"); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z=@SetVillage@12")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ=@EndTree@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@4")
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=@EndBase@4")
+static void __fastcall Wrong(void*) { CHECK(!"slot"); }
+static void __fastcall DefGone(void* def) { CHECK(def == g_def); Log("def"); }
 int main()
 {
-    CTCVillageMember m1, m2;
-    m1.village = (CTCVillage*)&m1; m2.village = (CTCVillage*)&m2;
-    CThingAICreature p1, p2, p3;
-    p1.alive = true;  p1.hasMember = true; p1.member = (CTCBase*)&m1;
-    p2.alive = false; p2.hasMember = true; p2.member = (CTCBase*)&m2;
-    p3.alive = true;  p3.hasMember = true; p3.member = (CTCBase*)&m2;
-    SPersonNode head, n1, n2, n3;
-    head._M_next = &n1; n1._M_next = &n2; n2._M_next = &n3; n3._M_next = &head;
-    n1._M_data.m_pItem = &p1; n2._M_data.m_pItem = &p2; n3._M_data.m_pItem = &p3;
-    CDefPointee* def = new CDefPointee;
-    def->RefCount = 1;
-    {
-        CTCVillage* v = new CTCVillage;
-        v->VillagePeople._M_node = &head;
-        v->PDef.Object = def;
-        CTCBase* base = v;
-        delete base;
+    g_defTable[0] = (void*)Wrong; g_defTable[1] = (void*)DefGone;
+    for (int c = 0; c < 162; ++c) {
+        g_state[0] = c % 3; g_state[1] = c / 3 % 3; g_state[2] = c / 9 % 3; int def = c / 27 % 3, k; memset(g_self, 0, sizeof g_self); for (k = 0x28; k <= 0x74; k += 4) if (k < 0x64 || k > 0x6C) At<Node*>(g_self, k) = NewList(k == 0x2C ? 3 : 0); g_head = At<Node*>(g_self, 0x2C);
+        for (k = 0; k < 3; ++k) { memset(g_things[k], 0, 0x200); g_things[k][0x91] = g_state[k] == 1; SetComponent(k, 35, g_members + k); if (c >= 81) LoseComponent(k); }
+        g_def[0] = (long)g_defTable; g_def[1] = def; At<void*>(g_self, 0x94) = def ? g_def : 0;
+        (FillStack(), Function)(g_self); char want[300]; want[0] = 0; for (k = 0; k < 3; ++k) if (g_state[k] == 2) sprintf(want + strlen(want), "leave%d ", k); strcat(want, "pointerdc pointerbd "); if (def == 1) strcat(want, "def ");
+        strcat(want, "74 70 tree64 60 5c 58 54 50 4c 48 44 40 3c 38 34 30 2c 28 base "); EXPECT(want); CHECK(g_def[1] == (def ? def - 1 : 0) && At<void*>(g_self, 0x94) == 0);
     }
-    int ok = g_setCalls == 2 && g_setNonNull == 0 && m1.village == 0 && m2.village == 0 && g_destroyed == 1;
-    static const int expect[] = { 100, 18, 16, 3, 2, 1, 999 };
-    ok = ok && g_n == 7;
-    for (int i = 0; ok && i < 7; ++i)
-        if (g_order[i] != expect[i]) ok = 0;
-    delete def;
-    if (!ok) { std::printf("0065b598_TEST FAIL\n"); return 1; }
-    std::printf("0065b598_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0065b598_TEST FAIL\n" : "0065b598_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

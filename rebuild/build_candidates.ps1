@@ -45392,7 +45392,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e80cd0'
-        Module = 'CGuiWindow'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/CGuiWindow_OnResize_00e80cd0.cpp'
         TestSource = '00/e8/CGuiWindow_OnResize_00e80cd0_test.cpp'
         PassPattern = 'RESIZE_OK'
@@ -47102,7 +47102,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb80f0'
-        Module = '_global'
+        Module = 'NScript::CRuntimeScriptedEntityPersist'
         Source = '00/cb/SetStaticCastNUISystem_CComponent_00cb80f0.cpp'
         TestSource = '00/cb/SetStaticCastNUISystem_CComponent_00cb80f0_test.cpp'
         PassPattern = 'SETSTATICCAST_OK'
@@ -82995,7 +82995,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c88900'
-        Module = 'CVtable_012bf1dc'
+        Module = 'CNullAudioStream'
         Source = '00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900.cpp'
         TestSource = '00/c8/CLandscapeBackgroundPatch_vectordeletingdestructor_00c88900_test.cpp'
         PassPattern = 'PASS_00c88900'
@@ -107961,7 +107961,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c888a0'
-        Module = '_gapscan'
+        Module = 'CNullAudioStream'
         Source = '00/c8/gapscan_sub00c888a0_00c888a0.cpp'
         TestSource = '00/c8/gapscan_sub00c888a0_00c888a0_test.cpp'
         PassPattern = 'PASS_00c888a0'
@@ -117145,28 +117145,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c888b0'
-        Module = '_gapscan'
+        Module = 'CNullAudioStream'
         Source = '00/c8/gapscan_sub00c888b0_00c888b0.cpp'
         TestSource = '00/c8/gapscan_sub00c888b0_00c888b0_test.cpp'
         PassPattern = 'PASS_00c888b0'
     }
     [pscustomobject]@{
         Address = '00c888c0'
-        Module = '_gapscan'
+        Module = 'CNullAudioStream'
         Source = '00/c8/gapscan_sub00c888c0_00c888c0.cpp'
         TestSource = '00/c8/gapscan_sub00c888c0_00c888c0_test.cpp'
         PassPattern = 'PASS_00c888c0'
     }
     [pscustomobject]@{
         Address = '00c888d0'
-        Module = '_gapscan'
+        Module = 'CNullAudioStream'
         Source = '00/c8/gapscan_sub00c888d0_00c888d0.cpp'
         TestSource = '00/c8/gapscan_sub00c888d0_00c888d0_test.cpp'
         PassPattern = 'PASS_00c888d0'
     }
     [pscustomobject]@{
         Address = '00c888e0'
-        Module = '_gapscan'
+        Module = 'CNullAudioStream'
         Source = '00/c8/gapscan_sub00c888e0_00c888e0.cpp'
         TestSource = '00/c8/gapscan_sub00c888e0_00c888e0_test.cpp'
         PassPattern = 'PASS_00c888e0'
@@ -176460,14 +176460,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cd2eb6'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/cd/unattributed_ForwardCForwarder00cd2eb6_00cd2eb6.cpp'
         TestSource = '00/cd/unattributed_ForwardCForwarder00cd2eb6_00cd2eb6_test.cpp'
         PassPattern = '00cd2eb6_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00cd3119'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/cd/unattributed_ForwardCForwarder00cd3119_00cd3119.cpp'
         TestSource = '00/cd/unattributed_ForwardCForwarder00cd3119_00cd3119_test.cpp'
         PassPattern = '00cd3119_TEST PASS'
@@ -186556,7 +186556,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbd310'
-        Module = 'CScriptThingVector'
+        Module = 'std::vector'
         Source = '00/cb/CScriptThingVector_pushback_00cbd310.cpp'
         TestSource = '00/cb/CScriptThingVector_pushback_00cbd310_test.cpp'
         PassPattern = '00cbd310_TEST PASS'
@@ -217151,7 +217151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbc660'
-        Module = 'CVectorMap'
+        Module = 'CVectorMap<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>'
         Source = '00/cb/CVectorMap_Clear_00cbc660.cpp'
         TestSource = '00/cb/CVectorMap_Clear_00cbc660_test.cpp'
         PassPattern = '00cbc660_TEST PASS'
@@ -222074,7 +222074,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbd670'
-        Module = 'C3DAnimFile'
+        Module = 'CVectorMap<CCharString,CCountedPointer<CEntityScriptBindingBase>_>'
         Source = '00/cb/C3DAnimFile_AddNamedChunk_00cbd670.cpp'
         TestSource = '00/cb/C3DAnimFile_AddNamedChunk_00cbd670_test.cpp'
         PassPattern = '00cbd670_TEST PASS'
@@ -227676,7 +227676,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbbad0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_popheap_00cbbad0.cpp'
         TestSource = '00/cb/global_popheap_00cbbad0_test.cpp'
         PassPattern = '00cbbad0_TEST PASS'
@@ -227690,7 +227690,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e80cf0'
-        Module = 'CFishCompOrganiser'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/CFishCompOrganiser_SpeakConversationLine_00e80cf0.cpp'
         TestSource = '00/e8/CFishCompOrganiser_SpeakConversationLine_00e80cf0_test.cpp'
         PassPattern = '00e80cf0_TEST PASS'
@@ -275743,7 +275743,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e81d10'
-        Module = 'CFishCompOrganiser'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
         Source = '00/e8/CFishCompOrganiser_Initialize_00e81d10.cpp'
         TestSource = '00/e8/CFishCompOrganiser_Initialize_00e81d10_test.cpp'
         PassPattern = '00e81d10_TEST PASS'
@@ -276511,7 +276511,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbac70'
-        Module = '_Push_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std'
+        Module = 'std'
         Source = '00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70.cpp'
         TestSource = '00/cb/PushheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbac70_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -276519,7 +276519,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbb4d0'
-        Module = '_Adjust_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>*,int,std'
+        Module = 'std'
         Source = '00/cb/AdjustheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbb4d0.cpp'
         TestSource = '00/cb/AdjustheapstdpairCCharStringCCountedPointerCEntityScriptBindingBaseintstd_pairclassCCharStringclassCCountedPointerclassCEn_00cbb4d0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -280134,7 +280134,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb97b0'
-        Module = 'CVectorMap<unsigned___int64'
+        Module = 'CVectorMap<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>'
         Source = '00/cb/CVectorMapunsignedint64_LowerBound_00cb97b0.cpp'
         TestSource = '00/cb/CVectorMapunsignedint64_LowerBound_00cb97b0_test.cpp'
         PassPattern = '00cb97b0_TEST PASS'
@@ -285684,7 +285684,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb94d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_CopyBackwardPairUInt64PersistInfo00cb94d0_00cb94d0.cpp'
         TestSource = '00/cb/global_CopyBackwardPairUInt64PersistInfo00cb94d0_00cb94d0_test.cpp'
         PassPattern = '00cb94d0_TEST PASS'
@@ -285698,7 +285698,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cbada0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_CopyBackwardPairUInt64CountedPointer00cbada0_00cbada0.cpp'
         TestSource = '00/cb/global_CopyBackwardPairUInt64CountedPointer00cbada0_00cbada0_test.cpp'
         PassPattern = '00cbada0_TEST PASS'
@@ -308660,7 +308660,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c59960'
-        Module = '_global'
+        Module = 'CSalBaseVoice'
         Source = '00/c5/global_ComputePanGains_00c59960.cpp'
         TestSource = '00/c5/global_ComputePanGains_00c59960_test.cpp'
         PassPattern = '00c59960_TEST PASS'
@@ -350287,21 +350287,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c40c70'
-        Module = 'CLibpkObject78'
+        Module = 'CCodaEnvironment'
         Source = '00/c4/CLibpkObject78_SetLong68_00c40c70.cpp'
         TestSource = '00/c4/CLibpkObject78_SetLong68_00c40c70_test.cpp'
         PassPattern = '00c40c70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c40cc0'
-        Module = 'CLibpkObject78'
+        Module = 'CCodaEnvironment'
         Source = '00/c4/CLibpkObject78_SetFloat70_00c40cc0.cpp'
         TestSource = '00/c4/CLibpkObject78_SetFloat70_00c40cc0_test.cpp'
         PassPattern = '00c40cc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c40cf0'
-        Module = 'CLibpkObject78'
+        Module = 'CCodaEnvironment'
         Source = '00/c4/CLibpkObject78_SetLong74_00c40cf0.cpp'
         TestSource = '00/c4/CLibpkObject78_SetLong74_00c40cf0_test.cpp'
         PassPattern = '00c40cf0_TEST PASS'
@@ -350547,7 +350547,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c888f0'
-        Module = 'CVtable_012bf1dc'
+        Module = 'CNullAudioStream'
         Source = '00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0.cpp'
         TestSource = '00/c8/CVtable012bf1dc_CVtable012bf1dc_00c888f0_test.cpp'
         PassPattern = '00c888f0_TEST PASS'
@@ -387754,7 +387754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c52e40'
-        Module = '_global'
+        Module = 'CSalCpuInfo'
         Source = '00/c5/global_DetectCpu_00c52e40.cpp'
         TestSource = '00/c5/global_DetectCpu_00c52e40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'

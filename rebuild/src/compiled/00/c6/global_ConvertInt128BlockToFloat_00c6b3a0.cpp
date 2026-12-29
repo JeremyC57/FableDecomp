@@ -9,18 +9,16 @@
 //   CODAApi.lib and CODAApiDbg.lib member SalFrame.obj define the C symbol _salFrameIntToFloat (was the descriptive
 //   ConvertInt128BlockToFloat).
 #include "libpk/MixKernelsSIMD.h"
-extern bool g_cpuDetected;                                  // 0x0143BC78
-extern bool g_cpuHasSSE;                                    // 0x0143BC7C
-extern bool g_cpuHasSSE2;                                   // 0x0143BC7D
-void __cdecl DetectCpu();                                   // 0x00C52E40
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
+#include "engine/CSalCpuInfo.h"             // the constructor calls Initialize 0x00C52E40 while m_bInitialized 0x0143BC78 is false; m_bHasSSE 0x0143BC7C, m_bHasSSE2 0x0143BC7D
 #pragma optimize("y", off)
 extern "C" void __cdecl salFrameIntToFloat(float* dst, const long* src)
 {
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2) {
+    CSalCpuInfo cpu;
+    if (CSalCpuInfo::HasSSE2()) {
         LIBPK_SSE2_CONVERT_INT128_TO_FLOAT(src, dst);
-    } else if (g_cpuHasSSE) {
+    } else if (CSalCpuInfo::HasSSE()) {
         LIBPK_SSE_CONVERT_INT128_TO_FLOAT(src, dst);
     } else {
         for (long i = 0; i < 128; ++i)          // the compiler unrolls it eight times (16 iterations in esi)

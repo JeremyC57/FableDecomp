@@ -1,0 +1,11 @@
+# leaf ?SetValue@CIconText@NUISystem@@UAEXK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@RefCount@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@RefCount@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Release@CTextEntry@NGameText@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextDataBank@Game@@QBEPAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??B?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ

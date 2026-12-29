@@ -1,84 +1,41 @@
-// Behaviour test for 0x00cb8230 CScriptBase::AddEntityScriptBinding
-#include <cstdio>
-#include <cstring>
+// Behaviour test for 0x00CB8230: CScriptBase::AddEntityScriptBinding(binding) -- files the binding under its name in the map, which takes a reference
+// The map keeps the pair or not; no memory for the count block.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 
-static int g_deletes = 0, g_destroys = 0;
-class CCharString { public:
-    const char* text;
-    CCharString(const char* t) : text(t) { }
-    CCharString(const CCharString& o) : text(o.text) { }
-    ~CCharString() { }
-};
-class CEntityScriptBindingBase {
-public:
-    CCharString name;
-    CEntityScriptBindingBase(const char* n) : name(n) { }
-    const CCharString& GetName() const { return name; }
-    void DeleteData() { ++g_destroys; }
-};
-template <class T> struct SCountBlock {
-    long m_references; void (T::*m_pfnDestroy)(); T* m_pItem;
-    SCountBlock(T* item) : m_references(1), m_pfnDestroy(&T::DeleteData), m_pItem(item) { }
-    static void operator delete(void* p) { ++g_deletes; ::operator delete(p); }
-};
-template <class T> class CCountedPointer { public:
-    T* Data; SCountBlock<T>* Info;
-    CCountedPointer(T* item) : Data(item), Info(new SCountBlock<T>(item)) { }
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->m_references; }
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->m_references;
-            if (Info->m_references == 0) { (Info->m_pItem->*Info->m_pfnDestroy)(); delete Info; }
-        }
-        Data = 0; Info = 0;
-    }
-};
-struct SBindingEntry {
-    CCharString first; CCountedPointer<CEntityScriptBindingBase> second;
-    SBindingEntry(const CCharString& n, const CCountedPointer<CEntityScriptBindingBase>& b) : first(n), second(b) { }
-};
-struct CBindingVector {
-    // spy: keeps raw copies of what was pushed (name text, object, block, count at push time)
-    const char* names[4]; CEntityScriptBindingBase* objects[4]; long countAtPush[4]; int size;
-    SCountBlock<CEntityScriptBindingBase>* blocks[4];
-    void push_back(const SBindingEntry& e)
-    {
-        names[size] = e.first.text; objects[size] = e.second.Data; blocks[size] = e.second.Info;
-        countAtPush[size] = e.second.Info->m_references; ++e.second.Info->m_references;   // the stored copy keeps a reference
-        ++size;
-    }
-};
-struct CBindingMap {
-    CBindingVector m_vector; unsigned char m_compare; bool Dirty;
-    void Add(const CCharString& name, const CCountedPointer<CEntityScriptBindingBase>& binding)
-    {
-        m_vector.push_back(SBindingEntry(name, binding));
-        Dirty = true;
-    }
-};
-class CScriptBase { public:
-    CBindingMap EntityScriptBindings;
-    void AddEntityScriptBinding(CEntityScriptBindingBase* binding)
-    {
-        const CCharString& name = binding->GetName();
-        CCountedPointer<CEntityScriptBindingBase> pointer(binding);
-        EntityScriptBindings.Add(name, pointer);
-    }
-};
+// a string of the test is one long, its number; the live ones are counted
+static int g_live;
+extern "C" void* __fastcall CopyString(long* self, void*, const long* other) { CHECK(*other > 0); *self = *other; ++g_live; return self; }
+extern "C" void __fastcall EndString(long* self) { CHECK(*self > 0); *self = -1; --g_live; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
 
+extern "C" void __fastcall Function(void* self, void* edx, void* binding);
+#pragma comment(linker, "/alternatename:@Function@12=?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z")
+struct Block { unsigned long Count; void (__fastcall* Destroy)(void*); void* Data; };
+static long g_blocks[4]; static bool g_noMemory, g_keep; static long g_name = 7; static char g_self[0x40]; static void* g_table[2]; static struct { void* Table; long Fill; } g_binding; static struct { long Name; void* Data; Block* Info; } g_pair;
+void* __cdecl operator new(unsigned int size) { CHECK(size == 12); Log("new"); return g_noMemory ? 0 : g_blocks; }
+void __cdecl operator delete(void* memory) { Log(memory == g_blocks ? "free-block" : memory == &g_binding ? "free-binding" : "free-other"); }
+static const void* __fastcall GetName(void* self) { CHECK(self == &g_binding); return &g_name; }
+static void __fastcall Wrong(void*) { CHECK(!"slot"); }
+extern "C" void __fastcall PushBack(void* vector, void*, void* pair)
+{
+    CHECK(vector == g_self + 0x18 && g_live == 1 && g_self[0x25] == 0); memcpy(&g_pair, pair, sizeof g_pair); CHECK(g_pair.Name == 7 && g_pair.Data == &g_binding && g_pair.Info == (g_noMemory ? 0 : (Block*)g_blocks)); if (g_pair.Info) CHECK(g_pair.Info->Count == 2 && g_pair.Info->Data == &g_binding);
+    if (g_keep && g_pair.Info) ++g_pair.Info->Count; Log("push");
+}
+#pragma comment(linker, "/alternatename:?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@@Z=@PushBack@12")
 int main()
 {
-    CScriptBase sb; sb.EntityScriptBindings.m_vector.size = 0; sb.EntityScriptBindings.Dirty = false;
-    CEntityScriptBindingBase b("BindingA");
-    sb.AddEntityScriptBinding(&b);
-    CBindingVector& v = sb.EntityScriptBindings.m_vector;
-    // local + entry hold 2 references at push time; the vector's copy keeps the block alive afterwards
-    if (v.size != 1 || std::strcmp(v.names[0], "BindingA") != 0 || v.objects[0] != &b || v.countAtPush[0] != 2
-        || v.blocks[0]->m_references != 1 || !sb.EntityScriptBindings.Dirty || g_destroys != 0 || g_deletes != 0) {
-        std::printf("00cb8230_TEST FAIL\n"); return 1;
-    }
-    delete v.blocks[0];
-    std::printf("00cb8230_TEST PASS\n");
-    return 0;
+    g_table[0] = (void*)GetName; g_table[1] = (void*)Wrong; g_binding.Table = g_table;
+    for (int k = 0; k < 4; ++k) { g_noMemory = k & 1; g_keep = k & 2 ? true : false; g_self[0x25] = 0; memset(g_blocks, 0x5A, sizeof g_blocks); (FillStack(), Function)(g_self, 0, &g_binding); EXPECT(g_noMemory || g_keep ? "new push " : "new push free-binding free-block "); CHECK(g_live == 0 && g_self[0x25] == 1 && g_self[0x24] == 0 && g_blocks[3] == 0x5A5A5A5A); if (g_keep && !g_noMemory) CHECK(g_blocks[0] == 1); }
+    printf(g_fails ? "00cb8230_TEST FAIL\n" : "00cb8230_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

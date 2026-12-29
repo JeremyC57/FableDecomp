@@ -1,53 +1,27 @@
-#include <cstdio>
-#include <cstdlib>
+// Behaviour test for 0x00CB94D0: std::__copy_backward over pair<unsigned __int64, CPersistInfo> -- copies the range from its end, returns the start of the copy
+// Ranges of 0 to 6, moved up by one and by three places inside the same storage; the padding is left alone.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+// a string of the test is one long, its number; the live ones are counted
+static int g_live;
+extern "C" void* __fastcall CopyString(long* self, void*, const long* other) { CHECK(*other > 0); *self = *other; ++g_live; return self; }
+extern "C" void __fastcall EndString(long* self) { CHECK(*self > 0); *self = -1; --g_live; }
+extern "C" const void* __fastcall AssignString(long* self, void*, const long* other) { CHECK(*self > 0 && *other > 0); *self = *other; return self; }
+#pragma comment(linker, "/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@AssignString@12")
+struct Entry { unsigned __int64 Key; unsigned __int64 Uid; long Text; long Pad; };
 
-#ifdef _MSC_VER
-typedef unsigned __int64 U64;
-#else
-typedef unsigned long long U64;
-#endif
-
-static const char* g_names[64];
-static int g_assigns = 0;
-static const char* Name(int i)
-{
-    static char pool[64][8];
-    std::sprintf(pool[i], "n%d", i);
-    return pool[i];
-}
-
-class CCharString { public:
-    const char* m_pData;
-    const CCharString& operator=(const CCharString& other) { m_pData = other.m_pData; ++g_assigns; return *this; }
-};
-
-struct CPersistInfo { U64 UID; CCharString PersistScript; };
-struct SElem { U64 first; CPersistInfo second; };
-struct STag { STag() { } };
-#define PER_ELEMENT 1
-
-static SElem* CopyBackward(SElem* first, SElem* last, SElem* result, STag, long*)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
-}
-
-static void Fill(SElem& e, int k) { e.first = (U64)k << 40 | (U64)k; e.second.UID = (U64)(k + 100) << 33; e.second.PersistScript.m_pData = Name(k); }
-static bool Is(const SElem& e, int k) { return e.first == ((U64)k << 40 | (U64)k) && e.second.UID == ((U64)(k + 100) << 33) && e.second.PersistScript.m_pData == Name(k); }
-
+extern "C" Entry* __fastcall Function(Entry* first, Entry* last, Entry* result, const void* tag, int* distance);
+#pragma comment(linker, "/alternatename:@Function@20=??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z")
 int main()
 {
-    STag tag;
-    SElem buf[5];
-    for (int i = 0; i < 5; ++i) Fill(buf[i], i + 1);
-    g_assigns = 0;
-    SElem* r = CopyBackward(buf, buf + 3, buf + 4, tag, 0);
-    bool ok = r == buf + 1;
-    if (!Is(buf[0], 1) || !Is(buf[1], 1) || !Is(buf[2], 2) || !Is(buf[3], 3) || !Is(buf[4], 5)) ok = false;
-    if (g_assigns != 3 * PER_ELEMENT) ok = false;
-    if (CopyBackward(buf, buf, buf + 2, tag, 0) != buf + 2) ok = false;
-    if (!ok) { std::printf("00cb94d0_TEST FAIL\n"); return 1; }
-    std::printf("00cb94d0_TEST PASS\n");
-    return 0;
+    for (int n = 0; n <= 6; ++n) for (int by = 1; by <= 3; by += 2) {
+        Entry e[12], want[12]; int i; for (i = 0; i < 12; ++i) { e[i].Key = 0x100000000ui64 * (i + 1) + i; e[i].Uid = 0x200000000ui64 * (i + 1) + i; e[i].Text = 10 + i; e[i].Pad = 90 + i; } memcpy(want, e, sizeof e); for (i = n - 1; i >= 0; --i) { long pad = want[1 + i + by].Pad; want[1 + i + by] = want[1 + i]; want[1 + i + by].Pad = pad; }
+        CHECK((FillStack(), Function)(e + 1, e + 1 + n, e + 1 + n + by, 0, 0) == e + 1 + by); CHECK(!memcmp(e, want, sizeof e));
+    }
+    printf(g_fails ? "00cb94d0_TEST FAIL\n" : "00cb94d0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

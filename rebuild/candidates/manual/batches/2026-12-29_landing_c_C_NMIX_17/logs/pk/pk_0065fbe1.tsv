@@ -1,0 +1,10 @@
+# leaf ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+EQ	EQ	004ab8f0	a,b,c	pickany	36	36	y	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?Address@?A0x2437b84a@@YAP8HasBuildingAsHomeOrWork@@BE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@ZXZ

@@ -1,0 +1,27 @@
+# leaf ??1CQ_HangingTreeEvilScript@NScript@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	00cd4470	b,c	pickany	20	20	n	n	??1CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCScriptThing@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCharString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCharString@@@std@@QAEXPAVCCharString@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z
+EQ	EQ	004133a0	b,c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+EQ	EQ	004aa840	b,c	pickany	66	66	n	n	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCharString@@V1@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCCharString@@@std@@YAXPAVCCharString@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy@PAVCCharString@@V1@@std@@YAXPAVCCharString@@00@Z
+EQ	EQ	008ac970	b	pickany	50	50	n	n	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVCCharString@@@std@@YAXPAVCCharString@@0@Z
+EQ	EQ	00414ea0	b	pickany	49	49	n	n	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyDirectly@?A0x4b6d7781@@YAXPAVCQ_HangingTreeEvilScript@NScript@@@Z

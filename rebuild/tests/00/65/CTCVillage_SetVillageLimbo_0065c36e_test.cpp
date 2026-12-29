@@ -1,144 +1,55 @@
-// Behaviour test for 0065c36e: a self-contained copy of the candidate's model and body, run over stub callees.
-// CTCVillage::SetVillageLimbo(bool limbo) -- records the village limbo state; entering limbo also puts every living villager that is not a scripted quest thing into limbo (kept on level unload) and hands every living building's door locking to the limbo flag, then refreshes the mirrored crime data
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __declspec(x)
-#endif
-class CBaseObject;
+// Behaviour test for 0x0065C36E: CTCVillage::SetVillageLimbo(limbo) -- keeps the state; going into limbo takes the living villagers and locks the buildings, then clears the crimes
+// Three villagers (absent, dead, plain, scripted without and with the control component) and two buildings; leaving limbo only keeps the state.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 
-struct CBitset {
-    bool test(unsigned long position) const;    // 0x00410DE0
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
-    CBitset       m_present;                    // +0x20
-    unsigned char _pad21[0x71];
-    unsigned char DeletedOnOwnerLevelOutOfScope : 1;   // +0x92 bit 0
-    unsigned char Drawable : 1;
-    unsigned char Dying : 1;
-    unsigned char ForceFrameUpdate : 1;
-    unsigned char LevelPersistent : 1;
-    unsigned char GameStatePersisted : 1;
-    unsigned char PersistOnUnloadWhenInLimbo : 1;      // bit 6
-    unsigned char PausedDuringCutscenes : 1;
-    bool HasTC(long type) const { return m_present.test(type); }
-    void SetInLimbo(bool inLimbo);              // 0x004C8CF0
-    void SetPersistOnUnloadWhenInLimbo(bool persist) { PersistOnUnloadWhenInLimbo = persist; }
-};
-bool __fastcall GFHasScriptThing(CThing* thing);   // 0x004C7E70
+// a village with a list of people; the node of a list is {next, previous, intelligent pointer}
+struct Node { Node* Next; Node* Prev; char Pointer[8]; };
+static Node* NewList(int count) { Node* head = (Node*)malloc(sizeof(Node)); head->Next = head->Prev = head; for (int i = 0; i < count; ++i) { Node* n = (Node*)calloc(1, sizeof(Node)); n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; } return head; }
+static Node* Nth(Node* head, int k) { Node* n = head->Next; while (k--) n = n->Next; return n; }
+static char g_self[0x100], g_things[8][0x200]; static void* g_components[8][6];
+static void SetComponent(int k, int type, void* component) { char* t = g_things[k]; memset(t + 0x20, 0, 0x34); At<unsigned long>(t, 0x20 + (type >> 5) * 4) |= 1UL << (type & 31); g_components[k][0] = (void*)(type - 1); g_components[k][1] = g_self; g_components[k][2] = (void*)type; g_components[k][3] = component; g_components[k][4] = (void*)(type + 1); g_components[k][5] = g_self; At<void*>(t, 0x44) = g_components[k]; At<void*>(t, 0x48) = g_components[k] + 6; }
 
-class CThingBuilding : public CThing { public:
-    unsigned char _pad_0x93[0xd4 - 0x93];
-    bool OverrideAutomaticLocking : 1;          // +0xd4 bit 0
-    void LockAllDoors(bool lock, bool silent);  // 0x0082DB00
-};
-
-struct CBaseIntelligentPointer {                // 8 bytes: vptr + item
-    void* __vftable;
-    CBaseObject* PData;
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-struct CIntelligentPointerBuilding : CBaseIntelligentPointer { };   // CIntelligentPointer<CThingBuilding>
-bool __fastcall IS_THING_ALIVE(const CBaseIntelligentPointer& thing);   // 0x004AB8F0
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);     // 0x0065F8CA (T = CIntelligentPointer<CThingBuilding>)
-
-template <class T> struct SListNode {           // STLport list node
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;                         // +0x08
-};
-struct CPeopleList {                            // list<CIntelligentPointer<CThingAICreature> >: the head node pointer
-    SListNode<CBaseIntelligentPointer>* _M_node;
-    CPeopleList() { }
-    CPeopleList(const CPeopleList& other);      // 0x00519420
-    ~CPeopleList();                             // 0x00512890
-};
-struct CBuildingList {                          // list<CIntelligentPointer<CThingBuilding> >
-    SListNode<CIntelligentPointerBuilding>* _M_node;
-};
-
-class CTCVillage { public:
-    unsigned char _pad_0x00[0x28];
-    CBuildingList VillageBuildings;             // +0x28
-    CPeopleList   VillagePeople;                // +0x2c
-    unsigned char _pad_0x30[0x82];
-    bool          Limbo;                        // +0xb2
-    bool          LaggyLimbo;                   // +0xb3
-    void ProcessCrimeDeeds();                   // 0x0065C2D0
-    void SetVillageLimbo(bool limbo);
-};
-
-void CTCVillage::SetVillageLimbo(bool limbo)
+extern "C" void __fastcall Function(void* self, void* edx, bool limbo);
+#pragma comment(linker, "/alternatename:@Function@12=?SetVillageLimbo@CTCVillage@@QAEX_N@Z")
+static int g_state[3], g_house[2], g_copies, g_scripted; static Node *g_people, *g_copy, *g_houses;
+extern "C" void* __fastcall GetItem(const char* pointer)
 {
-    Limbo = limbo;
-    if (limbo) {
-        LaggyLimbo = true;
-        CPeopleList people(VillagePeople);
-        for (SListNode<CBaseIntelligentPointer>* it = people._M_node->_M_next; it != people._M_node; it = it->_M_next) {
-            CBaseIntelligentPointer& person = it->_M_data;
-            if (IS_THING_ALIVE(person)) {
-                if (!GFHasScriptThing(person.GetPItem()) || !person.GetPItem()->HasTC(0x1f)) {
-                    person.GetPItem()->SetInLimbo(true);
-                    person.GetPItem()->SetPersistOnUnloadWhenInLimbo(true);
-                }
-            }
-        }
-        for (SListNode<CIntelligentPointerBuilding>* it = VillageBuildings._M_node->_M_next; it != VillageBuildings._M_node; it = it->_M_next) {
-            CIntelligentPointerBuilding& building = it->_M_data;
-            if (IS_THING_ALIVE(building)) {
-                ((CThingBuilding*)building.GetPItem())->OverrideAutomaticLocking = limbo;
-                ((CThingBuilding*)building.GetPItem())->LockAllDoors(true, false);
-            }
-        }
-        ProcessCrimeDeeds();
-    }
+    int k = 0; Node* n; for (n = g_copy->Next; n != g_copy; n = n->Next, ++k) if (pointer == n->Pointer) return g_state[k] ? g_things[k] : 0;
+    for (k = 0, n = g_houses->Next; n != g_houses; n = n->Next, ++k) if (pointer == n->Pointer) return g_house[k] ? g_things[3 + k] : 0; CHECK(!"pointer"); return 0;
 }
-
-// ---- stubs and driver ----
-bool CBitset::test(unsigned long position) const { return position == 0x1f && ((const unsigned char*)this)[1] == 1; }   // test marker byte
-CThing* CBaseIntelligentPointer::GetPItem() const { return (CThing*)PData; }
-static CThing* g_dead;
-bool __fastcall IS_THING_ALIVE(const CBaseIntelligentPointer& thing) { return thing.PData != 0 && (CThing*)thing.PData != g_dead; }
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing.PData != 0 && (CThing*)thing.PData != g_dead; }
-static CThing* g_scripted;
-bool __fastcall GFHasScriptThing(CThing* thing) { return thing == g_scripted; }
-static int g_limbo; static bool g_limboArg;
-void CThing::SetInLimbo(bool inLimbo) { ++g_limbo; g_limboArg = inLimbo; }
-static int g_locks; static bool g_lockArg, g_silentArg = true;
-void CThingBuilding::LockAllDoors(bool lock, bool silent) { ++g_locks; g_lockArg = lock; g_silentArg = silent; }
-static int g_copies, g_dtors;
-static SListNode<CBaseIntelligentPointer>* g_copyHead;
-CPeopleList::CPeopleList(const CPeopleList& other) : _M_node(other._M_node) { ++g_copies; }
-CPeopleList::~CPeopleList() { ++g_dtors; }
-static int g_refresh;
-void CTCVillage::ProcessCrimeDeeds() { ++g_refresh; }
-
+extern "C" void* __fastcall CopyList(Node** self, void*, Node* const* other) { CHECK(*other == g_people && (void*)other == g_self + 0x2C); g_copy = *self = NewList(3); ++g_copies; Log("copy"); return self; }
+extern "C" void __fastcall Clear(Node** list) { CHECK(*list == g_copy); while (g_copy->Next != g_copy) { Node* n = g_copy->Next; g_copy->Next = n->Next; free(n); } --g_copies; Log("clear"); }
+extern "C" bool __fastcall HasScript(const void* thing) { return g_state[((char*)thing - g_things[0]) / 0x200] >= 3; }
+extern "C" void __fastcall SetLimbo(void* thing, void*, unsigned long in) { CHECK(in == 1); LogF("limbo%d", ((char*)thing - g_things[0]) / 0x200); }
+extern "C" void __fastcall Lock(void* thing, void*, unsigned long lock, unsigned long silent) { CHECK(lock == 1 && silent == 0); LogF("lock%d", ((char*)thing - g_things[3]) / 0x200); }
+extern "C" void __fastcall Crimes(void* self) { CHECK(self == g_self); Log("crimes"); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:??0?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV01@@Z=@CopyList@12")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?HasScriptThing@CThing@@QBE_NXZ=@HasScript@4")
+#pragma comment(linker, "/alternatename:?SetInLimbo@CThing@@QAEX_N@Z=@SetLimbo@12")
+#pragma comment(linker, "/alternatename:?LockAllDoors@CThingBuilding@@QAEX_N0@Z=@Lock@16")
+#pragma comment(linker, "/alternatename:?ClearCrimes@CTCVillage@@QAEXXZ=@Crimes@4")
 int main()
 {
-    static CThing people[3];
-    static CThingBuilding buildings[2];
-    static SListNode<CBaseIntelligentPointer> phead, pnodes[3];
-    static SListNode<CIntelligentPointerBuilding> bhead, bnodes[2];
-    static CTCVillage village;
-    phead._M_next = &pnodes[0];
-    for (int i = 0; i < 3; ++i) { pnodes[i]._M_next = i < 2 ? &pnodes[i + 1] : &phead; pnodes[i]._M_data.PData = (CBaseObject*)&people[i]; }
-    bhead._M_next = &bnodes[0];
-    for (int i = 0; i < 2; ++i) { bnodes[i]._M_next = i < 1 ? &bnodes[i + 1] : &bhead; bnodes[i]._M_data.PData = (CBaseObject*)&buildings[i]; }
-    village.VillagePeople._M_node = &phead; village.VillageBuildings._M_node = &bhead;
-    // people[1] is a scripted thing with interface 0x1F (kept out of limbo); people[2] is dead
-    g_scripted = &people[1]; ((unsigned char*)&people[1].m_present)[1] = 1; g_dead = &people[2];
-    village.SetVillageLimbo(false);
-    if (village.Limbo || g_limbo || g_locks || g_refresh || g_copies) { std::printf("0065c36e_TEST FAIL (off)\n"); return 1; }
-    village.SetVillageLimbo(true);
-    if (!village.Limbo || !village.LaggyLimbo || g_limbo != 1 || !g_limboArg || !people[0].PersistOnUnloadWhenInLimbo
-        || people[1].PersistOnUnloadWhenInLimbo || people[2].PersistOnUnloadWhenInLimbo) { std::printf("0065c36e_TEST FAIL (people)\n"); return 1; }
-    if (g_locks != 2 || !g_lockArg || g_silentArg || !buildings[0].OverrideAutomaticLocking || !buildings[1].OverrideAutomaticLocking
-        || g_refresh != 1 || g_copies != 1 || g_dtors != 1) { std::printf("0065c36e_TEST FAIL (buildings)\n"); return 1; }
-    std::printf("0065c36e_TEST PASS\n");
-    return 0;
+    g_people = NewList(3); g_houses = NewList(2); At<Node*>(g_self, 0x28) = g_houses; At<Node*>(g_self, 0x2C) = g_people; At<char>(g_self, 0xB1) = At<char>(g_self, 0xB4) = 0x5A; int k;
+    for (int c = 0; c < 2 * 125 * 9; ++c) {                                              // villager: 0 no thing, 1 dead, 2 no script, 3 script, 4 script and control component; building: 0 no thing, 1 dead, 2 alive
+        g_state[0] = c % 5; g_state[1] = c / 5 % 5; g_state[2] = c / 25 % 5; g_house[0] = c / 125 % 3; g_house[1] = c / 375 % 3; bool limbo = c >= 1125; At<char>(g_self, 0xB2) = !limbo; At<char>(g_self, 0xB3) = 0; char want[200], *w = want; *w = 0;
+        for (k = 0; k < 5; ++k) { int s = k < 3 ? g_state[k] : g_house[k - 3]; memset(g_things[k], 0, 0x200); g_things[k][0x91] = s == 1; SetComponent(k, s == 4 ? 31 : 30, g_self); g_things[k][0xD4] = k == 3 ? (char)0xFE : 0; }
+        if (limbo) { w += sprintf(w, "copy "); for (k = 0; k < 3; ++k) if (g_state[k] == 2 || g_state[k] == 3) w += sprintf(w, "limbo%d ", k); for (k = 0; k < 2; ++k) if (g_house[k] == 2) w += sprintf(w, "lock%d ", k); sprintf(w, "crimes clear "); }
+        (FillStack(), Function)(g_self, 0, limbo); EXPECT(want); CHECK(g_copies == 0 && At<char>(g_self, 0xB2) == limbo && At<char>(g_self, 0xB3) == limbo && At<char>(g_self, 0xB1) == 0x5A && At<char>(g_self, 0xB4) == 0x5A);
+        for (k = 0; k < 3; ++k) CHECK(g_things[k][0x92] == (limbo && (g_state[k] == 2 || g_state[k] == 3) ? 0x40 : 0)); for (k = 3; k < 5; ++k) CHECK((unsigned char)g_things[k][0xD4] == ((k == 3 ? 0xFE : 0) | (limbo && g_house[k - 3] == 2)));
+    }
+    printf(g_fails ? "0065c36e_TEST FAIL\n" : "0065c36e_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

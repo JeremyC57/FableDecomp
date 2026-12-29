@@ -1,0 +1,72 @@
+addr       parity           behav  name
+00542140   RELOCATION_MATCH PASS   SetValue
+0065c36e   RELOCATION_MATCH PASS   SetVillageLimbo
+007ed2c0   RELOCATION_MATCH PASS   OnActionUse
+00c888f0   RELOCATION_MATCH PASS   CNullAudioStream
+00cb8230   RELOCATION_MATCH PASS   AddEntityScriptBinding
+00cb97b0   MATCH            PASS   LowerBound
+00cbd310   RELOCATION_MATCH PASS   push_back
+00d69450   RELOCATION_MATCH PASS   OnPersist
+00d80c30   RELOCATION_MATCH PASS   CQ_HeroSoulsBriarScript
+00e80cf0   RELOCATION_MATCH PASS   SpeakConversationLine
+
+WINS: 10
+  00542140 RELOCATION_MATCH NUISystem::CIconText::?SetValue@CIconText@NUISystem@@UAEXK@Z
+  0065c36e RELOCATION_MATCH CTCVillage::?SetVillageLimbo@CTCVillage@@QAEX_N@Z
+  007ed2c0 RELOCATION_MATCH CTCCarriedActionUseGiveBeer::?OnActionUse@CTCCarriedActionUseGiveBeer@@UAEXAAVCThing@@@Z
+  00c888f0 RELOCATION_MATCH CNullAudioStream::??0CNullAudioStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  00cb8230 RELOCATION_MATCH CScriptBase::?AddEntityScriptBinding@CScriptBase@@QAEXPAVCEntityScriptBindingBase@@@Z
+  00cb97b0 MATCH CVectorMap<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>::?LowerBound@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QBEPBU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@AB_K@Z
+  00cbd310 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@@Z
+  00d69450 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d80c30 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e80cf0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z
+addr       parity           behav  name
+0065ac83   RELOCATION_MATCH PASS   HomeUsersAreAsleep
+0065fbe1   RELOCATION_MATCH PASS   operator()
+0095f9a0   RELOCATION_MATCH PASS   CIsOpinionSourceWithReaction
+00cb7ee0   RELOCATION_MATCH PASS   LoadEntityScript
+00cb8440   WARN RELOC_NAME: ?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z -> 00cbbda0 labelled '_global::Container_MoveAndConstruct'
+00cb8440   RELOCATION_MATCH PASS   LoadFromGameStateScript
+00cbada0   RELOCATION_MATCH PASS   __copy_backward
+00cbd670   RELOCATION_MATCH PASS   Insert
+00d6ed40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d80e10   RELOCATION_MATCH PASS   OnPersist
+00c88900   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  0065ac83 RELOCATION_MATCH CTCVillage::?HomeUsersAreAsleep@CTCVillage@@AAE_NPAVCThingBuilding@@@Z
+  0065fbe1 RELOCATION_MATCH HasBuildingAsHomeOrWork::??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+  0095f9a0 RELOCATION_MATCH CIsOpinionSourceWithReaction::??0CIsOpinionSourceWithReaction@@QAE@PAVCAIStateGroup_OpinionReactionRoot@@@Z
+  00cb7ee0 RELOCATION_MATCH CScriptBase::?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z
+  00cb8440 RELOCATION_MATCH NScript::CRuntimeScriptedEntityPersist::?LoadFromGameStateScript@CRuntimeScriptedEntityPersist@NScript@@QAEXABVCCharString@@@Z
+  00cbada0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00cbd670 RELOCATION_MATCH CVectorMap<CCharString,CCountedPointer<CEntityScriptBindingBase>_>::?Insert@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEXABVCCharString@@ABV?$CCountedPointer@VCEntityScriptBindingBase@@@@@Z
+  00d6ed40 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??_GCQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d80e10 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::?OnPersist@CQ_HeroSoulsBriarScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00c88900 RELOCATION_MATCH CNullAudioStream::??_GCNullAudioStream@@UAEPAXI@Z
+addr       parity           behav  name
+0065b598   RELOCATION_MATCH PASS   ~CTCVillage
+0066126b   WARN STANDIN_LEAF ??_GCTCVillage@@UAEPAXI@Z (catalog CTCVillage::`scalar_deleting_destructor'; names another function)
+0066126b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009a25d0   WARN RELOC_NAME: __chkstk -> 00bfea30 labelled '__chkstk'
+009a25d0   RELOCATION_MATCH PASS   Render
+00cb80f0   WARN RELOC_NAME: ?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z -> 00cbbda0 labelled '_global::Container_MoveAndConstruct'
+00cb80f0   RELOCATION_MATCH PASS   Clear
+00cb94d0   RELOCATION_MATCH PASS   __copy_backward
+00cbc660   WARN RELOC_NAME: ?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z -> 00cbbda0 labelled '_global::Container_MoveAndConstruct'
+00cbc660   RELOCATION_MATCH PASS   DeallocateMemory
+00d68f00   RELOCATION_MATCH PASS   CQ_HangingTreeEvilScript
+00d6ed60   RELOCATION_MATCH PASS   ~CQ_HangingTreeEvilScript
+00d83350   RELOCATION_MATCH PASS   ~CQ_HeroSoulsBriarScript
+
+WINS: 9
+  0065b598 RELOCATION_MATCH CTCVillage::??1CTCVillage@@UAE@XZ
+  0066126b RELOCATION_MATCH CTCVillage::??_GCTCVillage@@UAEPAXI@Z
+  009a25d0 RELOCATION_MATCH CStreamingFontBank::?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z
+  00cb80f0 RELOCATION_MATCH NScript::CRuntimeScriptedEntityPersist::?Clear@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ
+  00cb94d0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@PAU12@H@std@@YIPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00cbc660 RELOCATION_MATCH CVectorMap<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>::?DeallocateMemory@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
+  00d68f00 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d6ed60 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??1CQ_HangingTreeEvilScript@NScript@@UAE@XZ
+  00d83350 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::??1CQ_HeroSoulsBriarScript@NScript@@UAE@XZ

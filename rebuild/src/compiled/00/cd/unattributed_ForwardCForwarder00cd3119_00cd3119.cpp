@@ -1,25 +1,23 @@
-#pragma optimize("s",on)
-// CForwarder_00cd3119::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00CD2C7C with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3119, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x00CD2C7C together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00cd3119 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00CD2C7C
-    void* Forward_CForwarder_00cd3119(void* first, void* unused);
-};
-
-void* CForwarder_00cd3119::Forward_CForwarder_00cd3119(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
-}
+// std::__copy_backward_ptrs(first, last, result, const __false_type&) over CScriptGameResourceObjectScriptedThingBase -- the non-trivial-assignment path: forward to the random-access __copy_backward with a distance pointer of 0
+// Leaf: ??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CD3119, 21 bytes, __fastcall (first ecx and last edx pass straight through; result and the tag on the stack), `ret 8`; size
+//   mode with a frame pointer. No direct caller.
+// Identity: the only callee is __copy_backward<CScriptGameResourceObjectScriptedThingBase*, .., int> 0x00CD2C7C (landed under this element); the form and the name are those of the
+//   landed STLport 4.6 row 0x0048563D (__copy_backward_ptrs<CDateAndTime*, ..>).
+// Shape: the empty random_access_iterator_tag temporary lives in the high byte of the dead tag slot (`lea eax,[ebp+0Bh]`).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+typedef CScriptGameResourceObjectScriptedThingBase* TIter;
+template TIter FABLE_FASTCALL std::__copy_backward_ptrs<TIter, TIter>(TIter, TIter, TIter, const std::__false_type&);
+#ifdef _MSC_VER
+#pragma optimize("y", on)                            // the copy of the loop, written at the end of the file, has no frame pointer in Fable.exe
+#endif

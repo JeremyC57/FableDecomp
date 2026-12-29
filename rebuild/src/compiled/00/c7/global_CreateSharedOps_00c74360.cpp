@@ -8,15 +8,16 @@
 #define FABLE_RETAIL_PASS22_FLOATREVERB_CREATE
 #define FABLE_RETAIL_CFLOATFILTER_APPLY_PASS23
 #define FABLE_RETAIL_CREVERBFNSSSE_CTOR_DECL
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
 #include "engine/CReverbDspProcessor.h"
 #include "engine/CReverbFnsSSE.h"
-
-extern bool g_bUseSimd;                                 // 0x0143BC7C (the SDK's CSalCpuInfo::m_bHasSSE)
+#include "engine/CSalCpuInfo.h"                          // m_bHasSSE 0x0143BC7C
 
 bool CReverbDspProcessor::CreateProcessor()             // 0x00C74360
 {
     CReverbFns* dsp;
-    if (g_bUseSimd)
+    if (CSalCpuInfo::HasSSE())
         dsp = new CReverbFnsSSE;
     else
         dsp = new CReverbFns;

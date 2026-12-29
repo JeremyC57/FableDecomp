@@ -1,0 +1,10 @@
+selection	2	2	same
+size	129	129	same
+value	0	0	same
+bytes	de2536c0bc884018f41168e1145fac1fc8c6a82b	de2536c0bc884018f41168e1145fac1fc8c6a82b	same
+relocs	4	4	same
+  reloc	+10	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+33	type 20	?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@@Z
+  reloc	+56	type 20	??3@YAXPAX@Z
+  reloc	+72	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

@@ -6,4 +6,5 @@
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
 // Flags: /O2 /Oy /W3 /EHsc
+// Leaf: ?CreateProcessor@CReverbDspProcessor@@AAE_NXZ
 #include "../src/compiled/00/c7/global_CreateSharedOps_00c74360.cpp"

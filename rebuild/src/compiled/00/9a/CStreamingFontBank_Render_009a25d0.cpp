@@ -18,54 +18,35 @@
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_BASE
 #define FABLE_RETAIL_CSTREAMINGFONTBANK
 #define FABLE_RETAIL_CSTREAMINGFONTBANK_GLYPHLOOKUP
+#define FABLE_RETAIL_CSTREAMINGFONTBANK_FONTVERTEX
+#define FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
+#define FABLE_RETAIL_STREAMING_FONT_CACHE_PRELOAD
+#define FABLE_RETAIL_FONT2DVERTEX_PASS28   // D3DXVECTOR4
+#include "engine/D3DXVECTOR4.h"
 #include "engine/CSystemManager.h"
 #include "engine/CDisplayManager.h"
 #include "engine/CRenderManager.h"
 #include "engine/CStreamingFontBank.h"
 #include "engine/C3DVector.h"
 #include "engine/C2DExtentsI.h"
-#include "engine/C4DVector.h"
 #include "engine/C2DVector.h"
-#include "engine/CStreamingGlyphData.h"
+#include "engine/CStreamingGlyphLookup.h"
 #include "engine/CStreamingGlyphAdjustment.h"
 #include "engine/CRGBColour.h"
 #include "engine/CFontManager.h"
 #include "engine/CShaderRenderManager.h"
+#include "engine/StreamingFontCache.h"        // GFontTextureCacheUpdateFlag 0x013C5A70, g_StreamingFontCacheBufferData 0x013C5A98, g_StreamingFontCacheBufferData2 0x013C7AC8
 
-class CStreamingGlyph {                 // Ego_r.pdb, 4 bytes
-public:
-    unsigned long GlyphIndex:24;
-    unsigned long AdjustmentIndex:8;
-};
-struct CStreamingGlyphLookup {         // Ego_r.pdb, 16 bytes
-    unsigned short font:4;
-    unsigned short cachePos:12;
-    unsigned short ch;
-    CStreamingGlyph indices;
-    CStreamingGlyphData data;
-};
-struct CFontCacheLayout { unsigned long CellsPerRow; unsigned long Rows; };
-extern bool g_FontTextureCacheDirty;                   // 0x013C5A70
 extern bool g_FontQuadIndicesDirty;                    // 0x0138E0B5
 extern unsigned short g_FontQuadIndices[64 * 6];       // 0x013CA308
-extern CFontCacheLayout g_FontCacheLayout;             // 0x013C5A98
-extern CFontCacheLayout g_FontCacheLayoutSecond;       // 0x013C7AC8
 namespace {
 void __fastcall GFUpdateFontTextureCache();            // 0x009A23E0 ?GFUpdateFontTextureCache@?A0xfe46a155@@YIXXZ
 extern CTexture GFontTextureCache;                     // 0x013C5A80 (Ego_r: dynamic initializer for 'GFontTextureCache')
 extern CStreamingGlyphAdjustment* glyphTextureCacheGlyphAdjustment;   // 0x013BDA40 (landed 0x009A3640 spelling)
 }
-
-struct CFontVertex {
-    C4DVector Pos; unsigned long Colour; float U, V;
-    CFontVertex(const C4DVector& pos, unsigned long colour, float u, float v) : Pos(pos), Colour(colour), U(u), V(v) { }
-};
-struct CFontVertexTextured {
-    C4DVector Pos; unsigned long Colour; float U, V, U2, V2;
-    CFontVertexTextured(const C4DVector& pos, unsigned long colour, float u, float v, float u2, float v2) : Pos(pos), Colour(colour), U(u), V(v), U2(u2), V2(v2) { }
-};
 
 // Inline in retail (0x009A2696 / 0x009A2784 read the flags in place), as the landed row 0x00BA1B00 defines GetPixelShadersEnabled.
 FABLE_FORCEINLINE bool CShaderRenderManager::GetVertexShadersEnabled() const { return VertexShadersEnabled; }
@@ -81,7 +62,7 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
     float cursor_x = line_x;
     float cursor_y = line_y;
     CRenderManager& rm = GFGetSystemManager()->GetDisplayManager()->GetRenderManager();
-    if (g_FontTextureCacheDirty)
+    if (GFontTextureCacheUpdateFlag)
         GFUpdateFontTextureCache();
     if (flags & 8) {
         C2DExtentsF extents = GetStringExtents(text, false);
@@ -99,7 +80,7 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
     }
     unsigned char vertex_buffer[0x2400];
     CFontVertex* verts = (CFontVertex*)vertex_buffer;
-    CFontVertexTextured* tex_verts = (CFontVertexTextured*)vertex_buffer;
+    CFontVertexMask* tex_verts = (CFontVertexMask*)vertex_buffer;
     if (g_FontQuadIndicesDirty) {
         unsigned short* index = g_FontQuadIndices;
         for (unsigned long i = 0; i < 64; ++i) {
@@ -160,10 +141,12 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
             cursor_x += (float)(signed char)(long)(advance < 0.0f ? advance - 0.5f : advance + 0.5f);
             continue;
         }
-        const CFontCacheLayout* layout = glyph->data.BigChar ? &g_FontCacheLayoutSecond : &g_FontCacheLayout;
-        unsigned long per_row = layout->CellsPerRow;
+        const StreamingFontCacheBufferData* cacheData = glyph->data.BigChar
+            ? static_cast<const StreamingFontCacheBufferData*>(&g_StreamingFontCacheBufferData2)
+            : static_cast<const StreamingFontCacheBufferData*>(&g_StreamingFontCacheBufferData);
+        unsigned long per_row = cacheData->width;
         float u = (float)(cell % per_row) / (float)per_row;
-        float v = (float)(cell / per_row) / (float)layout->Rows;
+        float v = (float)(cell / per_row) / (float)cacheData->height;
         float glyph_scale = scale * weight_scale;
         float x0 = (cursor_x - line_x) * scale + (float)glyph->data.OffsetX * glyph_scale + line_x - 0.5f;
         float y0 = (cursor_y - line_y) * scale + (float)(weight->Baseline + glyph->data.OffsetY) * glyph_scale + line_y - 0.5f;
@@ -180,20 +163,20 @@ void CStreamingFontBank::Render(const CWideString& text, const C3DVector& pos, f
             float sv0 = (1.0f - y0 * inv_half_height) * CStreamingFontBank::AlphaMaskUVMul.Y + CStreamingFontBank::AlphaMaskUVAdd.Y;
             float su1 = (x1 * inv_half_width - 1.0f) * CStreamingFontBank::AlphaMaskUVMul.X + CStreamingFontBank::AlphaMaskUVAdd.X;
             float sv1 = (1.0f - y1 * inv_half_height) * CStreamingFontBank::AlphaMaskUVMul.Y + CStreamingFontBank::AlphaMaskUVAdd.Y;
-            *tex_verts++ = CFontVertexTextured(C4DVector(x0, y1, pos.Z, 1.0f), col, u, v1, su0, sv1);
-            *tex_verts++ = CFontVertexTextured(C4DVector(x0, y0, pos.Z, 1.0f), col, u, v, su0, sv0);
-            *tex_verts++ = CFontVertexTextured(C4DVector(x1, y0, pos.Z, 1.0f), col, u1, v, su1, sv0);
-            *tex_verts++ = CFontVertexTextured(C4DVector(x1, y1, pos.Z, 1.0f), col, u1, v1, su1, sv1);
+            *tex_verts++ = CFontVertexMask(D3DXVECTOR4(x0, y1, pos.Z, 1.0f), col, u, v1, su0, sv1);
+            *tex_verts++ = CFontVertexMask(D3DXVECTOR4(x0, y0, pos.Z, 1.0f), col, u, v, su0, sv0);
+            *tex_verts++ = CFontVertexMask(D3DXVECTOR4(x1, y0, pos.Z, 1.0f), col, u1, v, su1, sv0);
+            *tex_verts++ = CFontVertexMask(D3DXVECTOR4(x1, y1, pos.Z, 1.0f), col, u1, v1, su1, sv1);
         } else {
-            *verts++ = CFontVertex(C4DVector(x0, y1, pos.Z, 1.0f), col, u, v1);
-            *verts++ = CFontVertex(C4DVector(x0, y0, pos.Z, 1.0f), col, u, v);
-            *verts++ = CFontVertex(C4DVector(x1, y0, pos.Z, 1.0f), col, u1, v);
-            *verts++ = CFontVertex(C4DVector(x1, y1, pos.Z, 1.0f), col, u1, v1);
+            *verts++ = CFontVertex(D3DXVECTOR4(x0, y1, pos.Z, 1.0f), col, u, v1);
+            *verts++ = CFontVertex(D3DXVECTOR4(x0, y0, pos.Z, 1.0f), col, u, v);
+            *verts++ = CFontVertex(D3DXVECTOR4(x1, y0, pos.Z, 1.0f), col, u1, v);
+            *verts++ = CFontVertex(D3DXVECTOR4(x1, y1, pos.Z, 1.0f), col, u1, v1);
         }
         vertex_count += 4;
         if (vertex_count > 0xfc) {
             rm.DrawAsIndexedTris(vertex_buffer, stride, vertex_count, g_FontQuadIndices, vertex_count >> 1);
-            tex_verts = (CFontVertexTextured*)vertex_buffer;
+            tex_verts = (CFontVertexMask*)vertex_buffer;
             verts = (CFontVertex*)vertex_buffer;
             vertex_count = 0;
         }

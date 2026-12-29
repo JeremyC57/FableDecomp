@@ -1,34 +1,32 @@
-// Behaviour test for 0x00CB7EE0: CScriptBase::LoadEntityScript: a persisted script text for the entity is copied and fed to the persist loader; nothing happens otherwise
-#include <cstdio>
-#include <cstring>
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %%d\n", __LINE__); } } while (0)
-struct Entry { unsigned long long id; const char* script; };
-struct PersistMap {
-    Entry e[4]; int n;
-    Entry* LowerBound(const unsigned long long& k) { int i = 0; while (i < n && e[i].id < k) ++i; return e + i; }
-    Entry* end() { return e + n; }
-    Entry* find(unsigned long long key) { unsigned long long k = key; Entry* it = LowerBound(k); if (it != end() && key >= it->id) return it; return end(); }
-    const char* Get(unsigned long long id) { Entry* it = find(id); return it == end() ? 0 : it->script; }
-    void Set(unsigned long long id, const char* s) { Entry* it = LowerBound(id); if (it != end() && it->id == id) { it->script = s; return; } for (Entry* p = end(); p != it; --p) *p = *(p - 1); it->id = id; it->script = s; ++n; }
-};
-struct Active { char loaded[64]; int loads; };
-static void DoPersist(Active& a, const char* text, bool saving) { if (!saving) { std::strcpy(a.loaded, text); ++a.loads; } }
-static void LoadEntityScript(PersistMap& m, unsigned long long id, Active& a) { const char* p = m.Get(id); if (p) { char copy[64]; std::strcpy(copy, p); DoPersist(a, copy, false); } }
-static void Run()
-{
-    PersistMap m; m.n = 0; m.Set(0x100000005ULL, "X=1;"); m.Set(3, "Y=2;");
-    Active a; a.loads = 0; a.loaded[0] = 0;
-    LoadEntityScript(m, 0x100000005ULL, a); CHECK(a.loads == 1 && std::strcmp(a.loaded, "X=1;") == 0);
-    LoadEntityScript(m, 5, a); CHECK(a.loads == 1);          // same low word, different high word: not found
-    LoadEntityScript(m, 3, a); CHECK(a.loads == 2 && std::strcmp(a.loaded, "Y=2;") == 0);
-    LoadEntityScript(m, 99, a); CHECK(a.loads == 2);
-}
+// Behaviour test for 0x00CB7EE0: CScriptBase::LoadEntityScript(entityID, script) -- hands a copy of the entity's kept text to the persist loader
+// Maps of 0 to 5 entries, every key in and between them, keys that differ in the upper half only.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(area, g_fill, sizeof area); }                  // what lies below the stack pointer is known at each call
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+// a string of the test is one long, its number; the live ones are counted
+static int g_live;
+extern "C" void* __fastcall CopyString(long* self, void*, const long* other) { CHECK(*other > 0); *self = *other; ++g_live; return self; }
+extern "C" void __fastcall EndString(long* self) { CHECK(*self > 0); *self = -1; --g_live; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyString@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
 
+extern "C" void __fastcall Function(void* self, void* edx, unsigned __int64 entity, void* script);
+#pragma comment(linker, "/alternatename:@Function@20=?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z")
+struct Entry { unsigned __int64 Key; unsigned __int64 Uid; long Text; long Pad; };
+static char g_self[0x40], g_script[4]; static Entry g_entries[5]; static long g_loaded; static int g_calls;
+extern "C" void __fastcall Persist(void* self, void*, void* script, long* text, bool saving) { CHECK(self == g_self && script == g_script && !saving && g_live == 1); g_loaded = *text; CHECK(text < (long*)g_entries || text >= (long*)(g_entries + 5)); ++g_calls; }
+#pragma comment(linker, "/alternatename:?DoEntityScriptPersist@CScriptBase@@IAEXAAVCActiveEntityScriptBase@@AAVCCharString@@_N@Z=@Persist@20")
 int main()
 {
-    Run();
-    if (g_fail) { std::printf("00cb7ee0_TEST FAIL\n"); return 1; }
-    std::printf("00cb7ee0_TEST PASS\n");
-    return 0;
+    int i; for (i = 0; i < 5; ++i) { g_entries[i].Key = ((unsigned __int64)(i / 2) << 32) + 10 + 20 * i; g_entries[i].Uid = 1; g_entries[i].Text = 100 + i; }
+    for (int n = 0; n <= 5; ++n) {
+        At<void*>(g_self, 0x30) = g_entries; At<void*>(g_self, 0x34) = g_entries + n;
+        for (int high = 0; high < 4; ++high) for (int low = 0; low < 110; low += 5) { unsigned __int64 key = ((unsigned __int64)high << 32) + low; long want = 0; for (i = 0; i < n; ++i) if (g_entries[i].Key == key) want = 100 + i; g_calls = 0; (FillStack(), Function)(g_self, 0, key, g_script); CHECK(g_calls == (want != 0) && (!want || g_loaded == want) && g_live == 0); }
+    }
+    printf(g_fails ? "00cb7ee0_TEST FAIL\n" : "00cb7ee0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

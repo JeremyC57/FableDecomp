@@ -1,28 +1,22 @@
-// IS_THING_ALIVE<CIntelligentPointer<T>>(pointer) -- GetPItem @ 0x00A01B50 twice: null, then the dead bit (+0x91 & 1)
-// Leaf: ?IsThingAlive_004ab8f0@@YI_NAAV?$CIntelligentPointer@VCThing@@@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB8F0, oracle length 36 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call GetPItem ; test eax,eax ; je F ; mov ecx,esi ; call GetPItem ; test byte ptr [eax+91h],1 ; jne F ; mov al,1 ; pop esi ; ret ; F: xor al,al ; pop esi ; ret
-// Script-side liveness predicate over an intelligent pointer: the item is
-// fetched twice through CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (null means not alive),
-// and its dead bit (bit 0 of the byte at +0x91) decides; the nested-if form keeps both tests as
-// branches with the shared false tail at the end. Fastcall: the reference in ecx. The manifest
-// label is propagated; the thing class is opaque. One of 9 bodies of this shape.
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// IS_THING_ALIVE<CIntelligentPointer<CThingAICreature> >(const CIntelligentPointer<CThingAICreature>& thing) -- true when the pointer holds a thing that is not dead
+// Leaf: ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AB8F0, 36 bytes, __fastcall.
+// Identity: the callers 0x0065AC83, 0x0065AD37, 0x0065C36E and 0x0065FBE1 pass the elements of CTCVillage::VillagePeople, a list<CIntelligentPointer<CThingAICreature> >.
+// Callee: CBaseIntelligentPointer::GetPItem 0x00A01B50 (twice: the null test, then the dead bit at +0x91).
+// Body: the shared engine/ThingAlive.h, explicitly instantiated.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-bool __fastcall IsThingAlive_004ab8f0(CIntelligentPointer<CThing>& pointer)
-{
-    if (pointer.Get() != 0) {
-        if (!pointer.Get()->IsDead())
-            return true;
-    }
-    return false;
-}
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "engine/CThingAICreature.h"
+#include "engine/ThingAlive.h"
+template bool FABLE_FASTCALL IS_THING_ALIVE<CIntelligentPointer<CThingAICreature> >(const CIntelligentPointer<CThingAICreature>&);

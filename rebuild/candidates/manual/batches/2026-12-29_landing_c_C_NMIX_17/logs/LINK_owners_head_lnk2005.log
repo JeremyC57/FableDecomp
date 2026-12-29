@@ -1,0 +1,20 @@
+0065fbe1.obj : error LNK2005: "public: bool __thiscall HasBuildingAsHomeOrWork::operator()(class CIntelligentPointer<class CThingAICreature> const &)const " (??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z) already defined in 0065ad37.obj
+006c1ed0.obj : error LNK2005: "public: bool __thiscall HasBuildingAsHomeOrWork::operator()(class CIntelligentPointer<class CThingAICreature> const &)const " (??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z) already defined in 0065ad37.obj
+00c6b490.obj : error LNK2005: _FtoL already defined in 00c6b260.obj
+00c6b490.obj : error LNK2005: _salFrameFloatToInt already defined in 00c6b260.obj
+00c6b490.obj : error LNK2005: _salFrameFloatToIntInplace already defined in 00c6b260.obj
+00c74420.obj : error LNK2005: "private: bool __thiscall CReverbDspProcessor::CreateProcessor(void)" (?CreateProcessor@CReverbDspProcessor@@AAE_NXZ) already defined in 00c74360.obj
+00c74420.obj : error LNK2005: "public: __thiscall CReverbDspProcessor::CReverbDspProcessor(void)" (??0CReverbDspProcessor@@QAE@XZ) already defined in 00c74360.obj
+00c74420.obj : error LNK2005: "public: virtual __thiscall CReverbDspProcessor::~CReverbDspProcessor(void)" (??1CReverbDspProcessor@@UAE@XZ) already defined in 00c74360.obj
+00c74450.obj : error LNK2005: "private: bool __thiscall CReverbDspProcessor::CreateProcessor(void)" (?CreateProcessor@CReverbDspProcessor@@AAE_NXZ) already defined in 00c74360.obj
+00c74450.obj : error LNK2005: "public: __thiscall CReverbDspProcessor::CReverbDspProcessor(void)" (??0CReverbDspProcessor@@QAE@XZ) already defined in 00c74360.obj
+00c74450.obj : error LNK2005: "public: virtual __thiscall CReverbDspProcessor::~CReverbDspProcessor(void)" (??1CReverbDspProcessor@@UAE@XZ) already defined in 00c74360.obj
+00c74480.obj : error LNK2005: "private: bool __thiscall CReverbDspProcessor::CreateProcessor(void)" (?CreateProcessor@CReverbDspProcessor@@AAE_NXZ) already defined in 00c74360.obj
+00c74480.obj : error LNK2005: "public: __thiscall CReverbDspProcessor::CReverbDspProcessor(void)" (??0CReverbDspProcessor@@QAE@XZ) already defined in 00c74360.obj
+00c74480.obj : error LNK2005: "public: virtual __thiscall CReverbDspProcessor::~CReverbDspProcessor(void)" (??1CReverbDspProcessor@@UAE@XZ) already defined in 00c74360.obj
+00d69450.obj : error LNK2005: "public: __thiscall NScript::CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void *,class CGameScriptInterface *)" (??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z) already defined in 00d68f00.obj
+00d6ed40.obj : error LNK2005: "public: __thiscall NScript::CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void *,class CGameScriptInterface *)" (??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z) already defined in 00d68f00.obj
+00d80e10.obj : error LNK2005: "public: __thiscall NScript::CQ_HeroSoulsBriarScript::CQ_HeroSoulsBriarScript(void *,class CGameScriptInterface *)" (??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z) already defined in 00d80c30.obj
+012167d0.obj : error LNK2005: "private: bool __thiscall CReverbDspProcessor::CreateProcessor(void)" (?CreateProcessor@CReverbDspProcessor@@AAE_NXZ) already defined in 00c74360.obj
+012167d0.obj : error LNK2005: "public: __thiscall CReverbDspProcessor::CReverbDspProcessor(void)" (??0CReverbDspProcessor@@QAE@XZ) already defined in 00c74360.obj
+012167d0.obj : error LNK2005: "public: virtual __thiscall CReverbDspProcessor::~CReverbDspProcessor(void)" (??1CReverbDspProcessor@@UAE@XZ) already defined in 00c74360.obj

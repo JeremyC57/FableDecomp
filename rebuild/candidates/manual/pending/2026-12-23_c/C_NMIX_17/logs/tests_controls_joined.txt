@@ -1,0 +1,10 @@
+00d69450 PASS | without the object NO EXE
+    errors 16 noticed 16 
+00d6ed40 PASS | without the object NO EXE
+    errors 14 noticed 14 
+00d80e10 PASS | without the object NO EXE
+    errors 16 noticed 16 
+bad 0
+0066126b PASS | without the object NO EXE
+    errors 10 noticed 10 
+bad 0

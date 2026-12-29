@@ -1,0 +1,7 @@
+# leaf ?sort_heap@@YIXPAUSBindingPair@@0UCCompareString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCEntityScriptBindingBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0SBindingPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1SBindingPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?__pop_heap_aux@@YAXPAUSBindingPair@@00UCCompareString@@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	?pop_heap@@YAXPAUSBindingPair@@0UCCompareString@@@Z

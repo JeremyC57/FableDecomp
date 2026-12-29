@@ -1,0 +1,7 @@
+??$?9VCThingAICreature@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@H@Z
+??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetHomeBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?IsDead@CThing@@QBE_NXZ

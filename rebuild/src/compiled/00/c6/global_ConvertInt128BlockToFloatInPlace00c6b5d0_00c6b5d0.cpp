@@ -10,18 +10,16 @@
 //   caller CDecodedStream::PumpBlock 0x00C546E0 declares this address as `ResetDecoder(void*)` -- both are invented; the body only
 //   converts its block in place (the caller passes the decoder's 128-sample block at +0x21C).
 #include "libpk/MixKernelsSIMD.h"
-extern bool g_cpuDetected;                                  // 0x0143BC78
-extern bool g_cpuHasSSE;                                    // 0x0143BC7C
-extern bool g_cpuHasSSE2;                                   // 0x0143BC7D
-void __cdecl DetectCpu();                                   // 0x00C52E40
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+#define FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
+#include "engine/CSalCpuInfo.h"             // the constructor calls Initialize 0x00C52E40 while m_bInitialized 0x0143BC78 is false; m_bHasSSE 0x0143BC7C, m_bHasSSE2 0x0143BC7D
 #pragma optimize("y", off)
 extern "C" void __cdecl salFrameIntToFloatInplace(float* block)
 {
-    if (!g_cpuDetected)
-        DetectCpu();
-    if (g_cpuHasSSE2) {
+    CSalCpuInfo cpu;
+    if (CSalCpuInfo::HasSSE2()) {
         LIBPK_SSE2_CONVERT_INT128_TO_FLOAT_IN_PLACE(block);
-    } else if (g_cpuHasSSE) {
+    } else if (CSalCpuInfo::HasSSE()) {
         LIBPK_SSE_CONVERT_INT128_TO_FLOAT_IN_PLACE(block);
     } else {
         for (long i = 0; i < 128; ++i)          // the compiler unrolls it eight times (16 iterations in ecx)

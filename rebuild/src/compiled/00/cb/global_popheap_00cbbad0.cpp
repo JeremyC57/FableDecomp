@@ -1,43 +1,22 @@
-// _global::__pop_heap(SBindingPair* first, SBindingPair* last, SBindingPair* result, SBindingPair value, CCompareString comp, long*) -- SGI pop_heap core for a heap of (name, CCountedPointer<CEntityScriptBindingBase>) pairs: *result = *first, then sift `value` down from the root
-// Leaf: __pop_heap
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBBAD0, length 153 bytes (`ret 18h`: result, the 0x0c-byte value, the comparator and
-// the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
-// Label correction: the manifest's "CGameCameraManager::PushCameraMode" is propagated and wrong; the callee 0x00CBB4D0 carries the manifest name
-// `_Adjust_heap<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase> >*,int,...,CCompareString<CCountedPointer<CEntityScriptBindingBase> >>`,
-// so this is the matching __pop_heap of that instantiation.
-// Callees: the pair's assignment @ 0x00CBA700 (out of line; label "CScriptGameResourceObjectScriptedThingBase::operator=" is propagated:
-// CCharString::operator= then the counted-pointer assignment), CCharString::CCharString(const CCharString&) @ 0x0099EC30, __adjust_heap
-// @ 0x00CBB4D0, the count block's destroy function, operator delete @ 0x00BFE9BC, CCharString::~CCharString @ 0x0099EAE0.
-// Shape: the pair's assignment is NOT inlined (one call); its copy constructor is (string out of line, counted pointer inline); the
-// count is the reciprocal multiply by 0x2AAAAAAB with `sar edx,1` (divide by 12); the by-value `value` is destroyed by this callee
-// (counted-pointer release with the block re-read, object and block zero stores, then the string).
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-
+// std::__pop_heap(first, last, result, value, comp, int*) over std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > -- STLport heap: *result = *first, then sift `value` down from the root
+// Leaf: ??$__pop_heap@PAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@U12@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@H@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@00U10@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBBAD0, 153 bytes, __fastcall (first ecx, last edx; result, the 12-byte value, the comparator and the distance pointer on
+//   the stack, `ret 18h`).
+// Identity: the sort of the map CScriptBase::EntityScriptBindings; its __insertion_sort 0x00CBCF70 and __linear_insert 0x00CBC3C0 are landed under this pair and compare
+//   type, which FableWin.pdb and Ego_r.pdb give the map.
+// Callees: the pair's operator= 0x00CBA700 (called), CCharString's copy constructor 0x0099EC30 and destructor 0x0099EAE0, __adjust_heap 0x00CBB4D0, operator delete
+//   0x00BFE9BC.
+// Body: the shared STLport 4.6 _heap.c text (stlport/fable_containers.h), explicitly instantiated.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-
+#include "engine/CSymbolMap.h"
 class CEntityScriptBindingBase;
 
-struct SBindingPair {                                   // std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >, 12 bytes
-    CCharString                               first;    // +0x00
-    CCountedPointer<CEntityScriptBindingBase> second;   // +0x04
-    SBindingPair& operator=(const SBindingPair& other);   // 0x00CBA700 (out of line)
-};
-
-struct CCompareString { };                              // CCompareString<CCountedPointer<CEntityScriptBindingBase> >, empty, by value
-
-void __fastcall __adjust_heap(SBindingPair* first, long holeIndex, long len, SBindingPair value,
-                              CCompareString comp);     // 0x00CBB4D0
-
-void __fastcall __pop_heap(SBindingPair* first, SBindingPair* last, SBindingPair* result, SBindingPair value,
-                           CCompareString comp, long*)
-{
-    *result = *first;
-    __adjust_heap(first, 0, long(last - first), value, comp);
-}
+typedef std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > TEntry;
+typedef CCompareString<CCountedPointer<CEntityScriptBindingBase> > TCompare;
+template void FABLE_FASTCALL std::__pop_heap<TEntry*, TEntry, TCompare, int>(TEntry*, TEntry*, TEntry*, TEntry, TCompare, int*);

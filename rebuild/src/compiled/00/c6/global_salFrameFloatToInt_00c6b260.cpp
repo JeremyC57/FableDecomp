@@ -7,8 +7,8 @@
 //   libpk/SalFrameFloatToInt.h kernels (byte-matching path + FABLE_PORTABLE twin; their header records the original-asm proof and
 //   the attempt tables). No asm in this row.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C6B260, 315 bytes, __cdecl, plain `ret` (three epilogues), ebp frame with one local (the MXCSR
-//   word at [ebp-4]); globals 0x0143BC78 / 0x0143BC7D / 0x0143BC7C (CPU detected / SSE2 / SSE), callees 0x00C52E40 (CPU detection),
-//   0x00C6B240 FtoL.
+//   word at [ebp-4]); globals CSalCpuInfo::m_bInitialized 0x0143BC78, m_bHasSSE2 0x0143BC7D, m_bHasSSE 0x0143BC7C; callees
+//   CSalCpuInfo::Initialize 0x00C52E40, FtoL 0x00C6B240.
 // Identity: the GameCODA 2.10 SDK names it: CODAApi.lib and CODAApiDbg.lib both define the C symbol _salFrameFloatToInt in
 //   SalFrame.obj (Sal\Win32\SalFrame.cpp), and the release member equals retail 0x00C6B260 outside relocations. One source (the
 //   SDK; libpk has no PDB): registered in rebuild/oracles/descriptive_names.tsv.
