@@ -1,3 +1,14 @@
+# C_WCURE_16 (lane 3), 29 December 04:05: BUILT and closed, stopped there by order of main (owner: preparation of all kits first)
+- Last step done: build, pre-check, after-build steps, close.sh, readaid (state/C_WCURE_16.readaid.txt, rc 0). README of the kit is filled but for GATEDSHA.
+- Next step: main's word; then the line in swarm/BUILT.tsv (NOT written), then the coordinator reads and the gate runs. No step of the builder is left.
+- Base: 88b6a4e88296eab9b42a61d95873239ec2ae6206. If the head moves over files of the kit: sh2/basesame.py, and a new build if it names one.
+- Stage sha: b30ae91c3b7d4dc6459d3dbaf4d69628697177c6, 162 files (78 sources, 78 tests, 6 headers), 78 rows.
+- Do not touch until it has landed: codex_review/kits/C_WCURE_16, lanes/CB3/b/C_WCURE_16, runb_C_WCURE_16, sh2/bo_C_WCURE_16.
+- Trees wt_cb3 and wt_cb3_t: at the base, git status empty. Ticket lane3 given back. No process left.
+- Results on the built objects: Fable.exe alone 77 EQUAL + 00e801a0 NAME_UNKNOWN; exekit.sh `rc 1` for that row only; used copies that differ 26, unused 12, new 0; 6b 0 clashes; tests 78 PASS; tracker 0 moves; altstage 0.
+- Open: (1) 00e801a0, three callee names (homes 00e81d10 00e80cd0 00e80cf0 in later kits, BACK.tsv). (2) stagecheck.sh prints `COPIES DIFFERENT, NEW 1` (00ef6e40, 00cdf160): it compiles in wt_coord of 27 December, whose 00ef5ff0 file, included by the row, is older; the built object is right. (3) First build stopped at step 6: without in/KIT/VT_GONE.tsv step6.sh takes old lines of RS1; a file with the header line only cured it.
+- Logs: sh2/buildw16.out (first one buildw16.first.out), C_WCURE_16.pb.log, fin_C_WCURE_16.log, close_C_WCURE_16.out; kit logs retail.tsv, exe.txt, kit_tests.log, TRIES_*.tsv, CONTROL.tsv.
+- Below: the state before.
 # C_WCURE_16 (lane 3), 29 December 02:45: READY TO BUILD but for one word: the coordinator reads swarm/hdr/C_WCURE_16/CEntityScriptBase.h.diff (new; the other five diffs have the yes and are unchanged). Nothing built, no ticket taken
 - 00ef4320 stays with FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED: the loop form changes no byte (hdr/C_WCURE_16/TRIES_00ef4320.tsv, last lines; raw wc16/last/l1.out, l2.out, l3.out, l4.out).
 - Other rows: 175 compiles of 51 rows (TRIES_loops_rows.tsv; raw wc16/last/l5_aa.out, l5_ab.out). Free of a control now: 00e6ea30 (both regions, retail loop), 00e7bb30 (end of Main, endless wait), 00ec8300 (one exit), 00ef2290 (end of Main). 00e6fc40 not solved (l6, l7).

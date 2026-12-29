@@ -6,3 +6,5 @@
 02:05 COORDINATOR: the loop form (RULES.md, Added 02:10) is confirmed. BEFORE the build: each script row that still needs an inline_depth, a helper or a named variable only for a destructor call is tried with it; the README says which rows took the form. No build that edits fable_string.h.
 02:14 COORDINATOR: one definition of the loop macro in the shared script header (comes with C_WCURE_16); until that has landed, a row of this kit that needs the form defines it itself (#define .. #undef in the row) and stands in the README as "moves to the shared switch"; list landed rows you meet that are steered only for a destructor call (address, what steers it).
 02:49 main: C_ONEFILE_2 (fable_string.h) and C_GETSUBDEF_3 have LANDED; the lanes move to 33f173f585ee6bb0d2cd7829fb55449643fa11e2 as soon as the running builds end. If fable_string.h is in your kit or your rows read it: compile again on the new head.
+
+29 Dec 04:06 main: NO BUILD now (RULES.md, top). Finish preparation, tests and controls, write state/C_WSCRIPT_1.md, answer.
