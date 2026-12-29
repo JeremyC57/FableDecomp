@@ -45,13 +45,17 @@ def fn(p,name):
 UNW=set()
 for l in open(O+'self_symbols.tsv',errors='replace'):
     if '\tUnwind@' in l: UNW.add(l[:8])
+for f in sys.argv[5:]:   # 2026-12-29: the marks the kit itself brings (column 4 = Unwind@ADDRESS); a mark only says HOW the row is compared
+    for l in open(f,errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>3 and q[3]=='Unwind@'+q[0]: UNW.add(q[0])
 def unwind(p,a):   # 2026-12-29: an unwind row (cleanup code of a function): the block in the object ends at `__ehhandler$name`; in Fable.exe the block ends at the same helper, the first one behind the row. Compared: from the row's address to the helper, bytes and targets.
     b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}; A0=int(a,16); w=rd(A0,0x600) or b''
     e=next((j for j in range(len(w)-10) if w[j]==0xb8 and w[j+5]==0xe9 and (A0+j+10+struct.unpack_from('<i',w,j+6)[0])&0xffffffff==0xbfeb34),None)
     if e is None: return None
     while i<ny:
         o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<I',b,o+8)[0],struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
-    par=set(x[0] for x in (l.split('\t')[1:2] for l in open(O+'self_symbols.tsv',errors='replace') if l.startswith(a)))|{m[1] for m in re.finditer(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))}
+    par=set(x[0] for x in (l.split('\t')[1:2] for l in open(O+'self_symbols.tsv',errors='replace') if l.startswith(a)))|({H[a]} if a in H else set())|{m[1] for m in re.finditer(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))}
     for q,v,s in N.values():
         if q.startswith('__ehhandler$') and q[12:] in par and s>0 and v-e>=0:
             h=20+40*(s-1); ptr,rp=struct.unpack_from('<II',b,h+20); nr=struct.unpack_from('<H',b,h+32)[0]; v0=v-e

@@ -54,3 +54,9 @@ C_FILLINSERT_1 openwork	- 0x00BCD8F0 is `std::fill` for CArray<C3DVector> (its c
 00429cfb	operator++ of the map<ulong,CUIState> iterator: rename after C_WSCRIPT_1 (005331a0), C_NCURE_17 (0060c900 0060eeb0 0061b610 0061e6d0 00622a00) and C_NCURE_18 (005ff190) have landed; prepared text in r/C_NR402_1/dropped	C_NR402_1
 PKCHandleBasedMemoryPool.h	C_NHEAD_3 brings FABLE_RETAIL_PKC_POOL_ENGINE_TWIN (nested CHeader, int Allocate, private access); the 473 other readers move later in one step, then the switch goes	C_NHEAD_3
 CEngineWaterRenderer.h	AddForegroundWaterPatchToRenderList(CWaterPatchMesh * const, ..) for all readers, then the switch of C_NR402_3 goes	C_NR402_3
+00af5770 00af5690 00af5430 00af7c50 00af7c10	one small kit after C_NCURE_20: DeleteAllDecals, DeleteDecal, ClearDecal are particle_system.cpp (one file text, strong); CDecal::ClearAll and ~CDecal are decal.hpp (pick-any, MAY list at A)	C_NMIX_11
+00cd27b4 00cd2c1e	~pair<CCharString,CScriptGameResourceObjectScriptedThingBase>: 41 script objects outside hold a used differing copy; finished texts at B2 (BACK.tsv of C_NMIX_17)	C_NMIX_17
+006dd4a0	vector<CAttackHistoryCombo>::resize keeps eight own STL classes; with the shared vector copies 006dc9f0 006dbd50 004e1cfc differ: needs a switch in the shared vector header	C_NCURE_8
+libpk/PKCHandleBasedMemoryPool.h	1,048 readers: give them FABLE_RETAIL_PKC_POOL_ENGINE_TWIN, then take the old branch away (trial: 473 objects the same)	C_NHEAD_3
+00c62790	C16BitSamplePtr and SAudioBuffer are one record: one name, with all decoders	C_NHEAD_3
+00b812f0	g_pEngineSimulationManager / g_pEngineCamera -> NEngineInternal::GPSimulationManager / GPCamera, all rows with the old names	C_NHEAD_3

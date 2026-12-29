@@ -13,6 +13,7 @@ for f in sys.argv[4:]:
         if len(q)>1 and re.fullmatch('[0-9a-f]{8}',q[0]): N.add((q[1],q[0]))
         elif len(q)>2 and q[0] in('add','replace') and re.fullmatch('(0x)?[0-9a-fA-F]{8}',q[2]): N.add((q[1],q[2].lower().replace('0x','')))
         elif len(q)>1 and re.fullmatch('[0-9a-f]{8}',q[1]): N.add((q[0],q[1]))
+open(T+'/SELF.tsv','w').write(''.join(l.rstrip('\n')+'\n' for f in sys.argv[4:] for l in open(f,errors='replace') if (lambda q:len(q)>3 and q[3]=='Unwind@'+q[0])(l.rstrip('\n').split('\t'))))
 open(T+'/HAND.tsv','w').write('owner\told\tnew\ttarget\n'+''.join('%s\t-\t%s\t%s\n'%(a,n,x) for a in R for n,x in sorted(N)))
 P
-python3 ${CO:-$S/swarm/tool/copiesonly.py} "$4" $S/wt_coord $T/src "$3" "$3" - - --tables $S/wt_coord --hand $T/HAND.tsv --retail; rc=$?; rm -rf "${T:?}"; exit $rc
+python3 ${CO:-$S/swarm/tool/copiesonly.py} "$4" $S/wt_coord $T/src "$3" "$3" - - --tables $S/wt_coord --hand $T/HAND.tsv --self $T/SELF.tsv --retail; rc=$?; rm -rf "${T:?}"; exit $rc
