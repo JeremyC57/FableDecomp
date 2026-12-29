@@ -2,3 +2,5 @@
 22:03 main: copiesonly.py is accepted, conditions in RULES.md 'Added 21:55'.
 22:13 main: lane 4 has its own trial lock now, $S/lanes/trial4.lock
 01:05 main: 004940ac goes with C_NTEXT_8 (same text): leave it out of this kit, README says so.
+02:10 main: read 'Added 02:10' at the end of RULES.md (loop form of script Mains) before you keep any inline_depth region or helper.
+02:05 COORDINATOR: the loop form (RULES.md, Added 02:10) is confirmed. BEFORE the build: each script row that still needs an inline_depth, a helper or a named variable only for a destructor call is tried with it; the README says which rows took the form. No build that edits fable_string.h.

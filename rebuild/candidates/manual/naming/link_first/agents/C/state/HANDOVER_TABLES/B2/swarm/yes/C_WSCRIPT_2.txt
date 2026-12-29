@@ -2,3 +2,5 @@
 22:03 main: copiesonly.py is accepted, conditions in RULES.md 'Added 21:55'.
 22:32 main: lane 3 has two trial places now: `bash $S/swarm/trial.sh COMMAND ..` instead of flock trial.lock; faster.
 22:39 main: C_GETSUBDEF_1 has LANDED. Lane 3 moves to 6abb1be221954b3a4f2ce29c94e511db3499b611 (PIN, wt_cb3, wt_cb3_t) as soon as the running readers end; new readers wait a moment at head3.lock, that is normal. Compare your base texts again (basesame.py), delete nv/vtp/KIT/h objects of changed rows.
+02:10 main: read 'Added 02:10' at the end of RULES.md (loop form of script Mains) before you keep any inline_depth region or helper.
+02:05 COORDINATOR: the loop form (RULES.md, Added 02:10) is confirmed. BEFORE the build: each script row that still needs an inline_depth, a helper or a named variable only for a destructor call is tried with it; the README says which rows took the form. No build that edits fable_string.h.
