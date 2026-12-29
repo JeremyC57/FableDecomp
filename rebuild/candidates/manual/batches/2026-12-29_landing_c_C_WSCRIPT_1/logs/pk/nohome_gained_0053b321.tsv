@@ -1,0 +1,8 @@
+??$_Destroy@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YAXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@@Z
+??0?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z
+?begin@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@PAVCComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCComponent@NUISystem@@@2@I@Z
+?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@I@Z

@@ -1,0 +1,21 @@
+# leaf ?Update@CAIStateGroup_VillageTaskHorn@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+EQ	EQ	006290e0	b,c	pickany	22	22	n	n	??1CCreatureAction_UseObject@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCVillageTaskHorn@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPointer@?$CIntelligentPointer@VCVillageTaskHorn@@@@ABEPAVCVillageTaskHorn@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$?9VCVillageTaskHorn@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskHorn@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$?8VCVillageTaskHorn@@@@YI_NABV?$CIntelligentPointer@VCVillageTaskHorn@@@@H@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCVillageTaskHorn@@@@AAEXPBVCVillageTaskHorn@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetHorn@CVillageTaskHorn@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??D?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEAAVCVillageTaskHorn@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$?0VCVillageTaskHorn@@@?$CIntelligentPointer@VCVillageTaskHorn@@@@QAE@AAV0@@Z
+EQ	EQ	008feacd	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCVillageTaskHorn@@@@UAEPAXI@Z

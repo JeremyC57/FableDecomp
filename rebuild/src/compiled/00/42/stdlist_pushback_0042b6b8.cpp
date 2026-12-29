@@ -7,7 +7,6 @@
 // `StdList::Std_List_PushFront` calling `StdList::Insert`; now an explicit instantiation over stlport/fable_containers.h
 // (FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE + FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE), so insert binds the list<CComponent*> claim.
 #pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #include "stlport/fable_containers.h"

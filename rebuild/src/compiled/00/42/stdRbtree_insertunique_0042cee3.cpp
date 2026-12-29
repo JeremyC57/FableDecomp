@@ -9,7 +9,6 @@
 // descriptive-by-library. Was the placeholder `CRetailTree_ulongkey_ins0042cb08::insert` (Dinkumware-shaped local model); now an
 // explicit instantiation over stlport/fable_map.h (FABLE_RETAIL_STLP_MAP body; FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ: out-of-line
 // _M_decrement).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include "engine/NUISystem_CUIState.h"
 #define FABLE_RETAIL_STLP_MAP

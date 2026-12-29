@@ -10,9 +10,6 @@
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_ASSIGN
 #define FABLE_RETAIL_CDELETION
@@ -25,6 +22,13 @@
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CACTIONPARAMULONG
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+// Size mode starts behind the STLport headers: their small functions (operator!= 0x0041C7C0 / 0x0041C830, _M_incr 0x0041C7A0) are speed-optimized in Fable.exe.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/CTCInventoryAbilities.h"
 #include "engine/CHeroAbilityDef.h"
 #include "engine/NUISystem_CManager.h"

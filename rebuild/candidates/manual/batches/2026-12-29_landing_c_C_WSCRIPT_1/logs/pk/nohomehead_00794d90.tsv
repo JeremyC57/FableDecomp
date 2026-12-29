@@ -1,0 +1,10 @@
+??0iterator@CCreatureInfoMap@@QAE@PAU_Rb_tree_node_base@@@Z
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??9iterator@CCreatureInfoMap@@QBE_NABU01@@Z
+??Diterator@CCreatureInfoMap@@QBEAAU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@XZ
+??Eiterator@CCreatureInfoMap@@QAEAAU01@XZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+?begin@CCreatureInfoMap@@QAE?AUiterator@1@XZ
+?end@CCreatureInfoMap@@QAE?AUiterator@1@XZ

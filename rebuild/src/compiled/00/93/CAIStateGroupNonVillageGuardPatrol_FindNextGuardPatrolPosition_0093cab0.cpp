@@ -12,59 +12,47 @@
 //   the two identical tails into one block and keeps the merged block's this-before-argument order (`lea ecx,[esp+8]` before
 //   `push edi`, `mov ecx,esi` before `push eax`) and the member address in esi / the successor in edi. A single assignment
 //   after an early-return null test pushes before forming ecx and swaps esi/edi (the parked 2026-10-15 form).
-// Layout: `this` from engine/CAIStateGroupBase.h (the `#define` include pattern of the landed sibling Update). The track node's
-//   successor pointer at +0xD0 is the retail TLC offset (Ego_r's layout of CThingTrackNode is longer; the PDB declares an
-//   out-of-line GetNextNode() that retail inlines as this read). m_pNextNode is the landed sibling's descriptive spelling.
-#define CAIStateGroupBase CAIStateGroupBaseLayout
+// Layout: engine/CAIStateGroup_NonVillageGuardPatrol.h (CurrentGuardpostThing +0x14), engine/CIntelligentPointer.h and engine/CThingTrackNode.h; the successor is NextNode at +0xD0
+//   (the retail offset; Ego_r's class is longer), read through the inline PeekNextNode().
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CTHINGPHYSICAL_PEEKPOS
+#define FABLE_RETAIL_CTHINGTRACKNODE
+#define FABLE_RETAIL_CTHINGTRACKNODE_PEEK_START
+#define FABLE_RETAIL_CTHINGTRACKNODE_PEEK_NEXT
+#define FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL
+#define FABLE_RETAIL_CAISTATEGROUP_NONVILLAGEGUARDPATROL_FINDNEXT
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
 #include "engine/CAIStateGroupBase.h"
-#undef CAIStateGroupBase
-
-class CBaseObject;
-class CBaseObjectPointer;
-
-class CBaseIntelligentPointer {                          // vtable 0x0129C95C (vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // <const CThingTrackNode>: vtable 0x0125A894
-public:
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-class CThingTrackNode {
-public:
-    unsigned char          _nativeThingAndTrackState[0xd0];   // CThing base and track state (retail TLC offsets)
-    CThingTrackNode*       m_pNextNode;                       // +0xD0 successor (inlined GetNextNode)
-    const CThingTrackNode* PeekTrackStartNode() const;        // 0x00836DA0
-};
-
-class CAIStateGroupBase : public CAIStateGroupBaseLayout {
-};
-
-class CAIStateGroup_NonVillageGuardPatrol : public CAIStateGroupBase {
-public:
-    CIntelligentPointer<const CThingTrackNode> CurrentGuardpostThing;   // +0x14
-private:
-    void FindNextGuardPatrolPosition();
-};
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingTrackNode.h"
+#include "engine/CAIStateGroup_NonVillageGuardPatrol.h"
 
 void CAIStateGroup_NonVillageGuardPatrol::FindNextGuardPatrolPosition()
 {
-    const CThingTrackNode* next = CurrentGuardpostThing.GetPItem()->m_pNextNode;
+    const CThingTrackNode* next = CurrentGuardpostThing.Get()->PeekNextNode();
     if (next != 0)
         CurrentGuardpostThing = CIntelligentPointer<const CThingTrackNode>(next);
     else {
-        next = CurrentGuardpostThing.GetPItem()->PeekTrackStartNode();
+        next = CurrentGuardpostThing.Get()->PeekTrackStartNode();
         if (next != 0)
             CurrentGuardpostThing = CIntelligentPointer<const CThingTrackNode>(next);
     }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

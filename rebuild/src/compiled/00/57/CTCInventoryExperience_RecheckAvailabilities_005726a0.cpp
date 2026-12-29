@@ -1,7 +1,6 @@
 // CTCInventoryExperience::RecheckAvailabilities() -- drop every stat and ability entry the hero can no longer afford from the upgradable lists, refresh the four experience values, and close the screen when nothing is left to buy
 // Leaf: ?RecheckAvailabilities@CTCInventoryExperience@@AAEXXZ
-// Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005726A0, 824 bytes, thiscall, frame-pointer size TU (`optimize("y", off)` + `("s", on)`,
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005726A0, 824 bytes, thiscall, frame-pointer size TU (`optimize("s", on)`,
 //   as the landed TU-mates 0x00572636 / 0x005747A3), `leave ; ret`. Identity: Ego_r.pdb and FableWin.pdb
 //   ?RecheckAvailabilities@CTCInventoryExperience@@AAEXXZ (private, no arguments): the body re-tests GetCostToUpgradeTrainableStat /
 //   GetExperienceCostToUpgradeAbility against the stat's category experience plus the general pool; the catalog label
@@ -15,8 +14,6 @@
 //   constructor call, as retail (0x00572745 / 0x0057283E); FABLE_RETAIL_CTCINVENTORYABILITIES_MAXLEVEL_FIRST (GetAbilityMaximumLevel
 //   declared before GetAbilityLevel): VC7.1 calls the later-declared callee of `Level < Max` first, and retail calls GetAbilityLevel
 //   first in the ability loop (0x005727C8) but GetTrainableStatMaxLevel first in the stat loop (0x005726D3).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -35,6 +32,10 @@
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_ERASE
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+// Size mode starts behind the STLport headers: their small functions (operator!= 0x0041C7C0 / 0x0041C830, _M_incr 0x0041C7A0) are speed-optimized in Fable.exe.
+#pragma optimize("s", on)
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCHeroExperience.h"
 #include "engine/CTCInventoryExperience.h"

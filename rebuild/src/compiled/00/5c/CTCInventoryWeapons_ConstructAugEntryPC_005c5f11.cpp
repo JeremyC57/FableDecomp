@@ -44,6 +44,7 @@
 #define FABLE_RETAIL_CACTIONPARAMULONG
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryWeapons.h"

@@ -1,0 +1,11 @@
+??$find@PAPAVCComponent@NUISystem@@PAV12@@std@@YAPAPAVCComponent@NUISystem@@PAPAV12@0ABQAV12@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??AChildArray@NUISystem@@QAEAAUChildPointer@1@K@Z
+?GetPItem@ChildPointer@NUISystem@@QBEPAVCComponent@2@XZ
+?ResetPositions@CDynamicList@NUISystem@@QAEXXZ
+?begin@ChildArray@NUISystem@@QBEPAUChildPointer@2@XZ
+?erase@ScrollingArray@NUISystem@@QAEXPAPAVCComponent@2@@Z
+?size@ChildArray@NUISystem@@QBEKXZ
+?size@ScrollingArray@NUISystem@@QBEKXZ

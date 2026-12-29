@@ -9,7 +9,6 @@
 //   Was the stand-in ListWrapper_0042b646::ListPushFrontWrapper_0042b646 calling InsertBefore; now an explicit instantiation over
 //   stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE + FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE), the 0x0042B6B8 recipe.
 #pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #include "stlport/fable_containers.h"

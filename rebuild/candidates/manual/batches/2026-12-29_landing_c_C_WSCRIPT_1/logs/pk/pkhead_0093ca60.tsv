@@ -1,0 +1,7 @@
+# leaf ?Cleanup@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QBEPBVCThingTrackNode@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAEXPBVCThingTrackNode@@@Z
+NEQ	NEQ	0065e0f8	b,c	pickany	32	31	n	n	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+NEQ	NEQ	0065e117	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@$$CBVCThingTrackNode@@@@UAEPAXI@Z
+EQ	EQ	00861800	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAEAAV0@ABV0@@Z

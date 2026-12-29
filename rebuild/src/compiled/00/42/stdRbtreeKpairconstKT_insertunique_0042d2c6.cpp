@@ -14,7 +14,6 @@
 // NF42 (round 5): the local STLport tree model (which declared _M_insert public, binding ?_M_insert@..@QAE..) replaced by the shared
 // stlport/fable_map.h (FABLE_RETAIL_STLP_MAP + FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY, the same _tree.c text): _M_insert now
 // binds STLport's private ?_M_insert@..@AAE.. at 0x0042CB08.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #include "engine/NUISystem_CUIState.h"
 #define FABLE_RETAIL_STLP_MAP

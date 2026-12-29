@@ -1,6 +1,6 @@
 // CTCInventoryTrade::AddWantedItemToList(long itemDefIndex, NUISystem::CList* list, NUISystem::CViewport* viewport) -- console wanted-items screen: builds a menu entry for one wanted item, wires its five actions (add the item model on select, remove it on unselect, load the wanted-item description into the viewport on select, unload it on unselect, load the entry's name when it becomes visible) and adds the entry to the list
 // Leaf: ?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISystem@@PAVCViewport@3@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0059CB90, 953 bytes, thiscall `ret 0Ch`. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0059CB90, 953 bytes, thiscall `ret 0Ch`. Frame-pointer size TU: optimize("s",on).
 // Identity: Ego_r.pdb / FableWin.pdb ?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISystem@@PAVCViewport@3@@Z (the PDB scope is
 //   CTCInventoryTrade, not NInventory); the console twin of the landed AddWantedItemToListPC 0x0059D270, ported from it: the console
 //   menu-entry template, the console item-model target, no frame parameter, and the entry added with AddScrollingChildAndSetOffsets
@@ -9,7 +9,7 @@
 // inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU keeps y at the command line
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -30,6 +30,7 @@
 #define FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryTrade.h"
@@ -45,9 +46,8 @@
 #include "engine/NUISystem_CActionParamString.h"
 using namespace NUISystem;
 
-// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// No optimize("y", off): size mode gives this function its frame pointer by itself, and the TU's pick-any copies
 // (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
-#pragma optimize("y", off)
 void CTCInventoryTrade::AddWantedItemToList(long itemDefIndex, CList* list, CViewport* viewport)
 {
     CManager* manager = CManager::GetInstance();
@@ -85,4 +85,3 @@ void CTCInventoryTrade::AddWantedItemToList(long itemDefIndex, CList* list, CVie
     menuEntry->AddActionOnVisible(loadName);
     list->AddScrollingChildAndSetOffsets(entry);
 }
-#pragma optimize("y", on)

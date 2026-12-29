@@ -1,0 +1,6 @@
+stand-in 004941f2 -> 00493503 ?allocate@?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@QAE | home self ?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z
+stand-in 004941f2 -> 00493617 ??0CEmbeddedHighlight@CSubtitleRenderer@@QAE@ABV01@@Z | home self ??4CBase_0099b720_Derived_00493617@@QAEAAU0@ABU0@@Z
+stand-in 005b6a66 -> 005b6881 ?ConstructTitleString@CTCInventoryClothing@@QAEXAAVCWideString@@@Z | home self ?ConstructTitleString@CTCInventoryClothing_Retail@@QAEXAAVCWideString@
+stand-in 005b70b8 -> 005b6881 ?ConstructTitleString@CTCInventoryClothing@@QAEXAAVCWideString@@@Z | home self ?ConstructTitleString@CTCInventoryClothing_Retail@@QAEXAAVCWideString@
+stand-in 005c47d5 -> 005c30d3 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ | home self ?RefreshActiveWeaponData@CTCInventoryWeapons@@QAEXXZ
+CALLTARGETS C_WSCRIPT_1: 1249 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

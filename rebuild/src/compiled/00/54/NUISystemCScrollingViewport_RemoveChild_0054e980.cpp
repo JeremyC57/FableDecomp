@@ -12,6 +12,9 @@
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
+// FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW: STLport's __copy_trivial is an inline __fastcall function, as in Fable.exe (0x00405BA0). The
+//   speed-optimized function here expands it, the size-optimized copy of vector<CComponent*>::erase calls it, as its home 0x00485468 does.
+#define FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
 #include "engine/NUISystem_CViewport.h"
 #include "stlport/fable_algorithm.h"
 void NUISystem::CViewport::FakeChildDying(NUISystem::CComponent* child)
@@ -22,3 +25,7 @@ void NUISystem::CViewport::FakeChildDying(NUISystem::CComponent* child)
         Handle.Clear();
     }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

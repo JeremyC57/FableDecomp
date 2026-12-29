@@ -165240,6 +165240,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<ETargetingType,std::pair<const ETargetingType,float>,std::_Select1st<std::pair<const ETargetingType,float> >,std::less<ETargetingType>,std::allocator<std::pair<const ETargetingType,float> > >'
         Source = '00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_Minsert_0045dc78.cpp'
         TestSource = '00/45/stdRbtreeETargetingTypestdpairETargetingTypeconstfloatstdSelect1ststdpairETarget_Minsert_0045dc78_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '0045dc78_TEST PASS'
     }
     [pscustomobject]@{
@@ -165451,6 +165452,7 @@ $catalog = @(
         Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*> >, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*> > >'
         Source = '00/57/stdRbtree_Minsert_005796fe.cpp'
         TestSource = '00/57/stdRbtree_Minsert_005796fe_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '005796fe_TEST PASS'
     }
     [pscustomobject]@{

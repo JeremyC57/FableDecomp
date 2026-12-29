@@ -4,7 +4,7 @@
 //   base removal; an emptied list sends action 1, and when it heads the list registry it gives the head state 0 / 6,
 //   pops it and wakes the next list (state 3); finally the up / down arrows get the new item counts.
 // Leaf: ?RemoveChild@CList@NUISystem@@UAEXK@Z
-// Retail: Fable.exe @ 0x0053B321, 795 bytes, `ret 4`; frame-pointer size TU (optimize "s" on, "y" off) as the landed
+// Retail: Fable.exe @ 0x0053B321, 795 bytes, `ret 4`; frame-pointer size TU (optimize "s" on) as the landed
 //   CList::AddScrollingChildDynamically 0x0053BEAC / ScrollToFirstChild 0x005363EA.
 // Callees: CCountedPointer<CComponent> copy 0x00428928 / dtor 0x004291DE, std::find over CComponent* 0x0053C91C (LTCG
 //   register convention: first ecx, last edx, value by const&), vector<CComponent*>::erase 0x00485468, the state-map
@@ -33,7 +33,6 @@
 //   0x0042CD84 (the landed model called them CAction); the def fields CUIDef::DownLimit +0x13c and PCStyle +0x221; the registry
 //   is CList::GPreviousSelected. Self: the PDB virtual ?RemoveChild@CList@NUISystem@@UAEXK@Z (was QAEXJ).
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING

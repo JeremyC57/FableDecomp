@@ -1,0 +1,7 @@
+# leaf ?erase@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEPAVCHeroMarriageInfo@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	0057f29e	a,b,c	pickany	52	51	y	y	??$__copy@PAVCHeroMarriageInfo@@PAV1@H@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCHeroMarriageInfo@@@std@@YAXPAVCHeroMarriageInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCHeroMarriageInfo@@PAV1@@std@@YAPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCHeroMarriageInfo@@@std@@YAXPAVCHeroMarriageInfo@@0@Z

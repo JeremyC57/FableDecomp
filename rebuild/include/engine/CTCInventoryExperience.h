@@ -159,6 +159,11 @@ public:
     CWideString GetExperienceAbilityMovieName(EHeroAbility);                        // 0x0056E75F
     CWideString GetExperienceAbilityDescription(long,long);                         // 0x0056FE7C
     CRGBFloatColour GetExperienceAbilityColour(EHeroAbility);                       // 0x0056EDD2
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_STATPIC
+    // Opt-in (row 0x0056F177): Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+    // ?GetExperienceStatPic@CTCInventoryExperience@@QAEPAVCComponent@NUISystem@@W4EHeroTrainableStatType@@@Z (public). Declaration only.
+    NUISystem::CComponent* GetExperienceStatPic(EHeroTrainableStatType);            // 0x0056F177
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_TRAINABLESTATTYPE
     // NF89 opt-in (row 0x0056E632): Ego_r.pdb + FableWin.pdb ?GetHeroTrainableStatType@CTCInventoryExperience@@QAE?AW4EHeroTrainableStatType@@J@Z
     // (public, out of line at 0x0056E632; the landed caller 0x0057229B binds this spelling). Declaration only.

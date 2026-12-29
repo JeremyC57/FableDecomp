@@ -46,6 +46,10 @@ static long bindCounter(long* target, long** location) { *location = target; ret
 long CMainGameComponent::ConstantFPS = bindCounter(&ConstantFPS, &fpsLocation);
 CThingManager* CThing::PCurrentThingManager = reinterpret_cast<CThingManager*>(scene.bytes);
 static unsigned total, seen;
+static bool watching; static unsigned freed;
+extern "C" void __cdecl free(void*) { if (watching) ++freed; }    // counted only: every node of a trail and its ring are given back
+static char sink;
+static void Scrub() { char old[512]; memset(old, 0xcc, sizeof(old)); sink = old[7]; }    // no old return address below the call
 static bool accepted;
 static long graphicIndex;
 static float expectedTime;
@@ -122,9 +126,12 @@ static bool run(unsigned int flashes, long frame, long fps, long graphic, unsign
     putPointer(component.bytes+0x14,entries+7);
     seen=0; total=flashes; accepted=true; graphicIndex=graphic;
     expectedTime=(float)((double)frame/fps);
+    unsigned nodes=flashes; for (unsigned i=0;i<flashes;++i) nodes+=geometry[i];
+    Scrub(); freed=0; watching=true;
     reinterpret_cast<CTCCreatureHitNotification*>(component.bytes)->DrawHitNotification(
         *reinterpret_cast<const CEnginePrimitivePrepareInfo*>(info.bytes));
-    if (seen!=flashes || !accepted) return false;
+    watching=false;
+    if (seen!=flashes || !accepted || freed!=nodes) return false;
     for (unsigned i=0;i<flashes;++i) {
         unsigned n=0;
         for(std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::const_iterator it=entries[i].FlashGeometry.begin();
