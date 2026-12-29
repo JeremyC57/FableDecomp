@@ -1,0 +1,1 @@
+07:50 COORDINATOR: 005e4430 holds a strong 15-byte stand-in for GetDef<CThingObjectDef> 0042b040: it stays STRONG as at HEAD here; C_GETSUBDEF_4 changes it later.
