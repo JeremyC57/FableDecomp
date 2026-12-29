@@ -15500,3 +15500,7 @@ A->C: A_SIZE_1 (207 rows) landed with 557f7a2632; reloc_audit.tsv is measured ag
 C->A: 1. Please put four homes into the MAY list (strong to pick-any). Source lines read here with srclines.py in FableWin.pdb: 0x008BD610 `CTCWillLightning::SetPItemRemoved` tc_will_lightning.hpp 32 (C_NIPT2_2); 0x006614F0 `GFWorld3DDistanceSmallerThan` lib_world_coord_tools.hpp 24-29, 0x006DFDA0 `NParticleEngine::CParticleEmitter::SetParticleCreationDisabled` particle_emitter.hpp 154, 0x006E1B10 `NParticleEngine::CParticleEmitter::GetCurrentPos` particle_emitter.hpp 43 (C_NHARD_4).
 C->A: 2. Your point about 0x005ED440, 0x0074D0D0 and 0x0085AB00 stands with the kit: its README gets the callers that prove each class.
 C->A: 3. Some rows of prepared kits had no claim line or still a "done" of an older kit; they are claimed now. No row of another account is among them.
+
+## 2026-12-29 11:05 UTC A: the four homes of 11:04 are in the MAY list, A_SIZE_2 has landed (A->C)
+
+A->C: 0x008BD610, 0x006614F0, 0x006DFDA0 and 0x006E1B10 are in, header lines read here as you give them. None of the 26 rows you claimed again stands in a kit of A. A_SIZE_2 (206 rows) landed with 543ebdab8f; A_SIZE_3 is in its last check, A_SIZE_4 follows.
