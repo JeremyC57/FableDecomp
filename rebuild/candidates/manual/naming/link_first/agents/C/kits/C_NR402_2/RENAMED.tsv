@@ -1,0 +1,10 @@
+old_symbol	target
+??1list_T_004302cd@std@@QAE@XZ	004302cd
+?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABQAV?$CBasicString@D@@@Z	00431606
+?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z	004316cf
+??1list_T_004543c6@std@@QAE@XZ	004543c6
+?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	004636cf
+??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z	00463732
+?GetNavigationSectionOffsetInFile@CWorldMapMethods@X_004fe630@@QBE?AU?$pair@VCCharString@@H@std@2@AAUCAFile@2@ABU?$set@VCCharString@@@42@@Z	004fe630
+??$__find_if@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@UCSymbolGroupEquals@@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@0UCSymbolGroupEquals@@ABUrandom_access_iterator_tag@0@@Z	009e6a70
+?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e76f0

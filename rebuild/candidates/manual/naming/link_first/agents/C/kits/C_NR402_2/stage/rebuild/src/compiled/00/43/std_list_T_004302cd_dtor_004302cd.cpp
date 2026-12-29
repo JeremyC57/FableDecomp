@@ -1,0 +1,5 @@
+// std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, long>>>::~_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, long>>>(void) -- compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x0045433F, whose file uses this function, so its object holds it; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004302CD; the callees are named by the unit.
+#include "../src/compiled/00/45/stdmultimapCCharStringlongstdlessCCharStringstdallocatorstdpairCCharStringconstl_multimap_0045433f.cpp"
