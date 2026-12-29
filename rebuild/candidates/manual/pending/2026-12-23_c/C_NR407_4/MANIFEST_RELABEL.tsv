@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+0043e0a0	CMiniMapDisplay::CMarkerInfo	~CMarkerInfo	sub_0043e0a0	_global
+0043f700	CMiniMapDisplay::CMarkerInfo	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_0043f700	_global
+004cb450	std::pair<CIntelligentPointer<CThing>,CTCBase*>	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_004cb450	_global
+006a2900	NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_006a2900	_global
+006e44e0	NSpeechGainManager::CActiveDialogueInfo	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_006e44e0	_global
+00748370	std::pair<CIntelligentPointer<const CThing>,NStealth::CDangerStatus>	`scalar deleting destructor'	ScalarDeletingDtor_of_CBaseIntelligentPointer_derived_00748370	_global

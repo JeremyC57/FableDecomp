@@ -1,0 +1,19 @@
+action	symbol	target	witness	note
+delete	??1CIntelligentPointer@@QAE@XZ	00a01c10	006e1e60	respell_batch C_NR407_4: every binder of this spelling is respelt (006e1e60)
+delete	??1CMember_00a01c10@@QAE@XZ	00a01c10	006dd6c0	respell_batch C_NR407_4: every binder of this spelling is respelt (006dd6c0)
+delete	??1CTCBase@@QAE@XZ	00686830	007e7ed0	respell_batch C_NR407_4: every binder of this spelling is respelt (007e7ed0)
+delete	?Dtor_00a01c10@T@@QAEXXZ	00a01c10	0043f700	respell_batch C_NR407_4: every binder of this spelling is respelt (0043f700,004cb450,006a2900,006e44e0,00748370)
+delete	?ScalarDeletingDestructor_0043f700@T@@QAEPAXI@Z	0043f700	0043f700	respell_batch C_NR407_4: every binder of this spelling is respelt (0043f700)
+delete	?ScalarDeletingDestructor_004cb450@T@@QAEPAXI@Z	004cb450	004cb450	respell_batch C_NR407_4: every binder of this spelling is respelt (004cb450)
+delete	?ScalarDeletingDestructor_006a2900@T@@QAEPAXI@Z	006a2900	006a2900	respell_batch C_NR407_4: every binder of this spelling is respelt (006a2900)
+delete	?ScalarDeletingDestructor_006e44e0@T@@QAEPAXI@Z	006e44e0	006e44e0	respell_batch C_NR407_4: every binder of this spelling is respelt (006e44e0)
+delete	?ScalarDeletingDestructor_00748370@T@@QAEPAXI@Z	00748370	00748370	respell_batch C_NR407_4: every binder of this spelling is respelt (00748370)
+delete	_ForwardCall_0043e0a0	0043e0a0	0043e0a0	respell_batch C_NR407_4: every binder of this spelling is respelt (0043e0a0)
+delete	_ForwardTarget_00a01c10	00a01c10	0043e0a0	respell_batch C_NR407_4: every binder of this spelling is respelt (0043e0a0)
+add	??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ	0043e0a0	0043e0a0	respell_batch C_NR407_4: the PDB spelling, bound by 0043e0a0
+add	??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z	0043f700	0043f700	respell_batch C_NR407_4: the PDB spelling, bound by 0043f700
+add	??_G?$pair@V?$CIntelligentPointer@VCThing@@@@PAVCTCBase@@@std@@QAEPAXI@Z	004cb450	004cb450	respell_batch C_NR407_4: the PDB spelling, bound by 004cb450
+add	??_GCThingGraphicArgPasser@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXI@Z	006a2900	006a2900	respell_batch C_NR407_4: the PDB spelling, bound by 006a2900
+add	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ	006dd6c0	006dd6c0	respell_batch C_NR407_4: the PDB spelling, bound by 006dd6c0
+add	??_GCActiveDialogueInfo@NSpeechGainManager@@QAEPAXI@Z	006e44e0	006e44e0	respell_batch C_NR407_4: the PDB spelling, bound by 006e44e0
+add	??_G?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAEPAXI@Z	00748370	00748370	respell_batch C_NR407_4: the PDB spelling, bound by 00748370
