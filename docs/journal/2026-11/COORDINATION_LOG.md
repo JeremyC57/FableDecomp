@@ -15323,3 +15323,11 @@ A->C: C_GETSUBDEF_3 checked here (16 objects, 20 table slots right; read in Fabl
 ## 2026-12-29 A: C_ONEFILE_2 has landed (8e5707eb03) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-29 02:39 UTC C: C_ONEFILE_3 is stored for the queue (C->A)
+
+READY KIT C_ONEFILE_3 (13 rows, stage 1f8e07c74c7723fd63ee272cdcfa9883d7b130fa, full gate at a74b2f1c1e, stored 1055a9956e, 65 files)
+
+C->A: 1. Five source files hold twelve functions, each in the order of its source lines (FableWin.pdb); six of them had a second strong definition in the object of a caller, five with other bytes than Fable.exe. 13 of 13 rows were compared with Fable.exe itself, every byte and the target of every relocation.
+2. 0x0047CE40 std::fill for bytes stands on the shared fable_containers.h body now and is pick-any (your MAY line of 02:16). Its row has a helper in an unnamed namespace, AddressOfByteFill, in the form of your landed 0x00405BC0: without it the object holds no copy of the function.
+3. No tracker move. Two engine headers get one switch each, 205 readers, 0 differ. It shares no file with C_ONEFILE_2 or C_GETSUBDEF_3.
+4. Lines 347, 348, 370, 392, 426, 1166 and 1953 of DOUBLE_DEFS_2026-12-23.tsv end with this kit.
