@@ -1,0 +1,31 @@
+row	piece	address	bytes	before
+00c1da30	EH handler and unwind code $L571	012124f0	26	EQUAL
+00c1da30	EH table $T583	0136bc4c	44	EQUAL
+00c1db60	EH handler and unwind code $L540	01212510	18	EQUAL
+00c1db60	EH table $T555	0136bc78	36	EQUAL
+00c3bf30	EH handler and unwind code $L620	01214e90	42	EQUAL
+00c3bf30	EH table $T648	0136f034	60	EQUAL
+00c4c370	EH handler and unwind code $L498	01215f40	29	EQUAL
+00c4c370	EH table $T510	0137048c	44	EQUAL
+00c4c440	EH handler and unwind code $L524	01215f5d	50	EQUAL
+00c4c440	EH table $T560	013704b8	68	EQUAL
+00c4c6c0	EH handler and unwind code $L499	01215f8f	26	EQUAL
+00c4c6c0	EH table $T511	013704fc	44	EQUAL
+00c4c7a0	EH handler and unwind code $L503	01215fa9	26	EQUAL
+00c4c7a0	EH table $T515	01370528	44	EQUAL
+00c4c8b0	EH handler and unwind code $L620	01215fc3	45	EQUAL
+00c4c8b0	EH table $T640	01370554	60	EQUAL
+00c4cab0	EH handler and unwind code $L617	01215ff0	45	EQUAL
+00c4cab0	EH table $T637	01370590	60	EQUAL
+00c4cc90	EH handler and unwind code $L508	0121601d	29	EQUAL
+00c4cc90	EH table $T520	013705cc	44	EQUAL
+00c4cd80	EH handler and unwind code $L519	0121603a	26	EQUAL
+00c4cd80	EH table $T535	013705f8	44	EQUAL
+01215fc3	unwind block of ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z, 45 bytes, reached from its function at 00c4c8b0	01215fc3	-	NOT_FOUND
+01215fcb	unwind block of ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z, 45 bytes, reached from its function at 00c4c8b0	01215fcb	-	NOT_FOUND
+01215fd3	unwind block of ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z, 45 bytes, reached from its function at 00c4c8b0	01215fd3	-	NOT_FOUND
+01215fde	unwind block of ?ReadPart@PKRACMasterObject@@QAEXPAVCAudioFile@@KKKPAEK@Z, 45 bytes, reached from its function at 00c4c8b0	01215fde	-	NOT_FOUND
+01215ff0	unwind block of ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z, 45 bytes, reached from its function at 00c4cab0	01215ff0	-	NOT_FOUND
+01215ff8	unwind block of ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z, 45 bytes, reached from its function at 00c4cab0	01215ff8	-	NOT_FOUND
+01216000	unwind block of ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z, 45 bytes, reached from its function at 00c4cab0	01216000	-	NOT_FOUND
+0121600b	unwind block of ?ReadBlocks@PKRACMasterObject@@QAEXPAVCAudioFile@@KKPAE@Z, 45 bytes, reached from its function at 00c4cab0	0121600b	-	NOT_FOUND

@@ -1,0 +1,6 @@
+C_MASTEROBJ_1, the 19 rows with __ehhandler lines in HAND.tsv, compiled from the landed sources at 88b6a4e882, copiesonly.py --retail
+before: RETAIL rows 19 {'EQUAL': 11, 'NOT_FOUND': 8}
+now:    RETAIL rows 19 {'EQUAL': 19}
+one byte of the EH code changed in a copy of the object:
+00c1da30 __ehhandler$?Receive@?$PKCMailbox@USFileReply@@@@QA | before: EQUAL | now: DIFFERS	$L571: byte 10 is b9, Fable.exe has b8 at 01212500
+00c3bf30 __ehhandler$?ReadRemote@CAudioFile@@QAE_NKKPAXKPAUI | before: EQUAL | now: DIFFERS	$L620: byte 20 is b9, Fable.exe has b8 at 01214eb0
