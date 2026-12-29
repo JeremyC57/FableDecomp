@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?push_back@CChildVector@NUISystem@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00535ad0	00558770	respell_batch C_COMPDELETE_1: every binder of this spelling is respelt (00558770)
+add	?AddTextLine@CComponentContainer@NUISystem@@UAEXABVCWideString@@VCRGBColour@@KJ@Z	00546320	00546320	respell_batch C_COMPDELETE_1: the PDB spelling, bound by 00546320
+add	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	005566a0	005566a0	respell_batch C_COMPDELETE_1: the PDB spelling, bound by 005566a0
+add	?Initialise@CKeyRedefiner@NUISystem@@UAEXXZ	00558770	00558770	respell_batch C_COMPDELETE_1: the PDB spelling, bound by 00558770
