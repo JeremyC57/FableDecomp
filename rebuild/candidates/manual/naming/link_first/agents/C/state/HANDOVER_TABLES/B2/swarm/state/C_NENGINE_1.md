@@ -6,3 +6,4 @@ Headers changed: CTCHeroAttachableAppearanceModifiers.h CTCInventoryAbilities.h 
 08:25: 00706d10 00706e00 00706ec0 007093c0 00708600 0070b350 00a4b020 006e54d0(thin row) on shared headers, EQUAL. Next: 0065b854 local classes, 00706950/00706b50 leafs, 0075 rows, tests.
 08:45: 0065b854 on shared headers. Open: rename homes 0070aaf0 00b2e830; comment fixes; tests; copiesonly; chkkit; README.
 09:05: 97 rows (94 + homes 005f847f 0070aaf0 00b2e830): retail_n.tsv 97 EQUAL; uk_n.txt: used differing 0 (HEAD 54). Next: unused copies against HEAD, in/ folder, tests, chkkit.
+09:20: co.tsv (copiesonly): 85 rows need own-object tests, 11 NAME_ONLY, 1 COPIES_ONLY. Header CEngineTextureMorph.h changed too (copy ctor in size mode, 00b2ef70 00b2f5e0). fill.py fills in/C_NENGINE_1.
