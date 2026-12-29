@@ -1,0 +1,6 @@
+28 diffs, base 4c8d6bf941. Five are the accepted ones, line for line: CDisplayEngine CFrameRateSmoother CPlayerManager CUserProfileManager NUISystem_CKeyRedefiner (CUserProfileManager with the changes ordered on 29 December, 06:17).
+CPlayer.h.diff: the accepted hunk and a second one, FABLE_RETAIL_CPLAYER_INITMODES_DECL.
+New since 07:43 (a missing declaration is added): the 22 others. Every switch is off by default. No layout changes: CEngineWorldMap.h names two members in place of padding, CTCTavernGame.h gives the vectors their types.
+CTCTavernGame.h.diff: the switch _VECTORS is the text of C_NCURE_6 word for word; _CLEARBOX_DECL is new. CThingMapManager.h.diff: the switch _CTOR_DTOR is the text of C_NTEXT_1 word for word. The kit that lands second drops these lines.
+CSystemRegistry.h CTCLightningOrb.h NPlayerGui_CDrawStamina.h: static asserts numbered with their lines at HEAD (pin_asserts.py), so that the readers' objects keep their names.
+stlport/: fable_deque.h, fable_containers.h.
