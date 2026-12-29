@@ -39,7 +39,7 @@ New ones: none (logs/copies_head.txt, logs/copies_new.txt). Eight of HEAD's are 
 | 0x00C40CC0 | `CCodaEnvironment::SetRolloff(float)` | same instructions |
 | 0x00C40CF0 | `CCodaEnvironment::SetAirAbsorptionHF(int)` | same instructions |
 | 0x00C52E40 | `CSalCpuInfo::Initialize()` | same instructions but for the /GS check |
-| 0x00C59960 | `CSalBaseVoice::PanToGains(float, float&, float*)` | the same law; Fable.exe tests for a mono output first |
+| 0x00C59960 | `CSalBaseVoice::PanToGains(float, float&, float&)` | the same law; Fable.exe tests for a mono output first |
 
 - **0x00C52E40** writes the 15 static members of `CSalCpuInfo` and no longer free variables. Its callers 0x00C6B260 0x00C6B3A0 0x00C6B490 0x00C6B5D0 0x01224C20 use the class; so do 0x00C74360 and its four thin rows (`m_bHasSSE`).
 - **0x00C888A0 to 0x00C888E0** are the slots 1 to 5 of the class table 0x012BF1DC (`GetLength`, `Seek`, `Read`, `GetRate`, `GetState`: the names `COggVorbisStream` has in the same slots), 0x00C888F0 the constructor, 0x00C88900 slot 0. Both tables of their objects agree with Fable.exe, read with the names that this kit binds.
