@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CTCHitOnCollision.h
++++ b/rebuild/include/engine/CTCHitOnCollision.h
+@@ -33,6 +33,12 @@
+     void SetPushSidewaysOnHit(bool push) { PushSideways = push; }
+     void SetDamage(float damage) { Damage = damage; }
+ #endif
++#ifdef FABLE_RETAIL_CTCHITONCOLLISION_BLOCK_SETTERS
++    // Opt-in (row 0x008CC8E0 CCreatureAction_BalverineLungeAttack::Initialise): FableWin.pdb ?SetBlockable@CTCHitOnCollision@@QAEX_N@Z and
++    // ?SetPassThroughWhenHit@CTCHitOnCollision@@QAEX_N@Z, inline in retail: `mov byte ptr [esi+19h],1` / `mov byte ptr [esi+1Ah],0`. No layout change.
++    void SetBlockable(bool blockable) { Blockable = blockable; }
++    void SetPassThroughWhenHit(bool pass_through) { PassThroughIfBlocked = pass_through; }
++#endif
+ #ifdef FABLE_RETAIL_KNOCKDOWN_INITIALISE_PASS28
+     // FableWin IsThrowThingsOutLaterally and the native byte test at +0x1b.
+     bool IsThrowThingsOutLaterally() const { return PushSideways; }

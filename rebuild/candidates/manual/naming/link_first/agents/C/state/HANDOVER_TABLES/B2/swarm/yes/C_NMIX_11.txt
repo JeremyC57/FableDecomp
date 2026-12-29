@@ -1,0 +1,1 @@
+06:35 main, for the check and the cure: swarm/state/C_NMIX_11.localdefs.tsv lists the local classes that shared headers define too (tool: swarm/localdefs.py): each needs a real try or a true reason in the README. The three header diffs are with the coordinator. 00af5770 stays out; question to the coordinator.
