@@ -1,11 +1,17 @@
 --- a/rebuild/include/engine/CQ_HangingTreeEvilScript.h
 +++ b/rebuild/include/engine/CQ_HangingTreeEvilScript.h
-@@ -23,6 +23,9 @@
+@@ -23,6 +23,15 @@
  class CQ_HangingTreeEvilScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
  public:
      CQ_HangingTreeEvilScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00D68F00
-+#ifdef FABLE_RETAIL_CQ_HANGINGTREEEVIL_DTOR_DECL
-+    virtual ~CQ_HangingTreeEvilScript();                                 // 0x00D6ED60. Opt-in (row 0x00D68F00, default off): declared only, so that the row holds no copy of its own.
++#if defined(FABLE_RETAIL_CQ_HANGINGTREEEVIL_DTOR_DECL) || defined(FABLE_RETAIL_CQ_HANGINGTREEEVIL_EMIT_VFTABLE)
++    virtual ~CQ_HangingTreeEvilScript();                                 // 0x00D6ED60. Opt-in (rows 0x00D68F00 0x00D6ED40, default off): declared only, so that the row holds no copy of its own.
++#endif
++#ifdef FABLE_RETAIL_CQ_HANGINGTREEEVIL_EMIT_VFTABLE
++    // Opt-in (row 0x00D6ED40, the deleting destructor; default off), as in engine/CQ_HeroSoulsBriarScript.h. Fidelity: scaffolding, not retail -- a constructor without a
++    // retail counterpart, so that the unit emits the vftable and with it ??_G, and no copy of the real constructor, whose home is its own row.
++    struct EmitVftable;
++    CQ_HangingTreeEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game, EmitVftable*) : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game) { }
 +#endif
      virtual void RegisterMain();                                         // slot 1 0x00D69390
      virtual void Main();                                                 // slot 2 0x00D69480

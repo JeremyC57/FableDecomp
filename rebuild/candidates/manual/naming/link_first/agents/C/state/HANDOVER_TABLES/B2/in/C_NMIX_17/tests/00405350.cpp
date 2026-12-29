@@ -12,7 +12,6 @@ static int g_fill = 0x5A; static void FillStack() { char area[0x400]; memset(are
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
 extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
 #pragma comment(linker, "/alternatename:??$Transfer@E@CPersistContext@@QAEXPBDAAEABE@Z=_Unused")
-#pragma comment(linker, "/alternatename:??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z=_Unused")
 static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
 static int g_strings;
 extern "C" void* __fastcall MakeString(const char** self, void*, const char* text, long length) { CHECK(length == -1); *self = text; ++g_strings; return self; }

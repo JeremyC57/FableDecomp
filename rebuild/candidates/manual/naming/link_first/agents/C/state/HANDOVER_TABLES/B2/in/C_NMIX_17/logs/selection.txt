@@ -1,2 +1,0 @@
-C_NMIX_17 441 symbols in both objects, 1 change
-   strong -> pickany ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z 0065fbe1 0065ad37 006c1ed0

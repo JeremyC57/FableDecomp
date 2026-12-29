@@ -21,3 +21,22 @@ add	00cbd310	?push_back@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEnti
 add	00cd2eb6	??$__copy_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z	layout:stlport	STLport 4.6 _algobase.h: hands on to __copy 0x00CD2BF1, landed under this element; Ego_r.pdb and FableWin.pdb have the Dinkumware library, so no PDB lists the STLport instance
 add	00cd3119	??$__copy_backward_ptrs@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABU__false_type@0@@Z	layout:stlport	STLport 4.6 _algobase.h: hands on to __copy_backward 0x00CD2C7C, landed under this element; Ego_r.pdb and FableWin.pdb have the Dinkumware library, so no PDB lists the STLport instance
 delete	00cbd670	?AddNamedChunk@C3DAnimFile@@QAEXABVCCharString@@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z	the row has its real name now (FableWin.pdb and Ego_d.pdb)	was:?AddNamedChunk@C3DAnimFile@@QAEXABVCCharString@@ABV?$CCountedPointer@VC3DAnimFileRootChunk@@@@@Z
+add	0143bc28	?m_ffSourceCommit@CCodaEnvironment@@0IA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, CodaEnvironment.obj has the same symbol; no PDB name
+replace	0143bc30	?m_name@CSalCpuInfo@@0PADA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuName@@3PADA
+replace	0143bc60	?m_maker@CSalCpuInfo@@0PBDB	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuVendorName@@3PBDB
+replace	0143bc64	?m_model@CSalCpuInfo@@0PBDB	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuModelName@@3PBDB
+replace	0143bc68	?m_features@CSalCpuInfo@@0IA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuFeatures@@3KA
+replace	0143bc6c	?m_speed@CSalCpuInfo@@0IA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuSpeedMHz@@3JA
+replace	0143bc70	?m_l2CacheSize@CSalCpuInfo@@0IA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuL2CacheKB@@3KA
+replace	0143bc74	?m_logicalProcessors@CSalCpuInfo@@0IA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuLogicalCount@@3KA
+add	0143bc78	?m_bInitialized@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name
+replace	0143bc79	?m_bHasCMOV@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuHasCMOV@@3_NA
+add	0143bc7a	?m_bHasMMX@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name
+replace	0143bc7b	?m_bHasFXSR@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuHasFXSR@@3_NA
+add	0143bc7c	?m_bHasSSE@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name
+add	0143bc7d	?m_bHasSSE2@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name
+replace	0143bc7e	?m_bHasFPU@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuHasFPU@@3_NA
+replace	0143bc7f	?m_bHas3DNow@CSalCpuInfo@@0_NA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the same symbol; no PDB name; was:?g_cpuHas3DNow@@3_NA
+replace	0143bc80	?name@?1??Initialize@CSalCpuInfo@@CAXXZ@4PADA	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalCpuInfo.obj has the function-local static name of CSalCpuInfo::Initialize (?name@?CP@??Initialize@CSalCpuInfo@@CAXXZ@4PADA; only the number of the block differs); no PDB name; was:?g_cpuBrand@@3PADA
+delete	0126deac	?g_BeerDrunkennessUnit@@3MA	the variable has its real name now (?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB)	was:?g_BeerDrunkennessUnit@@3MA
+delete	013c5a70	?g_FontTextureCacheDirty@@3_NA	the variable has its real name now (GFontTextureCacheUpdateFlag, unnamed namespace)	was:?g_FontTextureCacheDirty@@3_NA

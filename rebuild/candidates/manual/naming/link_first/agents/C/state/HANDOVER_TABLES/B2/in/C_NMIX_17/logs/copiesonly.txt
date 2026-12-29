@@ -1,3 +1,0 @@
-0065ad37	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog || selection 1 -> 2 of ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
-006c1ed0	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 0 copies gone; flags: as in the catalog || selection 1 -> 2 of ??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
-COPIESONLY rows 2 {'COPIES_ONLY': 2}

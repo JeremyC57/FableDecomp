@@ -5,3 +5,8 @@ address	head_table	emitter	emitter_table
 00d83350	??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@	00d80c30	??_7?$CLevelScriptBase@VCQ_SunnyvaleMasterData@NScript@@@@6B@
 00d83350	??_7CQ_HeroSoulsBriarScript@NScript@@6B@	00d80c30	??_7CQ_HeroSoulsBriarScript@NScript@@6B@
 00d83350	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	00d80c30	??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+00d69450	??_7CQ_HangingTreeEvilScript@NScript@@6B@	00d68f00	??_7CQ_HangingTreeEvilScript@NScript@@6B@
+00d69450	??_7CScriptThing@@6B@	00d68f00	??_7CScriptThing@@6B@
+00d80e10	??_7CQ_HeroSoulsBriarScript@NScript@@6B@	00d80c30	??_7CQ_HeroSoulsBriarScript@NScript@@6B@
+00d80e10	??_7CScriptGameResourceObjectBase@@6B@	00d80c30	??_7CScriptGameResourceObjectBase@@6B@
+00d80e10	??_7CScriptGameResourceObjectScriptedThingBase@@6B@	00d80c30	??_7CScriptGameResourceObjectScriptedThingBase@@6B@

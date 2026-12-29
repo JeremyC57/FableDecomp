@@ -26,6 +26,7 @@ owner	old	new	target
 0065c36e	?IS_THING_ALIVE@@YI_NABVCBaseIntelligentPointer@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0
 0065c36e	??1CPeopleList@@QAE@XZ	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	00512890
 0065fbe1	?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0
+0066126b	?CTCVillage_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCVillage@@UAEPAXI@Z	0066126b
 007ed2c0	?g_BeerDrunkennessUnit@@3MA	?DrunkennessDeltaPerSecondOfDrinking@CTCDrunkenness@@0MB	0126deac
 0095f9a0	?g_pWorld@@3PAVCWorld@@A	?PMainGameComponent@CMainGameComponent@@1PAV1@A	013b86a0
 0095f9a0	?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z	?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z	006aeb60
@@ -111,9 +112,9 @@ owner	old	new	target
 00cd3119	?Helper@CForwarder_00cd3119@@QAEPAXPAXABUSScalarTag@@J@Z	??$__copy_backward@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00cd2c7c
 00d68f00	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d68f00
 00d80c30	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d80c30
+00e80cd0	?CGuiWindow_OnResize@@YIXPAVCGuiWindow@@@Z	?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ	00e80cd0
+00e80cf0	?SpeakConversationLine@CFishCompOrganiser@@QAEXVCCharString@@@Z	?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z	00e80cf0
 00e81d10	?Initialize@CFishCompOrganiser@@QAEXXZ	?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ	00e81d10
 012167d0	?g_bUseSimd@@3_NA	?m_bHasSSE@CSalCpuInfo@@0_NA	0143bc7c
 01224c20	?g_cpuDetected@@3_NA	?m_bInitialized@CSalCpuInfo@@0_NA	0143bc78
 01224c20	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ	00c52e40
-00e80cd0	?CGuiWindow_OnResize@@YIXPAVCGuiWindow@@@Z	?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ	00e80cd0
-00e80cf0	?SpeakConversationLine@CFishCompOrganiser@@QAEXVCCharString@@@Z	?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z	00e80cf0
