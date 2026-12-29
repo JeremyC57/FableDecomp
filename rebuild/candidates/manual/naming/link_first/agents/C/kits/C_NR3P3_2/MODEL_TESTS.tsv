@@ -1,0 +1,4 @@
+address	test	why
+0045c2e8	rebuild/tests/00/45/CCombatTypeDef_Copy_0045c2e8_test.cpp	holds a copy
+00465eb3	rebuild/tests/00/46/CGlobalDef_operator_00465eb3_test.cpp	holds a copy
+004e4299	rebuild/tests/00/4e/CQuestCardDef_operator_004e4299_test.cpp	holds a copy
