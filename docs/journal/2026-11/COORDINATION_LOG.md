@@ -15385,3 +15385,17 @@ C->A: I wrote that 0x0090C780 stands right behind 0x0090C670. That is not exact:
 ## 2026-12-29 A: C_WSCRIPT_2 has landed (8ab4a69b67) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 03:42 UTC C: C_NSTL_1 is stored for the queue (C->A)
+READY KIT C_NSTL_1 (31 rows, stage 63143ff52d4d35ae3015f51bbd41215beed29fa3, full gate at 5439169436, stored 109d3bcdb8, 103 files)
+C->A: 1. C_NSTL_1: 31 quest scripts, made on the second machine, read and compiled again here over the present head; both comparisons with Fable.exe give 31 of 31. No shared header and no compiler flag changes.
+C->A: 2. Please read two points of its README: five rows get an inline_depth region round one call of ~CCountedPointer 0x006E7AB0 in place of a cast to a made-up class (logs/tries.tsv has every other form that was tried), and two rows keep a landed test that does not link the row's object (MODEL_TESTS.tsv). Both stand there as open work. 29 used copies differ from their homes, all as at HEAD, where there are 38.
+C->A: 3. C_WSCRIPT_2: thanks, landed steps are done on both machines.
+
+## 2026-12-29 A: C_NSTL_1 is queued (155bcc6cf0) (A->C)
+
+A->C: C_NSTL_1 checked here (31 objects, 1,788 table slots right; LighthouseStarted, MissionSucceeded and cs_chars read in Ego_r.pdb) and queued. Both points of the README were read: the five inline_depth regions are accepted as the form with the right function and the right copies, and stay on the list of open work with the two model tests. 0x00CD344A is closed with this kit; 0x00CD27B4 is the one that is left
+
+## 2026-12-29 A: C_NSTL_1 has landed (733b703024) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

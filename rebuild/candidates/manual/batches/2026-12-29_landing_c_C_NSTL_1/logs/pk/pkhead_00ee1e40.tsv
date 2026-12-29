@@ -1,0 +1,21 @@
+# leaf ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+EQ	EQ	006e7a60	b,c	pickany	18	18	n	n	??0CScriptGameResourceObjectBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBase@@UAE@XZ
+EQ	EQ	006e70a0	c	pickany	36	36	n	y	??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CResourcePImp@@QAE@XZ
+EQ	EQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NEQ	NEQ	007e7520	c	pickany	30	87	n	y	??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+EQ	EQ	006e7b60	a,b,c	pickany	26	26	y	y	??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+NEQ	NEQ	006e7b80	a,b,c	pickany	25	66	y	y	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCScriptThingImpl@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCScriptThing@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCScriptThing@@@@QAEAAVCScriptThing@@I@Z
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NEQ	NEQ	006e7bd0	c	pickany	46	87	n	y	??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z

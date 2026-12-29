@@ -1,0 +1,65 @@
+EQUAL 00d02b80 own  1489 bytes 78 relocations ?Main@CGate1GuardInner@CQ_BanditCampScript@NScript@@EAEXXZ
+EQUAL 00d0f640 own  2101 bytes 78 relocations ?CheckForSecondAreaMassacre@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ
+EQUAL 00d19af0 own  214 bytes 9 relocations ?WatchForDeputy2GruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ
+EQUAL 00d1c9e0 own  214 bytes 9 relocations ?WatchForLeaderGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ
+EQUAL 00d1cac0 own  214 bytes 9 relocations ?WatchForLeaderChargeGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ
+EQUAL 00d37530 own  1783 bytes 84 relocations ?Main@CFH_Villager@CQ_FireHeartScript@NScript@@EAEXXZ
+EQUAL 00d45060 own  3439 bytes 135 relocations ?CheckFriendlyAttacks@CQ_GuildTrainingScript@NScript@@QAEXXZ
+EQUAL 00d496f0 own  815 bytes 47 relocations ?RunSaveXPCutscene@CQ_GuildTrainingScript@NScript@@QAEXXZ
+EQUAL 00d49a20 own  815 bytes 47 relocations ?RunSaveXPCutscene2@CQ_GuildTrainingScript@NScript@@QAEXXZ
+EQUAL 00d50c60 own  1882 bytes 107 relocations ?Main@CTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@EAEXXZ
+EQUAL 00d55e90 own  1820 bytes 109 relocations ?Main@CQ_GuildTrainingMeleeScript@NScript@@UAEXXZ
+EQUAL 00dbf2d0 own  1785 bytes 126 relocations ?Main@CQ_OakValeBanditRaidScript@NScript@@UAEXXZ
+EQUAL 00dc3fc0 own  1111 bytes 60 relocations ?Main@CGraveyardDemon@CQ_OpeningGraveyardSecretPassageScript@NScript@@EAEXXZ
+EQUAL 00dd1af0 own  959 bytes 49 relocations ?DoMultiplierCutscene@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+EQUAL 00def3b0 own  616 bytes 32 relocations ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
+EQUAL 00df0750 own  755 bytes 50 relocations ?MotherTortureThread@CQ_SecretPassageScript@NScript@@QAEXXZ
+EQUAL 00df0b70 own  1281 bytes 61 relocations ?PrisonEscape@CQ_SecretPassageScript@NScript@@QAEXXZ
+EQUAL 00df2d30 own  349 bytes 18 relocations ?Main@CFireHeartHolder@CQ_SummoningTheShipScript@NScript@@EAEXXZ
+EQUAL 00e05360 own  585 bytes 20 relocations ?Main@CTraderComment@CQ_TraderEscortScript@NScript@@EAEXXZ
+EQUAL 00e12f20 own  1002 bytes 49 relocations ?WaspIntro@CQ_WaspBossScript@NScript@@QAEXXZ
+EQUAL 00e1b1f0 own  1131 bytes 57 relocations ?Main@CHKC_VillagerScreamer@CQ_WizardBattleScript@NScript@@EAEXXZ
+EQUAL 00e1cd40 own  653 bytes 34 relocations ?CutsceneScreamers@CQ_WizardBattleScript@NScript@@QAEXXZ
+EQUAL 00e2a320 own  1503 bytes 77 relocations ?Main@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@EAEXXZ
+EQUAL 00e2fc50 own  214 bytes 9 relocations ?WatchForAllAmbushersDead@CV_AmbushScamScript@NScript@@QAEXXZ
+EQUAL 00e7e640 own  1604 bytes 82 relocations ?Main@CFishCompCompetitor@CV_FishingCompetitionScript@NScript@@EAEXXZ
+EQUAL 00e9aeb0 own  903 bytes 50 relocations ?SecondFleeCutscene@CV_HeroDuelScript@NScript@@QAEXXZ
+EQUAL 00ee1e40 own  1603 bytes 78 relocations ?Main@CTH_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee76f0 own  813 bytes 48 relocations ?Main@CTrophyDealerInCave@CV_TrophyDealerScript@NScript@@EAEXXZ
+EQUAL 00f01480 own  734 bytes 37 relocations ?Main@CCS_PlayCutsceneScript@NScript@@UAEXXZ
+EQUAL 00f02210 own  586 bytes 28 relocations ?ArenaIntroduction@CQ_CinemaTestScript@NScript@@QAEXXZ
+EQUAL 00f0bb10 own  1579 bytes 71 relocations ?Intro@CQ_AmbushTradersScript@NScript@@QAEXXZ
+EXE C_NSTL_1 rows 31 equal to Fable.exe 31 other bytes 0 other target 0
+00d02b80	EQUAL	1586 bytes in 6 sections, all targets proven
+00d0f640	EQUAL	2233 bytes in 8 sections, all targets proven
+00d19af0	EQUAL	232 bytes in 2 sections, all targets proven
+00d1c9e0	EQUAL	232 bytes in 2 sections, all targets proven
+00d1cac0	EQUAL	232 bytes in 2 sections, all targets proven
+00d37530	EQUAL	1849 bytes in 7 sections, all targets proven
+00d45060	EQUAL	3804 bytes in 16 sections, all targets proven
+00d496f0	EQUAL	859 bytes in 6 sections, all targets proven
+00d49a20	EQUAL	860 bytes in 6 sections, all targets proven
+00d50c60	EQUAL	2101 bytes in 12 sections, all targets proven
+00d55e90	EQUAL	2049 bytes in 14 sections, all targets proven
+00dbf2d0	EQUAL	2052 bytes in 16 sections, all targets proven
+00dc3fc0	EQUAL	1241 bytes in 6 sections, all targets proven
+00dd1af0	EQUAL	1156 bytes in 10 sections, all targets proven
+00def3b0	EQUAL	688 bytes in 4 sections, all targets proven
+00df0750	EQUAL	852 bytes in 8 sections, all targets proven
+00df0b70	EQUAL	1420 bytes in 10 sections, all targets proven
+00df2d30	EQUAL	392 bytes in 4 sections, all targets proven
+00e05360	EQUAL	600 bytes in 2 sections, all targets proven
+00e12f20	EQUAL	1044 bytes in 6 sections, all targets proven
+00e1b1f0	EQUAL	1213 bytes in 6 sections, all targets proven
+00e1cd40	EQUAL	698 bytes in 5 sections, all targets proven
+00e2a320	EQUAL	1615 bytes in 8 sections, all targets proven
+00e2fc50	EQUAL	226 bytes in 2 sections, all targets proven
+00e7e640	EQUAL	1676 bytes in 8 sections, all targets proven
+00e9aeb0	EQUAL	953 bytes in 6 sections, all targets proven
+00ee1e40	EQUAL	1713 bytes in 6 sections, all targets proven
+00ee76f0	EQUAL	854 bytes in 6 sections, all targets proven
+00f01480	EQUAL	745 bytes in 4 sections, all targets proven
+00f02210	EQUAL	608 bytes in 4 sections, all targets proven
+00f0bb10	EQUAL	1632 bytes in 8 sections, all targets proven
+RETAIL rows 31 {'EQUAL': 31}
+rc 0 stage 63143ff52d4d35ae3015f51bbd41215beed29fa3

@@ -1,0 +1,4 @@
+# leaf ?WatchForLeaderGruntsKilled@CQ_BountyHuntScript@NScript@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCScriptThing@@@@YAXPAVCScriptThing@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?DestroyInline@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ

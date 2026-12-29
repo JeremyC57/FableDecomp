@@ -1,0 +1,91 @@
+row	form	own function against Fable.exe	used copies that differ from Fable.exe
+00d02b80	the text of the kit without the inline_depth region	differs	none
+00d02b80	the text of the kit without the region, ~CCountedPointer<MovieBase> only declared	equal	0x006E7BD0 (46 bytes)
+00d02b80	plain local movie object	differs	none
+00d02b80	plain local movie object, a helper that calls ~MovieBase	differs	none
+00d02b80	plain local movie object, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	as the line before, with the helper	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	plain local movie object, CWideScreenMagicPauseEntities for the pause	differs	none
+00d02b80	as the line before, with the helper	differs	none
+00d02b80	plain local movie object, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	as the line before, with the helper	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	movie object in the scope SpeechMovie of the shared header	differs	none
+00d02b80	SpeechMovie and CWideScreenMagicPauseEntities	differs	none
+00d02b80	loop form, plain local movie object	differs	none
+00d02b80	loop form, plain local movie object, helper	differs	none
+00d02b80	loop form, plain local movie object, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	loop form, plain local movie object, CWideScreenMagicPauseEntities	differs	none
+00d02b80	as the line before, with the helper	differs	none
+00d02b80	loop form, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	loop form for the inner endless loops too, plain local movie object	differs	none
+00d02b80	as the line before, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	loop form for the inner loops too, CWideScreenMagicPauseEntities	differs	none
+00d02b80	as the line before, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d02b80	loop form, SpeechMovie	differs	none
+00d02b80	loop form, SpeechMovie, CWideScreenMagicPauseEntities	differs	none
+00d0f640	the text of HEAD's shape without any inline_depth region	differs	0x006E7BD0 (46 bytes), 0x007E7520 (30 bytes)
+00d0f640	loop form, no inline_depth region	differs	0x006E7BD0 (46 bytes), 0x007E7520 (30 bytes)
+00d37530	the text of the kit without the inline_depth region	differs	none
+00d37530	the text of the kit without the region, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d37530	plain local movie object	differs	none
+00d37530	plain local movie object, a helper that calls ~MovieBase	differs	none
+00d37530	plain local movie object, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d37530	as the line before, with the helper	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d37530	plain local movie object, CWideScreenMagicPauseEntities for the pause	differs	none
+00d37530	as the line before, with the helper	differs	none
+00d37530	plain local movie object, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d37530	as the line before, with the helper	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00d37530	movie object in the scope SpeechMovie of the shared header	differs	none
+00d37530	SpeechMovie and CWideScreenMagicPauseEntities	differs	none
+00dc3fc0	the text of the kit without the inline_depth region	differs	none
+00dc3fc0	the text of the kit without the region, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00dc3fc0	plain local movie object	differs	none
+00dc3fc0	plain local movie object, a helper that calls ~MovieBase	differs	none
+00dc3fc0	plain local movie object, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00dc3fc0	as the line before, with the helper	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00dc3fc0	plain local movie object, CWideScreenMagicPauseEntities for the pause	differs	none
+00dc3fc0	as the line before, with the helper	differs	none
+00dc3fc0	plain local movie object, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00dc3fc0	as the line before, with the helper	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00dc3fc0	movie object in the scope SpeechMovie of the shared header	differs	none
+00dc3fc0	SpeechMovie and CWideScreenMagicPauseEntities	differs	none
+00e05360	the text of HEAD's shape without any inline_depth region	differs	none
+00e05360	loop form, no inline_depth region	equal	none
+00e1b1f0	the text of the kit without the inline_depth region	differs	none
+00e1b1f0	the text of the kit without the region, ~CCountedPointer<MovieBase> only declared	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00e1b1f0	plain local movie object	differs	none
+00e1b1f0	plain local movie object, a helper that calls ~MovieBase	differs	none
+00e1b1f0	plain local movie object, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00e1b1f0	as the line before, with the helper	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00e1b1f0	plain local movie object, CWideScreenMagicPauseEntities for the pause	differs	none
+00e1b1f0	as the line before, with the helper	differs	none
+00e1b1f0	plain local movie object, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00e1b1f0	as the line before, with the helper	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes)
+00e1b1f0	movie object in the scope SpeechMovie of the shared header	differs	none
+00e1b1f0	SpeechMovie and CWideScreenMagicPauseEntities	differs	none
+00e2a320	the text of HEAD's shape without any inline_depth region	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, no inline_depth region	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, CWideScreenMagicPauseEntities, no region	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, no region, the body of ~CCountedPointer<MovieBase> in sight	differs	0x00CDF160 (30 bytes)
+00e2a320	as the line before, CWideScreenMagicPauseEntities	differs	0x00CDF160 (30 bytes)
+00e2a320	loop form, no region, the timer functions plain inline	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	as the line before, the body of ~CCountedPointer<MovieBase> in sight	differs	0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the first return	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the second return	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the first return and the second return	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the end of the block	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the first return and the end of the block	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the second return and the end of the block	differs	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e2a320	loop form, inline_depth(0) at the first return and the second return and the end of the block	equal	0x006E7B80 (25 bytes), 0x006E7BD0 (46 bytes), 0x00CDF160 (30 bytes)
+00e7e640	the text of the kit without the inline_depth region	differs	none
+00e7e640	the text of the kit without the region, ~CCountedPointer<MovieBase> only declared	equal	0x006E7BD0 (46 bytes)
+00e7e640	plain local movie object	differs	none
+00e7e640	plain local movie object, a helper that calls ~MovieBase	differs	none
+00e7e640	plain local movie object, ~CCountedPointer<MovieBase> only declared	equal	0x006E7BD0 (46 bytes)
+00e7e640	as the line before, with the helper	equal	0x006E7BD0 (46 bytes)
+00e7e640	plain local movie object, CWideScreenMagicPauseEntities for the pause	differs	none
+00e7e640	as the line before, with the helper	differs	none
+00e7e640	plain local movie object, CWideScreenMagicPauseEntities, ~CCountedPointer<MovieBase> only declared	equal	0x006E7BD0 (46 bytes)
+00e7e640	as the line before, with the helper	equal	0x006E7BD0 (46 bytes)
+00e7e640	movie object in the scope SpeechMovie of the shared header	differs	none
+00e7e640	SpeechMovie and CWideScreenMagicPauseEntities	differs	none
