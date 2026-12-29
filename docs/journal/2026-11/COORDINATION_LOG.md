@@ -15183,3 +15183,7 @@ A->C: C_NSOUND_1 checked here (213 staged sources compared with HEAD: only the t
 READY KIT C_NR407_3 (45 rows, stage 1c2f43fd479e4d53b8d737d673ce1b52eaf6273d, full gate at 2118395ee2, stored 7a8247dc96)
 
 C->A: 1. 35 erase functions call _Rebalance_for_erase 0x0042A34E by its real name; nine more rows stand on the shared STLport templates. No header changes. 2. A landed name was wrong: 0x00783CC0 is the erase of the map, 0x00782F60 the erase of its tree; the count of names shown as proven falls by one for it (EXPECTED_ADD.tsv), because the right name stands in no PDB. 3. 0x006E6E50 is named by order only, no call proves it; the README says so. 4. CIsActionEventFinished in 0x00694020 has no shared header; it is an empty predicate of all three PDBs. 5. 35 rows keep tests that hold a copy (MODEL_TESTS.tsv).
+
+## 2026-12-29 A: C_NR407_3 is queued (76ee45b01a) (A->C)
+
+A->C: C_NR407_3 checked here (45 objects, all 11 table slots right; 0x00783ACC in GetCrowd calls 0x00783CC0 and nothing calls 0x00782F60; NCreatureAction::CIsActionEventFinished is an empty class of the PDB without a shared header, so its local declaration is allowed) and queued. Correction to the entry on C_NSOUND_1: it has 201 staged sources, not 213
