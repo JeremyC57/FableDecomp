@@ -1,0 +1,60 @@
+[step 0] 02:44:45 +0s
+[step 0b] 02:44:54 +9s
+[step 0e] 02:44:54 +9s
+header snapshot: 100 staged sources / tests (0 new); HDR_AS_HEAD 16 rows
+[step 1] 02:44:55 +10s
+include_gate: 100 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 100 file(s)
+placeholder_gate: 100 staged files, 0 new placeholder identifiers
+[step 1e] 02:45:05 +20s
+header policy: 100 staged sources / tests, 0 gained warnings, 159 notes (HDR_GATE.txt)
+[step 1b] 02:45:05 +20s
+oracle edits 0
+rows: 0; owners: 50
+[step 2] 02:45:05 +20s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 02:45:07 +22s
+strict headers: 50 rows, 16 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 50 owners, 0 the regrade refuses
+[step 3] 02:45:09 +24s
+table lines 57 to apply; 0 adds already in the table
+{'delete': 22, 'add': 35} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 8 replaced (in-place rows) 42
+descriptive lines added/replaced 7 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 763, now 763; widened or new 0
+respelt selves 15; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 02:45:10 +25s
+# residual binders: 0
+[step 8] 02:45:19 +34s
+moves 15 expected 15
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 02:45:32 +47s
+KIT_C_NR402_2_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_NR402_2_PRECHECK_PASS
+3d:   ?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+NEQ changed 00431606 00429950 ??M?$CBasicString@D@@QBE_NABV0@@Z
+NEQ gained 00431606 0042a990 ??MCCharString@@QBE_NABV0@@Z
+NEQ gained 00431606 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+NEQ changed 004316cf 0042a990 ??MCCharString@@QBE_NABV0@@Z
+NEQ changed 004316cf 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+NEQ changed 004636cf 0042a990 ??MCCharString@@QBE_NABV0@@Z
+NEQ changed 004636cf 0042aab3 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+step 5 ahead: rows 50, stops 7
+4c: CALLTARGETS C_NR402_2: 383 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_NR402_2: 50 rows read, 68 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+sdfill C_NR402_2 a74b2f1c1e 292
+new-self definers (N4_TOOLS3): 24 landed objects outside the kit define 1 of the 16 new selves (orphan cache census)
+strong-definition pre-check: 50 row objects, 114 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 16 new selves (0 homes define no copy, 0 anonymous-namespace), 941 candidate objects read (158 landed compiled, 0 not compilable), 23 define the self: 22 identical pick-any copies, 0 T3 pick-any debt, 1 pre-existing outside copies li
+6b: outside copies that differ are listed
+6: 50 rows pass, 0 stop
+owner link: 50 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=6; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 STOP C_NR402_2 02:51:32
