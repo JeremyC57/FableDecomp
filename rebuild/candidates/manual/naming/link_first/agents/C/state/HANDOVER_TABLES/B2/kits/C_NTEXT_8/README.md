@@ -1,6 +1,6 @@
 # C_NTEXT_8: 117 functions of the engine, its lists and its player classes use retail's names
 
-Account C kit (second builder machine). 117 changed rows, 28 shared headers (none new), no new row. Built with `respell_batch.py prep / build` at a1661731a1, gated at GATEDSHA.
+Account C kit (second builder machine). 117 changed rows, 28 shared headers (none new), no new row. Built with `respell_batch.py prep / build` at a1661731a1, gated at 3716148568.
 
 **On top: what needs reading**
 
