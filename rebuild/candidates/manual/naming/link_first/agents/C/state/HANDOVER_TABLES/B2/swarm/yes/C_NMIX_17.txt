@@ -8,3 +8,4 @@
 08:56 COORDINATOR: 0095f9a0 -> 006aeb60 accepted; C_NTEXT_2 is built soon after this kit.
 15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).
 17:45 main: lanes/ahead/PROPOSALS.md has a section for this kit: table lines measured by a trial pre-check and faults that would stop the build (final files in lanes/ahead/final/KIT, input files in lanes/ahead/fixin/KIT). Work through it BEFORE the build; decisions of the coordinator follow here. The moves are measured again on the real base.
+17:29 COORDINATOR on lanes/ahead/PROPOSALS.md: (a) DATA_ADDEND.tsv yes, hand-staged, step 7d proves it (00404a90 00405350). (b) 00d69450 00d6ed40 00d80e10 JOIN, constructor signature only (claimed). (c) the 17 SDK lines yes. (d) the two old descriptive lines out: yes. No address goes down.
