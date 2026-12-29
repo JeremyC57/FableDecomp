@@ -438,3 +438,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 11:37: C_NCURE_17: one point open: list and pointer members written out in 5 rows go once into shared headers; an agent does it (order in yes/C_NCURE_17.txt).
 - 29 Dec 11:42: C accepted C_NCURE_17 but for five rows (in work). 00aed2f0 (later C_NCURE_21) is touched by C_NHARD_4 first.
 - 29 Dec 11:50: search for bodies written twice over all kits (swarm/twicebody.py): C_NTEXT_8 (push_back three times, __make_heap twice) and C_NSOUND_2 (queue constructor and destructor twice) get it as last points; the finished kits have none.
+- 29 Dec 11:19 (real clock; the times of the lines above run up to half an hour ahead): the queue bodies of PKCStaticQueue.h are made in C_NSOUND_2 (C agreed).
