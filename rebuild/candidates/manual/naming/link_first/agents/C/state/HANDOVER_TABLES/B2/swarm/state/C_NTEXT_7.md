@@ -1,3 +1,13 @@
+# C_NTEXT_7 (lane 3): BUILT AGAIN, 29 December 19:30, stage dc768b791469ca9d7ca849712a5ae2a200cc0bdb, 88 files, 38 rows, base dc142d2fb9
+Kit codex_review/kits/C_NTEXT_7, build lanes/CB3/b/C_NTEXT_7 (keep both until it has landed). Waits for the gate (main). The first build (7c008cf1) is kept in lanes/CB3/nt7/first (kit, stage.txt, in). Everything below the line is older.
+- Stage against the first build, 3 files: engine/CParticleProgram.h and engine/CTCInventoryClothing.h (the same hunks on the landed texts of C_NHEAD_3, C_NCURE_17), 0041e6d3.cpp (nine `#ifdef _MSC_VER` / `#endif` round the kit's nine new optimize lines; trial object the same but for the time stamp).
+- README: base, reader counts, section 2 and Landing (C_NHEAD_3 and C_NCURE_17 have landed), the paragraph on HEAD's pair: 0 pairs now, because C_COMPDELETE_1 made home 00428b10 pick-any; logs/HEAD_PAIRS*.tsv/txt are gone for that reason.
+- PRECHECK_PASS, 38 moves of 38 expected, 6b 0 clashes 0 HEAD debt, 38 tests PASS, exekit rc 0, inlctl 0 not named, msvcguard 0, kitcheck clean (87 fresh, 1 add), readaid rc 0, namepairs / outpairs / twicebody / volat 0.
+- One build was stopped by me 19:09 for the guards (before its compile); wt_cb3 was put back to the PIN by hand as preb.sh does it.
+- After the build C_NMIX_11 and C_NHEAD_5 landed: no file and no table line of the kit in them; row 00730610 includes CTCDoor.h, which got two switches, off by default.
+- Not run again: error control (ctl.log of the first round; the tests are the same files, all own functions EQUAL to Fable.exe in both builds). hand.py drops the HAND line of 006637d0 at each trial: put it back from nt7/first/in/HAND.tsv.
+- Scripts: nt7/fourth1.sh (refresh), sh2/afternt7.sh (build), nt7/fourth3.sh (closing checks).
+---
 # C_NTEXT_7 (lane 3): BUILT, 29 December 17:38, stage 7c008cf1b78b12153377733185042f7d2cccfca0, 88 files, 38 rows, base 232616bbcf
 Kit codex_review/kits/C_NTEXT_7, build lanes/CB3/b/C_NTEXT_7 (keep both until it has landed). Waits for the gate (main). Everything below the line is the older state from before the build.
 - Three builds: 1 stopped (006637d0 had no HAND line for its own name), 2 stopped at the pre-check (tracker, move of 006637d0), 3 good: PRECHECK_PASS, 38 proven, 6b 0 clashes and 1 HEAD debt, tests 38 PASS.
