@@ -7,3 +7,4 @@ rebuild/src/compiled/00/5b/CTCInventoryClothing_ResetMannequin_005b425b.cpp	C_NR
 rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	switches _REMOVEALL and _EDIT stand in both, word for word; the later kit drops them
 rebuild/include/engine/CTCInventoryClothing.h	C_NR402_1	C_NTEXT_7	switch _ADDCLOTHINGTOTHING stands in both, word for word
 rebuild/src/compiled/00/7d/*007df770.cpp	C_NR407_1	C_WSCRIPT_5	two new define lines in C_NR407_1; C_WSCRIPT_5 goes on top
+rebuild/include/libpk/PKCStaticQueue.h	C_NTEXT_10	C_NSOUND_2	C_NTEXT_10 adds the bodies at the end of the file behind FABLE_RETAIL_PKCSTATICQUEUE_BODIES (GetCount, IsFull, OldestIndex) and FABLE_RETAIL_PKCSTATICQUEUE_PUSH_POP (Push, Pop); C_NSOUND_2 (and C_NMIX_21 for SFileRequest) uses these switches and writes no body of its own; diff in swarm/hdr/C_NTEXT_10

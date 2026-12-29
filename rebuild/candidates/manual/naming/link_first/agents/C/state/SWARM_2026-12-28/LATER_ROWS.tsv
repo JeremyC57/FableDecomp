@@ -46,3 +46,8 @@ C_FILLINSERT_1 openwork	- 0x00BCD8F0 is `std::fill` for CArray<C3DVector> (its c
 00638540	CThingMapManager::Init takes CWorld& in the PDBs, CWorld* at HEAD: correct with its callers
 006d5a90	UpdateBrain takes a reference in the PDBs; caller 008326a0 (C_NTEXT_9) passes a pointer as at HEAD: correct with its callers
 009a60d0 009a6610	g_RegisteredEntries 0138e074 -> ?g_PendingLoadedGlyphsHead@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A; g_RegisteredEntryCount 0129ab30 -> ?g_MaxPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KB; g_SystemInitialiseCount 013ca608 -> ?NoInstances@CSystemManager@@0EA (FableWin.pdb)	C_NTEXT_10
+00c49b10 00c49b20 00c49e30 00c49f10 00c49fe0	PKCStaticQueue<CCodaFrame*> writes GetCount, IsFull, Push, Pop, OldestIndex out: only instantiate from libpk/PKCStaticQueue.h (FABLE_RETAIL_PKCSTATICQUEUE_BODIES, _PUSH_POP) after C_NTEXT_10	C_NTEXT_10
+00a9c9a0 00a9c910 00a9c930 00a9c950 00a9c960	00a9c9a0 is the destructor of C3DMeshFileDummyObjectChunk; the five become thin rows of 00a9bbe0	C_NGDEL_1
+007d21b0 007d1aa0	constructor CTCTavernGameCoinBase has no row (no caller; a new row: ask the owner about the bytes column); 007d1aa0 thin row of 007d09c0	C_NGDEL_1
+00749a50 00749810	??_GCTCNoiseDef 30 v. 34 bytes in the unit of 00749810	C_NGDEL_1
+00ec2240	the script loop is written while(!IsActiveThreadTerminating()): try the form of the script-loop rule	C_NFAULT_1
