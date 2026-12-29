@@ -1194,3 +1194,7 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 17:53 lane 1 drafts: vt1.sh 0 stops, g1.py: only C_NCURE_14 (3 homes join; a47950 prepares). KITWORK.md rule written.
 - 17:56 names1 ANSWERS.md written; agent a622760 packs names1/pack for B2, then prepares C_ONE_01 (no build before my word). Deleted lanes/CB1/out/{C_NFAULT_1,C_NR407_1,C_NTEXT_9,C_ONEFILE_2,C_ONEFILE_3} (landed, delchk 0).
 - 17:59 vt6 cures of C_NGDEL_1, C_NCURE_2, C_NCURE_14 READ, YES; a47950 installs them into the drafts.
+- 18:01 names1 pack pushed; corrected counts: 1,016 proven (649 name only), ~1,315 rows to write; estimate 8-10 h.
+- 18:02 C_NTEXT_10: 118 of 120 proven; 00c9ec40 00c9ed80 stop at respell_batch 813 (?A0x digits). HAND lines get the census digits; diff for A only if that fails: swarm/kitwork/C_NTEXT_10/respell_batch.py.diff
+- 18:07 A read the plan: no _<address> placeholders until A writes the owner's answer; lists read against the head. ANSWERS.md 8/10. Log watcher next 844.
+- 18:11 OWNER DECISION 20 (via A's session, log 18:09): "Descriptive names only" / "we can use place holder only if they are already in place": no NEW placeholder names; existing ones may stay and callers may take them. ANSWERS.md 8 final. Log watcher next 845.
