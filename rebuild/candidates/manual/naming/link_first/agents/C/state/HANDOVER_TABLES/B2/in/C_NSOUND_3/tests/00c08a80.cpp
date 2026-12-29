@@ -1,0 +1,38 @@
+// Behaviour test of 0x00C08A80, run on the object of the row: the music player at +0x60, when there is one, is told to stop under the lock
+#define ROW "00c08a80"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
+static char g_dirt; static void Fill() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } template <class P> static P Dirty(P p) { Fill(); return p; }
+static int g_fuse, g_text; static void Fuse() { if (g_fuse && !--g_fuse) throw 2; }   // the callee at which the fuse has burnt down throws
+static int Cnt(char c) { int n = 0; for (const char* p = g_log; *p; ++p) n += *p == c; return n; }
+#define SWEEP(call, gone, most) do { int k = 1; for (; k <= most; ++k) { int caught = 0; g_log[0] = 0; g_fuse = k; try { call; } catch (int) { caught = 1; } if (g_fuse) { g_fuse = 0; break; } if (!caught || !(gone)) printf("throw at callee %d, log %s\n", k, g_log); CHECK(caught && (gone)); } CHECK(k > 2); g_log[0] = 0; } while (0)
+// the first, second .. destructor of a lock or a text on the way throws when it is through: nothing is destroyed twice, everything else goes
+static int g_late; static void Late() { if (g_late && !--g_late) throw 3; }
+#define LATE(call, gone) do { int k = 1; for (;; ++k) { int caught = 0; g_log[0] = 0; g_late = k; try { call; } catch (int) { caught = 1; } if (g_late) { g_late = 0; break; } if (!caught || !(gone)) printf("throw in destructor %d, log %s\n", k, g_log); CHECK(caught && (gone)); } CHECK(k > 1); g_log[0] = 0; } while (0)
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+class PKCCriticalSection { public: PKCCriticalSection(); ~PKCCriticalSection(); long m_words[6]; }; PKCCriticalSection::PKCCriticalSection() { } PKCCriticalSection::~PKCCriticalSection() { }
+class PKCProtectionInstance { public: PKCProtectionInstance(PKCCriticalSection* lock); ~PKCProtectionInstance(); long m_words[2]; };
+PKCCriticalSection g_soundSystemLock; static int g_depth;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* lock) { Fuse(); CHECK(lock == &g_soundSystemLock); ++g_depth; m_words[0] = 0x4c4f434b; Step("L"); } PKCProtectionInstance::~PKCProtectionInstance() { CHECK(m_words[0] == 0x4c4f434b); --g_depth; Step("U"); Late(); }
+#define UNW(call, order) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(order); } while (0)   // an exception on the way: what lives is destroyed
+class CSoundPlayer { public: void StopAll(); }; struct CSoundSystem { void StopMusic(); }; static long g_s[0x84 / 4], g_p[6];
+void CSoundPlayer::StopAll() { Fuse(); CHECK((void*)this == g_p && g_depth == 1); Step("s"); Throw(); }
+int main()
+{
+    CSoundSystem* s = (CSoundSystem*)g_s; for (int i = 0; i < 0x84 / 4; ++i) g_s[i] = 0x7000 + i; g_s[0x18] = 0; Dirty(s)->StopMusic(); ORDER("LU"); g_s[0x18] = (long)g_p; Dirty(s)->StopMusic(); ORDER("LsU"); UNW(Dirty(s)->StopMusic(), "LsU"); CHECK(!g_depth);
+    SWEEP(Dirty(s)->StopMusic(), !g_depth, 40); LATE(Dirty(s)->StopMusic(), !g_depth);
+    { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
+    if (g_bad) { printf("00c08a80_TEST FAIL\n"); return 1; }
+    printf("00c08a80_TEST PASS\n");
+    return 0;
+}

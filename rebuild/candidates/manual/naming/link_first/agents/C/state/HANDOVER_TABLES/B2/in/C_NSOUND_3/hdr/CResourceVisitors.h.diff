@@ -1,0 +1,11 @@
+--- a/rebuild/include/libpk/CResourceVisitors.h
++++ b/rebuild/include/libpk/CResourceVisitors.h
+@@ -76,5 +76,8 @@
+     void SendMessage012b4168();             // 0x00C2A700: sends a CSoundResourceResetVisitor
+     void SendMessage012b4170();             // 0x00C2A750: sends a CSoundResourceUpdateVisitor
+     void SendState(unsigned char unused);   // 0x00C2A7A0: sends a CGridCursorUpdateVisitor
++#ifdef FABLE_RETAIL_CNAVIGATORSWITCH_SEND_ALL          // opt-in, declaration only (row 0x00C14DD0)
++    void SendStateAndReset();               // 0x00C2A890: sends all three and clears m_state
++#endif
+ };
+ #endif // FABLE_LIBPK_CRESOURCEVISITORS_H

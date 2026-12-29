@@ -1,0 +1,20 @@
+caller	home	name used	name of the home	later kit
+00c08a80	01210a3e	__ehhandler$?StopMusic@CSoundSystem@@QAEXXZ	None	none yet
+00c08ae0	01210a50	__ehhandler$?WaitForMusic@CSoundSystem@@QAEXXZ	None	none yet
+00c09380	0143baf8	?g_SoundSystemActive@@3_NA	None	none yet
+00c094a0	0143baf8	?g_SoundSystemActive@@3_NA	None	none yet
+00c11330	00c21e20	?FindInChildThenSelf@CSoundEventSet@@QAEPAUCSoundEvent@@J@Z	?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z	none yet
+00c12270	012116bb	__ehhandler$?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z	None	none yet
+00c12300	012116cd	__ehhandler$?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z	None	none yet
+00c14dd0	012119ed	__ehhandler$?Advance@PKCDeferredBank@@QAEXXZ	None	none yet
+00c15aa0	01211bd8	__ehhandler$?StopAll@CSoundPlayer@@QAEXXZ	None	none yet
+00c15b00	01211bea	__ehhandler$?IsFinished@CSoundPlayer@@QAE_NXZ	None	none yet
+00c16c10	01211da2	__ehhandler$?HasBankSegments@@YAJPAVCSegmentFile@@@Z	None	none yet
+00c17740	01211ea8	__ehhandler$?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ	None	none yet
+00c1ac40	012123c7	__ehhandler$??0PKCDefaultFileManager@@QAE@K@Z	None	none yet
+00c1bd80	0139c974	?g_falloffExponent@@3MA	None	none yet
+00c271f0	012133c8	__ehhandler$?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z	None	none yet
+00c312c0	012140a3	__ehhandler$?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z	None	none yet
+00c35510	012143dd	__ehhandler$?PKCThreadProc@@YGKPAX@Z	None	none yet
+00c4b300	01215e0e	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z	None	none yet
+00c88780	01216870	__ehhandler$??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z	None	none yet

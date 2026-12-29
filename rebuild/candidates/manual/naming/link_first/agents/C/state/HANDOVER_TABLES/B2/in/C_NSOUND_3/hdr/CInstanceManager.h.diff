@@ -1,0 +1,13 @@
+--- a/rebuild/include/libpk/CInstanceManager.h
++++ b/rebuild/include/libpk/CInstanceManager.h
+@@ -25,6 +25,10 @@
+     void SetScale(float scale);                                           // 0x00C2D1E0
+     void FadeOutAll(float time);                                          // 0x00C2D210
+     void Assign(float fadeTime, const SThemeRequest* request);            // 0x00C2D5E0
++#ifdef FABLE_RETAIL_CINSTANCEMANAGER_STATE           // opt-in, declarations only
++    bool StartIdleInstances();                                            // 0x00C2D160: starts the idle instances; true when both have finished
++    void StopAll();                                                       // 0x00C2D2D0
++#endif
+ #ifdef FABLE_RETAIL_CINSTANCEMANAGER_INSTANCES       // opt-in, declarations only: how the manager picks and starts an instance
+     void UseInstance(unsigned int index, const SThemeRequest* request);   // 0x00C2D260
+     CInstance* GetCurrentInstance();                                      // 0x00C2D2B0

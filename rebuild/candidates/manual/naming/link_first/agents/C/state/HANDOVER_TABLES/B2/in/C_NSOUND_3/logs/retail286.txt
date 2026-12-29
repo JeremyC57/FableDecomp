@@ -1,0 +1,291 @@
+00c08a80	EQUAL	147 bytes in 3 sections, all targets proven
+00c08ae0	EQUAL	187 bytes in 3 sections, all targets proven
+00c08d40	EQUAL	1222 bytes in 10 sections, all targets proven
+00c091f0	EQUAL	170 bytes in 3 sections, all targets proven
+00c09380	EQUAL	395 bytes in 3 sections, all targets proven
+00c094a0	EQUAL	811 bytes in 3 sections, all targets proven
+00c0a6b0	EQUAL	30 bytes in 1 sections, all targets proven
+00c0e600	EQUAL	225 bytes in 3 sections, all targets proven
+00c10c90	EQUAL	60 bytes in 1 sections, all targets proven
+00c10dd0	EQUAL	173 bytes in 3 sections, all targets proven
+00c11330	EQUAL	170 bytes in 3 sections, all targets proven
+00c11cb0	EQUAL	72 bytes in 1 sections, all targets proven
+00c12140	EQUAL	345 bytes in 3 sections, all targets proven
+00c12270	EQUAL	188 bytes in 3 sections, all targets proven
+00c12300	EQUAL	219 bytes in 3 sections, all targets proven
+00c12720	EQUAL	206 bytes in 3 sections, all targets proven
+00c12880	EQUAL	233 bytes in 3 sections, all targets proven
+00c14dd0	EQUAL	166 bytes in 3 sections, all targets proven
+00c15aa0	EQUAL	147 bytes in 3 sections, all targets proven
+00c15b00	EQUAL	187 bytes in 3 sections, all targets proven
+00c15d50	EQUAL	273 bytes in 3 sections, all targets proven
+00c15ea0	EQUAL	152 bytes in 3 sections, all targets proven
+00c16c10	EQUAL	350 bytes in 5 sections, all targets proven
+00c17640	EQUAL	260 bytes in 3 sections, all targets proven
+00c17740	EQUAL	329 bytes in 8 sections, all targets proven
+00c1a510	EQUAL	1110 bytes in 12 sections, all targets proven
+00c1ac40	EQUAL	541 bytes in 8 sections, all targets proven
+00c1b200	EQUAL	73 bytes in 1 sections, all targets proven
+00c1b250	EQUAL	75 bytes in 1 sections, all targets proven
+00c1b470	EQUAL	230 bytes in 1 sections, all targets proven
+00c1b720	EQUAL	167 bytes in 1 sections, all targets proven
+00c1bd80	EQUAL	34 bytes in 2 sections, all targets proven
+00c1c030	EQUAL	54 bytes in 1 sections, all targets proven
+00c1c0b0	EQUAL	94 bytes in 2 sections, all targets proven
+00c1ea60	EQUAL	31 bytes in 1 sections, all targets proven
+00c20880	EQUAL	83 bytes in 1 sections, all targets proven
+00c20950	EQUAL	109 bytes in 1 sections, all targets proven
+00c209c0	EQUAL	91 bytes in 1 sections, all targets proven
+00c20a20	EQUAL	218 bytes in 1 sections, all targets proven
+00c20b00	EQUAL	65 bytes in 1 sections, all targets proven
+00c20b50	EQUAL	95 bytes in 1 sections, all targets proven
+00c20ce0	EQUAL	261 bytes in 1 sections, all targets proven
+00c21780	EQUAL	679 bytes in 3 sections, all targets proven
+00c22080	EQUAL	120 bytes in 1 sections, all targets proven
+00c26090	EQUAL	431 bytes in 1 sections, all targets proven
+00c26410	EQUAL	101 bytes in 1 sections, all targets proven
+00c26480	EQUAL	122 bytes in 1 sections, all targets proven
+00c267e0	EQUAL	650 bytes in 3 sections, all targets proven
+00c271f0	EQUAL	908 bytes in 5 sections, all targets proven
+00c2d2d0	EQUAL	18 bytes in 1 sections, all targets proven
+00c2d7b0	EQUAL	22 bytes in 1 sections, all targets proven
+00c2d8e0	EQUAL	23 bytes in 1 sections, all targets proven
+00c2d900	EQUAL	4 bytes in 1 sections, all targets proven
+00c2d910	EQUAL	10 bytes in 1 sections, all targets proven
+00c312c0	EQUAL	384 bytes in 8 sections, all targets proven
+00c351b0	EQUAL	215 bytes in 2 sections, all targets proven
+00c35510	EQUAL	303 bytes in 8 sections, all targets proven
+00c355e0	EQUAL	399 bytes in 8 sections, all targets proven
+00c356f0	EQUAL	123 bytes in 1 sections, all targets proven
+00c35770	EQUAL	325 bytes in 5 sections, all targets proven
+00c35d50	EQUAL	39 bytes in 1 sections, all targets proven
+00c4b270	EQUAL	229 bytes in 3 sections, all targets proven
+00c4b300	EQUAL	1102 bytes in 12 sections, all targets proven
+00c885c0	EQUAL	169 bytes in 3 sections, all targets proven
+00c88780	EQUAL	310 bytes in 3 sections, all targets proven
+00c88870	EQUAL	30 bytes in 1 sections, all targets proven
+00c088d0	EQUAL	157 bytes in 3 sections, all targets proven
+00c08940	EQUAL	203 bytes in 3 sections, all targets proven
+00c089f0	EQUAL	13 bytes in 1 sections, all targets proven
+00c08a00	EQUAL	172 bytes in 3 sections, all targets proven
+00c08b70	EQUAL	12 bytes in 1 sections, all targets proven
+00c08b80	EQUAL	271 bytes in 3 sections, all targets proven
+00c08c50	EQUAL	212 bytes in 3 sections, all targets proven
+00c09110	EQUAL	211 bytes in 3 sections, all targets proven
+00c091a0	EQUAL	119 bytes in 3 sections, all targets proven
+00c09270	EQUAL	150 bytes in 3 sections, all targets proven
+00c092d0	EQUAL	233 bytes in 4 sections, all targets proven
+00c09860	EQUAL	31 bytes in 1 sections, all targets proven
+00c09ad0	EQUAL	7 bytes in 1 sections, all targets proven
+00c09db0	EQUAL	7 bytes in 1 sections, all targets proven
+00c0a160	EQUAL	127 bytes in 3 sections, all targets proven
+00c0a470	EQUAL	30 bytes in 1 sections, all targets proven
+00c0a530	EQUAL	30 bytes in 1 sections, all targets proven
+00c0a550	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a560	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a570	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a580	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a590	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a5a0	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a5b0	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a660	EQUAL	133 bytes in 3 sections, all targets proven
+00c0ab60	EQUAL	210 bytes in 3 sections, all targets proven
+00c0af20	EQUAL	112 bytes in 2 sections, all targets proven
+00c0b380	EQUAL	203 bytes in 3 sections, all targets proven
+00c0e580	EQUAL	7 bytes in 1 sections, all targets proven
+00c0e590	EQUAL	31 bytes in 1 sections, all targets proven
+00c0e970	EQUAL	10 bytes in 1 sections, all targets proven
+00c0ece0	EQUAL	503 bytes in 3 sections, all targets proven
+00c0edf0	EQUAL	480 bytes in 3 sections, all targets proven
+00c0ffa0	EQUAL	30 bytes in 1 sections, all targets proven
+00c11180	EQUAL	49 bytes in 1 sections, all targets proven
+00c111c0	EQUAL	49 bytes in 1 sections, all targets proven
+00c120a0	EQUAL	202 bytes in 3 sections, all targets proven
+00c135e0	EQUAL	30 bytes in 1 sections, all targets proven
+00c14c30	EQUAL	8 bytes in 1 sections, all targets proven
+00c15a70	EQUAL	35 bytes in 1 sections, all targets proven
+00c15c00	EQUAL	160 bytes in 3 sections, all targets proven
+00c15c70	EQUAL	144 bytes in 3 sections, all targets proven
+00c16050	EQUAL	285 bytes in 3 sections, all targets proven
+00c16ce0	EQUAL	223 bytes in 3 sections, all targets proven
+00c16d90	EQUAL	176 bytes in 3 sections, all targets proven
+00c16f00	EQUAL	1350 bytes in 15 sections, all targets proven
+00c172f0	EQUAL	345 bytes in 3 sections, all targets proven
+00c17400	EQUAL	234 bytes in 4 sections, all targets proven
+00c174a0	EQUAL	588 bytes in 8 sections, all targets proven
+00c19680	EQUAL	20 bytes in 1 sections, all targets proven
+00c196a0	EQUAL	240 bytes in 3 sections, all targets proven
+00c1c110	EQUAL	183 bytes in 3 sections, all targets proven
+00c1d8c0	EQUAL	101 bytes in 1 sections, all targets proven
+00c20720	EQUAL	43 bytes in 1 sections, all targets proven
+00c20750	EQUAL	68 bytes in 1 sections, all targets proven
+00c207a0	EQUAL	21 bytes in 1 sections, all targets proven
+00c207c0	EQUAL	38 bytes in 1 sections, all targets proven
+00c207f0	EQUAL	21 bytes in 1 sections, all targets proven
+00c20810	EQUAL	34 bytes in 1 sections, all targets proven
+00c20be0	EQUAL	41 bytes in 1 sections, all targets proven
+00c20cb0	EQUAL	46 bytes in 1 sections, all targets proven
+00c20df0	EQUAL	83 bytes in 1 sections, all targets proven
+00c20ee0	EQUAL	11 bytes in 1 sections, all targets proven
+00c20ef0	EQUAL	41 bytes in 1 sections, all targets proven
+00c20f20	EQUAL	21 bytes in 1 sections, all targets proven
+00c20f40	EQUAL	21 bytes in 1 sections, all targets proven
+00c20f60	EQUAL	100 bytes in 1 sections, all targets proven
+00c20fd0	EQUAL	5 bytes in 1 sections, all targets proven
+00c20fe0	EQUAL	5 bytes in 1 sections, all targets proven
+00c20ff0	EQUAL	13 bytes in 1 sections, all targets proven
+00c21000	EQUAL	13 bytes in 1 sections, all targets proven
+00c21010	EQUAL	43 bytes in 1 sections, all targets proven
+00c212f0	EQUAL	22 bytes in 1 sections, all targets proven
+00c21310	EQUAL	27 bytes in 1 sections, all targets proven
+00c21330	EQUAL	42 bytes in 1 sections, all targets proven
+00c21360	EQUAL	22 bytes in 1 sections, all targets proven
+00c213c0	EQUAL	415 bytes in 1 sections, all targets proven
+00c21620	EQUAL	167 bytes in 1 sections, all targets proven
+00c216d0	EQUAL	35 bytes in 1 sections, all targets proven
+00c21700	EQUAL	74 bytes in 1 sections, all targets proven
+00c21750	EQUAL	40 bytes in 1 sections, all targets proven
+00c21a20	EQUAL	34 bytes in 1 sections, all targets proven
+00c21a50	EQUAL	325 bytes in 1 sections, all targets proven
+00c262a0	EQUAL	52 bytes in 1 sections, all targets proven
+00c27540	EQUAL	5 bytes in 1 sections, all targets proven
+00c2cad0	EQUAL	228 bytes in 3 sections, all targets proven
+00c31d80	EQUAL	11 bytes in 1 sections, all targets proven
+00c31d90	EQUAL	12 bytes in 1 sections, all targets proven
+00c31db0	EQUAL	296 bytes in 8 sections, all targets proven
+00c34410	EQUAL	40 bytes in 1 sections, all targets proven
+01210a00	EQUAL	unwind block of ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c088d0
+01210a12	EQUAL	unwind block of ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c08940
+01210a24	EQUAL	unwind block of ?DeleteAllBanks@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08a00
+01210a36	EQUAL	unwind block of ?StopMusic@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08a80
+01210a48	EQUAL	unwind block of ?WaitForMusic@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08ae0
+01210a5a	EQUAL	unwind block of ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08b80
+01210a62	EQUAL	unwind block of ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08b80
+01210a77	EQUAL	unwind block of ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08c50
+01210a7f	EQUAL	unwind block of ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08c50
+01210a94	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210a9f	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210aad	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ab8	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ac3	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ace	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210af0	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210b1c	EQUAL	unwind block of ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z, 26 bytes, reached from its function at 00c09110
+01210b24	EQUAL	unwind block of ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z, 26 bytes, reached from its function at 00c09110
+01210b36	EQUAL	unwind block of ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c091a0
+01210b48	EQUAL	unwind block of ?Update@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c091f0
+01210b5a	EQUAL	unwind block of ?Process@CSoundSystem@@UAEXXZ, 18 bytes, reached from its function at 00c09270
+01210b6c	EQUAL	unwind block of ?TimerUpdate@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c092d0
+01210b7e	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b86	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b91	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b9c	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210bae	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bb6	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bbe	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bc9	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bd4	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bdc	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210be7	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bf2	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bfd	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210c08	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210c13	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210ce0	EQUAL	unwind block of ??1CSoundSystemList@@UAE@XZ, 18 bytes, reached from its function at 00c0a160
+01210da0	EQUAL	unwind block of ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z, 18 bytes, reached from its function at 00c0a660
+01210e3e	EQUAL	unwind block of ?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z, 18 bytes, reached from its function at 00c0ab60
+01210f03	EQUAL	unwind block of ?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z, 18 bytes, reached from its function at 00c0b380
+01210fe0	EQUAL	unwind block of ?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z, 18 bytes, reached from its function at 00c0e600
+01211091	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+01211099	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110a4	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110af	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110ba	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110c5	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110d0	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110db	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110e3	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110eb	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110f3	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+01211105	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121110d	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211118	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211123	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121112b	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211136	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121113e	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211149	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211151	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121115c	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211164	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121149a	EQUAL	unwind block of ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z, 18 bytes, reached from its function at 00c10dd0
+01211506	EQUAL	unwind block of ?EventStop@CSoundEventManager@@UAEXI@Z, 18 bytes, reached from its function at 00c11330
+0121168f	EQUAL	unwind block of ?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z, 18 bytes, reached from its function at 00c120a0
+012116a1	EQUAL	unwind block of ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c12140
+012116b3	EQUAL	unwind block of ?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z, 18 bytes, reached from its function at 00c12270
+012116c5	EQUAL	unwind block of ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z, 18 bytes, reached from its function at 00c12300
+01211731	EQUAL	unwind block of ?TraceEvents@CSoundEventManager@@QAEXXZ, 18 bytes, reached from its function at 00c12720
+0121175d	EQUAL	unwind block of ?Update@CSoundEventManager@@QAEXXZ, 18 bytes, reached from its function at 00c12880
+012119e5	EQUAL	unwind block of ?Advance@PKCDeferredBank@@QAEXXZ, 18 bytes, reached from its function at 00c14dd0
+01211bd0	EQUAL	unwind block of ?StopAll@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15aa0
+01211be2	EQUAL	unwind block of ?IsFinished@CSoundPlayer@@QAE_NXZ, 18 bytes, reached from its function at 00c15b00
+01211c06	EQUAL	unwind block of ?UpdatePitch@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15c00
+01211c18	EQUAL	unwind block of ?Update@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15c70
+01211c3c	EQUAL	unwind block of ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z, 18 bytes, reached from its function at 00c15d50
+01211c60	EQUAL	unwind block of ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z, 18 bytes, reached from its function at 00c15ea0
+01211c72	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211c7a	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211d70	EQUAL	unwind block of ?HasBankSegments@@YAJPAVCSegmentFile@@@Z, 60 bytes, reached from its function at 00c16c10
+01211d89	EQUAL	unwind block of ?HasBankSegments@@YAJPAVCSegmentFile@@@Z, 60 bytes, reached from its function at 00c16c10
+01211dac	EQUAL	unwind block of ?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z, 21 bytes, reached from its function at 00c16ce0
+01211dc1	EQUAL	unwind block of ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c16d90
+01211de8	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211df3	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211dfe	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211e25	EQUAL	unwind block of ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z, 32 bytes, reached from its function at 00c172f0
+01211e30	EQUAL	unwind block of ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z, 32 bytes, reached from its function at 00c172f0
+01211e45	EQUAL	unwind block of ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 18 bytes, reached from its function at 00c17400
+01211e57	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e62	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e6d	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e82	EQUAL	unwind block of ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 21 bytes, reached from its function at 00c17640
+01211ea0	EQUAL	unwind block of ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ, 18 bytes, reached from its function at 00c17740
+01212100	EQUAL	unwind block of ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z, 18 bytes, reached from its function at 00c196a0
+01212313	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121231b	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+01212323	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121232b	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+01212333	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121238e	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+01212396	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123a1	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123a9	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123b4	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123bf	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+01212460	EQUAL	unwind block of ?Tick@CAudioResources@@UAEXXZ, 18 bytes, reached from its function at 00c1c110
+01212a43	EQUAL	unwind block of ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, 21 bytes, reached from its function at 00c21780
+01213280	EQUAL	unwind block of ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z, 29 bytes, reached from its function at 00c267e0
+01213288	EQUAL	unwind block of ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z, 29 bytes, reached from its function at 00c267e0
+012133c0	EQUAL	unwind block of ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z, 18 bytes, reached from its function at 00c271f0
+012139b7	EQUAL	unwind block of ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z, 18 bytes, reached from its function at 00c2cad0
+01214090	EQUAL	unwind block of ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z, 29 bytes, reached from its function at 00c312c0
+0121409b	EQUAL	unwind block of ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z, 29 bytes, reached from its function at 00c312c0
+01214170	EQUAL	unwind block of ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ, 18 bytes, reached from its function at 00c31db0
+012143d5	EQUAL	unwind block of ?PKCThreadProc@@YGKPAX@Z, 18 bytes, reached from its function at 00c35510
+012143e7	EQUAL	unwind block of ??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z, 29 bytes, reached from its function at 00c355e0
+012143f2	EQUAL	unwind block of ??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z, 29 bytes, reached from its function at 00c355e0
+01215db0	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dbb	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dc6	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dd8	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215de3	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dee	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215df6	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dfe	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215e06	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01216840	EQUAL	unwind block of ??1COggVorbisStream@@UAE@XZ, 29 bytes, reached from its function at 00c885c0
+01216848	EQUAL	unwind block of ??1COggVorbisStream@@UAE@XZ, 29 bytes, reached from its function at 00c885c0
+0121685d	EQUAL	unwind block of ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 29 bytes, reached from its function at 00c88780
+01216865	EQUAL	unwind block of ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 29 bytes, reached from its function at 00c88780
+RETAIL rows 289 {'EQUAL': 289}
+retail.sh rc 0
