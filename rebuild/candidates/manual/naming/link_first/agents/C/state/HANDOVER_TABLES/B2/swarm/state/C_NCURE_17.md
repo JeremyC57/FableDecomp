@@ -29,3 +29,4 @@
   Careful: cod.sh overwrites v/fa/ROW.cod; for 005af64e 00868e50 00869020 why17.py needs the listing that nopctl.py writes.
 - TO GO ON: as above (ticket, refresh.sh nc17, build1.sh, expect.py, pre2.sh, fin.sh). On built objects run exe.py again: the four rows should have the names of the tables there (not tried).
 12:19 COORDINATOR: ACCEPTED at ebc097f68f with both new header diffs: ready to build. exe.py must end rc 0 on the BUILT objects of 005af64e 00859ef0 00868e50 00869020; if only the ?A0x number is in the way, the pair goes into a names table for exactly these rows, never into the script.
+- 15:26 clock, BUILD begun: ticket lane4 held, base 232616bbcf (no row or header of the kit changed since 4c8d6bf941); refresh.sh + last17.sh running (last.log), then build1.sh.
