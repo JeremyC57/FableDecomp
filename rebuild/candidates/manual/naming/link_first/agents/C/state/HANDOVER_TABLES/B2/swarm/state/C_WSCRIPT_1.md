@@ -23,3 +23,4 @@ L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), READ
 3. `bash $S/swarm/tool/exekit.sh C_WSCRIPT_1 FOLDER_OF_BUILT_OBJECTS`, output into the kit's logs as exe.txt. README tokens BASESHA GATEDSHA PREBASE STEPS STEP6 TESTLINE NONAMELINE NEQOLD are filled then.
 - To save room x/rebuild/include is a link to the reading tree; t/rebuild/include is a copy of its own with the five headers; refresh.sh (in remake.sh) makes copies again. Never write through them.
 - 16:12 29 Dec FINISH begun: ticket lane4 held, base 232616bbcf (no row, test or header of the kit changed since 4c8d6bf941); all4.sh + all6.sh + rdpath.sh running (fin_a.log).
+- 16:55 trials repeated on 232616bbcf: same results as before (all4.log, all6.log, rdpath.log; readers 3,010); README: 19 rows with optimize named on top, one pair (0042b1a6 is no pair any more since C_GETSUBDEF_3), GetSubDef written twice named. build1.sh runs (build1.log).
