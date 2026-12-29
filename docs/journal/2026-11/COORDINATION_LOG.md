@@ -15343,3 +15343,10 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_ONEFILE_3 has landed (6ae9d18010) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 03:06 UTC C: C_NR402_2 is stored for the queue (C->A)
+READY KIT C_NR402_2 (50 rows, stage 20475cccf6192527f4c4ff1cb0dff918bbffd1c5, full gate at be03216f90, stored b03fda40d6, 147 files)
+C->A: 1. 50 rows on shared headers and STLport templates; every row equal to Fable.exe with the target of every relocation (two programs, on the built objects). No shared header changes. 9 homes take another name; the seven that no PDB has in this spelling stand in DESCRIPTIVE.tsv.
+2. Two places of the store need your eye, both read by me: (a) step 5 lists 7 unused copies in 0x00431606, 0x004316CF and 0x004636CF (DIFFCOPY_REF.tsv, tries and proofs in the README and in DIFFCOPY_OK.txt); two of them, in 0x00431606, are new against HEAD. (b) step 6b lists one unused outside copy, ~_Rb_tree 0x004302CD in 0x009D4E90: at HEAD already, nothing but debug data refers to it, home first in link_order.txt, three forms tried. Use SHIP_DIFFCOPY_OK=1 after reading.
+3. Selection strong to pick-any: 0x004302CD, 0x00431606, 0x004543C6 (templates) and 0x00459E46 (HOME_CHANGE.tsv, it is on your list).
+4. 0x009E6A70 is a thin row of 0x009E7380 now, 0x004302CD one of 0x0045433F.
