@@ -114,3 +114,6 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 004321e0	keeps HEAD text: thin row of 004321f0 would show the copy of 00431ed0 (105 bytes, forced inline CParentDefClassBase::operator=); HEAD object calls its own wrong copy of 004321f0 (2031 v 2117); needs a form that gives both	C_NCURE_18
 005954ad	keeps HEAD text: ??_GCObserver 0052e2f0: Fable.exe calls ~set 0052e1e0, the copy ~_Rb_tree; with 00532d90	C_NCURE_18
 0042a168	later	A 29 Dec: 16 rows (list in C_NR407_1 DIFFCOPY_OK.txt) hold unused speed-mode copies of _List_base<long>::clear; cure when a kit opens one of them
+006e1620	later	0x0125FED8 (4.0f) stands there as extern g_CameraEmitterDistance; FableWin.pdb: static const float DISTANCE_TO_PLACE_PARTICLE_ATTACHED_TO_CAMERA_IN_FRONT_OF_CAMERA of tcd_particle_emitter.cpp
+00b806e0	keeps HEAD text: with the kit it gets its first line in self_symbols.tsv and step 6b stops at the strong copies of CalculateFadeOut in 00b812f0 00b814b0 00b81640; the four rows need one file text (thin rows); draft: lanes/CB1/v12/nr3/dropped/00b806e0.src.cpp; g_pEngineSimulationManager -> NEngineInternal::GPSimulationManager with it	C_NR402_3
+00b806e0	later	one text for 00b806e0 00b812f0 00b814b0 00b81640 (strong copies of CalculateFadeOut, old name g_pEngineSimulationManager); three claims to write

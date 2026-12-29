@@ -1,0 +1,2150 @@
+diff --git a/rebuild/src/compiled/00/56/global_CancelUndoAbility_0056e866.cpp b/rebuild/src/compiled/00/56/global_CancelUndoAbility_0056e866.cpp
+--- a/rebuild/src/compiled/00/56/global_CancelUndoAbility_0056e866.cpp
++++ b/rebuild/src/compiled/00/56/global_CancelUndoAbility_0056e866.cpp
+@@ -14,4 +14,4 @@ namespace std{template<class T>class allocator{};template<class V,class T,class
+ namespace NUISystem{enum EEvent{EVENT_DESCRIPTIVE_25=25};enum EActionParamType{ACTION_PARAM_DESCRIPTIVE_ZERO=0};class CUIInterface{public:virtual ~CUIInterface();};class CObserver{public:virtual ~CObserver();virtual void ProcessEvent(EEvent);virtual bool IsObservingEvent(EEvent);virtual void ObserveEvent(EEvent);virtual void IgnoreEvent(EEvent);virtual void IgnoreAllEvents();std::set<EEvent> EventsToObserve;bool PreventObservation;};class CActionParam{public:virtual ~CActionParam();EActionParamType ActionParamType;};class CComponent:public CUIInterface,public CObserver,public CActionParam{public:virtual ~CComponent();virtual void Update(float);virtual void Draw(CIEngine&,CEnginePrimitiveHandle*,long,long*,CComponent*);virtual CComponent* FindChild(CCharString);};class CYesNo:public CComponent{};
+ class CObserver;class CObservable{public:virtual void SetEvent(EEvent);virtual void SetOwnedEvent(CObserver*,EEvent);virtual void AddObserver(CObserver*);virtual void AddExclusiveObserver(CObserver*);virtual void RemoveExclusiveObserver(CObserver*);virtual void RemoveObserver(CObserver*);virtual void ClearObservers();virtual CObserver* GetExclusiveObserver();virtual bool IsExclusivelyObserved();virtual void AddConcurrentExclusiveObserver(CObserver*);virtual void RemoveConcurrentExclusiveObserver(CObserver*);std::list<CObserver*> Observers;CObserver* m_pExclusiveObserver;std::list<CObserver*> ConcurrentExclusiveObservers;};class CManager:public CObservable{public:static CManager* __fastcall GetInstance();};}
+-extern NUISystem::CComponent* g_pUndoYesNoDialog;extern NUISystem::CComponent* g_pUndoMousePointer;
+-void __fastcall CancelUndoAbility(){NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(g_pUndoYesNoDialog);NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(g_pUndoMousePointer);NUISystem::CManager::GetInstance()->AddObserver(g_pUndoMousePointer);g_pUndoMousePointer->ObserveEvent(NUISystem::EVENT_DESCRIPTIVE_25);NUISystem::CComponent* yesButton=g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));if(yesButton)NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(yesButton);NUISystem::CComponent* noButton=g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));if(noButton)NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(noButton);}
+\ No newline at end of file
++extern NUISystem::CComponent* pyes_no;extern NUISystem::CComponent* g_pUndoMousePointer;
++void __fastcall CancelUndoAbility(){NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(pyes_no);NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(g_pUndoMousePointer);NUISystem::CManager::GetInstance()->AddObserver(g_pUndoMousePointer);g_pUndoMousePointer->ObserveEvent(NUISystem::EVENT_DESCRIPTIVE_25);NUISystem::CComponent* yesButton=pyes_no->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));if(yesButton)NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(yesButton);NUISystem::CComponent* noButton=pyes_no->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));if(noButton)NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(noButton);}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp b/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
+--- a/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
++++ b/rebuild/src/compiled/00/56/global_CancelUndoStat_0056e974.cpp
+@@ -9,5 +9,5 @@
+ //   CObserver::ObserveEvent (slot 3 of the +4 vtable) with UI_EVENT_MOUSE_MOVEMENT = 25; CComponent::FindChild(CCharString) (slot 3, +0x0C; the
+ //   CCharString argument built in place by ??0CCharString@@QAE@PBDJ@Z 0x0099EBF0).
+-// Globals: ?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A 0x013B8B04 and ?g_pUndoMousePointer@@3PAVCComponent@NUISystem@@A 0x013B8B00 (the spellings the
++// Globals: ?pyes_no@@3PAVCComponent@NUISystem@@A 0x013B8B04 and ?g_pUndoMousePointer@@3PAVCComponent@NUISystem@@A 0x013B8B00 (the spellings the
+ //   table binds with witness 0x0056E866). Strings: "PC_YESNO_GAME_YESBUTTON" 0x01236734, "PC_YESNO_GAME_NOBUTTON" 0x0123671C.
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -21,17 +21,17 @@
+ #pragma optimize("s",on)
+ // (the size pragma follows the includes, so the shared headers' inline COMDATs keep the command-line /O2)
+-extern NUISystem::CYesNo* g_pUndoYesNoDialog;
++extern NUISystem::CComponent* pyes_no;
+ extern NUISystem::CComponent* g_pUndoMousePointer;
+ 
+ void __fastcall CancelUndoStat()
+ {
+-    NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(g_pUndoYesNoDialog);
++    NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(pyes_no);
+     NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(g_pUndoMousePointer);
+     NUISystem::CManager::GetInstance()->AddObserver(g_pUndoMousePointer);
+     g_pUndoMousePointer->ObserveEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
+-    NUISystem::CComponent* yes_button = g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));
++    NUISystem::CComponent* yes_button = pyes_no->FindChild(CCharString("PC_YESNO_GAME_YESBUTTON"));
+     if (yes_button)
+         NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(yes_button);
+-    NUISystem::CComponent* no_button = g_pUndoYesNoDialog->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));
++    NUISystem::CComponent* no_button = pyes_no->FindChild(CCharString("PC_YESNO_GAME_NOBUTTON"));
+     if (no_button)
+         NUISystem::CManager::GetInstance()->RemoveConcurrentExclusiveObserver(no_button);
+diff --git a/rebuild/src/compiled/00/57/CTCInventoryExperience_UndoBuyAbility_00576c4f.cpp b/rebuild/src/compiled/00/57/CTCInventoryExperience_UndoBuyAbility_00576c4f.cpp
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_UndoBuyAbility_00576c4f.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_UndoBuyAbility_00576c4f.cpp
+@@ -16,6 +16,4 @@
+ // Globals: 0x013B8B08 / 0x013B8B04 / 0x013B8B00 are file statics with no PDB name; the spellings of the landed EnsureUndoAbility
+ //   0x00570009 are kept (descriptive).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -36,4 +34,5 @@
+ #define FABLE_RETAIL_STLP_LIST
+ #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
++#define FABLE_RETAIL_SEXPSPENDUNDO_ONLY   // 0x0057914C as in Fable.exe
+ #include "engine/ETCInterfaceType.h"
+ #include "engine/CTCHeroExperience.h"
+@@ -44,9 +43,12 @@
+ #include "engine/NUISystem_CUIScreenUnitConverter.h"
+ #include "engine/C2DVector.h"
++#ifdef _MSC_VER
++#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
++#endif
+ using namespace NUISystem;
+ void __fastcall EnsureUndoAbility();                     // 0x00570009
+ void __fastcall CancelUndoAbility();                     // 0x0056E866
+ extern EHeroAbility g_UndoAbility;                       // 0x013B8B08
+-extern CComponent*  g_pUndoYesNoDialog;                  // 0x013B8B04
++extern CComponent*  pyes_no;                  // 0x013B8B04
+ extern CComponent*  g_pUndoMousePointer;                 // 0x013B8B00
+ 
+@@ -61,12 +63,12 @@ void CTCInventoryExperience::UndoBuyAbility(EHeroAbility ability, bool confirmed
+                                0.0f, false);
+         pYesNo->SetNoCallBack(CancelUndoAbility);
+-        g_pUndoYesNoDialog = pYesNo;
++        pyes_no = pYesNo;
+         g_pUndoMousePointer = PMousePointer;
+-        CManager::GetInstance()->RemoveObserver(g_pUndoYesNoDialog);
+-        CManager::GetInstance()->AddConcurrentExclusiveObserver(g_pUndoYesNoDialog);
++        CManager::GetInstance()->RemoveObserver(pyes_no);
++        CManager::GetInstance()->AddConcurrentExclusiveObserver(pyes_no);
+         CManager::GetInstance()->RemoveObserver(g_pUndoMousePointer);
+         CManager::GetInstance()->AddConcurrentExclusiveObserver(g_pUndoMousePointer);
+         g_pUndoMousePointer->ObserveEvent(UI_EVENT_MOUSE_MOVEMENT);
+-        g_pUndoYesNoDialog->ObserveAllEvents();
++        pyes_no->ObserveAllEvents();
+         CComponent* yes = pYesNo->FindChild("PC_YESNO_GAME_YESBUTTON");
+         if (yes) {
+diff --git a/rebuild/src/compiled/00/5e/CTCTavernGame_PlaySoundW_005ea950.cpp b/rebuild/src/compiled/00/5e/CTCTavernGame_PlaySoundW_005ea950.cpp
+--- a/rebuild/src/compiled/00/5e/CTCTavernGame_PlaySoundW_005ea950.cpp
++++ b/rebuild/src/compiled/00/5e/CTCTavernGame_PlaySoundW_005ea950.cpp
+@@ -6,12 +6,12 @@
+ //   PlaySound); its callers are CTCTavernGame::SetStateAfterYesNoAlt / SetStateAfterOK / SetStateAfterInstructions / ChangeBet / FrameUpdate and CTCTavernGameShoveHaPenny::ProcessInput. The manifest's "CTCBetting::PlaySoundW" is propagated across byte-identical bodies.
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline CThing::GetInterface, interface 16),
+-//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; g_InvalidSoundHandle 0x0129D25C.
++//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; INVALID_SAMPLE_ID 0x0129D25C.
+ // Shape (family M163, representative 0x005EA950): `CTCSoundPlayer* sound; if (ParentThing->GetInterface(&sound, 16)) return
+-//   sound->PlayAttachedCriteria(name, true, false, false, -1); return g_InvalidSoundHandle;` -- the landed
++//   sound->PlayAttachedCriteria(name, true, false, false, -1); return INVALID_SAMPLE_ID;` -- the landed
+ //   CTCWillLightning::StartLoopingSound 0x007A0400 GetInterface; the interface key in the `push ecx` word. Speed TU.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer {
+@@ -35,4 +35,4 @@ unsigned long CTCTavernGame::PlaySoundW(const CCharString& name)
+     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sound))
+         return sound->PlayAttachedCriteria(name, true, false, false, -1);
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEventAtPos_0066a920.cpp
+@@ -59,5 +59,5 @@ public:
+ 
+ #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CRandomGenerator {                        // the landed 0x0066B300 model
+@@ -101,4 +101,4 @@ unsigned long CTCSoundPlayer::InternalPlaySoundEventAtPos(CASoundBank& bank, con
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayCollisionSound_0066a9e0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayCollisionSound_0066a9e0.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayCollisionSound_0066a9e0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayCollisionSound_0066a9e0.cpp
+@@ -7,6 +7,7 @@
+ // Retail: 0x0066A9E0, 626 bytes (ret 0Ch).
+ // Names: Ego_r / FableWin ?PlayCollisionSound@CTCSoundPlayer@@...; Ego_d parameters pos / pmaterial1 / pmaterial2 and the block locals
+-//        bank (CASoundBank&) and first_part (CCharString). Globals: the same-TU landed spellings g_bSoundEnabled 0x0137E974 and
+-//        g_InvalidSoundHandle 0x0129D25C (descriptive; no PDB data name found).
++//        bank (CASoundBank&) and first_part (CCharString). Globals: the same-TU landed spellings EnableCriteriaSounds 0x0137E974 and
++//        INVALID_SAMPLE_ID 0x0129D25C (descriptive; no PDB data name found).
++#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+@@ -31,11 +32,11 @@
+ #include "engine/CThing.h"
+ #include "engine/CTCSoundPlayer.h"
+-extern bool          g_bSoundEnabled;                  // 0x0137E974
+-extern const unsigned long g_InvalidSoundHandle;             // 0x0129D25C
++                  // 0x0137E974
++extern const unsigned long INVALID_SAMPLE_ID;             // 0x0129D25C
+ 
+ void CTCSoundPlayer::PlayCollisionSound(const C3DVector& pos, const CDefPointer<const CMaterialDef>& pmaterial1,
+                                         const CDefPointer<const CMaterialDef>& pmaterial2)
+ {
+-    if (g_bSoundEnabled)
++    if (EnableCriteriaSounds)
+     {
+         CASoundBank& bank = GetParentThing().GetSampleBank();
+@@ -53,9 +54,9 @@ void CTCSoundPlayer::PlayCollisionSound(const C3DVector& pos, const CDefPointer<
+             InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false);
+         }
+-        else if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName() + ";" + pmaterial2->GetInstantiationName(), false, false) == g_InvalidSoundHandle)
++        else if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName() + ";" + pmaterial2->GetInstantiationName(), false, false) == INVALID_SAMPLE_ID)
+         {
+-            if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false) == g_InvalidSoundHandle)
++            if (InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial1->GetInstantiationName(), false, false) == INVALID_SAMPLE_ID)
+                 InternalPlaySoundEventAtPos(bank, pos, first_part + pmaterial2->GetInstantiationName(), false, false);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayUnattachedSample_0066ace0.cpp
+@@ -65,5 +65,5 @@ public:
+ };
+ #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CRandomGenerator {                        // the landed 0x0066B300 model
+@@ -98,5 +98,5 @@ unsigned long CTCSoundPlayer::PlayUnattachedSample(long sample, const CSoundInit
+ {
+     if (!sample)
+-        return g_InvalidSoundHandle;
++        return INVALID_SAMPLE_ID;
+     if (PSoundManager) {
+         CThing* thing = ParentThing;
+@@ -113,4 +113,4 @@ unsigned long CTCSoundPlayer::PlayUnattachedSample(long sample, const CSoundInit
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlayAttachedSample_0066b080.cpp
+@@ -58,5 +58,5 @@ public:
+ 
+ #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CRandomGenerator {                        // the landed 0x0066B300 model
+@@ -104,4 +104,4 @@ unsigned long CTCSoundPlayer::InternalPlayAttachedSample(CASoundBank& bank, long
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_InternalPlaySoundEvent_0066b120.cpp
+@@ -58,5 +58,5 @@ public:
+ 
+ #include "engine/CASoundManager.h"                  // PSoundManager 0x013B8394
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CRandomGenerator {                        // the landed 0x0066B300 model
+@@ -104,4 +104,4 @@ unsigned long CTCSoundPlayer::InternalPlaySoundEvent(CASoundBank& bank, const CC
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAllSoundEvents_0066b370.cpp b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAllSoundEvents_0066b370.cpp
+--- a/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAllSoundEvents_0066b370.cpp
++++ b/rebuild/src/compiled/00/66/CTCSoundPlayer_PlayAllSoundEvents_0066b370.cpp
+@@ -30,4 +30,5 @@
+ //   CThingSoundEmitter::StopAllCriteriaContainingString (see the header); CEngineThemeDef is a local model (no shared header; the
+ //   same text as landed 0x007F0300).
++#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -86,7 +87,7 @@
+ 
+ class CASoundBank;
+-extern bool g_bSoundEnabled;                       // 0x0137E974
++                       // 0x0137E974
+ extern bool g_bPlayAnimationSoundEvents;           // 0x01375758 (descriptive)
+-extern const unsigned long g_InvalidSoundHandle;   // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;   // 0x0129D25C
+ bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance);   // 0x006614F0
+ class CEngineThemeDef : public CDefClassBase { public:            // Ego_r.pdb CEngineThemeDef (no shared header); retail offsets
+@@ -97,5 +98,5 @@ class CEngineThemeDef : public CDefClassBase { public:            // Ego_r.pdb C
+ void CTCSoundPlayer::PlayAllSoundEvents()
+ {
+-    if (!g_bSoundEnabled || !g_bPlayAnimationSoundEvents ||
++    if (!EnableCriteriaSounds || !g_bPlayAnimationSoundEvents ||
+         !GFWorld3DDistanceSmallerThan(CMainGameComponent::Get()->PeekWorld().GetGameLODCentre(), GetParentThing().GetPos(), AnimCriteriaClipDistance))
+     {
+@@ -188,5 +189,5 @@ void CTCSoundPlayer::PlayAllSoundEvents()
+                                     {
+                                         CCharString sound_name_and_voice = sound_name + ";" + voice_name + ";" + extra_tag;
+-                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != g_InvalidSoundHandle)
++                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != INVALID_SAMPLE_ID)
+                                             played_sound = true;
+                                     }
+@@ -194,5 +195,5 @@ void CTCSoundPlayer::PlayAllSoundEvents()
+                                     {
+                                         CCharString sound_name_and_voice = sound_name + ";" + voice_name;
+-                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != g_InvalidSoundHandle)
++                                        if (InternalPlaySoundEvent(bank, sound_name_and_voice, false, false, false, -1) != INVALID_SAMPLE_ID)
+                                             played_sound = true;
+                                     }
+@@ -201,9 +202,9 @@ void CTCSoundPlayer::PlayAllSoundEvents()
+                                 {
+                                     CCharString sound_name_and_tag_name_and_material = sound_name + ";" + material_name + ";" + extra_tag;
+-                                    if (InternalPlaySoundEvent(bank, sound_name_and_tag_name_and_material, false, false, false, -1) == g_InvalidSoundHandle)
++                                    if (InternalPlaySoundEvent(bank, sound_name_and_tag_name_and_material, false, false, false, -1) == INVALID_SAMPLE_ID)
+                                     {
+                                         CCharString sound_name_and_material = sound_name + ";" + material_name;
+-                                        if (InternalPlaySoundEvent(bank, sound_name_and_material, false, false, false, -1) == g_InvalidSoundHandle)
+-                                            if (InternalPlaySoundEvent(bank, sound_name, false, false, false, -1) == g_InvalidSoundHandle)
++                                        if (InternalPlaySoundEvent(bank, sound_name_and_material, false, false, false, -1) == INVALID_SAMPLE_ID)
++                                            if (InternalPlaySoundEvent(bank, sound_name, false, false, false, -1) == INVALID_SAMPLE_ID)
+                                                 InternalPlaySoundEvent(bank, loop_event_name, false, false, false, -1);
+                                     }
+@@ -216,3 +217,3 @@ void CTCSoundPlayer::PlayAllSoundEvents()
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3580.cpp b/rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3580.cpp
+--- a/rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3580.cpp
++++ b/rebuild/src/compiled/00/6e/CTCTalk_PlaySpeech_006e3580.cpp
+@@ -7,5 +7,5 @@
+ //   CTCSoundPlayer::PlayAttachedSample(CASoundBank&,...) 0x0066B300, CTCBase::GetWorld 0x00686A70, NSpeechGainManager::OnDialogueStart 0x006E31E0,
+ //   CDefClassBase::GetSubDef<CEntitySoundDef> 0x0065F604, CTCSoundPlayer::SetSpecificSamplePitch 0x0066AFA0, CTCTalk::PlayLipMovement 0x006E29A0,
+-//   CTCTalk::GetSpeechDurationInFrames 0x006E2940. Data: g_InvalidSoundHandle 0x0129D25C.
++//   CTCTalk::GetSpeechDurationInFrames 0x006E2940. Data: INVALID_SAMPLE_ID 0x0129D25C.
+ // Header overlay: hdr/ (FABLE_HDR_OVERLAY), see hdr/README.md.
+ // Leaf: ?PlaySpeech@CTCTalk@@QAE?AW4ESpeechPlaybackResult@1@AAVCASoundBank@@J_NABVCCharString@@W4EDialogueLayer@NSpeechGainManager@@11@Z
+@@ -110,5 +110,5 @@ __declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __fir
+ }
+ 
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ 
+ CTCTalk::ESpeechPlaybackResult CTCTalk::PlaySpeech(CASoundBank& bank, long sample, bool b, const CCharString& narrator,
+@@ -125,5 +125,5 @@ CTCTalk::ESpeechPlaybackResult CTCTalk::PlaySpeech(CASoundBank& bank, long sampl
+     init.GainFaderBits = 0x8040;
+     SampleID = player->PlayAttachedSample(bank, CSoundPair(sample), init, true, b, in2D);
+-    if (SampleID != g_InvalidSoundHandle)
++    if (SampleID != INVALID_SAMPLE_ID)
+     {
+         CThing& thing = *ParentThing;
+@@ -139,3 +139,3 @@ CTCTalk::ESpeechPlaybackResult CTCTalk::PlaySpeech(CASoundBank& bank, long sampl
+     SampleDurationFrames = GetSpeechDurationInFrames(sample);
+     return SPEECH_PLAYBACK_STARTED;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/78/CTCDivineWrath_PlaySoundW_0078ebf0.cpp b/rebuild/src/compiled/00/78/CTCDivineWrath_PlaySoundW_0078ebf0.cpp
+--- a/rebuild/src/compiled/00/78/CTCDivineWrath_PlaySoundW_0078ebf0.cpp
++++ b/rebuild/src/compiled/00/78/CTCDivineWrath_PlaySoundW_0078ebf0.cpp
+@@ -6,5 +6,5 @@
+ // @ 0x01268A5C), CThingCreatureBase::MakeNoise(const CCharString&) @ 0x00662110, ~CCharString @ 0x0099EAE0,
+ // CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) @ 0x0066BD00 (name, false, loop, false, -1).
+-// Global 0x0129D25C = the invalid sound handle (g_InvalidSoundHandle, as the landed CTCBulletTime::PlaySoundW 0x0079CE80).
++// Global 0x0129D25C = the invalid sound handle (INVALID_SAMPLE_ID, as the landed CTCBulletTime::PlaySoundW 0x0079CE80).
+ // Shape: the landed CTCBulletTime::PlaySoundW (0x0079CE80) with a noise in between: the parent is a named local (edi), the player is
+ // taken right after the lookup (esi) and the noise name is a CCharString in its own `{}` block, sharing the lookup key's `push ecx`
+@@ -34,5 +34,5 @@
+ #include "engine/CTCDivineWrath.h"
+ 
+-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
+ 
+ unsigned long CTCDivineWrath::PlaySoundW(const CCharString& name, bool loop)
+@@ -47,4 +47,4 @@ unsigned long CTCDivineWrath::PlaySoundW(const CCharString& name, bool loop)
+         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
+     }
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/79/CTCUnholyPower_PlaySoundW_007940f0.cpp b/rebuild/src/compiled/00/79/CTCUnholyPower_PlaySoundW_007940f0.cpp
+--- a/rebuild/src/compiled/00/79/CTCUnholyPower_PlaySoundW_007940f0.cpp
++++ b/rebuild/src/compiled/00/79/CTCUnholyPower_PlaySoundW_007940f0.cpp
+@@ -32,5 +32,5 @@
+ #include "engine/CTCUnholyPower.h"
+ 
+-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
+ 
+ unsigned long CTCUnholyPower::PlaySoundW(const CCharString& name, bool loop)
+@@ -42,4 +42,4 @@ unsigned long CTCUnholyPower::PlaySoundW(const CCharString& name, bool loop)
+         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
+     }
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/79/CTCBulletTime_PlaySoundW_0079ce80.cpp b/rebuild/src/compiled/00/79/CTCBulletTime_PlaySoundW_0079ce80.cpp
+--- a/rebuild/src/compiled/00/79/CTCBulletTime_PlaySoundW_0079ce80.cpp
++++ b/rebuild/src/compiled/00/79/CTCBulletTime_PlaySoundW_0079ce80.cpp
+@@ -25,5 +25,5 @@
+ #include "engine/CTCSoundPlayer.h"
+ 
+-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
+ 
+ unsigned long CTCBulletTime::PlaySoundW(const CCharString& name, bool loop)
+@@ -32,4 +32,4 @@ unsigned long CTCBulletTime::PlaySoundW(const CCharString& name, bool loop)
+     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sounds))
+         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_PlaySoundW_0079de00.cpp b/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_PlaySoundW_0079de00.cpp
+--- a/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_PlaySoundW_0079de00.cpp
++++ b/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_PlaySoundW_0079de00.cpp
+@@ -23,5 +23,5 @@
+ #include "engine/CTCSoundPlayer.h"
+ 
+-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
+ 
+ unsigned long CTCPhysicalShieldSpell::PlaySoundW(const CCharString& name, bool loop)
+@@ -30,4 +30,4 @@ unsigned long CTCPhysicalShieldSpell::PlaySoundW(const CCharString& name, bool l
+     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sounds))
+         return sounds->PlayAttachedCriteria(name, false, loop, false, -1);
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_StartLoopingSound_007a0400.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_StartLoopingSound_007a0400.cpp
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_StartLoopingSound_007a0400.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_StartLoopingSound_007a0400.cpp
+@@ -10,5 +10,5 @@
+ // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, interface 16 = sound),
+ //   CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828, the sound component's PlaySound @ 0x0066BD00,
+-//   CCharString::~CCharString @ 0x0099EAE0. g_InvalidSoundHandle @ 0x0129D25C.
++//   CCharString::~CCharString @ 0x0099EAE0. INVALID_SAMPLE_ID @ 0x0129D25C.
+ // Layout: PDB CTCWillLightning (0xf0): m_lspDef +0x28 (CDefPointer<CSpecialAbilitiesLightningSpellDef>), LoopingSound PDB +0xa4,
+ //   retail +0x98 (the PDB list/intelligent-pointer members are 12 bytes larger than retail's). Def LoopingSound (CDefString id)
+@@ -25,5 +25,5 @@ class CDefStringTable { public:
+ };
+ extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer { public:
+@@ -77,5 +77,5 @@ class CTCWillLightning { public:
+ void CTCWillLightning::StartLoopingSound()
+ {
+-    if (LoopingSound == g_InvalidSoundHandle) {
++    if (LoopingSound == INVALID_SAMPLE_ID) {
+         CTCSound* sound;
+         if (ParentThing->GetInterface(&sound, 16)) {
+@@ -84,3 +84,3 @@ void CTCWillLightning::StartLoopingSound()
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_StopLoopingSound_007a0490.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_StopLoopingSound_007a0490.cpp
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_StopLoopingSound_007a0490.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_StopLoopingSound_007a0490.cpp
+@@ -7,8 +7,8 @@
+ //   0x007A099B (the ctor block) and 0x007A29B8. The catalog's "CThing_OnLevelUnload" is descriptive.
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline GetInterface: 0x10 = the sound player,
+-//   bitset word +0x20 bit 16), CTCSoundPlayer::StopAttachedSound(unsigned long) 0x0066ADD0. g_InvalidSoundHandle 0x0129D25C.
++//   bitset word +0x20 bit 16), CTCSoundPlayer::StopAttachedSound(unsigned long) 0x0066ADD0. INVALID_SAMPLE_ID 0x0129D25C.
+ // Layout: retail CTCWillLightning LoopingSound +0x98 (PDB +0xa4; the PDB list / intelligent pointers are 12 bytes larger).
+-// Shape: `sound = LoopingSound; if (sound != g_InvalidSoundHandle) { if (has-0x10) player->StopSample(sound); LoopingSound =
+-//   g_InvalidSoundHandle; }` -- the handle is a named local (edi from the compare to the call; reading the member twice
++// Shape: `sound = LoopingSound; if (sound != INVALID_SAMPLE_ID) { if (has-0x10) player->StopSample(sound); LoopingSound =
++//   INVALID_SAMPLE_ID; }` -- the handle is a named local (edi from the compare to the call; reading the member twice
+ //   compares against memory); GetInterface stores through the ONE-ternary spelling (the landed CancelAimingWeapon
+ //   0x00789FF0 form), which loads the component straight into ecx (`mov ecx,[eax+4]`; the if/assign form goes through
+@@ -17,5 +17,5 @@
+ class CTCBase;
+ 
+-extern unsigned long g_InvalidSoundHandle;               // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;               // 0x0129D25C
+ 
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+@@ -43,9 +43,9 @@ void CTCWillLightning::StopLoopingSound()
+ {
+     unsigned long sound = LoopingSound;
+-    if (sound != g_InvalidSoundHandle) {
++    if (sound != INVALID_SAMPLE_ID) {
+         CTCSoundPlayer* player;
+         if (ParentThing->GetTC(TCI_SOUND_PLAYER, &player))
+             player->StopAttachedSound(sound);
+-        LoopingSound = g_InvalidSoundHandle;
++        LoopingSound = INVALID_SAMPLE_ID;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_CTCWillLightning_007a09b0.cpp
+@@ -58,9 +58,9 @@
+ #include "engine/CTCWillLightning.h"
+ 
+-extern unsigned long g_InvalidSoundHandle;             // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;             // 0x0129D25C
+ 
+ CTCWillLightning::CTCWillLightning(CThing& parent)
+     : CTCBase(parent), WeaponState(0), LeftHandAnim(true), PItemRemoved(0), PrimaryHandEffect(0), SecondaryHandEffect(0),
+-      m_tTimer(HERO_ABILITY_LIGHTNING_SPELL, GetParentThing()), StartCostingStamina(false), LoopingSound(g_InvalidSoundHandle),
++      m_tTimer(HERO_ABILITY_LIGHTNING_SPELL, GetParentThing()), StartCostingStamina(false), LoopingSound(INVALID_SAMPLE_ID),
+       m_OnhitEveryFrame(0), m_CombatMultiplierTimer(0)
+ {
+@@ -68,5 +68,5 @@ CTCWillLightning::CTCWillLightning(CThing& parent)
+     if (GetParentThing().GetTC(&special_abilities))
+         special_abilities->LockAbilitiyMutex(HERO_ABILITY_LIGHTNING_SPELL);
+-    InitSound = g_InvalidSoundHandle;
++    InitSound = INVALID_SAMPLE_ID;
+     long def_index;
+     {
+diff --git a/rebuild/src/compiled/00/7e/CTCBetting_PlaySoundW_007e51d0.cpp b/rebuild/src/compiled/00/7e/CTCBetting_PlaySoundW_007e51d0.cpp
+--- a/rebuild/src/compiled/00/7e/CTCBetting_PlaySoundW_007e51d0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCBetting_PlaySoundW_007e51d0.cpp
+@@ -6,12 +6,12 @@
+ //   PlaySound); its callers are CTCBetting::ProcessInput 0x007E5230 (twice). The manifest's "CTCBetting::PlaySoundW" is propagated across byte-identical bodies.
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline CThing::GetInterface, interface 16),
+-//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; g_InvalidSoundHandle 0x0129D25C.
++//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; INVALID_SAMPLE_ID 0x0129D25C.
+ // Shape (family M163, representative 0x005EA950): `CTCSoundPlayer* sound; if (ParentThing->GetInterface(&sound, 16)) return
+-//   sound->PlayAttachedCriteria(name, true, false, false, -1); return g_InvalidSoundHandle;` -- the landed
++//   sound->PlayAttachedCriteria(name, true, false, false, -1); return INVALID_SAMPLE_ID;` -- the landed
+ //   CTCWillLightning::StartLoopingSound 0x007A0400 GetInterface; the interface key in the `push ecx` word. Speed TU.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer {
+@@ -35,4 +35,4 @@ unsigned long CTCBetting::PlaySoundW(const CCharString& name)
+     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sound))
+         return sound->PlayAttachedCriteria(name, true, false, false, -1);
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/7e/CTCOracleMinigame_PlaySoundW_007e60f0.cpp b/rebuild/src/compiled/00/7e/CTCOracleMinigame_PlaySoundW_007e60f0.cpp
+--- a/rebuild/src/compiled/00/7e/CTCOracleMinigame_PlaySoundW_007e60f0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCOracleMinigame_PlaySoundW_007e60f0.cpp
+@@ -1,4 +1,4 @@
+ // CTCOracleMinigame::PlaySoundW(const CCharString& sound) -- play a sample-bank sound by symbol on the minigame thing's sound player (interface 0x10): the symbol's index as a one-sound pair with default play settings; the invalid handle when the thing has no player or the symbol is unknown
+-// Leaf: PlaySoundW
++// Leaf: ?PlaySoundW@CTCOracleMinigame@@QAEKABVCCharString@@@Z
+ // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+ // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+@@ -9,5 +9,5 @@
+ //   const @ 0x00A01920 (CMainGameComponent::Get() @ 0x013B86A0 ->PSampleBank +0x10), CTCSoundPlayer::PlayAttachedSample(const CSoundPair&,
+ //   const CSoundInit&, bool, bool, bool) @ 0x0066B280 (PDB QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z; three landed callers declare it
+-//   `void PlaySound(...)`, but the result is this function's return value). g_InvalidSoundHandle @ 0x0129D25C.
++//   `void PlaySound(...)`, but the result is this function's return value). INVALID_SAMPLE_ID @ 0x0129D25C.
+ // Layout: Ego_r.pdb CSoundPair {FirstSound, LastSound}, CSoundInit {Volume, Pitch, Pan, NoPlays, PlaybackType, GainFaderBits,
+ //   PitchFaderBits, OverrideID} (defaults 1, 1, 0, 1, 1, 0, 0, -1, as the landed SetWhatsThatSound 0x0093C600 block).
+@@ -19,5 +19,5 @@ class CTCBase;
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+-extern unsigned long g_InvalidSoundHandle;              // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;              // 0x0129D25C
+ class CASoundBank { public:
+     long GetSoundIndexFromSymbol(const CCharString& symbol) const;   // 0x00A01920
+@@ -73,4 +73,4 @@ unsigned long CTCOracleMinigame::PlaySoundW(const CCharString& sound)
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_PlaySoundW_007e7880.cpp b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_PlaySoundW_007e7880.cpp
+--- a/rebuild/src/compiled/00/7e/CTCFireheartMinigame_PlaySoundW_007e7880.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFireheartMinigame_PlaySoundW_007e7880.cpp
+@@ -6,12 +6,12 @@
+ //   PlaySound); its caller is CTCFireheartMinigame::DelayedQuit 0x007E7AC0. The manifest's "CTCBetting::PlaySoundW" is propagated across byte-identical bodies.
+ // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (inline CThing::GetInterface, interface 16),
+-//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; g_InvalidSoundHandle 0x0129D25C.
++//   CTCSoundPlayer::PlayAttachedCriteria(const CCharString&, bool, bool, bool, long) 0x0066BD00; INVALID_SAMPLE_ID 0x0129D25C.
+ // Shape (family M163, representative 0x005EA950): `CTCSoundPlayer* sound; if (ParentThing->GetInterface(&sound, 16)) return
+-//   sound->PlayAttachedCriteria(name, true, false, false, -1); return g_InvalidSoundHandle;` -- the landed
++//   sound->PlayAttachedCriteria(name, true, false, false, -1); return INVALID_SAMPLE_ID;` -- the landed
+ //   CTCWillLightning::StartLoopingSound 0x007A0400 GetInterface; the interface key in the `push ecx` word. Speed TU.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer {
+@@ -35,4 +35,4 @@ unsigned long CTCFireheartMinigame::PlaySoundW(const CCharString& name)
+     if (ParentThing->GetTC(TCI_SOUND_PLAYER, &sound))
+         return sound->PlayAttachedCriteria(name, true, false, false, -1);
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySample_00836810.cpp b/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySample_00836810.cpp
+--- a/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySample_00836810.cpp
++++ b/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySample_00836810.cpp
+@@ -10,5 +10,5 @@
+ #include "engine/CASoundManager.h"
+ #include "engine/CThingSoundEmitter.h"
+-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C (the landed spelling)
++extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C (the landed spelling)
+ 
+ unsigned long CThingSoundEmitter::PlaySample(CASoundBank& bank, long sample, bool loop, const CSoundInit& init, bool attached)
+@@ -16,4 +16,4 @@ unsigned long CThingSoundEmitter::PlaySample(CASoundBank& bank, long sample, boo
+     if (PSoundManager && !IsDead())
+         return PSoundEmitter->PlaySample(bank, sample, loop, init, attached);
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySoundEvent_00836840.cpp b/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySoundEvent_00836840.cpp
+--- a/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySoundEvent_00836840.cpp
++++ b/rebuild/src/compiled/00/83/CThingSoundEmitter_PlaySoundEvent_00836840.cpp
+@@ -10,5 +10,5 @@
+ #include "engine/CASoundManager.h"
+ #include "engine/CThingSoundEmitter.h"
+-extern unsigned long g_InvalidSoundHandle;                // 0x0129D25C (the landed spelling)
++extern const unsigned long INVALID_SAMPLE_ID;                // 0x0129D25C (the landed spelling)
+ 
+ unsigned long CThingSoundEmitter::PlaySoundEvent(CASoundBank& bank, const CCharString& name, bool loop, CSoundInit& init, bool attached)
+@@ -16,4 +16,4 @@ unsigned long CThingSoundEmitter::PlaySoundEvent(CASoundBank& bank, const CCharS
+     if (PSoundManager && !IsDead())
+         return PSoundEmitter->PlaySoundEvent(bank, name, loop, init, attached);
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+diff --git a/rebuild/src/compiled/00/88/CGameScriptInterface_EnableSounds_0088f620.cpp b/rebuild/src/compiled/00/88/CGameScriptInterface_EnableSounds_0088f620.cpp
+--- a/rebuild/src/compiled/00/88/CGameScriptInterface_EnableSounds_0088f620.cpp
++++ b/rebuild/src/compiled/00/88/CGameScriptInterface_EnableSounds_0088f620.cpp
+@@ -5,13 +5,16 @@
+ // Identity: Ego_r.pdb ?EnableSounds@CGameScriptInterface@@UBEX_N@Z (virtual, slot 694 of engine/CGameScriptInterface.h).
+ // Callees: PSoundManager 0x013B8394 slot 16 StopAllSounds and CASoundManager::EnableAtmos 0x00991620 (the Anniversary name agentSND
+-//   proved; FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES); global g_soundsEnabledFlag 0x0137E974 (landed spelling).
++//   proved; FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES); global CTCSoundPlayer::EnableCriteriaSounds 0x0137E974 (landed spelling).
+ // Sound manager (agentSND2, 2026-11-10): engine/CASoundManager.h; was a raw-vtable CSoundMgr / CFlaggedObject_Retail stand-in on a
+ //   free __fastcall CGameScriptInterface_EnableSounds (respelled to the PDB member: NAME_FIXES).
+ // Shape: the manager read once into a local for the test and the enable path; the disable path's second call re-reads the global.
++#define FABLE_RETAIL_CTCSOUNDPLAYER_ENABLECRITERIASOUNDS
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ #define FABLE_RETAIL_CASOUNDMANAGER_ENABLE_NAMES
+ #include "engine/CASoundManager.h"
+-extern unsigned char g_soundsEnabledFlag;                // 0x0137E974
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "engine/CTCSoundPlayer.h"                // 0x0137E974
+ 
+ void CGameScriptInterface::EnableSounds(bool enable) const
+@@ -22,9 +25,9 @@ void CGameScriptInterface::EnableSounds(bool enable) const
+     if (enable) {
+         mgr->EnableAtmos(true);
+-        g_soundsEnabledFlag = 1;
++        CTCSoundPlayer::EnableCriteriaSounds = true;
+         return;
+     }
+     mgr->StopAllSounds();
+     PSoundManager->EnableAtmos(false);
+-    g_soundsEnabledFlag = 0;
++    CTCSoundPlayer::EnableCriteriaSounds = false;
+ }
+diff --git a/rebuild/src/compiled/00/89/CGameScriptInterface_PlaySoundAtPos_00891170.cpp b/rebuild/src/compiled/00/89/CGameScriptInterface_PlaySoundAtPos_00891170.cpp
+--- a/rebuild/src/compiled/00/89/CGameScriptInterface_PlaySoundAtPos_00891170.cpp
++++ b/rebuild/src/compiled/00/89/CGameScriptInterface_PlaySoundAtPos_00891170.cpp
+@@ -17,5 +17,4 @@
+ // sets GainFaderBits = 0x8010; the sample bank comes through an inline GetSampleBank() (global loaded before the
+ // argument) and is re-read from the global for the PlaySample argument.
+-
+ class CCharString;
+ #include "engine/C3DVector.h"
+@@ -57,5 +56,5 @@ private: public:
+     CASoundBank& GetSampleBank() const { return *PSampleBank; }
+ };
+-extern unsigned long g_InvalidSoundHandle;          // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;          // 0x0129D25C
+ 
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+@@ -75,4 +74,4 @@ unsigned long CGameScriptInterface::PlaySoundAtPos(const C3DVector& position, co
+         }
+     }
+-    return g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    return INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_PlayCriteriaSoundOnThing_008a09b0.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_PlayCriteriaSoundOnThing_008a09b0.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_PlayCriteriaSoundOnThing_008a09b0.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_PlayCriteriaSoundOnThing_008a09b0.cpp
+@@ -2,5 +2,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A09B0, length 108 bytes.
+ // Callees: the script thing's slots 75 (+0x12c) and 11 (+0x2c), the component-map LowerBound @ 0x0040F020,
+-//          the component's sound player @ 0x0066BD00 (manifest "CSoundInfo::PlaySound"); g_InvalidSoundHandle @ 0x0129D25C.
++//          the component's sound player @ 0x0066BD00 (manifest "CSoundInfo::PlaySound"); INVALID_SAMPLE_ID @ 0x0129D25C.
+ // Shape: the out-parameter component lookup (`mov eax,[eax+4] ; pushes ; mov ecx,eax`).
+ // Leaf: ?PlayCriteriaSoundOnThing@CGameScriptInterface@@UBEKABVCScriptThing@@ABVCCharString@@@Z
+@@ -101,5 +101,5 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
+     return t && !t->m_dead;
+ }
+-extern unsigned long g_InvalidSoundHandle;         // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;         // 0x0129D25C
+ class CTCSoundPlayer { public:
+ public:
+@@ -116,4 +116,4 @@ unsigned long CGameScriptInterface::PlayCriteriaSoundOnThing(const CScriptThing&
+     if (thing.IsAlive() && GetTCOut(((CThing_Retail*)thing.GetPThing()), 0x10, &tc))
+         return tc->PlayAttachedCriteria(sound, true, 0, 0, -1);
+-    return g_InvalidSoundHandle;
++    return INVALID_SAMPLE_ID;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8a/CGameScriptInterface_PlaySoundOnThing_008a0a20.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_PlaySoundOnThing_008a0a20.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_PlaySoundOnThing_008a0a20.cpp
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_PlaySoundOnThing_008a0a20.cpp
+@@ -35,5 +35,5 @@ struct CThingNative : public CThing { public: void* VTable; unsigned char Base[0
+ #include "engine/CASoundBank.h"
+ #include "engine/CMainGameComponent.h"
+-extern unsigned long g_InvalidSoundHandle; //0129D25C
++extern const unsigned long INVALID_SAMPLE_ID; //0129D25C
+ class CSoundPair{ public:long FirstSound,LastSound;CSoundPair(long n):FirstSound(n),LastSound(n){}};
+ class CSoundInit{ public:float Volume,Pitch,Pan;long NoPlays,PlaybackType;unsigned long GainFaderBits,PitchFaderBits;long OverrideID;CSoundInit():Volume(1.0f),Pitch(1.0f),Pan(0.0f),NoPlays(1),PlaybackType(1),GainFaderBits(0),PitchFaderBits(0),OverrideID(-1){}};
+@@ -46,3 +46,3 @@ unsigned long CGameScriptInterface::PlaySoundOnThing(const CScriptThing& thing,c
+  if(sound){CThingNative* owner=static_cast<CThingNative*>(thing.GetPThing());if(owner->UsingComponents[0]&0x10000){ComponentMap* map=&owner->Components;ComponentEntry* it=map->LowerBound((ETCInterfaceType)16);ComponentEntry* end=map->Finish;CTCSoundPlayer* player=static_cast<CTCSoundPlayer*>(((void*)(it==end||it->first>16?end:it)->second));
+  CSoundInit init;init.GainFaderBits=0x8010;return player->PlayAttachedSample(CSoundPair(sound),init,true,false,false);
+- }}}return g_InvalidSoundHandle;}
+\ No newline at end of file
++ }}}return INVALID_SAMPLE_ID;}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_ResumeForCutscene_008da990.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_ResumeForCutscene_008da990.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_ResumeForCutscene_008da990.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_ResumeForCutscene_008da990.cpp
+@@ -10,5 +10,5 @@
+ // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface, interface 16 = sound),
+ //   CDefStringTable::GetString(long) @ 0x009D49B0 on GDefStringTable 0x013CA828, the sound component's PlaySound @ 0x0066BD00,
+-//   CCharString::~CCharString @ 0x0099EAE0. g_InvalidSoundHandle @ 0x0129D25C.
++//   CCharString::~CCharString @ 0x0099EAE0. INVALID_SAMPLE_ID @ 0x0129D25C.
+ // Layout: PDB CModeThunderLightningStorm (0xd4) with 12-byte retail vectors: Owner thing +0x04, PLightningStormDef PDB +0xac ->
+ //   retail +0xa4, LoopingSound PDB +0xd0 -> retail +0xc4. Def LoopingSound (CDefString id) at retail +0x64 (PDB +0x68).
+@@ -22,5 +22,5 @@ public:
+ };
+ extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)        // 0x013CA828
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ class CTCBase;
+ class CTCSoundPlayer { public:                               // the thing's interface-16 sound component
+@@ -52,5 +52,5 @@ public:
+ void NCreatureMode::CModeThunderLightningStorm::StartLoopingSound()
+ {
+-    if (LoopingSound == g_InvalidSoundHandle) {
++    if (LoopingSound == INVALID_SAMPLE_ID) {
+         CTCSoundPlayer* sound;
+         if (Owner->GetTC(TCI_SOUND_PLAYER, &sound)) {
+@@ -59,3 +59,3 @@ void NCreatureMode::CModeThunderLightningStorm::StartLoopingSound()
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_OnActivate_008dd6e0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_OnActivate_008dd6e0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_OnActivate_008dd6e0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeThunderLightningStorm_OnActivate_008dd6e0.cpp
+@@ -110,5 +110,5 @@ class CDefStringTable : public CDefStringTablePdb { public:   // naming wave 21:
+ };
+ extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)
+-extern unsigned long g_InvalidSoundHandle;
++extern const unsigned long INVALID_SAMPLE_ID;
+ 
+ enum ETCInterfaceType {TC_SOUND_PLAYER=16};
+@@ -162,5 +162,5 @@ void CModeThunderLightningStorm::OnActivate(){
+         sound->PlayAttachedCriteria(initSound,false,false,false,-1);
+     }
+-    LoopingSound=0;LoopingSound=g_InvalidSoundHandle;StartLoopingSound();
++    LoopingSound=0;LoopingSound=INVALID_SAMPLE_ID;StartLoopingSound();
+ }
+ }
+diff --git a/rebuild/src/compiled/00/8e/Coin_Coin_008ef200.cpp b/rebuild/src/compiled/00/8e/Coin_Coin_008ef200.cpp
+--- a/rebuild/src/compiled/00/8e/Coin_Coin_008ef200.cpp
++++ b/rebuild/src/compiled/00/8e/Coin_Coin_008ef200.cpp
+@@ -18,5 +18,5 @@
+ 
+ // Descriptive: same-TU Coin::UpdateSound reads this unsigned sound sentinel.
+-extern const unsigned long g_InvalidSoundHandle;
++extern const unsigned long INVALID_SAMPLE_ID;
+ 
+ Mass::Mass()
+@@ -35,4 +35,4 @@ Coin::Coin(float radius, float idensity, CThing* thing, bool owned)
+     IMass = (float)(idensity / (6.283185307 * Radius * Radius));
+     AIMass = (float)(2.5 * IMass / (Radius * Radius));
+-    Sound = g_InvalidSoundHandle;
+-}
+\ No newline at end of file
++    Sound = INVALID_SAMPLE_ID;
++}
+diff --git a/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp b/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
+--- a/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
++++ b/rebuild/src/compiled/00/8f/NCameraModesCPhysicsForceModelBase_DoCreatureEvasion_008faa80.cpp
+@@ -28,5 +28,5 @@ inline float Magnitude(const C3DVector& v) { return (float)sqrt(v.Z * v.Z + v.Y
+ #include "stlport/fable_containers.h"
+ 
+-extern const C3DVector g_EvasionSampleOffsets[4];  // 0x013893AC: 0, X, Y, Z
++namespace { extern const C3DVector UnitSet[4]; }  // 0x013893AC: 0, X, Y, Z
+ namespace NGraphicAppearance {
+ struct CTCGraphicAppearance {
+@@ -70,5 +70,5 @@ C3DVector CPhysicsForceModelBase::DoCreatureEvasion()
+     for (std::list<C3DVector>::iterator it = creatures.begin(); it != creatures.end(); ++it) {
+         for (long i = 0; i < 4; ++i) {
+-            C3DVector sample = g_EvasionSampleOffsets[i] * 0.1f + position;
++            C3DVector sample = UnitSet[i] * 0.1f + position;
+             potential[i] += 50.0f / Magnitude(sample - *it);
+         }
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp
+--- a/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupMinionGuardBribed_Update_00929b10.cpp
+@@ -11,5 +11,5 @@
+ // CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, the sound component's PlaySound @ 0x0066BD00 /
+ // StopSample @ 0x0066ADD0, CVectorMap::LowerBound @ 0x0040F020, CTCVillageMember::GetPVillage @ 0x007EE540, Terminate @ 0x008FCF40.
+-// Data: whistle delay ranges @ 0x0138CB98/0x0138CB9C (first) and 0x0138CBA0/0x0138CBA4 (repeat); g_InvalidSoundHandle @ 0x0129D25C;
++// Data: whistle delay ranges @ 0x0138CB98/0x0138CB9C (first) and 0x0138CBA0/0x0138CBA4 (repeat); INVALID_SAMPLE_ID @ 0x0129D25C;
+ // "WHISTLE_GUARD_BRIBED" @ 0x01291A00; 0.0027777f turn speed (immediate).
+ // Layout: local model (PBrain +4; brain PCreature +0x18; player +0x34 CIntelligentPointer to the character; presence bits +0x20,
+@@ -129,5 +129,5 @@ class CWorld { public:
+     }
+ };
+-extern unsigned long g_InvalidSoundHandle;      // 0x0129D25C
++extern const unsigned long INVALID_SAMPLE_ID;      // 0x0129D25C
+ extern long g_BribedWhistleFirstMin;            // 0x0138CB98
+ extern long g_BribedWhistleFirstMax;            // 0x0138CB9C
+@@ -168,5 +168,5 @@ void CAIStateGroup_MinionGuardBribed::Update()
+     unsigned long delay = GetWorld().Random(g_BribedWhistleFirstMax - g_BribedWhistleFirstMin, GetPWorldSeed());
+     long nextWhistle = CWorld::GetFrame() + g_BribedWhistleFirstMin + delay;
+-    unsigned long sample = g_InvalidSoundHandle;
++    unsigned long sample = INVALID_SAMPLE_ID;
+     while (IsStillValid() && IS_THING_ALIVE(hero)) {
+         C3DVector heroPos = ((CThing*)hero.GetPItem())->GetPos();
+@@ -186,5 +186,5 @@ void CAIStateGroup_MinionGuardBribed::Update()
+         }
+     }
+-    if (sample != g_InvalidSoundHandle) {
++    if (sample != INVALID_SAMPLE_ID) {
+         CTCSoundPlayer* sound;
+         if (GetCreature()->GetInterface(&sound, 0x10))
+@@ -195,3 +195,3 @@ void CAIStateGroup_MinionGuardBribed::Update()
+         member->GetPVillage()->BribedFrame = 0;
+     Terminate();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+--- a/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
++++ b/rebuild/src/compiled/00/99/CCharString_GetAsLowerCase_0099ed10.cpp
+@@ -22,5 +22,4 @@ void __cdecl operator delete(void* block);             // 0x00BFE9BC
+ void __cdecl operator delete[](void* block);           // 0x00BFEB1C
+ 
+-extern long g_CCharStringInstanceCount;                // 0x013BD800
+ 
+ #pragma pack(push, 1)
+@@ -49,9 +48,11 @@ class CCharStringData { public:                               // 17 bytes
+ 
+ class CCharString {
++protected:
++    static long NoStrings;                             // 0x013BD800
+ public:
+     CCharStringData* PStringData;
+     CCharString(const CCharString& other) : PStringData(0)
+     {
+-        ++g_CCharStringInstanceCount;
++        ++NoStrings;
+         if (&other != this) {
+             if (PStringData)
+@@ -69,5 +70,5 @@ public:
+                 delete PStringData;
+         }
+-        --g_CCharStringInstanceCount;
++        --NoStrings;
+     }
+     protected: void UnassignString(); public:                             // 0x0099E9B0
+diff --git a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baa0_CAutoMapEntry00c3baa0_00c3baa0.cpp b/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baa0_CAutoMapEntry00c3baa0_00c3baa0.cpp
+--- a/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baa0_CAutoMapEntry00c3baa0_00c3baa0.cpp
++++ b/rebuild/src/compiled/00/c3/CAutoMapEntry00c3baa0_CAutoMapEntry00c3baa0_00c3baa0.cpp
+@@ -1,3 +1,4 @@
+-// CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0(void* key) -- keyed constructor of the 0x30-byte libpk auto-map entry: the key at +0, every other word/half-word zeroed except the MFC-style name string at +8, which starts as the shared empty string
++// Leaf: ??0SDriverRecord@@QAE@K@Z
++// SDriverRecord::SDriverRecord(unsigned long number) -- keyed constructor of the 0x30-byte libpk auto-map entry: the key at +0, every other word/half-word zeroed except the MFC-style name string at +8, which starts as the shared empty string
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3BAA0, length 72 bytes (the oracle row carries 8 bytes of int3 padding).
+ // Callees: none; reads the shared empty-string data pointer g_pchNil @ 0x0139C900 (the CString nil pointer used by the "EMEM" warning family in this
+@@ -7,6 +8,6 @@
+ extern char* _afxPchNil;                    // 0x0139C900
+ 
+-struct CAutoMapEntry_00c3baa0 {                    // 0x30 bytes
+-    void*          m_pKey;                         // +0x00
++struct SDriverRecord {                    // 0x30 bytes
++    unsigned long  m_pKey;                         // +0x00
+     long           m_4;                            // +0x04
+     char*          m_pchName;                      // +0x08 MFC-style string data (nil = shared empty)
+@@ -24,9 +25,9 @@ struct CAutoMapEntry_00c3baa0 {                    // 0x30 bytes
+     long           m_28;                           // +0x28
+     long           m_2c;                           // +0x2c
+-    CAutoMapEntry_00c3baa0(void* key);
++    SDriverRecord(unsigned long number);
+ };
+ 
+-CAutoMapEntry_00c3baa0::CAutoMapEntry_00c3baa0(void* key)
+-    : m_pKey(key)
++SDriverRecord::SDriverRecord(unsigned long number)
++    : m_pKey(number)
+     , m_4(0)
+     , m_pchName(_afxPchNil)
+diff --git a/rebuild/src/compiled/00/c4/CCombatant_SetCombatParameters_00c41e40.cpp b/rebuild/src/compiled/00/c4/CCombatant_SetCombatParameters_00c41e40.cpp
+--- a/rebuild/src/compiled/00/c4/CCombatant_SetCombatParameters_00c41e40.cpp
++++ b/rebuild/src/compiled/00/c4/CCombatant_SetCombatParameters_00c41e40.cpp
+@@ -1,3 +1,4 @@
+-// CCombatant::SetCombatParameters(const SCombatParameters&) -- copy each combat parameter that changed into the combatant and raise the matching dirty bits (0x1000000 for most, 0x400000 / 0x1400000 for the third to sixth)
++// Leaf: ?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z
++// CCoda3DSource::SetCombatParameters(const _C3DSOURCEENVFX&) -- copy each combat parameter that changed into the combatant and raise the matching dirty bits (0x1000000 for most, 0x400000 / 0x1400000 for the third to sixth)
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C41E40, 368 bytes. `ret 4`, no callees.
+ //
+@@ -9,5 +10,5 @@
+ // 0x00C41A20, whose float at +0x1c4 this body also writes).
+ // Layout: local model (descriptive member names; the parameter block is 0x28 bytes).
+-struct SCombatParameters {
++struct _C3DSOURCEENVFX {
+     long  Value0;                           // +0x00
+     long  Value1;                           // +0x04
+@@ -21,5 +22,5 @@ struct SCombatParameters {
+     float Value9;                           // +0x24
+ };
+-struct CCombatant {
++struct CCoda3DSource {
+     unsigned char _pad[0x1a4];
+     long          m_param0;                 // +0x1a4
+@@ -35,8 +36,8 @@ struct CCombatant {
+     unsigned char _pad1cc[0xc];             // +0x1cc
+     unsigned long m_dirtyFlags;             // +0x1d8
+-    void SetCombatParameters(const SCombatParameters& p);
++    void SetEnvFxParams(const _C3DSOURCEENVFX& p);
+ };
+ 
+-void CCombatant::SetCombatParameters(const SCombatParameters& p)
++void CCoda3DSource::SetEnvFxParams(const _C3DSOURCEENVFX& p)
+ {
+     { long v = p.Value0; if (m_param0 != v) { m_param0 = v; m_dirtyFlags |= 0x1000000; } }
+diff --git a/rebuild/src/compiled/00/c4/CRenderSetting00c44880_SetValue_00c44880.cpp b/rebuild/src/compiled/00/c4/CRenderSetting00c44880_SetValue_00c44880.cpp
+--- a/rebuild/src/compiled/00/c4/CRenderSetting00c44880_SetValue_00c44880.cpp
++++ b/rebuild/src/compiled/00/c4/CRenderSetting00c44880_SetValue_00c44880.cpp
+@@ -1,18 +1,18 @@
+-// CRenderSetting_00c44880::SetValue(long value) -- store the value at +0x104 when it differs from the current one and mark the setting dirty (bit 14 of the flag word at +0x14)
++// CCoda2DSource::SetReverbLevel(int value) -- store the value at +0x104 when it differs from the current one and mark the setting dirty (bit 14 of the flag word at +0x14)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44880, length 28 bytes. Callees: none.
+-// Leaf: SetValue
++// Leaf: ?SetReverbLevel@CCoda2DSource@@QAEXH@Z
+ // The chunk label "CTCLook::SetHeadTurnState" is propagated: the body lives in the 0x00C4xxxx engine-settings module next to
+ // the landed setters 0x00C445C0 (float +0xfc, bit 9) and 0x00C44860 (long +0x100, bit 13), and its only callers are the
+ // null-object `__stdcall` helpers 0x00C36040 / 0x00C4EEBD of that module; the class is named by address like its siblings.
+ // Shape: the change-tested store `if (m_value != value) { m_value = value; m_flags |= 0x4000; }` (`or dword ptr [ecx+14h],4000h`).
+-struct CRenderSetting_00c44880 {
++struct CCoda2DSource {
+     unsigned char _pad[0x14];
+     unsigned long m_flags;                         // +0x14: bit 14 = value changed
+     unsigned char _pad18[0x104 - 0x18];
+     long          m_value;                         // +0x104
+-    void SetValue(long value);
++    void SetReverbLevel(int value);
+ };
+ 
+-void CRenderSetting_00c44880::SetValue(long value)
++void CCoda2DSource::SetReverbLevel(int value)
+ {
+     if (m_value != value) {
+diff --git a/rebuild/src/compiled/00/c4/C2DVector_operator_00c46f20.cpp b/rebuild/src/compiled/00/c4/C2DVector_operator_00c46f20.cpp
+--- a/rebuild/src/compiled/00/c4/C2DVector_operator_00c46f20.cpp
++++ b/rebuild/src/compiled/00/c4/C2DVector_operator_00c46f20.cpp
+@@ -1,2 +1,3 @@
++// Leaf: ?ScaleCellOffset@@YIPAVC2DVector@@PAV1@PBV1@M@Z
+ class C2DVector { public:
+     float x;
+@@ -4,5 +5,5 @@ class C2DVector { public:
+ };
+ 
+-C2DVector * __fastcall C2DVector_operator_mul_assign(C2DVector *self, C2DVector *rhs, float s)
++C2DVector* __fastcall ScaleCellOffset(C2DVector* self, const C2DVector* rhs, float s)
+ {
+     float ny = s * rhs->y;
+diff --git a/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp b/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
+--- a/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
++++ b/rebuild/src/compiled/00/c4/CCodaFrameStreamer00c49650_CCodaFrameStreamer00c49650_00c49820.cpp
+@@ -23,5 +23,5 @@ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ extern PKCCriticalSection g_soundLock;             // 0x0143BAFC
+ typedef void (__stdcall* FrameDoneCallback)(void* handle, void* buffer, CCodaFrameStreamer* streamer);
+-extern "C" int __stdcall AudioObject_Play(void* source, unsigned long frames, FrameDoneCallback callback, CCodaFrameStreamer* context);   // 0x00C359E0
++extern "C" int __stdcall CODA_SourceCreateQueue(void* source, unsigned long frames, FrameDoneCallback callback, CCodaFrameStreamer* context);   // 0x00C359E0
+ extern "C" long __stdcall CODA_SourcePlay(void* source, long looping);         // 0x00C35DD0
+ 
+@@ -61,5 +61,5 @@ CCodaFrameStreamer::CCodaFrameStreamer(unsigned long channels, long rate, unsign
+     m_pSource = CODA_2DSourceCreate(0x10003);
+     CODA_SourceSetGain(m_pSource, volume);
+-    AudioObject_Play(m_pSource, m_frames, OnFrameDone, this);
++    CODA_SourceCreateQueue(m_pSource, m_frames, OnFrameDone, this);
+     CODA_SourcePlay(m_pSource, 1);
+ }
+diff --git a/rebuild/src/compiled/00/c4/CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp b/rebuild/src/compiled/00/c4/CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
+--- a/rebuild/src/compiled/00/c4/CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
++++ b/rebuild/src/compiled/00/c4/CAnimationPlayer_GetFramesRemaining_00c4c2c0.cpp
+@@ -1,6 +1,19 @@
+-extern int __stdcall gfr_conv(int);
+-struct S { char pad[8]; int a; char pad2[4]; int b; };
+-int __fastcall GetFramesRemaining(S* self)
++// CRACBuffer::GetFirstBlock (the name its caller 0x00C3BF30 uses). Descriptive.
++// Leaf: ?GetFirstBlock@CRACBuffer@@QAEKXZ
++// Naming (R1, 2026-12-24): the self was ?GetFramesRemaining@@YIHPAUS@@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C4C2C0.
++class CRACBuffer { public:
++    unsigned char* m_pBase;                          // +0x00
++    unsigned long m_04;
++    unsigned long m_08;
++    unsigned long m_0c;
++    unsigned long m_10;
++    unsigned long m_14;
++    unsigned long CheckAlignmentOffset(unsigned long bytes); // 0x00C4C1D0
++    unsigned long GetFirstBlock();
++};
++
++unsigned long CRACBuffer::GetFirstBlock()
+ {
+-    return gfr_conv(self->a - self->b);
+-}
+\ No newline at end of file
++    return CheckAlignmentOffset(m_08 - m_10);
++}
+diff --git a/rebuild/src/compiled/00/c4/global_Popheap0_00c4c2d0.cpp b/rebuild/src/compiled/00/c4/global_Popheap0_00c4c2d0.cpp
+--- a/rebuild/src/compiled/00/c4/global_Popheap0_00c4c2d0.cpp
++++ b/rebuild/src/compiled/00/c4/global_Popheap0_00c4c2d0.cpp
+@@ -1,2 +1,19 @@
+-struct PH { char pad[4]; int f4; char pad2[0x10-0x8]; int f10; int f14; int h(int s); };
+-int __fastcall fn_00c4c2d0(PH* self){ return self->h(self->f10 + self->f14 + self->f4); }
+\ No newline at end of file
++// CRACBuffer::GetBlockCount (the name its caller 0x00C3BF30 uses). Descriptive.
++// Leaf: ?GetBlockCount@CRACBuffer@@QAEKXZ
++// Naming (R1, 2026-12-24): the self was ?fn_00c4c2d0@@YIHPAUPH@@@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C4C2D0.
++class CRACBuffer { public:
++    unsigned char* m_pBase;                          // +0x00
++    unsigned long m_04;
++    unsigned long m_08;
++    unsigned long m_0c;
++    unsigned long m_10;
++    unsigned long m_14;
++    unsigned long CheckAlignmentOffset(unsigned long bytes); // 0x00C4C1D0
++    unsigned long GetBlockCount();
++};
++
++unsigned long CRACBuffer::GetBlockCount()
++{
++    return CheckAlignmentOffset(m_10 + m_14 + m_04);
++}
+diff --git a/rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp b/rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp
+--- a/rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp
++++ b/rebuild/src/compiled/00/c5/CCodaVoice_SetVibrato_00c59c60.cpp
+@@ -1,4 +1,5 @@
+ // CCodaVoice::SetVibrato(const SVibratoParams* vib) -- configure the vibrato: half-period length in mix blocks from the rate (0.5 / rate seconds, none for a rate <= 0) and the per-block pitch factors of the rising and falling halves (2^(2 * depth / blocks) and 2^(-2 * depth / blocks)), counter 0 and pitch scale 1; no period or no description leaves the factors at 1
+-// Leaf: ?SetVibrato@CCodaVoice@@
++// Leaf: ?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
++// Naming (R1, 2026-12-24): the self was ?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59C60, length 210 bytes (+ int3 padding); `ret 4`.
+ // Callees: SecondsToMixBlocks 0x00C59B00, _CIpow (import thunk 0x00BFEB40) x2. Globals: 0.0f 0x0122DEDC, 0.5f
+@@ -20,7 +21,6 @@
+ // 28 slots, ctor 0x00C5B1A0) adds the source ring +0xB4, two biquad filters +0xDC and the resampler +0x1E8/+0x1EC;
+ // CSoftwareStreamVoice (vtable 0x012B5D70) overrides slot 22 (SetParameters).
+-long __cdecl SecondsToMixBlocks(float seconds);    // 0x00C59B00 (seconds -> mix blocks of the output rate, retail inline asm)
+ 
+-struct SEnvelopeParams {                                // amplitude / pitch envelope description
++struct _CLEVELENVELOPE {                                // amplitude / pitch envelope description
+     float delay;                                        // +0x00
+     float attack;                                       // +0x04
+@@ -30,10 +30,10 @@ struct SEnvelopeParams {                                // amplitude / pitch env
+     float release;                                      // +0x14
+ };
+-struct SVibratoParams {                                 // vibrato description
++struct _CPITCHLFO {                                 // vibrato description
+     float delay;                                        // +0x00
+     float rate;                                         // +0x04 Hz
+     float depth;                                        // +0x08 octaves
+ };
+-struct SModulationParams {                              // the second pitch LFO (read by 0x00C5A9D0)
++struct _CMULTIFUNCLFO {                              // the second pitch LFO (read by 0x00C5A9D0)
+     float delay;                                        // +0x00
+ };
+@@ -43,8 +43,8 @@ struct SVoiceDesc {
+     unsigned long m_filter0;                            // +0x10
+     unsigned long m_filter1;                            // +0x14
+-    const SEnvelopeParams* m_pEnvelope;                 // +0x18
+-    const SEnvelopeParams* m_pPitchEnvelope;            // +0x1c
+-    const SVibratoParams* m_pVibrato;                   // +0x20
+-    const SModulationParams* m_pModulation;             // +0x24
++    const _CLEVELENVELOPE* m_pEnvelope;                 // +0x18
++    const _CLEVELENVELOPE* m_pPitchEnvelope;            // +0x1c
++    const _CPITCHLFO* m_pVibrato;                   // +0x20
++    const _CMULTIFUNCLFO* m_pModulation;             // +0x24
+ };
+ class CCodaBuffer {                                     // a sound buffer handed to a voice
+@@ -93,5 +93,7 @@ public:
+     void ProcessRamped(short* samples, unsigned long frames);   // 0x00C6BAE0
+ };
+-class CCodaVoice {
++class CSalBaseVoice {
++protected:
++    static int __cdecl TimeToFrames(float seconds);                       // 0x00C59B00
+ public:
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+@@ -127,28 +129,39 @@ public:
+     long  m_modulationCounter;                          // +0xac
+     unsigned char _padb0[4];
+-    void StartEnvelope(const SEnvelopeParams* env);                         // 0x00C59C20
+-    bool UpdateEnvelopeStages(const SEnvelopeParams* env, bool recompute);  // 0x00C59E20
+-    bool UpdateEnvelope(const SEnvelopeParams* env, bool recompute);        // 0x00C5A480
+-    void SetVibrato(const SVibratoParams* vib);                             // 0x00C59C60
+-    void UpdateVibrato(const SVibratoParams* vib);                          // 0x00C59890
+-    void StartVibrato(const SVibratoParams* vib);                           // 0x00C59FC0
+-    void SetModulation(const SModulationParams* mod);                       // 0x00C5A9D0
+-    void StartPitchEnvelope(const SEnvelopeParams* env)                     // inline in 0x00C5BD00
++protected:
++    void InitLevelEnvelope(const _CLEVELENVELOPE* env);                         // 0x00C59C20
++public:
++protected:
++    bool CalcLevelEnvelope(const _CLEVELENVELOPE* env, bool recompute);  // 0x00C59E20
++public:
++protected:
++    void UpdatePitchLFO(const _CPITCHLFO* vib);                             // 0x00C59C60
++public:
++protected:
++    void CalcPitchLFO(const _CPITCHLFO* vib);                          // 0x00C59890
++public:
++protected:
++    void InitPitchLFO(const _CPITCHLFO* vib);                           // 0x00C59FC0
++public:
++protected:
++    void UpdateMultiFuncLFO(const _CMULTIFUNCLFO* mod);                       // 0x00C5A9D0
++public:
++    void StartPitchEnvelope(const _CLEVELENVELOPE* env)                     // inline in 0x00C5BD00
+     {
+         m_flags &= ~0x7e20;
+         if (env)
+-            m_pitchEnvCounter = SecondsToMixBlocks(env->delay);
++            m_pitchEnvCounter = TimeToFrames(env->delay);
+         m_pitchEnvLevel = 1.0f;
+         m_pitchEnvScale = 1.0f;
+     }
+-    void StartModulation(const SModulationParams* mod)                      // inline in 0x00C5BD00
++    void StartModulation(const _CMULTIFUNCLFO* mod)                      // inline in 0x00C5BD00
+     {
+-        SetModulation(mod);
++        UpdateMultiFuncLFO(mod);
+         m_flags &= ~0x18000;
+         if (mod)
+-            m_modulationCounter = SecondsToMixBlocks(mod->delay);
++            m_modulationCounter = TimeToFrames(mod->delay);
+     }
+ };
+-class CSoftwareVoice : public CCodaVoice {
++class CSalSwBaseVoice : public CSalBaseVoice {
+ public:
+     virtual void v19();
+@@ -168,15 +181,15 @@ public:
+     void UpdateStep(float pitch, const SVoiceDesc* desc);                   // 0x00C5A500
+ };
+-class CSoftwareStreamVoice : public CSoftwareVoice {
++class CSoftwareStreamVoice : public CSalSwBaseVoice {
+ public:
+     virtual unsigned long SetParameters(CCodaBuffer* buffer, const SVoiceDesc* desc);   // slot 22, 0x00C5C2D0
+ };
+ 
+-void CCodaVoice::SetVibrato(const SVibratoParams* vib)
++void CSalBaseVoice::UpdatePitchLFO(const _CPITCHLFO* vib)
+ {
+     m_flags &= ~0x180;
+     if (vib) {
+         if (vib->rate > 0.0f)
+-            m_vibratoPeriod = SecondsToMixBlocks(0.5f / vib->rate);
++            m_vibratoPeriod = TimeToFrames(0.5f / vib->rate);
+         else
+             m_vibratoPeriod = 0;
+diff --git a/rebuild/src/compiled/00/c5/global_ExponentialDecayStep_00c59d80.cpp b/rebuild/src/compiled/00/c5/global_ExponentialDecayStep_00c59d80.cpp
+--- a/rebuild/src/compiled/00/c5/global_ExponentialDecayStep_00c59d80.cpp
++++ b/rebuild/src/compiled/00/c5/global_ExponentialDecayStep_00c59d80.cpp
+@@ -1,4 +1,5 @@
+ // ExponentialDecayStep(float from, float seconds) -- the per-block multiplier of an exponential envelope decay: exp(ln(32768) * (-1 / blocks)), so the level falls by 32768:1 (about 90 dB) over the decay length; 0 when the length rounds to zero blocks
+-// Leaf: ?ExponentialDecayStep@@YAMMM@Z
++// Leaf: ?CalcExpDelta@CSalBaseVoice@@KAMMM@Z
++// Naming (R1, 2026-12-24): the self was ?ExponentialDecayStep@@YAMMM@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59D80, length 94 bytes (+ int3 padding); `ret` (__cdecl), the result
+ // on the x87 stack.
+@@ -14,9 +15,13 @@ extern "C" double __cdecl exp(double value);
+ extern "C" double __cdecl log(double value);
+ #pragma intrinsic(exp, log)
+-long __cdecl SecondsToMixBlocks(float seconds);     // 0x00C59B00
+ 
+-float __cdecl ExponentialDecayStep(float from, float seconds)
++class CSalBaseVoice {
++protected:
++    static int __cdecl TimeToFrames(float seconds);                       // 0x00C59B00
++    static float __cdecl CalcExpDelta(float from, float seconds);                // 0x00C59D80
++};
++float __cdecl CSalBaseVoice::CalcExpDelta(float from, float seconds)
+ {
+-    seconds = (float)SecondsToMixBlocks(seconds);
++    seconds = (float)TimeToFrames(seconds);
+     if (seconds != 0.0f)
+         return (float)exp(log(32768.0) * (-1.0f / seconds));
+diff --git a/rebuild/src/compiled/00/c5/global_OctaveRampStep_00c59de0.cpp b/rebuild/src/compiled/00/c5/global_OctaveRampStep_00c59de0.cpp
+--- a/rebuild/src/compiled/00/c5/global_OctaveRampStep_00c59de0.cpp
++++ b/rebuild/src/compiled/00/c5/global_OctaveRampStep_00c59de0.cpp
+@@ -1,4 +1,5 @@
+ // OctaveRampStep(float from, float to, float seconds) -- the per-block multiplier of an exponential (octave) ramp: 2^((to - from) / blocks) over the ramp length in mix blocks, or the whole 2^(to - from) when the length rounds to zero blocks
+-// Leaf: ?OctaveRampStep@@YAMMMM@Z
++// Leaf: ?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z
++// Naming (R1, 2026-12-24): the self was ?OctaveRampStep@@YAMMMM@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C59DE0, length 64 bytes; `ret` (__cdecl), the result on the x87 stack.
+ // Callees: SecondsToMixBlocks(float) @ 0x00C59B00, _CIpow (MSVCR71 import thunk 0x00BFEB40, IAT 0x01440108) x2.
+@@ -14,9 +15,13 @@
+ extern "C" double __cdecl pow(double x, double y);
+ #pragma intrinsic(pow)
+-long __cdecl SecondsToMixBlocks(float seconds);     // 0x00C59B00
+ 
+-float __cdecl OctaveRampStep(float from, float to, float seconds)
++class CSalBaseVoice {
++protected:
++    static int __cdecl TimeToFrames(float seconds);                       // 0x00C59B00
++    static float __cdecl CalcPitchDelta(float from, float to, float seconds);    // 0x00C59DE0
++};
++float __cdecl CSalBaseVoice::CalcPitchDelta(float from, float to, float seconds)
+ {
+-    long blocks = SecondsToMixBlocks(seconds);
++    long blocks = TimeToFrames(seconds);
+     to -= from;
+     if (blocks != 0) {
+diff --git a/rebuild/src/compiled/00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp b/rebuild/src/compiled/00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp
+--- a/rebuild/src/compiled/00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp
++++ b/rebuild/src/compiled/00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp
+@@ -20,4 +20,6 @@
+ #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+ #define FABLE_RETAIL_CSALSW_UPDATE_PASS30
++#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
++#include "engine/CSalBuffer.h"
+ #include "engine/CSalSwBaseVoice.h"
+ #include <string.h>
+@@ -34,10 +36,10 @@ struct SBufferDesc {                                    // 7 words (see 0x00C5A2
+ class CSoundBuffer {                                    // landed stand-in spelling of the buffer's description getter
+ public:
+-    const SBufferDesc* GetDesc() const;                 // 0x00C3C4A0
++    const _CBUFFERDESC& GetDesc() const;                 // 0x00C3C4A0
+ };
+ 
+ void CSalSwBaseVoice::ConvertFormat(CSalSwBuffer& rcSource, const void* data, unsigned int frames, unsigned int channel)
+ {
+-    const SBufferDesc* desc = reinterpret_cast<const CSoundBuffer*>(m_pcBuffer)->GetDesc();
++    const SBufferDesc* desc = reinterpret_cast<const SBufferDesc*>(&m_pcBuffer->GetDesc());
+     short* dst = (short*)m_FormatBuffer.GetWriteBuffer();
+     switch (desc->m_state) {
+diff --git a/rebuild/src/compiled/00/c5/CCodaVoice_UpdatePitchEnvelopeStages_00c5a700.cpp b/rebuild/src/compiled/00/c5/CCodaVoice_UpdatePitchEnvelopeStages_00c5a700.cpp
+--- a/rebuild/src/compiled/00/c5/CCodaVoice_UpdatePitchEnvelopeStages_00c5a700.cpp
++++ b/rebuild/src/compiled/00/c5/CCodaVoice_UpdatePitchEnvelopeStages_00c5a700.cpp
+@@ -1,4 +1,5 @@
+ // CCodaVoice::UpdatePitchEnvelopeStages(const SPitchEnvelopeParams* env, bool recompute) -- advance the pitch envelope one block through its delay / attack / hold / decay / sustain / release stages (flag bits 0x7E20 of +0x28): octave ramps of the two pitch scales up to 2^depth, a hold, a decay to the sustain fraction and the release back to 1.0; reports whether a scale changed
+-// Leaf: ?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z
++// Leaf: ?CalcMultiFuncEnvelope@CSalSwBaseVoice@@AAE_NPBU_CMULTIFUNCENVELOPE@@_N@Z
++// Naming (R1, 2026-12-24): the self was ?UpdatePitchEnvelopeStages@CCodaVoice@@QAE_NPBUSPitchEnvelopeParams@@_N@Z.
+ // Flags: none
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C5A700, 715 bytes, thiscall `ret 8` (a compare-tree switch over 0, 0x20, 0x200, 0x400,
+@@ -16,8 +17,6 @@
+ extern "C" double __cdecl pow(double x, double y);
+ #pragma intrinsic(pow)
+-long __cdecl SecondsToMixBlocks(float seconds);                         // 0x00C59B00
+-float __cdecl OctaveRampStep(float from, float to, float seconds);      // 0x00C59DE0
+ 
+-struct SEnvelopeParams {
++struct _CLEVELENVELOPE {
+     float delay;                                        // +0x00
+     float attack;                                       // +0x04
+@@ -27,10 +26,15 @@ struct SEnvelopeParams {
+     float release;                                      // +0x14
+ };
+-struct SPitchEnvelopeParams : SEnvelopeParams {
++struct _CMULTIFUNCENVELOPE : _CLEVELENVELOPE {
+     float depth;                                        // +0x18 octaves (scale +0x74)
+     float secondDepth;                                  // +0x1c octaves (scale +0x7c)
+ };
+ 
+-class CCodaVoice {
++class CSalBaseVoice {
++protected:
++    static int __cdecl TimeToFrames(float seconds);                       // 0x00C59B00
++    static float __cdecl CalcPitchDelta(float from, float to, float seconds);    // 0x00C59DE0
++};
++class CSalSwBaseVoice : public CSalBaseVoice {
+ public:
+     virtual void v00();
+@@ -43,8 +47,10 @@ public:
+     float m_secondStep;                                 // +0x80
+     long  m_pitchCounter;                               // +0x84
+-    bool UpdatePitchEnvelopeStages(const SPitchEnvelopeParams* env, bool recompute);
++private:
++    bool CalcMultiFuncEnvelope(const _CMULTIFUNCENVELOPE* env, bool recompute);
++public:
+ };
+ 
+-bool CCodaVoice::UpdatePitchEnvelopeStages(const SPitchEnvelopeParams* env, bool recompute)
++bool CSalSwBaseVoice::CalcMultiFuncEnvelope(const _CMULTIFUNCENVELOPE* env, bool recompute)
+ {
+     bool changed = false;
+@@ -74,7 +80,7 @@ bool CCodaVoice::UpdatePitchEnvelopeStages(const SPitchEnvelopeParams* env, bool
+             if (m_pitchCounter-- > 0)
+                 break;
+-            m_pitchStep = OctaveRampStep(0.0f, env->depth, env->attack);
+-            m_secondStep = OctaveRampStep(0.0f, env->secondDepth, env->attack);
+-            m_pitchCounter = SecondsToMixBlocks(env->attack);
++            m_pitchStep = CalcPitchDelta(0.0f, env->depth, env->attack);
++            m_secondStep = CalcPitchDelta(0.0f, env->secondDepth, env->attack);
++            m_pitchCounter = TimeToFrames(env->attack);
+             stage = 0x200;
+         case 0x200:                                     // attack
+@@ -93,12 +99,12 @@ bool CCodaVoice::UpdatePitchEnvelopeStages(const SPitchEnvelopeParams* env, bool
+                 m_pitchScale = (float)pow(2.0, env->depth);
+                 m_secondScale = (float)pow(2.0, env->secondDepth);
+-                m_pitchCounter = SecondsToMixBlocks(env->hold);
++                m_pitchCounter = TimeToFrames(env->hold);
+                 changed = true;
+             }
+             if (m_pitchCounter-- > 0)
+                 break;
+-            m_pitchStep = OctaveRampStep(env->depth, 0.0f, env->decay);
+-            m_secondStep = OctaveRampStep(env->secondDepth, 0.0f, env->decay);
+-            m_pitchCounter = SecondsToMixBlocks((1.0f - env->sustain) * env->decay);
++            m_pitchStep = CalcPitchDelta(env->depth, 0.0f, env->decay);
++            m_secondStep = CalcPitchDelta(env->secondDepth, 0.0f, env->decay);
++            m_pitchCounter = TimeToFrames((1.0f - env->sustain) * env->decay);
+             stage = 0x800;
+         case 0x800:                                     // decay
+diff --git a/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp b/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
+--- a/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
++++ b/rebuild/src/compiled/00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp
+@@ -28,4 +28,6 @@
+ #include "engine/CCodaSource.h"                     // binder port: CCodaSource::QueueCallback / CCodaBufferQueue (engine/CCodaBufferQueue.h)
+ 
++struct _CBUFFERDESC;
++class CSalBufferBase { public: _CBUFFERDESC const& GetDesc() const; };
+ class CSoundBuffer;
+ struct SBufferDesc {
+@@ -40,5 +42,4 @@ struct SBufferDesc {
+ class CSoundBuffer {
+ public:
+-    const SBufferDesc* GetDesc() const;                 // 0x00C3C4A0
+ };
+ class CircularQueue {                                   // the source's buffer queue (+0x54)
+@@ -81,5 +82,5 @@ void CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource)
+     CircularQueue& queue = sound->m_queue;
+     CSoundBuffer* entry = queue.m_capacity ? queue.m_items[queue.m_tail] : 0;
+-    if (sound->IsLooping() && entry->GetDesc()->m_prefetchBytes != 0) {
++    if (sound->IsLooping() && reinterpret_cast<SBufferDesc const*>(&reinterpret_cast<CSalBufferBase*>(entry)->GetDesc())->m_prefetchBytes != 0) {
+         SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(entry), (sound->m_flags >> 8) & 1);
+         return;
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_OnRegionLoaded_00cb7b00.cpp b/rebuild/src/compiled/00/cb/CScriptBase_OnRegionLoaded_00cb7b00.cpp
+--- a/rebuild/src/compiled/00/cb/CScriptBase_OnRegionLoaded_00cb7b00.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_OnRegionLoaded_00cb7b00.cpp
+@@ -39,28 +39,8 @@ class CCharString : public CBasicString<char> { public:
+     // (`neg eax ; sbb al,al ; inc al`).
+ };
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-struct CSpawnedFuncBaseRetail {                // CSpawnedFuncBase (0x34); the 0x14-byte script-thread base owns the vptr
+-    virtual void v00();
+-    bool          m_running;                   // +0x04 (base)
+-    bool          m_terminate;                 // +0x05 (base) set to end the thread at its next resume
+-    unsigned char _base06[0x14 - 0x06];        // +0x06 rest of the base
+-    unsigned long ID;                          // +0x14
+-    long          LastScriptFrame;             // +0x18
+-    long          CurrentScriptFrame;          // +0x1c
+-    CCharString   Name;                        // +0x20
+-    CCharString   AssociatedRegionName;        // +0x24
+-    bool          FuncPaused;                  // +0x28
+-    bool          Interrupted;                 // +0x29
+-    const CCharString& GetName() const { return Name; }
+-    unsigned long GetID() const { return ID; }
+-    const CCharString& GetAssociatedRegionName() const { return AssociatedRegionName; }
+-    void Kill() { m_terminate = true; }
+-    void SetFuncAsPaused(bool paused);         // 0x00F359F0 (`FuncPaused = paused`; the manifest label
+-                                               // "CTCPhysicsNavigator::EnableNavigator" is propagated)
+-};
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, ID) == offsetof(CSpawnedFuncBaseRetail, ID));
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, Name_PStringData) == offsetof(CSpawnedFuncBaseRetail, Name));
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, FuncPaused) == offsetof(CSpawnedFuncBaseRetail, FuncPaused));
+ 
+ class CCPPointerInfo;
+@@ -68,5 +48,5 @@ struct SThreadNode {                           // STLport list node of CCountedP
+     SThreadNode*            next;              // +0x00
+     SThreadNode*            prev;              // +0x04
+-    CSpawnedFuncBaseRetail* m_pData;           // +0x08 counted pointer: object
++    CSpawnedFuncBase*       m_pData;           // +0x08 counted pointer: object
+     CCPPointerInfo*         m_pInfo;           // +0x0c                  count block
+ };
+@@ -86,6 +66,6 @@ void CScriptBase::OnRegionLoaded(const CCharString& region)
+ {
+     for (SThreadNode* node = Threads.m_pNode->next; node != Threads.m_pNode; node = node->next) {
+-        CSpawnedFuncBaseRetail* func = node->m_pData;
+-        if (func->GetAssociatedRegionName() == region)
++        CSpawnedFuncBase* func = node->m_pData;
++        if (func->AssociatedRegionName == region)
+             func->SetFuncAsPaused(false);
+     }
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_OnRegionUnloaded_00cb7b60.cpp b/rebuild/src/compiled/00/cb/CScriptBase_OnRegionUnloaded_00cb7b60.cpp
+--- a/rebuild/src/compiled/00/cb/CScriptBase_OnRegionUnloaded_00cb7b60.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_OnRegionUnloaded_00cb7b60.cpp
+@@ -37,28 +37,8 @@ class CCharString : public CBasicString<char> { public:
+     // (`neg eax ; sbb al,al ; inc al`).
+ };
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #include "engine/CSpawnedFuncBase.h"
+ 
+-struct CSpawnedFuncBaseRetail {                // CSpawnedFuncBase (0x34); the 0x14-byte script-thread base owns the vptr
+-    virtual void v00();
+-    bool          m_running;                   // +0x04 (base)
+-    bool          m_terminate;                 // +0x05 (base) set to end the thread at its next resume
+-    unsigned char _base06[0x14 - 0x06];        // +0x06 rest of the base
+-    unsigned long ID;                          // +0x14
+-    long          LastScriptFrame;             // +0x18
+-    long          CurrentScriptFrame;          // +0x1c
+-    CCharString   Name;                        // +0x20
+-    CCharString   AssociatedRegionName;        // +0x24
+-    bool          FuncPaused;                  // +0x28
+-    bool          Interrupted;                 // +0x29
+-    const CCharString& GetName() const { return Name; }
+-    unsigned long GetID() const { return ID; }
+-    const CCharString& GetAssociatedRegionName() const { return AssociatedRegionName; }
+-    void Kill() { m_terminate = true; }
+-    void SetFuncAsPaused(bool paused);         // 0x00F359F0 (`FuncPaused = paused`; the manifest label
+-                                               // "CTCPhysicsNavigator::EnableNavigator" is propagated)
+-};
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, ID) == offsetof(CSpawnedFuncBaseRetail, ID));
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, Name_PStringData) == offsetof(CSpawnedFuncBaseRetail, Name));
+-FABLE_STATIC_ASSERT(offsetof(CSpawnedFuncBase, FuncPaused) == offsetof(CSpawnedFuncBaseRetail, FuncPaused));
+ 
+ class CCPPointerInfo;
+@@ -66,5 +46,5 @@ struct SThreadNode {                           // STLport list node of CCountedP
+     SThreadNode*            next;              // +0x00
+     SThreadNode*            prev;              // +0x04
+-    CSpawnedFuncBaseRetail* m_pData;           // +0x08 counted pointer: object
++    CSpawnedFuncBase*       m_pData;           // +0x08 counted pointer: object
+     CCPPointerInfo*         m_pInfo;           // +0x0c                  count block
+ };
+@@ -84,6 +64,6 @@ void CScriptBase::OnRegionUnloaded(const CCharString& region)
+ {
+     for (SThreadNode* node = Threads.m_pNode->next; node != Threads.m_pNode; node = node->next) {
+-        CSpawnedFuncBaseRetail* func = node->m_pData;
+-        if (func->GetAssociatedRegionName() == region)
++        CSpawnedFuncBase* func = node->m_pData;
++        if (func->AssociatedRegionName == region)
+             func->SetFuncAsPaused(true);
+     }
+diff --git a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+--- a/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
++++ b/rebuild/src/compiled/00/cb/CScriptBase_OnScriptedEntityActivated_00cb8960.cpp
+@@ -13,144 +13,46 @@
+ // (slot 72); the binding's slot 1 (creates the active script, counted pointer returned by hidden pointer); the
+ // active script's PEntityScript slot 2.
+-// Layout: retail CScriptBase sits 0x10 below Ego_r.pdb (as in the landed AddEntityScriptBinding 0x00CB8230):
+-// EntityScripts +0x08 (12-byte vector, Compare +0x14, Dirty +0x15), EntityScriptBindings +0x18;
+-// CActiveEntityScriptBase PEntityScript +0x34, Flags +0x3C (Ego_r.pdb).
+-// Shape: CVectorMap::Add and the STLport push_back must be __forceinline (else VC emits Add out of line); the
+-// pair temporary forwards its four words from registers into the in-place copy, the growth call homes the
+-// __false_type tag in the entity argument slot; the inline Sort re-reads Dirty right after the store.
+-#include "fable_compiler.h"
+-class CCharString { public:
+-    char* m_pData;
+-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+-};
++// Layout: engine/CScriptBase.h with the typed members (EntityScripts +0x08, EntityScriptBindings +0x18), as the landed sibling 0x00CB88B0.
++// Shape: CVectorMap::Insert(key, value) is expanded (the push_back in it too); the growth call homes the __false_type tag in the entity
++//   argument slot; the inline Update re-reads Dirty right after the store.
++#define FABLE_RETAIL_CSCRIPTBASE_TYPED_MEMBERS_PASS33
+ #define FABLE_RETAIL_NSCRIPT
+-#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_STLP_OUTOFLINE_UNINIT_COPY            // the growth 0x00CBC850 calls 0x00CBA3E0 / 0x00CBA420 / 0x00CBB1B0 (__fastcall)
++#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
++#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
++#define FABLE_RETAIL_CENTITYSCRIPTBINDINGBASE_CSCRIPTBASE_FRIEND
++#include "engine/CScriptBase.h"
++#include "engine/CSpawnedFuncBase.h"
+ #include "engine/CScriptThing.h"
+-class CEntityScriptBase { public:
+-    virtual void v00(); virtual void v01();
+-    virtual void Restart();                          // slot 2
+-};
+-class CActiveEntityScriptBase {
+-public:
+-    void SetKillRequested(bool kill);                // 0x00F359F0
+-    unsigned char      _pad00[0x34];
+-    CEntityScriptBase* PEntityScript;                // +0x34 (CCountedPointer Data)
+-    void*              PEntityScriptInfo;            // +0x38
+-    unsigned long      Flags;                        // +0x3C
+-    void DeleteData();
+-};
+-void __cdecl operator delete(void* block);           // 0x00BFE9BC
+-struct __false_type { __false_type() {} };
+-inline void* operator new(unsigned int, void* p) { return p; }
+-struct CEntityScriptEntry {                          // pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >
+-    unsigned __int64                          first;
+-    CCountedPointer<CActiveEntityScriptBase>  second;
+-    CEntityScriptEntry(const unsigned __int64& a, const CCountedPointer<CActiveEntityScriptBase>& b) : first(a), second(b) {}
+-    CEntityScriptEntry(const CEntityScriptEntry& p) : first(p.first), second(p.second) {}
+-};
+-struct CEntityScriptCompare { };
+-void __fastcall sort(CEntityScriptEntry* first, CEntityScriptEntry* last, CEntityScriptCompare comp);   // 0x00CBDEF0
+-struct CEntityScriptMap {
+-    CEntityScriptEntry* _M_start;
+-    CEntityScriptEntry* _M_finish;
+-    CEntityScriptEntry* _M_end_of_storage;
+-    CEntityScriptCompare Compare;                    // +0x0c
+-    bool                 Dirty;                      // +0x0d
+-    CEntityScriptEntry* end() { return _M_finish; }
+-    CEntityScriptEntry* LowerBound(const unsigned __int64& key);   // 0x00CB9840
+-    void _M_insert_overflow(CEntityScriptEntry* pos, const CEntityScriptEntry& x, const __false_type& tag, unsigned long fill_len, bool atend);   // 0x00CBC850
+-    CEntityScriptEntry* find(const unsigned __int64& key)
+-    {
+-        CEntityScriptEntry* it = LowerBound(key);
+-        if (it != end() && key >= it->first)
+-            return it;
+-        return end();
+-    }
+-    FABLE_FORCEINLINE void push_back(const CEntityScriptEntry& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            new (_M_finish) CEntityScriptEntry(x);
+-            ++_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-    }
+-    FABLE_FORCEINLINE void Add(const unsigned __int64& key, const CCountedPointer<CActiveEntityScriptBase>& value)
+-    {
+-        push_back(CEntityScriptEntry(key, value));
+-        Dirty = true;
+-    }
+-    void Sort()
+-    {
+-        if (Dirty) {
+-            sort(_M_start, _M_finish, Compare);
+-            Dirty = false;
+-        }
+-    }
+-};
+-class CEntityScriptBindingBase {
+-public:
+-    virtual const CCharString& GetName() const;      // slot 0
+-    virtual CCountedPointer<CActiveEntityScriptBase> CreateActiveScript(CScriptThing& entity, unsigned __int64 entityID);   // slot 1
+-};
+-struct SBindingEntry {
+-    CCharString                                first;
+-    CEntityScriptBindingBase*                  second_Data;
+-    void*                                      second_Info;
+-};
+-struct CBindingMap {
+-    SBindingEntry* _M_start;
+-    SBindingEntry* _M_finish;
+-    SBindingEntry* _M_end_of_storage;
+-    unsigned char  Compare;
+-    bool           Dirty;
+-    SBindingEntry* LowerBound(const CCharString& key);   // 0x00CBA190
+-    SBindingEntry* end() { return _M_finish; }
+-    SBindingEntry* find(const CCharString& key)
+-    {
+-        SBindingEntry* it = LowerBound(key);
+-        SBindingEntry* last = end();
+-        return (it == last || key.FastCompare(it->first)) ? last : it;
+-    }
+-};
+-
+-long NearSink_a(const void* self, long seen);
+-long NearSink_b(const void* self, long seen);
+-#pragma auto_inline(off)
+-__declspec(noinline) CEntityScriptEntry* CEntityScriptMap::LowerBound(const unsigned __int64& key)
+-{
+-    return (CEntityScriptEntry*)NearSink_a(this, *(const long*)&key);
+-}
+-__declspec(noinline) void CEntityScriptMap::_M_insert_overflow(CEntityScriptEntry* pos, const CEntityScriptEntry& x, const __false_type& tag, unsigned long fill_len, bool atend)
+-{
+-    CEntityScriptEntry* p = (CEntityScriptEntry*)NearSink_b(this, fill_len);
+-    if (p)
+-        new (p) CEntityScriptEntry(x);
+-}
+-#pragma auto_inline(on)
+-
+-class CScriptBase {
+-public:
+-    virtual ~CScriptBase();
+-    void OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity);
+-protected:
+-    void LoadEntityScript(unsigned __int64 entityID, CActiveEntityScriptBase& script);   // 0x00CB7EE0 (NF374: Ego_r + FableWin ?LoadEntityScript@CScriptBase@@IAEX_KAAVCActiveEntityScriptBase@@@Z)
+-private:
+-    void*            Threads;                        // +0x04
+-    CEntityScriptMap EntityScripts;                  // +0x08
+-    CBindingMap      EntityScriptBindings;           // +0x18
+-};
++#include "engine/CActiveEntityScriptBase.h"
++#include "engine/CEntityScriptBindingBase.h"
++#include "engine/CEntityScriptBase.h"
+ 
+ void CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptThing& entity)
+ {
+-    CEntityScriptEntry* it = EntityScripts.find(entityID);
++    typedef CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CEntityScriptMap;
++    CEntityScriptMap::iterator it = EntityScripts.Find(entityID);
+     if (it != EntityScripts.end())
+     {
+         CActiveEntityScriptBase* script = it->second.Data;
+         if (script->Flags & 1)
+-            script->SetKillRequested(false);
++            script->SetFuncAsPaused(false);
+         else
+         {
+-            script->PEntityScript->Restart();
++            script->PEntityScript->Init();
+             LoadEntityScript(entityID, *script);
+         }
+@@ -158,9 +60,8 @@ void CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptTh
+     else
+     {
+-        const CCharString& name = entity.GetName();
+-        SBindingEntry* binding = EntityScriptBindings.find(name);
+-        CCountedPointer<CActiveEntityScriptBase> script = binding->second_Data->CreateActiveScript(entity, entityID);
+-        EntityScripts.Add(entityID, script);
+-        EntityScripts.Sort();
++        CEntityScriptBindingBase* binding = EntityScriptBindings.Find(entity.GetName())->second.Data;
++        CCountedPointer<CActiveEntityScriptBase> script = binding->CreateActiveEntityScript(entity, entityID);
++        EntityScripts.Insert(entityID, script);
++        EntityScripts.Update();
+         if (script.Data->Flags & 1)
+             entity.SetToKillOnLevelUnload(false);
+@@ -168,3 +69,3 @@ void CScriptBase::OnScriptedEntityActivated(unsigned __int64 entityID, CScriptTh
+     }
+     entity.IncrementScriptCounter();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp b/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp
+--- a/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp
++++ b/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp
+@@ -1,44 +1,14 @@
+-// std::_Push_heap(std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>* first, int hole, int top, std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> val, CKeyPairCompareLess<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> pred) -- percolate a scripted-entity persist record up a max-heap ordered by its 64-bit key, then destroy the by-value record
++// std::__push_heap of std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo >
++// Leaf: ??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Flags: /Gr
+-// Leaf: _Push_heap
++// Leaf: ??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Retail: Fable.exe @ 0x00CB93E0, 178 bytes (/O2). Called from _Adjust_heap @ 0x00CB9FA0. Callees:
+-// CCharString::operator= 0x0099EFB0, CCharString::~CCharString 0x0099EAE0.
+-// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 24-byte element
+-// (`lea eax,[edi+edi*2]` * 8): UNSIGNED 64-bit key +0 (high word first: `ja done ; jb move`, then
+-// `jae done` on the low word), NScript::CRuntimeScriptedEntityPersist::CPersistInfo +8 (Ego_r.pdb:
+-// ulong64 UID +0, CCharString PersistScript +8; 16 bytes with the 8-alignment padding), as labelled.
+-// The implicit assignment copies the key and UID as four dwords, then PersistScript through its
+-// out-of-line operator=; the word at +0x14 is alignment padding and is never copied. The by-value
+-// record's string is destroyed at the end. /Gr: first=ecx, hole=edx; `ret 20h` = top + 24-byte pair
+-// + the empty comparator.
+-namespace N00cb93e0 {
+-} // (hoisted to global scope: naming wave 9)
+-class CCharString { public:
+-    void* Data;
+-    const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
+-    ~CCharString();                                       // 0x0099EAE0
+-};
+-namespace N00cb93e0 {
+-namespace NScript { namespace CRuntimeScriptedEntityPersist {
+-struct CPersistInfo {
+-    unsigned __int64 UID;                                 // +0x0
+-    CCharString PersistScript;                            // +0x8
+-};
+-} }
+-template<class K, class V> struct pair { K first; V second; };
+-template<class K, class V> struct CKeyPairCompareLess {
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-template<class _RanIt, class _Diff, class _Ty, class _Pr>
+-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
+-{
+-    for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
+-        *(_First + _Hole) = *(_First + _Idx);
+-        _Hole = _Idx;
+-    }
+-    *(_First + _Hole) = _Val;
+-}
+-typedef pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Elem;
+-typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Pred;
+-template void _Push_heap<Elem*, int, Elem, Pred>(Elem*, int, int, Elem, Pred);
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CRuntimeScriptedEntityPersist.h"
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement;
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
++template void __fastcall std::__push_heap(SElement*, int, int, SElement, SCompare);
+diff --git a/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp b/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp
+--- a/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp
++++ b/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp
+@@ -1,33 +1,13 @@
+-// 00cb9fa0 SGI::AdjustHeap_script24_00cb9fa0
++// std::__adjust_heap of std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo >
++// Leaf: ??$__adjust_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Flags: /O2 /Oy /Gr
+-// Leaf: AdjustHeap
+-// Layout: no engine CCharString header exists; retail holds one data pointer, ctor 0099ec30, assignment 0099efb0, dtor 0099eae0.
+-class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
+-template<class K,class V> struct Pair_00cb9fa0 { K first;V second;Pair_00cb9fa0(){}Pair_00cb9fa0(const Pair_00cb9fa0& p):first(p.first),second(p.second){} };
+-// Layout: measured pair stride24; UID at +0, three-word persist info at +8; final string at +16 has out-of-line assignment.
+-struct Persist_00cb9fa0 {int a,b;CCharString name;};typedef Pair_00cb9fa0<unsigned __int64,Persist_00cb9fa0> Record_00cb9fa0;
+-struct Compare_00cb9fa0 {int state;bool operator()(const Record_00cb9fa0&a,const Record_00cb9fa0&b)const{return a.first<b.first;} };
+-
+-template<class T,class C> void PushHeap(T* first,int hole,int top,T value,C comp) {
+- int parent=(hole-1)/2;
+- while(hole>top && comp(first[parent],value)) {
+-  first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
+- }
+- first[hole]=value;
+-}
+-template<class T,class C> void AdjustHeap(T* first,int hole,int length,T value,C comp) {
+- int top=hole;int second=2*hole+2;
+- while(second<length){
+-  if(comp(first[second],first[second-1]))--second;
+-  first[hole]=first[second];hole=second;second=2*(second+1);
+- }
+- if(second==length){first[hole]=first[second-1];hole=second-1;}
+- PushHeap(first,hole,top,value,comp);
+-}
+-template<class T,class C> inline void PopHeap(T* first,T* last,T* dest,T value,C comp) {
+- *dest=*first;AdjustHeap(first,0,int(last-first),value,comp);
+-}
+-template<class T,class C> void SortHeap(T* first,T* last,C comp) {
+- for(;last-first>1;--last)PopHeap(first,last-1,last-1,*(last-1),comp);
+-}
+-template void AdjustHeap<Record_00cb9fa0,Compare_00cb9fa0>(Record_00cb9fa0*,int,int,Record_00cb9fa0,Compare_00cb9fa0);
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00CB9FA0
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CRuntimeScriptedEntityPersist.h"
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement;
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
++template void __fastcall std::__adjust_heap(SElement*, int, int, SElement, SCompare);
+diff --git a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+--- a/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba190.cpp
+@@ -1,62 +1,18 @@
+-// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
+-// CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA190, 96 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
+-// Instance: a CCharString -> CCountedPointer<CEntityScriptBindingBase> map compared with CCharString::FastCompare (callers CScriptBase::AttachNavigator 0x00CB8960, the pair _Copy_backward 0x00CBAE30). The manifest's value types are propagated across byte-identical bodies (the
+-//   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
+-// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
+-//   middle entry's key with the caller's key reference re-pushed every iteration).
+-// Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
+-//   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
+-// Order: the count is computed before `first` is copied from First (the other order loads First straight into ebp
+-//   and drops retail's `mov ebp,esi`).
+-// Layout: STLport vector {first, last, end_of_storage}; entry pair<CCharString, value>, key at +0 (one data pointer).
+-template <class C> class CBasicString {
+-public:
+-    bool operator<(const CBasicString& other) const;     // 0x00429950
+-};
+-class CCharString {
+-public:
+-    CBasicString<char>* PData;
+-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
+-};
+-struct CScriptBindingPtr {
+-    unsigned char _payload[8];                      // opaque value
+-};
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-};
+-}
+-template <class V> class CCompareString { public:
+-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
+-};
+-template <class K, class V, class C> class CVectorMap {
+-public:
+-    typedef std::pair<K, V> value_type;
+-    value_type* First;                                   // +0x00
+-    value_type* Last;                                    // +0x04
+-    value_type* EndOfStorage;                            // +0x08
+-    value_type* LowerBound(const K& key);
+-};
+-template <class K, class V, class C>
+-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
+-{
+-    int count = Last - First;
+-    value_type* first = First;
+-    C comp;
+-    while (count > 0)
+-    {
+-        int half = count / 2;
+-        value_type* middle = first + half;
+-        if (comp(*middle, key))
+-        {
+-            first = middle + 1;
+-            count -= half + 1;
+-        }
+-        else
+-            count = half;
+-    }
+-    return first;
+-}
+-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+\ No newline at end of file
++// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound(const key&) -- binary search of the sorted 12-byte entries
++// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QAEPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA190, thiscall `ret 4`; the iterator is a plain pointer in eax.
++// Identity: CScriptBase::EntityScriptBindings (Ego_r.pdb); the non-const one: called by CScriptBase::OnScriptedEntityActivated 0x00CB8960 and the non-const Find 0x00CBAF20. FableWin.pdb holds both overloads.
++// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x00A747B0).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CSYMBOLMAP
++#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
++#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
++#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
++#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_COUNT_FIRST
++#include "fable_string.h"
++#include "engine/CSymbolMap.h"
++#include "engine/CCountedPointer.h"
++class CEntityScriptBindingBase;
++template std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> >* CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::LowerBound(CCharString const&);
+diff --git a/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp b/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
+--- a/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
++++ b/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
+@@ -1,48 +1,16 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x00CBD700 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDEF0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_00cbd700(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00CBD700
+-void __fastcall InsertionSort_00cbcf20(SElement16* first, SElement16* last, SCompare comp);   // 0x00CBCF20
+-void __fastcall UnguardedInsertionSortAux_00cbb270(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00CBB270
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_00cbcf20(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00cbb270(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_00cbcf20(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_00cbdef0(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_00cbd700(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::sort over CScriptBase::EntityScripts' pairs (unsigned __int64, CCountedPointer<CActiveEntityScriptBase>), 16 bytes each, ordered by key
++// Leaf: ??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBDEF0, 115 bytes, __fastcall, `ret 4`.
++// Identity: STLport 4.6 sort (stl/_algo.c). Element and order by the caller CScriptBase::OnScriptedEntityActivated 0x00CB8960 and by the landed
++//   callees, which are the same instance: __introsort_loop 0x00CBD700, __insertion_sort 0x00CBCF20, __unguarded_insertion_sort_aux 0x00CBB270.
++//   The final insertion sort is expanded in place. The comparator is empty and goes by value in a 4-byte slot.
++// Name: the STLport spelling with plain pointers as iterators (the PDBs are of builds with other iterators). Was Sort_SElement16_00cbdef0.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CVectorMap.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CActiveScriptPair;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > CActiveScriptLess;
++template void FABLE_FASTCALL std::sort<CActiveScriptPair*, CActiveScriptLess>(CActiveScriptPair*, CActiveScriptPair*, CActiveScriptLess);
+diff --git a/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp b/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
+--- a/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
+@@ -1,4 +1,4 @@
+ // CVectorMap<T_16_00cbdfd0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_16_00cbdfd0@
++// Leaf: ?Sort@CVectorMap_T_16_00cbdfd0@@QAEXXZ
+ // Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/cb/CGuiVarTransferBool_TransferToGui_00cbdfd0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement16_00cbdef0` (element size 16); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+ // CVectorMap_T_16_00cbdfd0::Sort  @ 0x00cbdfd0
+@@ -6,6 +6,13 @@
+ // then clears the flag at +0xd.
+ 
+-void __fastcall CGuiVarTransferBool_sink(void *self, int val, bool flag);
+ 
++
++namespace std { template <class T0, class T1> struct pair; }
++template <class T0> class CCountedPointer;
++class CActiveEntityScriptBase;
++template <class T0, class T1> class CKeyPairCompareLess;
++template <> class CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > { public: unsigned char Reverse; };
++// The callee with its own name, declared without a layout; the calls below go to it through casts.
++namespace std { template <class T0, class T1> void __fastcall sort(std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*, std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >); }
+ struct CVectorMap_T_16_00cbdfd0
+ {
+@@ -21,5 +28,5 @@ struct CVectorMap_T_16_00cbdfd0
+ void CVectorMap_T_16_00cbdfd0::Sort()
+ {
+-    CGuiVarTransferBool_sink(this->f0, this->f4, this->fc);
++    std::sort<std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >((std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*)this->f0, (std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*)this->f4, *(CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >*)&this->fc);
+     this->fd = false;
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_Main_00d9f6c0.cpp b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_Main_00d9f6c0.cpp
+--- a/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_Main_00d9f6c0.cpp
++++ b/rebuild/src/compiled/00/d9/NScriptCQMinionCampScriptCFadeinSummoner_Main_00d9f6c0.cpp
+@@ -108,4 +108,5 @@ public:
+     float                AlphaGradient;                 // +0x20
+     bool                 AlphaMax;                      // +0x24
++private:
+     void PhaseMe();                                     // 0x00D9FD80
+ private:
+diff --git a/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp b/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp
+--- a/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp
++++ b/rebuild/src/compiled/00/f3/EnableNavigator_EnableNavigator_00f359f0.cpp
+@@ -1,3 +1,11 @@
+-struct C_00f359f0 { char pad[0x28]; unsigned char f; void M(unsigned char v); };
+-// Leaf: ?M@C_00f359f0@@QAEXE@Z
+-void C_00f359f0::M(unsigned char v){ this->f = v; }
+\ No newline at end of file
++#define FABLE_RETAIL_CCHARSTRING
++// Leaf: ?SetFuncAsPaused@CSpawnedFuncBase@@QAEX_N@Z
++#include "fable_string.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#include "engine/CSpawnedFuncBase.h"
++
++void CSpawnedFuncBase::SetFuncAsPaused(bool paused)
++{
++    FuncPaused = paused;
++}
+diff --git a/rebuild/src/compiled/01/21/StaticInitialization_DynamicInitializerNEWLINE_0121ab3f.cpp b/rebuild/src/compiled/01/21/StaticInitialization_DynamicInitializerNEWLINE_0121ab3f.cpp
+--- a/rebuild/src/compiled/01/21/StaticInitialization_DynamicInitializerNEWLINE_0121ab3f.cpp
++++ b/rebuild/src/compiled/01/21/StaticInitialization_DynamicInitializerNEWLINE_0121ab3f.cpp
+@@ -21,4 +21,4 @@
+ 
+ namespace {
+-const CWideString NEWLINE(L"\n");                          // 0x013B8BA8
++extern const CWideString NEWLINE(L"\n");                          // 0x013B8BA8
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_WEAPONDESCRIPTIONSTRING_0121ab5a.cpp b/rebuild/src/compiled/01/21/staticinit_WEAPONDESCRIPTIONSTRING_0121ab5a.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_WEAPONDESCRIPTIONSTRING_0121ab5a.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_WEAPONDESCRIPTIONSTRING_0121ab5a.cpp
+@@ -21,4 +21,4 @@
+ //   g_CCharString_013b8bac.
+ namespace {
+-const CCharString WEAPON_DESCRIPTION_STRING("Weapon_Descriptions", -1);    // 0x013B8BAC
++extern const CCharString WEAPON_DESCRIPTION_STRING("Weapon_Descriptions", -1);    // 0x013B8BAC
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_AUGDESCRIPTIONSTRING_0121ab77.cpp b/rebuild/src/compiled/01/21/staticinit_AUGDESCRIPTIONSTRING_0121ab77.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_AUGDESCRIPTIONSTRING_0121ab77.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_AUGDESCRIPTIONSTRING_0121ab77.cpp
+@@ -21,4 +21,4 @@
+ //   g_CCharString_013b8bb0.
+ namespace {
+-const CCharString AUG_DESCRIPTION_STRING("Augmentation_Descriptions", -1);    // 0x013B8BB0
++extern const CCharString AUG_DESCRIPTION_STRING("Augmentation_Descriptions", -1);    // 0x013B8BB0
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGM_0121abb1.cpp b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGM_0121abb1.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGM_0121abb1.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGM_0121abb1.cpp
+@@ -21,4 +21,4 @@
+ //   Was g_CCharString_013b8bb8.
+ namespace {
+-const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M("Augmentations_Left_Description_M", -1);    // 0x013B8BB8
++extern const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_M("Augmentations_Left_Description_M", -1);    // 0x013B8BB8
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGR_0121abce.cpp b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGR_0121abce.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGR_0121abce.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSLEFTDESCRIPTIONSTRINGR_0121abce.cpp
+@@ -21,4 +21,4 @@
+ //   Was g_CCharString_013b8bbc.
+ namespace {
+-const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R("Augmentations_Left_Description_R", -1);    // 0x013B8BBC
++extern const CCharString AUGMENTATIONS_LEFT_DESCRIPTION_STRING_R("Augmentations_Left_Description_R", -1);    // 0x013B8BBC
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSMENUENTRYNAME_0121abeb.cpp b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSMENUENTRYNAME_0121abeb.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSMENUENTRYNAME_0121abeb.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_AUGMENTATIONSMENUENTRYNAME_0121abeb.cpp
+@@ -21,4 +21,4 @@
+ //   g_CCharString_013b8bc0.
+ namespace {
+-const CCharString AUGMENTATIONS_MENU_ENTRY_NAME("Augmentations_Menu_Entry_Name", -1);    // 0x013B8BC0
++extern const CCharString AUGMENTATIONS_MENU_ENTRY_NAME("Augmentations_Menu_Entry_Name", -1);    // 0x013B8BC0
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_MAINSIGNPOSTDEFNAME_0121e0c0.cpp b/rebuild/src/compiled/01/21/staticinit_MAINSIGNPOSTDEFNAME_0121e0c0.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_MAINSIGNPOSTDEFNAME_0121e0c0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_MAINSIGNPOSTDEFNAME_0121e0c0.cpp
+@@ -20,4 +20,4 @@
+ //   source): S_LDATA32 CCharString MAIN_SIGN_POST_DEF_NAME (internal linkage). Was g_CCharString_013baaf8.
+ namespace {
+-const CCharString MAIN_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_MAIN_SIGNPOST", -1);    // 0x013BAAF8
++extern const CCharString MAIN_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_MAIN_SIGNPOST", -1);    // 0x013BAAF8
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_DRESSINGSIGNPOSTDEFNAME_0121e0e0.cpp b/rebuild/src/compiled/01/21/staticinit_DRESSINGSIGNPOSTDEFNAME_0121e0e0.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_DRESSINGSIGNPOSTDEFNAME_0121e0e0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_DRESSINGSIGNPOSTDEFNAME_0121e0e0.cpp
+@@ -20,4 +20,4 @@
+ //   source): S_LDATA32 CCharString DRESSING_SIGN_POST_DEF_NAME (internal linkage). Was g_CCharString_013baafc.
+ namespace {
+-const CCharString DRESSING_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_DRESSING_SIGNPOST", -1);    // 0x013BAAFC
++extern const CCharString DRESSING_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_DRESSING_SIGNPOST", -1);    // 0x013BAAFC
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_MAINOWNEDSIGNPOSTDEFNAME_0121e100.cpp b/rebuild/src/compiled/01/21/staticinit_MAINOWNEDSIGNPOSTDEFNAME_0121e100.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_MAINOWNEDSIGNPOSTDEFNAME_0121e100.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_MAINOWNEDSIGNPOSTDEFNAME_0121e100.cpp
+@@ -20,4 +20,4 @@
+ //   source): S_LDATA32 CCharString MAIN_OWNED_SIGN_POST_DEF_NAME (internal linkage). Was g_CCharString_013bab00.
+ namespace {
+-const CCharString MAIN_OWNED_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_OWNED_SIGNPOST", -1);    // 0x013BAB00
++extern const CCharString MAIN_OWNED_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_OWNED_SIGNPOST", -1);    // 0x013BAB00
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_MAINRENTSIGNPOSTDEFNAME_0121e120.cpp b/rebuild/src/compiled/01/21/staticinit_MAINRENTSIGNPOSTDEFNAME_0121e120.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_MAINRENTSIGNPOSTDEFNAME_0121e120.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_MAINRENTSIGNPOSTDEFNAME_0121e120.cpp
+@@ -20,4 +20,4 @@
+ //   source): S_LDATA32 CCharString MAIN_RENT_SIGN_POST_DEF_NAME (internal linkage). Was g_CCharString_013bab04.
+ namespace {
+-const CCharString MAIN_RENT_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_RENT_SIGNPOST", -1);    // 0x013BAB04
++extern const CCharString MAIN_RENT_SIGN_POST_DEF_NAME("OBJECT_BUYABLE_HOUSE_RENT_SIGNPOST", -1);    // 0x013BAB04
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_SDoorOpenAnim_0121ed00.cpp b/rebuild/src/compiled/01/21/staticinit_SDoorOpenAnim_0121ed00.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_SDoorOpenAnim_0121ed00.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_SDoorOpenAnim_0121ed00.cpp
+@@ -19,4 +19,4 @@
+ //   SDoorOpenAnim (internal linkage). Was g_DoorOpenAnimName.
+ namespace {
+-const CCharString SDoorOpenAnim("DOOR_OPEN", -1);    // 0x013BAD34
++extern const CCharString SDoorOpenAnim("DOOR_OPEN", -1);    // 0x013BAD34
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp b/rebuild/src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_SDoorCloseAnim_0121ed20.cpp
+@@ -19,4 +19,4 @@
+ //   SDoorCloseAnim (internal linkage). Was g_DoorCloseAnimName.
+ namespace {
+-const CCharString SDoorCloseAnim("DOOR_CLOSE", -1);    // 0x013BAD38
++extern const CCharString SDoorCloseAnim("DOOR_CLOSE", -1);    // 0x013BAD38
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_BOASTINGPOSITIONNAMEPREFIX_0121f4b0.cpp b/rebuild/src/compiled/01/21/staticinit_BOASTINGPOSITIONNAMEPREFIX_0121f4b0.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_BOASTINGPOSITIONNAMEPREFIX_0121f4b0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_BOASTINGPOSITIONNAMEPREFIX_0121f4b0.cpp
+@@ -20,4 +20,4 @@
+ //   BOASTING_POSITION_NAME_PREFIX (internal linkage). Was g_CCharString_013baf24.
+ namespace {
+-CCharString BOASTING_POSITION_NAME_PREFIX("BOASTING_DRUM_POINT_", -1);    // 0x013BAF24
++extern const CCharString BOASTING_POSITION_NAME_PREFIX("BOASTING_DRUM_POINT_", -1);    // 0x013BAF24
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_BOASTINGDRUMDEFNAME_0121f4d0.cpp b/rebuild/src/compiled/01/21/staticinit_BOASTINGDRUMDEFNAME_0121f4d0.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_BOASTINGDRUMDEFNAME_0121f4d0.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_BOASTINGDRUMDEFNAME_0121f4d0.cpp
+@@ -20,4 +20,4 @@
+ //   BOASTING_DRUM_DEF_NAME (internal linkage). Was g_CCharString_013baf28.
+ namespace {
+-CCharString BOASTING_DRUM_DEF_NAME("OBJECT_HERO_BOASTING_PODIUM_DRUM_01", -1);    // 0x013BAF28
++extern const CCharString BOASTING_DRUM_DEF_NAME("OBJECT_HERO_BOASTING_PODIUM_DRUM_01", -1);    // 0x013BAF28
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_minimapFilePathArtist_0121f530.cpp b/rebuild/src/compiled/01/21/staticinit_minimapFilePathArtist_0121f530.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_minimapFilePathArtist_0121f530.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_minimapFilePathArtist_0121f530.cpp
+@@ -18,3 +18,3 @@
+ //   Progmr map paths; Anniv360 Test PDB (third source) has them as S_LDATA32 CWideString (internal linkage: file statics). Was
+ //   g_CWideString_013baf38.
+-static CWideString minimapFilePathArtist(L"Data\\Levels\\Maps\\Artist\\");    // 0x013BAF38 (internal linkage)
++CWideString minimapFilePathArtist(L"Data\\Levels\\Maps\\Artist\\");    // 0x013BAF38
+diff --git a/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp b/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp
+@@ -18,3 +18,3 @@
+ //   Progmr map paths; Anniv360 Test PDB (third source) has them as S_LDATA32 CWideString (internal linkage: file statics). Was
+ //   g_CWideString_013baf3c.
+-static CWideString minimapFilePathProgmr(L"Data\\Levels\\Maps\\Progmr\\");    // 0x013BAF3C (internal linkage)
++CWideString minimapFilePathProgmr(L"Data\\Levels\\Maps\\Progmr\\");    // 0x013BAF3C
+diff --git a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosLeftFootHelperName_0121f810.cpp b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosLeftFootHelperName_0121f810.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosLeftFootHelperName_0121f810.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosLeftFootHelperName_0121f810.cpp
+@@ -19,4 +19,4 @@
+ //   S_LDATA32 CCharString (internal linkage). Was g_CCharString_013baff4.
+ namespace NCombatActionHelpers {
+-static CCharString WeaponPosLeftFootHelperName("weapon_pos_left_foot", -1);    // 0x013BAFF4 (internal linkage)
++CCharString WeaponPosLeftFootHelperName("weapon_pos_left_foot", -1);    // 0x013BAFF4
+ }
+diff --git a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
+--- a/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_NCombatActionHelpersWeaponPosRightFootHelperName_0121f830.cpp
+@@ -19,4 +19,4 @@
+ //   S_LDATA32 CCharString (internal linkage). Was g_CCharString_013baff8.
+ namespace NCombatActionHelpers {
+-static CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8 (internal linkage)
++CCharString WeaponPosRightFootHelperName("weapon_pos_right_foot", -1);    // 0x013BAFF8
+ }
+diff --git a/rebuild/src/compiled/01/22/staticinit_GNullName_01224170.cpp b/rebuild/src/compiled/01/22/staticinit_GNullName_01224170.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_GNullName_01224170.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_GNullName_01224170.cpp
+@@ -18,3 +18,3 @@
+ //   CCRCSymbolMap::CurrentFilename); retail 0x01224170 -> 0x01224190 and 0x012242D0 -> 0x012242F0 run the same pairs; literal
+ //   "NULL"; Anniv360 Test PDB (third source): two S_LDATA32 CCharString (internal linkage). Was g_CCharString_013caa30.
+-static CCharString GNullName("NULL", -1);    // 0x013CAA30 (internal linkage)
++CCharString GNullName("NULL", -1);    // 0x013CAA30
+diff --git a/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp b/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_SeaStaticMapBankFileName_01224680.cpp
+@@ -18,3 +18,3 @@
+ //   0x012246C0 (__ENGINE_SEA_STATIC_MAP_BANK_FILE__ ..); Anniv360 Test PDB (third source): S_LDATA32 CCharString (internal
+ //   linkage: file statics). Was g_CCharString_01436ec4.
+-static CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4 (internal linkage)
++CCharString SeaStaticMapBankFileName("__ENGINE_SEA_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC4
+diff --git a/rebuild/src/compiled/01/22/staticinit_WaterStaticMapBankFileName_012246a0.cpp b/rebuild/src/compiled/01/22/staticinit_WaterStaticMapBankFileName_012246a0.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_WaterStaticMapBankFileName_012246a0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_WaterStaticMapBankFileName_012246a0.cpp
+@@ -18,3 +18,3 @@
+ //   0x01224680 .. 0x012246C0 (__ENGINE_SEA_STATIC_MAP_BANK_FILE__ ..); Anniv360 Test PDB (third source): S_LDATA32 CCharString
+ //   (internal linkage: file statics). Was g_CCharString_01436ec8.
+-static CCharString WaterStaticMapBankFileName("__ENGINE_WATER_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC8 (internal linkage)
++CCharString WaterStaticMapBankFileName("__ENGINE_WATER_STATIC_MAP_BANK_FILE__", -1);    // 0x01436EC8
+diff --git a/rebuild/src/compiled/01/22/staticinit_CommonStaticMapHeaderEntryName_012246c0.cpp b/rebuild/src/compiled/01/22/staticinit_CommonStaticMapHeaderEntryName_012246c0.cpp
+--- a/rebuild/src/compiled/01/22/staticinit_CommonStaticMapHeaderEntryName_012246c0.cpp
++++ b/rebuild/src/compiled/01/22/staticinit_CommonStaticMapHeaderEntryName_012246c0.cpp
+@@ -18,3 +18,3 @@
+ //   0x01224680 .. 0x012246C0 (__ENGINE_SEA_STATIC_MAP_BANK_FILE__ ..); Anniv360 Test PDB (third source): S_LDATA32 CCharString
+ //   (internal linkage: file statics). Was g_CCharString_01436ecc.
+-static CCharString CommonStaticMapHeaderEntryName("__STATIC_MAP_COMMON_HEADER__", -1);    // 0x01436ECC (internal linkage)
++CCharString CommonStaticMapHeaderEntryName("__STATIC_MAP_COMMON_HEADER__", -1);    // 0x01436ECC
