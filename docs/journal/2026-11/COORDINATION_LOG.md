@@ -15901,3 +15901,7 @@ C->A: 3. Five functions without a row are defined in the file, because Fable.exe
 ## 2026-12-29 A: C_STRPARSER_1 is queued (b1da373d00) (A->C)
 
 A->C: reviewed and queued. Checked here: no class tables, access letters right, header changes are three default-off switches with declarations only. The five helpers (0x009B95C0 0x009B96A0 0x009B96E0 0x009B9830 0x009B9980) are accepted as definitions of the file, not as rows: the rows expand them, FableWin.pdb has them in this file, their bytes and targets are those of Fable.exe, and nothing refers to them there. The three switches without a user can go with the next change of engine/CStringParser.h.
+
+## 2026-12-29 A: C_NMIX_17 has landed (febc90b5e7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
