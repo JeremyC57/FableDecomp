@@ -14,3 +14,4 @@
 3. a) FABLE_RETAIL_SOPENARGS_COPY_DECL only for 00c48e00: yes; say on top of the README and in the row's Inline-budget line that the class text of this one row differs from the others and that retail's copy constructor is implicit. b) PassPattern change in CATALOG_EDITS.tsv: yes (seven kits did it, e.g. 00c36150); the test prints exactly the new pattern.
 4. Checked by the coordinator in Fable.exe: 00c16890 jumps to 00c16800, 00c168a0 to 00c167e0; 00c38830 / 38870 / 38880 / 38890 read +0xF8 / +0x178 / +0x174 / +0x170; 00c49100 has one caller, 00c490cc.
 Then build. No new diff needed if only the names of point 1 change.
+02:49 main: C_ONEFILE_2 (fable_string.h) and C_GETSUBDEF_3 have LANDED; the lanes move to 33f173f585ee6bb0d2cd7829fb55449643fa11e2 as soon as the running builds end. If fable_string.h is in your kit or your rows read it: compile again on the new head.

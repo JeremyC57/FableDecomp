@@ -44,12 +44,12 @@
   {
    "kit": "C_NTEXT_7",
    "lane": 3,
-   "note": "40 rows.  Must land before the build: C_GETSUBDEF_3: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. 0041e6d3 calls 005f4519 with a wrong spelling, right is ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NTEXT_7.txt."
+   "note": "40 rows.  0041e6d3 calls 005f4519 with a wrong spelling, right is ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NTEXT_7.txt."
   },
   {
    "kit": "C_NMIX_11",
    "lane": 3,
-   "note": "48 rows.  Must land before the build: C_GETSUBDEF_3: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. 007bed30 is NThingShot::CTCShotDefinitionBase::SetKnockDown (proof in the README of C_GETSUBDEF_3); its home is renamed here. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NMIX_11.txt."
+   "note": "48 rows.  007bed30 is NThingShot::CTCShotDefinitionBase::SetKnockDown (proof in the README of C_GETSUBDEF_3); its home is renamed here. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NMIX_11.txt."
   },
   {
    "kit": "C_NSOUND_4",
@@ -64,12 +64,12 @@
   {
    "kit": "C_NHEAD_4",
    "lane": 4,
-   "note": "57 rows. fable_string.h, fable_map.h: 27,699 readers, header to the coordinator first, no other gate beside it Must land before the build: C_COMPDELETE_1, C_ONEFILE_2, C_STRPARSER_1: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing.  Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NHEAD_4.txt."
+   "note": "57 rows. fable_string.h, fable_map.h: 27,699 readers, header to the coordinator first, no other gate beside it Must land before the build: C_COMPDELETE_1, C_STRPARSER_1: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing.  Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NHEAD_4.txt."
   },
   {
    "kit": "C_WSCRIPT_5",
    "lane": 4,
-   "note": "99 rows. Tests by the rule \"Added 21:55\" of RULES.md: copiesonly.py first, COPIES_ONLY rows keep their old test, every TEST_NEEDED row gets its own. Must land before the build: C_COMPDELETE_1: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing.  Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_WSCRIPT_5.txt."
+   "note": "99 rows. Tests by the rule \"Added 21:55\" of RULES.md: copiesonly.py first, COPIES_ONLY rows keep their old test, every TEST_NEEDED row gets its own. Must land before the build: C_COMPDELETE_1: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. Built only after C_NR407_1 has landed (it takes 007df770; this kit edits another line of the same file). Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_WSCRIPT_5.txt."
   },
   {
    "kit": "C_NCURE_20",
@@ -84,7 +84,7 @@
   {
    "kit": "C_NMIX_24",
    "lane": 4,
-   "note": "63 rows. 35 files by hand Must land before the build: C_GETSUBDEF_3: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. 0085b0d0: CThingSearchTools::GetAllThings<CThing, vector<CThing*>, (unnamed namespace)::CThingFilter_IsValidCombatSpline>, const member. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NMIX_24.txt."
+   "note": "63 rows. 35 files by hand 0085b0d0: CThingSearchTools::GetAllThings<CThing, vector<CThing*>, (unnamed namespace)::CThingFilter_IsValidCombatSpline>, const member. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NMIX_24.txt."
   },
   {
    "kit": "C_NCURE_21",
@@ -94,7 +94,7 @@
   {
    "kit": "C_NCURE_17",
    "lane": 4,
-   "note": "79 rows. 27 of 79 rows are its own; start from landed texts; Tests by the rule \"Added 21:55\" of RULES.md: copiesonly.py first, COPIES_ONLY rows keep their old test, every TEST_NEEDED row gets its own. Must land before the build: C_COMPDELETE_1, C_GETSUBDEF_3, C_ONEFILE_2: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. Row 006aebf0: CRegionDef +0x70 is PreventHeroWeaponUse. 00626110 00626750 have left the kit. 0053e880 is in it. Start from the landed texts of C_GETSUBDEF_1 and _3. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NCURE_17.txt."
+   "note": "79 rows. 27 of 79 rows are its own; start from landed texts; Tests by the rule \"Added 21:55\" of RULES.md: copiesonly.py first, COPIES_ONLY rows keep their old test, every TEST_NEEDED row gets its own. Must land before the build: C_COMPDELETE_1: if they have not (git log in /home/user/FableDecomp), do all but the build and answer waits_for_landing. Row 006aebf0: CRegionDef +0x70 is PreventHeroWeaponUse. 00626110 00626750 have left the kit. 0053e880 is in it. Start from the landed texts of C_GETSUBDEF_1 and _3. Look into cr/tmp1/ord/BACK.tsv for every line with this kit or its rows, and into swarm/yes/C_NCURE_17.txt."
   },
   {
    "kit": "C_WSCRIPT_4",
