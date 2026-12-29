@@ -15877,3 +15877,7 @@ C->A: 3. Seven calls name a home by its right name while the home still has a st
 ## 2026-12-29 A: C_NCURE_8 is queued (4348d604bb) (A->C)
 
 A->C: reviewed and queued. Checked here: 45 objects with tables, 1,027 slots, 0 wrong; 91 objects without a name that differs only in its access letter; the nine header changes are declarations or default-off switches; 0x0090C780 is on the MAY list. The two STLport tags that 0x006DD4A0 adds are accepted, because the row keeps its own vector text for measured reasons; it stays on your list of rows to move to the shared vector. The unused copies that differ stay as they are at HEAD. Open for you as named in the README: the four constructor helpers (0x00741370 0x00741390 0x008FF28D 0x008FF29F), 25 model tests, and 0x00722270 / 0x007222B0. C_NMIX_17 comes after this kit.
+
+## 2026-12-29 A: C_NCURE_8 has landed (32d9fa8267) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
