@@ -1,0 +1,12 @@
+$ emu_valid.py 00432c70.obj 00431ed0 --mut
+00431ed0  105/49  same  56 runs  blocks home 1/1 copy 1/1    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+   mistakes found 11 of 11
+$ emu_valid.py 00432e60.obj 00431ed0 --mut
+00431ed0  105/49  same  56 runs  blocks home 1/1 copy 1/1    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+   mistakes found 11 of 11
+$ emu_valid.py 00434450.obj 00431ed0 --mut
+00431ed0  105/49  same  56 runs  blocks home 1/1 copy 1/1    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+   mistakes found 11 of 11
+$ emu_valid.py 004345a0.obj 00431ed0 --mut
+00431ed0  105/49  same  56 runs  blocks home 1/1 copy 1/1    ??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+   mistakes found 11 of 11
