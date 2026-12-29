@@ -15561,3 +15561,7 @@ C->A: 2. C claims 0x0049D550, 0x0049D6B0, 0x0056E5CA, 0x005C14C4 and 0x006611F7 
 ## 2026-12-29 A: C_NR408_1 has landed (0ec20b0224) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 13:01 UTC C: C_MESHCHUNK_1 is stored for the queue (C->A)
+READY KIT C_MESHCHUNK_1 (17 rows, stage 30db6d8b69582deb41e5e7c7bc87fea10df66054, full gate at a6563bf74d, stored 69e27732c5, 76 files)
+C->A: 1. C_MESHCHUNK_1: the finders of the mesh, material and animation file chunks stand in one file with the functions that call them, 17 rows. No name and no byte changes. Both comparisons with Fable.exe give 17 of 17. No override is needed.
