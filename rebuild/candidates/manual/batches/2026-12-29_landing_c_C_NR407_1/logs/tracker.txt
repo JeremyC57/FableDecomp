@@ -1,0 +1,31 @@
+moves 28 expected 28
+
+MOVE	0042a168	split_unknown	->	agree_descriptive	1	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+MOVE	00431ed0	split_fixable	->	agree_pdb	1	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+MOVE	0045cfde	split_fixable	->	agree_pdb	1	??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+MOVE	0045d125	split_unknown	->	agree_descriptive	1	??$_M_allocate_and_copy@PBU?$pair@KVCSoundPair@@@std@@@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEPAU?$pair@KVCSoundPair@@@1@IPBU21@0@Z
+MOVE	0045d175	split_unknown	->	agree_std	1	?_M_clear@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEXXZ
+MOVE	0047040e	split_fixable	->	agree_pdb	1	??0CSoundMap@@QAE@XZ
+MOVE	004706f6	split_unknown	->	agree_descriptive	1	?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z
+MOVE	0047073f	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@PAU32@0@Z
+MOVE	00470778	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXPAU?$pair@KVCSoundPair@@@2@IABU32@@Z
+MOVE	004d3422	split_fixable	->	agree_pdb	1	?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004e45f7	split_fixable	->	agree_pdb	1	??4CThunderBattleDef@@QAEAAV0@ABV0@@Z
+MOVE	004f9408	split_fixable	->	agree_pdb	1	??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV01@@Z
+MOVE	0053caa0	split_unknown	->	agree_descriptive	1	??$_M_insert_dispatch@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1ABU__false_type@1@@Z
+MOVE	0053cb02	split_unknown	->	agree_descriptive	1	??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z
+MOVE	0065d9ee	split_unknown	->	agree_std	1	??$__find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@ABUrandom_access_iterator_tag@0@@Z
+MOVE	0065e5a4	split_unknown	->	agree_descriptive	1	??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z
+MOVE	006b6840	split_fixable	->	agree_pdb	1	??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z
+MOVE	006b6e40	standin	->	agree_descriptive	1	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+MOVE	006dba30	agree_unverified	->	agree_descriptive	1	??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z
+MOVE	007df380	split_fixable	->	agree_pdb	1	??1CCreatureAction_UseWallMount@@UAE@XZ
+MOVE	007fdeb0	split_fixable	->	agree_pdb	1	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ
+MOVE	009f86c0	split_fixable	->	agree_pdb	1	??1CGraphicBankManager@@UAE@XZ
+MOVE	009f89b0	split_unknown	->	agree_std	1	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ
+MOVE	009f8a90	standin	->	agree_descriptive	1	??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+MOVE	009f8ad0	standin	->	agree_pdb	1	??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+MOVE	009f8af0	rtti_identified	->	agree_pdb	1	??_GCGraphicBankManager@@UAEPAXI@Z
+MOVE	00be4380	split_unknown	->	agree_std	1	?push_back@?$vector@VCTVertexLandscapeBackground@@V?$allocator@VCTVertexLandscapeBackground@@@std@@@std@@QAEXABVCTVertexLandscapeBackground@@@Z
+MOVE	00be4400	standin	->	agree_pdb	1	?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

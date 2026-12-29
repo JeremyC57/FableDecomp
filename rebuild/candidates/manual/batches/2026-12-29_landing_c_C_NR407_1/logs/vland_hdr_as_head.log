@@ -1,0 +1,32 @@
+addr       parity           behav  name
+0045d125   RELOCATION_MATCH PASS   _M_allocate_and_copy
+007df380   RELOCATION_MATCH PASS   ~CCreatureAction_UseWallMount
+009f86c0   RELOCATION_MATCH PASS   ~CGraphicBankManager
+009f8a90   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 4
+  0045d125 RELOCATION_MATCH std::vector::??$_M_allocate_and_copy@PBU?$pair@KVCSoundPair@@@std@@@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEPAU?$pair@KVCSoundPair@@@1@IPBU21@0@Z
+  007df380 RELOCATION_MATCH CCreatureAction_UseWallMount::??1CCreatureAction_UseWallMount@@UAE@XZ
+  009f86c0 RELOCATION_MATCH CGraphicBankManager::??1CGraphicBankManager@@UAE@XZ
+  009f8a90 RELOCATION_MATCH std::_List_base::??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+004d3422   RELOCATION_MATCH PASS   Alloc
+007fe670   RELOCATION_MATCH PASS   Validate
+009f89b0   RELOCATION_MATCH PASS   clear
+009f8ad0   RELOCATION_MATCH PASS   ~list
+
+WINS: 4
+  004d3422 RELOCATION_MATCH CTCClock::?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
+  007fe670 RELOCATION_MATCH CVillageDef::?Validate@CVillageDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+  009f89b0 RELOCATION_MATCH std::_List_base::?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ
+  009f8ad0 RELOCATION_MATCH std::list::??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+addr       parity           behav  name
+006dca50   RELOCATION_MATCH PASS   _M_insert_overflow
+0080f240   RELOCATION_MATCH PASS   MakeSummonedCreaturesImmuneToTrap
+009f8af0   WARN STANDIN_LEAF ??_GCGraphicBankManager@@UAEPAXI@Z (catalog CGraphicBankManager::`scalar_deleting_destructor'; names another function)
+009f8af0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  006dca50 RELOCATION_MATCH std::vector<CAttackHistoryCombo>::?_M_insert_overflow@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXPAVCAttackHistoryCombo@@ABV3@ABU__false_type@2@I_N@Z
+  0080f240 RELOCATION_MATCH CTCNymph::?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z
+  009f8af0 RELOCATION_MATCH CGraphicBankManager::??_GCGraphicBankManager@@UAEPAXI@Z

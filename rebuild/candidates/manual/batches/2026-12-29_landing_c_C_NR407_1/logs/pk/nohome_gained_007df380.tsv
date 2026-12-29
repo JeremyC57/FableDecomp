@@ -1,0 +1,16 @@
+??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetMessageEventManager@CWorld@@QAEAAVCMessageEventManager@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?IsDead@CThing@@QBE_NXZ
+?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z

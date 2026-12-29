@@ -1,0 +1,48 @@
+$ emu_valid.py 00549b20.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 0054b4b0.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00601310.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 006096e0.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 0060c900.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 0060eeb0.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 0061b610.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 0061e6d0.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00622a00.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00681a70.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00683b00.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 006d1250.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00706b50.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00868e50.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00869020.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5
+$ emu_valid.py 00ac8170.obj 0042a168 --name "?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ" --mem list:4 --mut
+0042a168  47/39  same  60 runs  blocks home 3/3 copy 4/4    ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+   mistakes found 5 of 5

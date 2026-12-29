@@ -1,53 +1,23 @@
-#include <stdio.h>
-#include <string.h>
-
-struct CNavigationLayer {
-    int   f00;
-    int   f04;
-    int   f08;
-    char  pad0c;
-    char  f0d;
-    char  pad0e;
-    char  pad0f;
-    int   f10;
-    int   f14;
-    int   f18;
-    char  pad1c;
-    char  f1d;
-};
-
-CNavigationLayer* __fastcall CNavigationLayer_ctor(CNavigationLayer* thisp) {
-    thisp->f00 = 0;
-    thisp->f04 = 0;
-    thisp->f08 = 0;
-    thisp->f0d = 0;
-    thisp->f10 = 0;
-    thisp->f14 = 0;
-    thisp->f18 = 0;
-    thisp->f1d = 0;
-    return thisp;
-}
-
-int main() {
-    CNavigationLayer obj;
-    memset(&obj, 0xAB, sizeof(obj));
-    CNavigationLayer* ret;
-    CNavigationLayer* p = &obj;
-    __asm {
-        mov ecx, p
-        call CNavigationLayer_ctor
-        mov ret, eax
+// Behaviour test for 0x0047040E CSoundMap::CSoundMap(), linked with the row's object: the three pointers of both vector maps and their Dirty bytes are
+// cleared, the Compare bytes stay as they are.
+#include <cstdio>
+#include <cstring>
+#include <new>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+class CSoundMap { public: CSoundMap(); unsigned long Words[8]; };
+int main()
+{
+    unsigned char block[0x28];
+    std::memset(block, 0xAB, sizeof(block));
+    CSoundMap* map = new (block) CSoundMap;
+    CHECK((void*)map == (void*)block);
+    for (int i = 0; i < 0x28; ++i) {
+        int at = i & 15;
+        bool cleared = i < 0x20 && (at < 12 || at == 13);
+        CHECK(block[i] == (cleared ? 0 : 0xAB));
     }
-    if (ret != &obj) { printf("FAIL ret\n"); return 1; }
-    if (obj.f00 != 0) { printf("FAIL f00\n"); return 1; }
-    if (obj.f04 != 0) { printf("FAIL f04\n"); return 1; }
-    if (obj.f08 != 0) { printf("FAIL f08\n"); return 1; }
-    if (obj.f0d != 0) { printf("FAIL f0d\n"); return 1; }
-    if (obj.f10 != 0) { printf("FAIL f10\n"); return 1; }
-    if (obj.f14 != 0) { printf("FAIL f14\n"); return 1; }
-    if (obj.f18 != 0) { printf("FAIL f18\n"); return 1; }
-    if (obj.f1d != 0) { printf("FAIL f1d\n"); return 1; }
-    if ((unsigned char)obj.pad0c != 0xAB) { printf("FAIL pad0c changed\n"); return 1; }
-    printf("OK_0x0047040e\n");
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("OK_0x0047040e\n");
     return 0;
 }

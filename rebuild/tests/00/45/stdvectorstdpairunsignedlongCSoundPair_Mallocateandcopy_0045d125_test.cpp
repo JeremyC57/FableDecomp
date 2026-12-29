@@ -1,31 +1,43 @@
-// Behaviour test for 0x0045d125 vector<pair<unsigned long, CSoundPair> >::_M_allocate_and_copy: allocate n elements and copy-construct [first, last) into them
+// Behaviour test for 0x0045D125 std::vector<std::pair<unsigned long, CSoundPair> >::_M_allocate_and_copy<const std::pair<..>*>, linked with the row's
+// object: a block for n elements, the range copied into it.
 #include <cstdio>
 #include <cstdlib>
-#include <new>
-class CSoundPair { public: int FirstSound, LastSound; };
-struct T { unsigned int first; CSoundPair second; T() { } T(const T& o) : first(o.first), second(o.second) { } };
-static void Fill(T& t, int k) { t.first = k; t.second.FirstSound = k * 7; t.second.LastSound = k * 9; }
-static bool Same(const T& a, const T& b) { return a.first == b.first && a.second.FirstSound == b.second.FirstSound && a.second.LastSound == b.second.LastSound; }
-static int g_copies = 0;
-static void Construct(T* p, const T& v) { if (p) { new (p) T(v); ++g_copies; } }
-static T* AllocateAndCopy(unsigned int n, const T* first, const T* last)
-{
-    T* result = n != 0 ? static_cast<T*>(std::malloc(n * sizeof(T))) : 0;
-    T* cur = result;
-    for (; first != last; ++first, ++cur)
-        Construct(cur, *first);
-    return result;
+#include <malloc.h>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+namespace std {
+template <class T> class allocator;
+template <class A, class B> struct pair { A first; B second; pair() { } pair(const pair& o) : first(o.first), second(o.second) { } };
+struct __false_type { };
+template <class T, class A = allocator<T> > class vector {
+protected:
+    template <class I> T* _M_allocate_and_copy(unsigned int n, I first, I last);
+    T* _M_start; T* _M_finish; T* _M_end_of_storage;
+};
 }
+class CSoundPair { public: long FirstSound, LastSound; };
+typedef std::pair<unsigned long, CSoundPair> TValue;
+static void Set(TValue& v, int k) { v.first = 10 + k; v.second.FirstSound = 100 + k; v.second.LastSound = 1000 + k; }
+static bool Is(const TValue& v, int k) { return v.first == (unsigned long)(10 + k) && v.second.FirstSound == 100 + k && v.second.LastSound == 1000 + k; }
+class CTest : public std::vector<TValue> {
+public:
+    TValue* Run(unsigned int n, const TValue* first, const TValue* last) { return _M_allocate_and_copy(n, first, last); }
+};
 int main()
 {
-    if (sizeof(T) != 12) { std::printf("0045d125_TEST FAIL\n"); return 1; }
-    T src[3];
-    for (int i = 0; i < 3; ++i) Fill(src[i], i + 1);
-    T* p = AllocateAndCopy(5, src, src + 3);
-    if (p == 0 || g_copies != 3) { std::printf("0045d125_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 3; ++i) if (!Same(p[i], src[i])) { std::printf("0045d125_TEST FAIL\n"); return 1; }
+    TValue src[4];
+    for (int i = 0; i < 4; ++i) Set(src[i], i);
+    CTest v;
+    TValue* p = v.Run(5, src + 1, src + 4);
+    CHECK(p != 0 && p != src && _msize(p) == 5 * sizeof(TValue));
+    CHECK(Is(p[0], 1) && Is(p[1], 2) && Is(p[2], 3) && Is(src[1], 1) && Is(src[3], 3));
     std::free(p);
-    if (AllocateAndCopy(0, src, src) != 0) { std::printf("0045d125_TEST FAIL\n"); return 1; }
+    p = v.Run(2, src, src);
+    CHECK(p != 0 && _msize(p) == 2 * sizeof(TValue));
+    std::free(p);
+    CHECK(v.Run(0, src, src) == 0);
+    CHECK(v.Run(0, src, src + 1) == 0);                              // no block: the element is not constructed
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0045d125_TEST PASS\n");
     return 0;
 }

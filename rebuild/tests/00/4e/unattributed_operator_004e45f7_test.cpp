@@ -1,10 +1,28 @@
+// Behaviour test for 0x004E45F7 CThunderBattleDef::operator=, linked with the row's object: the base's assignment once, on the same two objects, then
+// the four members at +0x3C to +0x48, and nothing else.
 #include <cstdio>
-static int g_b = 0; struct B { long x; B& operator=(const B& o) { x = o.x; ++g_b; return *this; } };
-struct D : B { long a; unsigned char c; long d; D& operator=(const D& o); }; D& D::operator=(const D& o) { B::operator=(o); a = o.a; c = o.c; d = o.d; return *this; }
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+class CParentDefClassBase { public: CParentDefClassBase& operator=(const CParentDefClassBase& other); };
+class CThunderBattleDef { public: CThunderBattleDef& operator=(const CThunderBattleDef& other); long Words[0x4C / 4]; };
+static int g_bases = 0; static const void *g_this = 0, *g_other = 0; static long g_first = 0;
+CParentDefClassBase& CParentDefClassBase::operator=(const CParentDefClassBase& other)
+{
+    ++g_bases; g_this = this; g_other = &other; g_first = ((long*)this)[15];
+    return *this;
+}
 int main()
 {
-    D s, t; s.x = 1; s.a = 2; s.c = 3; s.d = 4; t = s; if (g_b != 1 || t.x != 1 || t.a != 2 || t.c != 3 || t.d != 4) { std::printf("004e45f7_TEST FAIL\n"); return 1; }
-
+    CThunderBattleDef a[2], b[2];
+    int i;
+    for (i = 0; i < 0x4C / 4; ++i) { a[0].Words[i] = 100 + i; a[1].Words[i] = 200 + i; b[0].Words[i] = 300 + i; b[1].Words[i] = 400 + i; }
+    CThunderBattleDef* r = &(a[0] = b[0]);
+    CHECK(r == &a[0]); CHECK(g_bases == 1 && g_this == &a[0] && g_other == &b[0]); CHECK(g_first == 115);     // the base comes first
+    for (i = 0; i < 0x4C / 4; ++i) {
+        CHECK(a[0].Words[i] == (i < 15 ? 100 + i : 300 + i));
+        CHECK(a[1].Words[i] == 200 + i && b[0].Words[i] == 300 + i && b[1].Words[i] == 400 + i);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("004e45f7_TEST PASS\n");
     return 0;
 }

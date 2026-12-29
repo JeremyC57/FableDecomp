@@ -1,73 +1,32 @@
-// CGraphicBankManager::~CGraphicBankManager() -- releases every bank entry's counted bank pointer, then destroys the entry list and the CBase base
+// CGraphicBankManager::~CGraphicBankManager() -- releases every bank entry's counted bank pointer, then destroys the entry list and the base class
+// Leaf: ??1CGraphicBankManager@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F86C0, length 111 bytes.
-// Callees: the count block's per-type destroy function (__fastcall, object in ecx), operator delete @ 0x00BFE9BC (the
-//          count block), the entry list's clear @ 0x009F89B0 (manifest "remove_if<...>", propagated: it walks the nodes
-//          destroying the entry's string +0x34 and counted pointer +0x38), free @ 0x00BFEA14 (the sentinel node),
-//          CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (tail jump).
+// Name: Ego_r.pdb and FableWin.pdb.
+// Callees: the count block's DeleteFunc (__fastcall, object in ecx), operator delete @ 0x00BFE9BC (the count block), the entry list's
+//          _List_base::clear @ 0x009F89B0, free @ 0x00BFEA14 (the sentinel node), CBaseClassNonCopyable::~CBaseClassNonCopyable @
+//          0x0099A300 (tail jump).
 // Vtable: CGraphicBankManager 0x0129C7E4.
-// Shape: the destructor body walks the STLport list (sentinel at +4) and resets each entry's counted pointer through an
-// inline Reset (release, then count block and object zeroed from the shared `xor ebx,ebx`); the list member's
-// destructor is the out-of-line clear plus a null-tested free of the sentinel; the base destructor is tail-jumped.
-// Model: local (entry layout from the clear routine; the leading entry words are opaque).
-// Leaf: ??1CGraphicBankManager
-void operator delete(void* p);                     // 0x00BFE9BC
-extern "C" void free(void* p);                     // 0x00BFEA14
-struct SCountBlock {
-    long m_references;                             // +0
-    void (__fastcall* m_pfnDestroy)(void*);        // +4
-    void* m_pObject;                               // +8
-};
-struct CGraphicBank;
-template <class T> class CCountedPointer { public:
-    T*           Data;                             // +0
-    SCountBlock* Info;                             // +4
-    void Reset()
-    {
-        if (Info) {
-            --Info->m_references;
-            if (Info->m_references == 0) {
-                Info->m_pfnDestroy(Info->m_pObject);
-                delete Info;
-            }
-        }
-        Info = 0;
-        Data = 0;
-    }
-};
-class CCharString { public:
-    void* m_pData;
-};
-struct SBankEntry {                                // the list element (node +0x08)
-    unsigned char                 _pad00[0x2c];
-    CCharString                   m_name;          // node +0x34
-    CCountedPointer<CGraphicBank> m_pBank;         // node +0x38
-};
-struct _List_node {
-    _List_node* _M_next;
-    _List_node* _M_prev;
-    SBankEntry  _M_data;
-};
-struct list {
-    _List_node* _M_node;
-    void clear();                                  // 0x009F89B0
-    ~list()
-    {
-        clear();
-        if (_M_node)
-            free(_M_node);
-    }
-};
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                              // 0x0099A300
-};
-class CGraphicBankManager : public CBaseClassNonCopyable { public:
-    list m_banks;                                  // +0x04
-    virtual ~CGraphicBankManager();
-};
+// Text: as in FableWin.pdb's build of this function: the iterator stands before the loop, and each entry's GraphicDataBank gets reset(0).
+// Shape: the destructor body walks the STLport list (sentinel at +4) and releases each entry's counted pointer (Info zeroed before Data, as reset does);
+//   the list member's destructor is the called clear plus a null-tested free of the sentinel; the base destructor is tail-jumped.
+// Classes: the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY   // the unused copies as at their homes 0x00419108 and 0x004194D1
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RESET_SIZE_BODY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // 0x00419036; CGraphicDataBank is not complete here
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x009F89B0
+#define FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
+#define FABLE_RETAIL_CGRAPHICBANKMANAGER_DTOR_DECL
+#include "fable_string.h"
+#include "engine/CGraphicBankManager.h"
 
 CGraphicBankManager::~CGraphicBankManager()
 {
-    for (_List_node* node = m_banks._M_node->_M_next; node != m_banks._M_node; node = node->_M_next)
-        node->_M_data.m_pBank.Reset();
+    std::list<CGraphicDataBankInfo>::iterator it;
+    for (it = GraphicDataBanks.begin(); it != GraphicDataBanks.end(); ++it) {
+        CGraphicDataBankInfo& info = *it;
+        info.GraphicDataBank.reset(0);
+    }
 }

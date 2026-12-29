@@ -1,0 +1,18 @@
+address	name	evidence
+0042a168	std::_List_base::clear	STLport 4.6 std::_List_base::clear for long; ~_List_base<long> 0x0042AB73 calls it at 0x0042AB76; in no PDB name set (egor / fablewin / egod_carved)
+00440550	std::vector::erase	STLport 4.6 std::vector::erase for float; NScript::CQ_HangingTreeGoodScript::SetGuardsHealth 0x00D766C0 calls it at 0x00D767D8 on its vector<float> GuardsHealthVector; in no PDB name set (egor / fablewin / egod_carved)
+0045cfde	std::vector::operator=	FableWin.pdb (one PDB) has ??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+0045d125	std::vector::_M_allocate_and_copy	STLport 4.6 std::vector::_M_allocate_and_copy for std::pair<unsigned long, CSoundPair>; the operator= of the same vector 0x0045CFDE calls it at 0x0045D026; in no PDB name set (egor / fablewin / egod_carved)
+0047040e	CSoundMap::CSoundMap	FableWin.pdb (one PDB) has ??0CSoundMap@@QAE@XZ
+004706f6	std::vector::resize	STLport 4.6 std::vector::resize for std::pair<unsigned long, CSoundPair>; CSoundMap::TransferBinaryIn 0x0047042A calls it at 0x00470498 on SoundMap; in no PDB name set (egor / fablewin / egod_carved)
+004d3422	CTCClock::Alloc	Ego_r.pdb and FableWin.pdb have ?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
+004e45f7	CThunderBattleDef::operator=	Ego_r.pdb and FableWin.pdb have ??4CThunderBattleDef@@QAEAAV0@ABV0@@Z
+0053cb02	std::list::insert	STLport 4.6 std::list::insert for std::pair<long, long>, const iterators; it hands its arguments to _M_insert_dispatch 0x0053CAA0 of the same list; in no PDB name set (egor / fablewin / egod_carved)
+0065e5a4	std::find	STLport 4.6 std::find for EVillageTaskType const *; CTCVillage::AddThingToVillage calls it at 0x0065B9B5 and 0x0065BA82; it hands its arguments to std::__find 0x0065D9EE; in no PDB name set (egor / fablewin / egod_carved)
+006b6e40	std::__uninitialized_fill_n	STLport 4.6 std::__uninitialized_fill_n for NEnvironmentInternal::CEnvironmentThemePriorityStack; its element is copied by the copy constructor of vector<CEnvironmentThemePriorityStackEntry> 0x006B6840; in no PDB name set (egor / fablewin / egod_carved)
+006dba30	std::_Construct	STLport 4.6 std::_Construct for CAttackHistoryCombo, CAttackHistoryCombo; FableWin.pdb has the counterpart of its own library, _Construct<CAttackHistoryCombo, CAttackHistoryCombo const &>; not called in Fable.exe; in no PDB name set (egor / fablewin / egod_carved)
+007df380	CCreatureAction_UseWallMount::~CCreatureAction_UseWallMount	FableWin.pdb (one PDB) has ??1CCreatureAction_UseWallMount@@UAE@XZ
+009f8a90	std::_List_base::~_List_base	STLport 4.6 std::_List_base::~_List_base for CGraphicBankManager::CGraphicDataBankInfo; it calls clear 0x009F89B0 of the same list base, then frees the sentinel; ~list 0x009F8AD0 of the same list has the same body; in no PDB name set (egor / fablewin / egod_carved)
+009f8ad0	std::list::~list	FableWin.pdb (one PDB) has ??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+009f8af0	CGraphicBankManager::`scalar_deleting_destructor'	FableWin.pdb (one PDB) has ??_GCGraphicBankManager@@UAEPAXI@Z
+00be4400	CArray::push_back	FableWin.pdb (one PDB) has ?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ

@@ -1,0 +1,4 @@
+# leaf ??1CGraphicBankManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1list@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Reset@?$CCountedPointer@UCGraphicBank@@@@QAEXXZ
+EQ	EQ	009f8af0	b,c	pickany	30	30	n	y	??_GCGraphicBankManager@@UAEPAXI@Z

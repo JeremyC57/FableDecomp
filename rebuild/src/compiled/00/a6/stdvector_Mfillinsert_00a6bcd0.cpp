@@ -13,19 +13,25 @@
 //   as __fastcall COMDATs through the existing opt-ins of the NF68 _M_fill_insert row 0x00AD85D0 (COPY_BACKWARD_NOINLINE, FILL_NOINLINE,
 //   UNINITIALIZED_FILL_N_NOINLINE, FABLE_STLP_OUTOFLINE_UNINIT_COPY). Each pick-any COMDAT is comdat_cmp IDENTICAL to its home / sibling rows
 //   (0x00A6AFD0, 0x00A6B0E0, 0x00A6B340, 0x00A6BA60, 0x00A6BE40, 0x00A6C020). Replaces the row-local CIVCountedPointer / std models.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
 #define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
 #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
 #define FABLE_RETAIL_STLP_FILL_NOINLINE
 #define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
-#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
 #include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "engine/CIVCountedPointeeBase.h"
 #include "engine/CIVCountedPointer.h"
 class CManagedTextureData;
-template void std::vector<CIVCountedPointer<CManagedTextureData> >::_M_fill_insert(CIVCountedPointer<CManagedTextureData>*, unsigned int, const CIVCountedPointer<CManagedTextureData>&);
+template void std::vector<CIVCountedPointer<CManagedTextureData>, std::allocator<CIVCountedPointer<CManagedTextureData> > >::_M_fill_insert(CIVCountedPointer<CManagedTextureData> *, unsigned int, CIVCountedPointer<CManagedTextureData> const &);

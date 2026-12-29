@@ -1,0 +1,46 @@
+addr       parity           behav  name
+0042a168   RELOCATION_MATCH PASS   clear
+0047040e   MATCH            PASS   CSoundMap
+0053cb02   RELOCATION_MATCH PASS   insert
+0065e5a4   RELOCATION_MATCH PASS   find
+007df770   RELOCATION_MATCH PASS   FrameUpdate
+00a6bcd0   RELOCATION_MATCH PASS   _M_fill_insert
+
+WINS: 6
+  0042a168 RELOCATION_MATCH std::_List_base::?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+  0047040e MATCH CSoundMap::??0CSoundMap@@QAE@XZ
+  0053cb02 RELOCATION_MATCH std::list::??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z
+  0065e5a4 RELOCATION_MATCH std::??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z
+  007df770 RELOCATION_MATCH CTCWallMountEffects::?FrameUpdate@CTCWallMountEffects@@UAEXXZ
+  00a6bcd0 RELOCATION_MATCH std::vector::?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z
+addr       parity           behav  name
+00440550   RELOCATION_MATCH PASS   erase
+004706f6   WARN RELOC_NAME: ?erase@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@PAU32@0@Z -> 0047073f labelled 'std::std::vector_copy_12byte_norealloc'
+004706f6   RELOCATION_MATCH PASS   resize
+00626110   RELOCATION_MATCH PASS   ContructItemLists
+006b6e40   RELOCATION_MATCH PASS   __uninitialized_fill_n
+009f8a90   RELOCATION_MATCH PASS   ~_List_base
+00be4400   RELOCATION_MATCH PASS   push_back
+
+WINS: 6
+  00440550 RELOCATION_MATCH std::vector::?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
+  004706f6 RELOCATION_MATCH std::vector::?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z
+  00626110 RELOCATION_MATCH CTCQuickAccessMenu::?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  006b6e40 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+  009f8a90 RELOCATION_MATCH std::_List_base::??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+  00be4400 RELOCATION_MATCH CArray::?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ
+addr       parity           behav  name
+0045cfde   RELOCATION_MATCH PASS   operator=
+004e45f7   RELOCATION_MATCH PASS   operator=
+00626750   RELOCATION_MATCH PASS   ContructItemLists
+006dba30   RELOCATION_MATCH PASS   _Construct
+009f8ad0   RELOCATION_MATCH PASS   ~list
+007df380   RELOCATION_MATCH PASS   ~CCreatureAction_UseWallMount
+
+WINS: 6
+  0045cfde RELOCATION_MATCH std::vector::??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  004e45f7 RELOCATION_MATCH CThunderBattleDef::??4CThunderBattleDef@@QAEAAV0@ABV0@@Z
+  00626750 RELOCATION_MATCH CTCQuickAccessMenu::?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  006dba30 RELOCATION_MATCH std::??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z
+  009f8ad0 RELOCATION_MATCH std::list::??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+  007df380 RELOCATION_MATCH CCreatureAction_UseWallMount::??1CCreatureAction_UseWallMount@@UAE@XZ

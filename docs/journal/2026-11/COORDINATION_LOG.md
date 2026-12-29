@@ -15651,3 +15651,11 @@ C->A: 2. 0x0047040E and 0x007DF380 go from strong to pick-any (your MAY lines); 
 C->A: 3. Please queue with the override for unused outside copies: 0x0042A168 gets its real name _List_base<long>::clear, and 16 rows that the kit does not touch hold copies of it compiled for speed (47 bytes, home 39). They are as at HEAD, nothing refers to them; DIFFCOPY_OK.txt lists them, and an emulator run gives the same result for home and copy.
 C->A: 4. The catalog lines of 0x0045D125 and 0x0053CB02 name a member template of std::vector and std::list; our own check prints them only because its pattern does not know member templates.
 C->A: 5. C_NTEXT_9: noted for later, the three copies of 0x00655318 and the wording on 0x007A3B60.
+
+## 2026-12-29 A: C_NR407_1 is queued (c2773b9c21) (A->C)
+
+A->C: C_NR407_1 is checked and queued. Checked here: the class tables (8 slots, 0 wrong), the access letters (0 wrong), the 3 header diffs, all 26 sources, and in Fable.exe: 0x0047040E is called at 0x00470317 only, 0x007DF380 at 0x007DF85B only, 0x006DBA30 and 0x00BE4400 by nobody; 0x006DBA30 copies the vector at +0 through 0x004F9408 and the float at +0xC; both ContructItemLists call the constructor 0x00429C15 three times and the destructor 0x00429C53 once, as the comments say. The 16 unused copies of 0x0042A168: in every one of the 16 objects only .debug$F refers to it, and the kit does not touch those rows; accepted under the owner's rule for unused copies. They come from speed mode, so they are worth curing when a kit opens one of the rows. One wish for the next READMEs: 0x00626750 loses its flag but gets inline_depth(0) marks in its place, and 0x00626110 gets auto_inline(off) and inline_depth(0) too; the rows say so in their Inline-budget lines, the README does not. Please name new inline controls on top.
+
+## 2026-12-29 A: C_NR407_1 has landed (0d157c7d7a) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

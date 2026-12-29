@@ -1,0 +1,40 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13598 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: 41342 landed candidate objects
+orphan check: 1 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _FableUmove_0065e5a4@4
+orphan check: preprocessor cache 45284 hits, 74 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41308 hits (4016 of them thin rows read from their unit), 34 compiled ($S/orphan_cache)
+  ??0CElement12_006b6840@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CPairVector@@QAE@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_009f8a90@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_009f8ad0@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431ed0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CBase_00431ed0_Derived_004e45f7@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateCopy@?$Vector@URecord12_0045cfde@@@@QAEPAURecord12_0045cfde@@IPBU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@?$Vector@URecord12_0045cfde@@@@QAEAAV1@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buffer_MoveData@@YIPAXPAUBufferOverlay@@PAX11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGraphicBankManager_dtor@@YIXPAVCGraphicBankManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CGraphicBankManager_scalar_deleting_destructor@@YIPAXPAVCGraphicBankManager@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CNavigationLayer_ctor@@YIPAUCNavigationLayer@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCClock_Alloc@@YIPAVCTCClock@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyCtor@CWideString@@QAEXPAUPairSrc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyMembers@CCreatureAction_007df380@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DiscardStructResult@CDiscarder_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dispose@?$Vector@URecord12_0045cfde@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_0047073f@CRetailVector_elem12@@QAEPAUSElement12@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FableUmove_construct_0065e5a4@@YGXPAUFableUmoveElem_0065e5a4@@PAD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@@std@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertRange@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1ABUSTag_0053cb02@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert_00470778@CRetailVector_elem12@@QAEXPAUSElement12@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Method_00be4380@CDiscarder_Retail@@QAE?AUCResult24@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_CElement12_006b6840_006b6e40@@YIPAUCElement12_006b6840@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Cons_val@@YIXPAUPairDst@@PAUPairSrc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@U?$pair@KVCSoundPair@@@std@@U?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@IPBU32@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_009f8a90@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_009f8ad0@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?find_weapon_class@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _FableUmove_0065e5a4@4: 0 landed objects define or reference it, 0 not cleared
