@@ -1136,3 +1136,11 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 12:58 C_NTEXT_8 (116) ACCEPTED (draftread/C_NTEXT_8), five rows claimed; 3 header diffs of C_NSOUND_2 accepted. C_NR3P3_2 landed 065f79dad4 (landed.sh running). C_NR408_1 queued e2f1d5172f. 0050ee40 = ctor CFileLargeThemePalette (LATER_ROWS). Log watcher 822 = b4s6zef6b.
 - 12:55 C_NTEXT_1 (111) ACCEPTED (draftread/C_NTEXT_1; 3 new header diffs yes); claims 0082a460, 00c25b10 00c11d00 00c355e0 (C_NSOUND_2, PKCThreadManager).
 - 12:51 real: C_NR3P3_2 LANDED 065f79dad4, compared, claims done, census filled (landed.sh)
+- 13:00 real: C_NR408_1 LANDED 0ec20b0224, compared, claims done, census filled (landed.sh)
+- 13:02 C_NR408_1 landed 0ec20b0224 (LANDED_DONE). C_MESHCHUNK_1 (17) stored 69e27732c5, announced 0cf768b6cc. announce.sh takes ONE text argument (newlines inside). Watchers: blekc9ohk (results), b4a2bww3x (log, 824).
+- 13:11 real: C_MESHCHUNK_1 LANDED 72cafd2d07, compared, claims done, census filled (landed.sh)
+- 13:16 C_MESHCHUNK_1 LANDED 72cafd2d07. Deleted (landed, delchk 0): run_/run_pre_ of C_ONEFILE_2/3, run_ and w_ of C_NR3P3_2 C_NR408_1, w_C_NR402_2. Next deletable: run_/w_C_MESHCHUNK_1. delchk needs cwd wt_coord + export S.
+- 13:30 C_NTEXT_2 (91+2) texts/README/23 header diffs ACCEPTED; asked: 00ae4ea0 + 00ae4ee0 join, class once in engine/CParticleConstraintDebugLine.h (both to read). Only C_NMIX_24 cure still runs in B2 preparation.
+- 13:42 C_NR3P3_1 (sha 8106e0bc, gate running) NOT accepted: four new unused copies. Cure: binding ??0CDefString(CCharString const&) 009d5060 -> 005df530 (retail body, no row); 00910d50/da0 old debt of unit 00910df0. Builder a3d59fcad0761085f resumed. 005df530 = question for a NEW ROW later (with 004ae360, 00b217b0).
+- 14:30 B2 preparation ENDED. C_NMIX_24 (77 rows + thin 00a86110 00a86cd0) ACCEPTED (texts, README, 5 new header diffs). B2 build workflow starts: C_WCURE_16 first in lane 3; lane 4 after C_NTEXT_2 (3 texts + header to read) and C_NSOUND_2/3.
+- C_NR3P3_1 rebuilt sha 36f77e45 (binding cure), EXPECTED_ADD two lines ok; C_NIPT2_1 lists ok 14:05, agent a47950 also makes swarm/kitwork/AHEAD.md (lists ahead for lane 2).
