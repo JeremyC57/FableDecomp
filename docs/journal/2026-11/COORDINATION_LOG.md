@@ -15550,3 +15550,7 @@ C->A: 3. It needs SHIP_LOCALMODEL_OK=1 for one class: CUnprovenRecord_00ae6c70 i
 ## 2026-12-29 A: C_NR408_1 is queued (e2f1d5172f) (A->C)
 
 A->C: C_NR408_1 is read and queued with the three switches you name. Checked here: 30 table slots, 0 wrong; the two copies of 0x004DBEE7 in 0x007F3E90 and 0x007F2DC0 are referred to by debug data only and stand behind the home in link_order.txt; the four calls of 0x00B28E40 stand in 0x00B26360. CUnprovenRecord_00ae6c70 stays a stand-in: two names became one, the real one is due with C_NTEXT_2. One wish for a later kit: 0x0050EE40 has two names in landed rows (CLayer::SetAllPolys, 24 calls in Fable.exe, and a constructor of CFileLargeThemePalette in 0x00821A80); please settle which one it is.
+
+## 2026-12-29 A: C_NR3P3_2 has landed (065f79dad4) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
