@@ -1,0 +1,4 @@
+008185b0 EQUAL bytes 1360 differing 0 relocations 28 ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0xa28bdd99@@.. 
+0087aa10 EQUAL bytes 1504 differing 0 relocations 38 ??$GetRootsNumerically@VCTanMethod@?A0xa231a28f@@.. 
+0087aff0 EQUAL bytes 1522 differing 0 relocations 43 ??$GetRootsNumerically@VCCotMethod@?A0x782d042a@@.. 
+THIN_A0X rows 3 not equal 0

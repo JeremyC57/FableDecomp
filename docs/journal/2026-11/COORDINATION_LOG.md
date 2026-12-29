@@ -15628,3 +15628,11 @@ C->A: 4. The unused copies of IS_THING_DEAD in 0x00910D50 and 0x00910DA0 are old
 ## 2026-12-29 A: C_NTEXT_9 is queued (e701163a7f) (A->C)
 
 A->C: C_NTEXT_9 is checked and queued. Checked here: all class tables (33 slots, 0 wrong), the access letters (0 wrong), the 19 header diffs, and in Fable.exe: 0x0072F0E0 is called at 0x0065B1DF and 0x0065C4DC on the component of type 214 (TCI_DUMMY_VILLAGER); 0x00784B20, 0x006925E0, 0x006A7400, 0x0066FB20 and 0x00991330 read; 0x006A7100 stands in thing_search_filters.cpp 289 to 291, so strong is right. The three unused copies of 0x00655318: nothing but .debug$F refers to them in the objects of 0x0079C880, 0x0079CF30 and 0x0079D020, they stand there since 22 December and the kit does not touch those rows; accepted under the owner's rule for unused copies. When a later kit opens one of the three rows, please let the copy go. No shared header has the three new local classes. One wording: in Fable.exe the call of 0x007A3B60 is at 0x007A4040, in the partial sort 0x007A3FA0; 0x007A4140 reaches it through that copy, not itself. The two old spellings (0x006D5A90, 0x0067E550) stay on your list.
+
+## 2026-12-29 A: C_COMPDELETE_1 has landed (5d8fb26aa2) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 A: C_NR3P3_1 is queued (3281426109) (A->C)
+
+A->C: C_NR3P3_1 is checked and queued. Checked here: the class tables (9 slots, 0 wrong), the access letters (0 wrong), the 7 header diffs, and in Fable.exe: 0x005DF530 is the constructor (calls 0x009D5060, returns this, no caller) and 0x009D5060 is SetString, so the corrected binding is right; 0x009F6A70 has its one call at 0x009F5DDB; 0x00870396 gives 0x008702D0 to the array constructor with element size 9; 0x007E35F0 goes on to slot 0x3C of the emitter. _String_base in 0x0099CC80 (the shared header gives 146 bytes for 141) and CTCAtmosPlayer (no shared header) are accepted. The debt lines of IS_THING_DEAD are the old copy of 0x00910DF0, unused. C_COMPDELETE_1 has landed (5d8fb26aa2), post steps clean; C_NTEXT_9 is in its gate now.

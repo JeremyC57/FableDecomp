@@ -6501,3 +6501,4 @@ date	account	item	kind	status	note
 2026-12-29	C	0x005bba28 0x005bc29e 0x00689370 0x00ae4ea0 0x00ae4ee0	naming	claimed	C_NTEXT_2: homes and callers that must have one name (vector<CParticleConstraintDebugLine> replaces the stand-in CUnprovenRecord_00ae6c70)
 2026-12-29	C	0x00783380 0x00a86110 0x00a86cd0	naming	claimed	C_NMIX_24: one row and two thin rows that include 0x00a868c0
 2026-12-29	C	0x01224600 0x012248b0	naming	claimed	C_NTEXT_10: share the constants 012a1138 and 012a1140 with 01224830; one name each
+2026-12-29	C	00428b10,00546320,00549230,005566a0,00558770,005820e7,00582673,005ae6af,005ae9de,005aeaee,005b358c,005b3613,005ccf0e,005ccffc,005cdd86,005d64dd,00626e40,006276f0,rebuild/include/engine/NUISystem_CManager.h	naming	done	C_COMPDELETE_1 landed 5d8fb26aa2
