@@ -15,3 +15,4 @@ READERSDONE
 two headers of the last step (NUISystem_CountedPointerSizeBodies.h, fable_action_params_list.h; 14 files, 40 rows with the 26 of the kit; HEAD's texts, plain headers against the kit's seven):
 rows checked 40 -> differing lines in nc17/out/eq2.tsv
 rows that differ: (none)
+005bc1b0 looked at again on 0695e6972a (29 December): the row and all headers in two folders, HEAD and HEAD with the seven headers of the kit, preprocessed from the root of each folder, so that __FILE__ is the same relative path: 772,505 characters, no difference. The line "rows that differ" above comes from the path of the folder in __FILE__ of ..._005b9641.cpp alone.
