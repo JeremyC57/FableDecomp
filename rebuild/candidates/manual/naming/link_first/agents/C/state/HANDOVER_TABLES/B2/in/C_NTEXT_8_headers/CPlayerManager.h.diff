@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CPlayerManager.h
++++ b/rebuild/include/engine/CPlayerManager.h
+@@ -117,6 +117,10 @@
+     CPlayer&       GetMainPlayer();                          // 0x00449970 ?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+     const CPlayer& GetMainPlayer() const;                    // 0x00449960 ?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ
+     long           GetMainPlayerNumber() const;              // 0x00449700 ?GetMainPlayerNumber@CPlayerManager@@QBEJXZ
++#ifdef FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL
++    // Opt-in (row 0x00449B40): Ego_r.pdb / FableWin.pdb ?RemovePlayerCharacter@CPlayerManager@@QAEXJ@Z. Declaration only.
++    void RemovePlayerCharacter(long number);                         // 0x00449B40
++#endif
+ #ifdef FABLE_RETAIL_CPLAYERMANAGER_MULTIPLAYERCOLOUR
+     // Retail opt-in (wf5, row 0x0064C869 NPlayerGui::CDrawSpiritTargetingCursor::Draw): Ego_r.pdb (0x004456F0) / FableWin.pdb
+     // ?GetMultiplayerColour@CPlayerManager@@QBE?AVCRGBColour@@J@Z, out of line at 0x00449B60 (landed; hidden result pointer, `ret 8`).

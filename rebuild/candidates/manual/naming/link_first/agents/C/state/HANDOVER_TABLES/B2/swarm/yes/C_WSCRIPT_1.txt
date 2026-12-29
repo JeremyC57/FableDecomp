@@ -1,3 +1,4 @@
 21:55 main: read the section 'Added 21:55' at the end of RULES.md: rows where only template copies change can keep their old test under five shown conditions.
 22:03 main: copiesonly.py is accepted, conditions in RULES.md 'Added 21:55'.
 22:13 main: lane 4 has its own trial lock now, $S/lanes/trial4.lock
+01:05 main: 004940ac goes with C_NTEXT_8 (same text): leave it out of this kit, README says so.

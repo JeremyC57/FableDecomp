@@ -1,1 +1,2 @@
 22:13 main: lane 4 has its own trial lock now, $S/lanes/trial4.lock
+01:05 main: the four shared rows stay in this kit, the later kits drop them (BACK.tsv written by main, also for the four rows left out). Six header texts and the MAY line of 004936ec are with the coordinator. CHECKER: look especially at the new member layout in CUserProfileManager.h (could the existing switches of the header carry the getters?) and at the 112 local classes that stay.

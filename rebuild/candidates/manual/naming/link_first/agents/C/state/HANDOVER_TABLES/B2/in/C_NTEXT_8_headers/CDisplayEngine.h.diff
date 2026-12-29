@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CDisplayEngine.h
++++ b/rebuild/include/engine/CDisplayEngine.h
+@@ -98,6 +98,10 @@
+     // ?ReceiveFeedbackGameEvent@CDisplayEngine@@QAEXPBVCGameEvent@@@Z (public), out of line in retail at 0x00434A30. Declaration only.
+     void ReceiveFeedbackGameEvent(const class CGameEvent* event);       // 0x00434A30
+ #endif
++#ifdef FABLE_RETAIL_CDISPLAYENGINE_PREPAREFORLOAD_DECL
++    // Opt-in (row 0x00434AD0): Ego_r.pdb / FableWin.pdb ?PrepareForLoad@CDisplayEngine@@QAEXXZ. Declaration only.
++    void PrepareForLoad();                                              // 0x00434AD0
++#endif
+ #ifdef FABLE_RETAIL_CDISPLAYENGINE_ENDLETTERBOXMODE
+     // Opt-in (NF433, row 0x006E7290 CGameScriptInterface::EndLetterBox): Ego_r.pdb / FableWin.pdb ?EndLetterBoxMode@CDisplayEngine@@QAEXXZ,
+     // out of line in retail at 0x004349D0 (the row's tail jump with DisplayEngine in ecx). Declaration only, no layout change.
