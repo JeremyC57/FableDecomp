@@ -1,0 +1,22 @@
+EQUAL 0057ff92 own  162 bytes 4 relocations ??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CB
+EQUAL 005850fd own  1678 bytes 91 relocations ?GetStyleCardsListUIComponent@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z
+EQUAL 005935c4 own  162 bytes 4 relocations ??$GetSubDef@VCHeroSuitDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCHeroSuit
+EQUAL 005b43a2 own  945 bytes 33 relocations ?AddClothingToThing@CTCInventoryClothing@@QAEXJPAVCThing@@@Z
+EQUAL 005b4a95 own  999 bytes 51 relocations ?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+EQUAL 005b4eba own  3372 bytes 184 relocations ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+EQUAL 005b5be6 own  274 bytes 11 relocations ?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+EQUAL 005e4430 own  775 bytes 33 relocations ?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@PAVCTCQuestCard@@_N@Z
+EQUAL 00646dbd own  381 bytes 11 relocations ?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo
+EQUAL 006ae320 own  182 bytes 4 relocations ??$GetSubDef@VCGoldDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCGoldDef@@@@@
+EQUAL 00706040 own  582 bytes 6 relocations ?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+EQUAL 00706b50 own  315 bytes 9 relocations ?GetAppearanceModifierListWithCoversBodyAreaFlags@CTCHeroAttachableAppearanceMod
+EQUAL 00846100 own  687 bytes 32 relocations ?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ
+EQUAL 00846410 own  580 bytes 27 relocations ?PerformAction@CCreatureAction_Undress@@UAEXXZ
+EQUAL 00868e50 own  456 bytes 10 relocations ?GetArmourWeightsFromThing@?A0x402f7cad@@YIXABVCThing@@AAV?$multimap@V?$CDefPoin
+EQUAL 00869020 own  955 bytes 16 relocations ?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArm
+EQUAL 008946e0 own  315 bytes 12 relocations ?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@
+EQUAL 00894820 own  290 bytes 11 relocations ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe
+EQUAL 00894950 own  324 bytes 12 relocations ?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVe
+EQUAL 008da0f0 own  487 bytes 29 relocations ?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ
+EXE C_GETSUBDEF_4 rows 20 equal to Fable.exe 20 other bytes 0 other target 0
+rc 0
