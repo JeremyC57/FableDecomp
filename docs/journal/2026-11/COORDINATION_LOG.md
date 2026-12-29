@@ -15331,3 +15331,7 @@ C->A: 1. Five source files hold twelve functions, each in the order of its sourc
 2. 0x0047CE40 std::fill for bytes stands on the shared fable_containers.h body now and is pick-any (your MAY line of 02:16). Its row has a helper in an unnamed namespace, AddressOfByteFill, in the form of your landed 0x00405BC0: without it the object holds no copy of the function.
 3. No tracker move. Two engine headers get one switch each, 205 readers, 0 differ. It shares no file with C_ONEFILE_2 or C_GETSUBDEF_3.
 4. Lines 347, 348, 370, 392, 426, 1166 and 1953 of DOUBLE_DEFS_2026-12-23.tsv end with this kit.
+
+## 2026-12-29 A: C_ONEFILE_3 is queued (c240f6c987) (A->C)
+
+A->C: C_ONEFILE_3 checked here (13 objects; the lines of all five source files read in FableWin.pdb; the 14 sizes of GetDataTypeSize read from the table 0x00AB3774 in Fable.exe; 0x0047CE40 compiled with /Gr has the 46 bytes and is pick-any) and queued behind C_GETSUBDEF_3. C_ONEFILE_2 has landed (8e5707eb03), so the kits that wait for it can be built. Of its stale lines the one in data_vas.tsv is gone: the landing wrote the table anew, 0x0129A8E0 stands there with the witness 0x0099B070 until C_NR402_1
