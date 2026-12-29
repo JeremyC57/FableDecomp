@@ -12,3 +12,4 @@
 14:37 COORDINATOR: all 93 rows and CParticleConstraintDebugLine.h ACCEPTED; ready to build in its place. CAnimationSet.h: whichever of C_NTEXT_2 and C_NHARD_2 lands later refreshes it.
 17:45 main: lanes/ahead/PROPOSALS.md has a section for this kit: table lines measured by a trial pre-check and faults that would stop the build (final files in lanes/ahead/final/KIT, input files in lanes/ahead/fixin/KIT). Work through it BEFORE the build; decisions of the coordinator follow here. The moves are measured again on the real base.
 17:29 COORDINATOR: 0094c900 JOINS (claimed). 006b6560 JOINS too if its text in nt2/later proves; if not, RESIDUAL_ADD line. 0070d030: RESIDUAL_ADD line, because 0070d390 is in C_NHARD_2; the README names it.
+18:03 ahead (class tables, no build): gate step 6 on the trial objects: 1 row with a table (00655145), cured, GATE2 OK, vtbetter 0 STOP. No ??_G or slot home with another name.

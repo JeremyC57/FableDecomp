@@ -690,3 +690,32 @@ C_NSOUND_3 compared 64 differ [] not compared []
 - Rows that join because a changed header gives them another text (only include-only rows were followed).
 - 006637d0 0073d250 and the unwind rows could not be measured for the MAY report under their HEAD name (templates, unnamed namespace or funclets: they need no line).
 - C_NSOUND_2 and C_NSOUND_3 were changed by other agents while this ran.
+
+## Class tables (gate step 6) and deleting destructors, checked ahead (18:03, HEAD c42e13ad79)
+
+vtgate2.py and vtbetter.py as they stand, on the trial objects (HEAD's and the kit's) that hold a `??_7`, with the kit's names from its own texts and HAND.tsv. No build. Per kit: rows with tables / stops.
+
+| kit | rows | stops | remark |
+|---|---|---|---|
+| C_NMIX_17 | 17 | 0 | home 0066126b, see below |
+| C_NTEXT_8 | 15 | 0 | 004dcedd needs the verdict of the outside emitter 004db4d7 (measured: OK) |
+| C_NCURE_6 | 23 | 0 measured | 006604eb: outside emitter 00a01b10 NOT checked (no object) |
+| C_NENGINE_1 | 9 | 0 measured | 0065b854: 6 of 7 outside emitters OK, 0065e17c NOT checked (no object) |
+| C_NTEXT_1 | 16 | 0 | |
+| C_NTEXT_2 | 1 | 0 | |
+| C_NMIX_24 | 7 | 0 | |
+| C_NSOUND_2 | 10 | 2 on today's HEAD | 00c4bb00 00c4be80: slot homes 00c4beb0 00c4bb20 00c4bc00 00c4bc10 get their names from C_NTEXT_10, which must land first; with those names PASS (lane 4's vt6b.sh, not run again by me) |
+| C_NSOUND_3 | 9 | 0 | |
+| C_WCURE_16 | 78 | 0 | 12 rows wrong as at HEAD: slot 0 of CScriptGameResourceObjectMovieBase, copy of ??_G differs from 006e7bd0 |
+
+Slots compared one by one with HEAD's object: every changed slot names the function that Fable.exe's table holds there, C_NSOUND_2's two rows excepted. No slot fell back to a base's function.
+
+Deleting destructors whose home has another name at HEAD:
+
+| kit, row | home | name at HEAD | PDB name | what changes |
+|---|---|---|---|---|
+| C_NMIX_17, 0065b598 | 0066126b | ?CTCVillage_ScalarDeletingDestructor@@YIPAXPAXHI@Z | ??_GCTCVillage@@UAEPAXI@Z (??_E alias in Ego_r and FableWin, ??_G in Ego_d) | more than the name: free function becomes a thin row of 0065b598's file (pattern 006dfb40). The kit's copy is equal in 28 bytes and both targets. Coordinator decides |
+| C_NCURE_6, 005ec8a0 | 005eda30 | ?CTCTavernGame_scalar_deleting_destructor@@YIPAXPAVCTCTavernGame@@HI@Z | ??_GCTCTavernGame@@UAEPAXI@Z | nothing: C_NTEXT_8 renames it |
+| none (leaves C_NTEXT_8 with VT_GONE; row 004db4d7) | 004dcec1 | ?CTCLightningOrb_ScalarDeletingDestructor@@YIPAXPAXHI@Z | not looked up | for a later kit |
+
+Both joinable cases stand the same way at HEAD and give a HOME_NAME line only, no stop of the gate. Non-virtual `??_G..QAEPAXI` copies without any home (pairs, vectors, records) have no address to compare; not judged. Limit: kit names were laid over HEAD's tables; the gate's own run after the build decides.
