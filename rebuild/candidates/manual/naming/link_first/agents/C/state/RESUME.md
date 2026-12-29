@@ -1082,3 +1082,9 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 09:23 hdrtry agent ended: C_NTEXT_10 (118; 27 rows moved), C_NR3P3_1 (46; 4), C_NGDEL_1 (69; 1), C_NR407_1 (26; 1) FINISHED, texts + 11 switches read. A C++ libvorbis header for 13 rows is later work (in the list).
 - 09:41 B2: C_GETSUBDEF_4 (20) prepared, waits for C_NHARD_17 (later); 00706b50 leaves C_NENGINE_1 for it (no objection).
 - 09:42 stopped two orphaned programs (pid 11281 mut_00b942a0, 31738 cl.exe nc14); rule in RULES.md.
+- 10:01 C_NHARD_4 answers (rows in: 00aee9f0 006e2570 006e11a0 00415d90), rings of A into C_WCURE_13 / C_NCURE_14; SIZE_MODE (496 rows) = one kit after this round. Watcher 813 = bpndknl3b.
+- 10:04 trial6b.py: object cache swarm/sdcache (seeded from C_NCURE_14 2312, C_NHARD_2). Gate 6b of C_NCURE_14 will still compile about 1,700 rows for _$E1/_$E2: gate it alone. Answers to C_NCURE_14 (8 questions) and C_NHARD_4 written in swarm/yes.
+- 10:15 check C_NCURE_14: faults, cure running; A's 00725b70 = C_NCURE_21 (B2 later). Watcher 815 bp92nt5g3.
+- 10:22 C_NR407_5 finished (37 + 2 new rows), read, READY for build (one lane 1 build).
+- 10:22 header diffs C_NCURE_14 (4), C_WCURE_13 (1) accepted.
+- 10:33 C_NR402_1 (53) finished; C_NHEAD_5 READY; C_NCURE_18 texts read, one helper to change (agent aa803f...); C_NHARD_4 agent a9a171... resumed with 4 joining rows. Preparation still: C_NHARD_2 C_NIPT2_2 C_NCURE_2 C_WCURE_13, cure C_NCURE_14.

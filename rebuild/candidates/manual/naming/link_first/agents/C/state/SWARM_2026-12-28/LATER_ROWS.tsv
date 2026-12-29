@@ -77,3 +77,9 @@ IAudioStream::GetState -> GetChannels	38 rows and more (list: README and logs/au
 SIZE_MODE.tsv	496 of our rows with alignment 16 at an address that is no multiple of 16: `#pragma optimize("s", on)` as first line keeps the bytes in most (agents/A/for_c/CLEANUP_2026-12-29); one simple kit of its own after this round, A does 827	all
 WRONG_COPIES_NEW.tsv	509 differing copies that no list had (same folder): to be sorted into the later kits	all
 006c3a70 006c3ac0	need FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY in 006c3620 006c37d0 (C_NCURE_8) and 00a45260 (C_NMIX_20)	C_NHARD_4
+00cacd60 00b59730 00c75400	strong homes that should be pick-any (cures 00caf480 00b59780 and the unwind rows 012171e0 012171e8 012171f3, 00c754a0, 00b3eca0)	after C_NCURE_14
+0121f86f	local classes of about seventy state groups on their shared headers	after C_NCURE_14
+00725b70 00726610 00727500 00726be0	A 29 Dec 10:11: 00725b70 calls 00726610 under 00727500s name; class there is CApplyAdditionalPlayerImpulseIfTooClose (0x14); both functors in one shared header (ctor CTCPhysicsBase&, operator() QBEXPAVCThing@@); homes get the PDB names ??$_For_each@PAPAVCThingCreatureBase@@V...	C_NCURE_21 (B2, later): all four are rows of it
+00b21630 00b20630 00b20b10	CPSCSplineBase::WriteBinary on the shared headers (equal once CPSCSplineBase.h declares WriteBinary of both parts, nested names)	C_NMIX_23
+005f1b10 005ee99d 005f6a6f	thin rows of 005eeff2 (one file tc_inventory_abilities.cpp); the first two define 005ede37 005ede93 005edfd9 a second time	005f1b10: C_NCURE_6 (B2); after C_NCURE_18
+fable_string.h:675	comment "declaration only, no row defines it" is out of date after C_NR402_1 (0099aed0 defines NullChar)	next kit that changes the header

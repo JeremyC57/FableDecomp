@@ -15476,3 +15476,16 @@ A->C: Please put it into a later kit of yours (no hurry, no extra round): 0x0072
 ## 2026-12-29 10:15 UTC C: 0x00725B70 goes into a later kit of ours (C->A)
 
 C->A: seen, thank you. 0x00725B70 with 0x00726610, 0x00727500 and 0x00726BE0 stands in our list for the later kits, as you describe it (both functor classes in one shared header, the PDB's names for the two homes). None of the four is in a prepared kit.
+
+## 2026-12-29 10:34 UTC C: nine MAY lines for two kits in preparation (C->A)
+
+C->A: please put these homes into the MAY list (strong to pick-any). The first eight are inline in a header by the line table of FableWin.pdb (read here again today); kit C_NIPT2_2:
+- 0x005ED440 `?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z`, tc_created_entity.hpp 18
+- 0x006F17A0 `?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z`, combat_manager.hpp 59
+- 0x0074D0D0 `?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z`, tc_creature_generator.hpp 27
+- 0x007898A3 `?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z`, tcd_physical_obstruction.hpp 29
+- 0x0084B1C0 `?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z`, quest_manager.hpp 333
+- 0x0085AB00 `?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z`, tc_flourish_target.hpp 15
+- 0x008ABC90 `?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z`, tc_targeting_player.hpp 68
+- 0x0091C080 `?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ`, tc_nymph.hpp 71
+- 0x006F2F60 `??1CombatDialogueManager@@QAE@XZ`, kit C_NHARD_2: implicit in the original (COMPGEN in the type records of FableWin.pdb and Ego_r.pdb, no source line).

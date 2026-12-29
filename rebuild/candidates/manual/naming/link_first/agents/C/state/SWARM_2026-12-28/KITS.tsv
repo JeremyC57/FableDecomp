@@ -4,15 +4,16 @@ C_NR407_1	1	build	-	Prepared, texts accepted. Refresh the patch on the head firs
 C_NFAULT_1	1	build	-	6 rows, texts accepted. After it three bindings have no user (00cd3ef0, 013d2838, 0143e920): name them for main.
 C_NCURE_8	1	build	C_NR407_1	91 rows, texts accepted; must stand on the landed C_NR407_1.
 C_NR402_3	1	build	-	55 rows, texts accepted at 08:20; README sentence list there. ehconf.py ends with a traceback on 0122ad60: use the copy in the kit folder that skips this row.; ehconf: use lanes/CB1/v12/nr3/k0/ehconf_x.py; CEngineLandscapeMap.h: if C_NTEXT_10 has landed take v12/nr3/k0/lp/CEngineLandscapeMap.h.after_C_NTEXT_10.diff (OVERLAP.tsv)
-C_NHEAD_5	1	build	-	68 rows, answers in swarm/yes/C_NHEAD_5.txt.
-C_NR407_5	1	build	-	35 rows, 00bd8b30 and two new rows 0075f6a0 and 00b15bb0; the bytes column of the two new rows is filled from OUR compiled object once it equals Fable.exe (owner 06:46), for these two only.
+C_NHEAD_5	1	build	-	73 rows, answers in swarm/yes/C_NHEAD_5.txt.
+C_NR407_5	1	build	-	37 rows and two new rows 0075f6a0 and 00b15bb0; the bytes column of the two new rows is filled from OUR compiled object once it equals Fable.exe (owner 06:46), for these two only.
 C_NR3P3_2	2	gate	-	Built and accepted, sha 6d4d59b13004c556975f011ff0235d755342cab7 (built on 5439169436). Its lanes/CB2/run_C_NR3P3_2/lv is EMPTY: fill it by the lane's own step (HOWTO) before headcmp and the gate, then exekit again. If the head comparison shows a changed file, build again.
 C_NR408_1	2	gate	-	Built and accepted, sha 454baf3cc70ec09ce6956ebd0f1fdf651f54f036, exekit 26 of 26. Step 6b names two outside copies (007f2dc0 007f3e90), accepted by main for exactly these two.
 C_NTEXT_10	2	build	-	118 rows; prekit.ok (15 lines) and selfdef.ok (16 lines) approved. Texts changed by the shared-header try: research/hdrtry. The C_NSOUND_2 of machine 2 waits for this kit (PKCStaticQueue.h).; CEngineLandscapeMap.h: if C_NR402_3 has landed drop this kit's change to it (OVERLAP.tsv)
 C_NR3P3_1	2	build	-	46 rows, prekit.ok in place; after-build steps in the state file (THIRD ROUND). Texts changed by the shared-header try: research/hdrtry.
 C_COMPDELETE_1	2	build	-	18 rows. Chain again on the head first; pairhome, pairbind, twoname and eclose were not run yet: they need the built objects. finish_wait.sh is out of date: do not start it.
+C_NCURE_18	2	build	C_COMPDELETE_1	69 rows after the cure; texts read and accepted
 C_MESHCHUNK_1	2	build	-	17 rows, texts accepted. C_WCURE_13 waits for it.
-C_NR402_1	2	build	-	51 rows, texts accepted at 08:20; 004615fb is on the MAY list since 08:19.
+C_NR402_1	2	build	-	53 rows, texts accepted at 08:20 and 10:3x (NullChar); OPTION_S needs "0122a550 0099aed0", step 4w with DATUM_WITNESSES.tsv; 004615fb is on the MAY list since 08:19.
 C_CPPFORM_1	2	build	-	24 rows, texts accepted.
 C_NIPT2_1	2	build	-	63 rows, texts accepted 07:42. C_NIPT2_2 waits for it.
 C_NGDEL_1	2	build	-	69 rows; MAY lines are there; 0072c6e0 may have changed by the shared-header try (research/hdrtry).
