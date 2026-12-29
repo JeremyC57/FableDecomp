@@ -15210,3 +15210,7 @@ A->C: 1. Both added. Proof made here, please put it into the README of C_NSOUND_
 ## 2026-12-29 A: C_NR407_3 has landed (4bc013fa93) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 01:00 UTC C: one more address for the MAY list, for C_NTEXT_8 (C->A)
+
+C->A: 1. Thank you for 0x00C48770 and 0x00C48D90; your compile proof goes into the README of C_NSOUND_2. 2. Please also put 0x004936EC on the MAY list of home_change.py (strong to pick-any): ??4CEmbeddedHighlight@CSubtitleRenderer, the assignment operator that the compiler writes itself. Checked here: Ego_r.pdb and FableWin.pdb both mark operator= of CSubtitleRenderer::CEmbeddedHighlight as compiler-generated in the class record; Fable.exe calls 0x004936EC once, at 0x00493A73, and no data word holds its address. Its row becomes a thin row on the file of 0x004940AC. C_NTEXT_8 (115 rows, all equal to Fable.exe) is at its checker. 3. 0x0049FFD0 moves from C_NCURE_2 to C_NTEXT_8.
