@@ -1,242 +1,73 @@
-// behaviour copy of STLport __unguarded_insertion_sort_aux over the CVectorMap<pair<long, long>, CEngineTextureDecal> entries @ 0x00BEE840
+// Links the row's object: std::__unguarded_insertion_sort_aux over pair<pair<long, long>, CEngineTextureDecal>. Every element from first to last, in order, is handed to
+// __unguarded_linear_insert (bound here) with a copy of itself, blends and all; the callee owns the copy.
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-#include <new>
-// Behaviour model of the CVectorMap<pair<long, long>, CEngineTextureDecal> STLport helpers (the entry is a two-long
-// key plus a decal owning a heap vector of blend descriptors; copies deep-copy it, the by-value temporaries free it).
-static int g_mallocs = 0, g_frees = 0;
-static void* TestMalloc(unsigned int n) { ++g_mallocs; return std::malloc(n); }
-static void TestFree(void* p) { if (p) { ++g_frees; std::free(p); } }
-
-class CCompositeBlendDesc {
-public:
-    unsigned int TextureIndex;
-    int          BlendType;
-    unsigned int DiffuseColour;
-    unsigned int SpecularColour;
-};
-class CBlendVector {                         // STLport vector<CCompositeBlendDesc> stand-in
-public:
-    CCompositeBlendDesc* _M_start;
-    CCompositeBlendDesc* _M_finish;
-    CCompositeBlendDesc* _M_end_of_storage;
-    CBlendVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    CBlendVector(const CBlendVector& x) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { Assign(x); }
-    ~CBlendVector() { TestFree(_M_start); }
-    CBlendVector& operator=(const CBlendVector& x) { if (this != &x) { TestFree(_M_start); _M_start = _M_finish = _M_end_of_storage = 0; Assign(x); } return *this; }
-    void Assign(const CBlendVector& x)
-    {
-        unsigned int n = (unsigned int)(x._M_finish - x._M_start);
-        _M_start = n ? (CCompositeBlendDesc*)TestMalloc(n * sizeof(CCompositeBlendDesc)) : 0;
-        for (unsigned int i = 0; i < n; ++i) _M_start[i] = x._M_start[i];
-        _M_finish = _M_start + n;
-        _M_end_of_storage = _M_finish;
-    }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-};
-class CEngineTextureDecal {
-public:
-    long OriginalTextureIndex;
-    long DecalID;
-    CBlendVector OverlaidBlends;
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair() : first(), second() { }
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-    pair(const pair& o) : first(o.first), second(o.second) { }
-};
-template <class T1, class T2> inline bool operator<(const pair<T1, T2>& x, const pair<T1, T2>& y)
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    return x.first < y.first || (!(y.first < x.first) && x.second < y.second);
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-typedef pair<long, long> CDecalKey;
-typedef pair<CDecalKey, CEngineTextureDecal> CDecalEntry;
-struct CDecalEntryLess {
-    bool operator()(const CDecalEntry& a, const CDecalEntry& b) const { return a.first < b.first; }
-    bool operator()(const CDecalKey& a, const CDecalEntry& b) const { return a < b.first; }
-};
-
-// fixture: entry i gets key (k0[i], k1[i]), OriginalTextureIndex i, DecalID 10 * i and (i % 3) + 1 blends 100 * i + j
-static CDecalKey g_key[64];
-static void Fill(CDecalEntry& e, long k0, long k1, int i)
+extern "C" void __cdecl free(void* p)
 {
-    e.first.first = k0;
-    e.first.second = k1;
-    g_key[i] = e.first;
-    e.second.OriginalTextureIndex = i;
-    e.second.DecalID = 10 * i;
-    CBlendVector v;
-    unsigned int n = (unsigned int)(i % 3) + 1;
-    v._M_start = (CCompositeBlendDesc*)TestMalloc(n * sizeof(CCompositeBlendDesc));
-    for (unsigned int j = 0; j < n; ++j) { v._M_start[j].TextureIndex = 100 * i + j; v._M_start[j].BlendType = i; v._M_start[j].DiffuseColour = 0; v._M_start[j].SpecularColour = 0; }
-    v._M_finish = v._M_end_of_storage = v._M_start + n;
-    e.second.OverlaidBlends = v;
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
-static const long kK0[40] = { 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4,
-                              6, 2, 6, 4, 3, 3, 8, 3, 2, 7, 9, 5, 0, 2, 8, 8, 4, 1, 9, 7 };
-static const long kK1[40] = { 7, 2, 9, 1, 0, 4, 6, 3, 8, 5, 1, 7, 2, 9, 6, 0, 4, 3, 8, 5,
-                              2, 7, 1, 9, 6, 4, 0, 8, 3, 5, 7, 1, 2, 9, 4, 6, 8, 0, 3, 5 };
-static void Setup(CDecalEntry* a, int n) { for (int i = 0; i < n; ++i) Fill(a[i], kK0[i], kK1[i], i); }
-static bool Intact(const CDecalEntry& e)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Desc { unsigned long w[4]; };
+struct Vec { char *first, *last, *end; };
+struct Elem { long Key, Key2; long Texture, Id; Vec Blends; };
+static int g_descs = 0;
+extern "C" Desc* __fastcall DescCopy(Desc* self, int, const Desc* other) { ++g_descs; *self = *other; return self; }   // 0x005BAA49
+static void Make(Elem& e, unsigned long seed, int blends)
 {
-    long i = e.second.OriginalTextureIndex;
-    if (i < 0 || i >= 64 || e.second.DecalID != 10 * i) return false;
-    if (e.first.first != g_key[i].first || e.first.second != g_key[i].second) return false;
-    const CBlendVector& v = e.second.OverlaidBlends;
-    if (v.size() != (unsigned int)(i % 3) + 1) return false;
-    for (unsigned int j = 0; j < v.size(); ++j) if (v._M_start[j].TextureIndex != (unsigned int)(100 * i + j)) return false;
+    int i; e.Key = seed + 7; e.Key2 = seed + 8; e.Texture = seed; e.Id = seed + 1; e.Blends.first = e.Blends.last = e.Blends.end = 0;
+    if (blends) { e.Blends.first = (char*)malloc(blends * 16); e.Blends.last = e.Blends.end = e.Blends.first + blends * 16; }
+    for (i = 0; i < blends * 4; ++i) ((unsigned long*)e.Blends.first)[i] = seed * 100 + i;
+}
+static bool Is(const Elem& e, unsigned long seed, int blends)        // the values of Make in a block of their own size
+{
+    int i; if (e.Key != (long)seed + 7 || e.Key2 != (long)seed + 8 || e.Texture != (long)seed || e.Id != (long)seed + 1) return false;
+    if (e.Blends.last != e.Blends.first + blends * 16 || e.Blends.end != e.Blends.last) return false;
+    if (blends ? !IsBlock(e.Blends.first, blends * 16) : e.Blends.first != 0) return false;
+    for (i = 0; i < blends * 4; ++i) if (((unsigned long*)e.Blends.first)[i] != seed * 100 + i) return false;
     return true;
 }
-static bool AllIntact(const CDecalEntry* a, int n)
+struct Less { char none; };
+extern "C" void __fastcall Row(Elem* first, Elem* last, Elem* type, Less compare);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@16=??$__unguarded_insertion_sort_aux@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@00V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z")
+#pragma comment(linker, "/alternatename:??0CCompositeBlendDesc@@QAE@ABV0@@Z=@DescCopy@12")
+static Elem *g_items; static int g_calls = 0;
+static const int g_blends[4] = { 2, 0, 1, 3 };
+static void Insert(Elem* last, Elem& value)
 {
-    int seen[64];
-    std::memset(seen, 0, sizeof(seen));
-    for (int i = 0; i < n; ++i) {
-        if (!Intact(a[i])) return false;
-        if (seen[a[i].second.OriginalTextureIndex]++) return false;
-    }
-    return true;
+    CHECK(last == g_items + g_calls && Is(value, 10 * (g_calls + 1), g_blends[g_calls]) && (g_blends[g_calls] == 0 || value.Blends.first != last->Blends.first));
+    if (value.Blends.first) free(value.Blends.first);
+    ++g_calls;
 }
-static bool Sorted(const CDecalEntry* a, int n)
-{
-    for (int i = 1; i < n; ++i) if (a[i].first < a[i - 1].first) return false;
-    return true;
-}
-
-// the reconstructed STLport bodies (and their callees)
-struct __false_type { };
-template <class I1, class I2> inline void iter_swap(I1 a, I2 b) { CDecalEntry tmp = *a; *a = *b; *b = tmp; }
-template <class R, class T, class C> void __unguarded_linear_insert(R last, T val, C comp)
-{
-    R next = last;
-    --next;
-    const CDecalKey key = val.first;
-    while (comp(key, *next)) {
-        *last = *next;
-        last = next;
-        --next;
-    }
-    last->first = key;
-    last->second = val.second;
-}
-template <class I1, class I2> I2 copy_backward(I1 first, I1 last, I2 result)
-{
-    for (int n = (int)(last - first); n > 0; --n) *--result = *--last;
-    return result;
-}
-template <class R, class T, class C> void __linear_insert(R first, R last, T val, C comp)
-{
-    if (comp(val, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = val;
-    }
-    else
-        __unguarded_linear_insert(last, val, comp);
-}
-template <class R, class C> void __insertion_sort(R first, R last, C comp)
-{
-    if (first == last) return;
-    for (R i = first + 1; i != last; ++i)
-        __linear_insert(first, i, CDecalEntry(*i), comp);
-}
-template <class R, class T, class C> void __unguarded_insertion_sort_aux(R first, R last, T*, C comp)
-{
-    for (R i = first; i != last; ++i)
-        __unguarded_linear_insert(i, T(*i), comp);
-}
-template <class R, class T, class C> R __unguarded_partition(R first, R last, T pivot, C comp)
-{
-    for (;;) {
-        while (comp(*first, pivot)) ++first;
-        --last;
-        while (comp(pivot, *last)) --last;
-        if (!(first < last)) return first;
-        iter_swap(first, last);
-        ++first;
-    }
-}
-template <class R, class D, class T, class C> void __adjust_heap(R first, D hole, D len, T val, C comp)
-{
-    D top = hole;
-    D second = 2 * hole + 2;
-    while (second < len) {
-        if (comp(*(first + second), *(first + (second - 1)))) second--;
-        *(first + hole) = *(first + second);
-        hole = second;
-        second = 2 * (second + 1);
-    }
-    if (second == len) { *(first + hole) = *(first + (second - 1)); hole = second - 1; }
-    D parent = (hole - 1) / 2;
-    while (hole > top && comp(*(first + parent), val)) {
-        *(first + hole) = *(first + parent);
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    *(first + hole) = val;
-}
-template <class R, class C, class T, class D> void __make_heap(R first, R last, C comp, T*, D*)
-{
-    if (last - first < 2) return;
-    D len = (D)(last - first);
-    D parent = (len - 2) / 2;
-    for (;;) {
-        __adjust_heap(first, parent, len, T(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
-template <class T> static T* ucopy(T* first, T* last, T* result)
-{
-    for (; first != last; ++first, ++result) new (result) T(*first);
-    return result;
-}
-class CDecalVector {
-public:
-    CDecalEntry* _M_start;
-    CDecalEntry* _M_finish;
-    CDecalEntry* _M_end_of_storage;
-    CDecalVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CDecalVector() { _M_clear(); }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_clear() { for (CDecalEntry* p = _M_start; p != _M_finish; ++p) p->~CDecalEntry(); TestFree(_M_start); }
-    void _M_insert_overflow(CDecalEntry* position, const CDecalEntry& x, const __false_type&, unsigned int fill_len, bool atend)
-    {
-        const unsigned int old_size = size();
-        const unsigned int len = old_size + (old_size < fill_len ? fill_len : old_size);
-        CDecalEntry* new_start = len ? (CDecalEntry*)TestMalloc(len * sizeof(CDecalEntry)) : 0;
-        CDecalEntry* new_finish = ucopy(_M_start, position, new_start);
-        if (fill_len == 1) { new (new_finish) CDecalEntry(x); ++new_finish; }
-        else for (unsigned int n = fill_len; n > 0; --n, ++new_finish) new (new_finish) CDecalEntry(x);
-        if (!atend) new_finish = ucopy(position, _M_finish, new_finish);
-        _M_clear();
-        _M_start = new_start; _M_finish = new_finish; _M_end_of_storage = new_start + len;
-    }
-    void push_back(const CDecalEntry& x)
-    {
-        if (_M_finish != _M_end_of_storage) { new (_M_finish) CDecalEntry(x); ++_M_finish; }
-        else _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
-
+// the types of the callee's name
+class CEngineTextureDecal { long w[5]; };
+template <class K, class V> class CKeyPairCompareLess { char none; };
+namespace std { template <class A, class B> struct pair { A first; B second; };
+template <class I, class T, class C> void __fastcall __unguarded_linear_insert(I last, T value, C compare); }
+typedef std::pair<std::pair<long, long>, CEngineTextureDecal> TEntry; typedef CKeyPairCompareLess<std::pair<long, long>, CEngineTextureDecal> TLess;
+template <> void __fastcall std::__unguarded_linear_insert(TEntry* last, TEntry value, TLess) { Insert((Elem*)last, (Elem&)value); }      // 0x00BEE320
 int main()
 {
-    int ok = 1;
-    CDecalEntryLess comp;
-    (void)comp;
-
-    {
-        CDecalEntry b[40];
-        Setup(b, 40);
-        iter_swap(b, b + 32);                                  // the unguarded pass needs the minimum key (0, 2) in the prefix
-        __insertion_sort(b, b + 16, comp);
-        __unguarded_insertion_sort_aux(b + 16, b + 40, (CDecalEntry*)0, comp);
-        if (!Sorted(b, 40) || !AllIntact(b, 40)) ok = 0;
-    }
-    if (g_mallocs != g_frees) ok = 0;                     // every blend block freed exactly once
-    if (ok) std::printf("00bee840_TEST PASS\n");
-    else { std::printf("00bee840_TEST FAIL\n"); return 1; }
+    Elem e[4]; Less less = { 0 }; int i, live; g_items = e;
+    for (i = 0; i < 4; ++i) Make(e[i], 10 * (i + 1), g_blends[i]);
+    live = Live();
+    Row(e, e, 0, less); CHECK(g_calls == 0);
+    Row(e, e + 4, 0, less); CHECK(g_calls == 4 && g_descs == 6 && Live() == live && g_wrong == 0);
+    for (i = 0; i < 4; ++i) CHECK(Is(e[i], 10 * (i + 1), g_blends[i]));
+    g_calls = 0; Row(e, e + 1, 0, less); CHECK(g_calls == 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00bee840_TEST PASS\n");
     return 0;
 }

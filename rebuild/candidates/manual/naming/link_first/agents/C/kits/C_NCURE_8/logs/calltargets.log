@@ -1,0 +1,5 @@
+stand-in 006c3620 -> 006c3ac0 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletal | home self ?Reset@CCountedPointer_006c3a70@@QAEXPAX@Z
+stand-in 006c37d0 -> 006c3ac0 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletal | home self ?Reset@CCountedPointer_006c3a70@@QAEXPAX@Z
+stand-in 00728d10 -> 00722130 ??$__destroy_aux@PAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorp | home self ?DestroyAux_SNestedVectorRecord10_00722130@@YIXPAUSNestedVectorRecord1
+stand-in 0097fea0 -> 007923c0 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@ | home self ?GetDef_007923c0@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPoi
+CALLTARGETS C_NCURE_8: 1063 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

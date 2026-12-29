@@ -1,0 +1,5 @@
+004118c0	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+005cc10e	??$GetSubDef@VCCarryableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCarryableDef@@@@@Z
+00660e23	??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z

@@ -25,7 +25,7 @@
 //   temporary before the other arguments are pushed); the village-member GetTC is a statement whose result is unused (the default GetTC
 //   body stores the HasTC bit, 0x0097FFEF, into the byte the `moving` flag reuses); the speech retry loop is
 //   `do { ..; if (speech != RETRY) break; yield; } while (!IsStopping()); if (speech == RETRY) stop` -- c2 threads the retest away, and a
-//   for(;;) / while form nested in the outer loop is rotated (the call duplicated); the outer loop is a do-while on AI_ACTION_RUNNING (a
+//   for(;;) / while form nested in the outer loop is rotated (the call duplicated); the outer loop is a do-while on AI_ACTION_IN_PROGRESS (a
 //   for(;;) with a bottom break loses retail's aligned loop head, `jmp` over `lea ebx,[ebx]` at 0x0097FFD8); last_yell_frame is initialised
 //   before frames_between_yells (its store is scheduled between the fild and the fmul, 0x0097FFBC).
 // Layout: shared headers plus the chunk 2015 overlay (hdr/README.md): new CThingFilter_HasScriptedControl / CMessageEventDef /
@@ -34,6 +34,10 @@
 // NF95 2026-11-19 (q11285): the NSpeechGainManager::EDialogueLayer enumerators are the PDB names (engine/NSpeechGainManager.h;
 //   Ego_d.pdb LF_FIELDLIST 0x14C96, installed-game header_enums.csv): DIALOGUE_LAYER_FOREGROUND 0, _MIDGROUND 1, _BACKGROUND 2, _LAST 3;
 //   were the stand-ins DIALOGUE_LAYER_0 / _1 / _2 / _NONE / _COUNT or a bare cast.
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // ??_G 0x004D6931 is size code
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26   // 0x007923C0: Get, then SetDynamicCast
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD   // 0x007923C0 reads the handle again
+#define FABLE_RETAIL_CTHINGCOMPARE_NEAREST_AICREATURE_SIZE_BODY   // 0x0065DA97 is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -93,7 +97,10 @@
 #define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_REPORTCRIMES
+#define FABLE_RETAIL_NSPEECHGAINMANAGER_ACTIVEDIALOGUEINFO
 #include "fable_string.h"
+#include "engine/EAIAction.h"
+#include "engine/NSpeechGainManager.h"
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
@@ -121,31 +128,26 @@
 #include "engine/CTCEntityEvents.h"
 #include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 #include "engine/CExpressionDef.h"
+#include "engine/EMovementType.h"
+#include "engine/EOpinionPostDeedType.h"
 #include "engine/EOpinionDeedType.h"
 #include "engine/CTCHeroOpinionDeedLog.h"
 #include "engine/CTCCreatureOpinionOfHero.h"
 
-// The header's MS forward enums; the enumerator names are descriptive (the PDB name sets on disk carry no enumerators), the values
-// are the retail constants (the landed AIAction rows' spellings for EAIActionReturn / EAIActionRepeat / EMovementType).
-enum EAIActionReturn { AI_ACTION_STOPPING = 1, AI_ACTION_DONE = 2, AI_ACTION_ABORTED = 3, AI_ACTION_RUNNING = 4 };
-enum EAIActionRepeat { AI_ACTION_REPEAT_POLL = 2 };
-enum EMovementType { MOVEMENT_RUN = 5 };
-enum EOpinionPostDeedType { OPINION_POST_DEED_TYPE_1 = 1 };
-namespace NSpeechGainManager { enum EDialogueLayer { DIALOGUE_LAYER_MIDGROUND = 1 }; }
 // Ego_r.pdb / FableWin.pdb ?StopSpeaking@NCreatureAI@@YIXAAVCThingCreatureBase@@@Z (free __fastcall; the creature in ecx, 0x0098013D).
 namespace NCreatureAI { void __fastcall StopSpeaking(CThingCreatureBase& creature); }   // 0x00864580
 
 EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector position, unsigned long crime_handle, bool unused_flag)
 {
-    EAIActionReturn result = AI_ACTION_ABORTED;
+    EAIActionReturn result = AI_ACTION_FAILED;
     CThingAICreature* guard = 0;
     CDefPointer<const CMessageEventDef> message_def;
     if (!PeekDefinitionManager().GetDef("STANDARD_MESSAGE_EVENT_YELL_FOR_HELP", &message_def))
-        return AI_ACTION_ABORTED;
+        return AI_ACTION_FAILED;
     if (!PeekThingSearchTools().GetPBestLeafThing(
             GFFilter_Bind2(std::not1(CThingFilter_HasScriptedControl(true)), CThingFilter_AICreatureHasProperty(3)),
             CThingCompare_Nearest(GetCreature().PeekPos()), &guard))
-        return AI_ACTION_ABORTED;
+        return AI_ACTION_FAILED;
     CIntelligentPointer<CThingAICreature> p_guard(guard);
     long last_yell_frame = 0x80000000;
     long frames_between_yells = (long)(message_def->Lifespan * 0.8f);
@@ -156,13 +158,13 @@ EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector p
         CTCVillage* village = village_member->GetPVillage();
         if (village) {
             if (village->IsHeroEnemyBecauseOfCrime()) {
-                result = AI_ACTION_DONE;
+                result = AI_ACTION_FINISHED;
                 break;
             }
             bool moving = false;
-            result = AIAction_MoveToThingProximity(AI_ACTION_REPEAT_POLL, p_guard, 2.0f, moving, MOVEMENT_RUN, true, false,
+            result = AIAction_MoveToThingProximity(ACTION_REPEAT_CALLBACK, p_guard, 2.0f, moving, AI_MOVEMENT_RUNNING, true, false,
                                                    true, true, 0.0f);
-            if (!spoken && moving && (result == AI_ACTION_RUNNING || result == AI_ACTION_DONE)) {
+            if (!spoken && moving && (result == AI_ACTION_IN_PROGRESS || result == AI_ACTION_FINISHED)) {
                 spoken = true;
                 CTCTalk* talk;
                 if (GetCreature().GetTC(&talk)) {
@@ -175,7 +177,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector p
                     } while (!IsStopping());
                     if (speech == CTCTalk::SPEECH_PLAYBACK_FAILED_RETRY) {
                         NCreatureAI::StopSpeaking(GetCreature());
-                        return AI_ACTION_STOPPING;
+                        return AI_ACTION_TERMINATE_PROCESS;
                     }
                 }
             }
@@ -198,12 +200,12 @@ EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector p
                                 CTCHeroOpinionDeedLog* deed_log;
                                 hero->GetTC(&deed_log);
                                 deed_log->PostDeed(IsStillValid() ? OPINION_DEED_TYPE_APOLOGY_REFUSED : OPINION_DEED_TYPE_APOLOGY_ACCEPTED,
-                                                   hero->GetPos(), 0, &GetCreature(), OPINION_POST_DEED_TYPE_1, false, false, 0,
+                                                   hero->GetPos(), 0, &GetCreature(), OPINION_POST_DEED_TYPE_RECIPIENT, false, false, 0,
                                                    false, 0);
                                 if (!village->IsHeroCriminal() && GetCreature().GetPLastAttackedByCreature() == hero)
                                     GetCreature().ClearAttackedByCreature();
                             }
-                            return AI_ACTION_ABORTED;
+                            return AI_ACTION_FAILED;
                         }
                     }
                 }
@@ -214,8 +216,8 @@ EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector p
             GetWorld().GetMessageEventManager().AddMessage(*message_def, creature.GetPos(), &creature, p_guard.Get(), 0);
             last_yell_frame = CWorld::GetFrame();
         }
-    } while (result == AI_ACTION_RUNNING);
-    if (result != AI_ACTION_DONE)
+    } while (result == AI_ACTION_IN_PROGRESS);
+    if (result != AI_ACTION_FINISHED)
         return result;
     if (p_guard.Get()) {
         CTCVillageMember* guard_village_member;
@@ -230,5 +232,5 @@ EAIActionReturn CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp(C3DVector p
                 opinion->ReportAllCrimes(guard_opinion);
         }
     }
-    return AI_ACTION_DONE;
+    return AI_ACTION_FINISHED;
 }

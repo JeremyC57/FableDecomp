@@ -11,8 +11,6 @@
 // Model: the landed sibling SetSoulEffect 0x007BE05C (retail CThing / CTCBase / CIntelligentPointer headers, scoped pointer temporary);
 //   CThingMultiArrowShotDef::MultiArrowTrailEffect +0x44 (Ego_r.pdb).
 // B_STRONG_21 (2026-12-22): the row's own copy of 0x007BE7EA is replaced by the shared header's body, so the object emits the pick-any copy its home row emits.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -31,11 +29,14 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CTHING_GETTCDRIVER
+#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY           // 0x00410DE0
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_SHOTACCESSORS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004A96F0 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE (shared header) -- the copy of 0x004A96F0 has the bytes of its home with it
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
@@ -44,6 +45,19 @@
 #include "engine/CTCDParticleEmitter.h"
 #include "engine/ThingAlive.h"
 #include "engine/NThingShot_CTCShotDefinitionMultiArrow.h"
+// The member template's text (engine/CThing.h) as an inline specialisation: 0x004ACB50 is SPEED code in Fable.exe, a specialisation takes
+// the mode at its definition, the template the mode at the end of the file.
+template<> inline bool CThing::GetTCDriver<CTCDParticleEmitter>(CTCDParticleEmitter** result)
+{
+    if (HasTC(CTCDParticleEmitter::StatGetInterfaceType())) {
+        *result = static_cast<CTCDParticleEmitter*>(PTCDriver);
+        return true;
+    }
+    return false;
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 
 void NThingShot::CTCShotDefinitionMultiArrow::InitAttachedEffects()
 {

@@ -213,6 +213,13 @@ public:
     void SetGuardFollowingPlayer(CThingAICreature* guard);   // 0x0090C780
     CThingAICreature* GetGuardFollowingPlayer() { return reinterpret_cast<CIntelligentPointer<CThingAICreature>*>(GuardFollowingPlayer)->Get(); }
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED
+    // Opt-in (rows 0x0090C670, 0x0090C780): Ego_r.pdb / FableWin.pdb ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z and
+    // FableWin.pdb ?SetNextFrameToFollowPlayer@CTCVillage@@QAEXJ@Z (inline in retail: the store to +0xC8), with GuardFollowingPlayer as the
+    // Ego_r.pdb type. Not together with FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW. Same layout.
+    void SetGuardFollowingPlayer(CThingAICreature* guard);   // 0x0090C780
+    void SetNextFrameToFollowPlayer(long frame) { NextFrameToFollowPlayer = frame; }
+#endif
     FABLE_FORCEINLINE CDefPointer<const CVillageDef> GetPDef() const { return PDef; }   // FableWin ?GetPDef@CTCVillage@@QBE?AV?$CDefPointer@$$CBVCVillageDef@@@@XZ (inline)
 #ifdef FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEPEOPLE
     // Retail opt-in (chunk Q23, row 0x006C1250 CTCBuyableHouse::FrameUpdate, expanding IsHouseBeingUsed): FableWin.pdb
@@ -445,7 +452,12 @@ public:
     unsigned char    _pad_0xb5[0x3];                         // +0xb5
     float            InitialSecuritySweepRadius;             // +0xb8
     bool             TeacherTeaching;                        // +0xbc
+#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED
+    CIntelligentPointer<CThingAICreature> GuardFollowingPlayer;   // +0xbd
+    unsigned char    _pad_0xc5[0x3];                         // +0xc5
+#else
     unsigned char    GuardFollowingPlayer[0xb];              // +0xbd CIntelligentPointer<CThingAICreature>
+#endif
     long             NextFrameToFollowPlayer;                // +0xc8
     bool             LightActiveStateToChange;               // +0xcc
     unsigned char    _pad_0xcd[0x3];                         // +0xcd
@@ -484,6 +496,10 @@ public:
 public:
 #endif // FABLE_RETAIL_CTCVILLAGE_VSLOTS3
 };
+#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_SET_BODY
+// Nested opt-in (row 0x0090C670 CAIStateGroup_MinionGuardFollowPlayer::OnReplace, where retail expands it): the body of the row 0x0090C780, inline.
+inline void CTCVillage::SetGuardFollowingPlayer(CThingAICreature* guard) { GuardFollowingPlayer = guard; }
+#endif
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(286, sizeof(CTCVillage) == 0xe8);
 FABLE_STATIC_ASSERT_AT(287, offsetof(CTCVillage, TorchTasksUpdateFrame) == 0xc);

@@ -1,0 +1,13 @@
+??$_Destroy@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0@Z
+??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z
+??$__destroy@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V1@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V1@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@QAE@XZ
+??_G?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEPAXI@Z
+?IsNull@?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?deallocate@?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@QAEXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@I@Z

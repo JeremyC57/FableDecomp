@@ -1,5 +1,8 @@
 // Leaf: ?OnInitialActivate@CTCTavernTable@@UAEXXZ
 // B_STRONG_20 (2026-12-22): the row's own copy of the callee is replaced by the shared header's template body, so the object emits the pick-any copy its home row emits.
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29   // the pointer-constructor copy 0x0065E133 is size code
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // ??_G 0x0065D7BA is size code
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26   // vector<bool>::resize 0x00467686 is size code
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
 #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CCHARSTRING
@@ -34,6 +37,7 @@
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CRIGHTHANDEDSET
+#include "fable_compiler.h"
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"

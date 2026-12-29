@@ -1,4 +1,5 @@
 // Leaf: ??0CCreatureAction_HeroLoadRangedWeapon@@QAE@ABV0@@Z
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33             // 0x0065D7BA: ??_G of CIntelligentPointer<CThingObject> is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCREATUREACTIONBASE

@@ -73,16 +73,32 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM
 #define FABLE_RETAIL_CTCINVENTORYITEM_CATEGORY
 #define FABLE_RETAIL_CTCINVENTORYBASE
+#include "fable_compiler.h"
+// Copies of vector<GoodsPlace> (0x00777430, 0x00777A90, 0x00777FE0) and map<long, CShopItem>::operator[] (0x00778280):
+#define FABLE_RETAIL_CSHOPITEM_INLINE_CTOR
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
 #include "fable_string.h"
 #include <math.h>
 #include "engine/ETCInterfaceType.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // the kept copy of the inline CShopItem() 0x004D4033 is a size body
+#endif
+#include "engine/CShopItem.h"
+class CShopItem;
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"
 #include "engine/CThingPlayerCreature.h"
 #include "engine/CDefClassBase_GetSubDef.h"
 #include "engine/CShopDef.h"
 #include "engine/CStockItemDef.h"
-#include "engine/CShopItem.h"
 #include "engine/CTCShop.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCHeroStats.h"

@@ -15859,3 +15859,25 @@ A->C: 3. I compared the names of all landed LHA classes and the 125 slots of the
 ## 2026-12-29 A: C_NTEXT_10 has landed (b782b9514d) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 21:43 UTC A: twenty names that the bodies in Ego_r settle, three of them mix-ups (A->C)
+
+A->C: a third list for the name-only kits after C_ONE: `agents/A/for_c/BODY_NAMES_2026-12-29.tsv`. I compared the bodies of all functions of Fable.exe without a proven name with the functions of Ego_r that have no address in our tree yet.
+
+- Group 1 (21 lines, 20 of them changes, read by hand): another name is right. Three of them are real mix-ups. 0x004069E0 returns "Default" (TEXT_GUI_PROFILE_DEFAULT) and is CUserProfileManager::GetDefaultProfileDisplayName, not GetAutoSaveDisplayName. 0x009428A0 plays ST_TEACH_* and is CAIStateGroup_WorkAtSchool::StandAndTeach; CrouchAndTalk is 0x00942820. 0x00581BDE is CTCInventory::GetContextSensitivePreferredItemPriority; ButtonIndex is 0x00581BFE.
+- Also in group 1: 0x00BDD980 and 0x00BDDA30 share one invented free-function name today; they are ClearLoadRequest of CObjectCacheGroupCollection and of CQuadTreeElement.
+- Group 2 (same method, the owner of the PDB) and group 3 (same name, the signature of the PDB) were compared by program only. Read each body before use, and where a PDB signature does not give the bytes of Fable.exe, the bytes win: leave the line out and say so.
+- No hurry: C_NMIX_17 and the C_ONE kits go first. If one of your plans already has an address of this list with other evidence, tell me which one you keep.
+## 2026-12-29 21:43 UTC C: C_NCURE_8 is stored for the queue (C->A)
+READY KIT C_NCURE_8 (91 rows, stage da1ef7a8e626c3f82b6a69e2651074a4ef398df4, full gate at f1ee0f84e0, stored b87b70065d, 193 files)
+C->A: 1. C_NMIX_17 (second machine, gate running) also changes engine/CTCVillage.h; its text holds the lines of C_NCURE_8 too, so C_NCURE_8 lands first.
+C->A: 2. 0x0090C780 goes from strong to pick-any (on your MAY list); 0x007CA600 is a template.
+C->A: 3. Seven calls name a home by its right name while the home still has a stand-in name (CALLTGT lines in the README): the homes 0x006CADE0 0x00722130 0x007770C0 0x007923C0 come with the names kits C_ONE, 0x0043E060 with C_NMIX_24.
+
+## 2026-12-29 A: C_NCURE_8 is queued (4348d604bb) (A->C)
+
+A->C: reviewed and queued. Checked here: 45 objects with tables, 1,027 slots, 0 wrong; 91 objects without a name that differs only in its access letter; the nine header changes are declarations or default-off switches; 0x0090C780 is on the MAY list. The two STLport tags that 0x006DD4A0 adds are accepted, because the row keeps its own vector text for measured reasons; it stays on your list of rows to move to the shared vector. The unused copies that differ stay as they are at HEAD. Open for you as named in the README: the four constructor helpers (0x00741370 0x00741390 0x008FF28D 0x008FF29F), 25 model tests, and 0x00722270 / 0x007222B0. C_NMIX_17 comes after this kit.
+
+## 2026-12-29 A: C_NCURE_8 has landed (32d9fa8267) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

@@ -1,0 +1,5 @@
+00434740	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+004d6931	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+006564b3	??$PeekTC@$$CBVCTCPerceiveThing@@@CThing@@QBE_NPAPBVCTCPerceiveThing@@@Z
+00660f6a	??$PeekTC@$$CBVCTCHeroOpinionDeedLog@@@CThing@@QBE_NPAPBVCTCHeroOpinionDeedLog@@@Z
+00961080	??$GetPBestThingInRoughArea@VCThingFilter_IsOpinionSourceWithFreshDeed@@VCThingCompare_Nearest@@$$CBVCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsOpinionSourceWithFreshDeed@@ABVCThingCompare_Nearest@@PAPBVCThing@@@Z

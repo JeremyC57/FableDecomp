@@ -1,0 +1,13 @@
+# leaf ?CancelMove@CTCDivineWrath@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@_Rb_global@@SAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CCreatureInfoMap@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CCreatureInfoMap@@QBEAAU?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@@@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CCreatureInfoMap@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??Eiterator@CCreatureInfoMap@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CCreatureInfoMap@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CCreatureInfoMap@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+EQ	EQ	006ef410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@ABV0@@Z
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

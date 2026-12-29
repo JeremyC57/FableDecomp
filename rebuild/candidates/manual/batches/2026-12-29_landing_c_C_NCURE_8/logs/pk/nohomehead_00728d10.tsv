@@ -1,0 +1,17 @@
+??$_Construct@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V123@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@ABV123@@Z
+??$_Destroy@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@0@Z
+??$_Destroy@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@YIXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@Z
+??$max@I@std@@YIABIABI0@Z
+??0?$CArray@VCEngineTextureMorph@@@@QAE@ABV0@@Z
+??0CEngineTextureMorphSet@@QAE@ABV0@@Z
+??0CMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@QAE@ABV012@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VCEngineTextureMorph@@@@QAE@XZ
+??1CEngineTextureMorphSet@@QAE@XZ
+??1CMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@QAE@XZ
+??_GCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@QAEPAXI@Z
+?_M_clear@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@IAEXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@00@Z
+?allocate@?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@QAEPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@I@Z
+?deallocate@?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@QAEXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@I@Z
+?size@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QBEIXZ

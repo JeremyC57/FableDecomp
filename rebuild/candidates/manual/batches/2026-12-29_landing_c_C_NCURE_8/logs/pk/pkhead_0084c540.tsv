@@ -1,0 +1,10 @@
+# leaf ??0CCreatureAction_DowseFire@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+EQ_AMBIG	EQ	0050f410	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006d4d10	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z
+EQ	EQ	0065d7d6	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z
+NEQ	NEQ	004d6931	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+EQ	EQ	0050f3a0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z
+EQ	EQ	0084b3e0	b,c	pickany	54	54	n	y	??_GCCreatureAction_DowseFire@@UAEPAXI@Z
+EQ	EQ	0084c510	b,c	strong	34	34	n	y	?Clone@CCreatureAction_DowseFire@@UBEPAVCCreatureActionBase@@XZ

@@ -1,107 +1,66 @@
-// Behaviour test for 0x006CB390 vector<CEngineTextureMorph>::_M_insert_overflow: the buffer grows to
-// size + max(size, n); the prefix is copied, one copy (n == 1) or n copies of x are constructed, the suffix is copied
-// unless atend, the old records are cleared (their blends and the buffer freed) and start/finish/end are reset.
+// Links the row's object: std::vector<CEngineTextureMorph>::_M_insert_overflow. A new block for size + max(size, n) elements takes the elements before the
+// position, n copies of the value and, unless atEnd, the elements behind it; the old elements, their blends and the old block are freed.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-
-static int g_blendFrees = 0;
-
-class CCompositeBlendDesc { public: unsigned int TextureIndex; int BlendType; unsigned int Diffuse; unsigned int Specular; };
-
-struct BlendVector {
-    CCompositeBlendDesc* Start;
-    CCompositeBlendDesc* Finish;
-    CCompositeBlendDesc* End;
-    BlendVector() : Start(0), Finish(0), End(0) {}
-    BlendVector(const BlendVector& x) : Start(0), Finish(0), End(0)
-    {
-        unsigned int n = (unsigned int)(x.Finish - x.Start);
-        Start = n != 0 ? (CCompositeBlendDesc*)std::malloc(n * sizeof(CCompositeBlendDesc)) : 0;
-        Finish = Start;
-        End = Start + n;
-        for (const CCompositeBlendDesc* p = x.Start; p != x.Finish; ++p) *Finish++ = *p;
-    }
-};
-
-class CEngineTextureMorph { public:
-    int         OriginalTextureIndex;
-    int         MorphID;
-    BlendVector Blends;
-};
-
-static CEngineTextureMorph* UninitCopy(CEngineTextureMorph* first, CEngineTextureMorph* last, CEngineTextureMorph* result)
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    CEngineTextureMorph* cur = result;
-    for (; first != last; ++first, ++cur) new (cur) CEngineTextureMorph(*first);
-    return cur;
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
-static CEngineTextureMorph* UninitFillN(CEngineTextureMorph* first, unsigned int n, const CEngineTextureMorph& x)
+extern "C" void __cdecl free(void* p)
 {
-    CEngineTextureMorph* cur = first;
-    for (; n > 0; --n, ++cur) new (cur) CEngineTextureMorph(x);
-    return cur;
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
-
-struct MorphVector {
-    CEngineTextureMorph* Start;
-    CEngineTextureMorph* Finish;
-    CEngineTextureMorph* End;
-    void Clear()                                         // the out-of-line _M_clear
-    {
-        for (CEngineTextureMorph* p = Start; p != Finish; ++p)
-            if (p->Blends.Start) { ++g_blendFrees; std::free(p->Blends.Start); }
-        if (Start) std::free(Start);
-    }
-    void InsertOverflow(CEngineTextureMorph* position, const CEngineTextureMorph& x, unsigned int fillLen, bool atend)
-    {
-        unsigned int oldSize = (unsigned int)(Finish - Start);
-        unsigned int len = oldSize + (oldSize < fillLen ? fillLen : oldSize);
-        CEngineTextureMorph* newStart = len != 0 ? (CEngineTextureMorph*)std::malloc(len * sizeof(CEngineTextureMorph)) : 0;
-        CEngineTextureMorph* newFinish = UninitCopy(Start, position, newStart);
-        if (fillLen == 1) {
-            if (newFinish) new (newFinish) CEngineTextureMorph(x);
-            ++newFinish;
-        } else
-            newFinish = UninitFillN(newFinish, fillLen, x);
-        if (!atend)
-            newFinish = UninitCopy(position, Finish, newFinish);
-        Clear();
-        Start = newStart; Finish = newFinish; End = newStart + len;
-    }
-};
-
-static CEngineTextureMorph Make(int index, int blends)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Desc { unsigned long w[4]; };
+struct Vec { char *first, *last, *end; };
+struct Elem { long Texture, Id; Vec Blends; };
+static int g_descs = 0;
+extern "C" Desc* __fastcall DescCopy(Desc* self, int, const Desc* other) { ++g_descs; *self = *other; return self; }   // 0x005BAA49
+static void Make(Elem& e, unsigned long seed, int blends)
 {
-    CEngineTextureMorph m;
-    m.OriginalTextureIndex = index; m.MorphID = index * 10;
-    if (blends) {
-        m.Blends.Start = (CCompositeBlendDesc*)std::malloc(blends * sizeof(CCompositeBlendDesc));
-        m.Blends.Finish = m.Blends.End = m.Blends.Start + blends;
-        for (int i = 0; i < blends; ++i) m.Blends.Start[i].TextureIndex = index * 100 + i;
-    }
-    return m;
+    int i; e.Texture = seed; e.Id = seed + 1; e.Blends.first = e.Blends.last = e.Blends.end = 0;
+    if (blends) { e.Blends.first = (char*)malloc(blends * 16); e.Blends.last = e.Blends.end = e.Blends.first + blends * 16; }
+    for (i = 0; i < blends * 4; ++i) ((unsigned long*)e.Blends.first)[i] = seed * 100 + i;
 }
-
+static bool Is(const Elem& e, unsigned long seed, int blends)        // the values of Make in a block of their own size
+{
+    int i; if (e.Texture != (long)seed || e.Id != (long)seed + 1) return false;
+    if (e.Blends.last != e.Blends.first + blends * 16 || e.Blends.end != e.Blends.last) return false;
+    if (blends ? !IsBlock(e.Blends.first, blends * 16) : e.Blends.first != 0) return false;
+    for (i = 0; i < blends * 4; ++i) if (((unsigned long*)e.Blends.first)[i] != seed * 100 + i) return false;
+    return true;
+}
+extern "C" void __fastcall Row(Vec* self, int, Elem* position, const Elem* value, const void* tag, unsigned int n, bool atEnd);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@28=?_M_insert_overflow@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@IAEXPAVCEngineTextureMorph@@ABV3@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??0CCompositeBlendDesc@@QAE@ABV0@@Z=@DescCopy@12")
 int main()
 {
-    MorphVector v; v.Start = v.Finish = v.End = 0;
-    CEngineTextureMorph a = Make(1, 1);
-    v.InsertOverflow(v.Finish, a, 1, true);              // empty: grow to 1
-    if (v.Finish - v.Start != 1 || v.End - v.Start != 1 || v.Start[0].OriginalTextureIndex != 1
-        || v.Start[0].Blends.Start == a.Blends.Start || v.Start[0].Blends.Start[0].TextureIndex != 100) { std::printf("006cb390_TEST FAIL\n"); return 1; }
-    CEngineTextureMorph b = Make(2, 2);
-    v.InsertOverflow(v.Finish, b, 1, true);              // grow to 2: old record cleared (one blends buffer freed)
-    if (v.Finish - v.Start != 2 || v.End - v.Start != 2 || g_blendFrees != 1 || v.Start[1].MorphID != 20
-        || v.Start[1].Blends.Finish - v.Start[1].Blends.Start != 2) { std::printf("006cb390_TEST FAIL\n"); return 1; }
-    CEngineTextureMorph c = Make(3, 0);
-    v.InsertOverflow(v.Start + 1, c, 3, false);           // insert 3 copies in the middle: grow to 2 + 3 = 5
-    if (v.Finish - v.Start != 5 || v.End - v.Start != 5 || g_blendFrees != 3
-        || v.Start[0].OriginalTextureIndex != 1 || v.Start[1].OriginalTextureIndex != 3 || v.Start[3].OriginalTextureIndex != 3
-        || v.Start[4].OriginalTextureIndex != 2 || v.Start[4].Blends.Start[1].TextureIndex != 201) { std::printf("006cb390_TEST FAIL\n"); return 1; }
-    v.Clear();
-    std::free(a.Blends.Start); std::free(b.Blends.Start);
+    static const int blends[4] = { 2, 0, 1, 3 };
+    static const struct { int size, spare, at, n; bool atEnd; } cases[] = { { 3, 0, 1, 1, false }, { 3, 1, 2, 5, false }, { 4, 0, 4, 1, true }, { 4, 0, 0, 1, false }, { 0, 0, 0, 1, true }, { 3, 6, 1, 2, true } };
+    int c, i; char tag = 0; Elem value; Make(value, 900, 2);
+    for (c = 0; c < 6; ++c) {
+        int size = cases[c].size, at = cases[c].at, n = cases[c].n, room = size + (size > n ? size : n), behind = cases[c].atEnd ? 0 : size - at, before = Live(), kept = 0;
+        Vec v = { 0, 0, 0 }; Elem* e = 0;
+        if (size) { e = (Elem*)malloc((size + cases[c].spare) * sizeof(Elem)); v.first = (char*)e; v.last = (char*)(e + size); v.end = (char*)(e + size + cases[c].spare); }
+        for (i = 0; i < size; ++i) Make(e[i], 10 * (i + 1), blends[i]);
+        Row(&v, 0, e + at, &value, &tag, n, cases[c].atEnd);
+        e = (Elem*)v.first;
+        CHECK(IsBlock(e, room * sizeof(Elem))); CHECK(v.last == (char*)(e + at + n + behind) && v.end == (char*)(e + room));
+        for (i = 0; i < at; ++i) { CHECK(Is(e[i], 10 * (i + 1), blends[i])); kept += blends[i] != 0; }
+        for (i = 0; i < n; ++i) { CHECK(Is(e[at + i], 900, 2)); CHECK(e[at + i].Blends.first != value.Blends.first); }
+        for (i = 0; i < behind; ++i) { CHECK(Is(e[at + n + i], 10 * (at + i + 1), blends[at + i])); kept += blends[at + i] != 0; }
+        CHECK(Live() == before + 1 + n + kept); CHECK(g_wrong == 0); CHECK(Is(value, 900, 2));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("006cb390_TEST PASS\n");
     return 0;
 }

@@ -1,4 +1,5 @@
 // Leaf: ??0CCreatureAction_DowseFire@@QAE@ABV0@@Z
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32      // 0x004D6931: ??_G of CIntelligentPointer<CThingAICreature> is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCREATUREACTIONBASE

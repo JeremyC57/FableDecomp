@@ -1,0 +1,5 @@
+??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@0@Z
+??$_Destroy@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@YAXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@Z
+??1?$_Vector_base@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ
+??_G?$CIVCountedPointer@VC3DAnimationTransitionState@@@@QAEPAXI@Z
+?deallocate@?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@QAEXPAV?$CIVCountedPointer@VC3DAnimationTransitionState@@@@I@Z

@@ -1,68 +1,59 @@
-// behaviour test for 0x006DCBF0 std::_Rb_tree::_M_insert [map<EDamageAttribute, CHeroStatIncreaseData>](x, y, v, w): the first node becomes root, leftmost and rightmost; a key below y (or a non-null x hint) links left of y and updates leftmost; w != 0 or a key not below y links right and updates rightmost; the value is copied through its copy constructor once per node; the count grows and the rebalance hook sees each new node with the header's root slot
+// Links the row's object: _M_insert of the tree of std::map<EDamageAttribute, CHeroStatIncreaseData>. A new node of 32 bytes goes to the left of y as the case
+// table of this test says, else to the right; the ends and the root of the header follow, the tree is rebalanced (bound here), the count grows by
+// one and the node is returned. The inner map is copied by its constructor (bound here).
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-typedef int Key;                          // the instantiation's key (compared with the key type's operator<)
-static int gCopies = 0;
-static int gRebalanced = 0;
-struct Value {                                 // stands for the value type: an out-of-line copy constructor
-    int Tag;
-    explicit Value(int t) : Tag(t) { }
-    Value(const Value& o) : Tag(o.Tag) { ++gCopies; }
-};
-struct Entry { Key first; Value second; Entry(Key k, int t) : first(k), second(t) { } };
-struct NodeBase { bool color; NodeBase* parent; NodeBase* left; NodeBase* right; };
-struct Node : NodeBase { Entry value; };
-static void Rebalance(NodeBase* x, NodeBase*& root)          // _Rebalance stand-in: records the call, keeps the shape
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if (x != 0 && root != 0) ++gRebalanced;
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-struct Tree {
-    NodeBase* header; unsigned int count;
-    static Key KeyOf(NodeBase* x) { return ((Node*)x)->value.first; }
-    NodeBase* Insert(NodeBase* x, NodeBase* y, const Entry& v, NodeBase* w)   // the function under test (STLport 4.6)
-    {
-        Node* z;
-        if (y == header || (w == 0 && (x != 0 || v.first < KeyOf(y)))) {
-            z = (Node*)std::malloc(sizeof(Node));
-            z->value.first = v.first;
-            new (&z->value.second) Value(v.second);
-            y->left = z;
-            if (y == header) { header->parent = z; header->right = z; }
-            else if (y == header->left) header->left = z;
-        } else {
-            z = (Node*)std::malloc(sizeof(Node));
-            z->value.first = v.first;
-            new (&z->value.second) Value(v.second);
-            y->right = z;
-            if (y == header->right) header->right = z;
-        }
-        z->parent = y; z->left = 0; z->right = 0;
-        Rebalance(z, header->parent);
-        ++count;
-        return z;
-    }
-};
+extern "C" void __cdecl free(void* p)
+{
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+struct Tree;
+struct Node { long Colour; Node *Up, *Left, *Right; long Key; };      // the value follows the key at +0x14
+struct Tree { Node* Header; unsigned int Count; long Compare; };
+static bool Empty(const Tree& t) { return t.Count == 0 && t.Header->Up == 0 && t.Header->Left == t.Header && t.Header->Right == t.Header; }
+extern "C" Node** __fastcall Row(Tree* self, int, Node** result, Node* x, Node* y, const long* value, Node* w);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@28=?_M_insert@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@2@0@Z")
+#pragma comment(linker, "/alternatename:??0?$map@W4EHeroExperienceStatCategory@@MU?$less@W4EHeroExperienceStatCategory@@@std@@V?$allocator@U?$pair@$$CBW4EHeroExperienceStatCategory@@M@std@@@3@@std@@QAE@ABV01@@Z=@MapCopy@12")
+#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_Rebalance")
+static int g_maps = 0, g_balanced = 0; static const void *g_to, *g_from, *g_node, *g_rootAt; static bool g_linked;
+extern "C" void* __fastcall MapCopy(void* self, int, const void* other) { ++g_maps; g_to = self; g_from = other; return self; }
+extern "C" void __cdecl Rebalance(Node* node, Node** root) { ++g_balanced; g_node = node; g_rootAt = root; g_linked = node->Up != 0 && node->Left == 0 && node->Right == 0; }
 int main()
 {
-    int fail = 0;
-    Tree t;
-    NodeBase* h = (NodeBase*)std::malloc(sizeof(Node));
-    h->color = false; h->parent = 0; h->left = h; h->right = h;
-    t.header = h; t.count = 0;
-    NodeBase* a = t.Insert(0, h, Entry((Key)20, 2), 0);               // empty tree: y == header
-    if (h->parent != a || h->left != a || h->right != a || a->parent != h || t.count != 1) fail |= 1;
-    NodeBase* b = t.Insert(0, a, Entry((Key)10, 1), 0);               // below y: left child, new leftmost
-    if (a->left != b || h->left != b || h->right != a || b->parent != a || t.count != 2) fail |= 2;
-    NodeBase* c = t.Insert(0, a, Entry((Key)30, 3), 0);               // not below y: right child, new rightmost
-    if (a->right != c || h->right != c || h->left != b || c->parent != a || t.count != 3) fail |= 4;
-    NodeBase* d = t.Insert(c, c, Entry((Key)25, 7), 0);               // x hint: left of y regardless of the compare
-    if (c->left != d || h->left != b || d->parent != c || t.count != 4) fail |= 8;
-    NodeBase* e = t.Insert(0, b, Entry((Key)5, 9), b);                // w != 0: right of y even for a smaller key
-    if (b->right != e || h->right != c || e->parent != b || t.count != 5) fail |= 16;
-    if (e->left != 0 || e->right != 0 || ((Node*)d)->value.second.Tag != 7 || Tree::KeyOf(d) != (Key)25) fail |= 32;
-    if (gCopies != 5 || gRebalanced != 5) fail |= 64;
-    if (fail) { std::printf("006dcbf0_TEST FAIL %d\n", fail); return 1; }
+    // the header as y: an empty tree
+    Node header, y, x, *made = 0; long value[4] = { 40, 1, 2, 3 }; int c; Tree t = { &header, 0, 0 };
+    header.Up = 0; header.Left = header.Right = &header;
+    CHECK(Row(&t, 0, &made, &header, &header, value, 0) == &made);
+    CHECK(IsBlock(made, 32) && made->Key == 40 && made->Up == &header && made->Left == 0 && made->Right == 0 && t.Count == 1);
+    CHECK(header.Up == made && header.Left == made && header.Right == made && g_maps == 1 && g_to == &made->Key + 1 && g_from == value + 1);
+    CHECK(g_balanced == 1 && g_node == made && g_rootAt == &header.Up && g_linked);
+    for (c = 0; c < 64; ++c) {                                       // y a node: x given or not, w given or not, the key less / equal / greater, y at an end or not
+        bool hasX = (c & 1) != 0, hasW = (c & 2) != 0, leftEnd = (c & 4) != 0, rightEnd = (c & 8) != 0; int key = 39 + (c >> 4); bool left; Node other;
+        if (key > 41) continue;
+        left = !hasW && (hasX || key < 40);
+        std::memset(&y, 0, sizeof(y)); y.Key = 40; y.Left = y.Right = &other; header.Up = &y; header.Left = leftEnd ? &y : &other; header.Right = rightEnd ? &y : &other;
+        value[0] = key; made = 0; t.Count = 7; g_balanced = g_maps = 0; g_linked = false;
+        CHECK(Row(&t, 0, &made, hasX ? &x : 0, &y, value, hasW ? &x : 0) == &made);
+        CHECK(IsBlock(made, 32) && made->Key == key && made->Up == &y && made->Left == 0 && made->Right == 0 && t.Count == 8);
+        CHECK(y.Left == (left ? made : &other)); CHECK(y.Right == (left ? &other : made)); CHECK(header.Up == &y);
+        CHECK(header.Left == (leftEnd ? (left ? made : &y) : &other)); CHECK(header.Right == (rightEnd ? (left ? &y : made) : &other));
+        CHECK(g_maps == 1 && g_to == &made->Key + 1 && g_from == value + 1); CHECK(g_balanced == 1 && g_node == made && g_rootAt == &header.Up && g_linked);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("006dcbf0_TEST PASS\n");
     return 0;
 }

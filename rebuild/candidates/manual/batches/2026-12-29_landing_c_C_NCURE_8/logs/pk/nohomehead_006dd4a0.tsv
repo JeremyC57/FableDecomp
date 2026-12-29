@@ -1,0 +1,14 @@
+??0?$_STLP_alloc_proxy@PAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@U12@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@1@PAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@1@@Z
+??0?$_Vector_base@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@1@@Z
+??0?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@std@@QAE@XZ
+??0?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@1@@Z
+??0CAttackHistoryCombo@@QAE@XZ
+??1?$_Vector_base@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+??1?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@QAE@XZ
+??1CAttackHistoryCombo@@QAE@XZ
+?begin@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEPAVCAttackHistoryCombo@@XZ
+?end@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEPAVCAttackHistoryCombo@@XZ
+?insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z
+?resize@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXIABVCAttackHistoryCombo@@@Z
+?size@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ

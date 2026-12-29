@@ -1,203 +1,101 @@
-// Behaviour test for 006cd890: src/006cd890.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature)
-#include "fable_compiler.h"
+// Links the row's object: the constructor of CGroundNavigatorExternalInterface. Its table, the creature (+4) and the width extension (+8): the float
+// at +0x30 of the creature's navigation definition, plus 0.1 for a creature whose byte at +0x10 is 2. The obstacle list of the creature goes once into AgentLists. The
+// lookup of the definition and the string functions are bound here.
 #include <cstdio>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature) -- the ground navigator's view of a creature: register the creature's navigation obstacle record in the global obstacle list (once), then take the radius from the creature's CCreatureNavigationDef sub-def, padded by 0.1 for creatures of kind 2
-// Leaf: ??0CGroundNavigatorExternalInterface
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006CD890, 221 bytes, `ret 4`.
-// Callees: the component-map LowerBound @ 0x0040F020 (kind 7), malloc @ 0x00BFEA0E (the 12-byte list node),
-//   CDefClassBase::GetSubDef<CCreatureNavigationDef>(CDefPointer*) @ 0x006CD2F0 (on the creature's def, +0x70), the
-//   def's virtual slot 1 (+4, Delete) when its count drops to zero. Float pool 0x0122EE58 = 0.1f.
-// Globals: the obstacle list @ 0x013D2834 (STLport list<CNavigatorObstacles*>, its sentinel pointer).
-// Vtable: CGroundNavigatorExternalInterface 0x0125EC9C (the base CNavigatorExternalInterface store is dead and removed).
-// Layout: engine/CGroundNavigatorExternalInterface.h (Creature +4, Radius +8) flattens the vptr into a `void*`, so the
-//   polymorphic class is modelled locally as in the landed copy constructor 0x006CE670 (same obstacle registration);
-//   CCreatureNavigationDef::Radius is +0x30 (Ego_r.pdb +0x30).
-// Shape: Radius cleared in the initialiser list (immediate float zero); the record pointer is the inline
-//   GetPNavigatorObstacles (null without a kind-7 component) followed by the inlined find / push_back of the copy ctor;
-//   the sub-def out pointer is zeroed after the def fetch, then copied into a holder whose destructor releases it with
-//   no null test (`dec [ecx+4] ; jne`), so the def stays in ecx for the radius read; the radius stays on the FPU for
-//   the conditional 0.1 pad.
-#include <new>
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-extern "C" void* malloc(unsigned int size);        // 0x00BFEA0E
-
-struct CTCBase_Retail;
-struct STCEntry_Retail {                           // one CVectorMap<ETCInterfaceType, CTCBase*> element
-    long            m_kind;
-    CTCBase_Retail* m_pTC;
-};
-struct CTCMap_Retail {                             // the thing's component map at +0x44: a sorted vector of pairs
-    STCEntry_Retail* m_pFirst;
-    STCEntry_Retail* m_pLast;
-    STCEntry_Retail* m_pEnd;
-    STCEntry_Retail* LowerBound(const unsigned long& kind);   // 0x0040F020 (the key by address)
-    FABLE_FORCEINLINE CTCBase_Retail* Find(long kind)
-    {
-        STCEntry_Retail* it = LowerBound((unsigned long)kind);
-        if (it == m_pLast || kind < it->m_kind)
-            it = m_pLast;
-        return it->m_pTC;
-    }
-};
-
-class CDefPointeeBase { public:
-    virtual void Destroy();                        // slot 0
-    virtual void Delete();                         // slot 1 (+0x04)
-    long m_refCount;                               // +0x04
-    void Release() { if (DecRefToZero(m_refCount)) Delete(); }
-};
-class CCreatureNavigationDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x30 - 0x08];
-    float         Radius;                          // +0x30
-};
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-template <class T> struct CDefHolder {             // releases the fetched def without a null test
-    T* Object;
-    CDefHolder(T* object) : Object(object) { }
-    ~CDefHolder()
-    {
-        Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-class CDefClassBase : public CDefPointeeBase { public:
-    bool GetSubDef(CDefPointer<CCreatureNavigationDef>* out);   // 0x006CD2F0
-};
-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<CCreatureNavigationDef>* out)
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[4096]; static int g_count = 0, g_wrong = 0; static double g_room[65536]; static size_t g_used = 0;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    void* def = FindDef_CDefClassBase_GetSubDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-#pragma auto_inline(on)
-
-class CThingCreatureBase { public:
-    unsigned char  _pad00[0x10];
-    unsigned char  m_navigatorKind;                // +0x10 (2 = gets the 0.1 radius pad)
-    unsigned char  _pad11[0x0f];
-    unsigned long  m_tcMask[8];                    // +0x20: which component kinds the thing holds
-    unsigned char  _pad40[4];
-    CTCMap_Retail  m_tcs;                          // +0x44
-    unsigned char  _pad50[0x20];
-    CDefClassBase* PDef;                           // +0x70
-    FABLE_FORCEINLINE unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** out, long kind)   // the out-parameter lookup: the component stays in eax
-    {
-        if (HasTC(kind)) {
-            *out = (T*)m_tcs.Find(kind);
-            return true;
-        }
-        return false;
-    }
-};
-struct CNavigatorObstacles;
-struct CTCCreatureNavigation_Retail {              // component kind 7
-    unsigned char _pad[0x40];
-    unsigned char m_obstacles[4];                  // +0x40 the obstacle record
-};
-struct _List_node {
-    _List_node*          _M_next;
-    _List_node*          _M_prev;
-    CNavigatorObstacles* _M_data;
-};
-struct CObstaclesList {                            // STLport list<CNavigatorObstacles*>: the sentinel node pointer
-    _List_node* _M_node;
-};
-extern CObstaclesList g_registeredObstacles;       // 0x013D2834 (the obstacle records of every live ground navigator)
-class CNavigatorExternalInterface { public:               // vtable 0x01241D74
-    virtual void v00();
-    virtual ~CNavigatorExternalInterface() {}
-};
-class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { public:   // vtable 0x0125EC9C
-    CThingCreatureBase* Creature;                  // +0x04
-    float               Radius;                    // +0x08
-    FABLE_FORCEINLINE CNavigatorObstacles* GetPNavigatorObstacles()   // inline twin of 0x006CD7B0
-    {
-        CTCCreatureNavigation_Retail* navigation;
-        if (Creature->GetInterface(&navigation, 7))
-            return (CNavigatorObstacles*)navigation->m_obstacles;
-        return 0;
-    }
-    virtual void v00();
-    CGroundNavigatorExternalInterface(CThingCreatureBase* creature);
-    virtual ~CGroundNavigatorExternalInterface();
-};
-
-CGroundNavigatorExternalInterface::CGroundNavigatorExternalInterface(CThingCreatureBase* creature)
-    : Creature(creature), Radius(0.0f)
+extern "C" void __cdecl free(void* p)
 {
-    CNavigatorObstacles* obstacles = GetPNavigatorObstacles();
-    _List_node* sentinel = g_registeredObstacles._M_node;
-    _List_node* it = sentinel->_M_next;
-    while (it != sentinel && it->_M_data != obstacles)
-        it = it->_M_next;
-    if (it == sentinel) {
-        _List_node* node = (_List_node*)malloc(sizeof(_List_node));
-        new (&node->_M_data) CNavigatorObstacles*(obstacles);
-        _List_node* prev = sentinel->_M_prev;
-        node->_M_next = sentinel;
-        node->_M_prev = prev;
-        prev->_M_next = node;
-        sentinel->_M_prev = node;
-    }
-    {
-        CDefPointer<CCreatureNavigationDef> out;
-        Creature->PDef->GetSubDef(&out);
-        CDefHolder<CCreatureNavigationDef> def(out.Object);
-        Radius = def->Radius;
-        if (Creature->m_navigatorKind == 2)
-            Radius += 0.1f;
-    }
+    int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; return; }
+    ++g_wrong;
 }
-
-// ---- stubs and driver ----
-static void* g_def = 0; static int g_deleted = 0;
-void* FindDef_CDefClassBase_GetSubDef_0() { return g_def; }
-void CDefPointeeBase::Destroy() {}
-void CDefPointeeBase::Delete() { ++g_deleted; }
-STCEntry_Retail* CTCMap_Retail::LowerBound(const unsigned long& kind) { STCEntry_Retail* it = m_pFirst; while (it != m_pLast && (unsigned long)it->m_kind < kind) ++it; return it; }
-CObstaclesList g_registeredObstacles;
-void CNavigatorExternalInterface::v00() {}
-void CGroundNavigatorExternalInterface::v00() {}
-CGroundNavigatorExternalInterface::~CGroundNavigatorExternalInterface() {}
-static int count(_List_node* s) { int n = 0; for (_List_node* p = s->_M_next; p != s; p = p->_M_next) ++n; return n; }
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static bool IsBlock(const void* p, size_t size) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size == size; return false; }
+template <class T> static T& At(void* base, int offset) { return *(T*)((char*)base + offset); }
+static char g_components[8];
+static long g_interfaces[8][2]; static unsigned char g_creature[0x100];
+static void Interfaces(const long* types, int n)                     // the interface map (+0x44) of the creature and its bit 7 (+0x20)
+{
+    int i; std::memset(g_creature, 0x5A, sizeof(g_creature)); At<long>(g_creature, 0x20) = 0; At<void*>(g_creature, 0x44) = g_interfaces; At<void*>(g_creature, 0x48) = g_interfaces + n;
+    for (i = 0; i < n; ++i) { g_interfaces[i][0] = types[i]; g_interfaces[i][1] = (long)(g_components + i); if (types[i] == 7) At<long>(g_creature, 0x20) |= 0x80; else if (types[i] < 32) At<long>(g_creature, 0x20) |= 1 << types[i]; }
+}
+struct Def { void** Table; long References; long Fill[5]; void* Manager; long Rest[16]; };       // a definition: table, count, +0x1C the definition manager
+static long g_deletes = 0; static const void* g_deletedDef = 0;
+static int __fastcall WrongSlot(void*, int) { CHECK(!"slot"); return 0; }
+static void __fastcall DeleteDef(Def* self, int) { CHECK(self->References == 0); ++g_deletes; g_deletedDef = self; }
+static int g_strings = 0, g_stringsGone = 0; static const char* g_text;
+extern "C" const char** __fastcall StringMake(const char** self, int, const char* text, long size) { CHECK(size == -1); ++g_strings; g_text = text; *self = text; return self; }
+extern "C" void __fastcall StringGone(const char** self, int) { ++g_stringsGone; *self = 0; }
+struct Link { Link *Next, *Previous; void* Value; };
+extern "C" void* NavigatorTable[]; extern "C" { Link* AgentLists; }
+extern "C" void* __fastcall Row(void* self, int, void* creature);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@12=??0CGroundNavigatorExternalInterface@@QAE@AAVCThingCreatureBase@@@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringMake@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@DefOf@16")
+#pragma comment(linker, "/alternatename:?AgentLists@CNavigatorExternalInterface@@1V?$list@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@V?$allocator@PAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@@2@@std@@A=_AgentLists")
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }     // what the object names beside: tables and copies
+#pragma comment(linker, "/alternatename:??_GCNavigatorExternalInterface@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?Clone@CGroundNavigatorExternalInterface@@UBEPAVCNavigatorExternalInterface@@XZ=_Never")
+#pragma comment(linker, "/alternatename:??_GCGroundNavigatorExternalInterface@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetForwardNavigationWidthExtension@CGroundNavigatorExternalInterface@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?IsDead@CGroundNavigatorExternalInterface@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?IsPlayer@CGroundNavigatorExternalInterface@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetMaxPathCost@CGroundNavigatorExternalInterface@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetMinPathCost@CGroundNavigatorExternalInterface@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetConstantFPS@CGroundNavigatorExternalInterface@@UBEJXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetNavigationLevelAt@CGroundNavigatorExternalInterface@@UBEJABVC3DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetProximityForDirectApproach@CGroundNavigatorExternalInterface@@UBEMXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetPThingToNotAvoid@CGroundNavigatorExternalInterface@@UBEPBVCSteeringAgent@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UBEABV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetNavigatorObstacles@CGroundNavigatorExternalInterface@@UAEAAV?$vector@PBVCSteeringAgent@@V?$allocator@PBVCSteeringAgent@@@std@@@std@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekNavigatorMaxSpeed@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?PeekNavigatorPosition3D@CGroundNavigatorExternalInterface@@UBE?AVC3DVector@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekNavigatorPosition2D@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekNavigatorOrientation@CGroundNavigatorExternalInterface@@UBE?AVC2DVector@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?PeekNavigatorRadius@CGroundNavigatorExternalInterface@@UBEM_N@Z=_Never")
+#pragma comment(linker, "/alternatename:?FindPosZAtIncludingThemes@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z=_Never")
+#pragma comment(linker, "/alternatename:?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetThemeHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetTerrainHeightAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetTerrainDesirabilityAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z=_Never")
+#pragma comment(linker, "/alternatename:??1CGroundNavigatorExternalInterface@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:_NavigatorTable=??_7CGroundNavigatorExternalInterface@@6B@")
+static Def g_base, g_navigation; static long g_index = 4711; static char g_manager;
+static long* __fastcall FindSub(Def* self, int, const char** name) { CHECK(self == &g_base && std::strcmp(*name, "CCreatureNavigationDef") == 0); return &g_index; }
+extern "C" Def** __fastcall DefOf(void* self, int, Def** result, long index) { CHECK(self == &g_manager && index == 4711); ++g_navigation.References; *result = &g_navigation; return result; }
 int main()
 {
-    _List_node sentinel; sentinel._M_next = sentinel._M_prev = &sentinel; g_registeredObstacles._M_node = &sentinel;
-    CCreatureNavigationDef def; def.m_refCount = 5; def.Radius = 1.5f; g_def = &def;
-    CDefClassBase base; base.m_refCount = 1;
-    CTCCreatureNavigation_Retail nav;
-    STCEntry_Retail entries[2]; entries[0].m_kind = 7; entries[0].m_pTC = (CTCBase_Retail*)&nav; entries[1].m_kind = 9; entries[1].m_pTC = 0;
-    static CThingCreatureBase c; memset(&c, 0, sizeof(c)); c.PDef = &base; c.m_tcs.m_pFirst = entries; c.m_tcs.m_pLast = entries + 2;
-    c.m_tcMask[0] = 1UL << 7; c.m_navigatorKind = 2;
-    {
-        CGroundNavigatorExternalInterface g(&c);
-        CHECK(g.Creature == &c); CHECK(g.Radius > 1.59f && g.Radius < 1.61f); CHECK(def.m_refCount == 4);
-        CHECK(count(&sentinel) == 1); CHECK(sentinel._M_next->_M_data == (CNavigatorObstacles*)nav.m_obstacles);
+    static const long with[3] = { 2, 7, 11 }, without[2] = { 2, 11 }; void* table[24]; Link header, link[3]; int c, i, n, before = Live();
+    for (i = 0; i < 24; ++i) table[i] = (void*)WrongSlot; table[1] = (void*)DeleteDef; table[0x38 / 4] = (void*)FindSub;
+    for (c = 0; c < 48; ++c) {                                       // an obstacle list or none; the definition held or not; the byte at +0x10; the list of lists: empty, two others, with this one in front or behind
+        bool has = (c & 1) != 0, held = (c & 2) != 0; int kind = c >> 2 & 3, lists = c >> 4; float self[4], width; void* mine = has ? g_components + 1 + 0x40 : 0; int links = lists == 0 ? 0 : 2, there;
+        if (has) Interfaces(with, 3); else Interfaces(without, 2);
+        std::memset(&g_base, 0, sizeof(g_base)); std::memset(&g_navigation, 0, sizeof(g_navigation)); g_base.Table = g_navigation.Table = table; g_base.References = 5; g_base.Manager = &g_manager; g_navigation.References = held; At<float>(&g_navigation, 0x30) = 0.25f + c; At<float>(&g_navigation, 0x34) = 99; At<float>(&g_navigation, 0x2C) = 98;
+        At<void*>(g_creature, 0x70) = &g_base; g_creature[0x10] = (unsigned char)(kind + 1); g_deletes = 0; g_strings = g_stringsGone = 0;
+        header.Next = header.Previous = &header; header.Value = mine; AgentLists = &header;
+        for (i = 0; i < links; ++i) { link[i].Value = Row; link[i].Next = &header; link[i].Previous = header.Previous; header.Previous->Next = link + i; header.Previous = link + i; }
+        if (lists == 2) link[held].Value = mine; there = lists == 2;
+        for (i = 0; i < 4; ++i) self[i] = 7777;
+        CHECK(Row(self, 0, g_creature) == self); CHECK(At<void**>(self, 0) == NavigatorTable && At<void*>(self, 4) == g_creature && self[3] == 7777);
+        width = 0.25f + c; CHECK(self[2] - (kind == 1 ? width + 0.1f : width) < 0.00001f && self[2] - (kind == 1 ? width + 0.1f : width) > -0.00001f);
+        n = 0; { Link* l; for (l = header.Next; l != &header; l = l->Next) { ++n; CHECK(l->Next->Previous == l && l->Previous->Next == l); } }
+        CHECK(n == links + !there); CHECK(Live() == before + !there);
+        if (!there) { CHECK(IsBlock(header.Previous, 12) && header.Previous->Value == mine); free(header.Previous); }
+        CHECK(g_navigation.References == held && g_deletes == !held && g_base.References == 5 && g_strings == 1 && g_stringsGone == 1 && g_wrong == 0);
     }
-    {   // already registered: not added again; kind != 2: no pad
-        c.m_navigatorKind = 1; CGroundNavigatorExternalInterface g(&c);
-        CHECK(count(&sentinel) == 1); CHECK(g.Radius == 1.5f); CHECK(def.m_refCount == 3);
-    }
-    {   // no navigation component: a null obstacle record is registered
-        c.m_tcMask[0] = 0; CGroundNavigatorExternalInterface g(&c);
-        CHECK(count(&sentinel) == 2); CHECK(sentinel._M_prev->_M_data == 0);
-    }
-    def.m_refCount = 1; { CGroundNavigatorExternalInterface g(&c); CHECK(g_deleted == 1); CHECK(count(&sentinel) == 2); }
-    if (fails == 0) printf("006cd890_TEST PASS\n"); else printf("006cd890_TEST FAIL\n");
-    return fails;
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("006cd890_TEST PASS\n");
+    return 0;
 }

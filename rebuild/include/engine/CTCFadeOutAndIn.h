@@ -34,6 +34,14 @@ public:
     void FadeIn(float time, bool);                                       // 0x006C3BD0
     void AddThingToFade(CThing&);                                        // 0x006C3DF0
     bool IsFading() const { return FadingIn || FadingOut; }              // COMDAT 0x0049D310
+#ifdef FABLE_RETAIL_CTCFADEOUTANDIN_UPDATEFADINGTHINGS
+    // Opt-in (row 0x006C3E80): Ego_r.pdb / FableWin.pdb ?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ and
+    // ?AddCarriedThingsOfThingToFadeList@CTCFadeOutAndIn@@AAEXABVCThing@@@Z (private). Declarations only: no layout change.
+private:
+    void UpdateFadingThings();                                           // 0x006C3E80
+    void AddCarriedThingsOfThingToFadeList(const CThing& thing);         // 0x006C3CA0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCFADEOUTANDIN_SDD_FRIEND
     // NF75 opt-in (round 7, land1117fu q10936, row 0x006C4430): the landed free-function stand-in for the compiler-generated
     // ??_GCTCFadeOutAndIn@@UAEPAXI@Z (it expands the implicit destructor: ~vector FadingThings 0x004406D0, then ~CTCBase) reaches the

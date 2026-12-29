@@ -1,0 +1,12 @@
+??$_Destroy@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0@Z
+??$_Destroy@VCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@@Z
+??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YIXPAVCCompositeBlendDesc@@00@Z
+??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YIXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV?$allocator@VCCompositeBlendDesc@@@1@PAVCCompositeBlendDesc@@@Z
+??0?$allocator@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAVCCompositeBlendDesc@@V1@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCompositeBlendDesc@@@std@@QAE@XZ
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@IPBX@Z
+?get_allocator@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBE?AV?$allocator@VCCompositeBlendDesc@@@2@XZ
+??$_Construct@VCEngineTextureDecal@@V1@@std@@YIXPAVCEngineTextureDecal@@ABV1@@Z
+??0CEngineTextureDecal@@QAE@ABV0@@Z

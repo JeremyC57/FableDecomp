@@ -1,40 +1,44 @@
-// Behaviour test for 0x0090C780 CTCVillage::SetGuardFollowingPlayer: the guard is wrapped in a converting
-// CIntelligentPointer<CThingAICreature> temporary and copied into GuardFollowingPlayer (SetPItem of GetPItem); the
-// temporary is destroyed afterwards. Null clears the pointer.
+// Links the row's object: CTCVillage::SetGuardFollowingPlayer. The creature goes into GuardFollowingPlayer at +0xBD through a pointer made on the stack (its own table, the item set),
+// which is destroyed afterwards. The members of CBaseIntelligentPointer are bound here.
+// The row is the file of OnReplace 0x0090C670; what only that function calls is bound to Never.
 #include <cstdio>
-class CBaseObject { public: int Id; };
-static int g_tempDtors = 0;
-class CBaseIntelligentPointer { public:
-    CBaseIntelligentPointer() : PData(0) { }
-    virtual ~CBaseIntelligentPointer() { ++g_tempDtors; }
-    CBaseObject* GetPItem() const { return PData; }
-    void SetPItem(CBaseObject* item) { PData = item; }
-private:
-    CBaseObject* PData;
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CThingAICreature : public CBaseObject { };
-class CTCVillage { public:
-    bool TeacherTeaching;
-    CIntelligentPointer<CThingAICreature> GuardFollowingPlayer;
-    long NextFrameToFollowPlayer;
-    void SetGuardFollowingPlayer(CThingAICreature* guard) { GuardFollowingPlayer = guard; }
-};
+#include <cstring>
+#include <cstdlib>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Ptr { void** Table; void* Item; };                            // CBaseIntelligentPointer: the table, the item
+struct Vec { char *first, *last, *end; };
+static int g_made = 0, g_set = 0, g_gone = 0, g_deleted = 0; static void* g_baseTable[4]; static const void* g_lastGone = 0;
+extern "C" void* PointerTable[];
+extern "C" Ptr* __fastcall BaseMake(Ptr* self, int) { ++g_made; self->Table = g_baseTable; self->Item = 0; return self; }
+extern "C" void* __fastcall GetItem(const Ptr* self, int) { return self->Item; }
+extern "C" void __fastcall SetItem(Ptr* self, int, void* item) { CHECK(g_gone == 0 && self->Table == (g_set ? (void**)0x5A5A5A5A : PointerTable)); ++g_set; self->Item = item; }
+extern "C" void __fastcall BaseGone(Ptr* self, int) { ++g_gone; g_lastGone = self; self->Table = 0; }
+static void* Thing(int i) { return (void*)(0x1000 + i * 0x10); }
+static bool Is(const Ptr& p, void* item) { return p.Table == PointerTable && p.Item == item; }
+extern "C" void __fastcall Row(void* self, int, void* creature);                        // the row's function
+#pragma comment(linker, "/alternatename:@Row@12=?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z")
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@BaseMake@8")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@8")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@BaseGone@8")
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }     // what the object names beside: tables and copies
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?IsNightTime@CTCVillage@@QBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:_PointerTable=??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@")
 int main()
 {
-    CThingAICreature guard;
-    CTCVillage village;
-    village.NextFrameToFollowPlayer = 7;
-    village.SetGuardFollowingPlayer(&guard);
-    if (village.GuardFollowingPlayer.GetPItem() != &guard || g_tempDtors != 1 || village.NextFrameToFollowPlayer != 7) { std::printf("0090c780_TEST FAIL\n"); return 1; }
-    village.SetGuardFollowingPlayer(0);
-    if (village.GuardFollowingPlayer.GetPItem() != 0 || g_tempDtors != 2) { std::printf("0090c780_TEST FAIL\n"); return 1; }
+    static unsigned char self[256], was[256]; static void* creature; int i, c;   // static: the word above the argument on the stack is not the creature
+    for (c = 0; c < 2; ++c) {
+        if (c) creature = 0; else creature = Thing(3); std::memset(self, 0x5A, sizeof(self)); std::memset(was, 0x5A, sizeof(was)); g_made = g_set = g_gone = 0;
+        Row(self, 0, creature); std::memcpy(was + 189 + 4, &creature, 4);
+        for (i = 0; i < 256; ++i) CHECK(self[i] == was[i]);
+        CHECK(g_made == 1 && g_set == 2 && g_gone == 1 && g_lastGone != self + 189);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0090c780_TEST PASS\n");
     return 0;
 }

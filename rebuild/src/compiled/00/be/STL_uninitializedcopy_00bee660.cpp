@@ -1,121 +1,28 @@
 // std::__uninitialized_copy(CDecalEntry* first, CDecalEntry* last, CDecalEntry* result, const __false_type&) -- placement-copy each ((long, long), CEngineTextureDecal) entry of [first, last) to result, return the advanced result
-// Leaf: ??$__uninitialized_copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@
+// Leaf: ??$__uninitialized_copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABU__false_type@0@@Z
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEE660, 167 bytes, `ret 8` (result + the tag reference).
 // Callees: malloc @ 0x00BFEA0E and the blend descriptors' __uninitialized_copy @ 0x005BAF28 (the inline vector copy
-// constructor; same-TU stand-in body here).
+// constructor; size-code body of engine/CEngineTextureDecal_STLHelpers.h).
 // Label: the manifest's "CArray_CopyConstruct" is descriptive; caller: the decal vector's _M_insert_overflow
 // @ 0x00BEF830 (this chunk). Element: see 0x00BEE320.
 // Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`: null-checked placement copy (key
 // words, OriginalTextureIndex, DecalID, then the vector copy constructor inline: three zero stores, malloc(n * 16) when
 // n != 0, start/finish/end-of-storage, the POD-less element copy); `cur` lives in the result slot, which also homes the
 // copy's `__false_type()` tag.
+// Inline-budget: FABLE_FORCEINLINE on _Construct, the pair copy and the decal copy (the three switches _DECAL_CONSTRUCT_INLINE, _DECAL_PAIR_INLINE, _INLINE_GENERATED_COPY) -- the loop expands all three; without any one of them it calls that copy.
+#define FABLE_RETAIL_STLP_BLEND_VECTOR_COPY_OWNERS_PASS26   // vector<CCompositeBlendDesc> copy 0x005BB346, 0x005BAA6B, 0x005BAF28 are size code
+#define FABLE_RETAIL_CENGINETEXTUREDECAL_INLINE_GENERATED_COPY_PASS26
+#define FABLE_RETAIL_STLP_DECAL_PAIR_INLINE_PASS26
+#define FABLE_RETAIL_STLP_DECAL_CONSTRUCT_INLINE_PASS26
 #include <new>
 #include <stddef.h>
-
-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-
-class CRGBColour {                                  // Ego_r.pdb: union of {B, G, R, A} and the packed word
-public:
-    unsigned char B, G, R, A;
-};
-class CCompositeBlendDesc {                         // Ego_r.pdb, 16 bytes
-public:
-    unsigned long TextureIndex;                     // +0x00
-    long          BlendType;                        // +0x04 ECompositeBlendType
-    CRGBColour    DiffuseColour;                    // +0x08
-    CRGBColour    SpecularColour;                   // +0x0c
-    CCompositeBlendDesc(const CCompositeBlendDesc& other);   // 0x005BA48A
-};
-
-namespace std {
-struct __false_type { __false_type() { } };
-struct __true_type { __true_type() { } };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-    pair(const pair<T1, T2>& o) : first(o.first), second(o.second) { }   // STLport's explicit memberwise copy
-};
-template <class T1, class T2> inline bool operator<(const pair<T1, T2>& x, const pair<T1, T2>& y)
-{
-    return x.first < y.first || (!(y.first < x.first) && x.second < y.second);
-}
-
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-
-#pragma auto_inline(off)
-// Same-TU body of the blend descriptors' STLport __uninitialized_copy 0x005BAF28 (the tag is never read).
-template <class InputIter, class ForwardIter>
-__declspec(noinline) ForwardIter __uninitialized_copy(InputIter first, InputIter last, ForwardIter result,
-                                                      const __false_type&)
-{
-    ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
-}
-#pragma auto_inline(on)
-
-template <class T> class allocator {
-public:
-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
-};
-template <class Value, class T, class Alloc> class _STLP_alloc_proxy : public Alloc {
-public:
-    Value _M_data;
-    _STLP_alloc_proxy(const Alloc& a, Value p) : Alloc(a), _M_data(p) { }
-};
-template <class T, class Alloc> class _Vector_base {
-public:
-    _Vector_base(unsigned int n, const Alloc& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-    }
-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, T, Alloc> _M_end_of_storage;
-};
-// The decals' blend list: STLport vector<CCompositeBlendDesc> (12 bytes in retail). Copy constructor inline (the
-// allocation, then the out-of-line POD copy 0x005BAF28) or out of line (0x005BB346), operator= out of line 0x006CADE0.
-template <class T, class Alloc> class vector : public _Vector_base<T, Alloc> {
-public:
-    unsigned int size() const { return unsigned int(this->_M_finish - this->_M_start); }
-    Alloc get_allocator() const { return Alloc(); }
-    vector(const vector& x) : _Vector_base<T, Alloc>(x.size(), x.get_allocator())
-    {
-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, __false_type());
-    }
-    ~vector() { }
-    vector& operator=(const vector& x);             // 0x006CADE0
-};
-}   // namespace std
-
-// Ego_r.pdb CEngineTextureDecal (20 bytes in retail: the STLport vector is 12).
-class CEngineTextureDecal {
-public:
-    long OriginalTextureIndex;                      // +0x00
-    long DecalID;                                   // +0x04
-    std::vector<CCompositeBlendDesc, std::allocator<CCompositeBlendDesc> > OverlaidBlends;   // +0x08
-};
+#include "engine/CEngineTextureDecal_STLHelpers.h"
+#include "engine/CVectorMap.h"
 
 typedef std::pair<long, long> CDecalKey;
 typedef std::pair<CDecalKey, CEngineTextureDecal> CDecalEntry;   // 0x1c bytes
 
-// The vector map's key order (an empty functor passed by value): the lexicographic pair<long, long> compare.
-template <class K, class V> class CKeyPairCompareLess {
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-    bool operator()(const K& a, const std::pair<K, V>& b) const { return a < b.first; }
-    bool operator()(const std::pair<K, V>& a, const K& b) const { return a.first < b; }
-};
 typedef CKeyPairCompareLess<CDecalKey, CEngineTextureDecal> CDecalEntryLess;
 
 template CDecalEntry* std::__uninitialized_copy(CDecalEntry*, CDecalEntry*, CDecalEntry*, const std::__false_type&);

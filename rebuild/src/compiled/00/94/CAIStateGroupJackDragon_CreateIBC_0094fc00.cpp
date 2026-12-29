@@ -1,6 +1,7 @@
 // CAIStateGroup_JackDragon::CreateIBC -- create and hide the dragon's invisible bodge creature.
 // Leaf: ?CreateIBC@CAIStateGroup_JackDragon@@AAEXXZ
 // Flags: (none)
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // ??_G 0x004D6931 is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CDEFSTRINGTABLE

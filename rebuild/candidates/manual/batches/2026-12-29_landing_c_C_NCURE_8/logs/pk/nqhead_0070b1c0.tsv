@@ -1,0 +1,4 @@
+005baa6b	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+0070ad20	??$__copy@PAVCEngineTextureDecal@@PAV1@H@std@@YIPAVCEngineTextureDecal@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z

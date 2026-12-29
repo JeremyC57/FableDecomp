@@ -1,0 +1,6 @@
+address	field	old	new
+007ca600	Module	_global	std
+007ca600	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00728830	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0077b860	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00bef830	CompilerFlags	/O2 /Oy /W3 /Gr	/O2 /Oy /W3 /Gr /d2inlT41

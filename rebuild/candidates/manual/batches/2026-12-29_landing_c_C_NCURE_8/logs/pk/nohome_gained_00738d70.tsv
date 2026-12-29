@@ -1,0 +1,5 @@
+??$_Destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@0@Z
+??$__copy_ptrs@PAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@@std@@YAPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ

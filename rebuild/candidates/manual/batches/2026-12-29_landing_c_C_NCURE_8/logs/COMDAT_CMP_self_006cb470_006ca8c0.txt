@@ -1,0 +1,8 @@
+selection	2	2	same
+size	75	75	same
+value	0	0	same
+bytes	f9cf8eb96ebdfb301a47a5e87fc97c27f1566a7f	f9cf8eb96ebdfb301a47a5e87fc97c27f1566a7f	same
+relocs	2	2	same
+  reloc	+25	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+43	type 20	?_M_insert_overflow@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@IAEXPAVCEngineTextureMorph@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

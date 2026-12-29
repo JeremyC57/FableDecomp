@@ -1,0 +1,18 @@
+# leaf ??4?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?capacity@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCEngineTextureDecal@@@std@@QAEPAVCEngineTextureDecal@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??4CEngineTextureDecal@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEngineTextureDecal@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CEngineTextureDecal@@QAE@XZ
+EQ	EQ	0077b7a0	a,b	pickany	81	81	y	y	??$__copy@PBVCEngineTextureDecal@@PAV1@H@std@@YIPAVCEngineTextureDecal@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCEngineTextureDecal@@V1@@std@@YAXPAVCEngineTextureDecal@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCEngineTextureDecal@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PBVCEngineTextureDecal@@PAV1@@std@@YAPAVCEngineTextureDecal@@PBV1@0PAV1@ABU__false_type@0@@Z
+NEQ	NEQ	0077b700	a,b,c	pickany	60	155	y	y	??$__uninitialized_copy@PBVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCEngineTextureDecal@@@std@@YAXPAVCEngineTextureDecal@@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?_M_allocate_and_copy@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEPAVCEngineTextureDecal@@IPBV3@0@Z
+NEQ	NEQ	00709940	a,b	pickany	34	44	y	y	??$_Destroy@PAVCEngineTextureDecal@@@std@@YIXPAVCEngineTextureDecal@@0@Z

@@ -10,42 +10,13 @@
 // Shape: /Gr template (first in ecx, last in edx, result and the tag reference on the stack). Placement new null-tests each
 //   destination; CIntelligentPointer's user copy constructor is inline: the base ctor, the vtable store, then
 //   SetPItem(other.GetPItem()).
-class CBaseObject;
+// Model: the shared stlport/fable_containers.h (__fastcall, out of line) and engine/CIntelligentPointer.h; explicit instantiation.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // ??_G 0x0065D7BA is size code
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 class CThingObject;
-
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    void SetPItem(CBaseObject* item);                   // 0x00A01B90
-    void* PData;                                        // +4
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x0125A858
-public:
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-
-inline void* operator new(unsigned int, void* where) { return where; }
-
-namespace std {
-
-struct __false_type { __false_type() { } };
-
-template <class _T1, class _T2>
-inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-
-template <class _InputIter, class _ForwardIter>
-_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
-{
-    _ForwardIter __cur = __result;
-    for ( ; __first != __last; ++__first, ++__cur)
-        _Construct(&*__cur, *__first);
-    return __cur;
-}
-
-template CIntelligentPointer<CThingObject >* __fastcall __uninitialized_copy<CIntelligentPointer<CThingObject >*, CIntelligentPointer<CThingObject >*>(
-    CIntelligentPointer<CThingObject >*, CIntelligentPointer<CThingObject >*, CIntelligentPointer<CThingObject >*, const __false_type&);
-
-}
+typedef CIntelligentPointer<CThingObject> Ptr;
+template Ptr* __fastcall std::__uninitialized_copy<Ptr*, Ptr*>(Ptr*, Ptr*, Ptr*, const std::__false_type&);

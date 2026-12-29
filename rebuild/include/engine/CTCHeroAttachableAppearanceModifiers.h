@@ -103,6 +103,10 @@ public:
     // at 0x00706950. Declaration only: no layout change.
     void AddAppearanceModifierWithReplace(long modifierDefIndex);   // 0x00706950
 #endif
+#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ISNAKED
+    // Opt-in (row 0x00706290): Ego_r.pdb / FableWin.pdb ?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ. Declaration only: no layout change.
+    bool IsNaked() const;                                    // 0x00706290
+#endif
 #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HIDDENMATERIALS
     // Opt-in (row 0x004BD6E0 CTCGraphicAppearance::SetPrimitive): Ego_r.pdb
     // ?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z

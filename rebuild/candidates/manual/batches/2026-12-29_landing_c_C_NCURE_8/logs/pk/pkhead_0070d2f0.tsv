@@ -1,0 +1,8 @@
+# leaf ?AddAnim@CAnimSet@@QAEXFM@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CTransitionBlendAlpha@@QAE@MM@Z
+NEQ	NEQ	00710980	a	pickany	165	209	y	y	?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z
+NEQ	NEQ	00710f70	a	pickany	172	259	y	y	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@@@QAEXPAVCTransitionBlendAlpha@@ABV2@ABU__true_type@@I_N@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?push_back@?$vector@F@@QAEXABF@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@VCTransitionBlendAlpha@@@@QAEXABVCTransitionBlendAlpha@@@Z

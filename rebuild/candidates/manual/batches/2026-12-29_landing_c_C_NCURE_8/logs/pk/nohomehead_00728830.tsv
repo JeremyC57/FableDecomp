@@ -1,0 +1,16 @@
+??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+??$_Construct@VCEngineTextureMorph@@V1@@std@@YAXPAVCEngineTextureMorph@@ABV1@@Z
+??$_M_allocate_and_copy@PBVCCompositeBlendDesc@@@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEPAVCCompositeBlendDesc@@IPBV2@0@Z
+??$_M_allocate_and_copy@PBVCEngineTextureMorph@@@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@IAEPAVCEngineTextureMorph@@IPBV2@0@Z
+??$__copy@PBVCCompositeBlendDesc@@PAV1@H@std@@YIPAVCCompositeBlendDesc@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@VCCompositeBlendDesc@@@std@@YAPAVCCompositeBlendDesc@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__copy_ptrs@VCEngineTextureMorph@@@std@@YAPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4CEngineTextureMorph@@QAEAAV0@ABV0@@Z
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@I@Z
+?allocate@?$allocator@VCEngineTextureMorph@@@std@@QAEPAVCEngineTextureMorph@@I@Z
+?capacity@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+?capacity@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QBEIXZ
+?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+?size@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QBEIXZ

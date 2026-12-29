@@ -24,6 +24,7 @@
 //   CAnimFilterBase.h / CAnimFilterOfGroup.h (INLINE_CTOR: the implicit, inline ~CAnimFilterOfGroup) and CIntelligentPointer.h.
 // Vtable 0x012681EC (NF247, q12682): slots 3 / 4 / 5 / 6 now bind the class's own overrides (retail 0x008DA610 / 0x00741360 / 0x008DA410 /
 //   0x008DA690; Ego_r.pdb / FableWin.pdb / Ego_d.pdb), not the CModeBase names.
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27                   // 0x0041CCE4: ??_GCAnimFilterBase is size code (31 bytes, pop ecx)
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #define FABLE_RETAIL_CMODESTANDBASE

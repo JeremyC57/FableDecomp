@@ -14,10 +14,12 @@
 //   CDataOutputStreamLayout` include are gone: the row is on engine/CDataOutputStream.h, stlport/fable_map.h (TREE_MERASE_NOINLINE),
 //   engine/CHeroStatIncreaseData.h and engine/CPersistTraits.h with the NF88 overlay opt-in FABLE_RETAIL_CPERSISTTRAITS_HEROSTATINCREASEDATA_BINARYOUT
 //   (the 0x006DC350 recipe). Its own leaf and its callee spellings (the tree _M_erase 0x004DA252; the traits writer) are now the PDB / STLport ones.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27  // the _M_increment copy 0x004292C0 is size code
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS
 #define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
 #define FABLE_RETAIL_CPERSISTTRAITS_HEROSTATINCREASEDATA_BINARYOUT   // NF88 overlay: CPersistTraits<CHeroStatIncreaseData> (DefaultVal, TransferBinaryOut 0x006DB0F0)
+#define FABLE_RETAIL_CHEROSTATINCREASEDATA_TREE_MERASE_SIZE_OWNER   // the tree's _M_erase 0x004DA252 is size code
 #include "engine/CDataOutputStream.h"
 #include "stlport/fable_map.h"
 #include "engine/EDamageAttribute.h"

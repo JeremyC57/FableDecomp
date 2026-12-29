@@ -1,58 +1,39 @@
-// behaviour test for 0x00738D70 vector<CIntelligentPointer<const CThing> >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the virtual destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+// Links the row's object: std::vector<CIntelligentPointer<const CThing> >::erase(first, last). The elements behind the range move forward through GetPItem and SetPItem (bound here), the
+// vacated places are destroyed in order through the class table (flags 0), the end moves back and the first iterator is returned.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // polymorphic like CIntelligentPointer<const CThing> (virtual destructor in slot 0)
-public:
-    explicit Elem(int v) : Id(v) { }
-    virtual ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Ptr { void** Table; void* Item; };                            // CBaseIntelligentPointer: the table, the item
+struct Vec { Ptr *first, *last, *end; };
+extern "C" Ptr* __fastcall Row(Vec* self, int, Ptr* first, Ptr* last);   // the row's function
+#pragma comment(linker, "/alternatename:@Row@16=?erase@?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@$$CBVCThing@@@@PAV3@0@Z")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@8")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+static Ptr g_room[12]; static Ptr* g_gone[12]; static int g_goneCount = 0, g_sets = 0; static Vec g_vec;
+static void* __fastcall Delete(Ptr* self, int, unsigned int flags)
 {
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
+    CHECK(flags == 0); if (g_goneCount < 12) g_gone[g_goneCount] = self; ++g_goneCount; self->Item = 0; return self;
 }
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+static void* g_table[1] = { (void*)Delete };
+extern "C" void* __fastcall GetItem(const Ptr* self, int) { return self->Item; }
+extern "C" void __fastcall SetItem(Ptr* self, int, void* item) { ++g_sets; self->Item = item; }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("00738d70_TEST FAIL %d\n", fails); return 1; }
+    int size, from, to, i;
+    for (size = 0; size <= 7; ++size) for (from = 0; from <= size; ++from) for (to = from; to <= size; ++to) {
+        for (i = 0; i < 12; ++i) { g_room[i].Table = g_table; g_room[i].Item = (void*)(0x100 + i); g_gone[i] = 0; }
+        g_vec.first = g_room + 1; g_vec.last = g_room + 1 + size; g_vec.end = g_room + 10; g_goneCount = g_sets = 0;
+        CHECK(Row(&g_vec, 0, g_room + 1 + from, g_room + 1 + to) == g_room + 1 + from);
+        int count = to - from, left = size - count;
+        CHECK(g_vec.first == g_room + 1 && g_vec.last == g_room + 1 + left && g_vec.end == g_room + 10);
+        CHECK(g_goneCount == count && g_sets == size - to);
+        for (i = 0; i < count; ++i) CHECK(g_gone[i] == g_room + 1 + left + i);
+        for (i = 0; i < left; ++i) CHECK(g_room[1 + i].Item == (void*)(0x101 + (i < from ? i : i + count)));
+        for (i = 0; i < 12; ++i) if (i < 1 + left || i >= 1 + size) CHECK(g_room[i].Table == g_table && (i >= 1 && i < 1 + left || g_room[i].Item == (void*)(0x100 + i)));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00738d70_TEST PASS\n");
     return 0;
 }

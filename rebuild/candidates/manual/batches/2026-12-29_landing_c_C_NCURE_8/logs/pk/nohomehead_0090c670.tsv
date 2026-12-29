@@ -1,0 +1,13 @@
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+??0?$CDefPointer@$$CBVCVillageDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCVillageDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??C?$CDefPointer@$$CBVCVillageDef@@@@QBEPBVCVillageDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetPDef@CTCVillage@@QBE?AV?$CDefPointer@$$CBVCVillageDef@@@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?SetNextFrameToFollowPlayer@CTCVillage@@QAEXJ@Z
+?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

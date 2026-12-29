@@ -1,0 +1,2 @@
+address	name	evidence
+007ca600	std::_Construct	STLport 4.6 std::_Construct for std::pair<CIntelligentPointer<CThingObject>, bool>; the body is the null test of the placement new and the inline copy constructor of the pair; template arguments <T, T> as the landed row 0x0074CC90; the pair type is in Ego_r.pdb and FableWin.pdb; in no PDB name set (egor / fablewin / egod_carved)

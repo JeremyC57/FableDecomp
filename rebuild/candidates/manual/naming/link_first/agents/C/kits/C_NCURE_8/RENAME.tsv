@@ -1,0 +1,4 @@
+old	new	address	note
+?_M_insert_overflow@?$vector@F@@QAEXPAFABFABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@FV?$allocator@F@std@@@std@@IAEXPAFABFABU__true_type@2@I_N@Z	0070d2f0	the call / reference to 0x00710980 (respell_batch)
+?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@@@QAEXPAVCTransitionBlendAlpha@@ABV2@ABU__true_type@@I_N@Z	?_M_insert_overflow@?$vector@VCTransitionBlendAlpha@@V?$allocator@VCTransitionBlendAlpha@@@std@@@std@@IAEXPAVCTransitionBlendAlpha@@ABV3@ABU__false_type@2@I_N@Z	0070d2f0	the call / reference to 0x00710F70 (respell_batch)
+?Construct_PairIntelligentPointerThingObjectBool_007ca600@@YIXPAUCThingObjectBoolPair@@ABU1@@Z	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z	007ca600	the self (respell_batch)

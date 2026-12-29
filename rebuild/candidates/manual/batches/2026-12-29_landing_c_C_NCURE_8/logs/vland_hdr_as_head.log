@@ -1,0 +1,80 @@
+addr       parity           behav  name
+006c3e80   RELOCATION_MATCH PASS   UpdateFadingThings
+006f50b0   RELOCATION_MATCH PASS   erase
+0070aa50   RELOCATION_MATCH PASS   __uninitialized_copy<CEngineTextureDecal *, CEngineTextureDecal *>
+00711760   RELOCATION_MATCH PASS   ~vector
+00734190   RELOCATION_MATCH PASS   RemoveThingToAlwaysBlock
+0077b860   RELOCATION_MATCH PASS   operator=
+007b99e0   RELOCATION_MATCH PASS   _M_insert_overflow
+007ca600   RELOCATION_MATCH PASS   _Construct
+0090c780   RELOCATION_MATCH PASS   SetGuardFollowingPlayer
+00bee660   RELOCATION_MATCH PASS   __uninitialized_copy
+00beee40   RELOCATION_MATCH PASS   __make_heap
+00bef700   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 12
+  006c3e80 RELOCATION_MATCH CTCFadeOutAndIn::?UpdateFadingThings@CTCFadeOutAndIn@@AAEXXZ
+  006f50b0 RELOCATION_MATCH std::_Rb_tree::?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEIAB_K@Z
+  0070aa50 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PAV1@00ABU__false_type@0@@Z
+  00711760 RELOCATION_MATCH std::vector::??1?$vector@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@V?$allocator@V?$CIVCountedPointer@VC3DAnimationTransitionState@@@@@std@@@std@@QAE@XZ
+  00734190 RELOCATION_MATCH CTCCombat::?RemoveThingToAlwaysBlock@CTCCombat@@QAEXPBVCThing@@@Z
+  0077b860 RELOCATION_MATCH std::vector::??4?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEAAV01@ABV01@@Z
+  007b99e0 RELOCATION_MATCH std::vector<CIntelligentPointer<CThingObject> >::?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThingObject@@@@ABV3@ABU__false_type@2@I_N@Z
+  007ca600 RELOCATION_MATCH std::??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YIXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z
+  0090c780 RELOCATION_MATCH CTCVillage::?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z
+  00bee660 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@00ABU__false_type@0@@Z
+  00beee40 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@U12@H@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@0PAH@Z
+  00bef700 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@000V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z
+addr       parity           behav  name
+006cb0d0   RELOCATION_MATCH PASS   __uninitialized_copy<CEngineTextureMorph *, CEngineTextureMorph *>
+00705d40   RELOCATION_MATCH PASS   SetAsCarriedBy
+0070b1c0   RELOCATION_MATCH PASS   _M_clear
+00728830   RELOCATION_MATCH PASS   operator=
+00770f20   RELOCATION_MATCH PASS   RemoveThingNotSolidTo
+0078f820   RELOCATION_MATCH PASS   CancelMove
+007bab60   RELOCATION_MATCH PASS   push_back
+00836ad0   RELOCATION_MATCH PASS   RenderUpdate
+0094b400   RELOCATION_MATCH PASS   SetBarmaid
+00bee710   RELOCATION_MATCH PASS   pair<long, long>, CEngineTextureDecal>>
+00bef580   RELOCATION_MATCH PASS   _M_clear
+00bef830   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 12
+  006cb0d0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PAV1@00ABU__false_type@0@@Z
+  00705d40 RELOCATION_MATCH CTCCarryable::?SetAsCarriedBy@CTCCarryable@@AAEXPAVCTCCarrying@@@Z
+  0070b1c0 RELOCATION_MATCH std::vector::?_M_clear@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXXZ
+  00728830 RELOCATION_MATCH std::vector<CEngineTextureMorph>::??4?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00770f20 RELOCATION_MATCH CTCSolidToThing::?RemoveThingNotSolidTo@CTCSolidToThing@@QAEXPBVCThing@@@Z
+  0078f820 RELOCATION_MATCH CTCDivineWrath::?CancelMove@CTCDivineWrath@@QAEXXZ
+  007bab60 RELOCATION_MATCH std::vector::?push_back@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingObject@@@@@Z
+  00836ad0 RELOCATION_MATCH CThingSoundEmitter::?RenderUpdate@CThingSoundEmitter@@UAE_NPBVCInterpolationInfo@@@Z
+  0094b400 RELOCATION_MATCH CTCTavernTankard::?SetBarmaid@CTCTavernTankard@@QAEXPAVCThingAICreature@@@Z
+  00bee710 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@IU12@@std@@YIPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00bef580 RELOCATION_MATCH std::vector::?_M_clear@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXXZ
+  00bef830 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+006dd4a0   WARN SHARED_HEADER_AVAILABLE CAttackHistoryCombo (engine/CAttackHistoryCombo.h)
+006dd4a0   RELOCATION_MATCH PASS   resize
+00706290   RELOCATION_MATCH PASS   IsNaked
+0070d2f0   RELOCATION_MATCH PASS   AddAnim
+00728d10   RELOCATION_MATCH PASS   _M_insert_overflow
+0077b700   RELOCATION_MATCH PASS   __uninitialized_copy<CEngineTextureDecal const *, CEngineTextureDecal *>
+007b8380   RELOCATION_MATCH PASS   __uninitialized_copy<CIntelligentPointer<CThingObject> *, CIntelligentPointer<CThingObject> *>
+007ca5a0   RELOCATION_MATCH PASS   pair
+0090c670   RELOCATION_MATCH PASS   OnReplace
+00bee280   RELOCATION_MATCH PASS   iter_swap
+00bee840   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00bef640   RELOCATION_MATCH PASS   __insertion_sort
+
+WINS: 11
+  006dd4a0 RELOCATION_MATCH std::vector::?resize@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXI@Z
+  00706290 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ
+  0070d2f0 RELOCATION_MATCH CAnimSet::?AddAnim@CAnimSet@@QAEXFM@Z
+  00728d10 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@IAEXPAVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@ABV345@ABU__false_type@2@I_N@Z
+  0077b700 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCEngineTextureDecal@@PAV1@@std@@YIPAVCEngineTextureDecal@@PBV1@0PAV1@ABU__false_type@0@@Z
+  007b8380 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$CIntelligentPointer@VCThingObject@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThingObject@@@@PAV1@00ABU__false_type@0@@Z
+  007ca5a0 RELOCATION_MATCH std::pair<CIntelligentPointer<CThingObject>, bool>::??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z
+  0090c670 RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::?OnReplace@CAIStateGroup_MinionGuardFollowPlayer@@UAEXXZ
+  00bee280 RELOCATION_MATCH std::??$iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0@Z
+  00bee840 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@U12@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@00V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z
+  00bef640 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0V?$CKeyPairCompareLess@U?$pair@JJ@std@@VCEngineTextureDecal@@@@@Z

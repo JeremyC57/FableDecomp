@@ -1,0 +1,9 @@
+0073fc10.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+  2 OK 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z ??_G bytes EQ (29)
+0073fc10.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+0073fc10.obj ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ retail 01267aa0 slots 13 OK notes 0
+  0 OK 0073fcb0 ??_ECModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+0073fc10.obj ??_7CModeCarryingStandBase@NCreatureMode@@6B@ retail 01267400 slots 13 OK notes 0
+  0 OK 0073e5f0 ??_ECModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
