@@ -11,89 +11,26 @@
 // Layout: PDB CTCBoastingCrowdControl: Active +0xC, HeroCrowdThings +0x10 (STLport map: header pointer, count), node value at
 // +0x10 (key) / +0x18 (CIntelligentPointer<CThing>); retail CThing UniqueID +0x18, bitset +0x20 (0x74 = bit 20 of +0x2C),
 // interface map +0x44, Dead = bit 0 of +0x91.
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing {
-public:
-    unsigned char _pad00[0x18];
-    unsigned __int64 UniqueID;                  // +0x18
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char Flags91;                      // +0x91 bit 0 Dead
-    bool IsDead() const { return (Flags91 & 1) != 0; }
-    unsigned __int64 GetUID() const { return UniqueID; }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-struct CHeroCrowdNode {                         // _Rb_tree_node<pair<const unsigned __int64, CIntelligentPointer<CThing>>>
-    long _M_color;
-    CHeroCrowdNode* _M_parent;
-    CHeroCrowdNode* _M_left;
-    CHeroCrowdNode* _M_right;
-    unsigned __int64 first;                     // +0x10
-    CIntelligentPointer<CThing> second;             // +0x18
-};
-struct CHeroCrowdMap {                          // STLport map<unsigned __int64, CIntelligentPointer<CThing>>
-    CHeroCrowdNode* _M_header;
-    unsigned long _M_node_count;
-    CHeroCrowdNode* end() const { return _M_header; }
-    CHeroCrowdNode* find(const unsigned __int64& key) const;   // 0x00782E90
-};
-class CTCCreatureGroupBoastingCrowd;
-
-class CTCBase {
-public:
-    virtual ~CTCBase();
-    CThing* ParentThing;                        // +0x04
-    bool    ToBeRemoved;                        // +0x08
-    bool    IsInGlobalUpdateTCs;                // +0x09
-};
-class CTCBoastingCrowdControl : public CTCBase {
-public:
-    bool Active;                                // +0x0c
-    CHeroCrowdMap HeroCrowdThings;              // +0x10
-    bool CrowdSizesSuppressed;                  // +0x18
-    bool GetCrowdGroup(CThing& hero, CTCCreatureGroupBoastingCrowd** out) const;
-};
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CQUESTMANAGER
+// The map is stlport/fable_map.h's; its const find expands to the tree's member template _M_find<unsigned __int64> 0x00782E90, declared only.
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/CTCBoastingCrowdControl.h"
+typedef std::map<unsigned __int64, CIntelligentPointer<CThing> > CHeroCrowdMap;
 
 bool CTCBoastingCrowdControl::GetCrowdGroup(CThing& hero, CTCCreatureGroupBoastingCrowd** out) const
 {
     if (out) {
-        CHeroCrowdNode* it = HeroCrowdThings.find(hero.GetUID());
+        CHeroCrowdMap::const_iterator it = HeroCrowdThings.find(hero.GetUniqueID());
         if (it != HeroCrowdThings.end()) {
-            CThing* crowd = it->second.GetPItem();
-            if (crowd && !crowd->IsDead() && crowd->GetInterface(out, 0x74))
+            CThing* crowd = it->second.Get();
+            if (crowd && !crowd->IsDead() && crowd->GetTC(TCI_CREATURE_GROUP_BOASTING_CROWD, out))
                 return true;
         }
     }

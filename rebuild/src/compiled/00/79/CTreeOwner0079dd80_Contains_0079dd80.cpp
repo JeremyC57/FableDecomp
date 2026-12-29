@@ -1,29 +1,24 @@
-// CTreeOwner_0079dd80::Contains(long) -- true when the key is in the tree member at +0x48 (find() != end())
+// CTCPhysicalShieldSpell::GetAllowReactionsOnHit(CThing* thing) -- true when the attacker is in the set AllowReactionAttackers
+// Leaf: ?GetAllowReactionsOnHit@CTCPhysicalShieldSpell@@QAE_NPAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079DD80, length 48 bytes.
-// Callees: CRetailTree_ulongkey::find(const long&) @ 0x0079F210 (iterator by value through a hidden pointer, key by reference).
-// Shape: the tree sub-object is addressed once (`lea esi,[ecx+48h]`) and used for the find call and the end() read of its
-// head node; the one-word frame holds the returned iterator; the key is taken by value (its argument slot's address is what find() receives), the iterator is a named local re-read from its frame slot, the head node is read after the call, and the long result is `xor eax,eax ; cmp ; setne al` (an inline operator!= gives `movzx`). The
-// manifest label "CDisplayManager::CopyBackBufferToTexture" is propagated across the three Contains bodies
-// (0x006E5660 at +0, 0x007394C0 at +0x20); the class is named by shape and address.
-struct CRetailTree_longkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; long key; };
-    struct iterator {
-        node* current;
-        iterator(node* n) : current(n) { }
-    };
-    node* head;
-    unsigned long size;
-    iterator find_0079f210(const long& key);                // 0x0079F210
-};
+// Identity: Ego_r.pdb / FableWin.pdb declare it in CTCPhysicalShieldSpell; the tree is AllowReactionAttackers (+0x48), which the landed
+//   AllowReactionsOnHitFromAttacker 0x0079E580 fills. Was the stand-in ?Contains@CTreeOwner_0079dd80@@QAEJJ@Z.
+// Callee: the tree's const member-template find 0x0079F210 (hidden iterator result, key by reference), through std::set::find.
+// Shape: the tree is addressed once (`lea esi,[ecx+48h]`) for the find and the read of its header node; the result is `xor eax,eax ; cmp ; setne al`.
+#define FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE   // the tree's const member-template find 0x0079F210, declared only
+#define FABLE_RETAIL_STLP_SET_FIND_TEMPLATE    // std::set::find over it
+#define FABLE_RETAIL_STLP_SET                  // std::set::end
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_BRIAR_ROSE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/ETCInterfaceType.h"
+#include "engine/C3DVector.h"
+#include "engine/CTCPhysicalShieldSpell.h"
 
-struct CTreeOwner_0079dd80 {
-    unsigned char       _pad[0x48];    // +0x00
-    CRetailTree_longkey m_tree;        // +0x48
-    long Contains(long key);
-};
-
-long CTreeOwner_0079dd80::Contains(long key)
+bool CTCPhysicalShieldSpell::GetAllowReactionsOnHit(CThing* thing)
 {
-    CRetailTree_longkey::iterator it = m_tree.find_0079f210(key);
-    return it.current != m_tree.head;
+    std::set<CThing*>::iterator it = AllowReactionAttackers.find(thing);
+    return it != AllowReactionAttackers.end();
 }

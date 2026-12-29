@@ -1,0 +1,6 @@
+??$_Destroy@PAVCThing@@@@YAXPAPAVCThing@@@Z
+??0iterator@CThingSet@@QAE@PAU_Rb_tree_node_base@@@Z
+??9iterator@CThingSet@@QBE_NABU01@@Z
+?end@CThingSet@@QAE?AUiterator@1@XZ
+?erase@CThingSet@@QAEXUiterator@1@@Z
+?insert@CThingSet@@QAE?AU?$pair@Uiterator@CThingSet@@_N@@ABQAVCThing@@@Z

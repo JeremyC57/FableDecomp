@@ -1,0 +1,12 @@
+??0iterator@?$CRetailMap@W4EOpinion@@M@@QAE@PAUSRbNode@@@Z
+??0iterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QAE@PAUSRbNode@@@Z
+??9iterator@?$CRetailMap@W4EOpinion@@M@@QBE_NABU01@@Z
+??9iterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE_NABU01@@Z
+??Citerator@?$CRetailMap@W4EOpinion@@M@@QBEPAU?$SMapNode@W4EOpinion@@M@@XZ
+??Citerator@?$CRetailMap@W4EOpinionReactionType@@_N@@QBEPAU?$SMapNode@W4EOpinionReactionType@@_N@@XZ
+??Eiterator@?$CRetailMap@W4EOpinion@@M@@QAEXXZ
+??Eiterator@?$CRetailMap@W4EOpinionReactionType@@_N@@QAEXXZ
+?begin@?$CRetailMap@W4EOpinion@@M@@QBE?AUiterator@1@XZ
+?begin@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE?AUiterator@1@XZ
+?end@?$CRetailMap@W4EOpinion@@M@@QBE?AUiterator@1@XZ
+?end@?$CRetailMap@W4EOpinionReactionType@@_N@@QBE?AUiterator@1@XZ

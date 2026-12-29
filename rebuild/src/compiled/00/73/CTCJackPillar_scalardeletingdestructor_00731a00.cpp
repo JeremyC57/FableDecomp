@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CTCJackPillar { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CTCJackPillar::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CTCJackPillar::`scalar deleting dtor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
+// Leaf: ??_GCTCJackPillar@@UAEPAXI@Z
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x007315F0, the constructor, whose file writes the class table and with it this function; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00731A00; the callees are named by the unit.
+#include "../src/compiled/00/73/CTCJackPillar_CTCJackPillar_007315f0.cpp"

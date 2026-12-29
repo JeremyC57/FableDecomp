@@ -1,5 +1,5 @@
 // CTCBoastUI::BoastTaken(const CQuestManager::CBoast*) -- a boast the hero has taken leaves the boast-group map, every group menu sharing its group bits re-selects its first type-8 child, a boasting crowd hears of it, and with no boast left the UI closes before the hero plays "ST_BOAST"
-// Leaf: BoastTaken
+// Leaf: ?BoastTaken@CTCBoastUI@@QAEXPBVCBoast@CQuestManager@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
 //   CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -16,6 +16,11 @@
 // AcceptedBoasts +0x6c, as the landed CQuestManager::GetBoast 0x004AF7A0 / IsBoastTaken 0x004AF810).
 // Name fix (agentNF6 2026-11-10): CThingCreatureBase::SetCurrentAction 0x006644F0 is ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (Ego_r.pdb / FableWin.pdb): a CThingCreatureBase member, bool, the action by const reference.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#include "stlport/fable_map.h"
 extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
 
 class CCharString { public:
@@ -27,15 +32,24 @@ class CWideString { public:
     void* m_pData;
     ~CWideString();                                     // 0x0099B510
 };
-struct CBoast {                                         // CQuestManager::CBoast
-    long        ID;
-    long        Cost;
-    long        Reward;
-    CCharString ScriptName;
-    CWideString Text;
-    CWideString Title;
-    bool        Evil, Failed, Completed;
-    long        GroupIndex;
+struct SListNode { SListNode* _M_next; SListNode* _M_prev; };
+struct CBoastList {
+    SListNode* _M_node;
+    bool empty() const { return _M_node->_M_next == _M_node; }
+};
+class CQuestManager { public:
+    class CBoast { public:                              // CQuestManager::CBoast
+        long        ID;
+        long        Cost;
+        long        Reward;
+        CCharString ScriptName;
+        CWideString Text;
+        CWideString Title;
+        bool        Evil, Failed, Completed;
+        long        GroupIndex;
+    };
+    unsigned char _pad00[0x68];
+    CBoastList    Boasts;                               // +0x68
 };
 struct CComponent;
 struct SChild { CComponent* Component; long Data; };
@@ -211,55 +225,8 @@ struct CMenuEntry {
     virtual void Refresh();                            // +0x174
 };
 
-struct _Rb_tree_node_base {
-    char                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-_Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
-    _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
-struct SBoastNode : _Rb_tree_node_base {
-    CMenuEntry* first;
-    CBoast      second;
-};
-struct CBoastIterator {
-    _Rb_tree_node_base* _M_node;
-    SBoastNode* operator->() const { return (SBoastNode*)_M_node; }
-    bool operator!=(const CBoastIterator& o) const { return _M_node != o._M_node; }
-    void operator++()
-    {
-        if (_M_node->_M_right != 0) {
-            _M_node = _M_node->_M_right;
-            while (_M_node->_M_left != 0)
-                _M_node = _M_node->_M_left;
-        } else {
-            _Rb_tree_node_base* y = _M_node->_M_parent;
-            while (_M_node == y->_M_right) {
-                _M_node = y;
-                y = y->_M_parent;
-            }
-            if (_M_node->_M_right != y)
-                _M_node = y;
-        }
-    }
-};
-struct CBoastMap {
-    _Rb_tree_node_base* _M_header;
-    unsigned long       _M_node_count;
-    unsigned char       _M_key_compare;
-    CBoastIterator begin() { CBoastIterator it; it._M_node = _M_header->_M_left; return it; }
-    CBoastIterator end() { CBoastIterator it; it._M_node = _M_header; return it; }
-    void erase(CBoastIterator pos)
-    {
-        SBoastNode* y = (SBoastNode*)_Rebalance_for_erase(pos._M_node, _M_header->_M_parent,
-            _M_header->_M_left, _M_header->_M_right);
-        y->second.~CBoast();
-        if (y)
-            free(y);
-        --_M_node_count;
-    }
-};
+typedef std::map<CMenuEntry*, CQuestManager::CBoast> CBoastMap;
+typedef CBoastMap::iterator CBoastIterator;
 
 class CTCBase;
 struct SInterfaceEntry { long type; CTCBase* component; };
@@ -274,9 +241,10 @@ class CSoundPair { public:
     long m_second;
     CSoundPair() : m_first(0), m_second(0) { }
 };
+class CThingCreatureBase;
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThing* creature, const CCharString& animation, float blend,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CCharString& animation, float blend,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x00843A80
 };
 class CThing { public:
@@ -307,7 +275,7 @@ class CThingCreatureBase : public CThing { public:          // Ego_r.pdb / Fable
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
 };
 class CTCBoastingCrowdControl { public:
-    void OnHeroBoast(const CBoast* boast);              // 0x00783C50
+    void OnHeroBoast(const CQuestManager::CBoast* boast);              // 0x00783C50
     void OnNoBoastsRemain();                            // 0x00783680 ?OnNoBoastsRemain@CTCBoastingCrowdControl@@QAEXXZ (Ego_r / FableWin; the donor BoastTaken calls it)
 };
 
@@ -334,20 +302,11 @@ class CPlayerGui { public:
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass (?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A),
 //   read through the inline static accessor Get() (name-only: the load is the same).
 
-struct SListNode { SListNode* _M_next; SListNode* _M_prev; };
-struct CBoastList {
-    SListNode* _M_node;
-    bool empty() const { return _M_node->_M_next == _M_node; }
-};
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
     static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
 public:
     static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ (inline)
-};
-class CQuestManager { public:
-    unsigned char _pad00[0x68];
-    CBoastList    Boasts;                               // +0x68
 };
 
 class CTCBoastUI { public:
@@ -373,10 +332,10 @@ class CTCBoastUI { public:
             }
         }
     }
-    void BoastTaken(const CBoast* boast);
+    void BoastTaken(const CQuestManager::CBoast* boast);
 };
 
-void CTCBoastUI::BoastTaken(const CBoast* boast)
+void CTCBoastUI::BoastTaken(const CQuestManager::CBoast* boast)
 {
     for (CBoastIterator it = BoastGroups.begin(); it != BoastGroups.end(); ++it) {
         if (it->second.ID == boast->ID) {
@@ -407,6 +366,6 @@ void CTCBoastUI::BoastTaken(const CBoast* boast)
     }
     CThing* creature = ParentThing;
     CCharString animation("ST_BOAST");
-    ((CThingCreatureBase*)(creature))->SetCurrentAction(CCreatureAction_PlayAnimation(creature, animation, 0.0f,
+    ((CThingCreatureBase*)(creature))->SetCurrentAction(CCreatureAction_PlayAnimation(*(CThingCreatureBase*)creature, animation, 0.0f,
         CSoundPair(), false, true, false, 0, 0));
 }

@@ -1,0 +1,7 @@
+# leaf ?AllowReactionsOnHitFromAttacker@CTCPhysicalShieldSpell@@QAEXPAVCThing@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CThingSet@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CThingSet@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CThingSet@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?insert@CThingSet@@QAE?AU?$pair@Uiterator@CThingSet@@_N@@ABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCThing@@@@YAXPAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?erase@CThingSet@@QAEXUiterator@1@@Z

@@ -1,38 +1,13 @@
-// CRetailTree_009f0e30::Erase(SNode*) -- unlink through the __cdecl helper @ 0x0042A34E (node, &head->parent, &head->left, &head->right), destroy the CCharString value at +0x10, free the node, return the decremented size
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0E30, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; push edi ; lea ecx,[eax+0Ch] ; push ecx ; lea edx,[eax+8] ; push edx ; add eax,4 ; push eax ; mov eax,[where] ; push eax ; call Unlink ; mov edi,eax ; add esp,10h ; lea ecx,[edi+0x10] ; call CCharString::~CCharString ; test edi,edi ; je F ; push edi ; call free ; add esp,4 ; F: mov eax,[esi+4] ; dec eax ; mov [esi+4],eax ; pop edi ; pop esi ; ret 4
-// Dinkumware-style tree erase: the __cdecl unlink helper @ 0x0042A34E takes the node and the
-// addresses of the head's parent/left/right links (formed in place with `add eax,4` for the
-// last) and returns the unlinked node, whose CCharString value at +0x10 is destroyed
-// (@ 0x0099EAE0) before the node is freed through the null-tested deallocate (free @
-// 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
-// is propagated; the tree is named descriptively. One of 13 bodies of this shape.
+// std::map<CCharString, unsigned long>::erase(iterator position) -- STLport 4.6 erase of one node: unlink and rebalance, destroy the key, free the node, --count
+// Leaf: ?erase@?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009F0E30, 66 bytes, thiscall, `ret 4` (the iterator by value).
+// Identity (best evidence): the twin of the landed map<unsigned long, CCodeSectionManager::CSectionDesc>::erase 0x009F0E80 of the same class;
+//   the map-against-tree wrapper level is the twin's. Was the stand-in ?Erase_CRetailTree_009f0e30@CRetailTree_009f0e30@@QAEKPAUSNode@1@@Z.
+// Callees: _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E (cdecl), CCharString::~CCharString 0x0099EAE0 (the key at +0x10), free 0x00BFEA14.
+// The bodies are stlport/fable_map.h's: map::erase(iterator) = `_M_t.erase(position)` with the tree's erase expanded.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
 #include "fable_string.h"
-extern "C" void __cdecl free(void* block);
-
-struct CRetailTree_009f0e30 {
-    struct SNode {
-        SNode* left;                       // +0
-        SNode* parent;                     // +4
-        SNode* left2;                      // +8  (head->left)
-        SNode* right;                      // +0xC (head->right)
-        CCharString value;                      // +0x10
-    };
-    SNode* head;                           // +0
-    unsigned long size;                    // +4
-    unsigned long Erase_CRetailTree_009f0e30(SNode* where);
-};
-
-extern "C" CRetailTree_009f0e30::SNode* __cdecl Unlink_0042a34e(CRetailTree_009f0e30::SNode* where, CRetailTree_009f0e30::SNode** root, CRetailTree_009f0e30::SNode** leftmost, CRetailTree_009f0e30::SNode** rightmost);   // 0x0042A34E
-
-unsigned long CRetailTree_009f0e30::Erase_CRetailTree_009f0e30(SNode* where)
-{
-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
-    victim->value.~CCharString();
-    if (victim)
-        free(victim);
-    return --size;
-}
+#include "stlport/fable_map.h"
+template void std::map<CCharString, unsigned long>::erase(std::map<CCharString, unsigned long>::iterator);
