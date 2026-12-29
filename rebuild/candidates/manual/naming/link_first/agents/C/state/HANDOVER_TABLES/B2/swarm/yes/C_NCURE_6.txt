@@ -30,3 +30,5 @@ main, 29 Dec 21:36: engine/CTCVillage.h: C_NCURE_8 changes it too (member GuardF
 main, 29 Dec 21:39: YES to your proposal on DIFFCOPY_OK.txt after the landing of C_NCURE_8 (rows 0090c670 0097fea0): a line that only falls away (copy gone, or IDENTICAL to the home; official 6b on the landed head) is taken out, README says 32 or 31, and the hand-back names it. A changed size or a new row = ask again with the exact lines. The approved list may only become shorter.
 
 main, 29 Dec 21:45: C_NTEXT_10 landed and changed engine/CTCSpecialAbilities.h, which this kit changes too: lay the accepted hunk on the landed text (branch head 312ce355e2).
+
+main, 29 Dec 22:03: C_NCURE_8 has LANDED (32d9fa8267; branch head addc832d9a): it also changed engine/CTCHeroAttachableAppearanceModifiers.h, and rows 0090c670 0097fea0. C_NTEXT_8 will probably land before you: CTCVillage.h after C_NCURE_8 + C_NMIX_17 + C_NTEXT_8 = swarm/cv/t8/joint.h; lay your hunk on that text for the trials (5 lines more, one declaration behind an own switch). Still waiting for C_NMIX_17.

@@ -18,3 +18,5 @@ main, 29 Dec: C_NTEXT_7 landed (6c6de5e9b0) and changed a header of this kit (C_
 main, 29 Dec 20:58: the 1 clash left (0070b240 v 0070b1c0) goes with C_NCURE_8, which lands first as ordered.
 
 main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
+
+main, 29 Dec 22:03: C_NCURE_8 landed (32d9fa8267) and changed headers of this kit; swarm/hdrold.sh KIT lists them.

@@ -15,3 +15,5 @@
 18:03 ahead (class tables, no build): gate step 6 on the trial objects: 1 row with a table (00655145), cured, GATE2 OK, vtbetter 0 STOP. No ??_G or slot home with another name.
 
 main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
+
+main, 29 Dec 22:03: C_NCURE_8 landed (32d9fa8267) and changed headers of this kit; swarm/hdrold.sh KIT lists them.
