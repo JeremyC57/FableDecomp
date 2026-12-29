@@ -1,6 +1,6 @@
 # C_WCURE_16: 78 script rows get the homes' own bodies in their copies of the shared functions
 
-Account C kit, made on C's second machine. 78 rows (58 entity Mains, 16 functions of the "all things alive" predicate, one Init, one constructor, two level-script functions; 0x00E6EA30 to 0x00EF71E0 stand in the range of register_scripts.obj), 78 new tests, six shared headers with twelve new switches, all off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 323910b3de, gated at GATEDSHA.
+Account C kit, made on C's second machine. 78 rows (58 entity Mains, 16 functions of the "all things alive" predicate, one Init, one constructor, two level-script functions; 0x00E6EA30 to 0x00EF71E0 stand in the range of register_scripts.obj), 78 new tests, six shared headers with twelve new switches, all off by default. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 323910b3de, gated at 0224a37fa7.
 
 **Used copies that differ from their home**
 
