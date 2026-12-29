@@ -1,0 +1,6 @@
+00c70120 ??_GCSalRenderHrtfMMX@@UAEPAXI@Z 30 bytes against Fable.exe 00c70a30 EQUAL ['??1CSalRenderHrtfMMX@@UAE@XZ', '_CodaFree']
+00c701d0 ??_GCSalRenderHrtfMMX@@UAEPAXI@Z 30 bytes against Fable.exe 00c70a30 EQUAL ['??1CSalRenderHrtfMMX@@UAE@XZ', '_CodaFree']
+00c70a30 ??_GCSalRenderHrtfMMX@@UAEPAXI@Z 30 bytes against Fable.exe 00c70a30 EQUAL ['??1CSalRenderHrtfMMX@@UAE@XZ', '_CodaFree']
+00c70b00 ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z 30 bytes against Fable.exe 00c71400 EQUAL ['??1CSalRenderHrtfSSE2@@UAE@XZ', '_CodaFree']
+00c70bb0 ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z 30 bytes against Fable.exe 00c71400 EQUAL ['??1CSalRenderHrtfSSE2@@UAE@XZ', '_CodaFree']
+00c71400 ??_GCSalRenderHrtfSSE2@@UAEPAXI@Z 30 bytes against Fable.exe 00c71400 EQUAL ['??1CSalRenderHrtfSSE2@@UAE@XZ', '_CodaFree']
