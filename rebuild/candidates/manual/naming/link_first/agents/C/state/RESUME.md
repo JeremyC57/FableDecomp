@@ -1110,3 +1110,6 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 11:18 B2 searched its kits: twice-written template bodies new only in C_NTEXT_8 (5 rows), C_NSOUND_2 (4 rows, PKCStaticQueue.h switch on top of C_NTEXT_10: agreed), C_NCURE_17; 3 more as at HEAD in C_NCURE_6. Being cured there.
 - 11:23 B2 C_NENGINE_1 (105) accepted: texts, README, 6 diffs; builds after C_NCURE_6 and C_NCURE_8 landed (6b must be 0 then). Our 0070b1c0 (C_NCURE_8) writes only _M_clear, no _M_insert_overflow copy.
 - 11:24 C_NIPT2_2 (84): texts+README read, five points in swarm/yes; check running.
+- 11:26 C_NHARD_4 (74) FINISHED, ready for the build (after C_NTEXT_10).
+- 11:27 C_WCURE_13 (77): texts+README read, accepted but for deque helpers (yes file); check running. New tool swarm/tool/twicebody.py: 0 NEW in all prepared kits here but C_NTEXT_10 (00ae9f40/00bedfe0) and C_NHEAD_5 (00a75790/00a757f0): agent a9a17121f474c09d5 cures both. Do not build these two before its report.
+- 11:28 C_NENGINE_1 changed by B2 (61a9fa62a0: noinline/auto_inline taken out of 3 texts), accepted, draftread refreshed.
