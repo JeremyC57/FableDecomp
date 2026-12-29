@@ -20,7 +20,6 @@
 //   threshold 73; the iterator is address-taken and homed at [esp+24h] in retail because of that call). The same device is landed
 //   in the console twin 0x00607330 (books loop guard, `entry && arrow`). No natural spelling found; without the guard the row is
 //   DIFFER(12880v12832) with one call missing.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the addresses of DeleteData for CAction 0x00429F43 and CComponent 0x00428B10; no copies here
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -47,6 +46,7 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY   // no copy of ~_List_base 0x0042AB1C / 0x0042AB73 here
 #define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
 #define FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR
 #define FABLE_RETAIL_STLP_MALLOC_ALLOC_ALLOCATE
@@ -70,10 +70,37 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_STARTINGRHSET
 #define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
 #define FABLE_RETAIL_CANIMFILTER
+// Inline-budget: FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE (shared header) -- list(alloc) in the CAction constructor: Fable.exe calls the _List_base
+//   constructors 0x0042AB01 / 0x0042AB58 there (0x0042BE61, 0x0042BE6D); without it the copy of 0x0042BE50 calls two list(alloc) copies instead.
+#define FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // 0x0042AB1C as in Fable.exe
+// Inline-budget: FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (shared header) -- the copy of 0x0042AB1C has the bytes of its home with it
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // 0x0041CCE4 as in Fable.exe
+#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY   // 0x00429A45 as in Fable.exe
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY   // map::operator[] 0x00618BE0: the visible hinted insert gives the late store of the pair's second word
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY          // 0x004294E2, 0x004292C0 are size code
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
+#define FABLE_RETAIL_CACTIONPARAMULONG_SIZE_OWNER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY   // 0x00429B72, 0x00429160
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY   // 0x0042AA29
+#define FABLE_RETAIL_STLP_ACTION_LIST_BASE_CTOR_SIZE_BODIES   // 0x0042AB01, 0x0042AB58; with the full block FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33 the function has 12784 bytes, not 12832
+#include "fable_compiler.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
+#include "engine/NUISystem_CComponent.h"
+// The two list base constructors that NUISystem::CAction's constructor 0x0042BE50 calls (0x0042AB01, 0x0042AB58), and that constructor, are size code.
+#include "stlport/fable_action_params_list.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#include "engine/NUISystem_CAction.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #include "engine/CDefPointer.h"
 #include "engine/CDefClassBase.h"
 #include "engine/CDefinitionManager.h"
@@ -102,6 +129,10 @@ class CRightHandedSet;
 #include "engine/NUISystem_CSprite.h"
 #include "engine/NUISystem_CText.h"
 #include "engine/NUISystem_CViewport.h"
+template<> void FABLE_FASTCALL CCountedPointer<NUISystem::CAction>::DeleteData(void* data);        // 0x00429F43
+template<> CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data);   // 0x00429C15
+template<> void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data);        // 0x00429C6F
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 
 using NUISystem::CComponent;
 using NUISystem::CAction;
@@ -212,17 +243,38 @@ NUISystem::CComponent* CTCInventoryMap::ConstructLogbookListPC(NUISystem::CCompo
         ignoreUp->UIActionParams.push_back(new CActionParamULONG(NUISystem::UI_EVENT_MOUSE_MOVEMENT));
         list->AddActionOnSelected(observeUp);
         list->AddActionOnInactive(ignoreUp);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         CCountedPointer<CAction> observeDown(new CAction);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         observeDown->ActionType = NUISystem::UI_ACTION_TYPE_OBSERVE_EVENT;
         observeDown->AddParam(down, observeDown);
         observeDown->UIActionParams.push_back(new CActionParamULONG(NUISystem::UI_EVENT_MOUSE_MOVEMENT));
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         CCountedPointer<CAction> ignoreDown(new CAction);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         ignoreDown->ActionType = NUISystem::UI_ACTION_TYPE_IGNORE_EVENT;
         ignoreDown->AddParam(down, ignoreDown);
         ignoreDown->UIActionParams.push_back(new CActionParamULONG(NUISystem::UI_EVENT_MOUSE_MOVEMENT));
         list->AddActionOnSelected(observeDown);
         list->AddActionOnInactive(ignoreDown);
+    // Inline-budget: inline_depth(0) -- the constructions of observeDown and ignoreDown above (CAction 0x0042BE50 and its pointer 0x0042AA29 are called at
+    //   0x0060A97F .. 0x0060AA33, expanded in the 14 before; without it 12,928 bytes) and the four CCountedPointer<CAction> destructors at the end of this block: Fable.exe calls 0x00429B72 there
+    //   (0x0060AADD, 0x0060AAE6, 0x0060AAF2, 0x0060AAFB) and expands it in the three blocks before; without it 12,928 bytes.
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
 
     // the titles and the per-category ring pictures, subtitles and descriptions are positioned by the frame
     CComponent* child = list->FindChild("PC_LOGBOOK_CATEGORIES_TITLE");

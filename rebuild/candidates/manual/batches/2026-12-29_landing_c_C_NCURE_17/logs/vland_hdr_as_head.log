@@ -1,0 +1,32 @@
+addr       parity           behav  name
+005af64e   RELOCATION_MATCH PASS   BuyItem
+00706040   RELOCATION_MATCH PASS   UpdateHiddenModifiers
+00859ef0   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x3f867cc7@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x3f867cc7@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 0085b0d0 labelled 'GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::GetAllThings<CThing,std::vector<CThing*,std::allocator<CThing*>_>,CFilter_Bind2<CThingFilter_InMap,std::unary_negate<CThingFilter_InArea>_>_>'
+00859ef0   RELOCATION_MATCH PASS   OnAnimationLoaded
+00894950   RELOCATION_MATCH PASS   CreateObject
+
+WINS: 4
+  005af64e RELOCATION_MATCH CTCInventoryTrade::?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+  00706040 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+  00859ef0 RELOCATION_MATCH CCombatActionBase::?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+  00894950 RELOCATION_MATCH CGameScriptInterface::?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0@Z
+addr       parity           behav  name
+005b5be6   RELOCATION_MATCH PASS   OnItemHighlighted
+00846100   RELOCATION_MATCH PASS   PerformAction
+008946e0   RELOCATION_MATCH PASS   CreateObjectOnEntity
+008da0f0   RELOCATION_MATCH PASS   Spike
+
+WINS: 4
+  005b5be6 RELOCATION_MATCH CTCInventoryClothing::?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+  00846100 RELOCATION_MATCH CCreatureAction_WearGameObject::?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ
+  008946e0 RELOCATION_MATCH CGameScriptInterface::?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
+  008da0f0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ
+addr       parity           behav  name
+006aebf0   RELOCATION_MATCH PASS   IsCreatureAllowedInRegionAt
+00846410   RELOCATION_MATCH PASS   PerformAction
+00894820   RELOCATION_MATCH PASS   CreateObject
+
+WINS: 3
+  006aebf0 RELOCATION_MATCH CTCRegionFollower::?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z
+  00846410 RELOCATION_MATCH CCreatureAction_Undress::?PerformAction@CCreatureAction_Undress@@UAEXXZ
+  00894820 RELOCATION_MATCH CGameScriptInterface::?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z

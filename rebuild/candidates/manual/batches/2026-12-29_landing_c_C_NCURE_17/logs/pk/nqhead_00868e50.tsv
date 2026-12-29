@@ -1,0 +1,9 @@
+0042a168	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00485033	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+0048550c	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+004d6c38	?Release@?$CDefPointer@$$CBVCArmourDef@@@@QAEXXZ
+004d9bd4	??1?$CDefPointer@$$CBVCArmourDef@@@@QAE@XZ
+0057ff92	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z
+00592e9e	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z

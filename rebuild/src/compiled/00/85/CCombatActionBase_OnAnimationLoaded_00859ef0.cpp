@@ -16,6 +16,7 @@
 //   NCameraModes::CScriptModuleSpline(long, long) 0x00852710, SetPCameraPoint 0x0072A4A0, SetPThingOrigin 0x00852750,
 //   CGameCameraManager::SetGameScriptedCameraMode 0x00697B70, CEnvironment::TransitionToThemeAllChannels 0x006B38D0.
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
@@ -53,6 +54,7 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE_SETHANDEDNESS
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
 #define FABLE_RETAIL_ANIMCOMPONENT
 #define FABLE_RETAIL_CANIMCOMPONENTCOMBATHANDEDNESS_GETTERS
@@ -104,12 +106,9 @@
 #include "engine/NCameraModes_CScriptModuleBase.h"
 #include "engine/CAIGameCameraBase.h"
 #include "engine/CGameCameraManager.h"
-
-class CTCCreatureHitNotification : public CTCBase {                   // local: engine/CTCCreatureHitNotification.h does not declare StatGetInterfaceType, which GetTC needs; Ego_r.pdb names
-public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_HIT_NOTIFICATION; }
-    void SetHitNotification(const CThing& attacker);                  // 0x008651B0 ?SetHitNotification@CTCCreatureHitNotification@@QAEXABVCThing@@@Z
-};
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_STATGETINTERFACETYPE
+#include "engine/CTCCreatureHitNotification.h"
 
 namespace {
 class CThingFilter_IsValidCombatSpline {                     // Ego_r.pdb `anonymous namespace'::CThingFilter_IsValidCombatSpline (8 bytes)

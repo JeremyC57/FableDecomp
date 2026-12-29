@@ -1,7 +1,10 @@
 // GetArmourWeightsFromThing(const CThing& thing, multimap<CDefPointer<const CArmourDef>, float>& weights, ...) -- collect the armour definitions a thing wears with their protection weights (file-static helper)
-// Leaf: ?GetArmourWeightsFromThing@?A0x
+// Leaf: ?GetArmourWeightsFromThing@?A0x6a595c5f@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
 // Retail: 00868e50, 456 bytes, fastcall.
 // Flags: /Gr
+#define FABLE_RETAIL_CDEFPOINTER_CAPPEARANCEMODIFIERDEF_SETDYNAMICCAST_SIZE_BODY   // 0x00592E9E
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_MOREACCESS
@@ -13,6 +16,8 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33   // list<long>: 0x0042AB58, 0x0042AB73 and clear are size code
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND   // the switch above needs it
 // Pick-any (NF361): CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) takes the engine/CDefinitionManager.h body
 //   (GETDEF_GLOBAL_BODY with the retail re-reading SetDynamicCast) in place of the former same-TU template, and the NF349 size-body
 //   opt-in gives the out-of-line GetDef<CThingObjectDef> copy owner 0x0042B040's optimize("y", off) / ("s", on) body
@@ -21,6 +26,8 @@
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY
 #include "fable_compiler.h"
+#include "stlport/fable_action_params_list.h"
+#include "engine/CDefClassBase.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CGameDefinitionManager.h"
@@ -30,22 +37,26 @@
 #include "engine/CTCHeroAttachableAppearanceModifiers.h"
 #include "engine/CCompareDefPointer.h"
 #include "stlport/fable_map.h"
-
-// (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
+// The definition lookup 0x0057FF92 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
 {
-    const CSubDefInfo* info;
-    {
-        CCharString name("CAppearanceModifierDef");
-        info=GetPSubDefInfo(name);
-    }
-    if(info) {
-        CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+    const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
         out->SetDynamicCast(def);
         return true;
     }
     return false;
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+
+// (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
 
 namespace std {
 template<class K,class V,class KeyOfValue,class Compare,class A>

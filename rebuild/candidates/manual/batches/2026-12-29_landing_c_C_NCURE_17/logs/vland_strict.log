@@ -1,0 +1,40 @@
+addr       parity           behav  name
+00549b20   RELOCATION_MATCH PASS   GetDataFromDef
+0055b040   RELOCATION_MATCH PASS   GetDataFromDef
+00601310   RELOCATION_MATCH PASS   ConstructQuestsScreenPC
+0060eeb0   RELOCATION_MATCH PASS   ConstructPCMapList
+00622a00   RELOCATION_MATCH PASS   OpenInventory
+
+WINS: 5
+  00549b20 RELOCATION_MATCH NUISystem::CTextSlider::?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ
+  0055b040 RELOCATION_MATCH NUISystem::CClickable::?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
+  00601310 RELOCATION_MATCH CTCInventoryMap::?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  0060eeb0 RELOCATION_MATCH CTCInventoryMap::?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+  00622a00 RELOCATION_MATCH CTCInventoryQuests::?OpenInventory@CTCInventoryQuests@@UAEXXZ
+addr       parity           behav  name
+0054b4b0   RELOCATION_MATCH PASS   GetDataFromDef
+005b4a95   RELOCATION_MATCH PASS   GetCurrentTotalArmorValue
+006096e0   RELOCATION_MATCH PASS   ConstructLogbookListPC
+0061b610   RELOCATION_MATCH PASS   ConstructQuestList
+00868e50   RELOCATION_MATCH PASS   GetArmourWeightsFromThing
+
+WINS: 5
+  0054b4b0 RELOCATION_MATCH NUISystem::CSlider::?GetDataFromDef@CSlider@NUISystem@@QAEXXZ
+  005b4a95 RELOCATION_MATCH CTCInventoryClothing::?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+  006096e0 RELOCATION_MATCH CTCInventoryMap::?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  0061b610 RELOCATION_MATCH CTCInventoryQuests::?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z
+  00868e50 RELOCATION_MATCH _global::?GetArmourWeightsFromThing@?A0x6a595c5f@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
+addr       parity           behav  name
+00558e10   RELOCATION_MATCH PASS   GetDataFromDef
+005b4eba   WARN RELOC_NAME: ??0?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAE@ABV?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@1@@Z -> 005bab9d labelled 'DoublyLinkedList_InitializeEmpty_12Bytes'
+005b4eba   RELOCATION_MATCH PASS   CalculateArmorValues
+0060c900   RELOCATION_MATCH PASS   ConstructMapList
+0061e6d0   RELOCATION_MATCH PASS   ConstructQuestListPC
+00869020   RELOCATION_MATCH PASS   SetAsModifiedByArmour
+
+WINS: 5
+  00558e10 RELOCATION_MATCH NUISystem::CDraggableInto::?GetDataFromDef@CDraggableInto@NUISystem@@QAEXXZ
+  005b4eba RELOCATION_MATCH CTCInventoryClothing::?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+  0060c900 RELOCATION_MATCH CTCInventoryMap::?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z
+  0061e6d0 RELOCATION_MATCH CTCInventoryQuests::?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z
+  00869020 RELOCATION_MATCH CHitParameters::?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z

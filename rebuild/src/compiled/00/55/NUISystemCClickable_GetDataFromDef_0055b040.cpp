@@ -1,11 +1,13 @@
 // NUISystem::CClickable::GetDataFromDef() -- load click actions and timing from the UI definition.
 // Leaf: ?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // this file only takes the address of DeleteData for CAction 0x00429F43; no copy here
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR   // DEF53: the inline dtor (both PDBs: user-declared public virtual); this TU's ??_GCActionParamString copy expands it
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // ~CCountedPointer<CAction> 0x00429B72 only jumps to ReleaseData 0x00429160
 #include "engine/NUISystem_CClickable.h"
 #include "engine/NUISystem_CUIDef.h"
 #include "engine/CDefPointer.h"
@@ -52,3 +54,9 @@ void CClickable::GetDataFromDef()
     }
 }
 }
+
+// The mode at the end of the file is the mode of the template copies: size, as the homes of the members of list<CActionParam*>
+// 0x00429FBE, 0x0042AADC, 0x0042B646 and of ReleaseData 0x00429160.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif

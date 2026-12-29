@@ -1,0 +1,4 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCHeroSuitDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+?StatGetTypeName@CAppearanceModifierDef@@SI?AVCCharString@@XZ
+?StatGetTypeName@CHeroSuitDef@@SI?AVCCharString@@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z

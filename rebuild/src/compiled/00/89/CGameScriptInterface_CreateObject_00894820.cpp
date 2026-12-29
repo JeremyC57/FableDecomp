@@ -12,14 +12,28 @@
 //   CScriptThing vtable 0x01238C8C.
 // Layout: CGameScriptInterface DefinitionManager +0x10 (Ego_r.pdb); CScriptThing = CBaseClass vptr + PImp {Data, Info}
 //   (the landed GetHero 0x00891CA0 model, with PImp an embedded counted pointer with its own copy ctor).
-// Shape: the def pointer is homed in the dead `defName` slot and released at the end (DecRefToZero); the result
+// Shape: the def pointer is homed in the dead `defName` slot and released at the end (its destructor); the result
 //   is a named local default-constructed after the Create call, assigned from the by-value GetScriptThing temporary
 //   (both destructors inline), copied into the hidden result and destroyed (no NRVO in VC7.1).
 #include "fable_compiler.h"
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT_CREATE
 #include "engine/CThing.h"
 #include "engine/C3DVector.h"
 class CRightHandedSet;
@@ -33,52 +47,36 @@ class CRightHandedSet;
 inline CScriptThing::CScriptThing() {}
 inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
-
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CThingObjectDef { public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long RefCount;                                      // +0x04
-};
-template <class T> class CDefPointer;
-template <> class CDefPointer<const CThingObjectDef> { public:   // Ego_r.pdb CDefPointer<const CThingObjectDef> (was the row-local CDefPointerThingObjectDef)
-    CThingObjectDef* Object;
-    CDefPointer() : Object(0) {}
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-};
-class CDefinitionManager
-{
-public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
-    long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
-};
-
-class CGameDefinitionManager : public CDefinitionManager { public:
-};
-void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long globalIndex, CDefPointer<const CThingObjectDef>* out) const
-{
-    void* def = FindDef_CGameDefinitionManager_GetDef_0();
-    if (!def)
-        return false;
-    *(void**)out = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CThingObject : public CThing { public:
-    static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
-                                           const CRightHandedSet* orientation, unsigned long uid,
-                                           const CCharString& scriptName);   // 0x00703210
-};
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingObjectDef.h"
+#include "engine/CThingObject.h"
+#include "engine/CGameDefinitionManager.h"
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+// The definition lookup 0x0042B040 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
+template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+{
+    if (index > 0) {
+        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+        if (def.Get()) {
+            out->SetDynamicCast(def);
+            return true;
+        }
+    }
+    return false;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 CScriptThing CGameScriptInterface::CreateObject(const CCharString& defName, const C3DVector& position,
                                                 const CCharString& scriptName) const

@@ -2,9 +2,6 @@
 // Leaf: ?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
 // Flags:
 // Retail: 0x005b4eba,3372 bytes,thiscall,ret8.
-#ifdef _MSC_VER
-#pragma optimize("s",on)
-#endif
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
@@ -13,6 +10,9 @@
 #define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
+#define FABLE_RETAIL_STLP_INVENTORY_LONG_OWNERS_PASS27   // vector<long>::_M_insert_overflow 0x00440990 is the /O2 /Oy body
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_HEROSTATSDEF
@@ -37,6 +37,15 @@
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY   // erase(const key&) 0x005BBB34 declared only: no copies of it or of the range erase 0x005BB102 here
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CVectorMap.h"
+// The bodies above have the command-line mode: the size setting of this row starts here.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCInventoryClothing.h"
@@ -61,22 +70,34 @@
 #ifdef _MSC_VER
 #pragma optimize("s",on)
 #endif
-template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* output)const
+// The definition lookups 0x005935C4 and 0x0057FF92 with the text and the settings of their own rows; both are strong definitions there, as at HEAD here.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#endif
+template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
 {
-    const CSubDefInfo* info=GetPSubDefInfo("CHeroSuitDef");
-    if(!info)return false;
-    CDefPointer<const CHeroSuitDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-    *output=definition;
-    return true;
+    const CSubDefInfo* info = GetPSubDefInfo(CHeroSuitDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
 }
-template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* output)const
+template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
 {
-    const CSubDefInfo* info=GetPSubDefInfo("CAppearanceModifierDef");
-    if(!info)return false;
-    CDefPointer<const CAppearanceModifierDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
-    *output=definition;
-    return true;
+    const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+    if (info) {
+        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+        out->SetDynamicCast(def);
+        return true;
+    }
+    return false;
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#pragma optimize("s", on)
+#endif
 void CTCInventoryClothing::CalculateArmorValues(ArgPasser& values,long itemDefIndex) const
 {
     values.is_suit=false;

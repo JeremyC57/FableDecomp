@@ -32,4 +32,22 @@ template<> inline CCountedPointer<NUISystem::CAction>::~CCountedPointer() { Rele
 #pragma optimize("",on)
 #endif
 #endif
+#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY) && !defined(FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33)
+// Scaffolding, not retail: the constructor CCountedPointer<NUISystem::CAction>(CAction*) in the size state, 0x0042AA29 in Fable.exe, for UI rows whose object holds a copy of it.
+//   The text is the one of engine/CTCInventoryQuests.h, as above. Off by default. A row that only declares DeleteData 0x00429F43 does so before this include.
+namespace NUISystem { class CAction; }
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline CCountedPointer<NUISystem::CAction>::CCountedPointer(NUISystem::CAction* data) : Data(data)
+{
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+    else
+        Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+#endif // FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY
 #endif // FABLE_ENGINE_NUISYSTEM_COUNTEDPOINTERSIZEBODIES_H

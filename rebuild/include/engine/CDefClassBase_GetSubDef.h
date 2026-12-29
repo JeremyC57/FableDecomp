@@ -56,6 +56,24 @@ inline __declspec(noinline) bool CDefClassBase::GetSubDef<CExpressionSubDef>(CDe
 }
 #pragma optimize("", on)
 #endif // FABLE_RETAIL_CDEFCLASSBASE_EXPRESSION_SPEED_INSTANCE_PASS26
+#if defined(FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSPECIALEFFECTSDEF_SPEED_BODY) && defined(_MSC_VER)
+#include "engine/CSpecialEffectsDef.h"
+// Opt-in (row 0x008DA0F0), the CSpecialEffectsDef twin of the block above. Fidelity: scaffolding, not retail. The home 0x00669580 has the
+// command-line mode /O2 /Oy; the file of the row ends in size mode for its copy of GetTC<CTCTrapBase> 0x007BEA08.
+#pragma optimize("t", on)
+template<>
+inline __declspec(noinline) bool CDefClassBase::GetSubDef<CSpecialEffectsDef>(CDefPointer<const CSpecialEffectsDef>* def) const
+{
+    const CSubDefInfo* psub_def_info = GetPSubDefInfo(CSpecialEffectsDef::StatGetTypeName());
+    if (psub_def_info) {
+        CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+        def->SetDynamicCast(pbase);
+        return true;
+    }
+    return false;
+}
+#pragma optimize("", on)
+#endif // FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSPECIALEFFECTSDEF_SPEED_BODY
 #ifdef FABLE_RETAIL_CDEFCLASSBASE_CREATURE_OWNER_SIZE_PASS26
 // Fidelity scaffolding: specialize the genuine template body in its size/frame-pointer owner scope.
 #include "engine/CCreatureDef.h"
