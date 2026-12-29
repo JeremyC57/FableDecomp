@@ -1,11 +1,12 @@
-// CDynamicObjectHeap<72,16>::CDynamicObjectHeap(bool allowHeapToGrow) -- initialize the heap and push its embedded entries onto the free list.
+// CDynamicObjectHeap<72,16>::CDynamicObjectHeap(bool allow_heap_to_grow) -- an empty heap; the 16 entries of its own block go on the free list, the last one first
 // Leaf: ??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z
-// Grade: RELOCATION_MATCH over the true extent (BOUNDS_FIX.tsv: the catalog span ran into an unlisted body) -- free-list
-//   loop written as Blocks[i].NextEntry = FreeList; FreeList = &Blocks[i] (no entry temp)
-// Identity: proven; own vtable012A20F0 complete RTTI CDynamicObjectHeap<72,16> and both PDB constructor(bool) API; own FreeList+14/StartBlock+18 and member growflag+49C; original base constructor00F36C60 and original CDynamicObjectHeapBase RTTI; exact embedded16 entries of stride72.
-// Original base contract: own full RTTI and N357 prove CDynamicObjectHeapBase private pure Release and derived private override. Keep per-iteration FreeList stores: this retail16-entry loop reloads/stores the member each compiler-unrolled group, unlike large static heaps with a final publication.
-// Layout: genuine original CDynamicObjectHeapBase primary virtual base20 and original template/nested block types, same source structure as landed24/853 constructor. No shared heap header. Original Release slot1 declared. Full embedded block and trailing grow flag retained; no foreign holder or separate flag global.
-class CDynamicObjectHeapBase{public:virtual ~CDynamicObjectHeapBase();long AllocCount,TotalAllocatorBlocks;bool RefCountReleaseEnabled;CDynamicObjectHeapBase* HeapNext;CDynamicObjectHeapBase();private:virtual void Release()=0;};
-template<long ObjectSize,long BlockCount>class CDynamicObjectHeap:public CDynamicObjectHeapBase{public:struct CObjectEntry{CObjectEntry* NextEntry;unsigned char Pad[ObjectSize-4];};struct CObjectAllocatorBlockEntry{CObjectEntry Blocks[BlockCount];CObjectAllocatorBlockEntry* NextEntry;};CObjectEntry* FreeList;CObjectAllocatorBlockEntry StartBlock;bool AllowHeapToGrow;CDynamicObjectHeap(bool);virtual ~CDynamicObjectHeap();private:virtual void Release();};
-template<long ObjectSize,long BlockCount>CDynamicObjectHeap<ObjectSize,BlockCount>::CDynamicObjectHeap(bool allowHeapToGrow){AllowHeapToGrow=allowHeapToGrow;FreeList=0;StartBlock.NextEntry=0;for(long i=0;i<BlockCount;++i){StartBlock.Blocks[i].NextEntry=FreeList;FreeList=&StartBlock.Blocks[i];}}
-template class CDynamicObjectHeap<72,16>;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00B48CB0, 89 bytes, thiscall, `ret 4`. Callee: CDynamicObjectHeapBase::CDynamicObjectHeapBase 0x00F36C60.
+// Identity (proven): class table 0x012A20F0 with the RTTI name of CDynamicObjectHeap<72,16>; FableWin.pdb and Ego_r.pdb name the constructor. FreeList +0x14, StartBlock +0x18, AllowHeapToGrow +0x49C.
+// This is the file of all copies of the template that Fable.exe has for this size (engine_lighting.obj in FableWin.pdb); the other rows include it:
+//   Release 0x00B48D40, CreateMoreBlocks 0x00B48F90, Alloc 0x00B49610, ~CDynamicObjectHeap 0x00B495F0, scalar deleting destructor 0x00B496E0
+// The bodies stand in engine/CDynamicObjectHeap.h. The explicit instantiation makes the compiler write every copy; in the game its use by the heap of engine_lighting.cpp does.
+#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_DTOR_INLINE
+#define FABLE_RETAIL_CDYNAMICOBJECTHEAP_BODIES
+#include "engine/CDynamicObjectHeap.h"
+
+template class CDynamicObjectHeap<72, 16>;

@@ -1,0 +1,2 @@
+?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
+?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ

@@ -29,7 +29,9 @@ template <int SIZE, int COUNT> class CDynamicObjectHeap : public CDynamicObjectH
     CObjectEntry* FreeList;                        // +0x14
     unsigned char StartBlock[4 + SIZE * COUNT];    // +0x18 CObjectAllocatorBlockEntry
     bool          AllowHeapToGrow;
-    void CreateMoreBlocks();
+private:
+    void CreateMoreBlocks();                       // FableWin.pdb: private
+public:
     void* Alloc()                                  // the free-list test and the pop re-read FreeList (no entry local): the entry
     {                                              // stays in eax across the merge and is copied to ecx for the constructor
         if (!FreeList) {

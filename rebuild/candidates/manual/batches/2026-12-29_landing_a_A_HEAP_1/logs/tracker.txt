@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	00b49010	agree_unverified	->	agree_pdb	1	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0
