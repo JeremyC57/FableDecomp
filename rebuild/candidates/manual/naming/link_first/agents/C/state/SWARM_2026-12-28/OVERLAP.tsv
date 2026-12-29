@@ -26,3 +26,5 @@ C_NIPT2_1	C_NIPT2_3	00970190 and 0096f770 are in C_NIPT2_1
 C_NR402_1	C_GETSUBDEF_4	005b43a2: joint kit lands last, on top
 C_NCURE_8	C_GETSUBDEF_4	00706290 has size-mode copy already
 C_NCURE_17	C_GETSUBDEF_4	12 strong holders: joint kit lands last
+rebuild/include/engine/CEngineInternalPrimitiveBase.h	C_NR407_5	C_NCURE_14	one off switch each, in different branches (_ATTACHED / _CLASS), any order
+C_NHARD_2	C_NTEXT_7	both edit engine/CTCCombat.h, separate hunks, apply one after the other

@@ -2,3 +2,7 @@
 00c17740	?GetChecked@?$PKCAutoDelete@UCBankData@@@@ (exact symbol in the kit)	C_NSOUND_3	member of the class template (libpk/PKCAutoDelete.h line 32 in its trace text); unwind row 01211ea0 is proven through it, as 00c48860
 008ceb50	?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	C_NIPT2_1	tc_bullet_time.hpp line 35, inline member; main asked A at 05:55
 004615fb	?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z	C_NR402_1	tc_hit_locations_def.hpp lines 129-140 in FableWin.pdb, inline virtual member; HEAD object holds it strong; main 07:04
+00af7c50	?ClearAll@CDecal@NParticleEngine@@QAEXXZ	decal.hpp 117-120 (FableWin.pdb line table): inline; later decal kit
+00af7c10	??1CDecal@NParticleEngine@@ (access from the PDB)	decal.hpp: inline; later decal kit
+004ae2a0	??0CSkeletalMorphResourceManager@@QAE@XZ	C_NCURE_18	implicit constructor, no line records in world.obj (FableWin.pdb, number 407); 0x004AE3B0 has a pick-any copy at HEAD, so strong + pick-any clash there now
+00bf5fe0	?push_back@?$CArray@U?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@@QAEXABU?$pair@VC3DBoundingBox@@PAVCWaterPatchMesh@@@std@@@Z	C_NR402_3	member of the class template CArray; number 63 of Engine_Landscape_Patch.obj in FableWin.pdb, among the templates; HEAD object holds it strong under a made-up class name
