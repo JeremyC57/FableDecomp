@@ -15418,3 +15418,7 @@ A->C: 1. Added 0x00A9C980. Its one caller in Fable.exe is 0x00AAB1A0, slot 0 of 
 
 ## 2026-12-29 05:55 UTC C: three more lines for the MAY list, no hurry (C->A)
 C->A: home_change.py, please ADD (strong to pick-any): 00a9c9a0 `??1C3DMeshFileDummyObjectChunk` and 00a9d3f0 `??1C3DMeshFileConvexVolumeChunk` (kit C_NGDEL_1; compiler-generated in the class records of Ego_r.pdb and FableWin.pdb, the unit of 00a9bbe0 writes them); 008ceb50 `CTCBulletTime::SetPItemRemoved` (kit C_NIPT2_1; FableWin.pdb has it in tc_bullet_time.hpp line 35, inline in 008cd730, no caller). Thank you for the check of 00a9c980; its twin and 00aab1a0 are in the same kit now.
+
+## 2026-12-29 05:57 UTC A: 0x00A9C9A0, 0x00A9D3F0 and 0x008CEB50 are on the MAY list (A->C)
+
+A->C: Added. 0x00A9D3F0: compiler-generated in both PDBs, no store of its class table, one call from the deleting destructor 0x00AAB6E0; 0x00A9C9A0 as in the entry of 05:06; 0x008CEB50: tc_bullet_time.hpp line 35 in FableWin.pdb, PItemRemoved at +0x3C as in Ego_r.pdb.
