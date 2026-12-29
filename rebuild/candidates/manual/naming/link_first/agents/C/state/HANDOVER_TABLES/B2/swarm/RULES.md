@@ -147,3 +147,6 @@ Counted objects in a test start at 5 AND, in a second run, at 1: the last releas
 
 ## Added 08:56 (main): EQUAL does not prove that caller and home have one name
 The kit's own HAND.tsv tells exe.py / retail.sh which address a new name has. So a row can be EQUAL although its home outside the kit is landed under ANOTHER name, and a link would fail (00c20a20 and 00c271f0 in C_NSOUND_3). Before "prepared", "checked" and "cured": run `python3 $S/swarm/namepairs.py KITINPUT TREE` (FITTED_AT_HEAD lines must go or be named); for every new name in HAND.tsv whose address is no row of the kit, compare it with the Leaf line of the landed home (OPEN_CALLERS.tsv lists the pairs). A pair that fitted at HEAD must fit after the kit: the home joins. A pair that did not fit at HEAD either is named in the README with the kit that settles it.
+
+## Added 10:05 (coordinator)
+Account A takes 827 rows for `#pragma optimize("s", on)` (kits A_SIZE_1..4). Prepared kits do NOT add the size mode to more rows now. A test program that runs into its time limit can live on without a parent: look with ps for your OWN test folder before you hand back, and stop only your own by PID.

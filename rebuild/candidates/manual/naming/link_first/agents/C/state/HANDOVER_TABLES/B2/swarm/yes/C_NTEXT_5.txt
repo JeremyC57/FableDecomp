@@ -1,0 +1,1 @@
+10:05 COORDINATOR: 00aee9f0 (CParticleEmitter::Update) leaves this kit: C_NHARD_4 on the other machine brings it, because it calls CParticleSystem::Update by the old name.
