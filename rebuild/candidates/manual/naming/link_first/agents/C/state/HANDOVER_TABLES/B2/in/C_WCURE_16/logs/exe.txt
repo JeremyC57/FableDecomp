@@ -1,0 +1,159 @@
+EQUAL 00e6ea30 own  1549 bytes 74 relocations ?Main@CDF_ShineLight@CV_DemonDoorsScript@NScript@@EAEXXZ
+EQUAL 00e6fc40 own  1664 bytes 93 relocations ?Main@CDF_Dragon@CV_DemonDoorsScript@NScript@@EAEXXZ
+EQUAL 00e70460 own  1665 bytes 83 relocations ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+EQUAL 00e70bc0 own  1970 bytes 93 relocations ?Main@CDF_DoDamage@CV_DemonDoorsScript@NScript@@EAEXXZ
+EQUAL 00e740c0 own  2812 bytes 143 relocations ?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
+EQUAL 00e7bb30 own  162 bytes 9 relocations ?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
+NAME 00e801a0 own  2653 bytes, differing 0 [] 73 ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@N is 00e81d10 here | ea ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompet is 00e80cd0 here | 100 ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetit is 00e80cf0 here | 31b ?AbortActiveConversation@CFishCompOrganiser@CV
+EQUAL 00e8bef0 own  2922 bytes 133 relocations ?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+EQUAL 00e95e80 own  137 bytes 7 relocations ?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ
+EQUAL 00e998f0 own  2019 bytes 112 relocations ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
+EQUAL 00e9e420 own  5915 bytes 298 relocations ?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+EQUAL 00ea0090 own  2392 bytes 107 relocations ?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+EQUAL 00ea0b10 own  997 bytes 49 relocations ?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+EQUAL 00ea59e0 own  6780 bytes 342 relocations ?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ
+EQUAL 00ea8f40 own  7933 bytes 421 relocations ?Main@CMurderTwistLeader@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eaafe0 own  2598 bytes 132 relocations ?Main@CMurderTwistBrother@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eabb30 own  2468 bytes 123 relocations ?Main@CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eac5b0 own  2089 bytes 108 relocations ?Main@CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eacf00 own  2089 bytes 108 relocations ?Main@CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eadbb0 own  2452 bytes 125 relocations ?Main@CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eae820 own  103 bytes 2 relocations ?Init@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@EAEXXZ
+EQUAL 00eaed90 own  97 bytes 6 relocations ??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDa
+EQUAL 00eb7b00 own  3334 bytes 158 relocations ?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ
+EQUAL 00eb8900 own  2964 bytes 152 relocations ?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ
+EQUAL 00ebe620 own  1482 bytes 70 relocations ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ
+EQUAL 00ebfd10 own  3046 bytes 131 relocations ?Main@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+EQUAL 00ec0ba0 own  1114 bytes 54 relocations ?Main@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+EQUAL 00ec1ef0 own  836 bytes 41 relocations ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ
+EQUAL 00ec42f0 own  412 bytes 25 relocations ?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+EQUAL 00ec4a00 own  1540 bytes 102 relocations ?Main@CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+EQUAL 00ec5de0 own  2499 bytes 123 relocations ?Main@CSickChild@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ec68a0 own  5962 bytes 289 relocations ?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ec8300 own  6394 bytes 317 relocations ?Main@CManInLove@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ec9d30 own  4708 bytes 235 relocations ?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ecb0e0 own  2963 bytes 141 relocations ?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ecd530 own  145 bytes 8 relocations ?Main@CSickChildFishingSpot@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ecd9e0 own  2679 bytes 119 relocations ?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ece7f0 own  4086 bytes 193 relocations ?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+EQUAL 00ee06b0 own  298 bytes 18 relocations ?Main@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee0a20 own  307 bytes 15 relocations ?Main@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee3b20 own  952 bytes 47 relocations ?Main@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee3ee0 own  224 bytes 13 relocations ?Main@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee3fc0 own  219 bytes 12 relocations ?Main@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ
+EQUAL 00ee8390 own  1240 bytes 54 relocations ?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ
+EQUAL 00eea020 own  543 bytes 29 relocations ?Main@CExpression_FollowScript@NScript@@UAEXXZ
+EQUAL 00eed8b0 own  391 bytes 20 relocations ?Main@CStopDrawing@CPersonalScript_alextestScript@NScript@@EAEXXZ
+EQUAL 00ef12f0 own  693 bytes 30 relocations ?Main@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef1690 own  1237 bytes 57 relocations ?Main@CWhispie@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef1e10 own  384 bytes 23 relocations ?Main@CTrappedMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef2290 own  394 bytes 20 relocations ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef25e0 own  568 bytes 33 relocations ?Main@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef2ba0 own  882 bytes 48 relocations ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef3200 own  443 bytes 24 relocations ?Main@CBeggar@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef34a0 own  441 bytes 24 relocations ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef3840 own  372 bytes 15 relocations ?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef3aa0 own  444 bytes 25 relocations ?Main@CWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef4320 own  420 bytes 17 relocations ?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef45b0 own  518 bytes 24 relocations ?Main@CGhostDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef4b40 own  1268 bytes 75 relocations ?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef54a0 thin 463 bytes 29 relocations ?Main@CCrate1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef5670 thin 457 bytes 30 relocations ?Main@CCrate2@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EQUAL 00ef5b50 thin 33 bytes 4 relocations ??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ
+EQUAL 00ef5bc0 thin 51 bytes 4 relocations ??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIs
+EQUAL 00ef5c00 thin 59 bytes 5 relocations ??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+EQUAL 00ef5c40 thin 100 bytes 9 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@
+EQUAL 00ef6d50 thin 55 bytes 7 relocations ??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIs
+EQUAL 00ef6d90 thin 70 bytes 8 relocations ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@
+EQUAL 00ef6de0 thin 88 bytes 10 relocations ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsTh
+EQUAL 00ef6e40 thin 90 bytes 9 relocations ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@
+EQUAL 00ef6ea0 thin 30 bytes 2 relocations ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsT
+EQUAL 00ef6ec0 thin 53 bytes 5 relocations ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CP
+EQUAL 00ef6f00 thin 51 bytes 4 relocations ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@
+EQUAL 00ef6fa0 thin 51 bytes 4 relocations ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsTh
+EQUAL 00ef7020 thin 51 bytes 4 relocations ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPr
+EQUAL 00ef70b0 thin 67 bytes 5 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScri
+EQUAL 00ef7100 thin 93 bytes 8 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VC
+EQUAL 00ef7160 thin 119 bytes 11 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?
+EQUAL 00ef71e0 thin 1051 bytes 61 relocations ?Main@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+EXE C_WCURE_16 rows 78 equal to Fable.exe 77 other bytes 0 other target 1
+00e6ea30	EQUAL	1694 bytes in 10 sections, all targets proven
+00e6fc40	EQUAL	1887 bytes in 11 sections, all targets proven
+00e70460	EQUAL	1809 bytes in 8 sections, all targets proven
+00e70bc0	EQUAL	2146 bytes in 9 sections, all targets proven
+00e740c0	EQUAL	3195 bytes in 16 sections, all targets proven
+00e7bb30	EQUAL	162 bytes in 1 sections, all targets proven
+00e801a0	NAME_UNKNOWN	?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 73: ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e81d10 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at ea: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 100: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 31b: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 5d8: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 94f: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0
+00e8bef0	EQUAL	3165 bytes in 12 sections, all targets proven
+00e95e80	EQUAL	137 bytes in 1 sections, all targets proven
+00e998f0	EQUAL	2474 bytes in 17 sections, all targets proven
+00e9e420	EQUAL	6499 bytes in 29 sections, all targets proven
+00ea0090	EQUAL	2662 bytes in 10 sections, all targets proven
+00ea0b10	EQUAL	1039 bytes in 4 sections, all targets proven
+00ea59e0	EQUAL	7305 bytes in 23 sections, all targets proven
+00ea8f40	EQUAL	10739 bytes in 41 sections, all targets proven
+00eaafe0	EQUAL	3085 bytes in 10 sections, all targets proven
+00eabb30	EQUAL	2760 bytes in 9 sections, all targets proven
+00eac5b0	EQUAL	2266 bytes in 8 sections, all targets proven
+00eacf00	EQUAL	2337 bytes in 8 sections, all targets proven
+00eadbb0	EQUAL	2808 bytes in 9 sections, all targets proven
+00eae820	EQUAL	103 bytes in 1 sections, all targets proven
+00eaed90	EQUAL	97 bytes in 1 sections, all targets proven
+00eb7b00	EQUAL	3604 bytes in 10 sections, all targets proven
+00eb8900	EQUAL	3168 bytes in 13 sections, all targets proven
+00ebe620	EQUAL	1581 bytes in 6 sections, all targets proven
+00ebfd10	EQUAL	3516 bytes in 20 sections, all targets proven
+00ec0ba0	EQUAL	1177 bytes in 4 sections, all targets proven
+00ec1ef0	EQUAL	888 bytes in 5 sections, all targets proven
+00ec42f0	EQUAL	486 bytes in 4 sections, all targets proven
+00ec4a00	EQUAL	1657 bytes in 10 sections, all targets proven
+00ec5de0	EQUAL	2632 bytes in 11 sections, all targets proven
+00ec68a0	EQUAL	6247 bytes in 13 sections, all targets proven
+00ec8300	EQUAL	7188 bytes in 24 sections, all targets proven
+00ec9d30	EQUAL	5422 bytes in 23 sections, all targets proven
+00ecb0e0	EQUAL	3383 bytes in 15 sections, all targets proven
+00ecd530	EQUAL	145 bytes in 1 sections, all targets proven
+00ecd9e0	EQUAL	2971 bytes in 14 sections, all targets proven
+00ece7f0	EQUAL	4531 bytes in 18 sections, all targets proven
+00ee06b0	EQUAL	389 bytes in 5 sections, all targets proven
+00ee0a20	EQUAL	346 bytes in 3 sections, all targets proven
+00ee3b20	EQUAL	1087 bytes in 7 sections, all targets proven
+00ee3ee0	EQUAL	260 bytes in 3 sections, all targets proven
+00ee3fc0	EQUAL	240 bytes in 2 sections, all targets proven
+00ee8390	EQUAL	1326 bytes in 8 sections, all targets proven
+00eea020	EQUAL	557 bytes in 3 sections, all targets proven
+00eed8b0	EQUAL	408 bytes in 2 sections, all targets proven
+00ef12f0	EQUAL	728 bytes in 5 sections, all targets proven
+00ef1690	EQUAL	1473 bytes in 8 sections, all targets proven
+00ef1e10	EQUAL	469 bytes in 5 sections, all targets proven
+00ef2290	EQUAL	426 bytes in 3 sections, all targets proven
+00ef25e0	EQUAL	606 bytes in 4 sections, all targets proven
+00ef2ba0	EQUAL	1085 bytes in 8 sections, all targets proven
+00ef3200	EQUAL	460 bytes in 2 sections, all targets proven
+00ef34a0	EQUAL	457 bytes in 3 sections, all targets proven
+00ef3840	EQUAL	372 bytes in 1 sections, all targets proven
+00ef3aa0	EQUAL	458 bytes in 3 sections, all targets proven
+00ef4320	EQUAL	420 bytes in 1 sections, all targets proven
+00ef45b0	EQUAL	574 bytes in 3 sections, all targets proven
+00ef4b40	EQUAL	1381 bytes in 7 sections, all targets proven
+00ef54a0	EQUAL	506 bytes in 4 sections, all targets proven
+00ef5670	EQUAL	500 bytes in 4 sections, all targets proven
+00ef5b50	EQUAL	33 bytes in 1 sections, all targets proven
+00ef5bc0	EQUAL	51 bytes in 1 sections, all targets proven
+00ef5c00	EQUAL	59 bytes in 1 sections, all targets proven
+00ef5c40	EQUAL	100 bytes in 1 sections, all targets proven
+00ef6d50	EQUAL	55 bytes in 1 sections, all targets proven
+00ef6d90	EQUAL	70 bytes in 1 sections, all targets proven
+00ef6de0	EQUAL	88 bytes in 1 sections, all targets proven
+00ef6e40	EQUAL	90 bytes in 1 sections, all targets proven
+00ef6ea0	EQUAL	30 bytes in 1 sections, all targets proven
+00ef6ec0	EQUAL	53 bytes in 1 sections, all targets proven
+00ef6f00	EQUAL	51 bytes in 1 sections, all targets proven
+00ef6fa0	EQUAL	51 bytes in 1 sections, all targets proven
+00ef7020	EQUAL	51 bytes in 1 sections, all targets proven
+00ef70b0	EQUAL	67 bytes in 1 sections, all targets proven
+00ef7100	EQUAL	93 bytes in 1 sections, all targets proven
+00ef7160	EQUAL	119 bytes in 1 sections, all targets proven
+00ef71e0	EQUAL	1069 bytes in 4 sections, all targets proven
+RETAIL rows 78 {'EQUAL': 77, 'NAME_UNKNOWN': 1}
+rc 1 stage b30ae91c3b7d4dc6459d3dbaf4d69628697177c6

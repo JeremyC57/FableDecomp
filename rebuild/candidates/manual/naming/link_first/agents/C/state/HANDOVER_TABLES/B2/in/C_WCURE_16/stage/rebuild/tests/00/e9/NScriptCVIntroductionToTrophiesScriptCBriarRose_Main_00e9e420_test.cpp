@@ -1,0 +1,921 @@
+// Behaviour test of 0x00E9E420 NScript::CV_IntroductionToTrophiesScript::CBriarRose::Main(), linked with the row's own object.
+// Every function outside and every virtual slot the row uses is a stand-in that writes its name and what it was given into a log and gives back the answer
+// of the scenario; anything else ends the test. `F` = one frame passes (NewScriptFrame), `?` = the question whether the thread ends.
+// The logs below were written down from runs of the row itself, whose bytes are those of Fable.exe: they hold the row to what retail does.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=@Same@8")
+#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@Same@8")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@TextStart@16")
+#pragma comment(linker, "/alternatename:??0CScriptThing@@QAE@ABV0@@Z=@ThingCopy@12")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@Nothing@8")
+#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=@Nothing@8")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@TextEnd@8")
+#pragma comment(linker, "/alternatename:??1CIsThingAlive@NScript@@UAE@XZ=@PredicateEnd@8")
+#pragma comment(linker, "/alternatename:??4CBaseObject@@IAEAAV0@ABV0@@Z=@SameOf@12")
+#pragma comment(linker, "/alternatename:??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z=@E1@12")
+#pragma comment(linker, "/alternatename:?ClearCommands@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=@E2@8")
+#pragma comment(linker, "/alternatename:?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA=_g_physics")
+#pragma comment(linker, "/alternatename:?GetScriptThing@CScriptGameResourceObjectScriptedThingBase@@UBE?AVCScriptThing@@XZ=@GetScriptThing@12")
+#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@8")
+#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=@E3@12")
+#pragma comment(linker, "/alternatename:?IsPerformingScriptTask@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=@E4@8")
+#pragma comment(linker, "/alternatename:?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ=@IsValid@8")
+#pragma comment(linker, "/alternatename:?PlayAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N111111@Z=@E5@40")
+#pragma comment(linker, "/alternatename:?PlayLoopingAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@J_N111111@Z=@E6@44")
+#pragma comment(linker, "/alternatename:?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ=@HandleRelease@8")
+#pragma comment(linker, "/alternatename:?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z=@E7@24")
+#pragma comment(linker, "/alternatename:?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z=@SetPredicate@12")
+#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDW4ETextGroupSelectionMethod@@_N33@Z=@E8@32")
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z=@E9@12")
+#pragma comment(linker, "/alternatename:?pDSTGame@@3PAVCGameScriptInterfaceBase@@A=_g_dstGame")
+#pragma comment(linker, "/alternatename:?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A=_g_def")
+#pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCIsThingAlive@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCPredicateBase@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptThing@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@PBDABVCCharString@@22_N3@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?ClearAllActions@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?ClearAllActionsIncludingLoopingAnimations@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?DropGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?FireProjectileWeaponAtTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?FollowThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@M_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsFollowActionRunning@CScriptGameResourceObjectScriptedThingBase@@UBE_NABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MoveToAndPickUpGenericBox@CScriptGameResourceObjectScriptedThingBase@@UAEXAAVCScriptThing@@W4EScriptEntityMoveType@@_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MoveToPosition@CScriptGameResourceObjectScriptedThingBase@@UAEXABVC3DVector@@MW4EScriptEntityMoveType@@_N2@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MoveToThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@MW4EScriptEntityMoveType@@_N222@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?PerformExpression@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?PlayCombatAnimation@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCCharString@@_N11111@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Speak@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@KW4ETextGroupSelectionMethod@@_N22@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?StopFollowingThing@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SummonerLightningOrbAttackTarget@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?UnsheatheWeapons@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Validate@CScriptGameResourceObjectScriptedThingBase@@MBEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?WaitWhilePerformingTasks@CScriptGameResourceObjectScriptedThingBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:@Row@8=?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ")
+#pragma comment(linker, "/alternatename:_g_aliveTable=??_7CIsThingAlive@NScript@@6B@")
+#pragma comment(linker, "/alternatename:_g_consciousTable=_g_zero")
+
+extern "C" void __cdecl Unexpected();
+struct Chars { const char* Text; long Length; };                                                 // fable_string.h: the characters and their number stand first in the string data
+struct Str { Chars* Data; };                                                                     // CCharString, 4 bytes; 0 = the empty text
+struct Vec { float X, Y, Z; };                                                                   // engine/C3DVector.h
+struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };                      // engine/CCountedPointer.h
+struct Impl { void** Table; const char* Name; };                                                 // what a thing or a handle points to
+struct Thing { void** Table; Impl* Data; Block* Info; };                                         // engine/CScriptThing.h, 12 bytes
+struct Handle { void** Table; long References; Impl* Data; Block* Info; };                       // the scripted-thing and movie handles, 16 bytes
+struct Rule { const char* Name; int From, To; long Value; };                                     // the answers number From to To to the question Name
+static char g_log[20000]; static int g_logEnd;
+static void Stop() { exit(2); }
+static void Log(const char* text) { int n = (int)strlen(text); if (g_logEnd + n >= (int)sizeof g_log) Unexpected(); strcpy(g_log + g_logEnd, text); g_logEnd += n; }
+extern "C" void __cdecl Unexpected() { printf("00e9e420_TEST FAIL unexpected call after: %s\n", g_logEnd > 300 ? g_log + g_logEnd - 300 : g_log); Stop(); }
+static void LogLong(long v) { char b[20]; sprintf(b, "%ld", v); Log(b); }
+static void LogFloat(float v) { char b[40]; sprintf(b, "%.9g", v); Log(b); }
+static Chars g_chars[60]; static int g_charsUsed;
+static void Set(Str* s, const char* text) { int i; if (!*text) { s->Data = 0; return; } for (i = 0; i < g_charsUsed; ++i) if (!strcmp(g_chars[i].Text, text)) { s->Data = &g_chars[i]; return; } if (g_charsUsed == 60) Unexpected(); g_chars[g_charsUsed].Text = strcpy((char*)malloc(strlen(text) + 1), text); g_chars[g_charsUsed].Length = (long)strlen(text); s->Data = &g_chars[g_charsUsed++]; }
+static const char* Text(const Str& s) { return s.Data ? s.Data->Text : ""; }
+static void LogText(const char* t) { Log("'"); Log(t); Log("'"); }
+static void LogBool(int v) { v &= 0xFF; if (v > 1) LogLong(v); else Log(v ? "true" : "false"); }
+static void LogColour(unsigned long v) { char b[20]; sprintf(b, "#%08lx", v); Log(b); }
+static void LogVec(const Vec& v) { LogFloat(v.X); Log("/"); LogFloat(v.Y); Log("/"); LogFloat(v.Z); }
+static void* g_gameTable[918]; static void* g_thingTable[79]; static void* g_handleTable[30];
+extern "C" { void** g_game = g_gameTable; void* g_dstGame = &g_game; bool g_physics; Vec g_nullCoord; Str g_nullText = { 0 }; int g_zero[64]; extern void* g_aliveTable[]; extern void* g_consciousTable[]; }
+static union { unsigned char Raw[0x100]; void* Align; } g_self; static unsigned char g_parent[0x200], g_master[0x100], g_defData[0x1000]; extern "C" { void* g_def[2] = { g_defData, 0 }; }
+static Block g_things, g_handle, g_movie; static Impl g_impl[40]; static int g_impls, g_strings, g_frames, g_checks, g_stopAt; static void* g_places[20]; static int g_placed;
+static const Rule* g_rules; static int g_ruleCount; static struct { const char* Name; int Asked; } g_asked[60]; static int g_askedCount;
+static void __fastcall Die(void*) { Unexpected(); }                                              // the test holds one reference to everything: no release is the last one
+static Impl* Find(const char* name) { int i; for (i = 0; i < g_impls; ++i) if (!strcmp(g_impl[i].Name, name)) return &g_impl[i]; if (g_impls == 40) Unexpected(); g_impl[g_impls].Table = g_thingTable; g_impl[g_impls].Name = name; return &g_impl[g_impls++]; }
+static void Make(Thing* t, const char* name) { t->Table = g_thingTable; t->Data = Find(name); t->Info = &g_things; ++g_things.Count; }
+static void Drop(Thing* t) { if (t->Info) --t->Info->Count; t->Info = 0; t->Data = 0; }          // a thing given by value is ended by the function that takes it
+static Impl g_bound; static Handle g_handlePool[4]; static Thing g_pool[16]; static unsigned char g_heap[4000]; static int g_heapEnd, g_heapLive;                  // a spawned function may hold things: it is counted where it lies
+static long Held(const Block* b) { long n = 0; int i; for (i = 0; i < (int)sizeof g_self.Raw; i += 4) n += *(Block**)(g_self.Raw + i) == b; for (i = 0; i < (int)sizeof g_parent; i += 4) n += *(Block**)(g_parent + i) == b; for (i = 0; i < 16; ++i) n += g_pool[i].Info == b; for (i = 0; i < 4; ++i) n += g_handlePool[i].Info == b; for (i = 0; i < g_heapEnd; i += 4) n += *(Block**)(g_heap + i) == b; return n; }
+static void* Hero() { static Thing hero; Make(&hero, "Hero"); --g_things.Count; return &hero; }
+static void LogThing(const Thing* t) { Log(t->Data ? t->Data->Name : "none"); }
+static void LogPlace(const void* p) { int i; if (!p) { Log("0"); return; } if (p == g_parent || p == g_self.Raw || p == g_master) { Log(p == g_parent ? "parent" : p == g_master ? "master" : "script"); return; } for (i = 0; i < g_placed && g_places[i] != p; ++i) { } if (i == 20) Unexpected(); if (i == g_placed) g_places[g_placed++] = (void*)p; Log("&"); LogLong(i); }
+static long Answer(const char* name, long usual)
+{
+    int i, n; for (i = 0; i < g_askedCount && strcmp(g_asked[i].Name, name); ++i) { }
+    if (i == 60) Unexpected(); if (i == g_askedCount) { g_asked[i].Name = name; g_asked[i].Asked = 0; ++g_askedCount; }
+    n = ++g_asked[i].Asked; for (i = 0; i < g_ruleCount; ++i) if (!strcmp(g_rules[i].Name, name) && n >= g_rules[i].From && n <= g_rules[i].To) return g_rules[i].Value;
+    return usual;
+}
+static unsigned char g_before[sizeof g_parent + sizeof g_self.Raw + sizeof g_master];
+static void Put(const char* where, long value)
+{
+    char* end; long at = strtol(where + 2, &end, 16); int n = *end == 'l' ? 4 : 1; unsigned char* old = g_before + (where[0] == 'P' ? 0 : where[0] == 'S' ? sizeof g_parent : sizeof g_parent + sizeof g_self.Raw);
+    if (*end == 'v') {                                                                            // "P+54v": a vector of value & 15 things with room for value >> 4
+        static const char* const names[] = { "one", "two", "three", "four", "five" }; int k; Thing** v = (Thing**)((where[0] == 'P' ? g_parent : g_self.Raw) + at); for (k = 0; k < (value & 15); ++k) Make(&g_pool[k], names[k]);
+        v[0] = g_pool; v[1] = g_pool + (value & 15); v[2] = g_pool + (value >> 4); memcpy(old + at, v, 12); return;
+    }
+    if (*end == 'q') { unsigned char** v = (unsigned char**)(g_defData + at); v[0] = g_defData + 0xC00; v[1] = v[2] = v[0] + 4 * value; return; }   // "D+744q": a vector of so many texts in the definition
+    if (*end == 't') { Make((Thing*)(g_self.Raw + at), "Exit"); memcpy(old + at, g_self.Raw + at, 12); return; }                      // "S+1ct": the thing Exit
+    if (*end == 'k') { Handle* h = (Handle*)(g_parent + at); g_bound.Table = g_handleTable; h->Table = g_handleTable; h->Data = &g_bound; h->Info = &g_handle; ++g_handle.Count; memcpy(old + at, h, 16); return; }   // "P+58k": a handle that holds something
+    if (*end == 'h') { Handle** v = (Handle**)(g_parent + at); v[0] = g_handlePool; v[1] = v[2] = g_handlePool + value; memcpy(old + at, v, 12); return; }   // "P+7ch": a vector of so many empty handles
+    memcpy((where[0] == 'P' ? g_parent : where[0] == 'S' ? g_self.Raw : where[0] == 'M' ? g_master : g_defData) + at, &value, n); if (where[0] != 'D') memcpy(old + at, &value, n);
+}
+static void Later() { int i; for (i = 0; i < g_ruleCount; ++i) if (g_rules[i].Name[1] == '+' && g_rules[i].From == g_frames) Put(g_rules[i].Name, g_rules[i].Value); }   // "P+4b": the byte +0x4b of the parent script is set in frame From ("S" the script itself, "M" the master data, "D" the definition; an l behind it: a long)
+static void Begin(const char* what, const void* on) { if (on) { const Impl* d = (const Impl*)on; if (d >= g_impl && d < g_impl + 40) Log(d->Name); else if (*(void***)on == g_thingTable) LogThing((const Thing*)on); else LogPlace(on); Log("."); } Log(what); Log("("); }
+static void End() { Log(") "); }
+static void Bind(void* handle, Block* block) { Handle* h = (Handle*)handle; if (!h->Table) h->Table = g_handleTable; if (h->Info) Unexpected(); g_bound.Table = g_handleTable; h->Data = &g_bound; h->Info = block; ++block->Count; }
+// the map of a cut scene's cast: name -> handle; its header block {.., count at +4} is the row's own
+static struct { const char* Name; Handle H; } g_cast[4]; static int g_castSize;
+static void* MapAt(void* map, const char* name) { int i; for (i = 0; i < g_castSize && strcmp(g_cast[i].Name, name); ++i) { } if (i == 4) Unexpected(); if (i == g_castSize) { memset(&g_cast[i], 0, sizeof g_cast[i]); g_cast[i].Name = name; ++g_castSize; ++((long*)map)[1]; } return &g_cast[i].H; }
+static void MapEnd() { int i; for (i = 0; i < g_castSize; ++i) if (g_cast[i].H.Info) --g_cast[i].H.Info->Count; g_castSize = 0; }
+// a spawned function (engine/CSpawnedFunc.h): the member function at +0x34, its object at +0x38; one with an argument holds the thing at +0x3c. The first kind is run at once
+static void Spawn(char* f, bool plain) { --g_heapLive; if (plain) { Log("runs "); (*(void (__fastcall**)(void*, int))(f + 0x34))(*(void**)(f + 0x38), 0); return; } Log("on "); LogPlace(*(void**)(f + 0x38)); Log(" with "); LogThing((Thing*)(f + 0x3c)); Log(" "); }
+extern "C" {
+void* __fastcall TextStart(Str* s, int, const char* text, long length) { if (length != -1) Unexpected(); Set(s, text); ++g_strings; return s; }
+void* __fastcall TextCopy(Str* s, int, const Str* other) { s->Data = other->Data; ++g_strings; return s; }
+void* __fastcall TextNone(Str* s, int) { s->Data = 0; ++g_strings; return s; }
+void __fastcall TextEnd(Str*, int) { --g_strings; }
+void* __fastcall TextAssign(Str* s, int, const Str* other) { s->Data = other->Data; return s; }
+void* __fastcall TextSet(Str* s, int, const char* text) { Set(s, text); return s; }
+const char* __fastcall TextChars(const Str* s, int) { return Text(*s); }
+void* __fastcall TextPlus(Str* result, const Str* a, const Str* b) { char t[200]; strcpy(t, Text(*a)); strcat(t, Text(*b)); Set(result, t); ++g_strings; return result; }
+void* __fastcall TextPlusChars(Str* result, const char* a, const Str* b) { char t[200]; strcpy(t, a); strcat(t, Text(*b)); Set(result, t); ++g_strings; return result; }
+void* __fastcall TextOfLong(Str* result, long v) { char t[20]; sprintf(t, "%ld", v); Set(result, t); ++g_strings; return result; }
+long __fastcall CompareChars(const char* a, const char* b) { return strcmp(a, b); }
+void* __fastcall DefinitionText(const void* s, int, Str* result) { char t[20]; sprintf(t, "D+%x", (int)((const unsigned char*)s - g_defData)); Set(result, t); ++g_strings; return result; }
+void __fastcall Nothing(void*, int) { }
+void* __fastcall Same(void* p, int) { return p; }
+void* __fastcall SameOf(void* p, int, const void*) { return p; }
+void* __fastcall ThingCopy(Thing* t, int, const Thing* other) { t->Table = g_thingTable; t->Data = other->Data; t->Info = other->Info; if (t->Info) ++t->Info->Count; return t; }
+void* __fastcall ThingAssign(Thing* t, int, const Thing* other) { if (other->Info) ++other->Info->Count; if (t->Info) --t->Info->Count; t->Data = other->Data; t->Info = other->Info; return t; }
+void* __fastcall ThingNone(Thing* t, int) { t->Table = g_thingTable; t->Data = 0; t->Info = 0; return t; }
+void __fastcall ThingEnd(Thing* t, int) { Drop(t); }
+void* __fastcall ThingDelete(Thing* t, int, int flags) { if (flags & 1) Unexpected(); Drop(t); return t; }                // slot 0, as a vector ends its things
+void* __fastcall HandleStart(Handle* h, int) { h->Table = g_handleTable; h->Data = 0; h->Info = 0; return h; }
+void* __fastcall HandleCopy(Handle* h, int, const Handle* other) { h->Table = g_handleTable; h->Data = other->Data; h->Info = other->Info; if (h->Info) ++h->Info->Count; return h; }
+void* __fastcall HandleAssign(Handle* h, int, const Handle* other) { if (other->Info) ++other->Info->Count; if (h->Info) --h->Info->Count; h->Data = other->Data; h->Info = other->Info; return h; }
+void __fastcall HandleEnd(Handle* h, int) { if (h->Info) --h->Info->Count; }
+void __fastcall PointerEnd(Handle* h, int) { if (((Block**)h)[1]) --((Block**)h)[1]->Count; }
+bool __fastcall IsValid(const Handle* h, int) { Begin("IsValid", h); End(); return Answer("IsValid", h->Data != 0) != 0; }
+void __fastcall HandleRelease(Handle* h, int) { Begin("Release", h); End(); if (h->Info) --h->Info->Count; h->Data = 0; h->Info = 0; }
+void* __fastcall GetScriptThing(const Handle* h, int, Thing* result) { Begin("GetScriptThing", h); End(); Make(result, "Scripted"); return result; }
+bool __fastcall Terminating(void* self, int) { if (self != g_self.Raw) Unexpected(); Log("? "); return ++g_checks == g_stopAt; }
+void __fastcall SetPredicate(void* self, int, void** p)                                          // the tables stand in front of the things: And And Alive thing Alive thing ..
+{
+    int tables = 0; if (self != g_self.Raw) Unexpected(); Log("Predicate(");
+    while (p[tables] != (void*)g_thingTable && p[tables] != 0 && tables < 8 && (void**)p[tables] != g_aliveTable && (void**)p[tables] != g_consciousTable) ++tables;
+    for (p += tables; ; p += 4) { Log((void**)p[0] == g_consciousTable ? "conscious " : (void**)p[0] == g_aliveTable ? "alive " : "other "); LogThing((Thing*)(p + 1)); if (!tables--) break; Log(", "); }
+    End();
+}
+void __fastcall PredicateEnd(void** p, int) { Thing* t = (Thing*)(p + 1); Drop(t); }
+}
+void* operator new(unsigned int size) { unsigned* p = (unsigned*)(g_heap + g_heapEnd); size = (size + 7) & ~7; g_heapEnd += size + 8; if (g_heapEnd > (int)sizeof g_heap) Unexpected(); *p = size; ++g_heapLive; return p + 2; }
+void operator delete(void* p) { if (!p) return; if (p < (void*)g_heap || p >= (void*)(g_heap + g_heapEnd)) Unexpected(); memset(p, 0, ((unsigned*)p)[-2]); --g_heapLive; }
+extern "C" int __cdecl rand() { Begin("rand", 0); End(); return Answer("rand", 0); }
+static void __fastcall G7(void* self, int) { if (self != &g_game) Unexpected(); Log("F "); if (++g_frames > 400) Unexpected(); Later(); }
+static bool __fastcall G8(void* self, int, const Thing& a0, void* a1, long a2) { if (self != &g_game) Unexpected(); Begin("StartScriptingEntity", 0); LogThing(&a0); Log(", "); LogPlace(a1); Log(", "); LogLong(a2); End(); if (!Answer("StartScriptingEntity", 1)) return false; Bind(a1, &g_handle); return true; }
+static bool __fastcall G10(void* self, int) { if (self != &g_game) Unexpected(); Begin("IsActiveThreadTerminating", 0); End(); return Answer("IsActiveThreadTerminating", 0) != 0; }
+static void* __fastcall G70(void* self, int) { if (self != &g_game) Unexpected(); Begin("GetHero", 0); End(); return Hero(); }
+static void* __fastcall G72(void* self, int, void* result, const Str& a0) { if (self != &g_game) Unexpected(); Begin("GetThingWithScriptName", 0); LogText(Text(a0)); End(); Make((Thing*)result, Text(a0)); return result; }
+static void* __fastcall G74(void* self, int, void* result, const Str& a0) { if (self != &g_game) Unexpected(); Begin("GetRandomThingWithScriptName", 0); LogText(Text(a0)); End(); Make((Thing*)result, Text(a0)); return result; }
+static long __fastcall G87(void* self, int) { if (self != &g_game) Unexpected(); Begin("RegisterTimer", 0); End(); return Answer("RegisterTimer", 0); }
+static void __fastcall G88(void* self, int, long a0) { if (self != &g_game) Unexpected(); Begin("DeregisterTimer", 0); LogLong(a0); End(); }
+static void __fastcall G89(void* self, int, long a0, long a1) { if (self != &g_game) Unexpected(); Begin("SetTimer", 0); LogLong(a0); Log(", "); LogLong(a1); End(); }
+static long __fastcall G90(void* self, int, long a0) { if (self != &g_game) Unexpected(); Begin("GetTimer", 0); LogLong(a0); End(); return Answer("GetTimer", 0); }
+static float __fastcall G264(void* self, int, const Thing& a0) { if (self != &g_game) Unexpected(); Begin("GetHealth", 0); LogThing(&a0); End(); return (float)Answer("GetHealth", 10); }
+static void __fastcall G352(void* self, int, const Thing& a0) { if (self != &g_game) Unexpected(); Begin("MiniMapRemoveMarker", 0); LogThing(&a0); End(); }
+static void __fastcall G361(void* self, int, const Thing& a0) { if (self != &g_game) Unexpected(); Begin("ClearThingHasInformation", 0); LogThing(&a0); End(); }
+static long __fastcall G364(void* self, int, const Thing& a0, int a1, int a2) { if (self != &g_game) Unexpected(); Begin("AddNewConversation", 0); LogThing(&a0); Log(", "); LogBool(a1); Log(", "); LogBool(a2); End(); return Answer("AddNewConversation", 0); }
+static void __fastcall G365(void* self, int, long a0, const Thing& a1) { if (self != &g_game) Unexpected(); Begin("AddPersonToConversation", 0); LogLong(a0); Log(", "); LogThing(&a1); End(); }
+static void __fastcall G366(void* self, int, long a0, const Str& a1, int a2, const Thing& a3, const Thing& a4) { if (self != &g_game) Unexpected(); Begin("AddLineToConversation", 0); LogLong(a0); Log(", "); LogText(Text(a1)); Log(", "); LogBool(a2); Log(", "); LogThing(&a3); Log(", "); LogThing(&a4); End(); }
+static void __fastcall G370(void* self, int, const Str& a0, void* a1) { if (self != &g_game) Unexpected(); Begin("StartMovieSequence", 0); LogText(Text(a0)); Log(", "); LogPlace(a1); End(); Bind(a1, &g_movie); }
+static void __fastcall G371(void* self, int, int a0) { if (self != &g_game) Unexpected(); Begin("FixMovieSequenceCamera", 0); LogBool(a0); End(); }
+static void __fastcall G379(void* self, int, int a0) { if (self != &g_game) Unexpected(); Begin("PauseAllNonScriptedEntities", 0); LogBool(a0); End(); }
+static void __fastcall G423(void* self, int, const Vec& a0, float a1, float a2) { if (self != &g_game) Unexpected(); Begin("CameraEarthquakeIntensityAtPos", 0); LogVec(a0); Log(", "); LogFloat(a1); Log(", "); LogFloat(a2); End(); }
+static void __fastcall G426(void* self, int, const Thing& a0) { if (self != &g_game) Unexpected(); Begin("CloseDoor", 0); LogThing(&a0); End(); }
+static void __fastcall G427(void* self, int, const Thing& a0) { if (self != &g_game) Unexpected(); Begin("OpenHouseDoors", 0); LogThing(&a0); End(); }
+static void __fastcall G475(void* self, int, const Thing& a0, const Thing& a1, int a2) { if (self != &g_game) Unexpected(); Begin("EntitySetFacingAngleTowardsThing", 0); LogThing(&a0); Log(", "); LogThing(&a1); Log(", "); LogBool(a2); End(); }
+static void __fastcall G622(void* self, int, const Thing& a0, const Str& a1) { if (self != &g_game) Unexpected(); Begin("EntitySetAsOpinionSource", 0); LogThing(&a0); Log(", "); LogText(Text(a1)); End(); }
+static void __fastcall G626(void* self, int, const Thing& a0, long a1) { if (self != &g_game) Unexpected(); Begin("EntityPostOpinionDeedToAll", 0); LogThing(&a0); Log(", "); LogLong(a1); End(); }
+static bool __fastcall T27(void* self, int, const Str& a0) { Begin("MsgIsTalkedToBy", self); LogText(Text(a0)); End(); return Answer("MsgIsTalkedToBy", 0) != 0; }
+static bool __fastcall T75(void* self, int) { Begin("IsAlive", self); End(); return Answer("IsAlive", 0) != 0; }
+static void __fastcall H10(void* self, int) { Begin("ClearCommands", self); End(); }
+static void* __fastcall H12(void* self, int, void* result) { Begin("GetScriptThing", self); End(); Make((Thing*)result, "GetScriptThing"); return result; }
+static void __fastcall H13(void* self, int, const Thing& a0, const char* a1, long a2, int a3, int a4, int a5) { Begin("Speak", self); LogThing(&a0); Log(", "); LogText(a1); Log(", "); LogLong(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); End(); }
+static void __fastcall H14(void* self, int, const Thing& a0, long a1, long a2, int a3, int a4, int a5) { Begin("Speak", self); LogThing(&a0); Log(", "); LogLong(a1); Log(", "); LogLong(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); End(); }
+static void __fastcall H18(void* self, int, const Str& a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { Begin("PlayAnimation", self); LogText(Text(a0)); Log(", "); LogBool(a1); Log(", "); LogBool(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); Log(", "); LogBool(a6); Log(", "); LogBool(a7); End(); }
+static void __fastcall H20(void* self, int, const Str& a0, long a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) { Begin("PlayLoopingAnimation", self); LogText(Text(a0)); Log(", "); LogLong(a1); Log(", "); LogBool(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); Log(", "); LogBool(a6); Log(", "); LogBool(a7); Log(", "); LogBool(a8); End(); }
+static bool __fastcall H26(void* self, int) { Begin("IsPerformingScriptTask", self); End(); return Answer("IsPerformingScriptTask", 0) != 0; }
+extern "C" void* __fastcall E1(void* self, int, const Str& a0) { Begin("operator[]", self); LogText(Text(a0)); End(); return MapAt(self, Text(a0)); }
+extern "C" void __fastcall E2(void* self, int) { Begin("ClearCommands", self); End(); }
+extern "C" bool __fastcall E3(const Thing& a0, const Thing& a1, float a2) { Begin("IsDistanceBetweenThingsUnder", 0); LogThing(&a0); Log(", "); LogThing(&a1); Log(", "); LogFloat(a2); End(); return Answer("IsDistanceBetweenThingsUnder", 0) != 0; }
+extern "C" bool __fastcall E4(void* self, int) { Begin("IsPerformingScriptTask", self); End(); return Answer("IsPerformingScriptTask", 0) != 0; }
+extern "C" void __fastcall E5(void* self, int, const Str& a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) { Begin("PlayAnimation", self); LogText(Text(a0)); Log(", "); LogBool(a1); Log(", "); LogBool(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); Log(", "); LogBool(a6); Log(", "); LogBool(a7); End(); }
+extern "C" void __fastcall E6(void* self, int, const Str& a0, long a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8) { Begin("PlayLoopingAnimation", self); LogText(Text(a0)); Log(", "); LogLong(a1); Log(", "); LogBool(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); Log(", "); LogBool(a6); Log(", "); LogBool(a7); Log(", "); LogBool(a8); End(); }
+extern "C" void __fastcall E7(const Str& a0, void* a1, void* a2, void* a3, int a4, int a5) { Begin("RunCutsceneMacro", 0); LogText(Text(a0)); Log(", "); LogPlace(a1); Log(", "); LogPlace(a2); Log(", "); LogPlace(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); End(); }
+extern "C" void __fastcall E8(void* self, int, const Thing& a0, const char* a1, long a2, int a3, int a4, int a5) { Begin("Speak", self); LogThing(&a0); Log(", "); LogText(a1); Log(", "); LogLong(a2); Log(", "); LogBool(a3); Log(", "); LogBool(a4); Log(", "); LogBool(a5); End(); }
+extern "C" void __fastcall E9(void* self, int, void* a0) { Begin("_M_erase", self); LogPlace(a0); End(); MapEnd(); }
+extern "C" void __fastcall Row(void*, int);
+// one run: the thread ends at the question number stopAt
+static void Run(const Rule* rules, int count, int stopAt)
+{
+    int i;
+    for (i = 0; i < 918; ++i) g_gameTable[i] = (void*)&Unexpected; for (i = 0; i < 79; ++i) g_thingTable[i] = (void*)&Unexpected; for (i = 0; i < 30; ++i) g_handleTable[i] = (void*)&Unexpected;
+    g_thingTable[0] = (void*)&ThingDelete;
+    g_gameTable[7] = (void*)&G7;
+    g_gameTable[8] = (void*)&G8;
+    g_gameTable[10] = (void*)&G10;
+    g_gameTable[70] = (void*)&G70;
+    g_gameTable[72] = (void*)&G72;
+    g_gameTable[74] = (void*)&G74;
+    g_gameTable[87] = (void*)&G87;
+    g_gameTable[88] = (void*)&G88;
+    g_gameTable[89] = (void*)&G89;
+    g_gameTable[90] = (void*)&G90;
+    g_gameTable[264] = (void*)&G264;
+    g_gameTable[352] = (void*)&G352;
+    g_gameTable[361] = (void*)&G361;
+    g_gameTable[364] = (void*)&G364;
+    g_gameTable[365] = (void*)&G365;
+    g_gameTable[366] = (void*)&G366;
+    g_gameTable[370] = (void*)&G370;
+    g_gameTable[371] = (void*)&G371;
+    g_gameTable[379] = (void*)&G379;
+    g_gameTable[423] = (void*)&G423;
+    g_gameTable[426] = (void*)&G426;
+    g_gameTable[427] = (void*)&G427;
+    g_gameTable[475] = (void*)&G475;
+    g_gameTable[622] = (void*)&G622;
+    g_gameTable[626] = (void*)&G626;
+    g_thingTable[27] = (void*)&T27;
+    g_thingTable[75] = (void*)&T75;
+    g_handleTable[10] = (void*)&H10;
+    g_handleTable[12] = (void*)&H12;
+    g_handleTable[13] = (void*)&H13;
+    g_handleTable[14] = (void*)&H14;
+    g_handleTable[18] = (void*)&H18;
+    g_handleTable[20] = (void*)&H20;
+    g_handleTable[26] = (void*)&H26;
+    memset(g_pool, 0, sizeof g_pool); memset(g_handlePool, 0, sizeof g_handlePool); memset(g_heap, 0, sizeof g_heap); g_heapEnd = g_heapLive = g_castSize = 0; g_log[0] = 0; g_logEnd = g_impls = g_strings = g_frames = g_checks = g_placed = g_askedCount = 0; g_rules = rules; g_ruleCount = count; g_stopAt = stopAt;
+    g_things.Count = g_handle.Count = g_movie.Count = 1; g_things.Delete = g_handle.Delete = g_movie.Delete = &Die; memset(g_self.Raw, 0, sizeof g_self.Raw); memset(g_parent, 0, sizeof g_parent); memset(g_master, 0, sizeof g_master); for (i = 0; i < (int)sizeof g_defData / 4; ++i) ((float*)g_defData)[i] = (float)(i * 4);   // a number of the definition is its own offset
+    *(void**)(g_self.Raw + 4) = &g_game; Make((Thing*)(g_self.Raw + 8), "Me"); *(void**)(g_self.Raw + 0x14) = g_parent; *(void**)(g_self.Raw + 0x18) = g_master; *(void**)(g_parent + 0x40) = &g_game; *(void**)(g_parent + 0x44) = g_master;
+    memcpy(g_before, g_parent, sizeof g_parent); memcpy(g_before + sizeof g_parent, g_self.Raw, sizeof g_self.Raw); memcpy(g_before + sizeof g_parent + sizeof g_self.Raw, g_master, sizeof g_master); Later();
+    Row(g_self.Raw, 0);
+    for (i = 0; i < (int)sizeof g_before; ++i) {                                                    // what the script changed in the parent, in itself and in the master data
+        int in = i < (int)sizeof g_parent ? 0 : i < (int)(sizeof g_parent + sizeof g_self.Raw) ? 1 : 2; int at = i - (in ? sizeof g_parent : 0) - (in == 2 ? sizeof g_self.Raw : 0); unsigned char now = (in == 0 ? g_parent : in == 1 ? g_self.Raw : g_master)[at];
+        if (!(i & 3)) {
+            void* p = *(void**)((in == 0 ? g_parent : in == 1 ? g_self.Raw : g_master) + at); char b[40];
+            if (p != *(void**)(g_before + i) && (p == &g_things || p == &g_handle || p == &g_movie)) { sprintf(b, "%c+%x=%s ", "PSM"[in], at, p == &g_things ? "thing" : p == &g_handle ? "handle" : "movie"); Log(b); }
+            if (p >= (void*)g_pool && p <= (void*)(g_pool + 16)) { if (p != *(void**)(g_before + i)) { sprintf(b, "%c+%x=place %d ", "PSM"[in], at, (int)((Thing*)p - g_pool)); Log(b); } i += 3; continue; }
+            if (p == &g_things || p == &g_handle || p == &g_movie || p == &g_bound || p == g_thingTable || p == g_handleTable || (p >= (void*)g_impl && p < (void*)(g_impl + 40))) { i += 3; continue; }
+        }
+        if (now != g_before[i]) { char b[40]; sprintf(b, "%c+%x=%d ", "PSM"[in], at, now); Log(b); }
+    }
+    if (g_pool[0].Table) { Log("vector: "); for (i = 0; i < 16 && g_pool[i].Table; ++i) { LogThing(&g_pool[i]); Log(" "); } }
+    for (i = 0; i < 4; ++i) if (g_handlePool[i].Info) { Log("handle in place "); LogLong(i); Log(" "); }
+    // nothing is left behind: the only references are the test's own and those that stand in the script and its parent, and every text has ended
+    if (g_things.Count != 1 + Held(&g_things) || g_handle.Count != 1 + Held(&g_handle) || g_movie.Count != 1 + Held(&g_movie) || g_strings || g_heapLive || (g_stopAt && g_checks > g_stopAt)) { char b[120]; sprintf(b, "LEFT things %ld handles %ld movies %ld texts %d blocks %d questions %d ", g_things.Count, g_handle.Count, g_movie.Count, g_strings, g_heapLive, g_checks); Log(b); }
+}
+struct Tail { int From, To; const char* Log; };                                                 // what follows when the thread ends at the questions From to To
+// the whole log; then for every earlier end of the thread: the same log up to that question and only its tail behind it
+static int Go(const char* what, const Rule* rules, int count, int stopAt, const char* want, const Tail* tails)
+{
+    static char full[sizeof g_log]; int k, i, t = 0;
+    Run(rules, count, stopAt);
+    if (strcmp(g_log, want)) { for (i = 0; g_log[i] && g_log[i] == want[i]; ++i) { } printf("00e9e420_TEST FAIL %s at %d\n  ran      %.300s\n  expected %.300s\n", what, i, g_log + (i > 60 ? i - 60 : 0), want + (i > 60 ? i - 60 : 0)); return 1; }
+    strcpy(full, g_log);
+    for (k = 1; k < stopAt; ++k) {
+        int seen = 0; for (i = 0; full[i] && seen < k; ++i) if (full[i] == '?') ++seen;
+        if (seen < k) break;
+        while (tails[t].To < k) ++t;
+        Run(rules, count, k); if (full[i] == ' ') ++i;
+        if (strncmp(g_log, full, i) || g_checks != k || strcmp(g_log + i, tails[t].Log)) { printf("00e9e420_TEST FAIL %s, thread ends at question %d: %.300s, expected %.300s\n", what, k, g_log + i, tails[t].Log); return 1; }
+    }
+    return 0;
+}
+int main()
+{
+    static const Rule Rules1[] = { { "S+1cl", 0, 0, 2 }, { "MsgIsTalkedToBy", 1, 99, 1 } };
+    static const Tail Tails1[] = { { 1, 6, "DeregisterTimer(0) DeregisterTimer(0) " }, { 7, 8, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) " }, { 9, 9, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+60=1 " }, { 10, 15, "DeregisterTimer(0) DeregisterTimer(0) P+48=1 " }, { 16, 17, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+48=1 " }, { 18, 18, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+60=1 " }, { 19, 24, "DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 " }, { 25, 28, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 " }, { 29, 34, "DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 " }, { 35, 38, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 " }, { 39, 39, "DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 " }, { 999, 999, "" } };
+    if (Go("scenario 1", Rules1, 2, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? GetHero() StartScriptingEntity(Hero, &2, 4) "
+        "&3.operator[]('ROSE') &3.operator[]('HERO') FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_INTRO', &3, 0, 0, false, true) "
+        "FixMovieSequenceCamera(false) &3._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, "
+        "1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() "
+        "? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? GetHero() StartScriptingEntity(Hero, &4, 4) &5.operator[]('ROSE') "
+        "&5.operator[]('HERO') FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_TROPHY', &5, 0, 0, false, true) FixMovieSequenceCamera(false) "
+        "ClearThingHasInformation(Me) MiniMapRemoveMarker(Me) &5._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(0) ? EntityPostOpinionDeedToAll(Me, "
+        "56) SetTimer(0, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() "
+        "? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, "
+        "'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? DeregisterTimer(0) DeregisterTimer(0) P+48=1 P+49=1 ", Tails1)) return 1;
+    static const Rule Rules2[] = { { "P+4a", 0, 0, 1 } };
+    static const Tail Tails2[] = { { 1, 8, "DeregisterTimer(0) DeregisterTimer(0) " }, { 9, 9, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) " }, { 10, 39, "DeregisterTimer(0) DeregisterTimer(0) P+4d=1 " }, { 999, 999, "" } };
+    if (Go("scenario 2", Rules2, 1, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() StartScriptingEntity(Me, "
+        "&0, 4) ? StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, "
+        "'TEXT_QST_038_BRIAR_ATTACK', 0, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(0) "
+        "? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(0) "
+        "? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(0) ? DeregisterTimer(0) DeregisterTimer(0) P+4d=1 ", Tails2)) return 1;
+    static const Rule Rules3[] = { { "S+1cl", 0, 0, 2 }, { "RegisterTimer", 1, 1, -1 }, { "IsAlive", 1, 99, 1 }, { "P+55", 0, 0, 1 } };
+    static const Tail Tails3[] = { { 1, 39, "DeregisterTimer(0) DeregisterTimer(-1) " }, { 999, 999, "" } };
+    if (Go("scenario 3", Rules3, 4, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() ? "
+        "EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) SetTimer(-1, 1154711552) Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, "
+        "&0, 4) ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, "
+        "false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, "
+        "1155039232) GetHero() Hero.IsAlive() ? GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(-1) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(-1, 1154711552) F ? GetTimer(2) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? "
+        "rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? "
+        "GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(-1) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(-1, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(-1) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(-1, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(-1) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(-1, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(-1) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(-1, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? DeregisterTimer(0) DeregisterTimer(-1) ", Tails3)) return 1;
+    static const Rule Rules4[] = { { "S+1cl", 0, 0, 3 }, { "P+58l", 4, 0, 1 } };
+    static const Tail Tails4[] = { { 1, 24, "DeregisterTimer(0) DeregisterTimer(0) " }, { 25, 39, "DeregisterTimer(0) DeregisterTimer(0) P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 4", Rules4, 2, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(3, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(3, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(3, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(3, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(3, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(3) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(3, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(3, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(3) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(3, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(3) &0.IsValid() ? DeregisterTimer(0) DeregisterTimer(0) P+58=0 ", Tails4)) return 1;
+    static const Rule Rules5[] = { { "S+1cl", 0, 0, 4 }, { "P+5cl", 4, 0, 2 } };
+    static const Tail Tails5[] = { { 1, 24, "DeregisterTimer(0) DeregisterTimer(0) " }, { 25, 39, "DeregisterTimer(0) DeregisterTimer(0) P+58=2 " }, { 999, 999, "" } };
+    if (Go("scenario 5", Rules5, 2, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(4, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_QUIET') GetTimer(4) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(4) &0.IsValid() ? DeregisterTimer(0) DeregisterTimer(0) P+58=2 ", Tails5)) return 1;
+    static const Rule Rules6[] = { { "S+1cl", 0, 0, 2 }, { "RegisterTimer", 1, 1, 20 }, { "P+5cl", 0, 0, 1 } };
+    static const Tail Tails6[] = { { 1, 4, "DeregisterTimer(0) DeregisterTimer(20) " }, { 5, 39, "DeregisterTimer(0) DeregisterTimer(20) P+58=1 " }, { 999, 999, "" } };
+    if (Go("scenario 6", Rules6, 3, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(20, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_MEDIUM') GetTimer(2) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? "
+        "GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) "
+        "? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? "
+        "GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) "
+        "? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? "
+        "GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) "
+        "? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? DeregisterTimer(0) DeregisterTimer(20) P+58=1 ", Tails6)) return 1;
+    static const Rule Rules7[] = { { "IsPerformingScriptTask", 1, 2, 1 }, { "IsDistanceBetweenThingsUnder", 5, 5, 0 }, { "RegisterTimer", 2, 101, 6 }, { "GetTimer", 2, 4, 9 }, { "RegisterTimer", 1, 1, 9 }, { "IsAlive", 2, 2, 0 }, { "S+1cl", 0, 0, 1 }, { "GetTimer", 8, 9, 0 }, { "IsPerformingScriptTask", 5, 104, 1 }, { "S+1cl", 1, 0, 2 }, { "IsAlive", 6, 7, 0 }, { "StartScriptingEntity", 1, 100, 0 } };
+    static const Tail Tails7[] = { { 1, 39, "DeregisterTimer(6) DeregisterTimer(9) " }, { 999, 999, "" } };
+    if (Go("scenario 7", Rules7, 12, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(1, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(9, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? DeregisterTimer(6) DeregisterTimer(9) ", Tails7)) return 1;
+    static const Rule Rules8[] = { { "S+1cl", 0, 0, 2 }, { "RegisterTimer", 2, 2, 20 }, { "IsPerformingScriptTask", 1, 99, 1 } };
+    static const Tail Tails8[] = { { 1, 39, "DeregisterTimer(20) DeregisterTimer(0) " }, { 999, 999, "" } };
+    if (Go("scenario 8", Rules8, 3, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? DeregisterTimer(20) DeregisterTimer(0) ", Tails8)) return 1;
+    static const Rule Rules9[] = { { "rand", 6, 7, 7 }, { "P+48", 3, 0, 6 }, { "StartScriptingEntity", 2, 2, 1 }, { "P+58l", 1, 0, 6 }, { "IsPerformingScriptTask", 4, 5, 1 }, { "P+49", 4, 0, 6 } };
+    static const Tail Tails9[] = { { 1, 9, "DeregisterTimer(0) DeregisterTimer(0) " }, { 10, 23, "DeregisterTimer(0) DeregisterTimer(0) P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 9", Rules9, 6, 24,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? ? ? "
+        "EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(0, 1155039239) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() ? rand() ? DeregisterTimer(0) DeregisterTimer(0) P+58=0 ", Tails9)) return 1;
+    static const Rule Rules10[] = { { "rand", 2, 101, 2 }, { "GetHealth", 1, 1, 3 }, { "IsAlive", 2, 2, 1 }, { "rand", 8, 9, 12345 } };
+    static const Tail Tails10[] = { { 1, 23, "DeregisterTimer(0) DeregisterTimer(0) " }, { 999, 999, "" } };
+    if (Go("scenario 10", Rules10, 4, 24,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? "
+        "EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, "
+        "true, false, false, false, false) rand() SetTimer(0, 1155039234) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_01', false, false, true, false, false, false, false) rand() SetTimer(0, "
+        "1155039234) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) "
+        "F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('SCRIPT_TALK_IDLE_01', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039234) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_01', false, false, true, "
+        "false, false, false, false) rand() SetTimer(0, 1155039234) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? DeregisterTimer(0) DeregisterTimer(0) ", Tails10)) return 1;
+    static const Rule Rules11[] = { { "IsActiveThreadTerminating", 4, 5, 0 }, { "RegisterTimer", 2, 2, 8 }, { "P+4a", 4, 0, 5 }, { "RegisterTimer", 1, 100, 2 }, { "IsDistanceBetweenThingsUnder", 8, 8, 0 }, { "GetHealth", 2, 101, 2 }, { "P+58l", 1, 0, 7 }, { "rand", 1, 3, 1 } };
+    static const Tail Tails11[] = { { 1, 9, "DeregisterTimer(8) DeregisterTimer(2) " }, { 10, 29, "DeregisterTimer(8) DeregisterTimer(2) P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 11", Rules11, 8, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(2, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE_SUBTLE', false, false, true, false, false, false, false) rand() SetTimer(0, "
+        "1155039233) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(2) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(2, 1154711552) "
+        "F ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE_SUBTLE', false, false, true, false, false, false, false) rand() SetTimer(0, "
+        "1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(2) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(2, 1154711552) "
+        "F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', "
+        "false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(2) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(2, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) "
+        "rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(2) ? EntityPostOpinionDeedToAll(Me, 56) "
+        "SetTimer(2, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? "
+        "DeregisterTimer(8) DeregisterTimer(2) P+58=0 ", Tails11)) return 1;
+    static const Rule Rules12[] = { { "IsActiveThreadTerminating", 1, 1, 1 }, { "GetHealth", 3, 102, 1 }, { "StartScriptingEntity", 5, 104, 1 }, { "RegisterTimer", 1, 1, 6 }, { "S+1cl", 0, 0, 1 }, { "StartScriptingEntity", 6, 105, 0 }, { "AddNewConversation", 1, 2, 20 }, { "P+5cl", 2, 0, 6 }, { "rand", 1, 1, 100 } };
+    static const Tail Tails12[] = { { 1, 29, "DeregisterTimer(0) DeregisterTimer(6) " }, { 999, 999, "" } };
+    if (Go("scenario 12", Rules12, 9, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(1, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(6, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_03', false, false, true, false, false, false, false) rand() SetTimer(1, "
+        "1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) "
+        "F ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', "
+        "false, false, true, false, false, false, false) rand() SetTimer(1, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) "
+        "rand() SetTimer(1, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) "
+        "SetTimer(6, 1154711552) F ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(1, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? ? GetTimer(1) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, "
+        "false, false) rand() SetTimer(1, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? DeregisterTimer(0) DeregisterTimer(6) ", Tails12)) return 1;
+    static const Rule Rules13[] = { { "RegisterTimer", 1, 100, 7 }, { "P+5cl", 5, 0, 2 }, { "StartScriptingEntity", 5, 5, 1 }, { "MsgIsTalkedToBy", 6, 8, 1 }, { "AddNewConversation", 2, 2, 4 }, { "GetHealth", 3, 4, 1 }, { "StartScriptingEntity", 6, 6, 0 }, { "P+58l", 1, 0, 5 }, { "rand", 2, 3, 3 } };
+    static const Tail Tails13[] = { { 1, 9, "DeregisterTimer(7) DeregisterTimer(7) " }, { 10, 29, "DeregisterTimer(7) DeregisterTimer(7) P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 13", Rules13, 9, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(7, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039235) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(7) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(7, 1154711552) F ? ? ? "
+        "EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_02', false, false, true, false, false, false, false) rand() SetTimer(0, "
+        "1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(7) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(7, 1154711552) "
+        "F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', "
+        "false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(7) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(7, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) "
+        "rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(7) ? EntityPostOpinionDeedToAll(Me, 56) "
+        "SetTimer(7, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(7) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(7, 1154711552) F ? ? DeregisterTimer(7) "
+        "DeregisterTimer(7) P+58=0 ", Tails13)) return 1;
+    static const Rule Rules14[] = { { "IsActiveThreadTerminating", 1, 1, 1 }, { "GetHealth", 3, 102, 1 }, { "StartScriptingEntity", 5, 104, 1 }, { "RegisterTimer", 1, 1, 6 }, { "S+1cl", 0, 0, 1 }, { "StartScriptingEntity", 6, 105, 0 }, { "AddNewConversation", 1, 2, 20 }, { "P+5cl", 2, 0, 6 }, { "P+4d", 7, 0, 2 }, { "P+4a", 2, 0, 7 }, { "P+4a", 1, 0, 0 }, { "rand", 5, 5, 7 }, { "IsPerformingScriptTask", 6, 6, 1 }, { "rand", 8, 8, 1 }, { "rand", 3, 4, 100 } };
+    static const Tail Tails14[] = { { 1, 19, "DeregisterTimer(0) DeregisterTimer(6) " }, { 20, 20, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(6) " }, { 21, 29, "DeregisterTimer(0) DeregisterTimer(6) P+4d=1 " }, { 999, 999, "" } };
+    if (Go("scenario 14", Rules14, 15, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(1, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(6, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(1, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? "
+        "GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('SCRIPT_TALK_IDLE_03', false, false, true, false, false, false, false) rand() SetTimer(1, 1155039332) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? ? GetTimer(1) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_FOLD_ARMS_IN', false, false, true, "
+        "false, false, false, false) &0.PlayLoopingAnimation('SCRIPT_FOLD_ARMS_LOOP', 1, false, false, true, false, false, false, false) "
+        "&0.PlayAnimation('SCRIPT_FOLD_ARMS_OUT', false, false, true, true, false, false, false) rand() SetTimer(1, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? "
+        "StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, "
+        "'TEXT_QST_038_BRIAR_ATTACK', 0, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(6) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(1, 1155039233) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? ? "
+        "DeregisterTimer(0) DeregisterTimer(6) P+4d=1 ", Tails14)) return 1;
+    static const Rule Rules15[] = { { "IsAlive", 6, 105, 1 }, { "GetHealth", 6, 6, 20 }, { "rand", 6, 6, 3 }, { "AddNewConversation", 5, 6, 0 }, { "RegisterTimer", 1, 1, 6 }, { "IsDistanceBetweenThingsUnder", 1, 1, 1 }, { "S+1cl", 5, 0, 6 }, { "MsgIsTalkedToBy", 4, 103, 1 }, { "P+58l", 0, 0, 7 }, { "AddNewConversation", 6, 6, 9 }, { "GetTimer", 2, 2, 2 }, { "P+55", 2, 0, 3 }, { "StartScriptingEntity", 1, 1, 0 }, { "IsPerformingScriptTask", 2, 2, 1 }, { "GetTimer", 8, 10, 1 }, { "IsAlive", 1, 1, 0 }, { "rand", 3, 3, 1 } };
+    static const Tail Tails15[] = { { 1, 5, "DeregisterTimer(0) DeregisterTimer(6) " }, { 6, 22, "DeregisterTimer(0) DeregisterTimer(6) P+58=0 " }, { 23, 29, "DeregisterTimer(0) DeregisterTimer(6) P+4b=1 P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 15", Rules15, 17, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(6, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) ? ? ? ? EntitySetAsOpinionSource(Me, "
+        "'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE_SUBTLE', false, false, true, false, false, false, "
+        "false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, "
+        "56) SetTimer(6, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, "
+        "M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() "
+        "SetTimer(0, 1155039235) GetHero() Hero.IsAlive() ? GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1708) ? "
+        "GetRandomThingWithScriptName('TrophiesIntroWatcher') TrophiesIntroWatcher.IsAlive() ? AddNewConversation(TrophiesIntroWatcher, false, false) "
+        "GetHero() AddPersonToConversation(0, Hero) GetHero() AddLineToConversation(0, 'TEXT_QST_038_BRIAR_APPROACH_01', false, TrophiesIntroWatcher, Hero) "
+        "GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, 56) "
+        "SetTimer(6, 1154711552) F ? GetTimer(6) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, "
+        "M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() "
+        "SetTimer(6, 1155039232) GetHero() Hero.IsAlive() ? GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "DeregisterTimer(0) DeregisterTimer(6) P+4b=1 P+58=0 ", Tails15)) return 1;
+    static const Rule Rules16[] = { { "S+1cl", 0, 0, 2 }, { "RegisterTimer", 1, 1, 20 }, { "IsAlive", 1, 99, 1 }, { "P+54", 4, 0, 0 }, { "RegisterTimer", 2, 2, 1000 }, { "P+4d", 2, 0, 7 }, { "P+50l", 1, 0, 7 }, { "GetTimer", 6, 7, 20 }, { "AddNewConversation", 2, 2, 2 }, { "MsgIsTalkedToBy", 3, 3, 0 }, { "P+55", 0, 0, 4 }, { "P+4a", 5, 0, 1 }, { "StartScriptingEntity", 1, 2, 0 }, { "IsDistanceBetweenThingsUnder", 5, 104, 1 }, { "P+54", 2, 0, 2 }, { "P+49", 9, 0, 0 }, { "IsPerformingScriptTask", 1, 1, 0 } };
+    static const Tail Tails16[] = { { 1, 26, "DeregisterTimer(1000) DeregisterTimer(20) " }, { 27, 28, "DeregisterTimer(1000) DeregisterTimer(20) P+4b=1 " }, { 29, 29, "DeregisterTimer(1000) DeregisterTimer(20) P+4b=1 P+4c=1 " }, { 999, 999, "" } };
+    if (Go("scenario 16", Rules16, 17, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() ? "
+        "EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) SetTimer(20, 1154711552) Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, "
+        "&0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Me, Hero, 1708) ? GetRandomThingWithScriptName('TrophiesIntroWatcher') TrophiesIntroWatcher.IsAlive() ? "
+        "AddNewConversation(TrophiesIntroWatcher, false, false) GetHero() AddPersonToConversation(0, Hero) GetHero() AddLineToConversation(0, "
+        "'TEXT_QST_038_BRIAR_APPROACH_01', false, TrophiesIntroWatcher, Hero) GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) ? "
+        "GetRandomThingWithScriptName('TrophiesIntroWatcher') TrophiesIntroWatcher.IsAlive() ? AddNewConversation(TrophiesIntroWatcher, false, false) "
+        "GetHero() AddPersonToConversation(2, Hero) GetHero() AddLineToConversation(2, 'TEXT_QST_038_BRIAR_APPROACH_02', false, TrophiesIntroWatcher, Hero) "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) F ? GetTimer(2) GetHero() Hero.IsAlive() ? DeregisterTimer(1000) DeregisterTimer(20) P+4b=1 "
+        "P+4c=1 ", Tails16)) return 1;
+    static const Rule Rules17[] = { { "P+5cl", 1, 0, 3 }, { "P+49", 4, 0, 1 }, { "GetTimer", 2, 3, 1000 }, { "RegisterTimer", 2, 4, 8 }, { "S+1cl", 4, 0, 5 }, { "MsgIsTalkedToBy", 5, 7, 1 }, { "IsDistanceBetweenThingsUnder", 2, 3, 1 }, { "GetTimer", 1, 100, 3 }, { "IsPerformingScriptTask", 2, 2, 1 } };
+    static const Tail Tails17[] = { { 1, 11, "DeregisterTimer(8) DeregisterTimer(0) " }, { 12, 13, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(0) " }, { 14, 14, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(0) P+60=1 " }, { 15, 17, "DeregisterTimer(8) DeregisterTimer(0) P+48=1 " }, { 18, 22, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(0) P+48=1 " }, { 23, 25, "DeregisterTimer(8) DeregisterTimer(0) P+48=1 " }, { 26, 29, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(0) P+48=1 " }, { 999, 999, "" } };
+    if (Go("scenario 17", Rules17, 9, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') "
+        "GetTimer(0) F ? ? GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) F ? ? GetTimer(0) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) F ? ? GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(0) F ? "
+        "? GetTimer(5) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) "
+        "PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? GetHero() "
+        "StartScriptingEntity(Hero, &2, 4) &3.operator[]('ROSE') &3.operator[]('HERO') FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_INTRO', &3, "
+        "0, 0, false, true) FixMovieSequenceCamera(false) &3._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(0) F ? ? GetTimer(5) GetHero() "
+        "Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() "
+        "GetHealth(Scripted) GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() ? "
+        "PauseAllNonScriptedEntities(false) GetTimer(0) F ? ? GetTimer(5) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() "
+        "StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, "
+        "4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) "
+        "&0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) F ? DeregisterTimer(8) DeregisterTimer(0) P+48=1 ", Tails17)) return 1;
+    static const Rule Rules18[] = { { "RegisterTimer", 4, 103, 4 }, { "MsgIsTalkedToBy", 1, 3, 1 }, { "P+60", 0, 0, 6 }, { "GetHealth", 1, 1, 1 }, { "rand", 2, 2, 3 }, { "P+5cl", 2, 0, 1 }, { "AddNewConversation", 5, 6, 9 }, { "P+4a", 0, 0, 1 }, { "P+4d", 0, 0, 6 } };
+    static const Tail Tails18[] = { { 1, 6, "DeregisterTimer(0) DeregisterTimer(0) " }, { 7, 10, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) " }, { 11, 16, "DeregisterTimer(0) DeregisterTimer(0) " }, { 17, 20, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) " }, { 21, 24, "DeregisterTimer(0) DeregisterTimer(0) " }, { 25, 28, "DeregisterTimer(0) DeregisterTimer(0) P+58=1 " }, { 29, 29, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(0) P+58=1 " }, { 999, 999, "" } };
+    if (Go("scenario 18", Rules18, 9, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(0, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039235) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_SNIFFY', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_SNIFFY', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(0) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(0, 1154711552) F ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_MEDIUM') GetTimer(0) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() "
+        "StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? PauseAllNonScriptedEntities(false) DeregisterTimer(0) "
+        "DeregisterTimer(0) P+58=1 ", Tails18)) return 1;
+    static const Rule Rules19[] = { { "IsAlive", 6, 105, 1 }, { "GetHealth", 6, 6, 20 }, { "rand", 6, 6, 3 }, { "AddNewConversation", 5, 6, 0 }, { "RegisterTimer", 1, 1, 6 }, { "IsDistanceBetweenThingsUnder", 1, 1, 1 }, { "S+1cl", 5, 0, 6 }, { "MsgIsTalkedToBy", 4, 103, 1 }, { "P+58l", 0, 0, 7 }, { "AddNewConversation", 6, 6, 9 }, { "GetTimer", 2, 2, 2 }, { "P+55", 2, 0, 3 }, { "StartScriptingEntity", 1, 1, 0 }, { "IsPerformingScriptTask", 2, 2, 1 }, { "GetTimer", 8, 10, 1 }, { "IsAlive", 1, 1, 0 }, { "rand", 3, 3, 1 }, { "P+4b", 3, 0, 6 }, { "P+4a", 4, 0, 6 }, { "StartScriptingEntity", 4, 103, 0 } };
+    static const Tail Tails19[] = { { 1, 5, "DeregisterTimer(0) DeregisterTimer(6) " }, { 6, 22, "DeregisterTimer(0) DeregisterTimer(6) P+58=0 " }, { 23, 25, "DeregisterTimer(0) DeregisterTimer(6) P+4c=1 P+58=0 " }, { 26, 26, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(6) P+4c=1 P+58=0 " }, { 27, 34, "DeregisterTimer(0) DeregisterTimer(6) P+4c=1 P+4d=1 P+58=0 " }, { 35, 54, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(6) P+4c=1 P+4d=1 P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 19", Rules19, 20, 55,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(6, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) ? ? ? ? EntitySetAsOpinionSource(Me, "
+        "'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE_SUBTLE', false, false, true, false, false, false, "
+        "false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(6) ? EntityPostOpinionDeedToAll(Me, "
+        "56) SetTimer(6, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, "
+        "M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() "
+        "SetTimer(0, 1155039235) GetHero() Hero.IsAlive() ? GetHero() IsDistanceBetweenThingsUnder(Me, Hero, 1704) ? "
+        "GetRandomThingWithScriptName('TrophiesIntroWatcher') TrophiesIntroWatcher.IsAlive() ? AddNewConversation(TrophiesIntroWatcher, false, false) "
+        "GetHero() AddPersonToConversation(0, Hero) GetHero() AddLineToConversation(0, 'TEXT_QST_038_BRIAR_APPROACH_02', false, TrophiesIntroWatcher, Hero) "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? "
+        "StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, "
+        "'TEXT_QST_038_BRIAR_ATTACK', 0, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(6) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(6, 1154711552) F ? GetTimer(6) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? "
+        "EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, "
+        "true, false, false, false, false) rand() SetTimer(6, 1155039232) GetHero() Hero.IsAlive() ? Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "&0.ClearCommands() StartMovieSequence('', &2) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? PauseAllNonScriptedEntities(false) "
+        "DeregisterTimer(0) DeregisterTimer(6) P+4c=1 P+4d=1 P+58=0 ", Tails19)) return 1;
+    static const Rule Rules20[] = { { "S+1cl", 0, 0, 2 }, { "RegisterTimer", 1, 1, 20 }, { "IsAlive", 1, 2, 0 }, { "P+54", 4, 0, 0 }, { "RegisterTimer", 2, 101, 3 }, { "P+4d", 2, 0, 7 }, { "P+50l", 1, 0, 7 }, { "GetTimer", 6, 7, 20 }, { "AddNewConversation", 2, 2, 2 }, { "MsgIsTalkedToBy", 3, 3, 0 }, { "P+55", 0, 0, 4 }, { "P+4a", 5, 0, 1 }, { "IsActiveThreadTerminating", 2, 2, 1 }, { "MsgIsTalkedToBy", 6, 8, 1 }, { "rand", 1, 1, 100 }, { "MsgIsTalkedToBy", 5, 104, 1 }, { "IsPerformingScriptTask", 8, 9, 1 }, { "rand", 5, 5, 3 }, { "rand", 2, 2, 7 }, { "P+5cl", 4, 0, 5 } };
+    static const Tail Tails20[] = { { 1, 23, "DeregisterTimer(3) DeregisterTimer(20) " }, { 24, 25, "PauseAllNonScriptedEntities(false) DeregisterTimer(3) DeregisterTimer(20) " }, { 26, 26, "PauseAllNonScriptedEntities(false) DeregisterTimer(3) DeregisterTimer(20) P+60=1 " }, { 27, 33, "DeregisterTimer(3) DeregisterTimer(20) P+48=1 " }, { 34, 39, "PauseAllNonScriptedEntities(false) DeregisterTimer(3) DeregisterTimer(20) P+48=1 " }, { 999, 999, "" } };
+    if (Go("scenario 20", Rules20, 20, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(2, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(20, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_03', false, false, true, false, false, false, false) rand() SetTimer(2, "
+        "1155039239) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, "
+        "1154711552) F ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? GetTimer(2) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_02', false, false, true, "
+        "false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) F ? "
+        "GetTimer(2) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, "
+        "1154711552) F ? ? GetTimer(2) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() "
+        "? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? GetHero() StartScriptingEntity(Hero, &2, 4) &3.operator[]('ROSE') "
+        "&3.operator[]('HERO') FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_INTRO', &3, 0, 0, false, true) FixMovieSequenceCamera(false) "
+        "&3._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(20) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(20, 1154711552) F ? ? GetTimer(2) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(2, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() "
+        "StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, "
+        "4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_SNIFFY', 2, false, true, false) &0.IsPerformingScriptTask() "
+        "F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(20) ? DeregisterTimer(3) "
+        "DeregisterTimer(20) P+48=1 ", Tails20)) return 1;
+    static const Rule Rules21[] = { { "P+4a", 1, 0, 4 }, { "RegisterTimer", 2, 2, 8 }, { "P+49", 9, 0, 1 }, { "P+4d", 5, 0, 5 }, { "P+4a", 7, 0, 0 }, { "RegisterTimer", 1, 1, 1000 }, { "rand", 1, 3, 3 }, { "MsgIsTalkedToBy", 1, 100, 1 }, { "rand", 2, 4, 2 }, { "AddNewConversation", 3, 4, 2 }, { "StartScriptingEntity", 5, 104, 0 }, { "S+1cl", 0, 0, 1 }, { "P+4a", 0, 0, 6 }, { "StartScriptingEntity", 2, 3, 0 }, { "P+58l", 3, 0, 6 } };
+    static const Tail Tails21[] = { { 1, 6, "DeregisterTimer(8) DeregisterTimer(1000) " }, { 7, 8, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(1000) " }, { 9, 11, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(1000) P+60=1 " }, { 12, 15, "DeregisterTimer(8) DeregisterTimer(1000) P+48=1 " }, { 16, 19, "DeregisterTimer(8) DeregisterTimer(1000) P+48=1 P+58=0 " }, { 20, 21, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(1000) P+48=1 P+58=0 " }, { 22, 39, "PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(1000) P+48=1 P+58=0 P+60=1 " }, { 999, 999, "" } };
+    if (Go("scenario 21", Rules21, 15, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(1, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(1000, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_02', false, false, true, false, false, false, false) rand() SetTimer(1, "
+        "1155039235) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) "
+        "PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) ? GetHero() StartScriptingEntity(Hero, &2, 4) &3.operator[]('ROSE') "
+        "&3.operator[]('HERO') FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_INTRO', &3, 0, 0, false, true) FixMovieSequenceCamera(false) "
+        "&3._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(1000) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(1000, 1154711552) F ? ? ? "
+        "EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(1) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('SCRIPT_TALK_IDLE_02', false, false, true, false, false, false, false) rand() SetTimer(1, "
+        "1155039234) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) "
+        "PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) F ? PauseAllNonScriptedEntities(false) DeregisterTimer(8) DeregisterTimer(1000) "
+        "P+48=1 P+58=0 P+60=1 ", Tails21)) return 1;
+    static const Rule Rules22[] = { { "IsActiveThreadTerminating", 4, 4, 0 }, { "IsDistanceBetweenThingsUnder", 2, 101, 0 }, { "MsgIsTalkedToBy", 1, 100, 1 }, { "StartScriptingEntity", 4, 5, 0 }, { "RegisterTimer", 1, 1, 9 }, { "IsAlive", 2, 2, 1 }, { "P+5cl", 0, 0, 3 }, { "P+54", 2, 0, 7 }, { "MsgIsTalkedToBy", 5, 7, 1 }, { "RegisterTimer", 2, 101, 1000 }, { "GetTimer", 1, 2, 7 }, { "IsActiveThreadTerminating", 1, 100, 0 }, { "AddNewConversation", 4, 103, -1 }, { "GetTimer", 5, 5, 9 }, { "P+48", 0, 0, 5 } };
+    static const Tail Tails22[] = { { 1, 4, "DeregisterTimer(1000) DeregisterTimer(9) " }, { 5, 6, "PauseAllNonScriptedEntities(false) DeregisterTimer(1000) DeregisterTimer(9) " }, { 7, 7, "PauseAllNonScriptedEntities(false) DeregisterTimer(1000) DeregisterTimer(9) P+60=1 " }, { 8, 13, "DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 14, 19, "PauseAllNonScriptedEntities(false) DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 20, 23, "DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 24, 27, "PauseAllNonScriptedEntities(false) DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 28, 34, "DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 35, 38, "PauseAllNonScriptedEntities(false) DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 39, 39, "DeregisterTimer(1000) DeregisterTimer(9) P+49=1 " }, { 999, 999, "" } };
+    if (Go("scenario 22", Rules22, 15, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(9, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? ? GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "&0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) ? GetHero() StartScriptingEntity(Hero, &2, 4) &3.operator[]('ROSE') &3.operator[]('HERO') "
+        "FixMovieSequenceCamera(true) RunCutsceneMacro('CS_TROPHIES_TROPHY', &3, 0, 0, false, true) FixMovieSequenceCamera(false) ClearThingHasInformation(Me) "
+        "MiniMapRemoveMarker(Me) &3._M_erase(0) PauseAllNonScriptedEntities(false) GetTimer(9) F ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) "
+        "rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) "
+        "PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) F ? "
+        "StartScriptingEntity(Me, &0, 4) F ? StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, "
+        "'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(9) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? ? GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "&0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, "
+        "false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(9) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? "
+        "? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', "
+        "false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "&0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, "
+        "false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(9) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? "
+        "DeregisterTimer(1000) DeregisterTimer(9) P+49=1 ", Tails22)) return 1;
+    static const Rule Rules23[] = { { "IsAlive", 6, 105, 1 }, { "GetHealth", 6, 6, 20 }, { "rand", 6, 6, 3 }, { "AddNewConversation", 5, 6, 0 }, { "RegisterTimer", 1, 1, 3 }, { "IsDistanceBetweenThingsUnder", 1, 1, 0 }, { "S+1cl", 5, 0, 6 }, { "GetTimer", 4, 6, 4 }, { "RegisterTimer", 2, 2, 5 }, { "AddNewConversation", 1, 1, 1000 }, { "MsgIsTalkedToBy", 1, 1, 1 }, { "IsDistanceBetweenThingsUnder", 2, 4, 1 }, { "IsPerformingScriptTask", 6, 105, 1 }, { "P+5cl", 5, 0, 7 }, { "P+4d", 1, 0, 4 }, { "StartScriptingEntity", 4, 6, 1 }, { "P+55", 0, 0, 6 }, { "IsAlive", 3, 3, 0 }, { "IsAlive", 1, 100, 0 }, { "MsgIsTalkedToBy", 2, 2, 1 }, { "P+48", 4, 0, 7 }, { "P+48", 0, 0, 4 }, { "IsDistanceBetweenThingsUnder", 4, 103, 0 }, { "P+49", 0, 0, 4 } };
+    static const Tail Tails23[] = { { 1, 6, "DeregisterTimer(5) DeregisterTimer(3) " }, { 7, 10, "PauseAllNonScriptedEntities(false) DeregisterTimer(5) DeregisterTimer(3) " }, { 11, 16, "DeregisterTimer(5) DeregisterTimer(3) " }, { 17, 54, "PauseAllNonScriptedEntities(false) DeregisterTimer(5) DeregisterTimer(3) " }, { 999, 999, "" } };
+    if (Go("scenario 23", Rules23, 24, 55,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(3, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) GetTimer(3) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(3, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? &0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) "
+        "&0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() StartScriptingEntity(Me, &0, 4) ? &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_BLATHER', 2, false, true, false) &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? "
+        "&0.IsPerformingScriptTask() F ? &0.IsPerformingScriptTask() F ? PauseAllNonScriptedEntities(false) DeregisterTimer(5) DeregisterTimer(3) ", Tails23)) return 1;
+    static const Rule Rules24[] = { { "IsPerformingScriptTask", 2, 4, 0 }, { "S+1cl", 0, 0, 4 }, { "P+5cl", 7, 0, 0 }, { "RegisterTimer", 2, 2, 20 }, { "StartScriptingEntity", 2, 2, 0 }, { "RegisterTimer", 1, 1, 4 }, { "P+4a", 2, 0, 4 }, { "MsgIsTalkedToBy", 1, 2, 0 }, { "P+55", 7, 0, 7 } };
+    static const Tail Tails24[] = { { 1, 19, "DeregisterTimer(20) DeregisterTimer(4) " }, { 20, 20, "PauseAllNonScriptedEntities(false) DeregisterTimer(20) DeregisterTimer(4) " }, { 21, 39, "DeregisterTimer(20) DeregisterTimer(4) P+4d=1 " }, { 999, 999, "" } };
+    if (Go("scenario 24", Rules24, 9, 40,
+        "RegisterTimer() RegisterTimer() SetTimer(4, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(4, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(4) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(4, 1154711552) F ? "
+        "GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(4) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(4, 1154711552) F ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() StartScriptingEntity(Me, "
+        "&0, 4) F ? StartScriptingEntity(Me, &0, 4) ? StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.GetScriptThing() GetHealth(Scripted) "
+        "GetHero() &0.Speak(Hero, 'TEXT_QST_038_BRIAR_ATTACK', 0, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) "
+        "GetTimer(4) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(4, 1154711552) F ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() "
+        "M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) "
+        "rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(4) ? EntityPostOpinionDeedToAll(Me, 56) "
+        "SetTimer(4, 1154711552) F ? GetTimer(4) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? "
+        "&0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() "
+        "Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(4) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(4, 1154711552) F ? GetTimer(4) &0.IsValid() ? "
+        "&0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, "
+        "false, false) rand() SetTimer(4, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? GetTimer(4) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(4, 1154711552) F ? DeregisterTimer(20) DeregisterTimer(4) P+4d=1 ", Tails24)) return 1;
+    static const Rule Rules25[] = { { "IsActiveThreadTerminating", 1, 100, 0 }, { "AddNewConversation", 5, 5, 4 }, { "P+54", 4, 0, 6 }, { "MsgIsTalkedToBy", 4, 4, 1 }, { "RegisterTimer", 1, 1, 5 }, { "AddNewConversation", 2, 2, 0 } };
+    static const Tail Tails25[] = { { 1, 21, "DeregisterTimer(0) DeregisterTimer(5) " }, { 22, 23, "PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(5) " }, { 999, 999, "" } };
+    if (Go("scenario 25", Rules25, 6, 24,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(5, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(5) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(5, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(5) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(5, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(5) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(5, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, "
+        "false, true, false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? "
+        "&0.ClearCommands() StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.IsPerformingScriptTask() ? ? &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) ? PauseAllNonScriptedEntities(false) DeregisterTimer(0) DeregisterTimer(5) P+60=1 ", Tails25)) return 1;
+    static const Rule Rules26[] = { { "P+58l", 0, 0, 4 }, { "RegisterTimer", 2, 101, -1 }, { "P+60", 0, 0, 0 }, { "GetTimer", 8, 9, -1 }, { "RegisterTimer", 1, 3, 9 }, { "P+4a", 4, 0, 4 }, { "P+58l", 5, 0, 3 }, { "IsAlive", 5, 104, 1 }, { "StartScriptingEntity", 1, 2, 1 } };
+    static const Tail Tails26[] = { { 1, 4, "DeregisterTimer(-1) DeregisterTimer(9) " }, { 5, 29, "DeregisterTimer(-1) DeregisterTimer(9) P+58=0 " }, { 999, 999, "" } };
+    if (Go("scenario 26", Rules26, 9, 30,
+        "RegisterTimer() RegisterTimer() SetTimer(0, 0) GetThingWithScriptName('M_TrophiesLookAtMe') M_TrophiesLookAtMe.IsAlive() SetTimer(9, 1154711552) "
+        "Predicate(alive Me) &0.IsValid() StartScriptingEntity(Me, &0, 4) ? ? ? ? EntitySetAsOpinionSource(Me, 'OPINION_SOURCE_BRIAR_ROSE_LOUD') GetTimer(0) "
+        "&0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() &0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, "
+        "false, false, false, false) rand() SetTimer(0, 1155039232) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(9) ? "
+        "EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(9) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(9) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? "
+        "GetTimer(0) &0.IsValid() ? &0.ClearCommands() M_TrophiesLookAtMe.IsAlive() ? EntitySetFacingAngleTowardsThing(Me, M_TrophiesLookAtMe, false) "
+        "&0.IsPerformingScriptTask() ? rand() ? &0.PlayAnimation('ST_IDLE', false, false, true, false, false, false, false) rand() SetTimer(0, 1155039232) "
+        "GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') GetTimer(9) ? EntityPostOpinionDeedToAll(Me, 56) SetTimer(9, 1154711552) F ? "
+        "GetTimer(0) GetHero() Hero.IsAlive() Me.MsgIsTalkedToBy('SCRIPT_NAME_HERO') ? ? ClearThingHasInformation(Me) &0.IsValid() &0.Release() "
+        "StartScriptingEntity(Me, &0, 4) ? StartMovieSequence('', &1) PauseAllNonScriptedEntities(true) &0.GetScriptThing() GetHealth(Scripted) GetHero() "
+        "&0.Speak(Hero, 'TEXT_QST_038_BRIAR_ATTACK', 0, false, true, false) &0.IsPerformingScriptTask() ? PauseAllNonScriptedEntities(false) "
+        "DeregisterTimer(-1) DeregisterTimer(9) P+58=0 ", Tails26)) return 1;
+    printf("00e9e420_TEST PASS\n");
+    return 0;
+}
