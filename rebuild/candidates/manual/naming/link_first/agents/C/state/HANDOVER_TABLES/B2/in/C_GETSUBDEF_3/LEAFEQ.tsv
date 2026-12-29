@@ -1,0 +1,15 @@
+address	head_leaf	new_leaf	map_old	map_new
+0042b1a6	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+005c3180	?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ	?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ
+006b1a20	?UpdateDayNightAtmosSounds@CAtmosProcess@@AAEXXZ	?UpdateDayNightAtmosSounds@CAtmosProcess@@AAEXXZ
+006b1d30	?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z	?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z
+006b1f30	?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ	?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ
+006ea5f0	?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z	?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z
+007f53b0	?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ	?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ
+007f98e0	?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ	?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ	?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z	??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTargetingDef@@@@@Z
+008954a0	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z	??$GetDef@VCExpressionDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCExpressionDef@@@@@Z
+008954a0	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+008c4fd0	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ
+008c89d0	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ	?CreateShot@@YIPAVCThing@@PAV1@000MMMPAU?$CAbilityPointer@VCMeleeCombatAbilityDef@@@@J@Z	?CreateShot@NThingShot@@YIPAVCThing@@AAV2@PAV2@1PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@J@Z
+008c89d0	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ	?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	?SetKnockDown@CTCShotDefinitionBase@NThingShot@@QAEX_N@Z
+008f3020	?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ	?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ	?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAUCDefPointerMelee@@PAVC3DVector@@PAVCRightHandedSet@@@Z	?CreateShot@NThingShot@@YIPAVCThing@@JPAV2@0PBV2@MMMABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z

@@ -1,3 +1,7 @@
+# C_GETSUBDEF_3: BUILT at 6f19eb851e, stage sha d86974175207435beddcc50742ca39681695383c, 35 files, 16 rows (29 December)
+Next: main reads, then the gate. Do not touch codex_review/kits/C_GETSUBDEF_3, lanes/CB3/b/C_GETSUBDEF_3, runb_C_GETSUBDEF_3 until it has landed. Logs: lanes/CB3/sh2/buildg3.out, fin_C_GETSUBDEF_3.log, close_C_GETSUBDEF_3.out, g3j (all checks on the new base), C_GETSUBDEF_3.pb.log; kit logs retail.tsv, exe.txt, HEAD_PAIRS*. Tracker trial: C_GETSUBDEF_3.fin/trk.out.
+Open for C_NTEXT_7: 0041e6d3 calls 0x005F4519 with W4EHeroAbility; the PDBs have ?AssignAbilitySwappingPC@CTCInventoryAbilities@@QAEXJKJPAVCComponent@NUISystem@@0@Z.
+Below: the state before the build.
 # C_GETSUBDEF_3 (lane 3), 29 December: READY TO BUILD after the cures, nothing built. The coordinator reads the four header diffs first
 - Base 6abb1be221 (PIN; basesame: none changed). BASE.tsv: 16 rows, 4 headers (two new: CAtmosProcess.h, CSoundThemeDef.h).
 - Input lanes/CB3/in/C_GETSUBDEF_3, README lanes/CB3/sh2/README_C_GETSUBDEF_3.md, header diffs swarm/hdr/C_GETSUBDEF_3 (4, text as in in/KIT/hdr).

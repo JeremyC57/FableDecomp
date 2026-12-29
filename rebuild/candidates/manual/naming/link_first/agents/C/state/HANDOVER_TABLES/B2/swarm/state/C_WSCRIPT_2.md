@@ -14,3 +14,8 @@ S=SCRATCH ; L=$S/lanes/CB3
 1. ticket lane3; if PIN is another head: basesame.py, delete nv/vtp/C_WSCRIPT_2/h objects of changed rows, `bash $L/ws2/go3.sh`.
 2. `rm -f $L/sh2/finws2.done; nohup setsid bash $L/sh2/afterws2.sh &` (buildws2.out, fin_C_WSCRIPT_2.log, finws2.done). About 90 rows.
 3. HEAD_PAIRS files into the kit's logs/, read KIT.pk5.txt, close.sh.
+
+## FINISH, 29 December (after the check)
+- All five faults of the checker were true and are cured, and two more of the same kind: 004e5ba7 (CCompareDefString is in engine/CFireEffectCreationSet.h) and an unused CTBaseSingleton in 005958f5. 0057b783 takes all classes from shared headers but CTCHeroStats. Texts and old texts: `$L/ws2/fin/src`, `$L/ws2/fin/old`; 22 rows changed (ws2/fin/changed.txt).
+- Checks again on all 90 rows (ws2/fin/go4.sh: ws2/vtpre4.log, go3.sh outputs, ws2/rt4.log): same numbers as above; error control of the 22 rows as before (334 / 333).
+- Build: ws2/fin/wait.sh waits for the ticket and starts sh2/afterws2.sh; log ws2/fin/wait.log.
