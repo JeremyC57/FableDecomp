@@ -11,3 +11,6 @@
 18:03 ahead (class tables, no build): gate step 6 on the trial objects: 7 rows with tables, GATE2 OK for all, vtbetter 0 STOP, 5 cured (0056ad40 0065d795 0065e133 00717f90 007b9f60). No ??_G or slot home with another name.
 19:07 COORDINATOR: new pragmas stand between #ifdef _MSC_VER and #endif (RULES.md, last line); in this kit: 0065d795 0065f056 00717f90 007b9f60 008686e0 008687a0. The objects stay the same.
 20:55 ahead 6b: official strongdef_check.py, trial objects: 2 CLASH lines on HEAD, 0 on HEAD + C_NCURE_6 + C_NENGINE_1 (measured). Both are 0065b854 (row of C_NENGINE_1): 0065f317 _M_create_node (33 bytes v 43) and 0065fcca insert (37 v 38) of list<CIntelligentPointer<CThingBuilding>>, all selection 2. C_NENGINE_1 first, nothing to cure here.
+
+main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
+C, 21:06: one of them is engine/CTCTavernBar.h (changed by e8f365da8d): its accepted hunk does not apply as it stands.

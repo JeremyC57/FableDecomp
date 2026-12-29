@@ -15,3 +15,5 @@ main, 29 Dec: C_NTEXT_7 landed (6c6de5e9b0) and changed a header of this kit (C_
 20:55 ahead 6b: official strongdef_check.py, trial objects: 3 CLASH lines on HEAD, 2 left on HEAD + C_NTEXT_2 + C_NCURE_6 (measured). 0048bc40 (36 bytes) v 00659800 (25) goes away with C_NCURE_6. LEFT: 0040e1e0 GetDefaultVal<CCharString> (selection 2, 39 bytes) v 0047f58b and 00597228 (selection 2, 39 bytes, other bytes and call targets, used by their own code): they wait for the new texts of the two rows (order of the coordinator: C_NCURE_8, C_NCURE_2, C_NCURE_18 first; not measured, no texts here). 006c3e80 is not printed: 0062ed40 gets no new self line.
 
 main, 29 Dec 20:58: found: 0047f58b is in C_NCURE_2, 00597228 in C_NCURE_18 (order tables). With both landed first, as ordered, no 6b clash is left.
+
+main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.

@@ -47,3 +47,5 @@ MAY list: 00c17740 is asked of account A.
 17:45 main: lanes/ahead/PROPOSALS.md has a section for this kit: table lines measured by a trial pre-check and faults that would stop the build (final files in lanes/ahead/final/KIT, input files in lanes/ahead/fixin/KIT). Work through it BEFORE the build; decisions of the coordinator follow here. The moves are measured again on the real base.
 17:29 COORDINATOR: the three SELF_MULTI_OK lines yes. 16 names: the five @ov_..@ are names of libvorbisfile's own source (basis one-source:vorbis-source, C names under /Gr); the others get one short descriptive line each, what the function does.
 18:03 ahead (class tables, no build): gate step 6 on the trial objects: 9 rows with tables, GATE2 OK for all, vtbetter 0 STOP, 4 cured (00c0a6b0 00c885c0 00c88780 00c88870). No ??_G or slot home with another name.
+
+main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
