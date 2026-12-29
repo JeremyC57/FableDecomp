@@ -1,0 +1,6 @@
+owner	target	X	P	reason
+004e7e36	004e7e36	-	?Transfer@CSkeletalMorphDef@@UAEXAAVCPersistContext@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+004ede1b	004ede1b	-	?Transfer@CMultiStaticMeshDef@@UAEXAAVCPersistContext@@@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00643f79	00643f79	-	?UpdateTimer@CDrawQuestInfo@NPlayerGui@@QAEXJM@Z	owner source has no census cache entry at HEAD (run the census for it first)
+00787c1b	00787c1b	-	?IsOpen@CTCTrapBase@@QBE_NXZ	owner source has no census cache entry at HEAD (run the census for it first)
+007bbb35	007bbb35	-	?UpdateMovement@CTCShotDefinitionNymphFun@NThingShot@@UAEXXZ	owner source has no census cache entry at HEAD (run the census for it first)
