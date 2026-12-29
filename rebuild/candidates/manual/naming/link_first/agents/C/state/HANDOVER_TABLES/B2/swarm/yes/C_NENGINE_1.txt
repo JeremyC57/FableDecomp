@@ -11,3 +11,5 @@
 18:03 ahead (class tables, no build): gate step 6 on the trial objects: 9 rows with tables, GATE2 OK for all, vtbetter 0 STOP except 0065b854 (no table left): 6 of its 7 outside emitters measured, GONE_OK; 0065e17c (CIntelligentPointer<CThingTrackNode>) not checked ahead, no object of it here: the gate makes that verdict. No ??_G or slot home with another name.
 18:04 COORDINATOR: 0065b854: compile the emitter 0065e17c once at the head (cc.py) and judge the table before the build, not at the gate.
 19:07 COORDINATOR: new pragmas stand between #ifdef _MSC_VER and #endif (RULES.md, last line); in this kit: 005f4c45 005fa10a. The objects stay the same.
+
+main, 29 Dec: C_NTEXT_7 landed (6c6de5e9b0) and changed a header of this kit (C_NENGINE_1: CTCInventoryAbilities.h; C_NTEXT_1: CTCHeroStats.h). Lay the accepted diff on the landed text before the build.
