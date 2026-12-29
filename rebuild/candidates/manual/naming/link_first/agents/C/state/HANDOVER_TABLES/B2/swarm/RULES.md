@@ -159,3 +159,7 @@ Before "prepared", "checked" and "cured": `python3 $S/swarm/twicebody.py KITINPU
 
 ## Added 11:27: noinline / auto_inline in a row
 Take every `__declspec(noinline)` and `#pragma auto_inline` line of an own source away once, on a trial object: when all functions, copies and call targets stay the same, the line goes; when not, the README says what happens without it (C_NENGINE_1: three of four rows did not need them).
+
+## Added 11:31 (coordinator): no new volatile in tests, head comments
+- Tests need no `volatile` (docs/pipeline/ASM_RULES.md). Fill the stack with memset in a function of its own, called through a non-const static function pointer. Check: `python3 $S/swarm/volat.py KITINPUT TREE` must say 0 and 0.
+- Last step of every kit: read each head comment once against the final code (locals, calls and helpers of the old text).
