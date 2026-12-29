@@ -4,7 +4,7 @@ EQUAL 00e70460 own  1665 bytes 83 relocations ?Main@CDF_BeEvil@CV_DemonDoorsScri
 EQUAL 00e70bc0 own  1970 bytes 93 relocations ?Main@CDF_DoDamage@CV_DemonDoorsScript@NScript@@EAEXXZ
 EQUAL 00e740c0 own  2812 bytes 143 relocations ?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
 EQUAL 00e7bb30 own  162 bytes 9 relocations ?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
-NAME 00e801a0 own  2653 bytes, differing 0 [] 73 ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@N is 00e81d10 here | ea ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompet is 00e80cd0 here | 100 ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetit is 00e80cf0 here | 31b ?AbortActiveConversation@CFishCompOrganiser@CV
+EQUAL 00e801a0 own  2653 bytes 151 relocations ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ
 EQUAL 00e8bef0 own  2922 bytes 133 relocations ?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
 EQUAL 00e95e80 own  137 bytes 7 relocations ?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ
 EQUAL 00e998f0 own  2019 bytes 112 relocations ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
@@ -76,14 +76,14 @@ EQUAL 00ef70b0 thin 67 bytes 5 relocations ?Clone@?$CPredicate_And@V?$CPredicate
 EQUAL 00ef7100 thin 93 bytes 8 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VC
 EQUAL 00ef7160 thin 119 bytes 11 relocations ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?
 EQUAL 00ef71e0 thin 1051 bytes 61 relocations ?Main@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
-EXE C_WCURE_16 rows 78 equal to Fable.exe 77 other bytes 0 other target 1
+EXE C_WCURE_16 rows 78 equal to Fable.exe 78 other bytes 0 other target 0
 00e6ea30	EQUAL	1694 bytes in 10 sections, all targets proven
 00e6fc40	EQUAL	1887 bytes in 11 sections, all targets proven
 00e70460	EQUAL	1809 bytes in 8 sections, all targets proven
 00e70bc0	EQUAL	2146 bytes in 9 sections, all targets proven
 00e740c0	EQUAL	3195 bytes in 16 sections, all targets proven
 00e7bb30	EQUAL	162 bytes in 1 sections, all targets proven
-00e801a0	NAME_UNKNOWN	?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 73: ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e81d10 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at ea: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 100: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 31b: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 5d8: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 94f: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0
+00e801a0	EQUAL	3058 bytes in 17 sections, all targets proven
 00e8bef0	EQUAL	3165 bytes in 12 sections, all targets proven
 00e95e80	EQUAL	137 bytes in 1 sections, all targets proven
 00e998f0	EQUAL	2474 bytes in 17 sections, all targets proven
@@ -155,5 +155,5 @@ EXE C_WCURE_16 rows 78 equal to Fable.exe 77 other bytes 0 other target 1
 00ef7100	EQUAL	93 bytes in 1 sections, all targets proven
 00ef7160	EQUAL	119 bytes in 1 sections, all targets proven
 00ef71e0	EQUAL	1069 bytes in 4 sections, all targets proven
-RETAIL rows 78 {'EQUAL': 77, 'NAME_UNKNOWN': 1}
-rc 1 stage b30ae91c3b7d4dc6459d3dbaf4d69628697177c6
+RETAIL rows 78 {'EQUAL': 78}
+rc 0 stage 9c85d8abe7ec86a41c3b8f6c4df3a2bbbb5c74f7

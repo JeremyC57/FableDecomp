@@ -1,4 +1,4 @@
-# C_WCURE_16: every changed line against 88b6a4e882: 78 source files, 5652 lines. X is the class the row declares.
+# C_WCURE_16: every changed line against 323910b3de: 78 source files, 5652 lines. X is the class the row declares.
 # lines	files	pattern
 165	53	+ }
 147	43	- };

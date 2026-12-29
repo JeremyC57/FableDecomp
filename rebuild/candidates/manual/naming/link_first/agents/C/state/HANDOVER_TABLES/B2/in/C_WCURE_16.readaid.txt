@@ -1,5 +1,5 @@
 READAID SCRATCH/codex_review/kits/C_WCURE_16/stage
-base SCRATCH/wt_cb3_t (88b6a4e882); files 162: changed 162 (headers 6, sources 78, tests 78), new 0, equal to the base 0
+base SCRATCH/wt_cb3_t (323910b3de); files 162: changed 162 (headers 6, sources 78, tests 78), new 0, equal to the base 0
 Rows by address (t = its test). `120- text` old line, `120+ text` new line, 120 = number in this output; `-= 120-134` / `+= 120-134` = old / new lines equal to those (word for word; in part 4 but for the comments behind them); `^` = rows that have these lines too. SETn: at the end.
 !! the line end at the end of the file changed: SET7 (138 rows)
 
@@ -535,7 +535,7 @@ Rows by address (t = its test). `120- text` old line, `120+ text` new line, 120 
   ef7160t:87 LEFT OUT here, but in 12824 (ef71e0t): #pragma comment(linker, "/alternatename:?Init@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
   ef6ea0t:36 LEFT OUT here, but in 12802 (ef71e0t): #pragma comment(linker, "/alternatename:??_GCArcherMan@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z=_Unexpected")
   ef6ea0t:87 LEFT OUT here, but in 12824 (ef71e0t): #pragma comment(linker, "/alternatename:?Init@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ=_Unexpected")
-  NScript_CV_RandomPopulationSimScript.h:41 2 files have a line more before this one: # include "engine/CScriptThing.h"
+  NScript_CV_RandomPopulationSimScript.h:46 2 files have a line more before this one: # include "engine/CScriptThing.h"
   e998f0:39 5 files have a line more before this one: template < > CCountedPointer < CScriptGameResourceObjectMovieBase > :: ~ CCountedPointer ( ) ;
   ea0b10:33 3 files have a line more before this one: # include "engine/ETextGroupSelectionMethod.h"
   ecb0e0:18 3 files have a line more before this one: # include "engine/EHeroAbility.h"
@@ -907,7 +907,7 @@ Rows by address (t = its test). `120- text` old line, `120+ text` new line, 120 
    39+ #include "engine/CEntityScriptBase.h"
    40+ class CScriptDataBase;
    41+ namespace NScript {
-      ^ 39-41 x2, also in NScript_CV_RandomPopulationSimScript.h:41
+      ^ 39-41 x2, also in NScript_CV_RandomPopulationSimScript.h:46
    42+ class CV_KnotholeGladeGatesScript::CKGG_VillagerOutside : public CEntityScriptBase {
    43+ public:
    44+     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_KnotholeGladeGatesScript&, CScriptDataBase*, const CScriptThing&);
@@ -983,16 +983,16 @@ Rows by address (t = its test). `120- text` old line, `120+ text` new line, 120 
   106+         virtual void OnPredicateFail();   // 0x00EE0680
   107+ #endif
 --- rebuild/include/engine/NScript_CV_RandomPopulationSimScript.h
-@ NScript_CV_RandomPopulationSimScript.h new 32   after `#endif` before `};`
+@ NScript_CV_RandomPopulationSimScript.h new 37   after `#endif` before `};`
   108+ #ifdef FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_CREATURE
   109+     class CRandomPopulationCreature;   // opt-in, body at the end of this header
   110+ #endif
-@ NScript_CV_RandomPopulationSimScript.h new 37   after `}` before `#endif`
+@ NScript_CV_RandomPopulationSimScript.h new 42   after `}` before `#endif`
   111+ #ifdef FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_CREATURE
   112+ // Opt-in (row 0x00EC1EF0): the nested entity script CRandomPopulationCreature. Ego_r.pdb layout, 0x30 bytes; names in Ego_r.pdb and
   113+ // FableWin.pdb; the overrides are those of the class table 0x012F1390.
   114+ #include "engine/CCountedPointer.h"
-    += 39-41 (3 lines)  NScript_CV_RandomPopulationSimScript.h:41
+    += 39-41 (3 lines)  NScript_CV_RandomPopulationSimScript.h:46
   115+ class CV_RandomPopulationSimScript::CRandomPopulationCreature : public CEntityScriptBase {
   116+ public:
   117+     CRandomPopulationCreature(CV_RandomPopulationSimScript&, CScriptDataBase*, const CScriptThing&);

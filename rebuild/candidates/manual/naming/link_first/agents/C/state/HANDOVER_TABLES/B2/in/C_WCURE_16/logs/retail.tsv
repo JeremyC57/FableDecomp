@@ -4,7 +4,7 @@
 00e70bc0	EQUAL	2146 bytes in 9 sections, all targets proven
 00e740c0	EQUAL	3195 bytes in 16 sections, all targets proven
 00e7bb30	EQUAL	162 bytes in 1 sections, all targets proven
-00e801a0	NAME_UNKNOWN	?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 73: ?Initialize@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e81d10 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at ea: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 100: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 31b: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 5d8: ?AbortActiveConversation@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXXZ has no home, Fable.exe goes to 00e80cd0 || ?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ at 94f: ?SpeakConversationLine@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@AAEXVCCharString@@@Z has no home, Fable.exe goes to 00e80cf0
+00e801a0	EQUAL	3058 bytes in 17 sections, all targets proven
 00e8bef0	EQUAL	3165 bytes in 12 sections, all targets proven
 00e95e80	EQUAL	137 bytes in 1 sections, all targets proven
 00e998f0	EQUAL	2474 bytes in 17 sections, all targets proven

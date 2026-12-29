@@ -1,3 +1,8 @@
+# C_WCURE_16 (lane 3): BUILT AGAIN 29 December 23:32: stage 9c85d8abe7ec86a41c3b8f6c4df3a2bbbb5c74f7, base 323910b3de, 78 rows, 162 files. Ticket given back. Not run: gate, error control of the tests (texts unchanged).
+- Only the header NScript_CV_RandomPopulationSimScript.h differs from stage b30ae91c3b (accepted lines on the text of C_NFAULT_1). exekit rc 0 (78 EQUAL, 78 EQUAL), tests 78 PASS, pre-check PASS, moves 0, 6b 0 clashes / 0 HEAD debt, 7b OK, inlctl 0, msvcguard 0, kitcheck 162 fresh. Log wc16/head2/end16.out; old README, logs and sha list wc16/head2/old_kit.
+- stagecheck.sh prints COPIES DIFFERENT, NEW 2 (00ef70b0 00ef7160, copy of 00ef5b80): it compiles in wt_coord of 27 December with the old text of 00ef5ff0, which both rows include; in the built objects these copies are EQUAL.
+- C_STRPARSER_1 has landed on origin after the base: no file of the kit (newcommits 0).
+---
 # C_WCURE_16 (lane 3), 29 December 23:00: BUILD RUNS (ticket lane3 taken), base 323910b3de
 - All trials on this head good: Fable.exe 78 EQUAL, tests 78 PASS, 6b 0 clashes, 0 pairs, calltgt NEW 0, class tables 66 OK 12 as at HEAD, header readers 0 differ, tracker 0 moves (wc16/head2/*.out, sh2/c16).
 - Runs: sh2/afterw16.sh -> sh2/buildw16.out (LINEDONE), sh2/fin_C_WCURE_16.log (FINDONE), sh2/finw16.done. Then bash wc16/head2/end16.sh, ticket back, BUILT.tsv.
