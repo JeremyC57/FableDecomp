@@ -1,5 +1,7 @@
-# C_NMIX_17 (lane 3): PREPARED up to the last checks, 29 December 05:45. Head 4c8d6bf941. 56 rows. Answer will be needs_main (8 shared headers).
-Input lanes/CB3/in/C_NMIX_17 (rows.txt, src, tests, hdr, tables, logs); header diffs swarm/hdr/C_NMIX_17; README sh2/README_C_NMIX_17.md; tools lanes/CB3/n17.
-00e80cd0 and 00e80cf0 joined (order of 04:18). 00cb9740 left. CTCVillage.h: on the text of C_NMIX_11 (OVERLAPS.tsv).
-Tests: n17/tests_a.py tests_b.py tests_c.py + mkt.py (55), 009a25d0 written by hand (compiles its source; n17/ctlsrc.py = wrong versions).
-Checks: n17/chkkit.sh C_NMIX_17 sh2/C_NMIX_17 (NOVT=1: one compile); n17/vtk.sh = class tables with the kit's own bindings; n17/rtall.sh = tests + errors; n17/hdr.sh, hdr2.sh = header readers.
+# C_NMIX_17 (lane 3): PREPARED, 29 December 06:40. Head 4c8d6bf941. 58 rows. Only the build is left; it waits for main to read the 9 header diffs (swarm/hdr/C_NMIX_17). Answer needs_main.
+Input: lanes/CB3/in/C_NMIX_17 (rows.txt, src 55, tests 56, hdr 9, tables, logs). README draft: lanes/CB3/sh2/README_C_NMIX_17.md (marks BASESHA, GATEDSHA). Tools: lanes/CB3/n17. Objects: lanes/CB3/nv/vtp/C_NMIX_17/{h,n}.
+Joined: 00e80cd0 00e80cf0 (order of 04:18; 00e801a0 of C_WCURE_16 is then EQUAL, logs/C_WCURE_16_00e801a0.txt), 00d6ed60 00d83350 0065ad37 006c1ed0 (step 6b).
+Left: 00cb9740 (no edit), 00cd27b4 00cd2c1e (6b: 41 objects outside hold a differing ~pair; BACK.tsv; texts n17/left).
+Order: before C_WCURE_16. engine/CTCVillage.h lies on the text of C_NMIX_11 (OVERLAPS.tsv): if C_NMIX_11 lands first, take the new BASE sha; the row 006c1ed0 is also in C_WSCRIPT_4.
+Checks on the final texts: retail 58 of 58 EQUAL; 6b clashes 0 (3 pairs of HEAD); used differing copies new 0; calltgt NEW 0; pretest 58 of 58; header readers 0 differ; local models 0; class tables stopping 0 (n17/vtk.sh reads them with the kit's bindings; vtpre.sh alone says STOP for 00c888f0 and 00c88900).
+hdr.sh / rt scripts: a test that includes its row's source (009a25d0) must not go through rt2.py (cl hangs on the missing file); n17/ctl.sh runs it.

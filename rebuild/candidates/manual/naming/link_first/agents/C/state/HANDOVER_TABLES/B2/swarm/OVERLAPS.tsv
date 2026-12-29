@@ -9,3 +9,4 @@ rebuild/include/engine/CTCVillage.h	C_NMIX_11	C_NMIX_17	C_NMIX_17 adds the switc
 rebuild/include/libpk/PKCStaticQueue.h	C_NTEXT_10	C_NSOUND_2	C_NSOUND_2 changes no text of it: 00c48de0 00c48df0 00c48e00 00c48f20 instantiate the bodies behind _BODIES and _PUSH_POP
 rebuild/src/compiled/00/c4 rows 00c4b270 and 00c4b300, with their tests	C_NSOUND_2	C_NSOUND_3	new text of 29 December 06:00 in lanes/CD2/n2/src and tests: queue PKCStaticQueue<unsigned long> (as C_NTEXT_10 names 00c4be80 and 00c4bb00), no SReadRequest, 00c4b300 with the shared PKCMailbox, PKCStaticQueue and CString; the texts of C_NSOUND_3 still have SReadRequest and go on top of it
 rebuild/src/compiled row 006c1ed0	C_NMIX_17	C_WSCRIPT_4	C_NMIX_17 adds one switch (FABLE_RETAIL_HASBUILDINGASHOMEORWORK_INLINE) to the row; C_WSCRIPT_4 lays its edit on that text
+rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NR402_1	C_NTEXT_7	void: 005b43a2 left C_NTEXT_7, this kit no longer changes the header

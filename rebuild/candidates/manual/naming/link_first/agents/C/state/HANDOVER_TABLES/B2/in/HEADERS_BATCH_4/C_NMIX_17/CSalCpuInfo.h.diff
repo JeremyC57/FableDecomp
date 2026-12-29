@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CSalCpuInfo.h
++++ b/rebuild/include/engine/CSalCpuInfo.h
+@@ -16,6 +16,14 @@
+ #ifdef FABLE_RETAIL_SAL_FRAME_FLOAT_TO_INT_PASS29
+  static bool m_bHasSSE;
+ #endif
++#ifdef FABLE_RETAIL_CSALCPUINFO_DATA
++ // Retail opt-in (row 0x00C52E40, default off): the other static data of the class, SDK 2.10 SalCpuInfo.obj, in the order of its block: Fable.exe 0x0143BC30..0x0143BC7F.
++ static char m_name[48];                                                    // 0x0143BC30
++ static const char* m_maker;                                                // 0x0143BC60
++ static const char* m_model;                                                // 0x0143BC64
++ static unsigned int m_features,m_speed,m_l2CacheSize,m_logicalProcessors;  // 0x0143BC68, 6C, 70, 74
++ static bool m_bHasCMOV,m_bHasFXSR,m_bHasFPU,m_bHas3DNow;                   // 0x0143BC79, 7B, 7E, 7F
++#endif
+ };
+ #endif
+ #endif
