@@ -69,3 +69,11 @@ IAudioStream::GetState -> GetChannels	38 rows and more (list: README and logs/au
 00c364a0 00c361f0	m_44 -> m_distanceRange (switch FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE)	C_NHEAD_3
 00477428 0043e060	named vector<void*> copy constructor and fill_n<unsigned long*>; 00678760 calls them for vector<float>: find all callers, one address = one name	C_NCURE_18
 00412970 005bbdcc 005bbc4e 005bb4e6 005f891f 005f9495 006698d0 0066e5a0	homes with stand-in or short template names; the callers of C_NCURE_18 have the full names (calltgt.pre)	C_NCURE_18
+0129aaf4	CCharString::NullChar has no definition: `const char CCharString::NullChar = 0;` into the file of lib_char_string.cpp when a kit makes it; no other row may define it (A, 29 Dec 09:14)	lib_char_string.cpp
+00ef5b80	thin row of 00ef5ff0 if a pair of link_order_rings.tsv is left after C_WCURE_16	C_WCURE_16
+004c31e0 004c3250	C3DMeshObject: constructor and deleting destructor with a stand-in of each other (ring, A 29 Dec 09:56): one class text	C_WCURE_3
+007865e0 007874c0	CTCSkeletalMorph: the same	C_NMIX_18
+0098dfd0 00991450	CThreadedFile: the same	C_NCURE_12
+SIZE_MODE.tsv	496 of our rows with alignment 16 at an address that is no multiple of 16: `#pragma optimize("s", on)` as first line keeps the bytes in most (agents/A/for_c/CLEANUP_2026-12-29); one simple kit of its own after this round, A does 827	all
+WRONG_COPIES_NEW.tsv	509 differing copies that no list had (same folder): to be sorted into the later kits	all
+006c3a70 006c3ac0	need FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY in 006c3620 006c37d0 (C_NCURE_8) and 00a45260 (C_NMIX_20)	C_NHARD_4
