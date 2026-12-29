@@ -1,6 +1,6 @@
 # C_NSOUND_2 (lane 4, folder lanes/CD2/n2): FINAL AGAIN 29 December 15:25, PREPARED, NOT BUILT. Lands directly after C_NHEAD_3; C_NTEXT_10 has to be on the head too
-Base 4c8d6bf941 plus the two headers of kits that land first. 75 rows, 12 headers (new: PKCStaticQueue.h of C_NTEXT_10 with two switches, PKCThreadManager.h, PKCTimerManager.h), 96 rows run along, 171 in all.
-15:42, order of the coordinator: 00c16900 with its unwind row 01211d52 is a row of C_NHEAD_3 (edit8.py); both run along here, the same objects before and after this kit (compiled singly). Input before that: n2/b1545. The results below are of that input; no source, test or header of the other rows changed.
+Base 4c8d6bf941 plus the two headers of kits that land first. 76 rows, 12 headers (new: PKCStaticQueue.h of C_NTEXT_10 with two switches, PKCThreadManager.h, PKCTimerManager.h), 94 rows run along, 170 in all.
+15:41, decision of the coordinator (replaces 15:42): 00c16900 stays a row with its accepted text; its BASE is the text that C_NHEAD_3 lands (own name changed there, calls as at HEAD). On that head fill.sh drops what has landed: the lines of its own name (HAND own name and __ehhandler, DESCRIPTIVE, LABELS, MANIFEST_RELABEL, CATALOG_EDITS, ORACLE_EDITS, EXPECTED_ADD); the HAND lines of its calls 00c16820 and 00c16800 stay. 01211d52 is a row of C_NHEAD_3 and not in this kit; it includes 00c16900, so its object gets the two call names, as 01211d40 does. n2/b1545/in is the present input.
 ## Changed since 12:40 (the texts before: n2/b1240)
 - edit6.py: the three answers of the decoder thread once in libpk/CASyncDecoder.h behind FABLE_RETAIL_CASYNCDECODER_REPLIES: src 00c47f10 00c38a40 00c38ac0.
 - edit7.py: PKCThreadManager. 00c355e0 and 00c35510 (with 012143d5 012143e7 012143f2) from C_NSOUND_3, 00c25b10 and 00c11d00 (with 01213262 0121326d and 0121162e 01211639 01211647 01211652 0121165d 01211668) join; src 00c48640 00c48290 00c25c20 00c354a0 on the new headers. Texts keep/ptm/src, tests keep/ptm/tests, made by keep/ptm/gentp.py.
@@ -20,7 +20,7 @@ Against the texts of 06:01: src 00c4bb00 00c4be80 (new rows) 00c47f10 00c48db0 0
 ## Open
 1. On the head with C_NHEAD_3: the pair 00c47f10 / 00c628a0 GetLength fits there; until then namepairs.py shows it as other_at_HEAD. The HAND.tsv line GetUnitSize -> GetLength of 00c47f10 goes when fill.sh runs on that head.
 2. The builder's proof of the unwind rows reads home_change.py from wt_cd2: ehtry2.py did it on trial objects.
-3. README says "on the built objects" and names logs/exe.txt: true only after the build; 75 + 96 = 171 against the built rows.txt.
+3. README says "on the built objects" and names logs/exe.txt: true only after the build; 76 + 94 = 170 against the built rows.txt.
 4. Unwind rows 012143c0 012157f0 01215850 of renamed parents are not in the kit, as in the build stopped at 02:56.
 ## Build steps
 Lane on the head with both kits; remake.sh; r9.sh (everything without a build tree but the controls, end word R9DONE); fill.sh; expect_adv.py; fill.sh; rdm.py. Then ticket lane4, run.sh, expect.py, pre2.sh, fin.sh, copiesonly --retail over the 155 rows into logs/retail.tsv, swarm/tool/exekit.sh into logs/exe.txt, readaid, BUILT.tsv, README tokens.
