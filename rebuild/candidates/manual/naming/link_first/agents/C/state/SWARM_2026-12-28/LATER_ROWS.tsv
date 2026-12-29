@@ -103,3 +103,6 @@ fable_string.h:675	comment "declaration only, no row defines it" is out of date 
 00956a70 00962af0	slot 29 of CTCTargetingBase is GetPBestEnemyCreatureForAttack, not GetPTargetedThing	C_NMIX_24
 0065846c 0065d750 00658e38 0065f5d2 006f95a0 006f96c0 006f8ea0 006fb240	local classes that the two new headers of C_NMIX_24 replace	C_NMIX_24
 00477428 004773f1	vector<float> copy constructor under vector<void*>; after C_NCURE_18 and C_NCURE_19; 006b6010 008894a0 have no cure yet	C_NMIX_24
+00757870 00757930 0088ba40 00829d90 008326a0 008b7ed0 007ba8c0 00807b70 008275b0 00856e50	local classes with a shared header, as at HEAD (README of C_NTEXT_9): declarations behind switches, then the shared headers	C_NTEXT_9
+006a2ba0	uncalled constructor (37 bytes, tc_carrying.cpp) stands under the name of 004a9730; another function, name open: no fitting class in the PDBs	C_NIPT2_1 left it out 29 Dec
+0080e060 0080df90 0080e2f0 0080e2a0	take engine/CIsFirstElementEqualTo.h (C_NIPT2_1)	-
