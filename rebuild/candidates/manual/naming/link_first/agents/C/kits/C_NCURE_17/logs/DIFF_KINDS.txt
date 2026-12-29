@@ -1,0 +1,1745 @@
+# C_NCURE_17: every changed line against 232616bbcf: 26 source files, 2376 lines. X is the class the row declares.
+# lines	files	pattern
+82	10	- };
+43	13	- }
+39	16	+ }
+31	11	- {
+28	21	+ (empty line)
+22	9	- public:
+20	12	- (empty line)
+11	11	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY // ...
+10	10	+ #include "fable_compiler.h"
+10	10	+ #include "stlport/fable_action_params_list.h"
+9	6	- virtual void v00();
+8	8	+ #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
+8	8	+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY // ...
+8	8	+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+8	8	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+8	8	+ #include "engine/CGameDefinitionManager.h"
+8	8	+ #include "rebuild_abi.h"
+8	6	+ {
+7	7	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY // ...
+7	7	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+7	7	+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+7	7	+ #define FABLE_RETAIL_CTCBASE
+7	7	+ #include "engine/CDefClassBase.h"
+7	7	+ #include "engine/CThingObjectDef.h"
+7	7	+ #include "fable_string.h"
+6	6	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+6	6	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+6	6	+ #define FABLE_RETAIL_CRESOURCELIST
+6	6	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+6	6	+ #define FABLE_RETAIL_CTHINGOBJECT
+6	6	+ #define FABLE_RETAIL_CTHINGOBJECT_CREATE
+6	6	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+6	6	+ #include "engine/CDefPointer.h"
+6	6	+ #include "engine/CThingObject.h"
+5	5	+ #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+5	5	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CGRAPHICDATABANK_RELEASEDATA_SIZE_BODY
+5	5	+ #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+5	5	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+5	5	+ #define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+5	5	+ #define FABLE_RETAIL_CTHING
+5	5	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+5	5	+ #define FABLE_RETAIL_QUEST_UI_SIZE_OWNERS_PASS33
+5	5	+ #define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33
+5	5	+ #define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+5	5	+ #define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+5	5	+ #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+5	5	- #define FABLE_RETAIL_CACTION_INLINE_CTOR
+5	5	- private:
+5	5	- protected:
+5	5	- virtual void Destroy(); // ...
+4	4	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ #define FABLE_RETAIL_CDEFPOINTER_CAPPEARANCEMODIFIERDEF_SETDYNAMICCAST_SIZE_BODY // ...
+4	4	+ #define FABLE_RETAIL_CTHINGBASEDEF
+4	4	+ #define FABLE_RETAIL_CTHING_PBASEDEF
+4	4	+ #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER // ...
+4	4	+ #define FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33 // ...
+4	4	+ #define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND // ...
+4	4	+ #define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33 // ...
+4	4	+ #include "engine/CThingBaseDef.h"
+4	4	+ #include "stlport/fable_containers.h"
+4	4	- class CRightHandedSet;
+3	3	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	+ #define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER
+3	3	+ #define FABLE_RETAIL_CCLASS
+3	3	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_ADOPT_SIZE_BODY // ...
+3	3	+ #define FABLE_RETAIL_CGRAPHICDATABANK_POINTER_DTOR_PASS33
+3	3	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+3	3	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+3	3	+ #define FABLE_RETAIL_CREGION_EXTERNAL_COPY_PASS33
+3	3	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+3	3	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+3	3	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+3	3	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+3	3	+ #define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27 // ...
+3	3	+ #define FABLE_RETAIL_GROUP_REMAP_PASS29
+3	3	+ #define FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+3	3	+ #define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+3	3	+ #define FABLE_RETAIL_STLP_THING_BITSET_SPEED_OWNER_PASS26 // ...
+3	3	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+3	3	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+3	3	+ #include "engine/CAppearanceModifierDef.h"
+3	3	+ #include "engine/CTCHeroAttachableAppearanceModifiers.h"
+3	3	+ #include "engine/CTCPhysicsBase.h"
+3	3	+ #include "engine/CThing.h"
+3	3	+ #include "engine/CThingCreatureBase.h"
+3	3	+ #include "engine/NUISystem_CAction.h"
+3	3	+ #include "engine/NUISystem_CComponent.h"
+3	3	+ #include "engine/NUISystem_CountedPointerSizeBodies.h"
+3	3	+ #include "stlport/fable_thing_bitset.h"
+3	3	- #include "engine/CVectorMap.h"
+3	3	- class CTCBase;
+3	3	- class CThing;
+2	2	+ #define FABLE_RETAIL_C3DVECTOR
+2	2	+ #define FABLE_RETAIL_CACTIONPARAMULONG_SIZE_OWNER
+2	2	+ #define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER // ...
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+2	2	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_GETPLAYER
+2	2	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY_EXPANDED
+2	2	+ #define FABLE_RETAIL_CDELETION
+2	2	+ #define FABLE_RETAIL_CDELETION_SIZE_BODIES
+2	2	+ #define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+2	2	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+2	2	+ #define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+2	2	+ #define FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26
+2	2	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_COVERS
+2	2	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_EDIT
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSBASE_APPLYACCELERATION
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_HEADPOS
+2	2	+ #define FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION
+2	2	+ #define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27 // ...
+2	2	+ #define FABLE_RETAIL_CUISTATE_COPY_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+2	2	+ #define FABLE_RETAIL_CWORLD
+2	2	+ #define FABLE_RETAIL_PLAYER
+2	2	+ #define FABLE_RETAIL_PLAYER_GETNUMBER
+2	2	+ #define FABLE_RETAIL_STLP_COMPONENT_OVERFLOW_ALLOCATE_INLINE_PASS26
+2	2	+ #define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+2	2	+ #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY // ...
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NUISYSTEM_CCOMPONENT_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33
+2	2	+ #include "engine/CCreatureActionBase.h"
+2	2	+ #include "engine/CPlayer.h"
+2	2	+ #include "engine/CTCInventoryQuests.h"
+2	2	+ #include "engine/CVectorMap.h"
+2	2	+ #include "engine/CWorld.h"
+2	2	+ #include "engine/GFDebugPDynamicCast.h"
+2	2	+ #include "engine/GFFloatRandom.h"
+2	2	+ #include "stlport/fable_component_list_size.h"
+2	2	+ namespace NUISystem {
+2	2	- #define FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_SUB
+2	2	- #define FABLE_RETAIL_CACTION_ADDPARAM_INLINE
+2	2	- #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
+2	2	- #define FABLE_RETAIL_CUISTATE_IMPLICIT_COPY
+2	2	- class CBaseObject;
+2	2	- class CBaseObjectPointer;
+2	2	- class CGameDefinitionManager;
+2	1	- virtual void OnItemHighlighted(long itemDefIndex); // ...
+2	2	- virtual ~X();
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+1	1	+ #define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER // ...
+1	1	+ #define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26 // ...
+1	1	+ #define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27 // ...
+1	1	+ #define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY // ...
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CACTION_DTOR_SIZE_BODY // ...
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR // ...
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA // ...
+1	1	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSPECIALEFFECTSDEF_SPEED_BODY // ...
+1	1	+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_INLINE // ...
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER // ...
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+1	1	+ #define FABLE_RETAIL_CLOTHING_LIFETIME_PASS33
+1	1	+ #define FABLE_RETAIL_CLOTHING_TREE_ITERATOR_SPEED_PASS33 // ...
+1	1	+ #define FABLE_RETAIL_CMODESCORPIONKINGTAILPLUNGE_SPIKE
+1	1	+ #define FABLE_RETAIL_CREGION
+1	1	+ #define FABLE_RETAIL_CREGION_PREGIONDEF
+1	1	+ #define FABLE_RETAIL_CTCCARRYING
+1	1	+ #define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+1	1	+ #define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_STATGETINTERFACETYPE
+1	1	+ #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
+1	1	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ONCREATE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_SCREEN
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_SELECT
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_SETTHINGASWEARINGCLOTHINGSUIT
+1	1	+ #define FABLE_RETAIL_CTCREGIONFOLLOWER
+1	1	+ #define FABLE_RETAIL_CTCREGIONFOLLOWER_REGIONLOAD
+1	1	+ #define FABLE_RETAIL_CTCTRAPBASE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATUREINIT_CTOR_BODY
+1	1	+ #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+1	1	+ #define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+1	1	+ #define FABLE_RETAIL_CTHING_STATEACCESS
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+1	1	+ #define FABLE_RETAIL_CWORLDMAP
+1	1	+ #define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29 // ...
+1	1	+ #define FABLE_RETAIL_STLP_ACTION_LIST_BASE_CTOR_SIZE_BODIES // ...
+1	1	+ #define FABLE_RETAIL_STLP_FILL_N_FASTCALL
+1	1	+ #define FABLE_RETAIL_STLP_FILL_N_NUISYSTEM_CCOMPONENT_SIZE_BODY
+1	1	+ #define FABLE_RETAIL_STLP_INVENTORY_LONG_OWNERS_PASS27 // ...
+1	1	+ #define FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE // ...
+1	1	+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+1	1	+ #define FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_ORIGINAL_TRUE_UNINIT_COPY_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY // ...
+1	1	+ #define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+1	1	+ #define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY // ...
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR
+1	1	+ #define FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY // ...
+1	1	+ #include "engine/CRegion.h"
+1	1	+ #include "engine/CRegionDef.h"
+1	1	+ #include "engine/CRightHandedSet.h"
+1	1	+ #include "engine/CTCCarrying.h"
+1	1	+ #include "engine/CTCCreatureHitNotification.h"
+1	1	+ #include "engine/CTCDParticleEmitter.h"
+1	1	+ #include "engine/CTCInventoryClothing.h"
+1	1	+ #include "engine/CTCRegionFollower.h"
+1	1	+ #include "engine/CTCTrapBase.h"
+1	1	+ #include "engine/CThingAICreature.h"
+1	1	+ #include "engine/CThingAICreatureInit.h"
+1	1	+ #include "engine/CThingPlayerCreature.h"
+1	1	+ #include "engine/CWorldMap.h"
+1	1	+ #include "engine/ETCInterfaceType.h"
+1	1	+ #include "engine/NCreatureMode_CModeScorpionKingTailPlunge.h"
+1	1	+ #include "stlport/fable_map.h"
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
+1	1	- #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	- #define FABLE_RETAIL_CRESOURCE
+1	1	- #define FABLE_RETAIL_CTHINGPHYSICAL_APPLYACCELERATION // ...
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #define FABLE_RETAIL_STLP_MAP
+1	1	- #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY // ...
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CGameDefinitionManager.h"
+1	1	- #include "engine/CThingPhysical.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "fable_string.h"
+1	1	- class CThingAICreature;
+1	1	- class CThingObjectDef;
+1	1	- class CWorld;
+1	1	- namespace NInventory {
+1	1	- struct CCreatureAction_Undress;
+1	1	- struct CCreatureAction_WearGameObject;
+1	1	- virtual long GetMapNumberAt(const C3DVector& position) const; // ...
+1	1	- virtual void Attach(void* attachment); // ...
+1	1	- virtual void Destroy() const;
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+1	1	- virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+1	1	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+1	1	- virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+1	1	- virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055();
+1	1	- virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+1	1	- virtual void* GetAttachment(); // ...
+
+# lines that fit no pattern, in full: 1487
+00549b20	+ // Flags: /Gr
+00549b20	- //   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible).
+00549b20	+ //   expanded here), engine/NUISystem_CActionParamSLONG.h, stlport/fable_containers.h (vector overflow visible, out of line).
+00549b20	+ // CAction::CAction 0x0042BE50 is size code: the text of the shared header under optimize("s").
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma optimize("s", on)
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma optimize("", on)
+00549b20	+ #endif
+00549b20	+ inline void CAction::AddParam(CActionParam* param) { UIActionParams.push_back(param); }   // 0x0053FDB0, speed code
+00549b20	+ #pragma optimize("s", on)   // ??_GCActionParamSLONG 0x0047CEBD is size code
+00549b20	+ #pragma optimize("", on)
+00549b20	+         // Inline-budget: inline_depth(0) -- this construction and the three paction / paction_click ones below: Fable.exe calls CAction::CAction 0x0042BE50 and
+00549b20	+         //   CCountedPointer<CAction>(CAction*) 0x0042AA29 there and expands both for paction_accept; without it at any one of the four sites VC7.1 expands
+00549b20	+         //   the size forms there (1,149 to 1,165 bytes instead of 1,079; 1,400 without all four).
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth(0)
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth()
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth(0)
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth()
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth(0)
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth()
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth(0)
+00549b20	+ #endif
+00549b20	+ #ifdef _MSC_VER
+00549b20	+ #pragma inline_depth()
+00549b20	+ #endif
+0054b4b0	- // Flags: none
+0054b4b0	+ // Flags: /Gr
+0054b4b0	- //   0x0042AA29 (out of line at most sites, the accept action's CAction expanded: VC7.1's own inlining decision under
+0054b4b0	- //   FABLE_RETAIL_CACTION_INLINE_CTOR, as in 0x00549B20), CCountedPointer<CAction>::DeleteData 0x00429F43, operator delete 0x00BFE9BC,
+0054b4b0	+ //   0x0042AA29 (out of line at four sites, both expanded for the accept action; their copies here are size code as at home), CCountedPointer<CAction>::DeleteData 0x00429F43, operator delete 0x00BFE9BC,
+0054b4b0	- //   Dimensions / Min / Max / Step +0x164.., SliderLeft +0x18C, SliderRight +0x190), engine/NUISystem_CAction.h (ADDPARAM_INLINE),
+0054b4b0	+ //   Dimensions / Min / Max / Step +0x164.., SliderLeft +0x18C, SliderRight +0x190), engine/NUISystem_CAction.h,
+0054b4b0	+ // CAction::CAction 0x0042BE50 is size code: the text of the shared header under optimize("s").
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma optimize("s", on)
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma optimize("", on)
+0054b4b0	+ #endif
+0054b4b0	+ inline void CAction::AddParam(CActionParam* param) { UIActionParams.push_back(param); }   // 0x0053FDB0, speed code
+0054b4b0	+         // Inline-budget: inline_depth(0) -- this construction and the three paction / paction_click ones below: Fable.exe calls CAction::CAction 0x0042BE50 and
+0054b4b0	+         //   CCountedPointer<CAction>(CAction*) 0x0042AA29 there (0x0054B597 / A5, 0x0054B69C / AA, 0x0054B74A / 58, 0x0054B837 / 45) and expands both for
+0054b4b0	+         //   paction_accept (0x0054B5FE); without it at any one of the four sites VC7.1
+0054b4b0	+         //   expands the size forms there (1,445 or 1,461 bytes instead of 1,381; 1,703 without all four).
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth(0)
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth()
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth(0)
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth()
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth(0)
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth()
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth(0)
+0054b4b0	+ #endif
+0054b4b0	+ #ifdef _MSC_VER
+0054b4b0	+ #pragma inline_depth()
+0054b4b0	+ #endif
+0055b040	+ // The mode at the end of the file is the mode of the template copies: size, as the homes of the members of list<CActionParam*>
+0055b040	+ // 0x00429FBE, 0x0042AADC, 0x0042B646 and of ReleaseData 0x00429160.
+0055b040	+ #ifdef _MSC_VER
+0055b040	+ #pragma optimize("s", on)
+0055b040	+ #endif
+005af64e	- // Retail: Fable.exe (TLC, VC7.1) @ 0x005AF64E, 2992 bytes, `ret 8`. Frame-pointer size TU: optimize("y",off) + ("s",on), as the
+005af64e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005AF64E, 2992 bytes, `ret 8`. Frame-pointer size TU: optimize("s",on), no y pragma (it only framed the template copies), as the
+005af64e	- #pragma optimize("y", off)
+005af64e	- #pragma optimize("s", on)
+005af64e	+ // Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- the map copies (operator[], find, erase) call _M_lower_bound / _M_upper_bound as their homes do; without it they expand the walk
+005af64e	+ #ifdef _MSC_VER
+005af64e	+ #pragma optimize("s", on)   // below CVectorMap.h: its speed-built LowerBound block ends with optimize("", on)
+005af64e	+ #endif
+005af64e	- // The controlled creature is only GetTC'd here (as the landed NPlayerGui rows model it; engine/CThingPlayerCreature.h needs the
+005af64e	- // whole creature tree).
+005af64e	- class CThingPlayerCreature : public CThing { };
+005af64e	- // GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's two settings follow again.
+005af64e	+ // GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's setting follows again.
+005af64e	- #pragma optimize("y", off)
+005af64e	- #pragma auto_inline(off)
+005af64e	- #pragma auto_inline(on)
+005b4a95	- // Name: Ego_r.pdb ?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ (public const; header opt-in FABLE_RETAIL_CTCINVENTORYCLOTHING_TOTALARMOUR).
+005b4a95	+ // Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb ?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ (public const; header opt-in FABLE_RETAIL_CTCINVENTORYCLOTHING_TOTALARMOUR).
+005b4a95	- #pragma optimize("s", on)
+005b4a95	- template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* output)const
+005b4a95	+ #ifdef _MSC_VER
+005b4a95	+ #pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+005b4a95	+ #endif
+005b4a95	+ // The definition lookup 0x0057FF92 with the text and the settings of its own row; it is a strong definition there, as at HEAD here.
+005b4a95	+ #ifdef _MSC_VER
+005b4a95	+ #pragma optimize("y", off)
+005b4a95	+ #endif
+005b4a95	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b4a95	-     const CSubDefInfo* info=GetPSubDefInfo("CAppearanceModifierDef");
+005b4a95	-     if(!info)return false;
+005b4a95	-     CDefPointer<const CAppearanceModifierDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4a95	-     *output=definition;
+005b4a95	-     return true;
+005b4a95	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+005b4a95	+     if (info) {
+005b4a95	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4a95	+         out->SetDynamicCast(def);
+005b4a95	+         return true;
+005b4a95	+     return false;
+005b4a95	+ #ifdef _MSC_VER
+005b4a95	+ #pragma optimize("", on)
+005b4a95	+ #pragma optimize("s", on)
+005b4a95	+ #endif
+005b4eba	- #ifdef _MSC_VER
+005b4eba	- #pragma optimize("s",on)
+005b4eba	- #endif
+005b4eba	+ // The bodies above have the command-line mode: the size setting of this row starts here.
+005b4eba	+ #ifdef _MSC_VER
+005b4eba	+ #pragma optimize("s",on)
+005b4eba	+ #endif
+005b4eba	- template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* output)const
+005b4eba	+ // The definition lookups 0x005935C4 and 0x0057FF92 with the text and the settings of their own rows; both are strong definitions there, as at HEAD here.
+005b4eba	+ #ifdef _MSC_VER
+005b4eba	+ #pragma optimize("y", off)
+005b4eba	+ #endif
+005b4eba	+ template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
+005b4eba	-     const CSubDefInfo* info=GetPSubDefInfo("CHeroSuitDef");
+005b4eba	-     if(!info)return false;
+005b4eba	-     CDefPointer<const CHeroSuitDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4eba	-     *output=definition;
+005b4eba	-     return true;
+005b4eba	+     const CSubDefInfo* info = GetPSubDefInfo(CHeroSuitDef::StatGetTypeName());
+005b4eba	+     if (info) {
+005b4eba	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4eba	+         out->SetDynamicCast(def);
+005b4eba	+         return true;
+005b4eba	+     return false;
+005b4eba	- template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* output)const
+005b4eba	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b4eba	-     const CSubDefInfo* info=GetPSubDefInfo("CAppearanceModifierDef");
+005b4eba	-     if(!info)return false;
+005b4eba	-     CDefPointer<const CAppearanceModifierDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4eba	-     *output=definition;
+005b4eba	-     return true;
+005b4eba	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+005b4eba	+     if (info) {
+005b4eba	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b4eba	+         out->SetDynamicCast(def);
+005b4eba	+         return true;
+005b4eba	+     return false;
+005b4eba	+ #ifdef _MSC_VER
+005b4eba	+ #pragma optimize("", on)
+005b4eba	+ #pragma optimize("s", on)
+005b4eba	+ #endif
+005b5be6	- // Shape: three CDefPointer locals; the modifier is released without a null test (it has just been read through), the def is re-read
+005b5be6	- // from its slot; GetDef<CThingBaseDef> is the shared body (engine/CDefinitionManager.h), the two GetSubDef bodies are still stand-ins; every compare
+005b5be6	- // uses the shared zero register (ebx); a non-positive index only re-applies the selected clothes.
+005b5be6	+ // Shape: the def, the suit sub-def and the appearance modifier are CDefPointer locals; a non-positive index only re-applies the selected clothes.
+005b5be6	- void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+005b5be6	- // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+005b5be6	- //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+005b5be6	+ // The definition lookups 0x005935C4 and 0x0057FF92 with the text and the settings of their own rows; strong definitions there, as at HEAD here.
+005b5be6	+ #ifdef _MSC_VER
+005b5be6	+ #pragma optimize("y", off)
+005b5be6	- void* FindDef_s7r_0();
+005b5be6	- long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+005b5be6	- #pragma auto_inline(off)
+005b5be6	- // Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+005b5be6	- // arguments (not the empty tags), stores the out pointers, lets no argument escape.
+005b5be6	- void* FindDef_s7r_0()
+005b5be6	+ #endif
+005b5be6	+ template<> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
+005b5be6	-     long r = TmplSink_s7_0(0, 0);
+005b5be6	-     return (void*)r;
+005b5be6	+     const CSubDefInfo* info = GetPSubDefInfo(CHeroSuitDef::StatGetTypeName());
+005b5be6	+     if (info) {
+005b5be6	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b5be6	+         out->SetDynamicCast(def);
+005b5be6	+         return true;
+005b5be6	+     return false;
+005b5be6	- #pragma auto_inline(on)
+005b5be6	- #pragma auto_inline(off)
+005b5be6	- // Same-TU body of GetSubDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+005b5be6	- // CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+005b5be6	- template <> bool CDefClassBase::GetSubDef<CHeroSuitDef>(CDefPointer<const CHeroSuitDef>* out) const
+005b5be6	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b5be6	-     void* def = FindDef_s7r_0();
+005b5be6	-     if (!def)
+005b5be6	-         return false;
+005b5be6	-     void* old = *(void**)out;
+005b5be6	-     if (old != def) {
+005b5be6	-         if (old)
+005b5be6	-             ReleaseDef_s7(old);
+005b5be6	-         *(void**)out = def;
+005b5be6	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+005b5be6	+     if (info) {
+005b5be6	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+005b5be6	+         out->SetDynamicCast(def);
+005b5be6	+         return true;
+005b5be6	-     return true;
+005b5be6	+     return false;
+005b5be6	- #pragma auto_inline(on)
+005b5be6	- void* FindDef_s7r_1();
+005b5be6	- long TmplSink_s7_1(const void* self, long seen);   // stand-in: the work FindDef_s7r_1 does (outside the bytes graded here)
+005b5be6	- #pragma auto_inline(off)
+005b5be6	- // Same-TU stand-in for the FindDef_s7r_1 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+005b5be6	- // arguments (not the empty tags), stores the out pointers, lets no argument escape.
+005b5be6	- void* FindDef_s7r_1()
+005b5be6	-     long r = TmplSink_s7_1(0, 0);
+005b5be6	-     return (void*)r;
+005b5be6	- #pragma auto_inline(on)
+005b5be6	- #pragma auto_inline(off)
+005b5be6	- // Same-TU body of GetSubDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+005b5be6	- // CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+005b5be6	- template <> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+005b5be6	-     void* def = FindDef_s7r_1();
+005b5be6	-     if (!def)
+005b5be6	-         return false;
+005b5be6	-     void* old = *(void**)out;
+005b5be6	-     if (old != def) {
+005b5be6	-         if (old)
+005b5be6	-             ReleaseDef_s7(old);
+005b5be6	-         *(void**)out = def;
+005b5be6	-     return true;
+005b5be6	- #pragma auto_inline(on)
+005b5be6	- class CTCBase { public:                              // the component base (members this row reads)
+005b5be6	-     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+005b5be6	- class CTCInventoryBase : public CTCBase { public:
+005b5be6	- class CTCInventoryClothing : public NInventory::CTCInventoryBase { public:
+005b5be6	-     unsigned char _pad_0x004[0x58 - 0x4];
+005b5be6	-     bool InventoryOpen;                              // +0x58
+005b5be6	-     unsigned char _pad_0x059[0x140 - 0x59];
+005b5be6	-     std::map<EClothingSuitPart, long> CurrentClothingSelected;            // +0x140
+005b5be6	-     unsigned char _pad_0x14c[0x158 - 0x14c];
+005b5be6	-     CThing* PMannequin;                              // +0x158
+005b5be6	-     bool UseMannequin;                               // +0x15c
+005b5be6	-     void SetThingAsWearingClothingSuit(CThing& thing, long suitDefIndex);   // 0x005B3D7A (Ego_r.pdb AAE)
+005b5be6	-     void SetUpSelectedClothes();                     // 0x005B4795 (Ego_r.pdb AAE)
+005b5be6	-     void SetThingAsWearingSelectedClothes(CThing& thing);   // 0x005B406D (Ego_r.pdb AAE)
+005b5be6	+ #ifdef _MSC_VER
+005b5be6	+ #pragma optimize("", on)
+005b5be6	+ #pragma optimize("s", on)   // the size setting of this row starts here
+005b5be6	+ #endif
+00601310	+ // Inline-budget: FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (shared header) -- ~_List_base 0x0042AB1C / 0x0042AB73 call clear() 0x0042A141 / 0x0042A168.
+006096e0	+ // Inline-budget: FABLE_RETAIL_STLP_LIST_ALLOC_CTOR_FORCEINLINE (shared header) -- list(alloc) in the CAction constructor: Fable.exe calls the _List_base
+006096e0	+ //   constructors 0x0042AB01 / 0x0042AB58 there (0x0042BE61, 0x0042BE6D); without it the copy of 0x0042BE50 calls two list(alloc) copies instead.
+006096e0	+ // Inline-budget: FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (shared header) -- the copy of 0x0042AB1C has the bytes of its home with it
+006096e0	+ // The two list base constructors that NUISystem::CAction's constructor 0x0042BE50 calls (0x0042AB01, 0x0042AB58), and that constructor, are size code.
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma optimize("s", on)
+006096e0	+ #endif
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma optimize("", on)
+006096e0	+ #endif
+006096e0	+ template<> void FABLE_FASTCALL CCountedPointer<NUISystem::CAction>::DeleteData(void* data);        // 0x00429F43
+006096e0	+ template<> CCountedPointer<NUISystem::CComponent>::CCountedPointer(NUISystem::CComponent* data);   // 0x00429C15
+006096e0	+ template<> void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data);        // 0x00429C6F
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth(0)
+006096e0	+ #endif
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth()
+006096e0	+ #endif
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth(0)
+006096e0	+ #endif
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth()
+006096e0	+ #endif
+006096e0	+     // Inline-budget: inline_depth(0) -- the constructions of observeDown and ignoreDown above (CAction 0x0042BE50 and its pointer 0x0042AA29 are called at
+006096e0	+     //   0x0060A97F .. 0x0060AA33, expanded in the 14 before; without it 12,928 bytes) and the four CCountedPointer<CAction> destructors at the end of this block: Fable.exe calls 0x00429B72 there
+006096e0	+     //   (0x0060AADD, 0x0060AAE6, 0x0060AAF2, 0x0060AAFB) and expands it in the three blocks before; without it 12,928 bytes.
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth(0)
+006096e0	+ #endif
+006096e0	+ #ifdef _MSC_VER
+006096e0	+ #pragma inline_depth()
+006096e0	+ #endif
+0060c900	+ // Out-of-line copies with the bodies of their homes (the switches with which the row 0x006224C0 carries its unit; engine/CTCInventoryQuests.h holds the CUIState map).
+0060c900	+ // Inline-budget: inline_depth(0) -- seven Reset calls of CreateMapMarkers that Fable.exe makes (0x005FF208 0x005FF454 0x005FF4E2 0x005FF571 0x005FF978 0x005FF9B3 0x005FF9E1);
+0060c900	+ // the size body would be expanded there, as it is at 0x005FF8EC and 0x005FFD4B.
+0060c900	+ // Inline-budget: inline_depth(0) -- the call of GetDef<CUIMiscThingsDef> 0x0042B312 at 0x0060D069; CreateMapMarkers expands the same lookup (0x005FFEA0), so its body is
+0060c900	+ // visible, and without the pragma it would be expanded here too (9,699 for 9,635 bytes).
+0060c900	+ // Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- map<unsigned long, CUIState>::operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C;
+0060c900	+ // with the switch the copy of it has the bytes of its home.
+0060c900	+ // Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls 0x0042D5B1 at every state lookup here; without it VC7.1 expands
+0060c900	+ // the size body (9,857 for 9,635 bytes; the copy of CreateMapMarkers changes too).
+0060c900	+ // Inline-budget: FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26 (shared header) -- the CUIState copy constructor 0x00429E29 expands the colour copy, as its own row.
+0060c900	+ // Inline-budget: FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33 (shared header) -- the lookup of the quest card calls LowerBound 0x0040F020 at 0x0060CC3E; CreateMapMarkers, whose body is
+0060c900	+ //   visible here, expands LowerBound, so without the switch it is expanded there too.
+0060c900	- #pragma auto_inline(off)
+0060c900	- #pragma auto_inline(on)
+0060c900	+ // The unit's earlier use of the implicit std::map<long, std::pair<long, long> >::~map (see the row 0x005FF190; never called).
+0060c900	+ inline void DefineRegionQuestMapDestructor() { std::map<long, std::pair<long, long> > counts; }
+0060c900	- #pragma auto_inline(off)
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	-         C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(ParentThing->GetCurrentMapNumber())).GetWorldMapOffset();
+0060c900	+         C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())).GetWorldMapOffset();
+0060c900	-     unsigned long i;
+0060c900	-     for (i = 0; i < regions.size(); ++i) {
+0060c900	+     unsigned long i = 0;
+0060c900	+     if (i < regions.size())
+0060c900	+     for (; i < regions.size(); ++i) {
+0060c900	-         for (std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin(); it != cards.end(); ++it) {
+0060c900	+         std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+0060c900	+         if (!cards.empty())
+0060c900	+         for (; it != cards.end(); ++it) {
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	+                     parent->AddChild(marker);
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	+                     parent->AddChild(marker);
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	-                 } else
+0060c900	-                     continue;
+0060c900	-                 parent->AddChild(marker);
+0060c900	+                     parent->AddChild(marker);
+0060c900	-     std::list<CIntelligentPointer<CThing> >::iterator it;
+0060c900	-     for (it = cards.begin(); it != cards.end(); ++it) {
+0060c900	+     std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+0060c900	+     if (!cards.empty())
+0060c900	+     for (; it != cards.end(); ++it) {
+0060c900	-     for (it = cards.begin(); it != cards.end(); ++it) {
+0060c900	+     std::list<CIntelligentPointer<CThing> >::iterator it2 = cards.begin();
+0060c900	+     if (!cards.empty())
+0060c900	+     for (; it2 != cards.end(); ++it2) {
+0060c900	-         (*it)->GetTC(&card);
+0060c900	+         (*it2)->GetTC(&card);
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060c900	-             if (found->second.first != 1 || found->second.second != 0) {
+0060c900	+             if (found->second.first == 1 && found->second.second == 0) {
+0060c900	+                 parent->AddChild(marker);
+0060c900	+             } else {
+0060c900	-             parent->AddChild(marker);
+0060c900	-     for (i = 0; i < regions.size(); ++i) {
+0060c900	-         if (regions[i].IsOnWorldMap()) {
+0060c900	+                 parent->AddChild(marker);
+0060c900	+     for (unsigned long j = 0; j < regions.size(); ++j) {
+0060c900	+         if (regions[j].IsOnWorldMap()) {
+0060c900	-             GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(regions[i].GetWorldMapNameGraphic());
+0060c900	-             nameMarker->GetStates()[0].Position = regions[i].GetWorldMapOffset() - regions[i].GetNameGraphicOffset();
+0060c900	+             NUISystem::CSprite* nameSprite = GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0);
+0060c900	+             nameSprite->SetGraphicIndex(regions[j].GetWorldMapNameGraphic());
+0060c900	+             nameSprite->GetStates()[0].Position = regions[j].GetWorldMapOffset() - regions[j].GetNameGraphicOffset();
+0060c900	-             if (GetRegionTeleporter(regions[i]) && regions[i].IsOnWorldMap()) {
+0060c900	+             if (GetRegionTeleporter(regions[j]) && regions[j].IsOnWorldMap()) {
+0060c900	-                 marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
+0060c900	+                 C2DVector position = regions[j].GetWorldMapOffset();
+0060c900	+                 marker->GetStates()[0].Position = position;
+0060c900	-             GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(graphic->second);
+0060c900	-             pathMarker->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) * 0.5f;
+0060c900	+             NUISystem::CSprite* pathSprite = GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0);
+0060c900	+             pathSprite->SetGraphicIndex(graphic->second);
+0060c900	+             pathSprite->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) / 2.0f;
+0060c900	- #pragma auto_inline(on)
+0060c900	-                 (*card)->GetTC(&quest_card);
+0060c900	+                 (*card)->GetTC(CTCQuestCard::StatGetInterfaceType(), &quest_card);
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth(0)
+0060c900	+ #endif
+0060c900	+ #ifdef _MSC_VER
+0060c900	+ #pragma inline_depth()
+0060c900	+ #endif
+0060eeb0	+ // Out-of-line copies with the bodies of their homes (the switches with which the row 0x006224C0 carries its unit; engine/CTCInventoryQuests.h holds the CUIState map).
+0060eeb0	+ // Inline-budget: inline_depth(0) -- seven Reset calls of CreateMapMarkers that Fable.exe makes (0x005FF208 0x005FF454 0x005FF4E2 0x005FF571 0x005FF978 0x005FF9B3 0x005FF9E1);
+0060eeb0	+ // the size body would be expanded there, as it is at 0x005FF8EC and 0x005FFD4B.
+0060eeb0	+ // Inline-budget: inline_depth(0) -- the call of GetDef<CUIMiscThingsDef> 0x0042B312 at 0x0060F62B; CreateMapMarkers expands the same lookup (0x005FFEA0), so its body is
+0060eeb0	+ // visible, and without the pragma it would be expanded here too (10,332 for 10,254 bytes).
+0060eeb0	+ // Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- map<unsigned long, CUIState>::operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C;
+0060eeb0	+ // with the switch the copy of it has the bytes of its home.
+0060eeb0	+ // Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls 0x0042D5B1 at every state lookup here; without it VC7.1 expands
+0060eeb0	+ // the size body in the copy of CreateMapMarkers 0x005FF190.
+0060eeb0	+ // Inline-budget: FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COPY_FORCEINLINE_PASS26 (shared header) -- the CUIState copy constructor 0x00429E29 expands the colour copy, as its own row.
+0060eeb0	+ // Inline-budget: FABLE_RETAIL_TARGET_GETTC_LOOKUP_PASS33 (shared header) -- the lookup of the quest card calls LowerBound 0x0040F020 at 0x0060F20D; CreateMapMarkers, whose body is
+0060eeb0	+ //   visible here, expands LowerBound, so without the switch it is expanded there too.
+0060eeb0	- #pragma auto_inline(off)
+0060eeb0	- #pragma auto_inline(on)
+0060eeb0	+ // The unit's earlier use of the implicit std::map<long, std::pair<long, long> >::~map (see the row 0x005FF190; never called).
+0060eeb0	+ inline void DefineRegionQuestMapDestructor() { std::map<long, std::pair<long, long> > counts; }
+0060eeb0	- #pragma auto_inline(off)
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	-         C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(ParentThing->GetCurrentMapNumber())).GetWorldMapOffset();
+0060eeb0	+         C2DVector heroPosition = GetWorldMap().GetRegion(GetWorldMap().GetRegionNumberMapIsIn(GetParentThing().GetCurrentMapNumber())).GetWorldMapOffset();
+0060eeb0	-     unsigned long i;
+0060eeb0	-     for (i = 0; i < regions.size(); ++i) {
+0060eeb0	+     unsigned long i = 0;
+0060eeb0	+     if (i < regions.size())
+0060eeb0	+     for (; i < regions.size(); ++i) {
+0060eeb0	-         for (std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin(); it != cards.end(); ++it) {
+0060eeb0	+         std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+0060eeb0	+         if (!cards.empty())
+0060eeb0	+         for (; it != cards.end(); ++it) {
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	+                     parent->AddChild(marker);
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	+                     parent->AddChild(marker);
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	-                 } else
+0060eeb0	-                     continue;
+0060eeb0	-                 parent->AddChild(marker);
+0060eeb0	+                     parent->AddChild(marker);
+0060eeb0	-     std::list<CIntelligentPointer<CThing> >::iterator it;
+0060eeb0	-     for (it = cards.begin(); it != cards.end(); ++it) {
+0060eeb0	+     std::list<CIntelligentPointer<CThing> >::iterator it = cards.begin();
+0060eeb0	+     if (!cards.empty())
+0060eeb0	+     for (; it != cards.end(); ++it) {
+0060eeb0	-     for (it = cards.begin(); it != cards.end(); ++it) {
+0060eeb0	+     std::list<CIntelligentPointer<CThing> >::iterator it2 = cards.begin();
+0060eeb0	+     if (!cards.empty())
+0060eeb0	+     for (; it2 != cards.end(); ++it2) {
+0060eeb0	-         (*it)->GetTC(&card);
+0060eeb0	+         (*it2)->GetTC(&card);
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	-             if (found->second.first != 1 || found->second.second != 0) {
+0060eeb0	+             if (found->second.first == 1 && found->second.second == 0) {
+0060eeb0	+                 parent->AddChild(marker);
+0060eeb0	+             } else {
+0060eeb0	-             parent->AddChild(marker);
+0060eeb0	-     for (i = 0; i < regions.size(); ++i) {
+0060eeb0	-         if (regions[i].IsOnWorldMap()) {
+0060eeb0	+                 parent->AddChild(marker);
+0060eeb0	+     for (unsigned long j = 0; j < regions.size(); ++j) {
+0060eeb0	+         if (regions[j].IsOnWorldMap()) {
+0060eeb0	-             GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(regions[i].GetWorldMapNameGraphic());
+0060eeb0	-             nameMarker->GetStates()[0].Position = regions[i].GetWorldMapOffset() - regions[i].GetNameGraphicOffset();
+0060eeb0	+             NUISystem::CSprite* nameSprite = GFDebugPDynamicCast(nameMarker.Get(), (NUISystem::CSprite*)0);
+0060eeb0	+             nameSprite->SetGraphicIndex(regions[j].GetWorldMapNameGraphic());
+0060eeb0	+             nameSprite->GetStates()[0].Position = regions[j].GetWorldMapOffset() - regions[j].GetNameGraphicOffset();
+0060eeb0	-             if (GetRegionTeleporter(regions[i]) && regions[i].IsOnWorldMap()) {
+0060eeb0	+             if (GetRegionTeleporter(regions[j]) && regions[j].IsOnWorldMap()) {
+0060eeb0	-                 marker->GetStates()[0].Position = regions[i].GetWorldMapOffset();
+0060eeb0	+                 C2DVector position = regions[j].GetWorldMapOffset();
+0060eeb0	+                 marker->GetStates()[0].Position = position;
+0060eeb0	-             GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0)->SetGraphicIndex(graphic->second);
+0060eeb0	-             pathMarker->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) * 0.5f;
+0060eeb0	+             NUISystem::CSprite* pathSprite = GFDebugPDynamicCast(pathMarker.Get(), (NUISystem::CSprite*)0);
+0060eeb0	+             pathSprite->SetGraphicIndex(graphic->second);
+0060eeb0	+             pathSprite->GetStates()[0].Position = path->first->GetWorldMapOffset() + (path->second->GetWorldMapOffset() - path->first->GetWorldMapOffset()) / 2.0f;
+0060eeb0	- #pragma auto_inline(on)
+0060eeb0	-                 (*card)->GetTC(&quest_card);
+0060eeb0	+                 (*card)->GetTC(CTCQuestCard::StatGetInterfaceType(), &quest_card);
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth(0)
+0060eeb0	+ #endif
+0060eeb0	+ #ifdef _MSC_VER
+0060eeb0	+ #pragma inline_depth()
+0060eeb0	+ #endif
+0060eeb0	-     zoom_center.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->HeroDollFrameEmulateListOffset;
+0060eeb0	-     zoom_center.X += CManager::GetInstance()->GetUIScale().X * misc_def->PCRingCenter.X;
+0060eeb0	-     zoom_center.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->PCRingCenter.Y;
+0060eeb0	+     zoom_center.Y += misc_def->HeroDollFrameEmulateListOffset * CManager::GetInstance()->GetUIScale().Y;
+0060eeb0	+     zoom_center.X += misc_def->PCRingCenter.X * CManager::GetInstance()->GetUIScale().X;
+0060eeb0	+     zoom_center.Y += misc_def->PCRingCenter.Y * CManager::GetInstance()->GetUIScale().Y;
+0060eeb0	-         origin.Y += CManager::GetInstance()->GetUIScale().Y * misc_def->HeroDollFrameEmulateListOffset;
+0060eeb0	+         origin.Y += misc_def->HeroDollFrameEmulateListOffset * CManager::GetInstance()->GetUIScale().Y;
+0061b610	+ // Out-of-line copies with the bodies of their homes: the same switches as the row 0x006224C0, which carries the twin 0x0061E6D0 in its unit.
+0061b610	+ // Inline-budget: inline_depth(0) -- four adopting CCountedPointer<CComponent> constructors (0x0061D8D9 0x0061DC5F 0x0061DD67 0x0061E4B6) and two pairs of
+0061b610	+ // CAction / CCountedPointer<CAction> constructors (0x0061D792 0x0061D923) that Fable.exe calls; the size-mode inline bodies would be expanded there.
+0061b610	+ // Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE + _EXPANDED_RANGE (shared header) -- the POD copy is expanded in vector growth and erase, called elsewhere; without
+0061b610	+ // the pair a used copy has other bytes than its home.
+0061b610	- #pragma auto_inline(off)
+0061b610	- #pragma auto_inline(on)
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth(0)
+0061b610	+ #endif
+0061b610	+ #ifdef _MSC_VER
+0061b610	+ #pragma inline_depth()
+0061b610	+ #endif
+0061e6d0	+ // Out-of-line copies with the bodies of their homes (the same switches as the row 0x006224C0, which carries this function in its unit).
+0061e6d0	+ // Inline-budget: inline_depth(0) -- five adopting CCountedPointer constructors and one CAction constructor that Fable.exe calls;
+0061e6d0	+ // the size-mode inline bodies would be expanded there.
+0061e6d0	- #pragma auto_inline(off)
+0061e6d0	- #pragma auto_inline(on)
+0061e6d0	-                     CCountedPointer<CAction> delete_action(new CAction);
+0061e6d0	+                     // Two statements: Fable.exe expands the constructor of CAction here and calls the one of the pointer 0x0042AA29. In one statement
+0061e6d0	+                     // VC7.1 expands both (12,404 bytes), or calls both inside the region below (12,308 bytes instead of 12,356).
+0061e6d0	+                     CAction* delete_command = new CAction;
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth(0)
+0061e6d0	+ #endif
+0061e6d0	+                     CCountedPointer<CAction> delete_action(delete_command);
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth()
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth(0)
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth()
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth(0)
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth()
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth(0)
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth()
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth(0)
+0061e6d0	+ #endif
+0061e6d0	+ #ifdef _MSC_VER
+0061e6d0	+ #pragma inline_depth()
+0061e6d0	+ #endif
+00622a00	+ // Out-of-line copies with the bodies of their homes: the same switches as the row 0x006224C0, which carries the twin 0x0061E6D0 in its unit.
+00622a00	+ // Inline-budget: inline_depth(0) -- four adopting CCountedPointer<CComponent> constructors (0x0061D8D9 0x0061DC5F 0x0061DD67 0x0061E4B6) and two pairs of
+00622a00	+ // CAction / CCountedPointer<CAction> constructors (0x0061D792 0x0061D923) that Fable.exe calls; the size-mode inline bodies would be expanded there.
+00622a00	+ // Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE + _EXPANDED_RANGE (shared header) -- the POD copy is expanded in vector growth and erase, called elsewhere; without
+00622a00	+ // the pair a used copy has other bytes than its home.
+00622a00	- #pragma auto_inline(off)
+00622a00	- #pragma auto_inline(on)
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth(0)
+00622a00	+ #endif
+00622a00	+ #ifdef _MSC_VER
+00622a00	+ #pragma inline_depth()
+00622a00	+ #endif
+006aebf0	- // Name fix (agentNF36 2026-11-16): Ego_r.pdb spells the creature parameter const CThingAICreature& (was const CThing*); the body
+006aebf0	- // reads it through its CThing base at +0 (forward declaration only: no local CThingAICreature model).
+006aebf0	+ // Name fix (agentNF36 2026-11-16): Ego_r.pdb spells the creature parameter const CThingAICreature& (was const CThing*); the
+006aebf0	+ // classes are engine/CThingAICreature.h, CRegion.h, CWorldMap.h and CTCRegionFollower.h; the definition is creature.GetPBaseDef().
+006aebf0	- //   (PDB 0x2C, 8 lower behind the two 12-byte vectors); CRegionDef protected-town flag +0x70 (named descriptively).
+006aebf0	+ //   (PDB 0x2C, 8 lower behind the two 12-byte vectors); CRegionDef PreventHeroWeaponUse +0x70 (engine/CRegionDef.h).
+006aebf0	- class CRegionDef : public CDefPointeeBase { public:
+006aebf0	-     unsigned char _pad1c[0x70 - 0x1c];
+006aebf0	-     bool ProtectedTown;                                 // +0x70
+006aebf0	- class CRegion { public:
+006aebf0	-     unsigned char _pad00[0x24];
+006aebf0	-     CDefPointer<CRegionDef> PDef;                       // +0x24
+006aebf0	- class CWorldMap { public:
+006aebf0	-     long GetRegionNumberMapIsIn(long mapNumber) const;  // 0x004FC190
+006aebf0	-     const CRegion& GetRegion(long region) const;        // 0x004FC180
+006aebf0	- class CThing {
+006aebf0	-     unsigned char _pad00[0x70];
+006aebf0	-     CDefPointer<CDefClassBase> PDef;                    // +0x70
+006aebf0	-     CDefPointer<CDefClassBase> GetPDef() const { return PDef; }
+006aebf0	- class CTCBase
+006aebf0	+ bool CTCRegionFollower::IsCreatureAllowedInRegionAt(const CThingAICreature& creature, const C3DVector& position) const
+006aebf0	-     const CWorldMap& PeekWorldMap() const;   // 0x00686D20
+006aebf0	- class CTCRegionFollower : public CTCBase { public:
+006aebf0	-     void*   __vftable;                                  // +0x00 (CTCBase)
+006aebf0	-     CThing* ParentThing;                                // +0x04
+006aebf0	-     unsigned char _pad08[0x4];
+006aebf0	-     bool IsCreatureAllowedInRegionAt(const CThingAICreature& creature, const C3DVector& position) const;
+006aebf0	- bool CTCRegionFollower::IsCreatureAllowedInRegionAt(const CThingAICreature& creatureRef, const C3DVector& position) const
+006aebf0	-     const CThing* creature = (const CThing*)&creatureRef;
+006aebf0	-     bool hasDef = !creature->GetPDef().IsNull();
+006aebf0	+     bool hasDef = !creature.GetPBaseDef().IsNull();
+006aebf0	-         bool ok = creature->GetPDef()->GetSubDef(&creatureDef);
+006aebf0	+         bool ok = creature.GetPBaseDef()->GetSubDef(&creatureDef);
+006aebf0	-             CDefPointer<CRegionDef> regionDef = region.PDef;
+006aebf0	-             if (!regionDef.IsNull() && regionDef->ProtectedTown)
+006aebf0	+             CDefPointer<const CRegionDef> regionDef = region.GetPRegionDef();
+006aebf0	+             if (!regionDef.IsNull() && regionDef->PreventHeroWeaponUse)
+00706040	- template<class T> class CDefPointer;
+00706040	- class CDefClassBase {
+00706040	-     mutable long RefCount;
+00706040	-     void DecRef() const { --RefCount; }
+00706040	-     long GetRefCount() const { return RefCount; }
+00706040	-     void Release() const
+00706040	-         if (--RefCount == 0)
+00706040	-             Destroy();
+00706040	-     void ReleaseTemporary() const
+00706040	-         DecRef();
+00706040	-         if (GetRefCount() == 0)
+00706040	-             Destroy();
+00706040	-     template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0057FF92 GetSubDef<CAppearanceModifierDef> (Ego_r.pdb member template)
+00706040	- template<class T> class CDefPointer {
+00706040	-     T* Object;
+00706040	-     FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+00706040	-     FABLE_FORCEINLINE ~CDefPointer()
+00706040	-         if (Object && --Object->RefCount == 0)
+00706040	-             Object->Destroy();
+00706040	-     FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& other)
+00706040	-         if (Object != other.Object) {
+00706040	-             if (Object) {
+00706040	-                 if (--Object->RefCount == 0)
+00706040	-                     Object->Destroy();
+00706040	-                 Object = 0;
+00706040	-             Object = other.Object;
+00706040	-             if (Object)
+00706040	-                 ++Object->RefCount;
+00706040	-         return *this;
+00706040	-     T* operator->() const { return Object; }
+00706040	- // agentNF15: GetPDefFromGlobalIndex returns CDefPointer<const CDefClassBase> (Ego_r.pdb, 0x009AD9E0); its temporary is released
+00706040	- //   through ReleaseTemporary (the landed CDefTempPointer body), as an explicit specialisation (the agentNF14 idiom).
+00706040	- template<> class CDefPointer<const CDefClassBase> {
+00706040	-     const CDefClassBase* Object;
+00706040	-     FABLE_FORCEINLINE ~CDefPointer()
+00706040	-         if (Object) {
+00706040	-             Object->ReleaseTemporary();
+00706040	-             Object = 0;
+00706040	- class CAppearanceModifierDef : public CDefClassBase {
+00706040	-     unsigned char _pad08[0x40 - 0x08];
+00706040	-     unsigned long HideMask;                             // +0x40
+00706040	- class CDefinition : public CDefClassBase {
+00706040	- class CDefinitionManager {
+00706040	-     CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 Ego_r.pdb ?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z
+00706040	-     FABLE_FORCEINLINE bool GetDef(long index, CDefPointer<const CDefinition>& out) const
+00706040	-         if (index <= 0)
+00706040	-             return false;
+00706040	-         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+00706040	-         if (def.Object) {
+00706040	-             out = *(CDefPointer<const CDefinition>*)&def;
+00706040	-             return true;
+00706040	-         return false;
+00706040	- class CGameDefinitionManager : public CDefinitionManager
+00706040	- template<class T> struct vector {
+00706040	-     T* _M_start;
+00706040	-     T* _M_finish;
+00706040	-     T* _M_end_of_storage;
+00706040	- struct CModifierEntry {
+00706040	-     long DefIndex;
+00706040	-     bool Visible;                                       // +0x04
+00706040	- class CTCBase {
+00706040	-     void* Thing;
+00706040	-     unsigned char _pad08[4];
+00706040	-     const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
+00706040	- class CTCHeroAttachableAppearanceModifiers : public CTCBase {
+00706040	-     unsigned char _pad0c[0x30 - 0x0c];
+00706040	-     vector< vector<CModifierEntry> > AppearanceModifiers;   // +0x30
+00706040	-     void UpdateHiddenModifiers();
+00706040	- // R&D I-3 sweep: a same-TU auto_inline(off) GetSubDef (fills only *out) makes the per-entry def pointers non-escaping;
+00706040	- // retail's register roles, slots and release shape follow (684v582 -> match).
+00706040	- const CAppearanceModifierDef* FindAppearanceModifierSubDef(const CDefClassBase* def);
+00706040	- #pragma auto_inline(off)
+00706040	+ // The definition lookup 0x0057FF92 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+00706040	+ #ifdef _MSC_VER
+00706040	+ #pragma optimize("y", off)
+00706040	+ #pragma optimize("s", on)
+00706040	+ #endif
+00706040	-     out->Object = FindAppearanceModifierSubDef(this);
+00706040	-     return out->Object != 0;
+00706040	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+00706040	+     if (info) {
+00706040	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00706040	+         out->SetDynamicCast(def);
+00706040	+         return true;
+00706040	+     return false;
+00706040	- #pragma auto_inline(on)
+00706040	+ #ifdef _MSC_VER
+00706040	+ #pragma optimize("", on)
+00706040	+ #endif
+00706040	-     for (int layer = 0; layer < 3; ++layer) {
+00706040	-         vector<CModifierEntry>& v = AppearanceModifiers._M_start[layer];
+00706040	-         for (CModifierEntry* e = v._M_start; e != v._M_finish; ++e)
+00706040	-             e->Visible = true;
+00706040	+     for (int layer = 0; layer < NO_OF_APPEARANCE_MODIFIER_TYPES; ++layer) {
+00706040	+         std::vector<CModifierEntry>& v = AppearanceModifiers[layer];
+00706040	+         for (std::vector<CModifierEntry>::iterator e = v.begin(); e != v.end(); ++e)
+00706040	+             e->Rendered = true;
+00706040	-     for (int i = 2; i > 0; --i) {
+00706040	-         vector<CModifierEntry>& upper = AppearanceModifiers._M_start[i];
+00706040	-         for (CModifierEntry* e = upper._M_start; e != upper._M_finish; ++e) {
+00706040	-             CDefPointer<const CDefinition> def;
+00706040	+     for (int i = NO_OF_APPEARANCE_MODIFIER_TYPES - 1; i > 0; --i) {
+00706040	+         std::vector<CModifierEntry>& upper = AppearanceModifiers[i];
+00706040	+         for (std::vector<CModifierEntry>::iterator e = upper.begin(); e != upper.end(); ++e) {
+00706040	+             CDefPointer<const CThingObjectDef> def;
+00706040	-             if (!e->Visible)
+00706040	+             if (!e->Rendered)
+00706040	-             if (!GetDefinitionManager().GetDef(e->DefIndex, def))
+00706040	+             if (!GetDefinitionManager().GetDef(e->DefIndex, &def))
+00706040	-                 unsigned long mask = mod->HideMask;
+00706040	+                 unsigned long mask = mod->CoversBodyAreaFlags;
+00706040	-                     vector<CModifierEntry>& lower = AppearanceModifiers._M_start[j];
+00706040	-                     for (CModifierEntry* l = lower._M_start; l != lower._M_finish; ++l) {
+00706040	-                         CDefPointer<const CDefinition> ldef;
+00706040	+                     std::vector<CModifierEntry>& lower = AppearanceModifiers[j];
+00706040	+                     for (std::vector<CModifierEntry>::iterator l = lower.begin(); l != lower.end(); ++l) {
+00706040	+                         CDefPointer<const CThingObjectDef> ldef;
+00706040	-                         if (!GetDefinitionManager().GetDef(l->DefIndex, ldef))
+00706040	+                         if (!GetDefinitionManager().GetDef(l->DefIndex, &ldef))
+00706040	-                         if (ldef->GetSubDef(&lmod) && (lmod->HideMask & mask))
+00706040	-                             l->Visible = false;
+00706040	+                         if (ldef->GetSubDef(&lmod) && (lmod->CoversBodyAreaFlags & mask))
+00706040	+                             l->Rendered = false;
+00706040	+ // Copies: VC7.1 writes the pick-any copies (??_G, templates) at the END of the TU, in the optimize mode that holds there. Retail's
+00706040	+ // CDefinitionManager::GetDef<CThingObjectDef> (0x0042B040) and CDefPointer<const CAppearanceModifierDef>::SetDynamicCast (0x00592E9E) are size-mode bodies, so the size mode is switched on after the row's own code.
+00706040	+ #ifdef _MSC_VER
+00706040	+ #pragma optimize("s", on)
+00706040	+ #endif
+00846100	- // Leaf: PerformAction
+00846100	+ // Leaf: ?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ
+00846100	- // Layout: same local models as the landed CCreatureAction_Undress::PerformAction (0x00846410); thing +0x60 physics TC,
+00846100	- //   +0x8c def index (word).
+00846100	+ // Layout: the shared classes, as CCreatureAction_Undress::PerformAction (0x00846410); thing +0x60 physics TC, +0x8c def index (word).
+00846100	+ // Shape: the item offset is a C3DVector with Z = 0, added to the head position.
+00846100	- //   FableWin.pdb protected, CWorld& return), respelled in place on this row's local CCreatureActionBase (was
+00846100	+ //   FableWin.pdb protected, CWorld& return) (engine/CCreatureActionBase.h; was
+00846100	- class CCharString { public:
+00846100	-     void* PStringData;
+00846100	-     CCharString(const char* text, long length = -1);         // 0x0099EBF0
+00846100	-     ~CCharString();                                          // 0x0099EAE0
+00846100	- class C3DVector { public:
+00846100	-     float X, Y, Z;
+00846100	-     C3DVector() { }
+00846100	-     C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+00846100	- inline C3DVector operator+(const C3DVector& a, const C3DVector& b) { return C3DVector(b.X + a.X, b.Y + a.Y, a.Z); }
+00846100	- float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
+00846100	+ // The definition lookups 0x0042B040 and 0x0057FF92 with the text and the settings of their own rows; strong definitions there, as at HEAD here.
+00846100	+ #ifdef _MSC_VER
+00846100	+ #pragma optimize("y", off)
+00846100	+ #pragma optimize("s", on)
+00846100	+ #endif
+00846100	+ template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00846100	+     if (index > 0) {
+00846100	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+00846100	+         if (def.Get()) {
+00846100	+             out->SetDynamicCast(def);
+00846100	+             return true;
+00846100	+     return false;
+00846100	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00846100	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+00846100	+     if (info) {
+00846100	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00846100	+         out->SetDynamicCast(def);
+00846100	+         return true;
+00846100	+     return false;
+00846100	+ #ifdef _MSC_VER
+00846100	+ #pragma optimize("", on)
+00846100	+ #endif
+00846100	- struct CDefBase {
+00846100	-     long RefCount;                                           // +4
+00846100	- class CAppearanceModifierDef : public CDefBase { public:
+00846100	-     unsigned char _pad08[0x40 - 8];
+00846100	-     long          Slot;                                      // +0x40
+00846100	- // agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+00846100	- //   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+00846100	- template <class T> struct CDefNonConst { typedef T Type; };
+00846100	- template <class T> struct CDefNonConst<const T> { typedef T Type; };
+00846100	- template <class T> class CDefPointer { public:
+00846100	-     typename CDefNonConst<T>::Type* Object;
+00846100	-     CDefPointer() : Object(0) { }
+00846100	-     ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+00846100	-     typename CDefNonConst<T>::Type* operator->() const { return Object; }
+00846100	- class CDefClassBase : public CDefBase { public:
+00846100	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0057FF92 GetSubDef<CAppearanceModifierDef> (Ego_r.pdb member template)
+00846100	- class CThingObjectDef : public CDefClassBase { public:
+00846100	- class CDefinitionManager { public:
+00846100	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+00846100	- CThingObjectDef* FindThingObjectDef(long index);                       // stand-in: the def lookup (not graded here)
+00846100	- CAppearanceModifierDef* FindAppearanceModifierDef(const CDefClassBase* def);   // stand-in: the sub def lookup
+00846100	- #pragma auto_inline(off)
+00846100	- // Same-TU bodies of the two def getters (retail instantiates them in this TU): they write only their out pointer.
+00846100	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00846100	-     CThingObjectDef* def = FindThingObjectDef(index);
+00846100	-     out->Object = def;
+00846100	-     return def != 0;
+00846100	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00846100	-     CAppearanceModifierDef* def = FindAppearanceModifierDef(this);
+00846100	-     out->Object = def;
+00846100	-     return def != 0;
+00846100	- #pragma auto_inline(on)
+00846100	- #pragma auto_inline(off)
+00846100	- class CWorld { public:
+00846100	-     unsigned long* GetWorldSeed() const;   // 0x0049D810 (Ego_r.pdb ?GetWorldSeed@CWorld@@QBEPAKXZ)
+00846100	- #pragma auto_inline(on)
+00846100	- struct CRandomSource {
+00846100	- class CPlayer { public:
+00846100	-     unsigned char _pad00[0x28];
+00846100	-     long          ID;                                        // +0x28
+00846100	- class CTCPhysicsBase { public:
+00846100	-     void ApplyAcceleration(const C3DVector& acceleration);   // 0x006B0210 (Ego_r / FableWin ?ApplyAcceleration@CTCPhysicsBase@@QAEXABVC3DVector@@@Z)
+00846100	- class CThingObject { public:
+00846100	-     unsigned char   _pad00[0x60];
+00846100	-     CTCPhysicsBase* PPhysics;                                // +0x60
+00846100	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player, const CRightHandedSet* orientation,
+00846100	-                                            unsigned long flags, const CCharString& name);   // 0x00703210 (Ego_r/FableWin ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
+00846100	- enum EHeroAttachableAppearanceModifierType { };      // Ego_r enum (value 2 used here)
+00846100	- class CTCHeroAttachableAppearanceModifiers { public:
+00846100	-     std::list<long> GetAppearanceModifierListWithCoversBodyAreaFlags(long coversBodyAreaFlags, EHeroAttachableAppearanceModifierType type) const;   // 0x00706B50
+00846100	-     void RemoveAppearanceModifier(long def);                 // 0x00706370
+00846100	-     void AddAppearanceModifier(long def);                    // 0x00706880
+00846100	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+00846100	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+00846100	- class CTCCarrying { public:
+00846100	-     CThing* GetThingInPrimarySlot() const;                         // 0x006A1440
+00846100	- class CThing {
+00846100	+ class CCreatureAction_WearGameObject : public CCreatureActionBase {   // Ego_r.pdb, FableWin.pdb; no engine header
+00846100	-     unsigned char _pad00[0x20];
+00846100	-     unsigned long m_presentBits[9];                          // +0x20
+00846100	-     CInterfaceMap m_interfaces;                              // +0x44
+00846100	-     unsigned char _pad54[0x38];
+00846100	-     unsigned short DefIndex;                                 // +0x8c
+00846100	-     void Kill(bool removeNow);                               // 0x004C9B80
+00846100	-     template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+00846100	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+00846100	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00846100	-             CInterfaceMap* map = &m_interfaces;
+00846100	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+00846100	-             *ppOut = (T*)(it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+00846100	-             return true;
+00846100	-         return false;
+00846100	-     template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+00846100	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+00846100	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00846100	-             const CInterfaceMap* map = &m_interfaces;
+00846100	-             const CInterfaceMap::value_type* it = map->LowerBound(type);
+00846100	-             *ppOut = (T*)(it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+00846100	-             return true;
+00846100	-         return false;
+00846100	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+00846100	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00846100	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00846100	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00846100	-     CBaseObjectPointer* PData;                           // +0x04
+00846100	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+00846100	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+00846100	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+00846100	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00846100	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00846100	- //   0x00692910 ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ (was ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ)
+00846100	- class CCreatureActionBase { public:
+00846100	-     unsigned char           _pad04[4];
+00846100	-     CIntelligentPointer<CThing> PCreature;                       // +0x08
+00846100	-     CThing* GetCreature() const { return PCreature.GetPItem(); }
+00846100	-     // NF155 (q4745 follow-up): Ego_r.pdb 0x00519290 + FableWin.pdb 0x01DB6430 ?GetPlayer@CCreatureActionBase@@IAEAAVCPlayer@@XZ (protected,
+00846100	-     // returns a reference; out of line at 0x00692930, the self row re-ported in the same hand-back).
+00846100	-     CPlayer& GetPlayer();                                    // 0x00692930
+00846100	-     CWorld& GetWorld();                                      // 0x00692940 (Ego_r / FableWin protected IAE; NF164 q5102)
+00846100	-  protected: CGameDefinitionManager const& PeekDefinitionManager() const; public: friend struct ::CCreatureAction_WearGameObject; };
+00846100	- struct CCreatureAction_WearGameObject : CCreatureActionBase {
+00846100	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00846100	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00846100	- //   0x00661B40 ?GetHeadPos@CThingCreatureBase@@QBE?AVC3DVector@@_N@Z (was ?GetHeadPos@CThing@@QAE?AVC3DVector@@_N@Z)
+00846100	- class CThingCreatureBase { public: C3DVector GetHeadPos(bool) const; };
+00846100	-     CTCCarrying* carrying;
+00846100	-     static_cast<const CThing*>(GetCreature())->GetInterface(&carrying, 0x46);
+00846100	+     const CTCCarrying* carrying;
+00846100	+     PCreature->PeekTC(&carrying);
+00846100	-     if (item == 0 || item->DefIndex == 0)
+00846100	+     if (item == 0 || item->GetDefGlobalIndex() == 0)
+00846100	-     ((CDefinitionManager*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()))->GetDef(item->DefIndex, &def);
+00846100	+     PeekDefinitionManager().GetDef(item->GetDefGlobalIndex(), &def);
+00846100	-     if (GetCreature()->GetInterface(&modifiers, 0x5e)) {
+00846100	+     if (PCreature->GetTC(&modifiers)) {
+00846100	-             std::list<long> worn = modifiers->GetAppearanceModifierListWithCoversBodyAreaFlags(modifier->Slot, (EHeroAttachableAppearanceModifierType)2);
+00846100	+             std::list<long> worn = modifiers->GetAppearanceModifierListWithCoversBodyAreaFlags(modifier->CoversBodyAreaFlags, APPEARANCE_CLOTHING);
+00846100	-                     long player = GetPlayer().ID;
+00846100	-                     C3DVector offset;
+00846100	-                     offset.X = velocity.X;
+00846100	-                     offset.Y = velocity.Y;
+00846100	-                     C3DVector position = reinterpret_cast<const CThingCreatureBase*>(GetCreature())->GetHeadPos(true) + offset;
+00846100	+                     long player = GetPlayer().GetNumber();
+00846100	+                     C3DVector position = PCreature->GetHeadPos(true) + C3DVector(velocity.X, velocity.Y, 0.0f);
+00846100	-                     thing->PPhysics->ApplyAcceleration(velocity);
+00846100	+                     thing->GetPhysicsTC()->ApplyAcceleration(velocity);
+00846100	-     if (GetCreature()->GetInterface(&modifiers, 0x5e))
+00846100	-         modifiers->AddAppearanceModifier(item->DefIndex);
+00846100	+     if (PCreature->GetTC(&modifiers))
+00846100	+         modifiers->AddAppearanceModifier(item->GetDefGlobalIndex());
+00846100	+ // The mode at the end of the file is the mode of the template copies: size, as the homes of PeekTC<const CTCCarrying> 0x0059422B,
+00846100	+ // GetTC<CTCHeroAttachableAppearanceModifiers> 0x005B2DF4 and list<long>::erase 0x00429B02.
+00846100	+ #ifdef _MSC_VER
+00846100	+ #pragma optimize("s", on)
+00846100	+ #endif
+00846410	- // Shape: GetDef/GetSubDef get same-TU noinline stand-ins (they write only their out pointer), so the def pointers stay
+00846410	+ // Shape: GetDef/GetSubDef have their real bodies visible (below, size mode as their homes; the out pointer does not escape), so the def pointers stay
+00846410	- //   member, then links a fresh 12-byte sentinel through a local before storing it. The item offset is a 12-byte
+00846410	- //   C3DVector with only X/Y assigned (keeps retail's frame); the name, player, offset and position live in a block of
+00846410	+ //   member, then links a fresh 12-byte sentinel through a local before storing it. The item offset is a
+00846410	+ //   C3DVector with Z = 0 (its three words stand in the frame, the addition of zero is folded); the name, player, offset and position live in a block of
+00846410	- //   FableWin.pdb protected, CWorld& return), respelled in place on this row's local CCreatureActionBase (was
+00846410	+ //   FableWin.pdb protected, CWorld& return) (engine/CCreatureActionBase.h; was
+00846410	- class CCharString { public:
+00846410	-     void* PStringData;
+00846410	-     CCharString(const char* text, long length = -1);         // 0x0099EBF0
+00846410	-     ~CCharString();                                          // 0x0099EAE0
+00846410	- class C3DVector { public:
+00846410	-     float X, Y, Z;
+00846410	-     C3DVector() { }
+00846410	-     C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+00846410	+ // The definition lookups 0x0042B040 and 0x0057FF92 with the text and the settings of their own rows; strong definitions there, as at HEAD here.
+00846410	+ // GetDef is noinline: Fable.exe calls it in the loop; without that VC7.1 expands it there (616 bytes instead of 580).
+00846410	+ #ifdef _MSC_VER
+00846410	+ #pragma optimize("y", off)
+00846410	+ #pragma optimize("s", on)
+00846410	+ #endif
+00846410	+ template<> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00846410	+     if (index > 0) {
+00846410	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+00846410	+         if (def.Get()) {
+00846410	+             out->SetDynamicCast(def);
+00846410	+             return true;
+00846410	+     return false;
+00846410	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00846410	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+00846410	+     if (info) {
+00846410	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00846410	+         out->SetDynamicCast(def);
+00846410	+         return true;
+00846410	+     return false;
+00846410	+ #ifdef _MSC_VER
+00846410	+ #pragma optimize("", on)
+00846410	+ #endif
+00846410	- inline C3DVector operator+(const C3DVector& a, const C3DVector& b) { return C3DVector(b.X + a.X, b.Y + a.Y, a.Z); }
+00846410	- float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
+00846410	- struct CDefBase {
+00846410	-     long RefCount;                                           // +4
+00846410	- class CAppearanceModifierDef : public CDefBase { public:
+00846410	-     unsigned char _pad08[0x44 - 8];
+00846410	-     bool          IsRemoveable;                              // +0x44
+00846410	- // agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+00846410	- //   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+00846410	- template <class T> struct CDefNonConst { typedef T Type; };
+00846410	- template <class T> struct CDefNonConst<const T> { typedef T Type; };
+00846410	- template <class T> class CDefPointer { public:
+00846410	-     typename CDefNonConst<T>::Type* Object;
+00846410	-     CDefPointer() : Object(0) { }
+00846410	-     ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+00846410	-     typename CDefNonConst<T>::Type* operator->() const { return Object; }
+00846410	- class CDefClassBase : public CDefBase { public:
+00846410	-     template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0057FF92 GetSubDef<CAppearanceModifierDef> (Ego_r.pdb member template)
+00846410	- class CThingObjectDef : public CDefClassBase { public:
+00846410	- class CDefinitionManager { public:
+00846410	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+00846410	- CThingObjectDef* FindThingObjectDef(long index);                       // stand-in: the def lookup (not graded here)
+00846410	- CAppearanceModifierDef* FindAppearanceModifierDef(const CDefClassBase* def);   // stand-in: the sub def lookup
+00846410	- #pragma auto_inline(off)
+00846410	- // Same-TU bodies of the two def getters (retail instantiates them in this TU): they write only their out pointer.
+00846410	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00846410	-     CThingObjectDef* def = FindThingObjectDef(index);
+00846410	-     out->Object = def;
+00846410	-     return def != 0;
+00846410	- template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00846410	-     CAppearanceModifierDef* def = FindAppearanceModifierDef(this);
+00846410	-     out->Object = def;
+00846410	-     return def != 0;
+00846410	- class CWorld { public:
+00846410	-     unsigned long* GetWorldSeed() const;   // 0x0049D810 (Ego_r.pdb ?GetWorldSeed@CWorld@@QBEPAKXZ)
+00846410	- #pragma auto_inline(on)
+00846410	- struct CRandomSource {
+00846410	- class CPlayer { public:
+00846410	-     unsigned char _pad00[0x28];
+00846410	-     long          ID;                                        // +0x28
+00846410	- class CThingObject { public:
+00846410	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player, const CRightHandedSet* orientation,
+00846410	-                                            unsigned long flags, const CCharString& name);   // 0x00703210 (Ego_r/FableWin ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
+00846410	- enum EHeroAttachableAppearanceModifierType { };      // Ego_r enum (value 2 used here)
+00846410	- class CTCHeroAttachableAppearanceModifiers { public:
+00846410	-     void GetAppearanceModifierList(std::list<long>& out, EHeroAttachableAppearanceModifierType type) const;   // 0x00706800
+00846410	-     void RemoveAppearanceModifier(long def);                 // 0x00706370
+00846410	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+00846410	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+00846410	- class CThing {
+00846410	+ class CCreatureAction_Undress : public CCreatureActionBase {   // Ego_r.pdb, FableWin.pdb; no engine header
+00846410	-     unsigned char _pad00[0x20];
+00846410	-     unsigned long m_presentBits[9];                          // +0x20
+00846410	-     CInterfaceMap m_interfaces;                              // +0x44
+00846410	-     FABLE_FORCEINLINE CTCBase* FindTC(long interfaceType)
+00846410	-         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00846410	-         CInterfaceMap* map = &m_interfaces;
+00846410	-         CInterfaceMap::value_type* it = map->LowerBound(type);
+00846410	-         if (it == map->end() || interfaceType < it->first)
+00846410	-             it = map->end();
+00846410	-         return it->second;
+00846410	-     template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+00846410	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+00846410	-             ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+00846410	-             CInterfaceMap* map = &m_interfaces;
+00846410	-             CInterfaceMap::value_type* it = map->LowerBound(type);
+00846410	-             *ppOut = (T*)(it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+00846410	-             return true;
+00846410	-         return false;
+00846410	-     FABLE_FORCEINLINE bool HasTC(long interfaceType) const
+00846410	-         return (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) != 0;
+00846410	- class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+00846410	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00846410	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00846410	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00846410	-     CBaseObjectPointer* PData;                           // +0x04
+00846410	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+00846410	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+00846410	-     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+00846410	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00846410	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00846410	- //   0x00692910 ?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ (was ?GetPDefinitionManager@CCreatureActionBase@@QBEPAVCDefinitionManager@@XZ)
+00846410	- class CCreatureActionBase { public:
+00846410	-     unsigned char           _pad04[4];
+00846410	-     CIntelligentPointer<CThing> PCreature;                       // +0x08
+00846410	-     CThing* GetCreature() const { return PCreature.GetPItem(); }
+00846410	-     // NF155 (q4745 follow-up): Ego_r.pdb 0x00519290 + FableWin.pdb 0x01DB6430 ?GetPlayer@CCreatureActionBase@@IAEAAVCPlayer@@XZ (protected,
+00846410	-     // returns a reference; out of line at 0x00692930, the self row re-ported in the same hand-back).
+00846410	-     CPlayer& GetPlayer();                                    // 0x00692930
+00846410	-     CWorld& GetWorld();                                      // 0x00692940 (Ego_r / FableWin protected IAE; NF164 q5102)
+00846410	-  protected: CGameDefinitionManager const& PeekDefinitionManager() const; public: friend struct ::CCreatureAction_Undress; };
+00846410	- struct CCreatureAction_Undress : CCreatureActionBase {
+00846410	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00846410	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00846410	- //   0x00661B40 ?GetHeadPos@CThingCreatureBase@@QBE?AVC3DVector@@_N@Z (was ?GetHeadPos@CThing@@QAE?AVC3DVector@@_N@Z)
+00846410	- class CThingCreatureBase { public: C3DVector GetHeadPos(bool) const; };
+00846410	-     if (!GetCreature()->GetInterface(&modifiers, 0x5e))
+00846410	+     if (!PCreature->GetTC(&modifiers))
+00846410	-     modifiers->GetAppearanceModifierList(worn, (EHeroAttachableAppearanceModifierType)2);
+00846410	+     modifiers->GetAppearanceModifierList(worn, APPEARANCE_CLOTHING);
+00846410	-         if (((CDefinitionManager*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekDefinitionManager()))->GetDef(*it, &def) && def->GetSubDef(&modifier) && !modifier->IsRemoveable)
+00846410	+         if (PeekDefinitionManager().GetDef(*it, &def) && def->GetSubDef(&modifier) && !modifier->IsRemoveable)
+00846410	-             long player = GetPlayer().ID;
+00846410	-             C3DVector offset;
+00846410	-             offset.X = velocity.X;
+00846410	-             offset.Y = velocity.Y;
+00846410	-             C3DVector position = reinterpret_cast<const CThingCreatureBase*>(GetCreature())->GetHeadPos(true) + offset;
+00846410	+             long player = GetPlayer().GetNumber();
+00846410	+             C3DVector position = PCreature->GetHeadPos(true) + C3DVector(velocity.X, velocity.Y, 0.0f);
+00846410	-             reinterpret_cast<CThingPhysical*>(thing)->ApplyAcceleration(velocity);
+00846410	+             thing->ApplyAcceleration(velocity);
+00846410	+ // The mode at the end of the file is the mode of the template copies: size, as the homes of GetTC<CTCHeroAttachableAppearanceModifiers>
+00846410	+ // 0x005B2DF4 and of the members of list<long> 0x00429B02, 0x0042AB58 and 0x005791B5.
+00846410	+ #ifdef _MSC_VER
+00846410	+ #pragma optimize("s", on)
+00846410	+ #endif
+00859ef0	- class CTCCreatureHitNotification : public CTCBase {                   // local: engine/CTCCreatureHitNotification.h does not declare StatGetInterfaceType, which GetTC needs; Ego_r.pdb names
+00859ef0	-     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CREATURE_HIT_NOTIFICATION; }
+00859ef0	-     void SetHitNotification(const CThing& attacker);                  // 0x008651B0 ?SetHitNotification@CTCCreatureHitNotification@@QAEXABVCThing@@@Z
+00868e50	- // Leaf: ?GetArmourWeightsFromThing@?A0x
+00868e50	+ // Leaf: ?GetArmourWeightsFromThing@?A0x6a595c5f@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
+00868e50	- // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
+00868e50	+ // The definition lookup 0x0057FF92 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+00868e50	+ #ifdef _MSC_VER
+00868e50	+ #pragma optimize("y", off)
+00868e50	+ #pragma optimize("s", on)
+00868e50	+ #endif
+00868e50	-     const CSubDefInfo* info;
+00868e50	-         CCharString name("CAppearanceModifierDef");
+00868e50	-         info=GetPSubDefInfo(name);
+00868e50	-     if(info) {
+00868e50	-         CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00868e50	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+00868e50	+     if (info) {
+00868e50	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00868e50	+ #ifdef _MSC_VER
+00868e50	+ #pragma optimize("", on)
+00868e50	+ #endif
+00868e50	+ // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
+00869020	+ // The definition lookup 0x0057FF92 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+00869020	+ #ifdef _MSC_VER
+00869020	+ #pragma optimize("y", off)
+00869020	+ #pragma optimize("s", on)
+00869020	+ #endif
+00869020	+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00869020	+     const CSubDefInfo* info = GetPSubDefInfo(CAppearanceModifierDef::StatGetTypeName());
+00869020	+     if (info) {
+00869020	+         CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00869020	+         out->SetDynamicCast(def);
+00869020	+         return true;
+00869020	+     return false;
+00869020	+ #ifdef _MSC_VER
+00869020	+ #pragma optimize("", on)
+00869020	+ #endif
+00869020	- // called only from here). Two bodies are visible, as they are in the retail TU, and kept out of line as retail calls them: the
+00869020	- // texts of the landed rows 0x00868E50 (GetArmourWeightsFromThing, with its GetDef / GetSubDef<CAppearanceModifierDef> helpers)
+00869020	+ // called only from here). Two bodies are visible, as they are in the retail TU; VC7.1 calls them, as retail does: the
+00869020	+ // texts of the landed rows 0x00868E50 (GetArmourWeightsFromThing)
+00869020	- template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* out) const
+00869020	-     const CSubDefInfo* info;
+00869020	-         CCharString name("CAppearanceModifierDef");
+00869020	-         info=GetPSubDefInfo(name);
+00869020	-     if(info) {
+00869020	-         CDefPointer<const CDefClassBase> def=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+00869020	-         out->SetDynamicCast(def);
+00869020	-         return true;
+00869020	-     return false;
+00869020	- __declspec(noinline) void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
+00869020	+ void FABLE_FASTCALL GetArmourWeightsFromThing(const CThing& thing,
+00869020	- __declspec(noinline) bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
+00869020	+ bool FABLE_FASTCALL GetArmourResponseAugmentationDamageMultiplier(EObjectAugmentationType augmentation,
+008946e0	- // CGameScriptInterface::CreateObjectOnEntity(const CCharString& defName, const CScriptThing& entity, const CCharString& scriptName) const -- when the entity is alive, create a thing object from the named def at the entity's position, attach it to the entity's attachment when both have one, and return its script thing (the null script thing otherwise)
+008946e0	+ // CGameScriptInterface::CreateObjectOnEntity(const CCharString& defName, const CScriptThing& entity, const CCharString& scriptName) const -- when the entity is alive, create a thing object from the named def at the entity's position, give its physics component the orientation of the entity's (ResetRHSet) when both have one, and return its script thing (the null script thing otherwise)
+008946e0	- //   11 GetThing; the attachment holder at CThing+0x60 (slot 32 +0x80 on the new object's, slot 72 +0x120 on the
+008946e0	- //   entity's).
+008946e0	- // Layout: as CreateObject; CThing +0x60 is a component pointer (name unproven).
+008946e0	+ //   11 GetPThing; the physics component at CThing +0x60: CTCPhysicsBase slot 32 ResetRHSet (+0x80) on the new object's, slot 72
+008946e0	+ //   GetRHSet() const (+0x120) on the entity's (as in CreateCreatureOnEntity 0x00894500).
+008946e0	+ // Layout: as CreateObject; CThing +0x60 is PhysicsTC (engine/CThing.h).
+008946e0	- class CCharString { public:
+008946e0	-     void* PStringData;
+008946e0	- static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+008946e0	- class CThingObjectDef { public:
+008946e0	-     long RefCount;                                      // +0x04
+008946e0	- template <class T> class CDefPointer;
+008946e0	- template <> class CDefPointer<const CThingObjectDef> { public:   // Ego_r.pdb CDefPointer<const CThingObjectDef> (was the row-local CDefPointerThingObjectDef)
+008946e0	-     CThingObjectDef* Object;
+008946e0	-     CDefPointer() : Object(0) {}
+008946e0	-     ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
+008946e0	- class CDefinitionManager
+008946e0	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+008946e0	-     long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+008946e0	- class CGameDefinitionManager : public CDefinitionManager { public:
+008946e0	- void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+008946e0	- // Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+008946e0	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+008946e0	- #pragma auto_inline(off)
+008946e0	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long globalIndex, CDefPointer<const CThingObjectDef>* out) const
+008946e0	-     void* def = FindDef_CGameDefinitionManager_GetDef_0();
+008946e0	-     if (!def)
+008946e0	-         return false;
+008946e0	-     *(void**)out = def;
+008946e0	-     return true;
+008946e0	- #pragma auto_inline(on)
+008946e0	- struct CAttachmentHolder {
+008946e0	- struct CThingVirtuals {
+008946e0	- class CThing { public:
+008946e0	-     unsigned char _pad00[0x60];
+008946e0	-     CAttachmentHolder* Attachments;                     // +0x60
+008946e0	-     CThingVirtuals* GetTargetAttachments() const { return (CThingVirtuals*)Attachments; }
+008946e0	-     CScriptThing GetScriptThing() const;                      // 0x004C7E50
+008946e0	- class CThingObject : public CThing { public:
+008946e0	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
+008946e0	-                                            const CRightHandedSet* orientation, unsigned long uid,
+008946e0	-                                            const CCharString& scriptName);   // 0x00703210
+008946e0	+ // The definition lookup 0x0042B040 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+008946e0	+ #ifdef _MSC_VER
+008946e0	+ #pragma optimize("y", off)
+008946e0	+ #pragma optimize("s", on)
+008946e0	+ #endif
+008946e0	+ template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+008946e0	+     if (index > 0) {
+008946e0	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+008946e0	+         if (def.Get()) {
+008946e0	+             out->SetDynamicCast(def);
+008946e0	+             return true;
+008946e0	+     return false;
+008946e0	+ #ifdef _MSC_VER
+008946e0	+ #pragma optimize("", on)
+008946e0	+ #endif
+008946e0	-             CAttachmentHolder* holder = object->Attachments;
+008946e0	-             if (holder) {
+008946e0	-                 CThingVirtuals* target = entity.GetPThing()->GetTargetAttachments();
+008946e0	-                 if (target)
+008946e0	-                     holder->Attach(target->GetAttachment());
+008946e0	+             CTCPhysicsBase* physics = object->GetPhysicsTC();
+008946e0	+             if (physics) {
+008946e0	+                 CTCPhysicsBase* entity_physics = entity.GetPThing()->GetPhysicsTC();
+008946e0	+                 if (entity_physics)
+008946e0	+                     physics->ResetRHSet(entity_physics->GetRHSet());
+00894820	- // Shape: the def pointer is homed in the dead `defName` slot and released at the end (DecRefToZero); the result
+00894820	+ // Shape: the def pointer is homed in the dead `defName` slot and released at the end (its destructor); the result
+00894820	- static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+00894820	- class CThingObjectDef { public:
+00894820	-     long RefCount;                                      // +0x04
+00894820	- template <class T> class CDefPointer;
+00894820	- template <> class CDefPointer<const CThingObjectDef> { public:   // Ego_r.pdb CDefPointer<const CThingObjectDef> (was the row-local CDefPointerThingObjectDef)
+00894820	-     CThingObjectDef* Object;
+00894820	-     CDefPointer() : Object(0) {}
+00894820	-     ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
+00894820	- class CDefinitionManager
+00894820	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+00894820	-     long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+00894820	- class CGameDefinitionManager : public CDefinitionManager { public:
+00894820	- void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+00894820	- // Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+00894820	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+00894820	- #pragma auto_inline(off)
+00894820	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long globalIndex, CDefPointer<const CThingObjectDef>* out) const
+00894820	-     void* def = FindDef_CGameDefinitionManager_GetDef_0();
+00894820	-     if (!def)
+00894820	-         return false;
+00894820	-     *(void**)out = def;
+00894820	-     return true;
+00894820	- #pragma auto_inline(on)
+00894820	- class CThingObject : public CThing { public:
+00894820	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
+00894820	-                                            const CRightHandedSet* orientation, unsigned long uid,
+00894820	-                                            const CCharString& scriptName);   // 0x00703210
+00894820	+ // The definition lookup 0x0042B040 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+00894820	+ #ifdef _MSC_VER
+00894820	+ #pragma optimize("y", off)
+00894820	+ #pragma optimize("s", on)
+00894820	+ #endif
+00894820	+ template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00894820	+     if (index > 0) {
+00894820	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+00894820	+         if (def.Get()) {
+00894820	+             out->SetDynamicCast(def);
+00894820	+             return true;
+00894820	+     return false;
+00894820	+ #ifdef _MSC_VER
+00894820	+ #pragma optimize("", on)
+00894820	+ #endif
+00894950	- static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+00894950	- class CThingObjectDef { public:
+00894950	-     long RefCount;                                      // +0x04
+00894950	- template <class T> class CDefPointer;
+00894950	- template <> class CDefPointer<const CThingObjectDef> { public:   // Ego_r.pdb CDefPointer<const CThingObjectDef> (was the row-local CDefPointerThingObjectDef)
+00894950	-     CThingObjectDef* Object;
+00894950	-     CDefPointer() : Object(0) {}
+00894950	-     ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
+00894950	- class CDefinitionManager
+00894950	-     template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+00894950	-     long GetDefGlobalIndexFromName(const CCharString&) const;   // 0x009AD410
+00894950	- class CGameDefinitionManager : public CDefinitionManager { public:
+00894950	- void* FindDef_CGameDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+00894950	- // Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+00894950	- // pointer's address does not escape the call (the landed 0x00848730 idiom).
+00894950	- #pragma auto_inline(off)
+00894950	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long globalIndex, CDefPointer<const CThingObjectDef>* out) const
+00894950	-     void* def = FindDef_CGameDefinitionManager_GetDef_0();
+00894950	-     if (!def)
+00894950	-         return false;
+00894950	-     *(void**)out = def;
+00894950	-     return true;
+00894950	- #pragma auto_inline(on)
+00894950	- class CThingObject : public CThing { public:
+00894950	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
+00894950	-                                            const CRightHandedSet* orientation, unsigned long uid,
+00894950	-                                            const CCharString& scriptName);   // 0x00703210
+00894950	+ // The definition lookup 0x0042B040 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+00894950	+ #ifdef _MSC_VER
+00894950	+ #pragma optimize("y", off)
+00894950	+ #pragma optimize("s", on)
+00894950	+ #endif
+00894950	+ template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+00894950	+     if (index > 0) {
+00894950	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+00894950	+         if (def.Get()) {
+00894950	+             out->SetDynamicCast(def);
+00894950	+             return true;
+00894950	+     return false;
+00894950	+ #ifdef _MSC_VER
+00894950	+ #pragma optimize("", on)
+00894950	+ #endif
+008da0f0	- // Shape: a same-TU out-only stand-in for GetDef<CThingObjectDef> (0x0042B040): the out slot does not escape, so VC7.1 packs the name/temporaries at +10h/+14h and the GetDef out at +18h
+008da0f0	+ // Shape: the real body of GetDef<CThingObjectDef> (0x0042B040) is visible (engine/CDefinitionManager.h, size mode as its home): the out slot does not escape, so VC7.1 packs the name/temporaries at +10h/+14h and the GetDef out at +18h
+008da0f0	- //   retail); CModeBase ParentThing +4; the creature's player byte +0x90 (signed). The 0x1C-byte creation record built and
+008da0f0	- //   dropped at the top {0, 0, CCharString x2, false, true, true, false, 0, 0} is a local model (no PDB match pinned).
+008da0f0	+ //   retail); CModeBase ParentThing +4; the creature's player byte +0x90 (signed). The 0x1C-byte record built and dropped at the
+008da0f0	+ //   top {0, 0, CCharString x2, false, true, true, false, 0, 0} is a default CThingAICreatureInit (engine/CThingAICreatureInit.h).
+008da0f0	- class CGameDefinitionManager : public CDefinitionManager { public:
+008da0f0	-     static CGameDefinitionManager& __fastcall Get();                    // 0x0044C6B0
+008da0f0	- void* FindDef_CDefinitionManager_GetDef(const void* manager, long globalIndex);   // stand-in callee
+008da0f0	- // Same-TU stand-in for the GetDef<CThingObjectDef> instantiation (0x0042B040, a template member compiled in the caller's
+008da0f0	- // TU): it writes the out slot only, so the def pointer's address does not escape.
+008da0f0	- #pragma auto_inline(off)
+008da0f0	- template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long globalIndex, CDefPointer<const CThingObjectDef>* out) const
+008da0f0	+ // The definition lookup 0x0042B040 with the text and the settings of its own row; a strong definition there, as at HEAD here.
+008da0f0	+ #ifdef _MSC_VER
+008da0f0	+ #pragma optimize("y", off)
+008da0f0	+ #pragma optimize("s", on)
+008da0f0	+ #endif
+008da0f0	+ template<> bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+008da0f0	-     void* def = FindDef_CDefinitionManager_GetDef(this, globalIndex);
+008da0f0	-     if (!def)
+008da0f0	-         return false;
+008da0f0	-     *(void**)out = def;
+008da0f0	-     return true;
+008da0f0	+     if (index > 0) {
+008da0f0	+         CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
+008da0f0	+         if (def.Get()) {
+008da0f0	+             out->SetDynamicCast(def);
+008da0f0	+             return true;
+008da0f0	+     return false;
+008da0f0	- #pragma auto_inline(on)
+008da0f0	- enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+008da0f0	- typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+008da0f0	+ #ifdef _MSC_VER
+008da0f0	+ #pragma optimize("", on)
+008da0f0	+ #endif
+008da0f0	- class CTCTrapBase { public:                               // interface type 0x7D
+008da0f0	-     void ManualTrigger();   // 0x00788388
+008da0f0	- class CThing { public:
+008da0f0	-     unsigned char  _pad0[0x20];
+008da0f0	-     unsigned long  m_presentBits[9];            // +0x20
+008da0f0	-     CInterfaceMap  m_interfaces;                // +0x44
+008da0f0	-     unsigned char  _pad54[0x1c];
+008da0f0	-     CDefClassBase* PDef;                        // +0x70
+008da0f0	-     unsigned char  _pad74[0x90 - 0x74];
+008da0f0	-     signed char    Player;                      // +0x90
+008da0f0	-     FABLE_FORCEINLINE bool HasTC(long interfaceType) const
+008da0f0	-         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
+008da0f0	-             return true;
+008da0f0	-         return false;
+008da0f0	-     template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+008da0f0	-         long type = interfaceType;
+008da0f0	-         CInterfaceMap* map = &m_interfaces;
+008da0f0	-         CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+008da0f0	-         return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+008da0f0	-     template<class T> FABLE_FORCEINLINE T* GetTCIfPresent(long interfaceType)
+008da0f0	-         T* component = 0;
+008da0f0	-         if (HasTC(interfaceType))
+008da0f0	-             component = GetTC<T>(interfaceType);
+008da0f0	-         return component;
+008da0f0	- class CThingCreatureBase : public CThing { public: };
+008da0f0	- class CThingObject : public CThing { public:
+008da0f0	-     static CThingObject* __fastcall Create(long defIndex, const C3DVector& position, long player,
+008da0f0	-                                            const CRightHandedSet* orientation, unsigned long uid,
+008da0f0	-                                            const CCharString& scriptName);   // 0x00703210
+008da0f0	- class CTCDParticleEmitter { public:
+008da0f0	-     static CThing* __fastcall Create(long a0, C3DVector const&a1, bool a2);   // 0x006E0880 (Ego_r.pdb ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z)
+008da0f0	- struct SCreationRecord {                        // 0x1c bytes
+008da0f0	-     long        A;
+008da0f0	-     long        B;
+008da0f0	-     CCharString Name1;
+008da0f0	-     CCharString Name2;
+008da0f0	-     bool        F0, F1, F2, F3;
+008da0f0	-     long        C;
+008da0f0	-     long        D;
+008da0f0	-     SCreationRecord(const CCharString& name1, const CCharString& name2)
+008da0f0	-         : A(0), B(0), Name1(name1), Name2(name2), F0(false), F1(true), F2(true), F3(false), C(0), D(0) { }
+008da0f0	- struct CModeBase {
+008da0f0	-     CThing* ParentThing;                        // +0x04
+008da0f0	- #pragma pack(push, 1)
+008da0f0	- class CModeScorpionKingTailPlunge : public CModeBase { public:
+008da0f0	-     unsigned char       _pad08[0x84 - 0x08];
+008da0f0	-     CThingCreatureBase* PCreature;              // +0x84
+008da0f0	-     bool                bRecovering;            // +0x88
+008da0f0	-     C3DVector           TargetPos;              // +0x89
+008da0f0	-     void Spike();
+008da0f0	- #pragma pack(pop)
+008da0f0	-     SCreationRecord record("", "");
+008da0f0	+     CThingAICreatureInit init;
+008da0f0	-     CThing* spike = CThingObject::Create(spikeIndex, position, PCreature->Player, 0, 0, "");
+008da0f0	-     spike->GetTCIfPresent<CTCTrapBase>(0x7d)->ManualTrigger();
+008da0f0	+     CThing* spike = CThingObject::Create(spikeIndex, position, PCreature->GetPlayerNumber(), 0, 0, "");
+008da0f0	+     CTCTrapBase* trap = 0;
+008da0f0	+     spike->GetTC(&trap);
+008da0f0	+     trap->ManualTrigger();
+008da0f0	-     ParentThing->PDef->GetSubDef(&effectsSlot);
+008da0f0	+     ParentThing.PeekBaseDef().GetSubDef(&effectsSlot);
+008da0f0	-             CTCDParticleEmitter::Create(effectType, *(&position), false);
+008da0f0	+             CTCDParticleEmitter::Create(effectType, position, false);
+008da0f0	+ // The mode at the end of the file is the mode of the template copies: size, as the home of GetTC<CTCTrapBase> 0x007BEA08.
+008da0f0	+ #ifdef _MSC_VER
+008da0f0	+ #pragma optimize("s", on)
+008da0f0	+ #endif
+CDefClassBase_GetSubDef.h	(header) see README
+CTCCreatureHitNotification.h	(header) see README
+CTCHeroAttachableAppearanceModifiers.h	(header) see README
+CTCInventoryClothing.h	(header) see README
+NCreatureMode_CModeScorpionKingTailPlunge.h	(header) see README
+NUISystem_CountedPointerSizeBodies.h	(header) see README
+fable_action_params_list.h	(header) see README

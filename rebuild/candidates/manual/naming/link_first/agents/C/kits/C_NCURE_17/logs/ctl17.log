@@ -1,0 +1,86 @@
+00549b20 noticed | CActionParamSLONG(UI_EVENT_SLIDER_LEFT) -> CActionParamSLONG(UI_EVENT_SLIDER_RIGHT)
+00549b20 noticed | MaxChild = Children.size() - 1 -> MaxChild = Children.size()
+00549b20 noticed | UI_ACTION_TYPE_ACCEPT_CHANGES -> UI_ACTION_TYPE_SEND_OWNED_EVENT_FORCE_OBSERVATION
+0054b4b0 noticed | CActionParamFloat(Value.X) -> CActionParamFloat(Value.Y)
+0054b4b0 noticed | Max.X = Min.X -> Max.X = Min.Y
+0054b4b0 noticed | Step = pdefinition->Step -> Step = pdefinition->Min
+0055b040 noticed | AddActionOnRightClicked(paction) -> AddActionOnLeftClicked(paction)
+0055b040 noticed | InputDelay=pdefinition->InputDelay -> InputDelay=0
+0055b040 noticed | pdefinition->ActionOnLeftHeld; -> pdefinition->ActionOnLeftClicked;
+005af64e noticed | AddMoney(-price, true);
+005af64e noticed | TotNumWeaponsToSell += count -> TotNumItemsToSell += count
+005af64e noticed | it->second.second += count -> it->second.second -= count
+005af64e noticed | list->InitialiseOffsets(1) -> list->InitialiseOffsets(2)
+005af64e noticed | price / count, false -> price, false
+005b4a95 noticed | * 500.0f -> * 400.0f
+005b4a95 noticed | case 3: index -> case 7: index
+005b4a95 noticed | uncovered.erase(modifier->SuitPart) -> uncovered.erase(CLOTHING_SUIT_HEAD)
+005b4eba noticed | (long)(itemScariness*100.0f) -> (long)(itemGoodstrength*100.0f)
+005b4eba noticed | ++values.num_suit_parts -> --values.num_suit_parts
+005b4eba noticed | curWeight=(*it)->OveralProtectionWeighting -> curWeight=modifier->OveralProtectionWeighting
+005b4eba noticed | shop->IsValidStockItem(item) -> !shop->IsValidStockItem(item)
+005b4eba noticed | values.total_price+=price -> values.total_price=price+1
+005b5be6 noticed | CurrentClothingSelected[modifier->SuitPart] = itemDefIndex -> CurrentClothingSelected[modifier->SuitPart] = 0
+005b5be6 noticed | if (!PMannequin) -> if (PMannequin)
+005b5be6 noticed | if (modifier->SuitPart != 0) -> if (modifier->SuitPart == 0)
+00601310 noticed | "PC_RING_PIC_PAST_QUESTS" -> "PC_RING_PIC_CURRENT_QUESTS"
+00601310 noticed | menu->AddActionOnInactive(ignoreDown) -> menu->AddActionOnInactive(observeDown)
+00601310 noticed | menu->InitialiseOffsets(2) -> menu->InitialiseOffsets(1)
+00601310 noticed | pastEntry->AddChild(pastList) -> pastEntry->AddChild(curList)
+006096e0 noticed | "PC_LOGBOOK_STORY_DESC" -> "PC_LOGBOOK_HERO_DESC"
+006096e0 noticed | def->Graphic.Type == 4 -> def->Graphic.Type != 4
+006096e0 noticed | subList->InitialiseOffsets(towns) -> subList->InitialiseOffsets(hero)
+006096e0 noticed | subList->SetDefaultChild(it->second.size() - 1) -> subList->SetDefaultChild(it->second.size())
+006096e0 noticed | subtitleText->SetValue(logEntry.GetName() -> subtitleText->SetValue(logEntry.GetContent()
+0060c900 noticed | Position.X += 15.0f -> Position.X += 16.0f
+0060c900 noticed | entry->AddActionOnBack(close_action) -> entry->AddActionOnSelected(close_action)
+0060c900 noticed | if (recall_entry) -> if (!recall_entry)
+0060c900 noticed | next = 1; -> next = 0;
+0060c900 noticed | state.UpdateTime = 0.2f -> state.UpdateTime = 0.5f
+0060eeb0 noticed | if (recall_entry) -> if (!recall_entry)
+0060eeb0 noticed | state.Position.Y = origin.Y + state.Position.Y -> state.Position.Y = origin.Y - state.Position.Y
+0060eeb0 noticed | state.UpdateTime = 0.5f -> state.UpdateTime = 0.2f
+0060eeb0 noticed | zoom_center.X += misc_def->PCRingCenter.X -> zoom_center.X += misc_def->PCRingCenter.Y
+0061b610 noticed | boast->Reward -> boast->Cost
+0061b610 noticed | hero_stats->GetRenownLevel() < renown_needed || -> hero_stats->GetRenownLevel() > renown_needed ||
+0061b610 noticed | num_entries = (num_boasts != 0) + 1 -> num_entries = (num_boasts != 0) + 2
+0061b610 noticed | state_def.Position.X = 444.0f -> state_def.Position.X = 443.0f
+0061e6d0 noticed | boast->Reward -> boast->Cost
+0061e6d0 noticed | icon.Reset(manager->CreateComponent("UI_QUEST_SPRITE_VIGNETTE" -> icon.Reset(manager->CreateComponent("UI_QUEST_SPRITE_OPTIONA
+0061e6d0 noticed | num_entries = (num_boasts != 0) + 1 -> num_entries = (num_boasts != 0) + 2
+0061e6d0 noticed | state_def.Position.Y += origin.Y -> state_def.Position.Y -= origin.Y
+00622a00 noticed | !it->Get()->IsDead() -> it->Get()->IsDead()
+00622a00 noticed | ActiveTestQuestMode = true -> ActiveTestQuestMode = false
+00622a00 noticed | GetSelectedCategoryIndex() > last -> GetSelectedCategoryIndex() >= last
+00622a00 noticed | SetGainFader(0x40, 0.0f, 500.0f) -> SetGainFader(0x40, 0.0f, 400.0f)
+00622a00 noticed | list->ChangeState(5) -> list->ChangeState(4)
+00706040 noticed | CoversBodyAreaFlags & mask -> CoversBodyAreaFlags | mask
+00706040 noticed | e->Rendered = true -> e->Rendered = false
+00706040 noticed | l->Rendered = false -> l->Rendered = true
+00846100 noticed | C3DVector(velocity.X, velocity.Y, 0.0f) -> C3DVector(velocity.Y, velocity.X, 0.0f)
+00846100 noticed | item->Kill(true) -> item->Kill(false)
+00846100 noticed | velocity.Z = 0.15f -> velocity.Z = 0.25f
+00846410 noticed | !modifier->IsRemoveable -> modifier->IsRemoveable
+00846410 noticed | velocity.Z = 0.15f -> velocity.Z = 0.25f
+00846410 noticed | worn.back() -> worn.front()
+00868e50 noticed | APPEARANCE_CLOTHING -> (EHeroAttachableAppearanceModifierType)0
+00868e50 noticed | ArmourDefIndex>=0 -> ArmourDefIndex>0
+00868e50 noticed | total_armour_weight+=pclothing_def->OveralProtectionWeighting -> total_armour_weight+=1.0f
+00869020 noticed | !any_damage && !GuaranteeHit -> !any_damage
+00869020 noticed | > ShotBuildupTime -> < ShotBuildupTime
+00869020 noticed | if (scale < 1.0f) -> if (scale > 1.0f)
+00869020 noticed | it->second = value * damage_reduction -> it->second = value
+00869020 noticed | response = found->second -> response = 1.0f
+008946e0 noticed | entity.GetPos(), 4, -> entity.GetPos(), 3,
+008946e0 noticed | if (entity.IsAlive()) -> if (!entity.IsAlive())
+008946e0 noticed | if (entity_physics) -> if (!entity_physics)
+00894820 noticed | GetDef(index, &def) -> GetDef(index + 1, &def)
+00894820 noticed | if (object) -> if (!object)
+00894820 noticed | position, 4, -> position, 3,
+00894950 noticed | C3DAngles(angle, 0.0f, 0.0f) -> C3DAngles(0.0f, angle, 0.0f)
+00894950 noticed | if (object) -> if (!object)
+00894950 noticed | position, 4, &orientation -> position, 4, 0
+008da0f0 noticed | "TAIL_DUST_EFFECT" -> "TAIL_DUST_EFFECTS"
+008da0f0 noticed | C3DVector position = TargetPos -> C3DVector position(0.0f, 0.0f, 0.0f)
+008da0f0 noticed | if (found) -> if (!found)
+errors 85 noticed 85

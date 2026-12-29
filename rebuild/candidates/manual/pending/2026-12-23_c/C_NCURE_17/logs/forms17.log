@@ -1,0 +1,10 @@
+0061e6d0, the delete action in one statement (Fable.exe: 12356 bytes)
+plain dc.obj built    ?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@ 0061e6d0 12404 DIFF +22e [?GetInstance@CManager@NUISystem
+in the region dc.obj built    ?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@ 0061e6d0 12308 DIFF +5d7 [?GetInstance@CManager@N
+005af64e without FABLE_RETAIL_CINTELLIGENTPOINTER (Fable.exe: 2992 bytes)
+   ?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z 005af64e 2992 DIFF +b39 [?PMainGameComponent@CMainGameCo
+006096e0 with the landed list switch FABLE_RETAIL_STLP_ACTION_LIST_OWNERS_PASS33 (Fable.exe: 12832 bytes): 12784 in each of seven forms:
+ the row's switches as they are; without LIST_BASE_DTOR_DECL_ONLY; without LIST_ALLOC_CTOR_FORCEINLINE; that and without LIST_BASE_CONVERT_ALLOCATOR; that and without LIST_CONSTRUCT_HELPER;
+ without all five list switches (the four named and LIST_CLEAR_OUTOFLINE); without MALLOC_ALLOC_ALLOCATE
+noinline and auto_inline taken away: 005af64e 0060c900 0060eeb0 0061b610 0061e6d0 00622a00 00846100 00869020: every section and every relocation target of the object as before; the words are gone
+00846410 without __declspec(noinline) on GetDef<CThingObjectDef> (Fable.exe: 580 bytes): 616 DIFF at +17

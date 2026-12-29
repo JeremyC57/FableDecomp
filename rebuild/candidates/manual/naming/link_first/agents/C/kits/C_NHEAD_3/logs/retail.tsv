@@ -1,0 +1,88 @@
+00985f40	EQUAL	201 bytes in 1 sections, all targets proven
+00b599c0	EQUAL	109 bytes in 2 sections, all targets proven
+00b59a30	EQUAL	205 bytes in 1 sections, all targets proven
+00b812f0	EQUAL	343 bytes in 1 sections, all targets proven
+00bd7110	EQUAL	146 bytes in 1 sections, all targets proven
+00bdc180	EQUAL	327 bytes in 1 sections, all targets proven
+00bdd930	EQUAL	66 bytes in 1 sections, all targets proven
+00bdda80	EQUAL	269 bytes in 1 sections, all targets proven
+00bddd70	EQUAL	29 bytes in 1 sections, all targets proven
+00bf6f80	EQUAL	375 bytes in 1 sections, all targets proven
+00c16900	EQUAL	131 bytes in 3 sections, all targets proven
+00c1bda0	EQUAL	93 bytes in 2 sections, all targets proven
+00c22100	EQUAL	193 bytes in 3 sections, all targets proven
+00c27ea0	EQUAL	65 bytes in 1 sections, all targets proven
+00c27ef0	EQUAL	81 bytes in 1 sections, all targets proven
+00c27f50	EQUAL	41 bytes in 1 sections, all targets proven
+00c27f80	EQUAL	74 bytes in 1 sections, all targets proven
+00c27fd0	EQUAL	116 bytes in 1 sections, all targets proven
+00c28050	EQUAL	47 bytes in 1 sections, all targets proven
+00c28080	EQUAL	85 bytes in 1 sections, all targets proven
+00c28120	EQUAL	210 bytes in 1 sections, all targets proven
+00c28200	EQUAL	17 bytes in 1 sections, all targets proven
+00c28240	EQUAL	73 bytes in 1 sections, all targets proven
+00c28290	EQUAL	71 bytes in 1 sections, all targets proven
+00c282e0	EQUAL	64 bytes in 1 sections, all targets proven
+00c28380	EQUAL	21 bytes in 1 sections, all targets proven
+00c28400	EQUAL	310 bytes in 1 sections, all targets proven
+00c28540	EQUAL	25 bytes in 1 sections, all targets proven
+00c28560	EQUAL	21 bytes in 1 sections, all targets proven
+00c28580	EQUAL	129 bytes in 1 sections, all targets proven
+00c28610	EQUAL	38 bytes in 1 sections, all targets proven
+00c28690	EQUAL	82 bytes in 1 sections, all targets proven
+00c286f0	EQUAL	231 bytes in 1 sections, all targets proven
+00c28870	EQUAL	576 bytes in 3 sections, all targets proven
+00c28a80	EQUAL	91 bytes in 1 sections, all targets proven
+00c28ae0	EQUAL	215 bytes in 3 sections, all targets proven
+00c28b80	EQUAL	147 bytes in 1 sections, all targets proven
+00c28c20	EQUAL	219 bytes in 1 sections, all targets proven
+00c2a3d0	EQUAL	170 bytes in 3 sections, all targets proven
+00c2a600	EQUAL	30 bytes in 1 sections, all targets proven
+00c2aab0	EQUAL	30 bytes in 1 sections, all targets proven
+00c34440	EQUAL	142 bytes in 2 sections, all targets proven
+00c36210	EQUAL	13 bytes in 1 sections, all targets proven
+00c36cb0	EQUAL	16 bytes in 1 sections, all targets proven
+00c36cc0	EQUAL	40 bytes in 1 sections, all targets proven
+00c36d80	EQUAL	18 bytes in 1 sections, all targets proven
+00c36da0	EQUAL	16 bytes in 1 sections, all targets proven
+00c36fb0	EQUAL	131 bytes in 3 sections, all targets proven
+00c37000	EQUAL	128 bytes in 3 sections, all targets proven
+00c37400	EQUAL	7 bytes in 1 sections, all targets proven
+00c37410	EQUAL	30 bytes in 1 sections, all targets proven
+00c37430	EQUAL	7 bytes in 1 sections, all targets proven
+00c37440	EQUAL	30 bytes in 1 sections, all targets proven
+00c37770	EQUAL	46 bytes in 1 sections, all targets proven
+00c377e0	EQUAL	11 bytes in 1 sections, all targets proven
+00c377f0	EQUAL	73 bytes in 2 sections, all targets proven
+00c37840	EQUAL	232 bytes in 1 sections, all targets proven
+00c37930	EQUAL	53 bytes in 1 sections, all targets proven
+00c3e800	EQUAL	142 bytes in 1 sections, all targets proven
+00c3f110	EQUAL	360 bytes in 1 sections, all targets proven
+00c3f280	EQUAL	212 bytes in 1 sections, all targets proven
+00c3f710	EQUAL	68 bytes in 1 sections, all targets proven
+00c44b80	EQUAL	59 bytes in 1 sections, all targets proven
+00c44ce0	EQUAL	71 bytes in 1 sections, all targets proven
+00c458a0	EQUAL	40 bytes in 1 sections, all targets proven
+00c47f10	EQUAL	895 bytes in 3 sections, all targets proven
+00c547d0	EQUAL	680 bytes in 1 sections, all targets proven
+00c62780	EQUAL	15 bytes in 1 sections, all targets proven
+00c62790	EQUAL	318 bytes in 3 sections, all targets proven
+00c628a0	EQUAL	19 bytes in 1 sections, all targets proven
+00c628c0	EQUAL	14 bytes in 1 sections, all targets proven
+00c628d0	EQUAL	19 bytes in 1 sections, all targets proven
+00c628f0	EQUAL	19 bytes in 1 sections, all targets proven
+00c62a30	EQUAL	19 bytes in 1 sections, all targets proven
+0121e260	EQUAL	957 bytes in 17 sections, all targets proven
+01229480	EQUAL	32 bytes in 1 sections, all targets proven
+01211d52	EQUAL	unwind block of ??0PKCWideString@@QAE@ABV0@@Z, 18 bytes, reached from its function at 00c16900
+01212b26	EQUAL	unwind block of ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z, 18 bytes, reached from its function at 00c22100
+012134d1	EQUAL	unwind block of ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z, 18 bytes, reached from its function at 00c28870
+012134e3	EQUAL	unwind block of ??0PKCHandleBasedMemoryPool@@QAE@XZ, 21 bytes, reached from its function at 00c28ae0
+01213540	EQUAL	unwind block of ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z, 21 bytes, reached from its function at 00c2a3d0
+01214558	EQUAL	unwind block of ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z, 18 bytes, reached from its function at 00c36fb0
+0121456a	EQUAL	unwind block of ?GetMaxRadius@CGridCursor@@QAEMXZ, 18 bytes, reached from its function at 00c37000
+01215910	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215918	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215920	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+0121592b	EQUAL	unwind block of ?Run@CASyncDecoder@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01216430	EQUAL	unwind block of ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z, 18 bytes, reached from its function at 00c62790

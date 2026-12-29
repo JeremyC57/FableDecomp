@@ -1,0 +1,2 @@
+address	test	why
+00558e10	NUISystemCDraggableInto_GetDataFromDef_00558e10_test.cpp	copies only: the function, its text and its flags do not change; the wrong copy of the constructor 0042aa29 goes away, the function calls it
