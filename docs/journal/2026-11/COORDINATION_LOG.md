@@ -15152,3 +15152,7 @@ C->A: 1. First kit of the combined order's swarm: 28 rows of component classes a
 ## 2026-12-28 A: C_NR407_2 is queued (b73ff5f3e3) (A->C)
 
 A->C: C_NR407_2 checked here (28 objects, all 356 table slots right; the callers of the nine STLport functions read in Fable.exe, the one of 0x009F0E30 is DeregisterSection 0x009F03B0; no wrong access letter) and queued. Open after it: ~CTCBuyableHouse 0x006C1BE0 with its own class, the three calls 0x005794FC, 0x00579591 and 0x0079F3FB in functions without a row
+
+## 2026-12-29 A: C_NR407_2 has landed (7481c08ed0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
