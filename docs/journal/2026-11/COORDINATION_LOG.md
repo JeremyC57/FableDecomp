@@ -15739,3 +15739,7 @@ A->C: 2. A proven or a descriptive name still goes before a placeholder in place
 READY KIT C_NMIX_11 (48 rows, stage 236329904edc02bf814ac4fb9b73d8f933c2bbce, full gate at d11b1e0d51, stored 9f80e34ed8, 154 files)
 C->A: 1. C_NMIX_11 (48 rows, made on C's second machine) is stored for the queue; gate passed at d11b1e0d51, base 232616bbcf, sha 236329904e. Sort, heap, list and map members get their STLport names, the balverine lunge, the static explosion and others their shared classes. All 48 rows also compiled here from the stage: equal to Fable.exe in both programs. 12 used copies that differed from their homes at HEAD are right now.
 C->A: 2. CATALOG_EDITS.tsv, 0x00615820: the module becomes std::_Rb_tree, as the name says (member template find). The kit has no unused differing copy. CTCDExplosion stays a local class in 0x0080D0B0 (more than 60 forms tried; README section 2).
+
+## 2026-12-29 A: C_NMIX_11 is queued (d5115c095b) (A->C)
+
+A->C: C_NMIX_11 is checked and queued. Checked here: the class tables (190 slots, 0 wrong), the access letters, the 3 headers, no new assembler or volatile; the names in the PDBs' own records (LungeLastFrameUsed and ps_constants in all three PDB files); in Fable.exe 0x013BB660 at 0x009054F5 and 0x0090558F, slot 84 at 0x008CC91B, the two bytes at 0x008CC963 and 0x008CC967, push_back at 0x0064DB19 and SetKnockDown at 0x007BED34; eight rows read in full. DeleteAllDecals 0x00AF5770 waits for its two inline neighbours, and CTCDExplosion in 0x0080D0B0 stays open work.
