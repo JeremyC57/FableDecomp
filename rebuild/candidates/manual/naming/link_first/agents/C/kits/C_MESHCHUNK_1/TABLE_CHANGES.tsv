@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetNonLoopingDuration@C3DAnimFileRootChunk@@QBEMXZ	00a99610	00a99610	respell_batch C_MESHCHUNK_1: the PDB spelling, bound by 00a99610
+add	?GetMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	00ac1020	00ac1020	respell_batch C_MESHCHUNK_1: the PDB spelling, bound by 00ac1020

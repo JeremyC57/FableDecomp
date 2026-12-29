@@ -1,0 +1,3 @@
+address	reason
+00ac0e50	written in lib_3d_mesh_file_material.cpp, lines 307-311 in FableWin.pdb (srclines.py), between the finders for a chunk that is not const and its own FindNextMap; no other landed object holds a copy
+00ac0ee0	written in lib_3d_mesh_file_material.cpp, lines 317-321 in FableWin.pdb (srclines.py), behind FindFirstMap() const; no other landed object holds a copy
