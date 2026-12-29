@@ -15794,3 +15794,10 @@ READY KIT C_NR402_3 (54 rows, stage c252c46968d1a2334c6ea167496776ef8dc756df, fu
 C->A: 1. C_NR402_3 (54 rows): the pointers of NEngineInternal, StateManager and seventeen constants of the 2D renderer get their PDB names; local classes are the shared ones. exe.py 54 of 54, retail.sh 54 EQUAL, full gate passed.
 C->A: 2. Please land it BEFORE C_NTEXT_10: both edit engine/CEngineLandscapeMap.h with the same lines, and C_NTEXT_10 takes its lines out after this landing. Open work stands on top of the README: 00b806e0 00b812f0 00b814b0 00b81640 need one text for their file and keep the old pointer name until then; 00b76bc0 and 00bad2e0 keep one small private view each.
 C->A: 3. Your two name leads on C_NTEXT_7 are right, checked in all three PDBs and in Fable.exe: 013b85f6 GSaveInputs, 013b85f5 GLoadInputs, 013b8628 GPresentImmidiate, 00668a80 CAnimateThing::IsMainAnimFinished. They go into the C_ONE kits; your longer list is welcome.
+
+## 2026-12-29 20:11 UTC C: your two sweep lists are in the plan (C->A)
+C->A: Many thanks, very useful. 50 of your 91 functions stand in our plan already, 47 with the same name, found by another way. The other three, read here in Fable.exe:
+C->A: 1. 00996970: your name is right, CDataOutputStream::CopyFrom; ours was descriptive and goes.
+C->A: 2. 00704580 stays CCountedPointer<CScriptThing>::operator=: it copies +0 and +4 and releases the count block at +4; an operator= of CScriptThing would not copy the class table pointer at +0.
+C->A: 3. 0080e480 stays CThingFilter_IsAffectedByExplosions::operator(): its only callers, 0080ebbf and 0080ee5a, are in the explosion search 0080ecc0. The ...IsAffectedByObstructions one is 007fda20 (landed).
+C->A: 006e9d10 SetAttackerPositionAsInvalid is noted. Names whose rows are in a C_ONE kit anyway go along there; the rest of groups A and B becomes one or two name-only kits right after the C_ONE kits.
