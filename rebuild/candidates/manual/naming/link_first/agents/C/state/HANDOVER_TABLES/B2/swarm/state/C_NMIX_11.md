@@ -37,3 +37,4 @@ STATE: only the build is left; it waits for the order of main. After the build: 
 - 15:57 FINISH agent (third): point 1 of the 16:00 order: proposed goes over in/.
 - 16:11 in/ = proposed; nx11/fin7.sh runs (chkkit nohdr, used copies, --retail; end fin7.done); nx11/tw/run.sh gave TWONAME_OK.txt (7 lines, wrong letter stops); build line sh2/after11.sh (nx11/line6.sh + em11.py), hp.sh, README from nx11/readme.py + fillr.py. Next: fin7 results, ticket, build.
 - 16:21 fin7 good: retail 48, exe 48, pt 48 PASS, 6b 0 clashes / 1 debt, used copies as before, allcopies.txt (only the name of ps_constants differs from the accepted objects), head pairs 1 + control. nx11/take.sh waits for the ticket and builds (log nx11/take.out)
+- 16:51 C_NTEXT_7 took the ticket when C_NHEAD_3 gave it back; take.sh goes on waiting.
