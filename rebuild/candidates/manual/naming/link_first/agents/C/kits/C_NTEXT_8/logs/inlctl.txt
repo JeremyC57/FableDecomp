@@ -1,0 +1,4 @@
+named     00625a20 optimize 0 -> 1
+named     005d92d0 optimize 0 -> 1
+named     fable_containers.h forceinline 66 -> 67
+INLCTL C_NTEXT_8: 3 new inline controls, 0 not named on top

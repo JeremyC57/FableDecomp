@@ -1,0 +1,17 @@
+The destructor ~CCountedPointer<NBBBMaths::CLinearSpline>, run under wine: the home 0x004D76B8 (44 bytes, equal to Fable.exe) and the copy of 0x007F3FB0 (53 bytes; the copy in 0x004DB4D7 has the same bytes). 16 cases: block null or with the count 1, 2, 3, 1000, 0, -1, 0x80000001; data null or set. Every call and every word of pointer and block is written down. The two outputs are the same; here is one.
+data 0 case -1: end(0) obj 0 0 11111111 22222222 block 7 5678 5a5a5a5a;
+data 0 case 0: DeleteFunc(5678) obj 0 1 11111111 22222222 block 0 5678 5a5a5a5a; delete(1) obj 0 1 11111111 22222222 block 0 5678 5a5a5a5a; end(0) obj 0 0 11111111 22222222 block 0 5678 5a5a5a5a;
+data 0 case 1: end(0) obj 0 0 11111111 22222222 block 1 5678 5a5a5a5a;
+data 0 case 2: end(0) obj 0 0 11111111 22222222 block 2 5678 5a5a5a5a;
+data 0 case 3: end(0) obj 0 0 11111111 22222222 block 3e7 5678 5a5a5a5a;
+data 0 case 4: end(0) obj 0 0 11111111 22222222 block ffffffff 5678 5a5a5a5a;
+data 0 case 5: end(0) obj 0 0 11111111 22222222 block fffffffe 5678 5a5a5a5a;
+data 0 case 6: end(0) obj 0 0 11111111 22222222 block 80000000 5678 5a5a5a5a;
+data 1 case -1: end(0) obj 0 0 11111111 22222222 block 7 5678 5a5a5a5a;
+data 1 case 0: DeleteFunc(5678) obj 1234 1 11111111 22222222 block 0 5678 5a5a5a5a; delete(1) obj 1234 1 11111111 22222222 block 0 5678 5a5a5a5a; end(0) obj 0 0 11111111 22222222 block 0 5678 5a5a5a5a;
+data 1 case 1: end(0) obj 0 0 11111111 22222222 block 1 5678 5a5a5a5a;
+data 1 case 2: end(0) obj 0 0 11111111 22222222 block 2 5678 5a5a5a5a;
+data 1 case 3: end(0) obj 0 0 11111111 22222222 block 3e7 5678 5a5a5a5a;
+data 1 case 4: end(0) obj 0 0 11111111 22222222 block ffffffff 5678 5a5a5a5a;
+data 1 case 5: end(0) obj 0 0 11111111 22222222 block fffffffe 5678 5a5a5a5a;
+data 1 case 6: end(0) obj 0 0 11111111 22222222 block 80000000 5678 5a5a5a5a;

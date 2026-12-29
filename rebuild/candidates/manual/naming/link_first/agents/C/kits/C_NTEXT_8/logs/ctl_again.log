@@ -1,0 +1,4 @@
+== second run after three better tests (00439ab0, 00594fdb, 0083c690) and with changed tests of 006359c0 and 00933310
+00439ab0 006359c0 00933310 00594fdb: 23 of 24 caught, 00439ab0 +89 not
+00439ab0 0083c690 after one more case each: 12 of 12 caught
+together with ctl.log: 360 of 380 caught, 8 rows without a place to change
