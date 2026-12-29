@@ -1,0 +1,17 @@
+address	leaf
+0041e6d3	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0042b1a6	??$GetSubDef@VCWeaponDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@Z
+005c3180	?GetActiveProjectileWeaponDamage@CTCInventoryWeapons@@QBEMXZ
+005c770c	?ConstructWeaponDescriptionWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
+006b1a20	?UpdateDayNightAtmosSounds@CAtmosProcess@@AAEXXZ
+006b1d30	?SetAtmosSoundsAsMuted@CAtmosProcess@@QAEX_NM@Z
+006b1f30	?UpdateInsideBuildings@CAtmosProcess@@AAEXXZ
+006ea5f0	?IsTargetOverriddenByAttemptedFacingDirection@CCombatManager@@QBE_NABVCThingCreatureBase@@ABVCThing@@ABVC3DVector@@@Z
+007f53b0	?FrameUpdate@CTCSoundAtmosphere@@UAEXXZ
+007f98e0	?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
+008954a0	?EntityFollowThing@CGameScriptInterface@@UBEXABVCScriptThing@@0M_N@Z
+008c0900	?PerformAction@CCreatureAction_BriarRoseShotFarOutof@@UAEXXZ
+008c4fd0	?CreateBabies@CCreatureAction_ScorpionSummon@@AAEXXZ
+008c89d0	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ
+008f3020	?PerformAction@CCreatureAction_DragonFlight@@UAEXXZ
+008f3100	?PerformAction@CCreatureAction_DragonLandFireball@@UAEXXZ

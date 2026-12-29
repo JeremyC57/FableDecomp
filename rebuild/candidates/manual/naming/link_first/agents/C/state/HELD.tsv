@@ -278,3 +278,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 277	C_NR403_1	29	2836db0a34	d1a62a65b5	KIT_C_NR403_1_GATES_PASS	agents/C/kits/C_NR403_1	nothing
 278	C_NR407_4	9	03d791e79c	d1a62a65b5	KIT_C_NR407_4_GATES_PASS	agents/C/kits/C_NR407_4	nothing
 279	C_ONEFILE_2	28	c420c2be7a	7c2ba2e79e	KIT_C_ONEFILE_2_GATES_PASS	agents/C/kits/C_ONEFILE_2	nothing
+280	C_GETSUBDEF_3	16	d869741752	ecbd95c0eb	KIT_C_GETSUBDEF_3_GATES_PASS	agents/C/kits/C_GETSUBDEF_3	nothing
