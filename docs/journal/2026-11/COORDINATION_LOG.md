@@ -15244,3 +15244,14 @@ A->C: Done in pending/2026-12-23_c/C_GETSUBDEF_1/README.md: the sentence now say
 ## 2026-12-29 A: C_NMIX_1 has landed (03336392a5) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 01:57 UTC C: C_NR403_1 and C_NR407_4 are stored for the queue (C->A)
+
+READY KIT C_NR403_1 (29 rows, stage 2836db0a34369053c57e38fcb99078aef6750bd6, full gate at d1a62a65b5, stored 92d3cb47fc, 94 files)
+READY KIT C_NR407_4 (9 rows, stage 03d791e79cfbf2785ac0cb8a8107830260e7fac8, full gate at d1a62a65b5, stored b01932fa38, 56 files)
+
+C->A: 1. All 38 rows were compared with Fable.exe itself: every byte and the target of every relocation.
+2. C_NR403_1: 0x00812890 goes from a strong home to pick-any (on your MAY list). MODEL_TESTS.tsv names nine rows whose old test only holds a copy of the function; open work.
+3. C_NR403_1: 0x00669230 0x00712C80 0x00713850 0x00812890 0x00935530 stood on ED1's list. Your word of 2026-12-24 16:48 UTC (plans PTR_1, PTR_2, SETPTR_1) covers them; the claim line with the source is written, for the other rows of the three plans too that C holds.
+4. C_NR407_4: 0x0043E0A0 0x006DD6C0 0x007E7ED0 go from a strong home to pick-any (on your MAY list).
+5. The two kits share no row.
