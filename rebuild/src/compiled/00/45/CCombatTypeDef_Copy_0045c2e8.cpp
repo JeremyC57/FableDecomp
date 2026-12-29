@@ -1,17 +1,20 @@
-// CCombatTypeDef::Copy(const CCombatTypeDef&) -- memberwise copy: CParentDefClassBase part, the ring-occupation, combat-sequence and sequence-def vectors, the distance limits, the attack-pattern map and the creature/recoil flags; returns *this
+// CCombatTypeDef::operator=(const CCombatTypeDef&) -- memberwise copy: CParentDefClassBase part, the ring-occupation, combat-sequence and sequence-def vectors, the distance limits, the attack-pattern map and the creature/recoil flags; returns *this
+// Leaf: ??4CCombatTypeDef@@QAEAAV0@ABV0@@Z
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0045C2E8, length 231 bytes.
 // Pragma: #pragma optimize("s", on) -- the def module is size-optimised (every copy goes through eax/al).
 // Callees: CParentDefClassBase::operator= @ 0x00431ED0, vector<long>::operator= @ 0x00454886 (twice),
-//          vector<CCharString>::operator= @ 0x00432EE9, map<ECombatCreatureType,long>::operator= @ 0x0045C3CF
-//          (the landed tree's CRetailTree_0045c442, named after its Copy helper).
+//          vector<CCharString>::operator= @ 0x00432EE9, the _Rb_tree::operator= of std::map<ECombatCreatureType, long> @ 0x0045C3CF.
 // Identity: the catalog label "CParentDefClassBase::operator=" is propagated. Slot 19 (Copy) of
 // CCombatTypeDef's vtable 0x01233744 is the 5-byte `jmp 0x0045C2E8` right before this body. The PDB
 // layout (engine/CCombatTypeDef.h) applies once the retail containers shrink to 12 bytes and the base
 // to 0x3c: PDB +0x40 -> retail +0x3c, and every container after that moves up another 4.
 // Shape: memberwise assignment in declaration order; containers through their out-of-line operator=,
 // scalars as dword/byte moves.
-// NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailTree_0045c442 are now the STLport std::map<ECombatCreatureType, long> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
+// The implicit operator= of std::map (stlport/fable_map.h) is inline and calls the instance's out-of-line _Rb_tree::operator=.
 #include "stlport/fable_map.h"
 #include "engine/ECombatCreatureType.h"
 #pragma pack(push, 1)
@@ -22,27 +25,12 @@
 #include "engine/CParentDefClassBase.h"
 #pragma pack(pop)
 
-struct CLongVector {                    // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);   // 0x00454886
-};
-
-struct CStringVector {                  // retail std::vector<CCharString> (12 bytes)
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    CStringVector& operator=(const CStringVector& other);   // 0x00432EE9
-};
-
-
 class CCombatTypeDef : public CParentDefClassBase { public:   // vtable 0x01233744
-    CLongVector          DefenderCombatRingOccupationNumbers;  // +0x3c
+    std::vector<long>    DefenderCombatRingOccupationNumbers;  // +0x3c
     long                 DefenderWheelOuterRingStartIndex;     // +0x48
     bool                 DefenderWheelAllowAttackerStrafing;   // +0x4c
-    CStringVector        CombatSequence;                       // +0x50
-    CLongVector          CombatSequenceDef;                    // +0x5c
+    std::vector<CCharString> CombatSequence;                       // +0x50
+    std::vector<long>    CombatSequenceDef;                    // +0x5c
     bool                 PreferOuterRing;                      // +0x68
     float                FrontFarLimit;                        // +0x6c
     float                FrontMiddleLimit;                     // +0x70

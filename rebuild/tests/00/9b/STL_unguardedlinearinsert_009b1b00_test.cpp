@@ -1,47 +1,38 @@
-// Behaviour test for 0x009B1B00 __unguarded_linear_insert over 8-byte pair<unsigned, int>: the last element
-// slides left past every larger key (unsigned compare, keys only), carrying its value; the sentinel at [0] stops it.
-#include <cstdio>
-namespace S {
-template <class _T1, class _T2> struct pair {
-    _T1 first; _T2 second;
-    pair() : first(_T1()), second(_T2()) {}
-    pair(const _T1& a, const _T2& b) : first(a), second(b) {}
-    pair(const pair<_T1, _T2>& o) : first(o.first), second(o.second) {}
-};
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
-{
-    _RandomAccessIter __next = __last; --__next;
-    while (__comp(__val, *__next)) { *__last = *__next; __last = __next; --__next; }
-    *__last = __val;
-}
-template <class _RandomAccessIter, class _Tp, class _Compare>
-void __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)
-{
-    for (_RandomAccessIter __i = __first; __i != __last; ++__i)
-        __unguarded_linear_insert(__i, _Tp(*__i), __comp);
-}
-}
-struct SValue8 { int a; int b; };
-template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const S::pair<K, V>& a, const S::pair<K, V>& b) const { return a.first < b.first; }
-};
+// Behaviour test for 0x009B1B00 std::__unguarded_linear_insert over pair<unsigned long, unsigned long>, linked with the row object. The templates are only declared here, so that no copy of the test's own can stand in for the row.
+#include <stdio.h>
+#include <string.h>
 
-typedef S::pair<unsigned int, int> E;
+namespace std {
+template <class A, class B> struct pair { A first; B second; pair() { } pair(const A& a, const B& b) : first(a), second(b) { } pair(const pair& o) : first(o.first), second(o.second) { } };
+template <class I, class T, class C> void __fastcall __unguarded_linear_insert(I last, T value, C compare);
+template <class I, class T, class C> void __fastcall __linear_insert(I first, I last, T value, C compare);
+template <class I, class C> void __fastcall __insertion_sort(I first, I last, C compare);
+template <class I, class T, class C> void __fastcall __unguarded_insertion_sort_aux(I first, I last, T*, C compare);
+template <class I, class T, class S, class C> void __fastcall __introsort_loop(I first, I last, T*, S depth, C compare);
+template <class I, class C> void __fastcall sort(I first, I last, C compare);
+}
+template <class K, class V> class CKeyPairCompareLess { };
+typedef std::pair<unsigned long, unsigned long> E;
+typedef CKeyPairCompareLess<unsigned long, unsigned long> CLess;
+
+static bool Is(const E* a, const unsigned long* keys, const long* values, int n)
+{
+    for (int i = 0; i < n; ++i) if (a[i].first != keys[i] || (long)a[i].second != values[i]) return false;
+    return true;
+}
+
 int main()
 {
-    E a[5];
-    unsigned int k[5] = { 1u, 5u, 9u, 0x80000000u, 3u };
-    for (int i = 0; i < 5; ++i) { a[i].first = k[i]; a[i].second = (int)(100 + i); }
-    S::__unguarded_linear_insert(a + 4, E(a[4]), CKeyPairCompareLess<unsigned int, int>());
-    unsigned int ek[5] = { 1u, 3u, 5u, 9u, 0x80000000u };
-    int ev[5] = { 100, 104, 101, 102, 103 };
-    for (int i = 0; i < 5; ++i)
-        if (a[i].first != ek[i] || (int)a[i].second != ev[i]) { std::printf("009b1b00_TEST FAIL\n"); return 1; }
-    // equal key: stops (strict less), stays put
-    E b[3]; b[0] = E(2u, (int)7); b[1] = E(4u, (int)8); b[2] = E(4u, (int)9);
-    S::__unguarded_linear_insert(b + 2, E(b[2]), CKeyPairCompareLess<unsigned int, int>());
-    if (b[1].second != (int)8 || b[2].second != (int)9) { std::printf("009b1b00_TEST FAIL\n"); return 1; }
-    std::printf("009b1b00_TEST PASS\n");
+    int bad = 0;
+    E a[7] = { E(0, 100), E(2, 1), E(4, -2), E(6, 3), E(0x90000000ul, 4), E(77, 5), E(88, 6) };
+    std::__unguarded_linear_insert(a + 5, E(4, 9), CLess());       // goes behind the equal key; the old a[5] is overwritten
+    { unsigned long k[7] = { 0, 2, 4, 4, 6, 0x90000000ul, 88 }; long v[7] = { 100, 1, -2, 9, 3, 4, 6 }; if (!Is(a, k, v, 7)) bad |= 1; }
+    std::__unguarded_linear_insert(a + 6, E(0x90000001ul, 7), CLess());   // the largest key, unsigned: only the last place is written
+    { unsigned long k[7] = { 0, 2, 4, 4, 6, 0x90000000ul, 0x90000001ul }; long v[7] = { 100, 1, -2, 9, 3, 4, 7 }; if (!Is(a, k, v, 7)) bad |= 2; }
+    E b[3] = { E(1, 1), E(9, 2), E(0, 0) };
+    std::__unguarded_linear_insert(b + 2, E(3, 3), CLess());
+    { unsigned long k[3] = { 1, 3, 9 }; long v[3] = { 1, 3, 2 }; if (!Is(b, k, v, 3)) bad |= 4; }
+    if (bad) { printf("009b1b00_TEST FAIL %d\n", bad); return 1; }
+    printf("009b1b00_TEST PASS\n");
     return 0;
 }

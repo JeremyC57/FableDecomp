@@ -1,8 +1,11 @@
-#include "fable_texture_lifecycle.h"
-#include "fable_pixel_format_table.h"
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_COLOURDEPTH
+// CPixelFormat::GetColourDepth, retail PC 0x009E3820: the bit depth of the format's entry in GD3DFormats.
+// Leaf: ?GetColourDepth@CPixelFormat@@QBEKXZ
+// Name and const: Ego_r.pdb and FableWin.pdb, lib_pixel_format.obj; CD3DFormatInfo::BitDepth is at +0x08.
+#include "engine/CPixelFormat.h"
 
-fable_u32 CPixelFormatByteLengthView::GetColourDepth() const
+unsigned long CPixelFormat::GetColourDepth() const
 {
-    return static_cast<fable_u32>(
-        g_FablePixelFormatTable[value00].colourDepth08);
+    return GD3DFormats[FormatIndex].BitDepth;
 }

@@ -1,5 +1,5 @@
 // CFrontEndDef::operator=(const CFrontEndDef&) -- def copy with the whole base chain inlined: CDefClassBase (root base, PDefManager, GlobalIndex, three flag bits), CParentDefClassBase (InstantiationName, SubDefInfoMap), then the front-end fields
-// Leaf: ??4CFrontEndDef
+// Leaf: ??4CFrontEndDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00432E60, 137 bytes.
 // Identity: reached through the `jmp` thunk at 0x00432E50 in slot 19 of vtable 0x01230FBC = CFrontEndDef
 //   (rtti-vtables.tsv); the manifest label "operator=" (module CThingBuildingDef) is propagated.
@@ -14,78 +14,25 @@
 // Shape: this function sits in the CDefClassBase TU (next to the out-of-line copy at 0x00431F10), so the implicit
 //   CDefClassBase assignment is inlined here too: the root call, two dwords, then each 1-bit field copied as
 //   `x ^ ((x ^ y) & mask)`; CParentDefClassBase and CVectorMap implicit assignments follow inline.
-#include "fable_compiler.h"
-// NF104 (q6235): the root's member copy 0x00431F60 is CResource::operator= (FableWin.pdb ??4CResource@@QAEAAV0@ABV0@@Z; engine/CResource.h
-//   FABLE_RETAIL_CRESOURCE_ASSIGN, the landed self row's leaf); the row's CDefPointeeBase model now derives from the shared CResource
-//   (0x1C: CIVCountedPointeeBase vptr + IVRefCount, then the five resource words) instead of carrying the copy itself.
+// Base classes from the shared headers (2026-12-28): engine/CResource.h, CDefClassBase.h, CParentDefClassBase.h and CVectorMap.h, with the switches of the landed
+//   0x004321F0 of the same unit. The class of the row itself keeps its small declaration, because the shared one leaves operator= to the compiler
+//   (it is compiler-generated in the PDBs) and the function would then be inline.
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_CVECTORMAP_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_PDCB_FORCEINLINE_ASSIGN
+#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
 #define FABLE_RETAIL_CRESOURCE_ASSIGN
-#include "engine/CResource.h"
-#pragma pack(push, 1)
-class CDefPointeeBase : public CResource { public:              // 28-byte polymorphic root of CDefClassBase
-};
-
-class CDefinitionManager;
-
-class CDefClassBase : public CDefPointeeBase { public:
-    CDefinitionManager* PDefManager;                    // +0x1c
-    unsigned long GlobalIndex;                          // +0x20
-    unsigned char Setup : 1;                            // +0x24 bit 0
-    unsigned char Template : 1;                         // +0x24 bit 1
-    unsigned char DefaultValsApplied : 1;               // +0x24 bit 2
-    FABLE_FORCEINLINE CDefClassBase& operator=(const CDefClassBase& other)
-    {
-        CDefPointeeBase::operator=(other);
-        PDefManager = other.PDefManager;
-        GlobalIndex = other.GlobalIndex;
-        Setup = other.Setup;
-        Template = other.Template;
-        DefaultValsApplied = other.DefaultValsApplied;
-        return *this;
-    }
-};
-#pragma pack(pop)
-
-template<class T> struct CRetailVector {                // begin/end/capacity
-    T* m_first; T* m_last; T* m_end;
-    CRetailVector& operator=(const CRetailVector& other);
-};
-
-struct CKeyPairCompareLess {};
-
-template<class K, class V> class CVectorMap { public:          // retail: 14 bytes
-    CRetailVector<V>    m_vector;                       // +0x00
-    CKeyPairCompareLess m_compare;                      // +0x0c (empty)
-    bool                m_sorted;                       // +0x0d
-    FABLE_FORCEINLINE CVectorMap& operator=(const CVectorMap& other)
-    {
-        m_vector = other.m_vector;
-        m_compare = other.m_compare;
-        m_sorted = other.m_sorted;
-        return *this;
-    }
-};
-
-class CDefString { public: long TablePos; };
-struct CSubDefInfo;
-class CCharString { public: void* m_pStringData; };
-
-#pragma pack(push, 1)
-class CParentDefClassBase : public CDefClassBase { public:
-    CDefString                             InstantiationName;   // +0x25
-    CVectorMap<unsigned long, CSubDefInfo> SubDefInfoMap;       // +0x29
-    FABLE_FORCEINLINE CParentDefClassBase& operator=(const CParentDefClassBase& other)
-    {
-        CDefClassBase::operator=(other);
-        InstantiationName = other.InstantiationName;
-        SubDefInfoMap = other.SubDefInfoMap;
-        return *this;
-    }
-};
-#pragma pack(pop)
+#define FABLE_PDCB_TYPED_MEMBERS
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#include "engine/CParentDefClassBase.h"
 
 class CFrontEndDef : public CParentDefClassBase { public:
-    CRetailVector<CCharString> vAttractModeMovie;       // +0x3c
+    std::vector<CCharString> vAttractModeMovie;       // +0x3c
     long ErrorMessageBackgroundGraphic;                 // +0x48
     long ButtonABigGraphic;                             // +0x4c
     long ButtonBBigGraphic;                             // +0x50

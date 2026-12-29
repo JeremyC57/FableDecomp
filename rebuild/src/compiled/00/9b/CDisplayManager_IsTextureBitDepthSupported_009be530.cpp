@@ -1,40 +1,26 @@
-// CDisplayManager::IsTextureBitDepthSupported  (VC7.1 __fastcall, returns bool)
-//
-// Walks a global mode/format table (records of stride 0x24 = 9 dwords). The
-// exported symbol points at record 0's "key" field; the "flag" and "payload"
-// fields sit 4 and 8 bytes behind it. For each record whose flag == 2 and whose
-// key matches the requested format, it queries the D3D device (vtable slot 10)
-// to test whether that surface/back-buffer combination is supported; a
-// non-negative HRESULT means yes. The list terminates when the next record's
-// key field is -1.
-extern int g_bitDepthTable[];  // symbol == &record0.key
+// CDisplayManager::IsTextureBitDepthSupported(unsigned long bit_depth) -- is there an RGBA format of this bit depth that the device takes for a texture in the current display mode?
+// Leaf: ?IsTextureBitDepthSupported@CDisplayManager@@QAE_NK@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009BE530, 96 bytes. Walks GD3DFormats 0x0129BA40 (records of 0x24 bytes) to the record whose
+// BitDepth is -1; for each record of type PF_TYPE_RGBA with the asked depth it calls IDirect3D9::CheckDeviceFormat (slot 10).
+// The class is engine/CDisplayManager.h (switch FABLE_RETAIL_CDISPLAYMANAGER_TEXTURE_BIT_DEPTH declares the member).
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CDISPLAYMANAGER_TEXTURE_BIT_DEPTH
+#define FABLE_RETAIL_CPIXELFORMAT
+#define FABLE_RETAIL_CPIXELFORMAT_SIGNED
+#define FABLE_RETAIL_CPIXELFORMAT_COLOURDEPTH
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTEXTURE
+#include "fable_string.h"
+#include "engine/CD3DFormatInfo.h"
+#include "engine/IDirect3D9.h"
+#include "engine/CDisplayManager.h"
 
-class CDisplayManager { public:
-    char  pad0[0x54];
-    void* dev;                 // +0x54  D3D device wrapper
-    char  pad1[0x04];
-    int   field5c;             // +0x5c
-    int   field60;             // +0x60
-    char  pad2[0x1c4 - 0x64];
-    int   field1c4;            // +0x1c4
-    bool  IsTextureBitDepthSupported(unsigned long fmt);
-};
-
-bool CDisplayManager::IsTextureBitDepthSupported(unsigned long fmt)
+bool CDisplayManager::IsTextureBitDepthSupported(unsigned long bit_depth)
 {
-    if (g_bitDepthTable[0] != -1) {
-        int* p = g_bitDepthTable;
-        do {
-            if (p[-1] == 2 && fmt == p[0]) {
-                void*  dev = this->dev;
-                void** vt  = *(void***)dev;
-                int r = ((int(__stdcall*)(void*,int,int,int,int,int,int))vt[10])(
-                    dev, this->field60, this->field5c, this->field1c4, 0, 3, p[-2]);
-                if (r >= 0)
-                    return true;
-            }
-            p += 9;
-        } while (p[0] != -1);
-    }
+    for (const CD3DFormatInfo* info = GD3DFormats; info->BitDepth != -1; ++info)
+        if (info->PFType == PF_TYPE_RGBA && bit_depth == info->BitDepth && D3D->CheckDeviceFormat(D3DDeviceCaps.AdapterOrdinal, D3DDeviceCaps.DeviceType, CurrentMode.Format, 0, 3 /* D3DRTYPE_TEXTURE */, info->D3DFormat) >= 0)
+            return true;
     return false;
 }

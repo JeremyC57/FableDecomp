@@ -1,0 +1,8 @@
+selection	2	2	same
+size	71	71	same
+value	0	0	same
+bytes	c8912052e91dde95b9b1133ae26ffe2684511b1d	c8912052e91dde95b9b1133ae26ffe2684511b1d	same
+relocs	2	2	same
+  reloc	+f	type 20	_malloc
+  reloc	+32	type 20	??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z
+IDENTICAL

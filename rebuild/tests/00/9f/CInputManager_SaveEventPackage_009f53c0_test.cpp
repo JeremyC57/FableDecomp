@@ -1,94 +1,55 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
+// Behaviour test for 0x009F53C0 CInputManager::SaveEventPackage(), linked with the row object.
+// The row is called through its linker name on raw storage; what it calls is a function of the test.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-static int g_dtors, g_saves, g_checksums;
-static long g_savedTime, g_savedC4, g_savedCount, g_firstType;
-static float g_savedMouse[2], g_savedJoy[2];
+struct SPackage { char* Events[3]; long TimeStamp; long Checksum[4]; float Mouse[2]; float Joystick[2]; };      // CInputEventPackage, 0x30 bytes
+static long g_manager[0x80 / 4];
+static char g_copies[4][0x34];                                                   // CInputEvent has 0x34 bytes
+static int g_copied = 0, g_saves = 0, g_checksums = 0, g_unevents = 0, g_frees = 0, g_wrong = 0;
+static SPackage g_saved;
+extern "C" void* __fastcall CopyEvents(char** self, void*, char** other) { ++g_copied; if (other != (char**)(g_manager + 0x10 / 4)) ++g_wrong; self[0] = g_copies[0]; self[1] = self[2] = g_copies[0] + (other[1] - other[0]); return self; }
+extern "C" void __fastcall Save(const SPackage* self, void*, void* file) { ++g_saves; g_saved = *self; if (file != g_manager + 0x60 / 4 || g_unevents) ++g_wrong; }
+extern "C" unsigned long __fastcall InternalChecksum(void* self) { ++g_checksums; if (self != g_manager || g_copied) ++g_wrong; return 0xC0FFEE; }
+extern "C" void __fastcall Unevent(void* self) { if (self != g_copies[g_unevents]) ++g_wrong; ++g_unevents; }
+extern "C" void __cdecl free(void* block) { if (block == g_copies[0]) ++g_frees; }
+static void __fastcall WrongSlot(void*) { ++g_wrong; }
+static void __fastcall MousePos(void*, void*, float* out) { out[0] = 320.5f; out[1] = 240.25f; }                  // CMouse slot 1
+static float __fastcall AxisX(void*) { return 0.25f; }                          // CJoystick slot 3
+static float __fastcall AxisY(void*) { return -0.75f; }                         // CJoystick slot 4
+static void* g_mouse_table[3] = { (void*)WrongSlot, (void*)MousePos, (void*)WrongSlot };
+static void* g_joystick_table[6] = { (void*)WrongSlot, (void*)WrongSlot, (void*)WrongSlot, (void*)AxisX, (void*)AxisY, (void*)WrongSlot };
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?SaveEventPackage@CInputManager@@IAEXXZ")
+#pragma comment(linker, "/alternatename:??1CInputEvent@@QAE@XZ=@Unevent@4")
+#pragma comment(linker, "/alternatename:??0?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAE@ABV01@@Z=@CopyEvents@12")
+#pragma comment(linker, "/alternatename:?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z=@Save@12")
+#pragma comment(linker, "/alternatename:?CalculateInternalChecksum@CInputManager@@QBEKXZ=@InternalChecksum@4")
 
-class CAFile { public: int id; };
-class C2DVector { public: float X, Y; C2DVector(float x, float y) : X(x), Y(y) {} };
-class CChecksum { public: long Checksum1, Checksum2, Checksum3, Checksum4; };
-class CInputEvent { public: long type; unsigned char _body[0x30]; ~CInputEvent() { ++g_dtors; } };
+#define CHECK(x) if (!(x)) { printf("009f53c0_TEST FAIL: %s\n", #x); return 1; }
 
-template <class T> inline void _Destroy(T* first, T* last) { for (; first != last; ++first) first->~T(); }
-template <class T>
-struct vector {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    vector(const vector& other)
-    {
-        size_t n = other._M_finish - other._M_start;
-        _M_start = n ? (T*)std::malloc(n * sizeof(T)) : 0;
-        for (size_t i = 0; i < n; ++i) std::memcpy((void*)(_M_start + i), (const void*)(other._M_start + i), sizeof(T));
-        _M_finish = _M_end_of_storage = _M_start + n;
-    }
-    ~vector() { _Destroy(_M_start, _M_finish); if (_M_start) std::free(_M_start); }
-};
-class CMouse { public: float x, y; void GetPosition(C2DVector& p) { p.X = x; p.Y = y; } };
-class CJoystick { public: float x, y; float GetAxisX() { return x; } float GetAxisY() { return y; } };
-struct CCountedJoystick { CJoystick* P; void* Count; CJoystick* operator->() const { return P; } CJoystick* Get() const { return P; } };
-struct CJoystickVector { CCountedJoystick* _M_start; CCountedJoystick* _M_finish; CCountedJoystick* _M_end_of_storage;
-    CCountedJoystick& operator[](unsigned int n) { return *(_M_start + n); } };
+static void Run() { g_copied = g_saves = g_checksums = g_unevents = g_frees = 0; Row(g_manager); }
 
-class CInputEventPackage { public:
-    vector<CInputEvent> Events; long TimeStamp; CChecksum Checksum; C2DVector MousePos; C2DVector JoystickPos;
-    CInputEventPackage(const vector<CInputEvent>& events, long timeStamp, const CChecksum& checksum,
-                       const C2DVector& mousePos, const C2DVector& joystickPos)
-        : Events(events), TimeStamp(timeStamp), Checksum(checksum), MousePos(mousePos), JoystickPos(joystickPos) {}
-    void Save(CAFile& file)
-    {
-        if (file.id != 9) return;
-        ++g_saves; g_savedTime = TimeStamp; g_savedC4 = Checksum.Checksum4; g_savedCount = (long)(Events._M_finish - Events._M_start);
-        g_firstType = g_savedCount ? Events._M_start->type : -1;
-        g_savedMouse[0] = MousePos.X; g_savedMouse[1] = MousePos.Y; g_savedJoy[0] = JoystickPos.X; g_savedJoy[1] = JoystickPos.Y;
-    }
-};
-class CInputManager { public:
-    vector<CInputEvent> EventStore; long NoStoredEvents; CMouse* PMouse; CJoystickVector PJoysticks;
-    CChecksum Checksum; long TimeStamp; CAFile PackageFile;
-    long CalculateInternalChecksum() { ++g_checksums; return 1234 + NoStoredEvents; }
-    void SaveEventPackage()
-    {
-        if (NoStoredEvents == 0)
-            return;
-        C2DVector mousePos(0.0f, 0.0f);
-        C2DVector joystickPos(0.0f, 0.0f);
-        if (PMouse)
-            PMouse->GetPosition(mousePos);
-        if (PJoysticks[0].Get()) {
-            joystickPos.X = PJoysticks[0]->GetAxisX();
-            joystickPos.Y = PJoysticks[0]->GetAxisY();
-        }
-        Checksum.Checksum4 = CalculateInternalChecksum();
-        CInputEventPackage package(EventStore, TimeStamp, Checksum, mousePos, joystickPos);
-        package.Save(PackageFile);
-    }
-};
-static int Fail(int n) { std::printf("009f53c0_TEST FAIL %d\n", n); return 1; }
 int main()
 {
-    CInputEvent* store = (CInputEvent*)std::malloc(3 * sizeof(CInputEvent));
-    for (int i = 0; i < 3; ++i) store[i].type = 10 + i;
-    CJoystick joy = { 0.25f, -0.5f }; CCountedJoystick slots[1] = { { &joy, 0 } };
-    CMouse mouse = { 320.0f, 240.0f };
-    CInputManager m; m.EventStore._M_start = store; m.EventStore._M_finish = m.EventStore._M_end_of_storage = store + 3;
-    m.NoStoredEvents = 3; m.PMouse = &mouse; m.PJoysticks._M_start = slots; m.PJoysticks._M_finish = m.PJoysticks._M_end_of_storage = slots + 1;
-    m.Checksum.Checksum1 = 1; m.Checksum.Checksum2 = 2; m.Checksum.Checksum3 = 3; m.Checksum.Checksum4 = 0;
-    m.TimeStamp = 77; m.PackageFile.id = 9;
-    m.SaveEventPackage();
-    if (g_saves != 1 || g_savedTime != 77 || g_savedC4 != 1237 || m.Checksum.Checksum4 != 1237 || g_savedCount != 3 || g_firstType != 10) return Fail(1);
-    if (g_savedMouse[0] != 320.0f || g_savedMouse[1] != 240.0f || g_savedJoy[0] != 0.25f || g_savedJoy[1] != -0.5f) return Fail(2);
-    if (g_dtors != 3) return Fail(3);                       // the package's copies destroyed
-    m.PMouse = 0; slots[0].P = 0;                          // no devices: both positions stay zero
-    m.SaveEventPackage();
-    if (g_saves != 2 || g_savedMouse[0] != 0.0f || g_savedMouse[1] != 0.0f || g_savedJoy[0] != 0.0f || g_savedJoy[1] != 0.0f || g_dtors != 6) return Fail(4);
-    m.NoStoredEvents = 0;                                  // nothing stored: no checksum, no save
-    m.SaveEventPackage();
-    if (g_saves != 2 || g_checksums != 2) return Fail(5);
-    m.EventStore._M_start = m.EventStore._M_finish = 0;
-    std::free(store);
-    std::printf("009f53c0_TEST PASS\n");
+    static char events[3][0x34]; static void* mouse[1] = { g_mouse_table }; static void* joystick[1] = { g_joystick_table };
+    void* joysticks[4] = { joystick, 0, 0, 0 };                                  // CCountedPointer<CJoystick>[2]
+    g_manager[0x10 / 4] = (long)events[0]; g_manager[0x14 / 4] = (long)(events[0] + sizeof events); g_manager[0x18 / 4] = g_manager[0x14 / 4];
+    g_manager[0x24 / 4] = (long)mouse; g_manager[0x2c / 4] = (long)joysticks; g_manager[0x30 / 4] = (long)(joysticks + 4);
+    g_manager[0x3c / 4] = 101; g_manager[0x40 / 4] = 102; g_manager[0x44 / 4] = 103; g_manager[0x48 / 4] = 104; g_manager[0x5c / 4] = 777;
+
+    Run();                                                                       // NoStoredEvents is 0
+    CHECK(g_copied + g_saves + g_checksums + g_frees == 0 && g_manager[0x48 / 4] == 104);
+    g_manager[0x1c / 4] = 3;
+    Run();
+    CHECK(g_copied == 1 && g_saves == 1 && g_checksums == 1 && g_unevents == 3 && g_frees == 1 && g_wrong == 0);
+    CHECK(g_saved.Events[0] == g_copies[0] && g_saved.Events[1] == g_copies[3] && g_saved.TimeStamp == 777);
+    CHECK(g_saved.Checksum[0] == 101 && g_saved.Checksum[1] == 102 && g_saved.Checksum[2] == 103 && g_saved.Checksum[3] == 0xC0FFEE && g_manager[0x48 / 4] == 0xC0FFEE);
+    CHECK(g_saved.Mouse[0] == 320.5f && g_saved.Mouse[1] == 240.25f && g_saved.Joystick[0] == 0.25f && g_saved.Joystick[1] == -0.75f);
+    g_manager[0x24 / 4] = 0; joysticks[0] = 0;                                   // no mouse, no joystick: zero positions
+    Run();
+    CHECK(g_saves == 1 && g_saved.Mouse[0] == 0.0f && g_saved.Mouse[1] == 0.0f && g_saved.Joystick[0] == 0.0f && g_saved.Joystick[1] == 0.0f && g_wrong == 0);
+    printf("009f53c0_TEST PASS\n");
     return 0;
 }

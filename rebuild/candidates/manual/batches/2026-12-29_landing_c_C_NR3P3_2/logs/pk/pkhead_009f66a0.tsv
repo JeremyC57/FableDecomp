@@ -1,0 +1,12 @@
+# leaf ??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCInputEvent@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCInputEvent@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCInputEvent@@@std@@QAEPAVCInputEvent@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCInputEvent@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCInputEvent@@V1@@std@@YAXPAVCInputEvent@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@VCInputEvent@@@std@@QBE?AV?$allocator@VCInputEvent@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCInputEvent@@@std@@QAE@ABV?$allocator@VCInputEvent@@@1@PAVCInputEvent@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??$__uninitialized_copy@PBVCInputEvent@@PAV1@@std@@YAPAVCInputEvent@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@VCInputEvent@@@std@@QAE@IABV?$allocator@VCInputEvent@@@1@@Z

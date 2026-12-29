@@ -27,6 +27,12 @@ class CAFile;
 class CInputEventPackage {
 public:
     CInputEventPackage(CAFile& file);                        // 0x009F5690 ??0CInputEventPackage@@QAE@AAVCAFile@@@Z
+#ifdef FABLE_RETAIL_CINPUTEVENTPACKAGE_SAVE
+    // Opt-in (row 0x009F53C0 CInputManager::SaveEventPackage): the constructor from the parts, expanded there, and Save, called there. No layout change.
+    CInputEventPackage(const std::vector<CInputEvent>& events, long time_stamp, const CChecksum& checksum, const C2DVector& mouse_pos, const C2DVector& joystick_pos)
+        : Events(events), TimeStamp(time_stamp), Checksum(checksum), MousePos(mouse_pos), JoystickPos(joystick_pos) { }
+    void Save(CAFile& file);                                 // 0x009F52A0
+#endif
     std::vector<CInputEvent> Events;                         // +0x00
     long                     TimeStamp;                      // +0x0c
     CChecksum                Checksum;                       // +0x10
@@ -34,11 +40,11 @@ public:
     C2DVector                JoystickPos;                    // +0x28
 };
 
-FABLE_STATIC_ASSERT(sizeof(CInputEventPackage) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, TimeStamp) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Checksum) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, MousePos) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, JoystickPos) == 0x28);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CInputEventPackage) == 0x30);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CInputEventPackage, TimeStamp) == 0xc);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CInputEventPackage, Checksum) == 0x10);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CInputEventPackage, MousePos) == 0x20);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CInputEventPackage, JoystickPos) == 0x28);
 #else
 #pragma pack(push, 1)
 class CInputEventPackage {
@@ -56,17 +62,17 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CInputEventPackage) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Events) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, TimeStamp) == 0xc);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Checksum_Checksum1) == 0x10);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Checksum_Checksum2) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Checksum_Checksum3) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, Checksum_Checksum4) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, MousePos_X) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, MousePos_Y) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, JoystickPos_X) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CInputEventPackage, JoystickPos_Y) == 0x2c);
+FABLE_STATIC_ASSERT_AT(59, sizeof(CInputEventPackage) == 0x30);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CInputEventPackage, Events) == 0x0);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CInputEventPackage, TimeStamp) == 0xc);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CInputEventPackage, Checksum_Checksum1) == 0x10);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CInputEventPackage, Checksum_Checksum2) == 0x14);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CInputEventPackage, Checksum_Checksum3) == 0x18);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CInputEventPackage, Checksum_Checksum4) == 0x1c);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CInputEventPackage, MousePos_X) == 0x20);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CInputEventPackage, MousePos_Y) == 0x24);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CInputEventPackage, JoystickPos_X) == 0x28);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CInputEventPackage, JoystickPos_Y) == 0x2c);
 
 #endif // FABLE_RETAIL_CINPUTEVENTPACKAGE
 

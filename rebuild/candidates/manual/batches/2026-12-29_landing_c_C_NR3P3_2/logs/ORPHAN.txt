@@ -1,0 +1,51 @@
+orphan check: 46 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13618 live self addresses added)
+orphan check: 46 symbols lose their last address
+orphan check: 44171 landed candidate objects
+orphan check: preprocessor cache 47635 hits, 886 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43574 hits (4350 of them thin rows read from their unit), 597 compiled ($S/orphan_cache)
+  ??$_Destroy@U__false_type@std@@@std@@YIXPAVCDialogueLayerDef@NSpeechGainManager@@0ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCInputEvent@@@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCInputEvent@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement60_0082cac0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$CRetailVector@UCSubDefInfo@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$CRetailVector@VCCharString@@@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CDialogueLayerVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CLongVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailVector_CCharString@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CRetailVector_long@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CStringVector@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AssignBase@BaseDef@@QAEPAU1@PBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CalcByteLength@CTexture@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CalcByteLength@CTexturePreallocatedView@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_DataBankTextEntry_009ca660@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetColourDepth@CPixelFormatByteLengthView@@QBEIXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Initialise@CPixelFormatByteLengthView@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseFromPreallocatedTexture@CTexturePreallocatedView@@QAE_NPAUFableLifecycleTexture@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Inner_008aeac0@@YIXVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement60_0082cac0@@QAEXPAUCElement60_0082cac0@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_009b56f0@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_009b69a0@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_SElement8_009b56f0@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_SElement8_009b69a0@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_009b7ed0@@YIXPAUSElement8@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_009b7fa0@@YIXPAUSElement8@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_009b46b0@@YIXPAUSElement8@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_009b5920@@YIXPAUSElement8@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement60_0082cac0_0082cea0@CRetailVector_CElement60_0082cac0@@QAEXABUCElement60_0082cac0@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement8_009b8520@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement8_009b85a0@@YIXPAUSElement8@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_009b2d40@@YIXPAUSElement8@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_009b2db0@@YIXPAUSElement8@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy@@YIXPAVCDataBankTextEntry@NGameText@@0ABU_Allocator_tag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@IAEPAVCDialogueLayerDef@NSpeechGainManager@@IPAV34@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_allocate_and_copy@?$vector@VCDialogueLayerDef@NSpeechGainManager@@U?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEPAVCDialogueLayerDef@NSpeechGainManager@@IPBV34@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_clear@?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@IAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAVCDataBankGroupEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@@YIPAVCDataBankTextEntry@NGameText@@PBV12@0PAV12@ABUrandom_access_iterator_tag@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_FablePixelFormatTable@@3PAUFablePixelFormatRecord@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_PixelFormatTable@@3PAUCPixelFormatInfo@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_bitDepthTable@@3PAHA: 0 landed objects define or reference it, 0 not cleared
+  ?g_formatCursor@@3PAHA: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCDisplayModeDesc@@@std@@_N@2@ABVCDisplayModeDesc@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$_Rb_tree@W4ESurfaceMultisampleType@@W41@U?$_Identity@W4ESurfaceMultisampleType@@@std@@U?$less@W4ESurfaceMultisampleType@@@3@V?$allocator@W4ESurfaceMultisampleType@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4ESurfaceMultisampleType@@@std@@_N@2@ABW4ESurfaceMultisampleType@@@Z: 0 landed objects define or reference it, 0 not cleared

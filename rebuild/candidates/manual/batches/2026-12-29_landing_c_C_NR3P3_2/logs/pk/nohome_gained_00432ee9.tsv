@@ -1,0 +1,4 @@
+??$_Construct@VCCharString@@V1@@std@@YAXPAVCCharString@@ABV1@@Z
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??$copy@PBVCCharString@@PAV1@@std@@YAPAVCCharString@@PBV1@0PAV1@@Z
+??$uninitialized_copy@PBVCCharString@@PAV1@@std@@YAPAVCCharString@@PBV1@0PAV1@@Z

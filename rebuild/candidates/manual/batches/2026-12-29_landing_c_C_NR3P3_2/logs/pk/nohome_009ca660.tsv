@@ -1,0 +1,5 @@
+??4?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEAAV0@ABV0@@Z
+??4CDataBankTextEntry@NGameText@@QAEAAV01@ABV01@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

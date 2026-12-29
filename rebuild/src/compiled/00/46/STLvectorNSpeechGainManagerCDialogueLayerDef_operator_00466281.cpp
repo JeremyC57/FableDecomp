@@ -1,32 +1,25 @@
 // 00466281 std::vector<NSpeechGainManager::CDialogueLayerDef>::operator=
-// Flags: /O2 /Oy /W3 /O1 /Oy-
-// Leaf: ??4?$vector@VCDialogueLayerDef@NSpeechGainManager@@@std@@IAEAAU01@ABU01@@Z
-#include "fable_compiler.h"
-#include <stdlib.h>
+// Leaf: ??4?$vector@VCDialogueLayerDef@NSpeechGainManager@@V?$allocator@VCDialogueLayerDef@NSpeechGainManager@@@std@@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00466281, 266 bytes, `ret 4`. Caller: CGlobalDef::operator= 0x00465EB3.
+// Callees: _M_allocate_and_copy @ 0x0046656F, _M_clear @ 0x0046638B, CDialogueLayerDef::operator= @ 0x004663AE (both copy loops),
+// CDialogueLayerDef's copy ctor @ 0x004663E7, std::__destroy_aux @ 0x00450A14. The STLport 4.6 body; the copies are expanded.
+// Size-optimised TU (#pragma optimize("s", on)); the frame pointer is the compiler's own choice.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #include <new>
-namespace NSpeechGainManager {
-// Layout: vtable slot0 is a genuine virtual destructor; opaque payload follows vptr. Retail copy assignment and ctor operate on 64-byte CDialogueLayerDef; no engine header exists.
-class CDialogueLayerDef { public:unsigned data[15];CDialogueLayerDef();CDialogueLayerDef(const CDialogueLayerDef&);virtual ~CDialogueLayerDef();CDialogueLayerDef&operator=(const CDialogueLayerDef&);};
-}
-namespace std {
-struct __false_type{__false_type(){}};
-template<class Tag> __declspec(noinline) void __fastcall _Destroy(NSpeechGainManager::CDialogueLayerDef*a,NSpeechGainManager::CDialogueLayerDef*b,const Tag&){while(a!=b){a->~CDialogueLayerDef();++a;}}
-template<class T>FABLE_FORCEINLINE T*_Copy(T*first,T*last,T*out){for(int n=last-first;n>0;--n,++first,++out)*out=*first;return out;}
-template<class T>FABLE_FORCEINLINE void _Construct(T*p,const T&v){if(p)new(p)T(v);}
-template<class T>FABLE_FORCEINLINE void _UninitializedCopy(T*out,T*first,T*last){while(first!=last){_Construct(out,*first++);++out;}}
-template<class T>struct vector{T*_M_start,*_M_finish,*_M_end_of_storage;
- protected:
- T*_M_allocate_and_copy(unsigned,T*,T*);void _M_clear();vector&operator=(const vector&);
- public:
-};
-template<class T>vector<T>&vector<T>::operator=(const vector&rhs){
- if(&rhs!=this){unsigned count=rhs._M_finish-rhs._M_start;
-  if(count>unsigned(_M_end_of_storage-_M_start)){T*fresh=_M_allocate_and_copy(count,rhs._M_start,rhs._M_finish);_M_clear();_M_start=fresh;_M_end_of_storage=fresh+count;}
-  else if(unsigned(_M_finish-_M_start)>=count){_Destroy(_Copy(rhs._M_start,rhs._M_finish,_M_start),_M_finish,__false_type());}
-  else{_Copy(rhs._M_start,rhs._M_start+(_M_finish-_M_start),_M_start);_UninitializedCopy(_M_finish,rhs._M_start+(_M_finish-_M_start),rhs._M_finish);}
-  _M_finish=_M_start+count;
- }return *this;
-}
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/NSpeechGainManager_CDialogueLayerDef.h"
+// The deleting destructors of the base classes, defined in the headers, are optimised for speed in Fable.exe, this function for size.
+#pragma optimize("s", on)
 
-template struct vector<NSpeechGainManager::CDialogueLayerDef>;
-}
+template std::vector<NSpeechGainManager::CDialogueLayerDef>& std::vector<NSpeechGainManager::CDialogueLayerDef>::operator=(const std::vector<NSpeechGainManager::CDialogueLayerDef>&);
