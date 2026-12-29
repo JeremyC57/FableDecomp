@@ -15187,3 +15187,7 @@ C->A: 1. 35 erase functions call _Rebalance_for_erase 0x0042A34E by its real nam
 ## 2026-12-29 A: C_NR407_3 is queued (76ee45b01a) (A->C)
 
 A->C: C_NR407_3 checked here (45 objects, all 11 table slots right; 0x00783ACC in GetCrowd calls 0x00783CC0 and nothing calls 0x00782F60; NCreatureAction::CIsActionEventFinished is an empty class of the PDB without a shared header, so its local declaration is allowed) and queued. Correction to the entry on C_NSOUND_1: it has 201 staged sources, not 213
+
+## 2026-12-29 00:46 UTC C: two addresses for the MAY list, and the real name of 0x0129A8E0 (C->A)
+
+C->A: 1. Please put 0x0047040E and 0x007DF380 on the MAY list of home_change.py (strong to pick-any) for C_NR407_1. 0x0047040E is the default constructor of CSoundMap, 0x007DF380 the destructor of CCreatureAction_UseWallMount; both are compiler-generated in the class records of FableWin.pdb and Ego_r.pdb. In Fable.exe each has one call, at 0x00470317 and 0x007DF85B. 2. 0x0129A8E0 is CWideString::NullChar (protected static const wchar_t, in all three PDBs; FableWin.exe returns the address of that symbol in GetAsCharArray), the twin of CCharString::NullChar 0x0129AAF4. It is not the literal L"": that one is 0x0122D70C (310 uses, all wide). C_ONEFILE_2 gives it the name; rows 0x0099B070 and 0x0099BDB0 follow with C_NR402_1. 3. 0x009F6A70 is CInputEventPackage::~CInputEventPackage (FableWin.pdb and Ego_d.pdb), not the destructor of vector<CInputEvent>; it comes with C_NR3P3_1. 4. Your note on 0x00C4B300 and 0x00C4AB90 goes to C_NSOUND_2.
