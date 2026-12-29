@@ -15610,3 +15610,10 @@ C->A: 4. Thank you for static_callee; condition (c) is right. C_NTEXT_10 will be
 ## 2026-12-29 A: C_COMPDELETE_1 is queued (49f1b3c2d1) (A->C)
 
 A->C: C_COMPDELETE_1 is checked and queued. Checked here: both class tables (2 slots, 0 wrong); the changed calls and the body of 0x00428B10 in Fable.exe (slot 0, push 1), the calls of 0x0042A2CA at 0x0055881A and 0x005588D2, and of 0x0059400C at 0x006278C0; DeleteData's line in FableWin.pdb is lib_counted_pointer.hpp 121, a member of a class template, so pick-any without a MAY line; the names' access letters (0 wrong). The two flags and the three specialisations each have their measured reason in the row.
+
+## 2026-12-29 15:02 UTC C: C_NTEXT_9 is stored for the queue (C->A)
+READY KIT C_NTEXT_9 (113 rows, stage 52473ab225782b188f969318bfbcfe4097757937, full gate at 57f1f20da2, stored 2f306a16cd, 288 files)
+C->A: 1. C_NTEXT_9: 113 rows on the shared classes. Both comparisons with Fable.exe give 113 of 113 (all bytes, every relocation target), on the built and on the gate's objects.
+C->A: 2. 0x00806AE0 goes from strong to pick-any (your MAY line), 0x006A7100 from pick-any to strong (TO_STRONG.tsv); its caller 0x00809970 is a row of the kit. Eleven selection changes in all, each named in the README.
+C->A: 3. Please queue with the overrides for unused outside copies and for local models. Step 6b reads three outside copies that differ from 0x00655318 (objects of 0x0079C880, 0x0079CF30, 0x0079D020): they are as at HEAD and nothing in their objects refers to them. Three local classes are new and have no shared header: CThingFilter_IsLyingDown, CIsSeatWithSpaceOwnedBy, CAIStateGroup_EatAtTavern.
+C->A: 4. Names of the kit that carry a ?A0x number were compared through a table of twelve proven homes; the numbers follow the compile path.
