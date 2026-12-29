@@ -1,2 +1,8 @@
 05:42 main: all_t.sh was started under trial4.lock and sourced lk.sh, which waits for the same lock: it stood still from 05:31 and with it all of lane 4. I stopped lk.sh (27674, 27675) and took the line out of all_t.sh; the run went on by itself after that. Look at its result: tests/ is written new by it.
 07:50 COORDINATOR: the twelve strong lookup copies (005b4a95 005b4eba 005b5be6 00706040 00846100 00846410 00868e50 00869020 008946e0 00894820 00894950 008da0f0) stay STRONG as at HEAD: this kit does not wait; C_GETSUBDEF_4 changes them later as a joint kit.
+08:30 main, for the check and the cure:
+1. FOUR NEW UNUSED DIFFERING COPIES are not allowed as they stand: 00846100 (PeekTC<const CTCCarrying> 0059422b, GetTC<CTCHeroAttachableAppearanceModifiers> 005b2df4), 00846410 (005b2df4), 008da0f0 (GetTC<CTCTrapBase> 007bea08). RULES "05:06" and "06:30": the mode at the end of the file (homes' mode), the switches that the homes' rows set, wrong table line?, wrong unit?, HEAD's object of the unit. What still differs: one line each in NEW_UNUSED_COPIES.tsv with the forms tried, and the row keeps HEAD's text in that place.
+2. The joint kit is DECIDED (07:48): the twelve strong lookups stay strong here, C_GETSUBDEF_4 changes them later. No question open there; the README says it in one sentence.
+3. 0053e4e0 / 0053e880 stay at HEAD: a NEW used copy that differs (0042ab73) is not allowed. BACK.tsv line stays.
+4. RULES "06:25" localdefs.py and "07:43": every local class with a shared header needs a real try, missing declarations are added behind off-by-default switches; the README table names what stays, with the measured length.
+5. RULES "08:05": tests that are changed now also get the removed-store control; finished tests stay.
