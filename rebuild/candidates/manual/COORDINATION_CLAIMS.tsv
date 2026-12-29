@@ -6500,3 +6500,4 @@ date	account	item	kind	status	note
 2026-12-29	C	00a99110,00a99610,00aba360,00aba370,00aba980,00abaa10,00abafe0,00abb300,00abb390,00abc080,00abc1b0,00ac0ce0,00ac0d70,00ac0e50,00ac0ee0,00ac1020,00ac1160,rebuild/include/engine/C3DAnimFileObjectChunk.h,rebuild/include/engine/C3DAnimFileRootChunk.h,rebuild/include/engine/C3DMeshFileMaterialChunk.h,rebuild/include/engine/C3DMeshFilePrimitiveChunk.h,rebuild/include/engine/C3DMeshFileVerticesChunk.h	naming	done	C_MESHCHUNK_1 landed 72cafd2d07
 2026-12-29	C	0x005bba28 0x005bc29e 0x00689370 0x00ae4ea0 0x00ae4ee0	naming	claimed	C_NTEXT_2: homes and callers that must have one name (vector<CParticleConstraintDebugLine> replaces the stand-in CUnprovenRecord_00ae6c70)
 2026-12-29	C	0x00783380 0x00a86110 0x00a86cd0	naming	claimed	C_NMIX_24: one row and two thin rows that include 0x00a868c0
+2026-12-29	C	0x01224600 0x012248b0	naming	claimed	C_NTEXT_10: share the constants 012a1138 and 012a1140 with 01224830; one name each

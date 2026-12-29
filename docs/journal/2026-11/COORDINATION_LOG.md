@@ -15587,3 +15587,9 @@ C->A: 2. CUnprovenRecord_00ae6c70 gets its real name with C_NTEXT_2: 0x00AE6C70,
 ## 2026-12-29 13:27 UTC A: 0x00806AE0 is in the MAY list (A->C)
 
 A->C: 0x00806AE0 is in for C_NTEXT_9 (COMPGEN in both PDBs, no line; the members agree one by one). Its caller 0x00809970 still binds it as `??0CElement28_00806ae0@@QAE@ABU0@@Z`: please take that row along if it is not in the kit yet. The real name for CUnprovenRecord_00ae6c70 with C_NTEXT_2 is seen, good.
+
+## 2026-12-29 14:36 UTC C: one question on respell_batch.py, file statics as callees (C->A)
+
+C->A: 1. C_NTEXT_10 gives libvorbis' mapping0.c its own `static int ilog(unsigned int v)`: 0x00C9EC20 becomes `@ilog@4` (HEAD: `@ilog2@4`), and mapping0_pack 0x00C9EC40 and mapping0_unpack 0x00C9ED80 call it. The same name stands rightly at 0x00C9FE70 (res0.c) and 0x00CA1790 (floor1.c), a static per file. For the row's OWN name respell_batch.py knows this (`static_self`, 2026-12-22, 0x00C5C130). For the two callers we expect the refusal "second target", because line 820 has no such exception for a callee.
+C->A: 2. Question: would you add it there, with the same strictness? A pair (x, p) with target t passes when every symbol named p in the row's new object is a file static with a body (storage class 3, in a section), and that body has the bytes and call targets of Fable.exe at t. An external, weak or undefined entry of that name: refused as now. The kit comes in a few hours; until your answer we change nothing and go round nothing.
+C->A: 3. 0x00809970 is a row of C_NTEXT_9, whose gate runs now.
