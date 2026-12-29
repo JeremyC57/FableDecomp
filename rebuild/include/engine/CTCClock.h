@@ -23,6 +23,10 @@ public:
     virtual CCharString GetClassTypeName() const;                        // 22 0x00732BA0
     // Both PDBs mark the destructor as the compiler's.
 #endif
+#ifdef FABLE_RETAIL_CTCCLOCK_ALLOC_DECL
+    // Opt-in (row 0x004D3422, which defines it): Ego_r.pdb + FableWin.pdb ?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z. Declaration only.
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);                  // 0x004D3422
+#endif
     virtual void OnInitialActivate();                                    // slot 6 0x00732850
 private:
     CDefPointer<const CClockDef> PDef;                                   // +0x0c

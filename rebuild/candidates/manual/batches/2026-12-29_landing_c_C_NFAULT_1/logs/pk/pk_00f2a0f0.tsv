@@ -1,0 +1,3 @@
+# leaf ?RegisterDefs@CScriptInfoManager@@IAEXXZ  source_a=yes  
+EQ	EQ	0042dae0	b,c	pickany	26	26	n	n	??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDefClassInit@@QAE@XZ

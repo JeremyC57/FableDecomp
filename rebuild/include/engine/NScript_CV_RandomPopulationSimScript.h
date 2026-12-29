@@ -29,6 +29,11 @@ public:
     CCharString ChooseRandomVillagerFromDefs();                          // 0x00EC3130
     CCharString ChooseRandomGuardFromDefs();                             // 0x00EC3230
 #endif
+#ifdef FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_REGIONSIM
+    // Ego_r.pdb and FableWin.pdb spellings; declarations only, no layout change.
+    void SetCurrentPopulationRegionFromRegionName(CCharString& region);   // 0x00EC2520
+    void ProcessAlbionPopulationSim();                                    // 0x00EC2240
+#endif
 };
 }
 #endif

@@ -1,0 +1,9 @@
+old	new	address	note
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00cb5d80	the call / reference to 0x00CD3EF0 (respell_batch)
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00cbf647	the call / reference to 0x00CD3EF0 (respell_batch)
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00cbfb7d	the call / reference to 0x00CD3EF0 (respell_batch)
+?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	?PActiveProcess@CASuspendableProcess@@1PAV1@A	00cbfb7d	the call / reference to 0x013D2838 (respell_batch)
+_GetGlobal	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00cd3ef0	the self (respell_batch)
+?g_value_0143e920@@3HA	?PClass@CScriptDefinitionManager@@1V?$CCountedPointer@VCScriptDefinitionManager@@@@A	00cd3ef0	the call / reference to 0x0143E920 (respell_batch)
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00ec2240	the call / reference to 0x00CD3EF0 (respell_batch)
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	?Get@CScriptDefinitionManager@@SIAAV1@XZ	00f2a0f0	the call / reference to 0x00CD3EF0 (respell_batch)

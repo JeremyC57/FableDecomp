@@ -1,0 +1,7 @@
+address	changes that pass	why
+00cb5d80	mov al, byte ptr [esi + 0x10] offset+4	the comparator that std::sort gets is an empty class: nobody reads its byte
+00cbfb7d	add esp, 0xc constant+4 (three times)	the function finds its locals through ebp, so the stack pointer may stand higher
+00cbfb7d	mov byte ptr [ebp - 0x27], 1 constant+4	flagWasSet: 5 is true as well as 1
+00cbfb7d	sub esp, 0xc constant+4 (in CSExtractParameterList)	a larger stack frame
+00ec2240	mov edi / mov esi / mov ecx (nine changes between 0x00EC22D3 and 0x00EC2307)	an empty region name is compared with three region names here: it is unequal to each, whatever the other text or the length
+00ec2240	mov byte ptr [esp + 0x12], 1 constant+4	bountyHuntRegion: 5 is true as well as 1

@@ -1,5 +1,5 @@
 // _global::RunCutsceneMacro(const CCharString& name, map<CCharString, CScriptGameResourceObjectScriptedThingBase>& actors, map<CCharString, bool>* flags, map<CCharString, CCharString>* substitutions, bool setup, bool skippable) -- run a cutscene def's macro: one ASCII `[Actor].Verb arg,arg,...` line per frame step, dispatched by a strncmp verb chain
-// Inline-budget: FABLE_FORCEINLINE header twins, each measured here (without it): FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE (DIFFER 75282v74778), FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE (74672v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (73965v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (74452v74778), StartsWith forced inside the STARTSWITH_ASSERT opt-in (EVIDENCED, fable_string.h); the caller-size budget those sites share is set by the dead asserts below. Devices (all marked where they stand): 36 dead release asserts (FABLE_RETAIL_ASSERT( occurs 36 times = grep -c 'FABLE_RETAIL_ASSERT('; `// Inferred:` block above RunCutsceneMacro; conditions INFERRED as facts the verb code relies on, count and places FITTED), FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT (fable_string.h: one dead FABLE_RETAIL_ASSERT_ARM arm in StartsWith, the non-empty-prefix check `prefix.PStringData != 0`; FITTED carrier of the caller-size budget, FableWin's later debug StartsWith has no assert; forceinline EVIDENCED), row-local inline CSPositionY (descriptive name; FITTED carrier of an EVIDENCED x87 order), FITTED named locals `fraction = 0.0f` (.SlideTeleport / SlideTeleport; value is a dead store), `offset` (CameraFOVLookBetweenPos) and hoisted `frames` (CrowdAnimate), descriptive globals g_CutsceneSoundFrame (0x013B83C8) / GlobalCutsceneOverridingMusic (0x0143E8FD), header opt-ins FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE / FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE. CCutsceneDef from the shared engine/CCutsceneDef.h. No flag, no inline pragma.
+// Inline-budget: FABLE_FORCEINLINE header twins, each measured here (without it): FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE (DIFFER 75282v74778), FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE (74672v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (73965v74778), FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ (74452v74778), StartsWith forced inside the STARTSWITH_ASSERT opt-in (EVIDENCED, fable_string.h); the caller-size budget those sites share is set by the dead asserts below. Devices (all marked where they stand): 29 dead release asserts (FABLE_RETAIL_ASSERT, one per line that starts with it; `// Inferred:` block above RunCutsceneMacro; conditions INFERRED as facts the verb code relies on, count and places FITTED), FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT (fable_string.h: one dead FABLE_RETAIL_ASSERT_ARM arm in StartsWith, the non-empty-prefix check `prefix.PStringData != 0`; FITTED carrier of the caller-size budget, FableWin's later debug StartsWith has no assert; forceinline EVIDENCED), row-local inline CSPositionY (descriptive name; FITTED carrier of an EVIDENCED x87 order), FITTED named locals `fraction = 0.0f` (.SlideTeleport / SlideTeleport; value is a dead store), `offset` (CameraFOVLookBetweenPos) and hoisted `frames` (CrowdAnimate), descriptive globals g_CutsceneSoundFrame (0x013B83C8) / GlobalCutsceneOverridingMusic (0x0143E8FD), header opt-ins FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE / FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE. CCutsceneDef from the shared engine/CCutsceneDef.h. No flag, no inline pragma.
 // Matched by wfC1 (rounds 0-2): RELOCATION_MATCH, 74,778 bytes, 20,435 instructions, 4,068 calls, frame 0x18DC.
 #pragma optimize("s", on)
 // Leaf: ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
@@ -16,6 +16,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <math.h>
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // 0x00410DE0 is only called
 #define FABLE_RETAIL_CRGBCOLOUR_CTOR_FORCEINLINE
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #define FABLE_RETAIL_CCHARSTRING
@@ -23,24 +24,39 @@
 #define FABLE_RETAIL_CCHARSTRING_STARTSWITH_ASSERT
 #define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
 #define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
-#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
 #define FABLE_RETAIL_CCHARSTRING_WHITESPACE
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_CHAR_PASS30   // 0x0099F7A0, called by CSExtractParameterList
 #define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
 #define FABLE_RETAIL_CCHARSTRING_APPEND_COUNT
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
 #define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS -- less<CCharString>::operator() 0x0042AAB3 expands CCharString::operator<;
+//   map<CCharString, ..>::operator[] 0x00CD3D2E calls it. This row's own bytes do not depend on it.
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
 #define FABLE_RETAIL_CBASICSTRING_LESS_BODY
-#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
+#define FABLE_RETAIL_MENU_BASICSTRING_SPEED_OWNER_PASS29   // 0x00429950 is speed code
+#pragma optimize("", on)   // CCharString::operator< 0x0042A990 is speed code
 #include "fable_string.h"
+#pragma optimize("s", on)
 #include "fable_assert.h"
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code; the switch ends with optimize("", on)
+#include "rebuild_abi.h"
+#include "engine/CVectorMap.h"
+#pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
-#define FABLE_RETAIL_STLP_SET_FIND
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // _M_find is only called: 0x00CD2B86 (actor map), 0x004B9370 (set<CCharString>)
+#define FABLE_RETAIL_STLP_CUTSCENE_SET_FIND_PASS30         // 0x004BAA30, speed code
+#define FABLE_RETAIL_STLP_STRING_ITERATOR_PREVIOUS_SPEED_OWNER   // 0x004AA220, speed code
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // 0x00CD3D2E and 0x00CD3A16 call _M_lower_bound 0x00CD28BC / 0x00CD28F4
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // the same two: insert(i, value_type(k, __default_constructed((V*)0)))
 #define FABLE_RETAIL_CUTSCENE_STRING_CONTAINER_OWNERS
 #define FABLE_RETAIL_CUTSCENE_SPEED_SET_ERASE_PASS30
 #define FABLE_RETAIL_CUTSCENE_SPEED_SET_CLEAR_PASS30
@@ -50,6 +66,23 @@
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // the tree erase functions are called out of line (0x00CD29F0, 0x007ACC50, 0x00CD344A)
 #pragma optimize("t", on)
 #include "stlport/fable_map.h"
+#pragma optimize("", on)
+// CBasicString<char>::operator==(const char*) 0x004115A0 is speed code with Compare expanded in it: the comparison is written out here (Compare itself
+// 0x00411570 is kept out of line in this unit). Its body stays in sight and it is called, as before.
+template<> inline bool CBasicString<char>::operator==(const char* text) const
+{
+    const char* b = text;
+    const char* a = PData;
+    long result;
+    for (;;) {
+        if (*a == 0 && *b == 0) { result = 0; break; }
+        if (*a < *b) { result = -1; break; }
+        if (*a > *b) { result = 1; break; }
+        ++a;
+        ++b;
+    }
+    return result == 0;
+}
 #pragma optimize("s", on)
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE
@@ -58,20 +91,29 @@
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 #define FABLE_RETAIL_BASE_OBJECT
+#pragma optimize("", on)   // ??_GCScriptGameResourceObjectBase 0x006E70A0 is speed code: the class is defined in that mode
+#include "engine/CScriptGameResourceObjectBase.h"
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_CTOR   // 0x007E72A0
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR   // 0x007E74D0
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_COPY   // 0x00905330
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN   // 0x008ABD10
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #define FABLE_RETAIL_GSIBASE_ENDLETTERBOX_PUBLIC
 #include "engine/CGameScriptInterface.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
-#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #include "engine/CParentDefClassBase.h"
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #include "engine/CDefPointer.h"
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
 #include "engine/CDefinitionManager.h"
+#include "engine/CScriptDefinitionManager.h"
 #include "engine/fable_script_cutscene.h"
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27   // CASuspendableProcess::PActiveProcess 0x013D2838, read through the inline GetPActiveProcess
 #include "engine/CASuspendableProcess.h"
 #include "engine/CSuspendableProcessMicrothread.h"
 #define FABLE_RETAIL_CPLAYERGUI
@@ -98,6 +140,8 @@
 #include "engine/CCutsceneDef.h"                                                // CCutsceneDef (shared header: def->Macro / SkipCond / SetupCond / Sound)
 
 typedef std::map<CCharString, CScriptGameResourceObjectScriptedThingBase> CCutsceneActorMap;
+// The declared-only members and the speed forms in this unit: each home is code of the other mode or calls what this unit would expand; the row keeps its
+//   bytes with exactly these (measured one group at a time; the map operator[] members and the CCharString destructor / growth have to stay visible).
 // R4b declaration (LF21_VECDTOR_2): retail calls ~vector<CScriptGameResourceObjectScriptedThingBase> out of line (0x00CD319B); the header
 //   body would emit a differing 38-byte pick-any copy (destroy loop expanded; retail 35 bytes calls __destroy_aux 0x00CD2725), so this unit
 //   declares it, as the landed 0x00D67890 does.
@@ -107,27 +151,94 @@ template<> std::vector<CScreenFilterSThingByPass>::~vector();                   
 template<> void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_clear();   // 0x00CD325F
 template<> void std::vector<CScreenFilterSThingByPass>::_M_clear();                    // 0x00CD3D0B
 
+template<> std::vector<CScriptThing>::~vector();   // 0x008AC970
+template<> void std::vector<CScriptThing>::push_back(const CScriptThing& x);   // 0x008ADF90
+template<> void std::vector<CScriptThing>::clear();   // 0x008AD5C0
+template<> void std::vector<C3DVector>::push_back(const C3DVector& x);   // 0x0066E630
+template<> void std::vector<CScriptGameResourceObjectScriptedThingBase>::_M_insert_overflow(CScriptGameResourceObjectScriptedThingBase* position, const CScriptGameResourceObjectScriptedThingBase& x, const std::__false_type&, size_type n, bool at_end);   // 0x00CD36DF
+template<> std::vector<CScriptGameResourceObjectScriptedThingBase>::iterator std::vector<CScriptGameResourceObjectScriptedThingBase>::erase(iterator first, iterator last);   // 0x00CD3228
+template<> void std::vector<CScreenFilterSThingByPass>::_M_insert_overflow(CScreenFilterSThingByPass* position, const CScreenFilterSThingByPass& x, const std::__false_type&, size_type n, bool at_end);   // 0x00CD3DCD
+template<> std::_Rb_tree<CCharString, std::pair<const CCharString, bool>, std::_Select1st<std::pair<const CCharString, bool> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, bool> > >::~_Rb_tree();   // 0x007ADB50
+template<> std::map<CCharString, bool>::map();                                          // 0x007ADD10
+template<> bool& std::map<CCharString, bool>::operator[](const CCharString& k);         // 0x008ADF10
+template<> std::map<CCharString, bool>::iterator std::map<CCharString, bool>::find(const CCharString& k);     // 0x007ADB30
+template<> std::map<CCharString, long>::iterator std::map<CCharString, long>::find(const CCharString& k);     // 0x00515700
+template<> std::map<CCharString, CCharString>::iterator std::map<CCharString, CCharString>::find(const CCharString& k);   // 0x009EF360
+template<> void std::vector<CCharString>::resize(size_type n);   // 0x0049B760
+// Speed forms of members whose homes are speed code, with the text of stlport/fable_containers.h; they stay visible: declared only, the row changes.
+#pragma optimize("", on)
+namespace std {
+template<> inline void vector<float>::_M_insert_overflow(float* position, const float& x, const __true_type&, size_type fill_len, bool at_end)   // 0x004408A0
+{
+    const size_type old_size = size();
+    const size_type len = old_size + (max)(old_size, fill_len);
+    float* new_start = this->_M_end_of_storage.allocate(len);
+    float* new_finish = (float*)__copy_trivial(this->_M_start, position, new_start);
+    new_finish = fill_n(new_finish, fill_len, x);
+    if (!at_end)
+        new_finish = (float*)__copy_trivial(position, this->_M_finish, new_finish);
+    _M_clear();
+    _M_set(new_start, new_finish, new_start + len);
+}
+template<> inline void vector<float>::push_back(const float& x)   // 0x00568850
+{
+    if (this->_M_finish != this->_M_end_of_storage._M_data) {
+        _Construct(this->_M_finish, x);
+        ++this->_M_finish;
+    } else
+        _M_insert_overflow(this->_M_finish, x, _IsPODType(), 1, true);
+}
+template<> inline vector<CCharString>::~vector()   // 0x00414EA0
+{
+    _Destroy(this->_M_start, this->_M_finish);
+}
+template<> inline void vector<CCharString>::_M_insert_overflow(CCharString* position, const CCharString& x, const __false_type&, size_type fill_len, bool at_end)   // 0x00433530
+{
+    const size_type old_size = size();
+    const size_type len = old_size + (max)(old_size, fill_len);
+    CCharString* new_start = this->_M_end_of_storage.allocate(len);
+    CCharString* new_finish = new_start;
+    new_finish = __uninitialized_copy(this->_M_start, position, new_start, __false_type());
+    if (fill_len == 1) {
+        _Construct(new_finish, x);
+        ++new_finish;
+    } else
+        new_finish = __uninitialized_fill_n(new_finish, fill_len, x, __false_type());
+    if (!at_end)
+        new_finish = __uninitialized_copy(position, this->_M_finish, new_finish, __false_type());
+    _Destroy(this->_M_start, this->_M_finish);   // _M_clear(), expanded in 0x00433530 (0x0043361D .. 0x0043364B)
+    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+    _M_set(new_start, new_finish, new_start + len);
+}
+template<> inline void vector<CCharString>::push_back(const CCharString& x)   // 0x0044BFF0
+{
+    if (this->_M_finish != this->_M_end_of_storage._M_data) {
+        _Construct(this->_M_finish, x);
+        ++this->_M_finish;
+    } else
+        _M_insert_overflow(this->_M_finish, x, _IsPODType(), 1, true);
+}
+}
+#pragma optimize("s", on)
+namespace std {
+template<> CScriptThing* __fastcall __copy<CScriptThing*, CScriptThing*, int>(CScriptThing* first, CScriptThing* last, CScriptThing* result, const random_access_iterator_tag&, int*);   // 0x008AC2A0
+}
+// Fidelity: scaffolding, not retail. VC7.1 writes its array helpers ??_H 0x004038C0 and ??_I 0x00401400 in the mode of the first function that needs them;
+// Fable.exe holds speed copies, this unit is size code. The function is not emitted, only the two helpers.
+#pragma optimize("", on)
+namespace { inline void ArrayHelpersInSpeedMode() { CCharString text[12]; } }
+#pragma optimize("s", on)
 extern template long& std::map<CCharString, long>::operator[](const CCharString&);   // 0x00519230, called out of line
-CDefinitionManager* GFGetPDefinitionManager();                                   // 0x00CD3EF0
 extern CGameScriptInterfaceBase* pDSTGame;                                        // 0x0143E8F8
 extern long g_CutsceneSoundFrame;                                                 // 0x013B83C8 (descriptive)
 extern bool g_bSkipCutsceneWithActionButton;                                      // 0x0143E8F4 (landed spelling, 0x00CBEB7E)
 extern bool GlobalCutsceneOverridingMusic;                                            // 0x0143E8FD (Ego_d PUB32 ?GlobalCutsceneOverridingMusic@@3_NA; C32X k1 respell)
-extern CSuspendableProcessMicrothread* g_pScriptRunner;                           // 0x013D2838 (landed spelling, reloc_bindings.tsv; the running script microthread)
-// Same-TU helpers: retail compiles these before RunCutsceneMacro in the same file, so VC7.1 knows they only read through
-// the references they get (a parameter string, the parameter vector) and keeps locals in registers across the calls.
-bool __fastcall IsTrue(const CCharString& text)                                   // 0x00CBEDBA
-{
-    return text.EqualsCaseInsensitive("true");
-}
-bool __fastcall IsFalse(const CCharString& text)                                  // 0x00CBEE0C
-{
-    return text.EqualsCaseInsensitive("false");
-}
-bool __fastcall IsNull(const CCharString& text)                                   // 0x00CBEE5E
-{
-    return text.EqualsCaseInsensitive("null");
-}
+// Helpers of the same file in retail. Two stand here with their text, because the compiler has to know what they change to keep locals in registers across
+// the calls (measured; the row's length without it, Fable.exe's is 74778): IsCutsceneSkipped (74776), CSExtractParameterList (74808). Each copy equals
+// its home. The others are only declared: the row's bytes do not depend on their text, which stands in their own rows.
+bool __fastcall IsTrue(const CCharString& text);                                   // 0x00CBEDBA
+bool __fastcall IsFalse(const CCharString& text);                                  // 0x00CBEE0C
+bool __fastcall IsNull(const CCharString& text);                                   // 0x00CBEE5E
 // The skip button: the action-mode button when skipping with it is enabled, else the cutscene-skip message (landed 0x00CBEB7E).
 bool __fastcall IsCutsceneSkipped()                                               // 0x00CBEB7E
 {
@@ -140,26 +251,9 @@ bool __fastcall IsCutsceneSkipped()                                             
     }
     return false;
 }
-static inline bool IsScriptingActor(const CScriptGameResourceObjectScriptedThingBase* actor)
-{
-    return actor && actor->IsValid();
-}
 // A cutscene actor name as a script thing: "HERO" is the hero, a valid actor in the cast map gives its thing, anything else
 // is looked up by script name (landed 0x00CBF9DE).
-CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors)   // 0x00CBF9DE
-{
-    CScriptThing thing;
-    if (name == "HERO") {
-        thing = pDSTGame->GetHero();
-    } else {
-        CCutsceneActorMap::iterator it = actors.find(name);
-        if (it != actors.end() && (*it).second.IsValid() && IsScriptingActor(&(*it).second))
-            thing = (*it).second.GetScriptThing();
-        else
-            thing = pDSTGame->GetThingWithScriptName(name);
-    }
-    return thing;
-}
+CScriptThing __fastcall CSFindThing(const CCharString& name, CCutsceneActorMap& actors);   // 0x00CBF9DE, only called: the text stands in its own row
 CScriptThing __fastcall GetBestThingFromMarkerList(const std::vector<CScriptThing>&, const CScriptThing&, const CScriptThing&, bool);   // 0x00CBF13C (Ego_r.pdb + FableWin.pdb ?GetBestThingFromMarkerList@@YI?AVCScriptThing@@...)
 void __fastcall InitializeMusicTypes();                                           // 0x00CBEB1A
 void __fastcall PlayCutsceneSound(std::map<int, CCharString>&, int);               // 0x00CBF7FE
@@ -187,34 +281,8 @@ int __fastcall CSExtractParameterList(CCharString& text, std::vector<CCharString
         params.push_back(current);
     return params.size();
 }
-// Split a "name:r,g,b" light line: the text before the colon is the name, each comma stores the parsed token through the
-// current colour pointer (landed 0x00CBF050).
-void __fastcall CutsceneMacro_ReadLightScene(CCharString& line, CCharString& name, unsigned char* red, unsigned char* green, unsigned char* blue)
-{
-    if (line.GetLength() == 0)
-        return;
-    long colon = line.FindCharPos(':');
-    if (colon == -1)
-        return;
-    name = line.GetSubString(0, colon);
-    CCharString token;
-    unsigned char* dest = red;
-    unsigned char state = 0;
-    for (long pos = colon; pos < line.GetLength(); ++pos) {
-        if (((const char*)line)[pos] == ',') {
-            *dest = (unsigned char)GFCharStringToInt(token);
-            switch (state) {
-            case 0: dest = red;   state = 1; break;
-            case 1: dest = green; state = 2; break;
-            case 2: dest = blue;  state = 0; break;
-            default: state = 0; break;
-            }
-        } else if (((const char*)line)[pos] != ' ') {
-            token.Append(((const char*)line)[pos], token.GetLength());
-        }
-    }
-}
-//   // 0x00CBF050 (Ego_r.pdb + FableWin.pdb ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z)
+// Split a "name:r,g,b" light line: the text before the colon is the name, each comma stores the parsed token through the current colour pointer.
+void __fastcall CutsceneMacro_ReadLightScene(CCharString& line, CCharString& name, unsigned char* red, unsigned char* green, unsigned char* blue);   // 0x00CBF050 (Ego_r.pdb + FableWin.pdb ?CutsceneMacro_ReadLightScene@@YIXAAVCCharString@@0PAE11@Z)
 extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / FableWin.pdb `dynamic initializer for 'HACK_GameInfoString'` in dene_scripting_tools.obj, placed on retail 0x01224C83 by .CRT$XCU order; the data symbol is in Ego_d's name set only: one PDB)
 // 0040dce0 reads the pointer, rejects null, then tests CThing::Dead at +0x91 bit 0.
 // FableWin's exact instantiation name is ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z.
@@ -239,25 +307,18 @@ extern CWideString HACK_GameInfoString;   // 0x0143E908 (PDB name: Ego_r.pdb / F
 // SlideTeleport (0x00CC5C25) names all three. Only `start` goes through the helper: `end.Y` stays named in the caller, which keeps
 // two more c2 auto records than a two-argument helper (measured; CrowdAnimate's `random` then opens its record batch, 0x00CCE8EA).
 static inline float CSPositionY(const C3DVector& position) { return position.Y; }
-// Inferred: 36 dead release asserts (FABLE_RETAIL_ASSERT, fable_assert.h; they emit no bytes and cannot change behaviour). Their
-// texts are not known: FableWin.exe is not on this machine, and ghidra_out holds the retail decomp (runcutscenemacro_full.c) and the
-// verb names (runcutscene_string_literals.txt) but no debug-build text of this function. Each condition states a fact the verb code
-// relies on, in the shape the budget needs (one local against a constant or another local, 18 dead tuples each):
-//   - a parsed magnitude is not negative (16: time, radius, seconds, frames, distance, speed, phase, delay, interval, duration) or
-//     not zero where a zero line would do nothing (GiveHeroMorality, GiveGold), and a parsed CrowdMove proximity is positive;
+// Inferred: 29 dead release asserts (FABLE_RETAIL_ASSERT, fable_assert.h; they emit no bytes and cannot change behaviour). The debug build
+// (FableWin.exe 0x035A1B36) calls no assert reporter in this function, so they are carriers of the caller size and not retail's statements; the
+// true carrier is open. Each condition states a fact the verb code relies on, in the shape the budget needs (18 dead tuples each):
+//   - a parsed magnitude is not negative (11: time, seconds, frames, distance, speed, delay, interval, duration), a CrowdMove proximity is positive;
 //   - CacheMusic / PlayMusic: the music-set symbol is a set or -1 (GetSymbolSLONG's not-found value, which the next line tests);
 //   - CrowdAnimate / CrowdCombatAnimate: the member list is not empty (`rand() % memberCount` divides by it; the animate-for-time
 //     branches also check totalTime > 0);
 //   - in the other Crowd* member loops, the member index is below the crowd size CrowdCreate registered (11, incl. the round-robin
 //     index of CrowdTeleportRipple), which is what makes `actors[name + index]` find a member.
-// Count and places are FITTED to three measured c2 facts of retail:
-//   - caller size (inline budget): CCharString::GetLength expanded at 0x00CC03EA and called from 0x00CC0510 on needs about 595..695
-//     more caller tuples than the plain row; 36 asserts = 648 (c2 inline trace: margins +47 / -53 tuples, i.e. 34..38 asserts);
-//   - record ids (an x87 commutative operand order is the descending order of record id mod 2048): 0x00CCB3C6 `fld offsetX ; fadd
-//     lookAt.X` needs id(lookAt.X) - id(offsetX) in 1494..2047 (mod 2048), which falls by about 12 for each row assert standing before
-//     the verb instead of after it (16 before -> measured in the window; none before -> 150);
-//   - 0x00CCE8EA `fld duration ; fadd random` needs the id wrap between the record batch of CrowdAnimate's `duration` and the batch
-//     `random` opens, and 0x00CCED7D `fld random ; fadd duration` no wrap between CrowdCombatAnimate's pair.
+// Count and places are FITTED. Fable.exe's bytes come with 29 or 30, not with 28 or 31 (28: GetLength at 0x00CC0510 is expanded; 31: one iterator
+// comparison is called that Fable.exe expands). The places also matter to the operand order of three x87
+// additions (0x00CCB3C6, 0x00CCE8EA, 0x00CCED7D), which follows the compiler's record numbers.
 
 void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& actors, std::map<CCharString, bool>* flags,
                                  std::map<CCharString, CCharString>* substitutions, bool setup, bool skippable)
@@ -290,7 +351,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
     std::vector<CScriptThing> engageThings;
     std::vector<CScriptThing> damageThings;
     bool flagWasSet = false;
-    if (GFGetPDefinitionManager()->GetDef(name, &def)) {
+    if (CScriptDefinitionManager::Get().GetDef(name, &def)) {
         pDSTGame->SetCutsceneMode(true, skippable);
         pDSTGame->SetAllowScreenFadingIfAlreadyFaded(true);
         pDSTGame->EnableDangerMusic(false);
@@ -467,7 +528,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 break;
                             CUTSCENE_FRAME();
                             ++frames;
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                         if (frames > 1) {
@@ -483,7 +544,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -512,7 +573,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         } else {
@@ -544,7 +605,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         } else {
@@ -576,7 +637,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         } else {
@@ -735,7 +796,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -847,7 +908,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                             pDSTGame->EntitySetFacingAngleTowardsThing(actor->GetScriptThing(), target, true);
@@ -878,7 +939,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                         if (IsTrue(params[2]))
@@ -908,7 +969,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -951,7 +1012,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         } else {
@@ -1096,7 +1157,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         float radius = GFCharStringToFloat(params[1]);
                         while (!IsDistanceBetweenThingsUnder(actor->GetScriptThing(), (CCharString("HERO") == params[0]) ? pDSTGame->GetHero() : pDSTGame->GetThingWithScriptName(params[0]), radius) && !IsCutsceneSkipped()) {
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -1108,7 +1169,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         }
@@ -1323,7 +1384,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsTrue(params[3])) {
                                 CUTSCENE_FRAME();
                             }
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -1358,7 +1419,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             fraction = (float)i;
                             pDSTGame->EntityTeleportToPosition(thing, start + step * fraction, angle + angleStep * fraction, false, false);
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                         pDSTGame->EntityTeleportToPosition(thing, end, angle + angleStep * (float)i, false, false);
@@ -1399,7 +1460,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         long result;
                         while ((result = pDSTGame->MsgIsQuestionAnsweredYesOrNo()) < 0) {
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                         answer = (result != 0);
@@ -1423,7 +1484,6 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                 } else if (command.StartsWith("GiveHeroMorality")) {
                     if (params[0].GetLength()) {
                         float morality = GFCharStringToFloat(params[0]);
-                        FABLE_RETAIL_ASSERT(morality != 0.0f);
                         pDSTGame->GiveHeroMorality(morality);
                     }
                 } else if (command.StartsWith("GiveHeroHealth")) {
@@ -1481,7 +1541,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -1541,7 +1601,6 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                     if (!extrasRemoved) {
                         if (params[2].GetLength() && params[3].GetLength()) {
                             float radius = GFCharStringToFloat(params[3]);
-                            FABLE_RETAIL_ASSERT(radius >= 0.0f);
                             CScriptThing centre = CSFindThing(params[2], actors);
                             pDSTGame->GetAllCreaturesInAreaWithScriptName("", centre.GetPos(), radius, creatures);
                         } else
@@ -1665,7 +1724,6 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         if (params[3].GetLength())
                             to = GFCharStringToFloat(params[3]);
                         float time = GFCharStringToFloat(params[1]);
-                        FABLE_RETAIL_ASSERT(time >= 0.0f);
                         if (time > 0.0f) {
                             float step = (from - to) / (time * 15.0f);
                             for (float alpha = from; alpha > to; alpha -= step) {
@@ -1685,7 +1743,6 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         if (params[3].GetLength())
                             to = GFCharStringToFloat(params[3]);
                         float time = GFCharStringToFloat(params[1]);
-                        FABLE_RETAIL_ASSERT(time >= 0.0f);
                         if (time > 0.0f) {
                             float step = (to - from) / (time * 15.0f);
                             for (float alpha = from; alpha > to; alpha += step) {
@@ -1764,7 +1821,6 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                 } else if (command.StartsWith("GiveGold")) {
                     if (params[0].GetLength()) {
                         long gold = GFCharStringToInt(params[0]);
-                        FABLE_RETAIL_ASSERT(gold != 0);
                         std::map<CCharString, long>::iterator it;
                         it = givenObjects.find("Gold");
                         if (it != givenObjects.end())
@@ -1783,16 +1839,14 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                     if (params[0].GetLength()) {
                         CScriptThing boss = (CCharString("HERO") == params[0]) ? pDSTGame->GetHero() : pDSTGame->GetThingWithScriptName(params[0]);
                         long phase = GFCharStringToInt(params[1]);
-                        FABLE_RETAIL_ASSERT(phase >= 0);
                         float maxFrames = GFCharStringToFloat(params[2]) * 15.0f;
-                        FABLE_RETAIL_ASSERT(maxFrames >= 0.0f);
                         float frames = 0.0f;
                         while (!IsCutsceneSkipped()) {
                             if (pDSTGame->EntityGetBossPhase(boss) != phase || !(frames <= maxFrames))
                                 break;
                             CUTSCENE_FRAME();
                             frames += 1.0f;
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                         CScriptGameResourceObjectScriptedThingBase scripted;
@@ -1828,7 +1882,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                                 if (IsCutsceneSkipped())
                                     break;
                                 CUTSCENE_FRAME();
-                                if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                                if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                     break;
                             }
                         } else {
@@ -2040,7 +2094,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                         if (IsCutsceneSkipped())
                             break;
                         CUTSCENE_FRAME();
-                        if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                        if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                             break;
                     }
                 } else if (command.StartsWith("SetFlag")) {
@@ -2221,7 +2275,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -2979,7 +3033,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }
@@ -3042,7 +3096,7 @@ void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& act
                             if (IsCutsceneSkipped())
                                 break;
                             CUTSCENE_FRAME();
-                            if (g_pScriptRunner && g_pScriptRunner->StopRunning)
+                            if (CASuspendableProcess::GetPActiveProcess() && CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
                                 break;
                         }
                     }

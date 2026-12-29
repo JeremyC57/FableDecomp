@@ -1,0 +1,2 @@
+HEAD	00cbfb7d (strong) v 0x00CBFACA (strong): ?CSExtractParameterList@@YIHAAVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@
+HEAD	00cbfb7d (strong) v 0x00CBEB7E (strong): ?IsCutsceneSkipped@@YI_NXZ

@@ -1,26 +1,20 @@
-struct CNavigationLayer {
-    int   f00;
-    int   f04;
-    int   f08;
-    char  pad0c;
-    char  f0d;
-    char  pad0e;
-    char  pad0f;
-    int   f10;
-    int   f14;
-    int   f18;
-    char  pad1c;
-    char  f1d;
-};
+// CSoundMap::CSoundMap() -- the constructor the compiler makes: the two vector maps SoundMap and CriteriaMap emptied
+// Leaf: ??0CSoundMap@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0047040E. Compiled for size.
+// Name: FableWin.pdb (one PDB); CPersistContext::Transfer<CSoundMap> 0x00470301 calls it at 0x00470317.
+// Class: engine/CSoundMap.h.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CSOUNDMAP
+#define FABLE_RETAIL_CSOUNDMAP_SHARED_CSOUNDPAIR
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#include "fable_string.h"
+#include "engine/CSoundMap.h"
 
-CNavigationLayer* __fastcall CNavigationLayer_ctor(CNavigationLayer* thisp) {
-    thisp->f00 = 0;
-    thisp->f04 = 0;
-    thisp->f08 = 0;
-    thisp->f0d = 0;
-    thisp->f10 = 0;
-    thisp->f14 = 0;
-    thisp->f18 = 0;
-    thisp->f1d = 0;
-    return thisp;
+namespace {
+// Fidelity: scaffolding, not retail: makes this unit emit the constructor as a pick-any function. Internal to this file; never called.
+inline void DefineConstructor() { CSoundMap map; }   // unused: first use, with normal inlining
+#pragma inline_depth(0)
+void* ReferenceConstructor() { return new CSoundMap; }   // unused: a call of the constructor, so that the compiler writes its copy
+#pragma inline_depth()
 }

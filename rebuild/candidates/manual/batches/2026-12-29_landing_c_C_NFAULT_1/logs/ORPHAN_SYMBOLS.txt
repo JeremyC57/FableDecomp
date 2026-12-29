@@ -1,0 +1,4 @@
+?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	00cd3ef0
+?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838
+?g_value_0143e920@@3HA	0143e920
+_GetGlobal	00cd3ef0

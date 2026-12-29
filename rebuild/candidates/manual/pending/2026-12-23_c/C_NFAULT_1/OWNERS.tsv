@@ -1,0 +1,7 @@
+address	leaf
+00cb5d80	?Init@CScriptInfoManager@@QAEXXZ
+00cbf647	?SetGlobalScriptDef@@YIXXZ
+00cbfb7d	?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
+00cd3ef0	?Get@CScriptDefinitionManager@@SIAAV1@XZ
+00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
+00f2a0f0	?RegisterDefs@CScriptInfoManager@@IAEXXZ

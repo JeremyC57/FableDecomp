@@ -1,18 +1,9 @@
-#pragma optimize("s",on)
-// Leaf: ?Clear@List@@QAEXXZ
-// Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
-// __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
-// The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
-struct Node { Node* next; Node* prev; };
-struct List { Node* head; void Clear(); };
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-void List::Clear() {
-    Node* n = this->head->next;
-    while (n != this->head) {
-        Node* cur = n;
-        n = n->next;
-        free(cur);
-    }
-    this->head->next = this->head;
-    this->head->prev = this->head;
-}
+// public: void __thiscall std::_List_base<long, std::allocator<long>>::clear(void) -- STLport 4.6 _list.c: free every node after the sentinel, then relink the sentinel to itself
+// Leaf: ?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042A168, thiscall, plain `ret`; `pop ecx` after free = compiled for size.
+// Identity: ~_List_base<long> 0x0042AB73 calls it (call 0x0042AB76); the nodes free no element.
+// Name: the STLport 4.6 form of this body on its real element type (no PDB name set lists this instance).
+// Callee: free 0x00BFEA14.
+#pragma optimize("s", on)
+#include "stlport/fable_containers.h"
+template void std::_List_base<long, std::allocator<long> >::clear();

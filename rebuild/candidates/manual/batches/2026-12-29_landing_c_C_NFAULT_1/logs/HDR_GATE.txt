@@ -1,0 +1,10 @@
+NOTE	rebuild/tests/00/cb/CScriptInfoManager_Init_00cb5d80_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/cb/global_SetGlobalScriptDef_00cbf647_test.cpp: 1 declarations added to the local model of CDefinitionManager, which has a shared header
+NOTE	rebuild/tests/00/cb/global_SetGlobalScriptDef_00cbf647_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp: new local class _Identity (no shared header)
+NOTE	rebuild/tests/00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp: new local class _Rb_tree (no shared header)
+NOTE	rebuild/tests/00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp: new local class _Select1st (no shared header)
+NOTE	rebuild/tests/00/cb/global_RunCutsceneMacro_00cbfb7d_test.cpp: new local class less (no shared header)
+NOTE	rebuild/tests/00/ec/NScriptCVRandomPopulationSimScript_ProcessAlbionPopulationSim_00ec2240_test.cpp: new local class Text (no shared header)
+NOTE	rebuild/tests/00/f2/CScriptInfoManager_RegisterDefs_00f2a0f0_test.cpp: new local class Init (no shared header)
+NOTE	rebuild/tests/00/f2/CScriptInfoManager_RegisterDefs_00f2a0f0_test.cpp: new local class Text (no shared header)

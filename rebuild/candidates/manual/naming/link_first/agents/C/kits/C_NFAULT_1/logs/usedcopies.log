@@ -1,0 +1,5 @@
+00cbfb7d	004118c0	8	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 00422b05	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+00cbfb7d	007add50	5	bytes	unused	DIFF at 0 CALL ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharStri not 4706cee0	??1?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ
+00cbfb7d	004133a0	28	bytes	unused	DIFF at e	??_GCCharString@@QAEPAXI@Z
+00cbfb7d	00cd3699	5	bytes	unused	DIFF at 0 CALL ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCChar not 7f512829	?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V
+00cbfb7d	NONAME	00cd365e	CALL ??0?$_Rb_tree@HU?$pair@$$CBHVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBHVCCharString@@@std@@@2@U?$less@H@2@V?$allocator@U?$pair@$$CBHVCCh	Fable.exe calls 00cd2d61 ?CTree_InitSentinelNode@ListNodeOwner_00cd2d61@@QAEPAU1@KK@Z	defined here	??0?$map@HVCCharString@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHVCCharString@@@std@@@3@@std@@QAE@XZ

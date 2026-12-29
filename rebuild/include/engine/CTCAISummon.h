@@ -34,6 +34,10 @@ public:
     // Declaration only: no layout change.
     long GetNumberMySummonLimit() const;                                 // 0x007FDE60
 #endif
+#ifdef FABLE_RETAIL_CTCAISUMMON_GETALLSUMMONEDCREATURES_DECL
+    // Opt-in (row 0x0080F240, which calls it): public static in Ego_r.pdb and FableWin.pdb. Declaration only.
+    static std::list<CIntelligentPointer<CThing> >& FABLE_FASTCALL GetAllSummonedCreatures();   // 0x007FDEB0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(18, sizeof(CTCAISummon)==0x18);
 #endif

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GFGetPDefinitionManager@@YAPAVCDefinitionManager@@XZ	00cd3ef0	00cb5d80	respell_batch C_NFAULT_1: every binder of this spelling is respelt (00cb5d80,00cbf647,00cbfb7d,00ec2240,00f2a0f0)
+delete	?g_pScriptRunner@@3PAVCSuspendableProcessMicrothread@@A	013d2838	00cbfb7d	respell_batch C_NFAULT_1: every binder of this spelling is respelt (00cbfb7d)
+delete	?g_value_0143e920@@3HA	0143e920	00cd3ef0	respell_batch C_NFAULT_1: every binder of this spelling is respelt (00cd3ef0)

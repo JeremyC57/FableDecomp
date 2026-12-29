@@ -1,0 +1,6 @@
+# leaf ?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXPAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@2@I@Z
+NEQ	NEQ	004194b5	b	pickany	53	5	n	n	??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+EQ	EQ	009f81c0	c	pickany	61	61	n	n	??1CGraphicDataBankInfo@CGraphicBankManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	82	-	n	n	??_GCGraphicDataBankInfo@CGraphicBankManager@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$_Destroy@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@YAXPAVCGraphicDataBankInfo@CGraphicBankManager@@@Z

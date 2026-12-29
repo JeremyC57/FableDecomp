@@ -1,25 +1,15 @@
-// _Uninit_fill_n<CElement12_006b6840*> -- placement-copy `count` copies of value from first (12-byte elements, copy ctor @ 0x006B6840), return the advanced pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6E40, oracle length 42 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement12_006b6840::CElement12_006b6840(const CElement12_006b6840&) ; S: add esi,0xc ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// the value reference on the stack, then the by-value allocator): copy-constructs `count` elements in place with
-// placement new (hence the null test on the destination) through the out-of-line copy
-// constructor @ 0x006B6840 and returns the advanced destination. `ret 8` pops the value
-// reference and the unused allocator. The element type is named from the copy constructor's label when
-// unique. One of 12 bodies.
-#include <new>
+// NEnvironmentInternal::CEnvironmentThemePriorityStack * std::__uninitialized_fill_n(CEnvironmentThemePriorityStack * first, unsigned int n, const CEnvironmentThemePriorityStack & x, const std::__false_type &) -- STLport 4.6 _uninitialized.h: n copies of x at first
+// Leaf: ??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6E40, 42 bytes, __fastcall, `ret 8`.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+// Callee: vector<CEnvironmentThemePriorityStackEntry>::vector(const vector&) 0x006B6840; the element's copy constructor is the compiler's own and only calls it.
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_WRAPPER_EXPANSION_PASS27
+#include "engine/CEnvironmentThemePriorityStack.h"
 
-struct CElement12_006b6840 {
-    unsigned char _body[0xc];
-    CElement12_006b6840(const CElement12_006b6840& other);           // 0x006B6840
-};
-struct CRetailAllocator { };
-CElement12_006b6840* __fastcall UninitFillN_CElement12_006b6840_006b6e40(CElement12_006b6840* first, unsigned long count, const CElement12_006b6840& value, CRetailAllocator allocator)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CElement12_006b6840(value);
-    return first;
-}
+typedef NEnvironmentInternal::CEnvironmentThemePriorityStack Value;
+template Value* __fastcall std::__uninitialized_fill_n(Value*, unsigned int, const Value&, const std::__false_type&);

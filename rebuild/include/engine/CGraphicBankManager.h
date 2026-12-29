@@ -17,6 +17,10 @@ class CGraphicDataBank;
 class CGraphicBankManager : public CBaseClassNonCopyable {
 public:
     void FrameEnd();
+#ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_DTOR_DECL
+    // Opt-in (row 0x009F86C0, which defines it): Ego_r.pdb + FableWin.pdb ??1CGraphicBankManager@@UAE@XZ. Declaration only.
+    virtual ~CGraphicBankManager();                                      // 0x009F86C0
+#endif
 #ifdef FABLE_RETAIL_CGRAPHICBANKMANAGER_BANKINFO
     // Opt-in (row 0x009F8780 std::_Construct<CGraphicBankManager::CGraphicDataBankInfo>): the nested record of Ego_r.pdb, 0x38 bytes. The PDBs
     // keep no access for a nested type; public here because the explicit instantiation names it.

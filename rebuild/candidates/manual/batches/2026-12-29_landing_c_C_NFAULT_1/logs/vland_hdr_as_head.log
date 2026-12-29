@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00cb5d80   RELOCATION_MATCH PASS   Init
+
+WINS: 1
+  00cb5d80 RELOCATION_MATCH CScriptInfoManager::?Init@CScriptInfoManager@@QAEXXZ
+addr       parity           behav  name
+00cbf647   RELOCATION_MATCH PASS   SetGlobalScriptDef
+
+WINS: 1
+  00cbf647 RELOCATION_MATCH _global::?SetGlobalScriptDef@@YIXXZ
+addr       parity           behav  name
+00f2a0f0   RELOCATION_MATCH PASS   RegisterDefs
+
+WINS: 1
+  00f2a0f0 RELOCATION_MATCH CScriptInfoManager::?RegisterDefs@CScriptInfoManager@@IAEXXZ

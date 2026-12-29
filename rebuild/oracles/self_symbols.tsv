@@ -595,7 +595,7 @@ address	symbol	status	leaf_given
 00440180	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z	RELOCATION_MATCH	??$uninitialized_fill_n@PAVCEnginePrimitiveHandle@@IV1@@std@@YIPAVCEnginePrimitiveHandle@@PAV1@IABV1@@Z
 00440260	??$__copy@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	__copy
 00440390	??$__copy_backward@PAVCEnginePrimitiveHandle@@PAV1@H@std@@YIPAVCEnginePrimitiveHandle@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	MATCH	__copy_backward
-00440550	?Buffer_MoveData@@YIPAXPAUBufferOverlay@@PAX11@Z	RELOCATION_MATCH	Buffer_MoveData
+00440550	?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z	RELOCATION_MATCH	?erase@?$vector@MV?$allocator@M@std@@@std@@QAEPAMPAM0@Z
 004405d0	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCScriptScreenText@NPlayerGui@@V?$allocator@VCScriptScreenText@NPlayerGui@@@std@@@std@@QAE@XZ
 00440650	??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
 004406a0	??1list_T_004406a0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004406a0@std@@
@@ -1355,8 +1355,8 @@ address	symbol	status	leaf_given
 0045ce22	??1CEntitySoundDef@@UAE@XZ	RELOCATION_MATCH	??1CEntitySoundDef@@UAE@XZ
 0045ce43	?Copy@CRegionDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CRegionDef@@UAEXPBVCDefClassBase@@@Z
 0045ce48	??4CRegionDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	operator=
-0045cfde	?Assign@?$Vector@URecord12_0045cfde@@@@QAEAAV1@ABV1@@Z	RELOCATION_MATCH	Assign
-0045d125	?_M_allocate_and_copy@?$vector@U?$pair@KVCSoundPair@@@std@@U?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@IPBU32@0@Z	RELOCATION_MATCH	_M_allocate_and_copy
+0045cfde	??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+0045d125	??$_M_allocate_and_copy@PBU?$pair@KVCSoundPair@@@std@@@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEPAU?$pair@KVCSoundPair@@@1@IPBU21@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@PBU?$pair@KVCSoundPair@@@std@@@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEPAU?$pair@KVCSoundPair@@@1@IPBU21@0@Z
 0045d175	?_M_clear@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@IAEXXZ
 0045d2d1	?CRegionDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0045d2f7	?Copy@CFactionDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CFactionDef@@UAEXPBVCDefClassBase@@@Z
@@ -1663,8 +1663,8 @@ address	symbol	status	leaf_given
 0046fee9	?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z	RELOCATION_MATCH	?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z
 0046ffd0	?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z	RELOCATION_MATCH	?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z
 0047034b	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z	RELOCATION_MATCH	?TransferBinaryOut@CSoundMap@@QBEXAAVCDataOutputStream@@@Z
-0047040e	?CNavigationLayer_ctor@@YIPAUCNavigationLayer@@PAU1@@Z	MATCH	??0CNavigationLayer@
-004706f6	?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	RELOCATION_MATCH	resize
+0047040e	??0CSoundMap@@QAE@XZ	MATCH	??0CSoundMap@@QAE@XZ
+004706f6	?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z	RELOCATION_MATCH	?resize@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXIABU?$pair@KVCSoundPair@@@2@@Z
 0047073f	?erase@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@PAU32@0@Z	MATCH	?erase@?$vector@U?$pair@KVCSoundPair@@@std@@
 004708ef	??$uninitialized_fill_n@PAU?$pair@KVCSoundPair@@@std@@IU12@@std@@YIPAU?$pair@KVCSoundPair@@@0@PAU10@IABU10@@Z	MATCH	??$uninitialized_fill_n
 00470a28	?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z	RELOCATION_MATCH	?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z
@@ -2847,7 +2847,7 @@ address	symbol	status	leaf_given
 004d33d8	?GetSizeofClass@CLightDef@@UAEKXZ	MATCH	?GetSizeofClass@CLightDef@@UAEKXZ
 004d340c	??0CSpotLightDef@@QAE@XZ	RELOCATION_MATCH	??0CSpotLightDef@
 004d341e	?GetSizeofClass@CSpotLightDef@@UAEKXZ	MATCH	?GetSizeofClass@CSpotLightDef@@UAEKXZ
-004d3422	?CTCClock_Alloc@@YIPAVCTCClock@@J@Z	RELOCATION_MATCH	Alloc
+004d3422	?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
 004d3452	??0CHeroDef@@QAE@XZ	RELOCATION_MATCH	??0CHeroDef@
 004d3464	?GetSizeofClass@CHeroDef@@UAEKXZ	MATCH	?GetSizeofClass@CHeroDef@@UAEKXZ
 004d34c7	?GetClassTypeName@CTCWeatherVane@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCWeatherVane@@UBE?AVCCharString@@XZ
@@ -3801,7 +3801,7 @@ address	symbol	status	leaf_given
 004e4552	??_GCClockDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCClockDef@@UAEPAXI@Z
 004e457e	?Copy@CMazeBattleDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CMazeBattleDef@@UAEXPBVCDefClassBase@@@Z
 004e45f2	?Copy@CThunderBattleDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CThunderBattleDef@@UAEXPBVCDefClassBase@@@Z
-004e45f7	??4CBase_00431ed0_Derived_004e45f7@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4_unattributed@
+004e45f7	??4CThunderBattleDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CThunderBattleDef@@QAEAAV0@ABV0@@Z
 004e46c8	?Copy@CJackOfBladesBattleDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CJackOfBladesBattleDef@@UAEXPBVCDefClassBase@@@Z
 004e46cd	??4CJackOfBladesBattleDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CJackOfBladesBattleDef@
 004e476f	?Copy@CScorpionKingBattleDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CScorpionKingBattleDef@@UAEXPBVCDefClassBase@@@Z
@@ -4565,7 +4565,7 @@ address	symbol	status	leaf_given
 0053ca7b	?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	std_list_node_insert
 0053caa0	??$_M_insert_dispatch@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1ABU__false_type@1@@Z
 0053cae8	?ListPushFrontWrapper_0053cae8@ListWrapper_0053cae8@@QAEXK@Z	RELOCATION_MATCH	StdList_InsertNode
-0053cb02	?Insert@CRetailList_0053cb02@@QAEXUSIterator_0053cb02@@PAX1@Z	RELOCATION_MATCH	Insert
+0053cb02	??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z	RELOCATION_MATCH	??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z
 0053cc90	?Forward_CForwarder_0053cc90@CForwarder_0053cc90@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_0053cc90
 0053cd46	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ
 0053cd69	?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAEPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@2@PAV32@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@
@@ -6958,7 +6958,7 @@ address	symbol	status	leaf_given
 0065e29d	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z
 0065e37e	??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e412	?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@std@@ABK@Z	MATCH	?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@std@@ABK@Z
-0065e5a4	_FableUmove_0065e5a4@4	RELOCATION_MATCH	find<enum EVillageTaskType const*,enum EVillageTaskType>
+0065e5a4	??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z	RELOCATION_MATCH	??$find@PBW4EVillageTaskType@@W41@@std@@YIPBW4EVillageTaskType@@PBW41@0ABW41@@Z
 0065e65f	??0?$CIntelligentPointer@VCThingTrackNode@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0065e8b8	??$__advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@H@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@@0@HABUbidirectional_iterator_tag@0@@Z	MATCH	??$__advance@
 0065ea75	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@0@U10@0VCIsThingInvolvedWithTask@@ABUinput_iterator_tag@0@@Z	RELOCATION_MATCH	__find_if
@@ -8093,7 +8093,7 @@ address	symbol	status	leaf_given
 006b6af0	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@
 006b6b30	?_M_fill_insert@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXPAUCThemeChannel@CIDrawEnvironmentParams@@IABU34@@Z	RELOCATION_MATCH	?_M_fill_insert@
 006b6d90	?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@V?$allocator@UCThemeChannel@CIDrawEnvironmentParams@@@std@@@std@@QAEXIABUCThemeChannel@CIDrawEnvironmentParams@@@Z	RELOCATION_MATCH	?resize@?$vector@UCThemeChannel@CIDrawEnvironmentParams@@
-006b6e40	?UninitFillN_CElement12_006b6840_006b6e40@@YIPAUCElement12_006b6840@@PAU1@KABU1@UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitFillN_CElement12_006b6840_006b6e40
+006b6e40	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@IV12@@std@@YIPAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@PAV12@IABV12@ABU__false_type@0@@Z
 006b7290	?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z	RELOCATION_MATCH	?push_back@?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEXABVCEnvironmentThemePriorityStack@NEnvironmentInternal@@@Z
 006b7310	?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ	RELOCATION_MATCH	?PeekWindDirection@CEnvironment@@UBEABVC3DVector@@XZ
 006b7320	?PeekWindSpeed@CEnvironment@@UBEMXZ	MATCH	?PeekWindSpeed@CEnvironment@@UBEMXZ
@@ -8459,14 +8459,14 @@ address	symbol	status	leaf_given
 006db7e0	??1CTCHeroExperience@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroExperience@@UAE@XZ
 006db8c0	?_M_insert_overflow@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@IAEXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@
 006db9d0	?resize@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXIABU?$pair@W4EDamageAttribute@@J@2@@Z	RELOCATION_MATCH	?resize@
-006dba30	?_Cons_val@@YIXPAUPairDst@@PAUPairSrc@@@Z	RELOCATION_MATCH	??0?$pair@
+006dba30	??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z	RELOCATION_MATCH	??$_Construct@VCAttackHistoryCombo@@V1@@std@@YIXPAVCAttackHistoryCombo@@ABV1@@Z
 006dba50	??$GFSerialiseMapBinaryIn@VCDefString@@JU?$less@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@JVCDefString@@U?$less@J@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryIn
 006dbc00	??0SLongAndTree_006dbc00@@QAE@XZ	RELOCATION_MATCH	??0SLongAndTree_006dbc00@@
 006dbc50	??0SLongAndTree_006dbc50@@QAE@XZ	RELOCATION_MATCH	??0SLongAndTree_006dbc50@@
 006dbdc0	??$__copy_backward@PAVCAttackHistoryCombo@@PAV1@H@std@@YIPAVCAttackHistoryCombo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy_backward@
 006dc550	??$GFSerialiseVectorBinaryOut@VCAttackHistoryCombo@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryOut
 006dc9f0	?erase@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEPAVCAttackHistoryCombo@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@VCAttackHistoryCombo@@
-006dca50	?_M_insert_overflow@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXPAVCAttackHistoryCombo@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@
+006dca50	?_M_insert_overflow@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXPAVCAttackHistoryCombo@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@IAEXPAVCAttackHistoryCombo@@ABV3@ABU__false_type@2@I_N@Z
 006dccc0	?_M_fill_insert@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEXPAVCAttackHistoryCombo@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 006dd580	??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z	RELOCATION_MATCH	??$GFSerialiseVectorBinaryIn
 006dd6c0	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_ShowToSheatheTrophy@@UAE@XZ
@@ -11190,7 +11190,7 @@ address	symbol	status	leaf_given
 007de5d0	?OnInitialActivate@CTCWallMount@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCWallMount
 007df2c0	?GetClassTypeName@CTCWallMount@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCWallMount@@UBE?AVCCharString@@XZ
 007df2e0	?CTCWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007df380	?DestroyMembers@CCreatureAction_007df380@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
+007df380	??1CCreatureAction_UseWallMount@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_UseWallMount@@UAE@XZ
 007df3d0	?HasEffect@CTCWallMountEffects@@QBE_NXZ	MATCH	?HasEffect@CTCWallMountEffects@@QBE_NXZ
 007df6a0	?DoEffect@CTCWallMountEffects@@AAEXXZ	RELOCATION_MATCH	?DoEffect@CTCWallMountEffects@@AAEXXZ
 007df950	?Release@?$CDefPointer@$$CBVCWallMountEffectsDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCWallMountEffectsDef@@@@QAEXXZ
@@ -11541,7 +11541,7 @@ address	symbol	status	leaf_given
 007fde70	?OnInitialActivate@CTCAISummon@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 007fdeb0	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	RELOCATION_MATCH	?GetAllSummonedCreatures@CTCAISummon@@SIAAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ
 007fdef0	?FrameUpdate@CTCAISummon@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
-007fe670	?Validate@CVillageDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	Validate
+007fe670	?Validate@CVillageDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?Validate@CVillageDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
 007feaf0	?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z	RELOCATION_MATCH	?IsActionPointIndexBlocked@CTCSingleUserActionPoints@@UBE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@J@Z
 007febf0	?Free@C@@QAE_NXZ	MATCH	IsActionPointFree
 007fec10	?M@S@@QAEHXZ	MATCH	GetNumberOfActionPointsInUse
@@ -18052,16 +18052,16 @@ address	symbol	status	leaf_given
 009f8290	?CloseGraphicBank@CGraphicBankManager@@QAEXV?$CCountedPointer@VCGraphicDataBank@@@@@Z	RELOCATION_MATCH	CloseGraphicBank
 009f8380	?Sizeof@CGraphicBankManager@@QBEKXZ	RELOCATION_MATCH	?Sizeof@CGraphicBankManager@@QBEKXZ
 009f8690	??0CGraphicBankManager@@QAE@XZ	RELOCATION_MATCH	??0CGraphicBankManager
-009f86c0	??1CGraphicBankManager@@UAE@XZ	RELOCATION_MATCH	??1CGraphicBankManager
+009f86c0	??1CGraphicBankManager@@UAE@XZ	RELOCATION_MATCH	??1CGraphicBankManager@@UAE@XZ
 009f8740	??0list_T_0x38_009f8740@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x38_009f8740@std@@
 009f87c0	??_GCGraphicDataBankInfo@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 009f8860	?_M_create_node@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@IAEPAU?$_List_node@VCGraphicDataBankInfo@CGraphicBankManager@@@2@ABVCGraphicDataBankInfo@CGraphicBankManager@@@Z	RELOCATION_MATCH	?_M_create_node@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@
 009f8920	?erase@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE?AU?$_List_iterator@VCGraphicDataBankInfo@CGraphicBankManager@@@2@U32@@Z	RELOCATION_MATCH	?erase@?$list@VCGraphicDataBankInfo@CGraphicBankManager@@
-009f89b0	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@
-009f8a90	??1list_T_009f8a90@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009f8a90@std@@
+009f89b0	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAEXXZ
+009f8a90	??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
 009f8ab0	??0list_T_0x38_009f8ab0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x38_009f8ab0@std@@
-009f8ad0	??1list_T_009f8ad0@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_009f8ad0@std@@
-009f8af0	?CGraphicBankManager_scalar_deleting_destructor@@YIPAXPAVCGraphicBankManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+009f8ad0	??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@VCGraphicDataBankInfo@CGraphicBankManager@@V?$allocator@VCGraphicDataBankInfo@CGraphicBankManager@@@std@@@std@@QAE@XZ
+009f8af0	??_GCGraphicBankManager@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGraphicBankManager@@UAEPAXI@Z
 009f8b10	??0CRoughFrameCounter@@QAE@XZ	MATCH	??0CRoughFrameCounter@@QAE@XZ
 009f8ba0	?NewFrame@CRoughFrameCounter@@QAEXXZ	RELOCATION_MATCH	NewFrame
 009f9450	??0CProfile@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CProfile
@@ -21745,7 +21745,7 @@ address	symbol	status	leaf_given
 00be32d0	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEngineLandscapeMeshBuilder@@UAEPAXI@Z
 00be3660	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z	RELOCATION_MATCH	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z
 00be3910	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	RELOCATION_MATCH	?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z
-00be4400	?DiscardStructResult@CDiscarder_Retail@@QAEXXZ	RELOCATION_MATCH	AddLearnedExpression
+00be4400	?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ	RELOCATION_MATCH	?push_back@?$CArray@VCTVertexLandscapeBackground@@@@QAEXXZ
 00be59c0	??0CTesselationData@@QAE@PAVCEngineMap@@JJGG@Z	RELOCATION_MATCH	??0CTesselationData@
 00be5bb0	??2CLandscapeBackgroundPatch@@SIPAXIPAVCMovableResource@@@Z	RELOCATION_MATCH	??2CLandscapeBackgroundPatch
 00be5ca0	?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	RELOCATION_MATCH	?InvalidateEdge@CLandscapeBackgroundPatch@@QAEXW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
@@ -24606,7 +24606,7 @@ address	symbol	status	leaf_given
 00cd3dcd	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@IAEXPAUCScreenFilterSThingByPass@@ABU3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@UCScreenFilterSThingByPass@@
 00cd3e7b	?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z	RELOCATION_MATCH	?push_back@?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAEXABUCScreenFilterSThingByPass@@@Z
 00cd3ee0	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z	MATCH	?ErrorCallback@CScriptDefinitionManager@@KIXABVCCharString@@@Z
-00cd3ef0	_GetGlobal	RELOCATION_MATCH	_GetGlobal
+00cd3ef0	?Get@CScriptDefinitionManager@@SIAAV1@XZ	RELOCATION_MATCH	?Get@CScriptDefinitionManager@@SIAAV1@XZ
 00cd3f00	??0CScriptDefinitionManager@@QAE@XZ	RELOCATION_MATCH	??0CScriptDefinitionManager@@QAE@XZ
 00cd3f40	?Set@CScriptDefinitionManager@@SIXPAV1@@Z	RELOCATION_MATCH	?Set@CScriptDefinitionManager@@SIXPAV1@@Z
 00cd42e0	?DeleteData@?$CCountedPointer@VCScriptDefinitionManager@@@@SIXPAX@Z	MATCH	?DeleteData@?$CCountedPointer@VCScriptDefinitionManager@@@@SIXPAX@Z
@@ -25301,7 +25301,7 @@ address	symbol	status	leaf_given
 00ec15d0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ec1750	??_G?$CActiveEntityScript@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_PicnicAreaAfterWaspBossScript@NScript@@@@UAEPAXI@Z
 00ec1910	?Main@CV_RandomPopulationSimScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
-00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	ProcessAlbionPopulationSim
+00ec2240	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessAlbionPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
 00ec2860	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ec29c0	??_G?$CActiveEntityScript@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_RandomPopulationSimScript@NScript@@@@UAEPAXI@Z
 00ec3130	?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	ChooseRandomVillagerFromDefs
@@ -36237,3 +36237,10 @@ address	symbol	status	leaf_given
 009c4f20	?ProcessAlways@CFileInstaller@@IAEXXZ	RELOCATION_MATCH	?ProcessAlways@CFileInstaller@@IAEXXZ
 009ecc70	?ConsoleAddKeyBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	RELOCATION_MATCH	?ConsoleAddKeyBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
 009f6a70	??1CInputEventPackage@@QAE@XZ	RELOCATION_MATCH	??1CInputEventPackage@@QAE@XZ
+0042a168	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+007df770	?FrameUpdate@CTCWallMountEffects@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCWallMountEffects@@UAEXXZ
+0080f240	?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z	RELOCATION_MATCH	?MakeSummonedCreaturesImmuneToTrap@CTCNymph@@SIXPAVCTCTrapBase@@@Z
+00a6bcd0	?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@V?$CIVCountedPointer@VCManagedTextureData@@@@V?$allocator@V?$CIVCountedPointer@VCManagedTextureData@@@@@std@@@std@@QAEXPAV?$CIVCountedPointer@VCManagedTextureData@@@@IABV3@@Z
+00cb5d80	?Init@CScriptInfoManager@@QAEXXZ	RELOCATION_MATCH	?Init@CScriptInfoManager@@QAEXXZ
+00cbf647	?SetGlobalScriptDef@@YIXXZ	RELOCATION_MATCH	?SetGlobalScriptDef@@YIXXZ
+00f2a0f0	?RegisterDefs@CScriptInfoManager@@IAEXXZ	RELOCATION_MATCH	?RegisterDefs@CScriptInfoManager@@IAEXXZ
