@@ -20,8 +20,11 @@ unused copy that differs, no `__asm`/`naked`/new `volatile`, no made-up name ove
 Order: C_ONE_01 alone first, then 02 to 04, then the rest as in KITS.tsv.
 
 ## Changes of 18:10 (account A has read the plan)
-8. (new) **No `_<address>` placeholder goes into a kit until account A writes the owner's answer into the log.** Give the second address of a double name a name that says what the function does (its class, type, or the difference from the
-   first address), basis in DESCRIPTIVE.tsv. Where none is found: the row's lines stay out of the kit, address into `late.tsv`; the rest of the kit does not wait.
+8. (final; the owner's answer, written into the log by account A at 18:09: "Descriptive names only", then "we can use place holder only if they are already in place") **No new `_<address>` name, also not as a last resort.**
+   A second address of a double name gets its proven name, else a name that says what the function or variable does (retail's style for its class and module) with its line in DESCRIPTIVE.tsv: basis, and what sets it apart from the first address.
+   Where the evidence does not carry that: the line stays out of the kit, `late.tsv`, with what is known; account A looks at it too.
+   A placeholder that an address ALREADY has at the head may stay, and its callers may take that same name, so that the address has one name; a proven or descriptive name goes before it where the evidence gives one.
+   File-local names that Fable.exe really has several times (statics, unnamed namespaces, proven by the object) are no doubles: they stay, listed with their objects.
 10. **The lists are read again against the head before each kit is written**, also the names, not only the changed files: an address that has a proven name at the head is never given another one. 0080dec0 and 0080e1a0 stood as kind N although
    C_NIPT2_1 (e3e8cfd2e1) has given them their proven names (copy constructor and constructor from a pointer of CIsFirstElementEqualTo): out. The landed kits C_NCURE_17, C_NHEAD_3 and C_NIPT2_1 are to be compared line by line.
 3. (addition) README of each kit: the count of rows that keep their old test, each with its MODEL_TESTS.tsv line and the measured conditions; account A reads the count. Answer 1: the count of casts, as written.
