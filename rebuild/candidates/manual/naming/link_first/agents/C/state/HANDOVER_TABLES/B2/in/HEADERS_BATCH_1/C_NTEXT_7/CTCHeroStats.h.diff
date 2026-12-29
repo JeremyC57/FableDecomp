@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CTCHeroStats.h
++++ b/rebuild/include/engine/CTCHeroStats.h
+@@ -132,6 +132,10 @@
+     // out of line in retail at 0x0057D8BE (`push [def+184h] ; mov ecx,stats ; call 0x0057D8BE`, 0x005EB6BA). Declaration only.
+     void AddRenown(long amount);                                         // 0x0057D8BE
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROSTATS_APPLYPENALTYFORDEATH
++    // Opt-in (rows 0x0057DE14, 0x008977F0): Ego_r.pdb and FableWin.pdb, public. Declaration only: no layout change.
++    void ApplyPenaltyForDeath();                                         // 0x0057DE14
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROSTATS_TROPHYWITNESSES
+     // Nested opt-in (w22 agent2012, row 0x006DE280 CTCTrophy::TerminateMinigame): FableWin.pdb ?GetBestTrophyWitnesses@CTCHeroStats@@QBEJXZ
+     // (0x021BC9D9) and ?SetBestTrophyWitnesses@CTCHeroStats@@QAEXJ@Z (COMDAT 0x0249D490, emitted right after TerminateMinigame 0x0249BE40),

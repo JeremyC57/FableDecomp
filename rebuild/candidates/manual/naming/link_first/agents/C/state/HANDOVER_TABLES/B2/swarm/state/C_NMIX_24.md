@@ -11,3 +11,4 @@ Work folder lanes/CD2/x24 (staged text st.orig, stage.log).
 05:2x also EQUAL 006f9640 (b22.py) 00773c00 (b23.py)
 05:2x also EQUAL 0085b0d0 0085afd0 007b9f60 (b24.py). Left: 00ae7530 00ae37d0 00ae8490 00b54100 00b54210, then b check of copies
 05:2x also EQUAL 00ae7530 00b54100 00b54210 (b25.py). All 72 rows EQUAL; next: names gap fix 006604d1 switches trim, st from src, trymy (copies), tests
+05:59 tests written for own objects: genA..genF.py (gens.py), genS.py/genT.py = tests that compile the row's source (unnamed namespace); one row at a time all PASS except the big ones 0056ad40 00783380 (not written; copiesonly decides). ctls.py = wrong versions of those sources. s1.sh runs in the background (all.py, hobj.sh, try -> try2.log). Then: copiesonly, controls objmut.py, trim.py, fill.sh, chkall.sh, 6b, README.
