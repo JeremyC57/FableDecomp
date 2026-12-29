@@ -1,0 +1,3 @@
+address	field	old	new
+008702d0	name	Handle_InitInvalid_008702d0	CThingComponentSet::CEntry::CEntry
+00870370	name	CSmallVector<Entry9>::Resize_00870370	CSmallVector<CThingComponentSet::CEntry, 8>::resize
