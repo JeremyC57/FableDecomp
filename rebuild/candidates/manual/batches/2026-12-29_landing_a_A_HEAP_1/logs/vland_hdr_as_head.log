@@ -1,0 +1,52 @@
+addr       parity           behav  name
+00b480e0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CDynamicObjectHeap (engine/CDynamicObjectHeap.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveShadowedSpotLight (engine/CEngineInternalPrimitiveShadowedSpotLight.h)
+00b480e0   WARN SHARED_HEADER_AVAILABLE CEngineLightingManager (engine/CEngineLightingManager.h)
+00b480e0   RELOCATION_MATCH PASS   AddLightPrimitive
+00b48cb0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b48f20   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b495c0   RELOCATION_MATCH PASS   Alloc
+00b496e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b495a0   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+00b49660   RELOCATION_MATCH PASS   Alloc
+
+WINS: 7
+  00b480e0 RELOCATION_MATCH CEngineLightingManager::?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
+  00b48cb0 RELOCATION_MATCH CDynamicObjectHeap<72,16>::??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z
+  00b48f20 RELOCATION_MATCH CDynamicObjectHeap<12,16>::?CreateMoreBlocks@?$CDynamicObjectHeap@$0M@$0BA@@@AAEXXZ
+  00b495c0 RELOCATION_MATCH CDynamicObjectHeap<12,16>::?Alloc@?$CDynamicObjectHeap@$0M@$0BA@@@QAEPAXJ@Z
+  00b496e0 RELOCATION_MATCH CDynamicObjectHeap<72, 16>::??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+  00b495a0 RELOCATION_MATCH CDynamicObjectHeap<12,16>::??1?$CDynamicObjectHeap@$0M@$0BA@@@UAE@XZ
+  00b49660 RELOCATION_MATCH CDynamicObjectHeap<56,16>::?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
+addr       parity           behav  name
+00b48be0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b48d40   RELOCATION_MATCH PASS   Release
+00b48f90   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b49610   RELOCATION_MATCH PASS   Alloc
+00b49710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b495f0   WARN STANDIN_LEAF ??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ (catalog CDynamicObjectHeap<72,16>::CDynamicObjectHeap; names another function)
+00b495f0   RELOCATION_MATCH PASS   CDynamicObjectHeap
+
+WINS: 6
+  00b48be0 RELOCATION_MATCH CDynamicObjectHeap<12,16>::??0?$CDynamicObjectHeap@$0M@$0BA@@@QAE@_N@Z
+  00b48d40 RELOCATION_MATCH CDynamicObjectHeap<72,16>::?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+  00b48f90 RELOCATION_MATCH CDynamicObjectHeap<72,16>::?CreateMoreBlocks@?$CDynamicObjectHeap@$0EI@$0BA@@@AAEXXZ
+  00b49610 RELOCATION_MATCH CDynamicObjectHeap<72,16>::?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z
+  00b49710 RELOCATION_MATCH CDynamicObjectHeap<56,16>::??_G?$CDynamicObjectHeap@$0DI@$0BA@@@UAEPAXI@Z
+  00b495f0 RELOCATION_MATCH CDynamicObjectHeap<72,16>::??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ
+addr       parity           behav  name
+00b48c70   RELOCATION_MATCH PASS   Release
+00b48d80   RELOCATION_MATCH PASS   CDynamicObjectHeap
+00b49010   RELOCATION_MATCH PASS   CreateMoreBlocks
+00b496b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00b48e10   RELOCATION_MATCH PASS   Release
+00b49640   RELOCATION_MATCH PASS   ~CDynamicObjectHeap
+
+WINS: 6
+  00b48c70 RELOCATION_MATCH CDynamicObjectHeap<12,16>::?Release@?$CDynamicObjectHeap@$0M@$0BA@@@EAEXXZ
+  00b48d80 RELOCATION_MATCH CDynamicObjectHeap<56,16>::??0?$CDynamicObjectHeap@$0DI@$0BA@@@QAE@_N@Z
+  00b49010 RELOCATION_MATCH CDynamicObjectHeap<56,16>::?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ
+  00b496b0 RELOCATION_MATCH CDynamicObjectHeap<12, 16>::??_G?$CDynamicObjectHeap@$0M@$0BA@@@UAEPAXI@Z
+  00b48e10 RELOCATION_MATCH CDynamicObjectHeap<56,16>::?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ
+  00b49640 RELOCATION_MATCH CDynamicObjectHeap<56,16>::??1?$CDynamicObjectHeap@$0DI@$0BA@@@UAE@XZ

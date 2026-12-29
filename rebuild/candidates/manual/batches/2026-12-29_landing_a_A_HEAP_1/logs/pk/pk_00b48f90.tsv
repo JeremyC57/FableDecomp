@@ -1,0 +1,6 @@
+# leaf ?CreateMoreBlocks@?$CDynamicObjectHeap@$0EI@$0BA@@@AAEXXZ  source_a=yes  
+EQ	EQ	00b48cb0	c	pickany	89	89	n	n	??0?$CDynamicObjectHeap@$0EI@$0BA@@@QAE@_N@Z
+EQ	EQ	00b48d40	a2,b	pickany	59	59	n	n	?Release@?$CDynamicObjectHeap@$0EI@$0BA@@@EAEXXZ
+EQ	EQ	00b495f0	b,c	pickany	22	22	n	n	??1?$CDynamicObjectHeap@$0EI@$0BA@@@UAE@XZ
+EQ	EQ	00b496e0	c	pickany	43	43	n	n	??_G?$CDynamicObjectHeap@$0EI@$0BA@@@UAEPAXI@Z
+EQ	EQ	00b49610	c	pickany	46	46	n	n	?Alloc@?$CDynamicObjectHeap@$0EI@$0BA@@@QAEPAXJ@Z

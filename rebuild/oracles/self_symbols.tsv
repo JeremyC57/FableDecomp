@@ -20930,7 +20930,7 @@ address	symbol	status	leaf_given
 00b480e0	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z	RELOCATION_MATCH	?AddLightPrimitive@CEngineLightingManager@@QAEXABVCEngineInternalPrimitiveShadowedSpotLight@@@Z
 00b481e0	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	RELOCATION_MATCH	?RenderPrimitive@CEngineLightingManager@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
 00b48e10	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ	RELOCATION_MATCH	?Release@?$CDynamicObjectHeap@$0DI@$0BA@@@EAEXXZ
-00b49010	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEXXZ	RELOCATION_MATCH	CreateMoreBlocks
+00b49010	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ	RELOCATION_MATCH	?CreateMoreBlocks@?$CDynamicObjectHeap@$0DI@$0BA@@@AAEXXZ
 00b49300	??_GCShaderLight@@UAEPAXI@Z	RELOCATION_MATCH	??_GCShaderLight@@UAEPAXI@Z
 00b49320	??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z	RELOCATION_MATCH	??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z
 00b49660	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z	RELOCATION_MATCH	?Alloc@?$CDynamicObjectHeap@$0DI@$0BA@@@QAEPAXJ@Z
