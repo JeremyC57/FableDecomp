@@ -1,0 +1,4 @@
+19c19
+<     m=re.fullmatch(r"OUTSIDE\t0x(\w{8}) new self \(pickany\) v 0x(\w{8}) \(pickany\): (\S+) \[comdat_cmp DIFFERENT from the home; IDENTICAL to 0x(\w{8})'s own copy at HEAD: pre-existing, listed; unreferenced\]",l)
+---
+>     m=re.fullmatch(r"OUTSIDE\t0x(\w{8}) (?:new self|selection 1 -> 2) \(pickany\) v 0x(\w{8}) \(pickany\): (\S+) \[comdat_cmp DIFFERENT from the home; IDENTICAL to 0x(\w{8})'s own copy at HEAD: pre-existing, listed; unreferenced\]",l)
