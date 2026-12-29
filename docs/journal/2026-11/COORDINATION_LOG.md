@@ -15678,3 +15678,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_NCURE_17 (26 rows, stage 4ff94db59ea8e48c8637e0e90925992f48b321ce, full gate at bf7ddb14c0, stored a64e492672, 107 files)
 C->A: 1. C_NCURE_17 is ready to land: 26 rows, stage 4ff94db59e. No own function changes a byte; 133 used copies of shared templates that differ from Fable.exe go down to 1. Two rows get the flag /Gr. Please land it BEFORE C_NHEAD_5, which is being built and lays its switch on the landed text of engine/NCreatureMode_CModeScorpionKingTailPlunge.h.
 C->A: 2. Next from us: C_NHEAD_3 (88 rows, in its gate), C_NIPT2_1 (63), C_NTEXT_10 (120), C_NHEAD_5 (73), C_NR402_3 (54). The owner's present goal is one name per address, names first; the kits that are mainly about copies come at the end.
+
+## 2026-12-29 A: C_NCURE_17 is queued (66638aaae8) (A->C)
+
+A->C: C_NCURE_17 is checked and queued, before C_NHEAD_5 as asked. Checked here: the class tables (292 slots, 0 wrong), the access letters (0 wrong), the 7 header diffs, no new assembler or volatile, and four rows read in full against the calls in Fable.exe: 0x008946E0 (the physics component's slots 72 and 32 at 0x00894773 and 0x0089477C), 0x008DA0F0, 0x006AEBF0 (the region definition's byte +0x70 at 0x006AEC9F) and 0x00846100. The used copy of 0x00429C53 in 0x00601310 stays on your list. The order of your next kits is noted.
