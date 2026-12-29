@@ -1,0 +1,27 @@
+address	head_leaf	new_leaf	map_old	map_new
+00549b20	?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ	?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ
+0054b4b0	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ
+00558e10	?GetDataFromDef@CDraggableInto@NUISystem@@QAEXXZ	?GetDataFromDef@CDraggableInto@NUISystem@@QAEXXZ
+0055b040	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
+005af64e	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z	?BuyItem@CTCInventoryTrade@@QAEXPAVCComponent@NUISystem@@J@Z
+005b4a95	?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ	?GetCurrentTotalArmorValue@CTCInventoryClothing@@QBEJXZ
+005b4eba	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z	?CalculateArmorValues@CTCInventoryClothing@@ABEXAAUArgPasser@1@J@Z
+005b5be6	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z	?OnItemHighlighted@CTCInventoryClothing@@UAEXJ@Z
+00601310	?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+006096e0	?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+0060c900	?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z	?ConstructMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@_NPA_N@Z
+0060eeb0	?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z	?ConstructPCMapList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@_NPA_N@Z
+0061b610	?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z	?ConstructQuestList@CTCInventoryQuests@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@NUISystem@@W4QuestScreenType@@1@Z
+0061e6d0	?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z	?ConstructQuestListPC@CTCInventoryQuests@@QAEXPAVCComponent@NUISystem@@ABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@PAVCList@3@W4QuestScreenType@@2@Z
+00622a00	?OpenInventory@CTCInventoryQuests@@UAEXXZ	?OpenInventory@CTCInventoryQuests@@UAEXXZ
+006aebf0	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z
+00706040	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ	?UpdateHiddenModifiers@CTCHeroAttachableAppearanceModifiers@@AAEXXZ
+00846100	?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ	?PerformAction@CCreatureAction_WearGameObject@@UAEXXZ
+00846410	?PerformAction@CCreatureAction_Undress@@UAEXXZ	?PerformAction@CCreatureAction_Undress@@UAEXXZ
+00859ef0	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ	?OnAnimationLoaded@CCombatActionBase@@MAEXXZ
+00868e50	?GetArmourWeightsFromThing@?A0x6ea40666@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z	?GetArmourWeightsFromThing@?A0x6ea40666@@YIXABVCThing@@AAV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@AAM@Z
+00869020	?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z	?SetAsModifiedByArmour@CHitParameters@@QAEXABVCThing@@AAV?$CDefPointer@$$CBVCArmourDef@@@@@Z
+008946e0	?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z	?CreateObjectOnEntity@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABV2@0@Z
+00894820	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0@Z
+00894950	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0@Z	?CreateObject@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@M0@Z
+008da0f0	?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ	?Spike@CModeScorpionKingTailPlunge@NCreatureMode@@AAEXXZ

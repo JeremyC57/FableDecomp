@@ -22,3 +22,4 @@ L=$S/lanes/CD2, folder $L/ws1, input $L/in/C_WSCRIPT_1 (fill.sh writes it), READ
 2. `nohup bash build1.sh` (BUILD1DONE), then `python3 expect.py` (no address should move: good is `equal, written 0`), `bash pre2.sh` (PRE2DONE; calls fin.sh, that calls rdm.py: README, MODEL_TESTS.tsv, logs CONTROL/retail/co).
 3. `bash $S/swarm/tool/exekit.sh C_WSCRIPT_1 FOLDER_OF_BUILT_OBJECTS`, output into the kit's logs as exe.txt. README tokens BASESHA GATEDSHA PREBASE STEPS STEP6 TESTLINE NONAMELINE NEQOLD are filled then.
 - To save room x/rebuild/include is a link to the reading tree; t/rebuild/include is a copy of its own with the five headers; refresh.sh (in remake.sh) makes copies again. Never write through them.
+- 16:12 29 Dec FINISH begun: ticket lane4 held, base 232616bbcf (no row, test or header of the kit changed since 4c8d6bf941); all4.sh + all6.sh + rdpath.sh running (fin_a.log).
