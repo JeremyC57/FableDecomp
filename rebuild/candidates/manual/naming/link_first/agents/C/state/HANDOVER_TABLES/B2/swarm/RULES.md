@@ -89,3 +89,6 @@ Never edit a file under rebuild/candidates/manual/batches in place, in any work 
 ## Added 04:45 (coordinator): template members once
 A member function of a template that two or more rows of a kit write out in full belongs ONCE into the shared header, behind a switch that is off by default; the rows only instantiate it. If the wordings differ, measure whether one wording gives Fable.exe's bytes in all of them. libpk/PKCStaticQueue.h: C_NTEXT_10 (other machine) puts GetCount, IsFull, OldestIndex, Push and Pop there; sound kits lay their texts on top of it and do not write these members out.
 C_COMPDELETE_1 changes only engine/NUISystem_CManager.h, NOT fable_map.h (the older note is wrong).
+
+## Added 05:06 (coordinator): a new unused copy that differs
+The owner's "Allow unused copies" covers only copies that stand at HEAD. A NEW one is cured: first the mode at the end of the file (`optimize("t", on)` or no pragma there), then the switches that the home's own row sets (the switch must act on the copy only), only then a question to main. Every planted error that a test does not notice has its reason in the controls file (why the place cannot matter), else the test gets a better input.

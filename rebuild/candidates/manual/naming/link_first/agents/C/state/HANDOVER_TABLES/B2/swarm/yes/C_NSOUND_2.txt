@@ -24,3 +24,4 @@ Then build. No new diff needed if only the names of point 1 change.
 
 29 Dec 04:20 main: prepared on 57bc23204b, not built (order of the owner). HEAD4 moves to 4c8d6bf941 (no libpk header, no row of the kit). For the build: point "Next" of the state file; remake on the head that then stands; announce the tracker moves with expect.py BEFORE the first build.
 04:45 main: coordinator: C_NTEXT_10 puts GetCount, IsFull, OldestIndex, Push, Pop of PKCStaticQueue<T> into libpk/PKCStaticQueue.h behind one switch. 00c4bb00 00c4be80 00c4b270 00c4b300 lie on top of it and do not write these members out. To do before the build, when its header text is here: lay it in, try these four rows again. 00c4b300 has a class PKCStaticQueue of its own beside the shared header: try the header.
+05:06 main: the settled text of libpk/PKCStaticQueue.h (switches FABLE_RETAIL_PKCSTATICQUEUE_BODIES and _PUSH_POP) is here: swarm/prepared_C/C_NTEXT_10. This kit goes on top.

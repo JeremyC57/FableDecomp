@@ -1,0 +1,1 @@
+05:06 main: the settled text of libpk/PKCStaticQueue.h (switches FABLE_RETAIL_PKCSTATICQUEUE_BODIES and _PUSH_POP) is here: swarm/prepared_C/C_NTEXT_10. This kit goes on top.
