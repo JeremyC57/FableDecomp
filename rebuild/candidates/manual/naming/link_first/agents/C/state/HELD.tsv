@@ -286,3 +286,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 285	C_NR3P3_2	47	6d4d59b130	0eaef50d18	KIT_C_NR3P3_2_GATES_PASS	agents/C/kits/C_NR3P3_2	nothing
 286	C_NR408_1	26	454baf3cc7	0eaef50d18	KIT_C_NR408_1_GATES_PASS	agents/C/kits/C_NR408_1	nothing
 287	C_MESHCHUNK_1	17	30db6d8b69	a6563bf74d	KIT_C_MESHCHUNK_1_GATES_PASS	agents/C/kits/C_MESHCHUNK_1	nothing
+288	C_COMPDELETE_1	18	df9900d4a6	7c73b56daf	KIT_C_COMPDELETE_1_GATES_PASS	agents/C/kits/C_COMPDELETE_1	nothing
