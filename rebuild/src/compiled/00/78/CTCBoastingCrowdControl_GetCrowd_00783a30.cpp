@@ -3,6 +3,7 @@
 // Grade: VERIFIED_MATCH; see ROW.json and PROBES.md for verification or remaining residue.
 // Leaf: ?GetCrowd@CTCBoastingCrowdControl@@AAE_NAAVCThing@@PAPAV2@PAPAVCTCCreatureGroupBoastingCrowd@@_N@Z
 // Flags: none
+// HeroCrowdThings.erase calls std::map::erase 0x00783CC0; the tree's erase 0x00782F60, which that one expands, is written here too and not called.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
@@ -21,6 +22,7 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
 #define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
 #include "engine/CThing.h"
 #include "engine/CWorld.h"

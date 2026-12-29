@@ -169245,7 +169245,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006962c0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/69/global_MoveCountedPointer006962c0_006962c0.cpp'
         TestSource = '00/69/global_MoveCountedPointer006962c0_006962c0_test.cpp'
         PassPattern = '006962c0_TEST PASS'
@@ -328858,7 +328858,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00783cc0'
-        Module = 'std::_Rb_tree'
+        Module = 'std::map<unsigned __int64, CIntelligentPointer<CThing>>'
         Source = '00/78/stdRbtree_erase_00783cc0.cpp'
         TestSource = '00/78/stdRbtree_erase_00783cc0_test.cpp'
         PassPattern = '00783cc0_TEST PASS'

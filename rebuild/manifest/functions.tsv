@@ -15781,7 +15781,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00696130	GetSubDef<CCreatureStatsDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 006961f0	IS_THING_ALIVE<CIntelligentPointer<CThingCreatureBase> >	_global	__fastcall	bool	1	CIntelligentPointer<CThingPhysical_const_> *	1	yes	accepted									
 00696240	remove_copy_if	std	unknown	undefined	0		0	yes	accepted									
-006962c0	Move_CountedPointer_006962c0	_global	__fastcall	CCountedPointer<CGuiVarTransferBase> *	4	CCountedPointer<class_CGuiVarTransferBase> *,CCountedPointer<class_CGuiVarTransferBase> *,CCountedPointer<class_CGuiVarTransferBase> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+006962c0	__copy	std	__fastcall	CCountedPointer<CGuiVarTransferBase> *	4	CCountedPointer<class_CGuiVarTransferBase> *,CCountedPointer<class_CGuiVarTransferBase> *,CCountedPointer<class_CGuiVarTransferBase> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00696340	_M_find	std::_Rb_tree<CCharString, std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>, std::_Select1st<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NCreatureAction::CActionEventBase>>>>	unknown	undefined	0		0	yes	accepted									
 006963f0	`scalar deleting destructor'	CUnprovenRecord_006963f0	__thiscall	void *	2	C3DMeshFilePartitionChunk *,uint	1	yes	accepted									
 00696450	`scalar deleting destructor'	CUnprovenCountedRecord_00696450	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
@@ -21311,7 +21311,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00783c20	OnHeroLeavePodiumArea	CTCBoastingCrowdControl	__thiscall	void	1	CTCBoastingCrowdControl *	1	yes	accepted									
 00783c50	OnHeroBoast	CTCBoastingCrowdControl	__thiscall	void	1	CTCBoastingCrowdControl *	1	yes	accepted									
 00783c80	OnHeroAttackCrowdMember	CTCBoastingCrowdControl	__thiscall	void	1	CTCBoastingCrowdControl *	1	yes	accepted									
-00783cc0	erase	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing>>>>	unknown	undefined	0		0	yes	accepted									
+00783cc0	erase	std::map<unsigned __int64, CIntelligentPointer<CThing>>	unknown	undefined	0		0	yes	accepted									
 00783d50	_Rb_tree	std::_Rb_tree<CUnprovenKey_00783d50,CUnprovenValue_00783d50,CUnprovenKeyOfValue_00783d50,std::less<CUnprovenKey_00783d50>,std::allocator<CUnprovenValue_00783d50> >	unknown	undefined	0		0	yes	review-medium									
 00783d90	clear	std::_Rb_tree	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\78\CTCCarryable_OnKill_00783d90.cpp
 00783dd0	_M_create_node	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CIntelligentPointer<CThing> >, std::_Select1st<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > >, std::less<unsigned __int64 >, std::allocator<std::pair<unsigned __int64 const, CIntelligentPointer<CThing> > > >	__thiscall	CCreatureActionBase *	1	CCreatureAction_ScorpionChargeInto *	1	yes	accepted									

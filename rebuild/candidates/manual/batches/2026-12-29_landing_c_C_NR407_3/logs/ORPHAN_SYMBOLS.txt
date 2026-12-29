@@ -1,0 +1,17 @@
+??1CValue_004ae0e0@@QAE@XZ	004ae0e0
+??1CValue_00a01c10@@QAE@XZ	00a01c10
+?BinarySearchTree_EraseNode@MapEraseState@@QAEXK@Z	0042adb6
+?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z	006962c0
+?DestroyNodeAndCleanup@CCombatantMap@@QAEXPAUSNode@@0@Z	006f4e40
+?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z	00696790
+?Erase@CCombatantMap@@QAEXPAUSNode@@@Z	006f4c20
+?Erase_CRetailTree_006e6e50@CRetailTree_006e6e50@@QAEKPAUSNode@1@@Z	006e6e50
+?Erase_CRetailTree_00782f60@CRetailTree_00782f60@@QAEKPAUSNode@1@@Z	00782f60
+?Erase_CRetailTree_008131b0@CRetailTree_008131b0@@QAEKPAUSNode@1@@Z	008131b0
+?Erase_CRetailTree_00883230@CRetailTree_00883230@@QAEKPAUSNode@1@@Z	00883230
+?Find_if@@YIPAUCActionEventPointer@@PAU1@0UCIsActionEventDone@@ABUSRandomTag@@@Z	00695e30
+?For_each@@YI?AUCDispatchActionEventIfActivationFrame@@PAUCActionEventPointer@@0U1@@Z	00695b20
+?Helper_0042a34e@@YAPAXPAXPAPAX11@Z	0042a34e
+?Move_CountedPointer_006962c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	006962c0
+?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z	0042a34e
+?Remove_copy_if@@YIPAUCActionEventPointer@@PAU1@00UCIsActionEventDone@@@Z	00696240

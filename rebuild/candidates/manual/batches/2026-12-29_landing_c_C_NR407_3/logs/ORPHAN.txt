@@ -1,0 +1,22 @@
+orphan check: 17 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13636 live self addresses added)
+orphan check: 17 symbols lose their last address
+orphan check: 38675 landed candidate objects
+orphan check: preprocessor cache 41961 hits, 293 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38581 hits (3579 of them thin rows read from their unit), 94 compiled ($S/orphan_cache)
+  ??1CValue_004ae0e0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CValue_00a01c10@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?BinarySearchTree_EraseNode@MapEraseState@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyNodeAndCleanup@CCombatantMap@@QAEXPAUSNode@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CCombatantMap@@QAEXPAUSNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_006e6e50@CRetailTree_006e6e50@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_00782f60@CRetailTree_00782f60@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_008131b0@CRetailTree_008131b0@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase_CRetailTree_00883230@CRetailTree_00883230@@QAEKPAUSNode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Find_if@@YIPAUCActionEventPointer@@PAU1@0UCIsActionEventDone@@ABUSRandomTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?For_each@@YI?AUCDispatchActionEventIfActivationFrame@@PAUCActionEventPointer@@0U1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_0042a34e@@YAPAXPAXPAPAX11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Move_CountedPointer_006962c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Rebalance_for_erase@@YAPAUSCutSceneNode@@PAU1@AAPAU1@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Remove_copy_if@@YIPAUCActionEventPointer@@PAU1@00UCIsActionEventDone@@@Z: 0 landed objects define or reference it, 0 not cleared

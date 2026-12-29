@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00694020   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00694020   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00694020   RELOCATION_MATCH PASS   FrameUpdate
+
+WINS: 1
+  00694020 RELOCATION_MATCH CCreatureActionBase::?FrameUpdate@CCreatureActionBase@@MAEXXZ
+addr       parity           behav  name
+006962c0   RELOCATION_MATCH PASS   __copy
+
+WINS: 1
+  006962c0 RELOCATION_MATCH std::??$__copy@PAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCActionEventBase@NCreatureAction@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+addr       parity           behav  name
+006f4e40   WARN STANDIN_LEAF ?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@0@Z (catalog CCombatantMap::erase; names another function)
+006f4e40   RELOCATION_MATCH PASS   erase
+
+WINS: 1
+  006f4e40 RELOCATION_MATCH CCombatantMap::?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@2@0@Z

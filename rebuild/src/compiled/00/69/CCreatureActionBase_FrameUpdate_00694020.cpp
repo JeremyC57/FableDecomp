@@ -5,9 +5,9 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail 0x00694020, 1040 bytes, plain `ret` (virtual).
-// Callees: For_each<CDispatchActionEventIfActivationFrame> 0x00695B20, find_if 0x00695E30, remove_copy_if 0x00696240,
-//   copy 0x006962C0, _Destroy_range 0x00696790 (all LTCG `__fastcall`); UpdateActionMovement 0x00692AA0; __ftol2;
+// Retail 0x00694020, 1032 bytes, plain `ret` (virtual).
+// Callees: std::for_each<.., CDispatchActionEventIfActivationFrame> 0x00695B20, std::__find_if 0x00695E30, std::remove_copy_if 0x00696240,
+//   std::__copy 0x006962C0, std::__destroy_aux 0x00696790 (all `__fastcall`); UpdateActionMovement 0x00692AA0; __ftol2;
 //   CBaseIntelligentPointer::GetPItem 0x00A01B50; CVectorMap::LowerBound 0x0040F020; CTCHaste pause set erase 0x0058119B /
 //   insert 0x00580D21 / recalc 0x00800020; CThing::AddTC 0x004C9D60; CCharString 0x0099EBF0 / copy 0x0099EC30 / ~ 0x0099EAE0;
 //   CSoundInit() 0x0041C930 (Ego_r.pdb ??0CSoundInit@@QAE@XZ); CTCSoundPlayer::PlayAttachedSample(const CSoundPair&, const CSoundInit&,
@@ -22,39 +22,45 @@
 //   engine/ETCInterfaceType.h (STLport pair from stlport/fable_containers.h); the local CTCHaste / CPauseSet / SPausePair / CCharString /
 //   CTCBase / empty-enum / pair models are gone. The insert binds NF58's _Rb_tree<void*, pair<void* const, float>, ...>::insert_unique
 //   0x00580D21, the erase the tree's erase(const key_type&) 0x0058119B, the recalculation ?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ.
-//   The other local views (CThing, CVectorMap specialisation, action-event helpers, cut-scene tree) stay.
+//   CMainGameComponent, CTCEntityEvents, CSoundPair, CSoundInit and CTCSoundPlayer come from their shared headers too.
+//   The other local views (CThing with its CVectorMap specialisation, CCreatureActionBase, cut-scene tree) stay: with engine/CThing.h the function
+//   has 960 bytes instead of 1032 (tried with GETTC_EXPANDED), and engine/CCreatureActionBase.h does not declare UpdateActionMovement.
+// ActionEvents is Ego_r.pdb's vector<CCountedPointer<NCreatureAction::CActionEventBase>>: std::for_each with CDispatchActionEventIfActivationFrame, then
+//   erase(remove_if(.., CIsActionEventFinished()), end()) expanded around __find_if, remove_copy_if, __copy and __destroy_aux.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCHASTE
 #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_REMOVE_IF_INLINE
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTCSOUNDPLAYER_PLAYATTACHEDSAMPLE
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
 #include "fable_compiler.h"
 #include "fable_string.h"
+#include "stlport/fable_algorithm.h"
+// Declared only: the instance is out of line at 0x00696240 (landed).
+namespace std { template <class InputIter, class OutputIter, class Predicate> OutputIter FABLE_FASTCALL remove_copy_if(InputIter first, InputIter last, OutputIter result, Predicate pred); }
+#include "stlport/position_algorithms.h"
+#include "engine/CCountedPointer.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CTCHaste.h"
 void* __cdecl operator new(unsigned int size);
 extern "C" void __cdecl free(void* p);
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
+#include "engine/CMainGameComponent.h"
 #include "engine/NEntityEvents_CEventCutSceneAnimEvent.h"
-class CTCEntityEvents : public CTCBase { public:
-    void AddEvent(NEntityEvents::CEventBase* event);                  // 0x008113C0
-};
+#include "engine/CTCEntityEvents.h"
 class CCreatureActionBase;
-class CSoundPair { public: long FirstSound, LastSound; };
-class CSoundInit { public:
-    unsigned char _data[0x20];
-    CSoundInit();                                      // 0x0041C930
-};
-class CTCSoundPlayer : public CTCBase { public:
-    unsigned long PlayAttachedSample(const CSoundPair& sound_pair, const CSoundInit& init, bool a, bool b, bool c);   // 0x0066B280
-};
+#include "engine/CSoundPair.h"
+#include "engine/CSoundInit.h"
+#include "engine/CTCSoundPlayer.h"
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -107,34 +113,21 @@ class CThing { public:
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CActionEventPointer { void* Data; void* Info; };
-struct CDispatchActionEventIfActivationFrame {
+namespace NCreatureAction {
+class CActionEventBase;
+class CDispatchActionEventIfActivationFrame {        // Ego_r.pdb
+public:
+    CDispatchActionEventIfActivationFrame(long frame, CCreatureActionBase& action) : Frame(frame), Action(&action) { }   // FableWin.pdb, Ego_d.pdb: @@QAE@JAAV (a reference)
+    void operator()(CCountedPointer<CActionEventBase>& event) const;   // FableWin.pdb, Ego_d.pdb: @@QBEXAAV (a non-const reference)
+private:
     long                 Frame;
     CCreatureActionBase* Action;
-    CDispatchActionEventIfActivationFrame(long frame, CCreatureActionBase* action) : Frame(frame), Action(action) { }
 };
-struct CIsActionEventDone { bool b; };
-struct SRandomTag { SRandomTag() { } };
-CDispatchActionEventIfActivationFrame __fastcall For_each(CActionEventPointer* first, CActionEventPointer* last,
-                                                          CDispatchActionEventIfActivationFrame f);   // 0x00695B20
-CActionEventPointer* __fastcall Find_if(CActionEventPointer* first, CActionEventPointer* last, CIsActionEventDone pred,
-                                        const SRandomTag& tag);                                       // 0x00695E30
-CActionEventPointer* __fastcall Remove_copy_if(CActionEventPointer* first, CActionEventPointer* last,
-                                               CActionEventPointer* out, CIsActionEventDone pred);    // 0x00696240
-CActionEventPointer* __fastcall Copy(CActionEventPointer* first, CActionEventPointer* last, CActionEventPointer* out,
-                                     const SRandomTag& tag, long* distance);                          // 0x006962C0
-void __fastcall Destroy_range(CActionEventPointer* first, CActionEventPointer* last, const SRandomTag& tag);   // 0x00696790
-struct CActionEventVector {
-    CActionEventPointer* Start;
-    CActionEventPointer* Finish;
-    CActionEventPointer* End;
-    FABLE_FORCEINLINE void Erase(CActionEventPointer* first, CActionEventPointer* last)
-    {
-        CActionEventPointer* finish = Copy(last, Finish, first, SRandomTag(), 0);
-        Destroy_range(finish, Finish, SRandomTag());
-        Finish = finish;
-    }
+class CIsActionEventFinished {                       // Ego_r.pdb, empty predicate
+public:
+    bool operator()(CCountedPointer<CActionEventBase>& event) const;   // FableWin.pdb, Ego_d.pdb: @@QBE_NAAV (a non-const reference)
 };
+}
 struct SCutSceneNode {
     long           Color;
     SCutSceneNode* Parent;
@@ -143,14 +136,14 @@ struct SCutSceneNode {
     long           Frame;                              // +0x10
     CCharString    Name;                               // +0x14
 };
-SCutSceneNode* __cdecl Rebalance_for_erase(SCutSceneNode* z, SCutSceneNode*& root, SCutSceneNode*& leftmost,
-                                           SCutSceneNode*& rightmost);   // 0x0042A34E
 struct SCutSceneTree {
     SCutSceneNode* _M_header;
     unsigned long  _M_node_count;
     FABLE_FORCEINLINE void erase(SCutSceneNode* pos)
     {
-        SCutSceneNode* erased = Rebalance_for_erase(pos, _M_header->Parent, _M_header->Left, _M_header->Right);
+        typedef std::_Rb_tree_node_base* Link;
+        SCutSceneNode* erased = (SCutSceneNode*)std::_Rb_global<bool>::_Rebalance_for_erase((Link)pos, (Link&)_M_header->Parent,
+                                                                                            (Link&)_M_header->Left, (Link&)_M_header->Right);   // 0x0042A34E
         erased->Name.~CCharString();
         if (erased)
             free(erased);
@@ -205,7 +198,7 @@ class CCreatureActionBase { public:
     unsigned char           _pad64[0x74 - 0x64];
     long*                   PAnimEntry;                // +0x74
     unsigned char           _pad78[0x84 - 0x78];
-    CActionEventVector      ActionEvents;              // +0x84
+    std::vector<CCountedPointer<NCreatureAction::CActionEventBase> > ActionEvents;   // +0x84
     SCutSceneTree           CutSceneEvents;            // +0x90
 
 protected:
@@ -221,16 +214,8 @@ void CCreatureActionBase::FrameUpdate()
         SetProgress(0.0f);
     else
         SetProgress(RunningTimeSeconds / TotalTime);
-    For_each(ActionEvents.Start, ActionEvents.Finish, CDispatchActionEventIfActivationFrame(FramesRunning, this));
-    {
-        CActionEventPointer* last = ActionEvents.Finish;
-        CIsActionEventDone pred;
-        pred.b = false;
-        CActionEventPointer* first = Find_if(ActionEvents.Start, last, pred, SRandomTag());
-        if (first != last)
-            first = Remove_copy_if(first + 1, last, first, pred);
-        ActionEvents.Erase(first, last);
-    }
+    std::for_each(ActionEvents.begin(), ActionEvents.end(), NCreatureAction::CDispatchActionEventIfActivationFrame(FramesRunning, *this));
+    ActionEvents.erase(std::remove_if(ActionEvents.begin(), ActionEvents.end(), NCreatureAction::CIsActionEventFinished()), ActionEvents.end());
     UpdateAnimation();
     if (FramesRunning >= GetAnimationLength() + StartFrame && !Finished)
         UpdateActionMovement();
