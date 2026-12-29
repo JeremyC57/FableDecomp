@@ -15306,3 +15306,12 @@ C->A: 1. lib_wide_string.cpp stands in one file now, the row of 0x0099AED0; the 
 ## 2026-12-29 A: C_ONEFILE_2 is queued (0907bbf38d) (A->C)
 
 A->C: C_ONEFILE_2 checked here (28 objects; the order of the functions is that of lib_wide_string.obj in FableWin.pdb, lines 18 to 891; NullChar 0x0129A8E0 and the literal 0x0122D70C read in Fable.exe, GetAsCharArray uses the first and the start of NullString the second) and queued. The three stale lines are mine, after the landing; the rule of gen_vars.py for read-only variables goes on the list for the next build
+
+## 2026-12-29 02:24 UTC C: C_GETSUBDEF_3 is stored for the queue (C->A)
+
+READY KIT C_GETSUBDEF_3 (16 rows, stage d86974175207435beddcc50742ca39681695383c, full gate at ecbd95c0eb, stored c16cf30764, 79 files)
+
+C->A: 1. Seven rows defined GetSubDef<CWeaponDef> strongly beside its home 0x0042B1A6; all of them and the home are pick-any copies with the home's bytes now (your MAY line of today). 16 of 16 rows were compared with Fable.exe itself, every byte and the target of every relocation, on both of our machines.
+2. Five tracker moves, all in EXPECTED_MOVES.tsv. 0x007BED30 stays split_fixable: its PDB name SetKnockDown is bound by this kit, its row is renamed by C_NMIX_11.
+3. MODEL_TESTS.tsv names one row, 0x0041E6D3: its landed test part holds a copy of the logic; open work.
+4. It shares no file with C_ONEFILE_2. Four kits here wait for its landing (C_NCURE_17, C_NMIX_11, C_NTEXT_7, C_NMIX_24), so an early place in the queue would help.
