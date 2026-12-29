@@ -1,73 +1,31 @@
-// Leaf: ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ
-#include "rebuild_abi.h"
-#include "engine/C4DVector.h"
+// CShaderRenderManager::UpdatePixelShaderConstants() -- collects the constants that the current pixel shader uses and hands them to the device; then clears their update flag
+// Leaf: ?UpdatePixelShaderConstants@CShaderRenderManager@@AAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00989BF0, 186 bytes.
+// Name: Ego_r.pdb and FableWin.pdb; private.
+// Shape: the early way out jumps to the clearing of the flag, as in the text before; `if (CurrentPixelShader.Data) { .. }` gives 204 bytes, because VC7.1 then writes the end twice.
+#define FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+#define FABLE_RETAIL_CRENDERMANAGERCORE
+#define FABLE_RETAIL_C2DBOXF
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C2DBoxF.h"
+#include "engine/CShaderRenderManager.h"
+#include "engine/IDirect3DDevice9.h"
 
-struct FablePixelShaderDevice;
-typedef long (__stdcall *FableSetPixelConstantsCall)(
-    FablePixelShaderDevice* device,
-    fable_i32 startRegister,
-    const void* data,
-    fable_u32 vectorCount);
-
-struct FablePixelShaderDevice
+void CShaderRenderManager::UpdatePixelShaderConstants()
 {
-    void** vtable;
-};
-
-
-struct CPixelShaderConstantDataView
-{
-    fable_u8 unknown00[0x0C];
-    fable_u32 constantCount0C;
-    const fable_u32* constantIndices10;
-};
-
-struct CShaderRenderManagerUpdatePixelConstantsView
-{
-    fable_u8 unknown000[0x1D4];
-    FablePixelShaderDevice* displayDevice1D4;
-    fable_u8 unknown1D8[0x0C];
-    CPixelShaderConstantDataView* pixelShaderData1E4;
-    fable_u8 unknown1E8[0x1E4];
-    const C4DVector* pixelConstants3CC;
-    fable_u8 unknown3D0[8];
-    fable_u32 shaderStateMask3D8;
-
-    void UpdatePixelShaderConstants();
-};
-
-void CShaderRenderManagerUpdatePixelConstantsView::
-UpdatePixelShaderConstants()
-{
-    CPixelShaderConstantDataView* shaderData =
-        pixelShaderData1E4;
-    if (shaderData == 0)
+    if (CurrentPixelShader.Data == 0)
+        goto clear_flag;
     {
-        goto clearUpdateFlag;
+        const unsigned long const_count = CurrentPixelShader.Data->ConstCount;
+        const long* const_indices = CurrentPixelShader.Data->ConstIndices;
+        static C4DVector ps_constants[8];
+        for (unsigned long i = 0; i < const_count; ++i)
+            ps_constants[i] = PSConstTable[const_indices[i]];
+        if (const_count)
+            D3DDevice->SetPixelShaderConstantF(0, &ps_constants[0].X, const_count);
     }
-    {
-        const fable_u32 constantCount =
-            shaderData->constantCount0C;
-        const fable_u32* constantIndices =
-            shaderData->constantIndices10;
-        static C4DVector constants[8];
-        for (fable_u32 index = 0;
-             index < constantCount;
-             ++index)
-        {
-            constants[index] =
-                pixelConstants3CC[constantIndices[index]];
-        }
-        if (constantCount != 0)
-        {
-            reinterpret_cast<FableSetPixelConstantsCall>(
-                displayDevice1D4->vtable[0x6D])(
-                    displayDevice1D4,
-                    0,
-                    constants,
-                    constantCount);
-        }
-    }
-clearUpdateFlag:
-    shaderStateMask3D8 &= ~2u;
+clear_flag:
+    UpdateFlags &= ~UPDATE_FLAG_PIXEL_SHADER_CONSTANTS;
 }

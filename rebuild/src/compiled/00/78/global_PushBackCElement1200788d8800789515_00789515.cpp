@@ -1,40 +1,16 @@
+// public: void __thiscall std::vector<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long>>>::push_back(std::pair<CIntelligentPointer<CThing>, long> const &)
+// Leaf: ?push_back@?$vector@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00789515.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_SPEED_DELETE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
 #pragma optimize("s",on)
-// CRetailVector_CElement12_00788d88::push_back(const CElement12_00788d88*) -- placement-copy at `last` when there is room (12-byte elements, copy ctor @ 0x00788D88), else InsertGrow @ 0x007893AE
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00789515, oracle length 56 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement12_00788d88::CElement12_00788d88(const CElement12_00788d88&) ; S: add dword ptr [esi+4],0xc ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
-// Retail vector push_back for 12-byte elements {first, last, end}: with spare capacity the element
-// is copy-constructed in place at `last` (placement new, hence the null test) through the
-// out-of-line copy constructor @ 0x00788D88 and `last` advances; when full, the reallocating
-// insert @ 0x007893AE is called for one element with `noTail` set. Its third argument is a
-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
-
-struct CElement12_00788d88 {
-    unsigned char _body[0xc];
-    CElement12_00788d88(const CElement12_00788d88& other);           // 0x00788D88
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CElement12_00788d88 {
-    CElement12_00788d88* first;
-    CElement12_00788d88* last;
-    CElement12_00788d88* end;
-    void InsertGrow(CElement12_00788d88* where, const CElement12_00788d88& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x007893AE
-    void PushBack_CElement12_00788d88_00789515(const CElement12_00788d88& value);
-};
-
-void CRetailVector_CElement12_00788d88::PushBack_CElement12_00788d88_00789515(const CElement12_00788d88& value)
-{
-    if (last != end) {
-        new (last) CElement12_00788d88(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<std::pair<CIntelligentPointer<CThing>, long>, std::allocator<std::pair<CIntelligentPointer<CThing>, long> > >::push_back(std::pair<CIntelligentPointer<CThing>, long> const &);

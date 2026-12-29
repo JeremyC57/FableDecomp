@@ -1,0 +1,4 @@
+# leaf ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@ABVC2DCoordI@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CGameMapCell@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CGameMapCellVector@@QAE@XZ
+NEQ	NEQ	006b81a0	c	pickany	30	54	n	y	??_GCGameMap@@UAEPAXI@Z

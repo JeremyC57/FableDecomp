@@ -1,288 +1,55 @@
-//   (1) A same-TU auto_inline(off) noinline body for CDefClassBase::GetSubDef<T> (a stand-in: one placeholder lookup call
-//       FindSubDef, then the refcount and out store). VC7.1 then knows &soundDef does not escape, so soundDef->SoundMap is
-//       loaded once, after the first name is built, and kept in edi for both lookups.
-//   (2) CThing::PBaseDef is a CDefPointer with operator->, so the def is loaded into ecx before &soundDef is pushed.
-//   (3) Each name is a block-scoped named CCharString (`{ CCharString name("CROWD_CHEER"); cheer = ...(name); }`), not a
-//       temporary. This gives retail's frame order: name -8, crowd -0xc, key/player -0x10.
-//   (4) The interface Find returns `(it != last && !(interfaceType < it->type)) ? it : last;`, putting the result in edi
-//       (the map register).
-// CTCVillage::UpdateCrowds() -- when the village owner's crowd interface allows a new awe (cheer) or lynch (boo) crowd event, stamp the event frame and play the matching CROWD_CHEER / CROWD_BOO sound of the owner's entity sound def through its sound player
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006594BB, length 362 bytes (`leave`, plain `ret`): frame-pointer size TU,
-//   `#pragma optimize("y", off)` + `#pragma optimize("s", on)` as the landed siblings (`push 42h ; pop ebx`).
-// Callees: std::bitset<>::test 0x00410DE0; CVectorMap LowerBound const 0x004365B0 (interface 0x42) and non-const
-//   0x0040F020 (interface 0x10, the sound player); CDefClassBase::GetSubDef<CEntitySoundDef> 0x0065F604; CSoundMap::
-//   GetPSoundPair 0x0065FBA4; CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0; the crowd
-//   interface's event gate 0x00811380 (manifest "GetPActiveStrikeEvent" is propagated); GFGetCurrentFrame 0x0049D870;
-//   CSoundInit() 0x0041C930; CTCSoundPlayer::PlayAttachedSample(const CSoundPair&, const CSoundInit&, bool, bool, bool)
-//   0x0066B280 (as landed CTCDoor::PlaySoundW 0x00730A00); the def's slot 1 on the last release.
-// Data: "CROWD_CHEER" @ 0x0125A980, "CROWD_BOO" @ 0x0125A974.
-// Layout: CTCBase ParentThing +0x04; Ego_r.pdb CTCVillage LastAweCrowdEventFrame +0x20 / LastLynchCrowdEventFrame +0x24
-//   (before the narrowed STLport members, unshifted); retail CThing PBaseDef +0x70 and CEntitySoundDef SoundMap +0x28
-//   (as the landed CTCDoor::PlaySoundW).
-// Shape: the sound def pointer is declared first (zeroed up front, null-tested release at the end, `dec [ecx+4]`); the
-//   crowd interface comes through the const GetTC (end kept unless a match is found), the sound player through the
-//   non-const one; each name is a block-scoped named CCharString.
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __declspec(x)
-#define __forceinline inline
-#include <stdint.h>
-#endif
+// Behaviour test for 0x006594BB: CTCVillage::UpdateCrowds()
+// A village with and without the events and the sound player, with and without a sound definition; each of the two crowd events happened or not, with and without a sound for it: the frame is stored and the sound played only when both are there.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CTCBase;
-class CSoundPair;
-
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-struct CBitset {                                        // std::bitset<274>
-    unsigned long m_bits[9];
-    bool test(unsigned long position) const;            // 0x00410DE0
-};
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);               // 0x0040F020
-    const SEntry* LowerBound(const long* type) const;   // 0x004365B0
-    FABLE_FORCEINLINE SEntry* Find(long interfaceType)
-    {
-        long type = interfaceType;
-        SEntry* it = LowerBound(&type);
-        return (it != last && !(interfaceType < it->type)) ? it : last;
-    }
-    FABLE_FORCEINLINE const SEntry* Find(long interfaceType) const
-    {
-        long type = interfaceType;
-        const SEntry* it = LowerBound(&type);
-        return (it != last && !(interfaceType < it->type)) ? it : last;
-    }
-};
-
-// Same-TU bodies of the template members this TU instantiates (std::bitset<>::test, the CVectorMap lower bounds): VC7.1
-// sees they write no memory, so the zeroed sound def is still known null on the early exits.
-#pragma auto_inline(off)
-void __cdecl ThrowOutOfRange();                         // std::_Xran (the bitset range check)
-__declspec(noinline) bool CBitset::test(unsigned long position) const
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void* g_baseTable[32]; static void* g_defTable[8]; static void* g_manager[2]; static long g_info[2][2] = { { 0x1234, -1 }, { 0x1235, -1 } };
+static char g_base[2][0x40], g_def[2][0x120]; static bool g_has[2]; static int g_strings, g_looked;
+struct Text { const char* Chars; unsigned long Length; };
+extern "C" void* __fastcall MakeString(Text** self, void*, const char* text, long length) { CHECK(length == -1); Text* t = new Text; t->Chars = text; t->Length = strlen(text); *self = t; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text** self) { CHECK(*self != 0); delete *self; *self = 0; --g_strings; }
+static void* __fastcall GetInfo(void* base, void*, Text** name) { int k = base == g_base[1]; CHECK(base == g_base[k] && !strcmp((*name)->Chars, "CEntitySoundDef")); ++g_looked; return g_has[k] ? g_info[k] : 0; }
+extern "C" void** __fastcall GetDefinition(void* manager, void*, void** result, long index) { int k = index - 0x1234; CHECK(manager == g_manager && (k == 0 || k == 1)); *result = g_def[k]; ++At<long>(g_def[k], 4); return result; }
+static void __fastcall DeleteDefinition(void* d) { Log(d == g_def[0] ? "def-gone" : d == g_def[1] ? "def2-gone" : "base-gone"); }
+static void __fastcall Wrong(void*) { ++g_fails; printf("unexpected virtual call\n"); exit(1); }
+static void SetLookup(bool has, long count)            // count: what others hold of the wanted definition; 0 = the row's own handle is the last
 {
-    if (position >= 274)
-        ThrowOutOfRange();
-    return (m_bits[position >> 5] & (1UL << (position & 31))) != 0;
+    int i; for (i = 0; i < 32; ++i) g_baseTable[i] = (void*)Wrong; for (i = 0; i < 8; ++i) g_defTable[i] = (void*)Wrong;
+    g_baseTable[1] = g_defTable[1] = (void*)DeleteDefinition; g_baseTable[14] = (void*)GetInfo; memset(g_base, 0, sizeof g_base); memset(g_def, 0, sizeof g_def); g_looked = 0;
+    for (i = 0; i < 2; ++i) { At<void*>(g_base[i], 0) = g_baseTable; At<long>(g_base[i], 4) = 3; At<void*>(g_base[i], 0x1C) = g_manager; At<void*>(g_def[i], 0) = g_defTable; At<long>(g_def[i], 4) = count; g_has[i] = has; }
 }
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
-{
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
-}
-__declspec(noinline) const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    const SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
-}
-#pragma auto_inline(on)
+#define LOOKED(times, count) CHECK(g_looked == (times) && g_strings == 0 && At<long>(g_def[0], 4) == (count) && At<long>(g_base[0], 4) == 3 && At<long>(g_base[1], 4) == 3)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+#pragma comment(linker, "/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=@GetDefinition@16")
 
-class CSoundInit {
-public:
-    float Volume, Pitch, Pan;
-    long NoPlays, PlaybackType;
-    unsigned long GainFaderBits, PitchFaderBits;
-    long OverrideID;
-    CSoundInit();                                       // 0x0041C930
-};
-class CTCSoundPlayer {                                  // interface 0x10
-public:
-    unsigned long PlayAttachedSample(const CSoundPair& sound, const CSoundInit& init, bool attach, bool a, bool b);   // 0x0066B280
-};
-class CTCCrowdEvents {                                  // interface 0x42 (descriptive)
-public:
-    bool CanStartEvent(long eventType, long lastEventFrame);   // 0x00811380
-};
-class CSoundMap {
-public:
-    const CSoundPair* GetPSoundPair(const CCharString& name) const;   // 0x0065FBA4
-};
-class CEntitySoundDef {
-public:
-    virtual void v00();
-    virtual void Destroy();                             // slot 1
-    long RefCount;                                      // +0x04
-    unsigned char _pad08[0x28 - 0x08];
-    CSoundMap SoundMap;                                 // +0x28
-    void Release()
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    FABLE_FORCEINLINE ~CDefPointer()
-    {
-        if (Object && --Object->RefCount == 0)
-            Object->Destroy();
-    }
-    T* operator->() const { return Object; }
-};
-class CDefClassBase {
-public:
-    void* FindSubDef(long classID) const;              // stand-in: the sub-def lookup inside 0x0065F604
-    template <class T> bool GetSubDef(CDefPointer<T>* out) const;   // 0x0065F604 for T = const CEntitySoundDef
-};
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<T>* out) const
-{
-    T* def = (T*)FindSubDef(0x1b);
-    if (!def)
-        return false;
-    ++def->RefCount;
-    out->Object = def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CThing { public:
-    unsigned char  _pad00[0x20];
-    CBitset        m_present;                           // +0x20 (0x24 bytes)
-    CInterfaceMap  m_interfaces;                        // +0x44
-    unsigned char  _pad4c[0x70 - 0x4c];
-    CDefPointer<const CDefClassBase> PBaseDef;          // +0x70 CDefPointer<const CThingBaseDef>
-    bool HasTC(long type) const { return m_present.test(type); }
-    template <class T> FABLE_FORCEINLINE T* GetTC(long type) { return (T*)m_interfaces.Find(type)->component; }
-    template <class T> FABLE_FORCEINLINE T* GetTC(long type) const { return (T*)m_interfaces.Find(type)->component; }
-};
-long __fastcall GFGetCurrentFrame();                    // 0x0049D870
-
-class CTCVillage { public:
-    void*   __vftable;                                  // +0x00
-    CThing* ParentThing;                                // +0x04
-    unsigned char _pad08[0x18];
-    long    LastAweCrowdEventFrame;                     // +0x20
-    long    LastLynchCrowdEventFrame;                   // +0x24
-    void UpdateCrowds();
-};
-
-void CTCVillage::UpdateCrowds()
-{
-    CDefPointer<CEntitySoundDef> soundDef;
-    const CThing* parent = ParentThing;
-    if (!parent->HasTC(0x42))
-        return;
-    CTCCrowdEvents* crowd = parent->GetTC<CTCCrowdEvents>(0x42);
-    CThing* owner = ParentThing;
-    if (!owner->HasTC(0x10))
-        return;
-    CTCSoundPlayer* player = owner->GetTC<CTCSoundPlayer>(0x10);
-    if (ParentThing->PBaseDef->GetSubDef(&soundDef)) {
-        const CSoundPair* cheer;
-        {
-            CCharString name("CROWD_CHEER");
-            cheer = soundDef->SoundMap.GetPSoundPair(name);
-        }
-        if (crowd->CanStartEvent(0xe, LastAweCrowdEventFrame) && cheer) {
-            LastAweCrowdEventFrame = GFGetCurrentFrame();
-            player->PlayAttachedSample(*cheer, CSoundInit(), true, false, false);
-        }
-        const CSoundPair* boo;
-        {
-            CCharString name("CROWD_BOO");
-            boo = soundDef->SoundMap.GetPSoundPair(name);
-        }
-        if (crowd->CanStartEvent(0xf, LastLynchCrowdEventFrame) && boo) {
-            LastLynchCrowdEventFrame = GFGetCurrentFrame();
-            player->PlayAttachedSample(*boo, CSoundInit(), true, false, false);
-        }
-    }
-}
-
-// ---- test stubs ----
-static char g_cheerPair, g_booPair;
-static int g_destroyed, g_plays, g_canMask, g_haveDef, g_haveCheer, g_haveBoo;
-static const void* g_played[4];
-static long g_frame = 500;
-void __cdecl ThrowOutOfRange() { printf("range\n"); }
-CCharString::CCharString(const char* text, long) : PStringData((void*)text) { }
-CCharString::~CCharString() { PStringData = 0; }
-CSoundInit::CSoundInit() : Volume(1), Pitch(1), Pan(0), NoPlays(1), PlaybackType(0), GainFaderBits(0), PitchFaderBits(0), OverrideID(-1) { }
-unsigned long CTCSoundPlayer::PlayAttachedSample(const CSoundPair& sound, const CSoundInit&, bool attach, bool, bool)
-{ if (attach) g_played[g_plays++] = &sound; return 0; }
-bool CTCCrowdEvents::CanStartEvent(long eventType, long) { return (g_canMask >> (eventType - 0xe)) & 1; }
-const CSoundPair* CSoundMap::GetPSoundPair(const CCharString& name) const
-{
-    if (!strcmp((const char*)name.PStringData, "CROWD_CHEER")) return g_haveCheer ? (const CSoundPair*)&g_cheerPair : 0;
-    if (!strcmp((const char*)name.PStringData, "CROWD_BOO")) return g_haveBoo ? (const CSoundPair*)&g_booPair : 0;
-    return 0;
-}
-void CEntitySoundDef::v00() { }
-void CEntitySoundDef::Destroy() { ++g_destroyed; }
-static CEntitySoundDef g_def;
-void* CDefClassBase::FindSubDef(long) const { return g_haveDef ? &g_def : 0; }
-long __fastcall GFGetCurrentFrame() { return g_frame; }
-static void Reset(int def, int cheer, int boo, int mask) { g_haveDef = def; g_haveCheer = cheer; g_haveBoo = boo; g_canMask = mask; g_plays = 0; g_destroyed = 0; }
+static char g_self[0x40], g_owner[0x80], g_events, g_player, g_pair[2], g_init[0x40]; static long g_map[4]; static int g_happened, g_sounds; static long g_frame;
+extern "C" const void* __fastcall GetPair(const void* map, void* edx, Text** name) { int k = !strcmp((*name)->Chars, "CROWD_BOO"); CHECK(map == g_def[0] + 0x28 && (k || !strcmp((*name)->Chars, "CROWD_CHEER"))); return g_sounds >> k & 1 ? g_pair + k : 0; }
+extern "C" bool __fastcall Happened(const void* events, void* edx, long type, long frame) { CHECK(events == &g_events && (type == 14 || type == 15) && frame == (type == 14 ? 70 : 80)); Log(type == 14 ? "cheer?" : "boo?"); return (g_happened >> (type - 14) & 1) != 0; }
+extern "C" long __fastcall GetFrame() { return ++g_frame; }
+extern "C" void* __fastcall MakeInit(void* p) { memset(p, 0x5A, 0x20); return p; }
+extern "C" unsigned long __fastcall Play(void* player, void* edx, const void* pair, const long* init, long a, long b, long c) { CHECK(player == &g_player && (a & 0xff) == 1 && (b & 0xff) == 0 && (c & 0xff) == 0 && init[0] == 0x5A5A5A5A); Log(pair == g_pair ? "cheer!" : pair == g_pair + 1 ? "boo!" : "??"); return 0; }
+#pragma comment(linker, "/alternatename:?GetPSoundPair@CSoundMap@@QBEPBVCSoundPair@@ABVCCharString@@@Z=@GetPair@12")
+#pragma comment(linker, "/alternatename:?HasEventOfTypeCreatedAfterFrame@CTCEntityEvents@@QBE_NW4EEventType@NEntityEvents@@J@Z=@Happened@16")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@0")
+#pragma comment(linker, "/alternatename:??0CSoundInit@@QAE@XZ=@MakeInit@4")
+#pragma comment(linker, "/alternatename:?PlayAttachedSample@CTCSoundPlayer@@QAEKABVCSoundPair@@ABVCSoundInit@@_N22@Z=@Play@28")
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?UpdateCrowds@CTCVillage@@AAEXXZ")
 int main()
 {
-    int ok = 1;
-    static char crowdObj[4], playerObj[4];
-    static CDefClassBase baseDef;
-    static CInterfaceMap::SEntry entries[2];
-    entries[0].type = 0x10; entries[0].component = (CTCBase*)playerObj;
-    entries[1].type = 0x42; entries[1].component = (CTCBase*)crowdObj;
-    static void* thingBuf[64];                     // raw storage: CThing's CDefPointer member has no usable dtor here
-    CThing& thing = *(CThing*)thingBuf;
-    thing.m_present.m_bits[0x10 >> 5] |= 1UL << (0x10 & 31);
-    thing.m_present.m_bits[0x42 >> 5] |= 1UL << (0x42 & 31);
-    thing.m_interfaces.first = entries; thing.m_interfaces.last = entries + 2;
-    thing.PBaseDef.Object = &baseDef;
-    static CTCVillage village;
-    village.ParentThing = &thing;
-    // both events allowed, both sounds present
-    g_def.RefCount = 1; Reset(1, 1, 1, 3); village.LastAweCrowdEventFrame = 1; village.LastLynchCrowdEventFrame = 2;
-    village.UpdateCrowds();
-    if (g_plays != 2 || g_played[0] != &g_cheerPair || g_played[1] != &g_booPair || village.LastAweCrowdEventFrame != 500
-        || village.LastLynchCrowdEventFrame != 500 || g_def.RefCount != 1 || g_destroyed) { ok = 0; printf("s1\n"); }
-    // only the lynch event, last reference released at the end
-    g_def.RefCount = 0; g_frame = 600; Reset(1, 1, 1, 2);
-    village.UpdateCrowds();
-    if (g_plays != 1 || g_played[0] != &g_booPair || village.LastAweCrowdEventFrame != 500 || village.LastLynchCrowdEventFrame != 600
-        || g_def.RefCount != 0 || g_destroyed != 1) { ok = 0; printf("s2\n"); }
-    // the cheer sound is missing: no awe play, frame untouched
-    g_def.RefCount = 1; g_frame = 700; Reset(1, 0, 1, 3);
-    village.UpdateCrowds();
-    if (g_plays != 1 || g_played[0] != &g_booPair || village.LastAweCrowdEventFrame != 500 || village.LastLynchCrowdEventFrame != 700) { ok = 0; printf("s3\n"); }
-    // no sound def: nothing
-    Reset(0, 1, 1, 3); g_frame = 800;
-    village.UpdateCrowds();
-    if (g_plays != 0 || village.LastLynchCrowdEventFrame != 700 || g_destroyed) { ok = 0; printf("s4\n"); }
-    // no crowd interface: nothing
-    thing.m_present.m_bits[0x42 >> 5] = 0; Reset(1, 1, 1, 3);
-    village.UpdateCrowds();
-    if (g_plays != 0 || village.LastLynchCrowdEventFrame != 700) { ok = 0; printf("s5\n"); }
-    if (ok) printf("006594bb_TEST PASS\n");
-    return ok ? 0 : 1;
+    g_map[0] = 0x10; g_map[1] = (long)&g_player; g_map[2] = 0x42; g_map[3] = (long)&g_events; At<void*>(g_self, 4) = g_owner; At<void*>(g_owner, 0x44) = g_map; At<void*>(g_owner, 0x48) = g_map + 4;
+    for (int k = 0; k < 256; ++k) {
+        bool events = (k & 1) != 0, player = (k & 2) != 0, has = (k & 4) != 0; int count = k >> 3 & 1; g_happened = k >> 4 & 3; g_sounds = k >> 6; bool on = events && player && has, cheer = on && (g_happened & g_sounds & 1), boo = on && (g_happened & g_sounds & 2);
+        SetLookup(has, count); At<void*>(g_owner, 0x70) = g_base[0]; memset(g_owner + 0x20, 0, 0x24); if (player) At<long>(g_owner, 0x20) |= 1 << 0x10; if (events) At<long>(g_owner, 0x28) |= 4; At<long>(g_self, 0x20) = 70; At<long>(g_self, 0x24) = 80; g_frame = 500;
+        Function(g_self); char want[90]; sprintf(want, "%s%s%s%s%s", on ? "cheer? " : "", cheer ? "cheer! " : "", on ? "boo? " : "", boo ? "boo! " : "", on && !count ? "def-gone " : ""); EXPECT(want); LOOKED(events && player, count);
+        CHECK(At<long>(g_self, 0x20) == (cheer ? 501 : 70)); CHECK(At<long>(g_self, 0x24) == (boo ? 501 + cheer : 80));
+    }
+    printf(g_fails ? "006594bb_TEST FAIL\n" : "006594bb_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

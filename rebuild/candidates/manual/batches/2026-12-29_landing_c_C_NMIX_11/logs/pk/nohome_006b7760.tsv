@@ -1,0 +1,16 @@
+??$_Destroy@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0@Z
+??$_Destroy@VCGameMapCell@@@std@@YAXPAVCGameMapCell@@@Z
+??$__destroy@PAVCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@00@Z
+??$__destroy_aux@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCGameMapCell@@V1@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@PAVCGameMapCell@@@Z
+??0?$_Vector_base@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@@Z
+??0?$allocator@VCGameMapCell@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCGameMapCell@@@std@@QAE@XZ
+??0?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@@Z
+??0CGameMapCell@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCGameMapCell@@V1@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+??1?$allocator@VCGameMapCell@@@std@@QAE@XZ
+??1?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCGameMapCell@@@std@@QAEXPAVCGameMapCell@@I@Z

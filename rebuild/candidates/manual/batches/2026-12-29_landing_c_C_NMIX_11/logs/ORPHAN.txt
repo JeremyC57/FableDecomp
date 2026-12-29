@@ -1,0 +1,74 @@
+orphan check: 68 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13577 live self addresses added)
+orphan check: 68 symbols lose their last address
+orphan check: 39611 landed candidate objects
+orphan check: 2 names no text rule can read, candidates from the symbol cache only: ?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA _SetMiniMapRegionExitTextOffsetX@8
+orphan check: preprocessor cache 43009 hits, 337 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39547 hits (3735 of them thin rows read from their unit), 64 compiled ($S/orphan_cache)
+  ?$S1@?5??UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ@4IA: 0 landed objects define or reference it, 0 not cleared
+  ??$GetSubDef@UCLungeDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCLungeDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetSubDef@VCBalverineBattleDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBalverineBattleDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CChangeText@@QAE@ABVC2DVector@@ABVCRGBColour@@ABVCWideString@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CElement12_00788d88@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@ABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CGameMap@@QAE@PAVCWorld@@PAVCMap@@PAVCGameMapInit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0value_type@CRetailList_node0x2c@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CAggregate_004d97ce@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_00656239@@YGPAUInsertNode_00656239@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailList_node0x2c@@QAEPAUnode@1@ABUvalue_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHitLocationDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CRegionDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAvoidRegionExit_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAvoidRegionExit_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTree_AllocateNode@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTree_InitSentinelNode@ListNodeOwner_00cd2d61@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CanStartEvent@CTCCrowdEvents@@QAE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_0045645d@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinalInsertionSort_SElement12_00721890@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPAVC3DVector@@11@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBestHitLocationFromList@@YIPAVCHitLocation@NHitLocations@@PAUTHitLocationIntersectionElement@@KPBVC3DVector@@PAV4@2@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVC3DVector@@0PAV4@1J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPCombatFirstHitLocationIntersectionWithTriangle@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABUCTriangle@@PAVC3DVector@@1J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPredecessorIterator@_List_const_iterator_CPendingQuery@@QBE?AU1@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Helper592f92_00cd2b86@@YGHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Helper_00cd2d61@map_T_00cd365e@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_006567ec@@QAEXPAKUListIterator_006567ec@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertGrow@CRetailVector_CElement12_00788d88@@QAEXPAUCElement12_00788d88@@ABU2@ABUSScalarTag@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_00517500@@YIXPAUSElement4@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_007212d0@@YIXPAUSElement12@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_008183e0@@YIXPAUSElement32@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertionSort_008183e0@@YIXPAUSPair@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_0051baf0@@YIXPAUSElement4@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IntrosortLoop_00818b00@@YIXPAUSElement32@@00JUSCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LinearInsert_00818240@@YIXPAUSPair@@0U1@USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_00cd2d61@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_006567ec@ListWrapper_006567ec@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PostVandalismCrimeIfDestroyed@CTCDoor_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PushBack_CElement12_00788d88_00789515@CRetailVector_CElement12_00788d88@@QAEXABUCElement12_00788d88@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement32_00818c20@@YIXPAUSElement32@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sort_SElement4_0051c400@@YIXPAUSElement4@@0USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_005154c0@@YIXPAUSElement4@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_0071f570@@YIXPAUSElement12@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UnguardedInsertionSortAux_00817540@@YIXPAUSElement32@@00USCompare@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdatePixelShaderConstants@CShaderRenderManagerUpdatePixelConstantsView@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAUSMorphWeight@@JJU1@VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAUSMorphWeight@@JJU1@VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@N0071ecf0@@YIXPAUSMorphWeight@1@JJU21@UCIsSkeletalMorphLowerPriorityThan@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Sort_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUSMorphWeight@@HHU1@VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__make_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__partial_sort@@YIXPAUSMorphWeight@@000VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__push_heap@N0071f710@@YIXPAU?$pair@W4EHeroMorphType@N0071f710@@UCTextureMorphEntry@2@@1@HHU21@U?$CKeyPairCompareLess@W4EHeroMorphType@N0071f710@@UCTextureMorphEntry@2@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@@YIXPAUSMorphWeight@@00VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_insertion_sort_aux@@YIXPAUTHitLocationIntersectionElement@@00UTHitLocationIntersectionElementPred@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_linear_insert@@YIXPAUSMorphWeight@@U1@VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@@YIPAUSMorphWeight@@PAU1@0U1@VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@2@ABW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_lastLungeFrame@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_00cd365e@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CEmitterVector@@QAEXABUSEmitter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_front@CChangeTextList@@QAEXABUCChangeText@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CGameMapCellVector@@QAEXKABVCGameMapCell@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort@std@@YIXPAUTHitLocationIntersectionElement@@0UCHitLocationIntersectionLess@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?sort_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?test@CBitset@@QBE_NK@Z: 0 landed objects define or reference it, 0 not cleared
+  _SetMiniMapRegionExitTextOffsetX@8: 0 landed objects define or reference it, 0 not cleared

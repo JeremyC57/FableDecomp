@@ -1,7 +1,7 @@
-// _global::_Push_heap(pair<CSkeletalMorphs::CEntry,float>*, long, long, pair<CSkeletalMorphs::CEntry,float>, CIsSkeletalMorphLowerPriorityThan) -- heap sift-up of weighted skeletal morphs by priority
-// Leaf: _Push_heap
+// void std::__push_heap<std::pair<CSkeletalMorphs::CEntry, float> *, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan>(std::pair<CSkeletalMorphs::CEntry, float> *, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan)
+// Leaf: ??$__push_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071ECF0, 108 bytes, `ret 0x14`.  No callees.
-// Called by the landed _Adjust_heap @ 0x0071F650 (same instantiation; its model is reused here).
+// Called by __adjust_heap @ 0x0071F650 (same instantiation).
 // CSkeletalMorphs::CEntry (PDB, 8 bytes): CDefString MorphName +0, short Priority +4, bool
 // SupressesLowerMorphs +6; the pair adds the float weight at +8.  The comparator is
 // `a.first.Priority < b.first.Priority` (`cmp word ptr [parent+4],bx ; jge`, signed): the value's
@@ -10,36 +10,16 @@
 // value and the empty comparator (4 + 12 + 4 = 0x14).  Element assignment is three dword moves
 // (trivial operator=).
 // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
-namespace N0071ecf0 {
-struct CDefString {
-    long TablePos;
-};
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its
+//   landed callers and callees spell it.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_CISSKELETALMORPHLOWERPRIORITYTHAN
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CSkeletalMorphs.h"
 
-struct CSkeletalMorphsEntry {                   // CSkeletalMorphs::CEntry
-    CDefString MorphName;                       // +0x0
-    short Priority;                             // +0x4
-    bool SupressesLowerMorphs;                  // +0x6
-};
-
-struct SMorphWeight {                           // std::pair<CSkeletalMorphs::CEntry, float>
-    CSkeletalMorphsEntry first;                 // +0x0
-    float second;                               // +0x8
-    SMorphWeight(const SMorphWeight& other) : first(other.first), second(other.second) { }
-};
-
-struct CIsSkeletalMorphLowerPriorityThan {
-    char m_tag;
-    bool operator()(const SMorphWeight& a, const SMorphWeight& b) const { return a.first.Priority < b.first.Priority; }
-};
-
-void __fastcall _Push_heap(SMorphWeight* first, long hole, long top, SMorphWeight value, CIsSkeletalMorphLowerPriorityThan comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
-}
+template void __fastcall std::__push_heap(std::pair<CSkeletalMorphs::CEntry, float>*, int, int, std::pair<CSkeletalMorphs::CEntry, float>, CIsSkeletalMorphLowerPriorityThan);

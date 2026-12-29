@@ -1,0 +1,18 @@
+# leaf ??0CGameMap@@AAE@AAVCWorld@@AAVCMap@@ABVCGameMapInit@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CGameMapCell@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCGameMapCell@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCGameMapCell@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCGameMapCell@@V1@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCGameMapCell@@@std@@QAEXPAVCGameMapCell@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCGameMapCell@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCGameMapCell@@@std@@YAXPAVCGameMapCell@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCGameMapCell@@V1@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@PAVCGameMapCell@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@ABV?$allocator@VCGameMapCell@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@XZ
+EQ	EQ	006b81a0	c	pickany	54	54	n	y	??_GCGameMap@@UAEPAXI@Z

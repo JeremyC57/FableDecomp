@@ -4,7 +4,6 @@
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 // Leaf: ?ProcessEmbeddedHighlightTags@CSubtitleRenderer@@AAEXXZ
-// Flags: default
 #define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28
 #ifdef _MSC_VER
 #pragma optimize("s", on)
@@ -46,7 +45,7 @@ namespace std {
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-template<> int __cdecl __char_traits_base<unsigned short,unsigned short>::compare(const unsigned short* left, const unsigned short* right, size_t n)
+template<> inline int __cdecl __char_traits_base<unsigned short,unsigned short>::compare(const unsigned short* left, const unsigned short* right, size_t n)
 {
     for (size_t i=0; i<n; ++i)
         if (left[i] != right[i]) return left[i] < right[i] ? -1 : 1;

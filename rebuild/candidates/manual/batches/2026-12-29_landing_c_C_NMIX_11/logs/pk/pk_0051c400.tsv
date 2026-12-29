@@ -1,0 +1,4 @@
+# leaf ??$sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$__lg@H@std@@YAHH@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__unguarded_insertion_sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??$__final_insertion_sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YAXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z

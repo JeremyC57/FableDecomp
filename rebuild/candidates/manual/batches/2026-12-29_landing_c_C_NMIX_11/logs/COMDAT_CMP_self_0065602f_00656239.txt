@@ -1,0 +1,8 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	24976535420844725553650c76ddce93a461e00a	24976535420844725553650c76ddce93a461e00a	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+17	type 20	??0CChangeText@CStatBar@NPlayerGui@@QAE@ABV012@@Z
+IDENTICAL

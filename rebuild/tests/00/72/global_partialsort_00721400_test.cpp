@@ -1,99 +1,52 @@
-// Behaviour test for 0x00721400 __partial_sort over pair<CSkeletalMorphs::CEntry,float>
-// (__make_heap / __adjust_heap / sort_heap callees modelled with their SGI bodies).
-#include <cstdio>
-class CDefString { public: long TablePos; };
-struct CSkeletalMorphsEntry { CDefString MorphName; short Priority; bool SupressesLowerMorphs; };
-struct SMorphWeight {
-    CSkeletalMorphsEntry first;
-    float second;
-    SMorphWeight() { }
-    SMorphWeight(const SMorphWeight& other) : first(other.first), second(other.second) { }
-};
-struct TCompare {
-    char m_tag;
-    bool operator()(const SMorphWeight& a, const SMorphWeight& b) const { return a.first.Priority < b.first.Priority; }
-};
-static void push_heap_(SMorphWeight* first, int hole, int top, SMorphWeight value, TCompare comp)
+// Behaviour test for 0x00721400: std::__partial_sort of the skeletal morphs
+// The smallest entries come to the front, in order after the call of sort_heap; the others stay behind them. Parts of 0 to 10 of up to 20 entries.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+struct Entry { long Name; short Priority; short Flags; float Weight; };                                  // 12 bytes, ordered by the signed word at +4
+static Entry Make(int priority, int name) { Entry e; e.Name = name; e.Priority = (short)priority; e.Flags = (short)(name & 1); e.Weight = name * 0.5f; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return memcmp(a, b, n * sizeof(Entry)) == 0; }
+static void Put(Entry* a, int n, int spread) { for (int i = 0; i < n; ++i) a[i] = Make(Rnd(spread) - spread / 2, 100 + i); }
+namespace std { template<class A, class B> struct pair { A first; B second; }; }
+class CSkeletalMorphs { public: class CEntry { public: long MorphName; short Priority; bool SupressesLowerMorphs; }; };
+class CIsSkeletalMorphLowerPriorityThan { public: char Value; };
+typedef std::pair<CSkeletalMorphs::CEntry, float> CMorph; typedef CIsSkeletalMorphLowerPriorityThan CLess;
+static long Comp(const CLess& c) { return (unsigned char)c.Value; }
+static void Down(Entry* a, int hole, int count, Entry value)                                            // a plain heap step of the test
 {
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
+    for (;;) { int c = 2 * hole + 1; if (c >= count) break; if (c + 1 < count && a[c].Priority < a[c + 1].Priority) ++c; if (a[c].Priority <= value.Priority) break; a[hole] = a[c]; hole = c; }
+    a[hole] = value;
 }
-static void adjust_heap(SMorphWeight* first, int hole, int len, SMorphWeight value, TCompare comp)
+static bool IsHeap(const Entry* a, int n) { for (int i = 1; i < n; ++i) if (a[(i - 1) / 2].Priority < a[i].Priority) return false; return true; }
+static bool Ordered(const Entry* a, int n) { for (int i = 1; i < n; ++i) if (a[i].Priority < a[i - 1].Priority) return false; return true; }
+static bool AllThere(const Entry* a, int n) { char seen[64]; memset(seen, 0, sizeof seen); for (int i = 0; i < n; ++i) { int k = a[i].Name - 100; if (k < 0 || k >= n || seen[k] || a[i].Weight != a[i].Name * 0.5f) return false; seen[k] = 1; } return true; }
+static int g_sifts, g_hole, g_length; static const void* g_first; static long g_comp;
+namespace std {
+template<class I, class D, class T, class C> void __fastcall __adjust_heap(I first, D hole, D length, T value, C comp);
+template<> void __fastcall __adjust_heap(CMorph* first, int hole, int length, CMorph value, CLess comp) { ++g_sifts; g_first = first; g_hole = hole; g_length = length; g_comp = Comp(comp); Down((Entry*)first, hole, length, *(Entry*)&value); }
+}
+
+static int g_sorts; static const void* g_from; static const void* g_to; static bool g_heap;
+static void SortHeap(Entry* first, Entry* last, long comp)
 {
-    int top = hole;
-    int child = 2 * hole + 2;
-    while (child < len) {
-        if (comp(first[child], first[child - 1]))
-            child--;
-        first[hole] = first[child];
-        hole = child;
-        child = 2 * (child + 1);
-    }
-    if (child == len) {
-        first[hole] = first[child - 1];
-        hole = child - 1;
-    }
-    push_heap_(first, hole, top, value, comp);
+    ++g_sorts; g_from = first; g_to = last; g_comp = comp; g_heap = IsHeap(first, last - first); for (Entry* i = first; i < last; ++i) for (Entry* j = i; j > first && j->Priority < j[-1].Priority; --j) { Entry t = *j; *j = j[-1]; j[-1] = t; }
 }
-static void make_heap_(SMorphWeight* first, SMorphWeight* last, TCompare comp)
-{
-    if (last - first < 2)
-        return;
-    int len = (int)(last - first);
-    int parent = (len - 2) / 2;
-    for (;;) {
-        adjust_heap(first, parent, len, SMorphWeight(*(first + parent)), comp);
-        if (parent == 0)
-            return;
-        parent--;
-    }
+namespace std {
+template<class I, class C> void __fastcall sort_heap(I first, I last, C comp);
+template<> void __fastcall sort_heap(CMorph* first, CMorph* last, CLess comp) { SortHeap((Entry*)first, (Entry*)last, Comp(comp)); }
 }
-static void sort_heap_(SMorphWeight* first, SMorphWeight* last, TCompare comp)
-{
-    while (last - first > 1) {
-        --last;
-        SMorphWeight v(*last);
-        *last = *first;
-        adjust_heap(first, 0, (int)(last - first), v, comp);
-    }
-}
-static void partial_sort_(SMorphWeight* first, SMorphWeight* middle, SMorphWeight* last, SMorphWeight*, TCompare comp)
-{
-    make_heap_(first, middle, comp);
-    for (SMorphWeight* i = middle; i < last; ++i)
-        if (comp(*i, *first)) {
-            SMorphWeight value(*i);
-            *i = *first;
-            adjust_heap(first, 0, (int)(middle - first), value, comp);
-        }
-    sort_heap_(first, middle, comp);
-}
+extern "C" void __fastcall Function(Entry* first, Entry* middle, Entry* last, Entry* type, long comp);
+#pragma comment(linker, "/alternatename:@Function@20=??$__partial_sort@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@000VCIsSkeletalMorphLowerPriorityThan@@@Z")
 int main()
 {
-    SMorphWeight a[10];
-    short pr[10] = { 12, 4, 19, 7, 0, 15, 3, 8, 11, 1 };
-    for (int i = 0; i < 10; ++i) {
-        a[i].first.MorphName.TablePos = pr[i] + 1000;
-        a[i].first.Priority = pr[i];
-        a[i].first.SupressesLowerMorphs = false;
-        a[i].second = 2.0f * pr[i];
+    for (int k = 0; k < 231; ++k) {
+        Entry a[24]; int part = k % 11, n = part + (part ? k % 21 / 2 : 0), i; Put(a, n, 14); a[n] = Make(-99, 5); g_sorts = 0; g_comp = 0;
+        Function(a, a + part, a + n, 0, 0x345); CHECK(g_sorts == 1 && g_from == a && g_to == a + part && g_heap && g_comp == 0x45); CHECK(Ordered(a, part) && AllThere(a, n)); CHECK(a[n].Priority == -99);
+        for (i = part; i < n; ++i) CHECK(part && a[part - 1].Priority <= a[i].Priority);
     }
-    TCompare comp;
-    comp.m_tag = 0;
-    partial_sort_(a, a + 4, a + 10, (SMorphWeight*)0, comp);
-    short want[4] = { 0, 1, 3, 4 };
-    for (int i = 0; i < 4; ++i)
-        if (a[i].first.Priority != want[i] || a[i].first.MorphName.TablePos != want[i] + 1000 || a[i].second != 2.0f * want[i]) {
-            std::printf("00721400_TEST FAIL\n");
-            return 1;
-        }
-    for (int i = 4; i < 10; ++i)
-        if (a[i].first.Priority < 4) { std::printf("00721400_TEST FAIL\n"); return 1; }
-    std::printf("00721400_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00721400_TEST FAIL\n" : "00721400_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

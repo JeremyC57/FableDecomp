@@ -1,0 +1,6 @@
+# leaf ??$__partial_sort@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@000VCIsSkeletalMorphLowerPriorityThan@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCIsSkeletalMorphLowerPriorityThan@@QBE_NABU?$pair@VCEntry@CSkeletalMorphs@@M@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$pair@VCEntry@CSkeletalMorphs@@M@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	??$__pop_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@H@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@00U10@VCIsSkeletalMorphLowerPriorityThan@@PAH@Z
+EQ	EQ	0071fe70	a,b,c	pickany	101	101	y	y	??$__make_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@U12@H@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@0PAH@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$make_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@VCIsSkeletalMorphLowerPriorityThan@@@std@@YAXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@0VCIsSkeletalMorphLowerPriorityThan@@@Z

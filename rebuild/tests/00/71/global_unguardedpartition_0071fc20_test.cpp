@@ -1,55 +1,25 @@
-// Behaviour test for 0x0071FC20 __unguarded_partition over pair<CSkeletalMorphs::CEntry,float>.
-#include <cstdio>
-class CDefString { public: long TablePos; };
-struct CSkeletalMorphsEntry { CDefString MorphName; short Priority; bool SupressesLowerMorphs; };
-struct SMorphWeight {
-    CSkeletalMorphsEntry first;
-    float second;
-    SMorphWeight() { }
-    SMorphWeight(const SMorphWeight& other) : first(other.first), second(other.second) { }
-};
-class CIsSkeletalMorphLowerPriorityThan { public:
-    char m_tag;
-    bool operator()(const SMorphWeight& a, const SMorphWeight& b) const { return a.first.Priority < b.first.Priority; }
-};
-static SMorphWeight* unguarded_partition(SMorphWeight* first, SMorphWeight* last, SMorphWeight pivot, CIsSkeletalMorphLowerPriorityThan comp)
-{
-    for (;;) {
-        while (comp(*first, pivot))
-            ++first;
-        --last;
-        while (comp(pivot, *last))
-            --last;
-        if (!(first < last))
-            return first;
-        SMorphWeight tmp = *first;
-        *first = *last;
-        *last = tmp;
-        ++first;
-    }
-}
+// Behaviour test for 0x0071FC20: std::__unguarded_partition of the skeletal morphs
+// Entries smaller than the pivot stand before the place that comes back, greater ones behind it; pairs that stand wrong are exchanged.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned long g_seed; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)((g_seed >> 16) & 0x7fff) % n; }
+struct Entry { long Name; short Priority; short Flags; float Weight; };                                  // 12 bytes, ordered by the signed word at +4
+static Entry Make(int priority, int name) { Entry e; e.Name = name; e.Priority = (short)priority; e.Flags = (short)(name & 1); e.Weight = name * 0.5f; return e; }
+static bool Same(const Entry* a, const Entry* b, int n) { return memcmp(a, b, n * sizeof(Entry)) == 0; }
+static void Put(Entry* a, int n, int spread) { for (int i = 0; i < n; ++i) a[i] = Make(Rnd(spread) - spread / 2, 100 + i); }
+
+extern "C" Entry* __fastcall Function(Entry* first, Entry* last, Entry pivot, long comp);
+#pragma comment(linker, "/alternatename:@Function@24=??$__unguarded_partition@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@U12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@PAU10@0U10@VCIsSkeletalMorphLowerPriorityThan@@@Z")
 int main()
 {
-    SMorphWeight a[8];
-    short pr[8] = { 7, 1, 8, 3, 5, 2, 9, 4 };
-    for (int i = 0; i < 8; ++i) {
-        a[i].first.MorphName.TablePos = i;
-        a[i].first.Priority = pr[i];
-        a[i].first.SupressesLowerMorphs = false;
-        a[i].second = (float)pr[i];
+    for (int k = 0; k < 300; ++k) {
+        Entry a[20], want[20]; Put(a, 20, 9); int p = Rnd(7) - 3; a[Rnd(6) + 1].Priority = (short)p; a[Rnd(6) + 10].Priority = (short)p; memcpy(want, a, sizeof a); Entry v = Make(p, 77);
+        Entry *f = want + 1, *l = want + 18; for (;;) { while (f->Priority < p) ++f; --l; while (p < l->Priority) --l; if (!(f < l)) break; Entry t = *f; *f = *l; *l = t; ++f; }
+        Entry* r = Function(a + 1, a + 18, v, 1); CHECK(r - a == f - want); CHECK(Same(a, want, 20)); Entry* q; for (q = a + 1; q < r; ++q) CHECK(q->Priority <= p); for (; q < a + 18; ++q) CHECK(q->Priority >= p);
     }
-    CIsSkeletalMorphLowerPriorityThan comp;
-    comp.m_tag = 0;
-    SMorphWeight pivot(a[4]);                // priority 5
-    SMorphWeight* cut = unguarded_partition(a, a + 8, pivot, comp);
-    long k = (long)(cut - a);
-    if (k <= 0 || k >= 8) { std::printf("0071fc20_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < k; ++i)
-        if (a[i].first.Priority > 5) { std::printf("0071fc20_TEST FAIL\n"); return 1; }
-    for (int i = (int)k; i < 8; ++i)
-        if (a[i].first.Priority < 5) { std::printf("0071fc20_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 8; ++i)
-        if (a[i].second != (float)a[i].first.Priority) { std::printf("0071fc20_TEST FAIL\n"); return 1; }
-    std::printf("0071fc20_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "0071fc20_TEST FAIL\n" : "0071fc20_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

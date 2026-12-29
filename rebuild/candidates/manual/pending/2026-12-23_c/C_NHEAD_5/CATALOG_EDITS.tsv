@@ -1,0 +1,6 @@
+address	field	old	new
+007196d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+007196d0	Module	std::vector<CCameraTag>	std::vector
+007fde60	Module	_global	CTCAISummon
+009f0de0	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, CSectionDesc>>	std::_Rb_tree
+009f0fa0	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, CSectionDesc>>	std::_Rb_tree

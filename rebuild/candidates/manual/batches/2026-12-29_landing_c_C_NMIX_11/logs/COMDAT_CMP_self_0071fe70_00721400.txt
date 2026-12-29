@@ -1,0 +1,7 @@
+selection	2	2	same
+size	101	101	same
+value	0	0	same
+bytes	523422fee21582466fbebf6c4680963db0997eec	523422fee21582466fbebf6c4680963db0997eec	same
+relocs	1	1	same
+  reloc	+50	type 20	??$__adjust_heap@PAU?$pair@VCEntry@CSkeletalMorphs@@M@std@@HU12@VCIsSkeletalMorphLowerPriorityThan@@@std@@YIXPAU?$pair@VCEntry@CSkeletalMorphs@@M@0@HHU10@VCIsSkeletalMorphLowerPriorityThan@@@Z
+IDENTICAL

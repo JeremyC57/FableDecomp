@@ -1,0 +1,94 @@
+action	symbol	target	witness	note
+delete	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@@@Z	00718390	007196d0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00718390,007196d0)
+delete	??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@@@Z	007183e0	007196d0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (007183e0,007196d0)
+delete	??1CCreatureAction_PlayAnimation@@QAE@XZ	00693ef0	00948d40	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00948d40,00948ef0)
+delete	??1CCreatureAction_PlayAnimationBase@@QAE@XZ	00693ef0	0093a5c0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0093a5c0,0093a8c0)
+delete	??F?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@QAEAAU01@XZ	009f0b50	009f1040	respell_batch C_NHEAD_5: every binder of this spelling is respelt (009f1040)
+delete	?CModeBlock_dtor@@YIXPAUCModeBlock@@@Z	00739e20	00740140	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00740140)
+delete	?CModeCrouch_Destruct@@YIXPAX@Z	00739e20	0073fe70	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0073fe70)
+delete	?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z	00739e20	00868100	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00868100)
+delete	?ComputeGlowColor@CEngineScreenEffectGlowRenderer@@QAEXXZ	00b5f8c0	00b619b0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00b619b0)
+delete	?ConversationCameraSide@CActionTalkBase@NTCScriptedControl@@1JA	013bad00	00716b30	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00716b30)
+delete	?CurrentCameraTagIndex@CActionTalkBase@NTCScriptedControl@@1JA	01380c34	00716b30	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00716b30,00716de0)
+delete	?DefaultCameraTags@CActionTalkBase@NTCScriptedControl@@2V?$vector@VCCameraTag@CSubtitledMessage@@@std@@A	013bad18	007167e0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00712e40,007167e0)
+delete	?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z	008fd1b0	00917bb0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00917bb0)
+delete	?DestroyItem@CAIStateGroupBaseI@@QAEXABVCCharString@@@Z	008fd1b0	00944db0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00944db0)
+delete	?DestroyItem@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@@Z	008fd1b0	0092a8a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a8a0)
+delete	?DestroyItem@CAIStateGroup_BanditSitRoundCampfire@@QAEXABVCCharString@@@Z	008fd1b0	0093a5c0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0093a5c0,0093a8c0)
+delete	?DestructFirstMember_00739dd0@@YIXPAX@Z	00739dd0	0073fe70	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0073fe70)
+delete	?DestructSecondMember@@YIXPAX@Z	00739db0	00868100	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00868100)
+delete	?Dtor@CModeNull@@QAEXXZ	00739e20	0073eb70	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0073eb70)
+delete	?FindDummy@CAIStateGroupApprenticeHeroMethods@@QAEPAVCThingGameObject@@ABVCCharString@@@Z	00929fc0	0092a0c0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a0c0)
+delete	?FinishRender@CEngineScreenEffectGlowRenderer@@QAEXXZ	00b5ec90	00b619b0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00b619b0)
+delete	?FrameUpdate@CModeBase@@QAEXXZ	0073ac50	008e0d20	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008d9350,008da610,008dffd0,008e06e0,008e0730,008e07f0,008e0990,008e0d20,008e10e0,008e8760)
+delete	?FrameUpdate@CModeBase@@UAEXXZ	0073ac50	008d88a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008d88a0)
+delete	?FrameUpdate@CModeBase@NCreatureMode@@QAEXXZ	0073ac50	008db460	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008d75d0,008d9410,008db240,008db460)
+delete	?FrameUpdate@CModeBase@NCreatureMode@@UAEXXZ	0073ac50	008e1670	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008e1670)
+delete	?GetAnimation@CTCAnimationComplex@@QAEPAVCAnimateThing@@XZ	0070b460	008e0d20	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008e0d20)
+delete	?GetDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a0c0	0092a8a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a8a0)
+delete	?GetDummy@CAIStateGroup_SkillPractice@@QAE_NXZ	0092a0c0	0092b360	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092b360,0092b3e0)
+delete	?GetPCurrentAnim@CTCAnim@@QAEPAUCAnimInstance@@XZ	0070b460	00950950	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00950950)
+delete	?IsClosed@CTCDoor@@QAE_NXZ	0082cf40	0082db00	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0082db00)
+delete	?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00a754a0)
+delete	?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00a75460)
+delete	?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@QAE_NJ@Z	00929f70	0092a8a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a8a0)
+delete	?IsDummyTypeLegal@CAIStateGroup_SkillPractice@@QAE_NJ@Z	00929f70	0092b3e0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092b3e0)
+delete	?ListenerUniqueID@CActionTalkBase@NTCScriptedControl@@1_KA	013bad10	00716b30	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00716b30)
+delete	?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a220	0092a8a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a8a0)
+delete	?MoveToAppropriateDummy@CAIStateGroup_SkillPractice@@QAE_NXZ	0092a220	0092b3e0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092b3e0)
+delete	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	00948d40	0094a190	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00948d40,0094a190)
+delete	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	00948ef0	0094a0e0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00948ef0,0094a0e0,0094a200,0094a2b0)
+delete	?PlaySoundW@CTCDoor_Methods@@QAEXABVCCharString@@@Z	00730a00	00730c00	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00730a00,00730c00,00730dd0)
+delete	?SpeakerUniqueID@CActionTalkBase@NTCScriptedControl@@1_KA	013bad08	00716b30	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00716b30)
+delete	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z	009f0de0	009f0fa0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (009f0de0,009f0fa0)
+delete	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKUCSectionDesc@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKUCSectionDesc@@@2@0@Z	009f0fa0	009f1040	respell_batch C_NHEAD_5: every binder of this spelling is respelt (009f1040)
+delete	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@@std@@QAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z	007196d0	007167e0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (007167e0)
+delete	?g_ConversationCameraSide@@3JA	013bad00	00712e40	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00712e40)
+delete	?g_LookAtTurnSpeed@@3MA	0138cba8	0092a8a0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092a8a0,0092ae70,0092afe0)
+delete	?g_UseConversationCameraTags@@3_NA	01380c30	00712e40	respell_batch C_NHEAD_5: every binder of this spelling is respelt (00712e40)
+delete	?g_movieSeqCameraFixed@@3EA	01380c30	0088e500	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0088e500)
+delete	_ForwardTarget_0073ac50	0073ac50	008d6770	respell_batch C_NHEAD_5: every binder of this spelling is respelt (008d6770)
+delete	_g_LookAtTurnSpeed	0138cba8	0092ace0	respell_batch C_NHEAD_5: every binder of this spelling is respelt (0092ace0)
+add	?GlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@0_NA	01380c30	00712e40	respell_batch C_NHEAD_5: the PDB spelling, bound by 00712e40
+add	?_M_insert_overflow@?$vector@VCCameraTag@CSubtitledMessage@@V?$allocator@VCCameraTag@CSubtitledMessage@@@std@@@std@@IAEXPAVCCameraTag@CSubtitledMessage@@ABV34@ABU__false_type@2@I_N@Z	007196d0	007167e0	respell_batch C_NHEAD_5: the PDB spelling, bound by 007167e0
+add	?LastParentUID@CActionTalkBase@NTCScriptedControl@@0_KA	013bad08	00716b30	respell_batch C_NHEAD_5: the PDB spelling, bound by 00716b30
+add	?LastTargetUID@CActionTalkBase@NTCScriptedControl@@0_KA	013bad10	00716b30	respell_batch C_NHEAD_5: the PDB spelling, bound by 00716b30
+add	??$__uninitialized_copy@PAVCCameraTag@CSubtitledMessage@@PAV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@00ABU__false_type@0@@Z	00718390	00718390	respell_batch C_NHEAD_5: the PDB spelling, bound by 00718390
+add	??$__uninitialized_fill_n@PAVCCameraTag@CSubtitledMessage@@IV12@@std@@YIPAVCCameraTag@CSubtitledMessage@@PAV12@IABV12@ABU__false_type@0@@Z	007183e0	007183e0	respell_batch C_NHEAD_5: the PDB spelling, bound by 007183e0
+add	?PlaySoundW@CTCDoor@@IAEXABVCCharString@@@Z	00730a00	00730a00	respell_batch C_NHEAD_5: the PDB spelling, bound by 00730a00
+add	??_GCModeNull@NCreatureMode@@UAEPAXI@Z	0073eb70	0073eb70	respell_batch C_NHEAD_5: the PDB spelling, bound by 0073eb70
+add	??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z	0073fe70	0073fe70	respell_batch C_NHEAD_5: the PDB spelling, bound by 0073fe70
+add	??_GCModeBlock@NCreatureMode@@UAEPAXI@Z	00740140	00740140	respell_batch C_NHEAD_5: the PDB spelling, bound by 00740140
+add	?IsClosed@CTCDoor@@QBE_NXZ	0082cf40	0082cf40	respell_batch C_NHEAD_5: the PDB spelling, bound by 0082cf40
+add	?Initialise@CCombatAction_GenericResponseToExplosion@@UAEXXZ	00867200	00867200	respell_batch C_NHEAD_5: the PDB spelling, bound by 00867200
+add	??_GCModeExplosiveForcePushed@NCreatureMode@@UAEPAXI@Z	00868100	00868100	respell_batch C_NHEAD_5: the PDB spelling, bound by 00868100
+add	?FrameUpdate@CModeExplosiveForcePushed@NCreatureMode@@UAEXXZ	008d6770	008d6770	respell_batch C_NHEAD_5: the PDB spelling, bound by 008d6770
+add	?FrameUpdate@CModeWading@NCreatureMode@@UAEXXZ	008d75d0	008d75d0	respell_batch C_NHEAD_5: the PDB spelling, bound by 008d75d0
+add	?FrameUpdate@CModeConversation@NCreatureMode@@UAEXXZ	008d9350	008d9350	respell_batch C_NHEAD_5: the PDB spelling, bound by 008d9350
+add	?FrameUpdate@CModeUnderground@NCreatureMode@@UAEXXZ	008d9410	008d9410	respell_batch C_NHEAD_5: the PDB spelling, bound by 008d9410
+add	?FrameUpdate@CModeScreamerAggressive@NCreatureMode@@UAEXXZ	008da610	008da610	respell_batch C_NHEAD_5: the PDB spelling, bound by 008da610
+add	?FrameUpdate@CModeDragonLanded@NCreatureMode@@UAEXXZ	008db240	008db240	respell_batch C_NHEAD_5: the PDB spelling, bound by 008db240
+add	?FrameUpdate@CModeGuildmasterPowerUpHeal@NCreatureMode@@UAEXXZ	008dffd0	008dffd0	respell_batch C_NHEAD_5: the PDB spelling, bound by 008dffd0
+add	?FrameUpdate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	008e0730	008e0730	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e0730
+add	?FrameUpdate@CModeDragonStrafe@NCreatureMode@@UAEXXZ	008e07f0	008e07f0	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e07f0
+add	?FrameUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXXZ	008e0990	008e0990	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e0990
+add	?FrameUpdate@CModeScorpionKingTailPlunge@NCreatureMode@@UAEXXZ	008e0d20	008e0d20	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e0d20
+add	?FrameUpdate@CModeScorpionKingExhausted@NCreatureMode@@UAEXXZ	008e10e0	008e10e0	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e10e0
+add	?FrameUpdate@CModeCreatureIsProjectile@NCreatureMode@@UAEXXZ	008e1670	008e1670	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e1670
+add	?FrameUpdate@CModeBriarRoseConcentrate@NCreatureMode@@UAEXXZ	008e8760	008e8760	respell_batch C_NHEAD_5: the PDB spelling, bound by 008e8760
+add	?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@IAE_NJ@Z	00929f70	00929f70	respell_batch C_NHEAD_5: the PDB spelling, bound by 00929f70
+add	?GetDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ	0092a0c0	0092a0c0	respell_batch C_NHEAD_5: the PDB spelling, bound by 0092a0c0
+add	?MoveToAppropriateDummy@CAIStateGroup_ApprenticeHero@@IAE_NXZ	0092a220	0092a220	respell_batch C_NHEAD_5: the PDB spelling, bound by 0092a220
+add	?LookFov@@3MA	0138cba8	0092a8a0	respell_batch C_NHEAD_5: the PDB spelling, bound by 0092a8a0
+add	_LookFov	0138cba8	0092ace0	respell_batch C_NHEAD_5: the PDB spelling, bound by 0092ace0
+add	?OnReplace@CAIStateGroup_WorkHammerAnvil@@MAEXXZ	00944db0	00944db0	respell_batch C_NHEAD_5: the PDB spelling, bound by 00944db0
+add	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00J@Z	00948d40	00948d40	respell_batch C_NHEAD_5: the PDB spelling, bound by 00948d40
+add	?PlayAnims@CAIStateGroup_GoToPub@@IAE_NABVCCharString@@00M@Z	00948ef0	00948ef0	respell_batch C_NHEAD_5: the PDB spelling, bound by 00948ef0
+add	?SlumpDrunk@CAIStateGroup_GoToPub@@IAE_NXZ	0094a200	0094a200	respell_batch C_NHEAD_5: the PDB spelling, bound by 0094a200
+add	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@ABU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@2@@Z	009f0de0	009f0de0	respell_batch C_NHEAD_5: the PDB spelling, bound by 009f0de0
+add	?IsContainingSphere@CContainmentVolume@@QBE_NABVC3DVector@@M@Z	00a75460	00a75460	respell_batch C_NHEAD_5: the PDB spelling, bound by 00a75460
+add	??$IsContaining@VCIsContainingSphere@@@CContainmentVolume@@ABE_NABVCIsContainingSphere@@@Z	00a75790	00a75460	respell_batch C_NHEAD_5: the PDB spelling, bound by 00a75460
+add	??$IsContaining@VCIsContainingPartOfSphere@@@CContainmentVolume@@ABE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0	respell_batch C_NHEAD_5: the PDB spelling, bound by 00a754a0
+add	?FinishWithDynamicTextures@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5ec90	00b5ec90	respell_batch C_NHEAD_5: the PDB spelling, bound by 00b5ec90
+add	?SetValuesFromEnvironmentTheme@CEngineScreenEffectGlowRenderer@@AAEXXZ	00b5f8c0	00b5f8c0	respell_batch C_NHEAD_5: the PDB spelling, bound by 00b5f8c0
+add	?Main@CBanditForger@CQ_BanditCampBossBattleScript@NScript@@EAEXXZ	00d0c410	00d0c410	respell_batch C_NHEAD_5: the PDB spelling, bound by 00d0c410

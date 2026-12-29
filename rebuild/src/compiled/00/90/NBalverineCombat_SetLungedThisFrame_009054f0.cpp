@@ -1,22 +1,16 @@
-// NBalverineCombat::SetLungedThisFrame() -- remember the current world frame as the frame of the last balverine lunge
+// NBalverineCombat::SetLungedThisFrame() -- remembers the current world frame as the frame of the last balverine lunge
 // Leaf: ?SetLungedThisFrame@NBalverineCombat@@YIXXZ
-// Retail: Fable.exe @ 0x009054F0, 11 bytes, __fastcall (no arguments), plain `ret`.
-// Identity (proven): Ego_r.pdb / FableWin.pdb ?SetLungedThisFrame@NBalverineCombat@@YIXXZ (catalog "_global::SetLungedThisFrame");
-// its partner ?CanLungeThisFrame@NBalverineCombat@@YI_NABVCThingCreatureBase@@@Z reads the same global (landed 0x00905550
-// binds it as g_lastLungeFrame). Its caller 0x008CC9A6 sits in a balverine lunge action.
-// Callees: 0x0049D870 ?GetFrame@CWorld@@SIJXZ (static __fastcall).
-// Globals: 0x013BB660 ?g_lastLungeFrame@@3JA (the existing binding; the real file-static name is not in the PDB name sets).
-// Shape: `call ; mov [g],eax ; ret`.
-class CWorld {
-public:
-    static long __fastcall GetFrame();                      // 0x0049D870
-};
-
-extern long g_lastLungeFrame;                               // 0x013BB660
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009054F0, 11 bytes, __fastcall without arguments.
+// Name: Ego_r.pdb and FableWin.pdb. LungeLastFrameUsed 0x013BB660: ?LungeLastFrameUsed@NBalverineCombat@@3JA is a public symbol of the three PDBs;
+//   CanLungeThisFrame 0x00905550 reads it.
+// Callee: CWorld::GetFrame 0x0049D870. Caller: CCreatureAction_BalverineLungeAttack::Initialise 0x008CC8E0.
+#define FABLE_RETAIL_CWORLD
+#include "engine/CWorld.h"
 
 namespace NBalverineCombat {
-void __fastcall SetLungedThisFrame()
+extern long LungeLastFrameUsed;                      // 0x013BB660
+void FABLE_FASTCALL SetLungedThisFrame()
 {
-    g_lastLungeFrame = CWorld::GetFrame();
+    LungeLastFrameUsed = CWorld::GetFrame();
 }
 }

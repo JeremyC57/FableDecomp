@@ -1,0 +1,3 @@
+0045d2d1.obj ??_7CRegionDef@@6B@ retail 01233aac slots 25 OK notes 0
+  0 OK 0045d2d1 ??_ECRegionDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK
