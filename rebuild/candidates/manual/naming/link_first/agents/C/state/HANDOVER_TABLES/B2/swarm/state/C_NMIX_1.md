@@ -13,3 +13,8 @@ S=SCRATCH ; L=$S/lanes/CB3
 1. ticket lane3; if PIN is another head: `flock -s $S/lanes/head3.lock bash $L/nm1/again.sh` first (all checks again).
 2. `nohup setsid bash $L/sh2/afternm1.sh` (buildnm1.out, fin_C_NMIX_1.log, finnm1.done).
 3. After the build copy sh2/hp_C_NMIX_1/HEAD_PAIRS.tsv and CONTROL.txt (as HEAD_PAIRS_CONTROL.txt) into the kit's logs/; fill @BUILT@; read KIT.pk5.txt; close.sh.
+
+## CURE and FINISH (29 December, 00:12)
+- Checker's points 1 to 9 cured or named (README; line 10 of 00c6e410 00c6f990 00c6eef0 00c6fe10; line 4 of ten SSE2 class rows; "(no row)" out of six tests 00c6fe10 00c6e410 00c6de60 00c6eef0 00c6dea0 00c6f990: do not run gtests.py again). 14 rows compiled again: EQUAL (C_NMIX_1.chk/go2.log); tests pt14.log, pt6.log PASS.
+- Ticket lane3 taken, base 6abb1be221, build by sh2/afternm1.sh running. Then: @BUILT@, HEAD_PAIRS logs, retail.tsv, close, readaid, BUILT.tsv, ticket back.
+- Build 1 (00:11 to 00:21) stopped, 12 rows not proven: ten `// Flags:` lines carried words behind the flag (the build tool wants the flags only); 00c70a30 and 00c71400 fell with their parents. Cured in the sources (the reason for /Ob1 stands in the Retail line now), own bytes EQUAL (C_NMIX_1.chk/go3.log). Build 2 started 00:27.
