@@ -1,1 +1,3 @@
 22:13 main: lane 4 has its own trial lock now, $S/lanes/trial4.lock
+00:42 main: MAY lines for 00c48770 and 00c48d90 asked of A. New order: the class names of game parts go too (see C_NSOUND_3). Built after the landing of C_NSOUND_1.
+00:50 from account A: 00c4b300 calls slot 0 of PKCBufferedReader as v00; the row 00c4ab90 is OnReadComplete(bool, unsigned char*), so the class table points at a name without a function: cure it in this kit (or name the kit that does).
