@@ -1,0 +1,18 @@
+copy 25 bytes; calls [(9, '?Compare@?$CBasicString@D@@KIJPBD0@Z', 20)]
+  +00 mov eax, dword ptr [esp + 4]
+  +04 mov edx, dword ptr [eax]
+  +06 mov ecx, dword ptr [ecx]
+  +08 call 0x411570
+  +0d xor ecx, ecx
+  +0f test eax, eax
+  +11 setl cl
+  +14 mov al, cl
+  +16 ret 4
+runs 400 differ 0 results true 190 errors 0
+home instructions never run: ['+0d']
+copy instructions never run: []
+  one bit changed at +0d: not found
+  one bit changed at +0e: not found
+  one bit changed at +0f: not found
+  one bit changed at +14: not found
+one bit changed in each byte: found 21 of 25

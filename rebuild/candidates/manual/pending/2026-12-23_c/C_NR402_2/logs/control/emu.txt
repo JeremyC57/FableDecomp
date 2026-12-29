@@ -1,0 +1,21 @@
+$ emu_valid.py 00431606.obj 00429950 --mut
+00429950  25/88  same  88 runs  blocks home 8/9 copy 1/1 home not reached: +24    ??M?$CBasicString@D@@QBE_NABV0@@Z
+   mistakes found 2 of 2
+$ emu_valid.py 00431606.obj 0042a990 --mut
+0042a990  51/39  same  88 runs  blocks home 6/6 copy 6/6    ??MCCharString@@QBE_NABV0@@Z
+   mistakes found 5 of 5
+$ emu_valid.py 00431606.obj 0042aab3 --mut
+0042aab3  49/41  same  90 runs  blocks home 7/7 copy 7/7    ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+   mistakes found 6 of 6
+$ emu_valid.py 004316cf.obj 0042a990 --mut
+0042a990  49/39  same  88 runs  blocks home 6/6 copy 7/7    ??MCCharString@@QBE_NABV0@@Z
+   mistakes found 5 of 5
+$ emu_valid.py 004316cf.obj 0042aab3 --mut
+0042aab3  49/41  same  90 runs  blocks home 7/7 copy 7/7    ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+   mistakes found 6 of 6
+$ emu_valid.py 004636cf.obj 0042a990 --mut
+0042a990  49/39  same  88 runs  blocks home 6/6 copy 7/7    ??MCCharString@@QBE_NABV0@@Z
+   mistakes found 5 of 5
+$ emu_valid.py 004636cf.obj 0042aab3 --mut
+0042aab3  49/41  same  90 runs  blocks home 7/7 copy 7/7    ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+   mistakes found 6 of 6

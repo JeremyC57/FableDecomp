@@ -1,0 +1,58 @@
+action	symbol	target	witness	note
+delete	??1CStringGameActionMap@@QAE@XZ	004543c6	00459e46	respell_batch C_NR402_2: every binder of this spelling is respelt (00459e46)
+delete	??1CStringLongMap@@QAE@XZ	004302cd	00459e46	respell_batch C_NR402_2: every binder of this spelling is respelt (00459e46)
+delete	??8?$CBasicString@D@X_004fe630@@QBE_NPBD@Z	004115a0	004fe630	respell_batch C_NR402_2: every binder of this spelling is respelt (004fe630)
+delete	?Compare@@YIJPBD0@Z	00411570	008330d0	respell_batch C_NR402_2: every binder of this spelling is respelt (00431606,004316cf,004636cf,004af610,008330d0,009e5290,009e6a70,00dcdf60,00def760,00e3ac70,00f058d0)
+delete	?LoadFromFile@CCharString@@QAEXPAUCAFile@X_004fe630@@PAXH@Z	0099f2e0	004fe630	respell_batch C_NR402_2: every binder of this spelling is respelt (004fe630)
+delete	?RBTree__GetMaxNode@@YAPAXPAX@Z	004294e2	0042a58d	respell_batch C_NR402_2: every binder of this spelling is respelt (0042a58d,0042a59e,0042a5af,0042a5c0,0042a5d1,0042a5e2,00485616,00579089,0057909a,005790ab,0057f6a9,0057f6ba,00592545,005925ec,00592abf,005931a4,0059adcd,005ba88b,005ba89c,005ba8ad,005ba8be,005cbfe9,005d839d,005f82d9,005f82ea,00cd2639,00cd264a,00cd265b)
+delete	?ReadVar@CAFile@X_004fe630@@QAEXPAHPAX@Z	00516180	004fe630	respell_batch C_NR402_2: every binder of this spelling is respelt (004fe630)
+delete	?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	00463732	00463334	respell_batch C_NR402_2: every binder of this spelling is respelt (00463334)
+delete	?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	0046367a	00463334	respell_batch C_NR402_2: every binder of this spelling is respelt (00463334)
+delete	?_M_decrement@_Rb_global_inst@std@@SAPAU_Rb_tree_node@2@PAU32@@Z	004294e2	00431606	respell_batch C_NR402_2: every binder of this spelling is respelt (00431606)
+delete	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z	004316cf	004636cf	respell_batch C_NR402_2: every binder of this spelling is respelt (004316cf,004636cf)
+delete	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z	004316cf	00516af0	respell_batch C_NR402_2: every binder of this spelling is respelt (00516af0)
+delete	?_M_insert@_Rb_tree@std@@AAE?AU_Rb_tree_iterator@2@PAU_Rb_tree_node@2@0ABQAV?$CBasicString@D@@0@Z	004316cf	00431606	respell_batch C_NR402_2: every binder of this spelling is respelt (00431606)
+delete	?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e76f0	009e5290	respell_batch C_NR402_2: every binder of this spelling is respelt (009e5290)
+delete	?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e76f0	009e7a50	respell_batch C_NR402_2: every binder of this spelling is respelt (009e76f0,009e7a50)
+delete	?clear@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAEXXZ	0043027a	00463732	respell_batch C_NR402_2: every binder of this spelling is respelt (00463732)
+delete	?clear@CStringLongMap@@QAEXXZ	0043027a	00463334	respell_batch C_NR402_2: every binder of this spelling is respelt (00463334)
+delete	?clear@list_T_004302cd@std@@QAEXXZ	0043027a	004302cd	respell_batch C_NR402_2: every binder of this spelling is respelt (004302cd)
+delete	?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z	004b9370	004fe630	respell_batch C_NR402_2: every binder of this spelling is respelt (004fe630)
+delete	?insert@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	00431606	0098db20	respell_batch C_NR402_2: every binder of this spelling is respelt (0098db20)
+delete	?insert@?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@@std@@QAE?AU_Rb_tree_iterator@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	004636cf	00463732	respell_batch C_NR402_2: every binder of this spelling is respelt (00463732)
+delete	?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z	004636cf	00463334	respell_batch C_NR402_2: every binder of this spelling is respelt (00463334)
+add	?RBTreeIterator_MoveToMax_A@@YIPAPAXPAPAX@Z	0042a58d	0042a58d	respell_batch C_NR402_2: the PDB spelling, bound by 0042a58d
+add	?RBTreeIterator_MoveToMax_B@@YIPAPAXPAPAX@Z	0042a59e	0042a59e	respell_batch C_NR402_2: the PDB spelling, bound by 0042a59e
+add	?RBTreeIterator_MoveToMax_C@@YIPAPAXPAPAX@Z	0042a5af	0042a5af	respell_batch C_NR402_2: the PDB spelling, bound by 0042a5af
+add	?RBTreeIterator_MoveToMax_D@@YIPAPAXPAPAX@Z	0042a5c0	0042a5c0	respell_batch C_NR402_2: the PDB spelling, bound by 0042a5c0
+add	?RBTree_Iterator_SetToMaxNode_0042a5d1@@YIPAPAXPAPAX@Z	0042a5d1	0042a5d1	respell_batch C_NR402_2: the PDB spelling, bound by 0042a5d1
+add	?RBTree_Iterator_SetToMaxNode_0042a5e2@@YIPAPAXPAPAX@Z	0042a5e2	0042a5e2	respell_batch C_NR402_2: the PDB spelling, bound by 0042a5e2
+add	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z	004316cf	00431606	respell_batch C_NR402_2: the PDB spelling, bound by 00431606
+add	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@XZ	004543c6	004543c6	respell_batch C_NR402_2: the PDB spelling, bound by 004543c6
+add	?insert_equal@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	004636cf	00463334	respell_batch C_NR402_2: the PDB spelling, bound by 00463334
+add	??$GFSerialiseMultiMapBinaryOut@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	0046367a	00463334	respell_batch C_NR402_2: the PDB spelling, bound by 00463334
+add	??$GFSerialiseMultiMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$multimap@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@@Z	00463732	00463334	respell_batch C_NR402_2: the PDB spelling, bound by 00463334
+add	?GetMaxNode@@YIPAPAXPAPAX@Z	00485616	00485616	respell_batch C_NR402_2: the PDB spelling, bound by 00485616
+add	?RBTree_GetMaxNode@@YIPAPAXPAPAX@Z	00579089	00579089	respell_batch C_NR402_2: the PDB spelling, bound by 00579089
+add	?RBTree_GetMaxNode_Alt@@YIPAPAXPAPAX@Z	0057909a	0057909a	respell_batch C_NR402_2: the PDB spelling, bound by 0057909a
+add	?RBTree_GetMaxNode_Variant@@YIPAPAXPAPAX@Z	005790ab	005790ab	respell_batch C_NR402_2: the PDB spelling, bound by 005790ab
+add	?RBTree_GetMaxNode_2@@YIPAPAXPAPAX@Z	0057f6a9	0057f6a9	respell_batch C_NR402_2: the PDB spelling, bound by 0057f6a9
+add	?RBTree_GetMaxNode_3@@YIPAPAXPAPAX@Z	0057f6ba	0057f6ba	respell_batch C_NR402_2: the PDB spelling, bound by 0057f6ba
+add	?RBTree_GetMaxNode_4@@YIPAPAXPAPAX@Z	00592545	00592545	respell_batch C_NR402_2: the PDB spelling, bound by 00592545
+add	?RBTree_GetMaxNode_5@@YIPAPAXPAPAX@Z	005925ec	005925ec	respell_batch C_NR402_2: the PDB spelling, bound by 005925ec
+add	?RBTree_GetMaxNode_6@@YIPAPAXPAPAX@Z	00592abf	00592abf	respell_batch C_NR402_2: the PDB spelling, bound by 00592abf
+add	?RBTree_GetMaxNode_7@@YIPAPAXPAPAX@Z	005931a4	005931a4	respell_batch C_NR402_2: the PDB spelling, bound by 005931a4
+add	?RBTree_Iterator_SetToMaxNode_0059adcd@@YIPAPAXPAPAX@Z	0059adcd	0059adcd	respell_batch C_NR402_2: the PDB spelling, bound by 0059adcd
+add	?RBTree_Iterator_SetToMaxNode_005ba88b@@YIPAPAXPAPAX@Z	005ba88b	005ba88b	respell_batch C_NR402_2: the PDB spelling, bound by 005ba88b
+add	?RBTree_Iterator_SetToMaxNode_005ba89c@@YIPAPAXPAPAX@Z	005ba89c	005ba89c	respell_batch C_NR402_2: the PDB spelling, bound by 005ba89c
+add	?RBTree_Iterator_SetToMaxNode_005ba8ad@@YIPAPAXPAPAX@Z	005ba8ad	005ba8ad	respell_batch C_NR402_2: the PDB spelling, bound by 005ba8ad
+add	?RBTree_Iterator_SetToMaxNode_005ba8be@@YIPAPAXPAPAX@Z	005ba8be	005ba8be	respell_batch C_NR402_2: the PDB spelling, bound by 005ba8be
+add	?RBTree_Iterator_SetToMaxNode_005cbfe9@@YIPAPAXPAPAX@Z	005cbfe9	005cbfe9	respell_batch C_NR402_2: the PDB spelling, bound by 005cbfe9
+add	?RBTree_Iterator_SetToMaxNode_005d839d@@YIPAPAXPAPAX@Z	005d839d	005d839d	respell_batch C_NR402_2: the PDB spelling, bound by 005d839d
+add	?RBTree_Iterator_SetToMaxNode_005f82d9@@YIPAPAXPAPAX@Z	005f82d9	005f82d9	respell_batch C_NR402_2: the PDB spelling, bound by 005f82d9
+add	?RBTree_Iterator_SetToMaxNode_005f82ea@@YIPAPAXPAPAX@Z	005f82ea	005f82ea	respell_batch C_NR402_2: the PDB spelling, bound by 005f82ea
+add	?GetSymbolsFromGroupName@CSymbolMap@@QBE_NABVCCharString@@AAV?$CArray@VCSymbolInfo@CSymbolMap@@@@@Z	009e5290	009e5290	respell_batch C_NR402_2: the PDB spelling, bound by 009e5290
+add	?_M_insert_overflow@?$vector@VCSymbolInfo@CSymbolMap@@V?$allocator@VCSymbolInfo@CSymbolMap@@@std@@@std@@IAEXPAVCSymbolInfo@CSymbolMap@@ABV34@ABU__false_type@2@I_N@Z	009e76f0	009e5290	respell_batch C_NR402_2: the PDB spelling, bound by 009e5290
+add	?Init@CCrateTeamMember@CQ_OrchardFarmRaidScript@NScript@@EAEXXZ	00dcdf60	00dcdf60	respell_batch C_NR402_2: the PDB spelling, bound by 00dcdf60
+add	?Main@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ	00def760	00def760	respell_batch C_NR402_2: the PDB spelling, bound by 00def760
+add	?Init@CBordelloLady@CV_BordelloScript@NScript@@EAEXXZ	00e3ac70	00e3ac70	respell_batch C_NR402_2: the PDB spelling, bound by 00e3ac70

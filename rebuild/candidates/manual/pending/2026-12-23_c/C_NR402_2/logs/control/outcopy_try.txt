@@ -1,0 +1,16 @@
+head row 114 bytes EQUAL calls ['?_M_erase@?$_Rb_tree@VCCharString@', '??1CWideString@@QAE@XZ', '??1CMemoryDataOutputStream@@UAE@XZ', '?_M_erase@?$_Rb_tree@VCCharString@', '_free']
+    copies: [('?_M_root@?$_Rb_tree@VC', 6), ('?_M_leftmost@?$_Rb_tre', 6), ('?_M_rightmost@?$_Rb_tr', 6), ('?deallocate@?$allocato', 18), ('?clear@?$_Rb_tree@VCCh', 51), ('??1?$_Rb_tree_base@U?$', 14), ('?clear@?$map@VCCharStr', 51), ('??1?$_Rb_tree@VCCharSt', 66), ('??1?$map@VCCharString@', 66)]
+a_dtor_declared row 73 bytes OTHER calls ['?_M_erase@?$_Rb_tree@VCCharString@', '??1CWideString@@QAE@XZ', '??1CMemoryDataOutputStream@@UAE@XZ', '??1?$_Rb_tree@VCCharString@@U?$pai']
+    copies: [('??1?$map@VCCharString@', 5), ('?_M_root@?$_Rb_tree@VC', 6), ('?_M_leftmost@?$_Rb_tre', 6), ('?_M_rightmost@?$_Rb_tr', 6), ('?clear@?$_Rb_tree@VCCh', 51), ('?clear@?$map@VCCharStr', 51)]
+b_dtor_forceinline row 114 bytes EQUAL calls ['?_M_erase@?$_Rb_tree@VCCharString@', '??1CWideString@@QAE@XZ', '??1CMemoryDataOutputStream@@UAE@XZ', '?_M_erase@?$_Rb_tree@VCCharString@', '_free']
+    copies: [('?_M_root@?$_Rb_tree@VC', 6), ('?_M_leftmost@?$_Rb_tre', 6), ('?_M_rightmost@?$_Rb_tr', 6), ('?deallocate@?$allocato', 18), ('?clear@?$_Rb_tree@VCCh', 51), ('??1?$_Rb_tree_base@U?$', 14), ('?clear@?$map@VCCharStr', 51), ('??1?$_Rb_tree@VCCharSt', 66), ('??1?$map@VCCharString@', 66)]
+c_clear_declared row 48 bytes OTHER calls ['?clear@?$_Rb_tree@VCCharString@@U?', '??1CWideString@@QAE@XZ', '??1CMemoryDataOutputStream@@UAE@XZ', '?clear@?$_Rb_tree@VCCharString@@U?', '_free']
+    copies: [('?clear@?$map@VCCharStr', 5), ('?deallocate@?$allocato', 18), ('??1?$_Rb_tree_base@U?$', 14), ('??1?$_Rb_tree@VCCharSt', 25), ('??1?$map@VCCharString@', 25)]
+d_base_and_dtor_forceinline row 114 bytes EQUAL calls ['?_M_erase@?$_Rb_tree@VCCharString@', '??1CWideString@@QAE@XZ', '??1CMemoryDataOutputStream@@UAE@XZ', '?_M_erase@?$_Rb_tree@VCCharString@', '_free']
+    copies: [('?_M_root@?$_Rb_tree@VC', 6), ('?_M_leftmost@?$_Rb_tre', 6), ('?_M_rightmost@?$_Rb_tr', 6), ('?deallocate@?$allocato', 18), ('?clear@?$_Rb_tree@VCCh', 51), ('??1?$_Rb_tree_base@U?$', 14), ('?clear@?$map@VCCharStr', 51), ('??1?$_Rb_tree@VCCharSt', 66), ('??1?$map@VCCharString@', 66)]
+e_shared_headers DOES NOT COMPILE e_shared_headers.cpp(5) : error C2065: 'StringMap' : undeclared identifier
+        This diagnostic occurred in the compiler generated function 'CDefStringTable::~CDefStringTable'
+e_shared_headers.cpp(5) : error C2228: left of '.clear' must have class/struct/union type
+        type is ''unknown-type''
+        This diagnostic occurred in the compiler generated function 'CDefStringTable::~CDefStringTable'
+

@@ -6446,3 +6446,4 @@ date	account	item	kind	status	note
 2026-12-29	C	0041e6d3,0042b1a6,005c3180,005c770c,006b1a20,006b1d30,006b1f30,006ea5f0,007f53b0,007f98e0,008954a0,008c0900,008c4fd0,008c89d0,008f3020,008f3100,rebuild/include/engine/CAtmosProcess.h,rebuild/include/engine/CSoundThemeDef.h,rebuild/include/engine/CTCBoss.h,rebuild/include/engine/NThingShot_CTCShotDefinitionBase.h	naming	done	C_GETSUBDEF_3 landed 4f92c1b4e8
 2026-12-29	C	007df770,00626110,00626750	naming	claimed	C_NR407_1: three further rows (callers of 007df380 and 0042a168); combined order
 2026-12-29	C	0047ce40,00ab3740,00ab37b0,00ab3870,00add690,00add920,00b3be10,00b3c4b0,00b3c5d0,00be2cd0,00be3110,00f35c60,00f36a30,rebuild/include/engine/CEngineLandscapeMeshBuilder.h,rebuild/include/engine/CVertexStreamFormat.h	naming	done	C_ONEFILE_3 landed 6ae9d18010
+2026-12-29	C	00c38870,00c38880,00c38a40,00c38ac0,00c39130	naming	claimed	C_NSOUND_2: five further rows (members of CInstance whose names change); combined order

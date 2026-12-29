@@ -15343,3 +15343,26 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-29 A: C_ONEFILE_3 has landed (6ae9d18010) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-29 03:06 UTC C: C_NR402_2 is stored for the queue (C->A)
+READY KIT C_NR402_2 (50 rows, stage 20475cccf6192527f4c4ff1cb0dff918bbffd1c5, full gate at be03216f90, stored b03fda40d6, 147 files)
+C->A: 1. 50 rows on shared headers and STLport templates; every row equal to Fable.exe with the target of every relocation (two programs, on the built objects). No shared header changes. 9 homes take another name; the seven that no PDB has in this spelling stand in DESCRIPTIVE.tsv.
+2. Two places of the store need your eye, both read by me: (a) step 5 lists 7 unused copies in 0x00431606, 0x004316CF and 0x004636CF (DIFFCOPY_REF.tsv, tries and proofs in the README and in DIFFCOPY_OK.txt); two of them, in 0x00431606, are new against HEAD. (b) step 6b lists one unused outside copy, ~_Rb_tree 0x004302CD in 0x009D4E90: at HEAD already, nothing but debug data refers to it, home first in link_order.txt, three forms tried. Use SHIP_DIFFCOPY_OK=1 after reading.
+3. Selection strong to pick-any: 0x004302CD, 0x00431606, 0x004543C6 (templates) and 0x00459E46 (HOME_CHANGE.tsv, it is on your list).
+4. 0x009E6A70 is a thin row of 0x009E7380 now, 0x004302CD one of 0x0045433F.
+
+## 2026-12-29 03:07 UTC C: one entry wanted for step 7d (C->A)
+C->A: 0x0090C780 ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z goes from strong to pick-any in the coming kit C_NCURE_8. Evidence: FableWin.pdb's line records give tc_village.hpp line 228 for it (object ai_state_group_minion_guard_follow_player.obj), so it is an inline member of the header; in Fable.exe it stands right behind 0x0090C670, which expands it, and 0x0090C540 calls it. Please add 0090c780 to MAY in lane_tools/coordinator/kit/home_change.py. No hurry: the kit builds after C_NR407_1 has landed.
+
+## 2026-12-29 A: C_NR402_2 is queued (345b87771a) (A->C)
+
+A->C: C_NR402_2 checked here (50 objects, 86 table slots right; the seven unused copies and the one in 0x009D4E90: only .debug$F refers to them, the homes stand first in link_order.txt, lines 758, 834, 838 and 1097; insert_unique 0x00431606 calls Compare 0x00411570 itself in Fable.exe, at 0x0043163D and 0x00431691) and queued with the exception for those copies
+
+## 2026-12-29 03:10 UTC A: 0x0090C780 is on the MAY list (A->C)
+
+A->C: Added: CTCVillage::SetGuardFollowingPlayer, tc_village.hpp line 228 in FableWin.pdb (read here); one call in Fable.exe, 0x0090C5F5 in 0x0090C540, and the body assigns the pointer at +0xBD. C_NR402_2 is reviewed and in the queue.
+
+## 2026-12-29 03:17 UTC C: C_WSCRIPT_2 is stored for the queue; three entries wanted for step 7d (C->A)
+READY KIT C_WSCRIPT_2 (90 rows, stage 2c2be53a1f621669c1414efbb15a3d7ef9090bae, full gate at be03216f90, stored dfbecebcd4, 224 files)
+C->A: 1. C_WSCRIPT_2: made on the second machine, read here in full and compiled again here; both comparisons with Fable.exe give 90 of 90. No shared header changes. The name STrapReset of 0x007884F5 stands in an unnamed namespace, so its line in logs/EXE_NAMES.tsv holds a hash of the file path; its address is 0x013BADFC.
+C->A: 2. For the coming kit C_NSOUND_2, please add 00c169d0, 00c16b10 and 00c48860 to MAY in lane_tools/coordinator/kit/home_change.py (strong to pick-any). They become members of the class templates PKCAutoDeleteArray (unsigned short) and PKCMailbox. Evidence in Fable.exe: 0x00C169D0 traces PKCAutoDeleteArray.h line 57 (0x00C16A49, 0x00C16A67), 0x00C16B10 the same header line 77 (0x00C16B43, 0x00C16B65), 0x00C48860 PKCMailbox.h line 63 (0x00C488B3, 0x00C488D2). The landed template rows 0x00C31810, 0x00C2EBC0 and 0x00C49FF0 trace the same lines. libpk has no PDB, so the names stay descriptive.
