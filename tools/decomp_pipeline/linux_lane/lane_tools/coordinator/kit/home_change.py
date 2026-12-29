@@ -356,6 +356,10 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00a9c980',   # written by the compiler in both PDBs; called from the deleting destructor of C3DMeshFileDummyObjectChunk 0x00AAB1A0; C_NGDEL_1
        '00a9c9a0', '00a9d3f0',   # written by the compiler in both PDBs: ~C3DMeshFileDummyObjectChunk, ~C3DMeshFileConvexVolumeChunk; C_NGDEL_1
        '008ceb50',   # tc_bullet_time.hpp line 35 in FableWin.pdb, CTCBulletTime::SetPItemRemoved; C_NIPT2_1
+       '0065fbe1',   # class body in tc_village.cpp 2308-2314, FableWin.pdb writes it on demand (number 979 of tc_village.obj); C_NMIX_17
+       '004615fb',   # tc_hit_locations_def.hpp 129-140 in FableWin.pdb, CArmourDef::Transfer; C_NR402_1
+       '004ae2a0',   # implicit constructor in both PDBs, CSkeletalMorphResourceManager; C_NCURE_18
+       '00af7c50', '00af7c10',   # decal.hpp in FableWin.pdb: CDecal::ClearAll lines 117-120, ~CDecal line 30
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
