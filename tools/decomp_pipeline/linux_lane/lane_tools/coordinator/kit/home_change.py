@@ -368,6 +368,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0058148d', '00689370', '00612980',   # C_NTEXT_2: tc_haste.hpp 17 and math.h 520 by the line table of FableWin.pdb; the copy constructor of CTCInventoryMap::CUIMiniMapMarker is compiler-generated in both PDBs (R1)
        '00806ae0',   # the copy constructor of NPlayerTargeting::CTargetPoint: compiler-generated in both PDBs, no line (R1, C_NTEXT_9)
        '00455c43', '00457b35', '00457e3a', '004584c7',   # implicit default constructors of definition classes (compiler-generated in both PDBs' type records, no source lines in FableWin.pdb; one caller each, the class's Alloc); kit C_NCURE_2
+       '00a695c0',   # constructor of CVolumeTexture, written on demand from lib_volume_texture.hpp line 48 (FableWin.pdb); for C_WCURE_13
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
