@@ -495,3 +495,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 29 Dec 16:27: C_NCURE_17 ACCEPTED (sha 4ff94db59e); census moved to 0695e6972a, its full gate runs (lanes/GATE/gates.C_NCURE_17.log); after GATES_PASS: publish.sh C_NCURE_17 SHA, then tell C.
 - 29 Dec 16:40: C_NCURE_17 KIT_C_NCURE_17_GATES_PASS at bf7ddb14c0, sha 4ff94db59e, in kits/C_NCURE_17; C stores it, A lands it. C_NHEAD_3 BUILT (88 rows, sha c557f5ab90), read by me, with C (in/C_NHEAD_3); next in the gate. Lane 3: C_NTEXT_7, then C_NMIX_11; lane 4: C_WSCRIPT_1.
 - 29 Dec 16:43: C_NHEAD_3 ACCEPTED (sha c557f5ab90b9fbf33d35adc3843f388d99ad5b35), its full gate runs (gates.C_NHEAD_3.log); then publish.sh and tell C.
+- 29 Dec 16:46: every README needs "- Queue subject: `land: ..`" near its end (store.sh of C): missing in C_NTEXT_7 and C_NTEXT_1, ordered in their yes files; look at it before a built kit goes to C.

@@ -17,3 +17,4 @@ NO BUILDS still holds. Afterwards: all checks again on the changed rows (retail,
 12:50 COORDINATOR: ACCEPTED (texts, README, header diffs of d35b13cc96). Builds after C_WSCRIPT_1. AT THE BUILD: full header proof (all readers) for stlport/fable_containers.h and stlport/fable_deque.h; every open word of the README filled (UNUSEDLINE READERLINE STEPS TESTLINE ERRLINE STEP6 LOCALTABLE MISSLIST NONAMELINE NEQOLD); exe.py and retail.sh rc 0 on the built objects. C_NTEXT_1 drops 00496fd0's overlap when this kit lands first.
 12:52 COORDINATOR: all 28 header diffs read and accepted.
 15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).
+16:45 main: the Queue subject of the README says 103 functions, the kit has 116 rows: make the number and the sentence fit.

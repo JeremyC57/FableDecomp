@@ -11,3 +11,4 @@
 C_NHARD_2 (other machine) also edits CTCCombat.h (SETNEXTCOMBOCHAINPOS, HASAPPROPRIATEFOLLOWINGCOMBO, GETBLOCKINGANIMATIONENTRY, GETCOMBOMAXSTAGE): put the hunk elsewhere in the file.
 08:15 COORDINATOR: the four header diffs and both texts ACCEPTED; 38 rows PREPARED AND FINISHED, only the build is left. The CTCCombat.h diff applies on top of C_NHARD_2's. 00668a80 is in his LATER_ROWS.
 15:36 COORDINATOR: README, part above '## 1': every new inline control with row address and device word in one line (RULES.md, last section; tool/inlpre.py shows what is missing: this kit has some).
+16:43 COORDINATOR: the README has no line '- Queue subject: land: ..' yet (RULES.md, last line): add it.
