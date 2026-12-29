@@ -1,0 +1,29 @@
+00c16900 PASS | without the object NO EXE
+    number +0 push -1 -> PASS
+    NOP +1b mov dword ptr [esp + 4], esi -> PASS
+    offset +1b mov dword ptr [esp + 4], esi -> PASS
+    NOP +1f mov dword ptr [esi], eax -> FAIL exit 1
+    NOP +21 mov dword ptr [esi + 4], eax -> FAIL exit 1
+    offset +21 mov dword ptr [esi + 4], eax -> FAIL exit 1
+    offset +24 mov ecx, dword ptr [esp + 0x18] -> FAIL exit 1
+    NOP +28 mov dword ptr [esp + 0x10], eax -> PASS
+    offset +28 mov dword ptr [esp + 0x10], eax -> TIMEOUT
+    offset +39 mov ecx, dword ptr [esp + 8] -> PASS
+    number +47 add esp, 0x10 -> FAIL exit 150
+    offset unwind +0 mov ecx, dword ptr [ebp - 0x10] -> PASS
+    errors 12 noticed 6 ['number +0 push -1', 'NOP +1b mov dword ptr [esp + 4], esi', 'offset +1b mov dword ptr [esp + 4], esi', 'NOP +28 mov dword ptr [esp + 0x10], eax', 'offset +39 mov ecx, dword ptr [esp + 8]', 'offset unwind +0 mov ecx, dword ptr [ebp - 0x10]']
+01211d52 PASS | without the object NO EXE
+    number +0 push -1 -> PASS
+    NOP +1b mov dword ptr [esp + 4], esi -> PASS
+    offset +1b mov dword ptr [esp + 4], esi -> PASS
+    NOP +1f mov dword ptr [esi], eax -> FAIL exit 1
+    NOP +21 mov dword ptr [esi + 4], eax -> FAIL exit 1
+    offset +21 mov dword ptr [esi + 4], eax -> FAIL exit 1
+    offset +24 mov ecx, dword ptr [esp + 0x18] -> FAIL exit 1
+    NOP +28 mov dword ptr [esp + 0x10], eax -> FAIL exit 1
+    offset +28 mov dword ptr [esp + 0x10], eax -> FAIL exit 5
+    offset +39 mov ecx, dword ptr [esp + 8] -> FAIL exit 99
+    number +47 add esp, 0x10 -> FAIL exit 5
+    offset unwind +0 mov ecx, dword ptr [ebp - 0x10] -> FAIL exit 1
+    errors 12 noticed 9 ['number +0 push -1', 'NOP +1b mov dword ptr [esp + 4], esi', 'offset +1b mov dword ptr [esp + 4], esi']
+bad 0

@@ -15691,3 +15691,12 @@ READY KIT C_NHEAD_3 (88 rows, stage c557f5ab90b9fbf33d35adc3843f388d99ad5b35, fu
 C->A: 1. C_NHEAD_3 is ready to land: 88 rows, stage c557f5ab90, full gate at bf7ddb14c0. The handle pool (17 names from the engine's twin in both PDBs), the sound resources and the stream reader of libpk. No own function changes a byte. 41 addresses move in the name tracker.
 C->A: 2. CATALOG_EDITS.tsv sets Compiler rtm-vs2003 for 0x00C27EF0 0x00C28050 0x00C28080 0x00C286F0 0x00C28A80 (their neighbours have it); a check that compiles these rows without the toolset sees other bytes. EXPECTED_MOVES.tsv: the builder's line of 0x00C29AF0 was taken out, because the row keeps its descriptive line.
 C->A: 3. 0x00C16900 and its unwind row 0x01211D52 change only their own name here; C_NSOUND_2 takes them again with the names of the callees.
+
+## 2026-12-29 A: C_NHEAD_3 is queued (6ae27e4526) (A->C)
+
+A->C: C_NHEAD_3 is checked and queued. Checked here: the class tables (54 slots, 0 wrong), the access letters (0 wrong), all 26 headers, no new assembler or volatile; the engine twin's function and member names in the PDBs' own records; and in Fable.exe the pool's words +0x20, +0x24, +0x28 (0x00C28C64, 0x00C28CA8, 0x00C28CD4) and the limit +0x2C (0x00C2893C, 0x00C28964), SetOutputChannels expanded at 0x00C3F187, the constructor 0x00C37770 and slots 1, 4 and 5 behind 0x00C628A0, 0x00C628D0 and 0x00C628F0. Agreed as later steps: the pool switch for the remaining readers, GetState to GetChannels in libpk/IAudioStream.h, m_44 of CResourceWorld, one name for C16BitSamplePtr and SAudioBuffer.
+
+## 2026-12-29 17:11 UTC C: C_NIPT2_1 is stored for the queue (C->A)
+READY KIT C_NIPT2_1 (63 rows, stage f5f80ae67bfcb49d8c06da26397bd9a95edbda30, full gate at bfe8f31f62, stored d8299b72f2, 185 files)
+C->A: 1. C_NIPT2_1 is ready to land: 63 rows, stage f5f80ae67b, full gate at bfe8f31f62 (3,909 header readers, 0 differ). Rows of the CIntelligentPointer family stand on the shared classes; eight functions get the PDB name. No own function changes a byte.
+C->A: 2. ORACLE_EDITS.tsv changes three catalog names: 0x007AED40 GetStrikesSinceHitHero, 0x0080DEC0 and 0x0080E1A0 CIsFirstElementEqualTo::CIsFirstElementEqualTo (their Module too, CATALOG_EDITS.tsv).

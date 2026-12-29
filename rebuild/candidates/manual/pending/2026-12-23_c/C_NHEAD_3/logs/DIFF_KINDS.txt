@@ -1,0 +1,2469 @@
+# C_NHEAD_3: every changed line against 232616bbcf: 88 source files, 3045 lines. X is the class the row declares.
+# lines	files	pattern
+167	46	- };
+96	30	- (empty line)
+55	45	+ (empty line)
+32	12	- public:
+31	18	- }
+22	22	+ #define FABLE_RETAIL_PKC_POOL_ENGINE_TWIN
+17	14	+ }
+14	14	- {
+13	13	+ {
+9	9	+ #define FABLE_RETAIL_CSOUNDRESOURCE_MEMBERS
+8	8	+ #define FABLE_RETAIL_LIBPK_POOL_AREAS
+8	8	+ #include "libpk/PKCHandleBasedMemoryPool.h"
+7	7	+ #include "libpk/CPKDecompressedStream.h"
+7	7	+ #include "libpk/CResourceRegistry.h"
+6	6	+ #define FABLE_RETAIL_CGRIDCURSOR_VISITORS
+6	6	+ #define FABLE_RETAIL_CMOVABLERESOURCE
+5	5	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_RENDERUPDATE
+5	4	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+5	5	- virtual ~X();
+4	4	+ #include "../src/compiled/00/c2/PKCHandleBasedMemoryPool_PartialDefragment_00c28870.cpp"
+4	4	+ #include "engine/CLocalDetailCacheMap.h"
+4	4	+ #include "engine/CSalPlatform.h"
+4	4	+ #include "stlport/fable_containers.h"
+3	3	+ #define FABLE_RETAIL_C3DVECTOR
+3	3	+ #define FABLE_RETAIL_CENGINECAMERA_POSITION
+3	3	+ #define FABLE_RETAIL_CENGINECOMPONENT
+3	3	+ #define FABLE_RETAIL_CFLOATPAIR_GETATTENUATION
+3	3	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
+3	3	+ #define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
+3	3	+ #define FABLE_RETAIL_CSALPLATFORM_SW_OUTPUT_FALLBACK
+3	3	+ #define FABLE_RETAIL_HANDLE_POOL_LIFETIME_PASS33
+3	3	+ #include "engine/CEngineLocalDetailGenerator.h"
+3	3	+ #include "engine/CEngineMap.h"
+3	3	- #include "rebuild_abi.h"
+3	3	- virtual void MoveResource(void* resource, long handle, void* from, void* to, unsigned long size); // ...
+3	3	- virtual void StopVoice(long handle); // ...
+3	3	- virtual void v00();
+3	3	- virtual void v01();
+3	3	- virtual void v02();
+3	3	- virtual void v03();
+3	3	- virtual void v04();
+2	2	+ #define FABLE_RETAIL_AMBIENT_CUBE_APPLYFALLOFF
+2	2	+ #define FABLE_RETAIL_AMBIENT_CUBE_INTERPOLATE_PASS29
+2	2	+ #define FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
+2	2	+ #define FABLE_RETAIL_C3DPRIMITIVE2_CLOTHPRIMITIVES
+2	2	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE_PRIVATE
+2	2	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+2	2	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESTATICMESH
+2	2	+ #define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MEMBERS
+2	2	+ #define FABLE_RETAIL_CENGINEMAP_LOCALDETAILCACHEMAP
+2	2	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_ACCESSORS
+2	2	+ #define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+2	2	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+2	2	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+2	2	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_UPDATE
+2	2	+ #define FABLE_RETAIL_CLOTH_RUN_ANIMATED_PASS33
+2	2	+ #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
+2	2	+ #define FABLE_RETAIL_CSALXTC_PROCESS
+2	2	+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_LHA_ENGINE
+2	2	+ #define FABLE_RETAIL_CTCWIFE_APPEARANCESTEMS
+2	2	+ #define FABLE_RETAIL_CVERTEXSHADER
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #define FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE
+2	2	+ #define FABLE_RETAIL_PASS22_CCODACONTEXT_CREATE
+2	2	+ #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS // ...
+2	2	+ #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+2	2	+ #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+2	2	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+2	2	+ #include "engine/C3DClothPrimitive.h"
+2	2	+ #include "engine/C3DPrimitive2.h"
+2	2	+ #include "engine/CEngineCamera.h"
+2	2	+ #include "engine/CEngineRenderEnums.h"
+2	2	+ #include "engine/CSalMixer.h"
+2	2	+ #include "libpk/CSoundEventManager.h"
+2	2	+ #include "libpk/CSoundSystem.h"
+2	2	- #include "engine/CHandleBasedMemoryPool.h"
+2	2	- #include "libpk/PKCHandleBasedMemoryPool.h"
+2	2	- #undef PKCHandleBasedMemoryPool
+2	2	- class CAmbientEmitter;
+2	2	- class CEngineCamera;
+2	2	- namespace std {
+2	2	- struct CHeader;
+2	2	- struct CSoundResource;
+2	2	- virtual int  CanMoveResource(void* resource, long handle); // ...
+2	2	- virtual int CanMoveResource(void*,int); // ...
+2	2	- virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4();
+2	2	- virtual void Add(void* item); // ...
+2	2	- virtual void MoveResource(void*,int,void*,void*,unsigned int); // ...
+2	2	- virtual void Remove(void* item); // ...
+2	2	- virtual void SetVoiceVolume(long handle, float volume); // ...
+2	2	- virtual void ValidateResource(void* resource); // ...
+2	2	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+2	2	- virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+2	2	- virtual void v05();
+2	2	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+2	2	- virtual void v06();
+2	2	- virtual void v07();
+2	2	- virtual void v10();
+2	2	- virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+2	2	- virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+2	2	- virtual void v20(); virtual void v21();
+2	2	- virtual void* GetHead(); // ...
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_AMBIENT_GAIN_PASS33
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_C3DBOUNDINGBOX
+1	1	+ #define FABLE_RETAIL_C3DBOUNDINGBOX_SETMINMAX
+1	1	+ #define FABLE_RETAIL_C3DCLOTHPRIMITIVE_GETPRIMITIVEINDEX
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+1	1	+ #define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
+1	1	+ #define FABLE_RETAIL_C3DPRIMITIVE2_GETCLOTHPRIMITIVE
+1	1	+ #define FABLE_RETAIL_C4DVECTOR
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+1	1	+ #define FABLE_RETAIL_CARRAY
+1	1	+ #define FABLE_RETAIL_CBANKFILEASYNCDATA_WATER
+1	1	+ #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CCLASS
+1	1	+ #define FABLE_RETAIL_CENGINECAMERA_CLIPSPHERE_FLAGS
+1	1	+ #define FABLE_RETAIL_CENGINECLOTHRENDERER_GETPOSITIONBUFFER
+1	1	+ #define FABLE_RETAIL_CENGINECLOTHRENDERER_MEMBERS
+1	1	+ #define FABLE_RETAIL_CENGINECLOTHRENDERER_RENDER
+1	1	+ #define FABLE_RETAIL_CENGINECLOTHSIMULATIONSTATICMESH_RENDER
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ACCESSORS
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_WORLDPOS
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_BULLETTIMEINTERPOLATE
+1	1	+ #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE
+1	1	+ #define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+1	1	+ #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
+1	1	+ #define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_MODIFYFADEDISTANCE
+1	1	+ #define FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_OLDCAMERAPOS
+1	1	+ #define FABLE_RETAIL_CENGINEMAP_PEEK
+1	1	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERER_MEMBERS
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVERENDERUTIL
+1	1	+ #define FABLE_RETAIL_CENGINEPRIMITIVESIMULATIONINFO_FINDSIMULATION
+1	1	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEANIMATEDMESH_ACCESSORS
+1	1	+ #define FABLE_RETAIL_CENGINESUBPRIMITIVEMESHBASE_PUBLICMEMBERS
+1	1	+ #define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+1	1	+ #define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREE_P50
+1	1	+ #define FABLE_RETAIL_CINDEXBUFFER
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
+1	1	+ #define FABLE_RETAIL_CMATRIX3X4
+1	1	+ #define FABLE_RETAIL_CMESHDATABANKENTRY
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_BASES
+1	1	+ #define FABLE_RETAIL_CMESHDATABANK_TEXTUREBANK
+1	1	+ #define FABLE_RETAIL_CPARTICLEPROGRAM
+1	1	+ #define FABLE_RETAIL_CPARTICLEPROGRAM_PREPAREFORRENDERING
+1	1	+ #define FABLE_RETAIL_CPARTICLEPROGRAM_RENDERACCESS
+1	1	+ #define FABLE_RETAIL_CPARTICLESIMULATION
+1	1	+ #define FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CPATCHTESSELATIONEDGESTRIP_DTOR
+1	1	+ #define FABLE_RETAIL_CPKVOICEPARAMS_FIELDS_P50
+1	1	+ #define FABLE_RETAIL_CPKVOICEPARAMS_LOAD_P50
+1	1	+ #define FABLE_RETAIL_CPTRARRAY_GETAT
+1	1	+ #define FABLE_RETAIL_CQUADHOLDER_FADE_AMOUNT
+1	1	+ #define FABLE_RETAIL_CRESOURCEWORLD_DISTANCE_RANGE
+1	1	+ #define FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN
+1	1	+ #define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
+1	1	+ #define FABLE_RETAIL_CSALMIXER_SETOUTPUTCHANNELS
+1	1	+ #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
+1	1	+ #define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+1	1	+ #define FABLE_RETAIL_CSOUNDPOSITION_GETDISTANCE
+1	1	+ #define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
+1	1	+ #define FABLE_RETAIL_CTCBASE
+1	1	+ #define FABLE_RETAIL_CTCWIFE
+1	1	+ #define FABLE_RETAIL_CTHING
+1	1	+ #define FABLE_RETAIL_CTHINGAICREATURE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+1	1	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+1	1	+ #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+1	1	+ #define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_CTOR
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_NEW
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_PATCH_VIRTUALS
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_PASS22_ISPATCH
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_SUB_NODE_BASE_SLOTS_5_TO_8
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PEEKZ
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_UPDATEBACKGROUNDLOD
+1	1	+ #define FABLE_RETAIL_LANDSCAPE_BUILD_DEFAULT_SECTION_PASS28
+1	1	+ #define FABLE_RETAIL_LIBPK_PANEL_FAILURE_HANDLER
+1	1	+ #define FABLE_RETAIL_LIBPK_SOUND_RANGES_PASS33
+1	1	+ #define FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+1	1	+ #define FABLE_RETAIL_PKCWIDESTRING_LIFETIME
+1	1	+ #define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONANIMATEDMESH
+1	1	+ #define FABLE_RETAIL_VT_CENGINECLOTHSIMULATIONSTATICMESH
+1	1	+ #include "../src/compiled/00/c2/CEngineResourceManager_Render_00c2a600.cpp"
+1	1	+ #include "engine/C3DBoundingSphere.h"
+1	1	+ #include "engine/C3DMeshInfo.h"
+1	1	+ #include "engine/C4DVector.h"
+1	1	+ #include "engine/CAIBrain.h"
+1	1	+ #include "engine/CAmbientCube.h"
+1	1	+ #include "engine/CEngineClothRenderer.h"
+1	1	+ #include "engine/CEngineClothSimulationAnimatedMesh.h"
+1	1	+ #include "engine/CEngineClothSimulationStaticMesh.h"
+1	1	+ #include "engine/CEngineComponentRenderParams.h"
+1	1	+ #include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
+1	1	+ #include "engine/CEngineInternalPrimitiveBase.h"
+1	1	+ #include "engine/CEngineInternalPrimitiveStaticMesh.h"
+1	1	+ #include "engine/CEngineLandscapeMap.h"
+1	1	+ #include "engine/CEngineLandscapeMemoryManager.h"
+1	1	+ #include "engine/CEngineLandscapeRenderer.h"
+1	1	+ #include "engine/CEnginePrimitiveManagerAnimatedMeshesBase.h"
+1	1	+ #include "engine/CEnginePrimitiveRenderer.h"
+1	1	+ #include "engine/CEnginePrimitiveSimulationInfo.h"
+1	1	+ #include "engine/CEngineSubPrimitiveAnimatedMesh.h"
+1	1	+ #include "engine/CEngineSubPrimitiveStaticMesh.h"
+1	1	+ #include "engine/CLandscapeBackgroundTreeNode.h"
+1	1	+ #include "engine/CMatrix3x4.h"
+1	1	+ #include "engine/CMeshDataBank.h"
+1	1	+ #include "engine/CParticleProgram.h"
+1	1	+ #include "engine/CParticleSimulation.h"
+1	1	+ #include "engine/CSalOutputConfig.h"
+1	1	+ #include "engine/CSalOutputKS.h" // ...
+1	1	+ #include "engine/CTCWife.h"
+1	1	+ #include "engine/CThingAICreature.h"
+1	1	+ #include "engine/CodaCaps.h" // ...
+1	1	+ #include "engine/CodaProcessingTypes.h"
+1	1	+ #include "libpk/CASyncDecoder.h" // ...
+1	1	+ #include "libpk/CAmbientSoundList.h"
+1	1	+ #include "libpk/CAmbientSoundList.h" // ...
+1	1	+ #include "libpk/CDriverGroup.h"
+1	1	+ #include "libpk/CFloatPair.h"
+1	1	+ #include "libpk/CGridCursorOwners.h"
+1	1	+ #include "libpk/CPKDecompressedStream.h" // ...
+1	1	+ #include "libpk/CPKVoiceParams.h"
+1	1	+ #include "libpk/CResourceLists.h"
+1	1	+ #include "libpk/CSoundAtmos.h"
+1	1	+ #include "libpk/CSoundEventSet.h"
+1	1	+ #include "libpk/CSoundPosition.h"
+1	1	+ #include "libpk/PKCWideString.h"
+1	1	+ virtual void EventSetGain(unsigned int event, float gain); // ...
+1	1	+ virtual void EventStop(unsigned int event); // ...
+1	1	- #define FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23
+1	1	- #define FABLE_RETAIL_LIBPK_POOL_AREAS
+1	1	- #define FABLE_RETAIL_PKCAUTODELETEARRAY_DTOR_DECL // ...
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CEngineInternalPrimitiveBase.h"
+1	1	- #include "engine/CParticleProgram.h"
+1	1	- #include "engine/CodaCaps.h" // ...
+1	1	- #include "fable_compiler.h"
+1	1	- #include "libpk/CSoundPlayParameterOverride.h" // ...
+1	1	- #include "libpk/IAudioStream.h"
+1	1	- #include "libpk/PKCAutoDeleteArray.h"
+1	1	- #undef CParticleProgram
+1	1	- class CCharStringData;
+1	1	- class CEngineSubPrimitiveBase;
+1	1	- class CLandscapeBackgroundTreeNode;
+1	1	- class CPKSourceObject;
+1	1	- class CSharedEntry;
+1	1	- class CSharedEntryTable;
+1	1	- class CSubPatchTreeLODLockElement;
+1	1	- class CThing;
+1	1	- private:
+1	1	- protected:
+1	1	- struct CEngineRenderInfoBlock;
+1	1	- struct CSoundEventManager;
+1	1	- struct CSoundLoop_00c377f0;
+1	1	- struct Param;
+1	1	- struct SFreeArea_00c28a80;
+1	1	- virtual CSharedEntry* Find(const unsigned long& key); // ...
+1	1	- virtual bool LoadNewScene(const CEngineComponentLoadNewSceneParams& params);
+1	1	- virtual float GetVoicePosition(long handle, long* status); // ...
+1	1	- virtual int  HandleFailedAllocation(long size); // ...
+1	1	- virtual long Decode(C16BitSamplePtr& destination, long frames); // ...
+1	1	- virtual long GetIndex(); // ...
+1	1	- virtual long GetRate(); // ...
+1	1	- virtual long GetUnitSize(); // ...
+1	1	- virtual long Seek(long position, bool relative); // ...
+1	1	- virtual void Add(CSharedEntry* entry); // ...
+1	1	- virtual void FrameStart(const CEngineComponentParams& params);
+1	1	- virtual void Remove(CSoundLoop_00c377f0* loop); // ...
+1	1	- virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& subPrimitive, ERenderPassType passType);
+1	1	- virtual void Run(); // ...
+1	1	- virtual void Visit(void* item) = 0; // ...
+1	1	- virtual void Visit(void* item);
+1	1	- virtual void v05(); virtual void v06(); virtual void v07();
+1	1	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+1	1	- virtual void v08();
+1	1	- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+1	1	- virtual void v16();
+1	1	- virtual void v23(); virtual void v24();
+1	1	- virtual void v26(); virtual void v27();
+1	1	- virtual ~X() { } // ...
+
+# lines that fit no pattern, in full: 2170
+00985f40	- // Engine header names for the state group; the header flattens the base, so the class is modelled locally.
+00985f40	- // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+00985f40	- //   CAIStateGroupBase / CAIStateGroup_OpinionReactionRoot models (public members, a long-returning SayToThingReactingTo). The local
+00985f40	- //   CAIBrain / intelligent-pointer / CTCWife models are pre-existing.
+00985f40	+ //   CAIStateGroupBase / CAIStateGroup_OpinionReactionRoot models (public members, a long-returning SayToThingReactingTo).
+00985f40	- // g_WifeAppearanceLineSuffix. The prefix table 0x013BAB40 and the local CAIStateGroupBase / CAIBrain / intelligent-pointer / CTCWife
+00985f40	- // models are pre-existing (outside this entry).
+00985f40	+ // g_WifeAppearanceLineSuffix. The prefix table 0x013BAB40 is the private static CTCWife::WifeAppearanceDialogueGroupStemNames, read through
+00985f40	+ // FableWin.pdb's public inline GetWifeAppearanceDialogueStem (engine/CTCWife.h). CAIBrain comes from engine/CAIBrain.h,
+00985f40	+ // read through FableWin.pdb's inline GetCreature().
+00985f40	- class CAIBrain { public:
+00985f40	-     unsigned char _pad[0x18];
+00985f40	-     CThing* PCreature;                          // +0x18
+00985f40	- struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
+00985f40	-     CThing* m_pItem;                            // +0x04
+00985f40	-     CBaseIntelligentPointerCtor();              // 0x00A01B10
+00985f40	-     CThing* GetPItem() const;                   // 0x00A01B50
+00985f40	-     void SetPItem(CThing* item);                // 0x00A01B90
+00985f40	-     ~CBaseIntelligentPointerCtor();             // 0x00A01C10
+00985f40	- // `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
+00985f40	- struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
+00985f40	-     FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
+00985f40	-     FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+00985f40	- extern CCharString g_WifeAppearanceLinePrefix[];    // 0x013BAB40 (indexed by EWifeAppearanceCategories)
+00985f40	-     if (PBrain->PCreature->GetTC(TCI_WIFE, &wife)) {
+00985f40	+     if (PBrain->GetCreature().GetTC(TCI_WIFE, &wife)) {
+00985f40	-             CCharString line(g_WifeAppearanceLinePrefix[category]);
+00985f40	+             CCharString line(wife->GetWifeAppearanceDialogueStem(category));
+00b599c0	+ // Leaf: ?LoadNewScene@CEngineLocalDetailGenerator@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
+00b599c0	- // pool constant @ 0x012A1B28), CLocalDetailCacheMap::Render(CEngineCamera*, float) @ 0x00BDDD70 (with the engine camera
+00b599c0	+ // pool constant @ 0x012A1B28), CLocalDetailCacheMap::Render(const CEngineCamera&, float) @ 0x00BDDD70 (with the engine camera
+00b599c0	- class CLocalDetailCacheMap { public:
+00b599c0	-     bool Update(double time);                      // 0x00BDED90
+00b599c0	-     void Render(CEngineCamera* camera, float alpha);   // 0x00BDDD70
+00b599c0	- class CEngineMap { public:
+00b599c0	-     void*                 LandscapeMap;             // +0x00
+00b599c0	-     CLocalDetailCacheMap* m_pLocalDetailCache;     // +0x04
+00b599c0	- class CEngineLocalDetailGenerator { public:
+00b599c0	-         CLocalDetailCacheMap* cache = (*it)->m_pLocalDetailCache;
+00b599c0	+         CLocalDetailCacheMap* cache = (*it)->GetLocalDetailCacheMap();
+00b599c0	-         CLocalDetailCacheMap* cache = (*it)->m_pLocalDetailCache;
+00b599c0	+         CLocalDetailCacheMap* cache = (*it)->GetLocalDetailCacheMap();
+00b599c0	-             cache->Render(NEngineInternal::GPCamera, 0.0f);
+00b599c0	+             cache->Render(*NEngineInternal::GPCamera, 0.0f);
+00b59a30	- // Leaf: FrameStart
+00b59a30	+ // Leaf: ?FrameStart@CEngineLocalDetailGenerator@@UAEXABVCEngineComponentParams@@@Z
+00b59a30	- //   CLocalDetailCacheMap::Render(CEngineCamera*, float) 0x00BDDD70. Globals: the engine camera 0x01436EA0
+00b59a30	+ //   CLocalDetailCacheMap::Render(const CEngineCamera&, float) 0x00BDDD70. Globals: the engine camera 0x01436EA0
+00b59a30	- class CEngineCamera { public:
+00b59a30	-     unsigned char _pad[0x54];
+00b59a30	-     C3DVector     WorldPosition;                       // +0x54 (CameraDesc.WorldPosition)
+00b59a30	- class CLocalDetailCacheMap { public:
+00b59a30	-     bool Update(double time);                          // 0x00BDED90
+00b59a30	-     void Render(CEngineCamera* camera, float alpha);   // 0x00BDDD70
+00b59a30	- class CEngineMap { public:
+00b59a30	-     void*                 LandscapeMap;                // +0x00
+00b59a30	-     CLocalDetailCacheMap* LocalDetailCacheMap;         // +0x04
+00b59a30	- class CEngineComponentParams { public:
+00b59a30	-     unsigned char _pad[0x7c];
+00b59a30	-     bool          OffWorldTickProcessFlag;             // +0x7c
+00b59a30	- class CEngineLocalDetailGenerator { public:
+00b59a30	-     unsigned char _pad04[0x18 - 4];
+00b59a30	-     C3DVector     OldCameraPos;                        // +0x18
+00b59a30	-     unsigned char _pad24[0x30 - 0x24];
+00b59a30	-     float         LocalDetailMaxUpdateTime;            // +0x30
+00b59a30	-     bool          LocalDetailEnabled;                  // +0x34
+00b59a30	-     bool          DynamicUpdateEnabled;                // +0x35
+00b59a30	-     C3DVector cameraPos = NEngineInternal::GPCamera->WorldPosition;
+00b59a30	+     C3DVector cameraPos = NEngineInternal::GPCamera->PeekCameraPos();
+00b59a30	-             CLocalDetailCacheMap* cache = (*it)->LocalDetailCacheMap;
+00b59a30	+             CLocalDetailCacheMap* cache = (*it)->GetLocalDetailCacheMap();
+00b59a30	-         CLocalDetailCacheMap* cache = (*it)->LocalDetailCacheMap;
+00b59a30	+         CLocalDetailCacheMap* cache = (*it)->GetLocalDetailCacheMap();
+00b59a30	-             cache->Render(camera, 0.0f);
+00b59a30	+             cache->Render(*camera, 0.0f);
+00b812f0	- //   g_EngineInterpolationInfo 0x0143B8E0 (CEngineInterpolationInfo, the landed FrameStart 0x00B32660 spelling):
+00b812f0	+ //   CEngineInternalPrimitiveBase::CurrentInterpolationInfo 0x0143B8E0 (private static in the PDBs), read through the inline GetCurrentInterpolate():
+00b812f0	+ // Classes: all from the shared headers but CEngineSimulationManager: the members that CalculateFadeOut reads are private in its retail class, so the
+00b812f0	+ //   generated layout stands in under the class's name.
+00b812f0	- #define CParticleProgram CParticleProgramLayout
+00b812f0	- class C4DVector { public: float X, Y, Z, W; };
+00b812f0	- class CMatrix3x4 { public:
+00b812f0	-     float E11, E12, E13;
+00b812f0	-     float E21, E22, E23;
+00b812f0	-     float E31, E32, E33;
+00b812f0	-     float E41, E42, E43;
+00b812f0	- class CParticleSimulation { public:                        // Ego_r.pdb, retail 0x80 bytes (landed 0x00AE1600 model)
+00b812f0	-     void*         __vftable;                               // +0x00
+00b812f0	-     unsigned char RenderData[8];                           // +0x04 CCountedPointer<CParticleSimulationRenderData>
+00b812f0	-     float         Timestep;                                // +0x0c
+00b812f0	-     bool          TimestepChanged;                         // +0x10
+00b812f0	-     float         TimestepMultiplier;                      // +0x14
+00b812f0	-     unsigned long Size;                                    // +0x18
+00b812f0	-     unsigned char _rest[0x80 - 0x1c];
+00b812f0	-     unsigned long GetParticleCount() const { return Size; }   // FableWin.pdb ?GetParticleCount@CParticleSimulation@@QBEKXZ
+00b812f0	- class CParticleProgram : public CParticleProgramLayout {
+00b812f0	-     const CParticleSimulation& GetInitialSimulation() const { return *reinterpret_cast<const CParticleSimulation*>(InitialSimulation); }
+00b812f0	-     // FableWin.pdb ?GetVertexPositionCount@CParticleProgram@@QBEKXZ (inline): InitialSimulation.GetParticleCount() + NonSimCount,
+00b812f0	-     //   which reads Size before NonSimCount as retail does (2026-10-28 retry: the fix, RELOCATION_MATCH)
+00b812f0	-     unsigned long GetVertexPositionCount() const { return GetInitialSimulation().GetParticleCount() + NonSimCount; }
+00b812f0	-     void PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulationInterpolate, float initialBlend);   // 0x00AE1600 (FableWin: by reference)
+00b812f0	- class C3DClothPrimitive { public:
+00b812f0	-     void*                             __vftable;           // +0x00
+00b812f0	-     CCountedPointer<CParticleProgram> ParticleProgram;     // +0x04
+00b812f0	-     unsigned long                     PrimitiveIndex;      // +0x0c
+00b812f0	-     unsigned long                     MaterialIndex;       // +0x10
+00b812f0	- class C3DBoundingSphere { public:
+00b812f0	-     C3DVector Center;                                      // +0x00
+00b812f0	-     float     Radius;                                      // +0x0c
+00b812f0	- class C3DPrimitive2 { public:
+00b812f0	-     unsigned char _pad00[0x20];
+00b812f0	-     CArray<CCountedPointer<C3DClothPrimitive> > ClothPrimitives;   // +0x20
+00b812f0	- class C3DMeshInfo { public:
+00b812f0	-     unsigned char     _pad00[0x28];                        // vptr, MeshData, BoundingBox
+00b812f0	-     C3DBoundingSphere BoundingSphere;                      // +0x28
+00b812f0	- class CEngineInternalPrimitiveBase { public:
+00b812f0	-     unsigned char _pad00[0x2c];
+00b812f0	-     long          InterpolationSet;                        // +0x2c EEngineInterpolationSet
+00b812f0	-     unsigned char _pad30[0x48 - 0x30];
+00b812f0	- class CEngineInternalPrimitiveMeshBase : public CEngineInternalPrimitiveBase { public:
+00b812f0	-     unsigned char _pad48[0x70 - 0x48];
+00b812f0	- class CEngineInternalPrimitiveStaticMesh : public CEngineInternalPrimitiveMeshBase { public:
+00b812f0	-     CMatrix3x4    ObjectTransform;                         // +0x70
+00b812f0	- class CEngineSubPrimitiveBase { public:
+00b812f0	-     void*                         __vftable;               // +0x00
+00b812f0	-     unsigned long                 RenderFlags;             // +0x04
+00b812f0	-     unsigned char                 Alpha;                   // +0x08
+00b812f0	-     CEngineInternalPrimitiveBase* Parent;                  // +0x0c
+00b812f0	-     CEngineSubPrimitiveBase*      NextSubPrimitive;        // +0x10
+00b812f0	-     void*                         Manager;                 // +0x14
+00b812f0	- class CEngineSubPrimitiveMeshBase : public CEngineSubPrimitiveBase { public:
+00b812f0	-     C3DPrimitive2* MeshPrimitive;                          // +0x18
+00b812f0	-     long           RenderMode;                             // +0x1c
+00b812f0	-     bool           IsCloth;                                // +0x20
+00b812f0	- class CEngineSubPrimitiveStaticMesh : public CEngineSubPrimitiveMeshBase { public:
+00b812f0	-     CEngineInternalPrimitiveStaticMesh* GetOwner() const { return static_cast<CEngineInternalPrimitiveStaticMesh*>(Parent); }
+00b812f0	- enum ERenderPassType { };
+00b812f0	- class CEngineClothRenderer { public:
+00b812f0	-     C4DVector* GetPositionBuffer(unsigned long size);                                    // 0x00BB1E30
+00b812f0	-     void RenderClothPrimitive(const CParticleSimulation& simulation, const C3DClothPrimitive& clothPrimitive, const C3DPrimitive2& primitive,
+00b812f0	-         const CEngineSubPrimitiveMeshBase& subPrimitive, CEngineInternalPrimitiveMeshBase& internalPrimitive, const CMatrix3x4& transform,
+00b812f0	-         ERenderPassType passType, bool blockOnLoad);                                      // 0x00BB3E80
+00b812f0	- class CEnginePrimitiveRenderer { public:
+00b812f0	-     void*         __vftable;                               // +0x00
+00b812f0	-     bool          BlockOnLoad;                             // +0x04 CEnginePrimitiveRendererSharedData
+00b812f0	-     unsigned char _pad05[0x2f0 - 5];
+00b812f0	-     CCountedPointer<CEngineClothRenderer> ClothRenderer;   // +0x2f0
+00b812f0	- class CEngineInterpolationInfoSet { public:
+00b812f0	-     float GTPredictedRenderAt;
+00b812f0	-     float GTPredictedTimeSinceLastRenderFrame;
+00b812f0	-     float WFInterpolate;
+00b812f0	- class CEngineInterpolationInfo { public:
+00b812f0	-     CEngineInterpolationInfoSet Current, Last, PausedCurrent, PausedLast, BulletTimeCurrent, BulletTimeLast;
+00b812f0	-     long                        WFServerCurrentTime;       // +0x48
+00b812f0	-     CEngineInterpolationInfoSet InterpolationSetList[3];   // +0x4c
+00b812f0	- extern CEngineInterpolationInfo g_EngineInterpolationInfo;         // 0x0143B8E0
+00b812f0	- inline const C3DVector& PeekCameraPos(const CEngineCamera* camera)
+00b812f0	-     return *(const C3DVector*)(camera->CameraDesc + 0x40);   // CameraDesc.WorldPosition
+00b812f0	- class CEngineSimulationBase { public:
+00b812f0	-     long          RunState;                                // +0x04
+00b812f0	-     unsigned char SimStepOffset;                           // +0x08
+00b812f0	- class CEngineClothSimulationMeshBase : public CEngineSimulationBase { public:
+00b812f0	-     CArray<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c (Ego_r.pdb CArray)
+00b812f0	-     CMatrix3x4    CurrentTransform;                        // +0x18
+00b812f0	-     CMatrix3x4    LastTransform;                           // +0x48
+00b812f0	-     CMatrix3x4    InverseTransform;                        // +0x78
+00b812f0	-     C3DMeshInfo*  MeshInfo;                                // +0xa8
+00b812f0	-     unsigned long PrimitiveIndex;                          // +0xac
+00b812f0	-     float CalculateFadeOut(const C3DVector& position) const;   // 0x00B806E0
+00b812f0	- class CEngineClothSimulationStaticMesh : public CEngineClothSimulationMeshBase { public:
+00b812f0	-     CEngineInternalPrimitiveStaticMesh* Owner;             // +0xb0
+00b812f0	-     void Render(const C3DPrimitive2& primitive, const CEngineSubPrimitiveStaticMesh& subPrimitive, ERenderPassType passType);
+00b812f0	-     float distance = (position - PeekCameraPos(g_pEngineCamera)).GetMagnitude();
+00b812f0	+     float distance = (position - g_pEngineCamera->PeekCameraPos()).GetMagnitude();
+00b812f0	-         const C3DClothPrimitive* clothPrimitive = primitive.ClothPrimitives[i].Get();
+00b812f0	+         const C3DClothPrimitive* clothPrimitive = primitive.GetClothPrimitive(i);
+00b812f0	-         CEngineInternalPrimitiveStaticMesh* owner = Owner;
+00b812f0	-         C3DVector centre = MeshInfo->BoundingSphere.Center;
+00b812f0	+         CEngineInternalPrimitiveStaticMesh* owner = static_cast<CEngineInternalPrimitiveStaticMesh*>(Owner);
+00b812f0	+         C3DVector centre = MeshInfo->GetBoundingSphere().Center;
+00b812f0	-         program->PrepareForRendering(buffer, *simulation, g_EngineInterpolationInfo.InterpolationSetList[owner->InterpolationSet].WFInterpolate, fade);
+00b812f0	+         program->PrepareForRendering(buffer, *simulation, owner->GetCurrentInterpolate(), fade);
+00b812f0	-             subPrimitive.GetOwner()->ObjectTransform, passType, NEngineInternal::GPPrimitiveRenderer->BlockOnLoad);
+00b812f0	+             subPrimitive.PeekObjectTransform(), passType, NEngineInternal::GPPrimitiveRenderer->GetBlockOnLoad());
+00bd7110	+ // Leaf: ?RenderSubPrimitive@CEnginePrimitiveManagerAnimatedMeshesBase@@UAEXAAVCEngineSubPrimitiveBase@@W4ERenderPassType@@@Z
+00bd7110	- // 8-byte entry array), the simulation's virtual slot 9 (+0x24, render the simulated mesh), 0x00BD3070
+00bd7110	+ // 8-byte entry array), CEngineClothSimulationAnimatedMesh::Render 0x00B814B0 (virtual slot 9, +0x24), 0x00BD3070
+00bd7110	- //   public static ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@2VCEngineInterpolationInfo@@A from the shared
+00bd7110	- //   engine/CEngineInternalPrimitiveBase.h (opt-in _CURRENTINTERPOLATE; Ego_r/FableWin dynamic initializer, the landed
+00bd7110	- //   CEnginePrimitiveRenderUtil::AddGeneratedObjects 0x00BF18B0 reads the same records). The remaining local models (animated mesh,
+00bd7110	- //   sub-primitive, simulation, primitive) are unchanged: the shared CEngineInternalPrimitiveAnimatedMesh.h does not model
+00bd7110	- //   BulletTimeAffectsCloth +0x60 / SimulationInfo +0x64 yet.
+00bd7110	- // Layout: CEngineSubPrimitiveAnimatedMesh = CEngineSubPrimitiveBase (PDB 0x18: Parent +0xc) + Primitive (C3DPrimitive2*)
+00bd7110	- // +0x18, render mode +0x1c, the simulated flag +0x20 (PDB constructor (parent, C3DPrimitive2*, ERenderMode, bool)).
+00bd7110	+ //   static ?CurrentInterpolationInfo@CEngineInternalPrimitiveBase@@0VCEngineInterpolationInfo@@A (private in the PDBs) of the shared
+00bd7110	+ //   engine/CEngineInternalPrimitiveBase.h, read through FableWin.pdb's inline GetCurrentBulletTimeInterpolate() / GetCurrentInterpolate().
+00bd7110	+ // Classes: all from the shared headers. The simulations of an animated mesh are CEngineClothSimulationAnimatedMesh; FindSimulation returns the base.
+00bd7110	+ // Layout: CEngineSubPrimitiveAnimatedMesh = CEngineSubPrimitiveBase (PDB 0x18: Parent +0xc) + MeshPrimitive (C3DPrimitive2*)
+00bd7110	+ // +0x18, RenderMode +0x1c, IsCloth +0x20 (PDB constructor (parent, C3DPrimitive2*, ERenderMode, bool)).
+00bd7110	- // +0x64 (CIVCountedPointer: the object), Anim +0x70 (StartState +0x74, EndState +0x7c), RenderInfo +0xe4 (its first
+00bd7110	- // word and the block at +0xec are passed). C3DPrimitive2 (PDB): ClothPrimitives (CArray of counted pointers) at
+00bd7110	- // +0x20; C3DClothPrimitive's simulation index at +0xc.
+00bd7110	+ // +0x64 (CIVCountedPointer: the object), Anim +0x70 (StartState +0x74, EndState +0x7c), RenderInfo +0xe0 (its Mesh
+00bd7110	+ // +0xe4 and ObjectTransform +0xec are passed). C3DPrimitive2 (PDB): ClothPrimitives (CArray of counted pointers) at
+00bd7110	+ // +0x20; C3DClothPrimitive's PrimitiveIndex at +0xc.
+00bd7110	- class C3DAnimationBlendState { public: unsigned long m_a, m_b; };     // 8 bytes (PDB)
+00bd7110	- class C3DClothPrimitive { public:
+00bd7110	-     unsigned char _pad00[0xc];
+00bd7110	-     unsigned long SimulationIndex;                       // +0x0c
+00bd7110	- struct C3DClothPrimitivePointer {                         // CCountedPointer<C3DClothPrimitive>
+00bd7110	-     C3DClothPrimitive* Data;
+00bd7110	-     void*              Info;
+00bd7110	-     C3DClothPrimitive* operator->() const { return Data; }
+00bd7110	- class C3DPrimitive2 { public:
+00bd7110	-     unsigned char             _pad00[0x20];
+00bd7110	-     C3DClothPrimitivePointer* ClothPrimitives;           // +0x20 CArray data
+00bd7110	- class CEngineSimulationBase {
+00bd7110	-     virtual void RenderSimulatedMesh(C3DPrimitive2* primitive, CEngineSubPrimitiveBase& subPrimitive,
+00bd7110	-                                      unsigned long renderInfo, const C3DAnimationBlendState& startState,
+00bd7110	-                                      const C3DAnimationBlendState& endState, float time,
+00bd7110	-                                      CEngineRenderInfoBlock& renderBlock, long passType);   // slot 9 (+0x24)
+00bd7110	- class CEnginePrimitiveSimulationInfo {
+00bd7110	-     CEngineSimulationBase* FindSimulation(unsigned long index);   // 0x00B812C0
+00bd7110	- class CEngineInternalPrimitiveAnimatedMesh { public:
+00bd7110	-     unsigned char                   _pad00[0x2c];
+00bd7110	-     long                            InterpolationSet;    // +0x2c
+00bd7110	-     unsigned char                   _pad30[0x30];
+00bd7110	-     bool                            BulletTimeAffectsCloth;   // +0x60
+00bd7110	-     CEnginePrimitiveSimulationInfo* SimulationInfo;      // +0x64
+00bd7110	-     unsigned char                   _pad68[0xc];
+00bd7110	-     C3DAnimationBlendState          StartState;          // +0x74
+00bd7110	-     C3DAnimationBlendState          EndState;            // +0x7c
+00bd7110	-     unsigned char                   _pad84[0x60];
+00bd7110	-     unsigned long                   RenderInfo;          // +0xe4
+00bd7110	-     unsigned char                   _pade8[4];
+00bd7110	-     CEngineRenderInfoBlock*         _renderBlockAnchor;  // +0xec (address passed)
+00bd7110	- class CEngineSubPrimitiveBase {                           // PDB, 0x18 bytes
+00bd7110	-     unsigned long                         RenderFlags;   // +0x04
+00bd7110	-     unsigned char                         Alpha;         // +0x08
+00bd7110	-     CEngineInternalPrimitiveAnimatedMesh* Parent;        // +0x0c
+00bd7110	-     CEngineSubPrimitiveBase*              NextSubPrimitive;   // +0x10
+00bd7110	-     void*                                 Manager;       // +0x14
+00bd7110	- class CEngineSubPrimitiveAnimatedMesh : public CEngineSubPrimitiveBase {
+00bd7110	-     C3DPrimitive2* Primitive;                            // +0x18
+00bd7110	-     long           RenderMode;                           // +0x1c
+00bd7110	-     bool           Simulated;                            // +0x20
+00bd7110	- enum ERenderPassType { RENDER_PASS_DEFAULT = 0 };
+00bd7110	- class CEnginePrimitiveManagerAnimatedMeshesBase {
+00bd7110	-     void RenderMeshPrimitive(CEngineSubPrimitiveAnimatedMesh& subPrimitive, ERenderPassType passType);   // 0x00BD3070
+00bd7110	-     if (mesh.Simulated) {
+00bd7110	-         if (mesh.Parent->SimulationInfo) {
+00bd7110	-             C3DPrimitive2* primitive = mesh.Primitive;
+00bd7110	-             CEngineSimulationBase* simulation =
+00bd7110	-                 mesh.Parent->SimulationInfo->FindSimulation(primitive->ClothPrimitives[0]->SimulationIndex);
+00bd7110	+     if (mesh.IsCloth) {
+00bd7110	+         if (mesh.GetParent()->SimulationInfo.Get()) {
+00bd7110	+             C3DPrimitive2* primitive = mesh.MeshPrimitive;
+00bd7110	+             CEngineClothSimulationAnimatedMesh* simulation = static_cast<CEngineClothSimulationAnimatedMesh*>(
+00bd7110	+                 mesh.GetParent()->SimulationInfo->FindSimulation(primitive->ClothPrimitives[0]->GetPrimitiveIndex()));
+00bd7110	-                 CEngineInternalPrimitiveAnimatedMesh* parent = mesh.Parent;
+00bd7110	+                 CEngineInternalPrimitiveAnimatedMesh* parent = mesh.GetParent();
+00bd7110	-                     time = CEngineInternalPrimitiveBase::CurrentInterpolationInfo.BulletTimeCurrent.WFInterpolate;
+00bd7110	+                     time = parent->GetCurrentBulletTimeInterpolate();
+00bd7110	-                     time = CEngineInternalPrimitiveBase::CurrentInterpolationInfo.InterpolationSetList[parent->InterpolationSet].WFInterpolate;
+00bd7110	-                 simulation->RenderSimulatedMesh(primitive, mesh, parent->RenderInfo, parent->StartState,
+00bd7110	-                                                 parent->EndState, time,
+00bd7110	-                                                 *(CEngineRenderInfoBlock*)&parent->_renderBlockAnchor, passType);
+00bd7110	+                     time = parent->GetCurrentInterpolate();
+00bd7110	+                 simulation->Render(*primitive, mesh, parent->PeekMesh(), parent->Anim.StartState, parent->Anim.EndState, time,
+00bd7110	+                                    parent->PeekRenderInfo()->ObjectTransform, passType);
+00bdc180	+ // Leaf: ?UpdateBackgroundLOD@CEngineLandscapeMap@@QAE?AW4LS_LOADING_STATUS@@AAVCLandscapeGPUUpdateQueue@@N_N@Z
+00bdc180	- #include <new>
+00bdc180	-                 void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
+00bdc180	-                 BackgroundTree = storage != 0 ?
+00bdc180	-                     new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
+00bdc180	+                 BackgroundTree = new(this) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
+00bdc180	-             void* storage = AllocateLandscapeBackgroundTreeNode(0xE8, this);
+00bdc180	-             BackgroundTree = storage != 0 ?
+00bdc180	-                 new(storage) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex) : 0;
+00bdc180	+             BackgroundTree = new(this) CLandscapeBackgroundTreeNode(this, 0, LandscapeMapIndex);
+00bdd930	- // CObjectCacheGroupOwner_00bdd930::RenderUpdateGroups(CEngineCamera* camera, float a, float b, unsigned long c, float d) -- when bit 0 of the byte at +0x36 is set, render-updates every group of the chain at +0x20 (next at +0xc) with the five arguments
+00bdd930	+ // CLocalDetailCacheMap::CObjectCacheGroupCollection::RenderUpdate(const CEngineCamera& camera, float near_distance, float far_distance, unsigned long clip_flags, float lod_distance) -- when a render update is needed (bit 0 of the byte at +0x36), hand the arguments to every object type collection of the group (+0x20, next +0xc)
+00bdd930	+ // Leaf: ?RenderUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z
+00bdd930	- // Callees: CObjectCacheGroupCollection::RenderUpdate(CEngineCamera*, float, float, unsigned long, float) @ 0x00BDD860 (on each group). Shape: the flag test
+00bdd930	- // precedes any register save; the three last arguments are hoisted into ebx/ebp/edi once the chain is known non-empty, the first two are re-read from their
+00bdd930	- // slots each iteration (the floats are forwarded as dwords); `ret 14h` pops the five arguments. The chunk label (CEngineLandscapePatch::DeleteForegroundVertexBuffers)
+00bdd930	- // is propagated; the owner is modelled locally.
+00bdd930	+ // Callee: CLocalDetailCacheMap::CObjectTypeCollection::RenderUpdate 0x00BDD860 (the same parameters). Names: Ego_r.pdb and FableWin.pdb.
+00bdd930	+ // Shape: the flag test precedes any register save; the three last arguments are hoisted into ebx / ebp / edi once the chain is known non-empty, the first
+00bdd930	+ //   two are re-read from their slots each iteration; `ret 14h` pops the five arguments.
+00bdd930	- struct CObjectCacheGroupCollection {
+00bdd930	-     unsigned char                _pad[0xc];
+00bdd930	-     CObjectCacheGroupCollection* m_pNext;          // +0x0c
+00bdd930	- struct CObjectCacheGroupOwner_00bdd930 {
+00bdd930	-     unsigned char                _pad[0x20];
+00bdd930	-     CObjectCacheGroupCollection* m_pGroups;        // +0x20
+00bdd930	-     unsigned char                _pad24[0x12];
+00bdd930	-     unsigned char                m_renderEnabled : 1;   // +0x36 bit 0
+00bdd930	-     void RenderUpdateGroups(CEngineCamera* camera, float a, float b, unsigned long c, float d);
+00bdd930	- // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00bdd930	- //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+00bdd930	- //   0x00BDD860 ?RenderUpdate@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@MMKM@Z (was ?RenderUpdate@CObjectCacheGroupCollection@@QAEXPAVCEngineCamera@@MMKM@Z)
+00bdd930	- namespace CLocalDetailCacheMap { class CObjectTypeCollection { public: void RenderUpdate(CEngineCamera const&, float, float, unsigned long, float); }; }
+00bdd930	- void CObjectCacheGroupOwner_00bdd930::RenderUpdateGroups(CEngineCamera* camera, float a, float b, unsigned long c, float d)
+00bdd930	+ void CLocalDetailCacheMap::CObjectCacheGroupCollection::RenderUpdate(const CEngineCamera& camera, float near_distance, float far_distance,
+00bdd930	+                                                                      unsigned long clip_flags, float lod_distance)
+00bdd930	-     if (m_renderEnabled) {
+00bdd930	-         for (CObjectCacheGroupCollection* group = m_pGroups; group; group = group->m_pNext)
+00bdd930	-             reinterpret_cast<CLocalDetailCacheMap::CObjectTypeCollection*>(group)->RenderUpdate(*(camera), a, b, c, d);
+00bdd930	+     if (RenderUpdateNeeded) {
+00bdd930	+         for (CObjectTypeCollection* collection = ObjectTypeCollections; collection; collection = collection->Next)
+00bdd930	+             collection->RenderUpdate(camera, near_distance, far_distance, clip_flags, lod_distance);
+00bdda80	- // CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, CEngineCamera* camera, unsigned long clipFlags) -- if the element needs a render update and its bounding sphere is inside the (video-option adjusted) fade distance and not clipped, render-update its object-cache groups with the near/far sphere distances and recurse into the four children
+00bdda80	- // Leaf: RenderUpdate
+00bdda80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDA80, length 267 bytes, `ret 0xc`.
+00bdda80	+ // Leaf: ?RenderUpdate@CQuadTreeElement@CLocalDetailCacheMap@@QAEXMABVCEngineCamera@@K@Z
+00bdda80	+ // CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, const CEngineCamera& camera, unsigned long clipFlags) -- if the element needs a render update and its bounding sphere is inside the (video-option adjusted) fade distance and not clipped, render-update its object-cache groups with the near/far sphere distances and recurse into the four children
+00bdda80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDA80, length 269 bytes, `ret 0xc`.
+00bdda80	- // CObjectCacheGroupCollection::RenderUpdateGroups 0x00BDD930 (landed), itself for the children.
+00bdda80	+ // CObjectCacheGroupCollection::RenderUpdate 0x00BDD930, itself for the children.
+00bdda80	- class C3DVector { public:
+00bdda80	-     float X, Y, Z;
+00bdda80	-     C3DVector() { }
+00bdda80	-     C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+00bdda80	-     C3DVector(const C3DVector& o) : X(o.X), Y(o.Y), Z(o.Z) { }
+00bdda80	-     C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
+00bdda80	-     float GetLength() const;
+00bdda80	- extern "C" double __cdecl sqrt(double);
+00bdda80	- #pragma intrinsic(sqrt)
+00bdda80	- inline float C3DVector::GetLength() const
+00bdda80	-     float lengthSq = Z * Z;
+00bdda80	-     lengthSq += Y * Y;
+00bdda80	-     lengthSq += X * X;
+00bdda80	-     return (float)sqrt(lengthSq);
+00bdda80	- class C3DBoundingSphere { public:
+00bdda80	-     C3DVector Center;                                  // +0x00
+00bdda80	-     float     Radius;                                  // +0x0c
+00bdda80	- class CEngineCamera { public:
+00bdda80	-     unsigned char _pad00[0x54];
+00bdda80	-     C3DVector     Position;                            // +0x54
+00bdda80	-     bool ClipSphere(const C3DVector& centre, float radius, unsigned long* flags) const;   // 0x00B30480
+00bdda80	- class CEngineLocalDetailGenerator { public:
+00bdda80	-     float ModifyFadeDistanceForVideoOptions(unsigned long primitiveTypeMask, float fadeDistance);   // 0x00B597E0
+00bdda80	- // NF479 (Codex pass 29 name fixes): ?GPLocalDetailGenerator@NEngineInternal@@3PAVCEngineLocalDetailGenerator@@A (raw Ego_r / FableWin /
+00bdda80	- //   Ego_d PDB publics; was the free g_pLocalDetailGenerator).
+00bdda80	- namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }   // 0x01436E88
+00bdda80	- class CLocalDetailCacheMap { public:
+00bdda80	-     class CObjectCacheGroupCollection { public:
+00bdda80	-         void* __vftable;
+00bdda80	-         CObjectCacheGroupCollection* Next;             // +0x04
+00bdda80	-         void RenderUpdateGroups(CEngineCamera* camera, float nearDistance, float farDistance, unsigned long clipFlags, float lodDistance);   // 0x00BDD930
+00bdda80	-     class CQuadTreeElement { public:
+00bdda80	-         CObjectCacheGroupCollection* ObjectCacheGroupCollections;   // +0x04
+00bdda80	-         CQuadTreeElement*  Children[4];                // +0x08
+00bdda80	-         C3DBoundingSphere  BoundingSphere;             // +0x18
+00bdda80	-         CLocalDetailCacheMap* Map;                     // +0x28
+00bdda80	-         float              MaxFadeDistance;            // +0x2c
+00bdda80	-         unsigned long      PrimitiveTypeMask;          // +0x30
+00bdda80	-         long               FileBlockPos;               // +0x34
+00bdda80	-         long               FileBlockSize;              // +0x38
+00bdda80	-         long               OffsetIntoFileBlock;        // +0x3c
+00bdda80	-         unsigned short     MapX, MapY, Width, Height;  // +0x40
+00bdda80	-         bool               HasDynamicAreasFlag : 1;    // +0x48 bit 0
+00bdda80	-         bool               RenderUpdateNeeded : 1;     // +0x48 bit 1
+00bdda80	-         bool               StaticContentsLoaded : 1;   // +0x48 bit 2
+00bdda80	-         bool               Loading : 1;                // +0x48 bit 3
+00bdda80	-         void RenderUpdate(float lodDistance, CEngineCamera* camera, unsigned long clipFlags);
+00bdda80	+ namespace NEngineInternal { extern CEngineLocalDetailGenerator* GPLocalDetailGenerator; }   // 0x01436E88 (Ego_r, FableWin and Ego_d publics)
+00bdda80	- void CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, CEngineCamera* camera, unsigned long clipFlags)
+00bdda80	+ void CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float lodDistance, const CEngineCamera& camera, unsigned long clipFlags)
+00bdda80	-     C3DVector cameraPosition = camera->Position;
+00bdda80	+     C3DVector cameraPosition = camera.PeekCameraPos();
+00bdda80	-     double length = delta.GetLength();
+00bdda80	+     double length = delta.GetMagnitude();
+00bdda80	-     camera->ClipSphere(BoundingSphere.Center, BoundingSphere.Radius, &clipFlags);
+00bdda80	+     camera.ClipSphere(BoundingSphere.Center, BoundingSphere.Radius, &clipFlags);
+00bdda80	-         group->RenderUpdateGroups(camera, nearDistance, farDistance, clipFlags, lodDistance);
+00bdda80	+         group->RenderUpdate(camera, nearDistance, farDistance, clipFlags, lodDistance);
+00bddd70	- // CLocalDetailCacheMap::Render(CEngineCamera*, float)
+00bddd70	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDD70, oracle length 29 bytes.
+00bddd70	- // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+00bddd70	- //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+00bddd70	- //
+00bddd70	- // Retail bytes:  test byte ptr [ecx+54h],2 ; je R ; mov eax,[esp+4] ; mov edx,[esp+8] ; push 0 ; push eax ; push edx ; add ecx,0Ch ; call CQuadTreeElement::RenderUpdate ; R: ret 8
+00bddd70	- // engine/CLocalDetailCacheMap.h (PDB): +0x0C CQuadTreeElement QuadTree (0x4C bytes). Bit 1 of the
+00bddd70	- // quad-tree element's flag byte (+0x48 inside it, i.e. +0x54) gates rendering; when set the element
+00bddd70	- // is render-updated at 0x00BDDA80 with (distance, camera, 0). Argument order follows the pushes.
+00bddd70	- //
+00bddd70	- // Lane feedback: a named local for the embedded quad-tree pointer hoists the `add ecx,0Ch` above the flag
+00bddd70	- // test (30 bytes); re-deriving it at each use matches retail. RELOCATION_MATCH.
+00bddd70	- // Call-surface view of CQuadTreeElement (engine/CLocalDetailCacheMap.h embeds it opaquely at +0x0C).
+00bddd70	- struct CQuadTreeElementCalls {
+00bddd70	-     unsigned char _pad_0x00[0x48];
+00bddd70	-     unsigned char Flags;                    // +0x48 ; bit 1 => has renderable content
+00bddd70	-     void RenderUpdate(float distance, CEngineCamera* camera, long flags);   // 0x00BDDA80
+00bddd70	+ // CLocalDetailCacheMap::Render(const CEngineCamera& camera, float lod_distance) -- render-update the quad tree when its root needs it
+00bddd70	+ // Leaf: ?Render@CLocalDetailCacheMap@@QAEXABVCEngineCamera@@M@Z
+00bddd70	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDD70, length 29 bytes.
+00bddd70	+ // Callee: CLocalDetailCacheMap::CQuadTreeElement::RenderUpdate(float, const CEngineCamera&, unsigned long) 0x00BDDA80.
+00bddd70	+ // Name: Ego_r.pdb and FableWin.pdb. The test is FableWin.pdb's CQuadTreeElement::NeedsRenderUpdate(), expanded: bit 1 of the element's flags (+0x54 here).
+00bddd70	- struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {
+00bddd70	-     void Render(CEngineCamera* camera, float distance);
+00bddd70	+ void CLocalDetailCacheMap::Render(const CEngineCamera& camera, float lod_distance)
+00bddd70	+     if (QuadTree.NeedsRenderUpdate())
+00bddd70	+         QuadTree.RenderUpdate(lod_distance, camera, 0);
+00bddd70	- void CLocalDetailCacheMap_Methods::Render(CEngineCamera* camera, float distance)
+00bddd70	-     // Keeping the tree pointer in a local hoisted `add ecx,0Ch` above the flag test; retail
+00bddd70	-     // tests `[ecx+54h]` through `this` and only forms the sub-object pointer for the call.
+00bddd70	-     if (reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->Flags & 2)
+00bddd70	-         reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->RenderUpdate(distance, camera, 0);
+00bf6f80	- // CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height) -- make this node a default section: store its map rectangle, mark LOD records 1..7 loaded, create its background patch (allocated from the landscape memory manager) and let it build its default section, then reset the node's bounding box to the rectangle in world map units
+00bf6f80	- // Leaf: BuildDefaultSection
+00bf6f80	+ // Leaf: ?BuildDefaultSection@CLandscapeBackgroundTreeNode@@QAEXJJJJ@Z
+00bf6f80	+ // CLandscapeBackgroundTreeNode::BuildDefaultSection(long mapX, long mapY, long width, long height) -- make this node a default section: store its map rectangle, set OptimizedBandRemap of the LOD records 1..7 to 1, create its background patch (allocated from the landscape memory manager) and let it build its default section, then reset the node's bounding box to the rectangle in world map units
+00bf6f80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6F80, length 373 bytes, `ret 10h`.
+00bf6f80	- // Callees: CLandscapeBackgroundPatch::operator new(unsigned int, CLandscapeBackgroundTreeNode*) @ 0x00BE5BB0
+00bf6f80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BF6F80, length 375 bytes, `ret 10h`.
+00bf6f80	+ // Callees: CLandscapeBackgroundPatch::operator new(unsigned int, CMovableResource*) @ 0x00BE5BB0
+00bf6f80	- //   BoundingBox +0xA8, MapX..Height +0xD8..+0xDE); the map's origin (unsigned shorts) at +0x60/+0x62 of the map info
+00bf6f80	- //   (+0x14 of the CEngineLandscapeMap).
+00bf6f80	- // Shape (retry 10b): the patch constructor's height bounds come through inline float getters on the box
+00bf6f80	- //   (BoundingBox.GetMinZ()/GetMaxZ()): VC7.1 evaluates them before the other arguments and parks them in the dead
+00bf6f80	- //   mapX/mapY slots, as retail; the corners are written back through an inline C3DBoundingBox::Set(min, max) (implicit
+00bf6f80	+ //   BoundingBox +0xA8, MapX..Height +0xD8..+0xDE); the map's origin WorldPosX / WorldPosY (unsigned shorts) at +0x60/+0x62 of
+00bf6f80	+ //   the CEngineMap (+0x14 of the CEngineLandscapeMap).
+00bf6f80	+ // Shape (retry 10b): the patch constructor's height bounds come through FableWin.pdb's inline float getters of the node
+00bf6f80	+ //   (PeekMinZ()/PeekMaxZ()): VC7.1 evaluates them before the other arguments and parks them in the dead
+00bf6f80	+ //   mapX/mapY slots, as retail; the corners are written back through the inline C3DBoundingBox::SetMinMax(min, max) (implicit
+00bf6f80	- struct CEngineLandscapeMapInfo {
+00bf6f80	-     unsigned char  _pad[0x60];
+00bf6f80	-     unsigned short OriginX;                        // +0x60
+00bf6f80	-     unsigned short OriginY;                        // +0x62
+00bf6f80	- class CEngineLandscapeMap { public:
+00bf6f80	-     unsigned char            _pad[0x14];
+00bf6f80	-     CEngineLandscapeMapInfo* Info;                 // +0x14
+00bf6f80	- class C3DBoundingBox { public:
+00bf6f80	-     C3DVector Min;
+00bf6f80	-     C3DVector Max;
+00bf6f80	-     C3DBoundingBox() { }
+00bf6f80	-     C3DBoundingBox(const C3DVector& mn, const C3DVector& mx) : Min(mn), Max(mx) { }
+00bf6f80	-     void Set(const C3DVector& mn, const C3DVector& mx) { Min = mn; Max = mx; }
+00bf6f80	-     float GetMinZ() const { return Min.Z; }
+00bf6f80	-     float GetMaxZ() const { return Max.Z; }
+00bf6f80	- struct CLODLoadInfo {
+00bf6f80	-     long FileBlockPos;
+00bf6f80	-     long FileBlockSize;
+00bf6f80	-     long OffsetIntoFileBlock;
+00bf6f80	-     bool Loaded;
+00bf6f80	- class CLandscapeBackgroundPatch { public:
+00bf6f80	-     static void* __fastcall operator new(unsigned int size, CLandscapeBackgroundTreeNode* owner);   // 0x00BE5BB0
+00bf6f80	-     CLandscapeBackgroundPatch(CLandscapeBackgroundTreeNode* parent, float minZ, float maxZ, long mapX, long mapY, long width,
+00bf6f80	-                               long height, long lodBand, long a, long b, const CSubPatchTreeLODLockElement* lockU,
+00bf6f80	-                               const CSubPatchTreeLODLockElement* lockV, long c, long d, long e);   // 0x00BE5E70
+00bf6f80	-     void BuildDefaultSection();                    // 0x00BE6880
+00bf6f80	-     unsigned char _body[0x11c];
+00bf6f80	- class CLandscapeBackgroundTreeNode {
+00bf6f80	-     void*                         m_04;            // +0x04
+00bf6f80	-     void*                         m_08;            // +0x08
+00bf6f80	-     CLODLoadInfo                  LODLoadInfo[8];  // +0x0c
+00bf6f80	-     long                          FileBlockPos;    // +0x8c
+00bf6f80	-     long                          FileBlockSize;   // +0x90
+00bf6f80	-     long                          OffsetIntoFileBlock;   // +0x94
+00bf6f80	-     void*                         AsyncLoadTask;   // +0x98
+00bf6f80	-     CLandscapeBackgroundTreeNode* Parent;          // +0x9c
+00bf6f80	-     CLandscapeBackgroundPatch*    SubNode;         // +0xa0
+00bf6f80	-     CEngineLandscapeMap*          Map;             // +0xa4
+00bf6f80	-     C3DBoundingBox                BoundingBox;     // +0xa8
+00bf6f80	-     unsigned char                 _padC0[0xd8 - 0xc0];
+00bf6f80	-     unsigned short                MapX;            // +0xd8
+00bf6f80	-     unsigned short                MapY;            // +0xda
+00bf6f80	-     unsigned short                Width;           // +0xdc
+00bf6f80	-     unsigned short                Height;          // +0xde
+00bf6f80	-     void BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height);
+00bf6f80	- void CLandscapeBackgroundTreeNode::BuildDefaultSection(unsigned short mapX, unsigned short mapY, unsigned short width, unsigned short height)
+00bf6f80	+ void CLandscapeBackgroundTreeNode::BuildDefaultSection(long mapX, long mapY, long width, long height)
+00bf6f80	-         LODLoadInfo[i].Loaded = true;
+00bf6f80	-     CLandscapeBackgroundPatch* patch = new (this) CLandscapeBackgroundPatch(this, BoundingBox.GetMinZ(), BoundingBox.GetMaxZ(), MapX, MapY,
+00bf6f80	-                                                                             Width, Height, 1, 0, 0, 0, 0, 0, 0, 0);
+00bf6f80	+         LODLoadInfo[i].OptimizedBandRemap = 1;
+00bf6f80	+     CLandscapeBackgroundPatch* patch = new (this) CLandscapeBackgroundPatch(this, PeekMinZ(), PeekMaxZ(), MapX, MapY,
+00bf6f80	+                                                                              Width, Height, 1, 0, 0, 0, 0, 0, 0, 0);
+00bf6f80	-     CEngineLandscapeMapInfo* info = Map->Info;
+00bf6f80	+     const CEngineMap* map = Map->PeekEngineMap();
+00bf6f80	-     maxCorner.X = (float)(Width + info->OriginX + MapX);
+00bf6f80	+     maxCorner.X = (float)(Width + map->PeekWorldX() + MapX);
+00bf6f80	-     maxCorner.Y = (float)(Height + info->OriginY + MapY);
+00bf6f80	+     maxCorner.Y = (float)(Height + map->PeekWorldY() + MapY);
+00bf6f80	-     minCorner.X = (float)(info->OriginX + MapX);
+00bf6f80	-     minCorner.Y = (float)(info->OriginY + MapY);
+00bf6f80	-     BoundingBox.Set(minCorner, maxCorner);
+00bf6f80	+     minCorner.X = (float)(map->PeekWorldX() + MapX);
+00bf6f80	+     minCorner.Y = (float)(map->PeekWorldY() + MapY);
+00bf6f80	+     BoundingBox.SetMinMax(minCorner, maxCorner);
+00c16900	- // Leaf: ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z
+00c16900	+ // Leaf: ??0PKCWideString@@QAE@ABV0@@Z
+00c16900	- // CIntelligentPointer_00c16900::CIntelligentPointer_00c16900(const CIntelligentPointer_00c16900&) -- EH-framed copy constructor: the base zeroes its two pointers inline, then Set(other.Get()) out of line (@ 0x00C16800 / 0x00C16820)
+00c16900	- // Name: the base is libpk's PKCAutoDeleteArray<unsigned short>, whose destructor 0x00C169A0 the clean-up code calls.
+00c16900	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C16900, oracle length 80 bytes. Built under /EHsc.
+00c16900	- // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; xor eax,eax ; mov [esp+4],esi ; mov [esi],eax ; mov [esi+4],eax ; mov ecx,[other] ; mov [esp+10h],eax ; call Get ; push eax ; mov ecx,esi ; call Set ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+00c16900	- // The intelligent-pointer base (two pointers, zeroed by its inline constructor; its destructor is
+00c16900	- // out of line, so EH state 0 is entered once it exists) then the body resolves the other pointer's
+00c16900	- // thing out of line and Sets it. The manifest label (`operator=`) is propagated; the class is
+00c16900	- // named by address.
+00c16900	+ // PKCWideString::PKCWideString(const PKCWideString& other) -- EH-framed copy constructor: the array base zeroes its two words inline, then Assign(text of other) out of line (0x00C16800 / 0x00C16820)
+00c16900	+ // Naming: the self was ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z. The class is that of the landed destructor 0x00C167C0; its base is libpk's PKCAutoDeleteArray<unsigned short>,
+00c16900	+ //   whose destructor 0x00C169A0 the clean-up code 0x01211D52 calls. The two callees keep the names that their rows have.
+00c16900	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C16900, length 77 bytes. Built under /EHsc.
+00c16900	+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; xor eax,eax ; mov [esp+4],esi ; mov [esi],eax ; mov [esi+4],eax ; mov ecx,[other] ; mov [esp+10h],eax ; call 0x00C16800 ; push eax ; mov ecx,esi ; call 0x00C16820 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+00c16900	- struct CIntelligentPointer_00c16900 : PKCAutoDeleteArray<unsigned short> {
+00c16900	-     CIntelligentPointer_00c16900(const CIntelligentPointer_00c16900& other);
+00c16900	- CIntelligentPointer_00c16900::CIntelligentPointer_00c16900(const CIntelligentPointer_00c16900& other)
+00c16900	+ PKCWideString::PKCWideString(const PKCWideString& other)
+00c1bda0	- // CDistanceFalloff_00c1bda0::GetAttenuation(float distance) -- distance attenuation between the near (+0) and far (+4) radii: 0 at or beyond far, 1 at or inside near, else ((far - distance) / (far - near)) raised to the module's falloff exponent
+00c1bda0	- // Leaf: GetAttenuation
+00c1bda0	+ // CFloatPair::GetAttenuation(float distance) -- distance attenuation between the near (+0) and far (+4) radii: 0 at or beyond far, 1 at or inside near, else ((far - distance) / (far - near)) raised to the module's falloff exponent
+00c1bda0	+ // Leaf: ?GetAttenuation@CFloatPair@@QBEMM@Z
+00c1bda0	- struct CDistanceFalloff_00c1bda0 {
+00c1bda0	-     float m_near;                          // +0x00
+00c1bda0	-     float m_far;                           // +0x04
+00c1bda0	-     float GetAttenuation(float distance);
+00c1bda0	- float CDistanceFalloff_00c1bda0::GetAttenuation(float distance)
+00c1bda0	+ float CFloatPair::GetAttenuation(float distance) const
+00c1bda0	-     float span = m_far - m_near;
+00c1bda0	-     float remaining = m_far - distance;
+00c1bda0	+     float span = Y - X;
+00c1bda0	+     float remaining = Y - distance;
+00c22100	- //   at +0x38, one word above the engine's PKCHandleBasedMemoryPool (FailureHandler +0x34 in engine/
+00c22100	- //   PKCHandleBasedMemoryPool.h), so the pool is modelled locally.
+00c22100	+ //   at +0x38, one word above the engine's CHandleBasedMemoryPool (FailureHandler +0x34 in engine/
+00c22100	+ //   CHandleBasedMemoryPool.h); the set is libpk/CSoundEventSet.h, its pool libpk/PKCHandleBasedMemoryPool.h.
+00c22100	- struct CSoundEventSet {                          // +0x2C of the manager
+00c22100	-     unsigned char          _pad000[0x334];
+00c22100	-     PKCHandleBasedMemoryPool m_pool;              // +0x334
+00c22100	-     long AllocateHandle(CSoundEventManager* manager, long size, long key);
+00c22100	-     m_pool.SetFailureHandler(&handler);
+00c22100	+     Pool.SetFailureHandler(&handler);
+00c22100	-     long ok = m_pool.Allocate(&handle, size);
+00c22100	-     m_pool.SetFailureHandler(0);
+00c22100	+     int ok = Pool.Allocate(&handle, size);
+00c22100	+     Pool.SetFailureHandler(0);
+00c27ea0	- // Leaf: ?CreateArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAXKPAU2@1@Z
+00c27ea0	+ // Leaf: ?CreateArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAXKPAV21@1@Z
+00c27ea0	- CHeader* PKCHandleBasedMemoryPool::CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next)
+00c27ea0	+ PKCHandleBasedMemoryPool::CHeader* PKCHandleBasedMemoryPool::CreateArea(void* address, unsigned long size, CHeader* prev, CHeader* next)
+00c27ef0	- // PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(CHeader* area) -- fold the area's padding into its size (a compound add on the member: the padding converted first), push it on the free list for its size bucket (size >> 9, capped at 255; the lists at +0x3c) with the back link maintained, and raise the largest-free-area word (+0x1c) when it is bigger
+00c27ef0	- // Leaf: ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+00c27ef0	- // Vendor naming wave V1 (one address, one name): 0x00C27EF0 ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z (was ?InsertFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUSFreeArea_00c27ef0@@@Z)
+00c27ef0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27EF0, length 96 bytes.
+00c27ef0	+ // PKCHandleBasedMemoryPool::InsertFreeArea(CHeader* area) -- fold the area's padding into its size (a compound add on the member: the padding converted first), push it on the free list for its size bucket (size >> 9, capped at 255; the lists at +0x3c) with the back link maintained, and raise the largest-free-area word (+0x1c) when it is bigger
+00c27ef0	+ // Leaf: ?InsertFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c27ef0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C27EF0, length 81 bytes.
+00c27ef0	+ // Host: the body stands in the unit of PartialDefragment 0x00C28870, included below (no code of its own). Ego_r.pdb lists the engine twins in one
+00c27ef0	+ //   object, lib_handle_based_memory_pool.obj; the functions of Fable.exe stand in the same order.
+00c27ef0	+ // Flags: /EHsc /Gr /MD
+00c27ef0	+ // Toolset: rtm-vs2003 (the host's)
+00c27ef0	- void PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(CHeader* area)
+00c27ef0	-     area->Size += area->Padding;
+00c27ef0	-     long size = area->Size;
+00c27ef0	-     unsigned long bucket = (unsigned long)size >> 9;
+00c27ef0	-     area->Padding = 0;
+00c27ef0	-     if (bucket >= 0xff)
+00c27ef0	-         bucket = 0xff;
+00c27ef0	-     CHeader** head = &FreeLists[bucket];
+00c27ef0	-     area->RefAvailable = head;
+00c27ef0	-     CHeader* old = *head;
+00c27ef0	-     area->NextAvailable = old;
+00c27ef0	-     if (old)
+00c27ef0	-         old->RefAvailable = &area->NextAvailable;
+00c27ef0	-     *head = area;
+00c27ef0	-     if (LargestFreeArea < area->Size)
+00c27ef0	-         LargestFreeArea = area->Size;
+00c27f50	- // Leaf: ?RemoveFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z
+00c27f50	+ // Leaf: ?RemoveFreeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@@Z
+00c27f80	- // Leaf: ?CombineAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@0@Z
+00c27f80	+ // Leaf: ?CombineAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@0@Z
+00c27f80	- CHeader* PKCHandleBasedMemoryPool::CombineAreas(CHeader* first, CHeader* second)
+00c27f80	+ PKCHandleBasedMemoryPool::CHeader* PKCHandleBasedMemoryPool::CombineAreas(CHeader* first, CHeader* second)
+00c27f80	-     InsertFreeArea_00c27ef0(first);
+00c27f80	+     InsertFreeArea(first);
+00c27fd0	- // Leaf: ?FindFreeArea@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@J@Z
+00c27fd0	+ // Leaf: ?FindFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@J@Z
+00c27fd0	- CHeader* PKCHandleBasedMemoryPool::FindFreeArea(long size)
+00c27fd0	+ PKCHandleBasedMemoryPool::CHeader* PKCHandleBasedMemoryPool::FindFreeArea(long size)
+00c28050	- // Leaf: ?FindLargestFreeArea_00c28050@PKCHandleBasedMemoryPool@@QAEPAUSFreeArea_00c28050@@XZ
+00c28050	- // Name: FindLargestFreeArea_00c28050 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c28050	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c28050	- //   <stem>_<address>; the stem (FindLargestFreeArea) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c28050	- //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c28050	- //   The class token PKCHandleBasedMemoryPool is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c28050	+ // Leaf: ?FindLargestFreeArea@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@XZ
+00c28050	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28050, length 48 bytes.
+00c28050	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28050, length 47 bytes.
+00c28050	- struct SFreeArea_00c28050 {                           // a pool area record: resource word, size, padding, the free-list links
+00c28050	-     void*            m_pResource;                  // +0x00
+00c28050	-     unsigned char    _pad04[4];
+00c28050	-     long             m_size;                       // +0x08
+00c28050	-     short            m_padding;                    // +0x0c
+00c28050	-     unsigned char    m_state;                      // +0x0e ('T' = taken, 'N' = free)
+00c28050	-     unsigned char    _pad0f;
+00c28050	-     SFreeArea_00c28050** m_pPrevLink;                 // +0x10 (the link that points at this area)
+00c28050	-     SFreeArea_00c28050*  m_pNext;                     // +0x14
+00c28050	+ // Host: the body stands in the unit of PartialDefragment 0x00C28870, included below (no code of its own). Ego_r.pdb lists the engine twins in one
+00c28050	+ //   object, lib_handle_based_memory_pool.obj; the functions of Fable.exe stand in the same order.
+00c28050	+ // Flags: /EHsc /Gr /MD
+00c28050	+ // Toolset: rtm-vs2003 (the host's)
+00c28050	- class PKCHandleBasedMemoryPool { public:
+00c28050	-     unsigned char       _pad[0x1c];
+00c28050	-     long                m_largestFreeArea;         // +0x1c
+00c28050	-     unsigned char       _pad20[0x1c];
+00c28050	-     SFreeArea_00c28050* m_freeLists[256];          // +0x3c
+00c28050	-     SFreeArea_00c28050* FindLargestFreeArea_00c28050();
+00c28050	- SFreeArea_00c28050* PKCHandleBasedMemoryPool::FindLargestFreeArea_00c28050()
+00c28050	-     long size = m_largestFreeArea;
+00c28050	-     unsigned long bucket = (unsigned long)size >> 9;
+00c28050	-     if (bucket >= 0xff)
+00c28050	-         bucket = 0xff;
+00c28050	-     for (SFreeArea_00c28050* area = m_freeLists[bucket]; area; area = area->m_pNext) {
+00c28050	-         if (area->m_size == size)
+00c28050	-             return area;
+00c28050	-     return 0;
+00c28080	+ // Leaf: ?UpdateLargestFreeArea@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28080	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28080, length 96 bytes.
+00c28080	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28080, length 85 bytes.
+00c28080	- struct SFreeArea_00c28080 {                           // a pool area record: resource word, size, padding, the free-list links
+00c28080	-     void*            m_pResource;                  // +0x00
+00c28080	-     unsigned char    _pad04[4];
+00c28080	-     long             m_size;                       // +0x08
+00c28080	-     short            m_padding;                    // +0x0c
+00c28080	-     unsigned char    m_state;                      // +0x0e ('T' = taken, 'N' = free)
+00c28080	-     unsigned char    _pad0f;
+00c28080	-     SFreeArea_00c28080** m_pPrevLink;                 // +0x10 (the link that points at this area)
+00c28080	-     SFreeArea_00c28080*  m_pNext;                     // +0x14
+00c28080	+ // Host: the body stands in the unit of PartialDefragment 0x00C28870, included below (no code of its own). Ego_r.pdb lists the engine twins in one
+00c28080	+ //   object, lib_handle_based_memory_pool.obj; the functions of Fable.exe stand in the same order.
+00c28080	+ // Flags: /EHsc /Gr /MD
+00c28080	+ // Toolset: rtm-vs2003 (the host's)
+00c28080	- class PKCHandleBasedMemoryPool { public:
+00c28080	-     unsigned char       _pad[0x1c];
+00c28080	-     long                m_largestFreeArea;         // +0x1c
+00c28080	-     unsigned char       _pad20[0x1c];
+00c28080	-     SFreeArea_00c28080* m_freeLists[256];          // +0x3c
+00c28080	-     void UpdateLargestFreeArea();
+00c28080	- void PKCHandleBasedMemoryPool::UpdateLargestFreeArea()
+00c28080	-     unsigned long cap = (unsigned long)m_largestFreeArea >> 9;
+00c28080	-     if (cap >= 0xff)
+00c28080	-         cap = 0xff;
+00c28080	-     for (long bucket = (long)cap; bucket >= 0; --bucket) {
+00c28080	-         if (m_freeLists[bucket]) {
+00c28080	-             long largest = 0;
+00c28080	-             for (SFreeArea_00c28080* area = m_freeLists[bucket]; area; area = area->m_pNext) {
+00c28080	-                 if (largest < area->m_size)
+00c28080	-                     largest = area->m_size;
+00c28080	-             m_largestFreeArea = largest;
+00c28080	-             return;
+00c28080	-     m_largestFreeArea = 0;
+00c28120	- // Leaf: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@QAEHPAUCHeader@@J@Z
+00c28120	+ // Leaf: ?TestIfAreaIsGrowable@PKCHandleBasedMemoryPool@@AAEHPAVCHeader@1@J@Z
+00c28120	- // Actual donor header retained for reference; native virtual slots differ: retail
+00c28120	- // MoveResource at0, CanMoveResource at1; donor slot0 is deleting destructor.
+00c28120	- #define PKCHandleBasedMemoryPool CHandleBasedMemoryPoolDonor
+00c28120	- struct CHeader {
+00c28120	-  void* Resource; int Handle,Size; short Padding; unsigned char Status,Locked;
+00c28120	-  CHeader** RefAvailable; CHeader *NextAvailable,*PrevContiguous,*NextContiguous;
+00c28120	- class PKCHandleBasedMemoryPool { public:
+00c28120	-  int TestIfAreaIsGrowable(CHeader*,long);
+00c28120	-  int GrowFreeArea(CHeader*&);
+00c28120	-  void RemoveFreeArea(CHeader*); // 00c27f50
+00c28120	-  CHeader* FindFreeArea(int); // 00c27fd0
+00c28120	-  void InsertFreeArea(CHeader*); // 00c27ef0
+00c28120	-  void MoveArea(CHeader*,CHeader*); // 00c28580
+00c28120	-  CHeader* CombineAdjacentAreas(CHeader*); // 00c282e0
+00c28120	- #ifdef _MSC_VER
+00c28120	- FABLE_STATIC_ASSERT(sizeof(CHeader)==32);
+00c28120	- FABLE_STATIC_ASSERT(offsetof(CHeader,PrevContiguous)==24);
+00c28120	- FABLE_STATIC_ASSERT(offsetof(CHeader,NextContiguous)==28);
+00c28120	- #endif
+00c28120	+ // The virtual slots differ from the engine's pool: here MoveResource is slot 0 and CanMoveResource slot 1, there slot 0 is the deleting destructor.
+00c28200	- // Leaf: ?ClearFreeLists@PKCHandleBasedMemoryPool@@QAEXXZ
+00c28200	+ // Leaf: ?ClearFreeLists@PKCHandleBasedMemoryPool@@AAEXXZ
+00c28240	- // PKCHandleBasedMemoryPool::Initialise(unsigned long poolSize, long maxBlocksToTry) -- drop any previous buffer, allocate the pool plus 16 bytes, align the buffer to 16 and make the whole pool one free area
+00c28240	+ // PKCHandleBasedMemoryPool::Initialise(unsigned long poolSize, long memoryFlags) -- drop any previous buffer, allocate the pool plus 16 bytes, align the buffer to 16 and make the whole pool one free area
+00c28240	- //   ReleaseBuffer frees through its partner 0x00C16680), CreateArea @ 0x00C27EA0, InsertFreeArea_00c27ef0 @ 0x00C27EF0.
+00c28240	- // Shape: the second argument goes to +0x30 (MaxBlocksToTryOnPartialDefrag in engine/CHandleBasedMemoryPool.h); with
+00c28240	- //   the size assigned FIRST VC7.1 loads both arguments up front (size eax, maximum ecx) and schedules the +0x30 store
+00c28240	- //   ahead of the +0x0C one (the maximum assigned first loads it alone through eax); the allocation size comes from
+00c28240	+ //   ReleaseBuffer frees through its partner 0x00C16680), CreateArea @ 0x00C27EA0, InsertFreeArea @ 0x00C27EF0.
+00c28240	+ // Shape: the second argument goes to +0x30 (MemoryFlags: the engine twin takes (size, multiThreaded, memoryFlags) and this build has no multiThreaded word; the only caller 0x00C224FB passes 0; MaxBlocksToTryOnPartialDefrag is +0x2c, 0x00C28870); with
+00c28240	+ //   the size assigned FIRST VC7.1 loads both arguments up front (size eax, flags ecx) and schedules the +0x30 store
+00c28240	+ //   ahead of the +0x0C one (the flags assigned first loads it alone through eax); the allocation size comes from
+00c28240	- void PKCHandleBasedMemoryPool::Initialise(unsigned long poolSize, long maxBlocksToTry)
+00c28240	+ void PKCHandleBasedMemoryPool::Initialise(unsigned long poolSize, long memoryFlags)
+00c28240	-     MaxBlocksToTryOnPartialDefrag = maxBlocksToTry;
+00c28240	+     MemoryFlags = memoryFlags;
+00c28240	-     InsertFreeArea_00c27ef0(CreateArea(Buffer, PoolSize, 0, 0));
+00c28240	+     InsertFreeArea(CreateArea(Buffer, PoolSize, 0, 0));
+00c28290	- // Leaf: ?ResizeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@J@Z
+00c28290	+ // Leaf: ?ResizeArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@J@Z
+00c28290	-         InsertFreeArea_00c27ef0(CreateArea((char*)area + newSize + sizeof(CHeader), spare, area, area->NextContiguous));
+00c28290	+         InsertFreeArea(CreateArea((char*)area + newSize + sizeof(CHeader), spare, area, area->NextContiguous));
+00c282e0	- // Leaf: ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@QAEPAUCHeader@@PAU2@@Z
+00c282e0	+ // Leaf: ?CombineAdjacentAreas@PKCHandleBasedMemoryPool@@AAEPAVCHeader@1@PAV21@@Z
+00c282e0	- CHeader* PKCHandleBasedMemoryPool::CombineAdjacentAreas(CHeader* area)
+00c282e0	+ PKCHandleBasedMemoryPool::CHeader* PKCHandleBasedMemoryPool::CombineAdjacentAreas(CHeader* area)
+00c28400	- //   @ 0x00C27EF0 (the landed spelling InsertFreeArea_00c27ef0).
+00c28400	+ //   @ 0x00C27EF0.
+00c28400	-         InsertFreeArea_00c27ef0(CreateArea(tail, remaining, prev, 0));
+00c28400	+         InsertFreeArea(CreateArea(tail, remaining, prev, 0));
+00c28580	- // Leaf: ?MoveArea@PKCHandleBasedMemoryPool@@
+00c28580	- // Vendor naming wave V1 (one address, one name): 0x00C27EF0 ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z (was ?InsertFreeArea@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z)
+00c28580	+ // Leaf: ?MoveArea@PKCHandleBasedMemoryPool@@AAEXPAVCHeader@1@0@Z
+00c28580	- //   engine/CHandleBasedMemoryPool.h -- so the pool is modelled locally.
+00c28580	+ //   engine/CHandleBasedMemoryPool.h (libpk/PKCHandleBasedMemoryPool.h).
+00c28580	- struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area (landed 0x00C27F50 names)
+00c28580	-     void*          Resource;                    // +0x00
+00c28580	-     long           Handle;                      // +0x04
+00c28580	-     long           Size;                        // +0x08
+00c28580	-     short          Padding;                     // +0x0c
+00c28580	-     unsigned char  Status;                      // +0x0e ('N' free)
+00c28580	-     unsigned char  Locked;                      // +0x0f
+00c28580	-     CHeader**      RefAvailable;                // +0x10 (the free-list link that points at this area)
+00c28580	-     CHeader*       NextAvailable;               // +0x14
+00c28580	-     CHeader*       PrevContiguous;              // +0x18
+00c28580	-     CHeader*       NextContiguous;              // +0x1c
+00c28580	- template<class _Ty> class allocator { };
+00c28580	- template<class _Ty> class _Ptrit {              // VC7.1 Dinkumware vector iterator: a class over one pointer
+00c28580	-     _Ptrit() { }
+00c28580	-     explicit _Ptrit(_Ty* _Ptr) : current(_Ptr) { }
+00c28580	-     _Ty& operator*() const { return (*current); }
+00c28580	-     _Ptrit& operator+=(int _Off) { current += _Off; return (*this); }
+00c28580	-     _Ptrit operator+(int _Off) const { _Ptrit _Tmp = *this; return (_Tmp += _Off); }
+00c28580	-     _Ty* current;
+00c28580	- template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+00c28580	-     typedef _Ptrit<_Ty> iterator;
+00c28580	-     iterator begin() { return (iterator(_Myfirst)); }
+00c28580	-     _Ty& operator[](unsigned int _Pos) { return (*(begin() + _Pos)); }
+00c28580	-     _Ax  _Alval;                                // +0x00 (an empty allocator padded to a word)
+00c28580	-     _Ty* _Myfirst;                              // +0x04
+00c28580	-     _Ty* _Mylast;                               // +0x08
+00c28580	-     _Ty* _Myend;                                // +0x0c
+00c28580	- class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (see Layout)
+00c28580	-     void*                 Buffer;               // +0x04
+00c28580	-     void*                 UnalignedBuffer;      // +0x08
+00c28580	-     long                  PoolSize;             // +0x0c
+00c28580	-     long                  AllocatedSize;        // +0x10
+00c28580	-     long                  NumAllocations;       // +0x14
+00c28580	-     long                  LockCount;            // +0x18
+00c28580	-     long                  LargestFreeArea;      // +0x1c
+00c28580	-     unsigned char         _pad20[0x34 - 0x20];
+00c28580	-     void*                 m_defaultHandler;     // +0x34 embedded default handler (one vptr)
+00c28580	-     void*                 FailureHandler;       // +0x38
+00c28580	-     CHeader*              FreeLists[256];       // +0x3c
+00c28580	-     std::vector<CHeader*> Handles;              // +0x43c
+00c28580	-     void RemoveFreeArea(CHeader* area);         // 0x00C27F50
+00c28580	-     void ResizeArea(CHeader* area, long newSize);   // 0x00C28290
+00c28580	-     void InsertFreeArea_00c27ef0(CHeader* area);         // 0x00C27EF0
+00c28580	-     void MoveArea(CHeader* from, CHeader* to);
+00c28580	-     InsertFreeArea_00c27ef0(from);
+00c28580	+     InsertFreeArea(from);
+00c28610	- // PKCHandleBasedMemoryPool::FreeHandle(long handle) -- clears a released handle's slot and pushes the handle onto the free-handle chain
+00c28610	- // Leaf: FreeHandle
+00c28610	+ // PKCHandleBasedMemoryPool::InternalFreeHandle(long handle) -- clears a released handle's slot and pushes the handle onto the free-handle chain
+00c28610	+ // Leaf: ?InternalFreeHandle@PKCHandleBasedMemoryPool@@AAEXJ@Z
+00c28610	- // "CTCInventoryBase::GetCategoryWithIndex" is propagated and wrong: the only caller is PKCHandleBasedMemoryPool::FreeAllocation
+00c28610	+ // "CTCInventoryBase::GetCategoryWithIndex" is propagated and wrong: the only caller is PKCHandleBasedMemoryPool::Free
+00c28610	- // handle release; the leaf name is descriptive.
+00c28610	+ // handle release; the name is that of the engine twin in both PDBs.
+00c28610	- // the retail body reads the handle table pointer at +0x440 and the free-chain head at +0x44C, so a local retail view is used.
+00c28610	+ // the retail body reads the handle table pointer at +0x440 and the free-chain head at +0x44C (libpk/PKCHandleBasedMemoryPool.h).
+00c28610	- union CHandleSlot {
+00c28610	-     CHeader* Header;                                             // a live handle's block header
+00c28610	-     long     NextFreeHandle;                                     // a free handle's link in the free-handle chain
+00c28610	- struct CHandleBasedMemoryPool_Retail {
+00c28610	-     unsigned char _pad_0x000[0x440];
+00c28610	-     CHandleSlot*  Handles;                                       // +0x440 (CArray<CHandleInfo> data pointer)
+00c28610	-     unsigned char _pad_0x444[0x8];
+00c28610	-     long          FirstUnusedHandle;                             // +0x44C
+00c28610	-     void FreeHandle(long handle);
+00c28610	- void CHandleBasedMemoryPool_Retail::FreeHandle(long handle)
+00c28610	+ void PKCHandleBasedMemoryPool::InternalFreeHandle(long handle)
+00c28610	-     CHandleSlot& slot = Handles[handle];
+00c28610	+     CHandleInfo& slot = Handles[handle];
+00c28610	-     slot.NextFreeHandle = FirstUnusedHandle;
+00c28610	+     slot.NextUnusedHandle = FirstUnusedHandle;
+00c28690	- //   CombineAdjacentAreas instead of two CombineAreas calls. The catalog row names the engine class; this address is the
+00c28690	- //   0x012B4098 copy (NAME_FIXES).
+00c28690	- // Callees: InsertFreeArea_00c27ef0 @ 0x00C27EF0 (the landed spelling), CombineAdjacentAreas(CHeader*) @ 0x00C282E0,
+00c28690	- //   FreeHandle(long) @ 0x00C28610 (all landed).
+00c28690	- // Layout: this library's pool (landed MoveArea 0x00C28580 / FreeHandle 0x00C28610): the handle table is a VC7.1 Dinkumware
+00c28690	- //   vector<CHeader*> at +0x43C (_Myfirst +0x440) after the free lists at +0x3C, so the pool is modelled locally.
+00c28690	+ //   CombineAdjacentAreas instead of two CombineAreas calls.
+00c28690	+ // Callees: InsertFreeArea @ 0x00C27EF0, CombineAdjacentAreas(CHeader*) @ 0x00C282E0,
+00c28690	+ //   InternalFreeHandle(long) @ 0x00C28610 (all landed).
+00c28690	+ // Layout: this library's pool (landed MoveArea 0x00C28580 / InternalFreeHandle 0x00C28610): the handle table is a VC7.1 Dinkumware
+00c28690	+ //   vector at +0x43C (_Myfirst +0x440) after the free lists at +0x3C (libpk/PKCHandleBasedMemoryPool.h).
+00c28690	- struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area
+00c28690	-     void*          Resource;                    // +0x00
+00c28690	-     long           Handle;                      // +0x04
+00c28690	-     long           Size;                        // +0x08
+00c28690	-     short          Padding;                     // +0x0c
+00c28690	-     unsigned char  Status;                      // +0x0e ('N' free, 'T' taken)
+00c28690	-     unsigned char  Locked;                      // +0x0f
+00c28690	-     CHeader**      RefAvailable;                // +0x10
+00c28690	-     CHeader*       NextAvailable;               // +0x14
+00c28690	-     CHeader*       PrevContiguous;              // +0x18
+00c28690	-     CHeader*       NextContiguous;              // +0x1c
+00c28690	- template<class _Ty> class allocator { };
+00c28690	- template<class _Ty> class _Ptrit {              // VC7.1 Dinkumware vector iterator: a class over one pointer
+00c28690	-     _Ptrit() { }
+00c28690	-     explicit _Ptrit(_Ty* _Ptr) : current(_Ptr) { }
+00c28690	-     _Ty& operator*() const { return (*current); }
+00c28690	-     _Ptrit& operator+=(int _Off) { current += _Off; return (*this); }
+00c28690	-     _Ptrit operator+(int _Off) const { _Ptrit _Tmp = *this; return (_Tmp += _Off); }
+00c28690	-     _Ty* current;
+00c28690	- template<class _Ty, class _Ax = allocator<_Ty> > class vector {
+00c28690	-     typedef _Ptrit<_Ty> iterator;
+00c28690	-     iterator begin() { return (iterator(_Myfirst)); }
+00c28690	-     unsigned int size() const { return (_Myfirst == 0 ? 0 : _Mylast - _Myfirst); }
+00c28690	-     _Ty& operator[](unsigned int _Pos) { return (*(begin() + _Pos)); }
+00c28690	-     _Ax  _Alval;                                // +0x00 (an empty allocator padded to a word)
+00c28690	-     _Ty* _Myfirst;                              // +0x04
+00c28690	-     _Ty* _Mylast;                               // +0x08
+00c28690	-     _Ty* _Myend;                                // +0x0c
+00c28690	- class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (see Layout)
+00c28690	-     void*                 Buffer;               // +0x04
+00c28690	-     void*                 UnalignedBuffer;      // +0x08
+00c28690	-     long                  PoolSize;             // +0x0c
+00c28690	-     long                  AllocatedSize;        // +0x10
+00c28690	-     long                  NumAllocations;       // +0x14
+00c28690	-     long                  LockCount;            // +0x18
+00c28690	-     long                  LargestFreeArea;      // +0x1c
+00c28690	-     unsigned char         _pad20[0x34 - 0x20];
+00c28690	-     void*                 m_defaultHandler;     // +0x34 embedded default handler (one vptr)
+00c28690	-     void*                 FailureHandler;       // +0x38
+00c28690	-     CHeader*              FreeLists[256];       // +0x3c
+00c28690	-     std::vector<CHeader*> Handles;              // +0x43c
+00c28690	-     long                  FirstUnusedHandle;    // +0x44c
+00c28690	-     void InsertFreeArea_00c27ef0(CHeader* area);            // 0x00C27EF0
+00c28690	-     CHeader* CombineAdjacentAreas(CHeader* area);           // 0x00C282E0
+00c28690	-     void FreeHandle(long handle);                           // 0x00C28610
+00c28690	-     void Free(long handle);
+00c28690	-     InsertFreeArea_00c27ef0(area);
+00c28690	+     InsertFreeArea(area);
+00c28690	-     FreeHandle(handle);
+00c28690	+     InternalFreeHandle(handle);
+00c286f0	- // Leaf: ?GrowFreeArea@PKCHandleBasedMemoryPool@@QAEHAAPAUCHeader@@@Z
+00c286f0	+ // Leaf: ?GrowFreeArea@PKCHandleBasedMemoryPool@@AAEHAAPAVCHeader@1@@Z
+00c286f0	- // Actual donor header retained for reference; native virtual slots differ: retail
+00c286f0	- // MoveResource at0, CanMoveResource at1; donor slot0 is deleting destructor.
+00c286f0	- #define PKCHandleBasedMemoryPool CHandleBasedMemoryPoolDonor
+00c286f0	- struct CHeader {
+00c286f0	-  void* Resource; int Handle,Size; short Padding; unsigned char Status,Locked;
+00c286f0	-  CHeader** RefAvailable; CHeader *NextAvailable,*PrevContiguous,*NextContiguous;
+00c286f0	- class PKCHandleBasedMemoryPool { public:
+00c286f0	-  // Native data agrees with donor through FailureHandler; four native-only
+00c286f0	-  // unreconciled bytes precede FreeLists, independently used at c27ef0/c28050.
+00c286f0	-  void* Buffer;void* UnalignedBuffer;int PoolSize,AllocatedSize,NumAllocations,LockCount,LargestFreeArea;
+00c286f0	-  unsigned int MemoryFlags;bool MultiThreaded,ShutdownFlag,EnableDefrag,EnableFullDefragIfPartialFails;
+00c286f0	-  unsigned int MaxFreeSizeBeforeDefrag,MaxFreeSizeBeforeFailure;int MaxBlocksToTryOnPartialDefrag;
+00c286f0	-  CFailedAllocationHandler* FailureHandler;unsigned char NativePoolExtension[4];CHeader* FreeLists[256];
+00c286f0	-  int TestIfAreaIsGrowable(CHeader*,int);
+00c286f0	-  int GrowFreeArea(CHeader*&);
+00c286f0	-  void RemoveFreeArea(CHeader*); // 00c27f50
+00c286f0	-  CHeader* FindFreeArea(long); // 00c27fd0
+00c286f0	-  __declspec(noinline) void InsertFreeArea_00c27ef0(CHeader*); // 00c27ef0
+00c286f0	-  void MoveArea(CHeader*,CHeader*); // 00c28580
+00c286f0	-  CHeader* CombineAdjacentAreas(CHeader*); // 00c282e0
+00c286f0	- #ifdef _MSC_VER
+00c286f0	- FABLE_STATIC_ASSERT(sizeof(CHeader)==32);
+00c286f0	- FABLE_STATIC_ASSERT(offsetof(PKCHandleBasedMemoryPool,FreeLists)==0x3c);
+00c286f0	- FABLE_STATIC_ASSERT(offsetof(CHeader,PrevContiguous)==24);
+00c286f0	- FABLE_STATIC_ASSERT(offsetof(CHeader,NextContiguous)==28);
+00c286f0	- #endif
+00c286f0	+ // Host: the body stands in the unit of PartialDefragment 0x00C28870, included below (no code of its own). Ego_r.pdb lists the engine twins in one
+00c286f0	+ //   object, lib_handle_based_memory_pool.obj; the functions of Fable.exe stand in the same order.
+00c286f0	+ // Flags: /EHsc /Gr /MD
+00c286f0	+ // Toolset: rtm-vs2003 (the host's)
+00c286f0	- // Genuine adjacent callee implementation; compiler can see its register effects.
+00c286f0	- // Mirrors independently landed c27ef0 and its retail body; no shortened fixture stub.
+00c286f0	- void PKCHandleBasedMemoryPool::InsertFreeArea_00c27ef0(CHeader* area) {
+00c286f0	-  area->Size+=area->Padding;
+00c286f0	-  int size=area->Size;unsigned int bucket=(unsigned int)size>>9;
+00c286f0	-  area->Padding=0;if(bucket>=255)bucket=255;
+00c286f0	-  CHeader** head=&FreeLists[bucket];area->RefAvailable=head;
+00c286f0	-  CHeader* old=*head;area->NextAvailable=old;
+00c286f0	-  if(old)old->RefAvailable=&area->NextAvailable;
+00c286f0	-  *head=area;if(LargestFreeArea<area->Size)LargestFreeArea=area->Size;
+00c286f0	- int PKCHandleBasedMemoryPool::GrowFreeArea(CHeader*& area) {
+00c286f0	-  CHeader* p=area->NextContiguous;
+00c286f0	-  if(p && !p->Locked && CanMoveResource(p->Resource,p->Handle)) {
+00c286f0	-   RemoveFreeArea(area);
+00c286f0	-   CHeader* freeArea=FindFreeArea(p->Size);
+00c286f0	-   area->Status='N';
+00c286f0	-   InsertFreeArea_00c27ef0(area);
+00c286f0	-   if(freeArea) {
+00c286f0	-    MoveArea(p,freeArea);
+00c286f0	-    CombineAdjacentAreas(p);
+00c286f0	-    return 1;
+00c286f0	-  p=area->PrevContiguous;
+00c286f0	-  if(p && !p->Locked && CanMoveResource(p->Resource,p->Handle)) {
+00c286f0	-   RemoveFreeArea(area);
+00c286f0	-   CHeader* freeArea=FindFreeArea(p->Size);
+00c286f0	-   area->Status='N';
+00c286f0	-   InsertFreeArea_00c27ef0(area);
+00c286f0	-   if(freeArea) {
+00c286f0	-    MoveArea(p,freeArea);
+00c286f0	-    area=CombineAdjacentAreas(p);
+00c286f0	-    return 1;
+00c286f0	-  return 0;
+00c28870	- //   @ 0x00C286F0 (landed under the catalog's "PartialDefragment" file name), UpdateLargestFreeArea @ 0x00C28080,
+00c28870	+ //   @ 0x00C286F0, UpdateLargestFreeArea @ 0x00C28080,
+00c28870	- //   free lists at +0x3c; modelled locally.
+00c28870	+ //   free lists at +0x3c (libpk/PKCHandleBasedMemoryPool.h).
+00c28870	- #include <vector>
+00c28870	+ // One unit: Ego_r.pdb lists this function's engine twin with InsertFreeArea, FindLargestFreeArea, UpdateLargestFreeArea and GrowFreeArea in one object
+00c28870	+ //   (lib_handle_based_memory_pool.obj, functions 4, 8, 9, 37, 38), and Fable.exe has the libpk versions in the same order (0x00C27EF0, 0x00C28050,
+00c28870	+ //   0x00C28080, 0x00C286F0, 0x00C28870). The rows of the four others include this file; their only bodies are here.
+00c28870	- struct CHeader {                                // PKCHandleBasedMemoryPool::CHeader, 32 bytes in front of every area
+00c28870	-     void*          Resource;                    // +0x00
+00c28870	-     long           Handle;                      // +0x04
+00c28870	-     long           Size;                        // +0x08
+00c28870	-     short          Padding;                     // +0x0c
+00c28870	-     unsigned char  Status;                      // +0x0e ('N' free, 'T' taken)
+00c28870	-     unsigned char  Locked;                      // +0x0f
+00c28870	-     CHeader**      RefAvailable;                // +0x10
+00c28870	-     CHeader*       NextAvailable;               // +0x14
+00c28870	-     CHeader*       PrevContiguous;              // +0x18
+00c28870	-     CHeader*       NextContiguous;              // +0x1c
+00c28870	- class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (see Layout)
+00c28870	-     void*                 Buffer;               // +0x04
+00c28870	-     void*                 UnalignedBuffer;      // +0x08
+00c28870	-     long                  PoolSize;             // +0x0c
+00c28870	-     long                  AllocatedSize;        // +0x10
+00c28870	-     long                  NumAllocations;       // +0x14
+00c28870	-     long                  LockCount;            // +0x18
+00c28870	-     long                  LargestFreeArea;      // +0x1c
+00c28870	-     long                  MaxFreeSizeBeforeDefrag;        // +0x20
+00c28870	-     long                  MaxFreeSizeBeforeFailure;       // +0x24
+00c28870	-     long                  EnableFullDefragIfPartialFails; // +0x28
+00c28870	-     long                  MaxBlocksToTryOnPartialDefrag;  // +0x2c
+00c28870	-     long                  m_30;                 // +0x30
+00c28870	-     void*                 m_defaultHandler;     // +0x34 embedded default handler (one vptr)
+00c28870	-     void*                 FailureHandler;       // +0x38
+00c28870	-     CHeader*              FreeLists[256];       // +0x3c
+00c28870	-     std::vector<CHeader*> Handles;              // +0x43c
+00c28870	-     long                  FirstUnusedHandle;    // +0x44c
+00c28870	-     CHeader* FindLargestFreeArea();                          // 0x00C28050 (same-TU body below)
+00c28870	-     int  TestIfAreaIsGrowable(CHeader* area, long required);   // 0x00C28120 (same-TU body below)
+00c28870	-     int  GrowFreeArea(CHeader*& area);                      // 0x00C286F0 (same-TU body below)
+00c28870	-     void UpdateLargestFreeArea();                           // 0x00C28080 (same-TU body below)
+00c28870	-     void RemoveFreeArea(CHeader* area);                     // 0x00C27F50
+00c28870	-     CHeader* FindFreeArea(long size);                       // 0x00C27FD0
+00c28870	-     void InsertFreeArea_00c27ef0(CHeader* area);            // 0x00C27EF0 (the landed spelling)
+00c28870	-     void MoveArea(CHeader* from, CHeader* to);              // 0x00C28580
+00c28870	-     CHeader* CombineAdjacentAreas(CHeader* area);           // 0x00C282E0
+00c28870	-     int  PartialDefragment(long size);
+00c28870	- // Same-TU bodies of the landed callees (CHandleBasedMemoryPool.cpp is one translation unit): VC7.1 then knows that
+00c28870	+ // The bodies stand in front of their caller, as in the original unit: VC7.1 then knows that
+00c28870	- // of `area` survives TestIfAreaIsGrowable and is reloaded after GrowFreeArea), and that none of them keeps the address;
+00c28870	- // context only, never inlined.
+00c28870	+ // of `area` survives TestIfAreaIsGrowable and is reloaded after GrowFreeArea), and that none of them keeps the address.
+00c28870	+ // Fable.exe calls them, so they are not expanded here.
+00c28870	- CHeader* PKCHandleBasedMemoryPool::FindLargestFreeArea()                      // 0x00C28050
+00c28870	+ PKCHandleBasedMemoryPool::CHeader* PKCHandleBasedMemoryPool::FindLargestFreeArea()                      // 0x00C28050
+00c28870	+ void PKCHandleBasedMemoryPool::InsertFreeArea(CHeader* area)                  // 0x00C27EF0
+00c28870	+     area->Size += area->Padding;
+00c28870	+     int size = area->Size;
+00c28870	+     unsigned int bucket = (unsigned int)size >> 9;
+00c28870	+     area->Padding = 0;
+00c28870	+     if (bucket >= 255)
+00c28870	+         bucket = 255;
+00c28870	+     CHeader** head = &FreeLists[bucket];
+00c28870	+     area->RefAvailable = head;
+00c28870	+     CHeader* old = *head;
+00c28870	+     area->NextAvailable = old;
+00c28870	+     if (old)
+00c28870	+         old->RefAvailable = &area->NextAvailable;
+00c28870	+     *head = area;
+00c28870	+     if (LargestFreeArea < area->Size)
+00c28870	+         LargestFreeArea = area->Size;
+00c28870	-         InsertFreeArea_00c27ef0(area);
+00c28870	+         InsertFreeArea(area);
+00c28870	-         InsertFreeArea_00c27ef0(area);
+00c28870	+         InsertFreeArea(area);
+00c28a80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28A80, length 96 bytes.
+00c28a80	+ // Leaf: ?InternalAllocateHandle@PKCHandleBasedMemoryPool@@AAEJXZ
+00c28a80	+ // Flags: /EHsc /Gr /MD
+00c28a80	+ // Toolset: rtm-vs2003 (the genuine VS .NET 2003 <vector>, as the other rows of the pool 0x00C28870 and 0x00C28DC0)
+00c28a80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28A80, length 91 bytes.
+00c28a80	- struct CHandleVector_00c28a80 {                     // +0x43c: a 16-byte vector of area pointers
+00c28a80	-     unsigned char       _pad[4];
+00c28a80	-     SFreeArea_00c28a80** m_pFirst;                 // +0x04 (pool +0x440)
+00c28a80	-     SFreeArea_00c28a80** m_pLast;                  // +0x08 (pool +0x444)
+00c28a80	-     SFreeArea_00c28a80** m_pEnd;                   // +0x0c
+00c28a80	-     void PushBack(SFreeArea_00c28a80* const& value);   // 0x00C29C30 (labelled "CParticleProgram::AddTextureCoord")
+00c28a80	-     FABLE_FORCEINLINE long Size() { if (m_pFirst == 0) return 0; return m_pLast - m_pFirst; }
+00c28a80	-     FABLE_FORCEINLINE SFreeArea_00c28a80*& At(long index) { return m_pFirst[index]; }
+00c28a80	- class PKCHandleBasedMemoryPool { public:
+00c28a80	-     unsigned char          _pad[0x43c];
+00c28a80	-     CHandleVector_00c28a80 m_handles;              // +0x43c
+00c28a80	-     long                   m_firstFreeHandle;      // +0x44c (-1 = none)
+00c28a80	-     long InternalAllocateHandle();
+00c28a80	+ inline PKCHandleBasedMemoryPool::CHandleInfo::CHandleInfo() : Header(0) { }
+00c28a80	-     long index = m_firstFreeHandle;
+00c28a80	+     long index = FirstUnusedHandle;
+00c28a80	-         SFreeArea_00c28a80*& slot = m_handles.At(index);
+00c28a80	-         m_firstFreeHandle = (long)slot;             // the next free slot threads through the slot
+00c28a80	-         slot = (SFreeArea_00c28a80*)-1;
+00c28a80	+         CHandleInfo& slot = Handles[index];
+00c28a80	+         FirstUnusedHandle = slot.NextUnusedHandle;
+00c28a80	+         slot.NextUnusedHandle = -1;
+00c28a80	-     long count = m_handles.Size();
+00c28a80	-     SFreeArea_00c28a80* empty = 0;
+00c28a80	-     m_handles.PushBack(empty);
+00c28a80	+     long count = Handles.size();
+00c28a80	+     Handles.push_back(CHandleInfo());
+00c28ae0	-     m_28 = 1;
+00c28ae0	-     m_2c = 0x10;
+00c28ae0	+     EnableFullDefragIfPartialFails = 1;
+00c28ae0	+     MaxBlocksToTryOnPartialDefrag = 0x10;
+00c28b80	- // Leaf: ?InternalAllocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z
+00c28b80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28B80, length 160 bytes (147 + int3 padding), `ret 8`.
+00c28b80	+ // Leaf: ?InternalAllocate@PKCHandleBasedMemoryPool@@AAEHPAJJ@Z
+00c28b80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C28B80, length 147 bytes, `ret 8`.
+00c28b80	- //   `?InternalAllocate@PKCHandleBasedMemoryPool@@AAE_NPAJK@Z` @ 0x00A030D0 (the same body with a bool result and an inline
+00c28b80	+ //   `?InternalAllocate@CHandleBasedMemoryPool@@AAE_NPAJK@Z` @ 0x00A030D0 (the same body with a bool result and an inline
+00c28b80	- // Layout: local retail view of this build, as in the landed ctor 0x00C28AE0 and FreeHandle 0x00C28610 (engine/
+00c28b80	- //   PKCHandleBasedMemoryPool.h is the Ego_r layout: FreeLists +0x38, Handles +0x438; this build has an embedded default
+00c28b80	- //   failure handler at +0x34, FailureHandler +0x38, FreeLists +0x3c and the handle table pointer at +0x440).
+00c28b80	+ // Layout: libpk/PKCHandleBasedMemoryPool.h (engine/CHandleBasedMemoryPool.h is the Ego_r layout: FreeLists +0x38, Handles +0x438; this build has an
+00c28b80	+ //   embedded default failure handler at +0x34, FailureHandler +0x38, FreeLists +0x3c and the handle table pointer at +0x440).
+00c28b80	- struct CHeader {                            // PKCHandleBasedMemoryPool::CHeader (32 bytes)
+00c28b80	-     void*          Resource;                // +0x00
+00c28b80	-     long           Handle;                  // +0x04
+00c28b80	-     long           Size;                    // +0x08
+00c28b80	-     short          Padding;                 // +0x0c
+00c28b80	-     unsigned char  Status;                  // +0x0e ('T' = taken, 'N' = free)
+00c28b80	-     unsigned char  Locked;                  // +0x0f
+00c28b80	-     CHeader**      RefAvailable;            // +0x10
+00c28b80	-     CHeader*       NextAvailable;           // +0x14
+00c28b80	-     CHeader*       PrevContiguous;          // +0x18
+00c28b80	-     CHeader*       NextContiguous;          // +0x1c
+00c28b80	- union CHandleSlot {                         // a handle table entry
+00c28b80	-     CHeader* Header;                        // a live handle's block header
+00c28b80	-     long     NextFreeHandle;                // a free handle's link in the free-handle chain
+00c28b80	- class PKCHandleBasedMemoryPool { public:             // retail view of the 0x00C27xxx build (vtable 0x012B4098)
+00c28b80	-     void*          __vftable;               // +0x00
+00c28b80	-     void*          Buffer;                  // +0x04
+00c28b80	-     void*          UnalignedBuffer;         // +0x08
+00c28b80	-     long           PoolSize;                // +0x0c
+00c28b80	-     long           AllocatedSize;           // +0x10
+00c28b80	-     long           NumAllocations;          // +0x14
+00c28b80	-     long           LockCount;               // +0x18
+00c28b80	-     long           LargestFreeArea;         // +0x1c
+00c28b80	-     unsigned char  _pad_0x20[0x420];        // +0x20 thresholds, failure handlers, FreeLists (+0x3c)
+00c28b80	-     CHandleSlot*   Handles;                 // +0x440 handle table data pointer
+00c28b80	-     unsigned char  _pad_0x444[0x8];
+00c28b80	-     long           FirstUnusedHandle;       // +0x44c
+00c28b80	-     CHeader* FindFreeArea(long size);               // 0x00C27FD0
+00c28b80	-     void     RemoveFreeArea(CHeader* area);         // 0x00C27F50
+00c28b80	-     void     ResizeArea(CHeader* area, long size);  // 0x00C28290
+00c28b80	-     void     UpdateLargestFreeArea();               // 0x00C28080
+00c28b80	-     long     InternalAllocateHandle();              // 0x00C28A80
+00c28b80	-     int      InternalAllocate(long* handle, long size);
+00c28b80	-         CHandleSlot& slot = Handles[index];
+00c28b80	+         CHandleInfo& slot = Handles[index];
+00c28c20	- //   `?Allocate@PKCHandleBasedMemoryPool@@QAE_NPAJKK@Z` @ 0x00A03180 (landed). This build has no scoped lock, no flags word
+00c28c20	+ //   `?Allocate@CHandleBasedMemoryPool@@QAE_NPAJKK@Z` @ 0x00A03180 (landed). This build has no scoped lock, no flags word
+00c28c20	- // Layout: local retail view of this build, as in the landed ctor 0x00C28AE0 (which stores the defaults +0x20 = 0x80000,
+00c28c20	+ // Layout: libpk/PKCHandleBasedMemoryPool.h, as in the constructor 0x00C28AE0 (which stores the defaults +0x20 = 0x80000,
+00c28c20	- class CFailedAllocationHandler { public:
+00c28c20	- class PKCHandleBasedMemoryPool { public:             // retail view of the 0x00C27xxx build (vtable 0x012B4098)
+00c28c20	-     void*          __vftable;               // +0x00
+00c28c20	-     void*          Buffer;                  // +0x04
+00c28c20	-     void*          UnalignedBuffer;         // +0x08
+00c28c20	-     long           PoolSize;                // +0x0c
+00c28c20	-     long           AllocatedSize;           // +0x10
+00c28c20	-     long           NumAllocations;          // +0x14
+00c28c20	-     long           LockCount;               // +0x18
+00c28c20	-     long           LargestFreeArea;         // +0x1c
+00c28c20	-     long           MaxFreeSizeBeforeDefrag; // +0x20 (0x80000)
+00c28c20	-     long           MaxFreeSizeBeforeFailure; // +0x24 (0x100000)
+00c28c20	-     long           EnableFullDefragIfPartialFails; // +0x28 (1)
+00c28c20	-     long           MaxBlocksToTryOnPartialDefrag;  // +0x2c (0x10)
+00c28c20	-     long           m_30;                    // +0x30
+00c28c20	-     void*          DefaultFailureHandler;   // +0x34 (embedded handler's vptr)
+00c28c20	-     CFailedAllocationHandler* FailureHandler; // +0x38
+00c28c20	-     int  PartialDefragment(long size);              // 0x00C28870
+00c28c20	-     void Defragment();                              // 0x00C28400
+00c28c20	-     int  InternalAllocate(long* handle, long size); // 0x00C28B80
+00c28c20	-     int  Allocate(long* handle, long size);
+00c2a3d0	- // CSharedEntryTable::Acquire(void* key) -- find the key's shared entry in the table's keyed list (+0x38); when there is none, create one (a 20-byte entry whose constructor registers itself with this list); either way add one reference (+0x10) and return the entry
+00c2a3d0	- // Leaf: Acquire
+00c2a3d0	+ // CResourceRegistry::AcquireSound(unsigned int number) -- the sound with this number, made when the list has none; either way one reference more
+00c2a3d0	+ // Leaf: ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+00c2a3d0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A3D0, length 128 bytes (113 + int3 padding), __fastcall, `ret 4`.
+00c2a3d0	- // Caller: 0x00C44D0D (a loop over a key array that hands each acquired entry to a collector's virtual slot 9).
+00c2a3d0	- // Callees: the keyed list's virtual Find (slot 17, +0x44), MSVCR71 scalar operator new (thunk 0x00BFEA1A), the entry's
+00c2a3d0	- //   constructor CSharedEntry(table, key) @ 0x00C37770 (owner +0x00, index -1 +0x04, key +0x08, two zero words +0x0C/+0x10,
+00c2a3d0	- //   then `table->m_entries.Add(this)` through the list's virtual slot 9).
+00c2a3d0	- // Name: no PDB covers this library; the names are descriptive (the catalog's `CWStringParser_FindOrCreate` is propagated).
+00c2a3d0	- // Shape: built under /EHsc -- the `new` expression's EH state 0 (the raw block freed if the constructor throws) with the
+00c2a3d0	- //   block homed in the `push ecx` frame word; the key is converted to the list's key type in a temporary that lives in the
+00c2a3d0	- //   dead argument slot (`mov [esp+20h],edi`), the original kept in edi for the constructor; the null-`new` path yields 0
+00c2a3d0	- //   and the reference increment is shared by both paths.
+00c2a3d0	- void* __cdecl operator new(unsigned int size);      // 0x00BFEA1A
+00c2a3d0	- void __cdecl operator delete(void* block);          // 0x00BFE9BC
+00c2a3d0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A3D0, length 113 bytes, __fastcall, `ret 4`.
+00c2a3d0	+ // Name: descriptive (libpk has no PDB or RTTI); pair of ReleaseSound 0x00C2A600. The catalog's `CWStringParser_FindOrCreate` is propagated.
+00c2a3d0	+ // Caller: CAmbientEmitter::AcquireSounds 0x00C44CE0 (at 0x00C44D0D).
+00c2a3d0	+ // Callees: FindByKey of the list of the sounds (+0x38, slot 17, +0x44), operator new (MSVCR71, thunk 0x00BFEA1A), CSoundResource(registry, number) 0x00C37770.
+00c2a3d0	+ // Shape: built under /EHsc, the `new` expression's state 0 frees the block if the constructor throws. The number is converted to the list's key type, unsigned long, in
+00c2a3d0	+ //   a temporary that lives in the dead argument slot (`mov [esp+20h],edi`), so the parameter is not an unsigned long itself.
+00c2a3d0	+ CSoundResource* CResourceRegistry::AcquireSound(unsigned int number)
+00c2a3d0	+     CSoundResource* sound = m_sounds.FindByKey(number);
+00c2a3d0	+     if (!sound)
+00c2a3d0	+         sound = new CSoundResource(this, number);
+00c2a3d0	+     ++sound->m_refCount;
+00c2a3d0	+     return sound;
+00c2a3d0	- class CSharedEntry {                        // 20 bytes
+00c2a3d0	-     CSharedEntry(CSharedEntryTable* table, void* key);   // 0x00C37770
+00c2a3d0	-     CSharedEntryTable* m_pTable;            // +0x00
+00c2a3d0	-     long               m_index;             // +0x04
+00c2a3d0	-     void*              m_key;               // +0x08
+00c2a3d0	-     long               m_0c;                // +0x0c
+00c2a3d0	-     long               m_refCount;          // +0x10
+00c2a3d0	- struct CSharedEntryList {                   // libpk keyed list (polymorphic)
+00c2a3d0	- class CSharedEntryTable {
+00c2a3d0	-     CSharedEntry* Acquire(void* key);
+00c2a3d0	-     unsigned char    _pad_0x00[0x38];
+00c2a3d0	-     CSharedEntryList m_entries;             // +0x38
+00c2a3d0	- CSharedEntry* CSharedEntryTable::Acquire(void* key)
+00c2a3d0	-     CSharedEntry* entry = m_entries.Find((unsigned long)key);
+00c2a3d0	-     if (!entry)
+00c2a3d0	-         entry = new CSharedEntry(this, key);
+00c2a3d0	-     ++entry->m_refCount;
+00c2a3d0	-     return entry;
+00c2a600	- // Leaf: ?CEngineResourceManager_Render@@YIXPAVCEngineResourceManager@@HPAUParam@@@Z
+00c2a600	+ // CResourceRegistry::ReleaseSound(CSoundResource* sound) -- take one reference off; the last one deletes the sound
+00c2a600	+ // Leaf: ?ReleaseSound@CResourceRegistry@@QAEXPAUCSoundResource@@@Z
+00c2a600	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2A600, 30 bytes.
+00c2a600	+ // Name: descriptive (libpk has no PDB or RTTI); pair of AcquireSound 0x00C2A3D0. Caller: CAmbientEmitter::ReleaseSounds 0x00C44B80.
+00c2a600	+ // Callees: ~CSoundResource 0x00C37930, operator delete 0x00BFE9BC. The registry itself is not used.
+00c2a600	- void __fastcall Param_method(Param* self);         // 0xc37930
+00c2a600	- void operator delete(void*);   // 0xbfe9bc
+00c2a600	+ void CResourceRegistry::ReleaseSound(CSoundResource* sound)
+00c2a600	+     if (--sound->m_refCount == 0)
+00c2a600	+         delete sound;
+00c2a600	- struct Param {
+00c2a600	-     char pad[0x10];
+00c2a600	-     int refcount;   // +0x10
+00c2a600	- class CEngineResourceManager { public: char x; };
+00c2a600	- void __fastcall CEngineResourceManager_Render(CEngineResourceManager* self, int edx, Param* p)
+00c2a600	-     (void)self;
+00c2a600	-     if (--p->refcount == 0) {
+00c2a600	-         Param_method(p);
+00c2a600	-         operator delete(p);
+00c2aab0	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00c2aab0	- // Leaf: ?ScalarDeletingDestructor_00c2aab0@T@@QAEPAXI@Z
+00c2aab0	- // Name: ScalarDeletingDestructor_00c2aab0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c2aab0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c2aab0	- //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+00c2aab0	- //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c2aab0	- //   Deleting destructor; no reference found by gtable.py; class not determinable.
+00c2aab0	- //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c2aab0	- struct T { void Dtor_00c37930(); void* ScalarDeletingDestructor_00c2aab0(unsigned flags); };
+00c2aab0	- void __cdecl operator delete(void* p);
+00c2aab0	- void* T::ScalarDeletingDestructor_00c2aab0(unsigned flags) {
+00c2aab0	-     this->Dtor_00c37930();
+00c2aab0	-     if (flags & 1) ::operator delete(this);
+00c2aab0	-     return this;
+00c2aab0	+ // CSoundResource's deleting destructor
+00c2aab0	+ // Leaf: ??_GCSoundResource@@QAEPAXI@Z
+00c2aab0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C2AAB0, 30 bytes. Nothing in Fable.exe refers to it.
+00c2aab0	+ // Identity: descriptive, libpk has no PDB or RTTI. Calls the destructor 0x00C37930. The compiler writes it for the `delete sound` of ReleaseSound 0x00C2A600,
+00c2aab0	+ //   which it expands in place there: this row takes in that row's file and has no code of its own.
+00c34440	- // CVoiceParams::GetGain(const CVoiceContext* context) const -- the voice's gain through the channel's parameter block, then (for a positioned voice with a non-zero gain) scaled by the distance falloff and reduced by the second falloff times its amount
+00c34440	- // Leaf: ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z
+00c34440	+ // CQuadHolder::GetGain(const CSoundEventManager* manager) const -- the voice's gain through the channel's parameter block, then (for a positioned voice with a non-zero gain) scaled by the distance falloff and reduced by the second falloff times its amount
+00c34440	+ // Leaf: ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+00c34440	+ // Naming (R1, 2026-12-24): the self was ?GetGain@CVoiceParams@@QBEMPBUCVoiceContext@@@Z.
+00c34440	- //   listener at context +8 0x00C20340 (landed as CDragSource::BeginDrag; it tail-calls the vector length 0x00C25970 and
+00c34440	- //   leaves the length in st0), CDistanceFalloff::GetAttenuation 0x00C1BDA0 (landed) on the falloffs at +0x14 and +0x1C.
+00c34440	+ //   manager's listener position (+8), CSoundPosition::GetDistance 0x00C20340 (it tail-calls the vector length 0x00C25970
+00c34440	+ //   and leaves the length in st0), CFloatPair::GetAttenuation 0x00C1BDA0 (landed) on the falloffs at +0x14 and +0x1C.
+00c34440	- struct CAudioParamBlock {
+00c34440	-     float GetGain(float value, unsigned short mask) const;    // 0x00C0B420
+00c34440	- struct CAudioChannel {
+00c34440	-     unsigned char _pad00[0x34];
+00c34440	-     CAudioParamBlock* m_pParams;            // +0x34
+00c34440	- struct CVector3 {
+00c34440	-     float m_x, m_y, m_z;
+00c34440	- struct CVoiceContext {
+00c34440	-     void* m_field00;                        // +0x00
+00c34440	-     CAudioChannel* m_pChannel;              // +0x04
+00c34440	-     CVector3 m_listener;                    // +0x08
+00c34440	- struct CVoicePosition {                     // 0x10 bytes
+00c34440	-     CVector3 m_position;                    // +0x00
+00c34440	-     unsigned char m_relative;               // +0x0C
+00c34440	-     float GetDistance(const CVector3* listener) const;     // 0x00C20340
+00c34440	- struct CDistanceFalloff {
+00c34440	-     float m_near;                           // +0x00
+00c34440	-     float m_far;                            // +0x04
+00c34440	-     float GetAttenuation(float distance) const;            // 0x00C1BDA0
+00c34440	- struct CVoiceParams {
+00c34440	-     CVoicePosition m_position;              // +0x00
+00c34440	-     unsigned long m_positioned;             // +0x10
+00c34440	-     CDistanceFalloff m_falloff;             // +0x14
+00c34440	-     CDistanceFalloff m_secondFalloff;       // +0x1C
+00c34440	-     float m_secondAmount;                   // +0x24
+00c34440	-     unsigned char _pad28[4];
+00c34440	-     float m_gain;                           // +0x2C
+00c34440	-     float m_gainScale;                      // +0x30
+00c34440	-     float m_pitch;                          // +0x34
+00c34440	-     float m_pitchScale;                     // +0x38
+00c34440	-     unsigned short m_gainMask;              // +0x3C
+00c34440	-     unsigned short m_pitchMask;             // +0x3E
+00c34440	-     float GetGain(const CVoiceContext* context) const;
+00c34440	- float CVoiceParams::GetGain(const CVoiceContext* context) const
+00c34440	+ float CQuadHolder::GetGain(const CSoundEventManager* manager) const
+00c34440	-     float gain = m_gainScale * m_gain;
+00c34440	-     float value = context->m_pChannel->m_pParams->GetGain(gain, m_gainMask);
+00c34440	-     if (value != 0.0f && m_positioned) {
+00c34440	-         float distance = m_position.GetDistance(&context->m_listener);
+00c34440	-         float attenuation = m_falloff.GetAttenuation(distance);
+00c34440	-         float falloff = 1.0f - m_secondFalloff.GetAttenuation(distance) * m_secondAmount;
+00c34440	+     float gain = m_userGain * m_baseGain;
+00c34440	+     float value = manager->Owner->Params->GetGain(gain, Flags);
+00c34440	+     if (value != 0.0f && m_mode) {
+00c34440	+         float distance = Value.GetDistance(manager->ListenerPosition);
+00c34440	+         float attenuation = Distance.GetAttenuation(distance);
+00c34440	+         float falloff = 1.0f - Fade.GetAttenuation(distance) * FadeAmount;
+00c36210	- // Leaf: ?Learn@C@@QAEHXZ
+00c36210	- struct Sub { int Add(void* p); };
+00c36210	- struct C { char p44[0x44]; int f44; char p48[0x4c-0x48]; Sub s4c; int Learn(); };
+00c36210	- int C::Learn(){ return this->s4c.Add(&this->f44); }
+00c36210	+ // CResourceWorld::ApplyFalloff() -- turns the closest listener distances of the place's cube (+0x4C) into attenuations, by the near and far distance at +0x44
+00c36210	+ // Leaf: ?ApplyFalloff@CResourceWorld@@QAEXXZ
+00c36210	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36210, 13 bytes.
+00c36210	+ // Name: descriptive (libpk has no PDB or RTTI); the visitor CSoundRangeVisitor's name for it (libpk/CResourceLists.h). Callee: CAmbientCube::ApplyFalloff 0x00C458A0.
+00c36210	+ void CResourceWorld::ApplyFalloff()
+00c36210	+     m_cube.ApplyFalloff(m_distanceRange);
+00c36cb0	- // Leaf: ?Visit@CGridFractionVisitor@@UAEXPAX@Z
+00c36cb0	+ // Leaf: ?Visit@CGridFractionVisitor@@UAEXPAUCResourceWorld@@@Z
+00c36cb0	- void CGridFractionVisitor::Visit(void* item)
+00c36cb0	+ void CGridFractionVisitor::Visit(CResourceWorld* world)
+00c36cb0	-     static_cast<CAmbientZone*>(item)->UpdateLevel(Fraction->Coordinates);
+00c36cb0	+     reinterpret_cast<CAmbientZone*>(world)->UpdateLevel(Fraction->Coordinates);
+00c36cc0	- // CMaxValueVisitor::Visit(void* item) -- raise the running maximum (+4) to the item's value when the value is larger
+00c36cc0	- // Leaf: ?Visit@CMaxValueVisitor@@UAEXPAX@Z
+00c36cc0	+ // CMaxValueVisitor::Visit(CResourceWorld* world) -- raise the running maximum (+4) to the place's value when that is larger
+00c36cc0	+ // Leaf: ?Visit@CMaxValueVisitor@@UAEXPAUCResourceWorld@@@Z
+00c36cc0	- struct IValueVisitor {                      // vtable 0x012B4160
+00c36cc0	- struct CMaxValueVisitor : IValueVisitor {   // vtable 0x012B51E8
+00c36cc0	-     float m_max;                            // +0x04
+00c36cc0	- void CMaxValueVisitor::Visit(void* item)
+00c36cc0	+ void CMaxValueVisitor::Visit(CResourceWorld* world)
+00c36cc0	-     C00c361e0* source = (C00c361e0*)item;
+00c36cc0	+     C00c361e0* source = reinterpret_cast<C00c361e0*>(world);
+00c37400	- // CGridFractionVisitor::~CGridFractionVisitor() -- the compiler-generated virtual destructor: re-installs the abstract visitor vtable 0x012B4160
+00c37400	+ // CGridFractionVisitor::~CGridFractionVisitor() -- the compiler-generated virtual destructor: re-installs the table 0x012B4160 of its base CResourceWorldVisitor
+00c37410	- // Identity (descriptive, style): libpk has no PDB or RTTI; class from the shared libpk/CGridCursorOwners.h (C32X s4ai
+00c37410	+ // Identity (descriptive, style): libpk has no PDB or RTTI; class, over CResourceWorldVisitor, from the shared libpk/CGridCursorOwners.h (C32X s4ai
+00c37430	- // CMaxValueVisitor::~CMaxValueVisitor() -- the compiler-generated virtual destructor: re-installs the abstract visitor vtable 0x012B4160
+00c37430	+ // CMaxValueVisitor::~CMaxValueVisitor() -- the compiler-generated virtual destructor: re-installs the table 0x012B4160 of its base CResourceWorldVisitor
+00c37440	- // Identity (descriptive, style): libpk has no PDB or RTTI; class from the shared libpk/CGridCursorOwners.h (C32X s4ai
+00c37440	+ // Identity (descriptive, style): libpk has no PDB or RTTI; class, over CResourceWorldVisitor, from the shared libpk/CGridCursorOwners.h (C32X s4ai
+00c37770	- // CSharedEntry::CSharedEntry(CSharedEntryTable* table, void* key) -- a libpk shared table entry: owner, index -1, key, two zero words, then the entry registers itself in the table's keyed list
+00c37770	- // Leaf: ??0CSharedEntry@@QAE@PAVCSharedEntryTable@@PAX@Z
+00c37770	+ // CSoundResource::CSoundResource(CResourceRegistry* registry, unsigned int number) -- nothing plays yet, peak and reference count zero; the sound puts itself into the registry's list
+00c37770	+ // Leaf: ??0CSoundResource@@QAE@PAVCResourceRegistry@@I@Z
+00c37770	- // Identity: the only caller is the landed CSharedEntryTable::Acquire 0x00C2A3D0 (`new CSharedEntry(this, key)`, 20 bytes,
+00c37770	- //   then `++entry->m_refCount` at +0x10), which already names this constructor. libpk (0x00C08AE0..): no PDB/RTTI, so the
+00c37770	- //   names are descriptive; the catalog label CWStringParser::Init is propagated (the real Init is 0x00A0C8E0, landed).
+00c37770	- // Callees: the table's keyed list (+0x38) virtual Add, slot 9 (+0x24).
+00c37770	- // Shape: init-list stores (key and the shared zero register first, then owner and the -1 index around the list address),
+00c37770	- //   then the virtual call on the embedded list member with `this` pushed.
+00c37770	+ // Names: descriptive (libpk has no PDB or RTTI). The class is CSoundResource, the item of the resource registry's sound list (libpk/CAmbientSoundList.h): registry +0,
+00c37770	+ //   playing event +4 (-1: none), number +8, peak +0xc, reference count +0x10.
+00c37770	+ // Caller: CResourceRegistry::AcquireSound 0x00C2A3D0 (`new`, 20 bytes). The catalog label CWStringParser::Init is propagated (the real Init is 0x00A0C8E0, landed).
+00c37770	+ // Callee: Add of the list of the sounds (registry +0x38), virtual slot 9 (+0x24).
+00c37770	+ // Shape: the member initialisers (number and the shared zero register first, then registry and the -1 around the list address), then the virtual call with `this` pushed.
+00c37770	- struct CSharedEntryList {                   // libpk keyed list (polymorphic)
+00c37770	+ CSoundResource::CSoundResource(CResourceRegistry* registry, unsigned int number)
+00c37770	+     : m_pRegistry(registry), m_voice(-1), m_number(number), Peak(0.0f), m_refCount(0)
+00c37770	+     registry->m_sounds.Add(this);
+00c37770	- class CSharedEntryTable {
+00c37770	-     unsigned char    _pad_0x00[0x38];
+00c37770	-     CSharedEntryList m_entries;             // +0x38
+00c37770	- class CSharedEntry {                        // 20 bytes
+00c37770	-     CSharedEntry(CSharedEntryTable* table, void* key);
+00c37770	-     CSharedEntryTable* m_pTable;            // +0x00
+00c37770	-     long               m_index;             // +0x04
+00c37770	-     void*              m_key;               // +0x08
+00c37770	-     long               m_0c;                // +0x0c (use unknown; name kept from the landed Acquire 0x00C2A3D0 model)
+00c37770	-     long               m_refCount;          // +0x10
+00c37770	- CSharedEntry::CSharedEntry(CSharedEntryTable* table, void* key)
+00c37770	-     : m_pTable(table), m_index(-1), m_key(key), m_0c(0), m_refCount(0)
+00c37770	-     table->m_entries.Add(this);
+00c377e0	- // CSoundLoop_00c377f0::GetEventManager() -- the looping sound's sound system: owner (+0) -> +0 -> +4 -> +0x38
+00c377e0	- // Leaf: ?GetEventManager@CSoundLoop_00c377f0@@QAEPAUCSoundEventManager@@XZ
+00c377e0	- // Naming (naming wave 21): the record is one class, CSoundLoop_00c377f0 (DropFinishedVoice 0x00C377F0, GetEventManager 0x00C377E0, Update 0x00C37840, dtor 0x00C37930), and the object its accessor reaches (owner -> host -> core+4 -> +0x38) is the landed CSoundEventManager (CSoundSystem+0x38), not a second sound-system class.
+00c377e0	+ // CSoundResource::GetEventManager() -- the event manager of the sound system that the registry belongs to
+00c377e0	+ // Leaf: ?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ
+00c377e0	+ // Names: descriptive (libpk has no PDB or RTTI). The class is CSoundResource, the item of the resource registry's sound list (libpk/CAmbientSoundList.h): registry +0,
+00c377e0	+ //   playing event +4 (-1: none), number +8, peak +0xc, reference count +0x10.
+00c377e0	- // Identity: called by the landed CSoundLoop rows DropFinishedVoice 0x00C377F0, Update 0x00C37840 and the destructor
+00c377e0	- //   0x00C37930, which all declare it as the record's sound-system accessor; reloc_bindings holds three spellings
+00c377e0	- //   (one per caller) and this source takes the 0x00C377F0 one. The catalog label "CPlayer::GetCurrentMode" is propagated
+00c377e0	- //   (no CPlayer in libpk). Descriptive (libpk, no PDB/RTTI).
+00c377e0	- // Shape: three dependent loads; the chain is three plain structs.
+00c377e0	+ // Callers: DropFinishedVoice 0x00C377F0, Update 0x00C37840 and the destructor 0x00C37930. The catalog label "CPlayer::GetCurrentMode" is propagated.
+00c377e0	+ // Shape: registry +0 -> atmosphere system +4 -> sound system +0x38, three dependent loads.
+00c377e0	- struct CAudioCore_00c377e0 {
+00c377e0	-     unsigned char _pad[0x38];
+00c377e0	-     CSoundEventManager* m_pSoundSystem;              // +0x38
+00c377e0	+ CSoundEventManager* CSoundResource::GetEventManager()
+00c377e0	+     return m_pRegistry->m_pSystem->m_pSoundSystem->EventManager;
+00c377e0	- struct CAudioHost_00c377e0 {
+00c377e0	-     unsigned char _pad[4];
+00c377e0	-     CAudioCore_00c377e0* m_pCore;                       // +0x04
+00c377e0	- struct CLoopOwner_00c377e0 {
+00c377e0	-     CAudioHost_00c377e0* m_pHost;                       // +0x00
+00c377e0	- struct CSoundLoop_00c377f0 {
+00c377e0	-     CLoopOwner_00c377e0* m_pOwner;                      // +0x00
+00c377e0	-     long  m_voice;                                      // +0x04
+00c377e0	-     CSoundEventManager* GetEventManager();
+00c377e0	- CSoundEventManager* CSoundLoop_00c377f0::GetEventManager()
+00c377e0	-     return m_pOwner->m_pHost->m_pCore->m_pSoundSystem;
+00c377f0	- // CSoundLoop_00c377f0::DropFinishedVoice() -- forget a looping sound's voice once it has played out: when a voice is held, ask the sound system for its play position (slot 28, with a status word out); a zero status and a position at or past 1.0 clear the handle to -1
+00c377f0	- // Leaf: ?DropFinishedVoice@CSoundLoop_00c377f0@@
+00c377f0	- // Naming (naming wave 21): the record is one class, CSoundLoop_00c377f0 (DropFinishedVoice 0x00C377F0, GetEventManager 0x00C377E0, Update 0x00C37840, dtor 0x00C37930), and the object its accessor reaches (owner -> host -> core+4 -> +0x38) is the landed CSoundEventManager (CSoundSystem+0x38), not a second sound-system class.
+00c377f0	+ // CSoundResource::DropFinishedVoice() -- forget the playing event once it has played out: a zero state and a position at or past 1.0 clear the handle to -1
+00c377f0	+ // Leaf: ?DropFinishedVoice@CSoundResource@@QAEXXZ
+00c377f0	+ // Names: descriptive (libpk has no PDB or RTTI). The class is CSoundResource, the item of the resource registry's sound list (libpk/CAmbientSoundList.h): registry +0,
+00c377f0	+ //   playing event +4 (-1: none), number +8, peak +0xc, reference count +0x10.
+00c377f0	- // Library: libpk audio (no PDB/RTTI); descriptive names. `this` is the landed 0x00C37840 CSoundLoop record
+00c377f0	- //   {owner +0, voice handle +4 (-1 = none), sound id +8, volume +0xc, reference count +0x10}; Update 0x00C37840 and the
+00c377f0	- //   destructor 0x00C37930 call this first. The manifest's "Fastcall_PlayerActivityCheck" is propagated.
+00c377f0	- // Callees: the record's sound-system accessor 0x00C377E0 (`[this]->[0]->[4]->[38h]`), the sound system's virtual slot 28
+00c377f0	- //   (+0x70: float position of a voice, status word through the pointer). Float 1.0f @ 0x0122DED8.
+00c377f0	- // Shape: the handle is read once into edi; the status word is the `push ecx` frame word; the float result stays on the
+00c377f0	- //   x87 stack across the status test (`fstp st(0)` on the non-zero arm), `>= 1.0f` is `fcomp ; test ah,1 ; jne`.
+00c377f0	- struct CSoundEventManager {
+00c377f0	+ // Callers: Update 0x00C37840 and the destructor 0x00C37930, first thing. The manifest's "Fastcall_PlayerActivityCheck" is propagated.
+00c377f0	+ // Callees: GetEventManager 0x00C377E0 and CSoundEventManager::EventGetPosition (slot 28, +0x70: the position from 0 to 1, the state through the reference). Float 1.0f @ 0x0122DED8.
+00c377f0	+ // Shape: the handle is read once into edi; the state word is the `push ecx` frame word; the float result stays on the
+00c377f0	+ //   x87 stack across the state test (`fstp st(0)` on the non-zero arm), `>= 1.0f` is `fcomp ; test ah,1 ; jne`.
+00c377f0	- struct CSoundLoop_00c377f0 {
+00c377f0	-     void* m_pOwner;                                     // +0x00
+00c377f0	-     long  m_voice;                                      // +0x04 (-1: not playing)
+00c377f0	-     long  m_soundID;                                    // +0x08
+00c377f0	-     float m_volume;                                     // +0x0c
+00c377f0	-     long  m_refCount;                                   // +0x10
+00c377f0	-     CSoundEventManager* GetEventManager();            // 0x00C377E0
+00c377f0	-     void DropFinishedVoice();
+00c377f0	- void CSoundLoop_00c377f0::DropFinishedVoice()
+00c377f0	+ void CSoundResource::DropFinishedVoice()
+00c377f0	-         long status;
+00c377f0	-         float position = GetEventManager()->GetVoicePosition(voice, &status);
+00c377f0	-         if (status == 0 && position >= 1.0f)
+00c377f0	+         int state;
+00c377f0	+         float position = GetEventManager()->EventGetPosition(voice, state);
+00c377f0	+         if (state == 0 && position >= 1.0f)
+00c37840	- // CSoundLoop_00c377f0::Update() -- per-frame upkeep of a looping sound: drop a finished voice, stop the voice when the volume is zero, start it (with default play parameters and the current volume) when silent, else push the new volume to the playing voice
+00c37840	- // Leaf: ?Update@CSoundLoop_00c377f0@@QAEXXZ
+00c37840	- // Vendor naming wave V1 (one address, one name): 0x00C20390 ??0SEventRecord@@QAE@XZ (was ??0CNavigationLayer@@QAE@XZ)
+00c37840	+ // CSoundResource::Update() -- per-frame upkeep of a looping sound: drop a finished voice, stop the voice when the volume is zero, start it (with default play parameters and the current volume) when silent, else push the new volume to the playing voice
+00c37840	+ // Leaf: ?Update@CSoundResource@@QAEXXZ
+00c37840	- // propagated (no CPlayer here: `this` is a 16-byte {owner, voice handle, sound id, volume} record). Single caller
+00c37840	- // 0x00C2A464. Class and member names are descriptive.
+00c37840	- // Callees: the finished-voice check 0x00C377F0 and the sound-system accessor 0x00C377E0 (`[this]->[0]->[4]->[38h]`)
+00c37840	- // of the same record; the sound system's virtual slots 22 (+0x58, stop a voice) and 25 (+0x64, set a voice's
+00c37840	- // volume) and its non-virtual play request 0x00C13140 (sound id, 0, &params; landed as
+00c37840	- // "CTCHeroExperience_00c13140::GetBlockParryReward"); the play-parameter block's member constructors 0x00C203A0 (the
+00c37840	- // CSoundPlayParameterOverride constructor) and 0x00C20390 (landed as CNavigationLayer), and its filter setter
+00c37840	- // 0x00C20440 (landed as the free "bind2nd_greater"). Float 0.0f @ 0x0122DEDC.
+00c37840	+ // propagated (`this` is the registry's CSoundResource, libpk/CAmbientSoundList.h). Single caller 0x00C2A464. Class and member names
+00c37840	+ // are descriptive; the volume is the peak that the visitors collect (+0xc).
+00c37840	+ // Callees: DropFinishedVoice 0x00C377F0 and GetEventManager 0x00C377E0 (`[this]->[0]->[4]->[38h]`)
+00c37840	+ // of the same record; the event manager's virtual slots 22 (+0x58, EventStop) and 25 (+0x64, EventSetGain) and its
+00c37840	+ // Play 0x00C13140 (number, 0, &params); in the constructor of the parameters, expanded here, the constructors of
+00c37840	+ // CSoundPlayParameterOverride 0x00C203A0 and CSoundPosition 0x00C20390; CSoundPlayParameterOverride::SetLoopCount 0x00C20440. Float 0.0f @ 0x0122DEDC.
+00c37840	- struct SEventRecord {                               // 16 bytes
+00c37840	-     void* m_pFirst;                                     // +0x00
+00c37840	-     void* m_pSecond;                                    // +0x04
+00c37840	-     void* m_pThird;                                     // +0x08
+00c37840	-     unsigned char m_flag;                               // +0x0c
+00c37840	-     SEventRecord();                                 // 0x00C20390
+00c37840	- struct CPKVoiceParams {                      // 0x50 bytes
+00c37840	-     CSoundPlayParameterOverride m_filter;               // +0x00 .. +0x1c (constructor 0x00C203A0)
+00c37840	-     long  m_loopCount;                                  // +0x1c
+00c37840	-     long  m_delay;                                      // +0x20
+00c37840	-     float m_volume;                                     // +0x24
+00c37840	-     float m_pitch;                                      // +0x28
+00c37840	-     long  m_priority;                                   // +0x2c
+00c37840	-     SEventRecord m_links;                           // +0x30
+00c37840	-     long  m_flags;                                      // +0x40
+00c37840	-     short m_group;                                      // +0x44
+00c37840	-     long  m_owner;                                      // +0x48
+00c37840	-     long  m_user;                                       // +0x4c
+00c37840	-     CPKVoiceParams()
+00c37840	-         : m_loopCount(0), m_delay(0), m_volume(1.0f), m_pitch(1.0f), m_priority(0),
+00c37840	-           m_flags(0), m_group(0), m_owner(0), m_user(0) {}
+00c37840	-     void SetFilter_00c20440(long filter);               // 0x00C20440 (thiscall: ecx + one stack argument)
+00c37840	+ // Local: the branch of libpk/CSoundEventManager.h with the whole class table does not declare Play yet. The two named slots are those of LHA::CEngine.
+00c37840	- struct CSoundLoop_00c377f0 {
+00c37840	-     void* m_pOwner;                                     // +0x00
+00c37840	-     long  m_voice;                                      // +0x04 (-1: not playing)
+00c37840	-     long  m_soundID;                                    // +0x08
+00c37840	-     float m_volume;                                     // +0x0c
+00c37840	-     void DropFinishedVoice();                  // 0x00C377F0
+00c37840	-     CSoundEventManager* GetEventManager();   // 0x00C377E0
+00c37840	-     void Update();
+00c37840	- void CSoundLoop_00c377f0::Update()
+00c37840	+ void CSoundResource::Update()
+00c37840	-     if (m_volume == 0.0f) {
+00c37840	+     if (Peak == 0.0f) {
+00c37840	-             GetEventManager()->StopVoice(voice);
+00c37840	+             GetEventManager()->EventStop(voice);
+00c37840	-         params.m_loopCount = -1;
+00c37840	-         params.m_priority = 0;
+00c37840	-         params.SetFilter_00c20440(-1);
+00c37840	-         params.m_volume = m_volume;
+00c37840	-         m_voice = GetEventManager()->Play(m_soundID, 0, &params);
+00c37840	+         params.EmitterId = -1;
+00c37840	+         params.Is3D = 0;
+00c37840	+         params.Overrides.SetLoopCount(-1);
+00c37840	+         params.Gain = Peak;
+00c37840	+         m_voice = GetEventManager()->Play(m_number, 0, &params);
+00c37840	-         GetEventManager()->SetVoiceVolume(voice, m_volume);
+00c37840	+         GetEventManager()->EventSetGain(voice, Peak);
+00c37930	- // CSoundLoop_00c377f0::~CSoundLoop_00c377f0() -- destroy a looping sound record: drop a voice that has played out, stop a voice still held (sound-system slot 22) and clear the handle, then unregister the record from its owner's loop list (the list object at owner +0x38, slot 8)
+00c37930	- // Leaf: ??1CSoundLoop_00c377f0@@
+00c37930	- // Naming (naming wave 21): the record is one class, CSoundLoop_00c377f0 (DropFinishedVoice 0x00C377F0, GetEventManager 0x00C377E0, Update 0x00C37840, dtor 0x00C37930), and the object its accessor reaches (owner -> host -> core+4 -> +0x38) is the landed CSoundEventManager (CSoundSystem+0x38), not a second sound-system class.
+00c37930	+ // CSoundResource::~CSoundResource() -- drop an event that has played out, stop one that still plays, then leave the registry's list of sounds
+00c37930	+ // Leaf: ??1CSoundResource@@QAE@XZ
+00c37930	+ // Names: descriptive (libpk has no PDB or RTTI). The class is CSoundResource, the item of the resource registry's sound list (libpk/CAmbientSoundList.h): registry +0,
+00c37930	+ //   playing event +4 (-1: none), number +8, peak +0xc, reference count +0x10.
+00c37930	- // Library: libpk audio (no PDB/RTTI); descriptive names. `this` is the landed 0x00C37840 CSoundLoop record
+00c37930	- //   {owner +0, voice handle +4 (-1 = none), sound id +8, volume +0xc, reference count +0x10}. Callers: the record's
+00c37930	- //   scalar deleting destructor 0x00C2AAB0 (`call ; test [esp+8],1 ; delete`) and its Release 0x00C2A600
+00c37930	- //   (`if (--m_refCount == 0) { ~T(); operator delete; }`), so this is the out-of-line destructor. The manifest's
+00c37930	- //   "Fastcall_PlayerModeDeactivate" is propagated.
+00c37930	- // Callees: DropFinishedVoice 0x00C377F0 (`this` still in ecx), the sound-system accessor 0x00C377E0, the sound system's
+00c37930	- //   StopVoice (slot 22, +0x58), the owner's loop list Remove (slot 8, +0x20, on the member object at owner +0x38).
+00c37930	- struct CSoundEventManager {
+00c37930	+ // Callers: the deleting destructor 0x00C2AAB0 and CResourceRegistry::ReleaseSound 0x00C2A600. The manifest's "Fastcall_PlayerModeDeactivate" is propagated.
+00c37930	+ // Callees: DropFinishedVoice 0x00C377F0 (`this` still in ecx), GetEventManager 0x00C377E0, CSoundEventManager::EventStop (slot 22, +0x58) and Remove of the
+00c37930	+ //   list of the sounds (slot 8, +0x20, registry +0x38).
+00c37930	- struct CLoopList_00c37930 {
+00c37930	- struct CSoundLoopOwner_00c37930 {
+00c37930	-     unsigned char _pad_0x00[0x38];
+00c37930	-     CLoopList_00c37930 m_loops;                         // +0x38
+00c37930	- struct CSoundLoop_00c377f0 {
+00c37930	-     CSoundLoopOwner_00c37930* m_pOwner;                 // +0x00
+00c37930	-     long  m_voice;                                      // +0x04 (-1: not playing)
+00c37930	-     long  m_soundID;                                    // +0x08
+00c37930	-     float m_volume;                                     // +0x0c
+00c37930	-     long  m_refCount;                                   // +0x10
+00c37930	-     ~CSoundLoop_00c377f0();
+00c37930	-     void DropFinishedVoice();                           // 0x00C377F0
+00c37930	-     CSoundEventManager* GetEventManager();            // 0x00C377E0
+00c37930	- CSoundLoop_00c377f0::~CSoundLoop_00c377f0()
+00c37930	+ CSoundResource::~CSoundResource()
+00c37930	-         GetEventManager()->StopVoice(voice);
+00c37930	+         GetEventManager()->EventStop(voice);
+00c37930	-     m_pOwner->m_loops.Remove(this);
+00c37930	+     m_pRegistry->m_sounds.Remove(this);
+00c3e800	- // CAudioDevice_00c3e800::UpdateMeters() -- feed the output level meters for this frame: with a primary output (+0x180) and metering enabled (+0x1cc set, mode +0x1b8 not 1) the two 0x8c-byte meters (+0x5c front, +0xe8 rear) are zeroed on first use (+0x1c4 latch) and then given the mixer's front pair (mixer +4/+8) and, for four or more channels (+0x1bc), its rear pair (+0xc/+0x10); otherwise the latch is cleared
+00c3e800	- // Leaf: ?UpdateMeters@CAudioDevice_00c3e800@@
+00c3e800	+ // CSalPlatform::ProcessXtc() -- run the cross-talk canceller over this frame of the software mixer: with an output, a software 3D voice playing and no headphones the states of the front and the rear pair (+0x5c, +0xe8) are cleared on the first use and then process the mixer's front buffers and, from four channels on, its rear buffers; otherwise the next use clears them again
+00c3e800	+ // Leaf: ?ProcessXtc@CSalPlatform@@QAEXXZ
+00c3e800	- // Library: libpk audio (no PDB/RTTI); descriptive names. Same device object as BeginFrame 0x00C3E760; single caller
+00c3e800	- //   the audio system's frame update 0x00C3D582. The manifest's "Audio_ProcessMixingIfNeeded" is propagated.
+00c3e800	- // Callee: the meter's Process(left, right) 0x00C547D0 (thiscall).
+00c3e800	+ // Name: SDK 2.10 (CODAApi.lib, SalPlatform.obj); the members are the SDK's (CODAApiDbg.lib, class CSalPlatform). Single caller CCodaContext::Process
+00c3e800	+ //   0x00C3D470 (at 0x00C3D582).
+00c3e800	+ // Callee: CSalXTC::Process(int*, int*) 0x00C547D0.
+00c3e800	- struct CMixer_00c3e800 {
+00c3e800	-     unsigned char _pad_0x00[4];
+00c3e800	-     long m_frontLeft;                           // +0x04
+00c3e800	-     long m_frontRight;                          // +0x08
+00c3e800	-     long m_rearLeft;                            // +0x0c
+00c3e800	-     long m_rearRight;                           // +0x10
+00c3e800	+ void CSalPlatform::ProcessXtc()
+00c3e800	+     if (!m_pOutputStream)
+00c3e800	+         return;
+00c3e800	+     if (m_nSw3DVoicesPlaying && m_SWOutputConfig != C_OUTPUT_HEADPHONES) {
+00c3e800	+         if (!m_bXtcProcessing) {
+00c3e800	+             m_bXtcProcessing = true;
+00c3e800	+             memset(&m_xtcFront, 0, sizeof(m_xtcFront));
+00c3e800	+             memset(&m_xtcRear, 0, sizeof(m_xtcRear));
+00c3e800	+         m_xtcFront.Process(m_pMixer->GetMixBufs()[0], m_pMixer->GetMixBufs()[1]);
+00c3e800	+         if (m_nSWOutputChannels >= 4)
+00c3e800	+             m_xtcRear.Process(m_pMixer->GetMixBufs()[2], m_pMixer->GetMixBufs()[3]);
+00c3e800	+     } else
+00c3e800	+         m_bXtcProcessing = false;
+00c3e800	- struct CLevelMeter_00c3e800 {                   // 0x8c bytes
+00c3e800	-     long m_words[0x23];
+00c3e800	-     void Process(long left, long right);        // 0x00C547D0
+00c3e800	- struct CAudioDevice_00c3e800 {
+00c3e800	-     unsigned char _pad_0x000[0x58];
+00c3e800	-     CMixer_00c3e800* m_pMixer;                  // +0x058
+00c3e800	-     CLevelMeter_00c3e800 m_frontMeter;          // +0x05c
+00c3e800	-     CLevelMeter_00c3e800 m_rearMeter;           // +0x0e8
+00c3e800	-     unsigned char _pad_0x174[0x0c];
+00c3e800	-     void* m_pPrimary;                           // +0x180
+00c3e800	-     unsigned char _pad_0x184[0x34];
+00c3e800	-     long m_meterMode;                           // +0x1b8 (1: off)
+00c3e800	-     unsigned long m_channels;                   // +0x1bc
+00c3e800	-     unsigned char _pad_0x1c0[4];
+00c3e800	-     bool m_metersPrimed;                        // +0x1c4
+00c3e800	-     unsigned char _pad_0x1c5[7];
+00c3e800	-     void* m_pMeterSink;                         // +0x1cc
+00c3e800	-     void UpdateMeters();
+00c3e800	- void CAudioDevice_00c3e800::UpdateMeters()
+00c3e800	-     if (!m_pPrimary)
+00c3e800	-         return;
+00c3e800	-     if (m_pMeterSink && m_meterMode != 1) {
+00c3e800	-         if (!m_metersPrimed) {
+00c3e800	-             m_metersPrimed = true;
+00c3e800	-             memset(&m_frontMeter, 0, sizeof(m_frontMeter));
+00c3e800	-             memset(&m_rearMeter, 0, sizeof(m_rearMeter));
+00c3e800	-         m_frontMeter.Process(m_pMixer->m_frontLeft, m_pMixer->m_frontRight);
+00c3e800	-         if (m_channels >= 4)
+00c3e800	-             m_rearMeter.Process(m_pMixer->m_rearLeft, m_pMixer->m_rearRight);
+00c3e800	-     } else
+00c3e800	-         m_metersPrimed = false;
+00c3f110	- // 00c3f110 CCombatRenderer_SetRenderScale
+00c3f110	- // Flags: /O2 /Oy /W3
+00c3f110	- // Leaf: ?SetRenderScale@CCombatRenderer@X_00c3f110@@QAE_NI@Z
+00c3f110	- namespace X_00c3f110{
+00c3f110	- // Layout: interface methods identified by virtual slots only. Object +20 is current setting; original names remain unknown.
+00c3f110	- struct ScaleController{virtual void Slot0()=0;virtual void Recreate()=0;unsigned char Reserved[28];unsigned Setting;};
+00c3f110	- struct ScaleResource{virtual void Slot0()=0;virtual void Slot1()=0;virtual void Slot2()=0;virtual bool Create(unsigned,void*)=0;virtual bool CreateSecondary(void*)=0;virtual void Release()=0;};
+00c3f110	- // Layout: retail receiver +58 controller, +180/+184 resources, +1b8 requested mode, +1bc actual setting. Manifest class/method are descriptive placeholders; no active header exists.
+00c3f110	- struct CCombatRenderer{unsigned char Prefix[0x58];ScaleController*Controller;unsigned char Middle[0x124];ScaleResource*Primary;ScaleResource*Secondary;unsigned char Tail[0x30];unsigned Mode,Setting;bool SetRenderScale(unsigned);};
+00c3f110	- bool CCombatRenderer::SetRenderScale(unsigned mode){
+00c3f110	-  unsigned setting;
+00c3f110	-  switch(mode){
+00c3f110	-  case 1:Mode=1;setting=2;break;
+00c3f110	-  case 4:Mode=4;setting=2;break;
+00c3f110	-  case 8:Mode=8;setting=4;break;
+00c3f110	-  case 64:case 128:Mode=64;setting=6;break;
+00c3f110	-  default:Mode=64;setting=6;break;
+00c3f110	-  if(Setting!=setting){Setting=setting;g_SalCaps.nSpeakers=setting;ScaleController*controller=Controller;controller->Setting=setting;controller->Recreate();Primary->Release();
+00c3f110	-  if(Secondary){Secondary->Release();if(!Secondary->CreateSecondary((void*)g_SalCaps.SWMixer.nFrameSamples))return false;}
+00c3f110	-  return Primary->Create(setting,(void*)g_SalCaps.SWMixer.nFrameSamples);
+00c3f110	-  return true;
+00c3f110	+ // CSalPlatform::SetSWOutputConfig(COUTPUTCONFIG config) -- take an output configuration for the software mixer (headphones and stereo two channels, quad four, 5.1, 7.1 and all others six, as 5.1); when the number of channels changes, tell the capability record and the mixer and make the buffers of the reverb output and of the output anew
+00c3f110	+ // Leaf: ?SetSWOutputConfig@CSalPlatform@@AAE_NW4COUTPUTCONFIG@@@Z
+00c3f110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3F110.
+00c3f110	+ // Library: the older GameCODA fork in Fable.exe. The class, its members and the callees are the SDK's (CODAApiDbg.lib, SalPlatform.obj); SDK 2.10 has
+00c3f110	+ //   only the form without argument (0x00C3F710, the caller), so this overload's name is descriptive.
+00c3f110	+ // Callees, all virtual: CSalMixer::Reset (slot 1, through the inline SetOutputChannels), CSalOutput::ReleaseBuffer (slot 5), CreateReverbBuffer (slot 4)
+00c3f110	+ //   and CreateBuffer (slot 3).
+00c3f110	+ // Shape: the 5.1 / 7.1 cases and the default have the same text and the same code (one block at 0x00C3F15F), but Fable.exe's jump table 0x00C3F1E4 has an
+00c3f110	+ //   entry of its own for them: they are written apart.
+00c3f110	+ bool CSalPlatform::SetSWOutputConfig(COUTPUTCONFIG config)
+00c3f110	+     unsigned int nChannels;
+00c3f110	+     switch (config) {
+00c3f110	+     case C_OUTPUT_HEADPHONES:
+00c3f110	+         m_SWOutputConfig = C_OUTPUT_HEADPHONES;
+00c3f110	+         nChannels = 2;
+00c3f110	+         break;
+00c3f110	+     case C_OUTPUT_STEREO:
+00c3f110	+         m_SWOutputConfig = C_OUTPUT_STEREO;
+00c3f110	+         nChannels = 2;
+00c3f110	+         break;
+00c3f110	+     case C_OUTPUT_QUAD:
+00c3f110	+         m_SWOutputConfig = C_OUTPUT_QUAD;
+00c3f110	+         nChannels = 4;
+00c3f110	+         break;
+00c3f110	+     case C_OUTPUT_5POINT1:
+00c3f110	+     case C_OUTPUT_7POINT1:
+00c3f110	+         m_SWOutputConfig = C_OUTPUT_5POINT1;
+00c3f110	+         nChannels = 6;
+00c3f110	+         break;
+00c3f110	+     default:
+00c3f110	+         m_SWOutputConfig = C_OUTPUT_5POINT1;
+00c3f110	+         nChannels = 6;
+00c3f110	+         break;
+00c3f110	+     if (m_nSWOutputChannels != nChannels) {
+00c3f110	+         m_nSWOutputChannels = nChannels;
+00c3f110	+         g_SalCaps.nSpeakers = nChannels;
+00c3f110	+         m_pMixer->SetOutputChannels(nChannels);
+00c3f110	+         m_pOutputStream->ReleaseBuffer();
+00c3f110	+         if (m_pReverbOutputStream) {
+00c3f110	+             m_pReverbOutputStream->ReleaseBuffer();
+00c3f110	+             if (!m_pReverbOutputStream->CreateReverbBuffer(g_SalCaps.SWMixer.nFrameSamples))
+00c3f110	+                 return false;
+00c3f110	+         return m_pOutputStream->CreateBuffer(nChannels, g_SalCaps.SWMixer.nFrameSamples);
+00c3f110	+     return true;
+00c3f280	- // CAudioOutput_00c3f280::GetFallbackSpeakerMode(long mode) -- next speaker mode to try when `mode` cannot be opened: 1, 2 and 4 fall back to 0 (give up), 8 to 4, 64 to 8, 128 to 64, anything else to 128
+00c3f280	- // Leaf: ?GetFallbackSpeakerMode@CAudioOutput_00c3f280@@
+00c3f280	+ // CSalPlatform::GetFallbackOutputConfig(COUTPUTCONFIG config) -- the next output configuration to try when this one cannot be opened: 7.1 to 5.1 to quad to stereo, then none; headphones and mono have none; any other value starts at 7.1
+00c3f280	+ // Leaf: ?GetFallbackOutputConfig@CSalPlatform@@AAE?AW4COUTPUTCONFIG@@W42@@Z
+00c3f280	- // Library: libpk audio output (no PDB/RTTI); descriptive names. Single caller 0x00C3F710: `for (m = current; m; m =
+00c3f280	- //   GetFallbackSpeakerMode(m)) if (TryOpen(m)) return true;` (0x00C3F110 opens a mode). The values pair with
+00c3f280	- //   ApplySpeakerMode 0x00C3D710 (0 none, 8 quad, 64 5.1, 128 7.1). The manifest's "Render_QualityLevelAdjustment" is
+00c3f280	- //   propagated.
+00c3f280	- // Jump table (checked by hand against the retail bytes): index 0 -> `xor eax,eax` (cases 1, 2, 4), 1 -> 4 (case 8),
+00c3f280	+ // Library: the older GameCODA fork in Fable.exe; SDK 2.10 has no such function, so the name is descriptive. Its single caller is
+00c3f280	+ //   SetSWOutputConfig() 0x00C3F710, whose name and class come from the SDK (CODAApi.lib, SalPlatform.obj).
+00c3f280	+ // Jump table (checked by hand against Fable.exe): index 0 -> `xor eax,eax` (cases 1, 2, 4), 1 -> 4 (case 8),
+00c3f280	- struct CAudioOutput_00c3f280 {
+00c3f280	-     long GetFallbackSpeakerMode(long mode);
+00c3f280	- long CAudioOutput_00c3f280::GetFallbackSpeakerMode(long mode)
+00c3f280	+ COUTPUTCONFIG CSalPlatform::GetFallbackOutputConfig(COUTPUTCONFIG config)
+00c3f280	-     switch (mode) {
+00c3f280	-     case 1:
+00c3f280	-     case 2:
+00c3f280	-     case 4:
+00c3f280	-         return 0;
+00c3f280	-     case 8:
+00c3f280	-         return 4;
+00c3f280	-     case 64:
+00c3f280	-         return 8;
+00c3f280	-     case 128:
+00c3f280	-         return 64;
+00c3f280	+     switch (config) {
+00c3f280	+     case C_OUTPUT_HEADPHONES:
+00c3f280	+     case C_OUTPUT_MONO:
+00c3f280	+     case C_OUTPUT_STEREO:
+00c3f280	+         return C_OUTPUT_NONE;
+00c3f280	+     case C_OUTPUT_QUAD:
+00c3f280	+         return C_OUTPUT_STEREO;
+00c3f280	+     case C_OUTPUT_5POINT1:
+00c3f280	+         return C_OUTPUT_QUAD;
+00c3f280	+     case C_OUTPUT_7POINT1:
+00c3f280	+         return C_OUTPUT_5POINT1;
+00c3f280	-         return 128;
+00c3f280	+         return C_OUTPUT_7POINT1;
+00c3f710	- // CCombatRenderer::SetRenderScaleWithFallback() -- try the configured scale and each fallback until one applies; with no configuration, scale 4
+00c3f710	+ // CSalPlatform::SetSWOutputConfig() -- set the software mixer up for the speakers the system reports, or for the next smaller configuration that opens; stereo when there is no output configuration object
+00c3f710	+ // Leaf: ?SetSWOutputConfig@CSalPlatform@@AAE_NXZ
+00c3f710	- // Callees: CCombatRenderer::SetRenderScale(long) @ 0x00C3F110 (bool; manifest "CCombatRenderer_SetRenderScale" is a
+00c3f710	- // placeholder label), CCombatRenderer::GetFallbackRenderScale(long) @ 0x00C3F280 (long, 0 ends the chain; the
+00c3f710	- // manifest's "Render_QualityLevelAdjustment" is a placeholder). The configuration object is the pointer at
+00c3f710	- // +0x188 whose +4 is the first scale. No PDB layout exists for CCombatRenderer (local model).
+00c3f710	- // Shape: `if (!config) return SetRenderScale(4);` passes the callee's al straight through (`call ; pop edi ;
+00c3f710	- // ret`); the loop `for (scale = first; scale; scale = Fallback(scale)) if (Set(scale)) return true; return false;`
+00c3f710	- // with `mov al,1` / `xor al,al` tails.
+00c3f710	- struct CRenderScaleConfig {
+00c3f710	-     unsigned char _pad[4];
+00c3f710	-     long m_firstScale;                          // +0x04
+00c3f710	+ // Name: SDK 2.10 (CODAApi.lib, SalPlatform.obj). The two callees exist only in the older fork (descriptive names):
+00c3f710	+ //   SetSWOutputConfig(COUTPUTCONFIG) @ 0x00C3F110, GetFallbackOutputConfig(COUTPUTCONFIG) @ 0x00C3F280 (0 ends the chain).
+00c3f710	+ // Shape: `if (!config) return SetSWOutputConfig(C_OUTPUT_STEREO);` passes the callee's al straight through (`call ; pop edi ;
+00c3f710	+ // ret`); the loop has `mov al,1` / `xor al,al` tails.
+00c3f710	- struct CCombatRenderer {
+00c3f710	-     unsigned char _pad[0x188];
+00c3f710	-     CRenderScaleConfig* m_pScaleConfig;         // +0x188
+00c3f710	-     bool SetRenderScale(long scale);            // 0x00C3F110
+00c3f710	-     long GetFallbackRenderScale(long scale);    // 0x00C3F280
+00c3f710	-     bool SetRenderScaleWithFallback();
+00c3f710	- bool CCombatRenderer::SetRenderScaleWithFallback()
+00c3f710	+ bool CSalPlatform::SetSWOutputConfig()
+00c3f710	-     CRenderScaleConfig* config = m_pScaleConfig;
+00c3f710	-     if (config != 0) {                           // the loop is the fall-through block, the null case sits last
+00c3f710	-         long scale = config->m_firstScale;
+00c3f710	-         while (scale != 0) {
+00c3f710	-             if (SetRenderScale(scale))
+00c3f710	+     if (m_pOutputConfig != 0) {                   // the loop is the fall-through block, the null case sits last
+00c3f710	+         COUTPUTCONFIG config = m_pOutputConfig->Get();
+00c3f710	+         while (config != C_OUTPUT_NONE) {
+00c3f710	+             if (SetSWOutputConfig(config))
+00c3f710	-             scale = GetFallbackRenderScale(scale);
+00c3f710	+             config = GetFallbackOutputConfig(config);
+00c3f710	-     return SetRenderScale(4);
+00c3f710	+     return SetSWOutputConfig(C_OUTPUT_STEREO);
+00c44b80	- // CAmbientEmitter::ReleaseSounds() -- empty the emitter's sound list (+0x50): take the first sound, remove it from the list and hand it back to the sound bank (one reference dropped, deleted at zero), until the list is empty
+00c44b80	+ // CAmbientEmitter::ReleaseSounds() -- empty the emitter's sound list (+0x50): take the first sound, remove it from the list and hand it back to the resource registry (one reference dropped, deleted at zero), until the list is empty
+00c44b80	- //   and the bank's Release 0x00C2A600 (bank = zone +0 -> scene +0 -> bank +0).
+00c44b80	+ //   and the registry's ReleaseSound 0x00C2A600 (registry = World +0 -> m_pCursor +0 -> World).
+00c44b80	- class CPKList {                             // libpk list base (slots 5.. 0x00C2AD20..: forward to the implementation at +4)
+00c44b80	-     void* m_pImpl;                          // +0x04
+00c44b80	- template <class T>
+00c44b80	- class PKCTRList : public CPKList {          // PKCTRList.h (vtable 0x012B7CE8 for the sound list)
+00c44b80	-     T* GetFirst() { return (T*)GetHead(); }
+00c44b80	-     void RemoveItem(T* item) { Remove(item); }
+00c44b80	-     void AddItem(T* item) { Add(item); }
+00c44b80	-     unsigned char m_impl[0x28];             // +0x08
+00c44b80	- class CClock {
+00c44b80	-     unsigned long GetTime() const;          // 0x00C2D0F0
+00c44b80	- struct CSoundSystem {
+00c44b80	-     unsigned char m_pad[0x70];
+00c44b80	-     CClock        m_clock;                  // +0x70
+00c44b80	- class CSoundBank {
+00c44b80	-     CSoundSystem* m_pSystem;                // +0x00
+00c44b80	-     unsigned char m_pad04[0xcd - 4];
+00c44b80	-     bool          m_bMuted;                 // +0xcd
+00c44b80	-     void Release(CSoundResource* sound);    // 0x00C2A600: drop a reference, delete at zero
+00c44b80	-     CSoundResource* Acquire(unsigned long id);  // 0x00C2A3D0
+00c44b80	- struct CAmbientScene {
+00c44b80	-     CSoundBank* m_pBank;                    // +0x00
+00c44b80	- struct CAmbientZone {
+00c44b80	-     CAmbientScene* m_pScene;                // +0x00
+00c44b80	- class CAmbientEvent {
+00c44b80	-     void*         m_vptr;
+00c44b80	-     unsigned long m_time;                   // +0x04 due time
+00c44b80	-     void Trigger(CAmbientEmitter* emitter);     // 0x00C61D10
+00c44b80	-     void Reschedule(CAmbientEmitter* emitter);  // 0x00C61CA0: pick the next time, re-add to the emitter's +0x20 list
+00c44b80	- template <class T>
+00c44b80	- struct CPtrArray {
+00c44b80	-     T*            m_data;                   // +0
+00c44b80	-     unsigned long m_capacity;               // +4
+00c44b80	-     unsigned long m_count;                  // +8
+00c44b80	- struct CSoundSet {
+00c44b80	-     unsigned long m_header[2];
+00c44b80	-     CPtrArray<unsigned long> m_soundIds;    // +0x08
+00c44b80	- struct CAmbientDef {
+00c44b80	-     unsigned long m_words[2];
+00c44b80	-     CSoundSet*    m_pSounds;                // +0x08
+00c44b80	- class CAmbientEmitter {
+00c44b80	-     CAmbientZone* m_pZone;                  // +0x00
+00c44b80	-     CAmbientDef*  m_pDef;                   // +0x04
+00c44b80	-     unsigned char m_pad08[0x20 - 8];
+00c44b80	-     PKCTRList<CAmbientEvent>  m_events;     // +0x20 time-ordered pending events
+00c44b80	-     PKCTRList<CSoundResource> m_sounds;     // +0x50 sounds held by the emitter
+00c44b80	-     unsigned char m_pad80[0x8c - 0x80];
+00c44b80	-     CSoundBank* GetBank() const { return m_pZone->m_pScene->m_pBank; }
+00c44b80	-     void ReleaseSounds();
+00c44b80	-     while ((sound = m_sounds.GetFirst()) != 0) {
+00c44b80	-         m_sounds.RemoveItem(sound);
+00c44b80	-         GetBank()->Release(sound);
+00c44b80	+     while ((sound = Sounds.GetFirst()) != 0) {
+00c44b80	+         Sounds.Remove(sound);
+00c44b80	+         World->m_pCursor->World->ReleaseSound(sound);
+00c44ce0	- // CAmbientEmitter::AcquireSounds() -- fill the emitter's sound list (+0x50) from its definition: for every sound id of the definition's sound set, acquire the sound from the bank and add it to the list
+00c44ce0	+ // CAmbientEmitter::AcquireSounds() -- fill the emitter's sound list (+0x50) from its definition: for every endless driver of the definition's driver group, acquire the sound of that number from the resource registry and add it to the list
+00c44ce0	- // Layout: definition +4 -> sound set +8 -> a pointer array {data, capacity, count} at its +8 (agent 434's CPtrArray).
+00c44ce0	- // Callees: the bank's Acquire 0x00C2A3D0, the list's virtual Add (slot 9).
+00c44ce0	- // Shape: needs /Oa and the id read through the array's by-value GetAt inline (or into a named local): then the id
+00c44ce0	- //   load and its push come before the zone -> scene -> bank loads (`mov edx,[ebp] ; push eax ; mov eax,[edx] ; mov
+00c44ce0	- //   ecx,[eax]`); a direct `ids.m_data[i]` argument schedules the chain first. Count and data are re-read every pass.
+00c44ce0	- class CPKList {                             // libpk list base (slots 5.. 0x00C2AD20..: forward to the implementation at +4)
+00c44ce0	-     void* m_pImpl;                          // +0x04
+00c44ce0	- template <class T>
+00c44ce0	- class PKCTRList : public CPKList {          // PKCTRList.h (vtable 0x012B7CE8 for the sound list)
+00c44ce0	-     T* GetFirst() { return (T*)GetHead(); }
+00c44ce0	-     void RemoveItem(T* item) { Remove(item); }
+00c44ce0	-     void AddItem(T* item) { Add(item); }
+00c44ce0	-     unsigned char m_impl[0x28];             // +0x08
+00c44ce0	- class CClock {
+00c44ce0	-     unsigned long GetTime() const;          // 0x00C2D0F0
+00c44ce0	- struct CSoundSystem {
+00c44ce0	-     unsigned char m_pad[0x70];
+00c44ce0	-     CClock        m_clock;                  // +0x70
+00c44ce0	- class CSoundBank {
+00c44ce0	-     CSoundSystem* m_pSystem;                // +0x00
+00c44ce0	-     unsigned char m_pad04[0xcd - 4];
+00c44ce0	-     bool          m_bMuted;                 // +0xcd
+00c44ce0	-     void Release(CSoundResource* sound);    // 0x00C2A600: drop a reference, delete at zero
+00c44ce0	-     CSoundResource* Acquire(unsigned long id);  // 0x00C2A3D0
+00c44ce0	- struct CAmbientScene {
+00c44ce0	-     CSoundBank* m_pBank;                    // +0x00
+00c44ce0	- struct CAmbientZone {
+00c44ce0	-     CAmbientScene* m_pScene;                // +0x00
+00c44ce0	- class CAmbientEvent {
+00c44ce0	-     void*         m_vptr;
+00c44ce0	-     unsigned long m_time;                   // +0x04 due time
+00c44ce0	-     void Trigger(CAmbientEmitter* emitter);     // 0x00C61D10
+00c44ce0	-     void Reschedule(CAmbientEmitter* emitter);  // 0x00C61CA0: pick the next time, re-add to the emitter's +0x20 list
+00c44ce0	- template <class T>
+00c44ce0	- struct CPtrArray {
+00c44ce0	-     T*            m_data;                   // +0
+00c44ce0	-     unsigned long m_capacity;               // +4
+00c44ce0	-     unsigned long m_count;                  // +8
+00c44ce0	-     T GetAt(unsigned long index) const { return m_data[index]; }
+00c44ce0	- struct CSoundSet {
+00c44ce0	-     unsigned long m_header[2];
+00c44ce0	-     CPtrArray<unsigned long> m_soundIds;    // +0x08
+00c44ce0	- struct CAmbientDef {
+00c44ce0	-     unsigned long m_words[2];
+00c44ce0	-     CSoundSet*    m_pSounds;                // +0x08
+00c44ce0	- class CAmbientEmitter {
+00c44ce0	-     CAmbientZone* m_pZone;                  // +0x00
+00c44ce0	-     CAmbientDef*  m_pDef;                   // +0x04
+00c44ce0	-     unsigned char m_pad08[0x20 - 8];
+00c44ce0	-     PKCTRList<CAmbientEvent>  m_events;     // +0x20 time-ordered pending events
+00c44ce0	-     PKCTRList<CSoundResource> m_sounds;     // +0x50 sounds held by the emitter
+00c44ce0	-     unsigned char m_pad80[0x8c - 0x80];
+00c44ce0	-     CSoundBank* GetBank() const { return m_pZone->m_pScene->m_pBank; }
+00c44ce0	-     void AcquireSounds();
+00c44ce0	+ // Layout: the definition's driver group (+8) keeps the drivers with an endless loop in the array {data, capacity, count} at its +8.
+00c44ce0	+ // Callees: the registry's AcquireSound 0x00C2A3D0, the list's virtual Add (slot 9).
+00c44ce0	+ // Shape: needs /Oa, the number through the array's inline GetAt and the registry and the sound in named locals: then the number is loaded and pushed before
+00c44ce0	+ //   the World -> m_pCursor -> World loads end (`mov edx,[ebp] ; push eax ; mov eax,[edx] ; mov ecx,[eax]`). Count and data are read again in every pass.
+00c44ce0	-     CPtrArray<unsigned long>& ids = m_pDef->m_pSounds->m_soundIds;
+00c44ce0	-     for (unsigned long i = 0; i < ids.m_count; ++i)
+00c44ce0	-         m_sounds.AddItem(GetBank()->Acquire(ids.GetAt(i)));
+00c44ce0	+     CPtrArray<CBlendEntry*>& drivers = Definition->Drivers->m_loopingDrivers;       // CDriver* in truth (libpk/CDriverGroup.h); a sound is known by the word of its driver
+00c44ce0	+     for (unsigned long i = 0; i < drivers.m_count; ++i) {
+00c44ce0	+         CResourceRegistry* registry = World->m_pCursor->World;
+00c44ce0	+         CSoundResource* sound = registry->AcquireSound(reinterpret_cast<unsigned int>(drivers.GetAt(i)));
+00c44ce0	+         Sounds.Add(sound);
+00c458a0	- // CFalloffTable_00c458a0::ApplyFalloff(CFalloffCurve& curve) -- replace the first float of each of the eight 0x1c-byte entries at +0x18 with the curve's falloff of it
+00c458a0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C458A0, length 38 bytes.
+00c458a0	- // Callees: the curve's Calculate @ 0x00C1BDA0 (on the curve, the float by value, a float result in st0: the manifest label "Render_CalculateAlphaFalloff").
+00c458a0	- // Shape: a counted loop (`mov edi,8 ; ... ; dec edi ; jne`) over the entry pointer in esi (`add esi,1Ch`), the result stored with `fstp dword ptr [esi]`; the
+00c458a0	- // loop head is aligned with `nop`. The chunk label "CEngineResourceManager::UnloadShaderCode" is propagated; the class is named by address.
+00c458a0	- struct CFalloffCurve_00c1bda0 {
+00c458a0	-     float Calculate(float value);                  // 0x00C1BDA0
+00c458a0	+ // CAmbientCube::ApplyFalloff(const CFloatPair& distances) -- each corner's closest listener distance becomes the attenuation at that distance
+00c458a0	+ // Leaf: ?ApplyFalloff@CAmbientCube@@QAEXABUCFloatPair@@@Z
+00c458a0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C458A0, length 40 bytes.
+00c458a0	+ // Name: descriptive (libpk has no PDB or RTTI). ResetDistances 0x00C457E0 and UpdateLevel 0x00C45980 of the same class stand beside it; the only caller is
+00c458a0	+ //   CResourceWorld::ApplyFalloff 0x00C36210. The catalog label "CEngineResourceManager::UnloadShaderCode" is propagated.
+00c458a0	+ // Callee: CFloatPair::GetAttenuation 0x00C1BDA0, once for each corner.
+00c458a0	+ // Shape: a counted loop (`mov edi,8 ; ... ; dec edi ; jne`) over the running address in esi (`add esi,1Ch`); the loop head is aligned with `nop`.
+00c458a0	- struct SFalloffEntry { float m_value; unsigned char _rest[0x18]; };   // 0x1c bytes
+00c458a0	+ void CAmbientCube::ApplyFalloff(const CFloatPair& distances)
+00c458a0	+     for (int i = 0; i < 8; ++i)
+00c458a0	+         m_apexes[i].m_minDistance = distances.GetAttenuation(m_apexes[i].m_minDistance);
+00c458a0	- struct CFalloffTable_00c458a0 {
+00c458a0	-     unsigned char _pad[0x18];
+00c458a0	-     SFalloffEntry m_entries[8];                    // +0x18
+00c458a0	-     void ApplyFalloff(CFalloffCurve_00c1bda0& curve);
+00c458a0	- void CFalloffTable_00c458a0::ApplyFalloff(CFalloffCurve_00c1bda0& curve)
+00c458a0	-     for (long i = 0; i < 8; ++i)
+00c458a0	-         m_entries[i].m_value = curve.Calculate(m_entries[i].m_value);
+00c47f10	- // CASyncDecoder::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, user data} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, user data}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, unit size} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
+00c47f10	+ // CASyncDecoder::Run() -- the asynchronous decoder thread's request loop: take each 0x40-byte request from the +0x18 mailbox and serve it by type -- (2) close: delete the decoded stream and acknowledge; (3) seek: seek the stream, answer {ok, position, user data} (not ok without a stream or on a negative position); (4) read: read the frame's samples into it through a 16-bit sample cursor, store the count read (0 on error) and answer {frame, position, user data}; (1) open: create the decompressed stream from the request's opener, name and segment, answer {ok, channels, rate, length in frames} (deleting the stream when any is invalid); (5) exit: note the reply queue -- until an exit arrives, then acknowledge it
+00c47f10	- // Identity: libpk .\CASyncDecoder.cpp: slot 5 of the decoder vtable 0x012B8020 (the landed ctor 0x00C48640 names the class
+00c47f10	+ // Identity: libpk .\CASyncDecoder.cpp: slot 0 of the class table 0x012B8034 (the landed ctor 0x00C48640 names the class
+00c47f10	- // Callees: CMailbox_00c48860::Take 0x00C48860 (by-value result; landed with a one-word result type); the request views
+00c47f10	- //   0x00C47EB0 (+4) / 0x00C47EC0 (+0x20) / 0x00C47ED0 (+0x24) / 0x00C47EE0 (+0x34) / 0x00C47EF0 (+0x3C) (landed under five
+00c47f10	- //   per-caller SActionRequest_* spellings: one class here); the reply queues' posts 0x00C48A00 / 0x00C48AA0 / 0x00C48B40 /
+00c47f10	- //   0x00C48BE0 / 0x00C48C80 (landed spellings); CPKDecompressedStream ctor 0x00C62920 (landed as CAudioStreamOwner_00c62920:
+00c47f10	- //   the same 0x14-byte class whose dtor 0x00C62750 and Seek 0x00C626A0 are landed as CPKDecompressedStream; NAME_FIXES),
+00c47f10	+ // Callees: CDecoderRequestMailbox::Take 0x00C48860 (by-value result; landed with a one-word result type); the views of the request
+00c47f10	+ //   0x00C47EB0 (+4) / 0x00C47EC0 (+0x20) / 0x00C47ED0 (+0x24) / 0x00C47EE0 (+0x34) / 0x00C47EF0 (+0x3C); the reply queues' posts 0x00C48A00 / 0x00C48AA0 / 0x00C48B40 /
+00c47f10	+ //   0x00C48BE0 / 0x00C48C80 (landed spellings); CPKDecompressedStream ctor 0x00C62920, dtor 0x00C62750, Seek 0x00C626A0,
+00c47f10	- //   0x00C491D0; the request's name pointer copy ctor 0x00C16900, Get 0x00C168A0, dtor 0x00C167C0; new 0x00BFEA1A / delete
+00c47f10	+ //   0x00C491D0; the name's copy constructor 0x00C16900, operator unsigned short* 0x00C168A0 and destructor 0x00C167C0; new 0x00BFEA1A / delete
+00c47f10	- //   (libpk/IAudioStream.h, the CreateDecoderStream argument the ctor forwards). So the request's name is a wide string (Get
+00c47f10	- //   0x00C168A0 returns const unsigned short*). Was IStreamOpener_00c62920 / const char* / SStreamSegment.
+00c47f10	+ //   (libpk/IAudioStream.h, the CreateDecoderStream argument the ctor forwards). So the request's name is a wide string (0x00C168A0). Was IStreamOpener_00c62920 / const char* / SStreamSegment.
+00c47f10	- struct CIntelligentPointer_00c16900 {                       // 8 bytes
+00c47f10	-     void* m_p0;
+00c47f10	-     void* m_p4;
+00c47f10	-     CIntelligentPointer_00c16900(const CIntelligentPointer_00c16900& other);   // 0x00C16900
+00c47f10	-     ~CIntelligentPointer_00c16900();                        // 0x00C167C0
+00c47f10	-     const unsigned short* Get() const;                      // 0x00C168A0
+00c47f10	- class C16BitSamplePtr { public:
+00c47f10	-     short* m_pSamples;
+00c47f10	-     long   m_channels;
+00c47f10	-     C16BitSamplePtr(short* pSamples, long channels);        // 0x00C62A50
+00c47f10	-     ~C16BitSamplePtr();                                     // 0x00C62A20
+00c47f10	- struct CCodaFrame {
+00c47f10	-     unsigned long m_channels;                               // +0x00
+00c47f10	-     unsigned long m_samples;                                // +0x04
+00c47f10	-     unsigned long m_validSamples;                           // +0x08
+00c47f10	+ class CCodaFrame { public:                                  // libpk/CCodaFrameStreamer.h has it, but does not compile beside libpk/IAudioStream.h: each wants another form of PKCMailbox
+00c47f10	+     unsigned long m_channels, m_capacity, m_samples;        // +0x00
+00c47f10	- class CPKDecompressedStream { public:                      // 0x14 bytes
+00c47f10	-     unsigned char _body[0x14];
+00c47f10	-     CPKDecompressedStream(PKCFileManager* opener, const unsigned short* name, const PKCBufferedReaderParams& segment);   // 0x00C62920
+00c47f10	-     ~CPKDecompressedStream();                               // 0x00C62750
+00c47f10	-     long Seek(long mode, float amount, long userData);      // 0x00C626A0
+00c47f10	-     long GetPosition();                                     // 0x00C62780
+00c47f10	-     long Read(C16BitSamplePtr* dst, unsigned long samples); // 0x00C62790
+00c47f10	-     long GetUnitSize();                                     // 0x00C628A0
+00c47f10	-     long GetUserData();                                     // 0x00C628C0
+00c47f10	-     long GetRate();                                         // 0x00C628D0
+00c47f10	-     long GetChannels();                                     // 0x00C628F0
+00c47f10	- struct SOpenArgs {                                          // the request viewed from +4
+00c47f10	-     PKCFileManager*              m_opener;                 // +0x00
+00c47f10	-     PKCBufferedReaderParams      m_segment;                 // +0x04
+00c47f10	-     CIntelligentPointer_00c16900 m_name;                    // +0x10
+00c47f10	-     CDecoderOpenReplyMailbox*      m_reply;                   // +0x18
+00c47f10	- struct SSeekArgs { long m_mode; float m_amount; long m_userData; CDecoderSeekReplyMailbox* m_reply; };
+00c47f10	- struct SReadArgs { CCodaFrame* m_frame; CDecoderReadReplyMailbox* m_reply; };
+00c47f10	- struct SDecoderRequest {                                    // 0x40 bytes
+00c47f10	-     long                         m_type;                    // +0x00
+00c47f10	-     unsigned char                _04[0x10];
+00c47f10	-     CIntelligentPointer_00c16900 m_name;                    // +0x14
+00c47f10	-     unsigned char                _1c[0x40 - 0x1c];
+00c47f10	-     SOpenArgs& OpenArgs();                                  // 0x00C47EB0 (+0x04)
+00c47f10	-     CDecoderCloseReplyMailbox*& CloseReply();                  // 0x00C47EC0 (+0x20)
+00c47f10	-     SSeekArgs& SeekArgs();                                  // 0x00C47ED0 (+0x24)
+00c47f10	-     SReadArgs& ReadArgs();                                  // 0x00C47EE0 (+0x34)
+00c47f10	-     CDecoderExitReplyMailbox*& ExitReply();                   // 0x00C47EF0 (+0x3c)
+00c47f10	- struct CMailbox_00c48860 {
+00c47f10	-     SDecoderRequest Take();                                 // 0x00C48860
+00c47f10	- struct SOpenReply { bool m_ok; long m_channels; long m_rate; long m_unitSize; };
+00c47f10	+ struct SOpenReply { bool m_ok; long m_channels; long m_rate; long m_length; };
+00c47f10	- class CASyncDecoder { public:
+00c47f10	-     unsigned char     _pad04[0x18 - 4];
+00c47f10	-     CMailbox_00c48860 m_requests;                           // +0x18
+00c47f10	-         SDecoderRequest request = m_requests.Take();
+00c47f10	+         SDecoderMessage request = m_requests.Take();
+00c47f10	-                 read = stream->Read(&dst, args.m_frame->m_samples);
+00c47f10	+                 read = stream->Read(&dst, args.m_frame->m_capacity);
+00c47f10	-             args.m_frame->m_validSamples = read < 0 ? 0 : read;
+00c47f10	+             args.m_frame->m_samples = read < 0 ? 0 : read;
+00c47f10	-             stream = new CPKDecompressedStream(args.m_opener, args.m_name.Get(), args.m_segment);
+00c47f10	+             stream = new CPKDecompressedStream(args.m_opener, args.m_name, reinterpret_cast<const PKCBufferedReaderParams&>(args.m_segment));
+00c47f10	-             long unitSize = stream->GetUnitSize();
+00c47f10	+             long length = stream->GetLength();
+00c47f10	-             if (channels >= 1 && rate >= 1 && unitSize >= 0) {
+00c47f10	+             if (channels >= 1 && rate >= 1 && length >= 0) {
+00c47f10	-                 reply.m_unitSize = unitSize;
+00c47f10	+                 reply.m_length = length;
+00c547d0	- // CStereoWidener::Process(long* left, long* right) -- widen a stereo pair of 128-sample mix accumulators: each channel gets a low-passed, inverted copy of the other channel's output from ten samples earlier (one-pole filter y += (-335 y - 258 x) / 4096 over a ten-sample history per channel)
+00c547d0	- // Leaf: ?Process@CStereoWidener@@QAEXPAJ0@Z
+00c547d0	+ // CSalXTC::Process(int* pLeft, int* pRight) -- cross-talk canceller for a stereo pair of 128-sample mix accumulators: each channel gets a low-passed, inverted copy of the other channel's output from ten samples earlier (one-pole filter y += (-335 y - 258 x) / 4096 over a ten-sample history per channel)
+00c547d0	+ // Leaf: ?Process@CSalXTC@@QAEXPAH0@Z
+00c547d0	- //   32 trips, the trip count homed in the dead `left` slot).
+00c547d0	- // Identity (descriptive; libpk software mixer, no PDB / RTTI): the 0x8C-byte filter objects the output device keeps at +0x5C
+00c547d0	- //   (front pair) and +0xE8 (rear pair), cleared and run by the landed 0x00C3E800 on the mixer's channel buffers (which binds the
+00c547d0	- //   address as ?Process@CLevelMeter_00c3e800@@QAEXJJ@Z: the arguments are the accumulators, and the body writes them, so it is a
+00c547d0	- //   filter, not a meter: NAME_FIXES). The catalog's "Audio_MixStereoSamples" is a propagated description.
+00c547d0	- // Layout (retail code): two 16-word histories (+0x00 left output, +0x40 right output; ten words used), the two filter states
+00c547d0	- //   +0x80 / +0x84, the history index +0x88 (wraps at 10).
+00c547d0	- // Shape: every member is re-read after each store through left / right (they may alias the object).
+00c547d0	- class CStereoWidener {                          // 0x8C bytes
+00c547d0	-     long          m_history[2][16];             // +0x00 left, +0x40 right (ten samples used)
+00c547d0	-     long          m_filter[2];                  // +0x80 / +0x84
+00c547d0	-     unsigned long m_index;                      // +0x88
+00c547d0	-     void Process(long* left, long* right);
+00c547d0	+ //   32 trips, the trip count homed in the dead `pLeft` slot).
+00c547d0	+ // Name and layout: SDK 2.10 (CODAApi.lib and CODAApiDbg.lib, SalXTC.obj): class CSalXTC, 0x8C bytes, one XtcState: bufLeft +0x00, bufRight +0x40 (sixteen
+00c547d0	+ //   words, ten used), aLeft +0x80, aRight +0x84, index +0x88 (wraps at 10). CSalPlatform::ProcessXtc 0x00C3E800 runs its two objects on the
+00c547d0	+ //   buffers of the mixer.
+00c547d0	+ // Shape: every member is re-read after each store through pLeft / pRight (they may alias the object).
+00c547d0	- void CStereoWidener::Process(long* left, long* right)
+00c547d0	+ void CSalXTC::Process(int* pLeft, int* pRight)
+00c547d0	-         m_filter[0] += (m_filter[0] * -335 - m_history[0][m_index] * 258) >> 12;
+00c547d0	-         m_filter[1] += (m_filter[1] * -335 - m_history[1][m_index] * 258) >> 12;
+00c547d0	-         left[i] += m_filter[1];
+00c547d0	-         m_history[0][m_index] = left[i];
+00c547d0	-         right[i] += m_filter[0];
+00c547d0	-         m_history[1][m_index] = right[i];
+00c547d0	-         if (++m_index == 10)
+00c547d0	-             m_index = 0;
+00c547d0	+         m_xtc.aLeft += (m_xtc.aLeft * -335 - m_xtc.bufLeft[m_xtc.index] * 258) >> 12;
+00c547d0	+         m_xtc.aRight += (m_xtc.aRight * -335 - m_xtc.bufRight[m_xtc.index] * 258) >> 12;
+00c547d0	+         pLeft[i] += m_xtc.aRight;
+00c547d0	+         m_xtc.bufLeft[m_xtc.index] = pLeft[i];
+00c547d0	+         pRight[i] += m_xtc.aLeft;
+00c547d0	+         m_xtc.bufRight[m_xtc.index] = pRight[i];
+00c547d0	+         if (++m_xtc.index == 10)
+00c547d0	+             m_xtc.index = 0;
+00c62780	- // Leaf: ?GetMemberIfSet_00c62780@@YIPAXPAUS@@@Z
+00c62780	- // Name: GetMemberIfSet_00c62780 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c62780	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c62780	- //   <stem>_<address>; the stem (GetMemberIfSet) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c62780	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?DrawGetWorldMap@@YIPAXPAUS@@@Z was a shared catalog label, also
+00c62780	- //   defined at 0x00C628C0. Callers resolve through the alias table: they keep their spelling (?GetPosition@CPKDecompressedStream@@QAEJXZ), which only this address
+00c62780	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c62780	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: real name possible ?DrawGetWorldMap@CEditWorld@@MBEPBVCIDrawWorldMap@@XZ on ?DrawGetWorldMap@@YIPAXPAUS@@@Z.
+00c62780	- struct S { char pad[4]; void* f4; void* f8; };
+00c62780	- void* __fastcall GetMemberIfSet_00c62780(S* self){ if(!self->f4) return (void*)-1; return self->f8; }
+00c62780	+ // CPKDecompressedStream::GetPosition() -- the position in frames, -1 without a decoder
+00c62780	+ // Leaf: ?GetPosition@CPKDecompressedStream@@QAEJXZ
+00c62780	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C62780, 15 bytes.
+00c62780	+ // Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoder::Run 0x00C47F10 uses.
+00c62780	+ long CPKDecompressedStream::GetPosition()
+00c62780	+     if (!m_stream)
+00c62780	+         return -1;
+00c62780	+     return m_position;
+00c62790	- // CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames) -- decompress up to `frames` 16-bit frames into the destination, rewinding the decompressor while loops remain (m_userData: -1 forever, n > 0 counts down, 0 marks the stream finished); returns the frames read, 0 once finished, -1 on a decoder error or without a decompressor
+00c62790	- // Leaf: ?Read@CPKDecompressedStream@@
+00c62790	+ // CPKDecompressedStream::Read(C16BitSamplePtr* destination, unsigned long frames) -- decompress up to `frames` 16-bit frames into the destination, rewinding the decompressor while loops remain (m_userData: -1 forever, n > 0 counts down, 0 marks the stream finished); returns the frames read, 0 once finished, -1 on a decoder error or without a decompressor
+00c62790	+ // Leaf: ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+00c62790	- class C16BitSamplePtr {
+00c62790	-     short* m_pData;                                    // +0x00
+00c62790	-     long   m_channels;                                 // +0x04 shorts per frame
+00c62790	-     ~C16BitSamplePtr();                                // 0x00C62A20 (empty, out of line)
+00c62790	-     void Advance(long frames);                         // 0x00C62A30
+00c62790	- class CDecompressorInterface {
+00c62790	- class CPKDecompressedStream {
+00c62790	-     CPKSourceObject*        m_pSource;                 // +0x00
+00c62790	-     CDecompressorInterface* m_pDecompressor;           // +0x04
+00c62790	-     long                    m_position;                // +0x08
+00c62790	-     long                    m_userData;                // +0x0c loops left: -1 forever, 0 last pass
+00c62790	-     bool                    m_bFlag;                   // +0x10 finished
+00c62790	-     long Read(const C16BitSamplePtr& destination, long frames);
+00c62790	- long CPKDecompressedStream::Read(const C16BitSamplePtr& destination, long frames)
+00c62790	+ // SAudioBuffer (libpk/IAudioStream.h) is the decoders' view of the same two words: the samples and the channel count.
+00c62790	+ long CPKDecompressedStream::Read(C16BitSamplePtr* destination, unsigned long frames)
+00c62790	-     if (!m_pDecompressor)
+00c62790	+     if (!m_stream)
+00c62790	-     if (m_bFlag)
+00c62790	+     if (m_finished)
+00c62790	-     C16BitSamplePtr cursor(destination);
+00c62790	+     C16BitSamplePtr cursor(*destination);
+00c62790	-         long read = m_pDecompressor->Decode(cursor, frames);
+00c62790	+         long read = m_stream->Read(reinterpret_cast<SAudioBuffer*>(&cursor), frames);
+00c62790	-             m_position = m_pDecompressor->Seek(0, true);
+00c62790	+             m_position = m_stream->Seek(0, true);
+00c62790	-             m_bFlag = true;
+00c62790	+             m_finished = true;
+00c628a0	- // Leaf: ?ForwardToMemberVirtualIfSet_00c628a0@CAIBrain@@QAEHXZ
+00c628a0	- // Name: ForwardToMemberVirtualIfSet_00c628a0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c628a0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c628a0	- //   <stem>_<address>; the stem (ForwardToMemberVirtualIfSet) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c628a0	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ was a shared catalog label, also
+00c628a0	- //   defined at 0x00C628D0. Callers resolve through the alias table: they keep their spelling (?GetUnitSize@CPKDecompressedStream@@QAEJXZ), which only this address
+00c628a0	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c628a0	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CAIBrain on ?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ.
+00c628a0	- //   The class token CAIBrain is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c628a0	- // CAIBrain::GetCurrentStateGroupDebugText @ 0x00c628a0
+00c628a0	- // mov eax,[ecx+4]; test; jne L; or eax,-1; ret; L: mov ecx,[ecx+4]; mov eax,[ecx]; jmp [eax+N]
+00c628a0	- // If no active state group, return -1; else tail-call a virtual on it.
+00c628a0	- struct CStateGroup {
+00c628a0	- class CAIBrain { public: void *pad0; CStateGroup *m_group; int ForwardToMemberVirtualIfSet_00c628a0(); };
+00c628a0	- int CAIBrain::ForwardToMemberVirtualIfSet_00c628a0()
+00c628a0	+ // CPKDecompressedStream::GetLength() -- the length in frames that the decoder gives (its slot 1), -1 without a decoder
+00c628a0	+ // Leaf: ?GetLength@CPKDecompressedStream@@QAEJXZ
+00c628a0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C628A0, 19 bytes.
+00c628a0	+ // Name: descriptive (libpk has no PDB or RTTI), after the slot it hands on: 0x00C88620 returns ov_pcm_total, 0x00C73EB0 the sample rate times 3600.
+00c628a0	+ //   Its caller CASyncDecoder::Run 0x00C47F10 had GetUnitSize.
+00c628a0	+ long CPKDecompressedStream::GetLength()
+00c628a0	-     if (m_group == 0) return -1;
+00c628a0	-     return m_group->v1();
+00c628a0	+     if (!m_stream)
+00c628a0	+         return -1;
+00c628a0	+     return m_stream->GetLength();
+00c628c0	- // Leaf: ?GetMemberIfSet_00c628c0@@YIPAXPAUS@@@Z
+00c628c0	- // Name: GetMemberIfSet_00c628c0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c628c0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c628c0	- //   <stem>_<address>; the stem (GetMemberIfSet) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c628c0	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?DrawGetWorldMap@@YIPAXPAUS@@@Z was a shared catalog label, also
+00c628c0	- //   defined at 0x00C62780. Callers resolve through the alias table: they keep their spelling (?GetUserData@CPKDecompressedStream@@QAEJXZ), which only this address
+00c628c0	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c628c0	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: real name possible ?DrawGetWorldMap@CEditWorld@@MBEPBVCIDrawWorldMap@@XZ on ?DrawGetWorldMap@@YIPAXPAUS@@@Z.
+00c628c0	- struct S { char pad[4]; void* f4; char pad2[4]; void* f0c; };
+00c628c0	- void* __fastcall GetMemberIfSet_00c628c0(S* self){ if(!self->f4) return 0; return self->f0c; }
+00c628c0	+ // CPKDecompressedStream::GetUserData() -- the loops that are left, 0 without a decoder
+00c628c0	+ // Leaf: ?GetUserData@CPKDecompressedStream@@QAEJXZ
+00c628c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C628C0, 14 bytes.
+00c628c0	+ // Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoder::Run 0x00C47F10 uses.
+00c628c0	+ long CPKDecompressedStream::GetUserData()
+00c628c0	+     if (!m_stream)
+00c628c0	+         return 0;
+00c628c0	+     return m_userData;
+00c628d0	- // Leaf: ?ForwardToMemberVirtualIfSet_00c628d0@CAIBrain@@QAEHXZ
+00c628d0	- // Name: ForwardToMemberVirtualIfSet_00c628d0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c628d0	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c628d0	- //   <stem>_<address>; the stem (ForwardToMemberVirtualIfSet) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
+00c628d0	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ was a shared catalog label, also
+00c628d0	- //   defined at 0x00C628A0. Callers resolve through the alias table: they keep their spelling (?GetRate@CPKDecompressedStream@@QAEJXZ), which only this address
+00c628d0	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00c628d0	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: class token CAIBrain on ?GetCurrentStateGroupDebugText@CAIBrain@@QAEHXZ.
+00c628d0	- //   The class token CAIBrain is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c628d0	- // CAIBrain::GetCurrentStateGroupDebugText @ 0x00c628d0
+00c628d0	- // mov eax,[ecx+4]; test; jne L; or eax,-1; ret; L: mov ecx,[ecx+4]; mov eax,[ecx]; jmp [eax+N]
+00c628d0	- // If no active state group, return -1; else tail-call a virtual on it.
+00c628d0	- struct CStateGroup {
+00c628d0	- class CAIBrain { public: void *pad0; CStateGroup *m_group; int ForwardToMemberVirtualIfSet_00c628d0(); };
+00c628d0	- int CAIBrain::ForwardToMemberVirtualIfSet_00c628d0()
+00c628d0	+ // CPKDecompressedStream::GetRate() -- the sample rate that the decoder gives, -1 without a decoder
+00c628d0	+ // Leaf: ?GetRate@CPKDecompressedStream@@QAEJXZ
+00c628d0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C628D0, 19 bytes.
+00c628d0	+ // Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoder::Run 0x00C47F10 uses.
+00c628d0	+ long CPKDecompressedStream::GetRate()
+00c628d0	-     if (m_group == 0) return -1;
+00c628d0	-     return m_group->v4();
+00c628d0	+     if (!m_stream)
+00c628d0	+         return -1;
+00c628d0	+     return m_stream->GetRate();
+00c628f0	- // CHandleOwner_00c628f0::GetIndex() -- forwards to the attached object's slot-5 virtual, -1 when nothing is attached
+00c628f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C628F0, length 19 bytes. No direct callees
+00c628f0	- // (virtual slot 5, +0x14, of the object at +4 via a tail jump).
+00c628f0	- // The manifest label "CAIBrain::GetCurrentStateGroupDebugText" is propagated (CAIBrain's +4 is
+00c628f0	- // not an object pointer) and is rejected; the class is named by the body. `or eax,-1` is the
+00c628f0	- // size-neutral -1 load VC7.1 emits for a long return; the sibling call becomes `jmp [eax+14h]`.
+00c628f0	- struct CIndexedObject {
+00c628f0	+ // CPKDecompressedStream::GetChannels() -- the channel count that the decoder gives (its slot 5), -1 without a decoder
+00c628f0	+ // Leaf: ?GetChannels@CPKDecompressedStream@@QAEJXZ
+00c628f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C628F0, 19 bytes.
+00c628f0	+ // Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoder::Run 0x00C47F10 uses.
+00c628f0	- struct CHandleOwner_00c628f0 {
+00c628f0	-     void*           __vftable;              // +0x00
+00c628f0	-     CIndexedObject* m_pObject;              // +0x04
+00c628f0	-     long GetIndex();
+00c628f0	+ long CPKDecompressedStream::GetChannels()
+00c628f0	+     if (!m_stream)
+00c628f0	+         return -1;
+00c628f0	+     return m_stream->GetState();           // slot 5: 2 for a valid Ogg stream (0x00C88770) and for the test tone (0x00C73EE0), the channels of a frame
+00c628f0	- long CHandleOwner_00c628f0::GetIndex()
+00c628f0	-     if (m_pObject == 0)
+00c628f0	-         return -1;
+00c628f0	-     return m_pObject->GetIndex();
+00c62a30	- class StreamBuffer
+00c62a30	+ // C16BitSamplePtr::Advance(long frames) -- moves the cursor on by whole frames
+00c62a30	+ // Leaf: ?Advance@C16BitSamplePtr@@QAEXJ@Z
+00c62a30	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C62A30.
+00c62a30	+ // Name: descriptive; the class is that of the constructor 0x00C62A50. Caller: CPKDecompressedStream::Read 0x00C62790.
+00c62a30	+ void C16BitSamplePtr::Advance(long frames)
+00c62a30	-     long position;
+00c62a30	-     long stride;
+00c62a30	-     void StreamBuffer_AdvancePosition(long count);
+00c62a30	- void StreamBuffer::StreamBuffer_AdvancePosition(long count)
+00c62a30	-     position += stride * count * 2;
+00c62a30	+     m_pSamples += m_channels * frames;
+0121e260	- //   table 0x013BAB40 by that category and appends the attitude suffix. Catalog row "_gapscan::sub_0121e260" carried no name; the
+0121e260	- //   landed 0x00985F40 bound 0x013BAB40 as an invented `?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A` (NAME_FIXES.tsv).
+0121e260	+ //   table 0x013BAB40 by that category and appends the attitude suffix.
+0121e260	- class CCharString { public:
+0121e260	-     CCharString(const char* text, long length = -1);     // 0x0099EBF0
+0121e260	-     ~CCharString();                                      // 0x0099EAE0
+0121e260	-     CCharStringData* PStringData;
+0121e260	- enum EWifeAppearanceCategories {                         // the index of the stem table (16 categories)
+0121e260	-     WIFE_APPEARANCE_GENERAL, WIFE_APPEARANCE_HEAD, WIFE_APPEARANCE_BODY, WIFE_APPEARANCE_HANDS, WIFE_APPEARANCE_LEGS,
+0121e260	-     WIFE_APPEARANCE_FEET, WIFE_APPEARANCE_HAIR, WIFE_APPEARANCE_BEARD, WIFE_APPEARANCE_MOUSTACHE, WIFE_APPEARANCE_TATTOO,
+0121e260	-     WIFE_APPEARANCE_FATNESS, WIFE_APPEARANCE_THINNER, WIFE_APPEARANCE_MORESCARS, WIFE_APPEARANCE_BALDNESS,
+0121e260	-     WIFE_APPEARANCE_NAKED, WIFE_APPEARANCE_BARETORSO, NUM_WIFE_APPEARANCE_CATEGORIES
+0121e260	- class CTCWife { public:
+0121e260	-     static CCharString WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES];   // 0x013BAB40
+0121e260	- CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[NUM_WIFE_APPEARANCE_CATEGORIES] = {
+0121e260	+ const CCharString CTCWife::WifeAppearanceDialogueGroupStemNames[16] = {
+01229480	- //   Was a stand-in with a made-up loop target (AutoTinyReverseLoopTarget::Invoke = ~CCharString 0x0099EAE0).
+01229480	+ //   Callee: ~CCharString 0x0099EAE0, sixteen times.
+01211d52	- // EH unwind funclet @ 0x01211D52 of _unattributed::unattributed_CIntelligentPointer00c16900_00c16900 (parent @ 0x00C16900): VC7.1 emits the
+01211d52	+ // EH unwind funclet @ 0x01211D52 of PKCWideString::PKCWideString(const PKCWideString&) (parent @ 0x00C16900): VC7.1 emits the
+01211d52	- // Leaf: ??0CIntelligentPointer_00c16900@@QAE@ABU0@@Z
+01211d52	+ // Leaf: ??0PKCWideString@@QAE@ABV0@@Z
+01212b26	+ // Leaf: ?AllocateHandle@CSoundEventSet@@QAEJPAUCSoundEventManager@@JJ@Z
+01212b26	+ // Flags: /O2 /Oy /W3 /EHsc
+012134d1	+ // Leaf: ?PartialDefragment@PKCHandleBasedMemoryPool@@QAEHJ@Z
+012134e3	- // EH unwind funclet @ 0x012134E3 of CVtable_012b37fc::CVtable_012b37fc (parent @ 0x00C28AE0): VC7.1 emits the
+012134e3	+ // EH unwind funclet @ 0x012134E3 of PKCHandleBasedMemoryPool::PKCHandleBasedMemoryPool (parent @ 0x00C28AE0): VC7.1 emits the
+01213540	- // EH unwind funclet @ 0x01213540 of CSharedEntryTable::Acquire (parent @ 0x00C2A3D0): VC7.1 emits the
+01213540	+ // EH unwind funclet @ 0x01213540 of CResourceRegistry::AcquireSound (parent @ 0x00C2A3D0): VC7.1 emits the
+01213540	+ // Leaf: ?AcquireSound@CResourceRegistry@@QAEPAUCSoundResource@@I@Z
+01213540	+ // Flags: /O2 /Oy /W3 /EHsc
+01214558	- // EH unwind funclet @ 0x01214558 of CUnprovenPKAgent_00c36fb0::Post (parent @ 0x00C36FB0): VC7.1 emits the
+01214558	+ // EH unwind funclet @ 0x01214558 of CGridCursor::PostFraction (parent @ 0x00C36FB0): VC7.1 emits the
+01214558	+ // Leaf: ?PostFraction@CGridCursor@@QAEXPAUCVector3@@@Z
+01214558	+ // Flags: /O2 /Oy /W3 /EHsc
+0121456a	- // EH unwind funclet @ 0x0121456A of CVoiceSet::GetMaxValue (parent @ 0x00C37000): VC7.1 emits the
+0121456a	+ // EH unwind funclet @ 0x0121456A of CGridCursor::GetMaxRadius (parent @ 0x00C37000): VC7.1 emits the
+0121456a	+ // Leaf: ?GetMaxRadius@CGridCursor@@QAEMXZ
+0121456a	+ // Flags: /O2 /Oy /W3 /EHsc
+01215910	+ // Leaf: ?Run@CASyncDecoder@@UAEXXZ
+01215918	+ // Leaf: ?Run@CASyncDecoder@@UAEXXZ
+01215920	+ // Leaf: ?Run@CASyncDecoder@@UAEXXZ
+0121592b	+ // Leaf: ?Run@CASyncDecoder@@UAEXXZ
+01216430	+ // Leaf: ?Read@CPKDecompressedStream@@QAEJPAVC16BitSamplePtr@@K@Z
+01216430	+ // Flags: /O2 /Oy /W3 /EHsc
+landscape_background_lod_compiled.h	(header) see README
+CAmbientCube.h	(header) see README
+CEngineCamera.h	(header) see README
+CEngineClothRenderer.h	(header) see README
+CEngineClothSimulationStaticMesh.h	(header) see README
+CEngineInternalPrimitiveBase.h	(header) see README
+CEngineLocalDetailGenerator.h	(header) see README
+CEngineMap.h	(header) see README
+CEnginePrimitiveSimulationInfo.h	(header) see README
+CLandscapeBackgroundPatch.h	(header) see README
+CLandscapeBackgroundTreeNode.h	(header) see README
+CLocalDetailCacheMap.h	(header) see README
+CParticleProgram.h	(header) see README
+CSalMixer.h	(header) see README
+CSalPlatform.h	(header) see README
+CTCWife.h	(header) see README
+CodaProcessingTypes.h	(header) see README
+CAmbientSoundList.h	(header) see README
+CFloatPair.h	(header) see README
+CGridCursorOwners.h	(header) see README
+CPtrArray.h	(header) see README
+CResourceLists.h	(header) see README
+CResourceRegistry.h	(header) see README
+CSoundPosition.h	(header) see README
+PKCHandleBasedMemoryPool.h	(header) see README
+CPKDecompressedStream.h	(header) see README
