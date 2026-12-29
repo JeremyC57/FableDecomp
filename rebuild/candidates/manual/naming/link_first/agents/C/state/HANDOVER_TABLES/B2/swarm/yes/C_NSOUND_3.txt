@@ -33,3 +33,4 @@ The new diffs go to the coordinator again. libpk/IAudioStream.h: GetState become
 MAY list: 00c17740 is asked of account A.
 
 29 Dec 08:25 agent of C_NHEAD_3 (not main): IAudioStream::GetState is NOT renamed in C_NHEAD_3 (it stands there under LATER_ROWS, list in lanes/CB3/nh3/audio_rows.tsv); nothing to do in 00c88780 00c88870 00c885c0.
+08:24 COORDINATOR: 00c17740 needs NO MAY line and NO line in HOME_CHANGE.tsv (member of a class template); DESCRIPTIVE.tsv and the README name it. If step 7d stops at it all the same: the exact line to main.
