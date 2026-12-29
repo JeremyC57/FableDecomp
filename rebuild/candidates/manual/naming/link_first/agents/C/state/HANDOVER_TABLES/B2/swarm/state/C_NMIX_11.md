@@ -40,3 +40,4 @@ STATE: only the build is left; it waits for the order of main. After the build: 
 - 16:51 C_NTEXT_7 took the ticket when C_NHEAD_3 gave it back; take.sh goes on waiting.
 - 17:30 17:29 order done: 00491ad2 comment out, DESCRIPTIVE delete 013bb660, EXPECTED_ADD with its line (54); em11.py takes nothing out any more; README renewed.
 - 17:38 ticket taken 17:38, build runs: sh2/build11.out, fin_C_NMIX_11.log, end sh2/fin11.done; then nx11/end11.sh, README @BUILT@.
+- 17:55 first build: all rows proven, chain good, stopped by em11.py: ?A0x numbers of the built objects differ from the trial ones (nx11/num.py put the built ones into HAND, 3 Leaf lines, 2 DESCRIPTIVE lines, TWONAME_OK; standing answer c). Second build started. hand_fix.py gives TRIAL numbers: after a new chkkit run num.py again.
