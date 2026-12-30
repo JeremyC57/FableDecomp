@@ -1,0 +1,46 @@
+# test of 0x00C47F10: every planted error with the unknown type 9 and with 6 in all[16]; nothing that 9 catches is lost with 6
+== type 9: NPL=999 python3 objmut.py
+00c47f10 NOT CAUGHT at +49 cmp eax, 4, constant
+00c47f10 NOT CAUGHT at +113 or ebp, 0xffffffff, constant
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+29 of 32 errors caught; rows 1 without a place 0
+== type 9: STACK=1 NPL=999 python3 objmut.py
+00c47f10 NOT CAUGHT at +3 and esp, 0xfffffff8, constant
+00c47f10 NOT CAUGHT at +49 cmp eax, 4, constant
+00c47f10 NOT CAUGHT at +83 lea ecx, [esp + 0x6c], displacement
+00c47f10 NOT CAUGHT at +113 or ebp, 0xffffffff, constant
+00c47f10 NOT CAUGHT at +15b mov byte ptr [esp + 0xbc], 0, displacement
+00c47f10 NOT CAUGHT at +2d9 lea edx, [esp + 0x18], displacement
+00c47f10 NOT CAUGHT at +2e3 mov ecx, dword ptr [esp + 0xb4], displacement
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+84 of 92 errors caught; rows 1 without a place 0
+== type 9: STORES=1 NPL=999 python3 objmut2.py
+00c47f10 NOT CAUGHT at +4c mov dword ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +15b mov byte ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +1e6 mov byte ptr [esp + 0xc0], 2, no store
+00c47f10 NOT CAUGHT at +22b mov byte ptr [esp + 0xbc], 2, no store
+00c47f10 NOT CAUGHT at +298 mov byte ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +2bd mov dword ptr [esp + 0xbc], 0xffffffff, no store
+24 of 30 errors caught; rows 1 without a place 0
+== type 6: NPL=999 python3 objmut.py
+00c47f10 NOT CAUGHT at +113 or ebp, 0xffffffff, constant
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+30 of 32 errors caught; rows 1 without a place 0
+== type 6: STACK=1 NPL=999 python3 objmut.py
+00c47f10 NOT CAUGHT at +3 and esp, 0xfffffff8, constant
+00c47f10 NOT CAUGHT at +83 lea ecx, [esp + 0x6c], displacement
+00c47f10 NOT CAUGHT at +113 or ebp, 0xffffffff, constant
+00c47f10 NOT CAUGHT at +15b mov byte ptr [esp + 0xbc], 0, displacement
+00c47f10 NOT CAUGHT at +2d9 lea edx, [esp + 0x18], displacement
+00c47f10 NOT CAUGHT at +2e3 mov ecx, dword ptr [esp + 0xb4], displacement
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+85 of 92 errors caught; rows 1 without a place 0
+== type 6: STORES=1 NPL=999 python3 objmut2.py
+00c47f10 NOT CAUGHT at +4c mov dword ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +15b mov byte ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +1e6 mov byte ptr [esp + 0xc0], 2, no store
+00c47f10 NOT CAUGHT at +22b mov byte ptr [esp + 0xbc], 2, no store
+00c47f10 NOT CAUGHT at +298 mov byte ptr [esp + 0xbc], 0, no store
+00c47f10 NOT CAUGHT at +2bd mov dword ptr [esp + 0xbc], 0xffffffff, no store
+24 of 30 errors caught; rows 1 without a place 0
+R15DONE
