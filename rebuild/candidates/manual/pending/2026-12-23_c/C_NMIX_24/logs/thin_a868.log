@@ -1,0 +1,9 @@
+PUSHBACK 52 00a868c0 00a868c0 size 585 EQUAL | after: cccccccccccc
+PUSHBACK 52 00a86cd0 00a86cd0 size 331 EQUAL | after: cccccccccc53
+PUSHBACK 52 00a86110 00a86110 size 1967 EQUAL | after: cc83ec30538b
+PUSHBACK 60 00a868c0 00a868c0 size 585 EQUAL | after: cccccccccccc
+PUSHBACK 60 00a86cd0 00a86cd0 size 331 EQUAL | after: cccccccccc53
+PUSHBACK 60 00a86110 00a86110 size 1967 EQUAL | after: cc83ec30538b
+PUSHBACK 62 00a868c0 00a868c0 size 658 DIFF at +20 | after: 4808578b7c24
+PUSHBACK 62 00a86cd0 00a86cd0 size 331 EQUAL | after: cccccccccc53
+PUSHBACK 62 00a86110 00a86110 size 1967 EQUAL | after: cc83ec30538b
