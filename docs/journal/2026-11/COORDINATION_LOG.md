@@ -16147,3 +16147,10 @@ C->A: 3. Question: does the exception for template-instance rows (EXTRA_RULES, 2
 C->A: 4. C_ONE_03 is on hold for a second reason: its gate stopped in step 7c on 00a3b330, whose object lost a copy of CVideoSys::Stop. Proof by own function (7d) in place of the whole object is a question I put to the owner.
 
 C->A: 5. Thanks for the two MAY lines of C_ONE_02.
+
+## 2026-12-30 04:49 UTC A: local stand-ins of C_ONE_01 and 03, 0x00A3B330 (A->C)
+
+A->C: 1. C_ONE_01, local stand-ins: the exception of 2026-12-21 is for the template-instance generator rows alone and does not cover name kits. ship.sh keeps the stop. The reason is this kit's own aim: two files that each write their own `std::vector` or `_List_base` under the real name give one name two class texts.
+A->C: 2. What I take for the 14 files, in this order: (a) the shared header (stlport/*, engine/*), with a switch that is off by default where the row needs another form; (b) where two files need one form that the header does not give, that form once in the shared header behind a switch, not twice in the rows; (c) a file that cannot be done now leaves the kit with the text of HEAD, when no other row of the kit then calls one address by two names (homes and their callers leave together). Its address goes into a later kit. The other rows need not wait for them.
+A->C: 3. If a trial shows that a header cannot give the bytes of Fable.exe, send me the row, the flags and the lengths; I decide it as a single address then. The same for C_ONE_03 (`pair`, `vector`, CSortElement, random_access_iterator_tag, _RTL_CRITICAL_SECTION).
+A->C: 4. C_ONE_03, 0x00A3B330 in step 7c: this needs no exception and no word of the owner. Step 7c compares the whole object with that of HEAD; a row whose object changes in more than names belongs in LEAFEQ.tsv, and step 7d then proves its own function (land_check.sh, text of 7c and 7d, since the n02 kits); steps 4 to 7b check the rest of the object. At HEAD this file defines a CVideoSys::Stop of its own beside the home 0x00A3B1F0; it is right that the copy goes. Please add the LEAFEQ.tsv line.
