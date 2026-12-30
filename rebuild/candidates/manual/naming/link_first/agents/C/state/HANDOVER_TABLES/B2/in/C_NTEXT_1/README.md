@@ -199,6 +199,8 @@ Two headers are new and have no reader outside this kit: CTCSoundAtmosphere.h (C
 | NUISystem_CManager.h | CMANAGER_SHOWERRORMESSAGE | declares both `ShowErrorMessage` and the enum in front of the class |
 | NUISystem_CManager.h | CMANAGER_ERRORMESSAGE_ENUMERATORS | the two enumerators of ERRORMESSAGE_TYPE |
 
+engine/CCombatManager.h also holds two switches of C_NHARD_2 (`FABLE_RETAIL_CCOMBATMANAGER_OUTERRINGPREFERRER`, `FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKING_CALLEES`), off by default and set by no row of this kit; if C_NHARD_2 lands first, its file has every line of this one and the header leaves the stage. The declaration of `RegisterCombatSequence` stays as at HEAD: C_NHARD_2 changes it together with its row 0x008B0D10.
+
 Nothing moves in any class. The names stand in all three PDBs, but these stand in FableWin.pdb and Ego_d.pdb only: `CWorld::GetFrameStarted3DRendering`, `CCombatManager::GetWorld`, `CEnginePrimitiveHandle::WasRendered`, `CDrawNPCName::HideScreenshotMessage`, `TransferBinaryOut` of `CPersistTraits<CBlendedParticleEffectSet>` and of `CPersistTraits<CCharString>`; in the new headers `CThingFilter_InArea(const C2DBoxF&)`, `CTCSoundAtmosphereVillage(CThing&)` and the two StatGet functions. The class records with these members are in all three. Two switches that the rows use have landed with other kits meanwhile, letter for letter: CINPUTEVENT_ALL_EVENTTYPES (0x00690480) and CTHINGMAPMANAGER_CTOR_DTOR (0x005191E0, 0x0051A080). 0x006EDC50 takes the landed switch for `RegisterAttackingCombatant`.
 
 ## 3. Local classes

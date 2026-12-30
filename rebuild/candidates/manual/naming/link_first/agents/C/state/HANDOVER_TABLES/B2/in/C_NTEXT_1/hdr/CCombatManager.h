@@ -92,12 +92,22 @@ private:
  void RegisterCombatSequences();                                                                                     // 0x008B0D10
 public:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_OUTERRINGPREFERRER
+ // Opt-in (row 0x006EBA60): all three PDBs ?IsCreatureOuterRingPreferrer@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z, public, expanded
+ // in Fable.exe. Needs engine/CCombatTypeDef.h and CThingCreatureBase::GetCombatTypeDef. No layout change.
+ bool IsCreatureOuterRingPreferrer(const CThingCreatureBase& creature) const { return creature.GetCombatTypeDef().PreferOuterRing; }
+#endif
  void RegisterCombatant(CThingCreatureBase&,CThingCreatureBase&,bool);
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERREADY
  // Opt-in (row 0x00972CC0): Ego_r.pdb + FableWin.pdb ?SetAttackerAsReadyToAttack@CCombatManager@@QAEXABVCThingCreatureBase@@_N@Z (0x006EA450, landed).
  void SetAttackerAsReadyToAttack(const CThingCreatureBase& attacker, bool ready);   // 0x006EA450
 #endif
  void DeregisterCombatant(CThingCreatureBase&);
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_PERFORMCURRENTACTIONRESET_ONE
+private:
+ void PerformCurrentActionReset(CThingCreatureBase& creature);   // 0x006E8400 ?PerformCurrentActionReset@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z
+public:
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERASBEENSTRUCK
  // Opt-in (NF341, 2026-11-24, row 0x006EA430 and its binder 0x00734050 CTCCombat::SetBlocked): Ego_r.pdb (0x00713F20) + FableWin.pdb
  // (0x0241CC10) ?SetAttackerAsBeenStruck@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z, out of line at 0x006EA430 (landed; it was spelled
@@ -137,6 +147,14 @@ public:
 private:
  void DeregisterAttackingCombatant(CThingCreatureBase& attacker);   // 0x006ED510
  void DeregisterAttackedCombatant(CThingCreatureBase& attacked);    // 0x006ED8C0
+public:
+#endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKING_CALLEES
+ // Opt-in (row 0x006ED510 DeregisterAttackingCombatant): the three PDBs, private, ?UpdateAttackingCombatantsList@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z
+ // and ?IncrementDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@@Z. Declarations only: no layout change.
+private:
+ void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force);   // 0x006ED030
+ void IncrementDefenderAttackPattern(CCombatantInfo& info);              // 0x006E8600
 public:
 #endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKINGCOMBATANT

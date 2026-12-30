@@ -654,3 +654,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 30 Dec 15:30: C_ONE_08: C_NENGINE_1 lands before it: joint CTCVillage.h (in/JOINT_HEADERS/C_ONE_08) goes into in/C_ONE_08/hdr before the build; fable_deque.h is out (landed).
 - 30 Dec 15:11: C_NENGINE_1 STORED by C (37068de55b), at A. If it lands while C_ONE_08 is being checked: no new run, only the base sha1 of CTCVillage.h (swarm/joint.py).
 - 30 Dec 15:22: C_NTEXT_1: joint CCombatManager.h with C_NHARD_2: 1 reader outside differs (008b0d10); proposed the joint file without that one change (0 differ), asked C.
+- 30 Dec 15:28: C_NTEXT_1: every check clean at 8637904324 (111 EQUAL, pre-check PASS, 6b 0 clashes and the same 80 outside copies, 3d rc 0, 11,847 readers 0 differ, usednow NEW 0, debtname SAME, drypass clean); BUILDS in lane 4 (nt1/buildall.sh, NT1BUILDEND; ticket held). C_ONE_08: names1c/w/head9.log.

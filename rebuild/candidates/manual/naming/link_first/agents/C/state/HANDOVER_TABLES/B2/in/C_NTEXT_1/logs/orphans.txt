@@ -1,9 +1,9 @@
-orphan check: 95 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13308 live self addresses added)
+orphan check: 95 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13305 live self addresses added)
 orphan check: 95 symbols lose their last address
-orphan check: 41183 landed candidate objects
+orphan check: 41422 landed candidate objects
 orphan check: 3 names no text rule can read, candidates from the symbol cache only: ?$E2@@YGXPAX@Z @FinalizeNode@4 @QuestMgr_IsHeroOnQuest@4
-orphan check: preprocessor cache 45731 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
-orphan check: symbol cache 41183 hits (4549 of them thin rows read from their unit), 0 compiled (orphan_cache)
+orphan check: preprocessor cache 45264 hits, 816 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41421 hits (4658 of them thin rows read from their unit), 1 compiled (orphan_cache)
   ?$E2@@YGXPAX@Z: 0 landed objects define or reference it, 0 not cleared
   ??$GFSerialiseMapBinaryOut@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??$GFSerialiseMapBinaryOut@VCCharString@@JU?$less@J@std@@@@YIXAAVCDataOutputStream@@ABV?$map@JVCCharString@@U?$less@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared

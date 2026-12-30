@@ -117,6 +117,11 @@ template<> inline void CPersistTraits<unsigned char>::TransferBinaryIn(CMemoryDa
 template<> inline void CPersistTraits<signed char>::TransferBinaryIn(CMemoryDataInputStream& stream,signed char& val) { val=(signed char)stream.ReadSLONG(); }
 template<> inline void CPersistTraits<short>::TransferBinaryIn(CMemoryDataInputStream& stream,short& val) { val=(short)stream.ReadSLONG(); }
 #endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR_LONG_BINARYIN_ONE
+// Opt-in (home 0x00755D00; row 0x007565E0): the reader of pair<long, long>. 0x007565E0 calls it with its body in sight: its frame shares the word of its two traits objects.
+#include "engine/CMemoryDataInputStream.h"
+template<> inline void CPersistTraits<std::pair<long, long> >::TransferBinaryIn(CMemoryDataInputStream& is, std::pair<long, long>& value) { value.first = is.ReadSLONG(); value.second = is.ReadSLONG(); }
+#endif
 
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_COMBOMULTIPLIERDATA_BINARYOUT
 // NF81 opt-in (round 7, q10986 binder, row 0x006DC350 GFSerialiseMapBinaryOut<CComboMultiplierData, long>): the traits of
