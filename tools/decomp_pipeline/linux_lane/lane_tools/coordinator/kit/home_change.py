@@ -374,6 +374,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00661720', '00668a80',   # inline in animate_thing.hpp by the line table of FableWin.pdb: CAnimateThing::IsInterruptable line 281, IsMainAnimFinished line 305; C_ONE_15
        '004347d0',   # inline in lib_coord.hpp 387 (FableWin.pdb), C3DVector::ToC2DCoordI; C_ONE_05
        '00a8d190',   # inline in lib_handle_based_memory_pool.hpp 221 (FableWin.pdb), ~CScopedMemoryHandle; C_ONE_05
+       '00a03870',   # inline in lib_handle_based_memory_pool.hpp 224 (FableWin.pdb), CScopedMemoryHandle::Clear; C_ONE_05
+       '00a0a610',   # inline in lib_mesh_bank_manager.hpp 35 (FableWin.pdb), CMeshBankManager::CMeshDataBankInfo::Sizeof; C_ONE_05
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
