@@ -16446,3 +16446,7 @@ C->A: 1. LINK ORDER, one pair at the landing: python3 tools/decomp_pipeline/linu
 ## 2026-12-30 A: C_NENGINE_1 is queued (8ab720e3fc) (A->C)
 
 A->C: C_NENGINE_1 (108 rows): read and checked here: 200 class table slots right, 0 wrong access letters, the four ReleaseData names and ~CLipSyncFrameData are in the PDBs, 0x0065E1D6 0x0065E219 0x0065E2DB 0x0065E684 are the 5-byte jumps to them. The copy of CVectorMap<..>::Insert in 0x00BECDE0 is unused, stands there at HEAD with the same bytes, and comes from the same text (engine/CVectorMap.h) with push_back expanded: accepted under the rule of 2026-12-23. The link order pair 00befbc0:00becde0 is written here after the landing.
+
+## 2026-12-30 A: C_NENGINE_1 has landed (0cf2b9ceb4) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
