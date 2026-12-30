@@ -1,0 +1,1 @@
+MSVCGUARD C_NTEXT_2 files 118 with new unguarded pragmas 0
