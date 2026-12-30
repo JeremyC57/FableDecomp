@@ -1,3 +1,7 @@
+# C_NTEXT_2 (lane 3), 30 December 00:33: BUILD RUNS on 76e5c3fcfb, ticket lane3 held
+- All trials on this head good: 94 EQUAL to Fable.exe, 94 tests PASS, readers 5,516 with 0 different, tracker 91 moves = EXPECTED_ADD.tsv, none to catalog_standin, class tables good, 6b 0 clashes and the 2 copies of DIFFCOPY_OK.txt (nt2/6b.log).
+- nt2/after.sh -> sh2/buildnt2.out (LINEDONE), sh2/fin_C_NTEXT_2.log (FINDONE), sh2/finnt2.done. Then nt2/end2.sh, ticket back, BUILT.tsv.
+
 # C_NTEXT_2 (lane 3), 30 December 00:19: lane moved to 76e5c3fcfb (C_NTEXT_8 landed), trials run again there, no ticket held
 - On 270b81125b: 94 EQUAL to Fable.exe, 94 tests PASS, readers 5,485 with 0 different, tracker 91 moves = EXPECTED_ADD.tsv, all function copies of the 94 objects the same as in the preparation (nt2/*_270b*, cmp_prep.txt).
 - All 24 headers have exactly the accepted added lines on the landed texts; BASE.tsv new; HDROLD 0, NEWCOMMITS 0. Logs nt2/chk.log, readers.log, trk.out. Next: ticket, nt2/after.sh, nt2/end2.sh.
