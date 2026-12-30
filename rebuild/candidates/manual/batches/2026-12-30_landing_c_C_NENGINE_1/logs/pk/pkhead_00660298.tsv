@@ -1,0 +1,11 @@
+# leaf ??$remove_if@VCIsTask@@@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXVCIsTask@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??RCIsTask@@QBE_NABV?$CCountedPointer@VCVillageTaskBase@@@@@Z
+EQ	EQ	0065da6b	a	pickany	44	44	y	y	??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCVillageTaskHorn@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0065db2a	a,b	pickany	25	25	y	y	??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@XZ

@@ -1,0 +1,8 @@
+??$__destroy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@00@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+?capacity@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QBEIXZ
+?size@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QBEIXZ

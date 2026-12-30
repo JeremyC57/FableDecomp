@@ -1,0 +1,13 @@
+selection	2	2	same
+size	283	283	same
+value	0	0	same
+bytes	316376f30964ba1d55113e9732093934ed392936	316376f30964ba1d55113e9732093934ed392936	same
+relocs	7	7	same
+  reloc	+42	type 20	_malloc
+  reloc	+6f	type 20	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
+  reloc	+92	type 20	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
+  reloc	+ad	type 20	??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
+  reloc	+cf	type 20	??$__uninitialized_copy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABU__false_type@0@@Z
+  reloc	+e4	type 20	??1CCharString@@QAE@XZ
+  reloc	+f9	type 20	_free
+IDENTICAL

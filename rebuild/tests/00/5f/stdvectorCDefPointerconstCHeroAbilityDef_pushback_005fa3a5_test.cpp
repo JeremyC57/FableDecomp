@@ -1,99 +1,36 @@
-// Behaviour test for 0x005FA3A5 std::vector<CDefPointer<const CHeroAbilityDef> >::push_back(x): add-ref copy into the spare
-// slot, else _M_insert_overflow(finish, x, __false_type(), 1, true) (0x005FA10A, modelled here as a recording grow).
-#include <cstdio>
-#include <cstdlib>
-#include <cstddef>
-#include <new>
+// Behaviour test for 0x005FA3A5: std::vector<CDefPointer<const CHeroAbilityDef> >::push_back
+// With room the pointer is stored at the end and gains a reference; a full vector hands the end, the value, 1 and "at the end" to _M_insert_overflow.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
+struct Def { void** Table; long Refs; int Index; };
+static Def g_def[8]; static void* g_defTable[4];
+static void __fastcall Gone(Def* d) { char b[16]; sprintf(b, "gone%d", d->Index); Log(b); }
+static void Wrong() { ++g_fails; printf("wrong slot\n"); exit(1); }
+static void Defs(long refs) { g_defTable[0] = g_defTable[2] = g_defTable[3] = (void*)Wrong; g_defTable[1] = (void*)Gone; for (int i = 0; i < 8; ++i) { g_def[i].Table = g_defTable; g_def[i].Refs = refs; g_def[i].Index = i; } }
 
-class CDefPointeeBase { public:
-    virtual void v00() { }
-    virtual void Destroy() const { }
-    mutable long m_refCount;
-    CDefPointeeBase() : m_refCount(1) { }
-    virtual ~CDefPointeeBase() { }
-};
-class CHeroAbilityDef : public CDefPointeeBase { public: };
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    explicit CDefPointer(T* p) : Object(p) { if (Object) ++Object->m_refCount; }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
-    ~CDefPointer() { if (Object) --Object->m_refCount; }
-};
-typedef CDefPointer<const CHeroAbilityDef> CAbilityDefPointer;
-
-namespace stl {
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _Tp> struct allocator { };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
-    _Value _M_data;
-};
-
-static int g_overflows = 0;
-static size_t g_lastFill = 0;
-static bool g_lastAtEnd = false;
-
-template <class _Tp> class vector {
-public:
-    typedef _Tp* pointer;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> > _M_end_of_storage;
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len, bool __atend = false)
-    {
-        ++g_overflows; g_lastFill = __fill_len; g_lastAtEnd = __atend;
-        size_t old = size_t(_M_finish - _M_start), len = old ? 2 * old : 1;
-        pointer s = (pointer)std::malloc(len * sizeof(_Tp)), f = s;
-        for (pointer p = _M_start; p != __position; ++p, ++f) { new (f) _Tp(*p); p->~_Tp(); }
-        new (f) _Tp(__x); ++f;
-        std::free(_M_start);
-        _M_start = s; _M_finish = f; _M_end_of_storage._M_data = s + len;
-    }
-    void push_back(const _Tp& __x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            _Construct(_M_finish, __x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, __x, __false_type(), 1UL, true);
-    }
-};
-}
-
-typedef stl::vector<CAbilityDefPointer> V;
-
+extern "C" void __fastcall Function(Vec* self, void*, Def* const* x);
+#pragma comment(linker, "/alternatename:@Function@12=?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z")
+static int g_grown; static Def* const* g_x;
+extern "C" void __fastcall Overflow(Vec* self, void*, char* position, Def* const* x, void* tag, unsigned int n, bool atEnd) { ++g_grown; CHECK(position == self->Last && x == g_x && tag != 0 && n == 1 && atEnd); }
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z=@Overflow@28")
 int main()
 {
-    int ok = 1;
-    CHeroAbilityDef a, b;
-    V v;
-    v._M_start = v._M_finish = v._M_end_of_storage._M_data = 0;
-    {
-        CAbilityDefPointer pa(&a), pb(&b), pn(0);
-        v.push_back(pa);                      // empty: grows through the overflow path
-        if (stl::g_overflows != 1 || stl::g_lastFill != 1 || !stl::g_lastAtEnd || v._M_finish - v._M_start != 1) ok = 0;
-        v.push_back(pb);                      // full again (capacity 1): overflow, capacity 2
-        v._M_end_of_storage._M_data = v._M_finish;   // force a later in-place append to need room
-        if (stl::g_overflows != 2) ok = 0;
-        // give it room by hand and append in place: no overflow call, add-ref copy into the slot
-        CAbilityDefPointer* big = (CAbilityDefPointer*)std::malloc(4 * sizeof(CAbilityDefPointer));
-        new (big) CAbilityDefPointer(v._M_start[0]); new (big + 1) CAbilityDefPointer(v._M_start[1]);
-        v._M_start[0].~CAbilityDefPointer(); v._M_start[1].~CAbilityDefPointer(); std::free(v._M_start);
-        v._M_start = big; v._M_finish = big + 2; v._M_end_of_storage._M_data = big + 4;
-        long before = a.m_refCount;
-        v.push_back(pa);
-        v.push_back(pn);
-        if (stl::g_overflows != 2 || v._M_finish != big + 4 || big[2].Object != &a || big[3].Object != 0 ||
-            a.m_refCount != before + 1 || big[1].Object != &b) ok = 0;
+    for (int have = 0; have < 3; ++have) for (int none = 0; none < 2; ++none) {
+        Defs(3); Def* a[3] = { (Def*)0x51, (Def*)0x52, (Def*)0x53 }; Def* x = none ? 0 : &g_def[1]; g_x = &x; Vec v = { (char*)a, (char*)(a + have), (char*)(a + 2) }; g_grown = 0; Poison(); Function(&v, 0, &x);
+        CHECK(g_grown == (have == 2)); CHECK(v.First == (char*)a && v.End == (char*)(a + 2) && v.Last == (char*)(a + (have < 2 ? have + 1 : 2))); for (int i = 0; i < 3; ++i) CHECK(a[i] == (i == have && have < 2 ? x : (Def*)(0x51 + i))); CHECK(g_def[1].Refs == (none || have == 2 ? 3 : 4));
     }
-    for (CAbilityDefPointer* p = v._M_start; p != v._M_finish; ++p) p->~CAbilityDefPointer();
-    std::free(v._M_start);
-    if (a.m_refCount != 1 || b.m_refCount != 1) ok = 0;
-    if (!ok) { std::printf("005fa3a5_TEST FAIL\n"); return 1; }
-    std::printf("005fa3a5_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "005fa3a5_TEST FAIL\n" : "005fa3a5_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

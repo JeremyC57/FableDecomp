@@ -18,13 +18,23 @@
 //   SelectedKeyCamera +0x74, MyMessages +0x98 (4-byte list), MessageToBeSent +0x9c, Tension +0xa4, TimeToPlay +0xac, ValidAnimList +0xc0
 //   (set<long>, header node pointer); offsets confirmed by the retail reads [edi+0xac] / [edi+0xa4] / [edi+0xc0] / [edi+0x68] / [eax+0x74].
 // Shape: the two-argument Transfer is FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS (name converted first, then GetDefaultVal); the
-//   Transfer<T> switch bodies sit above the caller under `#pragma auto_inline(off)` (chunk 824) so VC7.1 hoists the zero default
+//   Transfer<T> switch bodies sit above the caller (chunk 824) so VC7.1 hoists the zero default
 //   temporaries of both key loops into their preheaders; the load arm's AnimationSpeed / RollAngle are explicit three-argument
-//   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and the world are named locals before
-//   GetEntrySymbol, whose result is a named CCharString (the push_back copy re-addresses it with `lea`); the save index is
-//   `GFIntToCharString(index++)`.
+//   Transfers (their pushes precede the name build, 0x0075EC90 / 0x0075ECC7); the anim index and its symbol are named locals (anim,
+//   anim_name in FableWin.pdb); the save index is `GFIntToCharString(index++)`.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_MESH_BANK
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE
+#define FABLE_RETAIL_CBANKFILE_ENTRYSYMBOL
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_KEYCAMERA_CTORS
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ONSERIALSELEAF
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
@@ -40,23 +50,16 @@
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
 #include "engine/CPersistContext_TransferableComponent.h"
+#include "engine/CTCCameraPointScriptedSpline.h"
+#include "engine/CMeshDataBank.h"
+#include "engine/CWorld.h"
 
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
-
-class CBankFile { public:
-    CCharString GetEntrySymbol(unsigned long index) const;                             // 0x009CC1D0
-};
-class CMeshDataBank : public CBankFile { };
-class CWorld { public:
-    unsigned char _pad00[0x3c];
-    CMeshDataBank* PMainMeshBank;                                                      // +0x3c
-};
 
 template <> inline CCharString __fastcall CPersistContext::GetDefaultVal<CCharString>() { CCharString value; return value; }
 template <> inline float __fastcall CPersistContext::GetDefaultVal<float>() { return 0.0f; }
 template <> inline C3DVector __fastcall CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
 
-#pragma auto_inline(off)
 template <> void CPersistContext::Transfer<float>(const char* name, float& value, const float& defaultValue)
 {
     CheckCRC(name);
@@ -171,68 +174,9 @@ template <> void CPersistContext::Transfer<CCharString>(const char* name, CCharS
         __assume(0);
     }
 }
-#pragma auto_inline(on)
 
-class CCardinalSpline;
-
-class CTCCameraPointDefinitionBase : public CTCBase {
-public:
-    unsigned char _base0c[0x40 - 0x0c];                // CutInto .. Activated (Ego_r members, +0x0c..+0x3c)
-};
-
-class CTCCameraPointScriptedSpline : public CTCCameraPointDefinitionBase {
-public:
-    class CKeyCamera {
-    public:
-        float       DeltaIndex;                        // +0x00
-        C3DVector   Pos;                               // +0x04
-        C3DVector   LookDirection;                     // +0x10
-        float       FOV;                               // +0x1c
-        float       Roll;                              // +0x20
-        float       ShuttleSpeed;                      // +0x24
-        float       Duration;                          // +0x28
-        float       PauseTime;                         // +0x2c
-        CCharString EventName;                         // +0x30
-        float       SpeedFraction;                     // +0x34
-        CKeyCamera(const C3DVector& pos, const C3DVector& lookDirection, float fov, float roll, float shuttleSpeed, float duration, float pauseTime);   // 0x0075F180
-        CKeyCamera(const CKeyCamera& other);           // 0x0075F1F0
-        const C3DVector& GetPosition() const { return Pos; }
-        const C3DVector& GetLookDirection() const { return LookDirection; }
-        float GetFOV() const { return FOV; }
-        float GetRoll() const { return Roll; }
-        float GetShuttleSpeed() const { return ShuttleSpeed; }
-        float GetDuration() const { return Duration; }
-        float GetPauseTime() const { return PauseTime; }
-        CCharString GetEvent() const { return EventName; }
-        float GetAnimationSpeed() const { return SpeedFraction; }
-        void SetEvent(const CCharString& name) { EventName = name; }
-        void SetAnimationSpeed(float speed) { SpeedFraction = speed; }
-    };
-    C3DVector EditPreviewPos;                          // +0x40
-    C3DVector EditPreviewViewDirection;                // +0x4c
-    float EditPreviewFOV;                              // +0x58
-    float EditPreviewRoll;                             // +0x5c
-    unsigned char PTimingSpline[8];                    // +0x60 CCountedPointer<CCardinalSpline>
-    std::vector<CKeyCamera> KeyCameras;                // +0x68
-    CKeyCamera* SelectedKeyCamera;                     // +0x74 vector iterator
-    unsigned char PPositionSpline[8];                  // +0x78
-    unsigned char PViewDirectionSpline[8];             // +0x80
-    unsigned char PScalarSpline[8];                    // +0x88
-    unsigned char PAnimationSpeedSpline[8];            // +0x90
-    unsigned char MyMessages[4];                       // +0x98 list<CCharString>
-    CCharString MessageToBeSent;                       // +0x9c
-    bool NextCrossInvalid;                             // +0xa0
-    float Tension;                                     // +0xa4
-    float PauseFor;                                    // +0xa8
-    float TimeToPlay;                                  // +0xac
-    float EditPreviewIndex;                            // +0xb0
-    long NodeToStartOn;                                // +0xb4
-    long NodeToEndOn;                                  // +0xb8
-    float AnimationSpeed;                              // +0xbc
-    std::set<long> ValidAnimList;                      // +0xc0
-    virtual void OnSerialseLeaf(CPersistContext& context);
-};
-
+extern template void std::vector<CCharString>::_M_insert_overflow(CCharString*, const CCharString&, const std::__false_type&, unsigned int, bool);   // 0x00433530, called, not copied here
+extern template void std::vector<CTCCameraPointScriptedSpline::CKeyCamera>::_M_insert_overflow(CTCCameraPointScriptedSpline::CKeyCamera*, const CTCCameraPointScriptedSpline::CKeyCamera&, const std::__false_type&, unsigned int, bool);   // 0x0075F860, called, not copied here
 void CTCCameraPointScriptedSpline::OnSerialseLeaf(CPersistContext& context)
 {
     context.Transfer("TimeToPlay", TimeToPlay, 1.0f);
@@ -242,9 +186,8 @@ void CTCCameraPointScriptedSpline::OnSerialseLeaf(CPersistContext& context)
         for (std::set<long>::iterator it = ValidAnimList.begin(); it != ValidAnimList.end(); ++it)
         {
             long anim = *it;
-            CWorld& world = GetWorld();
-            CCharString name = world.PMainMeshBank->GetEntrySymbol(anim);
-            valid_anims.push_back(name);
+            CCharString anim_name = GetWorld().GetMeshBank()->GetEntrySymbol(anim);
+            valid_anims.push_back(anim_name);
         }
         context.TransferVector("ValidAnims", valid_anims);
         long num_key_cameras = KeyCameras.size();

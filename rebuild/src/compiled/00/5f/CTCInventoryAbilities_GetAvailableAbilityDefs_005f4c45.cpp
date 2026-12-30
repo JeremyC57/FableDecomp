@@ -1,59 +1,35 @@
-// CTCInventoryAbilities::GetAvailableAbilityDefs(vector<CDefPointer<const CHeroAbilityDef>>*) -- collects the defs of every owned ability (level > -1) that is potentially available
+// CTCInventoryAbilities::GetAvailableAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& defs) const -- appends the def of every ability with a level that is potentially available
+// Leaf: ?GetAvailableAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005F4C45, 74 bytes, `ret 4`; size TU (unaligned loop head).
+// Name: Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
+// Callees: IsAbilityPotentiallyAvailable(EHeroAbility) const 0x005EE02E, vector<CDefPointer<const CHeroAbilityDef> >::push_back 0x005FA3A5.
+// Shape: an iterator loop with end() read again per pass; the iterator is the only local (FableWin.pdb).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_LEVELUP
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABLEDEFS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCInventoryAbilities.h"
+#include "engine/CHeroAbilityDef.h"
 #pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F4C45, length 74 bytes.
-// Callees: CTCInventoryAbilities::IsAbilityPotentiallyAvailable(EHeroAbility) @ 0x005EE02E,
-//          std::vector<CDefPointer<const CHeroAbilityDef>>::push_back(const CDefPointer&) @ 0x005FA3A5.
-// Pragma: optimize("s", on) -- size TU (unaligned loop head).
-// Layout: engine/CTCInventoryAbilities.h is the Ego_r.pdb layout (16-byte vectors); in the shipped class Abilities
-//         (vector<pair<long level, CDefPointer<const CHeroAbilityDef>>>, 8-byte entries) is at +0x160.
-//         Retail CHeroAbilityDef keeps Ability at +0x3C (PDB +0x40).
-// Shape: an iterator loop with end() re-read per iteration; the entry's def pointer is bound to a reference
-//        once the level test passed (`lea edi,[esi+4]`), null-tested through it, and passed by reference.
 
-class CHeroAbilityDef { public:
-    unsigned char _pad_0x00[0x3C];
-    long          Ability;                        // +0x3C (PDB +0x40)
-};
-
-struct CHeroAbilityDefPointer {                   // CDefPointer<const CHeroAbilityDef>
-    const CHeroAbilityDef* Object;
-};
-
-struct CHeroAbilityDefPointerVector {             // std::vector<CDefPointer<const CHeroAbilityDef>>
-    CHeroAbilityDefPointer* first;
-    CHeroAbilityDefPointer* last;
-    CHeroAbilityDefPointer* end_of_storage;
-    void push_back(const CHeroAbilityDefPointer& value);   // 0x005FA3A5
-};
-
-struct SAbilityEntry {                            // pair<long, CDefPointer<const CHeroAbilityDef>>
-    long                   Level;                 // +0x00 (-1 = not owned)
-    CHeroAbilityDefPointer PDef;                  // +0x04
-};
-
-struct CAbilityEntryVector {
-    SAbilityEntry* first;                         // +0x00
-    SAbilityEntry* last;                          // +0x04
-    SAbilityEntry* end_of_storage;                // +0x08
-    SAbilityEntry* begin() { return first; }
-    SAbilityEntry* end() { return last; }
-};
-
-struct CTCInventoryAbilities_Retail {
-    unsigned char       _pad_0x000[0x160];
-    CAbilityEntryVector Abilities;                // +0x160 (PDB +0x180)
-
-    bool IsAbilityPotentiallyAvailable(long ability);   // 0x005EE02E
-    void GetAvailableAbilityDefs(CHeroAbilityDefPointerVector* defs);
-};
-
-void CTCInventoryAbilities_Retail::GetAvailableAbilityDefs(CHeroAbilityDefPointerVector* defs)
+void CTCInventoryAbilities::GetAvailableAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& defs) const
 {
-    for (SAbilityEntry* it = Abilities.begin(); it != Abilities.end(); ++it) {
-        if (it->Level > -1) {
-            CHeroAbilityDefPointer& def = it->PDef;
-            if (def.Object != 0 && IsAbilityPotentiallyAvailable(def.Object->Ability))
-                defs->push_back(def);
-        }
+    for (std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> > >::const_iterator it = Abilities.begin(); it != Abilities.end(); ++it) {
+        if (it->first > -1 && !it->second.IsNull() && IsAbilityPotentiallyAvailable(it->second->Ability))
+            defs.push_back(it->second);
     }
 }
+// The copy of push_back 0x005FA3A5 stands in frame-pointer form, as its home.
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#endif

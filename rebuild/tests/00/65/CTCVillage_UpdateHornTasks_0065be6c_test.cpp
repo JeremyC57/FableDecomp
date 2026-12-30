@@ -1,50 +1,71 @@
+// Behaviour test for 0x0065BE6C: CTCVillage::UpdateHornTasks
+// Up to three horns, some with a task already, at every combination of curfew and "tasks added": inside the curfew each horn without a task gets one, once; outside the horns leave all tasks, once. Every pointer and count that is made is released.
 #include <stdio.h>
-#include <list>
-#include <vector>
-#include <functional>
-#include <algorithm>
-static bool failed;static int line_failed;
-#define CHECK(x) do{if(!(x)){failed=true;line_failed=__LINE__;return;}}while(0)
-class CThing{ public:int id,refs;};
-template<class T>class CIntelligentPointer{ public:T*p;CIntelligentPointer(T*q=0):p(q){if(p)++p->refs;}CIntelligentPointer(const CIntelligentPointer&o):p(o.p){if(p)++p->refs;}~CIntelligentPointer(){if(p)--p->refs;}T*Get()const{return p;}T&operator*()const{return *p;}};
-static int created,destroyed,predicate_live;static std::vector<int>removed;
-class CVillageTaskHorn{ public:CIntelligentPointer<CThing>PHorn;CVillageTaskHorn(CThing&t):PHorn(&t){++created;}~CVillageTaskHorn(){++destroyed;}CThing*GetHorn()const{return PHorn.Get();}};
-template<class T>class CCountedPointer{ public:T*Data;int*Info;CCountedPointer(T*p=0):Data(p),Info(p?new int(1):0){}CCountedPointer(const CCountedPointer&o):Data(o.Data),Info(o.Info){if(Info)++*Info;}~CCountedPointer(){if(Info&&!--*Info){delete Data;delete Info;}}T*operator->()const{return Data;}};
-class CIsHornTaskWithThisHorn:public std::unary_function<CCountedPointer<CVillageTaskHorn>,bool>{ public:CIntelligentPointer<CThing>PHorn;CIsHornTaskWithThisHorn(CIntelligentPointer<CThing>p):PHorn(p){++predicate_live;}CIsHornTaskWithThisHorn(const CIsHornTaskWithThisHorn&o):PHorn(o.PHorn){++predicate_live;}~CIsHornTaskWithThisHorn(){--predicate_live;}bool operator()(CCountedPointer<CVillageTaskHorn>p)const{return p->GetHorn()==PHorn.Get();}};
-class CVillageDef{ public:mutable int refs;long CurfewStartTime,CurfewFinishTime;};
-template<class T>class CDefPointer{ public:T*Object;CDefPointer(T*p=0):Object(p){if(Object)++Object->refs;}CDefPointer(const CDefPointer&o):Object(o.Object){if(Object)++Object->refs;}~CDefPointer(){if(Object)--Object->refs;}T*operator->()const{return Object;}};
-static bool dependency_ok;static int time_calls;class CGameTimeManager{ public:bool curfew;const CVillageDef*def;bool IsTimeBetween(long start,long end)const{++time_calls;dependency_ok=dependency_ok&&start==def->CurfewStartTime&&end==def->CurfewFinishTime&&def->refs==3;return curfew;}};
-class CWorld{ public:CGameTimeManager*manager;const CGameTimeManager&PeekGameTimeManager()const{return *manager;}};
-class CTCVillage{ public:std::list<CIntelligentPointer<CThing> >VillageHorns;std::list<CCountedPointer<CVillageTaskHorn> >HornTasks;bool HornTasksAdded;CDefPointer<const CVillageDef>PDef;CWorld*world;CDefPointer<const CVillageDef>GetPDef()const{return PDef;}const CWorld&PeekWorld()const{return *world;}void RemoveThingFromAllTasks(const CThing&t){removed.push_back(t.id);for(std::list<CCountedPointer<CVillageTaskHorn> >::iterator i=HornTasks.begin();i!=HornTasks.end();){if(i->Data->GetHorn()==&t)i=HornTasks.erase(i);else ++i;}}void UpdateHornTasks();};
-void CTCVillage::UpdateHornTasks()
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CBaseObject@@MAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCVillageTaskBase@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:??_GCVillageTaskHorn@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AssignCreatureToTask@CVillageTaskHorn@@UAEXABVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetTaskType@CVillageTaskHorn@@UBE?AW4EVillageTaskType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsCreatureAssignedToTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsTaskAvailable@CVillageTaskHorn@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsThingInvolvedWithTask@CVillageTaskHorn@@UBE_NABVCThing@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?IsValid@CVillageTaskHorn@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?RemoveThingFromTask@CVillageTaskHorn@@UAEXABVCThing@@AA_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CBaseObject@@UBEXXZ=_Unused")
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+struct Smart { void* Table; void* Item; }; struct Task { void* Table; long Base; Smart Horn; Smart Creature; }; struct Counted { Task* Data; long* Count; };
+struct HornNode { HornNode* Next; HornNode* Prev; Smart Horn; }; struct TaskNode { TaskNode* Next; TaskNode* Prev; Counted Item; };
+extern "C" void __fastcall Function(char* self);
+#pragma comment(linker, "/alternatename:@Function@4=?UpdateHornTasks@CTCVillage@@AAEXXZ")
+static char g_village[0xC0], g_def[0xF0], g_world[0x20], g_clock[4], g_thing[3]; static void* g_defTable[2]; static bool g_curfew; static int g_smart, g_new, g_counts; static Task g_tasks[6]; static long g_count[6]; static HornNode g_horns[4]; static TaskNode g_nodes[7];
+extern "C" void* __fastcall World(void* self) { CHECK(self == g_village); return g_world; }
+extern "C" int __fastcall Between(void* clock, void*, long from, long to) { CHECK(clock == g_clock && from == 2200 && to == 700 && At<long>(g_def, 4) == 7); return 0x5500 | (int)g_curfew; }
+extern "C" Smart* __fastcall MakeSmart(Smart* self, void*, void* item) { ++g_smart; self->Table = 0; self->Item = item; return self; }
+extern "C" Smart* __fastcall CopySmart(Smart* self, void*, const Smart* x) { ++g_smart; self->Table = 0; self->Item = x->Item; return self; }
+extern "C" Smart* __fastcall EmptySmart(Smart* self) { ++g_smart; self->Item = 0; return self; }
+extern "C" void __fastcall FreeSmart(Smart* self) { --g_smart; CHECK(self->Item >= g_thing && self->Item < g_thing + 3); self->Item = 0; }
+extern "C" void* __fastcall Item(const Smart* self) { return self->Item; }
+extern "C" Smart* __fastcall MakeFinder(Smart* self, void*, Smart horn) { CopySmart(self, 0, &horn); FreeSmart(&horn); return self; }
+extern "C" int __fastcall Find(const Smart* self, void*, Counted task) { CHECK(*task.Count > 1); --*task.Count; return 0x5500 | (int)(task.Data->Horn.Item == self->Item); }
+extern "C" void* __fastcall Object(Task* self) { self->Base = 0; return self; }
+extern "C" Counted* __fastcall MakeCounted(Counted* self, void*, Task* task) { CHECK(task == &g_tasks[3 + g_counts]); self->Data = task; self->Count = &g_count[3 + g_counts++]; *self->Count = 1; return self; }
+extern "C" void __fastcall FreeCounted(Counted* self) { CHECK(*self->Count == 2); --*self->Count; }
+extern "C" TaskNode** __fastcall Insert(TaskNode** list, void*, TaskNode** result, TaskNode* position, const Counted* x) { CHECK((char*)list == g_village + 0x50 && position == &g_nodes[6]); char b[20]; sprintf(b, "task%d", (int)((char*)x->Data->Horn.Item - g_thing)); Log(b); TaskNode* n = &g_nodes[x->Data - g_tasks]; n->Item = *x; ++*x->Count; n->Next = position; n->Prev = position->Prev; n->Prev->Next = n; position->Prev = n; *result = n; return result; }
+extern "C" void __fastcall Leave(void* self, void*, char* thing) { CHECK(self == g_village); char b[20]; sprintf(b, "leave%d", (int)(thing - g_thing)); Log(b); }
+void* __cdecl operator new(unsigned int size) { CHECK(size == sizeof(Task)); return &g_tasks[3 + g_new++]; }
+static void __fastcall GoneDef(void*) { Log("def-gone"); }
+#pragma comment(linker, "/alternatename:?PeekWorld@CTCBase@@IBEABVCWorld@@XZ=@World@4")
+#pragma comment(linker, "/alternatename:?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z=@Between@16")
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z=@MakeSmart@12")
+#pragma comment(linker, "/alternatename:??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z=@CopySmart@12")
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@EmptySmart@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreeSmart@4")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+#pragma comment(linker, "/alternatename:??0CIsHornTaskWithThisHorn@@QAE@V?$CIntelligentPointer@VCThing@@@@@Z=@MakeFinder@16")
+#pragma comment(linker, "/alternatename:??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z=@Find@16")
+#pragma comment(linker, "/alternatename:??0CBaseObject@@IAE@XZ=@Object@4")
+#pragma comment(linker, "/alternatename:??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@PAVCVillageTaskHorn@@@Z=@MakeCounted@12")
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ=@FreeCounted@4")
+#pragma comment(linker, "/alternatename:?insert@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z=@Insert@20")
+#pragma comment(linker, "/alternatename:?RemoveThingFromAllTasks@CTCVillage@@AAEXABVCThing@@@Z=@Leave@12")
+int main()
 {
- if(PeekWorld().PeekGameTimeManager().IsTimeBetween(GetPDef()->CurfewStartTime,GetPDef()->CurfewFinishTime)) {
-  if(!HornTasksAdded) {
-   for(std::list<CIntelligentPointer<CThing> >::iterator horn_it=VillageHorns.begin();horn_it!=VillageHorns.end();++horn_it) {
-    CIntelligentPointer<CThing>&p_horn=*horn_it;
-    std::list<CCountedPointer<CVillageTaskHorn> >::const_iterator task_it=std::find_if(HornTasks.begin(),HornTasks.end(),CIsHornTaskWithThisHorn(p_horn));
-    if(task_it==HornTasks.end())HornTasks.push_back(CCountedPointer<CVillageTaskHorn>(new CVillageTaskHorn(*p_horn)));
-   }
-   HornTasksAdded=true;
-  }
- } else if(HornTasksAdded) {
-  for(std::list<CIntelligentPointer<CThing> >::iterator horn_it=VillageHorns.begin();horn_it!=VillageHorns.end();++horn_it)
-   RemoveThingFromAllTasks(*horn_it->Get());
-  HornTasksAdded=false;
- }
+    for (int horns = 0; horns < 4; ++horns) for (int known = 0; known < 1 << horns; ++known) for (int k = 0; k < 4; ++k) {
+        int i, tasks = 0; memset(g_village, 0x5B, sizeof g_village); g_curfew = k & 1; bool added = (k & 2) != 0; g_village[0x7B] = added; At<void*>(g_village, 0x94) = g_def; g_defTable[1] = (void*)GoneDef; At<void*>(g_def, 0) = g_defTable; At<long>(g_def, 4) = 5; At<long>(g_def, 0xDC) = 2200; At<long>(g_def, 0xE0) = 700; At<void*>(g_world, 0x1C) = g_clock;
+        for (i = 0; i <= horns; ++i) { g_horns[i].Next = &g_horns[i == horns ? 0 : i + 1]; g_horns[i].Horn.Item = i ? g_thing + i - 1 : 0; } At<HornNode*>(g_village, 0x34) = &g_horns[0]; g_nodes[6].Next = g_nodes[6].Prev = &g_nodes[6]; g_nodes[6].Item.Data = 0; At<TaskNode*>(g_village, 0x50) = &g_nodes[6];
+        for (i = 0; i < horns; ++i) if (known >> i & 1) { Task* t = &g_tasks[tasks]; t->Horn.Item = g_thing + i; g_count[tasks] = 1; TaskNode* n = &g_nodes[tasks++]; n->Item.Data = t; n->Item.Count = &g_count[t - g_tasks]; n->Next = &g_nodes[6]; n->Prev = g_nodes[6].Prev; n->Prev->Next = n; g_nodes[6].Prev = n; }
+        char want[100] = ""; for (i = 0; i < horns; ++i) if (g_curfew ? !added && !(known >> i & 1) : added) sprintf(want + strlen(want), g_curfew ? "task%d " : "leave%d ", i); g_smart = g_new = g_counts = 0; Poison(); Function(g_village); EXPECT(want); CHECK(g_village[0x7B] == (char)g_curfew && g_village[0x7A] == 0x5B && g_village[0x7C] == 0x5B && At<long>(g_def, 4) == 5);
+        CHECK(g_smart == 2 * g_new && g_new == g_counts); for (i = 0; i < tasks; ++i) CHECK(g_count[i] == 1); for (i = 0; i < g_new; ++i) CHECK(g_count[3 + i] == 1);
+    }
+    printf(g_fails ? "0065be6c_TEST FAIL\n" : "0065be6c_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }
-
-static void one(int curfew,int added,int count,int profile,int mask)
-{
- CThing things[4];for(int i=0;i<4;++i){things[i].id=i;things[i].refs=0;}created=destroyed=predicate_live=time_calls=0;dependency_ok=true;removed.clear();
- std::vector<int>horns,expected,expected_removed;for(int i=0;i<4;++i)if(mask&(1<<i))expected.push_back(i);int code=profile;for(int i=0;i<count;++i){horns.push_back(code%3);code/=3;}
- if(curfew&&!added){for(unsigned h=0;h<horns.size();++h){bool found=false;for(unsigned t=0;t<expected.size();++t)if(expected[t]==horns[h])found=true;if(!found)expected.push_back(horns[h]);}}
- if(!curfew&&added){for(unsigned h=0;h<horns.size();++h){expected_removed.push_back(horns[h]);for(unsigned t=0;t<expected.size();){if(expected[t]==horns[h])expected.erase(expected.begin()+t);else ++t;}}}
- CVillageDef def;def.refs=0;def.CurfewStartTime=2200;def.CurfewFinishTime=600;CGameTimeManager manager;manager.curfew=curfew!=0;manager.def=&def;CWorld world;world.manager=&manager;
- {
- CTCVillage village;village.HornTasksAdded=added!=0;village.world=&world;village.PDef.Object=&def;++def.refs;for(unsigned h=0;h<horns.size();++h)village.VillageHorns.push_back(CIntelligentPointer<CThing>(&things[horns[h]]));for(int i=0;i<4;++i)if(mask&(1<<i))village.HornTasks.push_back(CCountedPointer<CVillageTaskHorn>(new CVillageTaskHorn(things[i])));
- for(int repeat=0;repeat<2;++repeat){village.UpdateHornTasks();CHECK(dependency_ok&&time_calls==repeat+1&&def.refs==1&&predicate_live==0);CHECK(village.HornTasksAdded==bool(curfew));CHECK(village.HornTasks.size()==expected.size());unsigned n=0;for(std::list<CCountedPointer<CVillageTaskHorn> >::const_iterator t=village.HornTasks.begin();t!=village.HornTasks.end();++t,++n){CHECK(t->Data->GetHorn()->id==expected[n]);CHECK(t->Info&&*t->Info==1);}CHECK(removed==expected_removed);CHECK(village.VillageHorns.size()==horns.size());for(int i=0;i<4;++i){int refs=0;for(unsigned h=0;h<horns.size();++h)if(horns[h]==i)++refs;for(unsigned t=0;t<expected.size();++t)if(expected[t]==i)++refs;CHECK(things[i].refs==refs);}}
- }
- CHECK(def.refs==0&&created==destroyed&&predicate_live==0);for(int i=0;i<4;++i)CHECK(things[i].refs==0);
-}
-int main(){unsigned long cases=0;for(int c=0;c<2;++c)for(int a=0;a<2;++a)for(int n=0;n<5;++n)for(int p=0;p<81;++p)for(int m=0;m<16;++m){one(c,a,n,p,m);if(failed){printf("0065be6c_TEST FAIL line%d case%lu\n",line_failed,cases);return 1;}++cases;}if(cases!=25920)return 2;puts("0065be6c_TEST PASS");return 0;}

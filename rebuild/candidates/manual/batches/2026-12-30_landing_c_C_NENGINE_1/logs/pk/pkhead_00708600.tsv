@@ -1,0 +1,7 @@
+# leaf ?erase@?$CRetailVector@UCModifierEntry@@@@QAEPAUCModifierEntry@@PAU2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@UCModifierEntry@@@@QAEPAUCModifierEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@UCModifierEntry@@@@YAXPAUCModifierEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$__copy@PBUCModifierEntry@@PAU1@H@@YAPAUCModifierEntry@@PBU0@0PAU0@ABUrandom_access_iterator_tag@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@UCModifierEntry@@@@YAPAUCModifierEntry@@PBU0@0PAU0@ABU__false_type@@@Z

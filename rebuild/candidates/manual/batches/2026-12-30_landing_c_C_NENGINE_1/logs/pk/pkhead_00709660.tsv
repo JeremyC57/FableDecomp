@@ -1,0 +1,19 @@
+# leaf ??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@V12@@std@@YAXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@ABV10@@Z
+EQ	EQ	00709090	a	pickany	66	66	y	y	??$__copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@PAV12@H@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@PBV10@0PAV10@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?_M_alloc@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QBE?AV?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@2@XZ
+NEQ	NEQ	00709030	a	pickany	55	46	y	y	??$__uninitialized_copy@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@PBV10@0PAV10@ABU__false_type@0@@Z
+EQ	EQ	007094d0	a	pickany	41	41	y	y	??$_Destroy@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@YAPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@PBV10@0PAV10@ABU__false_type@0@@Z
+NEQ	NEQ	007092b0	a	pickany	55	78	y	y	?_M_allocate_and_copy@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@2@IPBV32@0@Z
+NEQ	NEQ	00709510	a	pickany	30	57	y	y	?_M_clear@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXXZ

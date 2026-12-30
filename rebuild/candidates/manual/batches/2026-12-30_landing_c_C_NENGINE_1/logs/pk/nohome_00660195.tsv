@@ -1,0 +1,4 @@
+??$_Destroy@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@YAXPAV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@2@I@Z

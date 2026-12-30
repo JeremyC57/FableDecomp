@@ -1,0 +1,6 @@
+0041c780	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0065db75	??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
+0065e989	??_G?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAEPAXI@Z
+006601bf	?erase@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@2@U32@@Z

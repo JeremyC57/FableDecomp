@@ -1,0 +1,11 @@
+??$_Destroy@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0@Z
+??$_Destroy@VCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@@Z
+??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@00@Z
+??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+??0CRGBColour@@QAE@ABV0@@Z
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?_M_clear@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXXZ
+?_M_insert_overflow@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXPAVCCompositeBlendDesc@@ABV3@ABU__false_type@2@I_N@Z
+?_M_set@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXPAVCCompositeBlendDesc@@00@Z
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@IPBX@Z
+?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ

@@ -1,75 +1,32 @@
-// Behaviour test for 0x006CB010 vector<CCompositeBlendDesc>::push_back: with spare capacity the blend is copied in
-// place; when full the buffer grows to size + max(size, 1), the old blends are copied over, the new one appended and
-// the old buffer freed.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x006CB010: std::vector<CCompositeBlendDesc>::push_back
+// The blend goes to the end; a full vector gets a block of twice the size (one place for none), the old block is freed.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
+struct Blend { long Texture; long Type; long Diffuse; long Specular; }; struct Blends { Blend* First; Blend* Last; Blend* End; }; struct Decal { long Texture; long Id; Blends List; };
+static int g_copies;
+static void SetDecal(Decal* d, int k, Blend* blends) { d->Texture = 100 + k; d->Id = 200 + k; d->List.First = blends; d->List.Last = blends + 1 + k % 3; d->List.End = d->List.Last; for (int i = 0; i < 3; ++i) { blends[i].Texture = 1000 * k + i; blends[i].Type = i; blends[i].Diffuse = 7 * k; blends[i].Specular = ~k; } }
+static bool SameBlends(const Blends& a, const Blends& b) { int n = b.Last - b.First; return a.Last - a.First == n && (n == 0 || a.First != b.First) && !memcmp(a.First, b.First, n * sizeof(Blend)); }
+static bool SameDecal(const Decal& a, const Decal& b) { return a.Texture == b.Texture && a.Id == b.Id && SameBlends(a.List, b.List); }
 
-static int g_copies = 0;
-static int g_mallocs = 0;
-static int g_frees = 0;
-
-class CRGBColour { public: unsigned char B, G, R, A; };
-
-class CCompositeBlendDesc { public:
-    unsigned int  TextureIndex;
-    int           BlendType;
-    CRGBColour    DiffuseColour;
-    CRGBColour    SpecularColour;
-    CCompositeBlendDesc() : TextureIndex(0), BlendType(0) { DiffuseColour.B = DiffuseColour.G = DiffuseColour.R = DiffuseColour.A = 0; SpecularColour = DiffuseColour; }
-    CCompositeBlendDesc(const CCompositeBlendDesc& o)
-        : TextureIndex(o.TextureIndex), BlendType(o.BlendType), DiffuseColour(o.DiffuseColour), SpecularColour(o.SpecularColour) { ++g_copies; }
-};
-
-static void* TestMalloc(unsigned int n) { ++g_mallocs; return std::malloc(n); }
-static void TestFree(void* p) { ++g_frees; std::free(p); }
-
-static CCompositeBlendDesc* UninitCopy(CCompositeBlendDesc* first, CCompositeBlendDesc* last, CCompositeBlendDesc* result)
-{
-    CCompositeBlendDesc* cur = result;
-    for (; first != last; ++first, ++cur) new (cur) CCompositeBlendDesc(*first);
-    return cur;
-}
-
-struct BlendVector {
-    CCompositeBlendDesc* Start;
-    CCompositeBlendDesc* Finish;
-    CCompositeBlendDesc* End;
-    void push_back(const CCompositeBlendDesc& x)
-    {
-        if (Finish != End) {
-            if (Finish) new (Finish) CCompositeBlendDesc(x);
-            ++Finish;
-            return;
-        }
-        unsigned int fill = 1;
-        unsigned int oldSize = (unsigned int)(Finish - Start);
-        unsigned int len = oldSize + (oldSize < fill ? fill : oldSize);
-        CCompositeBlendDesc* mem = len != 0 ? (CCompositeBlendDesc*)TestMalloc(len * sizeof(CCompositeBlendDesc)) : 0;
-        CCompositeBlendDesc* f = UninitCopy(Start, Finish, mem);
-        if (f) new (f) CCompositeBlendDesc(x);
-        ++f;
-        if (Start) TestFree(Start);
-        End = mem + len; Start = mem; Finish = f;
-    }
-};
-
+extern "C" void __fastcall Function(Blends* self, void*, const Blend* x);
+#pragma comment(linker, "/alternatename:@Function@12=?push_back@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXABVCCompositeBlendDesc@@@Z")
 int main()
 {
-    if (sizeof(CCompositeBlendDesc) != 16) { std::printf("006cb010_TEST FAIL\n"); return 1; }
-    BlendVector v; v.Start = v.Finish = v.End = 0;
-    CCompositeBlendDesc d;
-    d.TextureIndex = 7; d.BlendType = 3; d.DiffuseColour.R = 0xff;
-    v.push_back(d);                                    // empty: grow to 1
-    if (v.Finish - v.Start != 1 || v.End - v.Start != 1 || g_mallocs != 1 || g_frees != 0 || g_copies != 1
-        || v.Start[0].TextureIndex != 7 || v.Start[0].BlendType != 3 || v.Start[0].DiffuseColour.R != 0xff) { std::printf("006cb010_TEST FAIL\n"); return 1; }
-    d.TextureIndex = 8; v.push_back(d);                // full: grow to 2, one copy over + one new
-    d.TextureIndex = 9; v.push_back(d);                // full: grow to 4, two copies over + one new
-    if (v.Finish - v.Start != 3 || v.End - v.Start != 4 || g_mallocs != 3 || g_frees != 2 || g_copies != 1 + 2 + 3
-        || v.Start[0].TextureIndex != 7 || v.Start[1].TextureIndex != 8 || v.Start[2].TextureIndex != 9) { std::printf("006cb010_TEST FAIL\n"); return 1; }
-    d.TextureIndex = 10; v.push_back(d);               // spare slot: in place, no allocation
-    if (v.Finish - v.Start != 4 || g_mallocs != 3 || g_copies != 7 || v.Start[3].TextureIndex != 10) { std::printf("006cb010_TEST FAIL\n"); return 1; }
-    std::free(v.Start);
-    std::printf("006cb010_TEST PASS\n");
-    return 0;
+    for (int have = 0; have < 5; ++have) for (int room = have; room < 6; ++room) {
+        Blend a[6]; int i; for (i = 0; i < 6; ++i) { a[i].Texture = 10 * i; a[i].Type = 10 * i + 1; a[i].Diffuse = 10 * i + 2; a[i].Specular = 10 * i + 3; } Blend x = { 91, 92, 93, 94 }; Blends v = { room ? a : 0, (room ? a : 0) + have, (room ? a : 0) + room }; bool full = have == room; int size = full ? have ? 2 * have : 1 : room;
+        Fresh(); Poison(); Function(&v, 0, &x); CHECK(g_mallocs == full && g_frees == (full && room)); if (full) CHECK(g_size == 16u * size && (char*)v.First == g_heap + 0x4000); else CHECK(v.First == a); if (g_frees) CHECK(g_freed[0] == a); CHECK(v.Last == v.First + have + 1 && v.End == v.First + size);
+        for (i = 0; i < have; ++i) CHECK(v.First[i].Texture == 10 * i && v.First[i].Type == 10 * i + 1 && v.First[i].Diffuse == 10 * i + 2 && v.First[i].Specular == 10 * i + 3); CHECK(!memcmp(v.First + have, &x, sizeof x)); if (!full && have + 1 < 6) CHECK(a[have + 1].Texture == 10 * (have + 1));
+    }
+    printf(g_fails ? "006cb010_TEST FAIL\n" : "006cb010_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

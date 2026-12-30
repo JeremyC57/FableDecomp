@@ -1,0 +1,9 @@
+# leaf ??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@0@U10@0VCIsThingInvolvedWithTask@@ABUinput_iterator_tag@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCVillageTaskBase@@@@QBEPAVCVillageTaskBase@@XZ
+EQ	EQ	0065da6b	a	pickany	44	44	y	y	??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QBEAAV?$CCountedPointer@VCVillageTaskTorch@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QBE_NABU01@@Z
+EQ	EQ	0065da52	a,b	pickany	25	25	y	y	??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??RCIsThingInvolvedWithTask@@QBE_NABV?$CCountedPointer@VCVillageTaskBase@@@@@Z

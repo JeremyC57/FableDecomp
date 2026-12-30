@@ -1,0 +1,9 @@
+00429fe3	?_M_create_node@?$list@JV?$allocator@J@std@@@std@@IAEPAU?$_List_node@J@2@ABJ@Z
+0042a168	?clear@?$_List_base@JV?$allocator@J@std@@@std@@QAEXXZ
+0042ab33	?insert@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@ABJ@Z
+0042ab58	??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z
+0042ab73	??1?$_List_base@JV?$allocator@J@std@@@std@@QAE@XZ
+0042b040	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z
+0042b687	?push_back@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+00579a1c	??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+0057ff92	??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z

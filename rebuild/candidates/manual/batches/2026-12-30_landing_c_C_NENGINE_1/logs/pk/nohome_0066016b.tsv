@@ -1,0 +1,4 @@
+??$_Destroy@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@YAXPAV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskPatrol@@@@@2@I@Z

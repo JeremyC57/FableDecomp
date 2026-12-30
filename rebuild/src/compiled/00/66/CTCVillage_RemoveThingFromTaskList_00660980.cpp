@@ -1,104 +1,23 @@
-// CTCVillage::RemoveThingFromTaskList(const CThing& thing, std::list<CCountedPointer<CVillageTaskPickCrops> >& tasks) const -- drop the thing from every task of the list that involves it, erasing each task that asks to be removed
+// CTCVillage::RemoveThingFromTaskList<CVillageTaskPickCrops>(const CThing& thing, std::list<CCountedPointer<CVillageTaskPickCrops> >& tasks) const -- drop the thing from every task of the list that involves it, erasing each task that asks to be removed
 // Leaf: ??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00660980, 118 bytes (unaligned, frame pointer: a size-optimised TU with
-//   optimize("y", off)), private const __fastcall member template, `ret 8`; `this` is never read.
-// Identity (proven): CTCVillage::RemoveThingFromTaskList<CVillageTaskPickCrops> (Ego_r.pdb name set); evidence: (1) the list::erase it calls,
-//   0x00660195, is the landed list<CCountedPointer<CVillageTaskPickCrops> >::erase; (2) its converting copy 0x0065DB5C is catalog-bound as
-//   CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPickCrops>; (3) CTCVillage::RemoveThingFromAllTasks 0x00659EA9 calls it with
-//   `this+0x58`, the retail 4-byte list CTCVillage::CropTasks.
-// Label: the manifest's "RemoveThingFromTaskList<CVillageTaskTorch>" is propagated across the six byte-identical bodies (family J002; retail has no
-//   identical-code folding, so each address is its own instantiation).
-// Callees: CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPickCrops>(const CCountedPointer<CVillageTaskPickCrops>&) 0x0065DB5C,
-//   CCountedPointer<CVillageTaskBase>::~CCountedPointer() 0x0065DA6B, std::list<CCountedPointer<CVillageTaskPickCrops> >::erase(iterator) 0x00660195;
-//   CVillageTaskBase virtuals through the vtable: slot 5 IsThingInvolvedWithTask(const CThing&) const (+0x14), slot 6
-//   RemoveThingFromTask(const CThing&, bool&) (+0x18) (CVillageTaskTorch vtable 0x0125A8AC: 0x00860310 / 0x008605B0).
-// Shape: begin, cached end ([ebp-8]) and the `next` cursor declared before the loop (`mov edi,esi` ahead of the entry test,
-//   `++next` at the top, `it = next` at the bottom); the CCountedPointer<CVillageTaskBase> conversion is a NAMED local in its
-//   own block (retail reads the temporary's Data from the frame, `mov ecx,[ebp-14h]`, not from the ctor's eax) and the
-//   involved flag lives outside the block ([ebp-1]); the erase result iterator is discarded ([ebp-0Ch]). Grade 1 (unnamed
-//   temporary in the if, next = it inside the loop) was DIFFER(115v118). Local classes: engine/CTCVillage.h carries the
-//   Ego_r layout (12-byte lists) -- header debt.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CThing;
-#include "engine/CCountedPointer.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00660980, 118 bytes, private const member template, `ret 8`; `this` is never read; size TU with an ebp frame.
+// Name: Ego_r.pdb, Ego_d.pdb and FableWin.pdb. Works on CTCVillage::CropTasks (retail +0x58).
+// Callees: CCountedPointer<CVillageTaskBase>'s converting copy from CCountedPointer<CVillageTaskPickCrops> 0x0065DB5C, CCountedPointer<CVillageTaskBase>::ReleaseData
+//   0x0065DA6B (its inline destructor), list<CCountedPointer<CVillageTaskPickCrops> >::erase(iterator) 0x00660195; the task's virtuals IsThingInvolvedWithTask
+//   (slot 5, +0x14) and RemoveThingFromTask (slot 6, +0x18).
+// Shape: the body stands once in engine/CTCVillage.h, for the six task lists.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CVillageTaskBase : public CBaseObject {
-public:
-    virtual long GetTaskType() const;
-    virtual bool IsValid() const;
-    virtual bool IsTaskAvailable() const;
-    virtual bool IsThingInvolvedWithTask(const CThing& thing) const;
-    virtual void RemoveThingFromTask(const CThing& thing, bool& remove_task);
-};
-class CVillageTaskPickCrops : public CVillageTaskBase { };
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public: _Value _M_data; };
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class _Tp> struct _List_node : public _List_node_base { _Tp _M_data; };
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
-    void _M_incr() { _M_node = _M_node->_M_next; }
-    bool operator!=(const _List_iterator_base& __y) const { return _M_node != __y._M_node; }
-};
-template <class _Tp> struct _Nonconst_traits { typedef _Tp value_type; typedef _Tp* pointer; typedef _Tp& reference; };
-template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-    typedef _List_iterator<_Tp, _Traits> _Self;
-    typedef _List_node<_Tp> _Node;
-    _List_iterator(_Node* __x) : _List_iterator_base(__x) { }
-    _List_iterator(const iterator& __x) : _List_iterator_base(__x._M_node) { }
-    _Tp& operator*() const { return ((_Node*)_M_node)->_M_data; }
-    _Self& operator++() { this->_M_incr(); return *this; }
-};
-template <class _Tp, class _Alloc> class _List_base {
-public:
-    typedef _List_node<_Tp> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_node;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-    iterator begin() { return iterator((_Node*)(this->_M_node._M_data->_M_next)); }
-    iterator end() { return iterator(this->_M_node._M_data); }
-    iterator erase(iterator __position);                    // 0x00660195
-};
-}
-class CTCVillage {
-private:
-    template <class T> void RemoveThingFromTaskList(const CThing& thing, std::list<CCountedPointer<T> >& tasks) const;
-};
-template <class T>
-void CTCVillage::RemoveThingFromTaskList(const CThing& thing, std::list<CCountedPointer<T> >& tasks) const
-{
-    typename std::list<CCountedPointer<T> >::iterator it = tasks.begin();
-    typename std::list<CCountedPointer<T> >::iterator end = tasks.end();
-    typename std::list<CCountedPointer<T> >::iterator next = it;
-    while (it != end)
-    {
-        ++next;
-        bool involved;
-        {
-            CCountedPointer<CVillageTaskBase> task(*it);
-            involved = task->IsThingInvolvedWithTask(thing);
-        }
-        if (involved)
-        {
-            bool remove_task;
-            (*it)->RemoveThingFromTask(thing, remove_task);
-            if (remove_task)
-                tasks.erase(it);
-        }
-        it = next;
-    }
-}
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_TASKLIST_MEMBERS
+#define FABLE_RETAIL_CTCVILLAGE_REMOVETHINGFROMTASKLIST_BODY
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CTCVillage.h"
+#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
+#include "engine/CVillageTaskPickCrops.h"
+extern template std::list<CCountedPointer<CVillageTaskPickCrops> >::iterator std::list<CCountedPointer<CVillageTaskPickCrops> >::erase(std::list<CCountedPointer<CVillageTaskPickCrops> >::iterator);   // 0x00660195, called out of line
+#pragma optimize("s", on)
 template void CTCVillage::RemoveThingFromTaskList<CVillageTaskPickCrops>(const CThing&, std::list<CCountedPointer<CVillageTaskPickCrops> >&) const;

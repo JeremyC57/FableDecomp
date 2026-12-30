@@ -1,5 +1,5 @@
 // CKeyCamera::CKeyCamera(const CKeyCamera& other) -- copy constructor of a camera key frame: default-construct the event name, then copy every field (the name through CCharString::operator=)
-// Leaf: ??0CKeyCamera
+// Leaf: ??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075F1F0, length 122 bytes.
 // Callees: CCharString::CCharString() @ 0x0099E4B0, CCharString::operator=(const CCharString&) @ 0x0099EFB0.
@@ -8,27 +8,16 @@
 // Shape: a user copy constructor whose body assigns in retail's store order (the two vectors as struct copies through
 // re-based pointers, the scalars, the name, then Roll, SpeedFraction and DeltaIndex); EventName's default constructor
 // runs first as the only member with one.
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                 // 0x0099E4B0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_KEYCAMERA_CTORS
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-struct CKeyCamera {
-    float       DeltaIndex;                        // +0x00
-    C3DVector   Pos;                               // +0x04
-    C3DVector   LookDirection;                     // +0x10
-    float       FOV;                               // +0x1c
-    float       Roll;                              // +0x20
-    float       ShuttleSpeed;                      // +0x24
-    float       Duration;                          // +0x28
-    float       PauseTime;                         // +0x2c
-    CCharString EventName;                         // +0x30
-    float       SpeedFraction;                     // +0x34
-    CKeyCamera(const CKeyCamera& other);
-};
+#include "engine/CTCCameraPointScriptedSpline.h"
 
-CKeyCamera::CKeyCamera(const CKeyCamera& other)
+CTCCameraPointScriptedSpline::CKeyCamera::CKeyCamera(const CKeyCamera& other)
 {
     Pos = other.Pos;
     LookDirection = other.LookDirection;

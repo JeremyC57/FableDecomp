@@ -1,0 +1,14 @@
+??0?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??0CLongList@@QAE@XZ
+??1?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??1CLongList@@QAE@XZ
+??ACModifierVectorVector@@QAEAAUCModifierVector@@J@Z
+??C?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QBEPBVCAppearanceModifierDef@@XZ
+??C?$CDefPointer@$$CBVCThingObjectDef@@@@QBEPBVCThingObjectDef@@XZ
+?Release@CDefClassBase@@QBEXXZ
+?begin@CModifierVector@@QAEPAUCModifierEntry@@XZ
+?clear@CLongList@@QAEXXZ
+?end@CModifierVector@@QAEPAUCModifierEntry@@XZ
+?push_back@CLongList@@QAEXABJ@Z

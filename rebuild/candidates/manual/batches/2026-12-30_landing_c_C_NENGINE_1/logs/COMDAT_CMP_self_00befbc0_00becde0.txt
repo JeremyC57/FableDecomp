@@ -1,0 +1,9 @@
+selection	2	2	same
+size	93	161	DIFF
+value	0	0	same
+bytes	26d59582c1137d668dae695d3c9ffd6d17527534	1589da07c0452228b6a886a4bef2d2dbb1e26f97	DIFF
+relocs	3	4	DIFF
+  reloc	+31	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+3d	type 20	?push_back@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@QAEXABU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@@Z
+  reloc	+4b	type 20	_free
+DIFFERENT

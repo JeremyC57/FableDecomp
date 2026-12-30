@@ -1,0 +1,8 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	fcd5173747f1fd247951876a7b1c49f0dc3019db	fcd5173747f1fd247951876a7b1c49f0dc3019db	same
+relocs	2	2	same
+  reloc	+4	type 20	_malloc
+  reloc	+36	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

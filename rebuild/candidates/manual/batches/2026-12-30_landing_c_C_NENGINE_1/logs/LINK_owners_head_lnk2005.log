@@ -1,0 +1,7 @@
+0065e935.obj : error LNK2005: "void * __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void *,int,unsigned int)" (?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z) already defined in 00594f78.obj
+0065edba.obj : error LNK2005: "private: void __thiscall CTCVillage::UpdateHornTasks(void)" (?UpdateHornTasks@CTCVillage@@AAEXXZ) already defined in 0065be6c.obj
+0065edf0.obj : error LNK2005: "private: void __thiscall CTCVillage::UpdateHornTasks(void)" (?UpdateHornTasks@CTCVillage@@AAEXXZ) already defined in 0065be6c.obj
+0065ee0c.obj : error LNK2005: "private: void __thiscall CTCVillage::UpdateHornTasks(void)" (?UpdateHornTasks@CTCVillage@@AAEXXZ) already defined in 0065be6c.obj
+00706b50.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class CThingObjectDef>(long,class CDefPointer<class CThingObjectDef const> *)const " (??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z) already defined in 00706370.obj
+00706b50.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CAppearanceModifierDef>(class CDefPointer<class CAppearanceModifierDef const> *)const " (??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z) already defined in 00706370.obj
+00709970.obj : error LNK2005: "public: virtual __thiscall CTCHeroAttachableAppearanceModifiers::~CTCHeroAttachableAppearanceModifiers(void)" (??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ) already defined in 00706e00.obj

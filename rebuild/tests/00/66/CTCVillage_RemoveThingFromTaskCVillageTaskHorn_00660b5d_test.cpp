@@ -1,5 +1,5 @@
 // Behaviour test for 0x00660B5D: CTCVillage::RemoveThingFromTask<CVillageTaskHorn>
-// linked with the row's own object: the task is asked, told, and leaves the list when it says so.
+// A task without the thing stays as it is; an involved one drops it; when it asks for it, its node in the list is found, released and freed. The by-value pointer ends in every case.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -7,33 +7,45 @@ static int g_fails;
 #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
 static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
 #define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
-struct SCount { long Count; void* Delete; void* Data; };
-struct SNode { SNode* Next; SNode* Previous; void* Task; SCount* Info; };                                                                        // std::list<CCountedPointer<CVillageTaskHorn> >
-struct SPointer { void* VTable; void* Item; };                                                                                                   // CIntelligentPointer<CVillageTaskBase>
-struct STask { void** VTable; };
-static void* g_table[10]; static STask g_tasks[3]; static SCount g_counts[3]; static SNode g_end; static SNode* g_list = &g_end; static char g_village, g_thing; static int g_which; static unsigned long g_involved, g_remove;
-extern "C" void* __fastcall GetItem(const SPointer* self) { return self->Item; }
-extern "C" void __fastcall PointerDtor(SPointer* self) { CHECK(self->Item == g_tasks + g_which); Log("release"); }
-extern "C" void __fastcall Unexpected() { printf("unexpected virtual call\n"); exit(1); }
-extern "C" unsigned long __fastcall IsInvolved(STask* self, int, const void* thing) { CHECK(self == g_tasks + g_which && thing == &g_thing); Log("involved"); return g_involved; }
-extern "C" void __fastcall RemoveThing(STask* self, int, const void* thing, unsigned char* remove) { CHECK(self == g_tasks + g_which && thing == &g_thing); Log("remove"); *remove = (unsigned char)g_remove; }
-#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
-#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PointerDtor@4")
-extern "C" void __fastcall Function(const void* self, int, SPointer task, const void* thing, SNode** list);
-#pragma comment(linker, "/alternatename:@Function@24=??$RemoveThingFromTask@VCVillageTaskHorn@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z")
-static void Build() { g_end.Next = g_end.Previous = &g_end; for (int i = 0; i < 3; ++i) { SNode* n = (SNode*)malloc(sizeof(SNode)); n->Task = g_tasks + i; n->Info = g_counts + i; g_counts[i].Count = 4; n->Next = &g_end; n->Previous = g_end.Previous; g_end.Previous->Next = n; g_end.Previous = n; } }
-static void Run(int which, unsigned long involved, unsigned long remove, const char* log, bool gone)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+struct Info { long Count; void (__fastcall* Delete)(void*); void* Data; };
+struct Counted { void* Data; Info* Block; };
+struct Node { Node* Next; Node* Prev; Counted Task; };
+struct Task { void** Table; long Refs; int Index; };
+static Task g_task[4]; static Info g_info[4]; static Node g_head, g_node[4]; static int g_converted;
+static int IndexOf(Node* n) { for (int i = 0; i < 4; ++i) if (n == &g_node[i]) return i; return n == &g_head ? 9 : -1; }
+static void LogI(const char* what, int i) { char b[40]; sprintf(b, "%s%d", what, i); Log(b); }
+static void Build(int n)                                                                                       // the list of n tasks, each held once by its node
 {
-    Build(); g_which = which; g_involved = involved; g_remove = remove; SPointer task = { 0, g_tasks + which };
-    Function(&g_village, 0, task, &g_thing, &g_list); EXPECT(log); CHECK(g_list == &g_end);
-    int i, left = 0; SNode *p, *q; for (i = 0, p = g_end.Next; i < 3; ++i) if (!gone || i != which) { CHECK(p != &g_end && p->Task == g_tasks + i && p->Info == g_counts + i && p->Next->Previous == p); p = p->Next; ++left; } CHECK(p == &g_end && left == (gone ? 2 : 3));
-    for (i = 0; i < 3; ++i) CHECK(g_counts[i].Count == (gone && i == which ? 3 : 4));                                                               // the list's reference is given back
-    for (p = g_end.Next; p != &g_end; p = q) { q = p->Next; free(p); }
+    g_head.Next = g_head.Prev = &g_head; g_head.Task.Data = (void*)0x11; g_head.Task.Block = 0;
+    for (int i = 0; i < 4; ++i) { g_task[i].Index = i; g_info[i].Count = 7; g_info[i].Data = &g_task[i]; g_node[i].Task.Data = &g_task[i]; g_node[i].Task.Block = &g_info[i]; g_node[i].Next = g_node[i].Prev = 0; }
+    for (int k = 0; k < n; ++k) { Node* p = g_head.Prev; g_node[k].Prev = p; g_node[k].Next = &g_head; p->Next = &g_node[k]; g_head.Prev = &g_node[k]; }
 }
+static void Counts() { for (int i = 0; i < 4; ++i) CHECK(g_info[i].Count == 7); }                              // every conversion was released
+
+struct Smart { void** Table; void* Data; };
+extern "C" void __fastcall Function(void* self, void*, Smart task, void* thing, Node** tasks);
+#pragma comment(linker, "/alternatename:@Function@24=??$RemoveThingFromTask@VCVillageTaskHorn@@@CTCVillage@@ABEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z")
+static char g_thing[4]; static int g_in, g_drop;
+static unsigned long __fastcall Involved(Task* self, void*, void* thing) { CHECK(thing == g_thing); LogI("ask", self->Index); return g_in >> self->Index & 1 ? 0x5B5B5B01 : 0xFFFFFF00; }   // a bool: only al counts
+static void __fastcall TakeOut(Task* self, void*, void* thing, bool* remove) { CHECK(thing == g_thing); LogI("out", self->Index); *remove = (g_drop >> self->Index & 1) != 0; }
+static void Wrong() { ++g_fails; printf("wrong slot\n"); exit(1); }
+static void* g_table[12];
+static void Tables() { int i; for (i = 0; i < 12; ++i) g_table[i] = (void*)Wrong; g_table[5] = (void*)Involved; g_table[6] = (void*)TakeOut; for (i = 0; i < 4; ++i) g_task[i].Table = g_table; }
+static int g_ended, g_held;
+extern "C" void* __fastcall Item(Smart* p) { CHECK(p->Table == (void**)0x5150); return p->Data; }
+extern "C" void __fastcall EndSmart(Smart* p) { CHECK(p->Data == g_task + g_held); ++g_ended; Log("end"); }
+extern "C" void __cdecl free(void* p) { if (!g_on) return; LogI("free", IndexOf((Node*)p)); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndSmart@4")
 int main()
 {
-    int i; for (i = 0; i < 10; ++i) g_table[i] = (void*)Unexpected; g_table[5] = (void*)IsInvolved; g_table[6] = (void*)RemoveThing; for (i = 0; i < 3; ++i) g_tasks[i].VTable = g_table;
-    for (i = 0; i < 3; ++i) { Run(i, 1, 1, "involved remove release ", true); Run(i, 1, 0, "involved remove release ", false); Run(i, 0xFFFFFF00, 1, "involved release ", false); }
+    Tables(); Node* list = &g_head;
+    for (int at = 0; at < 4; ++at) for (int k = 0; k < 4; ++k) {
+        Build(4); g_held = at; g_in = k & 1 ? 1 << at : 0xF & ~(1 << at); g_drop = k & 2 ? 1 << at : 0xF & ~(1 << at); g_ended = 0; char expect[100]; sprintf(expect, k & 1 ? k & 2 ? "ask%d out%d free%d end " : "ask%d out%d end " : "ask%d end ", at, at, at);
+        Smart task = { (void**)0x5150, &g_task[at] }; Poison(); Function((void*)0x99, 0, task, g_thing, &list); EXPECT(expect); CHECK(g_ended == 1); CHECK(g_info[at].Count == (k == 3 ? 6 : 7) && g_info[(at + 1) & 3].Count == 7);
+        Node* p = &g_head; for (int i = 0; i < 4; ++i) if (k != 3 || i != at) { CHECK(p->Next == &g_node[i] && g_node[i].Prev == p && g_node[i].Task.Data == &g_task[i] && g_node[i].Task.Block == &g_info[i]); p = &g_node[i]; } CHECK(p->Next == &g_head && g_head.Prev == p && list == &g_head);
+    }
     printf(g_fails ? "00660b5d_TEST FAIL\n" : "00660b5d_TEST PASS\n");
     return g_fails ? 1 : 0;
 }

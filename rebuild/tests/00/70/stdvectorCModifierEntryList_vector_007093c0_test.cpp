@@ -1,40 +1,23 @@
-// Behaviour test for 0x007093C0 vector<vector<CModifierEntry>>::vector(size_type n) (STLport sized constructor).
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x007093C0: std::vector<vector<CModifierEntry> >::vector(size_type)
+// n empty lists in one block; none for zero.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
 
-static int g_copies = 0;
-struct CModifierEntry { unsigned char _body[8]; };
-struct CModifierEntryList {
-    CModifierEntry* _M_start; CModifierEntry* _M_finish; CModifierEntry* _M_end_of_storage;
-    CModifierEntryList() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    CModifierEntryList(const CModifierEntryList& o) : _M_start(o._M_start), _M_finish(o._M_finish), _M_end_of_storage(o._M_end_of_storage) { ++g_copies; }
-};
-struct CModifierListVector {
-    CModifierEntryList* _M_start; CModifierEntryList* _M_finish; CModifierEntryList* _M_end_of_storage;
-    explicit CModifierListVector(unsigned int n) : _M_start(0), _M_finish(0), _M_end_of_storage(0)
-    {
-        _M_start = n != 0 ? (CModifierEntryList*)std::malloc(n * sizeof(CModifierEntryList)) : 0;
-        _M_finish = _M_start;
-        _M_end_of_storage = _M_start + n;
-        CModifierEntryList value;
-        CModifierEntryList* cur = _M_start;
-        for (unsigned int k = n; k > 0; --k, ++cur)
-            new (cur) CModifierEntryList(value);
-        _M_finish = cur;
-    }
-};
-
+extern "C" Vec* __fastcall Function(Vec* self, void*, unsigned int n);
+#pragma comment(linker, "/alternatename:@Function@12=??0?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAE@I@Z")
 int main()
 {
-    CModifierListVector v(3);
-    bool ok = g_copies == 3 && v._M_finish == v._M_start + 3 && v._M_end_of_storage == v._M_start + 3;
-    for (int i = 0; i < 3; ++i)
-        ok = ok && v._M_start[i]._M_start == 0 && v._M_start[i]._M_finish == 0 && v._M_start[i]._M_end_of_storage == 0;
-    CModifierListVector e(0);
-    ok = ok && g_copies == 3 && e._M_start == 0 && e._M_finish == 0 && e._M_end_of_storage == 0;
-    std::free(v._M_start);
-    if (!ok) { std::printf("007093c0_TEST FAIL\n"); return 1; }
-    std::printf("007093c0_TEST PASS\n");
-    return 0;
+    for (unsigned int n = 0; n < 6; ++n) { Vec v = { (char*)1, (char*)2, (char*)3 }; Fresh(); Poison(); CHECK(Function(&v, 0, n) == &v); CHECK(g_mallocs == (n != 0) && g_size == 12 * n && g_frees == 0); CHECK(v.First == (n ? g_heap + 0x4000 : 0) && v.Last == v.First + 12 * n && v.End == v.Last); for (unsigned int i = 0; i < 3 * n; ++i) CHECK(((long*)v.First)[i] == 0); }
+    printf(g_fails ? "007093c0_TEST FAIL\n" : "007093c0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

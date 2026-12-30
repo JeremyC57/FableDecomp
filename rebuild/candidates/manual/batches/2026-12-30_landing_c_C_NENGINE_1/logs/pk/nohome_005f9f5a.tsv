@@ -1,0 +1,12 @@
+??$_Destroy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0@Z
+??$__copy_ptrs@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YAPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@V1@@std@@YAXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@00@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+?capacity@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QBEIXZ
+?size@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QBEIXZ

@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskHorn@@@@@2@I@Z
+NOHOME_EQ	NOHOME_EQ	0065e2db	nohome	pickany	5	-	n	n	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ
+EQ	EQ	0065e935	b,c	pickany	28	28	n	n	??_G?$CCountedPointer@VCVillageTaskHorn@@@@QAEPAXI@Z

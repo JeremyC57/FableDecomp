@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QAEXPAVCKeyCamera@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QAEXPAVCKeyCamera@@00@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCKeyCamera@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCKeyCamera@@@std@@QAEXPAVCKeyCamera@@I@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCKeyCamera@@@std@@QAEPAVCKeyCamera@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCKeyCamera@@V1@@std@@YAXPAVCKeyCamera@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_fill_n@PAVCKeyCamera@@IV1@@std@@YIPAVCKeyCamera@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CKeyCamera@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?_M_alloc@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QBE?AV?$allocator@VCKeyCamera@@@2@XZ
+EQ	EQ	0075f3e0	a	pickany	46	46	y	y	??$__uninitialized_copy@PAVCKeyCamera@@PAV1@@std@@YIPAVCKeyCamera@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCKeyCamera@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCKeyCamera@@@std@@YAXPAVCKeyCamera@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCKeyCamera@@@std@@YAXPAVCKeyCamera@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCKeyCamera@@@std@@YAXPAVCKeyCamera@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@?$vector@VCKeyCamera@@V?$allocator@VCKeyCamera@@@std@@@std@@QAEXXZ

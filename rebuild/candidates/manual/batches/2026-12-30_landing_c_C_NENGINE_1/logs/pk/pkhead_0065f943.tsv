@@ -1,0 +1,5 @@
+# leaf ??$find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@0@U10@0VCIsThingInvolvedWithTask@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAE@ABU01@@Z

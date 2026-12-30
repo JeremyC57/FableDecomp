@@ -1,27 +1,19 @@
-// SGI __copy<CElement12_00708ca0*> (random-access, 12-byte elements assigned through operator= @ 0x00708CA0) -- counted forward copy, returns the advanced result
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00709090, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; sub edx,esi ; (divide by 12) ; test eax,eax ; jle Z ; push ebx ; push edi ; mov edi,[result] ; mov ebx,eax ; L: push esi ; mov ecx,edi ; call CElement12_00708ca0::operator= ; add esi,0xc ; add edi,0xc ; dec ebx ; jne L ; mov eax,edi ; pop edi ; pop ebx ; pop esi ; ret 0Ch ; Z: mov eax,[result] ; pop esi ; ret 0Ch
-// SGI-STL `__copy(first, last, result, random_access_iterator_tag, Distance*)` for 12-byte
-// elements with an out-of-line copy-assignment operator @ 0x00708CA0: the signed element count
-// is computed once, each element is assigned (`*result = *first`) and the advanced result is
-// returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the stack).
-// The manifest label (`_Copy_impl<...>`) is propagated from Dinkumware. One of 12 bodies.
-struct CElement12_00708ca0 {
-    unsigned char _body[0xc];
-    CElement12_00708ca0& operator=(const CElement12_00708ca0& other);   // 0x00708CA0
-};
+// std::__copy(const V* first, const V* last, V* result, const std::random_access_iterator_tag&, int*), V = std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> -- counted forward assignment, returns the new end
+// Leaf: ??$__copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@PBV10@0PAV10@ABUrandom_access_iterator_tag@0@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00709090, 66 bytes.
+// Callee: operator= of V 0x00708CA0, declared `extern template`, so it stays a call. The count (last - first) / 12 is computed once.
+// __fastcall: first in ecx, last in edx, result, the tag and the null distance pointer on the stack.
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#include "fable_string.h"
+#include "engine/CTCHeroAttachableAppearanceModifiers.h"
 
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-CElement12_00708ca0* __fastcall Copy_CElement12_00708ca0_00709090(CElement12_00708ca0* first, CElement12_00708ca0* last, CElement12_00708ca0* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+typedef std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> TModifierEntries;
+extern template TModifierEntries& std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>::operator=(const TModifierEntries&);   // 0x00708CA0
+template TModifierEntries* __fastcall std::__copy(const TModifierEntries*, const TModifierEntries*, TModifierEntries*, const std::random_access_iterator_tag&, int*);

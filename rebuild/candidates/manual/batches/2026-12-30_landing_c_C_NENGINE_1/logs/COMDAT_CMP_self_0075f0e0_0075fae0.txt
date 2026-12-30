@@ -1,0 +1,7 @@
+selection	2	2	same
+size	72	72	same
+value	0	0	same
+bytes	fcaedaf932dcca7b96a18c8bb4bcb61217832842	fcaedaf932dcca7b96a18c8bb4bcb61217832842	same
+relocs	1	1	same
+  reloc	+30	type 20	??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z
+IDENTICAL

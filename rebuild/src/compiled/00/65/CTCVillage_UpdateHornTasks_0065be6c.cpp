@@ -32,6 +32,7 @@
 #define FABLE_RETAIL_STLP_FIND_IF_INPUT
 #define FABLE_RETAIL_CISHORNTASKWITHTHISHORN_CTOR_OUTOFLINE   // the constructor is the row 0x0065F0FA
 #define FABLE_RETAIL_CISHORNTASKWITHTHISHORN_CALL_OUTOFLINE   // operator() is the row 0x0065F116
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
 #include "engine/CThing.h"
 // The deleting destructors of the two smart pointers are speed code (0x004A9710, 0x0048A4F0); the templates written at the end of this file are size code.
 #include "engine/CIntelligentPointer.h"

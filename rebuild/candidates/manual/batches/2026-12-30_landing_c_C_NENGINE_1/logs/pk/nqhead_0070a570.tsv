@@ -1,0 +1,5 @@
+004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+0070aa50	??$__uninitialized_copy@VCEngineTextureDecal@@@std@@YIPAVCEngineTextureDecal@@PBV1@0PAV1@ABU__false_type@0@@Z
+0070aaf0	??$__uninitialized_fill_n@VCEngineTextureDecal@@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z
+0070afe0	?insert@?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@std@@_N@2@ABU?$pair@$$CBJVCEngineTextureDecal@@@2@@Z
+0070b150	?erase@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEPAVCEngineTextureDecal@@PAV3@0@Z

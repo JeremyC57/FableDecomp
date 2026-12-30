@@ -1,5 +1,5 @@
 // CKeyCamera::operator=(const CKeyCamera& other) -- assignment of a 0x38-byte scripted-camera key (floats and two vectors copied, the event name through CCharString::operator=)
-// Leaf: ??4CKeyCamera
+// Leaf: ??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075EF00, length 111 bytes.
 // Callees: CCharString::operator=(const CCharString&) @ 0x0099EFB0 (EventName at +0x30).
@@ -9,28 +9,16 @@
 // Shape: the memberwise copy written out in the body (VC7.1 out-lines a record whose member has its own assignment): the
 // floats as dwords, each C3DVector (a plain POD) as a nested record copy (`lea` of both sides + three moves), the
 // CCharString through its operator=, SpeedFraction last; returns *this.
-class CCharString { public:
-    void* PStringData;
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_KEYCAMERA_CTORS
+#include "fable_string.h"
 #include "engine/C3DVector.h"
+#include "engine/CTCCameraPointScriptedSpline.h"
 
-struct CKeyCamera {
-    float       DeltaIndex;                        // +0x00
-    C3DVector   Pos;                               // +0x04
-    C3DVector   LookDirection;                     // +0x10
-    float       FOV;                               // +0x1C
-    float       Roll;                              // +0x20
-    float       ShuttleSpeed;                      // +0x24
-    float       Duration;                          // +0x28
-    float       PauseTime;                         // +0x2C
-    CCharString EventName;                         // +0x30
-    float       SpeedFraction;                     // +0x34
-    CKeyCamera& operator=(const CKeyCamera& other);
-};
-
-CKeyCamera& CKeyCamera::operator=(const CKeyCamera& other)
+CTCCameraPointScriptedSpline::CKeyCamera& CTCCameraPointScriptedSpline::CKeyCamera::operator=(const CKeyCamera& other)
 {
     DeltaIndex = other.DeltaIndex;
     Pos = other.Pos;

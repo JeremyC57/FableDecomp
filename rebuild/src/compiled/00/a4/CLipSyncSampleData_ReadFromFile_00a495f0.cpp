@@ -1,10 +1,9 @@
-// CLipSyncSampleData::ReadFromFile @0x00A495F0.
-// Grade: MASKED_MATCH_PENDING_MAIN_REVIEW --1261 target bytes;original STLport library TU selects the native global helper.
+// CLipSyncSampleData::ReadFromFile(CDataInputStream& is) -- reads the phoneme table, the frame rate and the phonemes of every frame
 // Retail: Fable.exe TLC @0x00A495F0..0x00A49ADD exclusive,1261 bytes,thiscall ret4.
 // Leaf: ?ReadFromFile@CLipSyncSampleData@@QAEXAAVCDataInputStream@@@Z
 // Flags: /Gr
 // Inline-budget: real recursive tree erase stays called after CPP placement/accessor,8 budget,and scoped-control trials.
-// Library: original STLport4.6.2 _Rb_global<bool>::_M_decrement is raw57 bytes at /Os;ordinary speed-TU64-byte copy retained.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC   // 0x004294E2: _M_decrement is size code, this unit is speed code
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CCHARSTRING

@@ -62,9 +62,14 @@ private:
 public:
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ONSERIALSELEAF
+    // Opt-in (row 0x0075E4C0): ?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z (all three PDBs), slot 33 of the class table
+    // 0x0126A0BC, and the inline members of CKeyCamera that it expands. No layout change.
+    virtual void OnSerialseLeaf(CPersistContext& context);   // 0x0075E4C0
+#endif
     class CKeyCamera {                                       // 56 bytes (Ego_r.pdb)
     public:
-#ifdef FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29
+#if defined(FABLE_RETAIL_SCRIPTED_SPLINE_UPDATE_PASS29) || defined(FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ONSERIALSELEAF)
         const C3DVector& GetPosition()const{return Pos;}
         const C3DVector& GetLookDirection()const{return LookDirection;}
         float GetFOV()const{return FOV;}
@@ -82,7 +87,13 @@ public:
         CKeyCamera(const CKeyCamera& other);                 // 0x0075F1F0
         CKeyCamera& operator=(const CKeyCamera& other);      // 0x0075EF00
 #endif
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_ONSERIALSELEAF
+        CCharString GetEvent() const { return EventName; }
+        void SetEvent(const CCharString& event) { EventName = event; }
+        void SetAnimationSpeed(float speed) { SpeedFraction = speed; }
+#else
         CCharString GetEvent() const;                        // 0x0075C9B0 FableWin ?GetEvent@CKeyCamera@CTCCameraPointScriptedSpline@@QBE?AVCCharString@@XZ
+#endif
         float DeltaIndex;                                    // +0x00
         C3DVector Pos;                                       // +0x04
         C3DVector LookDirection;                             // +0x10

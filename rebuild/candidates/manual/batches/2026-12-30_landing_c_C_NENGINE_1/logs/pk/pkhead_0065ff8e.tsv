@@ -1,0 +1,4 @@
+# leaf ?IsListedNodeActive_0065ff8e@@YG_NUCNodeRef@@PAUCNodeList@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CListIterator@@QAE@PAUCListNode@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@CNodeList@@QBE?AUCListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@CNodeList@@QBE?AUCListIterator@@XZ

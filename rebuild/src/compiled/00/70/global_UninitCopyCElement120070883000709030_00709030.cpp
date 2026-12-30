@@ -1,27 +1,18 @@
-// _Uninit_copy<CElement12_00708830*> -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x00708830)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00709030, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement12_00708830::CElement12_00708830(const CElement12_00708830&) ; S: add esi,12 ; add edi,12 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x00708830 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 21 bodies.
-#include <new>
+// std::__uninitialized_copy(const V* first, const V* last, V* result, const std::__false_type&), V = std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> -- copy-construct [first, last) into raw storage, return the new end
+// Leaf: ??$__uninitialized_copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00709030, 46 bytes.
+// Callee: the copy constructor of V 0x00708830, declared `extern template`, so it stays a call. Placement new gives the null test on the destination.
+// __fastcall: first in ecx, last in edx, result and the tag on the stack.
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#include "fable_string.h"
+#include "engine/CTCHeroAttachableAppearanceModifiers.h"
 
-struct CElement12_00708830 {
-    unsigned char _body[0xc];
-    CElement12_00708830(const CElement12_00708830& other);           // 0x00708830
-};
-
-struct CRetailAllocator { };
-
-CElement12_00708830* __fastcall UninitCopy_CElement12_00708830_00709030(CElement12_00708830* first, CElement12_00708830* last, CElement12_00708830* dest, CRetailAllocator allocator)
-{
-    CElement12_00708830* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement12_00708830(*first);
-    return d;
-}
+typedef std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> TModifierEntries;
+extern template std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>::vector(const TModifierEntries&);   // 0x00708830
+template TModifierEntries* __fastcall std::__uninitialized_copy(const TModifierEntries*, const TModifierEntries*, TModifierEntries*, const std::__false_type&);
