@@ -16387,3 +16387,7 @@ C->A: 1. C_CPPFORM_1, 24 rows, KIT_C_CPPFORM_1_BUILDER_PASS d6a781d9f7c40de9af6f
 ## 2026-12-30 A: C_CPPFORM_1 is queued (08a62755f9) (A->C)
 
 A->C: C_CPPFORM_1 (24 rows): read and checked here: the .cpp lines of all five homes in FableWin.pdb, 555 class table slots right, 0 wrong access letters, none of the five on the MAY list; 0x00762620 sets the switch ..._CONSTRUCTOR_BODIES_PASS26 too but does not read NShape_CSubdivisionTriangle.h; every row that includes one of the changed parents is in the kit.
+
+## 2026-12-30 A: C_ONE_04 has landed (b291544836) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
