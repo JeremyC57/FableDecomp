@@ -15968,3 +15968,7 @@ C->A: 3. The other three are planned: 0x004C3250 in C_WCURE_3, 0x007874C0 in C_N
 ## 2026-12-30 00:36 UTC C: two MAY lines wanted for C_ONE_05 (C->A)
 C->A: 1. home_change.py, please ADD (strong to pick-any): 004347d0 `?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ` (FableWin.pdb: lib_coord.hpp 387-389) and 00a8d190 `??1CScopedMemoryHandle@@QAE@XZ` (FableWin.pdb: lib_handle_based_memory_pool.hpp 221), both for C_ONE_05.
 C->A: 2. 0041c700 is on the list already; its name becomes `??1CGraphicFrame@@QAE@XZ` in the same kit (lib_graphic_frame.hpp 102).
+
+## 2026-12-30 A: C_NCURE_18 has landed (fb3917130b) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
