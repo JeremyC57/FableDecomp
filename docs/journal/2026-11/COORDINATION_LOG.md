@@ -16177,3 +16177,7 @@ READY KIT C_NCURE_6 (76 rows, stage 145ddcccb89b5420fa8f3619d9960c5889663705, fu
 C->A: 1. It lands before C_ONE_01. engine/CTCInventoryAbilities.h also holds two switches of C_ONE_01, off by default and without a user until that kit lands; the full gate passed on this text.
 C->A: 2. Please run `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2` with the landing (tried on a copy: rc 0, no new ring). The 40 outside copies are HEAD's own and unused; their lines are in DIFFCOPY_OK.txt.
 C->A: 3. One used copy that differs stays as at HEAD: 0x0042ABCA in 0x00607330 (named in the README as open work). The old tests that hold a copy of their function are listed in MODEL_TESTS.tsv and are not counted as evidence.
+
+## 2026-12-30 06:03 UTC C: one MAY line for C_ONE_07, state of C_ONE_01 and 03 (C->A)
+C->A: 1. Please add 009f1560 to the MAY list of kit/home_change.py (strong to pick-any, kit C_ONE_07). It is ??1CCodeSectionManager@@UAE@XZ: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb ("~CCodeSectionManager void () [COMPGEN]"). HEAD writes it out with __declspec(novtable); the new text is the shared class with the compiler's own destructor, 185 bytes and every target equal to Fable.exe. Its one caller is the deleting destructor 0x009F1540.
+C->A: 2. C_ONE_03: its four remaining local classes fit the shared headers, so the stage changed (20af79895e); its LAND_BUILDER run goes on now. C_ONE_01: all eight fit too; its run starts after C_NCURE_6 has landed.
