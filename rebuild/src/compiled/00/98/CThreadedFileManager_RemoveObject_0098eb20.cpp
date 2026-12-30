@@ -8,7 +8,7 @@
 //   through a hidden pointer), RemoveObjectFromPendingMap @ 0x0098E770, GlobalFree (IAT 0x0143FDF8, the inline ~CFileObject),
 //   operator delete @ 0x00BFE9BC, the map's erase(iterator) @ 0x00990430 (iterator by value, rebuilt in delete's dead argument slot).
 // Model: engine/CThreadedFileManager.h (_REMOVE_OBJECT_PASS30 declaration, the _CLOSE_STREAMS_PASS30 ~CFileObject) on
-//   stlport/fable_map.h. find is declared only (FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL, wfm4 TFM): retail re-reads the found
+//   stlport/fable_map.h. find is declared only (FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL): retail re-reads the found
 //   iterator from its frame slot after the three calls (0x0098EB8B), which a visible body lets VC7.1 keep in a register (170 v 156
 //   bytes); erase(iterator) is the FABLE_RETAIL_STLP_TREE_ERASE declaration (out of line in retail).
 // wfm4 TFM: was a row-local model whose find / erase / RemoveObjectFromPendingMap bindings were the stand-ins ?find@CObjectMap /
@@ -17,9 +17,9 @@
 #define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
 #define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
 #define FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL   // _Rb_tree::find 0x009902D0, a member template, declared only
 #define FABLE_RETAIL_CTHREADEDFILE_REMOVE_OBJECT_PASS30
 #define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
-#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL
 #define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
 #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY

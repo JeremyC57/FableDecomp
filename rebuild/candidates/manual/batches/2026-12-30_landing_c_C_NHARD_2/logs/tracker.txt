@@ -1,0 +1,62 @@
+moves 59 expected 59
+
+MOVE	005da540	split_fixable	->	agree_pdb	1	?GetUnsheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+MOVE	005da5a0	split_fixable	->	agree_pdb	1	?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+MOVE	005da7f0	split_fixable	->	agree_pdb	1	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ
+MOVE	005da850	split_unknown	->	agree_pdb	1	?GetAnimationSpeedValue@CTCWeapon@@QBEMXZ
+MOVE	005dad60	split_unknown	->	agree_pdb	1	?IsCapableOfStealthAttackBy@CTCWeapon@@QBE_NABVCThing@@@Z
+MOVE	006668a0	split_fixable	->	agree_pdb	1	?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z
+MOVE	006a98d0	split_unknown	->	agree_pdb	1	?GetHeroCombatDef@CThingPlayerCreature@@QBEABVCHeroCombatDef@@XZ
+MOVE	006d6530	split_unknown	->	agree_pdb	1	?GetMeleeStrikeAnimationSpeedMultiplierLimitLow@CTCHeroExperience@@QBEMXZ
+MOVE	006d6540	split_unknown	->	agree_pdb	1	?GetMeleeStrikeAnimationSpeedMultiplierLimitHigh@CTCHeroExperience@@QBEMXZ
+MOVE	006e7c40	split_unknown	->	agree_descriptive	1	??$find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@1@ABJ@Z
+MOVE	006eab60	split_unknown	->	agree_pdb	1	?RegisterSequence@CCombatManager@@AAEXP6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZVCCharString@@@Z
+MOVE	006eba60	agree_unverified	->	agree_pdb	1	?GetClosestAttackersToPos@?A0x23d54357@@YIXABV?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@ABVC3DVector@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@3@2@Z
+MOVE	006ec380	split_fixable	->	agree_pdb	1	??0CCombatRing@CDefendingCombatantInfo@@QAE@JABVCCombatTypeDef@@@Z
+MOVE	006ec7d0	split_fixable	->	agree_pdb	1	?AddRing@CCombatWheel@CDefendingCombatantInfo@@QAEAAVCCombatRing@2@ABVCCombatTypeDef@@@Z
+MOVE	006efc30	split_unknown	->	agree_descriptive	1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@Z
+MOVE	006f0a20	generated_linkonly	->	agree_descriptive	1	?clear@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAEXXZ
+MOVE	006f1410	split_unknown	->	agree_descriptive	1	??$__copy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCCombatSequenceBase@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	006f19a0	standin	->	agree_descriptive	1	??1?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAE@XZ
+MOVE	006f2300	split_unknown	->	agree_std	1	??$__destroy_aux@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YIXPAV?$CCountedPointer@VCCombatSequenceBase@@@@0ABU__false_type@0@@Z
+MOVE	006f2350	standin	->	agree_pdb	1	??1?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QAE@XZ
+MOVE	006f2940	split_unknown	->	agree_std	1	?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@2@@Z
+MOVE	006f3a30	split_unknown	->	agree_std	1	??$_S_sort@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@VCThingCompare_Nearest@@@std@@YIXAAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@0@VCThingCompare_Nearest@@@Z
+MOVE	006f4930	split_unknown	->	agree_std	1	?push_back@?$vector@VCCombatRing@CDefendingCombatantInfo@@V?$allocator@VCCombatRing@CDefendingCombatantInfo@@@std@@@std@@QAEXABVCCombatRing@CDefendingCombatantInfo@@@Z
+MOVE	006fbcc0	split_unknown	->	agree_std	1	??$__destroy_aux@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0ABU__false_type@0@@Z
+MOVE	0070d030	split_fixable	->	agree_pdb	1	?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+MOVE	0070d390	split_fixable	->	agree_pdb	1	?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@ABVCAnimateThingUpdate@@@Z
+MOVE	0071fac0	split_unknown	->	agree_descriptive	1	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@1@ABVCCharString@@@Z
+MOVE	007203a0	split_unknown	->	agree_descriptive	1	?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@2@0@Z
+MOVE	00733690	split_unknown	->	agree_pdb	1	?GetBlockingAnimationEntry@CTCCombat@@QBEABVCAnimationEntry@@XZ
+MOVE	00733910	standin	->	agree_pdb	1	?GetComboMaxStage@CTCCombat@@ABEJXZ
+MOVE	00733950	split_unknown	->	agree_pdb	1	?HasAppropriateFollowingCombo@CTCCombat@@QBE_NABVCAnimationEntry@@@Z
+MOVE	00734570	split_unknown	->	agree_pdb	1	?SetNextComboChainPos@CTCCombat@@QAEXABVCCombatActionBase@@@Z
+MOVE	00738d10	split_unknown	->	agree_descriptive	1	?lower_bound@?$_Rb_tree@W4ECombatAbilityDataType@@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@2@@2@ABW4ECombatAbilityDataType@@@Z
+MOVE	00738f30	split_unknown	->	agree_std	1	??$for_each@PBU?$pair@KVCAnimationEntry@@@std@@VCGetMaxComboStage@@@std@@YI?AVCGetMaxComboStage@@PBU?$pair@KVCAnimationEntry@@@0@0V1@@Z
+MOVE	00738f90	split_fixable	->	agree_pdb	1	??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z
+MOVE	00751b70	split_unknown	->	agree_pdb	1	?GetAnimationTurningSpeedMultiplier@CTCLook@@QBEMXZ
+MOVE	0098eff0	split_fixable	->	agree_pdb	1	?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z
+MOVE	0098f0e0	split_unknown	->	agree_pdb	1	?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z
+MOVE	0098f1e0	split_fixable	->	agree_pdb	1	?WaitForObjectToFinish@CThreadedFileManager@@QAEXK@Z
+MOVE	0098f370	split_unknown	->	agree_pdb	1	?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z
+MOVE	0098fe70	agree_std	->	agree_descriptive	1	??$_M_find@VCPendingObjectSortKey@CThreadedFileManager@@@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@1@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
+MOVE	009902d0	split_unknown	->	agree_descriptive	1	??$find@K@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@1@ABK@Z
+MOVE	0099f600	split_fixable	->	agree_pdb	1	??H@YI?AVCCharString@@ABV0@PBD@Z
+MOVE	009cae40	agree_unverified	->	agree_pdb	1	??_GCGroupEntry@NGameText@@UAEPAXI@Z
+MOVE	009cae60	split_fixable	->	agree_pdb	1	??1CGroupEntry@NGameText@@UAE@XZ
+MOVE	009d5630	split_fixable	->	agree_pdb	1	?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z
+MOVE	009e6270	split_unknown	->	agree_descriptive	1	??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABU__false_type@0@@Z
+MOVE	009e72c0	split_unknown	->	agree_pdb	1	?reserve@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXI@Z
+MOVE	009e73f0	split_unknown	->	agree_std	1	??$_M_range_insert@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@00ABUforward_iterator_tag@1@@Z
+MOVE	009e7680	split_fixable	->	agree_pdb	1	?DeallocateMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ
+MOVE	009e7c70	split_fixable	->	agree_pdb	1	?DeallocateUnusedMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ
+MOVE	00a43f20	split_unknown	->	agree_std	1	?resize@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEXIABVCLipSyncDataBankEntry@@@Z
+MOVE	00cfee30	split_fixable	->	agree_pdb	1	?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ
+MOVE	00d3a9b0	split_fixable	->	agree_pdb	1	?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+MOVE	00d3ace0	split_fixable	->	agree_pdb	1	?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+MOVE	00ef7ab0	split_fixable	->	agree_pdb	1	??1CIsThingConscious@NScript@@UAE@XZ
+MOVE	00ef7b50	split_fixable	->	agree_pdb	1	??0?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABVCIsThingConscious@1@ABVCIsThingAlive@1@@Z
+MOVE	012c2fe8	split_fixable	->	agree_pdb	1	
+MOVE	012f6818	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,44 +1,38 @@
-// CTCStealth::IsAvailableToPerformStealthAttack(CThing* target) -- true when the owner carries a live weapon in its primary slot and that weapon can stealth-attack the target
+// CTCStealth::IsAvailableToPerformStealthAttack(const CThing& target) const -- true when the thing in the primary slot is a live weapon that can stealth-attack the target
 // Leaf: ?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00747790, length 141 bytes (`ret 4`).
-// Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x004365B0 (two inlined GetTC lookups: 0x46 CTCCarrying = bit 6 of
-// CThing+0x28, 0x48 CTCWeapon = bit 8), CTCCarrying::GetThingInPrimarySlot @ 0x006A1440, CTCWeapon::IsCapableOfStealthAttackBy(CThing*)
-// @ 0x005DAD60.
-// Layout: CThing interface bitset +0x20, interface map +0x44, dead flag +0x91 bit 0.
-// Shape: both components come through the out-parameter GetInterface template: the two lookups then share one key frame word and the
-// first bit test stays `test byte ptr [eax+28h],40h` (HasTC + GetTC gave two key slots and `mov cl,[eax+28h]`); the weapon's result is
-// returned directly.
-class CTCBase;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00747790, 141 bytes.
+// Name: Ego_r.pdb and FableWin.pdb. The statements are those of the debug build (FableWin 0x02593B70).
+// Every class but the ones named here comes from the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_ISCAPABLEOFSTEALTHATTACKBY_DECL
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/ThingAlive.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTCWeapon.h"
+#include "engine/CTCStealth.h"
 
-class CTCCarrying { public:
-public:
-    CThing* GetThingInPrimarySlot() const;   // 0x006A1440
-};
-class CTCWeapon { public:
-    bool IsCapableOfStealthAttackBy(CThing* thing) const;   // 0x005DAD60
-};
-class CTCStealth { public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04 (CTCBase)
-    bool IsAvailableToPerformStealthAttack(const CThing& target) const;
-};
-
-// Naming (N3 S1_SIG2): Ego_r + FableWin ?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z (const, const CThing&);
-// the weapon test keeps its own CThing* parameter, so the address goes through const_cast.
 bool CTCStealth::IsAvailableToPerformStealthAttack(const CThing& target) const
 {
     const CTCCarrying* carrying;
     if (ParentThing->PeekTC(TCI_CARRYING, &carrying)) {
         CThing* weapon = carrying->GetThingInPrimarySlot();
-        if (weapon && !weapon->IsDead()) {
-            const CTCWeapon* tc;
-            if (weapon->PeekTC(TCI_WEAPON, &tc))
-                return tc->IsCapableOfStealthAttackBy(const_cast<CThing*>(&target));
+        if (IS_THING_ALIVE(weapon)) {
+            const CTCWeapon* weapon_tc;
+            if (weapon->PeekTC(TCI_WEAPON, &weapon_tc))
+                return weapon_tc->IsCapableOfStealthAttackBy(target);
         }
     }
     return false;

@@ -1,0 +1,5 @@
+??0C3DVector@CombatLists@@QAE@ABU01@@Z
+??0C3DVector@CombatLists@@QAE@MMM@Z
+??0CCompareByDistance@CombatLists@@QAE@ABUC3DVector@1@@Z
+?clear@list@CombatLists@@QAEXXZ
+?push_back@list@CombatLists@@QAEXABQAVCThingCreatureBase@@@Z

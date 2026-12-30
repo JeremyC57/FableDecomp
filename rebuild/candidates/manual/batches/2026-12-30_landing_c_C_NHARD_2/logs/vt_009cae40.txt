@@ -1,0 +1,3 @@
+009cae40.obj ??_7CGroupEntry@NGameText@@6B@ retail 0129b478 slots 10 OK notes 0
+  0 OK 009cae40 ??_ECGroupEntry@NGameText@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

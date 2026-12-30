@@ -1,61 +1,27 @@
+// Links the row's object: CBankFileAsyncData::ChangeLoadingPriority(priority). Expected: a load that the threaded file knows (its number is not 0) gets the new priority there; without a number nothing happens.
 #include <cstdio>
-typedef int EThreadedFilePriority;
-
-struct Inner { int id; };
-
-static int g_called = 0;
-static Inner* g_item = 0;
-static EThreadedFilePriority g_prio = -1;
-
-struct Consumer {
-    char pad[0x100];
-    void SetPriority(Inner* item, EThreadedFilePriority prio) {
-        g_called++;
-        g_item = item;
-        g_prio = prio;
-    }
-};
-
-struct Manager {
-    char pad[0x110];
-    Consumer* field_110;
-};
-
-class CBankFileAsyncData { public:
-    char pad0[0x18];
-    Inner* field_18;
-    char pad1[0x28 - 0x1c];
-    Manager* BankFile;
-};
-
-void CBankFileAsyncData_ChangeLoadingPriority(CBankFileAsyncData* self, EThreadedFilePriority prio)
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" void __fastcall Row(void* self, int, int priority);
+#pragma comment(linker, "/alternatename:@Row@12=?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z")
+static int g_calls, g_priority; static unsigned long g_uid; static void* g_file;
+#pragma comment(linker, "/alternatename:?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z=@SetPriority@16")
+extern "C" void __fastcall SetPriority(void* self, int, unsigned long uid, int priority) { ++g_calls; g_file = self; g_uid = uid; g_priority = priority; }
+int main()
 {
-    Inner* item = self->field_18;
-    if (item) {
-        Consumer* c = self->BankFile->field_110;
-        c->SetPriority(item, prio);
+    static char data[0x60], bank[0x200], file[2]; int i;
+    for (i = 0; i < 12; ++i) {
+        std::memset(data, 0x11, sizeof data); std::memset(bank, 0x22, sizeof bank); unsigned long uid = i % 3 == 0 ? 0 : i % 3 == 1 ? 77 + i : 0x80000000u;
+        At<unsigned long>(data, 0x18) = uid; At<void*>(data, 0x28) = bank; At<void*>(bank, 0x110) = &file[i & 1]; g_calls = 0;
+        Row(data, 0, i); CHECK(g_calls == (uid != 0)); if (uid) CHECK(g_uid == uid && g_priority == i && g_file == &file[i & 1]);
+        CHECK(At<unsigned long>(data, 0x18) == uid && At<void*>(data, 0x28) == bank);
     }
-}
-
-int main() {
-    Consumer cons;
-    Manager mgr; mgr.field_110 = &cons;
-    Inner item; item.id = 7;
-
-    CBankFileAsyncData a;
-    a.field_18 = &item;
-    a.BankFile = &mgr;
-
-    // Case 1: field_18 non-null -> calls SetPriority(item, prio)
-    CBankFileAsyncData_ChangeLoadingPriority(&a, 42);
-    if (g_called != 1 || g_item != &item || g_prio != 42) { printf("BAD1\n"); return 1; }
-
-    // Case 2: field_18 null -> no call
-    g_called = 0;
-    a.field_18 = 0;
-    CBankFileAsyncData_ChangeLoadingPriority(&a, 99);
-    if (g_called != 0) { printf("BAD2\n"); return 1; }
-
-    printf("PARITY_OK\n");
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("PARITY_OK\n");
     return 0;
 }

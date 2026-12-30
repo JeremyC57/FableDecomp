@@ -1,34 +1,29 @@
+// Links the row's object: CTCWeapon::IsCapableOfStealthAttackBy: a weapon whose definition has category 0 asks IsUsableBy, every other one says no; the reference to the definition goes back.
 #include <cstdio>
-static int g_destroyed = 0;
-class CDefPointeeBase { public:
-    long RefCount;
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) ++g_destroyed; }
-};
-enum EWeaponClass { WEAPON_CLASS_NONE = 0, WEAPON_CLASS_1 = 1, WEAPON_CLASS_2 = 2, WEAPON_CLASS_3 = 3 };
-class CWeaponDef : public CDefPointeeBase { public:
-    long Type; EWeaponClass Class; float AnimationSpeedVal; bool ProjectileWeaponAutoReload; bool NeedsLoading;
-};
-struct CWeaponDefPointer {
-    CWeaponDef* Object;
-    CWeaponDefPointer(CDefPointeeBase* o) : Object(static_cast<CWeaponDef*>(o)) { if (Object) Object->AddRef(); }
-    ~CWeaponDefPointer() { Object->Release(); }
-    CWeaponDef* operator->() const { return Object; }
-};
-class CThing { public: bool canUse; };
-class CTCWeapon { public:
-    CDefPointeeBase* WeaponDef_Object; bool ProjectileWeaponLoaded;
-    bool IsUsableBy(const CThing& t) const { return t.canUse; }
-    bool IsCapableOfStealthAttackBy(const CThing& t) const { long ty; { CWeaponDefPointer def(WeaponDef_Object); ty = def->Type; } if (ty == 0) return IsUsableBy(t); return false; }
-};
-#define FAIL do { std::printf("005dad60_TEST FAIL\n"); return 1; } while (0)
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" bool __fastcall Row(const void* self, int, const void* thing);
+#pragma comment(linker, "/alternatename:@Row@12=?IsCapableOfStealthAttackBy@CTCWeapon@@QBE_NABVCThing@@@Z")
+static char g_self[0x10], g_thing[4]; static bool g_usable; static int g_asked;
+static long g_def[0x20]; static void* g_defTable[2]; static int g_destroyed;
+static void __fastcall Destroy(void* self) { CHECK(self == g_def); ++g_destroyed; }
+static void SetDef(void* self, long count) { std::memset(g_def, 0x55, sizeof g_def); g_def[0] = (long)g_defTable; g_def[1] = count; g_defTable[1] = (void*)Destroy; g_destroyed = 0; At<void*>(self, 0xC) = g_def; }
+#pragma comment(linker, "/alternatename:?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z=@Usable@12")
+extern "C" bool __fastcall Usable(const void* self, int, const void* thing) { CHECK(self == g_self && thing == g_thing); ++g_asked; return g_usable; }
 int main()
 {
-    CWeaponDef d; d.RefCount = 1; d.Type = 0; d.Class = WEAPON_CLASS_NONE; d.AnimationSpeedVal = 0; d.ProjectileWeaponAutoReload = false; d.NeedsLoading = false;
-    CTCWeapon w; w.WeaponDef_Object = &d; w.ProjectileWeaponLoaded = false;
-    CThing yes; yes.canUse = true; CThing no; no.canUse = false;
-    d.Type = 0; if (!w.IsCapableOfStealthAttackBy(yes) || w.IsCapableOfStealthAttackBy(no)) FAIL;
-    d.Type = 2; if (w.IsCapableOfStealthAttackBy(yes) || d.RefCount != 1) FAIL;
+    long i; int u;
+    for (u = 0; u < 2; ++u) for (i = -1; i < 4; ++i) {
+        g_usable = u != 0; g_asked = 0; SetDef(g_self, 4); g_def[0x28 / 4] = i;
+        CHECK(Row(g_self, 0, g_thing) == (i == 0 && g_usable)); CHECK(g_asked == (i == 0)); CHECK(g_def[1] == 4); CHECK(g_destroyed == 0);
+    }
+    SetDef(g_self, 0); g_def[0x28 / 4] = 1; CHECK(!Row(g_self, 0, g_thing)); CHECK(g_def[1] == 0); CHECK(g_destroyed == 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("005dad60_TEST PASS\n");
     return 0;
 }

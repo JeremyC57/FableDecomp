@@ -1,75 +1,72 @@
-// 006eba60 CCombatManager_RebuildCombatLists
-// Flags: /O2 /Oy /W3
-// Leaf: CCombatManager_RebuildCombatLists
-// Rebuild the ranged and melee combatant lists from the combatant tree: clear both STLport lists, walk the tree in
-// order, append each creature to the ranged list when its combat type prefers the outer ring, else to the melee
-// list, then sort both by distance from the position.
-// Callees: free 0x00BFEA14, malloc 0x00BFEA0E, CThingCreatureBase::GetCombatManager 0x00661EC0,
-// CThingCreatureBase::GetCombatTypeDef 0x00666D10, list::sort(CCompareByDistance) 0x006F3A30.
-#include "fable_compiler.h"
-#include <stdlib.h>
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCombatTypeDef.h"
-namespace CombatLists {
-struct CCombatManager;
-// Layout: engine/CCombatTypeDef.h with the retail 12-byte containers (PreferOuterRing +0x68).
-struct CThingCreatureBase : ::CThingCreatureBase {
-    CCombatManager* GetCombatManager();          // 0x00661EC0
-    ::CCombatTypeDef* GetCombatTypeDef();        // 0x00666D10
-};
-struct C3DVector { float X, Y, Z; C3DVector() {} FABLE_FORCEINLINE C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {} FABLE_FORCEINLINE C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) {} };
-struct CCompareByDistance {
-    C3DVector Position;
-    FABLE_FORCEINLINE CCompareByDistance(const C3DVector& position) : Position(position) {}
-};
-// Layout: tree header +0, node parent +4, left +8, right +0xc, creature +0x18; list node next/prev/value +0/+4/+8.
-struct _Rb_tree_node { unsigned color; _Rb_tree_node *parent, *left, *right; unsigned key, pad; CThingCreatureBase* creature; };
-struct _Rb_tree { _Rb_tree_node* header; };
-struct _List_node { _List_node *next, *prev; CThingCreatureBase* creature; };
-struct list {
-    _List_node* header;
-    FABLE_FORCEINLINE void clear()
-    {
-        _List_node* p = header->next;
-        while (p != header) { _List_node* old = p; p = p->next; free(old); }
-        header->next = header;
-        header->prev = header;
-    }
-    FABLE_FORCEINLINE void push_back(CThingCreatureBase* const& value)
-    {
-        _List_node* pos = header;
-        _List_node* n = (_List_node*)malloc(sizeof(_List_node));
-        if (&n->creature) n->creature = value;
-        _List_node* previous = pos->prev;
-        n->next = pos;
-        n->prev = previous;
-        previous->next = n;
-        pos->prev = n;
-    }
-    void sort(CCompareByDistance);               // 0x006F3A30
-};
-void __fastcall CCombatManager_RebuildCombatLists(_Rb_tree* tree, const C3DVector& position, list* ranged, list* melee)
+// Takes in the row's source (the function stands in an unnamed namespace; the number in its link name changes with the path of the file): GetClosestAttackersToPos(attackers, pos, outer, inner). Expected: both lists are emptied and filled anew with the creatures whose combat type prefers the outer ring, and the others; then each list is sorted by the distance from pos.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+#include "../src/compiled/00/6e/CCombatManager_CCombatManagerRebuildCombatLists_006eba60.cpp"
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+// The comparison of the game gives back the nearer creature, never 0, and list::sort takes every answer but 0 for "comes first": with it each list ends in the reverse of its order. With an answer of 0 for "not nearer" the lists end in the order of the distance.
+// The test's own heap: slots of 256 bytes, taken in turn, so that a block given back is not used again soon; it is filled, and it must not come back twice.
+static char g_arena[4096 * 256], g_last[256]; static int g_slots[4096], g_sizes[4096]; static int g_turn, g_mallocs, g_frees; static bool g_full;       // g_last: what the block held that was given back last
+extern "C" void* __cdecl malloc(size_t size)
 {
-    ranged->clear();
-    melee->clear();
-    for (_Rb_tree_node* node = tree->header->left; node != tree->header; ) {
-        CThingCreatureBase* creature = node->creature;
-        creature->GetCombatManager();
-        if (creature->GetCombatTypeDef()->PreferOuterRing)
-            ranged->push_back(creature);
-        else
-            melee->push_back(creature);
-        _Rb_tree_node* x = node;
-        if (x->right) { x = x->right; while (x->left) x = x->left; }
-        else { _Rb_tree_node* p = x->parent; while (x == p->right) { x = p; p = p->parent; } if (x->right != p) x = p; }
-        node = x;
+    if (g_full) return 0; int need = (int)((size + 255) / 256) + (size == 0), tried, k; ++g_mallocs;
+    for (tried = 0; tried < 4096; ++tried, g_turn = (g_turn + 1) % 4096) {
+        if (g_turn + need > 4096) continue; for (k = 0; k < need && !g_slots[g_turn + k]; ++k) ; if (k < need) continue;
+        for (k = 0; k < need; ++k) g_slots[g_turn + k] = -1; char* p = g_arena + 256 * g_turn; g_slots[g_turn] = need; g_sizes[g_turn] = (int)size; g_turn = (g_turn + need) % 4096; std::memset(p, 0xCD, 256 * need); return p;
     }
-    ranged->sort(CCompareByDistance(C3DVector(position.X, position.Y, position.Z)));
-    melee->sort(CCompareByDistance(C3DVector(position.X, position.Y, position.Z)));
+    std::exit(3); return 0;
 }
+static int Find(const void* p) { int at = (int)((const char*)p - g_arena); return at >= 0 && at < 4096 * 256 && at % 256 == 0 && g_slots[at / 256] > 0 ? at / 256 : -1; }
+static bool Live(const void* p) { return Find(p) >= 0; }
+static size_t Size(const void* p) { int i = Find(p); return i < 0 ? 0 : g_sizes[i]; }
+extern "C" void __cdecl free(void* p)
+{
+    if (!p) return; int i = Find(p), k; CHECK(i >= 0); if (i < 0) return; std::memcpy(g_last, p, 256); int slots = g_slots[i]; for (k = 0; k < slots; ++k) g_slots[i + k] = 0; ++g_frees; std::memset(p, 0xDD, 256 * slots);
 }
-#include <stdio.h>
-#include <assert.h>
-#include <string.h>
-namespace CombatLists {static ::CCombatTypeDef Def;static int SortCalls;CCombatManager*CThingCreatureBase::GetCombatManager(){return 0;}::CCombatTypeDef*CThingCreatureBase::GetCombatTypeDef(){return &Def;}void list::sort(CCompareByDistance p){assert(p.Position.X==1&&p.Position.Y==2&&p.Position.Z==4);++SortCalls;}}
-int main(){using namespace CombatLists;memset(&Def,0,sizeof(Def));_Rb_tree tree;_Rb_tree_node h,n;memset(&h,0,sizeof(h));memset(&n,0,sizeof(n));tree.header=&h;h.left=&h;list a,b;_List_node ha,hb;ha.next=ha.prev=&ha;hb.next=hb.prev=&hb;a.header=&ha;b.header=&hb;C3DVector p;p.X=1;p.Y=2;p.Z=4;CCombatManager_RebuildCombatLists(&tree,p,&a,&b);assert(SortCalls==2);CombatLists::CThingCreatureBase creature;n.creature=&creature;n.parent=&h;h.parent=h.left=h.right=&n;Def.PreferOuterRing=true;CCombatManager_RebuildCombatLists(&tree,p,&a,&b);assert(ha.next!=&ha&&ha.next->creature==&creature&&hb.next==&hb);Def.PreferOuterRing=false;CCombatManager_RebuildCombatLists(&tree,p,&a,&b);assert(ha.next==&ha&&hb.next!=&hb&&hb.next->creature==&creature);a.clear();b.clear();puts("006eba60_TEST PASS");}
+void* __cdecl operator new(size_t size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+void* __cdecl operator new[](size_t size) { return malloc(size); }
+void __cdecl operator delete[](void* p) { free(p); }
+static int LiveBlocks() { int n = 0; for (int i = 0; i < 4096; ++i) n += g_slots[i] > 0; return n; }
+static void Reset() { g_mallocs = g_frees = 0; }
+struct Node { long Color; Node *Parent, *Left, *Right; unsigned __int64 Id; char* Thing; }; struct Tree { Node* Header; long Count; };
+struct Link { Link *Next, *Prev; char* Thing; };
+static char g_things[10][0x20], g_manager; static Node g_nodes[10], g_header; static int g_skew, g_asked; static float g_far[10]; static bool g_never0; static const float g_pos[3] = { 1.5f, -2.0f, 7.0f };
+template <class T> T* CThingCompare_Nearest::operator()(T* a, T* b) const   // the callee is a template, only declared in the source
+{
+    const float* pos = (const float*)this; CHECK(pos[0] == g_pos[0] && pos[1] == g_pos[1] && pos[2] == g_pos[2]); bool nearer = g_far[((char*)a - g_things[0]) / 0x20] < g_far[((char*)b - g_things[0]) / 0x20]; return nearer ? a : g_never0 ? b : 0;
+}
+template const CThingCreatureBase* CThingCompare_Nearest::operator()(const CThingCreatureBase*, const CThingCreatureBase*) const;
+#pragma comment(linker, "/alternatename:?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ=@Manager@4")
+extern "C" void* __fastcall Manager(void* self) { CHECK(((char*)self - g_things[0]) % 0x20 == 0); return &g_manager; }
+static char g_types[2][0x80];
+#pragma comment(linker, "/alternatename:?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ=@TypeOf@4")
+extern "C" void* __fastcall TypeOf(char* self) { ++g_asked; return g_types[(int)self[4]]; }
+typedef std::map<unsigned __int64, CThingCreatureBase*> Attackers; typedef std::list<const CThingCreatureBase*> Creatures;
+static void Row(const Tree* attackers, const float* pos, Link** outer, Link** inner) { GetClosestAttackersToPos(*(const Attackers*)attackers, *(const C3DVector*)pos, *(Creatures*)outer, *(Creatures*)inner); }
+static int Skew(int n) { return g_skew == 0 ? n / 2 : g_skew == 1 ? 0 : g_skew == 2 ? n - 1 : (n * 7 + 3) % n; }
+static Node* Build(int first, int last, Node* up) { if (first >= last) return 0; int m = first + Skew(last - first); Node* n = &g_nodes[m]; n->Color = 1; n->Id = m; n->Thing = g_things[m]; n->Parent = up; n->Left = Build(first, m, n); n->Right = Build(m + 1, last, n); return n; }
+static Link* NewList(int old) { Link* h = (Link*)malloc(sizeof(Link)); h->Next = h->Prev = h; while (old--) { Link* l = (Link*)malloc(sizeof(Link)); l->Thing = 0; l->Prev = h; l->Next = h->Next; h->Next->Prev = l; h->Next = l; } return h; }
+static void Check(Link* h, int kind, int n)
+{
+    int want[10], k = 0, i, j; for (i = 0; i < n; ++i) if (g_things[i][4] == kind) want[k++] = i;
+    if (g_never0) for (i = 0; i < k / 2; ++i) { j = want[i]; want[i] = want[k - 1 - i]; want[k - 1 - i] = j; } else for (i = 1; i < k; ++i) for (j = i; j > 0 && g_far[want[j]] < g_far[want[j - 1]]; --j) { int t = want[j]; want[j] = want[j - 1]; want[j - 1] = t; }
+    Link *l = h->Next, *prev = h; for (i = 0; i < k; ++i) { CHECK(l != h && l->Prev == prev && Size(l) == 12); CHECK(l->Thing == g_things[want[i]]); if (l == h) return; prev = l; l = l->Next; } CHECK(l == h && h->Prev == prev);
+    for (l = h->Next; l != h;) { prev = l; l = l->Next; free(prev); } free(h);
+}
+int main()
+{
+    int n, bits, start = LiveBlocks(), round; g_types[0][0x68] = 0; g_types[1][0x68] = 1; std::memset(&g_header, 0, sizeof g_header);
+    for (round = 0; round < 2; ++round) for (n = 0; n <= 10; ++n) for (bits = 0; bits < 1024; bits += 31) {
+        g_never0 = round == 0; g_skew = bits % 4; for (int i = 0; i < 10; ++i) { g_things[i][4] = (char)(bits >> i & 1); g_far[i] = (float)((i * 7 + bits) % 5); }
+        g_header.Parent = Build(0, n, &g_header); g_header.Left = n ? g_nodes : &g_header; g_header.Right = n ? g_nodes + n - 1 : &g_header; Tree tree = { &g_header, n }; Link *outer = NewList(bits % 3), *inner = NewList(n % 3); g_asked = 0;
+        Row(&tree, g_pos, &outer, &inner); CHECK(g_asked == n); Check(outer, 1, n); Check(inner, 0, n); CHECK(LiveBlocks() == start);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("006eba60_TEST PASS\n");
+    return 0;
+}

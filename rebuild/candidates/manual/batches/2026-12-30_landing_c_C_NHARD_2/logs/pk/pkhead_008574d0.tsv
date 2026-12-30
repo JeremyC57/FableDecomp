@@ -1,0 +1,5 @@
+# leaf ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??CCCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?CopyDown@CAnimationEntryVector@@SAPAPBVCAnimationEntry@@PAPBV2@00@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?Erase@CAnimationEntryVector@@QAEXPAPBVCAnimationEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CAnimationEntryVector@@QAEXXZ

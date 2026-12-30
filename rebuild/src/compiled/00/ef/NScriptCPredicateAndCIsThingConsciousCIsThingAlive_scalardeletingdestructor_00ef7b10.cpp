@@ -7,23 +7,5 @@
 // Callees: ~CIsThingAlive 0x00E241B0 (Right), ~CIsThingConscious 0x00EF7AB0 (Left), operator delete 0x00BFE9BC.
 // Shape (family K070, representative 0x00E245A0): the implicit member destructors in reverse order, CPredicateBase's inline
 //   destructor storing its vtable 0x012C2FF4; the explicit instantiation emits the vtable and this ??_G.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive, CIsThingConscious: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-#include "engine/CIsThingConscious.h"
-namespace NScript {
-template <class L, class R> class CPredicate_And : public CPredicateBase {
-public:
-    CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CPredicate_And() { }
-    L Left;                                             // +0x04
-    R Right;
-};
-template class CPredicate_And<CIsThingConscious, CIsThingAlive >;
-}
+// TU: thin row of 0x00EF84D0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCFollower_Main_00ef84d0.cpp"

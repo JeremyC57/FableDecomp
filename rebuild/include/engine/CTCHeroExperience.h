@@ -318,6 +318,13 @@ private:
     long GetNextExperienceFallbackMultiplier() const;                    // 0x006D7430
     long GetOnHitSoundIntensity() const;                                 // 0x006D86D0
 #endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_STRIKESPEED
+public:
+    // Opt-in (rows 0x006D6530, 0x006D6540, 0x006655A0): members of both PDBs, public. Declarations only, no layout change.
+    float GetMeleeStrikeAnimationSpeedMultiplier() const;                // 0x006D6870
+    float GetMeleeStrikeAnimationSpeedMultiplierLimitLow() const;        // 0x006D6530
+    float GetMeleeStrikeAnimationSpeedMultiplierLimitHigh() const;       // 0x006D6540
+#endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FALLBACKMULTIPLIER
 public:
     // Opt-in (kit C_HEROEXP_1, rows 0x006D7DE0, 0x006D7E10, 0x006D7F20, 0x006D80E0 and 0x006D86D0; needs FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER and _OUT_OF_LINE_MEMBERS): both are

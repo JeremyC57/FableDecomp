@@ -1,0 +1,17 @@
+# leaf ?Main@COpinionMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1CPredicate_And@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	y	??_GCPredicate_And@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?And@@YA?AUCPredicate_And@NScript@@ABUCIsThing@2@ABVCIsThingAlive@2@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	a,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CHeldThing@NScript@@QAE@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CHeldThing@NScript@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThing@NScript@@QAE@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CIsThing@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	y	??_GCIsThing@NScript@@UAEPAXI@Z

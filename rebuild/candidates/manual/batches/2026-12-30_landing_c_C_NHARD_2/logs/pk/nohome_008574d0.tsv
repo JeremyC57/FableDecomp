@@ -1,0 +1,12 @@
+??$_Destroy@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0@Z
+??$__copy_ptrs@PAPBVCAnimationEntry@@PAPBV1@@std@@YAPAPBVCAnimationEntry@@PAPBV1@00ABU__true_type@0@@Z
+??$__destroy@PAPBVCAnimationEntry@@PBV1@@std@@YAXPAPBVCAnimationEntry@@00@Z
+??$__destroy_aux@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEPAPBVCAnimationEntry@@XZ
+?clear@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEXXZ
+?end@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEPAPBVCAnimationEntry@@XZ
+?erase@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEPAPBVCAnimationEntry@@PAPBV3@0@Z

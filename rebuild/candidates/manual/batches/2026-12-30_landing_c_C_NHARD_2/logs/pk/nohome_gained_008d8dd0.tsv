@@ -1,0 +1,6 @@
+??0CAnimFrameInfo@@QAE@XZ
+?GetMainAnimType@CAnimateThing@@QBEJXZ
+?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ
+?GetType@CAnimSet@@QBEJXZ
+?IsMainAnimFinished@CAnimateThing@@QBE_NXZ
+?empty@?$vector@FV?$allocator@F@std@@@std@@QBE_NXZ

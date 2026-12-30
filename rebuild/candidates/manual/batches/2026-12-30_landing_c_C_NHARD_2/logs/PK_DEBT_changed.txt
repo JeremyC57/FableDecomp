@@ -1,0 +1,4 @@
+005dab10 no-home debt copy changed: ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroExperience@@@Z
+005dab10 no-home debt copy changed: ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+005dab10 no-home debt copy changed: ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+0098fe70 no-home debt copy changed: ??MCPendingObjectSortKey@CThreadedFileManager@@QBE_NABV01@@Z

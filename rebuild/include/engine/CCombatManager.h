@@ -84,11 +84,11 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATSEQUENCES
  // Opt-in (agentNF69, row 0x008B0D10): Ego_r.pdb (0x008EC2B0) + FableWin.pdb (0x02A2F600) private ?RegisterCombatSequences@CCombatManager@@AAEXXZ
- // (retail 0x008B0D10, called once from the constructor 0x006ED3F0, which binds that spelling) and the name -> creator insert it calls 63
- // times, 0x006EAB60, under the landed binding ?RegisterCombatSequence@CCombatManager@@QAEXP6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZVCCharString@@@Z
- // (in neither PDB name set: Ego_r and FableWin inline it). Declarations only; the includer supplies CCombatSequenceBase.
- void RegisterCombatSequence(CCombatSequenceBase* (__fastcall* creator)(CThingCreatureBase&,CThingCreatureBase&),CCharString name);   // 0x006EAB60
+ // (retail 0x008B0D10, called once from the constructor 0x006ED3F0, which binds that spelling) and the function it calls 63 times, the insert of
+ // name and creator, 0x006EAB60: private ?RegisterSequence@CCombatManager@@AAEXP6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZVCCharString@@@Z
+ // (Ego_r.pdb, Ego_d.pdb and FableWin.pdb). Declarations only; the includer supplies CCombatSequenceBase.
 private:
+ void RegisterSequence(CCombatSequenceBase* (FABLE_FASTCALL* creator)(CThingCreatureBase&,CThingCreatureBase&),CCharString name);   // 0x006EAB60
  void RegisterCombatSequences();                                                                                     // 0x008B0D10
 public:
 #endif

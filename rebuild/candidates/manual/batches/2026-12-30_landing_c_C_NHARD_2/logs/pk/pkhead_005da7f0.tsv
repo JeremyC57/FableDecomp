@@ -1,0 +1,7 @@
+# leaf ?GetWeaponClass@@YIHPAUCCategory@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetIdentifier@CCounted@@QAEHXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CCountedPtr@@QAE@PAUCCounted@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1CCountedPtr@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCCountedPtr@@QAEPAUCCounted@@XZ

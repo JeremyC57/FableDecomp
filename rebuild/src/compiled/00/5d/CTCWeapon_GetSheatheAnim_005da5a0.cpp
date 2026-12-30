@@ -1,49 +1,33 @@
-// CTCWeapon::GetSheatheAnim() const -- pick the sheathe animation name: the "normal" one while the owner is moving, the "combat" one when it stands still
-// Leaf: ?GetSheatheAnim@CTCWeapon_Anims@@QBEABVCCharString@@XZ
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DA5A0, length 96 bytes.
-// Callees: CThing::GetPos() const @ 0x004C73D0 (`&[this+0x60]->+0xc`; manifest "CVertexBufferWin32::DoSizeof" is
-// propagated). Float 0x0129BA3C = 1e-4f (loaded and multiplied by itself: a global, not a folded constant).
-// Ego_r.pdb: ?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ. Layout: engine/CTCWeapon.h (WeaponDef +0x0c); the four
-// CWeaponDef animation strings sit 0x10 below Ego_r.pdb in retail (+0xd4 .. +0xe0); this one returns 0xe0 / 0xdc.
-// The owner's right-handed set (CThing +0x60) keeps the previous frame's position at +0x18.
-// Shape: the reference to the old position is taken before the GetPos call (esi), the difference is a
-// C3DVector temporary kept on the x87 stack (three `fstp st(0)` after the compare), its squared length summed
-// z*z + y*y + x*x by VC; `len2 > e*e` gives `fcompp ; test ah,5 ; jp` with the moving case falling through.
+// CTCWeapon::GetSheatheAnim() const: the sheathe animation name of the weapon definition: the "normal" one while the owner is moving, the "combat" one while it stands still.
+// Leaf: ?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005DA5A0, length 96 bytes. Caller: 0x0069F3E0. Name: all three PDBs.
+// Callees: CThing::GetPos() const 0x004C73D0. Constant: DELTA_NOTIONAL_ZERO 0x0129BA3C (1e-4f, multiplied by itself at run time).
+// Layout: CTCWeapon::WeaponDef +0x0C, the two strings of CWeaponDef at +0xE0 / 0xDC; CTCPhysicsBase::OldPosition +0x18.
+// Shape: the statement of FableWin.pdb's function: GetPos() - GetPhysicsTC()->GetLastPosition(), IsNonZero(). The squares are added in the order Z, Y, X
+//   (0x005DA5C2), which is the header's FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX text.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_ISNONZERO_ZYX
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_MEMBERS
+#define FABLE_RETAIL_CTCWEAPON_ONCREATE
+#define FABLE_RETAIL_CTCWEAPON_SHEATHEANIMS_DECL
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CWeaponDef.h"
 #include "engine/CTCWeapon.h"
 
-#define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-
-#include "engine/C3DVector.h"
-
-class CTCPhysicsBase { public:
-    unsigned char _pad_00[0x18];
-    C3DVector     m_lastPosition;                           // +0x18
-};
-
-class CWeaponDef : public CDefPointeeBase { public:
-    unsigned char _pad_0x08[0xd4 - 0x1c];
-    CCharString   UnsheatheToCombatAnim;                    // +0xd4
-    CCharString   UnsheatheToNormalAnim;                    // +0xd8
-    CCharString   SheatheFromCombatAnim;                    // +0xdc
-    CCharString   SheatheFromNormalAnim;                    // +0xe0
-};
-
-extern const float DELTA_NOTIONAL_ZERO;  // 0x0129BA3C (1e-4f, squared at run time)
-
-struct CTCWeapon_Anims : CTCWeapon {
-    CThing* GetParentThing() const { return *(CThing* const*)&_pad_0x04; }   // CTCBase::ParentThing (+0x04, a pad in the flattened header)
-    const CWeaponDef* GetDef() const { return static_cast<const CWeaponDef*>(WeaponDef_Object); }
-    const CCharString& GetSheatheAnim() const;
-};
-
-const CCharString& CTCWeapon_Anims::GetSheatheAnim() const
+const CCharString& CTCWeapon::GetSheatheAnim() const
 {
-    CThing* thing = GetParentThing();
-    const C3DVector& last = thing->GetPhysicsTC()->m_lastPosition;
-    if ((thing->GetPos() - last).GetSquaredMagnitude() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO)
-        return GetDef()->SheatheFromNormalAnim;
-    return GetDef()->SheatheFromCombatAnim;
+    if ((ParentThing->GetPos() - ParentThing->GetPhysicsTC()->GetLastPosition()).IsNonZero())
+        return WeaponDef->SheatheFromNormalAnim;
+    return WeaponDef->SheatheFromCombatAnim;
 }

@@ -1,0 +1,5 @@
+# leaf ?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SLipSyncEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLipSyncEntryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CLipSyncEntryVector@@QAEPAUSLipSyncEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetData@?$CArray@D@@QBEPBDXZ

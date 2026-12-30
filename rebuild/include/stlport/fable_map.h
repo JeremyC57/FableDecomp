@@ -537,7 +537,13 @@ private:
     // wfm4 TFM opt-in (with _CLOSE_STREAMS_PASS30; row 0x0098E7D0 CThreadedFileManager::CloseAllStreamsForFile): the private,
     // non-template `_Base_ptr _M_find(const key_type&) const` spelling the landed owner 0x0098FE70 defines (no PDB set names the
     // STLport instance, R-WFM4-2). Same body as the block below; the find wrapper casts the node back.
+#ifdef FABLE_RETAIL_CTHREADEDFILE_FIND_TEMPLATES
+    // Opt-in (rows 0x0098E770, 0x0098E7D0, 0x0098EFF0, 0x009902D0): owner decision D1 (2026-11-03) for this branch: STLport 4.6.1 _tree.h
+    // declares _M_find and find as member templates under _STLP_MEMBER_TEMPLATES. Same bodies; the names of 0x0098FE70 and 0x009902D0.
+    template<class KT> _Rb_tree_node<V>* _M_find(const KT& key) const {
+#else
     _Rb_tree_node_base* _M_find(const K& key) const {
+#endif
         _Link_type y=this->_M_header._M_data, x=_M_root();
         while(x) {
             if(!_M_key_compare(_S_key(x),key)) { y=x; x=_S_left(x); }
@@ -624,6 +630,8 @@ public:
     // frame slot after RemoveObjectFromPendingMap / GlobalFree / delete (0x0098EB8B), which the visible body lets VC7.1 keep in a
     // register instead.
     iterator find(const K& key);
+#elif defined(FABLE_RETAIL_CTHREADEDFILE_FIND_TEMPLATES)
+    template<class KT> iterator find(const KT& key){return iterator(static_cast<_Link_type>(_M_find(key)));}
 #else
     iterator find(const K& key){return iterator(static_cast<_Link_type>(_M_find(key)));}
 #endif

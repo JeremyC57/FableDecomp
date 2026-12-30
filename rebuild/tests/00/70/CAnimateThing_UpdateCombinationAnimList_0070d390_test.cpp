@@ -1,215 +1,69 @@
-// Behaviour test for 0070d390: final.cpp copied verbatim (free from <cstdlib>), the declared callees stubbed below so
-// calls and arguments are observable. CAnimateThing::UpdateCombinationAnimList
-#include "fable_compiler.h"
+// Links the row's object: CAnimateThing::UpdateCombinationAnimList. Expected: an animation that is finished fades by its step until nothing is left of it, then it is taken out and its two lists and its node go back; every other one is updated and an unfinished one with a step fades in up to 1; each change keeps the old value and the frame.
 #include <cstdio>
-#include <cstring>
 #include <cstdlib>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
-#endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-#define CHECKLOG(e) do { if (strcmp(g_log, e) != 0) { ++fails; printf("FAIL %d: log=%s\n  expected=%s\n", __LINE__, g_log, e); } } while (0)
-static char g_log[2048];
-static void note(const char* s) { if (strlen(g_log) + strlen(s) + 2 < sizeof(g_log)) { strcat(g_log, s); strcat(g_log, ";"); } }
-// ---- source (verbatim) ----
-// CAnimateThing::UpdateCombinationAnimList(list<CAnimSet>& anims, const CAnimSetUpdateInfo& info) -- two passes over the combination anim sets: first drop every finished set whose blend has faded out (or that has no fade), fading the others out by their ChangeAlphaBy; then update each set from the frame info and fade the unfinished fading ones in
-// Leaf: UpdateCombinationAnimList
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0070D390, length 370 bytes (+ int3 padding), ret 8; `this` is unused.
-// Callees: CWorld::GetFrame @ 0x0049D870 (__fastcall; catalog "GFGetPreMainMemoryUsed" is propagated), CAnimSet::Update
-//          @ 0x0070D030 (landed), free @ 0x00BFEA14 (the inline CAnimSet destructor frees InternalAlphas then Anims, then
-//          the list node). EPSILON 0.0001f @ 0x0129BA3C, 0.0f @ 0x0122DEDC, 1.0f @ 0x0122DED8.
-// Layout: the landed CAnimSet model (0x0070C280 / 0x0070D030: Anims +4, InternalAlphas +0x10, FrameInternalAlphasUpdated
-//          +0x28, ChangeAlphaBy +0x38, flag bits +0x51: Finished = 2) in STLport list nodes {next, prev, value}; the list
-//          object is the header-node pointer.
-// Shape: the first pass walks node pointers (the value's offsets folded), `if (Finished && !FadeOut(set)) erase else next`
-//          with the erase block laid after the loops; the second pass names the set (`lea esi,[edi+8]`) because Update
-//          takes it as `this`. Each fade is a __forceinline helper: the blend element through a named reference (one
-//          vector-start load serves the test, the value and the Last = Current roll; the final Current store re-reads it),
-//          GetValue through float locals (`last + (current - last)`: Last kept on the x87 stack across the test's compare),
-//          the fade-in sum through a named value local (`value + ChangeAlphaBy`, else VC reassociates), the clamp
-//          `if (a < 0) a = 0; else if (a > 1) a = 1;`.
-#include <cstdlib>   // free @ 0x00BFEA14
-class CWorld { public: static long __fastcall GetFrame(); };          // 0x0049D870
-extern const float EPSILON;                            // 0x0129BA3C
-
-struct CAnimSetUpdateInfo {
-    float TimePassed;
-    float DistanceMoved;
-    float PercentageComplete;
-};
-class CTransitionBlendAlpha { public:
-    float Current;
-    float Last;
-    float GetValue() const
-    {
-        float last = Last;
-        float current = Current;
-        return last + (current - last);
-    }
-};
-template<class T> struct CRetailVector {
-    T* first; T* last; T* end_of_storage;
-    T& operator[](unsigned long n) { return first[n]; }
-    ~CRetailVector() { if (first) free(first); }
-};
-class CAnimSet { public:
-    long UpdateMode;                                     // +0
-    CRetailVector<short> Anims;                          // +4
-    CRetailVector<CTransitionBlendAlpha> InternalAlphas; // +0x10
-    float CurrentPercentageComplete;                     // +0x1c
-    float LastPercentageComplete;                        // +0x20
-    float Speed;                                         // +0x24
-    unsigned long FrameInternalAlphasUpdated;            // +0x28
-    float CurrentAlpha;                                  // +0x2c
-    float LastAlpha;                                     // +0x30
-    float LastUpdateChange;                              // +0x34
-    float ChangeAlphaBy;                                 // +0x38
-    void* PAnimator;                                     // +0x3c
-    unsigned long Flags;                                 // +0x40
-    unsigned long TypeFlags;                             // +0x44
-    long AnimDelay;                                      // +0x48
-    long Priority;                                       // +0x4c
-    unsigned char Type;                                  // +0x50
-    bool Looping : 1;                                    // +0x51 bit 0
-    bool Finished : 1;                                   // bit 1
-    bool Forwards : 1;                                   // bit 2
-    bool HadUpdate : 1;                                  // bit 3
-    bool OwnedByMainAnim : 1;                            // bit 4
-    void Update(const CAnimSetUpdateInfo& info);         // 0x0070D030
-};
-inline float GFClamp01(float a)
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+// The test's own heap: slots of 256 bytes, taken in turn, so that a block given back is not used again soon; it is filled, and it must not come back twice.
+static char g_arena[4096 * 256], g_last[256]; static int g_slots[4096], g_sizes[4096]; static int g_turn, g_mallocs, g_frees;       // g_last: what the block held that was given back last
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if (a < 0.0f)
-        a = 0.0f;
-    else if (a > 1.0f)
-        a = 1.0f;
-    return a;
-}
-
-struct CAnimSetNode {                                    // STLport list node
-    CAnimSetNode* next;
-    CAnimSetNode* prev;
-    CAnimSet      value;
-};
-struct CAnimSetList {                                    // STLport list: the header node
-    CAnimSetNode* header;
-    CAnimSetNode* begin() const { return header->next; }
-    CAnimSetNode* end() const { return header; }
-    CAnimSetNode* erase(CAnimSetNode* node)
-    {
-        CAnimSetNode* next = node->next;
-        CAnimSetNode* prev = node->prev;
-        prev->next = next;
-        next->prev = prev;
-        node->value.~CAnimSet();
-        free(node);
-        return next;
+    int need = (int)((size + 255) / 256) + (size == 0), tried, k; ++g_mallocs;
+    for (tried = 0; tried < 4096; ++tried, g_turn = (g_turn + 1) % 4096) {
+        if (g_turn + need > 4096) continue; for (k = 0; k < need && !g_slots[g_turn + k]; ++k) ; if (k < need) continue;
+        for (k = 0; k < need; ++k) g_slots[g_turn + k] = -1; char* p = g_arena + 256 * g_turn; g_slots[g_turn] = need; g_sizes[g_turn] = (int)size; g_turn = (g_turn + need) % 4096; for (size_t i = 0; i < size; ++i) p[i] = (char)0xCD; return p;
     }
-};
-
-class CAnimateThing {
-public:
-    void UpdateCombinationAnimList(CAnimSetList& anims, const CAnimSetUpdateInfo& info);
-};
-
-FABLE_FORCEINLINE bool FadeOutCombinationAnim(CAnimSet& set)
+    std::exit(3); return 0;
+}
+static int Find(const void* p) { int at = (int)((const char*)p - g_arena); return at >= 0 && at < 4096 * 256 && at % 256 == 0 && g_slots[at / 256] > 0 ? at / 256 : -1; }
+static bool Live(const void* p) { return Find(p) >= 0; }
+static size_t Size(const void* p) { int i = Find(p); return i < 0 ? 0 : g_sizes[i]; }
+extern "C" void __cdecl free(void* p)
 {
-    if (set.ChangeAlphaBy > EPSILON) {
-        CTransitionBlendAlpha& alpha = set.InternalAlphas[0];
-        if (alpha.GetValue() > EPSILON) {
-            float a = GFClamp01(alpha.GetValue() - set.ChangeAlphaBy);
-            alpha.Last = alpha.Current;
-            set.InternalAlphas[0].Current = a;
-            set.FrameInternalAlphasUpdated = CWorld::GetFrame();
-            return true;
-        }
-    }
-    return false;
+    if (!p) return; int i = Find(p), k; CHECK(i >= 0); if (i < 0) return; std::memcpy(g_last, p, 256); int slots = g_slots[i]; for (k = 0; k < slots; ++k) g_slots[i + k] = 0; ++g_frees; std::memset(p, 0xDD, 256 * slots);
 }
-FABLE_FORCEINLINE void FadeInCombinationAnim(CAnimSet& set)
-{
-    if (!set.Finished && set.ChangeAlphaBy > EPSILON) {
-        CTransitionBlendAlpha& alpha = set.InternalAlphas[0];
-        float value = alpha.GetValue();
-        float a = GFClamp01(value + set.ChangeAlphaBy);
-        alpha.Last = alpha.Current;
-        set.InternalAlphas[0].Current = a;
-        set.FrameInternalAlphasUpdated = CWorld::GetFrame();
-    }
-}
-
-void CAnimateThing::UpdateCombinationAnimList(CAnimSetList& anims, const CAnimSetUpdateInfo& info)
-{
-    CAnimSetNode* it = anims.begin();
-    while (it != anims.end()) {
-        if (it->value.Finished && !FadeOutCombinationAnim(it->value))
-            it = anims.erase(it);
-        else
-            it = it->next;
-    }
-    for (it = anims.begin(); it != anims.end(); it = it->next) {
-        CAnimSet& set = it->value;
-        set.Update(info);
-        FadeInCombinationAnim(set);
-    }
-}
-
-// ---- stubs ----
-const float EPSILON = 0.0001f;
-static long g_frame = 100;
-long CWorld::GetFrame() { return ++g_frame; }
-void CAnimSet::Update(const CAnimSetUpdateInfo& info) { char b[48]; _snprintf(b, sizeof b, "update%d(%.1f)", (int)Type, info.TimePassed); note(b); }
-static bool near(float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-5f; }
-static CAnimSetNode* add(CAnimSetList& l, int type, bool finished, float change, float current, float last)
-{
-    CAnimSetNode* n = (CAnimSetNode*)malloc(sizeof(CAnimSetNode)); memset(n, 0, sizeof *n);
-    n->value.Type = (unsigned char)type; n->value.Finished = finished; n->value.ChangeAlphaBy = change;
-    n->value.Anims.first = (short*)malloc(2 * sizeof(short)); n->value.Anims.last = n->value.Anims.first + 2; n->value.Anims.end_of_storage = n->value.Anims.last;
-    n->value.InternalAlphas.first = (CTransitionBlendAlpha*)malloc(sizeof(CTransitionBlendAlpha)); n->value.InternalAlphas.last = n->value.InternalAlphas.first + 1; n->value.InternalAlphas.end_of_storage = n->value.InternalAlphas.last;
-    n->value.InternalAlphas.first->Current = current; n->value.InternalAlphas.first->Last = last;
-    CAnimSetNode* h = l.header; n->next = h; n->prev = h->prev; h->prev->next = n; h->prev = n; return n;
-}
-static int count(const CAnimSetList& l) { int c = 0; for (CAnimSetNode* n = l.header->next; n != l.header; n = n->next) ++c; return c; }
+void* __cdecl operator new(size_t size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+void* __cdecl operator new[](size_t size) { return malloc(size); }
+void __cdecl operator delete[](void* p) { free(p); }
+static int LiveBlocks() { int n = 0; for (int i = 0; i < 4096; ++i) n += g_slots[i] > 0; return n; }
+static void Reset() { g_mallocs = g_frees = 0; }
+extern "C" void __fastcall Row(void* self, int, void* list, const void* update);
+#pragma comment(linker, "/alternatename:@Row@16=?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@ABVCAnimateThingUpdate@@@Z")
+struct Item { Item *Next, *Prev; long Word; void* Alphas0; long Gap[2]; float* Alphas; char Rest[0x60]; };       // a node of the list; the offsets of the animation follow from the row
+static int g_updated; static char g_update; static void* g_self; static long g_frame; static Item* g_order[8];
+extern "C" { float Limit = 0.01f; }
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Limit")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@Frame@0")
+extern "C" long __fastcall Frame() { return ++g_frame; }
+#pragma comment(linker, "/alternatename:?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z=@Update@12")
+extern "C" void __fastcall Update(void* self, int, const void* update) { CHECK(update == &g_update); CHECK(self == (char*)g_order[g_updated] + 8); if (At<char>(self, 0x52)) At<char>(self, 0x51) |= 2; ++g_updated; }
 int main()
 {
-    CAnimateThing thing; CAnimSetUpdateInfo info; info.TimePassed = 0.5f; info.DistanceMoved = 0; info.PercentageComplete = 0;
-    CAnimSetNode& header = *(CAnimSetNode*)calloc(1, sizeof(CAnimSetNode));   // zeroed: the header's value frees nothing
-    header.next = &header; header.prev = &header; CAnimSetList list; list.header = &header;
-    // empty list: nothing
-    g_log[0] = 0; thing.UpdateCombinationAnimList(list, info); CHECKLOG(""); CHECK(count(list) == 0);
-    // 1: finished, no fade (ChangeAlphaBy 0) -> erased
-    add(list, 1, true, 0.0f, 0.5f, 0.5f);
-    // 2: finished, faded out already (value 0) -> erased
-    add(list, 2, true, 0.1f, 0.0f, 0.0f);
-    // 3: finished, fading: 0.05 - 0.1 -> clamped to 0; Last <- 0.05; stamped; then skipped in pass 2 (finished)
-    CAnimSetNode* n3 = add(list, 3, true, 0.1f, 0.05f, 0.3f);
-    // 4: unfinished, fading in: 0.95 + 0.1 -> clamped to 1
-    CAnimSetNode* n4 = add(list, 4, false, 0.1f, 0.95f, 0.7f);
-    // 5: unfinished, no fade: only updated
-    CAnimSetNode* n5 = add(list, 5, false, 0.0f, 0.4f, 0.4f);
-    // 6: unfinished, fading in within range: 0.2 + 0.25 = 0.45
-    CAnimSetNode* n6 = add(list, 6, false, 0.25f, 0.2f, 0.1f);
-    // 7: finished, fading in range: 0.5 - 0.2 = 0.3
-    CAnimSetNode* n7 = add(list, 7, true, 0.2f, 0.5f, 0.9f);
-    g_log[0] = 0; g_frame = 100;
-    thing.UpdateCombinationAnimList(list, info);
-    CHECKLOG("update3(0.5);update4(0.5);update5(0.5);update6(0.5);update7(0.5);");
-    CHECK(count(list) == 5); CHECK(header.next == n3 && n3->next == n4 && n7->next == &header);
-    CHECK(n3->value.InternalAlphas.first->Current == 0.0f && near(n3->value.InternalAlphas.first->Last, 0.05f) && n3->value.FrameInternalAlphasUpdated == 101);
-    CHECK(n7->value.InternalAlphas.first->Current > 0.29f && n7->value.InternalAlphas.first->Current < 0.31f && near(n7->value.InternalAlphas.first->Last, 0.5f) && n7->value.FrameInternalAlphasUpdated == 102);
-    CHECK(n4->value.InternalAlphas.first->Current == 1.0f && near(n4->value.InternalAlphas.first->Last, 0.95f) && n4->value.FrameInternalAlphasUpdated == 103);
-    CHECK(near(n5->value.InternalAlphas.first->Current, 0.4f) && near(n5->value.InternalAlphas.first->Last, 0.4f) && n5->value.FrameInternalAlphasUpdated == 0);
-    CHECK(near(n6->value.InternalAlphas.first->Current, 0.45f) && near(n6->value.InternalAlphas.first->Last, 0.2f) && n6->value.FrameInternalAlphasUpdated == 104);
-    CHECK(n3->value.Finished && n7->value.Finished);
-    // run again: 3 (now at 0) and 7 fade further; 7: 0.3 - 0.2 = 0.1 stays
-    g_log[0] = 0; thing.UpdateCombinationAnimList(list, info);
-    CHECK(count(list) == 4); CHECK(header.next == n4); CHECK(n7->value.InternalAlphas.first->Current > 0.09f && n7->value.InternalAlphas.first->Current < 0.11f);
-    CHECKLOG("update4(0.5);update5(0.5);update6(0.5);update7(0.5);");
-    while (count(list)) { CAnimSetNode* n = header.next; list.erase(n); }
-    if (fails == 0) printf("0070d390_TEST PASS\n"); else printf("0070d390_TEST FAIL (%d)\n", fails);
-    return fails ? 1 : 0;
+    static const float steps[6] = { 0.0f, 0.005f, 0.25f, 0.5f, 2.0f, -0.5f }, values[5] = { 0.0f, 0.005f, 0.25f, 0.75f, 1.0f }; int round, i, n;
+    for (round = 0; round < 600; ++round) {
+        Item header; Item* items[5]; header.Next = header.Prev = &header; float step[5], value[5], old[5]; bool done[5], late[5]; int code = round * 7919; n = round % 6; if (n > 5) n = 5;
+        for (i = 0; i < n; ++i) {
+            code = code * 1103 + 12345 & 0x7FFFFFFF; Item* t = items[i] = (Item*)malloc(sizeof(Item)); std::memset(t, 0, sizeof *t); step[i] = steps[(code >> 8) % 6]; value[i] = values[(code >> 12) % 5]; old[i] = values[(code >> 16) % 5]; done[i] = (code >> 20 & 1) != 0; late[i] = (code >> 21 & 3) == 0;
+            t->Alphas0 = code >> 24 & 1 ? malloc(8) : 0; t->Alphas = (float*)malloc(16); t->Alphas[0] = value[i]; t->Alphas[1] = old[i]; t->Alphas[2] = 9.0f; At<float>(t, 0x40) = step[i]; At<long>(t, 0x30) = -1; At<char>(t, 0x59) = done[i] ? 0x7E : 0x7D; At<char>(t, 0x5A) = late[i];
+            t->Prev = header.Prev; t->Next = &header; header.Prev->Next = t; header.Prev = t;
+        }
+        int left = 0, frees = 0, frames = 0; bool kept[5];
+        for (i = 0; i < n; ++i) { kept[i] = !done[i] || step[i] > Limit && value[i] > Limit; if (kept[i]) g_order[left++] = items[i]; else frees += 2 + (items[i]->Alphas0 != 0); }
+        void* list = &header; long before = g_frame; g_updated = g_frees = 0; Row(0, 0, &list, &g_update); CHECK(g_updated == left); CHECK(g_frees == frees);
+        Item* t = header.Next; Item* prev = &header;
+        for (i = 0; i < n; ++i) if (kept[i]) {
+            CHECK(t == items[i] && t->Prev == prev); prev = t; t = t->Next; bool fades = done[i], rises = !done[i] && !late[i] && step[i] > Limit; float want = value[i] + (fades ? -step[i] : step[i]); if (want < 0.0f) want = 0.0f; if (want > 1.0f) want = 1.0f;
+            if (fades || rises) { ++frames; float d = items[i]->Alphas[0] - want; CHECK(d < 1e-6f && d > -1e-6f); CHECK(items[i]->Alphas[1] == value[i]); CHECK(At<long>(items[i], 0x30) > before && At<long>(items[i], 0x30) <= g_frame); }
+            else { CHECK(items[i]->Alphas[0] == value[i] && items[i]->Alphas[1] == old[i]); CHECK(At<long>(items[i], 0x30) == -1); } CHECK(items[i]->Alphas[2] == 9.0f);
+        }
+        CHECK(t == &header && header.Prev == prev); CHECK(g_frame == before + frames);
+        for (i = 0; i < n; ++i) if (kept[i]) { free(items[i]->Alphas0); free(items[i]->Alphas); free(items[i]); } Reset();
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0070d390_TEST PASS\n");
+    return 0;
 }

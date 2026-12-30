@@ -1,0 +1,9 @@
+# leaf ?AddRing@CCombatWheel@@QAEAAUCCombatRing@@ABVCCombatTypeDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@CCombatRingVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CCombatRingVector@@QAEAAUCCombatRing@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CProng@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCProng@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	24	-	n	n	?_Destroy@@YAXPAUCProng@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??1CProngVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CCombatRing@@QAE@XZ

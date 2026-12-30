@@ -42,6 +42,10 @@ public:
     // Declaration only; define it before the first include, with FABLE_RETAIL_CTHREADEDFILE.
     void SetObjectPriority(unsigned long uid, EThreadedFilePriority priority);   // 0x0098F0E0
 #endif
+#ifdef FABLE_RETAIL_CTHREADEDFILE_ADDOBJECT_DECL
+    // Opt-in (row 0x009D5A90): all three PDBs ?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z. Declaration only, no layout change.
+    unsigned long AddObject(const class CThreadedFileObjectDesc& desc);  // 0x0098F350
+#endif
     CThreadedFile();                                                    // 0x0098DFD0
     bool Open(const CWideString& filename, bool noCaching);             // 0x0098E1E0
 #ifdef FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27

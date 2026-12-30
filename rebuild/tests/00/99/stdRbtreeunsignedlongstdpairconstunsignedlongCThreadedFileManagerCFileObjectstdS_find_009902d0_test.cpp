@@ -1,35 +1,28 @@
-// Behaviour test for 009902d0: std::_Rb_tree<map<unsigned long, CThreadedFileManager::CFileObject*>>::find -- hit returns the node, miss and empty tree return the header; keys compare unsigned (`jb` / `jae`)
+// Links the row's object: map<unsigned long, CFileObject*>::find: the keys are unsigned. Expected for trees of 0 to 9 nodes and every key between and beside them: the node with the key, else the header.
 #include <cstdio>
-typedef unsigned long Key;
-struct Node { bool color; Node* parent; Node* left; Node* right; Key key; int value; };
-struct Tree {
-    Node* header; unsigned int count;
-    Node* find(const Key& k) const
-    {
-        Node* y = header; Node* x = header->parent;
-        while (x) { if (!(x->key < k)) { y = x; x = x->left; } else x = x->right; }
-        if (y == header || k < y->key) y = header;
-        return y;
-    }
-};
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" void** __fastcall Row(const void* self, int, void** result, const unsigned long& key);
+#pragma comment(linker, "/alternatename:@Row@16=??$find@K@?$_Rb_tree@KU?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Select1st@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCFileObject@CThreadedFileManager@@@std@@@2@@1@ABK@Z")
+struct Node { long Color; Node *Parent, *Left, *Right; unsigned long Key; void* Value; };       // STLport's tree node with the pair behind it
+static Node g_nodes[9], g_header;
+static Node* Build(int first, int last) { if (first >= last) return 0; int m = (first + last) / 2; Node* n = &g_nodes[m]; n->Key = 0x7FFFFFD8u + 10 * m; n->Value = n; n->Left = Build(first, m); n->Right = Build(m + 1, last); return n; }
 int main()
 {
-    Node h, a, b, c, d, e, f;
-    a.key = (Key)0x80000000u; b.key = (Key)0x10u; c.key = (Key)0xF0000000u; d.key = (Key)0x8u; e.key = (Key)0x20u; f.key = (Key)0xFFFFFFF0u;
-    Node* all[6] = { &a, &b, &c, &d, &e, &f };
-    for (int i = 0; i < 6; ++i) { all[i]->left = all[i]->right = 0; all[i]->value = i; }
-    a.left = &b; a.right = &c; b.parent = c.parent = &a;
-    b.left = &d; b.right = &e; d.parent = e.parent = &b;
-    c.right = &f; f.parent = &c;
-    h.parent = &a; a.parent = &h; h.left = &d; h.right = &f;
-    Tree t; t.header = &h; t.count = 6;
-    int ok = 1;
-    for (int i = 0; i < 6; ++i) ok &= t.find(all[i]->key) == all[i];
-    Key miss[3] = { (Key)0x4u, (Key)0x90000000u, (Key)0xFFFFFFFFu };
-    for (int i = 0; i < 3; ++i) ok &= t.find(miss[i]) == &h;
-    Node h2; h2.parent = 0; h2.left = h2.right = &h2;
-    Tree empty; empty.header = &h2; empty.count = 0;
-    Key k = (Key)0x80000000u; ok &= empty.find(k) == &h2;
-    std::printf(ok ? "009902d0_TEST PASS\n" : "009902d0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    struct { Node* Header; long Count; } map; int n, i; unsigned long key; void* found;
+    for (n = 0; n <= 9; ++n) {
+        std::memset(&g_header, 0x5A, sizeof g_header); g_header.Parent = Build(0, n); map.Header = &g_header; map.Count = n;
+        for (key = 0x7FFFFFD2u; key < 0x8000003Cu; ++key) {
+            void* want = &g_header; for (i = 0; i < n; ++i) if (g_nodes[i].Key == key) want = &g_nodes[i];
+            for (int h = 0; h < 2; ++h) { g_header.Key = h ? key : 5; found = 0; CHECK(Row(&map, 0, &found, key) == &found); CHECK(found == want); }
+        }
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("009902d0_TEST PASS\n");
+    return 0;
 }

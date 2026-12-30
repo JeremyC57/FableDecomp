@@ -4422,7 +4422,7 @@ va	section	kind	evidence
 0x012F6780	.rdata	bound	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ (witness 00ef6d90)
 0x012F678C	.rdata	bound	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ (witness 00ef6de0)
 0x012F6798	.rdata	bound	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@ (witness 00ef6ec0)
-0x012F6818	.rdata	bound	??_7CPredicate_And@NScript@@6B@ (witness 00ef7800)
+0x012F6818	.rdata	bound	??_7?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@6B@ (witness 00ef7b10)
 0x012F687C	.rdata	bound	??_7?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@6B@ (witness 00ef8700)
 0x012F6888	.rdata	bound	??_7?$CSpawnedFunc1@VCPersonalScript_EmptyScript@NScript@@VCScriptThing@@@@6B@ (witness 00ef87d0)
 0x012F68D0	.rdata	bound	??_7Cjoss_test_scriptsScript@NScript@@6B@ (witness 00ef9190)

@@ -1,0 +1,6 @@
+??0CCountedPtr@@QAE@PAUCCounted@@@Z
+??1CCountedPtr@@QAE@XZ
+??CCCountedPtr@@QAEPAUCCounted@@XZ
+?AddRef@CCounted@@QAEXXZ
+?GetIdentifier@CCounted@@QAEHXZ
+?Release@CCounted@@QAEXXZ

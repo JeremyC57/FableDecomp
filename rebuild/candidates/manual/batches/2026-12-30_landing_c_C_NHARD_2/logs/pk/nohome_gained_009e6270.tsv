@@ -1,0 +1,11 @@
+??$_Destroy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@0@Z
+??$_Destroy@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@@Z
+??$_M_allocate_and_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@1@IPAU21@0@Z
+??$__destroy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@U12@@std@@YAXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@00@Z
+??_G?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAEPAXI@Z
+?_M_clear@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXXZ
+?_M_set@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@IAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@00@Z
+?allocate@?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@IPBX@Z
+?capacity@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ
+?deallocate@?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@std@@QAEXPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@2@I@Z
+?size@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QBEIXZ

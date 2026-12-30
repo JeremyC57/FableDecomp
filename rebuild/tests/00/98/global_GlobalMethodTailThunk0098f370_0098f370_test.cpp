@@ -9,13 +9,13 @@ void AutoTinyThunkTarget::Invoke_0098f1e0()
 {
     ++g_AutoTinyThunkCalls;
 }
-void __fastcall GlobalMethodTailThunk_0098f370()
+void __fastcall WaitForObjectToFinish()
 {
     g_AutoTinyThunkObject_013bc870.Invoke_0098f1e0();
 }
 int main()
 {
-    GlobalMethodTailThunk_0098f370();
+    WaitForObjectToFinish();
     if (g_AutoTinyThunkCalls == 1) { std::printf("AUTO_TINY_0098f370_TEST PASS\n"); return 0; }
     std::printf("AUTO_TINY_0098f370_TEST FAIL\n");
     return 1;

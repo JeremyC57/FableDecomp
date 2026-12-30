@@ -201,6 +201,12 @@ public:
 public:
     enum EWeaponClass GetWeaponClass() const;   // 0x005DA7F0
 #endif
+#ifdef FABLE_RETAIL_CTCWEAPON_SHEATHEANIMS_DECL
+    // Retail opt-in (rows 0x005DA540, 0x005DA5A0): the names of all three PDBs. Declarations only, no layout change.
+public:
+    const CCharString& GetUnsheatheAnim() const;   // 0x005DA540
+    const CCharString& GetSheatheAnim() const;     // 0x005DA5A0
+#endif
 };
 #ifdef FABLE_RETAIL_CTCWEAPON_MEMBERS
 FABLE_STATIC_ASSERT_AT(125, sizeof(CTCWeapon) == 0x28);

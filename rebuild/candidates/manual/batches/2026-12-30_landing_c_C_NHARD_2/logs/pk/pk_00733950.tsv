@@ -1,0 +1,5 @@
+# leaf ?HasAppropriateFollowingCombo@CTCCombat@@QBE_NABVCAnimationEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CGetMaxComboStage@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetResult@CGetMaxComboStage@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CIsCombatAnimAppropriateFollowingCombo@@QAE@ABVCAnimComponentCombatComboChain@@JJ@Z
+NOADDR	NOADDR	-	-	static	15	-	n	n	?GetComboChain@@YAABVCAnimComponentCombatComboChain@@ABVCAnimationEntry@@@Z

@@ -1,33 +1,24 @@
-// Byte-exact reconstruction of CBankFileAsyncData::ChangeLoadingPriority @ 0x009d5630
-// Leaf: ?CBankFileAsyncData_ChangeLoadingPriority@@YIXPAVCBankFileAsyncData@@PAXH@Z
-typedef int EThreadedFilePriority;
-
-struct Inner;
-
-// callee at 0x98f0e0: thiscall on object at *(field_28 + 0x110),
-// taking (Inner*, EThreadedFilePriority) as pushed args (callee-clean thiscall).
-struct Consumer {
-    char pad[0x100];
-    void SetPriority(Inner* item, EThreadedFilePriority prio); // thiscall member, extern
-};
-
-struct Manager {
-    char pad[0x110];
-    Consumer* field_110; // +0x110
-};
-
-class CBankFileAsyncData { public:
-    char pad0[0x18];
-    Inner* field_18;   // +0x18
-    char pad1[0x28 - 0x1c];
-    Manager* BankFile; // +0x28
-};
-
-void __fastcall CBankFileAsyncData_ChangeLoadingPriority(CBankFileAsyncData* self, void* /*edx*/, EThreadedFilePriority prio)
+// CBankFileAsyncData::ChangeLoadingPriority(EThreadedFilePriority priority) -- pass a new priority for this read to the bank's threaded file
+// Leaf: ?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D5630.
+// Identity: Ego_r.pdb + FableWin.pdb ?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z, as the landed callers 0x00BE0420 and 0x00BE06B0
+//   bind it. Was the free __fastcall stand-in CBankFileAsyncData_ChangeLoadingPriority.
+// Callee: CThreadedFile::SetObjectPriority 0x0098F0E0 (both PDBs; was a local Consumer::SetPriority).
+// Layout: engine/CBankFileAsyncData.h (ThreadedFileUID +0x18, BankFile +0x28); engine/CBankFileAsync.h (ThreadedFile +0x110, a counted pointer).
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_SETOBJECTPRIORITY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_CHANGELOADINGPRIORITY
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#include "fable_string.h"
+#include "fable_threaded_file.h"
+#include "engine/CBankFileAsync.h"
+#include "engine/CBankFileAsyncData.h"
+void CBankFileAsyncData::ChangeLoadingPriority(EThreadedFilePriority priority)
 {
-    Inner* item = self->field_18;
-    if (item) {
-        Consumer* c = self->BankFile->field_110;
-        c->SetPriority(item, prio);
-    }
+    if (ThreadedFileUID)
+        BankFile.ThreadedFile->SetObjectPriority(ThreadedFileUID, priority);
 }

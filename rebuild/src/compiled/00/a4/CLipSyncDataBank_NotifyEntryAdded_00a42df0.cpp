@@ -1,52 +1,39 @@
-// CLipSyncDataBank::NotifyEntryAdded(unsigned long, unsigned long index, const CArray<char>& data) -- grow the per-entry table (+0x164) to cover the new entry (zero-filled), record the entry's leading float (the sample length stored in the first four data bytes) and forward to CBankFile
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A42DF0, length 128 bytes.
+// CLipSyncDataBank::NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data) -- makes room for the entry and keeps its duration, the first float of its data
+// Flags: /O2 /Oy /W3 /Gr
 // Leaf: ?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z
-// Callees: the entry vector's resize(size, value) @ 0x00A43F20 (as in the landed NotifyBankSize 0x00A42E70),
-//          CBankFile::NotifyEntryAdded @ 0x009CBC20 (direct base call).
-// Shape: size() is the signed `(last - first) >> 3` compared unsigned; the zero value is an 8-byte frame
-// temporary stored after the pushes; the data pointer is the inline `size() ? first : (char*)this` and its
-// first four bytes are memcpy'd (intrinsic dword copy) into a float local the compiler homes in the dead `index` slot;
-// the memcpy form is what lets the x87 store of that float schedule between the index and id pushes.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A42DF0, 119 bytes.
+// Name: Ego_r.pdb and FableWin.pdb. The statements are those of the debug build (FableWin 0x0310D6B0).
+// The bodies of the vector's resize chain are visible, as in the file of the class, and called; with them and /Gr the copies equal their homes 0x00A43F20, 0x00A43CD0, 0x00A43B20.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_CLIPSYNCDATABANKENTRY_CTOR
+#define FABLE_RETAIL_LIPSYNC_GETDATA_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (CResourceBank 0x00991E00): only declared here
+#include <stddef.h>
 #include <string.h>
-template <class T> class CArray {
-public:
-    T* m_first;
-    T* m_last;
-    T* m_end;
-    const T* GetData() const { return (m_last - m_first) ? m_first : (const T*)this; }
-};
-struct SLipSyncEntry {                             // two floats, zeroed by the inline constructor
-    float m_0;
-    float m_length;                                // +0x04
-    SLipSyncEntry() : m_0(0.0f), m_length(0.0f) { }
-};
-struct CLipSyncEntryVector {
-    SLipSyncEntry* m_first;
-    SLipSyncEntry* m_last;
-    SLipSyncEntry* m_end;
-    unsigned long size() const { return m_last - m_first; }
-    SLipSyncEntry* begin() { return m_first; }
-    void resize(unsigned long size, const SLipSyncEntry& value);   // 0x00A43F20
-};
-class CBankFile {
-public:
-    virtual void v00();
-protected:
-    virtual void NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data);   // 0x009CBC20
-    unsigned char _pad04[0x160];
-};
-class CLipSyncDataBank : public CBankFile {
-protected:
-    CLipSyncEntryVector m_entries;                 // +0x164
-    virtual void NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data);
-};
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33          // CBankFileAsync() declared
+#define FABLE_RETAIL_CBANKFILEASYNC_SETNONCACHED
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CLIPSYNCDATABANK_CLASS
+#define FABLE_RETAIL_CLIPSYNCDATABANK_ENTRIES
+#define FABLE_RETAIL_SOUND_BANK_REGISTER_PASS32      // CLipSyncDataBank() declared
+#define FABLE_RETAIL_LIPSYNC_BANK_CLOSE
+#define FABLE_RETAIL_LIPSYNC_BANK_DTOR               // the class's own virtual functions
+#define FABLE_RETAIL_CLIPSYNCDATABANK_UPDATE
+#define FABLE_RETAIL_CLIPSYNCDATABANK_RTTI_DECLS
+#include "engine/CLipSyncDataBank.h"
 
 void CLipSyncDataBank::NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data)
 {
-    if (index >= m_entries.size())
-        m_entries.resize(index + 1, SLipSyncEntry());
-    float length;
-    memcpy(&length, data.GetData(), sizeof(float));
-    (m_entries.begin() + index)->m_length = length;
+    if (index >= Entries.size())
+        Entries.resize(index + 1);
+    float duration;
+    memcpy(&duration, data.GetAsCArray(), sizeof(duration));
+    Entries[index].Duration = duration;
     CBankFile::NotifyEntryAdded(id, index, data);
 }

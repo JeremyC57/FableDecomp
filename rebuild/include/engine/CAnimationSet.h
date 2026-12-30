@@ -12,6 +12,9 @@ class CAnimFilterBase;
 #ifdef FABLE_RETAIL_CANIMATIONSET_QUERIES
 #include "stlport/fable_containers.h"
 #endif
+#ifdef FABLE_RETAIL_CANIMATIONSET_ANIMS_ENDS
+#include "stlport/fable_containers.h"
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMS
 // Retail opt-in (chunk 1014, row 0x005DCC00 GetRandomAnim): Anims as the Ego_r.pdb CVectorMap<unsigned long, CAnimationEntry> (0x14-byte
 // pairs; retail 0x10 bytes: CArray + compare + dirty). Needs the complete CAnimationEntry (engine/CAnimationEntry.h) first.
@@ -88,6 +91,15 @@ private:
 public:
 #endif
     TAnimMap Anims;                                          // +0x00
+#elif defined(FABLE_RETAIL_CANIMATIONSET_ANIMS_ENDS)
+    // Opt-in (rows 0x00733910 / 0x00733950): the 16 bytes of Anims as the two pointers of its vector and the rest (compare, dirty). Fable.exe
+    // reads begin and end there straight from the object, one before and one behind the pushes of the functor (0x0073392A, 0x00733933); the
+    // accessors of _ANIMS give another order (40 trials, 64 to 83 bytes). First and Last are descriptive names.
+    const std::pair<unsigned long, CAnimationEntry>* First;  // +0x00
+    const std::pair<unsigned long, CAnimationEntry>* Last;   // +0x04
+    unsigned char AnimsRest[8];                              // +0x08
+    // Ego_r.pdb / FableWin.pdb ??$IsAppropriateEntryExisting@V..@@CAnimationSet@@QBE_NABV..@@@Z. Declaration only.
+    template <class P> bool IsAppropriateEntryExisting(const P& predicate) const;    // 0x00738F90 (CIsCombatAnimAppropriateFollowingCombo)
 #else
     unsigned char Anims[0x10];                               // +0x00 CVectorMap<unsigned long,CAnimationEntry,...>
 #endif

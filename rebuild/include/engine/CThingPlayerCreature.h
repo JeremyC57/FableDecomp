@@ -91,6 +91,10 @@ public:
     CThingObject* CreateAndAddObjectToInventory(long defIndex, long, bool, const CCharString& scriptName);   // 0x006AC200 QAE
 #endif
     float GetCurrentRelativeMovementAngleXY() const;                                      // 0x006A9640 QBE
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_GETHEROCOMBATDEF
+    // Nested opt-in (rows 0x006A98D0, 0x005DAB10): all three PDBs ?GetHeroCombatDef@CThingPlayerCreature@@QBEABVCHeroCombatDef@@XZ. Declaration only.
+    const CHeroCombatDef& GetHeroCombatDef() const;                                        // 0x006A98D0 QBE
+#endif
 #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_RELATIVEMOVEMENT
     // Nested opt-in (chunk 1012, row 0x0062BD80 CWorld::EAControlledCreatureStrafe): Ego_r.pdb / FableWin.pdb
     // ?ApplyRelativeMovementAcceleration@CThingPlayerCreature@@QAEXABVC3DVector@@W4EGameAction@@@Z, out of line in retail at

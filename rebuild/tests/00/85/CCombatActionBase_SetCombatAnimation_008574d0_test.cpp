@@ -1,79 +1,29 @@
+// Links the row's object: CCombatActionBase::SetCombatAnimation empties the list at +0xF0 and lets the creature fill it with the animations of the name.
 #include <cstdio>
-#include <string.h>
-// Behaviour test for CCombatActionBase::SetCombatAnimation (retail 0x008574D0): the vector is
-// emptied (capacity kept) before the creature appends the animations for the name.
-class CCharString { public: const char* text; };
-class CAnimationEntry { public: int id; };
-struct CAnimationEntryVector;
-
-static const CAnimationEntry g_entries[3] = { { 1 }, { 2 }, { 3 } };
-static int g_queries = 0;
-static const CCharString* g_lastName = 0;
-static unsigned long g_sizeSeen = 99;
-
-struct CAnimationEntryVector {
-    const CAnimationEntry** m_pFirst;
-    const CAnimationEntry** m_pLast;
-    const CAnimationEntry** m_pEnd;
-
-    static const CAnimationEntry** CopyDown(const CAnimationEntry** src, const CAnimationEntry** srcEnd, const CAnimationEntry** dest)
-    {
-        if (src == srcEnd)
-            return dest;
-        unsigned long bytes = (char*)srcEnd - (char*)src;
-        return (const CAnimationEntry**)((char*)memmove(dest, src, bytes) + bytes);
-    }
-    void Erase(const CAnimationEntry** eraseFirst, const CAnimationEntry** eraseLast)
-    {
-        m_pLast = CopyDown(eraseLast, m_pLast, eraseFirst);
-    }
-    void clear() { Erase(m_pFirst, m_pLast); }
-};
-
-class CThingCreatureBase { public:
-    bool GetPossibleCombatAnimations(const CCharString& name, CAnimationEntryVector& anims) const
-    {
-        ++g_queries; g_lastName = &name; g_sizeSeen = (unsigned long)(anims.m_pLast - anims.m_pFirst);
-        *anims.m_pLast++ = &g_entries[2];
-        return true;
-    }
-};
-
-struct CCreaturePointer {
-    CThingCreatureBase* m_pItem;
-    CThingCreatureBase* GetPItem() const { return m_pItem; }
-    CThingCreatureBase* operator->() const { return GetPItem(); }
-};
-
-class CCombatActionBase { public:
-    CCreaturePointer      PCreature;
-    CAnimationEntryVector CombatAnimations;
-    void SetCombatAnimation(const CCharString& name);
-};
-
-void CCombatActionBase::SetCombatAnimation(const CCharString& name)
-{
-    CombatAnimations.clear();
-    PCreature->GetPossibleCombatAnimations(name, CombatAnimations);
-}
-
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" void __fastcall Row(void* self, int, const void* name);
+#pragma comment(linker, "/alternatename:@Row@12=?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z")
+static char g_self[0x100], g_creature[4], g_name[4]; static long g_list[8]; static int g_step;
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@4")
+extern "C" void* __fastcall Item(const void* self) { CHECK(self == g_self + 8); CHECK(g_step++ == 0); return g_creature; }
+#pragma comment(linker, "/alternatename:?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z=@Fill@16")
+extern "C" bool __fastcall Fill(const void* self, int, const void* name, long** list)
+{ CHECK(self == g_creature && name == g_name && list == (long**)(g_self + 0xF0)); CHECK(g_step++ == 1); CHECK(list[0] == g_list && list[1] == g_list && list[2] == g_list + 8); list[1] = g_list + 2; return true; }
 int main()
 {
-    const CAnimationEntry* storage[8];
-    storage[0] = &g_entries[0]; storage[1] = &g_entries[1];
-    CThingCreatureBase creature;
-    CCombatActionBase action;
-    action.PCreature.m_pItem = &creature;
-    action.CombatAnimations.m_pFirst = storage;
-    action.CombatAnimations.m_pLast = storage + 2;
-    action.CombatAnimations.m_pEnd = storage + 8;
-    CCharString name; name.text = "Strike";
-    action.SetCombatAnimation(name);
-    if (g_queries != 1 || g_lastName != &name || g_sizeSeen != 0
-        || action.CombatAnimations.m_pFirst != storage || action.CombatAnimations.m_pLast != storage + 1
-        || action.CombatAnimations.m_pEnd != storage + 8 || storage[0] != &g_entries[2]) {
-        std::printf("008574d0_TEST FAIL\n"); return 1;
+    int i, n;
+    for (n = 0; n < 9; ++n) {
+        std::memset(g_self, 0x66, sizeof g_self); for (i = 0; i < 8; ++i) g_list[i] = 50 + i; At<long*>(g_self, 0xF0) = g_list; At<long*>(g_self, 0xF4) = g_list + n; At<long*>(g_self, 0xF8) = g_list + 8; g_step = 0;
+        Row(g_self, 0, g_name); CHECK(g_step == 2); CHECK(At<long*>(g_self, 0xF0) == g_list && At<long*>(g_self, 0xF4) == g_list + 2 && At<long*>(g_self, 0xF8) == g_list + 8);
+        for (i = 0; i < 8; ++i) CHECK(g_list[i] == 50 + i); for (i = 0; i < 0x100; ++i) if (i < 0xF0 || i >= 0xFC) CHECK(g_self[i] == 0x66);
     }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("008574d0_TEST PASS\n");
     return 0;
 }
