@@ -1,0 +1,16 @@
+address	from	to
+00566110	split_unknown	agree_descriptive
+00566dc0	split_unknown	agree_descriptive
+00566e10	split_unknown	agree_descriptive
+00567980	split_unknown	agree_descriptive
+00569a80	split_unknown	agree_descriptive
+009bdfa0	agree_pdb	agree_descriptive
+009d7430	split_unknown	agree_descriptive
+009f7830	split_unknown	agree_descriptive
+00a7d520	standin	agree_std
+0056a320	standin	agree_descriptive
+009d7b80	standin	agree_descriptive
+00569df0	generated_linkonly	agree_descriptive
+0056a290	generated_linkonly	agree_descriptive
+009d7670	generated_linkonly	agree_descriptive
+009d7a90	generated_linkonly	agree_descriptive
