@@ -1374,3 +1374,6 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - C_ONE_13, 14, 16, 17 may be prepared now (C_NHARD_2's texts are landed).
 - New rules: orphan search (swarm/names1/orph.sh KIT) over all names a kit takes away, before the build; no @@ place left in a README; made-up enum names in changed lines are looked up in the PDBs; a full pass is repeated after a landing only when a row, a header or a retired name is shared.
 - Watcher: next number log_seen934.
+
+## OWNER DECISION 26
+26. (30 Dec 21:08) "Once second machine finishes current kit, end work on that machine, making sure in progress work is saved": C_ONE_10 is B2's LAST kit; no new kit or agent there; everything in progress saved on FullDecomp-B under B2/** and checked by main from here; then its agent and processes stop. All of its later kits (C_ONE_12, C_ONE_06 and the LATER list) move to this machine. This machine stays at 2 agents.
