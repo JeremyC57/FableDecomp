@@ -1,5 +1,0 @@
-rows	what	why
-0063fd40 0066a1e0 (0063f2c0 00669040 0063ef50)	one text of CThingFilter_OverlappingCircle::operator() that gives Fable.exe's bytes in the rows and in the homes	Fable.exe has ONE text of the operator. The rows square dy first, the homes 0063f2c0 and 00669040 dx first. Tried: both orders of the squares, the default inline budget, /d2inlT200. Not tried: a named C2DVector difference, the shared GetDistanceSquared helper
-005f1b10	thin row of 005eeff2 (tc_inventory_abilities.cpp)	defines 005ede37 005ede93 005edfd9 005ee3b3 a second time, as at HEAD; possible after C_NCURE_18 has landed
-005c9a95	one file text with 005c47d5 005c4f42 005c5f11 005c8176 as thin rows	its text needs their bodies in sight; after C_WSCRIPT_1 has landed
-0065cb6b	the enumerators OSA_TOTAL_FINES, OSA_CRIMES_REPORTED and OSA_MURDERS instead of casts of 0x23, 0x22 and 0	the full list in engine/CTCHeroOnlineScoreboard.h stands behind the network switch, which needs LHHttp2; a small switch with the list alone is a header step of its own

@@ -1,1 +1,0 @@
-S=SCRATCH; L=$S/lanes/CB3; h=NPlayerGui_CDrawQuestInfo.h; ( echo "== $h"; flock -s $S/lanes/head3.lock flock $S/lanes/hdrcmp.lock nice -n 19 bash $L/tools/offcheck_ht.sh $L/sh2/nc6/$h.diff engine/$h; rm -rf $L/nv/off_NPlayerGui_CDrawQuestInfo; echo OFFDONE ) > $L/nc6/off1.out 2>&1

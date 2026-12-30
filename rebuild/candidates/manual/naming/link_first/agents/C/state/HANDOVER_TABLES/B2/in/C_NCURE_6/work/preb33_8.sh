@@ -1,5 +1,0 @@
-# preb33.sh: the lines of the applied tools/preb.sh that read DIFFCOPY_OK.txt, on the 6b output of the trial objects, in a folder of its own -> logs/outside_copies.txt
-S=SCRATCH; N=$S/lanes/CB3/nc6; A=$N/six8; K=C_NCURE_6; I=$S/lanes/CB3/in/$K; X=$N/prebt; export L=$X/L KITS=$X/kits; G=$I/logs/outside_copies.txt
-awk '/^\s*grep -q .*, 0 clashes,/{p=1} /^git checkout -q -- \. ; git clean/{p=0} p' $S/lanes/CB3/tools/preb.sh > $X/part.sh
-go(){ rm -rf $L $KITS; mkdir -p $L/in/$K $KITS/$K; cp $A/6b.log $L/$K.sd.txt; mkdir $L/st4b_$K; cp $A/out/OUTSIDE_COPIES.txt $A/out/COMDAT_CMP_head_* $L/st4b_$K/; cp $I/DIFFCOPY_OK.txt $L/in/$K/; [ -n "$2" ] && sed -i "$2" $L/in/$K/DIFFCOPY_OK.txt; K=$K bash -c "source $X/part.sh" > $X/o.txt 2>&1; echo "$1: $(grep -q STOP $X/o.txt && echo STOPS || echo passes)"; sed 's/^/    /' $X/o.txt; }
-{ echo "Step 6b on the trial objects: $(grep -c . $A/out/OUTSIDE_COPIES.txt) outside copies; the check of the build line reads DIFFCOPY_OK.txt"; go "the list of the kit"; go "one letter wrong" '9s/VillageMember/VillageMembar/'; go "one line missing" 20d; } > $G; rm -rf $L $KITS; cat $G

@@ -1,0 +1,6 @@
+named     005a30a1 optimize 1 -> 2
+named     005bf00b optimize 1 -> 2
+named     00627400 inline_depth 0 -> 3
+named     006d5260 optimize 0 -> 1
+named     008bc1a0 optimize 0 -> 1
+INLCTL C_NCURE_6: 5 new inline controls, 0 not named on top

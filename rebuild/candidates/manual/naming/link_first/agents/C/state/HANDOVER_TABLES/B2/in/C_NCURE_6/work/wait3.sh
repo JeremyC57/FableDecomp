@@ -1,1 +1,0 @@
-S=SCRATCH; e=$((SECONDS+28000)); while [ $SECONDS -lt $e ]; do grep -q '^LANDED C_NTEXT_8' $S/swarm/go/C_NCURE_6 2>/dev/null && { echo LANDED; break; }; sleep 60; done; date; cat $S/swarm/go/C_NCURE_6

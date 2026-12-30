@@ -1,1 +1,0 @@
-S=SCRATCH; source $S/wine/env.sh >/dev/null 2>&1; export S=SCRATCH; export L=$S/lanes/CB3 W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t FABLE_REPO=$S/wt_cb3_t PYTHONDONTWRITEBYTECODE=1; export FABLE_EXE; cd $L/nc6/tstH; "$@"

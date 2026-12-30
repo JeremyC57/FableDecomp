@@ -1,0 +1,2 @@
+symbol	reason
+?Destroy@Pair@@QAEXPAUAllocator@@@Z	respell_batch: the text census greps `Pair::Destroy`, which also matches 4 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005C0C24
