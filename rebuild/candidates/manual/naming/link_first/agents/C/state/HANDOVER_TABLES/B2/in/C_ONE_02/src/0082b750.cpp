@@ -12,13 +12,10 @@
 // Shape: the empty predicate is passed BY VALUE: its 1-byte temporary lives in the `push ecx` frame word, which is
 // pushed uninitialised (`mov eax,[esp+4] ; push eax`);
 // the predicate needs a user (empty) constructor, else `T()` value-initialises it with a `mov byte ptr [esp+4],0`.
-namespace std {
-template <class T> class allocator;
-template <class T, class A> class list { public:
-    void*         m_pHead;
-    template <class P> void remove_if(P pred);     // 0x0082C6E0
-};
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_REMOVE_IF_OUTOFLINE
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 
 class CMiniMapDisplay { public:
     class CMarkerInfo;

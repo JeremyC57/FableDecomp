@@ -13,7 +13,7 @@
 // implicit copy off its own address (`lea edi,[eax+4]`: two wide-string copies, Gain/Offset as dword moves, the
 // CacheToHD byte).
 template <class T0, class T1> class CKeyPairCompareLess;
-namespace std { template <class T0, class T1> struct pair; }
+#include "stlport/fable_containers.h"
 class CWideString {
 public:
     void* PStringData;
@@ -30,10 +30,6 @@ class CMusicManager { public:
         bool        CacheToHD;                          // +0x10
     };
 };
-namespace std { template <> struct pair<long, CMusicManager::CRegisteredMusicEntry> {                                // std::pair<long, CMusicManager::CRegisteredMusicEntry> (0x18 bytes)
-    long                                 first;         // +0x00
-    CMusicManager::CRegisteredMusicEntry second;        // +0x04
-}; }
 template <> class CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> { public: };                         // empty, passed by value
 
    // 0x006BEDC0

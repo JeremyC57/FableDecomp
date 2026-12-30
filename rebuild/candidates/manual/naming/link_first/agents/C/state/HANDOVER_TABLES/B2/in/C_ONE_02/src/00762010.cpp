@@ -18,20 +18,8 @@ inline void* CopyTrivial(const void* first, const void* last, void* result)
 
 #include "engine/C3DVector.h"
 
-namespace std {
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc> class vector;
-}
-namespace std {
-template <> class vector<C3DVector, allocator<C3DVector> > {
-    public:
-    C3DVector* _M_start;
-    C3DVector* _M_finish;
-    C3DVector* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    C3DVector* erase(C3DVector* position);           // 0x0075F4E0
-};
-}
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#include "stlport/fable_containers.h"
 typedef std::vector<C3DVector, std::allocator<C3DVector> > CPointVector;
 
 struct CPointPtrVector {
@@ -64,7 +52,7 @@ bool NShape::CShape::UpdateDeletePoint()
     CPointVector& points = Points;
     if (n != 0) {
         if (n == 1) {
-            if (points.size() - 1 > 2)
+            if ((long)(points.size() - 1) > 2)
                 points.erase(SelectedPoints.back());
             SelectedPoints.clear();
         }

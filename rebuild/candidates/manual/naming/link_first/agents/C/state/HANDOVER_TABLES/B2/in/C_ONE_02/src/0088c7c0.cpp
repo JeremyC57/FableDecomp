@@ -8,22 +8,14 @@
 // (8 bytes) and the empty comparator (4 + 8 + 4 = 0x10).
 // Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`).
 class CAIStateGroupBase;
-template <class K, class V> class CKeyPairCompareGreater;
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26      // the shared comparator
+#include "engine/CKeyPairCompareGreater.h"
 namespace std {
-template <class _T1, class _T2> struct pair;
 template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
 }
-namespace std { template <> struct pair<long, CAIStateGroupBase* > {
-    long m_key;
-    unsigned long m_value;
-    pair(const pair& other) : m_key(other.m_key), m_value(other.m_value) { }
-}; }
 typedef std::pair<long, CAIStateGroupBase* > SKeyedPair;
 
-template <> class CKeyPairCompareGreater<long, CAIStateGroupBase* > { public:
-    char m_tag;
-    bool operator()(const SKeyedPair& a, const SKeyedPair& b) const { return a.m_key > b.m_key; }
-};
 typedef CKeyPairCompareGreater<long, CAIStateGroupBase* > SKeyGreater;
 
 namespace std {

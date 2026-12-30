@@ -13,3 +13,4 @@
 - Not run: build, pre-check, exekit, closing checks.
 12:46 main read all 111 texts, the two new header files, the two changed diffs and the README: no fault; with the coordinator.
 12:51 COORDINATOR: ACCEPTED at a58f0e979b (111 texts, README, all header diffs). Before the build the 6b trial on the new head must be 0 (0047f58b 00597228 00659800 006c3e80 gone). 006edc50 stays with the lookup written out.
+- 30 Dec 06:50 (main): headers laid on FullDecomp-C f8b051176a in in/C_NTEXT_1/hdr_laid (swarm/layhdr.py; CInputEvent.h of C_NTEXT_1 has landed word for word and leaves the kit; CTCVillage.h of C_NENGINE_1: both blocks). NOT yet moved to in/C_NTEXT_1/hdr: do that directly before the trials, with a new BASE.tsv.

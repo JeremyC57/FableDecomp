@@ -13,3 +13,5 @@
 - 05:57 PRECHECK_PASS (206 moves, EXPECTED_ADD 163, RESIDUAL_ADD 1); equiv_check on 3584 readers: 0 differ. next: run6b, pk5, class tables, drypass, README
 - 06:22 6b run 1 held the shared census lock 23 min (cold symbol cache): stopped by me; cache seeded from lanes/CD2/orphan_cache, now in slices of at most 9 min (6bs.sh)
 - 06:39 read swarm/for_agents.txt (one real try per new local class incl. 'also in' and full specialisations; 6b one at a time under swarm/sixb.lock)
+- 06:43 00cb72a0 (vector, pair) and 00d87cb0 (CQ_HeroSoulsNostroScript.h, new switch .._ENTITIES_ONE) on shared headers too; left: CClock 00c2d0f0, CRegistryKey 00c73820 (no header). now steps.sh, eqdry, two4, then ahead/6bs.sh (takes swarm/sixb.lock)
+- 06:44 wt_census moved to c2554414ac (C_NCURE_6 landed, C_ONE_03 handed over): no common row, test or header; base moved, all steps run again

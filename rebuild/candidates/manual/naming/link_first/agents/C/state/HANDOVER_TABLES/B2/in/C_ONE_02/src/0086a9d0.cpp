@@ -19,13 +19,7 @@ public:
 
 template <class K, class V> class CKeyPairCompareLess { };
 
-namespace std {
-template <class K, class V> struct pair    // std::pair<K, V>
-{
-    K first;
-    V second;
-};
-}
+#include "stlport/fable_containers.h"
 
 template <class K, class V, class C> class CVectorMap
 {

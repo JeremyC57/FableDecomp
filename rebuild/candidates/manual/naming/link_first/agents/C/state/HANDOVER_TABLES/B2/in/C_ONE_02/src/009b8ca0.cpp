@@ -16,51 +16,12 @@
 // start/finish/end-of-storage, then the POD `__uninitialized_copy` -> `__copy_trivial` memmove). Vector model of
 // the landed 0x00A85420 source.
 template <class K, class V> class CKeyPairCompareLess;
+#include "stlport/fable_containers.h"
 namespace std {
-template <class _T1, class _T2> struct pair;
 template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
 template <class _It, class _Cmp> void __fastcall sort_heap(_It, _It, _Cmp);
 }
 #include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int size);                                    // 0x00BFEA0E
-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);     // 0x00BFEAE6
-
-struct __true_type { __true_type() { } };
-
-inline unsigned long* __uninitialized_copy(const unsigned long* first, const unsigned long* last, unsigned long* result, const __true_type&)
-{
-    return (last == first) ? result
-        : (unsigned long*)((char*)memmove(result, first, (const char*)last - (const char*)first) + ((const char*)last - (const char*)first));
-}
-
-template <class T> struct allocator {
-    allocator() { }
-    T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }
-};
-template <class T> struct _STLP_alloc_proxy : allocator<T> {
-    T* _M_data;
-    _STLP_alloc_proxy(const allocator<T>& a, T* p) : allocator<T>(a), _M_data(p) { }
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T> _M_end_of_storage;
-    FABLE_FORCEINLINE _Vector_base(unsigned int n, const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-    }
-};
-template <class T> struct vector : _Vector_base<T> {
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    allocator<T> get_allocator() const { return allocator<T>(); }
-    FABLE_FORCEINLINE vector(const vector& x) : _Vector_base<T>(x.size(), x.get_allocator())
-    {
-        __true_type tag;
-        this->_M_finish = __uninitialized_copy((const T*)x._M_start, (const T*)x._M_finish, this->_M_start, tag);
-    }
-};
 #include "engine/CArray.h"
 
 class CCharString { public:
@@ -75,10 +36,6 @@ class CDefinitionManager { public:
         CArray<unsigned long> GlobalIndices;    // +0x08
     };
 };
-namespace std { template <> struct pair<unsigned long, CDefinitionManager::CDefClassInfo > {                     // std::pair<unsigned long, CDefinitionManager::CDefClassInfo> (0x18 bytes)
-    unsigned long                     first;    // +0x00 CRC of the class name
-    CDefinitionManager::CDefClassInfo second;   // +0x04
-}; }
 typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo > SDefClassInfoEntry;
 template <> class CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > { public:                    // empty, passed by value
     bool operator()(const SDefClassInfoEntry& a, const SDefClassInfoEntry& b) const { return a.first < b.first; }
