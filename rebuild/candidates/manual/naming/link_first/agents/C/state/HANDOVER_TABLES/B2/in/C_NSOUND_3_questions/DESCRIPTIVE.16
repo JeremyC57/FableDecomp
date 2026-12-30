@@ -1,0 +1,16 @@
+add	00c10cd0	?AssignPendingItems@CSoundEventManager@@QAEXXZ	style	libpk, no PDB or RTTI for the class; gives the events that wait for a physical player or for memory their place until one is refused; the landed row has this name
+add	00c13620	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	style	libpk, no PDB or RTTI for the class; answers the element at an index of the pool and reports an index out of range; its trace names libpk\PKCFrallocStatic.h line 31
+add	00c1b9a0	?SetDefaultRange@@YGXMM@Z	style	libpk, no PDB or RTTI for the class; stores the default minimum and maximum distance; the constructor of CSoundSystem 0x00C094A0 passes DefaultMinDist and DefaultMaxDist
+add	00c20840	?IsActive@CSoundEvent@@QBEJXZ	style	libpk, no PDB or RTTI for the class; tells whether the state word at +0xAC is not idle; the walks over the event pool ask it
+add	00c2d160	?StartIdleInstances@CInstanceManager@@QAE_NXZ	style	libpk, no PDB or RTTI for the class; starts every idle instance and answers whether both have finished; the landed row has this name
+add	00c2d210	?FadeOutAll@CInstanceManager@@QAEXM@Z	style	libpk, no PDB or RTTI for the class; drops the queued request and fades every busy instance to 0 in the given time; the landed row has this name
+add	00c2d420	?GetCurrentInfo@CInstanceManager@@QAEHPAJ00@Z	style	libpk, no PDB or RTTI for the class; reads position, loop count and length of the current instance; the landed row has this name
+add	00c2d840	?GetBytesPerSecond@CAudioFormat@@QAEMXZ	style	libpk, no PDB or RTTI for the class; block align times sample rate over samples per block, the byte rate of the format; the landed row has this name
+add	00c3b900	??0SWaveEntry@@QAE@PAX@Z	style	libpk, no PDB or RTTI for the class; constructor of a wave-map entry from its key; CWaveEntryMap::CreateEntry 0x00C312C0 calls it
+add	00c8a7e0	@ov_clear@4	one-source:vorbis-source	Xiph vorbisfile.c (libvorbis 1.0.1) has this function; C name under /Gr; frees the file
+add	00c8a950	@ov_seekable@4	one-source:vorbis-source	Xiph vorbisfile.c (libvorbis 1.0.1) has this function; C name under /Gr; tells whether the stream is seekable
+add	00c8bab0	@ov_info@8	one-source:vorbis-source	Xiph vorbisfile.c (libvorbis 1.0.1) has this function; C name under /Gr; answers the vorbis_info of a link
+add	00c8bae0	@ov_comment@8	one-source:vorbis-source	Xiph vorbisfile.c (libvorbis 1.0.1) has this function; C name under /Gr; answers the vorbis_comment of a link
+add	00c8cae0	@ov_open_callbacks@16	one-source:vorbis-source	Xiph vorbisfile.c (libvorbis 1.0.1) has this function; C name under /Gr; opens a stream
+add	0139c974	?g_falloffExponent@@3MA	style	libpk, no PDB or RTTI for the class; the exponent of the fall-off of the sound with the distance; SetRolloffCurve 0x00C1BD80 stores 2^-curve there
+add	0143baf8	?g_SoundSystemActive@@3_NA	style	libpk, no PDB or RTTI for the class; the constructor of CSoundSystem 0x00C094A0 sets it and the destructor 0x00C09380 clears it
