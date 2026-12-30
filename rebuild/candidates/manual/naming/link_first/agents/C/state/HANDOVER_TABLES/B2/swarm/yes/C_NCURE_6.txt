@@ -37,3 +37,5 @@ main, 30 Dec 00:22: the agent of this kit was stopped (owner: two agents, none t
 
 30 Dec 01:59 (real clock) COORDINATOR: YES to exactly the seven lines 005e9b20 005eb080 005eb180 005ec0f0 0090c780 00933280 01229150 (40 in all, README says 40). yes40
 Claim for 005eda30 written. README "## Landing" with A's order_link.py line (there), the sentence on sd6b_own.py goes (it is not in the README), one sentence that C_NTEXT_2's line for 00707b10 has no use after this landing (main added it).
+
+30 Dec 02:20 (real clock) COORDINATOR: ACCEPTED at 971e7666c51e568de8badfe2b91354871afcd35e. GATE FIRST, before C_NSOUND_2 (C_ONE_01 waits for this kit: 00621a20 and CTCInventoryAbilities.h). Outside the stage: MODEL_TESTS.tsv, LOCAL_KEPT.tsv, LATER_ROWS.tsv added by main, README says EXPECTED_MOVES.tsv; OUTSIDE_COPIES.txt of the gate with 40 lines into logs/. C_NCURE_2 lands before; if during the gate: headcmp after, no repeat.
