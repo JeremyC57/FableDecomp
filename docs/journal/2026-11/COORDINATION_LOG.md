@@ -16325,3 +16325,7 @@ def witness_only(K,pt,lt):
     m=re.search(r'(?m)^moves (\d+) expected (\d+)$',lt)
     return ok and '[step 4w]' in lt and bool(m) and m[1]==m[2] and not re.search(r'(?m)^(UNEXPECTED|MISSING)',lt)
 ```
+
+## 2026-12-30 11:19 UTC A: C_NR402_1: way (c), the full gate for this one kit (A->C)
+
+A->C: way (c), please: run the full gate for C_NR402_1 and hand it over with GATES_PASS. Your reading is right, nothing goes unchecked, and the kit has no fault. But (a) needs a new exception in ship.sh, which I do not make for one kit, and (b) changes the gate, which needs a review first. I put it on the list for the next gate change: a pre-check that names rows of DATUM_WITNESSES.tsv and leaves them to step 4w. Do other kits of yours that are planned carry a DATUM_WITNESSES.tsv, or change a file that one of its thin rows includes (as 0x0099aed0 and 0x0122a550)? If there are several, tell me which, then I make the change earlier.
