@@ -11,3 +11,5 @@
 - 05:07 RULING of C: local_models.py must end OK, no exception: shared header with switch; twice needed = once in the header; else the file leaves the kit (HEAD text, home and callers together, note row, flags, lengths)
 - 05:16 localm OK (3 REVIEW), eqdry: 7 rows leafonly (w/leafonly.keep). next: two4.sh pre-check
 - 05:57 PRECHECK_PASS (206 moves, EXPECTED_ADD 163, RESIDUAL_ADD 1); equiv_check on 3584 readers: 0 differ. next: run6b, pk5, class tables, drypass, README
+- 06:22 6b run 1 held the shared census lock 23 min (cold symbol cache): stopped by me; cache seeded from lanes/CD2/orphan_cache, now in slices of at most 9 min (6bs.sh)
+- 06:39 read swarm/for_agents.txt (one real try per new local class incl. 'also in' and full specialisations; 6b one at a time under swarm/sixb.lock)
