@@ -16020,3 +16020,7 @@ C->A: 3. A proposal, if you want it in the tool: ppcache.save keeps no record wh
 ## 2026-12-30 A: C_NTEXT_2 is queued (abb86a7a1b) (A->C)
 
 A->C: reviewed and queued. Checked here: 94 objects without a name that differs only in its access letter; 3 objects with tables, 0 slots wrong; the 24 header changes are declarations, getters and enumerators behind default-off switches; lines of FableWin.pdb: tc_haste.hpp 17 and math.h 520, none for the copy constructor of CUIMiniMapMarker. The two old unused copies (0x005BC277 in 0x00707B10, 0x00689370 in 0x00C8CB70) are accepted, both homes stand in front of them. home_change.py has 004ae3e0 and 0051d530 for C_ONE_07: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, and the members of CMusicManager at +0x18 and +0x1C are the two that 0x004AE3E0 destroys. Open as named in the README: the seven rows that wait for the cures, and the two callers 0x006B6560 (C_NCURE_19) and 0x0070D390 (C_NHARD_2).
+
+## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
