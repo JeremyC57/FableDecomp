@@ -1,25 +1,27 @@
 # C_ONE_08: 174 addresses get one name each
 
-Account C kit. 172 rows (and one thin row whose text does not change: 0x007ED420 includes 0x007ED560), 12 respelled tests, 17 shared headers (16 with new text, one new) behind 21 switches that are off by default. No own function changes a byte. No new row, no flag change, no new `_<address>` name. Texts and tables are made and measured at 06a2017d4c. Built with VC7.1 RTM (cl 13.10.3077) at 06a2017d4c, gated at 0e53452069.
+Account C kit. 172 rows (and three thin rows whose text does not change: 0x007ED420 includes 0x007ED560, 0x007495B0 includes 0x00747820, 0x007E7010 includes 0x007E5F00), 14 respelled tests, 15 shared headers (14 with new text, one new) behind 18 switches that are off by default. No own function changes a byte. No new row, no flag change, no new `_<address>` name. Texts and tables are made and measured at 8c02e89e71. Built with VC7.1 RTM (cl 13.10.3077) at 8637904324, gated at 988c9380b5.
 
 **On top: open work and what needs reading**
 
 - **OPEN WORK, 104 rows keep their old test, which holds its own copy of the function** (MODEL_TESTS.tsv, reason "own function unchanged, classes replaced"). These are not evidence and not counted as passed: a test on the row's own object is still to be written for each. 0x006BFB10, 0x006C6010, 0x006C5630 and 0x006C58F0 are thin rows with the test they had. The conditions were measured by script for every one (logs/COPY_ROWS.tsv): own function equal to Fable.exe, bytes and every target, at HEAD and now; no flag change; every new or changed copy with a home equal to Fable.exe there; no copy without a home reached from the own function. The rows: 0x0045E33F 0x0059525D 0x005959AB 0x005BC7A6 0x005BC988 0x005BCAE3 0x005BF414 0x005BF97D 0x005BFA44 0x005C30D3 0x005DC000 0x005DEDC0 0x005E0760 0x005E0D80 0x005E1310 0x005E19D0 0x005E1E60 0x005E3D70 0x005F823B 0x005F8250 0x005F8310 0x005F870C 0x005F8721 0x005F8DFD 0x005F8E58 0x005F8F50 0x005F9EA5 0x00618CA0 0x0062E2B0 0x0062E820 0x0062E8E0 0x0062E900 0x006327A0 0x006327E0 0x00632AF0 0x00632B30 0x00646B12 0x00647457 0x00647511 0x0064E0DA 0x00655495 0x00655705 0x00655B84 0x00655BC4 0x00655DF6 0x00655E0B 0x00655E2B 0x00655F36 0x00655F62 0x0065600A 0x006561C8 0x00659085 0x006590A0 0x0065BFBC 0x0065C781 0x0065FEFC 0x00662190 0x006643C0 0x0066DC50 0x00674CE0 0x006753F0 0x00675820 0x006758B0 0x00675980 0x00675B60 0x00688A20 0x00698840 0x0069D300 0x006A2DC0 0x006A3830 0x006A3B90 0x006A3D30 0x006A3F20 0x006B63C0 0x006B7BB0 0x006B7C10 0x006B7F70 0x006BAF40 0x006BB140 0x006BFB10 0x006C5630 0x006C58F0 0x006C6010 0x006C6E80 0x006CD7F0 0x006D4730 0x006E61A0 0x007152F0 0x0078BFC0 0x0086D5E0 0x0086E710 0x0086E740 0x0086EB70 0x0086ECA0 0x00880F60 0x00881010 0x008810C0 0x00881150 0x008811D0 0x0089FE20 0x008E7040 0x00917130 0x00979910 0x00A2D6C0.
-- **56 rows change in names only** and keep the old test too (reason "names only"). 12 rows have a test that links their object, respelled with the names: 0x005E3170 0x005E3920 0x005E3D50 0x00617D30 0x0065571A 0x0065605F 0x0065F8B2 0x00674A80 0x006A3F80 0x006A40B0 0x006BF7F0 0x006C78F0.
+- **54 rows change in names only** and keep the old test too (reason "names only"). 14 rows have a test that links their object, respelled with the names: 0x005E3170 0x005E3920 0x005E3D50 0x00617D30 0x0065571A 0x0065605F 0x0065F8B2 0x00674A80 0x006A3F80 0x006A40B0 0x006AFD30 0x006B0170 0x006BF7F0 0x006C78F0.
 - **Four rows were landed by C_ONE_01 before this kit:** 0x00675820 0x00675980 0x0086E740 0x0086ECA0. Their texts here are HEAD's with one change: the element's copy constructor is the vector's, 0x00675230, not a constructor that `CArray` declares.
 - **Eight rows and eleven addresses have left for C_NHARD_4** (0x006BE080 0x006BF2C0 0x006BF410 0x006BF480 0x006BF500 0x006BF6A0 0x006BF700 0x006BF720; every name line of this kit stood there word for word). No other row uses a name that they change.
 - **No home goes from strong to pick-any by a list line** (HOME_CHANGE.tsv is not needed). 47 homes go there by their kind: 45 members or functions of templates and the two deleting destructors 0x006CD7F0 and 0x006D4730. They are 0x005E0D80 0x005E19D0 0x005E1E60 0x005E3170 0x005E3920 0x005E3D50 0x005E3D70 0x005F823B 0x005F8250 0x005F8310 0x005F870C 0x005F8721 0x005F8DFD 0x005F8E58 0x005F8F50 0x00617D30 0x00618CA0 0x0062E2B0 0x0062E820 0x0062E8E0 0x00655705 0x0065571A 0x00655B84 0x00655BC4 0x00655DF6 0x00655E0B 0x00655E2B 0x00655F36 0x00655F62 0x0065600A 0x006561C8 0x0065FEFC 0x00674A80 0x00674CE0 0x006A2DC0 0x006A2EB0 0x006A3830 0x006A3B90 0x006A3D30 0x006A3F20 0x006A3F80 0x006B7BB0 0x006BAF40 0x006BB140 0x006CD7F0 0x006D4730 0x0086D5E0. 0x006B63C0 stays pick-any: the assignment is compiler-generated (no source lines in FableWin.pdb).
 - **0x006CD7F0 and 0x006D4730** are `scalar deleting destructors`; their rows include the unit that writes them out (0x006CC170 and 0x006CF040).
 - **Rows that joined, with a claim each:** 0x0045E33F 0x005E0760 0x005E3170 0x00632B30 0x0065605F 0x0065E8B8 0x006566C3 0x00675980 0x006B7C10 0x006753F0 0x006C6E80 0x006C5630 0x006C58F0. Each used or carried an old name or an unequal copy of an address of this kit, or stands in one unit with one.
-- **0x007ED420** (thin row) changes nothing of its own: names only, its object differs with 0x007ED560. It is on the builder's `--model` list; leafeq.py proves its function.
-- **Two headers hold other kits' switches too,** so that the order of landing does not matter: engine/CTCBerserk.h has the one of C_ONE_09 (`FABLE_RETAIL_CTCBERSERK_DAMAGETOME_ONE`), stlport/fable_deque.h the three of C_WCURE_13 (`FABLE_RETAIL_STLP_DEQUE_ERASE_BODY`, `_UNINIT_FILL_BODY`, `_COPY_BACKWARD_BODIES`). All four are off by default and no row of this kit sets them.
+- **0x007ED420, 0x007495B0 and 0x007E7010** (thin rows; the last two are thin since C_ONE_09) change nothing of their own: names only, their objects differ with the row they include. They are on the builder's `--model` list; leafeq.py proves their functions.
 - **Six rows change their text but respell no name:** 0x0045E33F 0x006753F0 0x00675980 0x006C5630 0x006C58F0 0x006C6E80 (classes, copies and size mode only). They stand on the `--model` list too, and leafeq.py proves each own function under its unchanged name.
-- **Copies without a home: 862 in 102 rows** (logs/COPY_NOHOME.tsv, with the addresses). Same bytes found in Fable.exe: 439 (no proof of the name); not found: 92; too short to search: 331.
+- **Copies without a home: 863 in 103 rows** (logs/COPY_NOHOME.tsv, with the addresses). Same bytes found in Fable.exe: 439 (no proof of the name); not found: 92; too short to search: 332.
 - **19 of these copies differ from another variant of the same name in other landed objects** (8 names, none has a home): `void std::_Construct<CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CText...` in 0x00674CE0; `unsigned int const & std::max<unsigned int>(unsigned int const &, unsigned int const &)` in 0x005E3170 0x005E3920; `CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>::CVectorMa...` in 0x00674A80 0x00674CE0; `C3DVector::C3DVector(void)` in 0x006CD7F0; `CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>> & CVectorM...` in 0x00675B60 0x0086D5E0; `CRandomAppearanceMorph::CBodyPartMesh & CRandomAppearanceMorph::CBodyPartMesh::operator=(CRandomAppearanceMorph::CBodyPartMesh const &)` in 0x0086D5E0; `bool CThing::IsDead(void) const` in 0x006C5630 0x006C58F0 0x006C6010; `long CIVCountedPointeeBase::Release(void) const` in 0x005E0760 0x005E0D80 0x005E1310 0x005E19D0 0x005E1E60 0x005E3170 0x005E3920.
 - **18 of the 84 names of DESCRIPTIVE.tsv rest on one source**, the binding of a landed caller: 0x005E0760 0x005E0D80 0x005E1310 0x005E19D0 0x005E1E60 0x005E3CD0 0x0062E2B0 0x00655495 0x006554BD 0x0065F8B2 0x006A32B0 0x006A3830 0x006A3E00 0x006B7BB0 0x006B7C10 0x006B9ED0 0x006BAD60 0x006BB040. The others are template instances whose types follow from their users, fitted to the shared headers. 0x005DB6B0, 0x00668AB0 and 0x00698A30 have no line: both PDBs have the names in an unnamed namespace, only the number differs.
 - **Unnamed namespaces:** 0x005DC000, 0x00698B20, 0x00698C30 and 0x00917130 use names of an unnamed namespace, 0x005DB6B0, 0x00668AB0 and 0x00979910 define one: bytes and targets are right, only the number behind `?A0x` follows the compile path (logs/names_here.tsv holds the lines of the trial objects; they are made again from the built ones).
 - **Classes and casts:** 79 rows still define classes of their own that a shared header has too and that stood there at HEAD under the same name (LOCAL_KEPT.tsv, 367 pairs). No row models a class of a shared header anew, full specialisations included. One row has 2 casts that HEAD's text does not have: 0x00917130.
-- **New local class that no shared header has (1 REVIEW line of local_models.py):** `CTCPhysicsBaseVTable` in 0x006AFD30, which stood at HEAD in 0x006B0170 and reads slot 93 on the flattened class.
+- **engine/CInputProcessZTarget.h is not in the kit any more:** its switch for 0x00688C40 landed with C_NIPT2_2, word for word.
+- **engine/CTCPhysicsBase.h holds a block of C_NTEXT_1 too** (`FABLE_RETAIL_CTCPHYSICSBASE_GETINTERPOLATORS`, coordinator's joint text), off by default and set by no row of this kit: the order of landing does not matter.
+- **engine/CTCVillage.h stands on the text of C_NENGINE_1,** which landed before this kit (coordinator's joint text): that kit's three switches are off by default and no row of this kit sets them.
+- **0x006AFD30 and 0x006B0170 stand on the class of engine/CTCPhysicsBase.h:** the virtual `GetPhysicsMeshInfo` (slot 93) and `ParentThing->GetTypeFlags()` in place of a hand-made class table and view; no local class and no cast is left in them. 0x006AFD30 has a switch with one declaration, 0x006B0170 uses the landed `FABLE_RETAIL_CTCPHYSICSBASE_IMPULSE`. Both have a new test on the row's object. No new local class in the kit (local_models.py).
 - **0x005BF414 has no cast any more:** `find_if(Categories.begin(), Categories.end(), ..)`. `std::find_if` and the `__find_if` it calls stand with their bodies (landed switches); with find_if declared only, the compiler keeps `this` in another register.
 - **0x005E3920 and 0x005E3170 are one text now** (0x005E3170 is a thin row of it): a plain `CArray` temporary, reserve, insert, DeallocateMemory, swap, as the landed 0x006FD0B0. `vector::reserve` has its body in sight; declared only, the compiler stores the temporary's words once more, which Fable.exe does not do. DeallocateMemory is noinline there, as in 0x006FD0B0: Fable.exe calls it. Both have a new test on the row's object; leaving out the `clear()` is not noticed by them, because the swap's empty array releases the elements too (the same behaviour).
 - **0x0045E33F steps its iterator with `_Rb_global::_M_increment`**: `++it` would leave a size-mode copy of the operator, and its home 0x006856C0 is speed code.
@@ -168,44 +170,41 @@ Account C kit. 172 rows (and one thin row whose text does not change: 0x007ED420
 | engine/CTCHeroExperience.h | 168 |
 | engine/NScreenEffect_CScreenEffectPriorityStack.h | 147 |
 | engine/CEnvironmentSpellEffectInterpolator.h | 106 |
-| engine/CInputProcessZTarget.h | 71 |
 | engine/CTCBuyableHouse.h | 53 |
 | engine/CTCBerserk.h | 25 |
 | engine/CDisplayViewManager.h | 1 |
 | engine/CTCMoneyReceiver.h | new header, 0 landed readers; rows 0x004D49DD 0x00789900 0x007ED560 |
 
-Every block stands in the class that owns the member (hdrclass.py). All blocks are declarations, but two in stlport/fable_deque.h: the STLport bodies of `_M_decrement` and `~deque`. With the blocks taken out each header is HEAD's file byte for byte (hdrmin.py); no line of a landed header is taken away.
+Every block stands in the class that owns the member (hdrclass.py). All blocks are declarations. The switches of stlport/fable_deque.h that 0x005959AB sets have landed with C_WCURE_13. With the blocks taken out each header is HEAD's file byte for byte (hdrmin.py); no line of a landed header is taken away.
 
 ## 3. Evidence
 
 On the built objects (stage of this kit, the objects of the LAND_BUILDER run):
 
-- Against Fable.exe alone, every byte and the target of every relocation: exe.py 173 of 173 equal, retail.sh 173 EQUAL. The names with a number of an unnamed namespace are read from logs/names_here.tsv; logs/names_open.tsv has them whole with the number left open.
-- LAND_PRE=1: KIT_C_ONE_08_PRECHECK_PASS; LAND_BUILDER=1: KIT_C_ONE_08_BUILDER_PASS (logs/land_check.log), 174 moves, 0 addresses gain a spelling outside; tests 173 rows, 0 not PASS (logs/kit_tests.log).
-- Steps 7c and 7d on the objects of HEAD and of the build: 173 pass, 0 stop. Call targets: 731 references, 0 BAD, 7 to homes that still have a made-up name of their own.
-- home_change.py --report: 172 measured, 47 changed (the ones named above), 125 unchanged; 0x00979910 not measured (its number of the unnamed namespace differs between the two objects). Copies that differ from their home: 26 lines, 33 at HEAD, 0 new.
-- equiv_check.py with the headers of the stage (both joint headers included), 6,483 rows that read one of them: 0 differ.
+- Against Fable.exe alone, every byte and the target of every relocation: exe.py 175 of 175 equal, retail.sh 175 EQUAL. The names with a number of an unnamed namespace are read from logs/names_here.tsv; logs/names_open.tsv has them whole with the number left open.
+- LAND_PRE=1: KIT_C_ONE_08_PRECHECK_PASS; LAND_BUILDER=1: KIT_C_ONE_08_BUILDER_PASS (logs/land_check.log), 174 moves, 0 addresses gain a spelling outside; tests 175 rows, 0 not PASS (logs/kit_tests.log). Step 6b lists no copy outside the kit.
+- Steps 7c and 7d on the objects of HEAD and of the build: 175 pass, 0 stop. Call targets: 735 references, 0 BAD, 7 to homes that still have a made-up name of their own.
+- home_change.py --report: 174 measured, 47 changed (the ones named above), 127 unchanged; 0x00979910 not measured (its number of the unnamed namespace differs between the two objects). Copies that differ from their home: 26 lines, 33 at HEAD, 0 new.
+- equiv_check.py with the headers of the stage (the joint texts included), 6,336 rows that read one of them: 0 differ.
 
 On the trial objects, before the build:
 
 - Against Fable.exe alone: `exe.py` 168 equal, 0 other bytes, 4 with another `?A0x` number (named above); `retail.sh` 171 EQUAL and 0x005DC000 without a home for the numbered name.
-- Tests: 172 pass, 160 of them alone and 12 with the row's object; the test of 0x007ED420 passes.
-- Gate steps 7c and 7d, run dry (eqdry.py): 56 rows equal HEAD's whole object under a map of names; the own function of all 172 passes leafeq.py; 0 STOP.
+- Tests: 172 pass, 158 of them alone and 14 with the row's object; the test of 0x007ED420 passes.
+- Gate steps 7c and 7d, run dry (eqdry.py): 54 rows equal HEAD's whole object under a map of names; the own function of all 172 passes leafeq.py; 0 STOP.
 - local_models.py: OK. pin_asserts: 0 left to pin.
 - pk5.py on the trial objects, with the kit's table changes: 0 findings (no NEQ-CHANGED).
 - usednow.py: 0 copies that differ from their home are used now and were not at HEAD. align.py: no own function changes its section alignment. Class tables (vtgate2.py): every object with a table GATE2 OK.
 - oldcallee.py against C_ONE_02 and C_NHARD_4: 0; against C_ONE_01, C_ONE_03 and C_ONE_07: only the literal "" of 0x006327A0 0x00632AF0 0x0065C781, which goes to 0x0122D70E in 0x0065C781 and is not `CCharString::NullChar` 0x0129AAF4.
-- Pre-check (LAND_PRE=1) at 06a2017d4c: KIT_C_ONE_08_PRECHECK_PASS; 174 measured moves, all in EXPECTED_ADD.tsv, 0 addresses gain a spelling outside; 0x00A2D6C0 has its PDB name already. The census entries of the newest landed rows were made for this run in a folder of its own with the unchanged census program.
+- Pre-check (LAND_PRE=1) at 8c02e89e71: KIT_C_ONE_08_PRECHECK_PASS; 174 measured moves, all in EXPECTED_ADD.tsv, 0 addresses gain a spelling outside; 0x00A2D6C0 has its PDB name already. The census entries of the newest landed rows were made for this run in a folder of its own with the unchanged census program.
 - Gate step 3d (orphan_check.py, unchanged, with the kit's texts and tables laid in): rc 0; the 7 objects that still define a name that goes are the booked copy, EQ at 0x00675750.
 - No landed test includes a source that the kit changes (inctests.sh: 0).
-- Gate step 6b, in a tree of real files. The official reader (strongdef_check.py, unchanged) on the trial objects at 06a2017d4c: 173 row objects, 0 clashes, 4 pairs that stand at HEAD already, 64 identical pick-any copies outside, 0 debt.
-- Header proof at b96a3f6e28: equiv_check.py compared the preprocessed text of 6,471 rows that read one of the changed headers, HEAD's headers against the kit's: 0 lines differ.
+- Gate step 6b, in a tree of real files. The official reader (strongdef_check.py, unchanged) on the trial objects at 8c02e89e71: 175 row objects, 0 clashes, 4 pairs that stand at HEAD already, 64 identical pick-any copies outside, 0 debt.
+- Header proof at 8c02e89e71: equiv_check.py compared the preprocessed text of 6,471 rows that read one of the changed headers, HEAD's headers against the kit's: 0 lines differ.
 
 ## Not checked
 
 - The full gate (it runs once, at the landing) and errors put into the objects.
-
-stlport/fable_deque.h is byte for byte the file at HEAD since C_WCURE_13 landed (87af870fe0); the line in FILES.tsv changes nothing, engine/CTCBerserk.h carries C_ONE_09's landed block plus this kit's own lines.
 
 ## Landing
 

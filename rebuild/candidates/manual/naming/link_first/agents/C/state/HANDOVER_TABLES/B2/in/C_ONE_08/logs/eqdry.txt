@@ -1,6 +1,0 @@
-NOTE 0065605f could stand in RENAME.tsv
-NOTE 0065bfbc could stand in RENAME.tsv
-NOTE 006a40b0 could stand in RENAME.tsv
-NOTE 006bf7f0 could stand in RENAME.tsv
-NOTE 006c78f0 could stand in RENAME.tsv
-EQDRY rows 172 rename pass 62 of 57 names-only; leaf pass 172 STOP 0

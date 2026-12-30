@@ -172,3 +172,5 @@ address	leaf
 00917130	?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ
 00979910	?IsInMeleeWithCombatWheelAttackers@?A0x97b361d0@@YI_NABVCThingCreatureBase@@@Z
 00a2d6c0	?Set@CMeshBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
+007495b0	??_GCTCStealth@@UAEPAXI@Z
+007e7010	??_GCTCOracleMinigame@@UAEPAXI@Z

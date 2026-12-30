@@ -1,46 +1,46 @@
-[step 0] 14:32:10 +1s
-[step 0b] 14:32:22 +13s
-[step 0e] 14:32:47 +38s
-header snapshot: 184 staged sources / tests (0 new); HDR_AS_HEAD 114 rows
-[step 1] 14:32:49 +40s
-include_gate: 184 changed path(s), 10 includer line(s) (0 not carried, 0 flags_differ); 11 src/compiled include(s) checked in 363 file(s)
+[step 0] 16:38:11 +2s
+[step 0b] 16:38:28 +19s
+[step 0e] 16:39:12 +63s
+header snapshot: 186 staged sources / tests (0 new); HDR_AS_HEAD 114 rows
+[step 1] 16:39:15 +66s
+include_gate: 186 changed path(s), 10 includer line(s) (0 not carried, 0 flags_differ); 13 src/compiled include(s) checked in 365 file(s)
 placeholder_gate: 201 staged files, 0 new placeholder identifiers
-[step 1e] 14:33:09 +60s
-header policy: 184 staged sources / tests, 0 gained warnings, 33 notes (HDR_GATE.txt)
-[step 1b] 14:33:10 +61s
+[step 1e] 16:39:52 +103s
+header policy: 186 staged sources / tests, 0 gained warnings, 36 notes (HDR_GATE.txt)
+[step 1b] 16:39:53 +104s
 catalog edits 66
 oracle edits 71
-rows: 0; owners: 173
-[step 2] 14:33:11 +62s
+rows: 0; owners: 175
+[step 2] 16:39:54 +105s
 catalog 0 manifest 0 oracle 0
 bounds added 0
 relabel 69 rows
 manifest gaps added 0 of 0
 flags bad 0
 manifest bad []
-[step 2b] 14:33:22 +73s
-strict headers: 173 rows, 114 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
-strict leaf: 173 owners, 0 the regrade refuses
-[step 3] 14:33:24 +75s
+[step 2b] 16:40:06 +117s
+strict headers: 175 rows, 114 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 175 owners, 0 the regrade refuses
+[step 3] 16:40:09 +120s
 table lines 234 to apply; 0 adds already in the table
 {'delete': 148, 'add': 86} misses 0
-multi-target before 15 after 15 new []
+multi-target before 13 after 13 new []
 self_symbols lines added 12 replaced (in-place rows) 94
 descriptive lines added/replaced 86 (already present 0 )
-self_symbols symbols at 2+ addresses: HEAD 753, now 753; widened or new 0
+self_symbols symbols at 2+ addresses: HEAD 752, now 752; widened or new 0
 respelt selves 106; descriptive lines left on an old spelling 0
 no-home bookings added 1 (already present 0 )
-names with several addresses: 15 (HEAD 15)
-[step 3d] 14:33:25 +76s
-orphan check: 228 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13315 live self addresses added)
+names with several addresses: 13 (HEAD 13)
+[step 3d] 16:40:10 +121s
+orphan check: 228 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13290 live self addresses added)
 orphan check: 228 symbols lose their last address
-orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAEAAU01@XZ: 19785 class-token rows, 4055 define, reference or spell it (symbol cache, else preprocessed text)
-orphan check: operator ??RCThingFindHeightZBelowAt@@QAE_NPAVCThing@@@Z: 489 class-token rows, 303 define, reference or spell it (symbol cache, else preprocessed text)
-orphan check: 51705 landed candidate objects
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAEAAU01@XZ: 19857 class-token rows, 3311 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??RCThingFindHeightZBelowAt@@QAE_NPAVCThing@@@Z: 490 class-token rows, 265 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 51726 landed candidate objects
 orphan check: 3 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
 orphan check: 3 names no text rule can read, candidates from the symbol cache only: @List_Clear@4 _FableUmove_0065571a@4 _JR_Helper@8
-orphan check: preprocessor cache 71067 hits, 6123 preprocessed, 25 hits repeated in full, 0 differ
-orphan check: symbol cache 51548 hits (5984 of them thin rows read from their unit), 157 compiled ($S/orphan_cache)
+orphan check: preprocessor cache 74432 hits, 2878 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 51718 hits (6003 of them thin rows read from their unit), 8 compiled ($S/orphan_cache)
   ??$GFSerialiseMapBinaryIn@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??$GFSerialiseMapBinaryIn@VCCharString@@KU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KVCCharString@@U?$less@K@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??$GFSerialiseMapBinaryOut@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
@@ -269,22 +269,22 @@ orphan check: symbol cache 51548 hits (5984 of them thin rows read from their un
   @List_Clear@4: 0 landed objects define or reference it, 0 not cleared
   _FableUmove_0065571a@4: 0 landed objects define or reference it, 0 not cleared
   _JR_Helper@8: 0 landed objects define or reference it, 0 not cleared
-[step 3b] 14:35:15 +186s
+[step 3b] 16:41:44 +215s
 # residual binders: 0
-[step 4] 14:35:26 +197s
-regrade 181 / 181 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
-[step 4c] 14:36:51 +282s
-CALLTARGETS C_ONE_08: 731 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
-[step 4d] 14:36:52 +283s
-ROWDATA C_ONE_08: 173 rows read, 53 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
-[step 4b] 14:36:52 +283s
-header includers to check 5573 via 82 headers
-header equivalence: 5573 includers, 28 differ (kit rows only: yes)
-[step 4w] 14:38:39 +390s
+[step 4] 16:41:55 +226s
+regrade 183 / 183 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 16:43:58 +349s
+CALLTARGETS C_ONE_08: 735 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 16:43:59 +350s
+ROWDATA C_ONE_08: 175 rows read, 53 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 16:43:59 +350s
+header includers to check 5490 via 68 headers
+header equivalence: 5490 includers, 25 differ (kit rows only: yes)
+[step 4w] 16:47:08 +539s
 datum witnesses: none
-[step 4p] 14:38:39 +390s
+[step 4p] 16:47:08 +539s
 einit proc anchors: none; einit thunks: none
-[step 5] 14:38:39 +390s
+[step 5] 16:47:08 +539s
 0045e33f no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
 00485348 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 004d49dd no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
@@ -396,7 +396,7 @@ einit proc anchors: none; einit thunks: none
 006a3f80 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
 006a40b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 006afd30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
-006b0170 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006b0170 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
 006b63c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 1)
 006b7bb0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
 006b7c10 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
@@ -461,21 +461,23 @@ einit proc anchors: none; einit thunks: none
 00917130 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
 00979910 no-home pick-any copies gained 7: booked and graded EQ 0, listed (unbooked, unreached) 7, stopping 0 (static / strong copies with no address, not graded: 1)
 00a2d6c0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
-pk_all EQ 324 NOADDR 1430 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 26; PK_DEBT copies object-identical to the landed emitter's: 0)
+007495b0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+007e7010 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 326 NOADDR 1438 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 26; PK_DEBT copies object-identical to the landed emitter's: 0)
 harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
-no-home pick-any copies gained: 0 stopping, 888 listed (unbooked, unreached; NOHOME_gained.txt)
-NOHOME_gained.txt: 895 lines in 478 (copies of one unit grouped)
-[step 6] 14:42:27 +618s
-vtgate2: 10 objects with a vftable, 10 OK, 0 as recorded in VT_ACCEPT.tsv
+no-home pick-any copies gained: 0 stopping, 889 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 896 lines in 479 (copies of one unit grouped)
+[step 6] 16:51:41 +812s
+vtgate2: 12 objects with a vftable, 12 OK, 0 as recorded in VT_ACCEPT.tsv
 vtgate2: 1 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
-[step 6b] 14:42:41 +632s
+[step 6b] 16:51:55 +826s
 new-self definers (N4_TOOLS3): 35 landed objects outside the kit define 20 of the 106 new selves (orphan cache census)
-strong-definition pre-check: 173 row objects, 290 self hits compiled, 0 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+strong-definition pre-check: 175 row objects, 290 self hits compiled, 0 clashes, 4 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
 selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
-new-self check (S2_CST-2): 106 new selves (0 homes define no copy, 2 anonymous-namespace), 18007 candidate objects read (124 landed compiled, 0 not compilable), 64 define the self: 64 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
-[step 8] 14:44:44 +755s
+new-self check (S2_CST-2): 106 new selves (0 homes define no copy, 2 anonymous-namespace), 18215 candidate objects read (124 landed compiled, 0 not compilable), 64 define the self: 64 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 8] 16:54:14 +965s
 moves 174 expected 174
 addresses that gain a spelling outside EXPECTED_MOVES: 0
-[step 10] 14:44:57 +768s
-[step end] 14:44:57 +768s
-KIT_C_ONE_08_BUILDER_PASS 2969e011c016419d88481a53310ba8532b1b0e8d
+[step 10] 16:54:31 +982s
+[step end] 16:54:31 +982s
+KIT_C_ONE_08_BUILDER_PASS 1c19a0d7688f5dfcd8a7bf0a6dbfc982115f56fa

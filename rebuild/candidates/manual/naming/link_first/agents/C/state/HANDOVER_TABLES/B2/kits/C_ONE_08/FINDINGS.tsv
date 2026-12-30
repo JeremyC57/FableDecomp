@@ -10,10 +10,11 @@ address	source	move	note
 00668ab0	tracker	split_fixable->agree_pdb	predicted no move
 006725d0	tracker	split_unknown->agree_unverified	predicted no move
 00698a30	tracker	split_fixable->agree_pdb	predicted no move
-006a3f80	tracker	standin->catalog_standin	predicted standin->agree_pdb
+006a3f80	tracker	agree_unverified->catalog_standin	predicted agree_unverified->agree_pdb
 006b8300	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
 0070c0d0	tracker	split_unknown->split_fixable	predicted no move
 007898f0	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
 00789900	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
 0078be50	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
 005e3d50	worse	agree_unverified->catalog_standin	agree -> open
+006a3f80	worse	agree_unverified->catalog_standin	agree -> open

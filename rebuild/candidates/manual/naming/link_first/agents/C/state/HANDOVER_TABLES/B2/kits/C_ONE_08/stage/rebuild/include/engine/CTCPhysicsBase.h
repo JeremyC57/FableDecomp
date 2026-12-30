@@ -208,6 +208,11 @@ protected:
 protected:
     virtual void UpdateOldPos();
 public:
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_GETINTERPOLATORS
+    // Opt-in (row 0x00703590): all three PDBs, public. Declarations only: no layout change.
+    void GetPositionInterpolator(class C3DPositionInterpolator& position) const;             // 0x006B0250
+    void GetOrientationInterpolator(class C3DOrientationInterpolator& orientation) const;    // 0x006B0460
+#endif
 #ifndef FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR   // opt-in (row 0x006B0730): the class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (0x006B14F0)
     virtual ~CTCPhysicsBase();
 #endif
@@ -277,6 +282,10 @@ bool IsMoving()const{return Moving;}
 #endif
 protected:
     float CalculateRadius() const;                                   // 0x006AFE20
+#endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPEMESH_ONE
+    // Opt-in (row 0x006AFD30): Ego_r.pdb / FableWin.pdb ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ. Declaration only.
+    bool IsPhysicsMeshTypeMesh() const;                                  // 0x006AFD30
 #endif
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_IMPULSE
     // Retail opt-in (chunk 2004, row 0x00725500 CTCPhysicsControlled::PerformImpulseBasedMovement): Ego_r.pdb / FableWin.pdb
@@ -619,11 +628,6 @@ public:
 #else
 class CTCPhysicsBase {
 public:
-#ifdef FABLE_RETAIL_CTCPHYSICSBASE_FLAT_ISPHYSICSMESHTYPE_ONE
-    // Opt-in (rows 0x006AFD30, 0x006B0170) for the flattened view: both PDBs. Declaration only.
-    bool IsPhysicsMeshTypeMesh() const;                                  // 0x006AFD30
-    bool IsPhysicsMeshTypeCylinder() const;                              // 0x006B0170
-#endif
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     long             sub;                                    // +0x04 retail-only long (previous header)
     unsigned char    _pad_0x08[0x4];                         // +0x08

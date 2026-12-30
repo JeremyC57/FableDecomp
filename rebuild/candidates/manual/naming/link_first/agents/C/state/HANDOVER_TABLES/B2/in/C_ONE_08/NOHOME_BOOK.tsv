@@ -1,2 +1,0 @@
-symbol	shape	source	note
-??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z	addr:00675750	C_ONE_08	unused copy in seven rows of the kit (0x00675820 0x006758B0 0x00675980 0x0086E710 0x0086E740 0x0086EB70 0x0086ECA0), identical in all: 19 bytes, a call of the vector copy constructor 0x00675230; the same function stands in Fable.exe at 0x00675750, where nothing calls it and which no row and no table has
