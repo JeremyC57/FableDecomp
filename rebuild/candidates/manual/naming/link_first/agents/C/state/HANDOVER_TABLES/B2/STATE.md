@@ -7,7 +7,7 @@
 
 | Kit | State |
 |---|---|
-| C_ONE_10 | HANDED OVER in `kits/C_ONE_10`: 177 rows + 21 thin, 204 addresses, stage f52d17af8af86b592bcf0469b784bed4aa8c7c93, base 91c1920314, BUILDER_PASS at 6731e92a0b, 198 of 198 equal to Fable.exe |
+| C_ONE_10 | HANDED OVER in `kits/C_ONE_10`: 177 rows + 21 thin, 204 addresses, stage f52d17af8af86b592bcf0469b784bed4aa8c7c93, base 91c1920314, BUILDER_PASS at 6731e92a0b, 198 of 198 equal to Fable.exe | KIT_C_ONE_10_BUILDER_PASS at 5fb2c709ad, sha 18a5dd9479, in `kits/C_ONE_10`; C stores it, A lands it |
 
 ## Prepared, not built
 | What | Where | Laid on | What it needs |

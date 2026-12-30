@@ -4,6 +4,7 @@ NAME 00560d00 own  1860 bytes, differing 0 [] ea ?MD5@?A0xe790aaca@@YI?AVCCharSt
 EQUAL 00663490 own  115 bytes 4 relocations ?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z
 EQUAL 00698470 own  33 bytes 1 relocations ?SetProjectileWeaponFired@CGameCameraManager@@QAEXXZ
 EQUAL 006b55a0 own  36 bytes 2 relocations ??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z
+EQUAL 00749810 own  79 bytes 6 relocations ??0CTCNoise@@QAE@AAVCThing@@@Z
 EQUAL 0081ed90 own  98 bytes 2 relocations ?InitHeightMap@CMap@@IAEXXZ
 EQUAL 00833ba0 own  92 bytes 3 relocations ?OnLevelUnload@CThingAICreature@@UAEXXZ
 EQUAL 0084d270 own  49 bytes 1 relocations ?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDe
@@ -175,4 +176,4 @@ EQUAL 00ba95d0 own  597 bytes 13 relocations ?GetBumpTexture@CEnginePrimitiveMan
 EQUAL 00bbd200 own  190 bytes 6 relocations ?ClearAllChildPrimitives@CEngineInternalPrimitiveParticleGroup@@UAEXXZ
 EQUAL 00bbdcb0 own  132 bytes 5 relocations ?resize@?$list@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@s
 EQUAL 00f37390 own  162 bytes 6 relocations ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI
-EXE C_ONE_10 rows 177 equal to Fable.exe 173 other bytes 0 other target 4
+EXE C_ONE_10 rows 178 equal to Fable.exe 174 other bytes 0 other target 4

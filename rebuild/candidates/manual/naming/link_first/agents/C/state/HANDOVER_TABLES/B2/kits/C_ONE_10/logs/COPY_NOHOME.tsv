@@ -802,3 +802,10 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 00bbd200	?Clear@@YAXAAV?$list@JV?$allocator@J@std@@@std@@@Z	47	not found	-	0	0	-
 00f37390	??0CSurface@@QAE@XZ	17	found	006427c0 0086eee0 00c39d30 00c3a520 and 2 more	1	0	-
 00f37390	??A?$CArray@UCResourceEntry@CGPUScratchBufferTextureManager@@@@QAEAAUCResourceEntry@CGPUScratchBufferTextureManager@@I@Z	14	found	0041bda0 0041c080 006e4730 007585d0 and 4 more	0	0	-
+00749810	??1CDefClassBase@@UAE@XZ	11	found (few fixed bytes: 3)	0042d990 0042da00 0044c0e0 007d10e0 and 1 more	0	0	-
+00749810	??1CDefPointeeBase@@UAE@XZ	11	found (few fixed bytes: 3)	0042d990 0042da00 0044c0e0 007d10e0 and 1 more	0	0	-
+00749810	??1CSubDefClassBase@@UAE@XZ	11	found (few fixed bytes: 3)	0042d990 0042da00 0044c0e0 007d10e0 and 1 more	0	0	-
+00749810	??1CTCNoiseDef@@UAE@XZ	11	found (few fixed bytes: 3)	0042d990 0042da00 0044c0e0 007d10e0 and 1 more	0	0	-
+00749810	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ	5	too short	-	0	0	-
+00749810	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z	30	found	0040ec50 00412b00 00413230 004133a0 and 2367 more	0	0	-
+00749810	??_GCTCNoise@@UAEPAXI@Z	30	found	0040ec50 00412b00 00413230 004133a0 and 2367 more	0	0	-
