@@ -1,6 +1,5 @@
 // std::vector<C3DGroup2>::_M_insert_overflow(C3DGroup2* pos, const C3DGroup2& x, const __false_type&, unsigned int fill_len, bool atend) -- STLport vector growth for the 16-byte skinning groups (CArray<C3DGroup2>): move into a size + max(size, fill_len) block with x inserted fill_len times at pos
 // Leaf: ?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z
-// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE81F0, 195 bytes, __fastcall `ret 14h`.
 // Callers: _M_fill_insert 0x00AE82C0 (`_M_insert_overflow(pos, x, __false_type(), n)` when the spare capacity is short; that
 //   is how resize 0x00AE8540 grows). push_back 0x00AE83D0 inlines its own copy of this body.

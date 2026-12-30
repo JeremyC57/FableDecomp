@@ -1,5 +1,6 @@
 // CParticleProgram::RemapBoneIndices(std::map<unsigned long,unsigned long>& remap, CArray<C3DGroup2>& groups) -- keep only the skinning groups whose bone is in the remap table, each with its bone index rewritten through the table, and assign the survivors back to the array
 // Leaf: ?RemapBoneIndices@CParticleProgram@@CIXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAV?$CArray@VC3DGroup2@@@@@Z
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE3920, 270 bytes, private static __fastcall (remap in ecx, groups in edx), `ret`.
 // Identity: Ego_r.pdb and FableWin.pdb list the pair ?RemapBoneIndices@CParticleProgram@@QAEXAAV?$map@KK...@Z (the landed 0x00AE3A30,
 //   which calls this row on SimGroups and NonSimGroups) and this private static `CI` overload; the registers fit (`mov ebx,edx` =

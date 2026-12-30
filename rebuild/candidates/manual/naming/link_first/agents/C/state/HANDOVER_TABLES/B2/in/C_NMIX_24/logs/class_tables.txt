@@ -1,0 +1,10 @@
+0056ad40 head: GATE2 BAD | kit: GATE2 OK | better rc 0 VTBETTER 0056ad40 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 2, gone 0, stopping 0
+0065d795 head: GATE2 BAD | kit: GATE2 OK | better rc 0 VTBETTER 0065d795 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 1, gone 0, stopping 0
+0065e133 head: GATE2 BAD | kit: GATE2 OK | better rc 0 VTBETTER 0065e133 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 1, gone 0, stopping 0
+00717f90 head: GATE2 BAD | kit: GATE2 OK | better rc 0 VTBETTER 00717f90 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 1, gone 0, stopping 0
+007b9f60 head: GATE2 BAD | kit: GATE2 OK | better rc 0 VTBETTER 007b9f60 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 1, gone 0, stopping 0
+00946b50 head: GATE2 OK | kit: GATE2 OK | better rc 0 VTBETTER 00946b50 tables compared: HEAD 1 of 1, now 1 of 1; cured or new 0, gone 0, stopping 0
+00a868c0 head: GATE2 OK | kit: GATE2 OK | better rc 0 VTBETTER 00a868c0 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 0, gone 0, stopping 0
+00a86110 head: GATE2 OK | kit: GATE2 OK | better rc 0 VTBETTER 00a86110 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 0, gone 0, stopping 0
+00a86cd0 head: GATE2 OK | kit: GATE2 OK | better rc 0 VTBETTER 00a86cd0 tables compared: HEAD 2 of 2, now 2 of 2; cured or new 0, gone 0, stopping 0
+VT rows 9 stops 0

@@ -1,5 +1,5 @@
 // CThingFilter_IsValidCombatSpline and the search that uses it: operator() -- true when the thing is a camera point of the scripted-spline type whose spline is valid for the filter's animation and thing; GetAllThings<CThing, ..> -- appends every thing of the scans that the filter accepts
-// Leaf: ??RCThingFilter_IsValidCombatSpline@?A0x@@QBE_NABVCThing@@@Z
+// Leaf: ??RCThingFilter_IsValidCombatSpline@?A0x6aa6404f@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0085AFD0, 93 bytes (+ int3 padding), and 0x0085B0D0, 140 bytes.
 // Callees: CVectorMap::LowerBound 0x004365B0 (PeekTC expanded, 0x3F), GetCameraPointType (virtual slot 28), CTCCameraPointScriptedSpline::IsCombatSplineValidForAnimAndThing 0x0075D8B0; of the search PeekClassList 0x0049C770, the filter and
 //   vector<CThing*>::_M_insert_overflow 0x00436AC0.

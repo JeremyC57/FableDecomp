@@ -1,5 +1,5 @@
 // GetArmourThresholdValueFromArmourWeights(EDamageAttribute, const multimap<CDefPointer<const CArmourDef>, float>&, float) -- the weighted armour threshold for a damage attribute: sum over the worn armour of threshold(attribute) * weight / total weight (0 when an armour has no threshold for it)
-// Leaf: ?GetArmourThresholdValueFromArmourWeights@?A0x@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z
+// Leaf: ?GetArmourThresholdValueFromArmourWeights@?A0x71e43bfe@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z
 // Retail 0x008686E0, 0xB9 bytes (+ int3 padding to 0xC0), __fastcall (attribute in ecx, the weights in edx, the total
 // weight on the stack, `ret 4`), float in st0. FableWin/Ego_r name (a file-static of the combat-damage TU):
 // ?GetArmourThresholdValueFromArmourWeights@?A0x23f4dc30@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@...@std@@M@Z.
@@ -40,4 +40,6 @@ float __fastcall GetArmourThresholdValueFromArmourWeights(EDamageAttribute attri
     return threshold;
 }
 }
+#ifdef _MSC_VER
 #pragma optimize("s", on)   // the unused copies of 0x004292C0 and 0x005BA9BE at the end of the unit are size code, as their homes
+#endif

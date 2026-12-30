@@ -5,5 +5,10 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 class CThingObject;
+// Fidelity: scaffolding, not retail. VC7.1 writes the pointer's deleting destructor in the mode that stands behind the constructor: its home 0x0065D7BA is
+// size code, while this constructor is speed code at a multiple of 16. The header engine/CIntelligentPointer_SizeDeletingDtor.h would make both size code.
+template<> inline CIntelligentPointer<CThingObject>::CIntelligentPointer() {}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 template CIntelligentPointer<CThingObject>::CIntelligentPointer();
-#pragma optimize("s", on)   // for the deleting destructor of the pointer that VC7.1 writes at the end of the unit: its home 0x0065D7BA is size code

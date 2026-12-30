@@ -59,7 +59,7 @@ void CAIStateGroup_TavernKeeper::Update()
     if (GetCreature().GetTC(&shop_keeper) && shop_keeper->GetShopTC())
         shop_keeper->GetShopTC()->SetStockState(CTCShop::STOCKED_YES);
     CTCVillageMember* member;
-    GetCreature().GetTC(&member);
+    GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member);
     member->GetPVillage();
     const CThingAICreature& creature = GetCreature();
     CThingBuilding* pub = PPub.Get();

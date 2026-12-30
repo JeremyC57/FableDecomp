@@ -262,3 +262,5 @@ row	place	what was changed	why no test notices it
 00f3f890	+1e	shr eax, 0x1f, constant	the sign bit of a length that is never negative
 00f3f890	+3d	shl eax, 2, constant	the size asked of `malloc`: more room is given
 00f3f890	+64	cmp edx, 1, constant	the short way for one entry; the way for many entries does the same with one
+00ae80f0	+4b	mov dword ptr [esp + 0x18], 0, store taken out	the tag that says how the elements are copied; no function reads it
+00ae80f0	+4f	mov dword ptr [esp + 0x18], 0, constant	the tag that says how the elements are copied; no function reads it

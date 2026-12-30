@@ -46,5 +46,7 @@ void CNearestBuildingWithProperty::operator()(const CIntelligentPointer<CThingBu
         }
     }
 }
+#ifdef _MSC_VER
 #pragma optimize("", on)
 #pragma optimize("t", on)   // the unused copies of 0x0050C060 and 0x0050F890 at the end of the unit are speed code, as their homes
+#endif

@@ -74,7 +74,7 @@ bool CAIStateGroup_MinionGuardFollowPlayer::IsStillValidInternal(bool) const
         if (player->GetTC(TCI_VOLUME_CONTAINMENT_TRACKER, &inside) && IS_THING_ALIVE(inside->GetPThingInside())) {
             CThingBuilding* building = static_cast<CThingBuilding*>(inside->GetPThingInside());
             CTCVillageMember* member;
-            if (building->GetType() == CThingBuilding::StatGetType() && PBrain->GetCreature().GetTC(&member) && member->GetPVillage()) {
+            if (building->GetType() == CThingBuilding::StatGetType() && PBrain->GetCreature().GetTC(TCI_VILLAGE_MEMBER, &member) && member->GetPVillage()) {
                 const CTCVillage* village = member->GetPVillage();
                 CTCTrespassable* trespassable;
                 if (building->GetTC(TCI_TRESPASSABLE, &trespassable) && trespassable->GetTrespassable()) {

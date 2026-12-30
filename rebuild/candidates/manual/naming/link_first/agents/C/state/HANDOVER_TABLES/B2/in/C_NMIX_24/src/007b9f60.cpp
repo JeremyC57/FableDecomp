@@ -20,4 +20,6 @@ CIntelligentPointer<CThingObject> CTCTavernBar::GetJug(long slot)
         return CIntelligentPointer<CThingObject>(0);
     return Jugs[slot];
 }
+#ifdef _MSC_VER
 #pragma optimize("s", on)   // for the deleting destructor of the pointer that VC7.1 writes at the end of the unit: its home 0x0065D7BA is size code
+#endif

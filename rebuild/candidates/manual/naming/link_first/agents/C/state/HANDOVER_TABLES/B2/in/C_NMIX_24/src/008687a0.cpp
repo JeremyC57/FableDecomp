@@ -1,5 +1,5 @@
 // GetArmourResponseDamageAttributeDamageMultiplier(EDamageAttribute, const multimap<CDefPointer<const CArmourDef>, float>&, float, float&) -- scale the damage multiplier by the worn armour's damage attribute response: multiplier = sum over the armour of response * weight / total weight * multiplier (response 1 when an armour has none); always true
-// Leaf: ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z
+// Leaf: ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x82cbdb50@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z
 // Retail 0x008687A0, 0xBD bytes (+ int3 padding to 0xC0), __fastcall (damage attribute in ecx, the weights in edx; the total weight and
 // the in/out multiplier reference on the stack, `ret 8`), returns `mov al,1`. FableWin/Ego_r name (a file-static of the
 // combat-damage TU): ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x23f4dc30@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@...@std@@MAAM@Z.
@@ -40,4 +40,6 @@ bool __fastcall GetArmourResponseDamageAttributeDamageMultiplier(EDamageAttribut
     return true;
 }
 }
+#ifdef _MSC_VER
 #pragma optimize("s", on)   // the unused copies of 0x004292C0 and 0x005BA9BE at the end of the unit are size code, as their homes
+#endif

@@ -1,0 +1,8 @@
+# vt.sh : gate step 6 (vtgate2.py, vtbetter.py of the head, unchanged) on the trial objects with the kit's tables (ov/n after tabn.sh), and on the emitters that VT_GONE.tsv names, compiled at HEAD4
+source SCRATCH/lanes/CD2/nm24/env.sh; O=$X/out/vt; rm -rf $O; mkdir -p $O; C=$LT/coordinator; export VTG_HEAD_BINDINGS=$T/rebuild/oracles/reloc_bindings.tsv; cp $I/VT_GONE.tsv $O/gone.tsv
+export FABLE_ROOT=$N FABLE_REPO=$N W=$N; cd $N
+for e in $(tail -n +2 $I/VT_GONE.tsv | cut -f3 | sort -u); do s=$(cd $T; ls rebuild/src/compiled/${e:0:2}/${e:2:2}/*_$e.cpp); fl=$(python3 -c "
+import re;p=open('$T/rebuild/build_candidates.ps1',encoding='utf-8-sig').read();b=p[p.index(\"Address = '$e'\"):];b=b[:b.index('}')];m=re.search(r\"CompilerFlags = '([^']*)'\",b);print(m[1] if m else '')")
+ (cd $T; FABLE_ROOT=$T FABLE_REPO=$T W=$T python3 -I $LT/c32x/fx/cc.py $s $O/$e.obj $fl > $O/cc_$e.txt 2>&1); VTG_EXTRA=$X/ahead/kit/SELF_SYMBOLS.tsv python3 -B $C/vtgate2.py $O/$e.obj > $O/vt_$e.txt 2>&1; echo "emitter $e $(tail -1 $O/vt_$e.txt)"; done
+n=0; b=0; for r in $(cat $X/out/rowsall.txt); do h=$X/obj/h/$r.obj; o=$X/obj/n/$r.obj; grep -qa '??_7' $h $o || continue; VTG_EXTRA= W=$T FABLE_ROOT=$T python3 -B $C/vtgate2.py $h > $O/h_$r.txt 2>&1; VTG_EXTRA=$X/ahead/kit/SELF_SYMBOLS.tsv python3 -B $C/vtgate2.py $o > $O/vt_$r.txt 2>&1; n=$((n+1))
+ VTB_HEAD_OBJ=$h python3 -B $C/vtbetter.py $r $O/h_$r.txt $O/vt_$r.txt $O/gone.tsv $O > $O/b_$r.txt 2>&1; rc=$?; g=$(tail -1 $O/vt_$r.txt); echo "$r head: $(tail -1 $O/h_$r.txt | cut -c1-50) | kit: $(echo $g | cut -c1-60) | better rc $rc $(tail -1 $O/b_$r.txt | cut -c1-160)"; [ $rc = 0 ] || b=$((b+1)); done; echo "VT rows $n stops $b"

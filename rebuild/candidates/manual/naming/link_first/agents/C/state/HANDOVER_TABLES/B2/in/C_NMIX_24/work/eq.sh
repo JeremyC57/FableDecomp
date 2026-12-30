@@ -1,0 +1,2 @@
+# eq.sh : header proof, equiv_check.py of the head on the preprocessed TEXT of every reader, HEAD4's include tree against the same with the kit's headers; own folder for its stubs. End word EQDONE
+source SCRATCH/lanes/CD2/nm24/env.sh; mkdir -p $X/ov/eqS; exec 8>$S/lanes/hdrcmp.lock; flock 8; cd $T; S=$X/ov/eqS nice -n 19 python3 -B tools/decomp_pipeline/linux_lane/lane_tools/lane_merge/equiv_check.py $X/ov/eqi/old/include $X/ov/eqi/new/include $X/out/equiv.tsv $X/out/readers.txt > $X/out/equiv.out 2>&1; echo EQDONE >> $X/out/equiv.out

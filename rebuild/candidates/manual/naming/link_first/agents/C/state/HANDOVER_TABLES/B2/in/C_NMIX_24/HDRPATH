@@ -1,0 +1,17 @@
+C3DAnimationStats.h	engine/C3DAnimationStats.h
+C3DGroup2.h	engine/C3DGroup2.h
+C3DMeshObject.h	engine/C3DMeshObject.h
+CAIBrain.h	engine/CAIBrain.h
+CAIStateGroupBase.h	engine/CAIStateGroupBase.h
+CAIStateGroup_LightHomeCandle.h	engine/CAIStateGroup_LightHomeCandle.h
+CAIStateGroup_StealthSeekEnemy.h	engine/CAIStateGroup_StealthSeekEnemy.h
+CAIStateGroup_TavernKeeper.h	engine/CAIStateGroup_TavernKeeper.h
+CCombatActionBase.h	engine/CCombatActionBase.h
+CCreatureAction_DragonFlyInto.h	engine/CCreatureAction_DragonFlyInto.h
+CIsCandleNeedingChanging.h	engine/CIsCandleNeedingChanging.h
+CNearestBuildingWithProperty.h	engine/CNearestBuildingWithProperty.h
+CTCShopKeeper.h	engine/CTCShopKeeper.h
+CTCSoundAtmosphere.h	engine/CTCSoundAtmosphere.h
+CTCTavernBar.h	engine/CTCTavernBar.h
+CTCWeaponTrail.h	engine/CTCWeaponTrail.h
+NAnimationEvents_CIsEventIndexEqualTo.h	engine/NAnimationEvents_CIsEventIndexEqualTo.h

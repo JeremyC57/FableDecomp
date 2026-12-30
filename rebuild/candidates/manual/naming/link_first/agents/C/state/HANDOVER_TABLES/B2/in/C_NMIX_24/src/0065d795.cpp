@@ -6,6 +6,6 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
 #include "engine/CIntelligentPointer.h"
-class CThingObject;
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingObject   // the deleting destructor 0x0065D7BA is size mode in Fable.exe (28 bytes)
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
 template CIntelligentPointer<CThingObject>::CIntelligentPointer(const CIntelligentPointer<CThingObject>&);
-#pragma optimize("s", on)   // for the deleting destructor of the pointer that VC7.1 writes at the end of the unit: its home 0x0065D7BA is size code

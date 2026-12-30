@@ -1,0 +1,14 @@
+Rows whose source or test sees a changed header, by header; preprocessed text with the head's headers against the kit's (equiv_check.py): 0 rows differ.
+4078 of 58980
+engine/CCombatActionBase.h 2237
+engine/CAIStateGroupBase.h 1944
+engine/CAIBrain.h 756
+engine/CTCShopKeeper.h 112
+engine/C3DAnimationStats.h 49
+engine/C3DGroup2.h 47
+engine/CTCWeaponTrail.h 31
+engine/C3DMeshObject.h 21
+engine/CAIStateGroup_TavernKeeper.h 19
+engine/CAIStateGroup_LightHomeCandle.h 16
+engine/CAIStateGroup_StealthSeekEnemy.h 8
+engine/CTCTavernBar.h 8
