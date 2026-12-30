@@ -1,1 +1,0 @@
-delete	??0CLipSyncFrameData@@QAE@ABV0@@Z	00a49c60	00a495f0	C_NENGINE_1: dead line; 0x00A49C60 is ??0?$vector@VCLipSyncPhoneme@@..@@QAE@ABV01@@Z, the row 0x00A495F0 calls nothing by this name, and no landed row binds it (census of all rows); the constructor itself is 0x00A4A870

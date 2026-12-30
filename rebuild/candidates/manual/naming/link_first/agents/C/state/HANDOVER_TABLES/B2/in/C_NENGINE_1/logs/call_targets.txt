@@ -1,7 +1,0 @@
-stand-in 0065b854 -> 006605bb ?push_back@?$list@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator | home self ?ListPushFrontWrapper_006605bb@ListWrapper_006605bb@@QAEXK@Z
-stand-in 0065b854 -> 00660fc9 ?push_back@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$alloca | home self ?ListPushFrontWrapper_00660fc9@ListWrapper_00660fc9@@QAEXK@Z
-stand-in 0065b854 -> 00660553 ?push_back@?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocat | home self ?ListPushFrontWrapper_00660553@ListWrapper_00660553@@QAEXK@Z
-stand-in 0065b854 -> 00660505 ?push_back@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator | home self ?ListPushFrontWrapper_00660505@ListWrapper_00660505@@QAEXK@Z
-stand-in 0065b854 -> 0066056d ?push_back@?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allo | home self ?ListPushFrontWrapper_0066056d@ListWrapper_0066056d@@QAEXK@Z
-stand-in 0065b854 -> 006604d1 ?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocat | home self ?ListPushFrontWrapper_006604d1@ListWrapper_006604d1@@QAEXK@Z
-CALLTARGETS kit: 570 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

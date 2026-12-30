@@ -1,5 +1,0 @@
-# mkbase.sh : makes ov/base (HEAD4 as an overlay layer over wt_cd2) and the own trees again after they were deleted, then P.pkl, pairs.pkl, base.json. Run it first, then comp.py. NOT RUN yet as a whole (its steps were run one by one on 30 Dec)
-S=SCRATCH; X=$S/lanes/CD2/ne1; H=$(cat $S/lanes/HEAD4); O=$X/ov; mkdir -p $O/base $O/wk0 $O/b; mount -t overlay overlay -o lowerdir=$S/wt_cd2,upperdir=$O/base,workdir=$O/wk0 $O/b || exit 1
-G=$(git -C $S/wt_cd2 rev-parse --absolute-git-dir); rm -f $O/b/.git; mkdir $O/b/.git; git init -q $O/b; cd $O/b; echo /home/user/FableDecomp/.git/objects > .git/objects/info/alternates; cp /home/user/FableDecomp/.git/shallow .git/shallow
-git config core.checkStat minimal; git config core.trustctime false; git config core.autocrlf false; git -C $S/wt_cd2 rev-parse HEAD > .git/HEAD; cp $G/index .git/index; git status --short | head -2; git checkout -q --detach $H; git update-index --index-version 4; cd /; umount $O/b
-bash $X/mnt.sh up; source $X/env.sh; python3 $X/pairs.py; cd $T; python3 -B tools/decomp_pipeline/naming_status.py --out $X/ahead/trk0 --dump-rec $X/ahead/base.json | tail -1; echo MKBASEDONE
