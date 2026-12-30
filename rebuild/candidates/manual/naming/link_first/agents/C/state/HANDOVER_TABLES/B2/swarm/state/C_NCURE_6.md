@@ -61,3 +61,4 @@
 - C_NTEXT_2 landed during the build: its two headers = the joint texts minus this kit's 5 and 4 lines, 0 lost; NEWCOMMITS 2 = these two, HDROLD 0. BASE.tsv holds the old shas of both.
 - C_NR407_5 (queued): no common row, no old name of it used.
 - NEXT after a yes (line with the word yes40 in yes/C_NCURE_6.txt): ticket, `setsid bash nc6/after40.sh > nc6/after40.out` (written, not run): list, README with 40 (nc6/prop40/readme40.py), pre-check again, fin6, close3. If the lane has moved to a head with C_NTEXT_2: a new build instead, with the list in the input.
+## 30 December 02:45 (real clock), lane 3 on 20dbe638ed: 0063fd40 and 0066a1e0 LEAVE (decision of C 02:31, gate step 5 NEQ-CHANGED). Input before: nc6/in_before_75, README script before: nc6/readme.before_75.py. Then nc6/fin2.sh (trials, log nc6/fin2.out), pk5 on trial objects (nc6/pkt.sh), build

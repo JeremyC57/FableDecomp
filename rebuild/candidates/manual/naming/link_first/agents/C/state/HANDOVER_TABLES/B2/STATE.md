@@ -585,3 +585,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 30 Dec 02:36: C_NCURE_2 LANDED (c531c9b1e1). Lane 3 and census at 20dbe638ed: the new build of C_NCURE_6 stands on it. C_ONE_01's gate runs at C, lands before C_NCURE_6. C_NTEXT_1 waits only for C_NCURE_6.
 - 30 Dec 02:41: C_NSOUND_2 BUILT (20b68465b98e7bd2f6024e3489dcdbc05f7dd363, 180 rows, base e63c4b20fd), read by me, with C; gate after its yes (gate place free). C_NCURE_6's builder resumed: two rows out, new build in lane 3 on 20dbe638ed.
 - 30 Dec 02:42: agent of C_NSOUND_2 ended, lane 4 free. Lessons in RULES.md (simrun.sh, jt.py, st6t.sh). C_NSOUND_3 has to be laid on the texts of C_NSOUND_2 again. Working agents: C_NCURE_6 (lane 3), C_ONE_02.
+- 30 Dec 02:45: C_NSOUND_2 ACCEPTED at 20b68465b98e7bd2f6024e3489dcdbc05f7dd363, GATE RUNS (gates.C_NSOUND_2.log); then publish.sh, message to C. C_NSOUND_3 after its landing, lane 4.
