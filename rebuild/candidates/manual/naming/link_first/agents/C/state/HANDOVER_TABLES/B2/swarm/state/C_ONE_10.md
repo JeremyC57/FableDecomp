@@ -17,3 +17,4 @@ TREE MOVES to 9de50bd954 (order of 17:10): mkbase down/up, fillcs, setup, add, n
 ON 9de50bd954: PRECHECK_PASS 202 moves, oldcallee 0 against all six, comhdr 0. Running w/final.sh (pk5, class tables, 3d, 6b) and ahead/eqs.sh (header readers, 18197 rows). Then thin tests (w/thin), b6/eq/3d sentences, senten.py, readme.py, logs.sh, drypass, mkbase down.
 TREE MOVES to 50b0e4be45 (C_ONE_08 landed; message of 17:35). Same steps again.
 ON 50b0e4be45: 6b found 8 clashes (009cc640 comparator, 009cc190 EntryExists, 009f99c0 ~CProfileTreeEntry): cured by units (fz.py): 009cc640 one file with six sort functions, 009cc350 with GetTotalDataSize; 009f99c0 thin of 009f9b30. Joined rows 009cc350 009f99c0 (model_rows.lst), thin 009cc190. 008ee890 CATALOG line left out (spaces only). Running w/all5.sh, then w/after.sh, senten/readme/logs/drypass.
+TREE MOVES to 51386f2811 (C_NMIX_24 landed): final pass there with w/pass.sh

@@ -249,3 +249,5 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 
 - **C, 30 Dec 17:50 (dry pass):** read the REVIEW lines of local_models.py and run catmod before the hand-back. A CATALOG_EDITS line that changes only the spaces of a class name is noise: leave it out.
 - **A name of an unnamed namespace with two homes** (GetPActionAnimSet: 00693250, 008f4aa0): mknames.py says NOT BOUND; read the call in Fable.exe and write the line into names_here.tsv and names_open.tsv by hand, with one README sentence.
+
+- **C, 30 Dec 18:34 (dry pass):** no @@..@@ place left in the README; orphan search over ALL taken-away names, old self names included (orphan3d.sh).

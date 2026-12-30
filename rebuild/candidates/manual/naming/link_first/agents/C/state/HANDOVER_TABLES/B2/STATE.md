@@ -671,3 +671,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 30 Dec 17:43: census, lane 3 and lane 4 stand at 50b0e4be45 (census fills). Removed to make room: built folders of the landed C_NTEXT_1 and C_ONE_08, pp_cache of names1 and names1c (all can be made again).
 - 30 Dec 17:51: C_NMIX_24 READ, ACCEPTED and stored by C (d1b7048888), queued at A; nothing to fix.
 - 30 Dec 18:12: C_NMIX_24 LANDED (c4279a09f2): 18 kits of ours. Merged (51386f2811); census and lanes move there (swarm/tmp/mh.log). C_NHARD_2 (72 rows, the other machine) lands next: compare C_ONE_10's headers and retired names with it when it stands on FullDecomp-C.
+- 30 Dec 18:37: C_NHARD_2 stands on FullDecomp-C (merged b66c3dd629, not landed). C_ONE_10 against it: 0 common headers, 0 common rows, 0 of its 83 retired names in the 178 trial objects (swarm/names1d/w/C_ONE_10/one/obj); C_NMIX_24 also 0. The agent works on the final pass of C_ONE_10.
