@@ -1,0 +1,90 @@
+004afd80 | &region) != Regions.end() ? true : false | &region) == Regions.end() ? true : false
+004afd80 | std::find(Regions.begin(), Regions.end(), &region) != Regions.end() | std::find(Regions.begin(), Regions.end() - 1, &region) != Regions.end() - 1
+004afd80 | std::find(Regions.begin(), Regions.end(), &region) != Regions.end() ? true : false | Regions.begin() != Regions.end()
+004afdd0 |         if (active_quest.ContainsRegion(region))\n            return true; |         return active_quest.ContainsRegion(region);
+004afdd0 |         if (active_quest.ContainsRegion(region)) |         if (!active_quest.ContainsRegion(region))
+004afdd0 |             return true;\n    }\n    return false;\n}\n\nbool CQuestManager::IsRegionValid |             return true;\n    }\n    return true;\n}\n\nbool CQuestManager::IsRegionValid
+004b01b0 |     bool any_regions_specified = false; |     bool any_regions_specified = true;
+004b01b0 |                 any_regions_specified = true; |                 any_regions_specified = false;
+004b01b0 |             if (pactive_quest->ContainsRegion(region))\n | \n
+004b01b0 |         if (pactive_quest->QuestName == script_name) |         if (true)
+00aa7590 | Parent(0) | Parent(reinterpret_cast<CChunkedFileSuperChunk*>(this))
+00aa7590 | memset(ChunkType, 0, sizeof(ChunkType)) | memset(ChunkType, 0, 4)
+00aa7590 | memcpy(ChunkType, chunktype, 4) | memcpy(ChunkType, chunktype, 3)
+00aa7590 | memcpy(ChunkType, chunktype, 4) | strcpy(ChunkType, chunktype)
+00aa75c0 | CChunkedFileChunk::~CChunkedFileChunk()\n{\n} | CChunkedFileChunk::~CChunkedFileChunk()\n{\n    Parent = 0;\n}
+00aa76d0 | Data(0), ByteSize(0) | ByteSize(0)
+00aa76d0 | Data(0), ByteSize(0) | Data(0)
+00aa8360 | CChunkedFileChunk(chunktype), CurrentChunkIndex(0) | CChunkedFileChunk(chunktype)
+00aa8360 | memcpy(ChunkType, chunktype, 4) | memcpy(ChunkType, chunktype, 3)
+00aa83b0 | CChunkedFileChunk(src.GetChunkType())\n | CChunkedFileChunk(src.GetChunkType()), CurrentChunkIndex(0)\n
+00aa83b0 | CChunkedFileChunk(src.GetChunkType())\n{ | CChunkedFileChunk(src.GetChunkType())\n{\n    SubChunks = src.SubChunks;
+00aa83b0 | CChunkedFileChunk(src.GetChunkType()) | CChunkedFileChunk("COPY")
+00aa8490 | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{\n    RemoveAllSubChunks(); | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{
+00aa8490 | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{\n    RemoveAllSubChunks(); | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{\n    RemoveAllSubChunks(); RemoveAllSubChunks();
+00aa8490 | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{\n    RemoveAllSubChunks(); | CChunkedFileSuperChunk::~CChunkedFileSuperChunk()\n{\n    SubChunks.clear(); RemoveAllSubChunks();
+00760020 | return number_of_intersections > 4; | return number_of_intersections > 5;
+00760020 | end_pos = *points_list.begin(); | end_pos = start_pos;
+00760020 | (this_line.Point1 - line.Point2).GetSquaredMagnitude() < DELTA_NOTIONAL_ZERO && (this_line.Point2 - line.Point1) | (this_line.Point1 - line.Point1).GetSquaredMagnitude() < DELTA_NOTIONAL_ZERO && (this_line.Point2 - line.Point2)
+00760190 | if (circ == CIRCULATION_ANTICLOCKWISE)\n                perp *= -1.0f; | if (circ != CIRCULATION_ANTICLOCKWISE)\n                perp *= -1.0f;
+00760190 | if (number_of_points_inside > 3) | if (number_of_points_inside > 2)
+00760190 | if (perp.Dot(edge) > -DELTA_NOTIONAL_ZERO) | if (perp.Dot(edge) > DELTA_NOTIONAL_ZERO)
+00761b90 | {\n    GetUpDirection();\n} | {\n}
+00761b90 | {\n    GetUpDirection();\n} | {\n    GetUpDirection();\n    GetUpDirection();\n}
+00761b90 | {\n    GetUpDirection();\n} | {\n    GetUpDirection();\n    Points.clear();\n}
+00761b90 | {\n    GetUpDirection();\n} | {\n    SelectedPoints.push_back(Points.begin());\n    GetUpDirection();\n}
+00761bd0 | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n} | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n    new int;\n}
+00761bd0 | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n} | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n    new (&SelectedPoints) std::vector<std::vector<C3DVector>::iterator>;\n}
+00761bd0 | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n} | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n    new (&Points) std::vector<C3DVector>;\n}
+00765370 | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n} | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n    new (&SelectedPoints) std::vector<std::vector<C3DVector>::iterator>;\n}
+00765370 | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n} | NShape::CSubdivisionTriangle::~CSubdivisionTriangle()\n{\n    ::operator delete(this);\n}
+00763060 | circ = CIRCULATION_ANTICLOCKWISE;\n | 
+00763060 | it_begin++; | 
+00763060 | if (size_1 > 2) | if (size_1 > 3)
+00763060 | if (size_2 > 2) | if (size_2 > 3)
+00763060 | it_del_start += distance + 1; | it_del_start += distance;
+00763060 | splice_two.erase(splice_two.begin()); | 
+00763060 | !IsLineIntersectingWithOthersInList(line_b, duplicate_shape) | true
+00763060 | if (!IsTriangleWithPointsInside(triangle, duplicate_shape, circ)) | if (true)
+00763060 | convex_shapes.push_back(triangle); | 
+007634e0 | Subdivisions.clear(); | 
+007634e0 | ECirculationOrder order=CIRCULATION_CLOCKWISE; | ECirculationOrder order=CIRCULATION_ANTICLOCKWISE;
+007634e0 | TestShapes.erase(it);\n | TestShapes.pop_back();\n
+007634e0 | it_add=ConvexShapes.begin(); | it_add=ConvexShapes.begin()+(ConvexShapes.size()>1?1:0);
+007634e0 | {\n    GetUpDirection();\n} | {\n}
+00aa7710 | delete[] Data; | delete[] Data; delete[] Data;
+00aa7710 | delete[] Data; | if (Data) delete[] Data;
+00aa7710 | delete[] Data; | Data = 0; delete[] Data;
+00aa8d80 | delete[] Data; | 
+00aa8d80 | CChunkedFileChunk::~CChunkedFileChunk()\n{\n} | CChunkedFileChunk::~CChunkedFileChunk()\n{\n    ::operator delete(this);\n}
+00aa8d50 | CChunkedFileChunk::~CChunkedFileChunk()\n{\n} | CChunkedFileChunk::~CChunkedFileChunk()\n{\n    Parent = 0;\n}
+00aa8d50 | CChunkedFileChunk::~CChunkedFileChunk()\n{\n} | CChunkedFileChunk::~CChunkedFileChunk()\n{\n    ::operator delete(this);\n}
+00aa7850 | new CChunkedFileRawDataChunk(GetChunkType()) | new CChunkedFileRawDataChunk(GetChunkType() + 1)
+00aa7850 | new CChunkedFileRawDataChunk(GetChunkType()) | new (operator new(0x20)) CChunkedFileRawDataChunk(GetChunkType())
+00aa7850 | new CChunkedFileRawDataChunk(GetChunkType()) | const_cast<CChunkedFileRawDataChunk*>(this)
+00aa9600 | RemoveAllSubChunks(); | 
+00aa9600 | RemoveAllSubChunks(); | RemoveAllSubChunks(); new (&SubChunks) CArray<CCountedPointer<CChunkedFileChunk> >;
+00aa84f0 | subchunk->SetParent(this);\n | 
+00aa84f0 | SubChunks.push_back(subchunk); | 
+00aa84f0 | SubChunks.push_back(subchunk); | RegisteredSubChunkTypes.push_back(subchunk);
+00aa84f0 | SubChunks.push_back(subchunk); | SubChunks.insert(SubChunks.begin(), subchunk);
+00aa84f0 | SubChunks.push_back(subchunk); | SubChunks.push_back(subchunk); SubChunks.push_back(subchunk);
+004af5b0 |         if (pactive_quest->QuestName == script_name) |         if (!(pactive_quest->QuestName == script_name))
+004af5b0 | it != ActiveQuests.end(); ++it) {\n        CActiveQuest* pactive_quest = it->Data; | it != ActiveQuests.end(); ++it) {\n        CActiveQuest* pactive_quest = (*ActiveQuests.begin()).Data;
+004af5b0 |     return 0;\n}\n\n// 0x004AFD80 |     return ActiveQuests.empty() ? 0 : (*ActiveQuests.begin()).Data;\n}\n\n// 0x004AFD80
+004af5b0 |         if (pactive_quest->QuestName == script_name) |         if (&pactive_quest->QuestName == &script_name)
+00aa8830 |         chunktype[4] = 0;\n        unsigned long chunksize |         chunktype[4] = 1;\n        unsigned long chunksize
+00aa8830 |         bytes_read += 8; |         bytes_read += 9;
+00aa8830 |             long chunksize_read = is.GetPosition() - oldpos;\n | 
+00aa8830 |         is.SetPosition(oldpos + chunksize); |         is.SetPosition(oldpos + chunksize + 1);
+00aa8830 |         is.SetPosition(oldpos + chunksize);\n | 
+00aa8830 |         bytes_read += chunksize;\n | 
+00aa8830 |         } else if (loader.GetReadUnknownChunkTypes()) { |         } else if (!loader.GetReadUnknownChunkTypes()) {
+00aa8830 |         } else if (loader.GetReadUnknownChunkTypes()) { |         } else {
+00aa8830 |             new_chunk->ReadFromFile(is, chunksize, loader);\n            long |             new_chunk->ReadFromFile(is, chunksize + 8, loader);\n            long
+00aa8830 |             new_chunk->ReadFromFile(is, chunksize, loader);\n            AddSubChunk(new_chunk);\n        }\n        is |             AddSubChunk(new_chunk);\n            new_chunk->ReadFromFile(is, chunksize, loader);\n        }\n        is
+00aa8830 | oldpos;\n            AddSubChunk(new_chunk); | oldpos;
+00aa8830 | oldpos;\n            AddSubChunk(new_chunk); | oldpos;\n            AddSubChunk(new_chunk); AddSubChunk(new_chunk);
+00aa8830 |     while (bytes_read < bytes) { |     while (bytes_read + 1 < bytes) {
+00aa8830 |     while (bytes_read < bytes) { |     while (bytes_read <= bytes) {
+00aa8830 | new CChunkedFileRawDataChunk(chunktype)); | new CChunkedFileRawDataChunk("RAWD"));

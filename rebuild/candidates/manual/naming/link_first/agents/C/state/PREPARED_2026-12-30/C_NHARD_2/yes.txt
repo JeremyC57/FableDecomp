@@ -1,0 +1,21 @@
+== main 29 Dec 03:25: the joined kit has about 80 rows (24+19+26+11 row files in KIT_FILES.tsv), not 30.
+04:34 main: 009e7c70 calls 009e73f0 as CArray<SSymbolPair>::_M_range_insert; the home is std::vector<pair<CCharString, CSymbolMap::CSymbolInfo>>::_M_range_insert<..> (see C_NR3P3_1): use that name.
+07:41 main: the seven header diffs of 07:25 are read and accepted (CCombatManager incl. private RegisterSequence, CTCCombat, CTCHeroExperience, CTCWeapon, CThingPlayerCreature, fable_map.h FIND_TEMPLATES, fable_threaded_file.h).
+10:36 main: 006f2f60 ??1CombatDialogueManager is in A's MAY list (10:35).
+
+11:40 main: all 79 texts, the README and the seven header diffs read. The seven header diffs are ACCEPTED. Answers:
+1. C_NR3P3_1 lands first: yes (KITS.tsv).
+2. The 49 foreignsel names are accepted: scaffolding helpers in unnamed namespaces (006f2f60; CreateConsciousPredicate, CreateFollower, CreateOpinionMan of 00ef84d0 and the three landed helpers of 00e20600 in the rows that take the files in). Exact names in the kit's list, tested once with a wrong letter.
+3. MAY: 006f2f60, 00ef7800 and 00ef84d0 are in A's list already.
+4. 00cfee30 00d3a9b0 00d3ace0 stay strong in this kit: LATER_ROWS.tsv line.
+5. No order with C_WCURE_16; the later one compiles again on the new CPersonalScript_EmptyScript.h.
+One point for the cure: class CGetMaxComboStage stands in both 00733910 and 00733950 with one text. Put it ONCE into a new small shared header engine/CGetMaxComboStage.h, and the local CAnimationSet view that both rows need too if it is one text (else say why not). Diff into swarm/hdr/C_NHARD_2. 008d8dd0: GetMainAnimType() != 0x1a and CAnimInit(0x1a, ..): use the enumerator if a PDB enum names 26.
+
+11:52 main, on the check's faults: all are to be cured, the "may" rows too.
+- 00733910/00733950: take the checker's way, one file for both (tc_combat.cpp in FableWin.pdb): 00733910 carries the text, 00733950 is a thin row of it. This REPLACES my point of 11:40 about a new header engine/CGetMaxComboStage.h.
+- _M_find: return type _Rb_tree_node<V>* as in the 16 landed names; new fable_map.h.diff into swarm/hdr/C_NHARD_2, readers again (swarm/equiv.lock).
+- 0070d390 / 0070d030: the home is a row of C_NTEXT_2 (machine 2, in preparation). It does NOT join; README names C_NTEXT_2 as the kit that renames it next.
+- 006fcea0: README line, C_NMIX_23 renames it.
+- 006a98d0 and 006ed510: record the control with the 4-byte field offset; add the test case with the flag set and a weapon component there.
+
+12:27 main: all changed texts, the README and the four new or changed header diffs (CGetMaxComboStage.h, CAnimationSet.h, ECreatureAnim.h, fable_map.h) read: ALL ACCEPTED, 79 rows. SUPPLIER.tsv is corrected. Ready to build after C_NR3P3_1 has landed.

@@ -1,0 +1,1255 @@
+# changed objects that pass (address TAB offset TAB instruction and change TAB kind). Sorted by the kind of the instruction, not proven one by one.
+009b7930	+0x4f	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009b7930	+0x53	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009b7ab0	+0x3f	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009b7ab0	+0x43	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x108	mov eax, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x112	je 0x11a turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x114	mov edx, dword ptr [esp + 0x14] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x118	mov dword ptr [eax], edx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x11a	add dword ptr [ebx + 4], 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x11a	add dword ptr [ebx + 4], 4 offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x11a	add dword ptr [ebx + 4], 4 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x120	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x124	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x141	mov eax, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x14b	je 0x153 turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x14d	mov ecx, dword ptr [esp + 0x14] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x151	mov dword ptr [eax], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x153	add dword ptr [ebx + 4], 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x153	add dword ptr [ebx + 4], 4 offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x153	add dword ptr [ebx + 4], 4 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x159	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x15d	lea edx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x17d	cmp eax, dword ptr [ebx + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x192	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x194	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x196	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x19b	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1b3	mov eax, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x1bd	je 0x1c5 turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1bf	mov ecx, dword ptr [esp + 0x14] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1c3	mov dword ptr [eax], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1c5	add dword ptr [ebx + 4], 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1c5	add dword ptr [ebx + 4], 4 offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1c5	add dword ptr [ebx + 4], 4 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x1cb	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x1cf	lea edx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x1ef	cmp eax, dword ptr [ebx + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x20d	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x20f	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x211	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x216	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x223	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x228	mov eax, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x236	je 0x23a turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x238	mov dword ptr [eax], ebp store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x23a	add dword ptr [edi + 4], ecx offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x23a	add dword ptr [edi + 4], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x23f	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x243	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x255	mov ecx, 4 constant+4	other: no difference in the cases of the test
+009c0880	+0x25a	mov eax, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x26c	je 0x274 turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x26e	mov dword ptr [eax], 2 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x26e	mov dword ptr [eax], 2 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x274	add dword ptr [edi + 4], ecx offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x274	add dword ptr [edi + 4], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x279	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x27d	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x28f	mov ecx, 4 constant+4	other: no difference in the cases of the test
+009c0880	+0x294	mov eax, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x2a6	je 0x2ae turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2a8	mov dword ptr [eax], 3 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2a8	mov dword ptr [eax], 3 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2ae	add dword ptr [edi + 4], ecx offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2ae	add dword ptr [edi + 4], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2b3	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x2b7	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x2d1	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x2d4	mov dword ptr [esp + 0x14], ecx stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x2d4	mov dword ptr [esp + 0x14], ecx store removed	other: no difference in the cases of the test
+009c0880	+0x2e5	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2e7	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2e9	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2ee	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x2fb	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x300	mov eax, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x312	je 0x31a turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x314	mov dword ptr [eax], 5 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x314	mov dword ptr [eax], 5 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x31a	add dword ptr [edi + 4], ecx offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x31a	add dword ptr [edi + 4], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x31f	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x323	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x33d	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x340	mov dword ptr [esp + 0x14], 6 constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x340	mov dword ptr [esp + 0x14], 6 stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x340	mov dword ptr [esp + 0x14], 6 store removed	other: no difference in the cases of the test
+009c0880	+0x359	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x35b	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x35d	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x362	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x36f	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x377	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x37a	mov dword ptr [esp + 0x14], 7 constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x37a	mov dword ptr [esp + 0x14], 7 stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x37a	mov dword ptr [esp + 0x14], 7 store removed	other: no difference in the cases of the test
+009c0880	+0x393	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x395	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x397	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x39c	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3a9	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3b1	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x3b4	mov dword ptr [esp + 0x14], 8 constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x3b4	mov dword ptr [esp + 0x14], 8 stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x3b4	mov dword ptr [esp + 0x14], 8 store removed	other: no difference in the cases of the test
+009c0880	+0x3cd	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3cf	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3d1	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3d6	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3e3	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3e8	mov eax, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0x3fa	je 0x402 turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3fc	mov dword ptr [eax], 9 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x3fc	mov dword ptr [eax], 9 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x402	add dword ptr [edi + 4], ecx offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x402	add dword ptr [edi + 4], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x407	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0x40b	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c0880	+0x425	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x428	mov dword ptr [esp + 0x14], 0xa constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x428	mov dword ptr [esp + 0x14], 0xa stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x428	mov dword ptr [esp + 0x14], 0xa store removed	other: no difference in the cases of the test
+009c0880	+0x441	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x443	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x445	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x44a	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x457	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x45f	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x462	mov dword ptr [esp + 0x14], 0xb constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x462	mov dword ptr [esp + 0x14], 0xb stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x462	mov dword ptr [esp + 0x14], 0xb store removed	other: no difference in the cases of the test
+009c0880	+0x47b	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x47d	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x47f	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x484	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x491	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x499	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x49c	mov dword ptr [esp + 0x14], 0xc constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x49c	mov dword ptr [esp + 0x14], 0xc stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x49c	mov dword ptr [esp + 0x14], 0xc store removed	other: no difference in the cases of the test
+009c0880	+0x4b5	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4b7	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4b9	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4be	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4cb	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4d3	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x4d6	mov dword ptr [esp + 0x14], 0xd constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x4d6	mov dword ptr [esp + 0x14], 0xd stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x4d6	mov dword ptr [esp + 0x14], 0xd store removed	other: no difference in the cases of the test
+009c0880	+0x4ef	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4f1	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4f3	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x4f8	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x505	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x50d	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x510	mov dword ptr [esp + 0x14], 0xe constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x510	mov dword ptr [esp + 0x14], 0xe stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x510	mov dword ptr [esp + 0x14], 0xe store removed	other: no difference in the cases of the test
+009c0880	+0x529	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x52b	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x52d	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x532	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x53f	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x547	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x54a	mov dword ptr [esp + 0x14], 0xf constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x54a	mov dword ptr [esp + 0x14], 0xf stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x54a	mov dword ptr [esp + 0x14], 0xf store removed	other: no difference in the cases of the test
+009c0880	+0x563	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x565	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x567	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x56c	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x579	mov ecx, 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x581	cmp eax, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0x584	mov dword ptr [esp + 0x14], 0x10 constant+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x584	mov dword ptr [esp + 0x14], 0x10 stack+4	store into a word that is written again or not read in the cases of the test
+009c0880	+0x584	mov dword ptr [esp + 0x14], 0x10 store removed	other: no difference in the cases of the test
+009c0880	+0x5a4	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x5a6	push 1 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x5a8	lea ecx, [esp + 0x1c] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x5ad	lea edx, [esp + 0x20] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0x74	mov dword ptr [esi + 0x264], ebp store removed	other: no difference in the cases of the test
+009c0880	+0xcf	mov eax, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009c0880	+0xd2	cmp eax, dword ptr [ebx + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+009c0880	+0xd9	je 0xe1 turned round	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xdb	mov ecx, dword ptr [esp + 0x14] stack+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xdf	mov dword ptr [eax], ecx store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xe1	add dword ptr [ebx + 4], 4 constant+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xe1	add dword ptr [ebx + 4], 4 offset+4	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xe1	add dword ptr [ebx + 4], 4 store removed	in the arm of an append that is not run: from the empty vector this append always takes the other one
+009c0880	+0xe7	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009c0880	+0xeb	lea edx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c30b0	+0x8	test byte ptr [esp + 8], 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+009c75a0	+0x54	lea eax, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c75a0	+0x70	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c75a0	+0xaf	lea edx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009c75a0	+0xfd	lea eax, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009ceae0	+0x121	mov ecx, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x150	mov ecx, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x51	mov eax, dword ptr [edi + 0x14] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x54	mov ecx, dword ptr [edi + 0x1c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x63	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x68	je 0x7f turned round	branch: both ways give the same result in the cases of the test
+009ceae0	+0x76	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+009ceae0	+0x7b	mov ebp, dword ptr [esp + 0x24] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0x7f	mov dword ptr [esi + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+009ceae0	+0x7f	mov dword ptr [esi + 4], eax store removed	other: no difference in the cases of the test
+009ceae0	+0x9f	lea edx, [esp + 0x10] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009ceae0	+0xb0	mov eax, dword ptr [edi + 0x2c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0xb3	mov ecx, dword ptr [edi + 0x34] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0xc2	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0xc7	je 0xde turned round	branch: both ways give the same result in the cases of the test
+009ceae0	+0xd5	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+009ceae0	+0xda	mov ebp, dword ptr [esp + 0x24] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+009ceae0	+0xde	mov dword ptr [esi + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+009ceae0	+0xde	mov dword ptr [esi + 4], eax store removed	other: no difference in the cases of the test
+009e8c10	+0x104	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x140	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x179	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x1a8	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x1b9	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x1eb	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x1fc	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x220	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x225	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x22a	mov ecx, 0xb constant+4	other: no difference in the cases of the test
+009e8c10	+0x267	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x26c	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x271	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x2b	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x2cb	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x2d0	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x2d5	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x333	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x338	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x33d	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x35	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x377	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x392	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x397	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x39c	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x3d9	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x3e2	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x3f6	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x3fb	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x400	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x40a	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x40e	mov byte ptr [esp + 0x20], al stack+4	store into a word that is written again or not read in the cases of the test
+009e8c10	+0x40e	mov byte ptr [esp + 0x20], al store removed	other: no difference in the cases of the test
+009e8c10	+0x41f	push 0 address+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009e8c10	+0x429	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x42d	mov byte ptr [esp + 0x20], al stack+4	store into a word that is written again or not read in the cases of the test
+009e8c10	+0x42d	mov byte ptr [esp + 0x20], al store removed	other: no difference in the cases of the test
+009e8c10	+0x45d	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e8c10	+0x78	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x7d	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x82	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0x91	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x96	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0x9b	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0xaa	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0xaf	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0xb4	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0xc3	mov edi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0xc8	mov esi, 0 address+4	other: no difference in the cases of the test
+009e8c10	+0xcd	mov ecx, 2 constant+4	other: no difference in the cases of the test
+009e8c10	+0xfb	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e9760	+0x2c	push 0 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+009e9760	+0x2e	lea edx, [esp + 0x10] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009e9760	+0x3e	lea ecx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+009f7890	+0x17	add esp, 8 constant+4	larger stack frame or an epilogue the test does not reach
+009f7890	+0x3	sub esp, 0x10 constant+4	larger stack frame or an epilogue the test does not reach
+009f7890	+0x42	mov dword ptr [ebp - 0x10], edx store removed	other: no difference in the cases of the test
+009f7890	+0x47	mov dword ptr [ebp - 0x10], 0 constant+4	store into a word that is written again or not read in the cases of the test
+009f7890	+0x47	mov dword ptr [ebp - 0x10], 0 store removed	other: no difference in the cases of the test
+00a01290	+0x111	lea ecx, [esp + 0x44] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a01290	+0x1c	mov eax, 0x2e8ba2e9 constant+4	division by a constant: the change shows only with large counts
+00a01290	+0x28	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a01290	+0x35	mov eax, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a01290	+0x3f	mov eax, 0x2e8ba2e9 constant+4	division by a constant: the change shows only with large counts
+00a01290	+0x5e	shr esi, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a01290	+0x6c	lea ecx, [esp + 0x40] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a01290	+0x82	lea edx, [esp + 0x40] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a01290	+0xd4	lea edx, [esp + 0x40] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0ebc0	+0x12	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x12	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x2e	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x32	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x32	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x35	mov ecx, dword ptr [esp + 0x40] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x39	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x39	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x3c	mov ecx, dword ptr [esp + 0x44] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x40	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x4e	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x52	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x52	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x63	lea edx, [esp + 0x58] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0ebc0	+0x74	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x7f	mov edx, dword ptr [esp + 0x50] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x83	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x83	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x86	mov ecx, dword ptr [esp + 0x54] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0x8a	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x8a	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x91	mov dword ptr [eax + 0xc], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0x91	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0x94	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ebc0	+0xa3	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ebc0	+0xa3	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ebc0	+0xb0	lea edx, [esp + 0x48] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0ebc0	+0xe	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x19	mov dword ptr [eax + 4], ebp offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x19	mov dword ptr [eax + 4], ebp store removed	other: no difference in the cases of the test
+00a0ec80	+0x1c	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x1c	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x1f	mov ecx, dword ptr [esp + 0x40] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x23	mov dword ptr [eax + 0xc], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x23	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x31	mov ecx, dword ptr [esp + 0x38] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x35	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x35	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x48	lea edx, [esp + 0x44] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0ec80	+0x60	mov dword ptr [eax], ebx store removed	other: no difference in the cases of the test
+00a0ec80	+0x62	mov dword ptr [eax + 4], ebp offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x62	mov dword ptr [eax + 4], ebp store removed	other: no difference in the cases of the test
+00a0ec80	+0x65	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x65	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0ec80	+0x6c	mov dword ptr [eax + 0xc], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x6c	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x6f	mov ecx, dword ptr [esp + 0x58] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x7a	mov edx, dword ptr [esp + 0x6c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x7e	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x7e	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x81	mov ecx, dword ptr [esp + 0x70] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x85	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x85	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0ec80	+0x8c	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0x8f	mov ecx, dword ptr [esp + 0x58] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ec80	+0x9e	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ec80	+0x9e	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ec80	+0xab	lea edx, [esp + 0x54] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0ec80	+0xe	mov ecx, dword ptr [esp + 0x2c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ef90	+0x35	mov ecx, dword ptr [esp + 0x40] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ef90	+0x39	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ef90	+0x39	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0ef90	+0x4e	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0ef90	+0x52	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0ef90	+0x52	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0ef90	+0x63	lea edx, [esp + 0x58] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0f040	+0x10c	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x10c	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0f040	+0x11d	mov ecx, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x120	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x120	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x12c	lea ecx, [esp + 0x60] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0f040	+0x14d	mov ecx, dword ptr [esp + 0x38] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x15c	mov dword ptr [eax + 4], ebp offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x15c	mov dword ptr [eax + 4], ebp store removed	other: no difference in the cases of the test
+00a0f040	+0x15f	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x15f	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x162	mov dword ptr [eax + 0xc], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x162	mov dword ptr [eax + 0xc], edi store removed	other: no difference in the cases of the test
+00a0f040	+0x170	mov ecx, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x173	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x173	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x176	mov ecx, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x179	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x179	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x1af	mov ecx, dword ptr [esp + 0x34] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x1b3	mov dword ptr [eax + 4], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x1b3	mov dword ptr [eax + 4], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x1d1	mov ecx, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x1d4	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x1d4	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x1e1	mov edx, dword ptr [esp + 0x54] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x1f0	mov dword ptr [eax + 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x1f0	mov dword ptr [eax + 4], edx store removed	other: no difference in the cases of the test
+00a0f040	+0x1fa	lea ecx, [esp + 0x60] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a0f040	+0x226	mov edx, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x229	mov dword ptr [eax + 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x229	mov dword ptr [eax + 4], edx store removed	other: no difference in the cases of the test
+00a0f040	+0x22c	mov edx, dword ptr [ecx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x22f	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x22f	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0f040	+0x232	mov ecx, dword ptr [ecx + 0xc] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x235	mov edx, dword ptr [esp + 0x44] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x239	mov dword ptr [eax + 0xc], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x239	mov dword ptr [eax + 0xc], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x23c	mov ecx, dword ptr [esp + 0x48] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0x247	mov dword ptr [eax + 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x247	mov dword ptr [eax + 4], edx store removed	other: no difference in the cases of the test
+00a0f040	+0x24a	mov dword ptr [eax + 8], ecx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0x24a	mov dword ptr [eax + 8], ecx store removed	other: no difference in the cases of the test
+00a0f040	+0x258	add edx, 4 constant+4	other: no difference in the cases of the test
+00a0f040	+0xe8	mov edx, dword ptr [esp + 0x48] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a0f040	+0xec	mov dword ptr [eax + 8], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a0f040	+0xec	mov dword ptr [eax + 8], edx store removed	other: no difference in the cases of the test
+00a0f040	+0xf6	mov edx, dword ptr [esp + 0x38] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a13af0	+0x48	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a13af0	+0x4c	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a2ca70	+0xd	push 0 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a2ca70	+0xf	lea eax, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a48f10	+0x107	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x1c6	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a48f10	+0x1e4	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a48f10	+0x213	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x239	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x246	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x279	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x2d4	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a48f10	+0x3	sub esp, 0x2c constant+4	larger stack frame or an epilogue the test does not reach
+00a48f10	+0x306	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x5c	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x67	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x83	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0x8e	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0xae	mov eax, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a48f10	+0xc4	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0xd1	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a48f10	+0xf	mov dword ptr [ebp - 8], 0x3f000000 constant+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x10b	mov eax, 0x3f800000 constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x118	mov dword ptr [edi + 4], ebx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a4efc0	+0x118	mov dword ptr [edi + 4], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x12e	lea edx, [esi + 0x10] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x138	mov dword ptr [edx], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x147	add ecx, 0x18 constant+4	other: no difference in the cases of the test
+00a4efc0	+0x169	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x171	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x174	jne 0x17c turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x176	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x18b	fcomp dword ptr [esp + 0x14] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x191	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x196	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x19e	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x1a3	mov eax, dword ptr [esp + 0x18] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x1af	mov eax, dword ptr [esp + 0x14] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x1bc	fcomp dword ptr [esp + 0x2c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x1c2	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x1d2	fld dword ptr [ecx + 8] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x1d5	fld dword ptr [ecx + 0xc] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x1d8	mov eax, dword ptr [ecx + 0x10] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x1dd	mov dword ptr [esp + 0xb0], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x1e6	fstp dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x1ec	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x1f4	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x1f7	jne 0x1ff turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x1f9	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x20a	fstp dword ptr [esp + 0x14] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x20e	fcomp dword ptr [esp + 0x14] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x214	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x217	jne 0x232 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x219	fld dword ptr [esp + 0x18] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x221	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x224	jne 0x22c turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x226	mov eax, dword ptr [esp + 0x18] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x22c	fstp dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x232	mov eax, dword ptr [esp + 0x14] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x238	mov dword ptr [esp + 0x28], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x238	mov dword ptr [esp + 0x28], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x23e	fcomp dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x244	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x247	lea eax, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x24b	jnp 0x24f turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x251	mov dword ptr [edx], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x271	fmul dword ptr [0] address+4	other: no difference in the cases of the test
+00a4efc0	+0x277	fst dword ptr [esp + 0x14] stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x277	fst dword ptr [esp + 0x14] store removed	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x27b	fstp dword ptr [edx] store removed	other: no difference in the cases of the test
+00a4efc0	+0x27d	fcom dword ptr [0] address+4	other: no difference in the cases of the test
+00a4efc0	+0x285	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x292	fstp dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x298	mov dword ptr [esp + 0x28], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x298	mov dword ptr [esp + 0x28], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x298	mov dword ptr [esp + 0x28], 0 store removed	other: no difference in the cases of the test
+00a4efc0	+0x2a2	fld dword ptr [esp + 0x14] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x2a6	fcomp dword ptr [0] address+4	other: no difference in the cases of the test
+00a4efc0	+0x2ae	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x2b1	jne 0x2c3 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x2b3	fld dword ptr [0] address+4	other: no difference in the cases of the test
+00a4efc0	+0x2b9	fdiv dword ptr [esp + 0x14] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x2bd	fstp dword ptr [esp + 0x2c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x2c3	mov dword ptr [esp + 0x2c], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x2c3	mov dword ptr [esp + 0x2c], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x2c3	mov dword ptr [esp + 0x2c], 0 store removed	other: no difference in the cases of the test
+00a4efc0	+0x34	mov eax, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x350	mov dword ptr [esp + 0x60], ebx stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x350	mov dword ptr [esp + 0x60], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x381	mov eax, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x384	mov dword ptr [edx + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a4efc0	+0x384	mov dword ptr [edx + 4], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x387	mov eax, dword ptr [ecx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x38a	mov dword ptr [edx + 8], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a4efc0	+0x38a	mov dword ptr [edx + 8], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x3f7	mov edx, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x411	cmp edi, 1 constant+4	limit of a comparison: no case of the test lies between the two values
+00a4efc0	+0x414	mov dword ptr [esp + 0x30], 1 constant+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x426	lea eax, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x432	shl ecx, 4 constant+4	other: no difference in the cases of the test
+00a4efc0	+0x465	mov edi, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x489	mov ecx, dword ptr [esp + 0x5c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x49b	mov ebx, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x4ad	mov ecx, dword ptr [esp + 0x5c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x4b6	je 0x4c1 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x4d2	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x4ed	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x4f1	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a4efc0	+0x4f5	lea edx, [esp + 0x1b] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x551	mov al, byte ptr [esi + 0xb] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x558	and al, 0xfc constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x56e	mov dl, byte ptr [esi + 0xb] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x571	and dl, 0xfd constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x578	or dl, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x595	mov ecx, dword ptr [esp + 0x3c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x5af	mov ecx, dword ptr [esp + 0x78] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x5c7	mov cl, byte ptr [esi + 0xb] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x5ca	or cl, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x5e0	mov cl, byte ptr [esi + 0xb] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x5e3	and cl, 0xfe constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x5e6	or cl, 2 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x5f4	lea edx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x60a	lea ecx, [esp + 0x13] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x615	mov byte ptr [esp + 0x1f], bl stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x615	mov byte ptr [esp + 0x1f], bl store removed	other: no difference in the cases of the test
+00a4efc0	+0x626	mov ebp, dword ptr [esp + 0x50] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x631	mov dword ptr [esp + 0x84], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x66e	mov dword ptr [esp + 0xa4], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x688	fmul dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x6a3	fld dword ptr [esp + 0x4c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x6cd	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x734	mov dx, word ptr [esp + 0x24] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x74d	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a4efc0	+0x751	lea eax, [esp + 0x1b] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x7a8	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x7c2	fld dword ptr [eax + 0x10] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x7c5	fld dword ptr [eax + 0x14] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x7c8	fld dword ptr [eax + 0x18] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x7d	mov al, byte ptr [esi + 0xa] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x7ef	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0x825	mov ebx, dword ptr [esp + 0x54] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x82c	mov edx, dword ptr [esp + 0x6c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x832	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x885	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x89	mov byte ptr [esi + 0xa], dl offset+4	other: no difference in the cases of the test
+00a4efc0	+0x89	mov byte ptr [esi + 0xa], dl store removed	other: no difference in the cases of the test
+00a4efc0	+0x89e	lea edx, [esp + 0x13] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x8ac	mov byte ptr [esp + 0x1f], bl stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x8ac	mov byte ptr [esp + 0x1f], bl store removed	other: no difference in the cases of the test
+00a4efc0	+0x8bd	mov dword ptr [esp + 0x48], ebx stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x8bd	mov dword ptr [esp + 0x48], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x8c1	mov dword ptr [esp + 0x4c], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x8dd	add eax, 0x28 constant+4	other: no difference in the cases of the test
+00a4efc0	+0x8e4	mov eax, dword ptr [esp + 0x14] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x8ed	fld dword ptr [eax - 4] offset+4	other: no difference in the cases of the test
+00a4efc0	+0x8f0	mov dword ptr [esp + 0xc8], ecx store removed	other: no difference in the cases of the test
+00a4efc0	+0x8f9	fmul dword ptr [esp + 0x2c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x904	fmul dword ptr [esp + 0x2c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x90f	fmul dword ptr [esp + 0x2c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x926	mov word ptr [esp + 0x20], ax stack+4	other: no difference in the cases of the test
+00a4efc0	+0x926	mov word ptr [esp + 0x20], ax store removed	other: no difference in the cases of the test
+00a4efc0	+0x937	mov word ptr [esp + 0x22], ax stack+4	other: no difference in the cases of the test
+00a4efc0	+0x937	mov word ptr [esp + 0x22], ax store removed	other: no difference in the cases of the test
+00a4efc0	+0x947	mov dword ptr [edx], ecx store removed	other: no difference in the cases of the test
+00a4efc0	+0x949	mov word ptr [edx + 4], ax store removed	other: no difference in the cases of the test
+00a4efc0	+0x951	mov word ptr [esp + 0x24], ax stack+4	other: no difference in the cases of the test
+00a4efc0	+0x951	mov word ptr [esp + 0x24], ax store removed	other: no difference in the cases of the test
+00a4efc0	+0x95a	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x963	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x976	cmp dx, word ptr [ecx - 4] offset+4	limit of a comparison: no case of the test lies between the two values
+00a4efc0	+0x990	add ecx, 6 constant+4	other: no difference in the cases of the test
+00a4efc0	+0x995	jb 0x973 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x999	cmp ebp, -1 constant+4	limit of a comparison: no case of the test lies between the two values
+00a4efc0	+0x99c	mov dword ptr [esp + 0x1c], ebp stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x99c	mov dword ptr [esp + 0x1c], ebp store removed	other: no difference in the cases of the test
+00a4efc0	+0x9a2	mov dword ptr [esp + 0x1c], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x9a2	mov dword ptr [esp + 0x1c], eax store removed	other: no difference in the cases of the test
+00a4efc0	+0x9ae	je 0x9c1 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0x9b0	mov ecx, dword ptr [esp + 0x20] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x9b4	mov dx, word ptr [esp + 0x24] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x9bb	mov dword ptr [eax], ecx store removed	other: no difference in the cases of the test
+00a4efc0	+0x9bd	mov word ptr [eax + 4], dx offset+4	other: no difference in the cases of the test
+00a4efc0	+0x9bd	mov word ptr [eax + 4], dx store removed	other: no difference in the cases of the test
+00a4efc0	+0x9c	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0x9c1	add ebx, 6 constant+4	other: no difference in the cases of the test
+00a4efc0	+0x9c4	mov dword ptr [esp + 0x48], ebx stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0x9c4	mov dword ptr [esp + 0x48], ebx store removed	other: no difference in the cases of the test
+00a4efc0	+0x9ca	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a4efc0	+0x9ce	lea eax, [esp + 0x1b] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0x9de	mov ebx, dword ptr [esp + 0x48] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0x9ed	mov dl, byte ptr [esp + 0x1c] stack+4	other: no difference in the cases of the test
+00a4efc0	+0x9f5	mov byte ptr [eax + ecx], dl store removed	other: no difference in the cases of the test
+00a4efc0	+0x9f8	movzx ecx, word ptr [esi + 8] offset+4	other: no difference in the cases of the test
+00a4efc0	+0xa09	mov dword ptr [esp + 0x14], ebp stack+4	store into a word that is written again or not read in the cases of the test
+00a4efc0	+0xa09	mov dword ptr [esp + 0x14], ebp store removed	other: no difference in the cases of the test
+00a4efc0	+0xa1d	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0xa26	shr ecx, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0xa3b	fld dword ptr [eax + 0x20] offset+4	other: no difference in the cases of the test
+00a4efc0	+0xa41	fld dword ptr [eax + 0x24] offset+4	other: no difference in the cases of the test
+00a4efc0	+0xa44	mov dword ptr [esp + 0xc8], edx store removed	other: no difference in the cases of the test
+00a4efc0	+0xa8d	fcomp dword ptr [0] address+4	other: no difference in the cases of the test
+00a4efc0	+0xa95	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0xaa3	mov al, byte ptr [esi + 0xb] offset+4	other: no difference in the cases of the test
+00a4efc0	+0xaa6	and al, 0xdf constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0xaa8	lea ecx, [esp + 0x44] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0xaac	or al, 0x10 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a4efc0	+0xab6	mov byte ptr [esi + 0xb], al offset+4	other: no difference in the cases of the test
+00a4efc0	+0xab6	mov byte ptr [esi + 0xb], al store removed	other: no difference in the cases of the test
+00a4efc0	+0xad4	mov byte ptr [esi + 0xa], dl store removed	other: no difference in the cases of the test
+00a4efc0	+0xaf2	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0xafb	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0xb09	cmp ecx, 0xff constant+4	limit of a comparison: no case of the test lies between the two values
+00a4efc0	+0xb0f	ja 0xb28 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xb11	or byte ptr [esi + 0xb], 0x30 constant+4	other: no difference in the cases of the test
+00a4efc0	+0xb11	or byte ptr [esi + 0xb], 0x30 offset+4	other: no difference in the cases of the test
+00a4efc0	+0xb11	or byte ptr [esi + 0xb], 0x30 store removed	other: no difference in the cases of the test
+00a4efc0	+0xb15	lea ecx, [esp + 0x44] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0xb4c	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a4efc0	+0xb82	mov eax, ecx other register	other register with the same value in the cases of the test
+00a4efc0	+0xb84	mov edx, 0x10 constant+4	other: no difference in the cases of the test
+00a4efc0	+0xb9b	shl ecx, 4 constant+4	other: no difference in the cases of the test
+00a4efc0	+0xbbc	mov eax, ecx other register	other register with the same value in the cases of the test
+00a4efc0	+0xbbe	mov edx, 6 constant+4	other: no difference in the cases of the test
+00a4efc0	+0xc38	mov ebp, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xc3b	mov dword ptr [ebx + 4], ebp offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a4efc0	+0xc3b	mov dword ptr [ebx + 4], ebp store removed	other: no difference in the cases of the test
+00a4efc0	+0xc3e	mov ebp, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xc41	mov dword ptr [ebx + 8], ebp offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a4efc0	+0xc41	mov dword ptr [ebx + 8], ebp store removed	other: no difference in the cases of the test
+00a4efc0	+0xc5d	mov ebx, dword ptr [esp + 0x50] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xcd5	mov eax, dword ptr [esp + 0x44] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xcdb	je 0xce8 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xcf1	je 0xcfc turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xcfc	mov eax, dword ptr [esp + 0x5c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xd02	je 0xd0d turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd16	je 0xd21 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd23	je 0xd2e turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd30	je 0xd3b turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd48	je 0xd55 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd55	mov eax, dword ptr [esp + 0x58] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xd5b	je 0xd68 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd68	mov eax, dword ptr [esp + 0x64] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a4efc0	+0xd6e	je 0xd79 turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd82	je 0xd8f turned round	branch: both ways give the same result in the cases of the test
+00a4efc0	+0xd8f	lea ecx, [esp + 0x7c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a4efc0	+0xd98	mov al, 1 constant+4	other: no difference in the cases of the test
+00a593f0	+0x139	mov dword ptr [esp + 0x20], 0xbf800000 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x139	mov dword ptr [esp + 0x20], 0xbf800000 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x139	mov dword ptr [esp + 0x20], 0xbf800000 store removed	other: no difference in the cases of the test
+00a593f0	+0x143	fld dword ptr [esp + 0x20] stack+4	other: no difference in the cases of the test
+00a593f0	+0x14f	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x154	mov dword ptr [esp + 0x20], 0x3f800000 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x154	mov dword ptr [esp + 0x20], 0x3f800000 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x154	mov dword ptr [esp + 0x20], 0x3f800000 store removed	other: no difference in the cases of the test
+00a593f0	+0x16a	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x248	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x251	fld dword ptr [esp + 0x24] stack+4	other: no difference in the cases of the test
+00a593f0	+0x255	mov dword ptr [esp + 0x44], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x255	mov dword ptr [esp + 0x44], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x255	mov dword ptr [esp + 0x44], 0 store removed	other: no difference in the cases of the test
+00a593f0	+0x269	fcom dword ptr [esp + 0x54] stack+4	other: no difference in the cases of the test
+00a593f0	+0x26f	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x272	jne 0x2a3 turned round	branch: both ways give the same result in the cases of the test
+00a593f0	+0x274	fcomp dword ptr [0] address+4	other: no difference in the cases of the test
+00a593f0	+0x27a	mov dword ptr [esp + 0x40], 0x3f800000 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x27a	mov dword ptr [esp + 0x40], 0x3f800000 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x27a	mov dword ptr [esp + 0x40], 0x3f800000 store removed	other: no difference in the cases of the test
+00a593f0	+0x284	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x287	jne 0x299 turned round	branch: both ways give the same result in the cases of the test
+00a593f0	+0x289	fld dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a593f0	+0x28d	fdiv dword ptr [esp + 0x24] stack+4	other: no difference in the cases of the test
+00a593f0	+0x293	fstp dword ptr [esp + 0x3c] stack+4	other: no difference in the cases of the test
+00a593f0	+0x299	mov dword ptr [esp + 0x3c], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x299	mov dword ptr [esp + 0x3c], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x299	mov dword ptr [esp + 0x3c], 0 store removed	other: no difference in the cases of the test
+00a593f0	+0x2a5	mov dword ptr [esp + 0x3c], 0x3f800000 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x2b1	fcomp dword ptr [0] address+4	other: no difference in the cases of the test
+00a593f0	+0x2b9	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x2be	fld dword ptr [esp + 0x24] stack+4	other: no difference in the cases of the test
+00a593f0	+0x2c2	fdiv dword ptr [esp + 0x28] stack+4	other: no difference in the cases of the test
+00a593f0	+0x2c8	fstp dword ptr [esp + 0x40] stack+4	other: no difference in the cases of the test
+00a593f0	+0x2ce	mov dword ptr [esp + 0x40], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x2ce	mov dword ptr [esp + 0x40], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x2ce	mov dword ptr [esp + 0x40], 0 store removed	other: no difference in the cases of the test
+00a593f0	+0x3	and esp, 0xfffffff8 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x378	mov edx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a593f0	+0x3b8	fld dword ptr [esp + 0x6c] stack+4	other: no difference in the cases of the test
+00a593f0	+0x3c3	fmul dword ptr [esp + 0x6c] stack+4	other: no difference in the cases of the test
+00a593f0	+0x3d2	fmul dword ptr [esp + 0x6c] stack+4	other: no difference in the cases of the test
+00a593f0	+0x490	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x4c9	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x4e0	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x520	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x537	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x589	mov ecx, dword ptr [esp + 0x64] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a593f0	+0x6	sub esp, 0xbc constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0x68d	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x6a4	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x6d0	fld dword ptr [edx + 4] offset+4	other: no difference in the cases of the test
+00a593f0	+0x6dd	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x7ad	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0x7d9	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x8ed	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x904	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0x91d	mov dword ptr [esp + 0x48], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0x925	mov dword ptr [esp + 0x4c], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a593f0	+0xa26	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0xa41	test ah, 0x41 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a593f0	+0xad3	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xae0	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xb77	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xb88	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xbab	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xbb8	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a593f0	+0xdc	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a725d0	+0x19	shr ecx, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a725d0	+0x23	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a725d0	+0x2e	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a725d0	+0x3a	lea ecx, [esp + 0x10] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a725d0	+0x54	lea ecx, [esp + 0xb] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a725d0	+0x59	mov ecx, dword ptr [esp + 0x10] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a725d0	+0x78	mov ecx, dword ptr [esp + 0x10] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a725d0	+0xe	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a72cc0	+0x41	mov dword ptr [esp + 0x24], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a72cc0	+0x41	mov dword ptr [esp + 0x24], 0 store removed	other: no difference in the cases of the test
+00a72cc0	+0x4d	lea ecx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a72cc0	+0x7f	mov ecx, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a72cc0	+0x9e	lea edx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a72cc0	+0xba	lea ecx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a72cc0	+0xcd	lea edx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a75010	+0x1c	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a75010	+0x51	lea ecx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a75010	+0x82	lea eax, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a75010	+0x9d	lea edx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a75010	+0xd	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a750e0	+0x11e	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a750e0	+0x1b	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a750e0	+0x26	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a750e0	+0x4f	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00a750e0	+0x5e	shr edi, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a750e0	+0x65	lea edx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a750e0	+0x8e	push 0 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a750e0	+0x90	lea eax, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a750e0	+0xca	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a752a0	+0x10	mov dword ptr [esp + 8], eax store removed	other: no difference in the cases of the test
+00a793d0	+0x110	push 0xc constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a793d0	+0x16d	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a793d0	+0x171	lea ecx, [esp + 0x64] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a793d0	+0x18f	mov ecx, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a793d0	+0x195	mov eax, dword ptr [esp + 0x40] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a793d0	+0x19f	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a793d0	+0x1a6	mov dword ptr [esp + 0x3c], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a793d0	+0x1a6	mov dword ptr [esp + 0x3c], eax store removed	other: no difference in the cases of the test
+00a793d0	+0x1aa	mov dword ptr [esp + 0x40], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a793d0	+0x1aa	mov dword ptr [esp + 0x40], eax store removed	other: no difference in the cases of the test
+00a793d0	+0x1b8	mov ecx, dword ptr [esi + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a793d0	+0x1c4	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a793d0	+0x1e4	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a793d0	+0x1f	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a793d0	+0x221	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a793d0	+0x26d	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a793d0	+0x27e	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a793d0	+0x28a	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a793d0	+0x2e	shr ecx, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a793d0	+0x63	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a793d0	+0xed	push 8 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a79680	+0x110	push 0xc constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a79680	+0x16d	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a79680	+0x171	lea ecx, [esp + 0x64] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a79680	+0x18f	mov ecx, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a79680	+0x195	mov eax, dword ptr [esp + 0x40] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a79680	+0x19f	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a79680	+0x1a6	mov dword ptr [esp + 0x3c], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a79680	+0x1a6	mov dword ptr [esp + 0x3c], eax store removed	other: no difference in the cases of the test
+00a79680	+0x1aa	mov dword ptr [esp + 0x40], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a79680	+0x1aa	mov dword ptr [esp + 0x40], eax store removed	other: no difference in the cases of the test
+00a79680	+0x1b8	mov ecx, dword ptr [esi + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a79680	+0x1c4	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a79680	+0x1e4	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a79680	+0x1f	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a79680	+0x221	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a79680	+0x26d	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a79680	+0x27e	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a79680	+0x28a	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a79680	+0x2e	shr ecx, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a79680	+0x63	test ah, 5 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a79680	+0xed	push 8 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a7a7f0	+0x15	lea eax, [esp + 7] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7a7f0	+0x49	mov eax, dword ptr [esi + 0x68] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0x5a	mov eax, dword ptr [esi + 0x5c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0x6a	mov eax, dword ptr [esi + 0x50] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0x7a	mov eax, dword ptr [esi + 0x40] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0x8a	mov eax, dword ptr [esi + 0x34] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0x9a	mov eax, dword ptr [esi + 0x28] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7a7f0	+0xad	lea ecx, [esp + 7] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x100	mov dword ptr [eax + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x100	mov dword ptr [eax + 4], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x111	and eax, 0xffff constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x1c9	test ah, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x22c	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a7af60	+0x230	lea edx, [esp + 0x16] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x251	push 0x18 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a7af60	+0x253	mov dword ptr [esp + 0x44], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x253	mov dword ptr [esp + 0x44], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x260	mov dword ptr [esp + 0x48], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x260	mov dword ptr [esp + 0x48], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x264	mov byte ptr [eax], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x264	mov byte ptr [eax], 0 store removed	other: no difference in the cases of the test
+00a7af60	+0x27c	mov dword ptr [eax + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x27c	mov dword ptr [eax + 0xc], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x284	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x2af	mov ecx, dword ptr [ebx + 0x20] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x2b2	mov eax, dword ptr [ebx + 0x1c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x2bc	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a7af60	+0x2c3	sar edx, 4 constant+4	division by a constant: the change shows only with large counts
+00a7af60	+0x2c8	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a7af60	+0x2e1	mov dword ptr [esp + 0xac], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x2f6	mov dword ptr [esp + 0xb8], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x3	and esp, 0xfffffff8 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x30b	mov dword ptr [esp + 0xc4], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x312	mov byte ptr [esp + 0xc9], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x312	mov byte ptr [esp + 0xc9], 0 store removed	other: no difference in the cases of the test
+00a7af60	+0x325	lea edx, [esp + 0x12] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x332	mov edx, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x335	lea ecx, [esp + 0xe] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x33c	mov dword ptr [esp + 0x24], eax stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x33c	mov dword ptr [esp + 0x24], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x345	mov edx, dword ptr [esp + 0x20] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x349	mov dword ptr [edi + 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x349	mov dword ptr [edi + 4], edx store removed	other: no difference in the cases of the test
+00a7af60	+0x371	lea eax, [esp + 0xe] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x384	je 0x391 turned round	branch: both ways give the same result in the cases of the test
+00a7af60	+0x38e	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a7af60	+0x398	lea edx, [esp + 0xe] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x3b2	je 0x3bd turned round	branch: both ways give the same result in the cases of the test
+00a7af60	+0x3ba	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a7af60	+0x3c6	je 0x3d3 turned round	branch: both ways give the same result in the cases of the test
+00a7af60	+0x3d0	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a7af60	+0x3fe	mov dword ptr [esp + 0x50], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x3fe	mov dword ptr [esp + 0x50], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x41f	test ah, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x43a	mov ecx, dword ptr [esi + eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x443	mov eax, ecx other register	other register with the same value in the cases of the test
+00a7af60	+0x447	mov edx, dword ptr [esp + 0x58] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x44b	sar eax, 2 constant+4	division by a constant: the change shows only with large counts
+00a7af60	+0x459	je 0x474 turned round	branch: both ways give the same result in the cases of the test
+00a7af60	+0x462	mov dword ptr [esp + 0x2c], edx stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x462	mov dword ptr [esp + 0x2c], edx store removed	other: no difference in the cases of the test
+00a7af60	+0x46b	mov ecx, dword ptr [esp + 0x2c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x46f	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+00a7af60	+0x474	mov dword ptr [esi + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x474	mov dword ptr [esi + 4], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x479	lea edx, [esp + 0x50] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x4f9	test ah, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x6	sub esp, 0xe4 constant+4	larger stack frame or an epilogue the test does not reach
+00a7af60	+0x63b	mov eax, dword ptr [esi + 0x24] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x663	mov dword ptr [esp + 0x50], ecx stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x663	mov dword ptr [esp + 0x50], ecx store removed	other: no difference in the cases of the test
+00a7af60	+0x6a9	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a7af60	+0x6ad	lea ecx, [esp + 0x16] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x6cd	mov byte ptr [edi + 0xd], 1 constant+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x6d1	mov edx, dword ptr [esi + 0x24] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x6e7	mov dword ptr [esp + 0x50], ecx stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x6e7	mov dword ptr [esp + 0x50], ecx store removed	other: no difference in the cases of the test
+00a7af60	+0x7eb	cmp eax, dword ptr [ebx + 0x20] offset+4	limit of a comparison: no case of the test lies between the two values
+00a7af60	+0x80d	test ah, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x828	cmp edi, dword ptr [eax + 4] offset+4	limit of a comparison: no case of the test lies between the two values
+00a7af60	+0x840	mov ecx, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x84e	mov ecx, dword ptr [ebx + 0x20] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x86d	test ah, 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a7af60	+0x896	mov ecx, dword ptr [ebx + 0x44] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x8a5	mov dword ptr [esp + 0x14], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x8a5	mov dword ptr [esp + 0x14], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x8e5	cmp dword ptr [esp + 0x44], esi stack+4	limit of a comparison: no case of the test lies between the two values
+00a7af60	+0x8f3	mov edi, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a7af60	+0x904	lea ecx, [esp + 0x44] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a7af60	+0x923	mov dword ptr [eax + 8], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x923	mov dword ptr [eax + 8], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x92a	mov dword ptr [edx + 4], esi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x92a	mov dword ptr [edx + 4], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x931	mov dword ptr [eax + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a7af60	+0x931	mov dword ptr [eax + 0xc], eax store removed	other: no difference in the cases of the test
+00a7af60	+0x934	mov dword ptr [esp + 0x44], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x934	mov dword ptr [esp + 0x44], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x94d	mov dword ptr [esp + 0x70], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a7af60	+0x94d	mov dword ptr [esp + 0x70], 0 store removed	other: no difference in the cases of the test
+00a7af60	+0x98f	mov dword ptr [esp + 0x8c], esi store removed	other: no difference in the cases of the test
+00a7af60	+0x996	mov dword ptr [esp + 0x90], esi store removed	other: no difference in the cases of the test
+00a7af60	+0xf7	push 0x10 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a81790	+0x4d	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a81790	+0x8a	mov edx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a81790	+0x96	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a81790	+0xb8	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a81790	+0xcf	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0x4f	lea eax, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0x5f	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0xa0	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0xad	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0xcd	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a83d70	+0xe2	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84270	+0x49	lea ecx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84270	+0x67	mov dword ptr [esi], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a84270	+0x67	mov dword ptr [esi], 0 store removed	other: no difference in the cases of the test
+00a84270	+0x86	lea ebp, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84270	+0xa6	lea eax, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84270	+0xc1	lea edx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84270	+0xd6	lea eax, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84500	+0x48	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a84500	+0x4c	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84690	+0x46	lea eax, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84690	+0x6b	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84690	+0xae	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84690	+0xf1	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0x4d	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0x61	lea eax, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0xa3	push 0 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a84940	+0xa7	lea edx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0xb9	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0xd8	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a84940	+0xef	lea edx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a852b0	+0x10	push 0x18 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a852b0	+0x2f	lea edi, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a852b0	+0x3b	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a852b0	+0x64	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a852b0	+0x68	lea eax, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85560	+0x28	mov ebx, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85560	+0x32	mov dword ptr [ebp], edx store removed	other: no difference in the cases of the test
+00a85560	+0x35	mov dword ptr [esi - 0xc], edx store removed	other: no difference in the cases of the test
+00a85560	+0x38	mov dword ptr [esi - 8], edx store removed	other: no difference in the cases of the test
+00a85560	+0x59	mov dword ptr [esi - 0xc], eax store removed	other: no difference in the cases of the test
+00a85560	+0x5f	mov ebx, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85560	+0x7c	mov ebx, dword ptr [edi + 0x10] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85560	+0x87	mov dword ptr [esi - 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0x87	mov dword ptr [esi - 4], edx store removed	other: no difference in the cases of the test
+00a85560	+0x8a	mov dword ptr [esi], edx store removed	other: no difference in the cases of the test
+00a85560	+0x8c	mov dword ptr [esi + 4], edx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0x8c	mov dword ptr [esi + 4], edx store removed	other: no difference in the cases of the test
+00a85560	+0xa8	lea edx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85560	+0xb0	mov dword ptr [esi], eax store removed	other: no difference in the cases of the test
+00a85560	+0xb5	mov edx, dword ptr [edi + 0x10] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85560	+0xc6	mov ebx, dword ptr [edi + 0x1c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85560	+0xd2	mov dword ptr [esi + 8], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0xd2	mov dword ptr [esi + 8], eax store removed	other: no difference in the cases of the test
+00a85560	+0xd5	mov dword ptr [esi + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0xd5	mov dword ptr [esi + 0xc], eax store removed	other: no difference in the cases of the test
+00a85560	+0xd8	mov dword ptr [esi + 0x10], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0xd8	mov dword ptr [esi + 0x10], eax store removed	other: no difference in the cases of the test
+00a85560	+0xee	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85560	+0xf8	mov dword ptr [esi + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a85560	+0xf8	mov dword ptr [esi + 0xc], eax store removed	other: no difference in the cases of the test
+00a85560	+0xfe	mov edx, dword ptr [edi + 0x1c] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85b90	+0x1f	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00a85b90	+0x56	mov dword ptr [esp + 0x10], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a85b90	+0x56	mov dword ptr [esp + 0x10], 0 store removed	other: no difference in the cases of the test
+00a85b90	+0x5e	mov ebp, dword ptr [esp + 0x10] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a85b90	+0x66	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85b90	+0xbf	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85b90	+0xd9	lea ecx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85b90	+0xec	lea edx, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a85b90	+0xf	mov eax, 0x66666667 constant+4	division by a constant: the change shows only with large counts
+00a90900	+0x103	mov eax, ecx other register	other register with the same value in the cases of the test
+00a90900	+0x10d	mov dword ptr [esp + 0x34], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00a90900	+0x10d	mov dword ptr [esp + 0x34], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00a90900	+0x10d	mov dword ptr [esp + 0x34], 0 store removed	other: no difference in the cases of the test
+00a90900	+0x11c	jne 0x125 turned round	branch: both ways give the same result in the cases of the test
+00a90900	+0x120	mov dword ptr [edi + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a90900	+0x120	mov dword ptr [edi + 4], eax store removed	other: no difference in the cases of the test
+00a90900	+0x131	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+00a90900	+0x136	mov ebp, dword ptr [esp + 0x10] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a90900	+0x13a	mov dword ptr [edi + 4], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00a90900	+0x13a	mov dword ptr [edi + 4], eax store removed	other: no difference in the cases of the test
+00a90900	+0x13f	lea edx, [esp + 0x34] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a90900	+0x191	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00a90900	+0x195	lea edx, [esp + 0x3c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a90900	+0x42	mov dword ptr [esp + 0x10], ecx stack+4	store into a word that is written again or not read in the cases of the test
+00a90900	+0x42	mov dword ptr [esp + 0x10], ecx store removed	other: no difference in the cases of the test
+00a90900	+0x62	lea eax, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00a90900	+0xa5	mov dword ptr [esp + 0x2c], esi stack+4	store into a word that is written again or not read in the cases of the test
+00a90900	+0xa5	mov dword ptr [esp + 0x2c], esi store removed	other: no difference in the cases of the test
+00a90900	+0xce	mov eax, dword ptr [esp + 0x2c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a90900	+0xd2	cmp dword ptr [eax], 0 constant+4	end check of the component search: the component is always there in the test
+00a90900	+0xd7	mov ecx, dword ptr [eax + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a90900	+0xdd	mov eax, dword ptr [esp + 0x2c] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00a90900	+0xe7	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00a97830	+0x8	test byte ptr [esp + 8], 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00a9d2c0	+0x8	test byte ptr [esp + 8], 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ac8720	+0x3	and esp, 0xfffffff8 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ac8720	+0x6	sub esp, 0x14 constant+4	larger stack frame or an epilogue the test does not reach
+00ac97d0	+0x172	mov ecx, dword ptr [eax + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ac97d0	+0x188	cmp eax, dword ptr [ecx + 0xc] offset+4	limit of a comparison: no case of the test lies between the two values
+00ac97d0	+0x1b0	mov eax, dword ptr [esp + 0x30] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ac97d0	+0x1c9	lea ecx, [esp + 0x30] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ac97d0	+0x1e8	mov dword ptr [eax + 8], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00ac97d0	+0x1e8	mov dword ptr [eax + 8], eax store removed	other: no difference in the cases of the test
+00ac97d0	+0x1ef	mov dword ptr [ecx + 4], ebx offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00ac97d0	+0x1ef	mov dword ptr [ecx + 4], ebx store removed	other: no difference in the cases of the test
+00ac97d0	+0x1f6	mov dword ptr [eax + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00ac97d0	+0x1f6	mov dword ptr [eax + 0xc], eax store removed	other: no difference in the cases of the test
+00ac97d0	+0x1f9	mov dword ptr [esp + 0x30], ebx stack+4	store into a word that is written again or not read in the cases of the test
+00ac97d0	+0x1f9	mov dword ptr [esp + 0x30], ebx store removed	other: no difference in the cases of the test
+00ac97d0	+0x20b	add esp, 4 constant+4	larger stack frame or an epilogue the test does not reach
+00ac97d0	+0x3	and esp, 0xfffffff8 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ac97d0	+0x6	sub esp, 0x2c constant+4	larger stack frame or an epilogue the test does not reach
+00ac97d0	+0x68	mov ecx, dword ptr [eax + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ac97d0	+0x85	cmp eax, dword ptr [ecx + 0xc] offset+4	limit of a comparison: no case of the test lies between the two values
+00ac97d0	+0xa0	push 0x18 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00ac97d0	+0xa2	mov dword ptr [esp + 0x30], esi stack+4	store into a word that is written again or not read in the cases of the test
+00ac97d0	+0xa2	mov dword ptr [esp + 0x30], esi store removed	other: no difference in the cases of the test
+00ac97d0	+0xb3	mov byte ptr [eax], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00ac97d0	+0xb3	mov byte ptr [eax], 0 store removed	other: no difference in the cases of the test
+00ac97d0	+0xc8	mov dword ptr [eax + 0xc], eax offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00ac97d0	+0xc8	mov dword ptr [eax + 0xc], eax store removed	other: no difference in the cases of the test
+00ac97d0	+0xdf	mov dword ptr [esp + 0x20], 0 constant+4	store into a word that is written again or not read in the cases of the test
+00ac97d0	+0xdf	mov dword ptr [esp + 0x20], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00ac97d0	+0xdf	mov dword ptr [esp + 0x20], 0 store removed	other: no difference in the cases of the test
+00ad28e0	+0x13d	mov dword ptr [esp + 0x20], esi store removed	other: no difference in the cases of the test
+00ad5030	+0x13d	mov dword ptr [esp + 0x20], esi store removed	other: no difference in the cases of the test
+00ad5630	+0x163	mov dword ptr [esp + 0x20], esi store removed	other: no difference in the cases of the test
+00ad5630	+0x1b5	lea ecx, [edi + 8] offset+4	other: no difference in the cases of the test
+00ad5630	+0x1d7	lea ecx, [edi + 8] offset+4	other: no difference in the cases of the test
+00ad5630	+0x218	mov byte ptr [esp + 0x24], 1 constant+4	store into a word that is written again or not read in the cases of the test
+00ad5630	+0x218	mov byte ptr [esp + 0x24], 1 stack+4	store into a word that is written again or not read in the cases of the test
+00ad5630	+0x218	mov byte ptr [esp + 0x24], 1 store removed	other: no difference in the cases of the test
+00ad5630	+0xb6	lea ecx, [edi + 8] offset+4	other: no difference in the cases of the test
+00ad7120	+0x16	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ad7120	+0x8	mov eax, 0xb21642c9 constant+4	division by a constant: the change shows only with large counts
+00ad7c20	+0xd	push 0 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00ad7c20	+0xf	lea eax, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad83a0	+0x9	lea eax, [esp + 7] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9770	+0x20	shr esi, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ad9770	+0x8	mov edx, dword ptr [ebx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ad9770	+0x99	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00ad9770	+0x9d	lea edx, [esp + 0x1b] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9770	+0xc7	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ad9770	+0xd	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ad9770	+0xd3	shr esi, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ad9770	+0xf5	lea ecx, [esp + 0x13] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9980	+0x13d	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ad9980	+0x14d	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ad9980	+0x17b	lea edx, [esp + 0x40] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9980	+0x1c	lea eax, [esp + 0x40] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9980	+0x42	mov byte ptr [esp + 0x1f], 1 constant+4	store into a word that is written again or not read in the cases of the test
+00ad9980	+0x58	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ad9980	+0x64	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ad9980	+0xdd	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00ad9980	+0xe1	lea edx, [esp + 0x48] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ad9980	+0xf	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ae18c0	+0x16b	mov ecx, dword ptr [esp + 0x20] stack+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae18c0	+0x171	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ae18c0	+0x185	lea edx, [esp + 0x1c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae18c0	+0x1a	cmp esi, 4 constant+4	limit of a comparison: no case of the test lies between the two values
+00ae18c0	+0x23	lea edx, [esi - 4] offset+4	other: no difference in the cases of the test
+00ae18c0	+0x26	shr edx, 2 constant+4	division by a constant: the change shows only with large counts
+00ae3360	+0x100	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+00ae3360	+0x119	jne 0x11f turned round	branch: both ways give the same result in the cases of the test
+00ae3360	+0x12b	add esp, 0xc constant+4	larger stack frame or an epilogue the test does not reach
+00ae3360	+0x19	mov eax, dword ptr [ecx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3360	+0x33	lea edx, [esp + 0x13] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3360	+0x56	sar ecx, 3 constant+4	division by a constant: the change shows only with large counts
+00ae3360	+0x62	mov dword ptr [edx], edi store removed	other: no difference in the cases of the test
+00ae3360	+0x64	mov edi, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3360	+0x67	mov dword ptr [edx + 4], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+00ae3360	+0x67	mov dword ptr [edx + 4], edi store removed	other: no difference in the cases of the test
+00ae3360	+0x6a	add eax, 8 constant+4	other: no difference in the cases of the test
+00ae3360	+0x6d	add edx, 8 constant+4	other: no difference in the cases of the test
+00ae3360	+0x71	jne 0x60 turned round	branch: both ways give the same result in the cases of the test
+00ae3360	+0x89	sar ecx, 2 constant+4	division by a constant: the change shows only with large counts
+00ae3360	+0x92	mov dword ptr [edx], edi store removed	other: no difference in the cases of the test
+00ae3360	+0x94	add eax, 4 constant+4	other: no difference in the cases of the test
+00ae3360	+0x97	add edx, 4 constant+4	other: no difference in the cases of the test
+00ae3360	+0x9b	jne 0x90 turned round	branch: both ways give the same result in the cases of the test
+00ae3360	+0xee	jne 0xf4 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x12d	lea ecx, [esp + 0x10] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3c30	+0x142	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x147	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ae3c30	+0x150	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ae3c30	+0x160	mov eax, 0x2aaaaaab constant+4	division by a constant: the change shows only with large counts
+00ae3c30	+0x169	shr eax, 0x1f constant+4	division by a constant: the change shows only with large counts
+00ae3c30	+0x180	jg 0x186 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x18a	jl 0x194 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x18c	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x1a7	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x1b	jg 0x21 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x1d9	jg 0x1df turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x1e3	jl 0x1ed turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x1e5	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x235	mov edx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x245	mov eax, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x25d	jg 0x263 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x267	jl 0x271 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x269	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x27	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x284	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x2b6	jg 0x2bc turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x2c0	jl 0x2ca turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x2c2	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x302	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3c30	+0x317	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x33f	jg 0x345 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x349	jl 0x353 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x34b	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x366	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x398	jg 0x39e turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x3a2	jl 0x3ac turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x3a4	cmp edx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x422	jg 0x428 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x42c	jl 0x436 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x42e	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x47e	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x490	mov eax, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x4ac	jg 0x4b2 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x4b6	jl 0x4c0 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x4b8	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x4d3	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x507	jg 0x50d turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x511	jl 0x51b turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x513	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x56c	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x596	jg 0x59c turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x5a0	jl 0x5aa turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x5a2	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x5bd	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x5f1	jg 0x5f7 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x5fb	jl 0x605 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x5fd	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x64b	mov dword ptr [esp + 0x30], ebx stack+4	store into a word that is written again or not read in the cases of the test
+00ae3c30	+0x64b	mov dword ptr [esp + 0x30], ebx store removed	other: no difference in the cases of the test
+00ae3c30	+0x656	mov ecx, dword ptr [esi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0x680	jg 0x686 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x68a	jl 0x694 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x68c	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x6a7	and ecx, 3 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00ae3c30	+0x6db	jg 0x6e1 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x6e5	jl 0x6ef turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x6e7	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x70	jg 0x76 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x739	jg 0x73f turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x743	jl 0x74d turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x745	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x798	jg 0x79e turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x7a2	jl 0x7ac turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x7a4	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x7c	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x80f	jg 0x815 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x819	jl 0x823 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x81b	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x86c	cmp esi, dword ptr [edi + 8] offset+4	limit of a comparison: no case of the test lies between the two values
+00ae3c30	+0x86f	je 0x88e turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0x88e	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00ae3c30	+0x892	lea eax, [esp + 0x2c] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3c30	+0x8a4	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3c30	+0x8ad	lea ecx, [esp + 0x28] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ae3c30	+0x8b1	mov byte ptr [edi + 0xd], 1 constant+4	store into a word that is written again or not read in the cases of the test
+00ae3c30	+0x8d0	mov edx, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+00ae3c30	+0xe1	jg 0xe7 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0xeb	jl 0xf5 turned round	branch: both ways give the same result in the cases of the test
+00ae3c30	+0xed	cmp ecx, 0x7fffffff constant+4	limit of a comparison: no case of the test lies between the two values
+00b891b0	+0x117	mov dword ptr [esp + 0x1c], eax stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x117	mov dword ptr [esp + 0x1c], eax store removed	other: no difference in the cases of the test
+00b891b0	+0x11b	mov dword ptr [esp + 0x20], eax store removed	other: no difference in the cases of the test
+00b891b0	+0x322	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x322	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x33f	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x343	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x347	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x347	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x3a7	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x3a7	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x3c4	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x3c8	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x3cc	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x3cc	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x3dd	test byte ptr [ecx + 0x60], 0x40 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00b891b0	+0x428	mov dword ptr [esi + 0x18c], ebx store removed	other: no difference in the cases of the test
+00b891b0	+0x440	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x440	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x45d	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x461	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x465	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x465	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x4cd	mov dword ptr [esi + 0x18c], ebx store removed	other: no difference in the cases of the test
+00b891b0	+0x4e5	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x4e5	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x502	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x506	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x50a	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x50a	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x558	mov dword ptr [esi + 0x19c], ebx store removed	other: no difference in the cases of the test
+00b891b0	+0x570	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x570	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x58d	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x591	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x595	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x595	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x5f5	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x5f5	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x612	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x616	mov edi, 0 address+4	other: no difference in the cases of the test
+00b891b0	+0x61b	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x61f	mov dword ptr [esp + 0x18], edi stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x61f	mov dword ptr [esp + 0x18], edi store removed	other: no difference in the cases of the test
+00b891b0	+0x669	mov dword ptr [esi + 0x1ac], ebx store removed	other: no difference in the cases of the test
+00b891b0	+0x681	mov dword ptr [esp + 0x18], 0 stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x681	mov dword ptr [esp + 0x18], 0 store removed	other: no difference in the cases of the test
+00b891b0	+0x69e	push 1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00b891b0	+0x6a2	lea ecx, [esp + 0x24] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00b891b0	+0x6a6	mov dword ptr [esp + 0x18], edi stack+4	store into a word that is written again or not read in the cases of the test
+00b891b0	+0x6a6	mov dword ptr [esp + 0x18], edi store removed	other: no difference in the cases of the test
+00b8b5b0	+0x8	test byte ptr [esp + 8], 1 constant+4	bit test or mask: the added bit has the same state in the cases of the test
+00c4aeb0	+0x6	push -1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+00c4aeb0	+0xc4	mov dword ptr [esp + 0x18], 0xffffffff constant+4	store into a word that is written again or not read in the cases of the test
+00c4aeb0	+0xc4	mov dword ptr [esp + 0x18], 0xffffffff store removed	other: no difference in the cases of the test
+00c4aeb0	+0xd1	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ed83c0	+0x194	lea eax, [esp + 0x13] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+00ed83c0	+0x1a3	mov byte ptr [esp + 0x1b], bl stack+4	store into a word that is written again or not read in the cases of the test
+00ed83c0	+0x1a3	mov byte ptr [esp + 0x1b], bl store removed	other: no difference in the cases of the test
+00ed83c0	+0x1ac	mov ecx, dword ptr [edi + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01215d7a	+0x6	push -1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+01215d7a	+0xc4	mov dword ptr [esp + 0x18], 0xffffffff constant+4	store into a word that is written again or not read in the cases of the test
+01215d7a	+0xc4	mov dword ptr [esp + 0x18], 0xffffffff store removed	other: no difference in the cases of the test
+01215d7a	+0xd1	lea ecx, [esp + 0x20] stack+4	address of a stack object: an empty tag, or the word beside it holds the same or nothing reads it
+01216410	+0x0	push -1 constant+4	argument: any value but 0 counts as true, or the function bound in the test does not look at it
+01216410	+0x1c	mov dword ptr [esp + 0x10], ebx store removed	other: no difference in the cases of the test
+01216410	+0x329	mov ecx, 8 constant+4	other: no difference in the cases of the test
+01216410	+0x35d	mov ecx, 8 constant+4	other: no difference in the cases of the test
+01216410	+0x391	mov ecx, 8 constant+4	other: no difference in the cases of the test
+01216410	+0x400	mov dword ptr [esi], edi store removed	other: no difference in the cases of the test
+01216410	+0x402	mov edi, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x405	mov dword ptr [esi + 4], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x405	mov dword ptr [esi + 4], edi store removed	other: no difference in the cases of the test
+01216410	+0x408	mov edi, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x40b	mov dword ptr [esi + 8], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x40b	mov dword ptr [esi + 8], edi store removed	other: no difference in the cases of the test
+01216410	+0x40e	mov edi, dword ptr [edx + 0xc] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x411	mov dword ptr [esi + 0xc], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x411	mov dword ptr [esi + 0xc], edi store removed	other: no difference in the cases of the test
+01216410	+0x44f	mov dword ptr [esi], edi store removed	other: no difference in the cases of the test
+01216410	+0x451	mov edi, dword ptr [edx + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x454	mov dword ptr [esi + 4], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x454	mov dword ptr [esi + 4], edi store removed	other: no difference in the cases of the test
+01216410	+0x457	mov edi, dword ptr [edx + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x45a	mov dword ptr [esi + 8], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x45a	mov dword ptr [esi + 8], edi store removed	other: no difference in the cases of the test
+01216410	+0x45d	mov edi, dword ptr [edx + 0xc] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x460	mov dword ptr [esi + 0xc], edi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x460	mov dword ptr [esi + 0xc], edi store removed	other: no difference in the cases of the test
+01216410	+0x49c	mov dword ptr [edx], esi store removed	other: no difference in the cases of the test
+01216410	+0x49e	mov esi, dword ptr [eax + 4] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x4a1	mov dword ptr [edx + 4], esi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x4a1	mov dword ptr [edx + 4], esi store removed	other: no difference in the cases of the test
+01216410	+0x4a4	mov esi, dword ptr [eax + 8] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x4a7	mov dword ptr [edx + 8], esi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x4a7	mov dword ptr [edx + 8], esi store removed	other: no difference in the cases of the test
+01216410	+0x4aa	mov esi, dword ptr [eax + 0xc] offset+4	load: the neighbouring word holds the same value or the value is not used in the cases of the test
+01216410	+0x4ad	mov dword ptr [edx + 0xc], esi offset+4	store into an object: the word is written again behind it or not read in the cases of the test
+01216410	+0x4ad	mov dword ptr [edx + 0xc], esi store removed	other: no difference in the cases of the test

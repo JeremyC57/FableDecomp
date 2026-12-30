@@ -1,0 +1,11 @@
+== main 29 Dec 23:24, three points of C_ONE_03
+1. NO MAY line for 00a42af0 and 00af40b0; the two lines leave HOME_CHANGE.tsv. "Inline, because landed rows hold pick-any copies" is no evidence. FableWin.pdb: CLipSyncDataBankEntry::CData::Sizeof = lib_lipsync_data_bank.cpp 425-430; NParticleEngine::CParticleSystem::PreparePrimitives = particle_system.cpp 282-291. Both .cpp: ordinary, strong. Always ask srclines.py (FableWin) BEFORE a home is called inline.
+   Cure 00af40b0: 00aee560 (CParticleEmitter::PreparePrimitives, another .cpp) must only DECLARE it; HEAD writes it out as inline noinline. Joins the kit with its thin rows 00af0880 00af08d0. Measure first with the declaration alone; if the bytes differ, tell main what differs, no other device.
+   Cure 00a42af0: 00a43df0 (GFContainerSizeof<CArray<CLipSyncDataBankEntry>>) expands it because both stand in lib_lipsync_data_bank.cpp. One file: ordinary (not inline) definition of CData::Sizeof in the file of 00a43df0, 00a42af0 a thin row of it (or the other way round), OPTION_S line. The name itself is right (offsets +0x1c, +0x24, 0x34 checked).
+2. EXPECTED_ADD: 140 lines yes. The 8 moves to catalog_standin NOT: naming_status.py line 1185 counts it as open. 009f8d60 00a23ce0 00a5d4e0 00a61880 00a61a80 00a9a350 00a9d730 00ac0250 get ORACLE_EDITS.tsv lines for the catalog name (as C_NTEXT_8 has for 0048c740 004a88f0), then they move to agree_*. Same look over all other C_ONE kits: no move may end in catalog_standin.
+3. The 15 one-source names: read, ACCEPTED (each instance follows from the landed or proven type of its only user).
+4. C_ONE_01 --model line for 00864250: yes, as C_HEROEXP_1; one README sentence.
+== main: A has put 00661720 and 00668a80 on the MAY list (C_ONE_15); the caller 0x00665B5A (row 00665860) takes the new name in the same kit.
+== main 29.12 23:50: the four changed texts read from lanes/CB1/v12/one03/src (the three of 23:49 are NOT yet in names1/in/C_ONE_03/src: copy them there, else a rebuild takes the old ones): 00b919c0 (Inline-budget, README line), 00a7dda0, 00a792e0, 00b9bcc0: YES.
+--model lines for 009fc150, 00a43df0, 00aee560: YES (no pair respelt; each only gains or loses another function; leafeq must prove the unchanged own function of all three; one README sentence).
+v12/one03/src/compiled is a stray folder: look at it, it must not reach the stage.

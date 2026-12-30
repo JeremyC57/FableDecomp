@@ -1,0 +1,7 @@
+address	test	why
+008b0d10	as at HEAD	the test holds a model of the function; NAME_ONLY: 1 names changed
+0098f0e0	as at HEAD, with the new name	the test holds a model of the function; NAME_ONLY: 3 names changed
+0098f370	as at HEAD, with the new name	the test holds a model of the function; NAME_ONLY: 3 names changed
+00cfee30	as at HEAD	the test holds a model of the function; NAME_ONLY: 1 names changed
+00d3a9b0	as at HEAD	the test holds a model of the function; NAME_ONLY: 1 names changed
+00d3ace0	as at HEAD, with the new name	the test holds a model of the function; NAME_ONLY: 3 names changed
