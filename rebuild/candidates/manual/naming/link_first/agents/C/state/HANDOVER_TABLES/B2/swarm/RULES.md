@@ -251,3 +251,6 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - **A name of an unnamed namespace with two homes** (GetPActionAnimSet: 00693250, 008f4aa0): mknames.py says NOT BOUND; read the call in Fable.exe and write the line into names_here.tsv and names_open.tsv by hand, with one README sentence.
 
 - **C, 30 Dec 18:34 (dry pass):** no @@..@@ place left in the README; orphan search over ALL taken-away names, old self names included (orphan3d.sh).
+
+- **RESIDUAL_OK and delete lines (30 Dec, made exact):** respell_batch.py writes both for most retired names and that is fine (landed kits have it). It stops step 3d only when landed rows OUTSIDE the kit still carry the name: then the delete line needs a NOHOME_BOOK line, or the delete line goes. The dry pass of orphan3d.sh on the BUILT tables decides.
+- **Before the hand-back, read the new text for leftovers of scripts:** a lone `#`, an empty private:/public: pair, a comment line that lost its declaration, words like "label unverified" on a name that the kit proves.

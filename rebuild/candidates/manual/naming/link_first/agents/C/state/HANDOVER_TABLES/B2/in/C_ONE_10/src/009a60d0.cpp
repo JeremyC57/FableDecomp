@@ -32,9 +32,6 @@
 
 class CDriveManager; class CBankFileAsyncData;
 class CScratchBuffer : public CInitBaseClass { public:
-private:
-    #
-public:
     void Uninitialise();                        // 0x009F4950
 };
 

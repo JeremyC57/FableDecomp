@@ -37,7 +37,6 @@ public:
     CPixelFormat(long r, long g, long b, long a, bool flag) { Initialise(r, g, b, a, flag); }
 };
 class C2DExtentsI { public: long X, Y; C2DExtentsI() { } C2DExtentsI(long x, long y) : X(x), Y(y) { } };
-   // 0x009F3220
 
 class CSurface {                                    // vtable 0x0122F84C, 0x10 bytes
 public:
