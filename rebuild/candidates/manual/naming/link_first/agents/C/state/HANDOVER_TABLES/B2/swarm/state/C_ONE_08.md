@@ -1,5 +1,9 @@
 # C_ONE_08 (30 Dec, 04:42): preparation started, folder swarm/names1c (copy of the pack), W = wt_cd2_t
 
+## 05:50 trials: 176 rows (00675980 is one too), TABLES ok, tests 176 PASS (10 respelled, fixtests.py), exe 172 + 4 (?A0x number only), eqdry STOP 0 (14 rows in leafonly), copyhome 107 hold, local_models OK, newcommits 0
+- Input names1c/in/C_ONE_08 (redo.sh writes it again). Header diffs swarm/hdr/C_ONE_08 (19 headers, one new: CTCMoneyReceiver.h). overlap.py = common rows / headers with the other kits.
+- Running: ahead/full.sh base (pre-check, 6b) in wt_cd2_t; then ahead/eq.sh (readers of the headers, with fable_containers.h and fable_deque.h many).
+
 ## 05:25 all 175 rows at grade 1 or 2 (all.sh -> w/all.chk), local_models OK
 - n.sh writes everything (n1..n8, snapshot w/pre9, n9 = shared containers, n10 = last rows); go.sh / all.sh also copy newhdr/ (new header CTCMoneyReceiver.h) into the stage.
 - Rows that joined: 005e0760 00632b30 0065e8b8 006b7c10 006566c3 0065605f 005e3170 (claims).

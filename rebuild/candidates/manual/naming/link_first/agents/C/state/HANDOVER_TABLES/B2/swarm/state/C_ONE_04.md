@@ -10,3 +10,4 @@
 - 05:05 message of C (04:47): localm.sh + eqdry.py before hand-back; n6.py = local_models STOPs (two NEW headers in newhdr/: engine/CWaterSeaGenerator.h, libpk/CRACBuffer.h; go.sh copies them after hdrmin)
 - 05:07 RULING of C: local_models.py must end OK, no exception: shared header with switch; twice needed = once in the header; else the file leaves the kit (HEAD text, home and callers together, note row, flags, lengths)
 - 05:16 localm OK (3 REVIEW), eqdry: 7 rows leafonly (w/leafonly.keep). next: two4.sh pre-check
+- 05:57 PRECHECK_PASS (206 moves, EXPECTED_ADD 163, RESIDUAL_ADD 1); equiv_check on 3584 readers: 0 differ. next: run6b, pk5, class tables, drypass, README
