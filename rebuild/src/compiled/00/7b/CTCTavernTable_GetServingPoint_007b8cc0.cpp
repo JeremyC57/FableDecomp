@@ -15,6 +15,7 @@
 #define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_GETNAME
 #define FABLE_RETAIL_CTCTAVERNTABLE_FULL_LAYOUT
 #define FABLE_RETAIL_TAVERN_SERVING_PASS29
+#define FABLE_RETAIL_CTCTAVERNTABLE_GETSEATSTATE
 #define FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS_STATTYPE_PASS27
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGPHYSICAL
@@ -30,6 +31,12 @@
 #include "engine/CTCTavernTable.h"
 #include "engine/CTCTavernTankard.h"
 
+// 0x007B8570, an ordinary member of this unit (tc_tavern_table.obj) that stands before its user; it is expanded below (SERVE_DRINK). The row 0x007B8570 is a
+// thin row of this file.
+bool CTCTavernTable::GetSeatState(long index)
+{
+    return SeatsCurrentlyUsed.size() > (unsigned long)index ? SeatsCurrentlyUsed[index] : false;
+}
 
 bool CTCTavernTable::GetServingPoint(CThing& thing, C3DVector& pos, CRightHandedSet& rhset, long& action_point_index, long& seat_index,
                                      CThingObject** p_tankard, ServingMode serving_mode, bool occupied)

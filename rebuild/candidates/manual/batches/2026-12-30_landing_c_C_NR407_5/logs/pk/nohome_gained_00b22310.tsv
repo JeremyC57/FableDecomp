@@ -1,0 +1,5 @@
+?Copy@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z
+?Get@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@XZ
+?Get@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QBEPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@XZ
+?ReleaseData@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXXZ

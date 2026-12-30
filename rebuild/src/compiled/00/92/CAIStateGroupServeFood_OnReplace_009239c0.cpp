@@ -1,113 +1,50 @@
-// CAIStateGroup_ServeFood::OnReplace() -- give up the table: release our place at it, and if the creature still carries
+// CAIStateGroup_ServeFood::OnReplace() -- give up the table: free the serving point, and if the creature still carries live food, drop it, kill it and tell the table; then forget the table, the seat and the action point
 // Leaf: ?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// live food, drop it, destroy it and tell the table; then forget the table, place and task slot.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009239C0, length 214 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (two inlined GetInterface lookups, miss paths read the shared never-written
-// slot: type 0xB8 on the table, bit 24 of the dword at +0x34; type 0x46 = CTCCarrying on the creature, bit 6 of +0x28),
-// the table component's place release @ 0x007B9090 (manifest "CTCActionUseAcceptBoast::OnActionUse" is propagated),
-// CTCCarrying::GetThingInPrimarySlot @ 0x006A1440 / RemoveThingFromPrimarySlot @ 0x006A1E00, CThing::Kill(bool) @
-// 0x004C9B80, the table component's served notification @ 0x007B85F0 (manifest "CVillageTaskCarryCrate::
-// AssignCreatureToTask" is propagated).
-// Shape: two out-parameter GetInterface calls in the body share one key/out slot; `= -1` stores share `or eax,-1`.
-// No engine header for this class; PTable +0x18, TaskIndex +0x1c, PlaceIndex +0x44 named descriptively.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-#include "fable_compiler.h"
-class CTCBase;
-class CThing;
-class CWorld;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009239C0, 224 bytes, slot 10 of the vftable 0x0128AA1C.
+// Callees: CVectorMap::LowerBound 0x0040F020 (two expanded GetTC lookups), CTCTavernTable::FreeServingPoint 0x007B9090 and SetFood 0x007B85F0,
+//   CTCCarrying::GetThingInPrimarySlot 0x006A1440 and RemoveThingFromPrimarySlot 0x006A1E00, CThing::Kill 0x004C9B80.
+// Model: engine/CAIStateGroup_ServeFood.h (_VIRTUAL_MODEL) with the shared brain, creature, carrying and table headers; no class of its own.
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTCTAVERNTABLE_SEATS
+#define FABLE_RETAIL_CTCTAVERNTABLE_SETFOOD
+#define FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_VIRTUAL_MODEL
+#include "engine/C3DVector.h"
+#include "engine/CAIStateGroup_ServeFood.h"
+#include "engine/CAIBrain.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTCTavernTable.h"
 
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsStillValid();                // slot 5  (+0x14)
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void InitStateGroup();              // slot 13 (+0x34)
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-struct CTCTable {                               // the interface-0xB8 component
-    unsigned char _pad[0xc];
-    bool Occupied;                              // +0x0c
-    void NotifyFoodServed(long taskIndex, long flags);  // 0x007B85F0
-};
-class CTCCarrying { public:
-    CThing* GetThingInPrimarySlot() const;            // 0x006A1440
-public:
-    CThing* RemoveThingFromPrimarySlot(bool);   // 0x006A1E00
-};
-struct CThingKill {
-};
-
-struct CAIStateGroup_ServeFood : CAIStateGroupBase {
-    unsigned char _pad_0x14[0x4];               // +0x14
-    CThing* PTable;                             // +0x18
-    long TaskIndex;                             // +0x1c
-    unsigned char _pad_0x20[0x24];              // +0x20..+0x43
-    long PlaceIndex;                            // +0x44
-    protected:
-    virtual void OnReplace();
-    public:
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x007B9090 ?FreeServingPoint@CTCTavernTable@@QAEXJ@Z (was ?ReleasePlace@CTCTable@@QAEXJ@Z)
-class CTCTavernTable { public: void FreeServingPoint(long); };
 void CAIStateGroup_ServeFood::OnReplace()
 {
-    if (PTable != 0) {
-        CTCTable* table;
-        PTable->GetTC(TCI_TAVERN_TABLE, &table);
-        reinterpret_cast<CTCTavernTable*>(table)->FreeServingPoint(PlaceIndex);
-        table->Occupied = false;
+    if (Table != 0) {
+        CTCTavernTable* table;
+        Table->GetTC(TCI_TAVERN_TABLE, &table);
+        table->FreeServingPoint(ServeActionPoint);
+        table->BeingServed = false;
         CTCCarrying* carrying;
-        PBrain->PCreature->GetTC(TCI_CARRYING, &carrying);
+        GetCreature().GetTC(TCI_CARRYING, &carrying);
         CThing* food = carrying->GetThingInPrimarySlot();
         if (food != 0 && !food->IsDead()) {
-            carrying->RemoveThingFromPrimarySlot(0);
-            ((CThing*)(((CThingKill*)food)))->Kill(true);
-            table->NotifyFoodServed(TaskIndex, 0);
+            carrying->RemoveThingFromPrimarySlot(false);
+            food->Kill(true);
+            table->SetFood(Seat, 0);
         }
-        TaskIndex = -1;
-        PlaceIndex = -1;
-        PTable = 0;
+        Seat = -1;
+        ServeActionPoint = -1;
+        Table = 0;
     }
 }

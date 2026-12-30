@@ -1,0 +1,9 @@
+# leaf ?Update@CEngineInternalPrimitiveStaticMesh@@UAEXABVCEnginePrimitive@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?PeekMeshBank@CEngineResourceManager@@QBEPBVCMeshDataBank@@W4EMeshBankNo@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?SetOverrideFadeDistance@CEngineInternalPrimitiveBase@@QAEX_N@Z
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+EQ	EQ	00401400	b	pickany	49	49	n	n	??_I@YGXPAXIHP6EX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCEngineMeshEffect@@@@QAEAAV0@ABV0@@Z

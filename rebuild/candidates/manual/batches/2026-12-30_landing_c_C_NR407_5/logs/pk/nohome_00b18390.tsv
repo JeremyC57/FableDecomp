@@ -1,0 +1,13 @@
+??$ReadType@E@CDataInputStream@@QAEEXZ
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??$ReadType@K@CDataInputStream@@QAEKXZ
+??$ReadType@M@CDataInputStream@@QAEMXZ
+??0C3DVector@@QAE@XZ
+??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadEBOOL@CDataInputStream@@QAE_NXZ
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?ReadULONG@CDataInputStream@@QAEKXZ
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z

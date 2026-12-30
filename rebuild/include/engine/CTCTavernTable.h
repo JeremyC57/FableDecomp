@@ -66,12 +66,14 @@ private:
 #ifdef FABLE_RETAIL_TAVERN_SERVING_PASS29
 public:
     enum ServingMode { SERVE_DRINK, SERVE_FOOD, REMOVE_FOOD };
+#ifndef FABLE_RETAIL_CTCTAVERNTABLE_GETSEATSTATE
     bool GetSeatState(long index) {
         FABLE_STATIC_ASSERT_AT(120, offsetof(CTCTavernTable, Tankards) == 0x1c);
         FABLE_STATIC_ASSERT_AT(121, offsetof(CTCTavernTable, SeatsCurrentlyUsed) == 0x34);
         FABLE_STATIC_ASSERT_AT(122, offsetof(CTCTavernTable, NumPeopleSeated) == 0x40);
         FABLE_STATIC_ASSERT_AT(123, offsetof(CTCTavernTable, ActionPointTankardStrlen) == 0x54);
         return SeatsCurrentlyUsed.size() > (unsigned long)index ? SeatsCurrentlyUsed[index] : false; }
+#endif
 #else
     enum ServingMode { SERVING_MODE_0 = 0, SERVING_MODE_1 = 1, SERVING_MODE_2 = 2 };
 #endif
@@ -122,6 +124,16 @@ public:
     // Opt-in (account C, row 0x008A1890 CGameScriptInterface::SetTavernTableAvailableForUse; needs FABLE_RETAIL_CTCTAVERNTABLE_FULL_LAYOUT):
     // ?SetAvailableForUse@CTCTavernTable@@QAEX_N@Z is a function symbol of FableWin.pdb and Ego_d.pdb; expanded at 0x008A18E2. No layout change.
     void SetAvailableForUse(bool available) { AvailableForUse = available; }
+#endif
+#ifdef FABLE_RETAIL_CTCTAVERNTABLE_GETSEATSTATE
+    // Opt-in (rows 0x007B8570, 0x007B8CC0, 0x00967250, 0x0096CFC0): Ego_r.pdb / FableWin.pdb ?GetSeatState@CTCTavernTable@@QAE_NJ@Z, an ordinary
+    // member of tc_tavern_table.obj. Declaration only; it takes the place of the body that FABLE_RETAIL_TAVERN_SERVING_PASS29 has in the class.
+    bool GetSeatState(long seat);                                                                 // 0x007B8570
+#endif
+#ifdef FABLE_RETAIL_CTCTAVERNTABLE_SETFOOD
+    // Opt-in (rows 0x007B85F0, 0x009236C0, 0x009239C0, 0x0096CFC0): Ego_r.pdb / FableWin.pdb ?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z,
+    // out of line in retail. Declaration only.
+    void SetFood(long seat, CThingObject* food);                                                  // 0x007B85F0
 #endif
 #ifdef FABLE_RETAIL_CTCTAVERNTABLE_GETSEAT
     // Retail opt-in (wf12, row 0x0096CB40 CAIStateGroup_EatAtTable::GetSeat): Ego_r.pdb / FableWin.pdb

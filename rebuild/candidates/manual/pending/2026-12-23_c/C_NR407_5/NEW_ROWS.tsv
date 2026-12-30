@@ -1,0 +1,3 @@
+address	module	name	length	bytes	source	test	pass	flags	compiler	manifest
+0075f6a0	CArray<C3DVector>	CArray	19	8b44240456508bf1e86311f9ff8bc65ec20400	00/75/CArray_CArray_0075f6a0.cpp	00/75/CArray_CArray_0075f6a0_test.cpp	0075f6a0_TEST PASS	/Gr		add
+00b15bb0	CArray<C3DVector>	operator=	19	8b44240456508bf1e8135dc4ff8bc65ec20400	00/b1/CArray_operator_00b15bb0.cpp	00/b1/CArray_operator_00b15bb0_test.cpp	00b15bb0_TEST PASS			add

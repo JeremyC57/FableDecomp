@@ -1,0 +1,7 @@
+??$GetInterface@VCTCCreatedEntity@@@CThing@@QAE_NPAPAVCTCCreatedEntity@@J@Z
+??$GetInterface@VCTCOwnedEntity@@@CThing@@QAE_NPAPAVCTCOwnedEntity@@J@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?SetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

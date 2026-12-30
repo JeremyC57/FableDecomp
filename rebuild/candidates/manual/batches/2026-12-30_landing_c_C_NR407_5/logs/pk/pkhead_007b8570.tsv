@@ -1,0 +1,3 @@
+# leaf ?CTCInventoryBase_GetSelectedCategory@@YIEPAUCTCInventoryBase@@HI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@CategoryVec@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?at@CategoryVec@@QBEEI@Z

@@ -1,0 +1,9 @@
+??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroExperience@@@Z
+??$PeekTC@$$CBVCTCHeroStats@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCHeroStats@@@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ

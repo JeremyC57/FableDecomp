@@ -12860,7 +12860,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005f9e36	Add	CVectorMap<long,long>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted									
 005f9e60	operator[]	std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent *, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>	__thiscall	long *	2	map<NUISystem::CManager::EUsedKeys,long,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys_const_,long>_>_> *,EUsedKeys *	1	yes	accepted									
 005f9ea5	operator[]	std::map<EHeroAbility, NUISystem::CComponent *, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent *>>>	__thiscall	long *	2	map<NUISystem::CManager::EUsedKeys,long,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys_const_,long>_>_> *,EUsedKeys *	1	yes	accepted									
-005f9eea	Add	CVectorMap<long,long>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted									
+005f9eea	Insert	CVectorMap	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted									
 005f9f14	~vector	std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005f9f14.cpp
 005f9f37	StdList_Dtor_005f9f37	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005f9f37.cpp
 005f9f5a	operator=	std::vector<CDefPointer<const CHeroAbilityDef> >	unknown	undefined	0		0	yes	accepted									
@@ -20589,7 +20589,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00764c90	CCountedPointer_Release_00764c90	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\76\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00764c90.cpp
 00764d10	erase	std::vector<CCountedPointer<NShape::CShape>, std::allocator<CCountedPointer<NShape::CShape>>>	__thiscall	void	1	CScriptBase *	1	yes	accepted									
 00764e50	ScalarDeletingDestructor_CBufferOwner_00764e50	_unattributed	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
-00764e90	Copy_CElement12_0075b8d0_00764e90	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00764e90	__copy	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00764ee0	__destroy_aux<CCountedPointer<NShape::CSubdivisionTriangle>*>	std	__fastcall	void	4	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00764f60	UpdateSubdivisions	NShape::CShape	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00764f70	~CShape	NShape::CShape	__thiscall	void	1	CEngineScreenEffectDisplacementRenderer *	1	yes	accepted									
@@ -22283,10 +22283,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007b8460	__copy<CIntelligentPointer<CThingObject> *, CIntelligentPointer<CThingObject> *, int>	std	unknown	undefined	0		0	yes	accepted									
 007b84c0	__copy_backward	std	unknown	undefined	0		0	yes	accepted									
 007b8530	SetSeatState	CTCTavernTable	unknown	undefined	0		0	yes	accepted									
-007b8570	GetSelectedCategory	NInventory::CTCInventoryBase	__thiscall	CCategory *	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CTCInventoryBase_GetSelectedCategory_007b8570.cpp
+007b8570	GetSeatState	CTCTavernTable	__thiscall	CCategory *	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7b\CTCInventoryBase_GetSelectedCategory_007b8570.cpp
 007b8590	GetTankard	CTCTavernTable	__thiscall	CThingObject *	2	CTCTavernTable *,long	1	yes	accepted									
 007b85c0	GetFood	CTCTavernTable	__thiscall	CThingObject *	2	CTCTavernTable *,long	1	yes	accepted									
-007b85f0	SetOccupant	CSeatTable_007b85f0	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+007b85f0	SetFood	CTCTavernTable	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 007b8680	GetTankardName	CTCTavernTable	__thiscall	CCharString	1	CTCTavernTable *	1	yes	accepted									
 007b8710	CTCTavernTable	CTCTavernTable	__thiscall	undefined	2	CTCTavernTable *,CThing *	0	yes	accepted									
 007b8840	GetSeat	CTCTavernTable	__thiscall	bool	7	CTCTavernTable *,CThing *,C3DVector *,CRightHandedSet *,long *,long *,CCharString *	1	yes	accepted									
@@ -40794,7 +40794,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b206b0	OffsetSplinePositions	CSplineRandomOffsetData	__thiscall	void	1	CSplineRandomOffsetData *	1	yes	accepted									
 00b209c0	GetApproximateSplineLength	NParticleEngine::CPSCSplineBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00b20b10	WriteToFile	CSplinePosParamData	__thiscall	void	3	C3DMeshFileUniqueVerticesChunk *,CDataOutputStream *,CChunkedFileSaver *	1	yes	accepted									
-00b20b60	CopyFrom	CSplineData_00b20b60	__thiscall	CSimVoice *	2	CSimVoice *,CSimVoice *	1	yes	accepted									
+00b20b60	Copy	NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData	__thiscall	CSimVoice *	2	CSimVoice *,CSimVoice *	1	yes	accepted									
 00b20ba0	Update	CSplinePosParamData	__thiscall	void	3	CSplinePosParamData *,CParticleUpdateParameters<unsigned_long,unsigned_long> *,CCardinalSpline *	1	yes	accepted									
 00b20d30	GetClosestParameterisedControlPoints	NParticleEngine::CPSCSplineBase::CSplinePosParamData	__thiscall	bool	8	CSplinePosParamData *,CParticleUpdateParameters<unsigned_long,unsigned_long> *,long,long,C3DVector *,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00b20fd0	GetPointAtPos	NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData	__thiscall	void	4	CSplineRandomOffsetData *,C3DVector *,float,float	1	yes	accepted									
@@ -42820,7 +42820,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00bcd7c0	~CEnginePrimitiveManagerTrailsBase_00bcd7c0	CEnginePrimitiveManagerTrailsBase_00bcd7c0	__thiscall	void *	2	CEnginePrimitiveManagerSpriteTrails *,uint	1	yes	accepted									
 00bcd850	CopyBackward_CElement12_0075b8d0_00bcd850	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00bcd8a0	__uninitialized_copy<CArray<C3DVector>*,CArray<C3DVector>*>	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00bcd8f0	Fill_CElement12_0075b8d0_00bcd8f0	_global	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
+00bcd8f0	fill	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 00bcd920	uninitialized_fill_n<CArray<C3DVector>*,unsigned int,CArray<C3DVector> >	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00bcd950	Copy_CElement12_0075b8d0_00bcd950	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00bcd9a0	ScalarDeletingDestructor_CBufferOwner_00bcd9a0	_unattributed	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
@@ -59012,3 +59012,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00af1d70	std::__copy_ptrs	std	unknown	undefined	0		0			discovered	function_partition							
 00af1e50	std::vector<NParticleEngine::CParticleEmitterInfo>::erase	std::vector<NParticleEngine::CParticleEmitterInfo>	unknown	undefined	0		0			discovered	function_partition							
 00af1fd0	std::vector<NParticleEngine::CParticleEmitterInfo>::clear	std::vector<NParticleEngine::CParticleEmitterInfo>	unknown	undefined	0		0			discovered	function_partition							
+0075f6a0	CArray<C3DVector>::CArray	CArray<C3DVector>	unknown	undefined	0		0			discovered	function_partition							
+00b15bb0	CArray<C3DVector>::operator=	CArray<C3DVector>	unknown	undefined	0		0			discovered	function_partition							

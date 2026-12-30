@@ -1,0 +1,43 @@
+orphan check: 38 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13468 live self addresses added)
+orphan check: 38 symbols lose their last address
+orphan check: 41319 landed candidate objects
+orphan check: preprocessor cache 44694 hits, 485 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41227 hits (3860 of them thin rows read from their unit), 92 compiled ($S/orphan_cache)
+  ??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEAAV012@ABV012@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Add@CVectorMap_005f9eea@@QAEXABJ0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyFrom@CSplineData_00b20b60@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy_CElement12_0075b8d0_00764e90@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Fill_CElement12_0075b8d0_00bcd8f0@@YIXPAUCElement12_0075b8d0@@0ABU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSeatTaken@CTCSeatTable@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsSeatValid@CTCTavernTable@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEPAU?$pair@JJ@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThing@@PBVC3DVector@@PAV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThingObject@@PBVC3DVector@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyFoodServed@CTCTable@@QAEXJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@?$CCountedPointer@UCLightInfo@@@@QAEXPAUCLightInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveLine@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSprite@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSpriteTrail@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveStaticMesh@@QAEXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOccupant@CSeatTable_007b85f0@@QAEXJPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetOccupant@CTCSeatTable@@QAEXJPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Abilities@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Experience@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Magic@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Map@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Stats@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Trade@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPDef@CTCInventoryBase_Weapons@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_fill_insert@CSpriteTrailVector@@QAEXPAUCSpriteTrailEntry@@KABU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@?$vector@U?$pair@JJ@@@@QAEPAU?$pair@JJ@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@PAU2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@U?$pair@JJ@@@@QAEXABU?$pair@JJ@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@CLongPairVector_005f9eea@@QAEXABUSLongPair_005f9eea@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CArray@VC3DVector@@@@QAEXIABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CSpriteTrailVector@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@CVector3D@@QAEXIABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

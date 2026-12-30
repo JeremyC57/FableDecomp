@@ -1,44 +1,32 @@
-// CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant) -- point the seat's intelligent pointer (element of the vector at +0x28) at the occupant
+// CTCTavernTable::SetFood(long seat, CThingObject* food) -- point the seat's intelligent pointer (element of Food) at the food
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B85F0, length 78 bytes. `ret 8`.
-// Leaf: SetOccupant
+// Leaf: ?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10, SetPItem @ 0x00A01B90 (twice), GetPItem @ 0x00A01B50, dtor @ 0x00A01C10.
-// The catalog label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated: `this` reads +0x28, past the 0x20-byte
-// CVillageTaskCarryCrate; the callers are CAIStateGroup_ServeFood::Update (0x009236C0, three calls) and
-// CAIStateGroup_EatAtTable::OnReplace (0x0096CFC0), e.g. `SetOccupant(seat, 0)` -- a table's seat list, so the class is descriptive.
-// Shape: the temporary CIntelligentPointer (vtable 0x0125A858) is built first; the vector's start pointer is loaded into esi
+// Identity: Ego_r.pdb (0x007B75C0) and FableWin.pdb (0x026F20D0); callers CAIStateGroup_ServeFood::Update 0x009236C0 and OnReplace 0x009239C0,
+// CAIStateGroup_EatAtTable::OnReplace 0x0096CFC0, e.g. `SetFood(seat, 0)`. The catalogue's "CVillageTaskCarryCrate::AssignCreatureToTask" is a wrong label.
+// Layout: engine/CTCTavernTable.h, Food +0x28 (vector<CIntelligentPointer<CThingObject> >).
+// Shape: the temporary CIntelligentPointer<CThingObject> (vtable 0x0125A858) is built first; the vector's start pointer is loaded into esi
 // BEFORE GetPItem and the index scaled AFTER it (`lea ecx,[esi+ecx*8]`): STLport `operator[]` as `*(begin() + n)` with an
 // inline begin() (a raw pointer member folds the address before the call).
-class CThing;
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCTAVERNTABLE_FULL_LAYOUT
+#define FABLE_RETAIL_CTCTAVERNTABLE_SETFOOD
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCTavernTable.h"
 
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                        // +0x04
-    CBaseIntelligentPointer();              // 0x00A01B10
-    CBaseObject* GetPItem() const;               // 0x00A01B50
-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() {}
-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-struct COccupantVector {                            // STLport vector<CIntelligentPointer<CThing> >
-    CIntelligentPointer* _M_start;
-    CIntelligentPointer* _M_finish;
-    CIntelligentPointer* _M_end_of_storage;
-    CIntelligentPointer* begin() { return _M_start; }
-    CIntelligentPointer& operator[](long n) { return *(begin() + n); }
-};
-struct CSeatTable_007b85f0 {
-    unsigned char        _pad00[0x28];
-    COccupantVector      m_occupants;               // +0x28
-    void SetOccupant(long seat, CThing* occupant);
-};
-void CSeatTable_007b85f0::SetOccupant(long seat, CThing* occupant)
+void CTCTavernTable::SetFood(long seat, CThingObject* food)
 {
-    m_occupants[seat] = CIntelligentPointer(occupant);
+    Food[seat] = CIntelligentPointer<CThingObject>(food);
 }

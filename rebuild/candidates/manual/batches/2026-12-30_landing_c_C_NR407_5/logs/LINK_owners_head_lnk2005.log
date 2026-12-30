@@ -1,0 +1,1 @@
+00640e60.obj : error LNK2005: "public: void __thiscall CTCLight::SetOverridden(bool)" (?SetOverridden@CTCLight@@QAEX_N@Z) already defined in 00640df0.obj

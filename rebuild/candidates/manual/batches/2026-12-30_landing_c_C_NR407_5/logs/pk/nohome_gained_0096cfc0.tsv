@@ -1,0 +1,5 @@
+??$GetTC@VCTCTavernTable@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTavernTable@@@Z
+??A?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEAAPAVCThingAICreature@@I@Z
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?begin@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEPAPAVCThingAICreature@@XZ

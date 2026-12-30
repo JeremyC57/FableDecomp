@@ -1,0 +1,9 @@
+??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z
+?GetGraphicBank@CEngineResourceManager@@QAEPAVCGraphicDataBank@@W4EGraphicBankNo@@@Z
+?GetHeight@CGraphicInfoFrame@@QBEKXZ
+?GetWidth@CGraphicInfoFrame@@QBEKXZ
+?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z
+?PeekGraphicHeader@CGraphicInfo@@QBEABVCGraphicHeader@CGraphicDataBank@@XZ
+?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z
+?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z
+?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ

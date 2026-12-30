@@ -8,6 +8,7 @@
 //   array at +0x28) -- the bank model of the landed CEngineInternalPrimitiveLine::Update 0x00BC7F70.
 // Layout: base = engine/CEngineInternalPrimitiveBase.h (EnginePrimitiveFlags +0x0c, Alpha +0x27); the sprite fields follow the
 //   PDB CEngineInternalPrimitiveSprite (WorldPos +0x48 .. bitfield byte +0x84) / CEnginePrimitiveSprite (WorldPos +0x0c .. Offset +0x40).
+// Model: engine/CEngineInternalPrimitiveSprite.h (_VIRTUAL_MODEL) and engine/CEnginePrimitiveSprite.h; no class of its own.
 // Shape: the six flag-word bits are plain `bool`-valued bitfield assignments after `IsParticle = true` (VC7.1 merges them into
 //   one byte RMW as retail); the frame getter is the landed bank model with a frame index; every offset branch shares the tail call.
 // NF46 (round 7): the 0x01436E98 stand-in CEngineGlobal_01436e98 / g_pEngine_01436e98 is NEngineInternal::GPResourceManager
@@ -18,6 +19,8 @@
 //   The frame size is FableWin.pdb CGraphicInfoFrame::GetWidth / GetHeight (inline, unsigned long; FABLE_RETAIL_CGRAPHICINFO_PASS22_SPRITE bodies).
 //   FITTED: retail converts it signed (0x00BAD85F `movzx ; mov [esp+18h] ; fild dword`), so the quotient divides by `(float)(long)GetWidth()`;
 //   a plain unsigned long conversion emits the 2^32-correction form (the landed row read the unsigned short header word directly).
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEDEFAULTS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETFADEDISTANCEWITHGAMEPRIMITIVEDEFAULTS
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER
 #define FABLE_RETAIL_CENGINERESOURCEMANAGER_GETGRAPHICBANK
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
@@ -40,34 +43,12 @@
 #include "engine/CGraphicDataBank.h"
 #include "engine/CGraphicInfo.h"
 #define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // the polymorphic PDB base: Update is its slot 5 (GEN5, GEN_GDEL_2), as in 0x00BAD8A0
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETCHILDPRIMITIVE_ORDER
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVESPRITE_VIRTUAL_MODEL
 #include "engine/CEngineInternalPrimitiveBase.h"
 
-#include "engine/C3DVector.h"
-class C2DVector { public: float X, Y; };
-class CRGBColour { public: unsigned char B, G, R, A; };
-
-class CEnginePrimitive {                           // PDB, 12 bytes
-public:
-    long          Type;
-    long          InterpolationSet;
-    unsigned long ThemeChannelDesc;
-};
-
-class CEnginePrimitiveSprite : public CEnginePrimitive {   // PDB, 72 bytes
-public:
-    C3DVector      WorldPos;                       // +0x0c
-    unsigned long  BankIndex;                      // +0x18
-    unsigned long  Frame;                          // +0x1c
-    float          SizeX;                          // +0x20
-    float          SizeY;                          // +0x24
-    float          FadeStart;                      // +0x28
-    float          Angle;                          // +0x2c
-    CRGBColour     Colour;                         // +0x30
-    unsigned short Flags;                          // +0x34
-    long           BlendMode;                      // +0x38
-    long           BlendOp;                        // +0x3c
-    C2DVector      Offset;                         // +0x40
-};
+#include "engine/CEngineInternalPrimitiveSprite.h"
+#include "engine/CEnginePrimitiveSprite.h"
 
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 FABLE_FORCEINLINE const CGraphicInfo* CGraphicDataBank::PeekGraphic(unsigned long index) const
@@ -90,31 +71,6 @@ enum {
     SPRITE_LIT             = 0x080,
     SPRITE_MODULATE_2X     = 0x100,
     SPRITE_NO_ZBUFFER      = 0x200
-};
-
-class CEngineInternalPrimitiveSprite : public CEngineInternalPrimitiveBase { public:
-    C3DVector     WorldPos;                        // +0x48
-    unsigned long BankIndex;                       // +0x54
-    void*         Texture;                         // +0x58
-    unsigned long Frame;                           // +0x5c
-    float         SizeX;                           // +0x60
-    float         SizeY;                           // +0x64
-    float         OffsetFactorX;                   // +0x68
-    float         OffsetFactorY;                   // +0x6c
-    float         BSphereRadius;                   // +0x70
-    float         Angle;                           // +0x74
-    long          BlendMode;                       // +0x78
-    long          BlendOp;                         // +0x7c
-    CRGBColour    Colour;                          // +0x80
-    unsigned char Modulate2X : 1;                  // +0x84
-    unsigned char Lit : 1;
-    unsigned char Sprite3D : 1;
-    unsigned char RotateAroundCentre : 1;
-    unsigned char RotateAroundZAxis : 1;
-    unsigned char IsParticle : 1;
-    unsigned char ZBuffer : 1;
-    void SetFadeDistanceWithGamePrimitiveDefaults(float distance);   // 0x00B8FD40
-    void Update(const CEnginePrimitive& primitive, unsigned long flags);
 };
 
 void CEngineInternalPrimitiveSprite::Update(const CEnginePrimitive& primitive, unsigned long flags)

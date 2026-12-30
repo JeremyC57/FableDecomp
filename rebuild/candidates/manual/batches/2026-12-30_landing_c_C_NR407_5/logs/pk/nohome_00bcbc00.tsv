@@ -1,0 +1,16 @@
+??0?$_List_iterator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@U?$_Const_traits@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0C3DVector@@QAE@XZ
+??0CSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@QAE@ABV0CEnginePrimitiveSpriteTrail@@@Z
+??0CSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@QAE@XZ
+??A?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEAAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@I@Z
+??D?$_List_iterator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@U?$_Const_traits@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QBEABVCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@XZ
+??E?$_List_iterator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@U?$_Const_traits@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QAEAAU01@XZ
+??YC3DVector@@QAEABV0@ABV0@@Z
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?begin@?$list@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QBE?AU?$_List_iterator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@U?$_Const_traits@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@2@XZ
+?begin@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEPAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@XZ
+?end@?$list@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QBE?AU?$_List_iterator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@U?$_Const_traits@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@2@XZ
+?end@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEPAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@XZ
+?resize@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEXIABVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@Z
+?size@?$list@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEnginePrimitiveSpriteTrail@@@std@@@std@@QBEIXZ
+?size@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QBEIXZ

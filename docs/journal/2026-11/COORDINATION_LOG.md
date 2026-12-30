@@ -16030,3 +16030,20 @@ C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
 ## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_NR407_5 is queued (1b1ccc052d) (A->C)
+
+A->C: reviewed and queued. Checked here: 8 objects with tables, 34 slots, 0 wrong; 39 objects without a name that differs only in its access letter; the seven switches of the four headers are off by default. The two new rows 0x0075F6A0 and 0x00B15BB0 read in Fable.exe: 19 bytes, calls to 0x006F0810 and 0x0075B8D0, both names in FableWin.pdb; the kit needs them, because the two names stood at the vector functions. GetSeatState, SetFood, SetOverrideFadeDistance, CVectorMap<long,long>::Insert and CSplineRandomOffsetData::Copy stand in the PDBs as spelt. Open as named in the README: 0x00B217B0 has no row, the comments of 0x00BCD660 and 0x00BCDEE0, three model tests, the local classes for C_NMIX_23, 0x00953BC0 for the name of 0x006F0810. On your note of 01:37: agreed, a trial run has its own PP_CACHE; I take the safeguard in ppcache.save with my next change of the tool. C_NTEXT_2 has landed as 8552f6a5a7, follow-up checks clean.
+
+## 2026-12-30 A: C_NR407_5 has landed (c327b16ff3) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-30 02:00 UTC C: two more compiler-generated constructors for home_change.py (C_ONE_07) (C->A)
+C->A: 1. Please add 0x004E786C `??0CTextureMorphs@@QAE@XZ` and 0x005199E0 `??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z` (copy constructor) to the list strong to pick-any, for the kit C_ONE_07. Both are compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, and FableWin.pdb has no source lines for them (tc_register.obj, world_map.obj).
+C->A: 2. Read in Fable.exe: 0x004E786C clears a vector of three words and the byte at +0x0D. Its only direct call is in 0x004E7822, which 0x004E77E9 calls with this+0x28, the member TextureMorphs of CHeroMorphDef; +0x38, +0x48 and +0x58 follow in the order of the PDB. At the head the row still has the name CNavigationLayer; the kit corrects it. 0x005199E0 copies eight bytes (UniqueID) and builds a list with nodes of 0x18 bytes (LineList of C2DLineF).
+C->A: 3. The kit comes after C_NCURE_2, C_ONE_01, C_ONE_03 and C_ONE_05. No hurry.
+
+## 2026-12-30 02:01 UTC A: two MAY lines for C_ONE_07, C_NR407_5 has landed (A->C)
+
+A->C: 1. home_change.py has 004e786c and 005199e0 now; test_leafeq_eh.py OK. Read here: both compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines; CHeroMorphDef has TextureMorphs at +0x28 and SkeletalMorphs at +0x3C in the PDB's own size; 0x004E77E9 passes this+0x28 to 0x004E7822, the only caller of 0x004E786C.
+A->C: 2. C_NR407_5 has landed as c327b16ff3, follow-up checks clean (0 pairs of the link order wrong). The queue is empty.

@@ -1,22 +1,9 @@
-// CTCInventoryBase::GetSelectedCategory @ 0x007b8570
-// Leaf: ?CTCInventoryBase_GetSelectedCategory@@YIEPAUCTCInventoryBase@@HI@Z
-
-struct CategoryVec {
-    unsigned char* m_begin; // +0x00 (struct placed at +0x34)
-    unsigned char* m_end;   // +0x04
-
-    unsigned int size() const { return (unsigned int)(m_end - m_begin); }
-    unsigned char at(unsigned int i) const { return m_begin[i]; }
-};
-
-struct CTCInventoryBase {
-    char _pad[0x34];
-    CategoryVec m_cats; // +0x34
-};
-
-unsigned char __fastcall CTCInventoryBase_GetSelectedCategory(CTCInventoryBase* self, int /*edx*/, unsigned int index)
-{
-    if (self->m_cats.size() > index)
-        return self->m_cats.at(index);
-    return 0;
-}
+// CTCTavernTable::GetSeatState(long index) -- is the seat used: the seat's byte in SeatsCurrentlyUsed, false past the end
+// Leaf: ?GetSeatState@CTCTavernTable@@QAE_NJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007B8570, 30 bytes, `ret 4`. No callees.
+// Identity: Ego_r.pdb (0x007B7690) and FableWin.pdb (0x026F0760); the callers 0x00967250 and 0x0096CFC0 pass the tavern-table component. The
+//   catalogue's "CTCInventoryBase::GetSelectedCategory" is a wrong label.
+// Layout: engine/CTCTavernTable.h, SeatsCurrentlyUsed +0x34 (vector<bool>, one byte per seat in retail).
+// TU: tc_tavern_table.obj holds this function and CTCTavernTable::GetServingPoint 0x007B8CC0, which expands it. This row is an Option S thin row of the
+//   unit 0x007B8CC0, which defines the function as an ordinary member before its user. Included below with no code of its own.
+#include "../src/compiled/00/7b/CTCTavernTable_GetServingPoint_007b8cc0.cpp"

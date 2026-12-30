@@ -1,0 +1,19 @@
+orphan check: 15 symbols to census (--symbols)
+orphan check: 39733 landed candidate objects
+orphan check: preprocessor cache 43537 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39733 hits (3808 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z: 2 landed objects define or reference it, 2 not cleared
+  ??$fill@PAV?$CArray@VC3DVector@@@@V1@@std@@YIXPAV?$CArray@VC3DVector@@@@0ABV1@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z: 15 landed objects define or reference it, 15 not cleared
+  ??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z: 15 landed objects define or reference it, 15 not cleared
+  ?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DatabaseSerialise@CPSCAttractor@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetSeatState@CTCTavernTable@@QAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsServingPointValid@CAIStateGroup_TavernServer@@QAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?MakeFood@CAIStateGroup_ServeFood@@IAEPAVCThingObject@@ABVC3DVector@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnCreate@CTCInventoryMap@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?ReadBinary@CPSCAttractor@NParticleEngine@@UAEXAAVCDataInputStream@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z: 0 landed objects define or reference it, 0 not cleared

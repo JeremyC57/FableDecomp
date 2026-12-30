@@ -1,0 +1,8 @@
+# leaf ?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CLightInfo@CTCLight@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCLightInfo@CTCLight@@@@QBEPAVCLightInfo@CTCLight@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCLightDef@@@@QBEPBVCLightDef@@XZ
+EQ	EQ	00640df0	b,c	strong	99	99	n	n	?SetOverridden@CTCLight@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCLightDef@@@@QBEPBVCLightDef@@XZ

@@ -18,6 +18,14 @@ class CThing;
 // (IsTime / GetBuilding both PDBs MAE, SetPlaceForSelf FableWin.pdb MAE, + the RTTI-port labels).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_MEMBERS
+// Opt-in, off by default (row 0x00923510 MakeFood): the serving place and mode with the types of Ego_r.pdb, and the protected WalkTo and MakeFood
+// (Ego_r.pdb and FableWin.pdb) as declarations. Same offsets.
+#include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CTCTavernTable.h"
+class CThingObject;
+#endif
 class CThingAICreature;
 class CThingBuilding;
 class CWorld;
@@ -31,25 +39,40 @@ protected:
     virtual bool IsTime() = 0;                                            // slot 14 _purecall (retail 0x00BFEA08); no ServeFood symbol: spelling from the overrides ?IsTime@CAIStateGroup_ServeFoodAtHome / _AtTavern
     virtual CThingBuilding* GetBuilding() = 0;                            // slot 15 _purecall (retail 0x00BFEA08); no ServeFood symbol: spelling from the overrides ?GetBuilding@CAIStateGroup_ServeFoodAtHome / _AtTavern
     virtual bool SetPlaceForSelf() = 0;                                   // slot 16 _purecall (retail 0x00BFEA08); no ServeFood symbol: spelling from the overrides ?SetPlaceForSelf@CAIStateGroup_ServeFoodAtHome / _AtTavern
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_MEMBERS
+    bool WalkTo(C3DVector pos, CRightHandedSet rhSet);                    // 0x00922FC0 ?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
+    CThingObject* MakeFood(const C3DVector& pos, CThing* owner);          // 0x00923510 ?MakeFood@CAIStateGroup_ServeFood@@IAEPAVCThingObject@@ABVC3DVector@@PAVCThing@@@Z
+#endif
 public:
     long          CarriedFoodItems;                          // +0x14
     CThing*       Table;                                     // +0x18
     long          Seat;                                      // +0x1c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_MEMBERS
+    C3DVector       ServePos;                                // +0x20
+    CRightHandedSet ServeRHSet;                              // +0x2c
+    long            ServeActionPoint;                        // +0x44
+    CTCTavernTable::ServingMode Mode;                        // +0x48
+#else
     float         ServePos_X;                                // +0x20 C3DVector::X
     float         ServePos_Y;                                // +0x24 C3DVector::Y
     float         ServePos_Z;                                // +0x28 C3DVector::Z
     unsigned char ServeRHSet[0x18];                          // +0x2c CRightHandedSet
     long          ServeActionPoint;                          // +0x44
     unsigned char Mode[0x4];                                 // +0x48 ServingMode
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(46, sizeof(CAIStateGroup_ServeFood) == 0x4c);
 FABLE_STATIC_ASSERT_AT(47, offsetof(CAIStateGroup_ServeFood, CarriedFoodItems) == 0x14);
 FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_ServeFood, Table) == 0x18);
 FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_ServeFood, Seat) == 0x1c);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SERVEFOOD_MEMBERS
+FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_ServeFood, ServePos) == 0x20);
+#else
 FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_ServeFood, ServePos_X) == 0x20);
 FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_ServeFood, ServePos_Y) == 0x24);
 FABLE_STATIC_ASSERT_AT(52, offsetof(CAIStateGroup_ServeFood, ServePos_Z) == 0x28);
+#endif
 FABLE_STATIC_ASSERT_AT(53, offsetof(CAIStateGroup_ServeFood, ServeRHSet) == 0x2c);
 FABLE_STATIC_ASSERT_AT(54, offsetof(CAIStateGroup_ServeFood, ServeActionPoint) == 0x44);
 FABLE_STATIC_ASSERT_AT(55, offsetof(CAIStateGroup_ServeFood, Mode) == 0x48);

@@ -1,0 +1,13 @@
+??0CSpriteTrailEntry@@QAE@ABV0CEnginePrimitiveSpriteTrail@@@Z
+??0CSpriteTrailEntry@@QAE@XZ
+??ACSpriteTrailVector@@QAEAAUCSpriteTrailEntry@@K@Z
+?LengthSquared@C3DVector@@QBEMXZ
+?Sqr@@YAMM@Z
+?begin@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@XZ
+?begin@CTrailList@CEnginePrimitiveSpriteTrail@@QBEPAU_Node@2@XZ
+?end@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@XZ
+?end@CTrailList@CEnginePrimitiveSpriteTrail@@QBEPAU_Node@2@XZ
+?insert@CSpriteTrailVector@@QAEXPAUCSpriteTrailEntry@@KABU2@@Z
+?resize@CSpriteTrailVector@@QAEXKABUCSpriteTrailEntry@@@Z
+?size@CSpriteTrailVector@@QAEKXZ
+?size@CTrailList@CEnginePrimitiveSpriteTrail@@QBEKXZ
