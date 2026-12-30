@@ -50,6 +50,9 @@ public: void GetSuperRumble(float& level, float& smoothness, float& attack, floa
 #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
 public: void InitAbility();
 #endif
+#ifdef FABLE_RETAIL_CTCBERSERK_DAMAGETOME_ONE
+public: float GetBerserkDamageToMeMultiplier() const;                    // 0x0078BE40 ?GetBerserkDamageToMeMultiplier@CTCBerserk@@QBEMXZ (both PDBs)
+#endif
 public:void PlayHitEffectAtPos(const C3DVector& pos)const;
 #ifdef FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL
     // Ego_r.pdb / FableWin.pdb ?SetAnimationTime@CTCBerserk@@QAEXM@Z, out of line in retail. Declaration only.

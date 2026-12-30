@@ -1,0 +1,5 @@
+HOME_CHANGE 00719c30 NODUPLICATES -> ANY, as measured (destructor of CCreatureAction_SummonerLightningOrbInto: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 00730440 NODUPLICATES -> ANY, as measured (destructor of CTCDummyVillager: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 007b5130 NODUPLICATES -> ANY, as measured (destructor of CTCGuard: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 007813d0 NODUPLICATES -> ANY, as measured (copy constructor of NFire::CFirePoint: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 0080e480 NODUPLICATES -> ANY, as measured (operator() of CThingFilter_IsAffectedByExplosions: lines 124-134 of tcd_explosion.cpp, in the .cpp file, inside the class body; function 75 in the object of FableWin, directly behind its user 74, so written on demand)

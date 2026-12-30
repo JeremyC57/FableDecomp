@@ -1,5 +1,5 @@
 // _global::for_each(CThingCreatureBase** first, CThingCreatureBase** last, CApplyAdditionalImpulseIfInCombatAndTooClose f) -- STLport for_each: push every listed creature away from the owner when both are in combat and too close, return the functor by value
-// Leaf: for_each
+// Leaf: ??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00727500, 84 bytes, `ret 1Ch`.
 // Label correction: the catalog "_For_each<CThingCreatureBase**,CApplyAdditionalImpulseIfInCombatAndTooClose>" is right;
@@ -16,6 +16,7 @@ class CTCPhysicsBase;
 
 // NF93 (q11416): operator() is Ego_r.pdb 0x0073E1E0 / FableWin.pdb 0x0252CC60 ??RCApplyAdditionalImpulseIfInCombatAndTooClose@@QBEXPAVCThing@@@Z
 //   (const, CThing*); each creature converts to CThing* through engine/CThingCreatureBase.h.
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CTHING
@@ -25,6 +26,7 @@ class CTCPhysicsBase;
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/C3DVector.h"
 #include "engine/CThingCreatureBase.h"
 
@@ -38,9 +40,4 @@ class CApplyAdditionalImpulseIfInCombatAndTooClose { public:  // 24 bytes (PDB)
     void operator()(CThing* nearby_creature) const;    // 0x00727220
 };
 
-CApplyAdditionalImpulseIfInCombatAndTooClose __fastcall for_each(CThingCreatureBase** first, CThingCreatureBase** last, CApplyAdditionalImpulseIfInCombatAndTooClose f)
-{
-    for (; first != last; ++first)
-        f(*first);
-    return f;
-}
+template CApplyAdditionalImpulseIfInCombatAndTooClose __fastcall std::for_each(CThingCreatureBase**, CThingCreatureBase**, CApplyAdditionalImpulseIfInCombatAndTooClose);

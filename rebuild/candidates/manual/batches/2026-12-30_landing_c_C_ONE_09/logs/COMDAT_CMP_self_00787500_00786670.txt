@@ -1,0 +1,8 @@
+selection	2	2	same
+size	80	80	same
+value	0	0	same
+bytes	b14d894314111e139acf9b266ccea33bef079b0d	b14d894314111e139acf9b266ccea33bef079b0d	same
+relocs	2	2	same
+  reloc	+21	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+47	type 20	?_M_insert_overflow@?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@IAEXPAVCSkeletalMorph@CTCSkeletalMorph@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

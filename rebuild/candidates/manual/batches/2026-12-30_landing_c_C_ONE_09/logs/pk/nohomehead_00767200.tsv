@@ -1,0 +1,12 @@
+??$Min@J@@YAABJABJ0@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+??ACDefPointerVector@@QAEAAV?$CDefPointer@$$CBVCThingBaseDef@@@@K@Z
+??C?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@QBEPBVCObjectAugmentationsDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?DestroyRange@@YAXPAVCCharString@@0@Z
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+?begin@CDefPointerVector@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ
+?size@CDefPointerVector@@QBEKXZ

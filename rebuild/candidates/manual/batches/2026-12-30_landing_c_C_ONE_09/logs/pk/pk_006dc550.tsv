@@ -1,0 +1,4 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCAttackHistoryCombo@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEPAVCAttackHistoryCombo@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@QAEAAVCAttackHistoryCombo@@I@Z

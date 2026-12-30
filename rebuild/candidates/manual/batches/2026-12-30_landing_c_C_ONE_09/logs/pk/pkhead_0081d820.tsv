@@ -1,0 +1,7 @@
+# leaf ?Add@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXABW4EHeroMorphType@@ABVCEntry@CParticleMorphs@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@QAE@ABW4EHeroMorphType@@ABVCEntry@CParticleMorphs@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Construct@V?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V12@@@YAXPAV?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?push_back@?$CRetailVector@V?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@@QAEXABV?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@Z

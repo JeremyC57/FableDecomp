@@ -1,0 +1,19 @@
+# leaf ?_M_insert_overflow@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@IAEXPAVCConversationLine@CScriptConversation@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@IAEXPAVCConversationLine@CScriptConversation@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCConversationLine@CScriptConversation@@@std@@QAEPAVCConversationLine@CScriptConversation@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCConversationLine@CScriptConversation@@@std@@QAEXPAVCConversationLine@CScriptConversation@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??0CConversationLine@CScriptConversation@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CConversationLine@CScriptConversation@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Construct@VCConversationLine@CScriptConversation@@V12@@std@@YAXPAVCConversationLine@CScriptConversation@@ABV12@@Z
+EQ	EQ	006e65f0	a,b,c	pickany	62	62	y	y	??$__uninitialized_fill_n@PAVCConversationLine@CScriptConversation@@IV12@@std@@YIPAVCConversationLine@CScriptConversation@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCConversationLine@CScriptConversation@@QAEPAXI@Z
+EQ	EQ	006e65a0	a,b,c	pickany	66	66	y	y	??$__uninitialized_copy@PAVCConversationLine@CScriptConversation@@PAV12@@std@@YIPAVCConversationLine@CScriptConversation@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCConversationLine@CScriptConversation@@@std@@YAXPAVCConversationLine@CScriptConversation@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCConversationLine@CScriptConversation@@@std@@YAXPAVCConversationLine@CScriptConversation@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCConversationLine@CScriptConversation@@V12@@std@@YAXPAVCConversationLine@CScriptConversation@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCConversationLine@CScriptConversation@@@std@@YAXPAVCConversationLine@CScriptConversation@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@IAEXXZ

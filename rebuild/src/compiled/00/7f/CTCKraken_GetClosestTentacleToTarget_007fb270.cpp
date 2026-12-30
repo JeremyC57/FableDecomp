@@ -1,5 +1,5 @@
 // CTCKraken::GetClosestTentacleToTarget(list<CIntelligentPointer<CThing> >::iterator& closest) -- picks the live tentacle whose facing (kraken heading plus the tentacle's angle offset) is nearest the bearing from the kraken to its target, within one tentacle's share of a turn; true when one was found and its scripted-hook component is not in mode 0x54, otherwise the iterator is set to the end
-// Leaf: ?GetClosestTentacleToTarget@CTCKraken@@QAE_NAAUCTentacleIterator@@@Z
+// Leaf: ?GetClosestTentacleToTarget@CTCKraken@@AAE_NAAU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
@@ -20,10 +20,12 @@ class C2DVector { public:
     C2DVector(const C3DVector& v) : X(v.X), Y(v.Y) {}
 };
 class CTCBase;
+#define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
+#include "stlport/fable_containers.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 struct CTCPhysicsBase {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -51,22 +53,8 @@ class CTCCreatureModeManager { public:
 public:
     bool IsModeActive(unsigned long) const;   // 0x0073A8A0
 };
-struct STentacleNode {
-    STentacleNode* _M_next;
-    STentacleNode* _M_prev;
-    CBaseIntelligentPointer _M_data;
-};
-struct CTentacleIterator { STentacleNode* _M_node; };
-struct CTentacleList {
-    STentacleNode* _M_node;
-    unsigned long size() const
-    {
-        unsigned long n = 0;
-        for (STentacleNode* p = _M_node->_M_next; p != _M_node; p = p->_M_next)
-            ++n;
-        return n;
-    }
-};
+typedef std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > > CTentacleList;
+typedef CTentacleList::iterator CTentacleIterator;
 class CTCKraken { public:
     void*                   __vftable;                // +0x00
     CThing*                 ParentThing;              // +0x04
@@ -75,6 +63,7 @@ class CTCKraken { public:
     CBaseIntelligentPointer Target;                   // +0x20
     unsigned char           _pad28[0x44 - 0x28];
     CTentacleList           Tentacles;                // +0x44
+private:
     bool GetClosestTentacleToTarget(CTentacleIterator& closest);
 };
 bool CTCKraken::GetClosestTentacleToTarget(CTentacleIterator& closest)
@@ -91,8 +80,8 @@ bool CTCKraken::GetClosestTentacleToTarget(CTentacleIterator& closest)
         }
         bool found = false;
         float best = 1.0f / Tentacles.size();
-        for (STentacleNode* node = Tentacles._M_node->_M_next; node != Tentacles._M_node; node = node->_M_next) {
-            CThing* thing = ((CThing*)node->_M_data.GetPItem());
+        for (CTentacleIterator node = Tentacles.begin(); node != Tentacles.end(); ++node) {
+            CThing* thing = ((CThing*)(*node).GetPItem());
             CTCKrakenTentacle* tentacle;
             thing->GetTC(TCI_KRAKEN_TENTACLE, &tentacle);
             {
@@ -100,17 +89,17 @@ bool CTCKraken::GetClosestTentacleToTarget(CTentacleIterator& closest)
                 float difference = (float)fabs(GFGetSignedAngleDifference(facing, bearing));
                 if (difference < best) {
                     best = difference;
-                    closest._M_node = node;
+                    closest = node;
                     found = true;
                 }
             }
         }
         if (found) {
-            CThing* thing = ((CThing*)closest._M_node->_M_data.GetPItem());
+            CThing* thing = ((CThing*)(*closest).GetPItem());
             if (thing->HasTC(TCI_ENTITY_MODE_MANAGER) && !((CTCCreatureModeManager*)&thing->GetTC(TCI_ENTITY_MODE_MANAGER))->IsModeActive(0x54))
                 return true;
         }
     }
-    closest._M_node = Tentacles._M_node;
+    closest = Tentacles.end();
     return false;
 }

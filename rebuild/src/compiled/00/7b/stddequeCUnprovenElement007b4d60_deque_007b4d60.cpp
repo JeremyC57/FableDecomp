@@ -1,5 +1,5 @@
-// std::deque<CUnprovenElement_007b4d60>::~deque() -- STLport deque destructor: destroy every element, then free the node buffers and the map
-// Leaf: ??1?$deque@VCUnprovenElement_007b4d60@@
+// std::deque<CCrimeWaitingForBribe>::~deque() -- STLport deque destructor: destroy every element, then free the node buffers and the map
+// Leaf: ??1?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B4D60, 150 bytes, thiscall, plain `ret`.
 // Identity (descriptive): its only caller is a counted component's destructor 0x007B5130; the element is not named.
 // Callees: __destroy_aux(first, last, const __false_type&) 0x007B4680 (__fastcall: the two 16-byte iterators by value, the tag
@@ -8,7 +8,7 @@
 //   ~_Deque_base (the landed 0x0048CAF0 body).
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-class CUnprovenElement_007b4d60 { public: unsigned char _data[4]; };   // element unproven
+#include "engine/CCrimeWaitingForBribe.h"
 namespace std {
 template <class _Tp> class allocator {
 public:
@@ -71,5 +71,5 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class deque : protected _De
 public:
     ~deque() { _Destroy_range(this->_M_start, this->_M_finish, (_Tp*)0); }
 };
-template deque<CUnprovenElement_007b4d60 >::~deque();
+template deque<CCrimeWaitingForBribe >::~deque();
 }

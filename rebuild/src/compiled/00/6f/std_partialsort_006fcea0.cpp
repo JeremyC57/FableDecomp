@@ -1,53 +1,20 @@
-// std::__partial_sort(SKeyedEvents* first, SKeyedEvents* middle, SKeyedEvents* last, SKeyedEvents*, CKeyPairCompareLess comp)
-// Leaf: ?__partial_sort@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@000UCKeyPairCompareLess@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006FCEA0, 111 bytes, `ret 0xc` (/Gr).
-// Label correction: catalog "AnimEventMap_MakeHeapSort" -> std::__partial_sort (SGI form) of the keyed event vector.
-// Callees: __make_heap 0x006FC070, CSmallVector::Copy 0x006FB5C0, __pop_heap 0x006FBFD0, sort_heap 0x006FCB90.
-// Shape: SGI `make_heap; for (i = middle; i < last; ++i) if (comp(*i, *first)) __pop_heap(first, middle, i, T(*i),
-//   comp, distance_type); sort_heap;`.
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
+// std::__partial_sort over the event lists of the animation events (pairs of a key and a CSmallVector<NAnimationEvents::CEvent, 32>), sorted by CKeyPairCompareLess
+// Leaf: ??$__partial_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@000V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006FCEA0, 111 bytes.
+// Name: STLport 4.6 _algo.c; the caller is __introsort_loop 0x006FD1E0. The earlier name was a global function on local types.
+// The body of CSmallVector::Copy is visible (FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE), as in the other rows of this list.
+// Callees: __make_heap 0x006FC070 (from the inline make_heap), CSmallVector::Copy 0x006FB5C0, __pop_heap 0x006FBFD0, sort_heap 0x006FCB90.
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/NAnimationEvents_CEvent.h"
+#include "engine/CSmallVector.h"
+#include "engine/CVectorMap.h"
 
-namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
-
-template<class T, int N> class CSmallVector { public:
-    T* Start;                                   // +0x00
-    int Size;                                   // +0x04
-protected:
-    void Copy(const CSmallVector& other);       // 0x006FB5C0
-public:
-    CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
-    CSmallVector& operator=(const CSmallVector& other)
-    {
-        if (&other != this)
-            Copy(other);
-        return *this;
-    }
-    ~CSmallVector() { delete[] Start; }
-};
-
-template<class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > SKeyedEvents;
-
-struct CKeyPairCompareLess {
-    char m_tag;
-    bool operator()(const SKeyedEvents& a, const SKeyedEvents& b) const { return a.first < b.first; }
-};
-
-void __fastcall __make_heap(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess comp, SKeyedEvents*, long*);   // 0x006FC070
-void __fastcall __pop_heap(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents* result, SKeyedEvents value,
-                           CKeyPairCompareLess comp, long*);                                                          // 0x006FBFD0
-void __fastcall _Sort_heap(SKeyedEvents* first, SKeyedEvents* last, CKeyPairCompareLess pred);                        // 0x006FCB90
-
-void __fastcall __partial_sort(SKeyedEvents* first, SKeyedEvents* middle, SKeyedEvents* last, SKeyedEvents*,
-                               CKeyPairCompareLess comp)
-{
-    __make_heap(first, middle, comp, (SKeyedEvents*)0, (long*)0);
-    for (SKeyedEvents* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            __pop_heap(first, middle, i, SKeyedEvents(*i), comp, (long*)0);
-    _Sort_heap(first, middle, comp);
-}
+typedef CSmallVector<NAnimationEvents::CEvent, 32> Events;
+typedef std::pair<unsigned long, Events> KeyedEvents;
+typedef CKeyPairCompareLess<unsigned long, Events> KeyedEventsLess;
+template void __fastcall std::__partial_sort(KeyedEvents*, KeyedEvents*, KeyedEvents*, KeyedEvents*, KeyedEventsLess);

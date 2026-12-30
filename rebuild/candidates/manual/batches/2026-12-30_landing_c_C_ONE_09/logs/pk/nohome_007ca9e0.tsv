@@ -1,0 +1,15 @@
+??0?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABU01@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??1?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@XZ
+??A?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QBEABU?$pair@JVCCharString@@@1@I@Z
+?IsDead@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+?_M_create_node@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@ABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@2@@Z
+?allocate@?$allocator@U?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@IPBX@Z
+?begin@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QBEPBU?$pair@JVCCharString@@@2@XZ
+?end@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@2@XZ
+?push_back@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEXABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@2@@Z
+?size@?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@QBEIXZ

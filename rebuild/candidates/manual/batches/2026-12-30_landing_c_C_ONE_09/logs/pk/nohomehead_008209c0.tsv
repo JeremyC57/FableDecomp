@@ -1,0 +1,8 @@
+??0UIDList@@QAE@XZ
+??1UIDList@@QAE@XZ
+?Clear@UIDList@@QAEXXZ
+?GetMapNumberAt@CWorldMap@@QBEJABVC2DCoordI@@@Z
+?GetPThingWithUID@CWorld@@QAEPAVCThing@@_K@Z
+?GetThingManager@CWorld@@QAEAAVCThingManager@@XZ
+?GetWorld@CMap@@QAEAAVCWorld@@XZ
+?PeekWorldMap@CWorld@@QBEABVCWorldMap@@XZ

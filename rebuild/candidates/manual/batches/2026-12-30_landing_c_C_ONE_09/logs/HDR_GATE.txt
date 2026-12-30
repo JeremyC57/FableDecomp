@@ -1,0 +1,10 @@
+NOTE	rebuild/src/compiled/00/6d/CThingAICreature_UpdateBrain_006d5a90.cpp: 1 declarations added to the local model of CThingAICreature, which has a shared header
+NOTE	rebuild/src/compiled/00/6d/CTCHeroExperience_ForceTrainableStatExperienceTo_006d6830.cpp: 1 declarations added to the local model of CTCHeroExperience, which has a shared header
+NOTE	rebuild/tests/00/6d/CTCHeroExperience_ForceTrainableStatExperienceTo_006d6830_test.cpp: 1 declarations added to the local model of CTCHeroExperience, which has a shared header
+NOTE	rebuild/src/compiled/00/71/CTCScriptedControl_Update_00713910.cpp: 1 declarations added to the local model of CTCScriptedControl, which has a shared header
+NOTE	rebuild/src/compiled/00/71/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00719c30.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/tests/00/71/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00719c30_test.cpp: 1 declarations added to the local model of CCombatActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/81/CSkeletalMorphs_TransferBinaryIn_0081aed0.cpp: 2 declarations added to the local model of CSkeletalMorphs, which has a shared header
+NOTE	rebuild/tests/00/86/CTCCreatureHitNotification_UpdateHitNotification_008650e0_test.cpp: new local class SComponent (no shared header)
+NOTE	rebuild/tests/00/86/CTCCreatureHitNotification_UpdateHitNotification_008650e0_test.cpp: new local class SFlash (no shared header)
+NOTE	rebuild/tests/00/86/CTCCreatureHitNotification_UpdateHitNotification_008650e0_test.cpp: new local class SNode (no shared header)

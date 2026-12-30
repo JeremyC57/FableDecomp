@@ -98,6 +98,9 @@ public:
     CWideString GetQuestSummary() const;                                 // 0x00702400
     CWideString GetQuestObjective() const;                               // 0x00702470
     CCharString GetRegionName() const;                                   // 0x007025A0
+#ifdef FABLE_RETAIL_CTCQUESTCARD_SETREGIONNAME_ONE
+    void SetRegionName(const CCharString& name);                         // 0x00702560 ?SetRegionName@CTCQuestCard@@QAEXABVCCharString@@@Z (Ego_r.pdb)
+#endif
     CDefPointer<const CQuestCardDef> GetPDef() const { return PDef; }
 #ifdef FABLE_RETAIL_CARD_ACTIVATION_PASS33
     bool IsActivatable() const;

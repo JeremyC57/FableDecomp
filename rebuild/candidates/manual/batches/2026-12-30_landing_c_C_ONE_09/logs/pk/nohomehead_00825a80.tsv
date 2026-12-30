@@ -1,0 +1,10 @@
+??$_Construct@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U12@@std@@YAXPAU?$pair@$$CB_KUCThingPosAndOrientation@@@0@ABU10@@Z
+??0?$pair@$$CB_KUCThingPosAndOrientation@@@std@@QAE@ABU01@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingPosAndOrientation@@QAE@ABU0@@Z
+?_M_copy@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@0@Z
+?_M_create_node@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@ABU?$pair@$$CB_KUCThingPosAndOrientation@@@2@@Z
+?_S_color@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAA_NPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@@Z
+?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z
+?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@I@Z

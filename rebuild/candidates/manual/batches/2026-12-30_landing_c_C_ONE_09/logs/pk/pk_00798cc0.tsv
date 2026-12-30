@@ -1,0 +1,8 @@
+# leaf ??_GCTCForcePushed@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ	EQ	004b6830	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@PAVCThing@@@@QAE@PAPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@PAVCThing@@@@QAE@XZ
+EQ	EQ	00798570	b,c	strong	172	172	n	n	??0CTCForcePushed@@QAE@AAVCThing@@@Z

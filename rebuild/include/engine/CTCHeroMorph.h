@@ -9,6 +9,9 @@
 // offsets: vectors 12 bytes, lists 4). CTextureLayer's own members are not in the PDB; its shape is retail 0x00721A50 (a long, then
 // CCompositeBlendDesc through its copy constructor 0x005BA48A). Method names and access: Ego_r.pdb and FableWin.pdb, both.
 // Needs FABLE_RETAIL_ CTCBASE, CTCAPPEARANCEMORPHBASE, DEF_CLASS_BASE, CSUBDEF_CLASS_BASE and the complete CThing.
+#ifdef FABLE_RETAIL_CPARTICLEMORPHS_CENTRY_CTOR_ONE
+#include <string.h>
+#endif
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/EHeroMorphType.h"
@@ -63,6 +66,10 @@ class CParticleMorphs {
 public:
     class CEntry {
     public:
+#ifdef FABLE_RETAIL_CPARTICLEMORPHS_CENTRY_CTOR_ONE
+        // Opt-in (row 0x0081B510, expanded there): both PDBs have a constructor written by hand. Fable.exe clears all nine words, the padding of Blending too, then sets LocationName to -1.
+        CEntry() { memset(this, 0, sizeof(CEntry)); LocationName = CDefString(); }
+#endif
         EHeroMorphType MorphType;                       // +0x00
         bool Blending;                                  // +0x04
         EMeshLocationPoint Location;                    // +0x08

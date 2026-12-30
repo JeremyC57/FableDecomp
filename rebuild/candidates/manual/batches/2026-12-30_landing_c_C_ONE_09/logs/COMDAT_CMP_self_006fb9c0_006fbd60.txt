@@ -1,0 +1,9 @@
+selection	2	2	same
+size	134	134	same
+value	0	0	same
+bytes	fdbcd07ba5253406e34d5891f9c0d1e27dee71da	fdbcd07ba5253406e34d5891f9c0d1e27dee71da	same
+relocs	3	3	same
+  reloc	+43	type 20	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z
+  reloc	+74	type 20	?Copy@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@IAEXABV1@@Z
+  reloc	+7e	type 20	??_V@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,15 @@
+??$_Destroy@VCFlash@NCreatureHitNotification@@@std@@YAXPAVCFlash@NCreatureHitNotification@@@Z
+??$__copy_ptrs@PAVCFlash@NCreatureHitNotification@@PAV12@@std@@YAPAVCFlash@NCreatureHitNotification@@PAV12@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@U12@V?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+??1CFlash@NCreatureHitNotification@@QAE@XZ
+??4CFlash@NCreatureHitNotification@@QAEAAV01@ABV01@@Z
+?begin@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+?deallocate@?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXPAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@I@Z
+?end@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+?erase@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@PAV34@@Z

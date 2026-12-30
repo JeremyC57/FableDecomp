@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux(pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* first, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* last, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess comp) -- insertion-sort pass with no lower-bound test over the 8-byte mode-registry entries, each sifted down by its unsigned key
-// Leaf: __unguarded_insertion_sort_aux
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@00V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0073D720, 73 bytes (+7 int3), `ret 8` (link-time __fastcall: first in ecx, last in
 //   edx, the value-type tag pointer and the empty comparator on the stack). No callees.
 // Caller: the landed sort 0x007441D0 (its inlined __final_insertion_sort runs this over [first + 16, last)).
@@ -49,9 +49,12 @@ inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp
     *last = val;
 }
 
-void __fastcall __unguarded_insertion_sort_aux(TModePair* first, TModePair* last, TModePair*, TModeLess comp)
+template <class RandomAccessIter, class T, class Compare>
+void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
 {
-    for (TModePair* i = first; i != last; ++i)
-        __unguarded_linear_insert(i, TModePair(*i), comp);
+    for (RandomAccessIter i = first; i != last; ++i)
+        __unguarded_linear_insert(i, T(*i), comp);
 }
+
+template void __fastcall __unguarded_insertion_sort_aux(TModePair*, TModePair*, TModePair*, TModeLess);
 }

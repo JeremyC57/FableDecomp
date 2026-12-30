@@ -1,5 +1,5 @@
 // std::for_each(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, CGetBestTargetInDirection f) -- feeds every 28-byte target point to the best-target functor (out-of-line operator() 0x00805A90) and returns it
-// Leaf: for_each
+// Leaf: ??$for_each@PAVCTargetPoint@NPlayerTargeting@@VCGetBestTargetInDirection@?A0xd2c278e6@@@std@@YI?AVCGetBestTargetInDirection@?A0xd2c278e6@@PAVCTargetPoint@NPlayerTargeting@@0V12@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008065C0, 89 bytes, `ret 20h`. Caller: the player-targeting update 0x008050DF.
 // Callee: CGetBestTargetInDirection::operator()(CTargetPoint*) @ 0x00805A90 (manifest): it reads an origin pointer (+0x00), a direction
 // (+0x04..+0x0C), a side sign (+0x10) and keeps the best point (+0x14) and score (+0x18).
@@ -18,6 +18,7 @@ Function __fastcall for_each(InputIter first, InputIter last, Function f)
 namespace NPlayerTargeting {
 class CTargetPoint { public: long m_words[7]; };          // 28 bytes (position at +0x0C/+0x10)
 }
+namespace {                                                  // Ego_r.pdb
 class CGetBestTargetInDirection {
 public:
     // the float members are modelled as dwords: the copy ctor moves them with integer moves (GOTCHAS wave 19)
@@ -32,4 +33,5 @@ public:
           m_pBest(o.m_pBest), m_bestScore(o.m_bestScore) {}
     void operator()(const NPlayerTargeting::CTargetPoint& p);   // 0x00805A90
 };
+}
 template CGetBestTargetInDirection __fastcall std::for_each(NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*, CGetBestTargetInDirection);

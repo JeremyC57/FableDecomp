@@ -1,14 +1,5 @@
-class CTCHeroPodium { public:
-    void* vftable;
-};
-
-void __fastcall CTCHeroPodium_dtor(CTCHeroPodium* podium);
-void operator delete(void*);
-
-void* __fastcall CTCHeroPodium_scalar_deleting_destructor(CTCHeroPodium* podium, int edx_unused, unsigned int flags)
-{
-    CTCHeroPodium_dtor(podium);
-    if (flags & 1)
-        operator delete(podium);
-    return podium;
-}
+// CTCHeroPodium::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCHeroPodium@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00771F10.
+// Unit: thin row of 0x00771DB0: that file writes the class table and with it this function.
+#include "../src/compiled/00/77/CTCHeroPodium_CTCHeroPodium_00771db0.cpp"

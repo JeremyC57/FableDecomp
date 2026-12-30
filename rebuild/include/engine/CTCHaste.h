@@ -147,6 +147,9 @@ private:
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_HASTE; }
     void SetOnHitPause(long frames) { PauseFrames=frames; }
+#ifdef FABLE_RETAIL_CTCHASTE_STATREGISTERCLASS_ONE
+    static void __fastcall StatRegisterClass();                          // 0x007FFFA0 ?StatRegisterClass@CTCHaste@@SIXXZ (both PDBs)
+#endif
 };
 #endif
 FABLE_STATIC_ASSERT_AT(56, sizeof(CTCHaste)==0x24);

@@ -7,7 +7,13 @@
 #ifdef FABLE_RETAIL_TARGET_RANGE_COMPONENT_MAP_PASS30
 // The existing 008028D0 linker name is retained by the 00802D10 binder port.
 class CTargetingDef;
+#ifdef FABLE_RETAIL_NPLAYERTARGETING_UNNAMED_RANGE_ONE
+namespace {
+#endif
 float FABLE_FASTCALL GetTargetingRangeForTargetType(unsigned long, const CTargetingDef&, const CThing&, const CThing*);
+#ifdef FABLE_RETAIL_NPLAYERTARGETING_UNNAMED_RANGE_ONE
+}   // Ego_r.pdb, FableWin.pdb: ?GetTargetingRangeForTargetType@?A0x..@@YI, 0x008028D0
+#endif
 #endif
 namespace NPlayerTargeting {
 // Original PDB class, size28: intelligent pointer0, index8, vector12, frame24.

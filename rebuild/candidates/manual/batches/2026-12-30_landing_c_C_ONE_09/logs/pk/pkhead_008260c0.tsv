@@ -1,0 +1,12 @@
+# leaf ?_M_copy@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAAPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?_S_color@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@SAAA_NPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CThingPosAndOrientation@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??0?$pair@$$CB_KUCThingPosAndOrientation@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??$_Construct@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U12@@std@@YAXPAU?$pair@$$CB_KUCThingPosAndOrientation@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?_M_create_node@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@ABU?$pair@$$CB_KUCThingPosAndOrientation@@@2@@Z
+EQ	EQ	00825a80	a	pickany	93	93	y	y	?_M_clone_node@?$_Rb_tree@_KU?$pair@$$CB_KUCThingPosAndOrientation@@@std@@U?$less@_K@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CB_KUCThingPosAndOrientation@@@std@@@2@PAU32@@Z

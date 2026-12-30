@@ -52,7 +52,9 @@ private: long DayToBeRecreated;
 private: long FrameToBeRecreated;
 private: bool Respawnable;
 private: bool Guard;
+#ifndef FABLE_RETAIL_CTCDUMMYVILLAGER_IMPLICIT_DTOR_ONE   // opt-in (row 0x00730440): the destructor is the implicit one, retail stores no class table in it
 public: virtual ~CTCDummyVillager();
+#endif
 public: CTCDummyVillager& operator=(const CTCDummyVillager&);
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CTCDummyVillager)==0x50);

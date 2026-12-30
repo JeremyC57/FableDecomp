@@ -1,14 +1,5 @@
-class CTCFishingRod { public:
-    void* vftable;
-};
-
-void __fastcall CTCFishingRod_dtor(CTCFishingRod* rod);
-void operator delete(void*);
-
-void* __fastcall CTCFishingRod_scalar_deleting_destructor(CTCFishingRod* rod, int edx_unused, unsigned int flags)
-{
-    CTCFishingRod_dtor(rod);
-    if (flags & 1)
-        operator delete(rod);
-    return rod;
-}
+// CTCFishingRod::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCFishingRod@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E24B0.
+// Unit: thin row of 0x007E2450: that file writes the class table and with it this function.
+#include "../src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp"

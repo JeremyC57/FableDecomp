@@ -47,7 +47,7 @@ class CEnginePrimitivePrepareInfo { public:
     CIEngine*     Engine;                              // +0x34
 };
 namespace NParticleEngine {
-struct CParticleUpdateParameters {
+template <class TVectorKey, class TKey> class CParticleUpdateParameters { public:
     void*         __vftable;                           // +0x00
     unsigned char _maps[0x20];                         // +0x04 VectorParams, UpdateParams
 };
@@ -63,7 +63,7 @@ class CParticleSystem { public:
     bool ScaleParticles : 1;
     float GlobalAlpha;                                 // +0x54
     float FadeAlpha;                                   // +0x58
-    bool GetBoundingSphereWorldSpace(C3DBoundingSphere* sphere, float distance, CParticleUpdateParameters* params);   // 0x00AF3FB0
+    bool GetBoundingSphereWorldSpace(C3DBoundingSphere& sphere, float distance, const CParticleUpdateParameters<unsigned long, unsigned long>& params);   // 0x00AF3FB0
 };
 struct CParticleSystemPtr { CParticleSystem* Data; void* Info; };
 template <class T> struct CVector {                    // STLport vector, 12 bytes
@@ -74,7 +74,7 @@ public:
     void*                       __vftable;             // +0x00
     void*                       m_pIntelligentPointer; // +0x04
     CVector<CParticleSystemPtr> ParticleSystems;       // +0x08
-    CParticleUpdateParameters   UpdateParameters;      // +0x14
+    CParticleUpdateParameters<unsigned long, unsigned long> UpdateParameters;   // +0x14
     unsigned char               PrimitiveGroupHandle[8];   // +0x38
     unsigned short Priority : 3;                       // +0x40
     unsigned short IsScreenDisplacement : 1;
@@ -130,7 +130,7 @@ public:
             CParticleSystem* system = it->Data;
             bool visible = false;
             if (system->Enabled && !system->Dead && system->GlobalAlpha > 0.0f) {
-                if (!system->GetBoundingSphereWorldSpace(&sphere, distance, &UpdateParameters)) {
+                if (!system->GetBoundingSphereWorldSpace(sphere, distance, UpdateParameters)) {
                     sphere.Center = GetCurrentPos();
                     sphere.Radius = 0.1f;
                     allValid = false;

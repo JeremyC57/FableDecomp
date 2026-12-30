@@ -1,47 +1,18 @@
-// std::__pop_heap(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents* result, SKeyedEvents value, CKeyPairCompareLess comp, long*) -- SGI/STLport heap pop over (unsigned long key, CSmallVector<NAnimationEvents::CEvent,32>) pairs
-// Leaf: ?__pop_heap@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@00U1@UCKeyPairCompareLess@@PAJ@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006FBFD0, 118 bytes, `ret 0x18` (/Gr).
-// Label correction: catalog "std_heapify_PopElement" -> std::__pop_heap (SGI form with the distance-type tag).
-// Callees: CSmallVector::Copy 0x006FB5C0, __adjust_heap 0x006FBD60, operator delete[] 0x00BFEB1C.
-// Shape: `*result = *first; __adjust_heap(first, 0, last - first, value, comp);` with the value copied into the call's
-//   argument slot (copy constructor built in place).
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
+// std::__pop_heap over the event lists of the animation events (pairs of a key and a CSmallVector<NAnimationEvents::CEvent, 32>), sorted by CKeyPairCompareLess
+// Leaf: ??$__pop_heap@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@H@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@00U10@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@PAH@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006FBFD0, 118 bytes.
+// Name: STLport 4.6 _heap.c. The earlier name was a global function on local types.
+// The body of CSmallVector::Copy is visible (FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE): only then does the compiler keep the key in a register over the calls, as Fable.exe does.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_CSMALLVECTOR_RESIZE_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/NAnimationEvents_CEvent.h"
+#include "engine/CSmallVector.h"
+#include "engine/CVectorMap.h"
 
-namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
-
-template<class T, int N> class CSmallVector { public:
-    T* Start;                                   // +0x00
-    int Size;                                   // +0x04
-protected:
-    void Copy(const CSmallVector& other);       // 0x006FB5C0
-public:
-    CSmallVector(const CSmallVector& other) : Start(0), Size(0) { Copy(other); }
-    CSmallVector& operator=(const CSmallVector& other)
-    {
-        if (&other != this)
-            Copy(other);
-        return *this;
-    }
-    ~CSmallVector() { delete[] Start; }
-};
-
-template<class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<unsigned long, CSmallVector<NAnimationEvents::CEvent, 32> > SKeyedEvents;
-
-struct CKeyPairCompareLess {
-    char m_tag;
-    bool operator()(const SKeyedEvents& a, const SKeyedEvents& b) const { return a.first < b.first; }
-};
-
-void __fastcall _Adjust_heap(SKeyedEvents* first, long hole, long bottom, SKeyedEvents value, CKeyPairCompareLess pred);   // 0x006FBD60
-
-void __fastcall __pop_heap(SKeyedEvents* first, SKeyedEvents* last, SKeyedEvents* result, SKeyedEvents value,
-                           CKeyPairCompareLess comp, long*)
-{
-    *result = *first;
-    _Adjust_heap(first, long(0), long(last - first), value, comp);
-}
+typedef CSmallVector<NAnimationEvents::CEvent, 32> Events;
+typedef std::pair<unsigned long, Events> KeyedEvents;
+typedef CKeyPairCompareLess<unsigned long, Events> KeyedEventsLess;
+template void __fastcall std::__pop_heap(KeyedEvents*, KeyedEvents*, KeyedEvents*, KeyedEvents, KeyedEventsLess, int*);

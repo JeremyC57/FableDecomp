@@ -29,7 +29,8 @@ class CFirePoint { public:
 };
 }
 
-template<class R, class T> struct mem_fun_ref_t {
+namespace std {
+template<class R, class T> class mem_fun_ref_t { public:
     R (T::*m_pmf)();
     explicit mem_fun_ref_t(R (T::*pmf)()) : m_pmf(pmf) { }
     R operator()(T& item) const { return (item.*m_pmf)(); }
@@ -37,6 +38,9 @@ template<class R, class T> struct mem_fun_ref_t {
 template<class R, class T> inline mem_fun_ref_t<R, T> mem_fun_ref(R (T::*pmf)()) { return mem_fun_ref_t<R, T>(pmf); }
 
 template<class It, class F> F __fastcall for_each(It first, It last, F f);   // 0x00781370
+}
+using std::mem_fun_ref;
+using std::for_each;
 
 template <class T> struct CRetailVector {                   // STLport vector (12 bytes)
     T* _M_start;

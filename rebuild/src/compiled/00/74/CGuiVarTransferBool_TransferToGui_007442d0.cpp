@@ -1,22 +1,15 @@
 // CGuiVarTransferBool::TransferToGui @ 007442d0
-// Leaf: TransferToGui
+// Leaf: ?Sort@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEXXZ
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCCreatureModeManager.h"
 
-struct CGuiVarTarget;
-
-// helper @ 0x7441d0 : __fastcall(target*, int field, bool value)
-void __fastcall CGuiVarTransferBool_helper(CGuiVarTarget* target, int field, bool value);
-
-class CGuiVarTransferBool { public:
-    CGuiVarTarget* target; // +0
-    int            field;  // +4
-    // +8 padding/other
-    int            pad8;   // +8
-    bool           value;  // +0xc
-    unsigned char  dirty;  // +0xd
-};
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* self)
-{
-    CGuiVarTransferBool_helper(self->target, self->field, self->value);
-    self->dirty = 0;
-}
+template void CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>::Sort();

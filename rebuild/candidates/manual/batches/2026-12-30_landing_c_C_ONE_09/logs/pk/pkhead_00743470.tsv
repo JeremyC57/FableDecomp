@@ -1,0 +1,5 @@
+# leaf ?__partial_sort@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@000V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?make_heap@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@QBE_NABU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__pop_heap@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@H@std@@YAXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@00U10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@PAH@Z

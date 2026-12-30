@@ -15,53 +15,40 @@
 //   8-byte entries); the thing's def index (unsigned short) +0x8c; the information list at thing-lists +0x14.
 // Shape: the Teleport model; the followed component is HasTC + the const GetTC (0x4365B0 copy) assigned over a null default.
 #include "fable_compiler.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_INFORMATION
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCFollowed.h"
 class CDefinitionManager { public:   // the PDB base the accessor belongs to (empty here: offset 0)
     long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410 (Ego_r.pdb CDefinitionManager, const)
 };
 class CGameDefinitionManager : public CDefinitionManager { public:
     static CGameDefinitionManager& __fastcall Get();                    // 0x0044C6B0
 };
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing;
-class CTCFollowed { public:                               // interface 0xbc
-    bool IsFollower(const CThing* thing) const;    // 0x006D4D70
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                    // +0x44
-    unsigned char _pad54[0x38];
-    unsigned short DefIndex;                       // +0x8c the thing's global def index
-    short         MapIndex;                        // +0x8e the world-map index the thing lives on
-    long GetMapIndex() const { return MapIndex; }
-    unsigned char m_flags90;                       // +0x90
-    unsigned char m_flags91;                       // +0x91 bit 0: dead
-    bool HasInformationFlag();                     // 0x008300D0
-    FABLE_FORCEINLINE bool HasTC(long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    template <class T> FABLE_FORCEINLINE const T* GetTC(long interfaceType) const
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || interfaceType < it->first)
-            it = map->end();
-        return (const T*)it->second;
-    }
-};
-class CThingPlayerCreature : public CThing { };
+class CThingPlayerCreature : public CThingAICreature { };
 template <class T> struct _List_node {
     _List_node* _M_next;
     _List_node* _M_prev;
@@ -138,22 +125,21 @@ void CMiniMapDisplay::InitialiseInformationMarkers()
 {
     if (m_pRegion) {
         const CThing* hero = CMainGameComponent::Get()->PPlayerManager->GetMainPlayer().PeekPControlledCreature();
-        if (hero && !(hero->m_flags91 & 1)) {
+        if (hero && !hero->IsDead()) {
             long bodyGuard = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD");
             long bodyGuardWeak = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_WEAK");
             long bodyGuardGood = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD");
             long bodyGuardGoodWeak = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_BODY_GUARD_GOOD_WEAK");
             const CTCFollowed* followed = 0;
-            if (hero->HasTC(0xbc))
-                followed = hero->GetTC<CTCFollowed>(0xbc);
+            hero->PeekTC(&followed);
             CWorld* world = CMainGameComponent::Get()->PWorld;
             CWorldMap* worldMap = world->GetWorldMap();
             list<CThing*>& things = world->GetThingManager()->Lists->InformationThings;
             for (_List_node<CThing*>* node = things._M_node->_M_next; node != things._M_node; node = node->_M_next) {
                 CThing* thing = node->_M_data;
-                if (worldMap->GetLoadedRegion() == worldMap->GetRegionNumberMapIsIn(thing->GetMapIndex()) && thing->HasInformationFlag()) {
-                    if (followed->IsFollower(thing) && (thing->DefIndex == bodyGuard || thing->DefIndex == bodyGuardWeak ||
-                                                        thing->DefIndex == bodyGuardGood || thing->DefIndex == bodyGuardGoodWeak))
+                if (worldMap->GetLoadedRegion() == worldMap->GetRegionNumberMapIsIn(thing->GetCurrentMapNumber()) && static_cast<CThingAICreature*>(thing)->GetHasInformation()) {
+                    if (followed->IsFollower(thing) && (thing->GetDefGlobalIndex() == bodyGuard || thing->GetDefGlobalIndex() == bodyGuardWeak ||
+                                                        thing->GetDefGlobalIndex() == bodyGuardGood || thing->GetDefGlobalIndex() == bodyGuardGoodWeak))
                         reinterpret_cast<CMiniMapDisplay*>(this)->AddAutoMarker(*(thing), CPlayerGui::PeekGuiDef().MiniMapMarkerGraphics[8].Secondary);
                     else
                         reinterpret_cast<CMiniMapDisplay*>(this)->AddAutoMarker(*(thing), CPlayerGui::PeekGuiDef().MiniMapMarkerGraphics[2].Secondary);

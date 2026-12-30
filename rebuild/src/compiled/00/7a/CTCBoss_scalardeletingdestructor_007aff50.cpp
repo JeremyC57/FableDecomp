@@ -1,14 +1,4 @@
-class CTCBoss { public:
-    void* vftable;
-};
-
-void __fastcall CTCBoss_dtor(CTCBoss* boss);
-void operator delete(void*);
-
-void* __fastcall CTCBoss_scalar_deleting_destructor(CTCBoss* boss, int edx_unused, unsigned int flags)
-{
-    CTCBoss_dtor(boss);
-    if (flags & 1)
-        operator delete(boss);
-    return boss;
-}
+// Leaf: ??_GCTCBoss@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007AFF50.
+// Unit (2026-12-24): the class's own unit, whose constructor 0x007AEFD0 stores the class table. That object emits this function with retail's bytes; no code of its own.
+#include "../src/compiled/00/7a/CTCBoss_CTCBoss_007aefd0.cpp"

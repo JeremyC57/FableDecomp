@@ -13,19 +13,13 @@
 class CBaseObject;
 class CTCBase;
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                                  // +0x04
-    CBaseObject* GetPItem() const;                  // 0x00A01B50
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    T* Get() const { return (T*)GetPItem(); }
-};
-
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
+#include "engine/CIntelligentPointer.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CTCKrakenTentacle { public:                          // interface 227
@@ -33,29 +27,21 @@ class CTCKrakenTentacle { public:                          // interface 227
     bool          Tracking;                         // +0x29
 };
 
-struct STentacleNode {                              // STLport list node of CIntelligentPointer<CThing>
-    STentacleNode*              _M_next;
-    STentacleNode*              _M_prev;
-    CIntelligentPointer<CThing> _M_data;            // +0x08
-};
-
-struct STentacleIterator {
-    STentacleNode* _M_node;
-    CIntelligentPointer<CThing>& operator*() const { return _M_node->_M_data; }
-};
+typedef std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > >::iterator STentacleIterator;
 
 class CTCKraken { public:
     unsigned char     _pad_0x00[0x48];
     STentacleIterator AttackingTentacleIterator;    // +0x48
-    bool GetClosestTentacleToTarget(STentacleIterator* closest);   // 0x007FB270
-    private: void UpdateTentaclesOnly(); public:
+private:
+    bool GetClosestTentacleToTarget(STentacleIterator& closest);   // 0x007FB270
+    void UpdateTentaclesOnly(); public:
 };
 
 void CTCKraken::UpdateTentaclesOnly()
 {
-    if (GetClosestTentacleToTarget(&AttackingTentacleIterator)) {
+    if (GetClosestTentacleToTarget(AttackingTentacleIterator)) {
         CTCKrakenTentacle* tentacle;
-        (*AttackingTentacleIterator).Get()->GetTC(TCI_KRAKEN_TENTACLE, &tentacle);
+        ((CThing*)(*AttackingTentacleIterator).GetPItem())->GetTC(TCI_KRAKEN_TENTACLE, &tentacle);
         tentacle->Tracking = true;
     }
 }

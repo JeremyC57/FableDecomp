@@ -1,27 +1,15 @@
-class CBaseObject;
-class CBaseObjectPointer;
+// Leaf: ??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ
+
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
+class CCombatActionBase { public:                       // 0x114 bytes
+    virtual ~CCombatActionBase();                       // 0x0062E900
+    unsigned char _body[0x110];
 };
-struct Sub;
-// Leaf: ?DestVal_Music_D@@YIXPAUObj@@@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-struct Obj;
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_CLASS
+#include "engine/CCreatureAction_SummonerLightningOrbInto.h"
 
-// call 0xa01c10 : method on subobject at this+0x114 (ecx = &sub)
-// jmp 0x62e900 : method on this (ecx = this)
-
-struct Sub { int pad; };
-struct Obj {
-    char pad[0x114];
-    Sub sub;
-};
-
-void __fastcall DestVal_Music_D(Obj* self)
-{
-    ((CBaseIntelligentPointer*)(&self->sub))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+// The destructor is the implicit one (no store of the class's own function table in the retail bytes); a call by name makes the compiler write it.
+namespace {
+void DestroyOne(CCreatureAction_SummonerLightningOrbInto* action) { action->CCreatureAction_SummonerLightningOrbInto::~CCreatureAction_SummonerLightningOrbInto(); }
 }

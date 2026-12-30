@@ -1,3 +1,4 @@
+// Leaf: ??$sort@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@0V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
 // SGI sort<SElement8*, Compare>(8-byte elements) -- introsort loop @ 0x00743EC0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007441D0, oracle length 115 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,39 +11,16 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
-#include "fable_compiler.h"
-struct SElement8 {
-    unsigned char _body[0x8];
-};
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCCreatureModeManager.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_00743ec0(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x00743EC0
-void __fastcall InsertionSort_00743430(SElement8* first, SElement8* last, SCompare comp);   // 0x00743430
-void __fastcall UnguardedInsertionSortAux_0073d720(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x0073D720
-FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00743430(first, first + 16, comp);
-        UnguardedInsertionSortAux_0073d720(first + 16, last, (SElement8*)0, comp);
-    }
-    else
-        InsertionSort_00743430(first, last, comp);
-}
-void __fastcall Sort_SElement8_007441d0(SElement8* first, SElement8* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_00743ec0(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
-}
+template void __fastcall std::sort(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);

@@ -16,66 +16,38 @@
 // call: `mov ecx,[eax+4]`, where the out-parameter form leaves it in eax); the last call's result is returned directly. Layout local (engine header flattens the base).
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 #include "fable_compiler.h"
-class CTCBase;
-class CThing;
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_INFORMATION
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGAICREATURE_CONTINUEAIWITHINFORMATION_ONE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCBase.h"
 class CWorld;
-class CThingAICreature;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
-// Naming (NF437, 2026-11-25): the LowerBound split -- the row-local map stand-in CInterfaceMap (?LowerBound@CInterfaceMapB@@QAEPAUSEntry@1@PBJ@Z) replaced by the shared
-//   CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > typedef of engine/CVectorMap.h that the landed AI rows use (0x00929F10): CThing::Components at +0x44 (0x10 bytes),
-//   so the call binds the established ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...@@QBE spelling at 0x004365B0.
-#include "engine/ETCInterfaceType.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x3D];                  // +0x54 (CVectorMap is 0x10)
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    unsigned long HasTC(long interfaceType) const     // the masked word (a bool return narrows to `shr ; test dl,1`)
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
-            const CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingPlayerCreature : public CThing { };
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
+class CThingPlayerCreature : public CThingAICreature { };
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
+    CThingAICreature* PCreature;                // +0x18
 };
 
 class CPlayerManager;
@@ -105,11 +77,6 @@ class CAIStateGroupBase { public:
 long __fastcall GFGetCurrentFrame();            // 0x0049D870 (manifest "GFGetPreMainMemoryUsed" is propagated)
 unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
 
-struct CThingCreatureFlags {                    // the creature's physics flag byte at +0x1c8
-    bool HasInformationFlag();                  // 0x008300D0 (bit 2)
-    bool InformationGivenFlag();                // 0x00830100 (bit 5)
-};
-
 class CPlayer { public:
     CThingPlayerCreature* GetPControlledCreature() const;                         // 0x00487DC0 (+0x2c intelligent pointer -> GetPItem)
 };
@@ -119,30 +86,9 @@ class CPlayerManager { public:
 struct CAIStateGroupBaseP : CAIStateGroupBase {
 };
 
-class CTCPerceiveThing { public:                       // interface type 0x34
+class CTCPerceiveThing : public CTCBase { public:       // interface type 0x34
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_PERCEIVE_THING; }
     bool IsPlayerLineOfSight() const;                 // 0x00744830
-};
-
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMapB;
-
-struct CThingB {
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMapB m_interfaces;                // +0x44
-    unsigned long HasTC(long interfaceType) const     // the masked word (a bool return narrows to `shr ; test dl,1`)
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    // the pointer-returning lookup: the component lands straight in ecx for the call that follows
-    template<class T> FABLE_FORCEINLINE T* FindTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)interfaceType;
-        const CInterfaceMapB* map = &m_interfaces;
-        const CInterfaceMapB::value_type* it = map->LowerBound(type);
-        if (it == map->end() || interfaceType < it->first)
-            it = map->end();
-        return (T*)it->second;
-    }
 };
 
 struct CAIStateGroup_MinionHasInformation : CAIStateGroupBaseP {
@@ -157,13 +103,13 @@ struct CAIStateGroup_MinionHasInformation : CAIStateGroupBaseP {
 
 bool CAIStateGroup_MinionHasInformation::CreatureWantsPlayersAttention() const
 {
-    if (((CThingCreatureFlags*)PBrain->PCreature)->HasInformationFlag()) {
-        if (!((CThingCreatureFlags*)PBrain->PCreature)->InformationGivenFlag()) {
+    if (PBrain->PCreature->GetHasInformation()) {
+        if (!PBrain->PCreature->GetContinueAIWithInformation()) {
             CThing* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
-            if (hero != 0 && !(hero->m_flags91 & 1)) {
-                CThingB* creature = (CThingB*)PBrain->PCreature;
-                if (creature->HasTC(0x34))
-                    return creature->FindTC<CTCPerceiveThing>(0x34)->IsPlayerLineOfSight();
+            if (hero != 0 && !hero->IsDead()) {
+                const CTCPerceiveThing* perceive;
+                if (PBrain->PCreature->PeekTC(TCI_PERCEIVE_THING, &perceive))
+                    return perceive->IsPlayerLineOfSight();
             }
         }
     }

@@ -28,6 +28,10 @@ public:
     void DrawHitNotification(const class CEnginePrimitivePrepareInfo& info) const;
 #endif
     void SetHitNotification(const CThing& attacker);
+#ifdef FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_UPDATE_ONE
+    // Opt-in (row 0x008650E0): declaration only.
+    void UpdateHitNotification();
+#endif
 #ifdef FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_STATGETINTERFACETYPE
     // Opt-in (row 0x00859EF0, the key of CThing::GetTC): ?StatGetInterfaceType@CTCCreatureHitNotification@@SI?AW4ETCInterfaceType@@XZ. No layout change.
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_CREATURE_HIT_NOTIFICATION; }

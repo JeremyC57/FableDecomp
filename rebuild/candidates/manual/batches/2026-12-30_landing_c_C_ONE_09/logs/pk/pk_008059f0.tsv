@@ -1,0 +1,6 @@
+# leaf ??0CGetBestTargetInDirection@?A0xc3fae7d9@@QAE@ABVC3DVector@@0M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	strong	31	-	n	n	?EmitGetBestTargetConstructor@?A0xc3fae7d9@@YA?AVCGetBestTargetInDirection@1@ABVC3DVector@@0M@Z

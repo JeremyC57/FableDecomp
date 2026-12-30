@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	1064169edee8046188b5de4d082c27e563ba618c	1064169edee8046188b5de4d082c27e563ba618c	same
+relocs	2	2	same
+  reloc	+15	type 20	??0AttackParticleAndEndPoints@@QAE@ABU0@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@IAEXPAUAttackParticleAndEndPoints@@ABU3@ABU__false_type@2@I_N@Z
+IDENTICAL

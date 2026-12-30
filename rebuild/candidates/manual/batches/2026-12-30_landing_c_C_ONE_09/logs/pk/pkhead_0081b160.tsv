@@ -1,0 +1,5 @@
+# leaf ?GetAllMorphsOfType@CParticleMorphs@@QAE_NJAAUCParticleMorphsEntryVector@@@Z  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0CParticleMorphsEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACParticleMorphsEntryVector@@QAEAAUCParticleMorphsEntry@@J@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??0CBlankEntry@@QAE@XZ

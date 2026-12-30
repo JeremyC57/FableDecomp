@@ -76,6 +76,10 @@ public:
 #ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
  bool IsSelfTerminate() const { return SelfTerminate; }
 #endif
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_STATREGISTERCLASS_ONE
+ // Opt-in (row 0x0075C0E0): FableWin.pdb and Ego_r.pdb ?StatRegisterClass@CTCCameraPointDefinitionBase@@SIXXZ. Declaration only.
+ static void __fastcall StatRegisterClass();
+#endif
 protected:
  bool CutInto,CutOutOf,TestAngleBeforeActivation;
  float FOV;

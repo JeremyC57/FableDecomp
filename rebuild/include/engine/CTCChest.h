@@ -86,12 +86,17 @@ class CTCChest : public CTCBase {
 public:
 #ifdef FABLE_RETAIL_CTCCHEST_MEMBERS
     long GetNumberOfKeysToUnlock(CCharString& key_name) const;           // 0x00750050 ?GetNumberOfKeysToUnlock@CTCChest@@QBEJAAVCCharString@@@Z
+#ifndef FABLE_RETAIL_CTCCHEST_SETTARGETABLE_ONE
     void SetPushableByHero(bool pushable);                               // 0x007502A0
+#endif
 private:
     unsigned char _pad_0x0c[0x1c - 0x0c];                                // +0x0c container base members (not modelled)
     COpenCloseHelper ChestOpener;                                        // +0x1c
     bool ChestOpen;                                                      // +0x30
     CIntelligentPointer<CThing> POpenParticle;                           // +0x31
+#ifdef FABLE_RETAIL_CTCCHEST_SETTARGETABLE_ONE
+    void SetTargetable(bool targetable);                                 // 0x007504E0 ?SetTargetable@CTCChest@@AAEX_N@Z (FableWin.pdb)
+#endif
 public:
 #endif
     CCharString GetOpenAnimNameForCreature() const;                      // 0x00750240

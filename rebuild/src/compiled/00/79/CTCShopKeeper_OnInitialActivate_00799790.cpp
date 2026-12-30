@@ -50,19 +50,14 @@ class CThing : public CBaseObject { public:
 };
 class CThingCreatureBase;
 
-template <class T> struct vector {              // retail STLport vector: 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector() { if (_M_start) free(_M_start); }
-};
+class CThingMarker;
+using std::vector;
 class CThingFilter_HasTC { public:
     long m_type;
     CThingFilter_HasTC(long type) : m_type(type) { }
 };
 class CThingSearchTools { public:
-    void GetAllThings(const CThingFilter_HasTC& filter, vector<CThing*>& out) const;   // 0x00799FB0 (const: Ego_r / FableWin)
+    template <class T, class Container, class Filter> void GetAllThings(const Filter& filter, Container& things) const;   // 0x00799FB0 (const: Ego_r / FableWin)
 };
 
 class CTCShop { public:
@@ -101,8 +96,8 @@ void CTCShopKeeper::OnInitialActivate()
     CTCShop* shop = GetShopTC();
     if (!shop) {
         vector<CThing*> shops;
-        PeekThingSearchTools().GetAllThings(CThingFilter_HasTC(0x53), shops);
-        for (CThing** it = shops._M_start; it != shops._M_finish; ++it) {
+        PeekThingSearchTools().GetAllThings<CThingMarker>(CThingFilter_HasTC(0x53), shops);
+        for (CThing** it = shops.begin(); it != shops.end(); ++it) {
             CTCShop* candidate = 0;
             if ((*it)->HasTC(0x53))
                 candidate = (CTCShop*)(*it)->GetTC(0x53);

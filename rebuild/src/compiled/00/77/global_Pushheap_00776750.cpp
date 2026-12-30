@@ -1,24 +1,10 @@
-// _global::_Push_heap(long*, long, long, long, less<long>) -- heap sift-up of signed longs (max-heap)
-// Leaf: _Push_heap
+// void std::__push_heap<long *, int, long, std::less<long>>(long *, int, int, long, std::less<long>)
+// Leaf: ??$__push_heap@PAJHJU?$less@J@std@@@std@@YIXPAJHHJU?$less@J@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00776750, 75 bytes, `ret 0xc`.  No callees.
-// Label correction: the catalog "_Push_heap<float*,int,float,std::less<float>>" is propagated; the
-// compare is the integer `cmp [parent],value ; jge` (signed less), so the elements are 4-byte signed
-// integers (the heap is built in the CTCShop TU, 0x007771E0..0x00777F70, callers SellItem/CTCShop).
-// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the value and the
-// empty std::less (4 + 4 + 4 = 0xc); value is held in edi across the loop.
-// Shape: SGI/STLport `__push_heap`; the drop is tail-duplicated into both exits.
-struct SLongLess {                              // std::less<long>
-    char m_tag;
-    bool operator()(const long& a, const long& b) const { return a < b; }
-};
-
-void __fastcall _Push_heap(long* first, long hole, long top, long value, SLongLess comp)
-{
-    long parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#include "stlport/fable_containers.h"
+template void __fastcall std::__push_heap(long*, int, int, long, std::less<long>);

@@ -1,0 +1,2 @@
+00741db0 no-home debt copy changed: ?GetPString@CCharString@@QBEPBDXZ
+007f4500 no-home debt copy changed: ??$?RVCThingObject@@@?$CFilter_Bind3@VCThingFilter_In3DRange@@V?$unary_negate@VCThingFilter_HasTC@@@std@@VCThingFilter_IsElectrocutable@?A0xb1835376@@@@QBE_NABVCThingObject@@@Z

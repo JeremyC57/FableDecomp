@@ -28,6 +28,9 @@ struct CDefVirtual {
 struct CDefBase : CDefVirtual {
     long m_refCount;                                    // +0x04
 };
+namespace std {
+template <class _Tp> class allocator;
+}
 template <class T> class CDefPointer { public:
     const T* Object;
     CDefPointer() : Object(0) { }
@@ -49,14 +52,18 @@ template <class P> struct CAllocProxy {                 // STLport _STLP_alloc_p
     P _M_data;
     CAllocProxy(P p) : _M_data(p) { }
 };
-template <class T> struct vector {                      // STLport vector: _Vector_base, 12 bytes
+namespace std {
+template <class T, class _Al = allocator<T> > class vector {
+public:                      // STLport vector: _Vector_base, 12 bytes
     T* _M_start;
     T* _M_finish;
     CAllocProxy<T*> _M_end_of_storage;
     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    void resize(unsigned long count, const T& value);   // 0x0076BF80
-    void resize(unsigned long count) { resize(count, T()); }
+    void resize(unsigned int count, const T& value);   // 0x0076BF80
+    void resize(unsigned int count) { resize(count, T()); }
 };
+}
+using std::vector;
 class CCharString { public: void* PStringData; };
 class CObjectAugmentationSoundSet { public:                    // 0x0c
     bool          Played;
@@ -131,7 +138,7 @@ public:
  public:               // vtable 0x0126A3A4
     CDefPointer<const CObjectAugmentationsDef> PDef;    // +0x0c
     bool          LoadedFromSaveGame;                   // +0x10
-    vector< CDefPointer<CThingBaseDef> > Augmentations; // +0x14
+    vector< CDefPointer<const CThingBaseDef> > Augmentations; // +0x14
     CSoundSetMap  InitSounds;                           // +0x20
     CSoundSetMap  LoopingSounds;                        // +0x2c
     vector< vector<ParticleAndEndPoints> > ParticleEffects;         // +0x38

@@ -1,0 +1,5 @@
+# leaf ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xcb6248bc@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xcb6248bc@@@std@@@@@Z  source_a=yes  
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??R?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xcb6248bc@@@std@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	??4CTargetPoint@NPlayerTargeting@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$?RVCTargetPoint@NPlayerTargeting@@@?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0xcb6248bc@@@std@@@@QBE_NABVCTargetPoint@NPlayerTargeting@@@Z

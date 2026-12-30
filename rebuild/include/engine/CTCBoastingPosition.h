@@ -73,6 +73,9 @@ public:
     bool          BoastOn;                                   // +0x2c
     bool          HeroInsideRadius;                          // +0x2d
     unsigned char PParticleEffect[0xa];                      // +0x2e CIntelligentPointer<CThing>
+#ifdef FABLE_RETAIL_CTCBOASTINGPOSITION_ISPOSITIONACTIVATED_ONE
+    bool IsPositionActivated(long& boast_index) const;       // 0x00781D80 ?IsPositionActivated@CTCBoastingPosition@@QBE_NAAJ@Z (Ego_r.pdb, FableWin.pdb)
+#endif
 #ifdef FABLE_RETAIL_CTCBOASTINGPOSITION_SETBOASTINGPODIUM
     // Retail opt-in (chunk Q23, row 0x00814260 CTCBoastingPodium::OnInitialActivate): FableWin.pdb
     // ?SetBoastingPodium@CTCBoastingPosition@@QAEXAAVCThing@@@Z, out of line in retail at 0x008147D0 (catalog

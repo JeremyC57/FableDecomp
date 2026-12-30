@@ -93,9 +93,7 @@ public:
     CAIBrain* GetBrain() const { return Brain; }
 protected:
     bool UpdateAI(bool brain_updated, const CBrainOutput& brain_output, C3DVector& to_pos);   // 0x006D5D30 (Ego_r / FableWin, as engine/CThingAICreature.h)
-public:
-    bool UpdateBrain(long dt, CBrainOutput* output);   // 0x006D5A90
-    protected:
+    bool UpdateBrain(long dt, CBrainOutput& output);   // 0x006D5A90
     void UpdateMovement(float dt);
     public:
 };
@@ -122,7 +120,7 @@ void CThingAICreature::UpdateMovement(float dt)
     if (!(Flags1c8 & 2)) {
         C3DVector destination;
         CBrainOutput output;
-        bool updated = UpdateBrain((long)dt, &output);
+        bool updated = UpdateBrain((long)dt, output);
         if (UpdateAI(updated, output, destination))
             Movement->Move(&destination);
     }

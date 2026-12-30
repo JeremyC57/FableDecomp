@@ -1,18 +1,30 @@
-#include "rebuild_abi.h"
+// Leaf: ?Sort@?$CVectorMap@JVCTextureLayer@CTCHeroMorph@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@@QAEXXZ
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-class CGuiVarTransferBool { public:
-    void*        field_0;   // +0x00 -> ecx for callee
-    int          field_4;   // +0x04 -> edx for callee
-    char         pad_8[4];  // +0x08
-    unsigned char value;    // +0x0c -> pushed byte arg
-    unsigned char flag;     // +0x0d -> cleared to 0
-};
-
-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
-extern void __fastcall CGuiVarTransferBool_Sink_00721fe0(void* ecx, int edx, unsigned char val);
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
-{
-    CGuiVarTransferBool_Sink_00721fe0(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
-    thisptr->flag = 0;
-}
+template void CVectorMap<long, CTCHeroMorph::CTextureLayer>::Sort();

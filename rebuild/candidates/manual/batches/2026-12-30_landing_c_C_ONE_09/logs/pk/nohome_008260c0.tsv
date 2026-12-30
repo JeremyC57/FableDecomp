@@ -1,0 +1,7 @@
+??$_Construct@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U12@@std@@YAXPAU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@0@ABU10@@Z
+??0?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@QAE@ABU01@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CThingPosAndOrientation@CScriptedMapBrush@@QAE@ABV01@@Z
+?_S_left@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@PAU32@@Z
+?_S_right@?$_Rb_tree@_KU?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@U?$_Select1st@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@@std@@KIAAPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@PAU32@@Z
+?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CB_KVCThingPosAndOrientation@CScriptedMapBrush@@@std@@@2@IPBX@Z

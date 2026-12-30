@@ -1,0 +1,6 @@
+# leaf ?Update@CTCScriptedControl@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CActionList@@QAE@PAUSActionNode@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CActionList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CActionList@@QBEPAUCActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CActionList@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetCurrentAction@CTCScriptedControl@@QAEPAUCActionBase@@XZ

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	122	122	same
+value	0	0	same
+bytes	3e7358765fa3f4553592e25cc2f4d7e0958a817d	3e7358765fa3f4553592e25cc2f4d7e0958a817d	same
+relocs	1	1	same
+  reloc	+69	type 20	?_M_insert_overflow@?$vector@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@@2@@std@@IAEXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

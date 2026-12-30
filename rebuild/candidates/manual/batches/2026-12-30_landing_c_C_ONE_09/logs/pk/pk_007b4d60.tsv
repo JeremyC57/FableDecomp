@@ -1,0 +1,6 @@
+# leaf ??1?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??$_Destroy_range@VCCrimeWaitingForBribe@@U?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@@std@@YAXU?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@0@0PAVCCrimeWaitingForBribe@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@I@Z
+EQ	EQ	007b3fa0	b,c	pickany	46	46	n	n	??1?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ

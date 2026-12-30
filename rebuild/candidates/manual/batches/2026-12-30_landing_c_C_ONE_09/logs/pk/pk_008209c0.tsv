@@ -1,0 +1,24 @@
+# leaf ?ScriptedMapBrushRemoveThings@CMap@@MAEXABVCScriptedMapBrush@@@Z  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@_K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@_K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@_KU?$_Nonconst_traits@_K@std@@@std@@QBEAA_KXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@_KU?$_Nonconst_traits@_K@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@_KU?$_Nonconst_traits@_K@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@_K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@_K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@_K@std@@@std@@QAEPAU?$_List_node@_K@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@_K@std@@@std@@QAEXPAU?$_List_node@_K@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@_K@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@_KV?$allocator@_K@std@@@std@@QAE?AU?$_List_iterator@_KU?$_Nonconst_traits@_K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@_KV?$allocator@_K@std@@@std@@QAE?AU?$_List_iterator@_KU?$_Nonconst_traits@_K@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@_K@std@@U12@V?$allocator@U?$_List_node@_K@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@_KV?$allocator@_K@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@_K@std@@U12@V?$allocator@U?$_List_node@_K@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@_K@std@@@1@PAU?$_List_node@_K@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@_KV?$allocator@_K@std@@@std@@QAE@ABV?$allocator@_K@1@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$_List_base@_KV?$allocator@_K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@_KV?$allocator@_K@std@@@std@@QAE@ABV?$allocator@_K@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@_KV?$allocator@_K@std@@@std@@QAE@XZ
