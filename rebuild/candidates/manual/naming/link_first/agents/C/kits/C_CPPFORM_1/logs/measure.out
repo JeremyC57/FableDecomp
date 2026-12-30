@@ -1,0 +1,32 @@
+## 007634e0 0x00760020 only declared | changed or gone 6
+     ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW 1146 -> 1156
+## 007634e0 0x00760190 only declared | changed or gone 6
+     ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW 1146 -> 1164
+## 007634e0 both only declared | changed or gone 13
+     ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW 1146 -> 1164
+## 007634e0 FractureShape only declared | changed or gone 22
+     ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ 627 -> 639
+## 00aa8830 without /GS | changed or gone 1
+     ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z 889 -> 876
+COMPILE ontainsRegion' must have class/struct/union type         type is ''unknown-type'' $S\lanes\CB2\r\C_CPPFORM_1\em\m.cpp(64) : error C3861: 'active_quest': identifier not found, even with argument-dependent lookup 
+## 004b01b0 without FABLE_RETAIL_CQUESTMANAGER_ISACTIVEQUESTINREGION | changed or gone 47
+COMPILE nition or declaration; function not called $S\lanes\CB2\r\C_CPPFORM_1\em\m.cpp(76) : error C2264: 'CQuestManager::CActiveQuest::ContainsRegion' : error in function definition or declaration; function not called 
+## 004b01b0 without FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_CONTAINSREGION | changed or gone 47
+## 004b01b0 without FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH | changed or gone 4
+     ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z 41 -> 43
+     ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z 72 -> 83
+     ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z 277 -> 262
+## 004b01b0 without FABLE_RETAIL_STLP_FIND_NOINLINE_BODY | changed or gone 4
+     ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z 41 -> 43
+     ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z 72 -> 83
+     ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z 277 -> 262
+COMPILE rc=2 $S\lanes\CB2\r\C_CPPFORM_1\em\m.cpp(77) : error C3861: 'RemoveAllSubChunks': identifier not found, even with argument-dependent lookup 
+## 00aa8830 without FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS | changed or gone 58
+COMPILE $S\lanes\CB2\r\C_CPPFORM_1\em\m.cpp(102) : error C2039: 'CrossWithUp' : is not a member of 'C3DVector'         $S\wt_cb2_h\rebuild\include\engine\C3DVector.h(211) : see declaration of 'C3DVector' 
+## 007634e0 without FABLE_RETAIL_C3DVECTOR_CROSSWITHUP | changed or gone 154
+## 004b01b0 without FABLE_RETAIL_CBASICSTRING_COMPARE_BODY | changed or gone 3
+     ?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z 87 -> 89
+     ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z 277 -> 263
+places 2
+## 004b01b0 __find without the keyword noinline | changed or gone 0
+MEASURE_DONE

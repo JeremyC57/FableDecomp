@@ -1,0 +1,8 @@
+address	field	old	new	reason
+00aa8360	CompilerFlags	-	/O2 /Oy /W3 /GS	the function stands in the file of 0x00AA8830, which has these flags
+00aa83b0	CompilerFlags	-	/O2 /Oy /W3 /GS	the function stands in the file of 0x00AA8830, which has these flags
+00aa8490	CompilerFlags	-	/O2 /Oy /W3 /GS	the function stands in the file of 0x00AA8830, which has these flags
+00761b90	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of 0x007634E0, which has these flags
+00761bd0	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of 0x007634E0, which has these flags
+00765370	CompilerFlags	-	/O2 /Oy /W3 /Gr	the function stands in the file of 0x007634E0, which has these flags
+00aa9600	CompilerFlags	-	/O2 /Oy /W3 /GS	the function stands in the file of 0x00AA8830, which has these flags

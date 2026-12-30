@@ -321,3 +321,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 320	C_NR402_1	80	672a3c3861	e0bec8c4f5	KIT_C_NR402_1_GATES_PASS	agents/C/kits/C_NR402_1	nothing
 321	C_NGDEL_1	70	ed66f4d2d6	9e2cb8024d	KIT_C_NGDEL_1_BUILDER_PASS	agents/C/kits/C_NGDEL_1	nothing
 322	C_ONE_04	175	2547d87d93	06a2017d4c	KIT_C_ONE_04_BUILDER_PASS	agents/C/kits/C_ONE_04	nothing
+323	C_CPPFORM_1	24	9ffc729f01	b507b6911e	KIT_C_CPPFORM_1_BUILDER_PASS	agents/C/kits/C_CPPFORM_1	nothing
