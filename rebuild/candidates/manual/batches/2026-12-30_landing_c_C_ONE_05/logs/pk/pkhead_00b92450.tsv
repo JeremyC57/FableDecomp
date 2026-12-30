@@ -1,0 +1,6 @@
+# leaf ?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@UCPersistentPrimitiveMethods@@@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@UCPersistentPrimitiveMethods@@@@QBEPAUCPersistentPrimitiveMethods@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@UCPersistentPrimitiveMethods@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@UCPersistentPrimitiveMethods@@@@QAEAAV0@PAUCPersistentPrimitiveMethods@@@Z
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ

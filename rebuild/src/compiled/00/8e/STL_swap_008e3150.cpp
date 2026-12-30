@@ -1,5 +1,6 @@
-// std::swap(C3DVector& a, C3DVector& b) -- exchange two 12-byte vectors through a frame temporary
-// Leaf: ??$swap@
+// std::iter_swap(C3DVector* a, C3DVector* b) -- exchange two 12-byte vectors through a frame temporary
+// Leaf: ??$iter_swap@PAVC3DVector@@PAV1@@std@@YIXPAVC3DVector@@0@Z
+// Name: FableWin.pdb (one PDB name set): the iter_swap of __partition<C3DVector*> (0x008E3430) in the same object.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E3150, length 66 bytes (`ret`, no stack arguments).
 // Identity: no direct callers; the body sits in the /Gr STLport algorithm block of the ice-troll icicle TU next to
@@ -12,12 +13,12 @@
 #include "engine/C3DVector.h"
 
 namespace std {
-template <class _Tp>
-inline void __fastcall swap(_Tp& __a, _Tp& __b)
+template <class _ForwardIter1, class _ForwardIter2>
+inline void __fastcall iter_swap(_ForwardIter1 __a, _ForwardIter2 __b)
 {
-    _Tp __tmp = __a;
-    __a = __b;
-    __b = __tmp;
+    C3DVector __tmp = *__a;
+    *__a = *__b;
+    *__b = __tmp;
 }
-template void __fastcall swap<C3DVector>(C3DVector&, C3DVector&);
+template void __fastcall iter_swap<C3DVector*, C3DVector*>(C3DVector*, C3DVector*);
 }

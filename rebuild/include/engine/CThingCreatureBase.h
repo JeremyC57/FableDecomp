@@ -871,6 +871,10 @@ public:
 public:
     CThingCreatureBase(unsigned long type);                              // 0x00666090
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISINVULNERABLEDURINGGENERICRESPONSE_ONE
+public:
+    bool IsInvulnerableDuringGenericResponse() const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(434, sizeof(CThingCreatureBase)==0x160);
 #ifdef FABLE_ENGINE_CTHINGCREATUREDEF_H
@@ -1042,6 +1046,10 @@ public:
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
 public:
     CAnimationEntry const* GetRandomLoadedAnimFromName(CCharString const&, bool) const;
+#endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISINVULNERABLEDURINGGENERICRESPONSE_ONE
+public:
+    bool IsInvulnerableDuringGenericResponse() const;
 #endif
 };
 #pragma pack(pop)

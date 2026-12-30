@@ -1,5 +1,6 @@
-// CInputProcessManager::RemoveAllInputProcesses() -- walk the input-process list with a registered (mutation-safe) scan and detach every process from the interface, then unregister the scan
-// Leaf: RemoveAllInputProcesses
+// CInputProcessManager::StopAllScansAndRemoveAllInputProcesses() -- walk the input-process list with a registered (mutation-safe) scan and detach every process from the interface, then unregister the scan
+// Leaf: ?StopAllScansAndRemoveAllInputProcesses@CInputProcessManager@@QAEXXZ
+// Name: Ego_r.pdb and FableWin.pdb; both have it directly behind RemoveAllInputProcesses, as Fable.exe has (+0xC0).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D5F0, 179 bytes: a byte-identical second copy of RemoveAllInputProcesses
 //   (0x00A0D530, called by the manager's destructors) with no caller and no address reference in the image: an
 //   unreferenced duplicate body (same callee 0x00A0D2D0, same frame), authored from the same source.
@@ -84,10 +85,10 @@ class CInputProcessManager : public CBaseClass { public:         // vtable 0x012
     CInputProcessList InputProcessList;            // +0x04
     unsigned char QueuedProcessedInputs[10][0xb0]; // +0x14 CProcessedInput[10]
     long NoQueuedProcessedInputs;                  // +0x6f4
-    void RemoveAllInputProcesses();
+    void StopAllScansAndRemoveAllInputProcesses();
 };
 
-void CInputProcessManager::RemoveAllInputProcesses()
+void CInputProcessManager::StopAllScansAndRemoveAllInputProcesses()
 {
     CLinkedListScanInfo scan;
     for (CAInputProcess* p = InputProcessList.StartScanAtHead(&scan); p; p = InputProcessList.ScanForward(&scan))

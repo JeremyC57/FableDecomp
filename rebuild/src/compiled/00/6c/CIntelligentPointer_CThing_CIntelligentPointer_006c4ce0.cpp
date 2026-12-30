@@ -1,9 +1,13 @@
-// CIntelligentPointer<CThing>::CIntelligentPointer() -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable
-// Leaf: ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/6c/CIntelligentPointer_CIntelligentPointer_006c4ce0.cpp: the constructor stores vtable 0x01238C6C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThing@@@@` = CIntelligentPointer<CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+// CPersistTraits<CIntelligentPointer<CThing> >::CPersistTraits() -- constructs DefaultVal: base CBaseIntelligentPointer(), then the table of CIntelligentPointer<CThing>
+// Leaf: ??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006C4CE0, 18 bytes.
+// Name: FableWin.pdb (one PDB name set). Layout: the only class of 8 bytes that holds just a CIntelligentPointer<CThing> and has a constructor without arguments.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPERSISTTRAITS
 #include "engine/CIntelligentPointer.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 class CThing;
 
-template CIntelligentPointer<CThing>::CIntelligentPointer();
+template CPersistTraits<CIntelligentPointer<CThing> >::CPersistTraits();

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	33	33	same
+value	0	0	same
+bytes	3f831699ed974c471a59ce28f9f1fcfca621e237	3f831699ed974c471a59ce28f9f1fcfca621e237	same
+relocs	1	1	same
+  reloc	+e	type 20	?Free@CHandleBasedMemoryPool@@QAEXJ@Z
+IDENTICAL

@@ -8,8 +8,9 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-extern bool __fastcall r_h2(void*);
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISINVULNERABLEDURINGGENERICRESPONSE_ONE
+#include "engine/CThingCreatureBase.h"
 bool CCombatAction_GenericStrikeResponseBase::IsToCauseRecoil() const
 {
-    void* action = (void*)this; return r_h2(((void*)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(action)+8))->GetPItem()))); }
+    void* action = (void*)this; return ((const CThingCreatureBase*)(void*)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(action)+8))->GetPItem()))->IsInvulnerableDuringGenericResponse(); }   // 0x006622C0
 // Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericStrikeResponseBase_IsToCauseRecoil -> CCombatAction_GenericStrikeResponseBase::IsToCauseRecoil, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericStrikeResponseBase.h opt-in FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_RTTI_DECLS (preamble of CCombatActionStrikeResponseScorpionKing_AllowsCombinationAnims_006f57b0.cpp).

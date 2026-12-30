@@ -9,6 +9,9 @@
 #endif
 #ifndef FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
 #define FABLE_ENGINE_CENGINEPRIMITIVEOCCLUSIONMANAGER_H
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE_ONE
+class CEnginePrimitiveOcclusionInfo;
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER
 // Retail branch (chunk 731, 2026-11-03): RTTI .?AVCEnginePrimitiveOcclusionManager@@ (vtable 0x012A124C) : CEngineComponent (+0x0); sizeof 0x38 from
 // CEngine::Initialise 0x00B26360 (`new` of 0x38 bytes before the constructor call). Constructor ??0CEnginePrimitiveOcclusionManager@@QAE@XZ 0x00B2F760 and
@@ -72,6 +75,10 @@ public:
 #endif
 private:
 #endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE_ONE
+public:
+    void SetAsVisible(CEnginePrimitiveOcclusionInfo&) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(44, sizeof(CEnginePrimitiveOcclusionManager) == 0x38);
 #else // generated flattened Ego_r layout (the landed default, unchanged)
@@ -112,6 +119,10 @@ public:
     // Opt-in (row 0x00B2FAC0), as in the retail branch above: declaration only.
 public:
     long GetOccludedFrames(class CEnginePrimitiveOcclusionInfo& info);
+#endif
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE_ONE
+public:
+    void SetAsVisible(CEnginePrimitiveOcclusionInfo&) const;
 #endif
 };
 #pragma pack(pop)

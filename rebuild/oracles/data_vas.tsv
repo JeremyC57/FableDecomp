@@ -5060,7 +5060,7 @@ va	section	kind	evidence
 0x013B837C	.data	bound	?PGraphicBankManager@@3PAVCGraphicBankManager@@A (witness 004022b0)
 0x013B8380	.data	bound	?g_FableRenderState_013B8380@@3PAXA (witness 004022b0)
 0x013B8384	.data	bound	?g_pDisplayCaps@@3PAUCDisplayCaps@@A (witness 004179ee)
-0x013B8388	.data	bound	?PInputManager@@3PAVCInputManager@@A (witness 00651b04)
+0x013B8388	.data	bound	?GPInputManager@@3PAVCInputManager@@A (witness 004022b0)
 0x013B838C	.data	bound	?PFontManager@@3PAVCFontManager@@A (witness 004022b0)
 0x013B8390	.data	bound	?GPDisplayManager@@3PAVCDisplayManager@@A (witness 004022b0)
 0x013B8394	.data	bound	?PSoundManager@@3PAVCASoundManager@@A (witness 004022b0)

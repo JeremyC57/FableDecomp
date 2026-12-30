@@ -35,6 +35,11 @@ public:
     public:
         CCharString BankHandle;                                  // +0x00
         CCountedPointer<CMeshDataBank> MeshDataBank;             // +0x04
+#ifdef FABLE_RETAIL_CMESHBANKMANAGER_CMESHDATABANKINFO_SIZEOF_ONE
+        // 0x00A0A610, inline in the class (FableWin.pdb: lib_mesh_bank_manager.hpp line 35). The row includes engine/GFSizeof.h first, with
+        // FABLE_RETAIL_GFPISNULL_CCOUNTEDPOINTER; the calls are those of lib_mesh_bank_manager.obj (numbers 81 to 84 behind it).
+        unsigned long Sizeof() const { return GFPSizeof(MeshDataBank) + GFSizeof(BankHandle); }
+#endif
     };
     CMeshBankManager();                                          // 0x00A0A110
     virtual ~CMeshBankManager();                                 // 0x00A0A150

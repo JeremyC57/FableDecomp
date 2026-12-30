@@ -1,0 +1,16 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+?SetColourWriteEnable@CRenderStateManager@@QAEX_N@Z
+?SetDestAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+?SetPolyFillMode@CRenderStateManager@@QAEXW4POLY_FILL_MODE@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?SetSourceAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+?SetTextureAlphaArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+?SetTextureAlphaOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+?SetTextureArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+?SetTextureFactor@CRenderStateManager@@QAEXK@Z
+?SetTextureOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+?SetZBufferEnable@CRenderStateManager@@QAEX_N@Z
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	18	18	same
+value	0	0	same
+bytes	f427e144b5a0b94b88bd016dc4be86c44decb7cf	f427e144b5a0b94b88bd016dc4be86c44decb7cf	same
+relocs	1	1	same
+  reloc	+d	type 20	?Free@CHandleBasedMemoryPool@@QAEXJ@Z
+IDENTICAL

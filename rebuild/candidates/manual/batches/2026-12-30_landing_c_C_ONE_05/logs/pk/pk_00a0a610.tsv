@@ -1,0 +1,8 @@
+# leaf ?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$GFSizeof@$$CBVCCharString@@@@YIKABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCMeshDataBank@@@@QBEAAVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$GFSizeof@VCMeshDataBank@@@@YIKAAVCMeshDataBank@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCMeshDataBank@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??$GFPIsNull@VCMeshDataBank@@@@YI_NABV?$CCountedPointer@VCMeshDataBank@@@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$GFPSizeof@V?$CCountedPointer@VCMeshDataBank@@@@@@YIKABV?$CCountedPointer@VCMeshDataBank@@@@@Z
+EQ	EQ	00a0a550	b,c	pickany	50	50	n	n	??$GFSizeof@$$CBVCMeshDataBankInfo@CMeshBankManager@@@@YIKABVCMeshDataBankInfo@CMeshBankManager@@@Z

@@ -47540,14 +47540,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a7dad0'
-        Module = 'CThingComponentSet'
+        Module = 'CSmallVector<CANavQuadTreeNode const *, 8>'
         Source = '00/a7/CThingComponentSet_CThingComponentSet_00a7dad0.cpp'
         TestSource = '00/a7/CThingComponentSet_CThingComponentSet_00a7dad0_test.cpp'
         PassPattern = 'DTOR_OK'
     }
     [pscustomobject]@{
         Address = '00a7daf0'
-        Module = 'CThingComponentSet'
+        Module = 'CSmallVector<CANavQuadTreeNode const *, 8>'
         Source = '00/a7/CThingComponentSet_CThingComponentSet_00a7daf0.cpp'
         TestSource = '00/a7/CThingComponentSet_CThingComponentSet_00a7daf0_test.cpp'
         PassPattern = 'DTOR_OK_A7DAF0'
@@ -61609,14 +61609,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00569df0'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>'
         Source = '00/56/CTCCarryable_OnKill_00569df0.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_00569df0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00569DF0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0056a290'
-        Module = '_global'
+        Module = 'std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>'
         Source = '00/56/CTCCarryable_OnKill_0056a290.cpp'
         TestSource = '00/56/CTCCarryable_OnKill_0056a290_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_0056A290_TEST PASS'
@@ -89080,14 +89080,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d7670'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>'
         Source = '00/9d/CTCCarryable_OnKill_009d7670.cpp'
         TestSource = '00/9d/CTCCarryable_OnKill_009d7670_test.cpp'
         PassPattern = 'PASS_009d7670'
     }
     [pscustomobject]@{
         Address = '009d7a90'
-        Module = '_global'
+        Module = 'std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>'
         Source = '00/9d/CTCCarryable_OnKill_009d7a90.cpp'
         TestSource = '00/9d/CTCCarryable_OnKill_009d7a90_test.cpp'
         PassPattern = 'PASS_009d7a90'
@@ -133251,7 +133251,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006c4ce0'
-        Module = 'CIntelligentPointer<CThing>'
+        Module = 'CPersistTraits<CIntelligentPointer<CThing>>'
         Source = '00/6c/CIntelligentPointer_CThing_CIntelligentPointer_006c4ce0.cpp'
         TestSource = '00/6c/CIntelligentPointer_CThing_CIntelligentPointer_006c4ce0_test.cpp'
         PassPattern = '006c4ce0_TEST PASS'
@@ -138983,7 +138983,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00517810'
-        Module = 'std::set<long,std::less<long>,std::allocator<long> >'
+        Module = 'CStaticMapGenerationVisibiilityInfo::CMapDesc'
         Source = '00/51/stdsetlongstdlesslongstdallocatorlong_set_00517810.cpp'
         TestSource = '00/51/stdsetlongstdlesslongstdallocatorlong_set_00517810_test.cpp'
         PassPattern = '00517810_TEST PASS'
@@ -151518,7 +151518,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056a320'
-        Module = 'CRetailTree_erase00569a80'
+        Module = 'std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>'
         Source = '00/56/CRetailTreeerase00569a80_CRetailTreeerase00569a80_0056a320.cpp'
         TestSource = '00/56/CRetailTreeerase00569a80_CRetailTreeerase00569a80_0056a320_test.cpp'
         PassPattern = '0056a320_TEST PASS'
@@ -152246,7 +152246,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056a5c0'
-        Module = 'CRetailTree_erase00569a80'
+        Module = 'std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>'
         Source = '00/56/CRetailTreeerase00569a80_CRetailTreeerase00569a80_0056a5c0.cpp'
         TestSource = '00/56/CRetailTreeerase00569a80_CRetailTreeerase00569a80_0056a5c0_test.cpp'
         PassPattern = '0056a5c0_TEST PASS'
@@ -152674,14 +152674,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d7b80'
-        Module = 'CRetailTree_erase009d7430'
+        Module = 'std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>'
         Source = '00/9d/CRetailTreeerase009d7430_CRetailTreeerase009d7430_009d7b80.cpp'
         TestSource = '00/9d/CRetailTreeerase009d7430_CRetailTreeerase009d7430_009d7b80_test.cpp'
         PassPattern = '009d7b80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '009d7e50'
-        Module = 'CRetailTree_erase009d7430'
+        Module = 'std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>'
         Source = '00/9d/CRetailTreeerase009d7430_CRetailTreeerase009d7430_009d7e50.cpp'
         TestSource = '00/9d/CRetailTreeerase009d7430_CRetailTreeerase009d7430_009d7e50_test.cpp'
         PassPattern = '009d7e50_TEST PASS'
@@ -185081,7 +185081,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006622c0'
-        Module = '_unattributed'
+        Module = 'CThingCreatureBase'
         Source = '00/66/unattributed_CCombatActionIsToCauseRecoilCommon_006622c0.cpp'
         TestSource = '00/66/unattributed_CCombatActionIsToCauseRecoilCommon_006622c0_test.cpp'
         PassPattern = '006622c0_TEST PASS'
@@ -186358,7 +186358,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004347d0'
-        Module = 'C2DVector'
+        Module = 'C3DVector'
         Source = '00/43/C2DVector_ToC2DCoordI_004347d0.cpp'
         TestSource = '00/43/C2DVector_ToC2DCoordI_004347d0_test.cpp'
         PassPattern = '004347d0_TEST PASS'
@@ -206788,7 +206788,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00566dc0'
-        Module = 'CRetailList_00566dc0'
+        Module = 'std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo>>'
         Source = '00/56/CRetailList00566dc0_Clear_00566dc0.cpp'
         TestSource = '00/56/CRetailList00566dc0_Clear_00566dc0_test.cpp'
         PassPattern = '00566dc0_TEST PASS'
@@ -210821,14 +210821,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a0a550'
-        Module = '_unattributed'
+        Module = '_global'
         Source = '00/a0/unattributed_NamedCountedPointerSizeof_00a0a550.cpp'
         TestSource = '00/a0/unattributed_NamedCountedPointerSizeof_00a0a550_test.cpp'
         PassPattern = '00a0a550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00a0a610'
-        Module = '_unattributed'
+        Module = 'CMeshBankManager::CMeshDataBankInfo'
         Source = '00/a0/unattributed_NamedCountedPointerSizeof_00a0a610.cpp'
         TestSource = '00/a0/unattributed_NamedCountedPointerSizeof_00a0a610_test.cpp'
         PassPattern = '00a0a610_TEST PASS'
@@ -221168,7 +221168,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2fa40'
-        Module = 'CV_BanditTollScript'
+        Module = 'CEnginePrimitiveOcclusionManager'
         Source = '00/b2/CVBanditTollScript_Init_00b2fa40.cpp'
         TestSource = '00/b2/CVBanditTollScript_Init_00b2fa40_test.cpp'
         PassPattern = '00b2fa40_TEST PASS'
@@ -260459,7 +260459,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041c700'
-        Module = '_global'
+        Module = 'CGraphicFrame'
         Source = '00/41/CGraphicFrame_UnInitialise_0041c700.cpp'
         TestSource = '00/41/CGraphicFrame_UnInitialise_0041c700_test.cpp'
         PassPattern = '0041c700_TEST PASS'
@@ -284526,7 +284526,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009bdfa0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/9b/CSubTitle_CSubTitle_009bdfa0.cpp'
         TestSource = '00/9b/CSubTitle_CSubTitle_009bdfa0_test.cpp'
         PassPattern = '009bdfa0_TEST PASS'
@@ -284562,7 +284562,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a70130'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/stdpairCCharStringC3DMeshVolume_pair_00a70130.cpp'
         TestSource = '00/a7/stdpairCCharStringC3DMeshVolume_pair_00a70130_test.cpp'
         PassPattern = '00a70130_TEST PASS'
@@ -291034,7 +291034,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00569a80'
-        Module = 'CRetailTree_erase00569a80'
+        Module = 'std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>'
         Source = '00/56/CRetailTreeerase00569a80_Erase_00569a80.cpp'
         TestSource = '00/56/CRetailTreeerase00569a80_Erase_00569a80_test.cpp'
         PassPattern = '00569a80_TEST PASS'
@@ -328763,7 +328763,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00711d70'
-        Module = 'std::list'
+        Module = 'CAnimateThing::CDelayedAnimation'
         Source = '00/71/stdlist_list_00711d70.cpp'
         TestSource = '00/71/stdlist_list_00711d70_test.cpp'
         PassPattern = '00711d70_TEST PASS'

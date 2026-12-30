@@ -1,0 +1,3 @@
+# leaf ?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCInputEvent@@@@QBEPBVCInputEvent@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@VCInputEvent@@@@QBEABVCInputEvent@@J@Z

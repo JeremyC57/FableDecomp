@@ -105,7 +105,7 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_ENGINEGRAPHIC
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_HUDTOOLTIP
 #define FABLE_RETAIL_CACTIONINPUTCONTROL_DEFAULT_CTOR
-#define FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE
+#define FABLE_RETAIL_CINPUTMANAGER_ISJOYSTICKEVENTINQUEUE_ONE
 #define FABLE_RETAIL_NCREATUREMODE_HERORUN
 #define FABLE_RETAIL_CFONTBANK
 #define FABLE_RETAIL_CFONTBANK_VSTRINGEXTENTS_OUTOFLINE
@@ -456,7 +456,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
             float alpha = PlayerGui.GetButtonAlpha(i, true, !PlayerGui.IsShowSpecialAbilityButtons(), false);
             if (ringsGraphic == 0) {
                 CInputEvent event;
-                if (PInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.AbilityButtons[i].ControllerButton, &event,
+                if (GPInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.AbilityButtons[i].ControllerButton, event,
                                                           GetPlayer().GetJoystickDeviceNumber()))
                     ringsGraphic = def.AbilityButtons[i].ButtonGraphic;
             }
@@ -501,7 +501,7 @@ void CDrawAbilityButtons::Draw(const CEnginePrimitivePrepareInfo& info)
             specialAlpha = PlayerGui.GetButtonAlpha(k, true, PlayerGui.IsShowSpecialAbilityButtons(), false);
             if (ringsGraphic == 0) {
                 CInputEvent event;
-                if (PInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.SpecialAbilityButtons[k].ControllerButton, &event,
+                if (GPInputManager->IsJoystickEventInQueue((EInputEventType)0x14, def.SpecialAbilityButtons[k].ControllerButton, event,
                                                           GetPlayer().GetJoystickDeviceNumber()))
                     ringsGraphic = def.SpecialAbilityButtons[k].ButtonGraphic;
             }

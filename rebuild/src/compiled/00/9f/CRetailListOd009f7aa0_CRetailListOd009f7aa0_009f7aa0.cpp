@@ -1,4 +1,11 @@
+// Leaf: ??1CRetailListOd_009f7aa0@@QAE@XZ
+#define FABLE_RETAIL_CVSYNCCALLBACKTIMER_CPENDINGQUERY_ONE
+#include "engine/CVsyncCallbackTimer.h"
 #pragma optimize("", off)
+namespace std { template <class T0> class allocator; }
+namespace std { template <class T0, class T1> class _List_base; }
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <> class _List_base<CVsyncCallbackTimer::CPendingQuery, std::allocator<CVsyncCallbackTimer::CPendingQuery> > { public: void clear(); }; }
 // CRetailListOd_009f7aa0::~CRetailListOd_009f7aa0() -- destructor of a retail (VC6-era Dinkumware) std::list in an unoptimised translation unit: Clear() (erase every node) then free the sentinel head node
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F7AA0, length 47 bytes.
 // Callees: CRetailListOd_009f7aa0::Clear @ 0x009F7830 (walks the ring from the head, frees every node,
@@ -15,13 +22,13 @@ struct CRetailListOd_009f7aa0 {
         SNode* m_pPrev;
     };
     SNode* m_pHead;                                          // +0x00 sentinel node
-    void Clear();                                            // 0x009F7830
+                                                // 0x009F7830
     ~CRetailListOd_009f7aa0();
 };
 
 CRetailListOd_009f7aa0::~CRetailListOd_009f7aa0()
 {
-    Clear();
+    ((std::_List_base<CVsyncCallbackTimer::CPendingQuery, std::allocator<CVsyncCallbackTimer::CPendingQuery> >*)this)->clear();
     SNode* head = m_pHead;
     if (head)
         free(head);

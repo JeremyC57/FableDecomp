@@ -1,0 +1,49 @@
+orphan check: 44 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13456 live self addresses added)
+orphan check: 44 symbols lose their last address
+orphan check: 39669 landed candidate objects
+orphan check: preprocessor cache 38852 hits, 4532 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39664 hits (3715 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??1CRetailTree_erase00569a80@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CRetailTree_erase009d7430@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_FrameUpdate_566dc0@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_IsToCauseRecoilCommon@CClass_006622c0@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailListOd_009f7aa0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailListOd_009f7ce0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clear@CRetailList_00566dc0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_00569a80@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Detach_009d7430@CTCCarryable@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCHeroOnlineScoreboard@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase00569a80@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Erase@CRetailTree_erase009d7430@@QAEXPAUnode@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Init@CV_BanditTollScript@@QAEXPAUSOcclusionRecord@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCInputEvent@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?NamedCountedPointerSizeof@SNamedCountedPointer@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PInputManager@@3PAVCInputManager@@A: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CInputEventQueue@@QAEXABVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Push@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveOcclusionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAXABVCMatrix3x4@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CEnginePrimitiveOcclusionManagerMethods@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCHeroOnlineScoreboard@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVisible@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$CMap@$0BI@@@QAEXPAUSRbTreeNodeBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$CMap@$0BM@@@QAEXPAUSRbTreeNodeBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$CMap@$0CA@@@QAEXPAUSRbTreeNodeBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CClanScoreboardMap@@QAEXPAUSScoreboardNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$CList@$0BE@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@?$CList@$0BM@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@CPendingQueryList@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_00567800@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?clear_00569df0@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_0056a290@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_009d7670@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear_009d7a90@@YIXPAVCTCCarryable@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?r_h2@@YI_NPAX@Z: 0 landed objects define or reference it, 0 not cleared

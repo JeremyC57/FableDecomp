@@ -1,5 +1,7 @@
-// CSubTitle::~CSubTitle() -- destroy a movie subtitle: the sound name, the formatted text, then release the shared text entry
-// Leaf: ??1CSubTitle
+// std::_Destroy<CSubTitle>(CSubTitle* __pointer) -- the inlined implicit ~CSubTitle: destroy a movie subtitle: the sound name, the formatted text, then release the shared text entry
+// Leaf: ??$_Destroy@UCSubTitle@@@std@@YIXPAUCSubTitle@@@Z
+// Name: descriptive (no PDB name set lists this instance): STLport destroys list nodes through it, and list<CSubTitle>::clear follows (0x009BE060);
+//   0x009BDE90 with the same bytes is the destructor itself.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BDFA0, length 43 bytes, plain `ret`; no call or address references (an
 // unreferenced COMDAT next to the landed CSubTitle copy ctor 0x009BDE00 / ??_GCSubTitle 0x009BDF10 and the list<CSubTitle>
 // helpers of the CMovieSubtitles TU; 0x009BDE90 and 0x009BDFA0 are the same destructor emitted twice). The manifest label
@@ -53,7 +55,8 @@ struct CSubTitle {                                           // 0x1c bytes
     float EndTime;                                           // +0x18
 };
 
-void DestroySubTitle(CSubTitle* subTitle)                    // emits the implicit destructor; not part of the retail body
-{
-    subTitle->CSubTitle::~CSubTitle();
+namespace std {
+// STLport 4.6 stl/_construct.h
+template <class _Tp> inline void __fastcall _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template void __fastcall _Destroy<CSubTitle>(CSubTitle*);
 }

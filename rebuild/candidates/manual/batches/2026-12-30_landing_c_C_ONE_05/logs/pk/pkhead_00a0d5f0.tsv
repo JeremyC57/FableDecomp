@@ -1,0 +1,5 @@
+# leaf ?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CLinkedListScanInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?StartScanAtHead@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?ScanForward@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?RemoveScanInfo@CInputProcessList@@QBEXPAVCLinkedListScanInfo@@@Z

@@ -53,8 +53,9 @@ class CInputEvent { public:
 public:
     C2DVector GetJoystickPosition() const;   // 0x00A043A0
 };
+enum EInputEventType { };
 class CInputManager { public:
-    bool IsJoystickEventInQueue(long type, long a, CInputEvent* event, long player);   // 0x009F4C60
+    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;   // 0x009F4C60
 };
 class CSystemManager { public:
     unsigned char  _pad00[0x58];
@@ -89,7 +90,7 @@ void CTCBattleCharge::UpdateDirectionOverride()
     CInputEvent event;
     CThingPlayerCreature* thing = ParentThing;
     CInputManager* input = GFGetSystemManager()->InputManager;
-    if (input->IsJoystickEventInQueue(0x11, 0, &event, thing->GetPlayer().GetJoystickDeviceNumber())) {
+    if (input->IsJoystickEventInQueue((EInputEventType)0x11, 0, event, thing->GetPlayer().GetJoystickDeviceNumber())) {
         C2DVector stick = event.GetJoystickPosition();
         if (stick.GetLength() > 0.05f) {
             DirectionOverrideVector.X = stick.X;

@@ -1,0 +1,6 @@
+# leaf ?Init@CV_BanditTollScript@@QAEXPAUSOcclusionRecord@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@E@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@E@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$CRetailVector@E@@QAEPAEPAE0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$CRetailVector@E@@QAEXXZ

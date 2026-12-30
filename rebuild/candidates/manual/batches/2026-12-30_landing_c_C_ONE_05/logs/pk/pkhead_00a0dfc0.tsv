@@ -1,0 +1,15 @@
+# leaf ?Push@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0C2DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?_M_subtract@?$_Deque_iterator_base@VC2DVector@@@std@@QBEHABU12@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	?push_front@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXABVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??G?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEHABU01@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?_M_pop_back_aux@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ
+EQ	EQ	00a0e940	c	pickany	64	64	n	n	?pop_back@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXXZ

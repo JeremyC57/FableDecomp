@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase* primitive) -- run the primitive's occlusion test for the current layer: render it directly when occlusion is off; otherwise check last frame's result and, with no test pending, draw its bounding box as a new occlusion test (or mark it visible when the box crosses the near plane), plus the debug box colours
-// Leaf: ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveOcclusionBase@@@Z
+// Leaf: ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@@Z
 // Link-first (strong-copy rows, 2026-12-22): the growth path is STLport's own vector<unsigned long>::_M_insert_overflow 0x00464ACE from the shared
 //   headers (called out of line), where the row had a stand-in.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B91140, length 508 bytes (+ int3 padding), `ret 4`.
@@ -40,7 +40,7 @@ class CEnginePrimitiveOcclusionInfo { public:
 
 class CEnginePrimitiveOcclusionManager { public:
     void CheckVisibilityResult(CEnginePrimitiveOcclusionInfo& info);   // 0x00B2F8E0
-    void SetVisible(CEnginePrimitiveOcclusionInfo& info);              // 0x00B2FA40
+    void SetAsVisible(CEnginePrimitiveOcclusionInfo& info) const;              // 0x00B2FA40
 };
 namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager* GPPrimitiveOcclusionManager; }   // 0x01436E58 ?GPPrimitiveOcclusionManager@NEngineInternal@@3PAVCEnginePrimitiveOcclusionManager@@A (Ego_r.pdb + FableWin.pdb)
 
@@ -104,13 +104,14 @@ public:
     bool IsClippedByNearPlane(const CMatrix3x4& box) const;
     public:
                           // 0x00B900B0
-    void DrawVisibilityTestBox(const CMatrix3x4& box, unsigned long handle);   // 0x00B906C0
-    void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour);   // 0x00B90700
-    void RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase* primitive);
+    private: void DrawVisibilityTestBox(const CMatrix3x4& box, unsigned long handle); public:   // 0x00B906C0
+    private: void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour); public:   // 0x00B90700
+    protected: void RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase&); public:
 };
 
-void CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase* primitive)
+void CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrimitiveOcclusionBase& primitive_)
 {
+    CEngineInternalPrimitiveOcclusionBase* primitive = (CEngineInternalPrimitiveOcclusionBase*)&primitive_;
     long layer = NEngineInternal::GPPrimitiveRendererSharedData->CurrentOcclusionLayer;
     if (layer == -1)
         return;
@@ -126,7 +127,7 @@ void CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox(CEngineInternalPrim
     if (info->OcclusionTestHandles.empty()) {
         primitive->GetWorldBoundingBox(box);
         if (IsClippedByNearPlane(box)) {
-            NEngineInternal::GPPrimitiveOcclusionManager->SetVisible(*info);
+            NEngineInternal::GPPrimitiveOcclusionManager->SetAsVisible(*info);
             return;
         }
         unsigned long handle = NEngineInternal::GPOcclusionManager->AllocateOccluderHandle();

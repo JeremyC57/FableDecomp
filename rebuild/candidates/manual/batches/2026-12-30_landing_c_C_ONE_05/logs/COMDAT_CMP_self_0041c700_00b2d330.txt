@@ -1,0 +1,9 @@
+selection	2	2	same
+size	94	5	DIFF
+value	0	0	same
+bytes	069ed7feb643b36e05f364596cacc80f3625cde1	1c6805f0905b4f0651666bbd7d1c393e82239b4c	DIFF
+relocs	3	1	DIFF
+  reloc	+17	type 20	?Uninitialise@CGraphicFrameData@@QAEXXZ
+  reloc	+37	type 20	??3@YAXPAX@Z
+  reloc	+4e	type 20	??3@YAXPAX@Z
+DIFFERENT

@@ -1,5 +1,5 @@
 // CTCHeroOnlineScoreboard::OnPlayerSelectedClan(CWideString clanName, NUISystem::CComponent* clanMenuEntry) -- when no clan entry is pending: remember the chosen clan, show the connecting message, start downloading its scoreboard (state 6, the old download cleared), stop the screen's two buttons and the mouse pointer from taking event 0x19 and fade the pointer out
-// Leaf: OnPlayerSelectedClan
+// Leaf: ?OnPlayerSelectedClan@CTCHeroOnlineScoreboard@@QAEXVCWideString@@PAVCComponent@NUISystem@@@Z
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 //
 // Retail 0x005625F0, 288 bytes incl. padding (`ret 8`; the by-value clan name destroyed at the end). Ego_r.pdb
@@ -69,20 +69,11 @@ struct CClanScoreboardMap {                             // STLport map<EOnlineSc
     SHeader*      _M_header;
     unsigned long _M_node_count;
     unsigned long _M_compare;
-    void _M_erase(SScoreboardNode* node);               // 0x00569A80
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
+    void clear();
 };
 
 class CTCHeroOnlineScoreboard { public:
+    enum EOnlineScoreboardActivity { };
     void*                  __vftable;                   // +0x00
     CThing*                ParentThing;                 // +0x04 CTCBase
     unsigned char          _pad_0x08[0x3c - 0x08];
@@ -97,6 +88,27 @@ class CTCHeroOnlineScoreboard { public:
     NUISystem::CComponent* PConnectingMessage1;         // +0x64
     void OnPlayerSelectedClan(CWideString clanName, NUISystem::CComponent* clanMenuEntry);
 };
+
+class CWideString;
+// The callee with its own name, declared without a layout; the call below goes to it through a cast.
+namespace std { template <class T> class allocator; template <class T> struct less; template <class T> struct _Select1st; template <class T1, class T2> struct pair; template <class T, class A> class vector;
+template <class V> struct _Rb_tree_node; template <class K, class V, class S, class C, class A> class _Rb_tree; }
+typedef std::pair<const CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > > CScoreboardTreeValue;
+typedef std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CScoreboardTreeValue, std::_Select1st<CScoreboardTreeValue>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<CScoreboardTreeValue> > CScoreboardTree;
+namespace std { template <> class _Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CScoreboardTreeValue, _Select1st<CScoreboardTreeValue>, less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, allocator<CScoreboardTreeValue> > {
+    friend struct ::CClanScoreboardMap;
+    void _M_erase(_Rb_tree_node<CScoreboardTreeValue>* x);   // 0x00569A80
+}; }
+inline void CClanScoreboardMap::clear()
+{
+    if (_M_node_count != 0) {
+        ((CScoreboardTree*)this)->_M_erase((std::_Rb_tree_node<CScoreboardTreeValue>*)_M_header->_M_parent);
+        _M_header->_M_left = _M_header;
+        _M_header->_M_parent = 0;
+        _M_header->_M_right = _M_header;
+        _M_node_count = 0;
+    }
+}
 
 void CTCHeroOnlineScoreboard::OnPlayerSelectedClan(CWideString clanName, NUISystem::CComponent* clanMenuEntry)
 {

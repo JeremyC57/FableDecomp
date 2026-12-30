@@ -1,3 +1,4 @@
+// Leaf: ?RenderBoundingVolume@CEnginePrimitiveManagerOcclusionBase@@UAEXAAVCEngineSubPrimitiveBase@@@Z
 // CEnginePrimitiveManagerOcclusionBase::RenderBoundingVolume(CEngineSubPrimitiveBase&)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B91340, oracle length 16 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -28,7 +29,7 @@ class CEngineSubPrimitiveBase { public:
 
 struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager  {
     // 0x00B91140: draws the occlusion bounding box of one internal primitive (not in this TU).
-    void RenderBoundingBox(CEngineInternalPrimitiveBase* primitive);
+    protected: void RenderBoundingBox(class CEngineInternalPrimitiveOcclusionBase & primitive); public:
     // 0x00B91340: this TU.
     void RenderBoundingVolume(CEngineSubPrimitiveBase& subPrimitive);
 };
@@ -36,5 +37,5 @@ struct CEnginePrimitiveManagerOcclusionBase : public CEnginePrimitiveManager  {
 void CEnginePrimitiveManagerOcclusionBase::RenderBoundingVolume(CEngineSubPrimitiveBase& subPrimitive)
 {
     // A sub-primitive has no volume of its own; draw the parent's box.
-    RenderBoundingBox(subPrimitive.Parent);
+    RenderBoundingBox(*(class CEngineInternalPrimitiveOcclusionBase*)(subPrimitive.Parent));
 }

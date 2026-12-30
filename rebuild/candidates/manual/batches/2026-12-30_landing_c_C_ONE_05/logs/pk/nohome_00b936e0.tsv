@@ -1,0 +1,3 @@
+?GetNextPrimitive@CEngineInternalPrimitiveBase@@QBEPAV1@XZ
+?IsPrimitiveOccluded@CEnginePrimitiveOcclusionManager@@QAE_NAAVCEnginePrimitiveOcclusionInfo@@@Z
+?IsVisible@CEnginePrimitiveOcclusionManagerMethods@@QAE_NPAVCEnginePrimitiveOcclusionInfo@@@Z

@@ -1,0 +1,4 @@
+??0CLinkedListScanInfo@@QAE@XZ
+?RemoveScanInfo@CInputProcessList@@QBEXPAVCLinkedListScanInfo@@@Z
+?ScanForward@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z
+?StartScanAtHead@CInputProcessList@@QBEPAVCAInputProcess@@PAVCLinkedListScanInfo@@@Z

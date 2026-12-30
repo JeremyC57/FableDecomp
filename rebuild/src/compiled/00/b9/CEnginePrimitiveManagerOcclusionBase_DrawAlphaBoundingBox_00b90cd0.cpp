@@ -47,7 +47,7 @@ struct COcclusionData {
 struct CEnginePrimitiveManagerOcclusionBase {
     unsigned char   _pad[0x14];
     COcclusionData* m_pOcclusionData;              // +0x14
-    void RenderUntexturedStaticMeshPrimitive(void* mesh, const CMatrix3x4& box);   // 0x00B903D0
+    private: void RenderUntexturedStaticMeshPrimitive(class C3DPrimitive2 * mesh, const CMatrix3x4& box); public:   // 0x00B903D0
     protected:
     void DrawAlphaBoundingBox(const CMatrix3x4& box, unsigned long colour);
     public:
@@ -67,6 +67,6 @@ void CEnginePrimitiveManagerOcclusionBase::DrawAlphaBoundingBox(const CMatrix3x4
     NEngineInternal::GPRenderManager->SetSourceAlphaBlendMode(ALPHA_BLEND_SRC_ALPHA);
     NEngineInternal::GPRenderManager->SetDestAlphaBlendMode(ALPHA_BLEND_INV_SRC_ALPHA);
     NEngineInternal::GPRenderManager->SetColourWriteEnable(true);
-    RenderUntexturedStaticMeshPrimitive(m_pOcclusionData->m_pTestMesh, box);
+    RenderUntexturedStaticMeshPrimitive((class C3DPrimitive2 *)(m_pOcclusionData->m_pTestMesh), box);
     NEngineInternal::GPShaderRenderManager->SetPixelShadersEnabled(pixelShaders);
 }

@@ -189,5 +189,9 @@ private:
 #endif
     void DisplayScoreboardGUI();
 #endif
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CCLANINFO_ONE
+public:
+    class CClanInfo;
+#endif
 };
 #endif

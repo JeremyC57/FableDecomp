@@ -1,4 +1,5 @@
-// CClass_006622c0::CCombatAction_IsToCauseRecoilCommon() -- the 1-bit bitfield at bit 0 of the flag byte at +0x149 of the object at +0xe0
+// CThingCreatureBase::IsInvulnerableDuringGenericResponse() const -- the 1-bit bitfield at bit 0 of the flag byte at +0x149 of the object at +0xe0
+// Leaf: ?IsInvulnerableDuringGenericResponse@CThingCreatureBase@@QBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006622C0, oracle length 15 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); the batch README records the lane verdict.
@@ -12,13 +13,10 @@ struct CTarget {
     unsigned char m_field : 1;             // +0x149, bits 0..0
 };
 
-struct CClass_006622c0 {
-    unsigned char _pad[0xe0];
-    CTarget* m_pTarget;                    // +0xe0
-    bool CCombatAction_IsToCauseRecoilCommon();
-};
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISINVULNERABLEDURINGGENERICRESPONSE_ONE
+#include "engine/CThingCreatureBase.h"
 
-bool CClass_006622c0::CCombatAction_IsToCauseRecoilCommon()
+bool CThingCreatureBase::IsInvulnerableDuringGenericResponse() const
 {
-    return m_pTarget->m_field;
+    return ((const CTarget*)PDef_Object)->m_field;
 }

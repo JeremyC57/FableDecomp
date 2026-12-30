@@ -1,0 +1,9 @@
+??0CPointerSetIterator@@QAE@PAUSRbTreeNode@@@Z
+??9CPointerSetIterator@@QBE_NABU0@@Z
+??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+??DCPointerSetIterator@@QBEPAVCBankFileAsyncData@@XZ
+??ECPointerSetIterator@@QAEXXZ
+?Increment@CPointerSetIterator@@SAPAUSRbTreeNode@@PAU2@@Z
+?begin@CPointerSet@@QAE?AUCPointerSetIterator@@XZ
+?clear@CPointerSet@@QAEXXZ
+?end@CPointerSet@@QAE?AUCPointerSetIterator@@XZ

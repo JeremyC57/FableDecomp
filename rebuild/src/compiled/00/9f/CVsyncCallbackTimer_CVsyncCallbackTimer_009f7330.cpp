@@ -23,18 +23,12 @@ struct IDirect3DDevice9;
 // std::list<CVsyncCallbackTimer::CPendingQuery> as retail lays it out: the head node only.
 struct CPendingQueryList {
     void* _M_node;                                 // head node
-    void clear();                                  // 0x009F7830
-    FABLE_FORCEINLINE ~CPendingQueryList()
-    {
-        clear();
-        void* head = _M_node;
-        if (head != 0)
-            free(head);
-    }
+    ~CPendingQueryList();
 };
 
 class CVsyncCallbackTimer {
 public:
+    struct CPendingQuery;
     ~CVsyncCallbackTimer();
 private:
     void ClearAllQueries();                        // 0x009F7250
@@ -44,6 +38,17 @@ private:
     long               PendingFrame;               // +0x0C
     long               FinishedFrame;              // +0x10
 };
+
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <class T> class allocator; template <class T, class A> class _List_base;
+template <> class _List_base<CVsyncCallbackTimer::CPendingQuery, allocator<CVsyncCallbackTimer::CPendingQuery> > { public: void clear(); }; }   // 0x009F7830
+FABLE_FORCEINLINE CPendingQueryList::~CPendingQueryList()
+{
+    ((std::_List_base<CVsyncCallbackTimer::CPendingQuery, std::allocator<CVsyncCallbackTimer::CPendingQuery> >*)this)->clear();
+    void* head = _M_node;
+    if (head != 0)
+        free(head);
+}
 
 CVsyncCallbackTimer::~CVsyncCallbackTimer()
 {

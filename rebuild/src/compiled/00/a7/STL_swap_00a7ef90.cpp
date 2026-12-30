@@ -1,5 +1,6 @@
-// std::swap(pair<unsigned __int64, bool>& a, pair<unsigned __int64, bool>& b) -- exchange two (64-bit key, flag) records through a temporary
-// Leaf: ??$swap@U?$pair@_K_N@std@@@std@@YIXAAU?$pair@_K_N@0@0@Z
+// std::iter_swap(pair<unsigned __int64, bool>* a, pair<unsigned __int64, bool>* b) -- exchange two (64-bit key, flag) records through a temporary
+// Leaf: ??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z
+// Name: FableWin.pdb (one PDB name set); it stands directly before the sort functions of this pair.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A7EF90, 68 bytes (+12 int3 padding), __fastcall (a in ecx, b in edx), `ret`.
 // Identity: the element is 16 bytes with a 64-bit key at +0 and one byte at +8 (8-byte alignment pads it): the Ego_r.pdb
 //   name set instantiates the heap/sort/fill family over `pair<unsigned __int64, bool>` with
@@ -18,12 +19,12 @@ template <class _T1, class _T2> struct pair {
     pair(const pair& __o) : first(__o.first), second(__o.second) {}
 };
 
-template <class _Tp> inline void __fastcall swap(_Tp& __a, _Tp& __b)
+template <class _ForwardIter1, class _ForwardIter2> inline void __fastcall iter_swap(_ForwardIter1 __a, _ForwardIter2 __b)
 {
-    _Tp __tmp = __a;
-    __a = __b;
-    __b = __tmp;
+    pair<unsigned __int64, bool> __tmp = *__a;
+    *__a = *__b;
+    *__b = __tmp;
 }
 
-template void __fastcall swap<pair<unsigned __int64, bool> >(pair<unsigned __int64, bool>&, pair<unsigned __int64, bool>&);
+template void __fastcall iter_swap<pair<unsigned __int64, bool>*, pair<unsigned __int64, bool>*>(pair<unsigned __int64, bool>*, pair<unsigned __int64, bool>*);
 }

@@ -1,0 +1,4 @@
+# leaf ??$_Destroy@UCSubTitle@@@std@@YIXPAUCSubTitle@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCTextEntry@NGameText@@@@QAE@XZ
+EQ	EQ	009bde90	c	pickany	43	43	n	n	??1CSubTitle@@QAE@XZ
+EQ	EQ	009bdf10	c	pickany	63	63	n	n	??_GCSubTitle@@QAEPAXI@Z

@@ -1,19 +1,9 @@
-// CThingComponentSet destructor @ 00a7dad0
-// push esi; mov esi,ecx; mov eax,[esi]; push eax; call free/delete; add esp,4;
-// mov [esi],0; mov byte [esi+4],0; pop esi; ret
-#include <stdlib.h>
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C (the lane <new> lacks it)
-
-class CThingComponentSet { public:
-    void*         m_data;   // +0x00 : heap pointer
-    unsigned char m_flag;   // +0x04 : bool
-
-    ~CThingComponentSet();
-};
-
-CThingComponentSet::~CThingComponentSet()
-{
-    operator delete[](m_data);
-    m_data = 0;
-    m_flag = 0;
-}
+// CSmallVector<const CANavQuadTreeNode*, 8>::~CSmallVector() -- release the block with delete[] and clear the pointer and the size
+// Leaf: ??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A7DAD0, 28 bytes, thiscall. Callee: operator delete[] 0x00BFEB1C.
+// Name: descriptive (no PDB name set lists this instance of the class): it stands before resize of the same class (0x00A7DB10);
+//   two equal bodies, the destructor stands before Clear, as at 0x0066C000 and 0x0066C150.
+#define FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+#include "engine/CSmallVector.h"
+class CANavQuadTreeNode;
+template CSmallVector<const CANavQuadTreeNode*, 8>::~CSmallVector();

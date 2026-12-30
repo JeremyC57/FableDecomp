@@ -60,14 +60,14 @@ template <int SIZE> struct CTreeBase {                  // STLport _Rb_tree_base
     ~CTreeBase() { _M_header.deallocate(_M_header._M_data); }
 };
 struct SLess { };
+template <int SIZE> struct SMember;                     // node size -> the member's container, below
 template <int SIZE> struct CMap : CTreeBase<SIZE> {     // map<...> (_Rb_tree), 12 bytes
     unsigned long _M_node_count;
     SLess         _M_key_compare;
-    void _M_erase(SRbTreeNodeBase* x);                  // out of line, one per map
     void clear()
     {
         if (_M_node_count != 0) {
-            _M_erase(this->_M_header._M_data->_M_parent);
+            ((typename SMember<SIZE>::Tree*)this)->_M_erase((std::_Rb_tree_node<typename SMember<SIZE>::Value>*)this->_M_header._M_data->_M_parent);
             this->_M_header._M_data->_M_left = this->_M_header._M_data;
             this->_M_header._M_data->_M_parent = 0;
             this->_M_header._M_data->_M_right = this->_M_header._M_data;
@@ -83,10 +83,9 @@ struct SListNodeBase {                                  // STLport _List_node_ba
 };
 template <int SIZE> struct CList {                      // STLport list (_List_base: the sentinel in an alloc proxy), 4 bytes
     CAllocProxy<SListNodeBase*> _M_node;
-    void clear();                                       // out of line, one per list
     ~CList()
     {
-        clear();
+        ((typename SMember<SIZE>::List*)this)->clear();   // out of line, one per list
         _M_node.deallocate(_M_node._M_data);
     }
 };
@@ -116,6 +115,9 @@ public:
     virtual void OnSerialise(CPersistContext &, bool);
 public:
     class CActivity { unsigned char _body[0x10]; };
+    enum EOnlineScoreboardActivity { };
+    class CClanInfo;
+    class CClanMember;
     CHttpScopedPtr    PHttp;                            // +0x0c
     CMap<0x1c>        PictureCache;                     // +0x10 map<long, CCountedPointer<CTexture> >
     CMap<0x18>        LocalScoreboard;                  // +0x1c map<EOnlineScoreboardActivity, float>
@@ -132,6 +134,37 @@ public:
     CComponent*       PConnectingMessage;               // +0x60
     CComponent*       PConnectingMessage1;              // +0x64
 };
+
+class CTexture; template <class T> class CCountedPointer;
+// The callee with its own name, declared without a layout; the call below goes to it through a cast.
+namespace std { template <class T> class allocator; template <class T> struct less; template <class T> struct _Select1st; template <class T1, class T2> struct pair; template <class T, class A> class vector;
+template <class V> struct _Rb_tree_node; template <class K, class V, class S, class C, class A> class _Rb_tree; }
+typedef std::pair<const long, CCountedPointer<CTexture> > CPictureTreeValue;
+typedef std::_Rb_tree<long, CPictureTreeValue, std::_Select1st<CPictureTreeValue>, std::less<long>, std::allocator<CPictureTreeValue> > CPictureTree;
+namespace std { template <> class _Rb_tree<long, CPictureTreeValue, _Select1st<CPictureTreeValue>, less<long>, allocator<CPictureTreeValue> > {
+    friend struct ::CMap<0x1c>;
+    void _M_erase(_Rb_tree_node<CPictureTreeValue>* x);   // 0x00567980
+}; }
+typedef std::pair<const CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, float > CLocalScoreTreeValue;
+typedef std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CLocalScoreTreeValue, std::_Select1st<CLocalScoreTreeValue>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<CLocalScoreTreeValue> > CLocalScoreTree;
+namespace std { template <> class _Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CLocalScoreTreeValue, _Select1st<CLocalScoreTreeValue>, less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, allocator<CLocalScoreTreeValue> > {
+    friend struct ::CMap<0x18>;
+    void _M_erase(_Rb_tree_node<CLocalScoreTreeValue>* x);   // 0x00566110
+}; }
+typedef std::pair<const CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > > CScoreboardTreeValue;
+typedef std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CScoreboardTreeValue, std::_Select1st<CScoreboardTreeValue>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<CScoreboardTreeValue> > CScoreboardTree;
+namespace std { template <> class _Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, CScoreboardTreeValue, _Select1st<CScoreboardTreeValue>, less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, allocator<CScoreboardTreeValue> > {
+    friend struct ::CMap<0x20>;
+    void _M_erase(_Rb_tree_node<CScoreboardTreeValue>* x);   // 0x00569A80
+}; }
+namespace std { template <class T, class A> class _List_base;
+template <> class _List_base<CTCHeroOnlineScoreboard::CClanInfo, allocator<CTCHeroOnlineScoreboard::CClanInfo> > { public: void clear(); };       // 0x00566DC0
+template <> class _List_base<CTCHeroOnlineScoreboard::CClanMember, allocator<CTCHeroOnlineScoreboard::CClanMember> > { public: void clear(); }; }   // 0x00566E10
+template <int SIZE> struct SMember;                     // node size -> the member's container
+template <> struct SMember<0x1c> { typedef CPictureTree Tree; typedef CPictureTreeValue Value; typedef std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo> > List; };
+template <> struct SMember<0x18> { typedef CLocalScoreTree Tree; typedef CLocalScoreTreeValue Value; };
+template <> struct SMember<0x20> { typedef CScoreboardTree Tree; typedef CScoreboardTreeValue Value; };
+template <> struct SMember<0x14> { typedef std::_List_base<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember> > List; };
 
 CTCHeroOnlineScoreboard::~CTCHeroOnlineScoreboard()
 {

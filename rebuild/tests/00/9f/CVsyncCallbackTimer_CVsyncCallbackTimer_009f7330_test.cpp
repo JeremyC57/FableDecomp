@@ -8,12 +8,12 @@
 struct IDirect3DDevice9;
 struct CPendingQueryList {
     void* _M_node;
-    void clear();
-    FABLE_FORCEINLINE ~CPendingQueryList() { clear(); void* head = _M_node; if (head != 0) free(head); }
+    ~CPendingQueryList();                  // the row's object has it
 };
 int main();
 class CVsyncCallbackTimer {
 public:
+    struct CPendingQuery;
     ~CVsyncCallbackTimer();
 private:
     friend int ::main();
@@ -21,10 +21,13 @@ private:
     IDirect3DDevice9* Device; CPendingQueryList FreeQueoryObjects; CPendingQueryList PendingQueories; long PendingFrame; long FinishedFrame;
 };
 
+namespace std { template <class T> class allocator; template <class T, class A> class _List_base;
+template <> class _List_base<CVsyncCallbackTimer::CPendingQuery, allocator<CVsyncCallbackTimer::CPendingQuery> > { public: void clear(); }; }
+typedef std::_List_base<CVsyncCallbackTimer::CPendingQuery, std::allocator<CVsyncCallbackTimer::CPendingQuery> > CPendingQueryListBase;
 static int g_order[8]; static int g_n = 0;
 static unsigned char g_buf[0x14];
 void CVsyncCallbackTimer::ClearAllQueries() { g_order[g_n++] = (this == (CVsyncCallbackTimer*)g_buf) ? 100 : -1; }
-void CPendingQueryList::clear() { g_order[g_n++] = (int)((unsigned char*)this - g_buf); }
+void CPendingQueryListBase::clear() { g_order[g_n++] = (int)((unsigned char*)this - g_buf); }
 
 int main()
 {

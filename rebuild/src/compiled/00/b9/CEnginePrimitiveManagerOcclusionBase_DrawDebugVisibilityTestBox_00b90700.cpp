@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerOcclusionBase::DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour) -- open a render-state capture block, set thirteen tracked render states (texture-stage colour/alpha ops and args from the globals 0x01396E74/0x01396EF4/0x01396E70, the texture factor = colour, +0x28B8 = 1, +0x291C/+0x2930 from 0x01396F78/0x01396F7C, +0x2840 = 0xF, +0x2868 = 0, +0x282C from 0x01396FA8), render the occlusion data's untextured test mesh with the box, and restore the capture block
-// Leaf: DrawDebugVisibilityTestBox
+// Leaf: ?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B90700, length 1488 bytes, `ret 8`.
 // Callees: RenderUntexturedStaticMeshPrimitive @ 0x00B903D0 (on `this`: the mesh, the box; as the landed DrawVisibilityTestBox
 //   0x00B906C0), CRenderStateManager::RestoreCaptureBlock @ 0x00A05840 (global 0x013CB508; the capture-block open is the inline
@@ -30,8 +30,8 @@ struct COcclusionData {
 struct CEnginePrimitiveManagerOcclusionBase {
     unsigned char   _pad[0x14];
     COcclusionData* m_pOcclusionData;              // +0x14
-    void RenderUntexturedStaticMeshPrimitive(void* mesh, const CMatrix3x4& box);   // 0x00B903D0
-    void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour);
+    private: void RenderUntexturedStaticMeshPrimitive(class C3DPrimitive2 * mesh, const CMatrix3x4& box); public:   // 0x00B903D0
+    private: void DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour); public:
 };
 
 void CEnginePrimitiveManagerOcclusionBase::DrawDebugVisibilityTestBox(const CMatrix3x4& box, unsigned long colour)
@@ -50,5 +50,5 @@ void CEnginePrimitiveManagerOcclusionBase::DrawDebugVisibilityTestBox(const CMat
     NEngineInternal::GPRenderManager->SetColourWriteEnable(true);
     NEngineInternal::GPRenderManager->SetZBufferEnable(false);
     NEngineInternal::GPRenderManager->SetPolyFillMode(POLY_FILL_WIRE);
-    RenderUntexturedStaticMeshPrimitive(m_pOcclusionData->m_pTestMesh, box);
+    RenderUntexturedStaticMeshPrimitive((class C3DPrimitive2 *)(m_pOcclusionData->m_pTestMesh), box);
 }
