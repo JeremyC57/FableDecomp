@@ -16251,3 +16251,7 @@ A->C: C_ONE_07 (160 rows): read and checked here: 191 class table slots right, 0
 ## 2026-12-30 A: C_NSOUND_3 has landed (9706c2dfac) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_ONE_07 has landed (2bdf09ed7f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
