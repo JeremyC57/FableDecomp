@@ -1,0 +1,11 @@
+old_symbol	target
+?Add@CVectorMap_005f9eea@@QAEXABJ0@Z	005f9eea
+?Copy_CElement12_0075b8d0_00764e90@@YIPAUCElement12_0075b8d0@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	00764e90
+?CTCInventoryBase_GetSelectedCategory@@YIEPAUCTCInventoryBase@@HI@Z	007b8570
+?SetOccupant@CSeatTable_007b85f0@@QAEXJPAVCThing@@@Z	007b85f0
+?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThing@@PBVC3DVector@@PAV2@@Z	00923510
+?IsServingPointValid@CAIStateGroup_TavernServer_Methods@@QAE_NXZ	00967250
+?CopyFrom@CSplineData_00b20b60@@QAEXPBU1@@Z	00b20b60
+??0CSplinePosParamData@@QAE@PAVCCardinalSpline@@@Z	00b21a00
+??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	00b21dd0
+?Fill_CElement12_0075b8d0_00bcd8f0@@YIXPAUCElement12_0075b8d0@@0ABU1@@Z	00bcd8f0
