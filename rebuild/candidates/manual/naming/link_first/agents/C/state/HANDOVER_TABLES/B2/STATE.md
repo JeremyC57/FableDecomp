@@ -596,3 +596,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 30 Dec 04:02: C: no builderpass.sh; A is asked for LAND_BUILDER=1 in land_check.sh (all steps up to 6b with the real step 5). When it is in FullDecomp: one run per final sha instead of gate1.sh (same place wt_gate, stubcheck first).
 - 30 Dec 04:04: INTERIM: our full gate stays until A has LAND_BUILDER=1 (A waits for the owner's own word in A's session). C_NCURE_6: full gate after C_ONE_01's landing, as before.
 - 30 Dec 04:10: C_ONE_05 LANDED (cd65a55dd4, 57 rows); no row or header of it in C_NCURE_6 C_NSOUND_3 C_NENGINE_1 C_NTEXT_1 C_NMIX_24 C_ONE_02 (newcommits.sh 0). Census fills at f691d7344b. C_ONE_01 is in its gate at C.
+- 30 Dec 04:16: disk: wt_census is a sparse work tree without rebuild/candidates/manual/pending (1.8 GB; 'git sparse-checkout disable' there brings it back; only census/agg.py reads that folder). 4.3 GB free.
