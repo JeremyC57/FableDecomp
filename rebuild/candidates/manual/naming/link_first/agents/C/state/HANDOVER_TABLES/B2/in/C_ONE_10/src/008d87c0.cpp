@@ -3,7 +3,7 @@
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local stand-in map class (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D87C0, 211 bytes (+ int3 padding), `ret`; vtable 0x012856E4 slot 5.
 // Callees: CCharString(const char*, long) @ 0x0099EBF0 ("" @ 0x0122D70E), CCharString::operator= @ 0x0099EFB0, CCRC::Calc
-//   @ 0x004014A0 (`__fastcall`; "" @ 0x0129AAF4 for a null string), ~CCharString @ 0x0099EAE0, CVectorMap::LowerBound (const)
+//   @ 0x004014A0 (`__fastcall`; CCharString::NullChar @ 0x0129AAF4 for a null string), ~CCharString @ 0x0099EAE0, CVectorMap::LowerBound (const)
 //   @ 0x004365B0 (inlined HasTC + GetTC for CTCCarrying 0x46 and CTCWeapon 0x48), CTCCarrying::GetThingInPrimarySlot
 //   @ 0x006A1440, CTCWeapon::GetAnimationGroupName @ 0x005DABE0, CAnimFilterOfGroup::SetCurrentGroupName @ 0x0073DFF0,
 //   CModeStandBase::OnActivate @ 0x008621A0 (qualified; CModeCarryingStandBase does not override slot 5).
@@ -28,7 +28,9 @@ class CCharString { public:
     ~CCharString();                                    // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
     unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+    const char* GetPString() const { return m_pData == 0 ? &NullChar : m_pData->m_pData; }
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 };
 
 class CCRC {

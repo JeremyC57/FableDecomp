@@ -774,6 +774,31 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 00b27ee0	?size@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QBEIXZ	9	found	0040d450 0040d460 0040da50 0042f790 and 98 more	0	0	-
 00b3b240	??C?$CCountedPointer@VCMovableResourceMemoryPool@@@@QBEPAVCMovableResourceMemoryPool@@XZ	3	too short	-	0	0	-
 00b3b240	?Get@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@QBEPAVCLoadingMemoryFailureHandler@@XZ	3	too short	-	0	0	-
+00ba95d0	?GetBlockOnLoad@CEnginePrimitiveRenderer@@QBE_NXZ	4	too short	-	0	0	-
+00ba95d0	?GetBumpMapBankIndex@C3DMeshMaterial@@QBEKXZ	4	too short	-	0	0	-
+00ba95d0	?Release@CIVCountedPointeeBase@@QBEJXZ	19	not found	-	0	1	other bytes at HEAD: 1 object(s), e.g. 00bbdcb0: not found 
+00ba95d0	?GetCurrentFrame@CResourceList@@QBEKXZ	4	too short	-	0	0	-
+00ba95d0	?GetCurrentFrame@CResourceBank@@QBEKXZ	4	too short	-	0	0	-
+00ba95d0	?GetTexture@CGraphicFrameData@@QBEPAVCTexture@@XZ	4	too short	-	0	0	-
+00ba95d0	?GetTexture@CGraphicFrame@@QBEPAVCTexture@@XZ	6	too short	-	0	0	-
+00ba95d0	?IsInitialised@CGraphicFrame@@QBE_NXZ	10	found	0041a750 00494340 00c09910 00c17710 and 2 more	0	0	-
+00ba95d0	?PeekInfoFrame@CGraphicInfo@@QBEPBVCGraphicInfoFrame@@K@Z	15	found	0041a770	0	0	-
+00ba95d0	?GetBank@CGraphicInfoFrame@@ABEPAVCGraphicDataBank@@XZ	7	too short	-	0	0	-
+00ba95d0	??A?$CArray@VCGraphicInfo@@@@QBEABVCGraphicInfo@@I@Z	14	found	0041bda0 0041c080 006e4730 007585d0 and 4 more	0	0	-
+00ba95d0	?size@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QBEIXZ	25	found	0041b930 00672e30 006e41c0 00780fd0 and 1 more	0	0	-
+00ba95d0	??C?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3	too short	-	0	0	-
+00ba95d0	?Get@?$CIVCountedPointer@VCManagedTextureData@@@@QBEPAVCManagedTextureData@@XZ	3	too short	-	0	0	-
+00ba95d0	??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ	3	too short	-	0	0	-
+00ba95d0	?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ	10	found	00403570 004035d0 0040d660 0040d6b0 and 109 more	0	0	-
+00ba95d0	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ	10	found	00403570 004035d0 0040d660 0040d6b0 and 109 more	0	0	-
+00ba95d0	?CastToBase@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@AAEPAVCIVCountedPointeeBase@@PAVCFrameData@CGraphicInfoFrame@@@Z	7	too short	-	0	0	-
+00ba95d0	?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ	27	found	00403e20 004044d0 0040d850 0040d8b0 and 418 more	0	0	-
+00ba95d0	?IsLoading@CFrameData@CGraphicInfoFrame@@QBE_NXZ	11	found	0041bbb0 006bb850	0	0	-
+00ba95d0	?TouchTexture@CManagedTexture@@QAEXXZ	59	found	0041bb70	0	0	-
+00ba95d0	?TouchFrame@CGraphicInfoFrame@@QBEXK@Z	189	not found	-	0	0	-
+00ba95d0	?PeekGraphic@CGraphicDataBank@@QBEPBVCGraphicInfo@@K@Z	60	found	0041c1b0	0	0	-
+00ba95d0	?PeekGraphicInfoFrame@CGraphicDataBank@@QBEPBVCGraphicInfoFrame@@KK@Z	112	found	0041c1f0	0	0	-
+00ba95d0	?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z	45	found	0041bcd0 0041bd20 0043eec0 005d9e50 and 32 more	0	0	-
 00bbd200	?Clear@@YAXAAV?$list@JV?$allocator@J@std@@@std@@@Z	47	not found	-	0	0	-
 00f37390	??0CSurface@@QAE@XZ	17	found	006427c0 0086eee0 00c39d30 00c3a520 and 2 more	1	0	-
 00f37390	??A?$CArray@UCResourceEntry@CGPUScratchBufferTextureManager@@@@QAEAAUCResourceEntry@CGPUScratchBufferTextureManager@@I@Z	14	found	0041bda0 0041c080 006e4730 007585d0 and 4 more	0	0	-

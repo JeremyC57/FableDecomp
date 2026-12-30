@@ -21,3 +21,5 @@ TREE MOVES to 51386f2811 (C_NMIX_24 landed): final pass there with w/pass.sh
 DONE on 51386f2811 (final pass): PRECHECK_PASS 202 moves, 6b rc 0 0 clashes, 3d rc 0, pk5 198 rows 0 findings, class tables 22 OK, eq 18,263 rows 0 differ, drypass clean (7 rows without a claim). Input in/C_ONE_10 complete with README and logs. Trees taken down (mkbase.sh down); restart: mkbase.sh, fillcs.sh, w/pass.sh. HANDED BACK.
 Trial kit of the pre-check kept: names1d/trialkit/C_ONE_10 (for swarm/builtsame.py).
 SECOND PASS (yes to all questions): cures A 00ba95d0 enum, B 008d87c0 TEXT_SITE, C HOME_CHANGE.tsv, D README; coordinator's edits in in/src taken over (w/coord).
+Base for the last pass: 91c1920314 (MAY lines, C_NHARD_2). 00ba95d0 now on the shared headers (fz.py), 008d87c0 NullChar + TEXT_SITE.tsv, HOME_CHANGE.tsv, fw.py = coordinator's comment cures.
+SECOND PASS DONE on 91c1920314: PRECHECK_PASS, 6b 0, 3d 0, pk5 0, retail 177/177, trialkit refreshed. HANDED BACK.

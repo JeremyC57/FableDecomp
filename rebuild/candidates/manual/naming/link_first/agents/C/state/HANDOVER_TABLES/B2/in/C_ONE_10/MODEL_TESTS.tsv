@@ -48,7 +48,7 @@ address	test	why
 008d66e0	rebuild/tests/00/8d/NCreatureModeCModeUnderground_OnActivate_008d66e0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 008d6920	rebuild/tests/00/8d/NCreatureModeCModeSummonerDie_OnActivate_008d6920_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 008d6a50	rebuild/tests/00/8d/NCreatureModeCModeDragonFireBeam_OnActivate_008d6a50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
-008d87c0	rebuild/tests/00/8d/NCreatureModeCModeCarryingWeaponStand_OnActivate_008d87c0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+008d87c0	rebuild/tests/00/8d/NCreatureModeCModeCarryingWeaponStand_OnActivate_008d87c0_test.cpp	own function unchanged but for +0x30, where the text "" becomes CCharString::NullChar (TEXT_SITE.tsv), classes replaced; 0 copies without a home, none called by the row
 008dae10	rebuild/tests/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 008e79a0	rebuild/tests/00/8e/NCreatureModeCModeBriarRoseConcentrate_FindHitEvent_008e79a0_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
 008e7a00	rebuild/tests/00/8e/NCreatureModeCModeBriarRoseTeleportInvulnerable_OnActivate_008e7a00_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
@@ -171,7 +171,7 @@ address	test	why
 00ab6240	rebuild/tests/00/ab/CKeyboardDX_UpdateKeyEvents_00ab6240_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00b27ee0	rebuild/tests/00/b2/CEngine_GetScratchZBufferD24S8_00b27ee0_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
 00b3b240	rebuild/tests/00/b3/CEngineResourceManager_AllocatePools_00b3b240_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
-00ba95d0	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_GetBumpTexture_00ba95d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ba95d0	rebuild/tests/00/ba/CEnginePrimitiveManagerMeshBase_GetBumpTexture_00ba95d0_test.cpp	own function unchanged, classes replaced; 25 copies without a home, none called by the row
 00bbd200	rebuild/tests/00/bb/CEngineInternalPrimitiveParticleGroup_ClearAllChildPrimitives_00bbd200_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
 00bbdcb0	rebuild/tests/00/bb/CEnginePrimitiveHandleList_resize_00bbdcb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00f37390	rebuild/tests/00/f3/CGPUScratchBufferTextureManager_AllocateDepthBufferSurface_00f37390_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row

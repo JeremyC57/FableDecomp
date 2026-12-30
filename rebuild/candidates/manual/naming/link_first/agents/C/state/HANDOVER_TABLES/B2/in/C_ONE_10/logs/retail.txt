@@ -47,7 +47,7 @@
 008d66e0	EQUAL	39 bytes in 1 sections, all targets proven
 008d6920	EQUAL	44 bytes in 1 sections, all targets proven
 008d6a50	EQUAL	41 bytes in 1 sections, all targets proven
-008d87c0	DIFFERS	?OnActivate@CModeCarryingWeaponStand@NCreatureMode@@UAEXXZ at 30: string ??_C@_00CNPNBAHC@?$AA@, but Fable.exe goes to the variable ?NullChar@CCharString@@1DB at 0129aaf4
+008d87c0	EQUAL	212 bytes in 2 sections, all targets proven
 008dae10	EQUAL	625 bytes in 6 sections, all targets proven
 008e79a0	EQUAL	84 bytes in 1 sections, all targets proven
 008e7a00	EQUAL	411 bytes in 3 sections, all targets proven
@@ -175,4 +175,4 @@
 00bbd200	EQUAL	190 bytes in 1 sections, all targets proven
 00bbdcb0	EQUAL	132 bytes in 1 sections, all targets proven
 00f37390	EQUAL	162 bytes in 1 sections, all targets proven
-RETAIL rows 177 {'EQUAL': 176, 'DIFFERS': 1}
+RETAIL rows 177 {'EQUAL': 177}
