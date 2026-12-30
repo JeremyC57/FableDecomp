@@ -4,7 +4,6 @@ address	test	why
 0076e4d0	rebuild/tests/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 007735d0	rebuild/tests/00/77/CTCShop_GetAttitudeBuyPriceMultiplier_007735d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00773790	rebuild/tests/00/77/CTCShop_GetAttitudeSellPriceMultiplier_00773790_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
-007b7a70	rebuild/tests/00/7b/CTCOverheadDisplay_vfunc9_007b7a70_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 007b7c30	rebuild/tests/00/7b/CTCOverheadDisplay_AddDamageChange_007b7c30_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 007b7c80	rebuild/tests/00/7b/CTCOverheadDisplay_AddRepairChange_007b7c80_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 007b7cd0	rebuild/tests/00/7b/CTCOverheadDisplay_AddRenownChange_007b7cd0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
@@ -63,7 +62,6 @@ address	test	why
 00c40e20	rebuild/tests/00/c4/CScriptThing_func00c40e20_00c40e20_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00c40f50	rebuild/tests/00/c4/global_AmplitudeToMillibels_00c40f50_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
 00c438f0	rebuild/tests/00/c4/CBankFile_SetBankUpdateStatus_00c438f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
-00c44ab0	rebuild/tests/00/c4/CAmbientEmitter_Initialize_00c44ab0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00c4bfa0	rebuild/tests/00/c4/CBankFile_IsAligned_00c4bfa0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00c4bfc0	rebuild/tests/00/c4/DrawGetEnvironment_DrawGetEnvironment_00c4bfc0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 00c4c030	rebuild/tests/00/c4/unattributed_IsAligned_00c4c030_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
