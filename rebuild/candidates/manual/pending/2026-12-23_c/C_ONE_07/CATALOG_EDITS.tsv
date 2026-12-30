@@ -1,0 +1,66 @@
+address	field	old	new
+004ae2f0	Module	_gapscan	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+004ae3e0	Module	CCountedComponentHolder_004ae3e0	CMusicManager
+004ae450	Module	CRecordSetOwner004ae450	CMusicManager
+004b8c00	Module	list	std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+004b8c50	Module	std::list<CQuestManager::CObjective>	std::_List_base<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>
+004b9af0	Module	std	std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+004b9b60	Module	std	std::_List_base<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>
+004ba590	Module	_global	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+004ba620	Module	std	std::list<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>
+004bfae0	Module	CParticleSystem	NGraphicAppearance::CTCGraphicAppearance
+004c2070	Module	_global	std
+004c5720	Module	_global	std
+004c5770	Module	_global	std
+004c5c80	Module	_global	std
+004c5ce0	Module	_global	std
+004cd2d0	Module	CPointerRecordList	std::list<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *>>>
+004cfd80	Module	_global	std
+004cfe10	Module	_global	std
+004d04f0	Module	_global	std
+004d0590	Module	_global	std
+004d0d60	Module	_global	std
+004d2060	Module	CVectorMap<float,CCharString>	CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString>>
+004dbf08	Module	_unattributed	std
+004dd5ad	Module	std::map<EQuakeStrength,float,std::less<EQuakeStrength>,std::allocator<std::pair<EQuakeStrength const,float>>>	std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float>>>
+004dd5ee	Module	std::map<EQuakeLength,float,std::less<EQuakeLength>,std::allocator<std::pair<EQuakeLength const,float>>>	std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float>>>
+004dd6d4	Module	_unattributed	std
+004dd860	Module	_unattributed	std
+004e6d8a	Module	CRegisteredTCTable_004e6d8a	CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo>>
+004e786c	Module	CNavigationLayer	CTextureMorphs
+004eaad0	Module	std::vector<CPrizeScoreDef>	std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>
+004eacbb	Module	std::vector<CPrizeScoreDef>	std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>
+004eae1e	Module	std::vector<CShoveHaPennyRegionDef>	std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>
+004eafe8	Module	std::vector<CShoveHaPennyRegionDef>	std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>
+004ec4b0	Module	std::vector<CDefString>	std::vector<CDefString, std::allocator<CDefString>>
+004ed102	Module	_global	std
+005179c0	Module	vector<CRGBColour>	std::vector<CRGBColour, std::allocator<CRGBColour>>
+0051bb80	Module	_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std	std
+0051d200	Module	std::vector<CRegion,std::allocator<CRegion>>	std::vector<CRegion, std::allocator<CRegion>>
+00529230	Module	std::_Rb_tree<unsigned __int64, pair<const unsigned __int64, CPersistedDeadEntity>, _Select1st, less<unsigned __int64> >	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>, std::_Select1st<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>>
+0052a070	Module	CRetailTree_00529230	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>, std::_Select1st<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>>
+0053ca7b	Module	_global	std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>
+0053cae8	Module	_global	std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>
+0053cc90	Module	_unattributed	std
+005684a0	Module	_global	std
+00568d40	Module	CElement8Vector	std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>
+0056a230	Module	CRetailVectorSThreeStringEntry	std::vector<CTCHeroOnlineScoreboard::CActivity, std::allocator<CTCHeroOnlineScoreboard::CActivity>>
+0057462c	Module	vector_bool	CTCInventoryExperience
+0057463b	Module	std	CTCInventoryExperience
+0057f525	Module	CRetailList_node0xc_dword	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>
+0057f5e1	Module	_global	std::_List_base<CThingAICreature const *, std::allocator<CThingAICreature const *>>
+0057fdbd	Module	std	std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>
+0057fe01	Module	_global	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>
+005805c9	Module	_global	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>
+0058117e	Module	_unattributed	std::map<CCharString, CTCHeroStats::MirroredCriminalStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>>
+00581bde	Module	_global	CTCInventory
+005938b1	Module	CRetailList_node0x30	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>
+00593ce4	Module	std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>
+00593d76	Module	std::_Rb_tree<CDateAndTime, CDateWideStringPair, less<CDateAndTime>>	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>
+0059adf0	Module	_unattributed	std::_Deque_iterator<NUISystem::CComponent *, std::_Nonconst_traits<NUISystem::CComponent *>>
+0059adfc	Module	_unattributed	std::_Deque_iterator<NUISystem::CComponent *, std::_Const_traits<NUISystem::CComponent *>>
+005e90b0	Module	list<CBoast>	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+005e9280	Module	list<CBoast>	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+005e9630	Module	list<CBoast>	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>
+005edf1f	Module	CEngineLandscapeRenderer	CTCInventoryAbilities
+009d3420	Module	CRetailTree_009d2d00	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>
