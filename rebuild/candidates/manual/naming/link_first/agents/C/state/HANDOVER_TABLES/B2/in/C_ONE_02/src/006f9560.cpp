@@ -10,7 +10,7 @@
 #define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
 #include "engine/CSmallVector.h"
 #include "engine/CVectorMap.h"
-namespace NAnimationEvents { class CEvent { public: long m_a, m_b; }; }
+#include "engine/NAnimationEvents_CEvent.h"
 
 typedef CSmallVector<NAnimationEvents::CEvent, 32> CEventList;
 typedef CVectorMap<unsigned long, CEventList> CEntryMap;

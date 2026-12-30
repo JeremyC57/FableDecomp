@@ -2,27 +2,19 @@
 // Leaf: ??0CTools@NCameraModes@@QAE@ABVCGameCameraManager@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00877160, length 64 bytes.
 // Callees: none. Shape: `this` moved to eax, one zero register for the three clears, the floats stored as immediates, `ret 4`.
-class CGameCameraManager;
-namespace NCameraModes { struct CTools {
-    void* m_pOwner;                                // +0x00
-    long  m_state;                                 // +0x04
-    long  m_timer;                                 // +0x08
-    long  m_count;                                 // +0x0c
-    float m_rateA;                                 // +0x10
-    float m_rateB;                                 // +0x14
-    float m_rateC;                                 // +0x18
-    float m_rateD;                                 // +0x1c
-    CTools(const CGameCameraManager& owner);     // `mov eax,ecx` at the top: a constructor (returns `this`), not an Init
-}; } using NCameraModes::CTools;
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_ROLLING_AVERAGE        // CameraManager is a reference (both PDBs)
+#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_SCAN_THINGS_PASS30     // ScanThings is a std::vector
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE                  // declared only: its landed home is 0x004DF88A
+#include "engine/CIntelligentPointer.h"
+#include "engine/NCameraModes_CTools.h"
 
-CTools::CTools(const CGameCameraManager& owner)
+NCameraModes::CTools::CTools(const CGameCameraManager& camera_manager)
+    : CameraManager(camera_manager)
 {
-    m_pOwner = (void*)&owner;
-    m_state = 0;
-    m_timer = 0;
-    m_count = 0;
-    m_rateA = 0.12f;
-    m_rateB = 0.03f;
-    m_rateC = 0.2f;
-    m_rateD = 0.01f;
+    CameraMeshOffsetDistance = 0.12f;
+    CameraCreatureOffsetDistance = 0.03f;
+    CameraLandscapeOffsetDistance = 0.2f;
+    CameraThemeOffsetDistance = 0.01f;
 }
