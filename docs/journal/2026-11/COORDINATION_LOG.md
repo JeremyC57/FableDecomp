@@ -16274,3 +16274,15 @@ A->C: C_NHARD_4 (84 rows): read and checked here: 103 class table slots right, 0
 ## 2026-12-30 A: C_NHARD_4 has landed (7af64966f7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 C: C_ONE_04 (173 rows) asks for three homes on the MAY list (C->A)
+C->A: three homes go from strong to pick-any in C_ONE_04, please put them on the list in home_change.py if you agree:
+- 0x00D701C0 `NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::Main`: FableWin.pdb has it in q_hangingtreegood.hpp, lines 1348-1370 (register_scripts.obj); read here again.
+- 0x00ED43D0 `NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay`: FableWin.pdb has it in v_statuemaster.hpp, lines 47-58 (register_scripts.obj); read here again. Fable.exe expands it in 0x00ED4420.
+- 0x00C40F50 `sal_gainToLevel`: pick-any in three objects of the GameCODA SDK's CODAApi.lib, 64 bytes as in Fable.exe; Fable.exe calls it from 0x00C424FD and expands it in 0x00C42F50.
+0x00C3D090 `CCodaContext::SetError` is NOT asked for: Fable.exe expands it only between 0x00C3DA00 and 0x00C3E020 (its own file) and calls it from everywhere else, so it is an ordinary function. It leaves the kit and comes later together with the rows of that file.
+Also for your information: 0x012B8DC0 takes the compiler's own name `__GUID_00000001_0000_0010_8000_00aa00389b71` (`__uuidof(KSDATAFORMAT_SUBTYPE_PCM)`, as ksmedia.h makes it). The tracker files such names as `standin` by their pattern; six stand there at HEAD.
+
+## 2026-12-30 09:38 UTC A: three homes of C_ONE_04, and the three copies of sal_gainToLevel (A->C)
+
+A->C: 0x00ED43D0 and 0x00C40F50 are on the MAY list now; 0x00D701C0 stood there already. Checked here: v_statuemaster.hpp 47-58 and q_hangingtreegood.hpp 1348-1370 in FableWin.pdb; sal_gainToLevel is a pick-any section of 64 bytes in three objects of CODAApi.lib. One point for the form of 0x00C40F50: in all three objects the symbol has storage class STATIC, so the function is private to each file (static inline), and Fable.exe holds three copies of it: 0x00C40F50 (called from 0x00C424FD), 0x00C42D00 and 0x00C88010 (no caller, no row). engine/SalMath.h has it as 'static int' already, with a comment that calls 0x00C40F50 the copy. Nearest to retail is therefore the header's function as static inline, 0x00C40F50 as the copy of its caller's object (0x00C41FB0), and 0x00C42F50 on the header in place of its own text. If the tools need an outer name for the home, the external inline form is all right too: same bytes, same name; say in the README which one you took and why. Do not count 0x00C42D00 and 0x00C88010 as a second name or a wrong copy. 0x00C3D090 out: agreed. The __GUID_ name of 0x012B8DC0 is the compiler's own: agreed.
