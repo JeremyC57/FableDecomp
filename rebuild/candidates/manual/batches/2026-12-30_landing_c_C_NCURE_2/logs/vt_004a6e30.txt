@@ -1,0 +1,5 @@
+004a6e30.obj ??_7CGameNavigatorManagerExternalInterface@@6B@ retail 01238c58 slots 3 OK notes 0
+  0 OK 004a9260 ??_ECGameNavigatorManagerExternalInterface@@UAEPAXI@Z ??_G bytes EQ (31)
+004a6e30.obj ??_7CNavigatorManagerExternalInterface@@6B@ retail 01238b8c slots 3 OK notes 0
+  0 OK 0049cdd0 ??_ECNavigatorManagerExternalInterface@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK

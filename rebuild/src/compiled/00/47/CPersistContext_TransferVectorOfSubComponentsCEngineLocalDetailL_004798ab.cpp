@@ -16,7 +16,6 @@
 //   CEngineLocalDetailLayerDef::CEngineLocalDetailLayerDef() 0x004799A0, std::vector<CEngineLocalDetailLayerDef>::resize(unsigned int, const CEngineLocalDetailLayerDef&) 0x004799C6, CEngineLocalDetailLayerDef::~CEngineLocalDetailLayerDef() 0x0047747C, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CEngineLocalDetailLayerDef
 //   (engine/CEngineLocalDetailLayerDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -30,5 +29,10 @@
 #include "stlport/fable_containers.h"
 #include "engine/CEngineLocalDetailLayerDef.h"
 #include "engine/CPersistContext.h"
+
+// The range erase 0x00479A0E is a function of its own in Fable.exe (size mode with an ebp frame); only resize 0x004799C6 calls it: declared, no copy here.
+namespace std {
+template<> vector<CEngineLocalDetailLayerDef>::iterator vector<CEngineLocalDetailLayerDef>::erase(iterator first, iterator last);
+}
 
 template void CPersistContext::TransferVectorOfSubComponents<CEngineLocalDetailLayerDef>(std::vector<CEngineLocalDetailLayerDef>& value);

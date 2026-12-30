@@ -9,72 +9,17 @@
 // `*this` (a null handle). Twins at 0x004ABEC0/0x004ABF00/0x004ABF40 differ only in the slot; the
 // first of the family (MsgWhoKilledMe 0x004ABE60) calls the copy constructor out of line because the
 // inline definition follows it in the retail TU.
-// Model: CScriptThing (PDB: 0xc bytes) = CBase (vptr; virtual destructor 0x0099A2E0) +
-// CCountedPointer<CScriptThing> PImp {Data +4, Info +8}; slots 1..32 hold their place (names in the
-// comments from rtti-vtables.tsv / the landed CScriptThing bodies). The engine header flattens the vptr
-// and cannot carry the virtual table, so the class is modelled locally with the header's member names.
+// Class: engine/CScriptThing.h, FABLE_RETAIL_NSCRIPT (12 bytes: CBaseClass, CCountedPointer<CScriptThing> PImp {Data +4,
+// Info +8}, 79 virtual slots); the inline copy constructor and destructor are those of FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR.
 // The implementation pointer is read into a local: retail keeps it in eax for the vtable fetch and
 // `mov ecx,eax` (re-reading the member reloads `[ecx+4]` into ecx).
 
-class CCPPointerInfo { public:
-    long m_references;                       // +0 reference count
-};
-
-struct CBase {
-    virtual ~CBase();                        // 0x0099A2E0
-};
-
-class CScriptThing;
-
-struct CCountedPointer_CScriptThing {
-    CScriptThing* Data;                      // +0
-    CCPPointerInfo* Info;                    // +4
-    CCountedPointer_CScriptThing(const CCountedPointer_CScriptThing& other)
-        : Data(other.Data), Info(other.Info)
-    {
-        if (Info)
-            ++Info->m_references;
-    }
-};
-
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBase { public:
-    CCountedPointer_CScriptThing PImp;       // +0x04
-    CScriptThing(const CScriptThing& other) : PImp(other.PImp) {}   // 0x004ABE90 (inlined)
-    virtual ~CScriptThing();                 // slot 0
-    
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-  // GetName
-  // SetDataString
-  // GetPos
-  // GetCurrentMapName
-      // GetHomeMapName
-      // GetAngleXY
-      // GetPThing
-      // GetPThingUniqueID
-      // GetCurrentStateGroupType
-      // GetCurrentScriptPriority
-      // IsSneaking
-      // IsAwareOfHero
-      // MsgIsTriggeredBy
-      // MsgIsKilledBy
-      // MsgWhoKilledMe
-      // MsgIsUsedBy
-      // MsgIsHitBy
-      // MsgIsHitByWithFlourish
-      // MsgIsHitByWithDecapitate
-      // MsgIsHitByWithWeapon
-      // MsgIsHitByWithProjectileWeapon
-      // MsgWhoHitMe
-      // MsgIsTalkedToBy
-      // MsgWhoTalkedToMe
-      // MsgExpressionPerformedTo
-      // MsgWhoExpressedToMe
-      // MsgHowLongWasExpressionPerformed
-      // MsgIsKnockedOutBy
-};
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#include "engine/C3DVector.h"
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
 
 CScriptThing CScriptThing::MsgWhoKnockedMeOut() const
 {

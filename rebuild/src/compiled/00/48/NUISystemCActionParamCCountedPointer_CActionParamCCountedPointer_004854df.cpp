@@ -13,13 +13,20 @@
 // Naming (NF156, 2026-11-20, q6142): moved off the row-local CCountedPointer / CActionParam / CActionParamCCountedPointer models (the
 //   global ??0CActionParamCCountedPointer@@QAE@ABUCCountedPointer@@@Z, binding 0x00428928 as ??0CCountedPointer@@QAE@ABU0@@Z) onto the
 //   shared header; the definition is the template member, explicitly instantiated for CComponent.
+// Destructor: Ego_r.pdb / FableWin.pdb ??1..UAE@XZ is inline and empty in retail: the deleting destructor 0x00485524 has it expanded (ReleaseData
+//   0x004291DE of Value, then the CActionParam vtable), so this unit's pick-any copy of ??_G is that function.
 #define FABLE_RETAIL_CACTIONPARAMCCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/NUISystem_CActionParamCCountedPointer.h"
 namespace NUISystem {
 template <class T>
 CActionParamCCountedPointer<T>::CActionParamCCountedPointer(CCountedPointer<T>& value)
     : CActionParam(UI_ACTION_PARAM_TYPE_COUNTED_POINTER)
     , Value(value)
+{
+}
+template <class T>
+inline CActionParamCCountedPointer<T>::~CActionParamCCountedPointer()
 {
 }
 template CActionParamCCountedPointer<CComponent>::CActionParamCCountedPointer(CCountedPointer<CComponent>& value);

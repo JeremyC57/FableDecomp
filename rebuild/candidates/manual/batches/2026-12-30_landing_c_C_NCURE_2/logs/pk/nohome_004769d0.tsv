@@ -1,0 +1,10 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0CLensFlareElementDef@@QAE@XZ
+??1CLensFlareElementDef@@UAE@XZ
+??A?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEAAVCLensFlareElementDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEPAVCLensFlareElementDef@@XZ
+?end@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEPAVCLensFlareElementDef@@XZ
+?resize@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@QBEIXZ

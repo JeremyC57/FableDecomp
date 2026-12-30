@@ -1,0 +1,3 @@
+00457e5b.obj ??_7CSpecialAbilitiesBurntEffectDef@@6B@ retail 012346dc slots 25 OK notes 0
+  0 OK 00457e5b ??_ECSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

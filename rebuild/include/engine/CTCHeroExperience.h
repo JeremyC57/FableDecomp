@@ -127,6 +127,9 @@ public:
     CDefPointer<const CHeroCombatDef> GetPHeroCombatDef()const{return PHeroCombatDef;}
 #endif
     void AddTrainableStatExperience(EHeroExperienceStatCategory,long);
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_ISREADYTOLEVELUP
+    bool IsReadyToLevelUp()const;                                        // 0x006D7CB0, declaration only (row 0x0065196C)
+#endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_PICKUP_MULTIPLIER
     // Retail opt-in (Codex pass 17): original public const getter; debug01eee710 and native006d8300 expansion.
     long GetExperiencePickUpMultiplier()const {return GetExperiencePickupMultiplierForParam(ExperienceMultiplierParam);}

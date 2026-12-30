@@ -1,0 +1,9 @@
+00455c64.obj : error LNK2005: "public: __thiscall CEnvironmentThemeDaySetDef::CEnvironmentThemeDaySetDef(void)" (??0CEnvironmentThemeDaySetDef@@QAE@XZ) already defined in 00455c43.obj
+00457b56.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesFireballSpellDef::CSpecialAbilitiesFireballSpellDef(void)" (??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ) already defined in 00457b35.obj
+00457b72.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesFireballSpellDef::CSpecialAbilitiesFireballSpellDef(void)" (??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ) already defined in 00457b35.obj
+00457e5b.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesBurntEffectDef::CSpecialAbilitiesBurntEffectDef(void)" (??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ) already defined in 00457e3a.obj
+00457e77.obj : error LNK2005: "public: __thiscall CSpecialAbilitiesBurntEffectDef::CSpecialAbilitiesBurntEffectDef(void)" (??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ) already defined in 00457e3a.obj
+004584e8.obj : error LNK2005: "public: __thiscall CAttackPatternDef::CAttackPatternDef(void)" (??0CAttackPatternDef@@QAE@XZ) already defined in 004584c7.obj
+00458504.obj : error LNK2005: "public: __thiscall CAttackPatternDef::CAttackPatternDef(void)" (??0CAttackPatternDef@@QAE@XZ) already defined in 004584c7.obj
+0049bb90.obj : error LNK2005: "public: __thiscall CGameJoystickManager::CGameJoystickManager(void)" (??0CGameJoystickManager@@QAE@XZ) already defined in 0049bb60.obj
+004a9260.obj : error LNK2005: "public: virtual void __thiscall CWorld::Init(void)" (?Init@CWorld@@UAEXXZ) already defined in 004a6e30.obj

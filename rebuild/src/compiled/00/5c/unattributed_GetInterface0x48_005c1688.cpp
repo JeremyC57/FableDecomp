@@ -14,35 +14,17 @@
 // frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0x48 is the interface type.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+// Form: the member template of engine/CThing.h, explicitly instantiated, as the siblings 0x00485EEE, 0x00580FB8 and 0x0058104F; the key is CTCWeapon::StatGetInterfaceType().
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTCWEAPON
+#include "engine/CVectorMap.h"      // first: the called LowerBound 0x0040F020 is compiled as its owner is (/O2), not with this file's size flags
+#include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
-
-class CTCWeapon;
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-template<>
-inline bool CThing::GetTC<CTCWeapon>(CTCWeapon** out)
-{
-    if (UsingComponents.test(TCI_WEAPON)) {
-        ETCInterfaceType type = TCI_WEAPON;
-        CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || TCI_WEAPON < it->first)
-            it = map->end();
-        *out = reinterpret_cast<CTCWeapon*>(it->second);
-        return true;
-    }
-    return false;
-}
-
-namespace {
-// Fidelity: scaffolding, not retail. Take the address of the inline specialization
-// so VC7.1 emits the same pick-any linkage as the other CThing query instances.
-bool (CThing::*EmitGetTC())(CTCWeapon**)
-{
-    return &CThing::GetTC<CTCWeapon>;
-}
-}
+#include "engine/CTCWeapon.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // the instance follows the mode at the end of the file: size code (`leave`)
+#endif
+template bool CThing::GetTC<CTCWeapon>(CTCWeapon**);

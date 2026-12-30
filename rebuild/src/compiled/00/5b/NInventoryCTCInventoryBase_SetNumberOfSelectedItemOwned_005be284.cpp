@@ -11,8 +11,8 @@
 // Layout (Ego_r.pdb names): HighlightedItemNumOwned +0x2C, HighlightedItemMaxOwned +0x30.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -26,25 +26,19 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
+#define FABLE_RETAIL_NINVENTORY_CCATEGORY_ACCESSORS
+#define FABLE_RETAIL_NINVENTORY_CCATEGORY_HIGHLIGHTEDITEMMAX
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
 #include "fable_string.h"
 #include "engine/CThing.h"
+#pragma optimize("s", on)
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
 #include "engine/CThingPlayerCreature.h"
 #include "engine/NInventory_CTCInventoryBase.h"
 
-namespace NInventory {
-class CCategory { public:                                       // no engine header
-    long GetHighlightedItemMaxInCategory() const;               // 0x005BD993
-};
-}
-
-// Same-TU body of IS_THING_ALIVE<const CThingPlayerCreature*> 0x0043DBF0 (as the matched 0x0064D92A): VC7.1 then knows
-// the reference is not kept, so the hero stays in a register and its copy is bound in a frame word.
-template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)
-{
-    return thing != 0 && !thing->IsDead();
-}
+#include "engine/ThingAlive.h"      // out of line, as Fable.exe calls it (0x0043DBF0): VC7.1 then knows the reference is not kept and holds the hero in a register
 
 namespace NInventory {
 void CTCInventoryBase::SetNumberOfSelectedItemOwned(long itemDefIndex)
@@ -70,3 +64,7 @@ void CTCInventoryBase::SetNumberOfSelectedItemOwned(long itemDefIndex)
     }
 }
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

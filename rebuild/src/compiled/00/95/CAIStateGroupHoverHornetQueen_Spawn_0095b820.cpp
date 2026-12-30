@@ -10,10 +10,18 @@
 //   (Ego_r.pdb instance 0x00826060), CThing::IsLevelPersistent 0x004C82A0, CThing::GetTC<CTCBoss> (expanded; CVectorMap::LowerBound
 //   0x0040F020), CTCBoss::SetHelperCreature 0x007AF310, the vector's free 0x00BFEA14.
 // Shape: on the shared headers (the earlier draft carried a stand-in collector body). The collector's template body is visible
-//   (FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY, noinline: the instantiation retail's linker folded to 0x008E3EB0), so VC7.1 keeps the
+//   (the switch set _ORIGINAL_ROUGHAREA to _TYPEDLOCAL below: the instantiation retail's linker folded to 0x008E3EB0), so VC7.1 keeps the
 //   vector start in ebp across SetHelperCreature. The def index is a named local and the filter a temporary of the collector call:
 //   the filter then shares the name string's frame slot (0x0095B8AC `mov [esp+14h],edi` after ~CCharString), as does the boss
 //   pointer; a named filter object gets its own slot (frame 0x13C v 0x138).
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+// Inline-budget: __declspec(noinline) through FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE -- push_back in the rough-area search; the home 0x008E3EB0 (call 0x00515CC0) calls the grow function, without the switch VC7.1 expands it there (741 bytes; malloc / memmove / free in the copy). The row itself does not change.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -46,7 +54,6 @@
 #define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
 #define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
 #define FABLE_RETAIL_CWORLD

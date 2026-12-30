@@ -1,10 +1,60 @@
-#include <cstdio>
-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
-struct Z { long a, b, c; Z() : a(0), b(0), c(0) {} }; struct D : Base { unsigned char pad[4]; Z z; virtual void v00() {} D() : Base(), z() {} };
+// Behaviour test for 0x00457B35 CSpecialAbilitiesFireballSpellDef::CSpecialAbilitiesFireballSpellDef(), linked with the row's object: the base constructor runs once on the object, then the class table is set and the vector (+0x44)
+// becomes empty; no other byte changes and the object comes back.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
+#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetSizeofClass@CSpecialAbilitiesFireballSpellDef@@UAEKXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Copy@CSpecialAbilitiesFireballSpellDef@@UAEXPBVCDefClassBase@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Transfer@CSpecialAbilitiesFireballSpellDef@@UAEXAAVCPersistContext@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_UnusedSlot")
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+class CParentDefClassBase { public: CParentDefClassBase(); virtual ~CParentDefClassBase(); };
+static char g_def[0x80];
+CParentDefClassBase::CParentDefClassBase() { Word((char*)this == g_def ? "base; " : "base?; "); }
+CParentDefClassBase::~CParentDefClassBase() { Word("destructor?; "); }
+void __cdecl operator delete(void*) { Word("delete?; "); }
+extern "C" void* __fastcall Construct(void* self); extern "C" { extern void* g_table[]; }
+#pragma comment(linker, "/alternatename:@Construct@4=??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ")
+#pragma comment(linker, "/alternatename:_g_table=??_7CSpecialAbilitiesFireballSpellDef@@6B@")
+
 int main()
 {
-    D d; if (g_b != 1 || d.z.a || d.z.b || d.z.c) { std::printf("00457b35_TEST FAIL\n"); return 1; }
-
-    std::printf("00457b35_TEST PASS\n");
+    memset(g_def, 0x5a, sizeof g_def);
+    Dirty(); CHECK(Construct(g_def) == (void*)g_def);
+    CHECK(strcmp(g_words, "base; ") == 0);
+    CHECK(AT(void*, g_def, 0) == (void*)g_table);
+    CHECK(AT(long, g_def, 0x44) == 0 && AT(long, g_def, 0x48) == 0 && AT(long, g_def, 0x4c) == 0);
+    for (int at = 4; at < (int)sizeof g_def; ++at) if ((at < 0x44 || at >= 0x50)) CHECK(g_def[at] == 0x5a);
+    puts("00457b35_TEST PASS");
     return 0;
 }

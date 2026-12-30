@@ -129,6 +129,13 @@ private:
 // Draw reads original private PStatUpdates and Alpha directly in retail00646f67.
 friend class NPlayerGui::CDrawExperience;
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_GETSTATUPDATES
+public:
+    // Opt-in (row 0x0064A060; with _MEMBERS or _EXPERIENCE_PASS23): FableWin.pdb + Ego_d.pdb ?GetStatUpdates@CPlayerGui@@QAEAAVCMultiStatBar@NPlayerGui@@XZ,
+    // inline in Fable.exe (the row reads the pointer +0x2F4 in place). No layout change.
+    NPlayerGui::CMultiStatBar& GetStatUpdates() { return *PStatUpdates; }
+private:
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_FLASHDPADICON
     // Add-only opt-in (row 0x00437A30): Ego_r.pdb / FableWin.pdb ?FlashQuickAccessDPadIcon@CPlayerGui@@QAEXW4EXboxControllerButton@@_N@Z. Declaration only.
 public:

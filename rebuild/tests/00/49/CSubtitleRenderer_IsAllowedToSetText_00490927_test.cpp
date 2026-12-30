@@ -1,184 +1,60 @@
-// CSubtitleRenderer::IsAllowedToSetText(bool force) -- subtitles may be set only while the game is running, not over a blocking front-end state (unless forced), outside the world's special mode, with no hero-information screen up, and while the living hero has neither of two components (0xFC, 0xC6) in their active state
-#include "fable_compiler.h"
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-// Leaf: IsAllowedToSetText
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00490927, 251 bytes, `ret 4`; `this` is never read.
-// Callees: a CWorld mode predicate 0x0048DB13 (`mode != 0 && mode != 9` on +0x104; emitted in this TU; manifest label
-//   CPersistContext::IsBinary is propagated), CPlayerGui::GetPHeroInfoScreensManager() const 0x00437CD0,
-//   CWorld::GetCurrentPlayer() const 0x0049D9D0, CPlayer::GetControlledCreature 0x00487DD0,
-//   IS_THING_ALIVE<CThing*> 0x0043DBF0 (__fastcall), std::bitset::test 0x00410DE0,
-//   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const 0x004365B0.
-// Globals: g_pMainGameComponent 0x013B86A0 (+0x24 PWorld, +0x28 a front-end object with a blocking byte at +0xBC, a
-//   running byte at +0x161E2), g_pPlayerGui 0x013B8790.
-// Tried: flat early returns (pushes sunk into the branches, one `xor al,al` per depth), speed TU (byte loads into
-//   registers), bool flags (zero register in bl); this do/while(0) + break form gives the single shared exit.
-// Shape: a frame-pointer size TU (the CSubtitleRenderer siblings' `optimize("y", off)` + `("s", on)`); every failed
-//   test jumps to the shared `xor al,al` exit, the fall-through is `mov al,1`. The alive test binds the hero through a
-//   converted temporary homed in the dead `force` slot (the interface keys reuse it); each component lookup is the
-//   inline presence test + the ternary entry pick of the landed 0x0064B5C1 idiom, the type kept in edi. The two
-//   component checks are one `||` of a __forceinline IsComponentActive<T>(thing, type) helper followed by
-//   `return true`: that lays `mov al,1 ; jmp` before the shared `xor al,al` (two inline ifs put the false exit first).
-class CTCBase;
-struct CPresenceBits {
-    bool test(long bit);                           // 0x00410DE0 (std::bitset::test)
-};
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const;    // 0x004365B0
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    CPresenceBits m_present;                       // +0x20
-    unsigned char _pad1[0x23];
-    CInterfaceMap m_interfaces;                    // +0x44
-    bool HasInterface(long type) { return m_present.test(type); }
-    template <class T> FABLE_FORCEINLINE T* GetInterfaceUnchecked(long type)
-    {
-        long key = type;
-        const CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&key);
-        return (T*)((it == map->last || type < it->type) ? map->last : it)->component;
-    }
-};
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0043DBF0
-template <class T> FABLE_FORCEINLINE bool IsComponentActive(CThing* thing, long type)
-{
-    if (thing->HasInterface(type)) {
-        T* component = thing->GetInterfaceUnchecked<T>(type);
-        if (component && component->m_active != 0)
-            return true;
-    }
-    return false;
-}
-struct CTCActiveStateA {                           // interface 0xFC
-    unsigned char _pad[0xd];
-    unsigned char m_active;                        // +0x0D
-};
-struct CTCActiveStateB {                           // interface 0xC6
-    unsigned char _pad[0xc];
-    unsigned char m_active;                        // +0x0C
-};
-class CThingCreatureBase : public CThing { public:
-};
-class CPlayer { public:
-    CThingCreatureBase* GetControlledCreature();   // 0x00487DD0
-};
-class CWorld { public:
-    bool IsInSpecialMode();                        // 0x0048DB13
-    CPlayer* GetCurrentPlayer() const;             // 0x0049D9D0
-};
-struct CFrontEnd {
-    unsigned char _pad[0xbc];
-    unsigned char m_blocking;                      // +0xBC
-};
-class CMainGameComponent { public:
-    unsigned char _pad0[0x24];
-    CWorld*    PWorld;                             // +0x24
-    CFrontEnd* m_pFrontEnd;                        // +0x28
-    unsigned char _pad2[0x161e2 - 0x2c];
-    unsigned char m_running;                       // +0x161E2
-};
-struct CHeroInfoScreensManager {
-    unsigned char _pad[0x34];
-    unsigned char m_open;                          // +0x34
-};
-class CPlayerGui { public:
-    CHeroInfoScreensManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
-};
-extern CMainGameComponent* g_pMainGameComponent;   // 0x013B86A0
-extern CPlayerGui* g_pPlayerGui;                   // 0x013B8790
-
-class CSubtitleRenderer {
-public:
-    bool IsAllowedToSetText(bool force);
-};
-
-bool CSubtitleRenderer::IsAllowedToSetText(bool force)
-{
-    do {
-        CMainGameComponent* game = g_pMainGameComponent;
-        if (game->m_running == 0)
-            break;
-        if (game->m_pFrontEnd->m_blocking != 0 && !force)
-            break;
-        CWorld* world = game->PWorld;
-        if (world->IsInSpecialMode())
-            break;
-        if (g_pPlayerGui->GetPHeroInfoScreensManager()->m_open != 0)
-            break;
-        CThingCreatureBase* hero = world->GetCurrentPlayer()->GetControlledCreature();
-        if (!IS_THING_ALIVE<CThing*>(hero))
-            break;
-        if (IsComponentActive<CTCActiveStateA>(hero, 0xfc) || IsComponentActive<CTCActiveStateB>(hero, 0xc6))
-            break;
-        return true;
-    } while (0);
-    return false;
-}
-
-// ---- test harness ----
+// Behaviour test for 0x00490927 CSubtitleRenderer::IsAllowedToSetText, linked with the row's object: every condition by itself. The game has drawn a frame, the screen is not faded out (or the call forces it),
+// no region is loading, the hero screens are closed, the hero lives, and neither the quest completion screen (component 0xfc, open flag +0x0d) nor the menu (0xc6, +0x0c) is open.
 #include <stdio.h>
 #include <string.h>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-static bool g_present[0x200];
-bool CPresenceBits::test(long bit) { return g_present[bit]; }
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{ SEntry* e = first; while (e != last && e->type < *type) ++e; return e; }
-static bool g_alive = true;
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && g_alive; }
-static CThingCreatureBase* g_hero = 0;
-CThingCreatureBase* CPlayer::GetControlledCreature() { return g_hero; }
-static bool g_special = false; static CPlayer g_player;
-bool CWorld::IsInSpecialMode() { return g_special; }
-CPlayer* CWorld::GetCurrentPlayer() const { return &g_player; }
-static CHeroInfoScreensManager g_screens;
-CHeroInfoScreensManager* CPlayerGui::GetPHeroInfoScreensManager() const { return &g_screens; }
-CMainGameComponent* g_pMainGameComponent = 0;
-static CPlayerGui g_gui;
-CPlayerGui* g_pPlayerGui = &g_gui;
+#include <stdlib.h>
+
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
+
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+struct SComponent { long Type; void* Component; };
+static char g_thing[0xc0];                                                                                  // type bits of the components +0x20, their map +0x44
+static SComponent g_near[32][24]; static int g_nearAt; static char g_wrong[0x400];                           // the map gets neighbours of each entry that the thing has no bit for
+static void Give(char* thing, long type, const SComponent* map, int count)
+{
+    thing[0x20 + type / 8] |= 1 << (type & 7); SComponent* out = g_near[g_nearAt++ & 31]; int n = 0;
+    for (int i = 0; i < count; ++i) { if (!n || out[n - 1].Type < map[i].Type - 1) { out[n].Type = map[i].Type - 1; out[n++].Component = g_wrong; } if (n && out[n - 1].Type == map[i].Type) --n; out[n++] = map[i]; out[n].Type = map[i].Type + 1; out[n++].Component = g_wrong; }
+    out[n].Type = 0x7fffffff; out[n].Component = g_wrong; Put(thing, 0x44, out); Put(thing, 0x48, out + n);
+}
+extern "C" { void* g_guiPointer[2]; }
+#pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_guiPointer")
+extern "C" { char* g_game; }
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_game")
+static char g_gameBody[0x16200], g_display[0x100], g_world[8], g_gui[8], g_screens[0x40], g_player[4]; static bool g_loading; static char* g_hero;
+extern "C" bool __fastcall IsLoading(const void* world) { Word(world == g_world ? "" : "world?; "); return g_loading; }
+#pragma comment(linker, "/alternatename:?IsPerformingRegionLoad@CWorld@@QBE_NXZ=@IsLoading@4")
+extern "C" void* __fastcall Screens(const void* gui) { Word(gui == g_gui ? "" : "gui?; "); return g_screens; }
+#pragma comment(linker, "/alternatename:?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ=@Screens@4")
+extern "C" const void* __fastcall MyPlayer(const void* world) { Word(world == g_world ? "" : "world?; "); return g_player; }
+#pragma comment(linker, "/alternatename:?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ=@MyPlayer@4")
+extern "C" const void* __fastcall Controlled(const void* player) { Word(player == g_player ? "" : "player?; "); return g_hero; }
+#pragma comment(linker, "/alternatename:?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ=@Controlled@4")
+extern "C" bool __fastcall Allowed(const void* renderer, int, bool force);
+#pragma comment(linker, "/alternatename:@Allowed@12=?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z")
 
 int main()
 {
-    static CMainGameComponent game; static CFrontEnd fe; static CWorld world; static CThingCreatureBase hero;
-    static CTCActiveStateA compA; static CTCActiveStateB compB;
-    memset(&game, 0, sizeof(game)); memset(&fe, 0, sizeof(fe)); memset(&hero, 0, sizeof(hero));
-    memset(&compA, 0, sizeof(compA)); memset(&compB, 0, sizeof(compB)); memset(&g_screens, 0, sizeof(g_screens));
-    static CInterfaceMap::SEntry entries[2] = { { 0xc6, (CTCBase*)&compB }, { 0xfc, (CTCBase*)&compA } };
-    hero.m_interfaces.first = entries; hero.m_interfaces.last = entries + 2;
-    game.PWorld = &world; game.m_pFrontEnd = &fe; g_pMainGameComponent = &game; g_hero = &hero;
-    CSubtitleRenderer r;
-    CHECK(!r.IsAllowedToSetText(false));                  // not running
-    game.m_running = 1;
-    CHECK(r.IsAllowedToSetText(false));
-    fe.m_blocking = 1;
-    CHECK(!r.IsAllowedToSetText(false));
-    CHECK(r.IsAllowedToSetText(true));
-    fe.m_blocking = 0; g_special = true;
-    CHECK(!r.IsAllowedToSetText(true));
-    g_special = false; g_screens.m_open = 1;
-    CHECK(!r.IsAllowedToSetText(false));
-    g_screens.m_open = 0; g_alive = false;
-    CHECK(!r.IsAllowedToSetText(false));
-    g_alive = true; g_hero = 0;
-    CHECK(!r.IsAllowedToSetText(false));
-    g_hero = &hero;
-    compA.m_active = 1;                                    // not present yet: ignored
-    CHECK(r.IsAllowedToSetText(false));
-    g_present[0xfc] = true;
-    CHECK(!r.IsAllowedToSetText(false));
-    compA.m_active = 0;
-    CHECK(r.IsAllowedToSetText(false));
-    g_present[0xc6] = true; compB.m_active = 2;
-    CHECK(!r.IsAllowedToSetText(false));
-    compB.m_active = 0;
-    CHECK(r.IsAllowedToSetText(false));
-    hero.m_interfaces.last = entries + 1;                  // 0xfc lookup misses: entry pick = last (null component)
-    entries[1].component = 0;
-    CHECK(r.IsAllowedToSetText(false));
-    if (fails == 0) printf("00490927_TEST PASS\n");
-    return fails;
+    enum { NOT_DRAWN = 1, FADED = 2, LOADING = 4, SCREENS = 8, NO_HERO = 16, DEAD = 32, QUEST = 64, QUEST_OPEN = 128, MENU = 256, MENU_OPEN = 512, FORCE = 1024, NULLS = 2048 };
+    static char quest[0x20], menu[0x20]; static SComponent map[3];
+    for (int c = 0; c < 4096; ++c) {
+        memset(g_gameBody, 0x5a, sizeof g_gameBody); memset(g_display, 0x5a, sizeof g_display); memset(g_screens, 0x5a, sizeof g_screens); memset(g_thing, 0, sizeof g_thing); memset(quest, 0x5a, sizeof quest); memset(menu, 0x5a, sizeof menu);
+        g_game = g_gameBody; Put(g_game, 0x28, (void*)g_display); Put(g_game, 0x24, (void*)g_world); g_game[0x161e2] = (c & NOT_DRAWN) == 0; g_display[0xbc] = (c & FADED) != 0; g_loading = (c & LOADING) != 0;
+        g_guiPointer[0] = g_gui; g_screens[0x34] = (c & SCREENS) != 0; g_hero = c & NO_HERO ? 0 : g_thing; g_thing[0x91] = c & DEAD ? 0x5b : 0x5a;
+        quest[0xd] = (c & QUEST_OPEN) != 0; menu[0xc] = (c & MENU_OPEN) != 0; int n = 0;
+        if (c & MENU) { map[n].Type = 0xc6; map[n++].Component = c & NULLS ? 0 : menu; } if (c & QUEST) { map[n].Type = 0xfc; map[n++].Component = c & NULLS ? 0 : quest; }
+        map[n].Type = 0x7fffffff; map[n].Component = 0; if (c & MENU) Give(g_thing, 0xc6, map, n); if (c & QUEST) Give(g_thing, 0xfc, map, n);
+        bool open = !(c & NULLS) && ((c & (QUEST | QUEST_OPEN)) == (QUEST | QUEST_OPEN) || (c & (MENU | MENU_OPEN)) == (MENU | MENU_OPEN));
+        bool want = !(c & (NOT_DRAWN | LOADING | SCREENS | NO_HERO | DEAD)) && (!(c & FADED) || (c & FORCE)) && !open;
+        g_words[0] = 0; Dirty(); CHECK(Allowed(g_gui + 4, 0, (c & FORCE) != 0) == want && !g_words[0]);
+    }
+    puts("00490927_TEST PASS");
+    return 0;
 }

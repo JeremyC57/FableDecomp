@@ -1,5 +1,6 @@
 // std::vector<CTexture>::push_back(const CTexture&) -- placement-copy at the finish when there is room, else _M_insert_overflow for one element at the end
 // Leaf: ?push_back@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXABVCTexture@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049B6B0, 59 bytes, thiscall `ret 4`.
 // Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CTexture::CTexture(const CTexture&) ; S: add dword ptr [esi+4],0x8 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call _M_insert_overflow ; pop esi ; ret 4
 // Identity (agentNF54 name fix; was the descriptive stand-in CRetailVector_CTexture::PushBack_CTexture_0049b6b0): STLport 4.6

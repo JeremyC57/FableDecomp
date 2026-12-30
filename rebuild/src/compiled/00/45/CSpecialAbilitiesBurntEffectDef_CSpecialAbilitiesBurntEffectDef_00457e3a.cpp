@@ -4,12 +4,5 @@
 //   (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ.
 // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ), the shared
 //   engine/CParentDefClassBase.h retail model.
-// Layout: Ego_r.pdb CSpecialAbilitiesBurntEffectDef members, at the retail offsets (the retail CParentDefClassBase is 0x39 bytes and STLport containers
-//   are smaller than the Ego_r Dinkumware ones). The shared model is in engine/CTCBurntEffect.h.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CSPECIALABILITIESBURNTEFFECTDEF_CLASS
-#include "engine/CTCBurntEffect.h"         // CSpecialAbilitiesBurntEffectDef (guarded opt-in)
-
-CSpecialAbilitiesBurntEffectDef::CSpecialAbilitiesBurntEffectDef()
-{
-}
+// Unit: thin row of 0x00460502, CSpecialAbilitiesBurntEffectDef::Alloc: VC7.1 writes this function there, with the constructor that Alloc calls (both PDBs mark it compiler-generated).
+#include "../src/compiled/00/46/CSpecialAbilitiesBurntEffectDef_Alloc_00460502.cpp"

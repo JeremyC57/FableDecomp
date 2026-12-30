@@ -8,38 +8,18 @@
 // (CIntelligentPointer<CThing const>) +0x0c, CullNegativeXAxisMovement +0x14, CullAllYAxisMovement +0x15 (bools).
 // Shape: size-optimised module; vtable store, member pointer constructor, then the two bool initialisers (= true)
 // in declaration order.
-// The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model. [superseded 2026-11-16: the header's FABLE_RETAIL_CTCBASE branch is polymorphic; see the Ported note]
 // Leaf: ??0CTCFlourishTarget@@QAE@AAVCThing@@@Z
-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+// Ported 2026-11-16 onto the shared engine/CTCBase.h: the class itself is engine/CTCFlourishTarget.h;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCFlourishTarget@@QAE@AAVCThing@@@Z).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 #pragma optimize("s", on)
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCharString; enum ETCInterfaceType;
-
-
-class CTCFlourishTarget : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnInitialActivate();
-    virtual void OnRemove();
- public:
-    CIntelligentPointer<const CThing> PAttacker;          // +0x0c
-    bool CullNegativeXAxisMovement;                     // +0x14
-    bool CullAllYAxisMovement;                          // +0x15
-    CTCFlourishTarget(CThing& owner);
-};
+#include "engine/CTCFlourishTarget.h"
 
 CTCFlourishTarget::CTCFlourishTarget(CThing& owner)
     : CTCBase(owner), PAttacker(), CullNegativeXAxisMovement(true), CullAllYAxisMovement(true)
 {
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

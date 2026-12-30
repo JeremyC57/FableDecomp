@@ -2,22 +2,14 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0049BB60, length 26 bytes.
 // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x01238B54 (CGameJoystickManager, rtti-vtables.tsv).
 // Shape: the two zero stores sit BEFORE the vtable store, so they are plain initialiser-list members (member objects with
-// inline constructors would be scheduled after it). Member names from engine/CGameJoystickManager.h (the generated header is a
-// POD snapshot, so the polymorphic class is modelled locally with the same offsets).
-// Leaf: ??0CGameJoystickManager
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();
-    CBaseClassNonCopyable();                                        // 0x0099A2F0
-};
-
-class CGameJoystickManager : public CBaseClassNonCopyable { public:
-    long m_MainPlayerJoystickDeviceNumber;          // +0x04
-    bool m_MainPlayerJoystickDeviceNumberSet;       // +0x08
-    CGameJoystickManager();
-};
+// inline constructors would be scheduled after it). The class is the polymorphic
+// form of engine/CGameJoystickManager.h.
+// Leaf: ??0CGameJoystickManager@@QAE@XZ
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_BASE
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_VIRTUAL_DTOR
+#include "engine/CGameJoystickManager.h"
 
 CGameJoystickManager::CGameJoystickManager()
-    : m_MainPlayerJoystickDeviceNumber(0), m_MainPlayerJoystickDeviceNumberSet(false)
+    : MainPlayerJoystickDeviceNumber(0), MainPlayerJoystickDeviceNumberSet(false)
 {
 }

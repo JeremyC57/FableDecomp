@@ -1,0 +1,13 @@
+SELECTION_CHANGE 00455c43 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEnvironmentThemeDaySetDef@@QAE@XZ
+SELECTION_CHANGE 00455ff4 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z
+SELECTION_CHANGE 00457b35 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ
+SELECTION_CHANGE 00457e3a NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ
+SELECTION_CHANGE 004584c7 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAttackPatternDef@@QAE@XZ
+SELECTION_CHANGE 00485eee NODUPLICATES -> ANY NOT STATED (template) ??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z
+SELECTION_CHANGE 004d7e90 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCOwnedEntity@@UAEPAXI@Z
+SELECTION_CHANGE 004d96b7 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCFlourishTarget@@UAEPAXI@Z
+SELECTION_CHANGE 00580fb8 NODUPLICATES -> ANY NOT STATED (template) ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+SELECTION_CHANGE 0058104f NODUPLICATES -> ANY NOT STATED (template) ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+SELECTION_CHANGE 00742910 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0079a4b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCShopKeeper@@UAEPAXI@Z
+SELECTION_CHANGE summary: 85 rows measured, 73 unchanged, 12 changed, 0 not measured

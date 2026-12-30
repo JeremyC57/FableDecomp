@@ -42,9 +42,13 @@
 #define FABLE_RETAIL_CFILEDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXTREADSECTION
 #define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
@@ -57,16 +61,35 @@
 #include "engine/CMemoryDataInputStream.h"
 #pragma optimize("s", on)
 #include "engine/CStringParser.h"
+#include "engine/C3DVector.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistContextReadSection.h"
 #include "engine/CArray.h"
-#include "engine/C3DVector.h"
 #include <string.h>
 
-// The inline two-argument Transfer and GetDefaultVal<T>() (declared in engine/CPersistContext.h; FableWin.pdb
-// ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z / ??$GetDefaultVal@J@CPersistContext@@KIJXZ and the other instances).
-template<class T> inline void CPersistContext::Transfer(const char* name, T& value) { Transfer(name, value, GetDefaultVal<T>()); }
-template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { T value = T(); return value; }
+// Members that Fable.exe calls here and that are speed code there, or whose callee is: vector<CCharString>::push_back 0x0044BFF0, vector<long>::push_back 0x00485FF3,
+// vector<unsigned char>::resize 0x004861DF. Declared only.
+namespace std {
+template<> void vector<CCharString>::push_back(const CCharString&);
+template<> void vector<long>::push_back(const long&);
+template<> void vector<unsigned char>::resize(unsigned int);
+}
+
+// The inline two-argument Transfer and GetDefaultVal<T>() (FableWin.pdb ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z / ??$GetDefaultVal@J@CPersistContext@@KIJXZ
+// and the other instances) are those of engine/CPersistContext.h.
+// The string instances 0x00411010, 0x00411060 and 0x0040E1E0 are speed code in Fable.exe. VC7.1 gives an instance the mode at the end of the file, an explicit
+// specialization the mode at its own place: the two texts above once more for these types.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+template<> inline CCharString FABLE_FASTCALL CPersistContext::GetDefaultVal<CCharString>() { CPersistTraits<CCharString> traits; return traits.DefaultVal; }
+template<> inline void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value) { Transfer(name, value, GetDefaultVal<CCharString>()); }
+template<> inline void CPersistContext::Transfer<CWideString>(const char* name, CWideString& value) { Transfer(name, value, GetDefaultVal<CWideString>()); }
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 void CTCInGameMenu::AddRegionAndTimeInfo(const CWideString& file_name)
 {

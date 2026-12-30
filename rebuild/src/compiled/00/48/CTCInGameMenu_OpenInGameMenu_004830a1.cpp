@@ -20,8 +20,13 @@
 //   0x00429C6F, ShareData 0x00429486 / 0x00429460 / 0x0048524C, ReleaseData 0x004291DE / 0x00429160 / 0x00429288 / 0x0042925C /
 //   0x004850F9; list<CActionParam*>::push_back 0x0042B646; CActionParamCCountedPointer<CComponent> 0x004854DF; CDeletion()
 //   0x0042BED4 / copy 0x0042CD84 / list dtor 0x0042ABCA; vector<CComponent*>::push_back 0x00486024; CCharString / CWideString.
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (shared header) -- the size body of vector<CComponent*>::_M_insert_overflow 0x00485DBC calls __copy_trivial.
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28
 #include "fable_compiler.h"
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCHARSTRING
@@ -84,7 +89,12 @@
 #define FABLE_RETAIL_CACTIONPARAMSTATE
 #define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMCCOUNTEDPOINTER
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the headers that hold speed code (they end with optimize("", on))
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/ThingAlive.h"
@@ -131,16 +141,10 @@ namespace NLocalisation {
 void __fastcall GetUIGraphics(CDefPointer<const CUILocaleGraphicsDef>& graphics);   // 0x00415640
 }
 
-// CTCFishing (no shared header): Ego_r.pdb layout (CTCBase +0x00..+0x0B, PFish +0x0C, Stage +0x14), the inline static
-// StatGetInterfaceType (TCI_FISHING = 177, the `push 0B1h` key) and ?IsActive@CTCFishing@@QBE_NXZ (FableWin.pdb, inline here:
-// `cmp dword ptr [eax+14h],0 ; setne`).
-class CTCFishing : public CTCBase {
-public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_FISHING; }
-    bool IsActive() const { return Stage != 0; }
-    unsigned char _pad_0x0c[0x14 - 0x0c];                // PFish (CIntelligentPointer<CThing>)
-    long Stage;                                          // +0x14 EFishingStage
-};
+#define FABLE_RETAIL_CFISHINGDEF_PASS22
+#define FABLE_RETAIL_CTCFISHING_PASS22
+#define FABLE_RETAIL_CTCFISHING_ISACTIVE
+#include "engine/CTCFishing.h"
 
 void CTCInGameMenu::OpenInGameMenu()
 {

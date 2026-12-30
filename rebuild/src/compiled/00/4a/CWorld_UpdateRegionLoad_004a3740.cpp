@@ -38,6 +38,8 @@
 #define FABLE_RETAIL_PLAYER
 #define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY            // copy constructor 0x004A9730 and assignment 0x004A9760 go through
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN          //   GetPItem / SetPItem (the reference count), not the member-wise copy
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CWORLD_SETASPAUSED_OUTOFLINE   // HP2: SetAsPaused in the retail operand order of 0x0049D8F0 (its unreferenced pick-any copy is EQ there)
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
@@ -185,6 +187,7 @@
 #include "engine/CThingSearchTools.h"
 #include "engine/CFilter_Bind2.h"
 #include "engine/CFilter_Bind3.h"
+#define FABLE_RETAIL_THING_IN_REGION_PASS33
 #include "engine/CThingFilter_HasTC.h"
 #include "engine/CThingCompare_Nearest.h"
 #include "engine/CWorld.h"
@@ -192,6 +195,11 @@
 #include "engine/CRegion.h"
 #include "engine/CRegionDef.h"
 #include "engine/CEnginePrimitiveHandle.h"
+#ifdef _MSC_VER
+namespace std {   // called at 0x00440D70; its body needs the handle's counted assignment 0x0043F9B0, which this unit does not use
+template<> vector<CEnginePrimitiveHandle>::iterator vector<CEnginePrimitiveHandle>::erase(iterator, iterator);
+}
+#endif
 #include "engine/CThingManager.h"
 #include "engine/CQuestManager.h"
 #include "engine/CMainGameComponent.h"
@@ -252,14 +260,6 @@ namespace NGlobalConsole { extern bool GEnableRegionLockingSaveSystem; }        
 static bool GAutoSaveQuestStartOnScreenFade;                     // 0x013B89D2 (Anniversary PDB S_LDATA32, CWorld.cpp file static)
 static long GExtraFramesToWaitBeforeProgressRender = 2;          // 0x01378880 (Anniversary PDB S_LDATA32 long; retail .data value 2)
 
-class CThingFilter_InRegion : public std::unary_function<CThing, bool> {
-public:
-    CThingFilter_InRegion(const CWorldMap& world_map, long region) : WorldMap(world_map), Region(region) { }
-    bool operator()(const CThing& thing) const;
-private:
-    const CWorldMap& WorldMap;
-    long             Region;
-};
 class CThingFilter_IsRegionEntranceActive : public std::unary_function<CThing, bool> {
 public:
     bool operator()(const CThing& thing) const;

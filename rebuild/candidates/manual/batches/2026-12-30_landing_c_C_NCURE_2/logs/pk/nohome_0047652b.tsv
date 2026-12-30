@@ -1,0 +1,10 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0C2DVector@@QAE@XZ
+??0CAbilityButtonGuiDef@@QAE@XZ
+??1CAbilityButtonGuiDef@@UAE@XZ
+??A?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAVCAbilityButtonGuiDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@XZ
+?end@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@XZ
+?resize@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXI@Z

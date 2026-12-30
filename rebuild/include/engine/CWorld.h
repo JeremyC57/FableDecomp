@@ -134,6 +134,10 @@ public:
 private:
 #endif
 public:
+#ifdef FABLE_RETAIL_CWORLD_EXPERIENCESPENDINGENABLED
+    // Opt-in (row 0x0065196C): FableWin.pdb + Ego_d.pdb ?IsExperienceSpendingEnabled@CWorld@@QBE_NXZ, inline in Fable.exe (the row tests +0xD6). No layout change.
+    bool IsExperienceSpendingEnabled() const { return ExperienceSpendingEnabled; }
+#endif
 #ifdef FABLE_RETAIL_CWORLD_NESTED_ESAVETYPE
     // Opt-in (agentNF54, rows 0x0049F4C0 / 0x004A21F0 / 0x004AB7F0): ESaveType is nested in CWorld -- both PDBs spell its
     // instances ??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@... (Ego_r 0x004B24D0, FableWin 0x01B5DD00 / 0x01B5E5F0) and

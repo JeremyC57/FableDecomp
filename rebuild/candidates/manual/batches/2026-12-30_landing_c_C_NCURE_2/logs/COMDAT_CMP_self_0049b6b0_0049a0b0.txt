@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	0cee16e04c509d9d04ef75185189a943ed29280c	0cee16e04c509d9d04ef75185189a943ed29280c	same
+relocs	2	2	same
+  reloc	+15	type 20	??0CTexture@@QAE@ABV0@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

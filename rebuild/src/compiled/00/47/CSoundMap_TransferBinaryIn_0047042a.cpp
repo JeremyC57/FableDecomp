@@ -32,6 +32,12 @@
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CSoundMap.h"
 
+// The range erases 0x0047073F and 0x00470A66 are functions of their own in Fable.exe; only the two resize copies call them: declared, no copy here.
+namespace std {
+template<> vector<pair<unsigned long, CSoundPair> >::iterator vector<pair<unsigned long, CSoundPair> >::erase(iterator first, iterator last);
+template<> vector<pair<unsigned long, CDefString> >::iterator vector<pair<unsigned long, CDefString> >::erase(iterator first, iterator last);
+}
+
 void CSoundMap::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
     unsigned long count = stream.ReadULONG();

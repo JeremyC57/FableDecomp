@@ -1,0 +1,10 @@
+??$_Construct@EE@std@@YIXPAEABE@Z
+??$_Destroy@PAE@std@@YIXPAE0@Z
+??$__copy_aux@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@ABU__false_type@0@@Z
+??$__copy_ptrs@PAEPAE@std@@YIPAEPAE00ABU__true_type@0@@Z
+??$__destroy@PAEE@std@@YIXPAE00@Z
+??$__destroy_aux@PAE@std@@YIXPAE0ABU__true_type@0@@Z
+??$back_inserter@V?$CArray@E@@@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@AAV?$CArray@E@@@Z
+??$copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@@std@@YI?AV?$back_insert_iterator@V?$CArray@E@@@0@PBE0V10@@Z
+??$max@I@std@@YIABIABI0@Z
+?_Ret@?$_BothPtrType@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@@std@@SI?AU__false_type@2@XZ

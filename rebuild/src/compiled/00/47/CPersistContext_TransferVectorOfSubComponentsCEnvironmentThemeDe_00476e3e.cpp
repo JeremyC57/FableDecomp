@@ -31,4 +31,9 @@
 #include "engine/CEnvironmentThemeDef.h"
 #include "engine/CPersistContext.h"
 
+// The range erase 0x00476F9B is a function of its own in Fable.exe (size mode with an ebp frame); only resize 0x00476F4F calls it: declared, no copy here.
+namespace std {
+template<> vector<CEnvironmentThemeDef>::iterator vector<CEnvironmentThemeDef>::erase(iterator first, iterator last);
+}
+
 template void CPersistContext::TransferVectorOfSubComponents<CEnvironmentThemeDef>(std::vector<CEnvironmentThemeDef>& value);

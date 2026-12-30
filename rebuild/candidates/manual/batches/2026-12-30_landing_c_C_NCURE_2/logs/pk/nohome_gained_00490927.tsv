@@ -1,0 +1,16 @@
+??$PeekTC@$$CBVCTCInGameMenu@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCInGameMenu@@@Z
+??$PeekTC@$$CBVCTCQuestCompletionUI@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCQuestCompletionUI@@@Z
+?HasRendered@CMainGameComponent@@QBE_NXZ
+?IsActive@CFadeInFadeOutBase@@QBE_NXZ
+?IsDead@CThing@@QBE_NXZ
+?IsOpen@CTCInGameMenu@@QBE_NXZ
+?IsOpen@CTCQuestCompletionUI@@QBE_NXZ
+?IsScreenFadeOut@CDisplayEngine@@QBE_NXZ
+?PeekDisplayEngine@CMainGameComponent@@QBEABVCDisplayEngine@@XZ
+?PeekWorld@CMainGameComponent@@QBEABVCWorld@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

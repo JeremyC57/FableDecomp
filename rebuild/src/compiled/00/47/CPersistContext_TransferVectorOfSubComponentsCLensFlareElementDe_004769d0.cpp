@@ -16,7 +16,6 @@
 //   CParentDefClassBase::CParentDefClassBase() 0x00430370, std::vector<CLensFlareElementDef>::resize(unsigned int, const CLensFlareElementDef&) 0x00476ACF, CParentDefClassBase::~CParentDefClassBase() 0x00430300, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CLensFlareElementDef
 //   (engine/CLensFlareElementDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -30,5 +29,10 @@
 #include "stlport/fable_containers.h"
 #include "engine/CLensFlareElementDef.h"
 #include "engine/CPersistContext.h"
+
+// The range erase 0x00476B17 is a function of its own in Fable.exe (size mode with an ebp frame); only resize 0x00476ACF calls it: declared, no copy here.
+namespace std {
+template<> vector<CLensFlareElementDef>::iterator vector<CLensFlareElementDef>::erase(iterator first, iterator last);
+}
 
 template void CPersistContext::TransferVectorOfSubComponents<CLensFlareElementDef>(std::vector<CLensFlareElementDef>& value);

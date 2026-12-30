@@ -1,393 +1,122 @@
-// Self-contained SetupArena fixture. Selected production body is pasted below.
-#include <assert.h>
+// Behaviour test for 0x00972F30 CAIStateGroup_JackOfBladesStage2::SetupArena with the searches it uses, linked with the row's object: after the arena of the base class the markers jack_pillar1, 2, .. are kept (+0x34) until
+// one is missing or dead, then the pillars (+0x40) and the marker to look at (+0x4c); the camera gets the set for the fight when it has a manager, and the definition is let go.
 #include <stdio.h>
-#include <stdlib.h>
 #include <string.h>
-#include <math.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __int64 long long
-#define __declspec(x)
-#define FABLE_PORTABLE
-#include <strings.h>
-#define _stricmp strcasecmp
-enum ESex{};enum EAIStateGroupType{};enum EScriptAIPriority{};enum ESaveGameLoadStatus{};enum ERegionLoadStatus{};enum EPlayerSpawnStatus{};enum ESaveType{};
-namespace NCameraModes {enum EMode{};}
-#endif
-#include "engine/EPlayerMode.h"
-#include "engine/ETCInterfaceType.h"
-#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
-#define FABLE_RETAIL_STLP_HOST_TAGS_PASS23
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-#define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
-#define FABLE_RETAIL_CCLASSFACTORY
-#define FABLE_RETAIL_CGAME_CORE_PASS23
-#define FABLE_RETAIL_CINITBASECLASS
-#define FABLE_RETAIL_CGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT
-#define FABLE_RETAIL_CWIDESTRING
-#define private public
-#define protected public
-#include "engine/fable_ai_action_enums.h"
-// 00972f30 CAIStateGroup_JackOfBladesStage2::SetupArena
-// Flags: /GS
-// Leaf: ?SetupArena@CAIStateGroup_JackOfBladesStage2@@MAEXXZ
-#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
-#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
-#define FABLE_RETAIL_C2DCOORDI_COPY
-#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
-#define FABLE_RETAIL_C2DBOXI_COPY
-#define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
-#include <stdio.h>
-#define FABLE_RETAIL_JACK_SETUPARENA_PASS23
-#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEKDEFINITIONMANAGER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
-#define FABLE_RETAIL_CAIGAMECAMERABASE
-#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
-#define FABLE_RETAIL_CCAMERA_CTORS
-#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
-#define FABLE_RETAIL_CAISTATEGROUPBASE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
-#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
-#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
-#define FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CWORLD
-#define FABLE_RETAIL_IS_THING_ALIVE
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTROUGH_BODY
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_BODY
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH
-#define FABLE_RETAIL_CTHING_TYPEFLAGS
-#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
-#define FABLE_RETAIL_CTCMAPWHO
-#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_C2DBOXI
-#define FABLE_RETAIL_C2DBOXI_CTORS
-#include "engine/CThingCreatureBase.h"
-#include "engine/CThingAICreature.h"
-#include "engine/CAIStateGroup_JackOfBladesStage2.h"
-#include "engine/CAIBrain.h"
-#include "engine/CWorld.h"
-#include "engine/ThingAlive.h"
-#include "engine/C3DVector.h"
-#include "engine/C2DBoxI.h"
-#include "engine/CTCMapwho.h"
-#include "engine/NThingMap_CThingMap.h"
-#include "engine/CThingSearchTools.h"
-#include "engine/CThingFilter_HasDefGlobalIndex.h"
-#include "engine/CGameDefinitionManager.h"
-#include "engine/CThingFilter_HasScriptName.h"
-#include "engine/CCameraManagerSetDef.h"
-#include "engine/CGameCameraManager.h"
-void CAIStateGroup_JackOfBladesStage2::SetupArena()
+#include <stdlib.h>
+
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
+
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+static bool g_testing = false; static char g_heap[1 << 19]; static unsigned int g_heapAt = 0; static int g_blocks = 0;            // memory without reuse: each block is given back once, and what is given back is spoiled
+extern "C" void* __cdecl malloc(unsigned int n) { char* p = g_heap + g_heapAt + 16; g_heapAt += (n + 31) & ~15; if (g_heapAt > sizeof g_heap) exit(4); Put(p, -4, (long)n + 1); if (g_testing) { memset(p, 0x5a, n); ++g_blocks; } return p; }
+extern "C" void __cdecl free(void* block) { char* p = (char*)block; if (!p || !g_testing) return; if (p < g_heap || p >= g_heap + g_heapAt || !AT(long, p, -4)) { Word("free?; "); return; } memset(p, 0x5b, AT(long, p, -4) - 1); Put(p, -4, 0L); --g_blocks; }
+extern "C" { unsigned long NoLookups, NoThingsScanned, SearchID; long MaxLayers; long LayerInfo[2][4]; }
+#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_NoLookups")
+#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_NoThingsScanned")
+#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_SearchID")
+#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_MaxLayers")
+#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_LayerInfo")
+// the rough map: two maps of 16 by 16 beside each other from (100, 100), each with a layer of cells of 2 and one of cells of 8; a node holds an entry (+4 its thing, +0x4c the last search that saw it)
+struct SNode { char* Entry; SNode* Next; };
+static SNode* g_cells[2][2][64]; static SNode** g_layers[2][2][3]; static long g_sizes[2][2][5]; static char g_maps[2][0x34], g_tools[0x40]; static void* g_mapList[2]; static SNode g_nodes[64]; static int g_nodeCount;
+static char g_things[8][0xc0], g_entries[8][0x60]; static long g_area[4]; static int g_asked;
+static void NewMaps()
 {
- CAIStateGroup_JackOfBladesBase::SetupArena();
- CThing* pMarkerThing=0;
- long markerNumber=0;
- char markerName[25];
- for(;;){
-  ++markerNumber;
-  pMarkerThing=0;
-  sprintf(markerName,"jack_pillar%d",markerNumber);
-  PeekThingSearchTools().GetPFirstThingInRoughArea(C2DBoxI(GetCreature().GetPos().ToC2DCoordI(),100),CThingFilter_HasScriptName(markerName),&pMarkerThing);
-  if(IS_THING_ALIVE(pMarkerThing))PillarMarkers.push_back(pMarkerThing);
-  if(!IS_THING_ALIVE(pMarkerThing))break;
- }
- std::vector<CThing*> things;
- long pillar_def_index=CGameDefinitionManager::Get().GetDefGlobalIndexFromName("OBJECT_FRESCO_DOME_PILLAR_01");
- PeekThingSearchTools().GetAllThingsInRoughArea<CThing>(C2DBoxI(GetCreature().GetPos().ToC2DCoordI(),100),CThingFilter_HasDefGlobalIndex(pillar_def_index),things);
- for(std::vector<CThing*>::iterator it=things.begin();it!=things.end();it++){
-  CThing* pillar=*it;
-  Pillars.push_back(pillar);
- }
- pMarkerThing=0;
- PeekThingSearchTools().GetPFirstThingInRoughArea(C2DBoxI(GetCreature().GetPos().ToC2DCoordI(),100),CThingFilter_HasScriptName("JACK_TO_LOOK"),&pMarkerThing);
- if(pMarkerThing)PCutsceneLookAtMarker=pMarkerThing;
- CGameCameraManager* pcamera_manager;
- if(GetWorld().GetGameCamera()->GetCameraManager(&pcamera_manager)){
-  CDefPointer<const CCameraManagerSetDef> pcam_man_def;
-  PeekDefinitionManager().GetDef("CAMERA_MANAGER_SET_JACK_BOSS_FIGHT",&pcam_man_def);
-  pcamera_manager->SetCameraManagerSetDef(pcam_man_def);
- }
+    memset(g_cells, 0, sizeof g_cells); memset(g_things, 0x5a, sizeof g_things); memset(g_entries, 0, sizeof g_entries); memset(g_tools, 0x5a, sizeof g_tools); g_nodeCount = 0; MaxLayers = 2; LayerInfo[0][1] = 1; LayerInfo[1][1] = 3; g_mapList[0] = g_maps[0]; g_mapList[1] = g_maps[1];
+    for (int m = 0; m < 2; ++m) { memset(g_maps[m], 0x5a, 0x34); Put(g_maps[m], 4, (void*)g_sizes[m]); Put(g_maps[m], 0x14, (void*)g_layers[m]); for (int l = 0; l < 2; ++l) { g_sizes[m][l][1] = l ? 2 : 8; g_layers[m][l][0] = g_cells[m][l]; } }
+    for (int t = 0; t < 8; ++t) Put(g_entries[t], 4, (void*)g_things[t]);
 }
+static void Stand(int thing, int x, int y, int layer)                                                       // the thing goes in front of the others in the cell with this place of the world
+{
+    int m = x >= 116, s = layer ? 3 : 1; x -= m ? 116 : 100; y -= 100; SNode*& first = g_cells[m][layer][(y >> s) * (16 >> s) + (x >> s)]; SNode* n = g_nodes + g_nodeCount++; n->Entry = g_entries[thing]; n->Next = first; first = n;
+}
+static int Thing(const void* thing) { int at = (const char*)thing - g_things[0]; return at >= 0 && at < (int)sizeof g_things && at % 0xc0 == 0 ? at / 0xc0 : -1; }
+extern "C" void __fastcall MapsInArea(const void* tools, int, const long* area, void*** maps) { if (tools != g_tools || (char*)maps != g_tools + 0xc) Word("maps?; "); memcpy(g_area, area, 16); long x = 111 - g_asked % 5, y = -74 + g_asked % 3; const long want[4] = { x, y, x + 200, y + 200 }; if (memcmp(area, want, 16)) Word("area?; "); maps[0] = g_mapList; maps[1] = maps[2] = g_mapList + 2; }
+#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=@MapsInArea@16")
+extern "C" long* __fastcall ToLocal(const void* tools, int, long* local, const char* map, const long* area)
+{
+    if (tools != g_tools || memcmp(area, g_area, 16)) Word("area?; "); long left = map == g_maps[1] ? 116 : 100;
+    for (int i = 0; i < 4; ++i) { long v = area[i] - (i & 1 ? 100 : left); local[i] = v < 0 ? 0 : v > 16 ? 16 : v; } return local;
+}
+#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=@ToLocal@20")
+static bool Searched(int times) { return NoLookups == (unsigned long)times && SearchID == (unsigned long)(40 + times) && AT(void*, g_tools, 0xc) == (void*)g_mapList && AT(void*, g_tools, 0x10) == (void*)g_mapList; }     // the maps of the last search are forgotten
+static void NewSearch() { NoLookups = 0; SearchID = 40; NoThingsScanned = 7; }
+static char g_group[0x60], g_brain[0x20];
+extern "C" const void* __fastcall Tools(const void* group) { Word(group == g_group ? "" : "group?; "); return g_tools; }
+#pragma comment(linker, "/alternatename:?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ=@Tools@4")
+static float g_place[3];
+extern "C" const void* __fastcall Place(const void* thing) { Word(thing == g_things[0] ? "" : "place?; "); ++g_asked; g_place[0] = 211.5f - g_asked % 5; g_place[1] = 26.75f + g_asked % 3; return g_place; }
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@Place@4")
+static int g_alive; static char g_defs[4], g_camera[4], g_cameraManager[4], g_world[0x40]; static long g_def[2]; static bool g_hasManager; static const char* g_scripts[8];
+struct SText { char Text[40]; }; static SText g_texts[64]; static int g_textCount;
+extern "C" void* __fastcall MakeText(const char** self, int, const char* text, long n) { if (n != -1) Word("text?; "); if (g_textCount == 64) exit(5); strcpy(g_texts[g_textCount].Text, text); *self = g_texts[g_textCount++].Text; ++g_alive; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
+extern "C" void* __fastcall CopyText(const char** self, int, const char* const* from) { *self = *from; ++g_alive; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@CopyText@12")
+extern "C" void __fastcall DropText(const char** self) { *self = "gone"; --g_alive; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
+extern "C" void __fastcall Base(void* group) { Word(group == g_group ? "base; " : "base?; "); }
+#pragma comment(linker, "/alternatename:?SetupArena@CAIStateGroup_JackOfBladesBase@@MAEXXZ=@Base@4")
+extern "C" bool __fastcall HasScript(const char* const* filter, int, const void* thing) { const char* s = g_scripts[Thing(thing)]; return s && !strcmp(s, *filter); }
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasScriptName@@QBE_NABVCThing@@@Z=@HasScript@12")
+extern "C" bool __fastcall HasDef(const long* filter, int, const void* thing) { Word(*filter == 777 ? "" : "filter?; "); return AT(long, thing, 0x10) == 777; }
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z=@HasDef@12")
+extern "C" void* __fastcall Definitions() { return g_defs; }
+#pragma comment(linker, "/alternatename:?Get@CGameDefinitionManager@@SIAAV1@XZ=@Definitions@0")
+extern "C" const void* __fastcall DefinitionsOf(const void* group) { Word(group == g_group ? "" : "group?; "); return g_defs; }
+#pragma comment(linker, "/alternatename:?PeekDefinitionManager@CAIStateGroupBase@@IBEABVCGameDefinitionManager@@XZ=@DefinitionsOf@4")
+extern "C" long __fastcall IndexOf(const void* defs, int, const char* const* name) { Word(defs == g_defs ? "" : "defs?; "); return !strcmp(*name, "OBJECT_FRESCO_DOME_PILLAR_01") ? 777 : 1; }
+#pragma comment(linker, "/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=@IndexOf@12")
+extern "C" void* __fastcall MakePointer(void** self) { self[1] = 0; ++g_alive; return self; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+extern "C" const void* g_pointerSlots[];
+#pragma comment(linker, "/alternatename:_g_pointerSlots=??_7?$CIntelligentPointer@VCThing@@@@6B@")
+extern "C" void __fastcall DropPointer(void** self) { if (self[0] != (void*)g_pointerSlots) Word("table?; "); self[1] = (void*)1; --g_alive; }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@DropPointer@4")
+extern "C" void* __fastcall ItemOf(void* const* self) { return self[1]; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@ItemOf@4")
+extern "C" void __fastcall SetItem(void** self, int, void* item) { self[1] = item; }
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+static bool __fastcall ManagerOf(void* camera, int, void** result) { Word(camera == g_camera ? "camera; " : "camera?; "); if (g_hasManager) *result = g_cameraManager; return g_hasManager; }
+extern "C" void* __fastcall WorldOf(const void* group) { Word(group == g_group ? "" : "group?; "); return g_world; }
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@WorldOf@4")
+static bool g_hasDef;
+class CCharString; class CCameraManagerSetDef; template <class T> class CDefPointer;
+class CDefinitionManager { public: template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* result) const; };
+template <> bool CDefinitionManager::GetDef<CCameraManagerSetDef>(const CCharString& name, CDefPointer<const CCameraManagerSetDef>* result) const
+{
+    Word((const void*)this == g_defs && !*(void**)result ? "definition " : "definition? "); Word(*(const char* const*)&name); Word("; "); if (g_hasDef) { *(void**)result = g_def; ++g_def[1]; } return g_hasDef;
+}
+extern "C" void __fastcall SetDef(void* manager, int, void* const* def) { Word(manager == g_cameraManager && *def == (g_hasDef ? g_def : 0) ? "set; " : "set?; "); }
+#pragma comment(linker, "/alternatename:?SetCameraManagerSetDef@CGameCameraManager@@QAEXABV?$CDefPointer@$$CBVCCameraManagerSetDef@@@@@Z=@SetDef@12")
+static void __fastcall DeleteDef(void* def) { Word(def == g_def ? "delete; " : "delete?; "); }
+extern "C" void __fastcall SetupArena(void* group);
+#pragma comment(linker, "/alternatename:@SetupArena@4=?SetupArena@CAIStateGroup_JackOfBladesStage2@@MAEXXZ")
+struct SPointer { const void* Slots; const void* Item; };
+static bool Kept(int at, const char* want) { char got[20]; int n = 0; SPointer* end = AT(SPointer*, g_group, at + 4); for (SPointer* p = AT(SPointer*, g_group, at); p != end && n < 19; ++p) { if (p->Slots != (const void*)g_pointerSlots) return false; int t = Thing(p->Item); got[n++] = t < 0 ? '?' : (char)('0' + t); } got[n] = 0; Word("["); Word(got); Word("]"); return !strcmp(got, want); }
 
-#include "engine/CEnginePrimitiveHandle.h"
-#include "engine/CWorldMap.h"
-#include "engine/CGame.h"
-#include "engine/CMainGameComponent.h"
-#include "engine/CMainGameComponentInit.h"
-#include "engine/CThingManager.h"
-#include "engine/CPlayerManager.h"
-#include "engine/CNavigatorManager.h"
-#include "engine/CDefString.h"
-#include "engine/CSubDefClassBase.h"
-#include "engine/CThingBaseDef.h"
-#include "engine/CCamera.h"
-void CBaseObject::Validate() const { abort(); }
-void CClass::Save(CCharString&) { abort(); }
-void CThingGameObject::OnHit(CHitParameters&) { abort(); }
-void CThingCreatureBase::OnHit(CHitParameters&) { abort(); }
-bool CThingCreatureBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) { abort(); }
-bool CResource::UnloadResource() { abort(); }
-unsigned long CResource::GetUnloadableMemory() const { abort(); }
-bool CResource::IsResourceLoaded() const { abort(); }
-void CResource::OnResourceLoaded() { abort(); }
-bool CResource::CanAbortResourceLoad(long) const { abort(); }
-void CResource::OnResourceLoadAborted() { abort(); }
-unsigned long CResource::GetDebugMemoryInUse() const { abort(); }
-void CResource::ResetDebugMemoryInUse() { abort(); }
-bool CDefClassBase::UnloadResource() { abort(); }
-CDefString CDefClassBase::GetInstantiationName() const { abort(); }
-void CDefClassBase::SetInstantiationName(CDefString) { abort(); }
-void CDefClassBase::AddSubDef(const CCharString&, long, long) { abort(); }
-void CDefClassBase::RemoveSubDef(const CCharString&) { abort(); }
-CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { abort(); }
-const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { abort(); }
-bool CDefClassBase::IsParentDef() const { abort(); }
-void CDefClassBase::PostTransfer() { abort(); }
-void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { abort(); }
-void CDefClassBase::InternalLoadBinary(CDataInputStream&) { abort(); }
-void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { abort(); }
-CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CDefClassBase::GetPSubDefInfoMap() { abort(); }
-CDefString CParentDefClassBase::GetInstantiationName() const { abort(); }
-void CParentDefClassBase::SetInstantiationName(CDefString) { abort(); }
-void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { abort(); }
-void CParentDefClassBase::RemoveSubDef(const CCharString&) { abort(); }
-CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { abort(); }
-const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { abort(); }
-bool CParentDefClassBase::IsParentDef() const { abort(); }
-void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { abort(); }
-void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { abort(); }
-CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CParentDefClassBase::GetPSubDefInfoMap() { abort(); }
-void CWorld::PostLoadInit() { abort(); }
-void CWorld::LoadWorldFromFile(CAFile& file, long version) { abort(); }
-CThingManager& CWorld::GetThingManager() { abort(); }
-const CThingManager& CWorld::PeekThingManager() const { abort(); }
-CCamera CWorld::GetCurrentRenderCamera() const { abort(); }
-CCamera CWorld::GetCurrentRenderCamera(const CInterpolationInfo& info) const { abort(); }
-void CWorld::PostInit(CDisplayEngine& displayEngine) { abort(); }
-C3DVector CWorld::GetGameLODCentre() const { abort(); }
-void CWorld::Init() { abort(); }
-void CWorld::Uninitialise() { abort(); }
-void CWorld::PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info) { abort(); }
-const CWorldMap& CWorld::PeekWorldMap() const { abort(); }
-const CProceduralTexture* CWorld::DrawGetProceduralTexture() const { abort(); }
-const CIDrawWorldMap* CWorld::DrawGetWorldMap() const { abort(); }
-const CIDrawEnvironment* CWorld::DrawGetEnvironment() const { abort(); }
-void CAIStateGroupBase::Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name) { abort(); }
-void CAIStateGroupBase::OnActivate() { abort(); }
-bool CAIStateGroupBase::InitCreaturePosition() { abort(); }
-bool CAIStateGroupBase::AllowPriorityOverlap() { abort(); }
-bool CAIStateGroupBase::IsStillValid() const { abort(); }
-const CCharString* CAIStateGroupBase::GetDebugText() const { abort(); }
-bool CAIStateGroupBase::IsTimingCritical() const { abort(); }
-EAIStateGroupType CAIStateGroupBase::GetStateGroupType() const { abort(); }
-void CAIStateGroupBase::Cleanup() { abort(); }
-void CAIStateGroupBase::OnReplace() { abort(); }
-bool CAIStateGroupBase::IsRunnable() { abort(); }
-void CAIStateGroupBase::InitStateGroup(const CWorld& world, CThingAICreature& creature) { abort(); }
-void CTCBase::OnSerialise(CPersistContext&, bool) { abort(); }
-void CTCBase::OnRemove() { abort(); }
-void CTCBase::ConstructFromParams(const CTCParamsBase&) { abort(); }
-void CTCBase::OnCreate() { abort(); }
-void CTCBase::InitialActivate() { abort(); }
-void CTCBase::OnInitialActivate() { abort(); }
-void CTCBase::RenderUpdate(float) { abort(); }
-bool CTCBase::HasFrameUpdate() const { abort(); }
-void CTCBase::FrameUpdate() { abort(); }
-void CTCBase::BulletTimeFrameUpdate() { abort(); }
-void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) { abort(); }
-void CTCBase::Copy(const CTCBase&) { abort(); }
-void CTCBase::OnDie() { abort(); }
-void CTCBase::OnKill() { abort(); }
-void CTCBase::OnLevelUnload() { abort(); }
-void CTCBase::OnSetInLimbo(bool) { abort(); }
-bool CTCBase::Validate(CCharString&) const { abort(); }
-bool CTCBase::IsFreeForDeletion() const { abort(); }
-bool CTCBase::IsSerialiseCreatable() const { abort(); }
-bool CTCBase::IsSerialisableForHeroState() const { abort(); }
-bool CTCBase::IsComponentSerialisable() const { abort(); }
-bool CTCBase::IsDriver() const { abort(); }
-bool CTCBase::IsCopyable() const { abort(); }
-void CTCBase::GlobalUpdate(bool) { abort(); }
-void CTCBase::HandleMessage(const NTCMessages::CMessageBase&) { abort(); }
-void CClassFactory::AddNewClassType(const CClassTypeInit&) { abort(); }
-void CClassFactory::OnCreateClass(CClass&) { abort(); }
-void CClassFactory::OnDeleteClass(CClass&) { abort(); }
-void CThingManager::OnCreateClass(CClass&) { abort(); }
-void CThingManager::OnDeleteClass(CClass&) { abort(); }
-void CGameDefinitionManager::InitAndCompile() { abort(); }
-bool CMainGameComponent::Run(CGameComponent**) { abort(); }
-void CMainGameComponent::ChangeTextureColourDepth(long) { abort(); }
-void CMainGameComponent::OnPreDeviceReset() { abort(); }
-bool CMainGameComponent::OnPostDeviceReset() { abort(); }
-CWorldMap& CWorld::GetWorldMap() { abort(); }
-CBaseClass::CBaseClass(){} CBaseClass::~CBaseClass(){}
-CBaseClassNonCopyable::CBaseClassNonCopyable(){} CBaseClassNonCopyable::~CBaseClassNonCopyable(){}
-CInitBaseClass::CInitBaseClass():Valid(false){}CInitBaseClass::~CInitBaseClass(){}
-
-CWideString::CWideString():PStringData(0){}CWideString::~CWideString(){}
-CTCBase::CTCBase(CThing&t):ParentThing(&t){}CTCBase::~CTCBase(){}
-CResource::CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}CResource::~CResource(){}
-CDefClassBase::CDefClassBase():PDefManager(0),GlobalIndex(0),Setup(false),Template(false),DefaultValsApplied(false){}
-CParentDefClassBase::CParentDefClassBase(){}CParentDefClassBase::~CParentDefClassBase(){}
-CDefinitionManager::~CDefinitionManager(){}CFailedAllocationHandler::~CFailedAllocationHandler(){}CResourceList::~CResourceList(){}
-void CIVCountedPointeeBase::Delete()const{abort();}
-CClassFactory::CClassFactory(unsigned char){}CClassFactory::~CClassFactory(){}
-CGameDefinitionManager::CGameDefinitionManager(){}CGameDefinitionManager::~CGameDefinitionManager(){}
-CGame::CGame():CurrentGameComponent(0),Quit(false){}CGame::~CGame(){}
-CGameComponent::CGameComponent(CGame&g):Quit(false),Running(false),Game(g){}CGameComponent::~CGameComponent(){}
-void CGameComponent::Init(){}void CGameComponent::SetQuit(){Quit=true;}
-CMainGameComponent::CMainGameComponent(CGame&g,const CMainGameComponentInit&):CGameComponent(g){}CMainGameComponent::~CMainGameComponent(){}
-CMainGameComponentInit::CMainGameComponentInit(){}CMainGameComponentInit::~CMainGameComponentInit(){}
-CThingManager::CThingManager(const CMainGameComponent&c,const CGameDefinitionManager&d,CWorld&w,CPlayerManager&p,CNavigatorManager&n,unsigned long*seed,unsigned long,unsigned long,unsigned long):CClassFactory(0),Component(c),DefinitionManager(d),World(w),WorldMap(*w.PWorldMap_ptr),WorldSeed(seed),PlayerManager(p),NavigationManager(n){}CThingManager::~CThingManager(){}
-CThingSearchTools::CThingSearchTools(CThingManager&t,CWorldMap&w):WorldMap(w),PThingMapManager(0),ThingManager(t){}CThingSearchTools::~CThingSearchTools(){}
-
-CIDrawWorld::~CIDrawWorld(){} CWorld::~CWorld(){}
-CBaseObject::CBaseObject():IntelligentPointer(0){} CBaseObject::~CBaseObject(){}
-static int pointerBirths,pointerDeaths,stringCount;
-CBaseIntelligentPointer::CBaseIntelligentPointer():PData(0){++pointerBirths;}
-CBaseIntelligentPointer::~CBaseIntelligentPointer(){SetPItem(0);++pointerDeaths;}
-CBaseObject*CBaseIntelligentPointer::GetPItem()const{return reinterpret_cast<CBaseObject*>(PData);}
-void CBaseIntelligentPointer::SetPItem(CBaseObject*p){PData=reinterpret_cast<CBaseObjectPointer*>(p);}
-CCharString::CCharString():PStringData(0){}
-CCharString::CCharString(const char*s,long n){assert(n==-1);PStringData=new CCharStringData;unsigned long size=(unsigned long)strlen(s);PStringData->Data.PData=new char[size+1];memcpy(PStringData->Data.PData,s,size+1);PStringData->Data.StringLength=size;PStringData->NoRefs=1;++stringCount;}
-CCharString::CCharString(const CCharString&s):PStringData(s.PStringData){if(PStringData)++PStringData->NoRefs;}
-CCharString::~CCharString(){if(PStringData&&--PStringData->NoRefs==0){delete[]PStringData->Data.PData;delete PStringData;--stringCount;}}
-const char CCharString::NullChar=0;
-CAIStateGroupBase::CAIStateGroupBase():PBrain(0),Terminated(false){}
-void CAIStateGroup_JackOfBladesBase::Initialise(CAIBrain&,CThingAICreature&,long,EScriptAIPriority,const CCharString&){abort();}
-EAIStateGroupType CAIStateGroup_JackOfBladesBase::GetStateGroupType()const{abort();}
-void CAIStateGroup_JackOfBladesBase::Cleanup(){abort();}void CAIStateGroup_JackOfBladesBase::OnReplace(){abort();}void CAIStateGroup_JackOfBladesBase::OnActivate(){abort();}bool CAIStateGroup_JackOfBladesBase::IsTimingCritical()const{abort();}
-void CAIStateGroup_JackOfBladesStage2::Cleanup(){abort();}void CAIStateGroup_JackOfBladesStage2::Update(){abort();}void CAIStateGroup_JackOfBladesStage2::OnActivate(){abort();}bool CAIStateGroup_JackOfBladesStage2::IsRunnable(){abort();}
-void CAIGameCameraBase::PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) const{abort();}
-bool CAIGameCameraBase::IsPosInViewingFrustrum(const C3DVector& pos) const{abort();}
-bool CAIGameCameraBase::Is2DAreaInViewingFrustrum(const C3DVector& pos, float radius) const{abort();}
-bool CAIGameCameraBase::IsVolumeInViewingFrustrum(const C3DVector& pos, float radius) const{abort();}
-bool CAIGameCameraBase::IsLineOfSightToPos(const C3DVector& pos) const{abort();}
-float CAIGameCameraBase::GetControlAngleXY() const{abort();}
-void CAIGameCameraBase::SetChangeInControlDirection(){abort();}
-bool CAIGameCameraBase::GetCameraManager(const CGameCameraManager** manager) const{abort();}
-bool CAIGameCameraBase::GetCameraManager(CGameCameraManager** manager){abort();}
-const C3DVector CAIGameCameraBase::PeekCurrentPos() const{abort();}
-bool CAIGameCameraBase::IsFreeLookMode() const{abort();}
-bool CAIGameCameraBase::IsOverridingMainAngleXY() const{abort();}
-void CAIGameCameraBase::ScriptEnd(){abort();}
-void CAIGameCameraBase::ScriptStart(){abort();}
-void CAIGameCameraBase::ScriptMoveToPosAndLookAtPos(const C3DVector& pos, const C3DVector& lookAt, float speed){abort();}
-void CAIGameCameraBase::ScriptMoveToPosAndLookAtThing(const CThingGameObject& thing, const C3DVector& pos, float speed){abort();}
-void CAIGameCameraBase::ScriptMoveToThingAndLookAtPos(const CThingGameObject& thing, const C3DVector& offset, const C3DVector& lookAt, float speed, bool relative){abort();}
-void CAIGameCameraBase::ScriptMoveToThingAndLookAtThing(const CThingGameObject& thing, const CThingGameObject& lookAt, const C3DVector& offset, float speed, bool relative){abort();}
-void CAIGameCameraBase::ScriptSetRotationSpeed(float speed){abort();}
-void CAIGameCameraBase::SetDebugCameraType(long type){abort();}
-void CAIGameCameraBase::SetLookaroundVector(const C3DVector& vector){abort();}
-void CAIGameCameraBase::CyclePlayerViewType(){abort();}
-
-CAIBrain::CAIBrain(const CMainGameComponent&c,CWorld&w,CThingManager&t,CPlayerManager&p,CThingAICreature&cr,CDefPointer<const CBrainDef>):Component(const_cast<CMainGameComponent*>(&c)),Creature(cr),ThingManager(&t),PlayerManager(&p),World(&w){}
-static CWorld* activeWorld;static CThingSearchTools* activeSearch;static CGameDefinitionManager* activeDefs;
-static int setupCalls,searchCalls,cameraCalls,definitionCalls,setCalls;static bool haveCamera,haveDefinition;
-static CCameraManagerSetDef* activeCameraDef;static CGameCameraManager* activeCamera;
-struct FixtureThingInfo{CThing*thing;char name[32];unsigned long def;};static FixtureThingInfo fixtureThings[16];static int fixtureThingCount;
-static const FixtureThingInfo&Info(const CThing&t){for(int i=0;i<fixtureThingCount;++i)if(fixtureThings[i].thing==&t)return fixtureThings[i];abort();}
-static NThingMap::CThingMap* activeMap;
-static C3DVector creaturePos(32,64,0);
-CWorld&CAIStateGroupBase::GetWorld()const{return *activeWorld;}
-const CThingSearchTools&CAIStateGroupBase::PeekThingSearchTools()const{return *activeSearch;}
-const CGameDefinitionManager&CAIStateGroupBase::PeekDefinitionManager()const{return *activeDefs;}
-CGameDefinitionManager&FABLE_FASTCALL CGameDefinitionManager::Get(){return *activeDefs;}
-long CDefinitionManager::GetDefGlobalIndexFromName(const CCharString&n)const{assert(strcmp(n.GetAsCharArray(),"OBJECT_FRESCO_DOME_PILLAR_01")==0);return 71;}
-void CAIStateGroup_JackOfBladesBase::SetupArena(){assert(searchCalls==0);++setupCalls;}
-const C3DVector&CThing::GetPos()const{return creaturePos;}
-unsigned long CThingSearchTools::NoLookups=0,CThingSearchTools::NoThingsScanned=0,CThingSearchTools::SearchID=0;
-void CThingSearchTools::GetAllThingMapsInArea(const C2DBoxI&a,std::vector<NThingMap::CThingMap*>&out)const{assert(a.TLX==-68&&a.TLY==-36&&a.BRX==132&&a.BRY==164);++searchCalls;out.clear();out.push_back(activeMap);}
-C2DBoxI CThingSearchTools::ClipAndConvertWorldMapAreaToLocalArea(const NThingMap::CThingMap&m,const C2DBoxI&)const{assert(&m==activeMap);return C2DBoxI(0,0,1,1);}
-namespace NThingMap {long MaxLayers=1;const CLayerInfo LayerInfo[1]={{1,0}};CThingMap::~CThingMap(){}}
-bool CThingFilter_HasScriptName::operator()(const CThing&t)const{return strcmp(Name.GetAsCharArray(),Info(t).name)==0;}
-bool CThingFilter_HasDefGlobalIndex::operator()(const CThing&t)const{return DefGlobalIndex==Info(t).def;}
-void CGameCameraManager::SetCameraManagerSetDef(const CDefPointer<const CCameraManagerSetDef>&d){assert(this==activeCamera&&definitionCalls==1);assert(d.Object==(haveDefinition?activeCameraDef:0));++setCalls;}
-template<class T>bool CDefinitionManager::GetDef(const CCharString&n,CDefPointer<const T>*out)const{assert(this==activeDefs&&strcmp(n.GetAsCharArray(),"CAMERA_MANAGER_SET_JACK_BOSS_FIGHT")==0);++definitionCalls;assert(!out->Object);if(haveDefinition){out->Object=activeCameraDef;activeCameraDef->AddRef();return true;}return false;}
-bool CResourceList::HandleFailedAllocation(unsigned long){abort();}
-
-CTCMapwho::CTCMapwho(CThing&t):CTCBase(t),SearchID(0),InMapwho(false){}CTCMapwho::~CTCMapwho(){}
-void CTCMapwho::OnDie(){abort();}ETCInterfaceType CTCMapwho::GetInterfaceType()const{abort();}CCharString CTCMapwho::GetClassTypeName()const{abort();}
-CCamera::CCamera(const C3DVector&p,const C3DVector&f,const C3DVector&u,float h,float v):WorldPosition(p),HorizontalFOV(h),VerticalFOV(v){RHSet.Up=u;RHSet.Forward=f;}
-namespace NCameraModes{CTools::CTools(const CGameCameraManager&c):CameraManager(const_cast<CGameCameraManager*>(&c)){memset(ScanThings,0,sizeof ScanThings);}}
-CGameCameraManager::CGameCameraManager(const CWorld&w):Camera(C3DVector(0,0,0),C3DVector(0,1,0),C3DVector(0,0,1),1,1),OldCamera(C3DVector(0,0,0),C3DVector(0,1,0),C3DVector(0,0,1),1,1),World(w),CamTools(*this){}
-CGameCameraManager::~CGameCameraManager(){}
-bool CGameCameraManager::GetCameraManager(CGameCameraManager**out){++cameraCalls;if(haveCamera)*out=this;return haveCamera;}
-void CCameraManagerSetDef::Transfer(CPersistContext&){abort();}void CCameraManagerSetDef::Copy(const CDefClassBase*){abort();}unsigned long CCameraManagerSetDef::GetSizeofClass(){return sizeof(*this);}
-void CGameCameraManager::Update(){abort();}
-CCamera CGameCameraManager::GetRenderCamera(float interpolation) const{abort();}
-void CGameCameraManager::PreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) const{abort();}
-bool CGameCameraManager::IsPosInViewingFrustrum(const C3DVector& pos) const{abort();}
-bool CGameCameraManager::Is2DAreaInViewingFrustrum(const C3DVector& pos, float radius) const{abort();}
-bool CGameCameraManager::IsVolumeInViewingFrustrum(const C3DVector& pos, float radius) const{abort();}
-bool CGameCameraManager::IsLineOfSightToPos(const C3DVector& pos) const{abort();}
-float CGameCameraManager::GetControlAngleXY() const{abort();}
-void CGameCameraManager::SetChangeInControlDirection(){abort();}
-bool CGameCameraManager::GetCameraManager(const CGameCameraManager** manager) const{abort();}
-const C3DVector CGameCameraManager::PeekCurrentPos() const{abort();}
-float CGameCameraManager::GetAngleXY() const{abort();}
-float CGameCameraManager::GetAngleYZ() const{abort();}
-void CGameCameraManager::SetMainThing(const CThingCreatureBase* thing){abort();}
-void CGameCameraManager::SetViewThing(const CThingGameObject* thing){abort();}
-
-int main(){
- CGame game;CMainGameComponentInit init;CMainGameComponent component(game,init);CWorld world;CWorldMap map;world.PWorldMap_ptr=&map;CGameDefinitionManager defs;CPlayerManager players;CNavigatorManager navigation;unsigned long seed=0;CThingManager things(component,defs,world,players,navigation,&seed,0,0,0);CThingSearchTools search(things,map);activeWorld=&world;activeSearch=&search;activeDefs=&defs;
- CThingAICreature creature;CAIBrain brain(component,world,things,players,creature,CDefPointer<const CBrainDef>());CGameCameraManager camera(world);world.PCurrentGameCamera=&camera;activeCamera=&camera;CCameraManagerSetDef cameraDef;activeCameraDef=&cameraDef;cameraDef.IVRefCount=1;
- unsigned cases=0;
- for(int markers=0;markers<=4;++markers)for(int pillars=0;pillars<=3;++pillars)for(int stopDead=0;stopDead<2;++stopDead)for(int look=0;look<3;++look)for(int cameraMode=0;cameraMode<3;++cameraMode)for(int initial=0;initial<2;++initial){
-  setupCalls=searchCalls=cameraCalls=definitionCalls=setCalls=0;haveCamera=cameraMode!=0;haveDefinition=cameraMode==2;fixtureThingCount=0;
-  CThing objs[12];CTCMapwho*who[12];NThingMap::CMapwhoNode nodes[13];NThingMap::CThingMap grid;activeMap=&grid;
-  int total=markers+stopDead+pillars+(look?1:0);
-  for(int i=0;i<total;++i){objs[i].Dead=false;objs[i].ThingTypeFlags=1;who[i]=new CTCMapwho(objs[i]);nodes[i].PMapwho=who[i];nodes[i].PNext=i+1<total?&nodes[i+1]:0;nodes[i].PPrevious=0;nodes[i].PCell=0;FixtureThingInfo&r=fixtureThings[fixtureThingCount++];r.thing=&objs[i];r.name[0]=0;r.def=0;
-   if(i<markers+stopDead)sprintf(r.name,"jack_pillar%d",i+1);
-   if(stopDead&&i==markers)objs[i].Dead=true;
-   if(i>=markers+stopDead&&i<markers+stopDead+pillars)r.def=71;
-   if(look&&i==total-1){strcpy(r.name,"JACK_TO_LOOK");objs[i].Dead=look==2;}
-  }
-  // Duplicate the first mapwho node: the real search stamp must prevent duplicate result insertions.
-  if(total){nodes[total]=nodes[0];nodes[total].PNext=0;nodes[total-1].PNext=&nodes[total];}
-  NThingMap::CMapwhoLevelInfo level;level.Size=1;level.Extents.X=level.Extents.Y=1;level.ScaleShift=0;level.NoThings=total;grid.MapwhoLevelInfo.push_back(level);
-  std::vector<NThingMap::CThingMapCell>cells;NThingMap::CThingMapCell cell;cell.PFirstNode=total?nodes:0;cells.push_back(cell);grid.Cells.push_back(cells);
-  {CAIStateGroup_JackOfBladesStage2 state;state.PBrain=&brain;if(initial){state.PillarMarkers.push_back(&objs[11]);state.Pillars.push_back(&objs[11]);state.PCutsceneLookAtMarker=&objs[11];}state.SetupArena();assert(setupCalls==1&&searchCalls==markers+3&&cameraCalls==1);assert(state.PillarMarkers.size()==(unsigned)(markers+initial)&&state.Pillars.size()==(unsigned)(pillars+initial));
-   for(int i=0;i<markers;++i)assert(state.PillarMarkers[i+initial].Get()==&objs[i]);for(int i=0;i<pillars;++i)assert(state.Pillars[i+initial].Get()==&objs[markers+stopDead+i]);assert(state.PCutsceneLookAtMarker.Get()==(look?&objs[total-1]:(initial?&objs[11]:0)));assert(definitionCalls==(haveCamera?1:0)&&setCalls==definitionCalls);assert(cameraDef.IVRefCount==1);
-  }
-  for(int i=0;i<total;++i)delete who[i];assert(stringCount==0);++cases;
- }
- assert(cases==720);puts("00972f30_TEST PASS");return 0;
+int main()
+{
+    static void *camera[0x10], *def[2] = { (void*)UnusedSlot, (void*)DeleteDef }; for (int t = 0; t < 0x10; ++t) camera[t] = (void*)UnusedSlot; camera[0x24 / 4] = (void*)ManagerOf; Put(g_camera, 0, (void*)camera); g_def[0] = (long)def; Put(g_world, 0x34, (void*)g_camera); g_testing = true;
+    for (int c = 0; c < 32; ++c) {
+        NewMaps(); NewSearch(); memset(g_group, 0x5a, sizeof g_group); memset(g_brain, 0x5a, sizeof g_brain); Put(g_group, 4, (void*)g_brain); Put(g_brain, 0x18, (void*)g_things[0]); g_place[0] = 211.5f; g_place[1] = 26.75f; memset((void*)g_scripts, 0, sizeof g_scripts);
+        g_scripts[1] = "jack_pillar1"; g_scripts[2] = "jack_pillar2"; g_scripts[3] = c & 1 ? "jack_pillar3" : "jack_pillar4"; g_scripts[4] = c & 2 ? "JACK_TO_LOOK" : "other"; Put(g_things[5], 0x10, 777L); Put(g_things[6], 0x10, 777L); Put(g_things[3], 0x10, 777L);
+        Stand(1, 118, 113, 0); Stand(2, 112, 105, 0); Stand(3, 121, 103, 1); Stand(4, 113, 112, 1); Stand(5, 125, 113, 0); Stand(6, 111, 109, 0); Stand(1, 105, 101, 0);
+        for (int t2 = 1; t2 < 7; ++t2) g_things[t2][0x91] = 0x7e, g_things[t2][0x95] = 0x7f; g_things[2][0x91] = c & 4 ? 0x7f : 0x7e; g_hasManager = (c & 8) != 0; g_hasDef = (c & 16) != 0; g_def[1] = c & 1; g_alive = 0; g_blocks = 0; g_textCount = 0; g_words[0] = 0;
+        for (int at = 0x34; at < 0x4c; at += 12) { char* v = c & 1 ? (char*)malloc(80) : 0; Put(g_group, at, (void*)v); Put(g_group, at + 4, (void*)v); Put(g_group, at + 8, (void*)(v ? v + (c & 8 ? 8 : 80) : v)); } Put(g_group, 0x50, (void*)g_things[7]); ++g_alive;
+        Dirty(); SetupArena(g_group); char want[200]; sprintf(want, "base; camera; %s%s", g_hasManager ? "definition CAMERA_MANAGER_SET_JACK_BOSS_FIGHT; set; " : "", g_hasManager && g_hasDef && !(c & 1) ? "delete; " : ""); CHECK(strcmp(g_words, want) == 0);
+        int markers = c & 4 ? 1 : c & 1 ? 3 : 2; CHECK(Kept(0x34, markers == 1 ? "1" : markers == 2 ? "12" : "123") && Kept(0x40, "653") && AT(void*, g_group, 0x50) == (void*)g_things[c & 2 ? 4 : 7] && g_blocks == 2 && g_alive == 1 + markers + 3 && g_def[1] == (c & 1));
+        CHECK((c & 2 ? NoLookups == (unsigned long)(markers + 3) && AT(void*, g_tools, 0x10) == (void*)(g_mapList + 2) : Searched(markers + 3)) );
+        for (int k = 0x34; k < 0x4c; k += 12) CHECK(AT(char*, g_group, k + 4) <= AT(char*, g_group, k + 8));
+    }
+    puts("00972f30_TEST PASS");
+    return 0;
 }

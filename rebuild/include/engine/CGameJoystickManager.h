@@ -11,9 +11,20 @@
 #ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_PCLASS
 template <class T> class CCountedPointer;
 #endif
+#ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_BASE
+#include "engine/CBaseClassNonCopyable.h"
+#endif
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_BASE
+// Opt-in (rows 0x0049BB60, 0x0049BB90): RTTI base CBaseClassNonCopyable (ghidra_out/rtti_bases.tsv), whose class pointer is the one at +0; needs _VIRTUAL_DTOR.
+// The constructor is the one of Ego_r.pdb / FableWin.pdb, ??0CGameJoystickManager@@QAE@XZ. No layout change.
+class CGameJoystickManager : public CBaseClassNonCopyable {
+public:
+    CGameJoystickManager();                                  // 0x0049BB60
+#else
 class CGameJoystickManager {
 public:
+#endif
 #ifdef FABLE_RETAIL_CGAMEJOYSTICKMANAGER_VIRTUAL_DTOR
     // Retail opt-in (agentFAM10, 2026-11-12, row 0x0049BC20 CCountedPointer<CGameJoystickManager>::DeleteData): the vptr as the class's own -- vtable
     // slot 0 is the scalar deleting destructor (the deleter's `test ecx,ecx; je; mov eax,[ecx]; push 1; call [eax]`). Same layout.
@@ -52,5 +63,10 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CGameJoystickManager, __vftable) == 0x0);
 #endif
 FABLE_STATIC_ASSERT_AT(31, offsetof(CGameJoystickManager, MainPlayerJoystickDeviceNumber) == 0x4);
 FABLE_STATIC_ASSERT_AT(32, offsetof(CGameJoystickManager, MainPlayerJoystickDeviceNumberSet) == 0x8);
+
+#if defined(FABLE_RETAIL_CGAMEJOYSTICKMANAGER_BASE) && defined(FABLE_RETAIL_CGAMEJOYSTICKMANAGER_VIRTUAL_DTOR)
+// Same opt-in: the empty inline destructor. With its body in sight the deleting destructor 0x0049BC70 has it expanded, as in Fable.exe.
+inline CGameJoystickManager::~CGameJoystickManager() { }
+#endif
 
 #endif // FABLE_ENGINE_CGAMEJOYSTICKMANAGER_H

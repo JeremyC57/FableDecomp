@@ -1,0 +1,26 @@
+# leaf ?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTexture@@QAE@XZ
+EQ	EQ	0049add0	a,b	pickany	37	37	y	y	??$fill@PAVCTexture@@V1@@std@@YIXPAVCTexture@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCTexture@@@std@@QAEPAVCTexture@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCTexture@@@std@@QAEXPAVCTexture@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$max@I@std@@YIABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@VCTexture@@V1@@std@@YIXPAVCTexture@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__uninitialized_fill_n@PAVCTexture@@IV1@@std@@YIPAVCTexture@@PAV1@IABV1@ABU__false_type@0@@Z
+EQ	EQ	0049ae70	c	pickany	55	55	n	n	??$__copy_backward@PAVCTexture@@PAV1@H@std@@YIPAVCTexture@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	0041bb00	c	pickany	30	30	n	n	??_GCTexture@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	0049ad70	a,a2,b	pickany	46	46	y	y	??$__uninitialized_copy@PAVCTexture@@PAV1@@std@@YIPAVCTexture@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	0049b0f0	a,b	pickany	49	49	y	y	??$__copy_backward_ptrs@PAVCTexture@@PAV1@@std@@YIPAVCTexture@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	0049ae00	a,b	pickany	42	42	y	y	??$uninitialized_fill_n@PAVCTexture@@IV1@@std@@YIPAVCTexture@@PAV1@IABV1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??$_Destroy@VCTexture@@@std@@YIXPAVCTexture@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy_aux@PAVCTexture@@@std@@YIXPAVCTexture@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$__destroy@PAVCTexture@@V1@@std@@YIXPAVCTexture@@00@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVCTexture@@@std@@YIXPAVCTexture@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?_M_clear@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXXZ
+EQ	EQ	0049b480	a,b,c	pickany	280	280	y	y	?_M_insert_overflow@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@ABV3@ABU__false_type@2@I_N@Z

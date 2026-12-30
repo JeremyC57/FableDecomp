@@ -54,6 +54,10 @@ public:
 #endif
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_FISHING;}
  CDefPointer<const CFishingDef> GetPDef()const{return PDef;}
+#ifdef FABLE_RETAIL_CTCFISHING_ISACTIVE
+ // Opt-in (rows 0x004804DE, 0x004830A1): FableWin.pdb ?IsActive@CTCFishing@@QBE_NXZ, inline in Fable.exe (`cmp dword ptr [eax+14h],0 ; setne`).
+ bool IsActive()const{return Stage!=0;}
+#endif
 #ifdef FABLE_RETAIL_CTCFISHING_GOFISHING
  // Nested opt-in (NF435, row 0x00895A90 CGameScriptInterface::HeroGoFishing): Ego_r.pdb / FableWin.pdb ?GoFishing@CTCFishing@@QAEX_N@Z, out of
  // line in retail at 0x007B1EB0 (landed). Declaration only: no layout change.

@@ -1,0 +1,1 @@
+0049bb90.obj : error LNK2005: "public: __thiscall CGameJoystickManager::CGameJoystickManager(void)" (??0CGameJoystickManager@@QAE@XZ) already defined in 0049bb60.obj

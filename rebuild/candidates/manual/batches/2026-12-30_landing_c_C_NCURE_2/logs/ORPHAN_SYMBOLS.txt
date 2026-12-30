@@ -1,0 +1,12 @@
+?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z	00456010
+?CCreatureGenerationFamilyDef_scalar_deleting_destructor@@YIPAXPAVCCreatureGenerationFamilyDef@@HI@Z	00455ff4
+?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	00742930
+?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z	00742910
+?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	004d96b7
+?CTCOwnedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	004d7e90
+?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z	0079a4d0
+?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z	0079a4b0
+?GetInterface_0x68@CTCShop@@QAE_NPAPAVCTCBase@@@Z	0058104f
+?GetInterface_0x6f@CTCShop@@QAE_NPAPAVCTCBase@@@Z	00580fb8
+?GetInterface_0xb1@CTCInterface@@QAE_NPAPAVCTCBase@@@Z	00485eee
+?g_NavigatorTypeHover@@3JA	0129cb44

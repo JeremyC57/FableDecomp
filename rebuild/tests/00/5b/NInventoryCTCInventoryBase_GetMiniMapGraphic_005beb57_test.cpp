@@ -1,166 +1,70 @@
-// Behaviour test for 005beb57: src/005beb57.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CTCInventoryBase::GetMiniMapGraphic(const CRegion* region)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCInventoryBase::GetMiniMapGraphic(const CRegion* region) -- the mini-map graphic index for `region` from the GUI def's graphic table (0 when the region's graphic is not in the table); when it is the prison courtyard and the living hero stands above the courtyard's upper floor height, the second courtyard graphic is returned instead
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BEB57, length 233 bytes (`ret 4`). Frame-pointer size TU: optimize("y",off) + ("s",on).
-// Callees: PeekGuiDef @ 0x00438570 (`__fastcall`; MiniMapGraphics -- map<CCharString,long> -- at retail +0x94C), map::find
-// @ 0x0042B467 (STLport node: key +0x10, value +0x14; end() is the header at +0), CCharString(const char*, long) @ 0x0099EBF0 and
-// ~CCharString @ 0x0099EAE0 ("MINIMAP_PRISONCOURTYARD1" 0x01253D5C, "MINIMAP_EXECUTIONTREE" 0x01253D44, "MINIMAP_PRISONCOURTYARD2"
-// 0x01253D24), CTCBase::GetPlayerManager() const @ 0x00686D50, CPlayerManager::GetMainPlayer() const @ 0x00449960,
-// CPlayer::GetControlledCreature @ 0x00487DD0, IS_THING_ALIVE<T> @ 0x0043DBF0 (`__fastcall`, the pointer by reference), CThing::
-// GetPosition @ 0x004C73D0; the float 0x01253D40 (51.0) is the landed g_mapEdgeZ. CRegion::MiniMapGraphic at retail +0x28.
-// Shape: the landed CMiniMapDisplay::InitialiseOnRegionLoad idiom -- each lookup key is a block-scoped CCharString local whose
-// find result is read after the block (`mov esi,eax ; dtor ; mov edi,[esi+14h]`); the first and third keys and the hero pointer share
-// the dead argument slot ([ebp+8]) because their scopes are disjoint (the hero lives in its own block), the "MINIMAP_EXECUTIONTREE"
-// key sits in [ebp-8]: its block builds and destroys the name without a lookup, a leftover of the execution-tree special case that
-// this function no longer has. The GUI def is a pointer local so the table address is one `lea esi,[eax+94Ch]`; `this` is spilled
-// to [ebp-0Ch]. The height test is `Z > 51.0f` (`fcomp ; test ah,41h ; jne` skips on below-or-equal).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-struct SGraphicNode {                           // STLport _Rb_tree_node<pair<const CCharString, long> >
-    unsigned char _base[0x10];
-    CCharString   Key;                          // +0x10
-    long          Value;                        // +0x14
-};
-struct CCharStringLongMap {                     // STLport map<CCharString, long> (12 bytes)
-    SGraphicNode* _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_compare;
-    SGraphicNode* find(const CCharString& key); // 0x0042B467
-    SGraphicNode* end() const { return _M_header; }
-};
-int CompareCharStrings(const CCharString& a, const CCharString& b);
-// Same-TU stand-in for the STLport map<CCharString,long>::find 0x0042B467 (a template instantiation retail's TU had): reads the key.
-#pragma auto_inline(off)
-__declspec(noinline) SGraphicNode* CCharStringLongMap::find(const CCharString& key)
-{
-    SGraphicNode* y = _M_header;
-    SGraphicNode* x = *(SGraphicNode**)(_M_header->_base + 4);
-    while (x) {
-        if (CompareCharStrings(x->Key, key) >= 0) { y = x; x = *(SGraphicNode**)(x->_base + 8); }
-        else x = *(SGraphicNode**)(x->_base + 0xc);
-    }
-    return (y == _M_header || CompareCharStrings(key, y->Key) < 0) ? _M_header : y;
-}
-#pragma auto_inline(on)
-class CPlayerGuiDef { public:
-    unsigned char      _pad00[0x94c];
-    CCharStringLongMap MiniMapGraphics;         // +0x94c
-};
-CPlayerGuiDef* __fastcall PeekGuiDef();         // 0x00438570
-class CRegion { public:
-    unsigned char _pad00[0x28];
-    CCharString   MiniMapGraphic;               // +0x28
-};
-class C3DVector { public: float X, Y, Z; };
-class CThing { public:
-    const C3DVector& GetPosition() const;       // 0x004C73D0
-};
-class CThingPlayerCreature;
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0043DBF0
-bool IsThingPointerAlive(const void* thing);
-#pragma auto_inline(off)
-// Same-TU stand-in for the IS_THING_ALIVE<CThing*> template 0x0043DBF0: reads the pointer through its const reference.
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && IsThingPointerAlive(thing); }
-#pragma auto_inline(on)
-class CPlayer { public:
-    CThing* GetControlledCreature();            // 0x00487DD0
-};
-class CPlayerManager { public:
-    CPlayer* GetMainPlayer() const;             // 0x00449960 (const)
-};
-extern const float g_mapEdgeZ;                  // 0x01253D40 (51.0f)
+// Behaviour test for 0x005BEB57 CTCInventoryBase::GetMiniMapGraphic, linked with the row's object: the graphic of the region's map name (+0x28) out of the map of the gui definition (+0x94c), 0 for an unknown one; for the
+// prison courtyard, with a living hero above the edge height, the graphic of the upper courtyard. Every name that is made is destroyed.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
-namespace NInventory {
-class CTCInventoryBase { public:
-    CPlayerManager* GetPlayerManager_00686d50() const;   // 0x00686D50 (CTCBase, const)
-    long GetMiniMapGraphic(const CRegion* region);
-};
-long CTCInventoryBase::GetMiniMapGraphic(const CRegion* region)
-{
-    CPlayerGuiDef* guiDef = PeekGuiDef();
-    long graphic = 0;
-    bool isPrisonCourtyard = false;
-    SGraphicNode* found = guiDef->MiniMapGraphics.find(region->MiniMapGraphic);
-    if (found != guiDef->MiniMapGraphics.end()) {
-        graphic = found->Value;
-        SGraphicNode* courtyard;
-        {
-            CCharString name("MINIMAP_PRISONCOURTYARD1");
-            courtyard = guiDef->MiniMapGraphics.find(name);
-        }
-        {
-            CCharString name("MINIMAP_EXECUTIONTREE");
-        }
-        if (graphic == courtyard->Value)
-            isPrisonCourtyard = true;
-    }
-    {
-        CThing* hero = GetPlayerManager_00686d50()->GetMainPlayer()->GetControlledCreature();
-        if (IS_THING_ALIVE(hero) && isPrisonCourtyard && hero->GetPosition().Z > g_mapEdgeZ) {
-            SGraphicNode* upperCourtyard;
-            {
-                CCharString name("MINIMAP_PRISONCOURTYARD2");
-                upperCourtyard = guiDef->MiniMapGraphics.find(name);
-            }
-            graphic = upperCourtyard->Value;
-        }
-    }
-    return graphic;
-}
-}
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
 
-// ---- stubs and driver ----
-using namespace NInventory;
-CCharString::CCharString(const char* text, long) { PStringData = (void*)text; }
-CCharString::~CCharString() {}
-int CompareCharStrings(const CCharString& a, const CCharString& b) { return strcmp((const char*)a.PStringData, (const char*)b.PStringData); }
-static bool g_alive = true;
-bool IsThingPointerAlive(const void*) { return g_alive; }
-static CPlayerGuiDef* g_gui = 0;
-CPlayerGuiDef* __fastcall PeekGuiDef() { return g_gui; }
-static C3DVector g_pos = { 0, 0, 0 };
-const C3DVector& CThing::GetPosition() const { return g_pos; }
-static CThing g_hero; static CThing* g_heroPtr = &g_hero;
-CThing* CPlayer::GetControlledCreature() { return g_heroPtr; }
-static CPlayer g_player;
-CPlayer* CPlayerManager::GetMainPlayer() const { return &g_player; }
-static CPlayerManager g_pm;
-CPlayerManager* CTCInventoryBase::GetPlayerManager_00686d50() const { return &g_pm; }
-const float g_mapEdgeZ = 51.0f;
-// a three-node tree: root "MINIMAP_PRISONCOURTYARD1" with left "MINIMAP_FOREST" and right "MINIMAP_PRISONCOURTYARD2"
-static SGraphicNode* mk(unsigned char* raw, const char* key, long value)
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+struct SComponent { long Type; void* Component; };
+static char g_thing[0xc0];                                                                                  // type bits of the components +0x20, their map +0x44
+static SComponent g_near[32][24]; static int g_nearAt; static char g_wrong[0x400];                           // the map gets neighbours of each entry that the thing has no bit for
+static void Give(char* thing, long type, const SComponent* map, int count)
 {
-    memset(raw, 0, sizeof(SGraphicNode)); SGraphicNode* n = (SGraphicNode*)raw; n->Key.PStringData = (void*)key; n->Value = value; return n;
+    thing[0x20 + type / 8] |= 1 << (type & 7); SComponent* out = g_near[g_nearAt++ & 31]; int n = 0;
+    for (int i = 0; i < count; ++i) { if (!n || out[n - 1].Type < map[i].Type - 1) { out[n].Type = map[i].Type - 1; out[n++].Component = g_wrong; } if (n && out[n - 1].Type == map[i].Type) --n; out[n++] = map[i]; out[n].Type = map[i].Type + 1; out[n++].Component = g_wrong; }
+    out[n].Type = 0x7fffffff; out[n].Component = g_wrong; Put(thing, 0x44, out); Put(thing, 0x48, out + n);
 }
+extern "C" { float g_edge = 12.5f; }
+#pragma comment(linker, "/alternatename:?g_mapEdgeZ@@3MB=_g_edge")
+static char g_owner[4], g_def[0x960], g_region[0x40]; static float g_place[3]; static int g_alive;
+static char g_players[4], g_player[4]; static char* g_hero;
+extern "C" const void* __fastcall MainPlayer(const void* players) { Word(players == g_players ? "" : "players?; "); return g_player; }
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ=@MainPlayer@4")
+extern "C" const void* __fastcall Controlled(const void* player) { Word(player == g_player ? "" : "player?; "); return g_hero; }
+#pragma comment(linker, "/alternatename:?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ=@Controlled@4")
+extern "C" const void* __fastcall Players(const void* component) { Word(component == g_owner ? "" : "component?; "); return g_players; }
+#pragma comment(linker, "/alternatename:?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ=@Players@4")
+extern "C" const void* __fastcall GuiDef() { return g_def; }
+#pragma comment(linker, "/alternatename:?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ=@GuiDef@0")
+extern "C" const void* __fastcall Place(const void* thing) { Word(thing == g_thing ? "" : "place?; "); return g_place; }
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@Place@4")
+extern "C" void* __fastcall MakeText(const char** self, int, const char* text, long n) { if (n != -1) Word("text?; "); *self = text; ++g_alive; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
+extern "C" void __fastcall DropText(const char** self) { *self = "gone"; --g_alive; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
+static struct SNode { long Links[4]; const char* Name; long Graphic; } g_nodes[4]; static int g_held;                 // the nodes of the map; node 3 is the end
+static void* FindNode(const void* map, const char* name) { Word(map == g_def + 0x94c ? "find " : "find? "); Word(name); Word("; "); for (int i = 0; i < g_held; ++i) if (!strcmp(g_nodes[i].Name, name)) return g_nodes + i; return g_nodes + 3; }
+class CCharString { public: const char* Text; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; }; template <class T> struct _Rb_tree_node; template <class T> struct _Select1st; template <class T> struct less; template <class T> class allocator;
+template <class K, class V, class S, class C, class A> class _Rb_tree { template <class K2> _Rb_tree_node<V>* _M_find(const K2&) const; };
+typedef pair<const CCharString, long> TEntry; typedef _Rb_tree<CCharString, TEntry, _Select1st<TEntry>, less<CCharString>, allocator<TEntry> > TTree;
+template <> template <> _Rb_tree_node<TEntry>* TTree::_M_find<CCharString>(const CCharString& name) const { return (_Rb_tree_node<TEntry>*)FindNode(this, name.Text); }
+}
+extern "C" unsigned long __fastcall Graphic(const void* self, int, void* region);
+#pragma comment(linker, "/alternatename:@Graphic@12=?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z")
+
 int main()
 {
-    static unsigned char hraw[sizeof(SGraphicNode)], r1[sizeof(SGraphicNode)], r2[sizeof(SGraphicNode)], r3[sizeof(SGraphicNode)];
-    SGraphicNode* header = mk(hraw, "", 0);
-    SGraphicNode* root = mk(r1, "MINIMAP_PRISONCOURTYARD1", 7);
-    SGraphicNode* left = mk(r2, "MINIMAP_FOREST", 3);
-    SGraphicNode* right = mk(r3, "MINIMAP_PRISONCOURTYARD2", 8);
-    *(SGraphicNode**)(header->_base + 4) = root; *(SGraphicNode**)(root->_base + 8) = left; *(SGraphicNode**)(root->_base + 0xc) = right;
-    static unsigned char graw[sizeof(CPlayerGuiDef)]; memset(graw, 0, sizeof(graw)); g_gui = (CPlayerGuiDef*)graw; g_gui->MiniMapGraphics._M_header = header;
-    static unsigned char regRaw[sizeof(CRegion)]; memset(regRaw, 0, sizeof(regRaw)); CRegion* region = (CRegion*)regRaw;
-    CTCInventoryBase inv;
-    region->MiniMapGraphic.PStringData = (void*)"MINIMAP_FOREST"; CHECK(inv.GetMiniMapGraphic(region) == 3);
-    region->MiniMapGraphic.PStringData = (void*)"MINIMAP_UNKNOWN"; CHECK(inv.GetMiniMapGraphic(region) == 0);
-    region->MiniMapGraphic.PStringData = (void*)"MINIMAP_PRISONCOURTYARD1";
-    g_pos.Z = 10.0f; CHECK(inv.GetMiniMapGraphic(region) == 7);          // courtyard, hero low
-    g_pos.Z = 60.0f; CHECK(inv.GetMiniMapGraphic(region) == 8);          // courtyard, hero above the edge: upper courtyard
-    g_alive = false; CHECK(inv.GetMiniMapGraphic(region) == 7);
-    g_alive = true; g_heroPtr = 0; CHECK(inv.GetMiniMapGraphic(region) == 7);
-    region->MiniMapGraphic.PStringData = 0;
-    if (fails == 0) printf("005beb57_TEST PASS\n"); else printf("005beb57_TEST FAIL\n");
-    return fails;
+    static const char* const names[3] = { "MINIMAP_PRISONCOURTYARD1", "MINIMAP_PRISONCOURTYARD2", "MINIMAP_OAKVALE" }; Put(g_def, 0x94c, (void*)(g_nodes + 3)); g_held = 3;
+    for (int n = 0; n < 3; ++n) { g_nodes[n].Name = names[n]; g_nodes[n].Graphic = 501 + n; }
+    static const struct { const char* Name; int Hero; float Z; unsigned long Want; } cases[9] = { { "MINIMAP_OAKVALE", 0, 20.0f, 503 }, { "MINIMAP_NOWHERE", 0, 20.0f, 0 }, { "MINIMAP_PRISONCOURTYARD1", 0, 20.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 12.5f, 501 },
+        { "MINIMAP_PRISONCOURTYARD1", 0, 12.6f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 1, 20.0f, 501 }, { "MINIMAP_PRISONCOURTYARD1", 2, 20.0f, 501 }, { "MINIMAP_PRISONCOURTYARD2", 0, 20.0f, 502 }, { "MINIMAP_PRISONCOURTYARD1", 0, 3.0f, 501 } };
+    for (int i = 0; i < 9; ++i) {
+        Put(g_region, 0x28, cases[i].Name); g_hero = cases[i].Hero == 1 ? 0 : g_thing; g_thing[0x91] = cases[i].Hero == 2; g_place[0] = g_place[1] = 5.0f; g_place[2] = cases[i].Z; g_words[0] = 0; g_alive = 0;
+        char want[300]; sprintf(want, "find %s; %s%s", cases[i].Name, i == 1 ? "" : "find MINIMAP_PRISONCOURTYARD1; ", i == 2 || i == 4 ? "find MINIMAP_PRISONCOURTYARD2; " : "");
+        Dirty(); CHECK(Graphic(g_owner, 0, g_region) == cases[i].Want && strcmp(g_words, want) == 0 && g_alive == 0);
+    }
+    puts("005beb57_TEST PASS");
+    return 0;
 }

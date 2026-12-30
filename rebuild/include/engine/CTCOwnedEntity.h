@@ -24,6 +24,10 @@ class CPersistContext;
 
 class CTCOwnedEntity : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CTCOWNEDENTITY_CTOR
+    // Opt-in (row 0x004D7E46): Ego_r.pdb + FableWin.pdb ??0CTCOwnedEntity@@QAE@AAVCThing@@@Z. Declaration only.
+    CTCOwnedEntity(CThing&);                                             // 0x004D7E46
+#endif
     static CTCBase* __fastcall Alloc(CThing&);                           // ?Alloc@CTCOwnedEntity@@SIPAVCTCBase@@AAVCThing@@@Z
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_OWNED_ENTITY; }   // ?StatGetInterfaceType@CTCOwnedEntity@@SI?AW4ETCInterfaceType@@XZ
     static CCharString __fastcall StatGetClassTypeName();                // ?StatGetClassTypeName@CTCOwnedEntity@@SI?AVCCharString@@XZ
@@ -44,11 +48,11 @@ private:
     unsigned __int64            OwnerUID;                                // +0x18
 public:
     static void CheckRetailLayout() {
-        FABLE_STATIC_ASSERT(offsetof(CTCOwnedEntity, SwitchableNavigationTCAdded) == 0x0c);
-        FABLE_STATIC_ASSERT(offsetof(CTCOwnedEntity, POwner) == 0x0d);
-        FABLE_STATIC_ASSERT(offsetof(CTCOwnedEntity, OwnerUID) == 0x18);
+        FABLE_STATIC_ASSERT_AT(47, offsetof(CTCOwnedEntity, SwitchableNavigationTCAdded) == 0x0c);
+        FABLE_STATIC_ASSERT_AT(48, offsetof(CTCOwnedEntity, POwner) == 0x0d);
+        FABLE_STATIC_ASSERT_AT(49, offsetof(CTCOwnedEntity, OwnerUID) == 0x18);
     }
 };
-FABLE_STATIC_ASSERT(sizeof(CTCOwnedEntity) == 0x20);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CTCOwnedEntity) == 0x20);
 
 #endif // FABLE_ENGINE_CTCOWNEDENTITY_H

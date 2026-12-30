@@ -4,6 +4,5 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00457E5B, 28 bytes, thiscall, `ret 4`. Slot 0 of vtable 0x012346DC, RTTI .?AVCSpecialAbilitiesBurntEffectDef@@.
 // Name: Ego_r.pdb / FableWin.pdb name sets. Was the member scalar_deleting_destructor of a row-local model.
 // Callees: ??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ 0x00457E77, operator delete 0x00BFE9BC.
-// TU: VC7.1 emits it beside the vftable, in the unit of the constructor 0x00457E3A, included below with no code of its own (Option S).
-#pragma optimize("s", on)   // size-optimised TU, as the landed row had it
-#include "../src/compiled/00/45/CSpecialAbilitiesBurntEffectDef_CSpecialAbilitiesBurntEffectDef_00457e3a.cpp"
+// Unit: thin row of 0x00460502, CSpecialAbilitiesBurntEffectDef::Alloc: VC7.1 writes this function there, with the constructor that Alloc calls.
+#include "../src/compiled/00/46/CSpecialAbilitiesBurntEffectDef_Alloc_00460502.cpp"

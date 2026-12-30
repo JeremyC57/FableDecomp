@@ -16,7 +16,6 @@
 //   CParentDefClassBase::CParentDefClassBase() 0x00430370, std::vector<CAppearanceModifierScalingDef>::resize(unsigned int, const CAppearanceModifierScalingDef&) 0x00479FF3, CParentDefClassBase::~CParentDefClassBase() 0x00430300, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CAppearanceModifierScalingDef
 //   (engine/CAppearanceModifierScalingDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -30,5 +29,10 @@
 #include "stlport/fable_containers.h"
 #include "engine/CAppearanceModifierScalingDef.h"
 #include "engine/CPersistContext.h"
+
+// The range erase 0x0047A03C is a function of its own in Fable.exe (size mode with an ebp frame); only resize 0x00479FF3 calls it: declared, no copy here.
+namespace std {
+template<> vector<CAppearanceModifierScalingDef>::iterator vector<CAppearanceModifierScalingDef>::erase(iterator first, iterator last);
+}
 
 template void CPersistContext::TransferVectorOfSubComponents<CAppearanceModifierScalingDef>(std::vector<CAppearanceModifierScalingDef>& value);

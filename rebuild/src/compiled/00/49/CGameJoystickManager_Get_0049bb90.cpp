@@ -8,31 +8,21 @@
 // Globals: 0x013B89A0 CGameJoystickManager::PClass (CCountedPointer {object +0, count block +4}; its dynamic
 //   initializer/atexit destructor are named in the PDB). Vtable 0x01238B54 (CGameJoystickManager, rtti-vtables.tsv).
 // Shape: `if (!PClass.Get()) PClass.Reset(new CGameJoystickManager); return *PClass;` -- the inline constructor
-//   (`: m_MainPlayerJoystickDeviceNumber(0), m_MainPlayerJoystickDeviceNumberSet(false)`, as the landed out-of-line
+//   (`: MainPlayerJoystickDeviceNumber(0), MainPlayerJoystickDeviceNumberSet(false)`, as the landed out-of-line
 //   constructor 0x0049BB60) is expanded into both new-arms (the null arm pushes `xor esi,esi`), and the object is
-//   re-read from PClass after the Reset. Members from engine/CGameJoystickManager.h (POD snapshot; the polymorphic class
-//   is modelled locally with the same offsets, like the landed constructor).
+//   re-read from PClass after the Reset. The class is the polymorphic form of engine/CGameJoystickManager.h.
 // Label correction: catalogued as `_global::Get`; the PDB name is CGameJoystickManager::Get.
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();
-    CBaseClassNonCopyable();                                        // 0x0099A2F0
-};
-
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_BASE
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_VIRTUAL_DTOR
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_MAINPLAYERJOYSTICK
+#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_PCLASS
 #include "engine/CCountedPointer.h"
+#include "engine/CGameJoystickManager.h"
 
-class CGameJoystickManager : public CBaseClassNonCopyable { public:
-    long m_MainPlayerJoystickDeviceNumber;          // +0x04
-    bool m_MainPlayerJoystickDeviceNumberSet;       // +0x08
-    CGameJoystickManager()
-        : m_MainPlayerJoystickDeviceNumber(0), m_MainPlayerJoystickDeviceNumberSet(false)
-    {
-    }
-private:
-    static CCountedPointer<CGameJoystickManager> PClass;   // 0x013B89A0 (Ego_d: private, 0V)
-public:
-    static CGameJoystickManager& __fastcall Get();
-};
+inline CGameJoystickManager::CGameJoystickManager()
+    : MainPlayerJoystickDeviceNumber(0), MainPlayerJoystickDeviceNumberSet(false)
+{
+}
 
 CGameJoystickManager& __fastcall CGameJoystickManager::Get()
 {

@@ -211,6 +211,9 @@ class CCategory {
 public:
     CThing* GetCategoryThingAssociation() const;                                               // 0x005BD1AE
     long GetUniqueItemCountInCategory() const;                                                 // 0x005BC8AC
+#ifdef FABLE_RETAIL_NINVENTORY_CCATEGORY_HIGHLIGHTEDITEMMAX
+    long GetHighlightedItemMaxInCategory() const;                                              // 0x005BD993, declaration only (row 0x005BE284)
+#endif
 };
 }
 #endif

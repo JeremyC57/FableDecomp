@@ -1,0 +1,26 @@
+# leaf ??$TransferVectorOfSubComponents@VCAbilityButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	100	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NEQ	NEQ	0043cac0	b,c	pickany	12	29	n	n	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAbilityButtonGuiDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAbilityButtonGuiDef@@UAE@XZ
+NEQ	NEQ	0046f483	c	pickany	31	28	n	y	??_GCAbilityButtonGuiDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@XZ
+NEQ	NEQ	0046f43e	b,c	pickany	72	69	n	y	??4CAbilityButtonGuiDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEAAVCAbilityButtonGuiDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$__copy@PAVCAbilityButtonGuiDef@@PAV1@H@std@@YIPAVCAbilityButtonGuiDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__destroy_aux@PAVCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$__copy_ptrs@PAVCAbilityButtonGuiDef@@PAV1@@std@@YAPAVCAbilityButtonGuiDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__destroy@PAVCAbilityButtonGuiDef@@V1@@std@@YAXPAVCAbilityButtonGuiDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$_Destroy@PAVCAbilityButtonGuiDef@@@std@@YAXPAVCAbilityButtonGuiDef@@0@Z
+NEQ	NEQ	00476672	b,c	pickany	94	80	n	y	?erase@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@PAV3@0@Z
+NEQ	NEQ	0047662a	a,b	pickany	74	72	y	y	?resize@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXIABVCAbilityButtonGuiDef@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?resize@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXI@Z

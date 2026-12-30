@@ -1,0 +1,5 @@
+0043cac0	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+0046f43e	??4CAbilityButtonGuiDef@@QAEAAV0@ABV0@@Z
+0046f483	??_GCAbilityButtonGuiDef@@UAEPAXI@Z
+0047662a	?resize@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEXIABVCAbilityButtonGuiDef@@@Z
+00476672	?erase@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QAEPAVCAbilityButtonGuiDef@@PAV3@0@Z

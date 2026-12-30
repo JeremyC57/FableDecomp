@@ -43,3 +43,9 @@ NInventory::CCategory::CCategory(CDefPointer<const CInventoryCategoryDef> def, C
     ItemsInCategory.resize(PDef->NumberOfSlots);
     PAssociatedThing = (CThing*)0;
 }
+
+// Template instances are compiled with the optimize mode at the end of the source. Their homes in Fable.exe (0x004A9710) are /O2 /Oy bodies,
+// so the command-line mode is restored here.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
