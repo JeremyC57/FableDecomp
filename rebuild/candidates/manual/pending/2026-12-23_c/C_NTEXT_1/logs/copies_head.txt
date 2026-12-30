@@ -1,0 +1,16 @@
+0046b30c	00405c10	8	bytes	unused	DIFF at 0	??2@YAPAXIPAX@Z
+0046c5f8	00405c10	8	bytes	unused	DIFF at 0	??2@YAPAXIPAX@Z
+0047d6f2	0041c780	14	bytes	unused	DIFF at 0	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0047d6f2	0041c7a0	7	bytes	unused	DIFF at 3	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0047d6f2	0041c7c0	21	bytes	unused	DIFF at 0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+004aa610	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+004ac0f0	004a9760	15	bytes	unused	DIFF at 0	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+004ac0f0	004aa610	35	bytes	USED by ??$__copy_ptrs@V?$CIntelligentPointer@VCThing@@@@@std@@YAPAV, ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocat	DIFF at 0	??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+00518850	0048bc40	33	bytes	unused	DIFF at 9	?IsIncludedInThingScans@CThing@@QBE_NXZ
+0061a2c0	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0065f744	0041c780	14	bytes	unused	DIFF at 0	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0065f744	0041c7a0	7	bytes	unused	DIFF at 3	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0065f744	0041c7c0	21	bytes	unused	DIFF at 0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0065f744	0048bc40	25	bytes	USED by ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest	DIFF at 9	?IsIncludedInThingScans@CThing@@QBE_NXZ
+00663c40	004118c0	51	bytes	unused	DIFF at 4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0077d400	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
