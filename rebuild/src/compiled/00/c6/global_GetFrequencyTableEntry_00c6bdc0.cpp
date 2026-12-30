@@ -26,7 +26,7 @@ FABLE_FORCEINLINE long FloatToLongTrunc(float value)
 }
 static const float kOctaveScale = 1.0f / 3.0f;              // 0x3EAAAAAB @ 0x0125A4DC (a pool constant: the fmul operand)
 static const float kMinLevel = -90.0f;                      // 0xC2B40000 @ 0x012B7B60
-static const float kLevelScale = 1.0f / 6.0f;               // 0x3E2AAAAB @ 0x0125D640
+               // 0x3E2AAAAB @ 0x0125D640
 unsigned int __cdecl macroFXGetITD(const float fAzimuth, const float fElevation)
 {
     int azIndex;
@@ -34,7 +34,7 @@ unsigned int __cdecl macroFXGetITD(const float fAzimuth, const float fElevation)
         azIndex = FloatToLongTrunc(0.5f - fAzimuth * kOctaveScale);
     else
         azIndex = FloatToLongTrunc(fAzimuth * kOctaveScale + 0.5f);
-    int elIndex = FloatToLongTrunc((fElevation - kMinLevel) * kLevelScale + 0.5f);
+    int elIndex = FloatToLongTrunc((fElevation - kMinLevel) * 0.16666667f + 0.5f);
     return itdTable[azIndex][elIndex];
 }
 

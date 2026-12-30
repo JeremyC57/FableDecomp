@@ -68,9 +68,10 @@ class CDecal;
 class CParticleEmitter;
 struct CIEngine;
 
-struct CParticleUpdateParameters : CBaseClass {    // vtable 0x0125FFDC
+template <class TKey, class TValue> class CParticleUpdateParameters : public CBaseClass { public:    // vtable 0x0125FFDC
     CRetailVectorMap<SVectorParam> VectorParams;   // +0x04
     CRetailVectorMap<SParamDesc> UpdateParams;     // +0x14
+    virtual ~CParticleUpdateParameters();          // 0x006E2500, out of line in retail: declared only
 };
 
 class CParticleSystem : public CBaseClass { public:              // vtable 0x0129F4E8
@@ -79,7 +80,7 @@ class CParticleSystem : public CBaseClass { public:              // vtable 0x012
     CRetailVectorMap<SComponentEntry> Components;  // +0x0C
     CRetailList<CParticle*> Particles;             // +0x1C
     CRetailList<CDecal*> Decals;                   // +0x20
-    CParticleUpdateParameters UpdateParameters;    // +0x24
+    CParticleUpdateParameters<unsigned long, unsigned long> UpdateParameters;    // +0x24
     long NoActiveParticles;                        // +0x48
     long NoActiveDecals;                           // +0x4C
     bool Initialised : 1;                          // +0x50

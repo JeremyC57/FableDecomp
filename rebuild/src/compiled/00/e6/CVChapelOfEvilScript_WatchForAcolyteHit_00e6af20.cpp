@@ -1,4 +1,4 @@
-// Leaf: ?WatchForAcolyteHit@CV_ChapelOfEvilScript@@QAEXVCScriptThing@@@Z
+// Leaf: ?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z
 // CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte) -- with an is-alive predicate on the acolyte, flag AttackedByHero whenever the hero hits him and, the first time, have the sound altar deliver the TEXT_QST_019_WEAPON_02 warning
 // Inline-split: exits wrapped individually; retail's construct is unproven
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E6AF20, length 725 bytes, `ret 0Ch` (the by-value CScriptThing).
@@ -105,7 +105,9 @@ using NScript::CIsThingAlive;
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptBase.h"
-struct CV_ChapelOfEvilScript : CScriptBase {
+namespace NScript { class CV_ChapelOfEvilScript; }
+class NScript::CV_ChapelOfEvilScript : public CScriptBase {
+public:
     GameCalls*    Game;                                     // +0x40
     void*         Owner;                                    // +0x44
     unsigned char _pad48[0x5a - 0x48];
@@ -114,7 +116,7 @@ struct CV_ChapelOfEvilScript : CScriptBase {
     void WatchForAcolyteHit(CScriptThing acolyte);
 };
 
-void CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte)
+void NScript::CV_ChapelOfEvilScript::WatchForAcolyteHit(CScriptThing acolyte)
 {
     SetPredicate(CIsThingAlive(acolyte));
     Game->NewScriptFrame();

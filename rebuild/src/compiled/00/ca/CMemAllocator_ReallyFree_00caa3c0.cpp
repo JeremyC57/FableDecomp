@@ -1,7 +1,7 @@
 // CMemAllocator::ReallyFree() -- DirectShow strmbase (amfilter.cpp): delete every sample on the free list, zero the allocated count and release the VirtualAlloc'd buffer block
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?ReallyFree@CMemAllocator@@IAEXXZ -- 69 bytes verified against Fable.exe 0x00CAA3C0
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAA3C0, length 69 bytes.
-// Leaf: ?ReallyFree@CMemAllocator
+// Leaf: ?ReallyFree@CMemAllocator@@IAEXXZ
 // Identity: vtables 0x012BF83C / 0x012BF810 are CMemAllocator's (the landed CMemAllocator::CreateInstance 0x00CAC9D0
 // builds them), and the destructor 0x00CAA410 calls Decommit through the IMemAllocator base at +0xc and then this
 // function, as strmbase's ~CMemAllocator() { Decommit(); ReallyFree(); } does. The manifest name
@@ -81,7 +81,7 @@ struct CMemAllocator {
     void*          m_pNotify;                      // +0x58
     int            m_fEnableReleaseCallback;       // +0x5c
     unsigned char* m_pBuffer;                      // +0x60 (CMemAllocator)
-    void ReallyFree();
+    protected: void ReallyFree(); public:
 };
 
 void CMemAllocator::ReallyFree()

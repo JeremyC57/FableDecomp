@@ -1,5 +1,5 @@
 // std::vector::reserve(unsigned int n) -- grow the CVectorMap<long, CCompositeSurfaceInfo> entry vector to capacity n: copy the entries into a fresh block, destroy and free the old one
-// Leaf: ?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@
+// Leaf: ?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members DeleteFunction->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEEB80, 186 bytes, `__fastcall`, `ret 4`.
@@ -109,7 +109,8 @@ public:
     }
     public:
     protected:
-    pointer _M_allocate_and_copy(size_type n, const_pointer first, const_pointer last)
+    template <class ForwardIterator>
+    pointer _M_allocate_and_copy(size_type n, ForwardIterator first, ForwardIterator last)   // STLport 4.6 member template: reserve passes pointers
     {
         pointer result = this->_M_end_of_storage.allocate(n);
         __uninitialized_copy(first, last, result, __false_type());

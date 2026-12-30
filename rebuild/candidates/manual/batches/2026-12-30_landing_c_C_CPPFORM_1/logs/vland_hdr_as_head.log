@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00aa8360   RELOCATION_MATCH PASS   CChunkedFileSuperChunk
+
+WINS: 1
+  00aa8360 RELOCATION_MATCH CChunkedFileSuperChunk::??0CChunkedFileSuperChunk@@IAE@PBD@Z

@@ -21,5 +21,5 @@ public:
 //   CTCCreatureModeManager::RegisteredModes, CModeBase::BaseFilter = retail this (FPS*5), 0x0121ED70, 0x0121ED80. Anniv360 Test
 //   PDB (third source): S_LDATA32 const long DEFAULT_UNARMED_COMBAT_IDLE_COUNT (internal linkage). Was g_scaled_013bad40.
 namespace {
-const long DEFAULT_UNARMED_COMBAT_IDLE_COUNT = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BAD40
+extern const long DEFAULT_UNARMED_COMBAT_IDLE_COUNT = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BAD40
 }

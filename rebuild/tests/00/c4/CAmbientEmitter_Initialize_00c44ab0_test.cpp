@@ -1,7 +1,7 @@
-// Behaviour test for 00c44ab0 CAmbientEmitter::Initialize: the row's own unit is included below (no pasted copy, RULINGS Q4 A4.4 form) with
+// Behaviour test for 00c44ab0 CAmbientEmitter::GetAdjustedVolume: the row's own unit is included below (no pasted copy, RULINGS Q4 A4.4 form) with
 // fixture bodies for its out-of-line callees. It checks the voice record is built by the shared CPKVoiceParams constructor (head object and
 // position constructed once, gain / pitch 1.0f, the zeroed fields), filled by the definition's ApplyTo(record, false, false), and that the
-// override's GetGainSendFaders(0) result and GetVolume reach the renderer at the end of the owner chain.
+// override's GetGainSendFaders(0) result and GetVolume reach CAudioParamBlock::GetGain at the end of the owner chain, whose gain is returned.
 #include <cstdio>
 #include "../src/compiled/00/c4/CAmbientEmitter_Initialize_00c44ab0.cpp"
 
@@ -24,16 +24,16 @@ static int g_faderArg = -1;
 unsigned short CSoundPlayParameterOverride::GetGainSendFaders(unsigned short original) const { g_faderArg = original; return (unsigned short)(WhichGainSendFaders | 0x100); }
 static int g_volumeCalls = 0;
 float CAmbientEmitter::GetVolume() const { ++g_volumeCalls; return 0.75f; }
-static float g_turn = 0; static unsigned short g_pressed = 0; static CTarget* g_target = 0;
-void CTarget::Apply(float turn, unsigned short pressed) { g_target = this; g_turn = turn; g_pressed = pressed; }
+static float g_turn = 0; static unsigned short g_pressed = 0; static const CAudioParamBlock* g_target = 0;
+float CAudioParamBlock::GetGain(float turn, unsigned short pressed) const { g_target = this; g_turn = turn; g_pressed = pressed; return 0.375f; }
 int main()
 {
-    static CTarget target; static CChain3 c3; c3.m_pRenderer = &target; static CChain2 c2; c2.m_p = &c3;
+    static char target[sizeof(CAudioParamBlock)]; static CChain3 c3; c3.Params = (CAudioParamBlock*)target; static CChain2 c2; c2.m_p = &c3;
     static CChain1 c1; c1.m_p = &c2; static CChain0 c0; c0.m_p = &c1; static COwner owner; owner.m_p = &c0;
     static CAmbientDef def; CAmbientEmitter emitter; emitter.m_pOwner = &owner; emitter.Definition = &def;
-    emitter.Initialize();
+    float gain = emitter.GetAdjustedVolume();
     CHECK(g_head == 1 && g_pos == 1); CHECK(g_rec != 0 && g_fresh); CHECK(g_alt == 0 && g_range == 0); CHECK(g_faderArg == 0);
-    CHECK(g_volumeCalls == 1); CHECK(g_target == &target); CHECK(g_turn == 0.75f); CHECK(g_pressed == 0x105);
+    CHECK(g_volumeCalls == 1); CHECK(g_target == (CAudioParamBlock*)target); CHECK(gain == 0.375f); CHECK(g_turn == 0.75f); CHECK(g_pressed == 0x105);
     if (fails == 0) printf("00c44ab0_TEST PASS\n"); else printf("00c44ab0_TEST FAIL\n");
     return fails;
 }

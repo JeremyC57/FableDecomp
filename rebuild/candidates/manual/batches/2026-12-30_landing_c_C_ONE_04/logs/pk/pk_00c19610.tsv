@@ -1,0 +1,6 @@
+# leaf ?FreeAndClear@PKCTRAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c19340	c	strong	419	419	n	n	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L521
+EQ	EQ	012120ce	a2	static	10	-	n	n	__ehhandler$?Remove@PKCTRRedblackTree@@UAEXPAX0@Z

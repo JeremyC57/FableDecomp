@@ -8,6 +8,6 @@
 // Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the base
 //   destructor (no members with destructors: ChunkType char[5], Parent pointer).
 // Flags: /GS
-// Option S thin row of the unit 0x00AA8830 (CChunkedFileSuperChunk::ReadFromFile): that unit holds this body, because retail
-// expands it there; this row has no code of its own.
+// Written in lib_chunked_file.cpp, lines 170-171 in FableWin.pdb. The file of 0x00AA8830 holds the code: the functions of that source file which
+// expand each other stand there together.
 #include "../src/compiled/00/aa/CChunkedFileSuperChunk_ReadFromFile_00aa8830.cpp"

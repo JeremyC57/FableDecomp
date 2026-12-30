@@ -1,0 +1,7 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	9e20f56b3cb79420494fbfeca09e406c0e9eb679	9e20f56b3cb79420494fbfeca09e406c0e9eb679	same
+relocs	1	1	same
+  reloc	+38	type 20	?FastCompare@CCharString@@QBE_NABV1@@Z
+IDENTICAL

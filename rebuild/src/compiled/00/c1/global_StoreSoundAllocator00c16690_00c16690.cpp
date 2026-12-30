@@ -5,13 +5,13 @@
 //   Was the propagated CHoverable_ProcessEvent over hover stand-ins. The default object is the libpk malloc/free allocator (vtable 0x012B2AB8:
 //   ctor 0x00C166F0, Malloc 0x00C16700, Free 0x00C16720; dynamic initializer 0x01224B40), CDefaultAllocator (descriptive) here.
 #include "libpk/CDefaultAllocator.h"
-extern LHA::CAllocator* g_pSoundAllocator_0139c960;                   // 0x0139C960
+extern LHA::CAllocator* g_pSoundAllocator;                   // 0x0139C960
 
 void __fastcall StoreSoundAllocator_00c16690(LHA::CAllocator* allocator);
 
 void __fastcall StoreSoundAllocator_00c16690(LHA::CAllocator* allocator)
 {
-    g_pSoundAllocator_0139c960 = allocator;
+    g_pSoundAllocator = allocator;
     if (!allocator)
-        g_pSoundAllocator_0139c960 = &g_DefaultAllocator;
+        g_pSoundAllocator = &g_DefaultAllocator;
 }

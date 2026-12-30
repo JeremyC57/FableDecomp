@@ -26,5 +26,5 @@ public:
 };
 
 namespace {
-const float VALUE_DISPLAY_DURATION = 0.5f * CMainGameComponent::GetConstantFPS();   // 0x013BAE68
+extern const float VALUE_DISPLAY_DURATION = 0.5f * CMainGameComponent::GetConstantFPS();   // 0x013BAE68
 }

@@ -1,0 +1,11 @@
+# leaf ??$__uninitialized_copy@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@00ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@ABV0@@Z
+EQ	EQ	00b2e870	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CCompositeSurfaceInfo@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CCompositeSurfaceInfo@@UAE@XZ
+EQ	EQ	00beda30	c	pickany	81	81	n	y	??_GCCompositeSurfaceInfo@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0?$pair@JVCCompositeSurfaceInfo@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$_Construct@U?$pair@JVCCompositeSurfaceInfo@@@std@@U12@@std@@YAXPAU?$pair@JVCCompositeSurfaceInfo@@@0@ABU10@@Z

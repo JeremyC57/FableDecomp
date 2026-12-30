@@ -83,6 +83,9 @@ public:
     CCountedPointer<class CBankFileAsyncEntry> CreateEntry(unsigned long index);   // 0x009D58D0
 #endif
 private:
+#ifdef FABLE_RETAIL_CBANKFILEASYNC_POOLALLOCFLAGS_ONE
+    static unsigned long PoolAllocFlags;                                 // opt-in (row 0x009D52D0): 0x013CA868, private in both PDBs. Declaration only.
+#endif
     CCountedPointer<CThreadedFile> ThreadedFile;
     CCountedPointer<CMovableResourceMemoryPool> LoadingMemoryPool;
     CCountedPointer<CLoadingMemoryFailureHandler> MemoryFailureHandler;

@@ -6,7 +6,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BB1E0, length 48 bytes.
 // Callees: none. Constants 0.1667 @ 0x0125D640, 0.875 @ 0x0124F6F4. Shape: `fcomp ; fnstsw ; test ah,41h ; jne` (not above the low bound) then `... jp` (above the high bound),
 // `mov al,1` / `xor al,al`.
-extern const float g_dayStart_0125d640;   // 0x0125D640 (0.1667)
+   // 0x0125D640 (0.1667)
 extern const float g_dayEnd_0124f6f4;   // 0x0124F6F4 (0.875)
 class CGameTimeManager { public:
     unsigned char _pad[8];
@@ -17,7 +17,7 @@ class CGameTimeManager { public:
 bool CGameTimeManager::IsDaySounds() const
 
 {
-    if (m_timeOfDay > g_dayStart_0125d640 && m_timeOfDay <= g_dayEnd_0124f6f4)
+    if (m_timeOfDay > 0.16666667f && m_timeOfDay <= g_dayEnd_0124f6f4)
         return true;
     return false;
 }

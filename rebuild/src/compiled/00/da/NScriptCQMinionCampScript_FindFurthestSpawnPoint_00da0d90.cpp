@@ -1,5 +1,5 @@
 // NScript::CQ_MinionCampScript::FindFurthestSpawnPoint(const list<CScriptThing>& spawnPoints, const CScriptThing*& furthest, float& furthestDistance) -- keep the spawn point furthest from the hero (a -1 distance means none yet); false when none was taken or the thread is terminating
-// Leaf: ?FindFurthestSpawnPoint@
+// Leaf: ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DA0D90, 163 bytes, `__fastcall`, three stack arguments (`ret 0Ch`), bool
 //   in al. FableWin symbol ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list... (truncated in the
 //   dump). Callers: 0x00DA0CC1 / 0x00DA0CD9 (LeftSpawnPoints +0x90 then RightSpawnPoints +0x94, sharing one
@@ -96,6 +96,7 @@ public:
 };
 
 namespace std {
+template <class T> class allocator;
 struct _List_node_base {
     _List_node_base* _M_next;                           // +0
     _List_node_base* _M_prev;                           // +4
@@ -110,7 +111,7 @@ template <class T> struct _List_const_iterator {
     _List_const_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
     bool operator!=(const _List_const_iterator& other) const { return _M_node != other._M_node; }
 };
-template <class T> class list {
+template <class T, class A = allocator<T> > class list {
 public:
     typedef _List_const_iterator<T> const_iterator;
     _List_node_base* _M_node;                           // the header node (alloc proxy)

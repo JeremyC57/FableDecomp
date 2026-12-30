@@ -1,5 +1,5 @@
 // CInterpolatedFloat::CInterpolatedFloat(float target, float time) -- constructor of a smoothed scalar (optionally angle-wrapped): not an angle, reset to 0, then aim at `target` over `time`
-// Leaf: ??0CInterpolatedFloat
+// Leaf: ??0CInterpolatedFloat@@QAE@MM@Z
 // Retail: Fable.exe @ 0x00C3A970, 37 bytes (`ret 8`, returns `this`).
 // Callees: CInterpolatedFloat::Reset(float) 0x00C0B510 (manifest "Matrix_SetIdentityRotation" is
 //          propagated: it wraps the value into [-pi, pi] when the +0x30 angle flag is set, then
@@ -11,19 +11,17 @@
 // object as its member at +0x138 with (0, 0); the class name is descriptive.
 // Shape: the init-list flag store sits between the hoisted `push 0` (Reset's 0.0f argument) and the
 //        call; both float parameters are forwarded as dwords.
-struct CInterpolatedFloat {
-    float m_current;                    // +0x00
-    float m_target;                     // +0x04
-    unsigned char _pad_0x08[0x28];      // +0x08 rates / previous values
-    bool m_isAngle;                     // +0x30 wrap into [-pi, pi]
+#define FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29
+#define FABLE_RETAIL_CRAMPEDPARAM_DEFAULT_CTOR      // clears the angle flag at +0x30 before the body
+#include "libpk/CFader.h"
+
+struct CInterpolatedFloat : CRampedParam {   // the 0x34-byte ramped value, no members of its own
     CInterpolatedFloat(float target, float time);
-    void Reset(float value);                    // 0x00C0B510
     void SetTarget(float target, float time);   // 0x00C3A950
 };
 
 CInterpolatedFloat::CInterpolatedFloat(float target, float time)
-    : m_isAngle(false)
 {
-    Reset(0.0f);
+    SetImmediate(0.0f);
     SetTarget(target, time);
 }

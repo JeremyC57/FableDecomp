@@ -1,0 +1,5 @@
+# leaf ?InvalidateEdge@CLandscapeBackgroundTreeNode@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldX@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldY@CEngineMap@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?PeekWorldX@CLandscapeBackgroundTreeNode@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?PeekWorldY@CLandscapeBackgroundTreeNode@@QAEJXZ

@@ -1,5 +1,5 @@
 // CV_HeroDuelScript::WatchForHeroEnteringCave() -- once the duel has started wait for the hero to reach the cave, take control of Thunder and the hero and play the cave-start cutscene (which one depends on who got there first)
-// Leaf: ?WatchForHeroEnteringCave@CV_HeroDuelScript@@QAEXXZ
+// Leaf: ?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ
 // (Leaf line added by NF178, 2026-11-20: the symbol the HEAD object defines; the row had none.)
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -68,7 +68,9 @@ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
-struct CV_HeroDuelScript : CScriptBase {
+namespace NScript { class CV_HeroDuelScript; }
+class NScript::CV_HeroDuelScript : public CScriptBase {
+public:
     CGameScriptInterface* Game;                          // +0x40
     void* PMasterData;                                   // +0x44
     bool MissionSucceeded;                               // +0x48
@@ -82,7 +84,7 @@ struct CV_HeroDuelScript : CScriptBase {
     void WatchForHeroEnteringCave();
 };
 
-void CV_HeroDuelScript::WatchForHeroEnteringCave()
+void NScript::CV_HeroDuelScript::WatchForHeroEnteringCave()
 {
     while (!DuelStarted) {
         Game->NewScriptFrame();

@@ -1,0 +1,299 @@
+addr       parity           behav  name
+006bb1e0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bb1e0   RELOCATION_MATCH PASS   IsDaySounds
+007b7c30   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE COverheadDisplayDef (engine/COverheadDisplayDef.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007b7c30   WARN SHARED_HEADER_AVAILABLE CTCOverheadDisplay (engine/CTCOverheadDisplay.h)
+007b7c30   RELOCATION_MATCH PASS   AddDamageChange
+00919a10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00919a10   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00919a10   RELOCATION_MATCH PASS   ShouldBuyFromSeller
+009d52d0   RELOCATION_MATCH PASS   SetupBuffer
+00bdc150   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdc150   RELOCATION_MATCH PASS   IsBackgroundAtFullDetailInArea
+00bee990   RELOCATION_MATCH PASS   sort_heap
+00c0ddb0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c0ddb0   RELOCATION_MATCH PASS   Append
+00c26280   MATCH            PASS   Covers
+00c4bfa0   MATCH            PASS   IsAligned
+00caa3c0   WARN SHARED_HEADER_AVAILABLE CMediaSample (engine/CMediaSample.h)
+00caa3c0   WARN SHARED_HEADER_AVAILABLE CMemAllocator (engine/CMemAllocator.h)
+00caa3c0   RELOCATION_MATCH PASS   ReallyFree
+00cb6ea0   RELOCATION_MATCH PASS   __insertion_sort
+00cd2d28   MATCH            PASS   vector
+00d701c0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d701c0   RELOCATION_MATCH PASS   Main
+00d9e9e0   RELOCATION_MATCH PASS   Init
+00da0e40   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da0e40   WARN RELOC_NAME: ?size@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ -> 00da0ed0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+00da0e40   RELOCATION_MATCH PASS   GetRandomSpawnPoint
+00e1e040   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00e1e040   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00e1e040   RELOCATION_MATCH PASS   TransferBinaryIn
+00e6af20   WARN SHARED_HEADER_AVAILABLE CIsThingAlive (engine/CIsThingAlive.h)
+00e6af20   RELOCATION_MATCH PASS   WatchForAcolyteHit
+00e7f410   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e7f410   RELOCATION_MATCH PASS   Main
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed41d0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00ed41d0   RELOCATION_MATCH PASS   Main
+00ed99d0   WARN SHARED_HEADER_AVAILABLE CV_TalentlessBardScript (engine/CV_TalentlessBardScript.h)
+00ed99d0   RELOCATION_MATCH PASS   GetRandomSpeech
+00f25f90   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00f25f90   WARN SHARED_HEADER_AVAILABLE CArenaCreatureDef (engine/CArenaCreatureDef.h)
+00f25f90   RELOCATION_MATCH PASS   operator=
+00f35a00   MATCH            PASS   TestPredicate
+0121acd0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0121acd0   RELOCATION_MATCH PASS   `dynamic initializer for 'UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION''
+0121e3d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0121e3d0   RELOCATION_MATCH PASS   `dynamic initializer for 'MIN_SPEECH_FRAMES''
+01221bf0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01221bf0   RELOCATION_MATCH PASS   MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221cc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01221cc0   RELOCATION_MATCH PASS   TIME_TO_LEAVE_BETWEEN_SPEAKING
+01216330   RELOCATION_MATCH PASS   Unwind@01216330
+
+WINS: 27
+  006bb1e0 RELOCATION_MATCH CGameTimeManager::?IsDaySounds@CGameTimeManager@@QBE_NXZ
+  007b7c30 RELOCATION_MATCH CTCOverheadDisplay::?AddDamageChange@CTCOverheadDisplay@@QAEXM@Z
+  00919a10 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?CAIStateGroup_BuyFromSeller_ShouldBuyFromSeller@@YI_NPAUCAIStateGroup_BuyFromSeller@@@Z
+  009d52d0 RELOCATION_MATCH CBankFileAsyncData::?SetupBuffer@CBankFileAsyncData@@AAE_N_N@Z
+  00bdc150 RELOCATION_MATCH CEngineLandscapeMap::?IsBackgroundAtFullDetailInArea@CEngineLandscapeMap@@QBE_NJJJJ@Z
+  00bee990 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z
+  00c0ddb0 RELOCATION_MATCH CString::?Append@CString@@QAEXJ@Z
+  00c26280 MATCH CStreamBuffer::?Covers@CStreamBuffer@@QAE_NJ@Z
+  00c4bfa0 MATCH CRACBuffer::?IsAligned@CRACBuffer@@QAE_NK@Z
+  00caa3c0 RELOCATION_MATCH CMemAllocator::?ReallyFree@CMemAllocator@@IAEXXZ
+  00cb6ea0 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z
+  00cd2d28 MATCH std::vector<CScreenFilterSThingByPass, std::allocator<CScreenFilterSThingByPass>>::??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z
+  00d701c0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::?Main@CHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
+  00d9e9e0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::?Init@CBriarRose@CQ_MinionCampScript@NScript@@EAEXXZ
+  00da0e40 RELOCATION_MATCH NScript::CQ_MinionCampScript::?GetRandomSpawnPoint@CQ_MinionCampScript@NScript@@QAEXABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAVCScriptThing@@@Z
+  00e1e040 RELOCATION_MATCH CPersistTraits<NScript::CQR_EscortTraderScript::EscortTraderQuestStage>::?TransferBinaryIn@?$CPersistTraits@W4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4EscortTraderQuestStage@CQR_EscortTraderScript@NScript@@@Z
+  00e6af20 RELOCATION_MATCH NScript::CV_ChapelOfEvilScript::?WatchForAcolyteHit@CV_ChapelOfEvilScript@NScript@@QAEXVCScriptThing@@@Z
+  00e7f410 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::?Main@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@EAEXXZ
+  00ed41d0 RELOCATION_MATCH NScript::CV_StatueMasterScript::CStatueMasterStatue::?Main@CStatueMasterStatue@CV_StatueMasterScript@NScript@@EAEXXZ
+  00ed99d0 RELOCATION_MATCH NScript::CV_TalentlessBardScript::CTB_Bard::?GetRandomSpeech@CTB_Bard@CV_TalentlessBardScript@NScript@@AAE?AVCCharString@@XZ
+  00f25f90 RELOCATION_MATCH std::vector<CArenaCreatureDef>::??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00f35a00 MATCH CSpawnedFuncBase::?TestPredicate@CSpawnedFuncBase@@QBE_NXZ
+  0121acd0 RELOCATION_MATCH _global::_$E1
+  0121e3d0 RELOCATION_MATCH _global::_$E1
+  01221bf0 RELOCATION_MATCH _static_init::_$E1
+  01221cc0 RELOCATION_MATCH _static_init::_$E1
+  01216330 RELOCATION_MATCH _global::Unwind@01216330
+addr       parity           behav  name
+006bb790   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+006bb790   RELOCATION_MATCH PASS   IsNightSounds
+007b7c80   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE COverheadDisplayDef (engine/COverheadDisplayDef.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007b7c80   WARN SHARED_HEADER_AVAILABLE CTCOverheadDisplay (engine/CTCOverheadDisplay.h)
+007b7c80   RELOCATION_MATCH PASS   AddRepairChange
+0091a390   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0091a390   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0091a390   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_WorkBase (engine/CAIStateGroup_WorkBase.h)
+0091a390   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BuyFromSeller (engine/CAIStateGroup_BuyFromSeller.h)
+0091a390   RELOCATION_MATCH PASS   IsRunnable
+00af4e10   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af4e10   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4e10   RELOCATION_MATCH PASS   CParticleSystem
+00bdcbb0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bdcbb0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00bdcbb0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00bdcbb0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdcbb0   RELOCATION_MATCH PASS   InvalidateEdge
+00beeb80   WARN SHARED_HEADER_AVAILABLE CCompositeSurfaceInfo (engine/CCompositeSurfaceInfo.h)
+00beeb80   RELOCATION_MATCH PASS   reserve
+00c0de00   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c0de00   RELOCATION_MATCH PASS   Append
+00c38550   RELOCATION_MATCH PASS   Update
+00c5dd70   WARN SHARED_HEADER_AVAILABLE CDSoundAccelerationQuery (engine/CDSoundAccelerationQuery.h)
+00c5dd70   RELOCATION_MATCH PASS   GetAccelerationLevel
+00cb62f0   RELOCATION_MATCH PASS   __copy_backward
+00cb6f10   RELOCATION_MATCH PASS   sort_heap
+00cff9a0   WARN SHARED_HEADER_AVAILABLE CQ_AwakeningTheOracleScript (engine/CQ_AwakeningTheOracleScript.h)
+00cff9a0   RELOCATION_MATCH PASS   PlayCutscene
+00d7f880   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f880   RELOCATION_MATCH PASS   Main
+00da0c40   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da0c40   RELOCATION_MATCH PASS   RunSpawnPointControl
+00dc0830   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00dc0830   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00dc0830   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00dc0830   WARN SHARED_HEADER_AVAILABLE CQ_OakValeBanditRaidScript (engine/CQ_OakValeBanditRaidScript.h)
+00dc0830   RELOCATION_MATCH PASS   DepopulateLevel
+00e38eb0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00e38eb0   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+00e38eb0   RELOCATION_MATCH PASS   TransferBinaryIn
+00e75ba0   WARN SHARED_HEADER_AVAILABLE CV_ExposeMayorScript (engine/CV_ExposeMayorScript.h)
+00e75ba0   WARN RELOC_NAME: ?PreventConflictWithTCE@CV_ExposeMayorScript@NScript@@QAEXXZ -> 00e75ef0 labelled 'CQ_BanditCampScript::WatchForEndOfScript'
+00e75ba0   RELOCATION_MATCH PASS   Main
+00e7f7f0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00e7f7f0   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e7f7f0   RELOCATION_MATCH PASS   RespawnFishermen
+00ed43d0   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed43d0   RELOCATION_MATCH PASS   GetAngleBasedOnTimeOfDay
+00efe9f0   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00efe9f0   RELOCATION_MATCH PASS   FadeEntityOut
+00f26920   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00f26920   WARN SHARED_HEADER_AVAILABLE CArenaWaveDef (engine/CArenaWaveDef.h)
+00f26920   RELOCATION_MATCH PASS   operator=
+00f37d30   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+00f37d30   WARN SHARED_HEADER_AVAILABLE CGPUScratchBufferTextureManager (engine/CGPUScratchBufferTextureManager.h)
+00f37d30   MATCH            PASS   __copy_backward_ptrs
+0121ad20   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0121ad20   RELOCATION_MATCH PASS   `dynamic initializer for 'UPSIDE_DOWN_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION''
+0121ed60   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0121ed60   RELOCATION_MATCH PASS   DEFAULT_UNARMED_COMBAT_IDLE_COUNT
+01221c00   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01221c00   RELOCATION_MATCH PASS   RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
+01221cf0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01221cf0   RELOCATION_MATCH PASS   TOTAL_FRAMES_TO_RUN
+01216338   RELOCATION_MATCH PASS   Unwind@01216338
+
+WINS: 27
+  006bb790 RELOCATION_MATCH CGameTimeManager::?IsNightSounds@CGameTimeManager@@QBE_NXZ
+  007b7c80 RELOCATION_MATCH CTCOverheadDisplay::?AddRepairChange@CTCOverheadDisplay@@QAEXM@Z
+  0091a390 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?IsRunnable@CAIStateGroup_BuyFromSeller@@UAE_NXZ
+  00af4e10 RELOCATION_MATCH NParticleEngine::CParticleSystem::??0CParticleSystem@NParticleEngine@@QAE@XZ
+  00bdcbb0 RELOCATION_MATCH CEngineLandscapeMap::?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00beeb80 RELOCATION_MATCH std::vector::?reserve@?$vector@U?$pair@JVCCompositeSurfaceInfo@@@std@@V?$allocator@U?$pair@JVCCompositeSurfaceInfo@@@std@@@2@@std@@QAEXI@Z
+  00c0de00 RELOCATION_MATCH CString::?Append@CString@@QAEXK@Z
+  00c38550 RELOCATION_MATCH CSoundAtmosChannel::?Update@CSoundAtmosChannel@@QAEXXZ
+  00c5dd70 RELOCATION_MATCH CDSoundAccelerationQuery::?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z
+  00cb62f0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@PAU12@H@std@@YIPAU?$pair@VCCharString@@VCScriptInfo@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00cb6f10 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@0V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z
+  00cff9a0 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::?PlayCutscene@CQ_AwakeningTheOracleScript@NScript@@QAEXVCCharString@@_N@Z
+  00d7f880 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CHSA_ScreamingVillager::?Main@CHSA_ScreamingVillager@CQ_HeroSoulsArenaScript@NScript@@EAEXXZ
+  00da0c40 RELOCATION_MATCH NScript::CQ_MinionCampScript::?RunSpawnPointControl@CQ_MinionCampScript@NScript@@QAEXXZ
+  00dc0830 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::?DepopulateLevel@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ
+  00e38eb0 RELOCATION_MATCH CPersistTraits<NScript::CV_AssassinAttacksScript::AA_LocationIdentifier>::?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@Z
+  00e75ba0 RELOCATION_MATCH NScript::CV_ExposeMayorScript::?Main@CV_ExposeMayorScript@NScript@@UAEXXZ
+  00e7f7f0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::?RespawnFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
+  00ed43d0 RELOCATION_MATCH NScript::CV_StatueMasterScript::?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@NScript@@QAEMXZ
+  00efe9f0 RELOCATION_MATCH NScript::CBenTestScriptsScript::?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z
+  00f26920 RELOCATION_MATCH std::vector<CArenaWaveDef>::??4?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00f37d30 MATCH std::??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+  0121ad20 RELOCATION_MATCH _global::_$E1
+  0121ed60 RELOCATION_MATCH _static_init::_$E1
+  01221c00 RELOCATION_MATCH _static_init::_$E1
+  01221cf0 RELOCATION_MATCH _static_init::_$E1
+  01216338 RELOCATION_MATCH _global::Unwind@01216338
+addr       parity           behav  name
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveWeaponTrail (engine/CEnginePrimitiveWeaponTrail.h)
+0076e4d0   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+0076e4d0   RELOCATION_MATCH PASS   GetLastWeaponTrailPoints
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE COverheadDisplayDef (engine/COverheadDisplayDef.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007b7cd0   WARN SHARED_HEADER_AVAILABLE CTCOverheadDisplay (engine/CTCOverheadDisplay.h)
+007b7cd0   RELOCATION_MATCH PASS   AddRenownChange
+009d5240   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009d5240   RELOCATION_MATCH PASS   SetEnableFailureHandling
+00b6d420   WARN SHARED_HEADER_AVAILABLE CEngineWaterRenderer (engine/CEngineWaterRenderer.h)
+00b6d420   RELOCATION_MATCH PASS   LoadSea
+00bedb60   RELOCATION_MATCH PASS   __uninitialized_copy
+00bf6cd0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf6cd0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundSubNodeSplitBranch (engine/CLandscapeBackgroundSubNodeSplitBranch.h)
+00bf6cd0   RELOCATION_MATCH PASS   InvalidateEdge
+00c19610   MATCH            PASS   FreeAndClear
+00c438f0   MATCH            PASS   SetPlayCursor
+00ca9b70   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+00ca9b70   WARN SHARED_HEADER_AVAILABLE CMediaType (engine/CMediaType.h)
+00ca9b70   WARN SHARED_HEADER_AVAILABLE CDynamicOutputPin (engine/CDynamicOutputPin.h)
+00ca9b70   MATCH            PASS   ChangeMediaTypeHelper
+00cb6b00   RELOCATION_MATCH PASS   __pop_heap
+00cba1f0   RELOCATION_MATCH PASS   LowerBound
+00d6b240   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b240   RELOCATION_MATCH PASS   Main
+00d87cb0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d87cb0   RELOCATION_MATCH PASS   Main
+00da0d90   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00da0d90   WARN SHARED_HEADER_AVAILABLE CGameScriptInterfaceBase (engine/CGameScriptInterfaceBase.h)
+00da0d90   WARN SHARED_HEADER_AVAILABLE CScriptBase (engine/CScriptBase.h)
+00da0d90   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00da0d90   RELOCATION_MATCH PASS   FindFurthestSpawnPoint
+00e02e50   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e02e50   WARN SHARED_HEADER_AVAILABLE CQ_TraderEscortScript (engine/CQ_TraderEscortScript.h)
+00e02e50   RELOCATION_MATCH PASS   Main
+00e57530   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e57530   WARN SHARED_HEADER_AVAILABLE CV_BookCollectingScript (engine/CV_BookCollectingScript.h)
+00e57530   WARN SHARED_HEADER_AVAILABLE CEntityScriptBase (engine/CEntityScriptBase.h)
+00e57530   RELOCATION_MATCH PASS   LookForBook
+00e76040   RELOCATION_MATCH PASS   GossipSetup
+00e9a270   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00e9a270   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectMovieBase (engine/CScriptGameResourceObjectMovieBase.h)
+00e9a270   RELOCATION_MATCH PASS   WatchForHeroEnteringCave
+00ed4420   WARN SHARED_HEADER_AVAILABLE CV_StatueMasterScript (engine/CV_StatueMasterScript.h)
+00ed4420   RELOCATION_MATCH PASS   GetStatuePointingPosition
+00f25980   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00f25980   WARN SHARED_HEADER_AVAILABLE CArenaRoundDef (engine/CArenaRoundDef.h)
+00f25980   WARN RELOC_NAME: ?_M_clear@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@IAEXXZ -> 00f25ac0 labelled 'CRetailVector_poly0x38::~CRetailVector_poly0x38'
+00f25980   RELOCATION_MATCH PASS   operator=
+00f26c30   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00f26c30   WARN SHARED_HEADER_AVAILABLE CHeroSoulsRoundDef (engine/CHeroSoulsRoundDef.h)
+00f26c30   WARN RELOC_NAME: ?_M_clear@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@IAEXXZ -> 00f26d70 labelled 'CRetailVector_poly0x38::~CRetailVector_poly0x38'
+00f26c30   RELOCATION_MATCH PASS   operator=
+0121ac30   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0121ac30   RELOCATION_MATCH PASS   `dynamic initializer for 'FORTY_FIVE_DEGREES_ORIENTATION''
+0121ad50   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0121ad50   RELOCATION_MATCH PASS   `dynamic initializer for 'UPSIDE_DOWN_LEFT_FORTY_FIVE_DEGREES_ORIENTATION''
+0121f220   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0121f220   RELOCATION_MATCH PASS   $E_VALUE_DISPLAY_DURATION
+01221c10   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01221c10   RELOCATION_MATCH PASS   TIME_TO_LEAVE_SHOUT_MESSAGE
+01223c80   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+01223c80   RELOCATION_MATCH PASS   TIME_TO_LEAVE_SHOUT_MESSAGE
+01216340   RELOCATION_MATCH PASS   Unwind@01216340
+
+WINS: 27
+  0076e4d0 RELOCATION_MATCH CTCWeaponTrail::?GetLastWeaponTrailPoints@CTCWeaponTrail@@ABE_NAAV?$vector@U?$pair@VC3DVector@@V1@@std@@V?$allocator@U?$pair@VC3DVector@@V1@@std@@@2@@std@@ABV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@3@@Z
+  007b7cd0 RELOCATION_MATCH CTCOverheadDisplay::?AddRenownChange@CTCOverheadDisplay@@QAEXM@Z
+  009d5240 RELOCATION_MATCH CBankFileAsync::?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z
+  00b6d420 RELOCATION_MATCH CEngineWaterRenderer::?LoadSea@CEngineWaterRenderer@@QAEXAAVCMemoryDataInputStream@@@Z
+  00bedb60 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@PAU12@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@00ABU__false_type@0@@Z
+  00bf6cd0 RELOCATION_MATCH CLandscapeBackgroundSubNodeSplitBranch::?InvalidateEdge@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00c19610 MATCH PKCTRAllocator::?FreeAndClear@PKCTRAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z
+  00c438f0 MATCH CCodaSource::?SetPlayCursor@CCodaSource@@QAEXI@Z
+  00ca9b70 MATCH CDynamicOutputPin::?ChangeMediaTypeHelper@CDynamicOutputPin@@AAEJPBVCMediaType@@@Z
+  00cb6b00 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@H@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@PAH@Z
+  00cba1f0 RELOCATION_MATCH CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
+  00d6b240 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Audience::?Main@CHTE_Audience@CQ_HangingTreeEvilScript@NScript@@EAEXXZ
+  00d87cb0 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::?Main@CQ_HeroSoulsNostroScript@NScript@@UAEXXZ
+  00da0d90 RELOCATION_MATCH NScript::CQ_MinionCampScript::?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z
+  00e02e50 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodAssassinSpawn::?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
+  00e57530 RELOCATION_MATCH NScript::CV_BookCollectingScript::CBS_Teacher::?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ
+  00e76040 RELOCATION_MATCH NScript::CV_ExposeMayorScript::?GossipSetup@CV_ExposeMayorScript@NScript@@QAEXXZ
+  00e9a270 RELOCATION_MATCH NScript::CV_HeroDuelScript::?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ
+  00ed4420 RELOCATION_MATCH NScript::CV_StatueMasterScript::?GetStatuePointingPosition@CV_StatueMasterScript@NScript@@QAEJXZ
+  00f25980 RELOCATION_MATCH std::vector<CArenaRoundDef>::??4?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  00f26c30 RELOCATION_MATCH std::vector<CHeroSoulsRoundDef>::??4?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0121ac30 RELOCATION_MATCH _global::_$E1
+  0121ad50 RELOCATION_MATCH _global::_$E1
+  0121f220 RELOCATION_MATCH _global::_$E1
+  01221c10 RELOCATION_MATCH _static_init::_$E1
+  01223c80 RELOCATION_MATCH _static_init::_$E1
+  01216340 RELOCATION_MATCH _global::Unwind@01216340

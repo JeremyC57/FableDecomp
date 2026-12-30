@@ -1,0 +1,5 @@
+?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z
+?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
+?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z

@@ -1,0 +1,8 @@
+??$_Copy_backward@PAPAUPKCStreamRequest@@PAPAU1@@std@@YAPAPAUPKCStreamRequest@@PAPAU1@00U_Scalar_ptr_iterator_tag@0@@Z
+??$copy@PAUPKCStreamRequest@@@std@@YAPAPAUPKCStreamRequest@@PAPAU1@00@Z
+?allocate@?$allocator@PAUPKCStreamRequest@@@std@@QAEPAPAUPKCStreamRequest@@I@Z
+?capacity@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@PAUPKCStreamRequest@@@std@@QAEXPAPAUPKCStreamRequest@@I@Z
+?max_size@?$allocator@PAUPKCStreamRequest@@@std@@QBEIXZ
+?max_size@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ
+?size@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QBEIXZ

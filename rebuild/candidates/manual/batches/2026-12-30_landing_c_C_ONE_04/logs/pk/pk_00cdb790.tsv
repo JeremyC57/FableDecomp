@@ -1,0 +1,5 @@
+# leaf ??$_Destroy@PAVCConversation@@@std@@YIXPAVCConversation@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCConversation@@@std@@YAXPAVCConversation@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCConversation@@@std@@YAXPAVCConversation@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCConversation@@V1@@std@@YAXPAVCConversation@@00@Z

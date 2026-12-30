@@ -1,4 +1,5 @@
 // CPersistTraits<T>::TransferBinaryIn(CMemoryDataInputStream*, T*) -- inlined 4-byte read (scalar), 64-bit position range check through an inline bool predicate (its exits share the duplicated return tails the retail way), ReadWithSrcChunkOverflow @ 0x00993CA0 when the chunk runs out
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@W4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4AA_LocationIdentifier@CV_AssassinAttacksScript@NScript@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E38EB0, oracle length 129 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -15,6 +16,9 @@
 // The manifest label (`CPersistTraits<...>::TransferBinaryIn`) is propagated; the value type is
 // modelled by size. One of 31 bodies of this shape.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -45,9 +49,13 @@ class CMemoryDataInputStream : public CDataInputStream { public:
     }
 };
 
-void __stdcall TransferBinaryIn_00e38eb0(CMemoryDataInputStream* stream, long* out)
+#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CV_AssassinAttacksScript.h"
+
+template <> void CPersistTraits<NScript::CV_AssassinAttacksScript::AA_LocationIdentifier>::TransferBinaryIn(CMemoryDataInputStream& stream, NScript::CV_AssassinAttacksScript::AA_LocationIdentifier& value)
 {
-    long value;
-    stream->Read(&value, sizeof(value));
-    *out = value;
+    NScript::CV_AssassinAttacksScript::AA_LocationIdentifier number;
+    stream.Read(&number, sizeof(number));
+    value = number;
 }

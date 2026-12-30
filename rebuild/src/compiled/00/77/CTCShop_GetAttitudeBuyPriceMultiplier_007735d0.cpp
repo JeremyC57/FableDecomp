@@ -14,7 +14,7 @@
 // CTCBase::PeekPlayerManager 0x00686D50; CPlayerManager::GetMainPlayer const 0x00449960; CPlayer::GetPControlledCreature
 // 0x00487DC0; CTCHeroStats::GetTradeSkill 0x0057C239; the two defs' releases (`dec [def+4] ; jne ; call [vtbl+4]`).
 // Globals: the float at 0x01382998 (.data, 0.84f in the image; only this function and its Sell twin read it) scales the trade
-// skill -- the name g_TradeSkillAttitudeScale is DESCRIPTIVE (found in no PDB / string / sibling source); 1.0f pool 0x0122DED8.
+// skill -- the name MAXIMUM_TRADE_SKILL is DESCRIPTIVE (found in no PDB / string / sibling source); 1.0f pool 0x0122DED8.
 // Layout: CThing::UsingComponents +0x20 (bit 213 = `test [thing+38h],200000h`, bit 79 = `test ch,ch` on +0x28, bit 4 = `test byte
 // [hero+20h],10h`), Components +0x44, DefGlobalIndex +0x8C; CTCBuyableHouse::OwnedByPlayer +0x11; CShopDef::
 // AttitudeBuyPriceMultiplierDefault +0x60, AttitudeBuyPriceMultiplier +0x64 (node value +0x14); CTCShop::PShopKeeper +0x10;
@@ -78,7 +78,7 @@
 #include "engine/CPlayerManager.h"
 #include "engine/CPlayer.h"
 
-extern float g_TradeSkillAttitudeScale;             // 0x01382998
+namespace { extern float MAXIMUM_TRADE_SKILL; }             // 0x01382998
 
 float CTCShop::GetAttitudeBuyPriceMultiplier() const
 {
@@ -105,7 +105,7 @@ float CTCShop::GetAttitudeBuyPriceMultiplier() const
     CTCHeroStats* stats;
     if (hero && hero->GetTC(TCI_HERO_STATS, &stats)) {
         float skill = stats->GetTradeSkill();
-        multiplier += (1.0f - multiplier) * (skill * g_TradeSkillAttitudeScale);
+        multiplier += (1.0f - multiplier) * (skill * MAXIMUM_TRADE_SKILL);
     }
     return multiplier;
 }

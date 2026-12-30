@@ -28,7 +28,7 @@
 #include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
 
-extern long g_WeaponTrailInterpolationSteps;            // 0x013828A0
+namespace { extern long NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE; }            // 0x013828A0
 
 class CEnginePrimitiveWeaponTrail {
 public:
@@ -53,7 +53,7 @@ bool CTCWeaponTrail::GetLastWeaponTrailPoints(std::vector<std::pair<C3DVector, C
 {
     long count = trail.size();
     if (count > 1) {
-        long steps = g_WeaponTrailInterpolationSteps + 1;
+        long steps = NO_TRAIL_ELEMENTS_PER_WORLD_UPDATE + 1;
         long n = count < steps ? count : steps;
         std::list<CWeaponTrailEntry>::const_iterator it = trail.end();
         std::advance(it, -n);

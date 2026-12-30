@@ -1,4 +1,5 @@
 // CBS_Teacher::LookForBook() -- the book-collecting teacher checks the hero's pack: find the first book the hero carries that was not the last one requested and is not yet donated (marking each newly found one as owned), stopping early at a wanted/accepted/comment index once one is found; then say "none found", a comment line, a request line (and ask for the book), or "not found"
+// Leaf: ?LookForBook@CBS_Teacher@CV_BookCollectingScript@NScript@@AAEXXZ
 // Plan phase 5 (2026-11-05), CScriptThing wave: the local CScriptThing stand-in replaced by the shared engine/CScriptThing.h under FABLE_RETAIL_NSCRIPT (RTTI CScriptThing : CBaseClass, vtable 0x01238C8C, PImp +0x04; ~CScriptThing 0x004AA840 and the copy 0x004ABE90 declared out of line). Also: engine/CCountedPointer.h included first (the header's PImp is a by-value CCountedPointer<CScriptThing>, Data +0x04 / Info +0x08; the row never expands its members).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E57530, length 1200 bytes, plain `ret`.
 // Callees: IsActiveThreadTerminating 0x00F35B30, AskForBook 0x00E55CE0, GFIntToCharString 0x0099F830 and
@@ -46,7 +47,10 @@ class CScriptGameResourceObjectScriptedThingBase { public:    // vtable 0x012709
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+namespace NScript {
 struct CV_BookCollectingScript {
+public:
+    class CBS_Teacher;
     unsigned char _pad[0x8c];
     long         LastBookRequested;                    // +0x8c
     long         BooksInGame;                          // +0x90
@@ -56,6 +60,8 @@ struct CV_BookCollectingScript {
     void*        BookDonatedFinish[2];
     bool*        BookOwned;                            // +0xac
 };
+}
+using NScript::CV_BookCollectingScript;
 struct CQ_SunnyvaleMasterData;
 class CEntityScriptBase
 {
@@ -63,7 +69,8 @@ public:
     bool IsActiveThreadTerminating() const;   // 0x00F35B30
 };
 
-class CBS_Teacher : public CEntityScriptBase {
+class NScript::CV_BookCollectingScript::CBS_Teacher : public CEntityScriptBase {
+public:
 public:
     void*                    __vftable;                // +0x00
     CGameScriptInterface*    Game;                     // +0x04
@@ -77,11 +84,13 @@ public:
     long BooksComment;                                 // +0x2c
     long MoralityReward;                               // +0x30
     CScriptGameResourceObjectScriptedThingBase seh_me; // +0x34
+private:
     bool AskForBook(long book, CCharString refusal);   // 0x00E55CE0
+private:
     void LookForBook();
 };
 
-void CBS_Teacher::LookForBook()
+void NScript::CV_BookCollectingScript::CBS_Teacher::LookForBook()
 {
     bool newlyOwned = false;
     long found = -1;

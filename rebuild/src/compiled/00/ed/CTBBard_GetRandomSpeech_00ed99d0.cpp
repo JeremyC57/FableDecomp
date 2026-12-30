@@ -1,5 +1,5 @@
 // CTB_Bard::GetRandomSpeech() -- rebuild the bard's song list from the hero's renown/morality/age/marriage/clothes/quests and pick a random song that differs from the last three (script-frame retry), remembering it
-// Leaf: GetRandomSpeech
+// Leaf: ?GetRandomSpeech@CTB_Bard@CV_TalentlessBardScript@NScript@@AAE?AVCCharString@@XZ
 // Retail 0x00ED99D0, 368 bytes, `ret 4` (hidden CCharString result).
 // Callees: CCharString() 0x0099E4B0, CCharString(const CCharString&) 0x0099EC30, operator= 0x0099EFB0, operator!= 0x0099E900
 // (labelled less<CCharString>::operator()), ~CCharString 0x0099EAE0, vector<CCharString>::erase(first, last) 0x0043336A,
@@ -29,7 +29,7 @@ class CCharString { public:
     const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
     bool operator!=(const CCharString& other) const;       // 0x0099E900
 };
-namespace NScript { class CV_TalentlessBardScript { public:   // NF302: the PDB owner script (both PDBs ?ProcessSongs*@CV_TalentlessBardScript@NScript@@QAEXXZ); was a global stand-in struct
+namespace NScript { class CV_TalentlessBardScript { public: class CTB_Bard;   // NF302: the PDB owner script (both PDBs ?ProcessSongs*@CV_TalentlessBardScript@NScript@@QAEXXZ); was a global stand-in struct
     unsigned char     _pad00[0x68];
     std::vector<CCharString> SongItems;                           // +0x68
     void ProcessSongsRenown();                             // 0x00EDAAD0
@@ -52,7 +52,8 @@ struct CQ_SunnyvaleMasterData;
 // CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
 #include "engine/CEntityScriptBase.h"
 
-class CTB_Bard : public CEntityScriptBase {
+class NScript::CV_TalentlessBardScript::CTB_Bard : public CEntityScriptBase {
+public:
 public:
         NScript::CV_TalentlessBardScript* ParentClass;                  // +0x14
     CQ_SunnyvaleMasterData*  PMasterData;                  // +0x18
@@ -61,10 +62,11 @@ public:
     CCharString              lastRandomSpeech1;            // +0x20
     CCharString              lastRandomSpeech2;            // +0x24
     CCharString              lastRandomSpeech3;            // +0x28
+private:
     CCharString GetRandomSpeech();
 };
 
-CCharString CTB_Bard::GetRandomSpeech()
+CCharString NScript::CV_TalentlessBardScript::CTB_Bard::GetRandomSpeech()
 {
     CCharString empty;
     CCharString noSpeech(empty);

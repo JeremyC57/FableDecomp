@@ -19,13 +19,13 @@ protected:
 public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
-extern int g_cmp_138c694;   // [0x138c694] compare value
+extern unsigned long TIME_BEFORE_MORE_PURCHASING;   // [0x138c694] compare value
 
 bool __fastcall CAIStateGroup_BuyFromSeller_ShouldBuyFromSeller(CAIStateGroup_BuyFromSeller* stateGroup)
 {
     int elapsed = CWorld::GetFrame() - stateGroup->FrameLastBought;
     int quot = elapsed / CMainGameComponent::GetConstantFPS();
-    if ((unsigned int)quot > (unsigned int)g_cmp_138c694)
+    if ((unsigned long)quot > TIME_BEFORE_MORE_PURCHASING)
         return true;
     return false;
 }

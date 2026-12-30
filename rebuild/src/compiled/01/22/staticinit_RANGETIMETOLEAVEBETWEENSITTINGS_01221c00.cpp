@@ -22,5 +22,5 @@ public:
 //   0x01221C10 (FPS*10, *50, *5). Anniv360 Test PDB (third source): S_LDATA32 const long RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS
 //   (internal linkage). Was g_scaled_013bb710.
 namespace {
-const long RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS = CMainGameComponent::GetConstantFPS() * 50;    // 0x013BB710
+extern const long RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS = CMainGameComponent::GetConstantFPS() * 50;    // 0x013BB710
 }

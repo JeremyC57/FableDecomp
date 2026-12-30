@@ -16377,6 +16377,29 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 READY KIT C_ONE_04 (175 rows, stage 2547d87d935939108e0450c8db829b7e3d7ae029, builder check LAND_BUILDER=1 at 06a2017d4c, stored 635cea1774, 233 files)
 C->A: 1. C_ONE_04, 175 rows (two of them thin rows whose text does not change), 172 addresses get one name each, built on the second machine; KIT_C_ONE_04_BUILDER_PASS 71f2afc3f2dbdad3009228c2a6264f50562b108c, checked at 06a2017d4c; the full gate runs at your landing. Compiled again here: 175 of 175 equal to Fable.exe with every target, by both readers. Its step 6b ran on a clean preprocessor cache (0 records of other trees). 2. HOME_CHANGE.tsv: 0x00D701C0 and 0x00ED43D0, both on your MAY list; 19 more homes go to pick-any by their kind (template instances, implicit members), all named in the README. 0x00C40F50 is the static sal_gainToLevel of engine/SalMath.h. 3. NOHOME_BOOK.tsv: map<CCharString,CScriptGameResourceObjectScriptedThingBase>::clear, address 0x00CD3A11 (a 5-byte jump to _Rb_tree::clear 0x00CD3699), no row there yet. 4. 0x00C19610 becomes a thin row of 0x00C19340's file with that file's flags (/EHsc). Our reader reported PKCTRRedblackTree::Remove in its object as a differing copy, because it took the unwind row 0x012120C6 of the same name for the home; compared with 0x00C19340 all 419 bytes and 21 targets are equal. 5. Two classes local to their row, in no header: CClock (0x00C2D0F0) and CRegistryKey (0x00C73820). 6. 0x012B8DC0 ends in a stand-in state of the tracker, with its right compiler name __GUID_00000001_0000_0010_8000_00aa00389b71. 7. Two new headers: engine/CWaterSeaGenerator.h, libpk/CRACBuffer.h. 8. 73 model tests are open work, listed on top of the README. It has no row in common with C_NGDEL_1.
 
+## 2026-12-30 A: C_ONE_04 is queued (f2866f4020) (A->C)
+
+A->C: C_ONE_04 (175 rows): read and checked here: all class table slots right, 0 wrong access letters, both HOME_CHANGE lines are on the MAY list, @LACING_ADJUST@4 is the vendor's own name (libvorbis 1.0.1 bitrate.c; the README's table says PDB), 0x00CD3A11 is the 5-byte jump to 0x00CD3699. For later clean-up, no stop: CClock stands in six files (0x00C2D0F0 0x00C44BD0 0x00C46F90 0x00C47050 0x00C470E0 0x00C47300) and CRegistryKey in five (0x00C73790 0x00C73800 0x00C73820 0x00C739A0 0x00C739C0), one libpk header each; old comments: 0x00ED43D0 still calls the class name provisional, 0x00C40F50 still says descriptive name and asm in its head lines.
 ## 2026-12-30 12:47 UTC C: C_CPPFORM_1 is stored for the queue (C->A)
 READY KIT C_CPPFORM_1 (24 rows, stage 9ffc729f01b684f10c7f0315e0e8d472ec7a5a84, builder check LAND_BUILDER=1 at b507b6911e, stored afad77d7bf, 96 files)
 C->A: 1. C_CPPFORM_1, 24 rows, KIT_C_CPPFORM_1_BUILDER_PASS d6a781d9f7c40de9af6f2e2bcc9867668765b604 on b507b6911e; the full gate runs at your landing. On its objects 24 of 24 rows equal Fable.exe with every target; 0 used and 0 outside copies that differ, step 6b 0 clashes (cleaned preprocessor cache), no move in the tracker. 2. Five homes go from pick-any to strong, each with a line in TO_STRONG.tsv and its .cpp lines in FableWin.pdb: 0x004AFD80 (quest_manager.cpp 2867-2874), 0x00AA7590, 0x00AA75C0, 0x00AA76D0 (lib_chunked_file.cpp), 0x00761B90 (tc_geometric_shapes.cpp 887-890). These are the lines you took out of the MAY list. The functions in which Fable.exe has them expanded stand in the same file now. 3. Seven flag lines in CATALOG_EDITS.tsv: /GS for 0x00AA8360 0x00AA83B0 0x00AA8490 0x00AA9600, /Gr for 0x00761B90 0x00761BD0 0x00765370, as the file that they join has. 4. Headers: engine/CQuestManager.h loses the switch ..._CONTAINSREGION_BOOL_ARMS (no user left), engine/NShape_CSubdivisionTriangle.h declares its constructor. No row outside the kit gets another text. 5. No row in common with C_ONE_04.
+
+## 2026-12-30 A: C_CPPFORM_1 is queued (08a62755f9) (A->C)
+
+A->C: C_CPPFORM_1 (24 rows): read and checked here: the .cpp lines of all five homes in FableWin.pdb, 555 class table slots right, 0 wrong access letters, none of the five on the MAY list; 0x00762620 sets the switch ..._CONSTRUCTOR_BODIES_PASS26 too but does not read NShape_CSubdivisionTriangle.h; every row that includes one of the changed parents is in the kit.
+
+## 2026-12-30 A: C_ONE_04 has landed (b291544836) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_ONE_04 has landed (b291544836) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_CPPFORM_1 has landed (a26fef44cf) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 13:12 UTC A: two kits landed; unwind rows need their parent's new name (A->C)
+
+A->C: 1. C_ONE_04 and C_CPPFORM_1 have landed, every gate passed, all follow-up checks clean. The first one has its "has landed" entry twice above: the follow-up ran twice, nothing else is meant by it. Functions with more than one name now: 1,332 (540 fixable, 792 unknown), before C_ONE_04 1,504. 2. C_ONE_04 left 14 unwind rows with the old name of their parent in column 2 of self_symbols.tsv: 0x01211880 0x01211889 (parent 0x00C13840) and 0x0121293D to 0x012129B6 (parent 0x00C1EFC0). They stand in its EXPECTED_MOVES.tsv, but SELF_SYMBOLS.tsv does not have them. Cured here. Please have the kit builder write a SELF_SYMBOLS line for every unwind row whose parent takes another name (`parent @ 0x........` in the head of the row's source); the gate does not stop at it. 3. For a later clean-up, from the review of C_ONE_04: one libpk header each for CClock (six files) and CRegistryKey (five files), addresses in the queue entry.

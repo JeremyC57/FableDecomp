@@ -33,7 +33,7 @@ public:
     virtual ~CRegistryKey();                            // 0x00C739A0
     int Create(HKEY parent, const char* subKey, unsigned long access);   // 0x00C737D0
     void Attach(HKEY key);                              // 0x00C73820
-    int QueryDWORD(const char* name, unsigned long* value);   // 0x00C73830
+    int QueryDWord(const char* name, unsigned long* value);   // 0x00C73830
     HKEY m_hKey;                                        // +0x04
 };
 
@@ -62,7 +62,7 @@ int CDSoundAccelerationQuery::GetAccelerationLevel(const _GUID* deviceGuid)
     CRegistryKey mixerDefaults;
     unsigned long acceleration;
     if (!mixerDefaults.Create(deviceKey, "DirectSound\\Mixer Defaults", 0xF003F)
-        || !mixerDefaults.QueryDWORD("Acceleration", &acceleration) || acceleration == 0)
+        || !mixerDefaults.QueryDWord("Acceleration", &acceleration) || acceleration == 0)
         return 3;
     switch (acceleration) {
     case 8:
@@ -72,7 +72,7 @@ int CDSoundAccelerationQuery::GetAccelerationLevel(const _GUID* deviceGuid)
         unsigned long present;
         if (!presence.Create(deviceKey, "DirectSound\\Device Presence", 0xF003F))
             return 0;
-        if ((!presence.QueryDWORD("VxD", &present) || present == 0) && !presence.QueryDWORD("WDM", &present))
+        if ((!presence.QueryDWord("VxD", &present) || present == 0) && !presence.QueryDWord("WDM", &present))
             return 0;
         if (present != 1)
             return 0;

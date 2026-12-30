@@ -1,11 +1,7 @@
-// Leaf: ?ForwardToGlobalVirtual_00c16670@@YIXPAUT@@@Z
-// Name: ForwardToGlobalVirtual_00c16670 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ForwardToGlobalVirtual) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Dtor@@YIXPAUT@@@Z was a shared catalog label, also
-//   defined at 0x00C16680. Callers resolve through the alias table: they keep their spelling (?PoolAlloc@@YIPAXK@Z), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-struct T; struct Mgr { virtual void d0(); virtual void Unreg(T*); };
-extern Mgr* g_mgr;
-void __fastcall ForwardToGlobalVirtual_00c16670(T* self){ g_mgr->Unreg(self); }
+// PoolAlloc(unsigned long size) -- memory from the sound library's allocator
+// Leaf: ?PoolAlloc@@YIPAXK@Z
+// Name: descriptive (libpk has no PDB and no RTTI; GameCODA 2.10 SDK searched: no name), the spelling of the caller 0x00C28240.
+#include "engine/LHA_CAllocator.h"
+extern LHA::CAllocator* g_pSoundAllocator;                   // 0x0139C960, set by 0x00C16690
+
+void* __fastcall PoolAlloc(unsigned long size) { return g_pSoundAllocator->Malloc(size); }

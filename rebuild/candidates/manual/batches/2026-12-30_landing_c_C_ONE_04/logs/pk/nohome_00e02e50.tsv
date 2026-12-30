@@ -1,0 +1,10 @@
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??4CTimer@@QAEAAV0@J@Z
+??A?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEABVCDefString@@I@Z
+??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+?GetTime@CTimer@@QBEJXZ
+?begin@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEPBVCDefString@@XZ
+?size@?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QBEIXZ

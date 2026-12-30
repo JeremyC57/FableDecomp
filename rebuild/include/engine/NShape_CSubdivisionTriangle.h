@@ -5,7 +5,7 @@ namespace NShape {
 class CSubdivisionTriangle:public CClosedShapeBase {
 public:
 #ifdef FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
- CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts):CClosedShapeBase(owner,pnts){GetUpDirection();}
+ CSubdivisionTriangle(CTCShapeManager& owner,const std::vector<C3DVector>& pnts);       // tc_geometric_shapes.cpp 887-890
 #endif
  virtual ~CSubdivisionTriangle();
  virtual bool IsPosInShape(const C3DVector&)const;

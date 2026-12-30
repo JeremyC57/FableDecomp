@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10.cpp: 1 declarations added to the local model of CParticleUpdateParameters, which has a shared header
+NOTE	rebuild/src/compiled/00/c2/CInputEvent_GetKey_00c2d0f0.cpp: new local class CClock (no shared header)
+NOTE	rebuild/src/compiled/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c73820.cpp: new local class CRegistryKey (no shared header)
+NOTE	rebuild/tests/00/d8/NScriptCQHeroSoulsNostroScript_Main_00d87cb0_test.cpp: new local class CSUMMONED_CREATURE (no shared header)
+NOTE	rebuild/src/compiled/00/e0/NScriptCQTraderEscortScriptCDarkwoodAssassinSpawn_Main_00e02e50.cpp: 1 declarations added to the local model of CEntityScriptBase, which has a shared header
+NOTE	rebuild/tests/00/e3/CChunkCollectionIndicator_OnPredicateFail_00e32fe0_test.cpp: gains SHARED_HEADER_AVAILABLE CV_ArcheryCompetitionScript (engine/CV_ArcheryCompetitionScript.h)
+NOTE	rebuild/src/compiled/00/e5/CBSTeacher_LookForBook_00e57530.cpp: 1 declarations added to the local model of CV_BookCollectingScript, which has a shared header
+NOTE	rebuild/src/compiled/00/e5/CBSTeacher_LookForBook_00e57530.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RespawnFishermen_00e7f7f0.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/e7/CBountyHuntActivationChecker_RemoveFishermen_00e7fb80.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/e9/CVHeroDuelScript_WatchForHeroEnteringCave_00e9a270.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/ed/CTBBard_GetRandomSpeech_00ed99d0.cpp: 1 declarations added to the local model of CV_TalentlessBardScript, which has a shared header
+NOTE	rebuild/src/compiled/00/ed/CTBBard_GetRandomSpeech_00ed99d0.cpp: new local class NScript (no shared header)
+NOTE	rebuild/src/compiled/00/ef/CBenTestScriptsScript_FadeEntityOut_00efe9f0.cpp: new local class NScript (no shared header)

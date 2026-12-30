@@ -21,5 +21,5 @@ public:
 //   ("OBJECT_EATING_BOWL_NONSE"), 0x01221CC0 (FPS*3). Anniv360 Test PDB (third source): S_LDATA32 const long
 //   TIME_TO_LEAVE_BETWEEN_SPEAKING (internal linkage). Was g_scaled_013bb730.
 namespace {
-const long TIME_TO_LEAVE_BETWEEN_SPEAKING = CMainGameComponent::GetConstantFPS() * 3;    // 0x013BB730
+extern const long TIME_TO_LEAVE_BETWEEN_SPEAKING = CMainGameComponent::GetConstantFPS() * 3;    // 0x013BB730
 }

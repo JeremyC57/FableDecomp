@@ -1,0 +1,4 @@
+# leaf ?GetRandomSpawnPoint@CQ_MinionCampScript@NScript@@QAEXAAUCRetailList_CScriptThing@@AAVCScriptThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CRetailList_CScriptThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@CRetailList_CScriptThing@@QBEPAUCListNode_CScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CRetailList_CScriptThing@@QBEPAUCListNode_CScriptThing@@XZ

@@ -1,5 +1,5 @@
 // CWaveFormatExtensible::CWaveFormatExtensible(unsigned long rate, unsigned short channels, unsigned short bits) -- fill a WAVE_FORMAT_EXTENSIBLE PCM header: block align, byte rate, the 22-byte extension, valid bits, the speaker mask for 2 / 4 / 6 channels and the PCM sub-format GUID
-// Leaf: ??0CWaveFormatExtensible@@
+// Leaf: ??0CWaveFormatExtensible@@QAE@KGG@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C56EC0, length 159 bytes; `ret 0Ch`, returns `this` (a constructor).
 // Callees: none. Data: KSDATAFORMAT_SUBTYPE_PCM {00000001-0000-0010-8000-00AA00389B71} @ 0x012B8DC0 (copied as four dwords).
 // Caller: the OpenAL streaming source 0x00C57175 builds one on the stack as (44100, channels, 16).
@@ -9,13 +9,8 @@
 // Shape: the fields in WAVEFORMATEX fill order (tag, channels, rate, bits, cbSize, then block align and byte rate); VC
 // hoists the block-align product (signed `/ 8`: `cdq ; and edx,7`) and its store above the rest. Writing the block align
 // first, or the byte rate from a local, moves the +8 store.
-struct GUID {
-    unsigned long  Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char  Data4[8];
-};
-extern const GUID KSDATAFORMAT_SUBTYPE_PCM;        // 0x012B8DC0
+#include "engine/Win32Types.h"
+struct __declspec(uuid("00000001-0000-0010-8000-00aa00389b71")) KSDATAFORMAT_SUBTYPE_PCM;        // 0x012B8DC0
 
 struct CWaveFormatExtensible {
     unsigned short wFormatTag;                     // +0x00 (WAVE_FORMAT_EXTENSIBLE 0xFFFE)
@@ -47,5 +42,5 @@ CWaveFormatExtensible::CWaveFormatExtensible(unsigned long rate, unsigned short 
         dwChannelMask = 0x33;
     else if (channels == 6)
         dwChannelMask = 0x3F;
-    SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
+    SubFormat = __uuidof(KSDATAFORMAT_SUBTYPE_PCM);
 }

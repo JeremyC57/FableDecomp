@@ -1,0 +1,240 @@
+addr       parity           behav  name
+0066fab0   WARN STANDIN_LEAF _ScaleGlobalIntToInt64_0066fab0 (catalog ScaleGlobalIntToInt64; address-only name)
+0066fab0   RELOCATION_MATCH PASS   ScaleGlobalIntToInt64
+007b7a70   RELOCATION_MATCH PASS   FrameUpdate
+009e1c70   RELOCATION_MATCH PASS   GFGetFastSubFrameTimer
+00aa2110   RELOCATION_MATCH PASS   CalcBlendedBoneTransformation
+00be9150   MATCH            PASS   ~CWaterSeaGenerator
+00c0b180   RELOCATION_MATCH PASS   MultiplyMaskedParams
+00c16670   RELOCATION_MATCH PASS   PoolAlloc
+00c1c230   WARN RELOC_NAME: _CODA_EnvironmentRelease@4 -> 00c33990 labelled 'CUnprovenForwarder_00c33990'
+00c1c230   WARN RELOC_NAME: _CODA_ListenerRelease@4 -> 00c33820 labelled 'CUnprovenForwarder_00c33820'
+00c1c230   RELOCATION_MATCH PASS   ~CAudioResources
+00c20c50   RELOCATION_MATCH PASS   SetUserPitch
+00c20eb0   RELOCATION_MATCH PASS   Set2DPosition
+00c2a340   MATCH            PASS   FindTrack
+00c31970   MATCH            PASS   PKSerialiseCParser
+00c3a970   RELOCATION_MATCH PASS   CInterpolatedFloat
+00c3e890   RELOCATION_MATCH PASS   ProcessOutput
+00c44ab0   WARN RELOC_NAME: ?GetGain@CAudioParamBlock@@QBEMMG@Z -> 00c0b420 labelled 'CTarget::Apply'
+00c44ab0   RELOCATION_MATCH PASS   GetAdjustedVolume
+00c56ec0   RELOCATION_MATCH PASS   CWaveFormatExtensible
+00c5db30   MATCH            PASS   CDSoundAccelerationQuery
+00c62320   MATCH            PASS   CAmbientTrigger
+00c77780   MATCH            PASS   Create
+00c9cb60   MATCH            PASS   LACING_ADJUST
+00cb5180   RELOCATION_MATCH PASS   ImeUi_Initialize
+00cbbe50   RELOCATION_MATCH PASS   __insertion_sort
+00cd283c   RELOCATION_MATCH PASS   _Rb_tree_base
+00cd3604   RELOCATION_MATCH PASS   _M_create_node
+00cdb730   WARN STANDIN_LEAF ??1list_T_00cdb730@std@@QAE@XZ (catalog std::list<T_00cdb730>::~list; address-only name)
+00cdb730   RELOCATION_MATCH PASS   ~list
+00cdb7f0   MATCH            PASS   _Destroy
+00d34e80   RELOCATION_MATCH PASS   _M_clear
+00e32fe0   MATCH            PASS   UpdateGameScore
+00f079d0   MATCH            PASS   SwitchBanditAllegience
+0121ac70   RELOCATION_MATCH PASS   RIGHT_FORTY_FIVE_DEGREES_ORIENTATION
+0121adc0   RELOCATION_MATCH PASS   BACKWARDS_RIGHT_FORTY_FIVE_DEGREES_ORIENTATION
+01224c30   RELOCATION_MATCH PASS   g_scaled_0143e8c4
+00c6be60   WARN RELOC_NAME: ?macroFXGetITD@@YAIMM@Z -> 00c6bdc0 labelled '_global::GetFrequencyTableEntry'
+00c6be60   RELOCATION_MATCH PASS   SAL_CalcMacroFxGains
+0121293d   RELOCATION_MATCH PASS   Unwind@0121293d
+0121295e   RELOCATION_MATCH PASS   Unwind@0121295e
+0121297f   RELOCATION_MATCH PASS   Unwind@0121297f
+012129a0   RELOCATION_MATCH PASS   Unwind@012129a0
+
+WINS: 37
+  0066fab0 RELOCATION_MATCH math::_ScaleGlobalIntToInt64_0066fab0
+  007b7a70 RELOCATION_MATCH CTCOverheadDisplay::?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+  009e1c70 RELOCATION_MATCH _global::?GFGetFastSubFrameTimer@@YINXZ
+  00aa2110 RELOCATION_MATCH C3DAnimationManager::?CalcBlendedBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@0MABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+  00be9150 MATCH CWaterSeaGenerator::??1CWaterSeaGenerator@@QAE@XZ
+  00c0b180 RELOCATION_MATCH _global::?MultiplyMaskedParams@@YIMMPBUCRampedParam@@KK@Z
+  00c16670 RELOCATION_MATCH _global::?PoolAlloc@@YIPAXK@Z
+  00c1c230 RELOCATION_MATCH CAudioResources::??1CAudioResources@@QAE@XZ
+  00c20c50 RELOCATION_MATCH CSoundEvent::?SetUserPitch@CSoundEvent@@QAEXM@Z
+  00c20eb0 RELOCATION_MATCH CSoundEvent::?Set2DPosition@CSoundEvent@@QAEXM@Z
+  00c2a340 MATCH CGridCursorWorld::?FindTrack@CGridCursorWorld@@QAEPAUCSequenceTrack@@ABUCGridCellKey@@@Z
+  00c31970 MATCH PKSerialiseCParser::??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z
+  00c3a970 RELOCATION_MATCH CInterpolatedFloat::??0CInterpolatedFloat@@QAE@MM@Z
+  00c3e890 RELOCATION_MATCH CSalPlatform::?ProcessOutput@CSalPlatform@@QAEHXZ
+  00c44ab0 RELOCATION_MATCH CAmbientEmitter::?GetAdjustedVolume@CAmbientEmitter@@QAEMXZ
+  00c56ec0 RELOCATION_MATCH CWaveFormatExtensible::??0CWaveFormatExtensible@@QAE@KGG@Z
+  00c5db30 MATCH CDSoundAccelerationQuery::??0CDSoundAccelerationQuery@@QAE@XZ
+  00c62320 MATCH CAmbientTrigger::??0CAmbientTrigger@@QAE@K@Z
+  00c77780 MATCH CFloatReverbParameterTranslator::?Create@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbConstants@@@Z
+  00c9cb60 MATCH _global::@LACING_ADJUST@4
+  00cb5180 RELOCATION_MATCH _global::?ImeUi_Initialize@@YI_NPAUHWND__@@_N@Z
+  00cbbe50 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cd283c RELOCATION_MATCH std::_Rb_tree_base<std::pair<CCharString const, EScriptActiveStatus>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+  00cd3604 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Select1st<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>>::?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@ABU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@2@@Z
+  00cdb730 RELOCATION_MATCH std::??1list_T_00cdb730@std@@QAE@XZ
+  00cdb7f0 MATCH std::??$_Destroy@PAVCArenaRoundDef@@@std@@YIXPAVCArenaRoundDef@@0@Z
+  00d34e80 RELOCATION_MATCH std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>::?_M_clear@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEXXZ
+  00e32fe0 MATCH NScript::CV_ArcheryCompetitionScript::?UpdateGameScore@CV_ArcheryCompetitionScript@NScript@@QAEXXZ
+  00f079d0 MATCH NScript::CQ_AmbushTradersScript::CAT_BanditAlly::?SwitchBanditAllegience@CAT_BanditAlly@CQ_AmbushTradersScript@NScript@@AAEXXZ
+  0121ac70 RELOCATION_MATCH _static_init::_$E1
+  0121adc0 RELOCATION_MATCH _static_init::_$E1
+  01224c30 RELOCATION_MATCH _static_init::_$E1
+  00c6be60 RELOCATION_MATCH _global::?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z
+  0121293d RELOCATION_MATCH _global::Unwind@0121293d
+  0121295e RELOCATION_MATCH _global::Unwind@0121295e
+  0121297f RELOCATION_MATCH _global::Unwind@0121297f
+  012129a0 RELOCATION_MATCH _global::Unwind@012129a0
+addr       parity           behav  name
+007735d0   RELOCATION_MATCH PASS   GetAttitudeBuyPriceMultiplier
+009d86b0   RELOCATION_MATCH PASS   SetStack
+009e24b0   RELOCATION_MATCH PASS   GFRecalibrateFastSubFrameTimer
+00bc9d60   WARN STANDIN_LEAF ??0CStringOwner_00bc9d60@@QAE@XZ (catalog _unattributed::CStringOwner_00bc9d60; address-only name)
+00bc9d60   RELOCATION_MATCH PASS   CStringOwner_00bc9d60
+00becba0   RELOCATION_MATCH PASS   InitialiseCompositeSurfaces
+00c13840   RELOCATION_MATCH PASS   _Xlen
+00c16680   RELOCATION_MATCH PASS   PoolFree
+00c1e640   RELOCATION_MATCH PASS   Grow
+00c20c80   RELOCATION_MATCH PASS   SetUserGain
+00c25cb0   RELOCATION_MATCH PASS   Release
+00c2d0f0   MATCH            PASS   GetTime
+00c334f0   MATCH            PASS   CODA_Release
+00c3d090   RELOCATION_MATCH PASS   SetError
+00c40e20   MATCH            PASS   Process
+00c4bfc0   MATCH            PASS   GetAlignment
+00c59890   RELOCATION_MATCH PASS   CalcPitchLFO
+00c61be0   MATCH            PASS   Add
+00c6bdc0   WARN STANDIN_LEAF ?macroFXGetITD@@YAIMM@Z (catalog _global::GetFrequencyTableEntry; names another function)
+00c6bdc0   RELOCATION_MATCH PASS   GetFrequencyTableEntry
+00c8db10   RELOCATION_MATCH PASS   ogg_stream_packetout
+00ca6080   RELOCATION_MATCH PASS   NonDelegatingQueryInterface
+00cb72a0   RELOCATION_MATCH PASS   Add
+00cbc2b0   RELOCATION_MATCH PASS   __final_insertion_sort
+00cd2c3a   RELOCATION_MATCH PASS   _M_create_node
+00cd3640   RELOCATION_MATCH PASS   map
+00cdb790   MATCH            PASS   _Destroy
+00d15170   RELOCATION_MATCH PASS   operator=
+00d9ecf0   RELOCATION_MATCH PASS   SetTarget
+00e54c10   RELOCATION_MATCH PASS   _M_clear
+00f27d10   RELOCATION_MATCH PASS   _M_clear
+0121aca0   RELOCATION_MATCH PASS   LEFT_FORTY_FIVE_DEGREES_ORIENTATION
+0121adf0   RELOCATION_MATCH PASS   BACKWARDS_LEFT_FORTY_FIVE_DEGREES_ORIENTATION
+01224c40   RELOCATION_MATCH PASS   g_scaled_0143e8c0
+01211880   RELOCATION_MATCH PASS   Unwind@01211880
+01212948   RELOCATION_MATCH PASS   Unwind@01212948
+01212969   RELOCATION_MATCH PASS   Unwind@01212969
+0121298a   RELOCATION_MATCH PASS   Unwind@0121298a
+012129ab   RELOCATION_MATCH PASS   Unwind@012129ab
+
+WINS: 37
+  007735d0 RELOCATION_MATCH CTCShop::?GetAttitudeBuyPriceMultiplier@CTCShop@@QBEMXZ
+  009d86b0 RELOCATION_MATCH MicroThread::?SetStack@MicroThread@@YIXPAEK@Z
+  009e24b0 RELOCATION_MATCH _global::?GFRecalibrateFastSubFrameTimer@@YIXXZ
+  00bc9d60 RELOCATION_MATCH _unattributed::??0CStringOwner_00bc9d60@@QAE@XZ
+  00becba0 RELOCATION_MATCH CEngineInternalPrimitiveMorphInfo::?InitialiseCompositeSurfaces@CEngineInternalPrimitiveMorphInfo@@QAEXABV?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@@Z
+  00c13840 RELOCATION_MATCH std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>::?_Xlen@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@IBEXXZ
+  00c16680 RELOCATION_MATCH _global::?PoolFree@@YIXPAX@Z
+  00c1e640 RELOCATION_MATCH CPtrArray<CBlendEntry *>::?Grow@?$CPtrArray@PAUCBlendEntry@@@@QAEXK@Z
+  00c20c80 RELOCATION_MATCH CSoundEvent::?SetUserGain@CSoundEvent@@QAEXM@Z
+  00c25cb0 RELOCATION_MATCH CSampleRef::?Release@CSampleRef@@QAEXXZ
+  00c2d0f0 MATCH CClock::?GetTime@CClock@@QBEKXZ
+  00c334f0 MATCH _global::_CODA_Release@4
+  00c3d090 RELOCATION_MATCH CAudioSystem::?SetError@CAudioSystem@@QAEXJ@Z
+  00c40e20 MATCH CCodaEnvironment::?Process@CCodaEnvironment@@QAEXXZ
+  00c4bfc0 MATCH CRACBuffer::?GetAlignment@CRACBuffer@@QAEKXZ
+  00c59890 RELOCATION_MATCH CSalBaseVoice::?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z
+  00c61be0 MATCH CPKArray::?Add@CPKArray@@QAEXK@Z
+  00c6bdc0 RELOCATION_MATCH _global::?macroFXGetITD@@YAIMM@Z
+  00c8db10 RELOCATION_MATCH libogg::@ogg_stream_packetout@8
+  00ca6080 RELOCATION_MATCH CBaseVideoRenderer::?NonDelegatingQueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+  00cb72a0 RELOCATION_MATCH CStringKeyedRecordMap00cb72a0::?Add@CStringKeyedRecordMap00cb72a0@@QAEXABVCCharString@@ABUSKeyedRecordValue@@@Z
+  00cbc2b0 RELOCATION_MATCH std::??$__final_insertion_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+  00cd2c3a RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@2@ABU?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@2@@Z
+  00cd3640 RELOCATION_MATCH std::map<CCharString, EScriptActiveStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::??0?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE@XZ
+  00cdb790 MATCH std::??$_Destroy@PAVCConversation@@@std@@YIXPAVCConversation@@0@Z
+  00d15170 RELOCATION_MATCH NScript::CQ_BountyHuntScript::TeleportData::??4TeleportData@CQ_BountyHuntScript@NScript@@QAEAAU012@ABU012@@Z
+  00d9ecf0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_MinionGuard::?SetTarget@CMC_MinionGuard@CQ_MinionCampScript@NScript@@AAEXABVCScriptThing@@@Z
+  00e54c10 RELOCATION_MATCH std::vector<CConversation, std::allocator<CConversation>>::?_M_clear@?$vector@VCConversation@@V?$allocator@VCConversation@@@std@@@std@@IAEXXZ
+  00f27d10 RELOCATION_MATCH std::vector<CHeroSoulsWaveDef, std::allocator<CHeroSoulsWaveDef>>::?_M_clear@?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@IAEXXZ
+  0121aca0 RELOCATION_MATCH _static_init::_$E1
+  0121adf0 RELOCATION_MATCH _static_init::_$E1
+  01224c40 RELOCATION_MATCH _static_init::_$E1
+  01211880 RELOCATION_MATCH _global::Unwind@01211880
+  01212948 RELOCATION_MATCH _global::Unwind@01212948
+  01212969 RELOCATION_MATCH _global::Unwind@01212969
+  0121298a RELOCATION_MATCH _global::Unwind@0121298a
+  012129ab RELOCATION_MATCH _global::Unwind@012129ab
+addr       parity           behav  name
+00773790   RELOCATION_MATCH PASS   GetAttitudeSellPriceMultiplier
+009d87f0   RELOCATION_MATCH PASS   SwitchToMicroThread
+00aa0fa0   RELOCATION_MATCH PASS   CalcBoneTransformation
+00be9140   MATCH            PASS   CWaterSeaGenerator
+00bf67f0   MATCH            PASS   InvalidateEdge
+00c14080   RELOCATION_MATCH PASS   _Insert_n
+00c16690   RELOCATION_MATCH PASS   StoreSoundAllocator_00c16690
+00c1efc0   RELOCATION_MATCH PASS   Create
+00c20e50   RELOCATION_MATCH PASS   Set3DPosition
+00c2a210   RELOCATION_MATCH PASS   AsyncThreadProc
+00c30840   RELOCATION_MATCH PASS   AddError
+00c37970   RELOCATION_MATCH PASS   sub_00c37970
+00c3e760   RELOCATION_MATCH PASS   ReadyToProcess
+00c40f50   RELOCATION_MATCH PASS   sal_gainToLevel
+00c4c030   MATCH            PASS   IsAligned
+00c5ab50   RELOCATION_MATCH PASS   CalcMultiFuncLFO
+00c62150   MATCH            PASS   GetHandleTable
+00c73820   MATCH            PASS   Attach
+00c8db20   RELOCATION_MATCH PASS   ogg_stream_packetpeek
+00ca8090   MATCH            PASS   CompleteConnect
+00cb7d60   RELOCATION_MATCH PASS   IsEntityScriptBound
+00cd237a   RELOCATION_MATCH PASS   pair
+00cd2d37   RELOCATION_MATCH PASS   _Rb_tree
+00cdb530   WARN STANDIN_LEAF ??1list_T_00cdb530@std@@QAE@XZ (catalog std::list<T_00cdb530>::~list; address-only name)
+00cdb530   RELOCATION_MATCH PASS   ~list
+00cdb7c0   MATCH            PASS   _Destroy
+00d18c50   RELOCATION_MATCH PASS   TeleportData
+00df2090   MATCH            PASS   FollowHero
+00e7fb80   RELOCATION_MATCH PASS   RemoveFishermen
+00f2d1c0   RELOCATION_MATCH PASS   _M_clear
+0121ad80   RELOCATION_MATCH PASS   BACKWARDS_FORTY_FIVE_DEGREES_ORIENTATION
+0121f630   RELOCATION_MATCH PASS   COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD
+00bed440   RELOCATION_MATCH PASS   CCompositeSurfaceInfo
+01211889   RELOCATION_MATCH PASS   Unwind@01211889
+01212953   RELOCATION_MATCH PASS   Unwind@01212953
+01212974   RELOCATION_MATCH PASS   Unwind@01212974
+01212995   RELOCATION_MATCH PASS   Unwind@01212995
+012129b6   RELOCATION_MATCH PASS   Unwind@012129b6
+
+WINS: 37
+  00773790 RELOCATION_MATCH CTCShop::?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ
+  009d87f0 RELOCATION_MATCH MicroThread::?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z
+  00aa0fa0 RELOCATION_MATCH C3DAnimationManager::?CalcBoneTransformation@C3DAnimationManager@@QAEXABVC3DAnimationBlendState@@ABVC3DMesh2@@KAAVCMatrix3x4@@AAVC3DVector@@@Z
+  00be9140 MATCH CWaterSeaGenerator::??0CWaterSeaGenerator@@QAE@XZ
+  00bf67f0 MATCH CLandscapeBackgroundTreeNode::?InvalidateEdge@CLandscapeBackgroundTreeNode@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
+  00c14080 RELOCATION_MATCH std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>::?_Insert_n@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@QAEXPAPAUPKCStreamRequest@@IABQAU3@@Z
+  00c16690 RELOCATION_MATCH _global::?StoreSoundAllocator_00c16690@@YIXPAVCAllocator@LHA@@@Z
+  00c1efc0 RELOCATION_MATCH CFactory::?Create@CFactory@@SIPAUCItem@@KPAU2@@Z
+  00c20e50 RELOCATION_MATCH CSoundEvent::?Set3DPosition@CSoundEvent@@QAEXABUCSoundPosition@@@Z
+  00c2a210 RELOCATION_MATCH _global::?AsyncThreadProc@@YGKPAX@Z
+  00c30840 RELOCATION_MATCH CLoadLog::?AddError@CLoadLog@@QAEAAVCString@@XZ
+  00c37970 RELOCATION_MATCH _unattributed::?Visit@CAmbientSourceUpdateVisitor@@UAEXPAVCAmbientSource@@@Z
+  00c3e760 RELOCATION_MATCH CSalPlatform::?ReadyToProcess@CSalPlatform@@QAE_NXZ
+  00c40f50 RELOCATION_MATCH _global::?sal_gainToLevel@@YAHM@Z
+  00c4c030 MATCH CRACBuffer::?IsAligned@CRACBuffer@@QBE_NXZ
+  00c5ab50 RELOCATION_MATCH CSalSwBaseVoice::?CalcMultiFuncLFO@CSalSwBaseVoice@@AAEXPBU_CMULTIFUNCLFO@@@Z
+  00c62150 MATCH CAmbientChannel::?GetHandleTable@CAmbientChannel@@QAEPAVCHandleTable@@PAVCAmbientSource@@@Z
+  00c73820 MATCH CRegistryKey::?Attach@CRegistryKey@@QAEXPAUHKEY__@@@Z
+  00c8db20 RELOCATION_MATCH libogg::@ogg_stream_packetpeek@8
+  00ca8090 MATCH CBasePin::?CompleteConnect@CBasePin@@UAEJPAUIPin@@@Z
+  00cb7d60 RELOCATION_MATCH CScriptBase::?IsEntityScriptBound@CScriptBase@@QBE_NABVCCharString@@@Z
+  00cd237a RELOCATION_MATCH std::pair<CCharString const, EScriptActiveStatus>::??0?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@QAE@ABU01@@Z
+  00cd2d37 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+  00cdb530 RELOCATION_MATCH std::??1list_T_00cdb530@std@@QAE@XZ
+  00cdb7c0 MATCH std::??$_Destroy@PAVCFireHeartPatternDef@@@std@@YIXPAVCFireHeartPatternDef@@0@Z
+  00d18c50 RELOCATION_MATCH NScript::CQ_BountyHuntScript::TeleportData::??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z
+  00df2090 MATCH NScript::CQ_SummoningTheShipScript::CSTS_BriarRose::?FollowHero@CSTS_BriarRose@CQ_SummoningTheShipScript@NScript@@AAEX_N@Z
+  00e7fb80 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::?RemoveFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
+  00f2d1c0 RELOCATION_MATCH std::vector<CFeatDef, std::allocator<CFeatDef>>::?_M_clear@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@IAEXXZ
+  0121ad80 RELOCATION_MATCH _static_init::_$E1
+  0121f630 RELOCATION_MATCH _static_init::_$E1
+  00bed440 RELOCATION_MATCH CCompositeSurfaceInfo::??0CCompositeSurfaceInfo@@QAE@XZ
+  01211889 RELOCATION_MATCH _global::Unwind@01211889
+  01212953 RELOCATION_MATCH _global::Unwind@01212953
+  01212974 RELOCATION_MATCH _global::Unwind@01212974
+  01212995 RELOCATION_MATCH _global::Unwind@01212995
+  012129b6 RELOCATION_MATCH _global::Unwind@012129b6

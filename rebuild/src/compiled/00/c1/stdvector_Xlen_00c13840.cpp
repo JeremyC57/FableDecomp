@@ -1,6 +1,6 @@
 // std::vector::_Xlen() const -- VC7.1 Dinkumware vector's length-overflow thrower: `throw length_error("vector<T> too long")` (the message becomes a std::string temporary, the logic_error base copies it into its _Str)
 // Bounds: int3-after-noreturn row, landed against the N+1 span: int3-after-noreturn: every instruction matches (relocations masked); VC7.1 emits the 0xCC after the final `call _CxxThrowException` that the chunk cutter stripped, land against the N+1 span
-// Leaf: ?_Xlen@?$vector@PAUPKCRequest_00c14560@@V?$allocator@PAUPKCRequest_00c14560@@@std@@@std@@QBEXXZ
+// Leaf: ?_Xlen@?$vector@PAUPKCStreamRequest@@V?$allocator@PAUPKCStreamRequest@@@std@@@std@@IBEXXZ
 // Flags: /EHsc /MD
 // Toolset: rtm-vs2003 (the genuine VS .NET 2003 Vc7/include set, SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1), as the landed
 //   libpk rows 0x00C28DC0 and 0x00C28E50.
@@ -21,7 +21,7 @@
 namespace std {
 template<class _Ty, class _Ax = allocator<_Ty> > class vector {
 public:
-    void _Xlen() const;
+    protected: void _Xlen() const; public:
     _Ax _Alval;                                                          // +0x00
     _Ty* _Myfirst;                                                       // +0x04
     _Ty* _Mylast;                                                        // +0x08
@@ -34,5 +34,5 @@ template<class _Ty, class _Ax> void vector<_Ty, _Ax>::_Xlen() const
 }
 }
 
-struct PKCRequest_00c14560;
-template class std::vector<PKCRequest_00c14560*>;
+struct PKCStreamRequest;
+template class std::vector<PKCStreamRequest*>;

@@ -1,0 +1,297 @@
+# 1. who calls the five in FableWin.exe, with the number of the caller in its debug object (first user = lowest number)
+SubdivisionTriangle ctor [('tc_geometric_shapes.obj', 63, 'NShape::CBasicShape::UpdateSubdivisions')]
+ContainsRegion [('quest_manager.obj', 121, 'CQuestManager::IsRegionValidInRegionLockingMode'), ('quest_manager.obj', 124, 'CQuestManager::IsRegionStartOfRegionLockingMode'), ('quest_manager.obj', 125, 'CQuestManager::IsActiveQuestInRegion')]
+ChunkedFileChunk dtor [('lib_chunked_file.obj', 16, "CChunkedFileChunk::`scalar deleting destructor'"), ('lib_chunked_file.obj', 30, 'CChunkedFileSuperChunk::~CChunkedFileSuperChunk'), ('lib_chunked_file.obj', 64, 'CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk')]
+ChunkedFileChunk ctor [('lib_chunked_file.obj', 27, 'CChunkedFileSuperChunk::CChunkedFileSuperChunk'), ('lib_chunked_file.obj', 29, 'CChunkedFileSuperChunk::CChunkedFileSuperChunk'), ('lib_chunked_file.obj', 62, 'CChunkedFileRawDataChunk::CChunkedFileRawDataChunk')]
+RawDataChunk ctor [('lib_chunked_file.obj', 56, 'CChunkedFileSuperChunk::ReadFromFile'), ('lib_chunked_file.obj', 70, 'CChunkedFileRawDataChunk::CreateNewInstance')]
+# 2. Fable.exe: rows of three stretches; every row not listed has a line of the .cpp file
+== 75fd00-763b00
+    00760760 no match NShape_GetFirstPointThatBreaksConvexity_00760760.cpp ?GetFirstPointThatBreaksConvexity@NShape@@YI
+    00763a10 NOT CPP lib_counted_pointer.hpp 121-121 CCountedPointer<NShape::CShape>::DeleteData
+    00763a20 NOT CPP lib_counted_pointer.hpp 121-121 CCountedPointer<NShape::CSubdivisionTriangle>::DeleteData
+rows 51 with .cpp line 48
+== aa7500-aa8e00
+    00aa7760 no match CChunkedFileRawDataChunk_SetData_00aa7760.cpp ?SetData@
+    00aa7ea0 no match CChunkedFileSuperChunk_CountSubChunksOfType_00aa7ea0.cpp CountSubChunksOfType
+    00aa8d10 no match CChunkedFileLoader_ScalarDeletingDestructor_00aa8d10.cpp ??_GCChunkedFileLoader@@UAEPAXI@Z
+    00aa8d30 NOT CPP no lines CChunkedFileSaver::`scalar deleting destructor'
+    00aa8d50 no match CChunkedFileChunk_ScalarDeletingDestructor_00aa8d50.cpp ??_GCChunkedFileChunk@@UAEPAXI@Z
+    00aa8d80 no match CChunkedFileRawDataChunk_scalardeletingdestructor_00aa8d80.c ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+rows 48 with .cpp line 42
+== 4af000-4b65d0
+    004af000 NOT CPP lib_code_section_manager.hpp 21-21 CCodeSectionManager::LoadSectionLongName
+    004af220 no match DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfost ?_Dest_val_CSymbolInfo___@SymPair@@QAEXXZ
+    004af240 NOT CPP no lines CQuestManager::CQuestCard::~CQuestCard
+    004b02f0 no match CQuestManager_RemoveAvailableQuestCardType_004b02f0.cpp -
+    004b0540 no match CQuestManager_GetActiveExclusiveQuestName_004b0540.cpp -
+    004b1110 no match CQuestManager_IsBetweenQuestStartAndFinishScreensIgnoringVig -
+    004b1340 no match CQuestManager_IsActiveQuestBetweenQuestStartAndFinishScreens ?IsActiveQuestBetweenQuestStartAndFinishScreensInRegion@CQuestManager@@QAE_NABVCCharString@@@Z
+    004b1450 no match CQuestManager_GetFullSectionNameForThing_004b1450.cpp -
+    004b14f0 no match CManager_RemoveThingActionParam_004b14f0.cpp -
+    004b1670 no match CManager_AddQuestCardEntry_004b1670.cpp AddQuestCardEntry
+    004b65c0 NOT CPP no lines NQuestManager::CRuntimeQuestPersistence::CPersistInfo::~CPersistInfo
+rows 112 with .cpp line 101
+# 3. rows of the three objects by address in Fable.exe: number in the debug object, source line, name
+===== tc_geometric_shapes.obj
+0075fe30 376 tc_geometric_shapes.cpp 63-72 NShape::CIsPointFinalLinkInTriangleWithMatchingCirculation::operator()
+0075ff00 8 tc_geometric_shapes.cpp 347-357 NShape::IsVectorBetween2OthersInThePlane
+0075ffe0 40 tc_geometric_shapes.cpp 635-650 CTCShapeManager::EditorDrawPreparePrimitivesForRendering
+00760000 88 tc_geometric_shapes.cpp 1257-1259 NShape::CTrack::GetBestCameraPosition
+00760020 1 tc_geometric_shapes.cpp 82-128 NShape::IsLineIntersectingWithOthersInList
+00760190 2 tc_geometric_shapes.cpp 132-185 NShape::IsTriangleWithPointsInside
+007602f0 7 tc_geometric_shapes.cpp 303-343 NShape::IsShapeConvex
+00760870 31 tc_geometric_shapes.cpp 447-461 CTCShapeManager::IsPosInAnyShape
+00760910 32 tc_geometric_shapes.cpp 465-477 CTCShapeManager::GetPrincipalVector
+00760990 35 tc_geometric_shapes.cpp 497-537 CTCShapeManager::FrameUpdate
+00760a70 72 tc_geometric_shapes.cpp 900-920 NShape::CSubdivisionTriangle::GetUpDirection
+00760bc0 73 tc_geometric_shapes.cpp 925-952 NShape::CShape::GetBounds
+00760c40 86 tc_geometric_shapes.cpp 1195-1227 NShape::CTrack::GetTrackPosAtLengthFraction
+00760da0 87 tc_geometric_shapes.cpp 1231-1253 NShape::CTrack::GetTrackPosNearest
+00760e70 89 tc_geometric_shapes.cpp 1263-1335 NShape::CTrack::GetMinDistanceToTrack
+007610d0 96 tc_geometric_shapes.cpp 1374-1398 NShape::CSubdivisionTriangle::IsPosInShape
+007611c0 97 tc_geometric_shapes.cpp 1403-1415 NShape::CBasicShape::IsPosInShape
+00761200 102 tc_geometric_shapes.cpp 1486-1497 NShape::CShape::UpdateDisplacePoints
+00761280 76 tc_geometric_shapes.cpp 1064-1087 NShape::DrawPrimitiveLineOverLandscape
+00761560 77 tc_geometric_shapes.cpp 1092-1117 NShape::CClosedShapeBase::EditorDrawPreparePrimitivesForRendering
+00761620 83 tc_geometric_shapes.cpp 1142-1171 NShape::CTrack::EditorDrawPreparePrimitivesForRendering
+00761740 84 tc_geometric_shapes.cpp 1175-1182 NShape::CTrack::IsPosInShape
+007617a0 90 tc_geometric_shapes.cpp 1340-1369 NShape::CShape::EditorDrawHighlightPoints
+00761980 39 tc_geometric_shapes.cpp 606-631 CTCShapeManager::DrawShapes
+00761b10 41 tc_geometric_shapes.cpp 654-662 CTCShapeManager::DrawPreparePrimitivesForRendering
+00761b50 34 tc_geometric_shapes.cpp 481-493 CTCShapeManager::GetBestTrack
+00761b90 69 tc_geometric_shapes.cpp 887-890 NShape::CSubdivisionTriangle::CSubdivisionTriangle
+00761bd0 71 tc_geometric_shapes.cpp 894-896 NShape::CSubdivisionTriangle::~CSubdivisionTriangle
+00761c00 74 tc_geometric_shapes.cpp 956-994 NShape::CShape::OnSerialise
+00761f40 78 tc_geometric_shapes.cpp 1122-1138 NShape::CTrack::CTrack
+00762010 101 tc_geometric_shapes.cpp 1451-1482 NShape::CShape::UpdateDeletePoint
+00762090 11 tc_geometric_shapes.cpp 418-421 CTCShapeManager::CTCShapeManager
+00762110 23 tc_geometric_shapes.cpp 425-428 CTCShapeManager::~CTCShapeManager
+007621c0 100 tc_geometric_shapes.cpp 1420-1447 NShape::CShape::UpdateSelectedPoint
+007622c0 103 tc_geometric_shapes.cpp 1501-1540 NShape::CShape::UpdateSplit
+00762440 51 tc_geometric_shapes.cpp 833-835 NShape::CBasicShape::CBasicShape
+00762480 62 tc_geometric_shapes.cpp 839-841 NShape::CBasicShape::~CBasicShape
+007624e0 10 tc_geometric_shapes.cpp 395-412 CTCShapeManager::GetInstantiationFromEnum
+00762580 49 tc_geometric_shapes.cpp 796-810 CTCShapeManager::AddNewShape
+00762620 75 tc_geometric_shapes.cpp 998-1059 NShape::CShape::StatOnSerialise
+00762ab0 29 tc_geometric_shapes.cpp 432-443 CTCShapeManager::InitialiseFrom
+00762ba0 36 tc_geometric_shapes.cpp 541-590 CTCShapeManager::OnSerialise
+00762d80 43 tc_geometric_shapes.cpp 700-719 CTCShapeManager::EditUpdateDelete
+00762e10 46 tc_geometric_shapes.cpp 723-754 CTCShapeManager::EditUpdateDisplacement
+00762f50 47 tc_geometric_shapes.cpp 758-773 CTCShapeManager::EditUpdateSplit
+00762fd0 48 tc_geometric_shapes.cpp 777-792 CTCShapeManager::EditUpdateSnapPointToPos
+00763060 3 tc_geometric_shapes.cpp 189-293 NShape::FractureShape
+007634e0 63 tc_geometric_shapes.cpp 845-882 NShape::CBasicShape::UpdateSubdivisions
+00763a10 220 lib_counted_pointer.hpp 121-121 CCountedPointer<NShape::CShape>::DeleteData
+00763a20 236 lib_counted_pointer.hpp 121-121 CCountedPointer<NShape::CSubdivisionTriangle>::DeleteData
+00763d30 455 lib_counted_pointer.hpp 167-185 CCountedPointer<NShape::CShape>::ShareData
+00764180 466 lib_counted_pointer.hpp 167-185 CCountedPointer<NShape::CSubdivisionTriangle>::ShareData
+007642c0 151 lib_counted_pointer.hpp 86-98 CCountedPointer<NShape::CShape>::Reset
+00764400 437 lib_counted_pointer.hpp 77-77 CCountedPointer<NShape::CShape>::operator=
+00764f60 56 tc_geometric_shapes.hpp 57-57 NShape::CShape::UpdateSubdivisions
+00764f70 58 tc_geometric_shapes.hpp 35-35 NShape::CShape::~CShape
+00765040 52 tc_geometric_shapes.hpp 78-78 NShape::CClosedShapeBase::GetType
+00765050 59 tc_geometric_shapes.hpp 81-81 NShape::CClosedShapeBase::~CClosedShapeBase
+00765080 60 no lines NShape::CClosedShapeBase::`scalar deleting destructor'
+007650c0 79 tc_geometric_shapes.hpp 120-120 NShape::CTrack::GetType
+007650d0 81 no lines NShape::CTrack::`scalar deleting destructor'
+00765370 70 no lines NShape::CSubdivisionTriangle::`scalar deleting destructor'
+00765610 12 tc_geometric_shapes.hpp 147-147 CTCShapeManager::GetInterfaceType
+00765620 13 tc_geometric_shapes.hpp 147-147 CTCShapeManager::GetClassTypeName
+00765640 14 tc_geometric_shapes.hpp 153-153 CTCShapeManager::IsComponentSerialisable
+00765650 15 tc_geometric_shapes.hpp 158-158 CTCShapeManager::HasFrameUpdate
+00765810 16 no lines CTCShapeManager::`scalar deleting destructor'
+00765b10 61 no lines NShape::CBasicShape::`scalar deleting destructor'
+00765c80 160 vector 976-998 std::vector<std::vector<C3DVector,std::allocator<C3DVector> >,std::allocator<std::vector<C
+===== lib_chunked_file.obj
+00aa7510 1 lib_chunked_file.cpp 14-18 CChunkedFileLoader::CChunkedFileLoader
+00aa7540 3 lib_chunked_file.cpp 24-25 CChunkedFileLoader::~CChunkedFileLoader
+00aa7550 6 lib_chunked_file.cpp 77-80 CChunkedFileSaver::CChunkedFileSaver
+00aa7580 8 lib_chunked_file.cpp 86-87 CChunkedFileSaver::~CChunkedFileSaver
+00aa7590 15 lib_chunked_file.cpp 161-164 CChunkedFileChunk::CChunkedFileChunk
+00aa75c0 17 lib_chunked_file.cpp 170-171 CChunkedFileChunk::~CChunkedFileChunk
+00aa75d0 18 lib_chunked_file.cpp 177-179 CChunkedFileChunk::GetChunkDescription
+00aa75f0 19 lib_chunked_file.cpp 185-187 CChunkedFileChunk::GetChunkInfo
+00aa7610 20 lib_chunked_file.cpp 193-195 CChunkedFileChunk::IsUnknownType
+00aa7620 21 lib_chunked_file.cpp 201-203 CChunkedFileChunk::IsSuperChunk
+00aa7630 22 lib_chunked_file.cpp 209-212 CChunkedFileChunk::GetAsSuperChunk
+00aa7640 23 lib_chunked_file.cpp 218-221 CChunkedFileChunk::GetAsSuperChunk
+00aa7690 26 lib_chunked_file.cpp 261-263 CChunkedFileChunk::InitNewInstance
+00aa76a0 31 lib_chunked_file.cpp 298-300 CChunkedFileSuperChunk::IsSuperChunk
+00aa76b0 32 lib_chunked_file.cpp 306-308 CChunkedFileSuperChunk::GetAsSuperChunk
+00aa76c0 33 lib_chunked_file.cpp 314-316 CChunkedFileSuperChunk::GetAsSuperChunk
+00aa76d0 62 lib_chunked_file.cpp 655-658 CChunkedFileRawDataChunk::CChunkedFileRawDataChunk
+00aa7710 64 lib_chunked_file.cpp 664-666 CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk
+00aa7740 65 lib_chunked_file.cpp 673-675 CChunkedFileRawDataChunk::IsUnknownType
+00aa77a0 68 lib_chunked_file.cpp 701-706 CChunkedFileRawDataChunk::ReadFromFile
+00aa7830 69 lib_chunked_file.cpp 712-714 CChunkedFileRawDataChunk::WriteToFile
+00aa7850 70 lib_chunked_file.cpp 720-722 CChunkedFileRawDataChunk::CreateNewInstance
+00aa78c0 58 lib_chunked_file.cpp 599-621 CChunkedFileSuperChunk::WriteToFile
+00aa7950 61 lib_chunked_file.cpp 636-646 CChunkedFileSuperChunk::FindRegisteredSubChunkType
+00aa79c0 4 lib_chunked_file.cpp 31-68 CChunkedFileLoader::LoadChunkedFile
+00aa7c70 9 lib_chunked_file.cpp 93-134 CChunkedFileSaver::SaveChunkedFile
+00aa7db0 12 lib_chunked_file.cpp 144-145 CChunkedFile::CChunkedFile
+00aa7df0 14 lib_chunked_file.cpp 149-150 CChunkedFile::~CChunkedFile
+00aa7f40 50 lib_chunked_file.cpp 420-431 CChunkedFileSuperChunk::FindFirstSubChunkOfType
+00aa7ff0 51 lib_chunked_file.cpp 437-465 CChunkedFileSuperChunk::FindNextSubChunkOfType
+00aa80e0 52 lib_chunked_file.cpp 471-482 CChunkedFileSuperChunk::FindFirstSubChunkOfType
+00aa8190 53 lib_chunked_file.cpp 488-516 CChunkedFileSuperChunk::FindNextSubChunkOfType
+00aa8280 35 lib_chunked_file.cpp 333-344 CChunkedFileSuperChunk::RemoveSubChunk
+00aa82c0 44 lib_chunked_file.cpp 350-361 CChunkedFileSuperChunk::RemoveSubChunksOfType
+00aa8360 27 lib_chunked_file.cpp 276-277 CChunkedFileSuperChunk::CChunkedFileSuperChunk
+00aa83b0 29 lib_chunked_file.cpp 283-284 CChunkedFileSuperChunk::CChunkedFileSuperChunk
+00aa8400 45 lib_chunked_file.cpp 367-373 CChunkedFileSuperChunk::RemoveAllSubChunks
+00aa8460 59 lib_chunked_file.cpp 627-630 CChunkedFileSuperChunk::InitNewInstance
+00aa8490 30 lib_chunked_file.cpp 290-292 CChunkedFileSuperChunk::~CChunkedFileSuperChunk
+00aa84f0 34 lib_chunked_file.cpp 322-327 CChunkedFileSuperChunk::AddSubChunk
+00aa87e0 55 lib_chunked_file.cpp 540-543 CChunkedFileSuperChunk::RegisterSubChunkType
+00aa8830 56 lib_chunked_file.cpp 549-593 CChunkedFileSuperChunk::ReadFromFile
+00aa8d30 7 no lines CChunkedFileSaver::`scalar deleting destructor'
+00aa9190 13 no lines CChunkedFile::`scalar deleting destructor'
+00aa9330 77 vector 709-743 std::vector<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer<CChunkedFile
+00aa9600 28 no lines CChunkedFileSuperChunk::`scalar deleting destructor'
+===== quest_manager.obj
+004af000 202 lib_code_section_manager.hpp 21-21 CCodeSectionManager::LoadSectionLongName
+004af240 54 no lines CQuestManager::CQuestCard::~CQuestCard
+004af270 109 quest_manager.cpp 1128-1131 CQuestManager::PrepareQuestsWhenFinalQuestIsCompleted
+004af280 111 quest_manager.cpp 1159-1162 CQuestManager::IsQuestFailed
+004af290 117 quest_manager.cpp 1220-1226 CQuestManager::IsBetweenQuestStartAndFinishScreens
+004af300 8 quest_manager.cpp 97-101 CQuestManager::ActivateFeat
+004af350 129 quest_manager.cpp 1463-1471 CQuestManager::GetDayOrNightOnlyStringFromFullSectionName
+004af3c0 151 quest_manager.cpp 1839-1846 CQuestManager::GetRegisteredQuestFromIndex
+004af3f0 198 quest_manager.cpp 2361-2365 CQuestManager::SetExpressionPerformed
+004af450 232 quest_manager.cpp 2814-2828 NQuestManager::CRuntimeQuestPersistence::SaveToGameStateScript
+004af560 18 quest_manager.cpp 216-231 CQuestManager::IsQuestCardActive
+004af5b0 88 quest_manager.cpp 899-910 CQuestManager::GetActiveQuestFromScriptName
+004af610 113 quest_manager.cpp 1178-1188 CQuestManager::IsQuestActive
+004af670 143 quest_manager.cpp 1677-1687 CQuestManager::GetAvailableQuestCardDefNameFromScriptName
+004af6d0 148 quest_manager.cpp 1809-1819 CQuestManager::SetQuestWorldMapOffset
+004af740 150 quest_manager.cpp 1823-1835 CQuestManager::GetIndexFromRegisteredQuest
+004af7a0 154 quest_manager.cpp 1883-1893 CQuestManager::GetBoast
+004af810 155 quest_manager.cpp 1897-1907 CQuestManager::IsBoastTaken
+004af880 167 quest_manager.cpp 2007-2019 CQuestManager::SetBoastAsFailed
+004af8f0 168 quest_manager.cpp 2023-2035 CQuestManager::SetBoastAsCompleted
+004af960 172 quest_manager.cpp 2057-2069 CQuestManager::SetObjectiveAsCompleted
+004af990 177 quest_manager.cpp 2073-2085 CQuestManager::SetObjectiveAsFailed
+004af9c0 178 quest_manager.cpp 2089-2103 CQuestManager::AreAllBoastsProcessed
+004afa10 209 quest_manager.cpp 2531-2550 CQuestManager::GetMasterScriptDataForScript
+004afa60 210 quest_manager.cpp 2554-2573 CQuestManager::OnActivateEntity
+004afb00 212 quest_manager.cpp 2577-2596 CQuestManager::OnDeactivateEntity
+004afbb0 213 quest_manager.cpp 2600-2614 CQuestManager::OnEntityInterrupted
+004afc00 214 quest_manager.cpp 2618-2627 CQuestManager::OnRegionLoaded
+004afc30 215 quest_manager.cpp 2631-2640 CQuestManager::OnRegionUnloaded
+004afc60 217 quest_manager.cpp 2664-2674 CQuestManager::IsCreatureGenerationEnabled
+004afca0 218 quest_manager.cpp 2678-2709 CQuestManager::ResetPositionOfAllQuestCards
+004afd80 237 quest_manager.cpp 2867-2874 CQuestManager::CActiveQuest::ContainsRegion
+004afdb0 96 quest_manager.cpp 976-979 CQuestManager::RemoveAllAvailableQuestCards
+004afdd0 125 quest_manager.cpp 1379-1390 CQuestManager::IsActiveQuestInRegion
+004afe20 161 quest_manager.cpp 1961-1995 CQuestManager::RemoveBoast
+004aff80 166 quest_manager.cpp 1999-2003 CQuestManager::RemoveAllBoasts
+004affa0 192 quest_manager.cpp 2247-2261 CQuestManager::RemoveBoastsForScript
+004b0030 193 quest_manager.cpp 2265-2279 CQuestManager::RemoveAcceptedBoastsForScript
+004b00c0 112 quest_manager.cpp 1166-1174 CQuestManager::IsQuestRegistered
+004b0160 120 quest_manager.cpp 1267-1284 CQuestManager::OnQuestFinishScreenDisplayed
+004b01b0 121 quest_manager.cpp 1288-1339 CQuestManager::IsRegionValidInRegionLockingMode
+004b0310 234 quest_manager.cpp 2850-2851 CQuestManager::CActiveQuest::CActiveQuest
+004b05c0 28 quest_manager.cpp 305-350 CQuestManager::TransferBoasts
+004b0a30 72 quest_manager.cpp 701-703 CQuestManager::AddPendingQuestToDeactivate
+004b0aa0 85 quest_manager.cpp 786-822 CQuestManager::RemoveActiveQuestCard
+004b0b90 86 quest_manager.cpp 826-873 CQuestManager::RemoveActiveQuestCardAndMakeAvailableAgain
+004b0c80 87 quest_manager.cpp 877-895 CQuestManager::GetActiveQuestCardFromScriptName
+004b0d30 89 quest_manager.cpp 914-942 CQuestManager::SetQuestCardObjective
+004b0e50 92 quest_manager.cpp 946-957 CQuestManager::SetQuestCardGoldReward
+004b0eb0 94 quest_manager.cpp 961-972 CQuestManager::SetQuestCardRenownReward
+004b0f10 107 quest_manager.cpp 1099-1124 CQuestManager::PrepareQuestsWhenFinalQuestIsActivated
+004b0fc0 110 quest_manager.cpp 1135-1155 CQuestManager::IsQuestCompleted
+004b1080 114 quest_manager.cpp 1192-1216 CQuestManager::IsAnyQuestActive
+004b11a0 124 quest_manager.cpp 1343-1375 CQuestManager::IsRegionStartOfRegionLockingMode
+004b1270 126 quest_manager.cpp 1394-1419 CQuestManager::IsActiveQuestStartedInRegion
+004b1590 138 quest_manager.cpp 1622-1655 CQuestManager::ActivateFeatCard
+004b1720 152 quest_manager.cpp 1850-1879 CQuestManager::AddBoast
+004b1960 156 quest_manager.cpp 1911-1921 CQuestManager::GetAcceptedBoastsForScript
+004b19f0 157 quest_manager.cpp 1925-1935 CQuestManager::GetBoastsForScript
+004b1a80 158 quest_manager.cpp 1939-1957 CQuestManager::SetBoastAsMade
+004b1ba0 169 quest_manager.cpp 2039-2053 CQuestManager::AddNewObjective
+004b1d30 179 quest_manager.cpp 2107-2243 CQuestManager::SetQuestAsCompleted
+004b2280 194 quest_manager.cpp 2283-2338 CQuestManager::SetQuestAsFailed
+004b2490 197 quest_manager.cpp 2342-2357 CQuestManager::SetQuestAsPersistent
+004b2510 203 quest_manager.cpp 2457-2481 CQuestManager::LoadResourcesForQuests
+004b26b0 207 quest_manager.cpp 2514-2527 CQuestManager::AttachExistingScriptedEntitiesToScript
+004b27f0 229 quest_manager.cpp 2765-2772 NQuestManager::CRuntimeQuestPersistence::GetQuestMasterDataPersistScript
+004b2850 9 quest_manager.cpp 105-107 CQuestManager::RegisterQuest
+004b2890 43 quest_manager.cpp 354-401 CQuestManager::PostBoastTransfer
+004b2ad0 97 quest_manager.cpp 983-995 CQuestManager::FailAllActiveQuests
+004b2b70 98 quest_manager.cpp 999-1016 CQuestManager::GetAllActiveQuestInfo
+004b2ca0 106 quest_manager.cpp 1065-1095 CQuestManager::GetActiveQuestSectionNames
+004b2fe0 119 quest_manager.cpp 1251-1263 CQuestManager::OnQuestStartScreenDisplayed
+004b3060 131 quest_manager.cpp 1486-1506 CQuestManager::ActivateDayQuest
+004b3260 132 quest_manager.cpp 1510-1527 CQuestManager::DeactivateDayQuest
+004b33e0 133 quest_manager.cpp 1531-1551 CQuestManager::ActivateNightQuest
+004b35e0 134 quest_manager.cpp 1555-1572 CQuestManager::DeactivateNightQuest
+004b3760 204 quest_manager.cpp 2485-2494 CQuestManager::LoadMasterScriptDataFromGameState
+004b3810 216 quest_manager.cpp 2644-2660 CQuestManager::SetCreatureGenerationEnabledDuringScript
+004b3860 240 quest_manager.cpp 2878-2890 CQuestManager::CActiveQuest::AddPRegion
+004b3900 147 quest_manager.cpp 1795-1805 CQuestManager::AddQuestRegion
+004b39b0 22 quest_manager.cpp 259-262 CQuestManager::ClearQuestPersistScript
+004b3a20 76 quest_manager.cpp 717-782 CQuestManager::DeactivateQuest
+004b3ce0 199 quest_manager.cpp 2369-2453 CQuestManager::ActivateQuests
+004b41f0 233 quest_manager.cpp 2832-2838 NQuestManager::CRuntimeQuestPersistence::Clear
+004b4260 11 quest_manager.cpp 119-156 CQuestManager::ActivateMultipleQuests
+004b43d0 71 quest_manager.cpp 685-697 CQuestManager::DeactivateQuest
+004b4450 75 quest_manager.cpp 707-713 CQuestManager::DeactivateAllQuests
+004b4490 99 quest_manager.cpp 1020-1061 CQuestManager::Update
+004b4590 1 quest_manager.cpp 72-75 CQuestManager::CQuestManager
+004b4770 6 quest_manager.cpp 79-85 CQuestManager::~CQuestManager
+004b49e0 7 quest_manager.cpp 89-93 CQuestManager::OnWorldDestruction
+004b4a10 10 quest_manager.cpp 111-115 CQuestManager::ActivateQuest
+004b4aa0 144 quest_manager.cpp 1691-1742 CQuestManager::ActivateQuestCard
+004b4c50 145 quest_manager.cpp 1746-1791 CQuestManager::ActivateTestQuestCard
+004b4e30 219 quest_manager.cpp 2714-2727 NQuestManager::CRuntimeQuestPersistence::SetQuestScriptPersistScript
+004b4f30 228 quest_manager.cpp 2748-2761 NQuestManager::CRuntimeQuestPersistence::SetQuestMasterDataPersistScript
+004b5030 205 quest_manager.cpp 2498-2504 CQuestManager::SaveMasterScriptDataToGameState
+004b5080 230 quest_manager.cpp 2776-2810 NQuestManager::CRuntimeQuestPersistence::LoadFromGameStateScript
+004b5500 50 quest_manager.cpp 405-582 CQuestManager::LoadGameState
+004b5ee0 55 quest_manager.cpp 586-681 CQuestManager::SaveGameState
+004b6380 23 quest_manager.cpp 266-283 CQuestManager::LoadGameState
+004b64e0 26 quest_manager.cpp 288-301 CQuestManager::SaveGameState
+004b65c0 222 no lines NQuestManager::CRuntimeQuestPersistence::CPersistInfo::~CPersistInfo
+004b6a80 392 no lines std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo>::~pair<CCharS
+004b6aa0 393 no lines CTBaseSingletonNoDefaultAlloc<CQuestManager>::`scalar deleting destructor'
+004b6ad0 422 lib_counted_pointer.hpp 121-121 CCountedPointer<CScriptBase>::DeleteData
+004b6ae0 433 lib_counted_pointer.hpp 121-121 CCountedPointer<CScriptDataBase>::DeleteData
+004b6b30 480 lib_definition_pointer.hpp 189-195 CDefPointer<CQuestCardDef const >::Release
+004b70e0 683 lib_counted_pointer.hpp 143-160 CCountedPointer<CScriptBase>::ReleaseData
+004b7120 268 lib_counted_pointer.hpp 71-71 CCountedPointer<CScriptBase>::~CCountedPointer<CScriptBase>
+004b7160 684 lib_counted_pointer.hpp 143-160 CCountedPointer<CScriptDataBase>::ReleaseData
+004b71a0 285 lib_counted_pointer.hpp 71-71 CCountedPointer<CScriptDataBase>::~CCountedPointer<CScriptDataBase>
+004b73a0 898 no lines CQuestManager::CBoast::CBoast
+004b7490 661 no lines std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo>::pair<CCharSt
+004b7650 916 utility 215-219 std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo>::operator=
+004b7980 19 lib_definition_string.hpp 75-75 CDefString::operator==
+004b7a10 685 lib_counted_pointer.hpp 143-160 CCountedPointer<CGameScriptThingManager>::ReleaseData
+004b7aa0 288 lib_counted_pointer.hpp 71-71 CCountedPointer<CGameScriptThingManager>::~CCountedPointer<CGameScriptThingManager>
+004b7d40 339 lib_definition_pointer.hpp 109-109 CDefPointer<CQuestCardDef const >::~CDefPointer<CQuestCardDef const >
+004b85d0 926 lib_persist_traits.hpp 31-34 CPersistTraits<int>::TransferBinaryIn
+004b8660 931 lib_persist_context.hpp 127-130 CPersistContext_TransferableComponent<int>::TransferIn
+004b8680 932 lib_persist_context.hpp 133-136 CPersistContext_TransferableComponent<int>::TransferOut
+004b8d30 1052 lib_counted_pointer.hpp 71-71 CCountedPointer<CQuestManager>::~CCountedPointer<CQuestManager>
+004b8d70 816 lib_persist_context.hpp 309-350 CPersistContext::Transfer<int>
+004b91a0 699 list 1212-1233 std::list<CQuestManager::CQuestCard,std::allocator<CQuestManager::CQuestCard> >::remove_if
+004b9250 702 list 1212-1233 std::list<CQuestManager::CQuestCard,std::allocator<CQuestManager::CQuestCard> >::remove_if
+004b9b90 538 no lines CQuestManager::CActiveQuest::~CActiveQuest
+004ba390 301 list 1188-1209 std::list<CCountedPointer<CQuestManager::CActiveQuest>,std::allocator<CCountedPointer<CQue
+004ba460 304 list 769-771 std::list<std::pair<CCharString,unsigned long>,std::allocator<std::pair<CCharString,unsign
+004ba4c0 309 list 769-771 std::list<CQuestManager::CQuestCard,std::allocator<CQuestManager::CQuestCard> >::~list<CQu
+004ba4e0 320 list 926-928 std::list<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing> > >::push
+004ba550 329 list 926-928 std::list<CQuestManager::CBoast,std::allocator<CQuestManager::CBoast> >::push_back
+004ba740 534 no lines CQuestManager::CActiveQuest::`scalar deleting destructor'
+004badc0 292 list 635-16707566 std::list<CCountedPointer<CQuestManager::CActiveQuest>,std::allocator<CCountedPointer<CQue
+004bae00 293 list 769-771 std::list<CCountedPointer<CQuestManager::CActiveQuest>,std::allocator<CCountedPointer<CQue
+004baef0 503 lib_counted_pointer.hpp 121-121 CCountedPointer<CQuestManager::CActiveQuest>::DeleteData
+004bb200 369 lib_counted_pointer.hpp 86-98 CCountedPointer<CQuestManager::CActiveQuest>::Reset
+004bb570 955 algorithm 2708-2713 std::sort_heap<std::pair<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo
+004bb600 530 game_script_thing_manager.hpp 25-25 CGameScriptThingManager::~CGameScriptThingManager
+004bb6b0 253 lib_vector_map.hpp 57-57 CVectorMap<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo,CKeyPairCompa
+004bb990 434 lib_counted_pointer.hpp 121-121 CCountedPointer<CGameScriptThingManager>::DeleteData
+004bb9d0 290 lib_counted_pointer.hpp 86-98 CCountedPointer<CGameScriptThingManager>::Reset
+004bbba0 2 no lines CQuestManager::`scalar deleting destructor'
+004bbbc0 255 lib_vector_map.hpp 61-61 CVectorMap<CCharString,NQuestManager::CRuntimeQuestPersistence::CPersistInfo,CKeyPairCompa

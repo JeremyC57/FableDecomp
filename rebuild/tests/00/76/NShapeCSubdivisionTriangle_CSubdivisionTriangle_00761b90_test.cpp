@@ -1,13 +1,16 @@
 // Behaviour test for 0x00761B90, NShape::CSubdivisionTriangle::CSubdivisionTriangle(owner, points). It links the row's object.
-// The owner is noted, the points are copied, the selected points are empty; then the up direction is worked out, on the finished object.
+// The owner is noted, the points are copied to a block of their own, the selected points are empty; then the up direction is worked out once, on the finished object.
+// Every block of the program: nothing is reused, so a second free shows.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
 #pragma comment(linker, "/alternatename:@Construct@16=??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z")
 #pragma comment(linker, "/alternatename:_TriangleTable=??_7CSubdivisionTriangle@NShape@@6B@")
-#pragma comment(linker, "/alternatename:??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z=@CopyPoints@12")
 #pragma comment(linker, "/alternatename:?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ=@GetUpDirection@4")
+#pragma comment(linker, "/alternatename:??RCIsPointFinalLinkInTriangleWithMatchingCirculation@NShape@@QBE_NABVC3DVector@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IntersectsWith@C2DLineF@@QBE_NABV1@AAVC2DVector@@M@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_Unexpected")
 #pragma comment(linker, "/alternatename:?UpdateSubdivisions@CShape@NShape@@UAEXXZ=_Unexpected")
 #pragma comment(linker, "/alternatename:?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z=_Unexpected")
 #pragma comment(linker, "/alternatename:??_GCShape@NShape@@UAEPAXI@Z=_Unexpected")
@@ -18,37 +21,40 @@
 #pragma comment(linker, "/alternatename:??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
-void operator delete(void*) { Unexpected(); }
+static char g_heap[1 << 20]; static size_t g_used; static void* g_block[8192]; static char g_state[8192]; static int g_blocks, g_bad;
+static void* Take(size_t size, char kind) { if (g_blocks == 8192 || g_used + size > sizeof g_heap) { std::printf("FAIL no memory\n"); std::exit(2); } void* p = g_heap + g_used; g_used += (size + 7) & ~7; std::memset(p, 0xCD, size); g_state[g_blocks] = kind; g_block[g_blocks++] = p; return p; }
+static void Give(void* p, char kind) { if (!p) return; for (int i = g_blocks; i-- > 0;) if (g_block[i] == p) { if (g_state[i] != kind) g_bad = 1; g_state[i] = 0; return; } g_bad = 1; }
+static int Live(char kind) { int n = 0; for (int i = 0; i < g_blocks; ++i) n += g_state[i] == kind; return n; }
+static void Fresh() { static size_t floor = g_used; g_blocks = g_bad = 0; g_used = floor; }      // what the C library took before main stays
+extern "C" void* __cdecl malloc(size_t size) { return Take(size, 1); }
+extern "C" void __cdecl free(void* p) { Give(p, 1); }
+void* operator new(size_t size) { return Take(size, 2); }
+void operator delete(void* p) { Give(p, 2); }
 struct Vector { void *First, *Last, *End; };
-struct Triangle { const void* Table; void* Owner; Vector Points, Selected; float Up[3]; unsigned long Behind; };
+struct Triangle { const void* Table; void* Owner; Vector Points, Selected; float Up[3]; };
 extern "C" Triangle* __fastcall Construct(Triangle* triangle, int, void* owner, const Vector* points);
 extern "C" const void* const TriangleTable[];
-
-static Triangle* g_triangle;
-static const Vector* g_points;
-static void* g_owner;
-static int g_copies, g_ups, g_bad;
-static char g_memory[64];
-extern "C" Vector* __fastcall CopyPoints(Vector* to, int, const Vector* from)
+static Triangle* g_triangle; static const Vector* g_points; static int g_owner, g_size, g_ups;
+static bool Finished() // all but the up direction
 {
-    if (to != &g_triangle->Points || from != g_points || g_triangle->Owner != g_owner || g_ups) g_bad = 1;
-    ++g_copies; to->First = g_memory; to->Last = to->End = g_memory + 36;
-    return to;
+    const Triangle& t = *g_triangle; const Vector &to = t.Points, &from = *g_points;
+    if (t.Table != TriangleTable || t.Owner != &g_owner || t.Selected.First || t.Selected.Last || t.Selected.End) return false;
+    if (static_cast<char*>(to.Last) - static_cast<char*>(to.First) != g_size || (g_size && (to.First == from.First || std::memcmp(to.First, from.First, g_size)))) return false;
+    return Live(1) == (to.First != 0) && Live(2) == 0 && !g_bad;
 }
-extern "C" void __fastcall GetUpDirection(Triangle* triangle)
-{
-    if (triangle != g_triangle || g_copies != 1 || triangle->Table != TriangleTable || triangle->Selected.First || triangle->Selected.Last || triangle->Selected.End) g_bad = 1;
-    ++g_ups; triangle->Up[0] = 1.0f; triangle->Up[1] = 2.0f; triangle->Up[2] = 3.0f;
-}
+extern "C" void __fastcall GetUpDirection(Triangle* t) { if (t != g_triangle || !Finished()) g_bad = 1; ++g_ups; t->Up[0] = 1.0f; t->Up[1] = 2.0f; t->Up[2] = 3.0f; }
+#define CHECK(x) if (!(x)) { std::printf("00761b90_TEST FAIL line %d\n", __LINE__); return 1; }
 
 int main()
 {
-    Triangle triangle, want; Vector points; int owner;
-    std::memset(&triangle, 0xCD, sizeof triangle); std::memset(&points, 0x11, sizeof points); want = triangle;
-    want.Table = TriangleTable; want.Owner = &owner; want.Points.First = g_memory; want.Points.Last = want.Points.End = g_memory + 36;
-    want.Selected.First = want.Selected.Last = want.Selected.End = 0; want.Up[0] = 1.0f; want.Up[1] = 2.0f; want.Up[2] = 3.0f;
-    g_triangle = &triangle; g_points = &points; g_owner = &owner;
-    if (Construct(&triangle, 0, &owner, &points) != &triangle || g_bad || g_copies != 1 || g_ups != 1 || std::memcmp(&triangle, &want, sizeof want)) { std::printf("00761b90_TEST FAIL line %d\n", __LINE__); return 1; }
+    float points[12] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 }, before[12]; std::memcpy(before, points, sizeof before);
+    for (int n = 0; n < 5; ++n) {
+        unsigned long memory[13]; std::memset(memory, 0xCD, sizeof memory); Triangle* t = reinterpret_cast<Triangle*>(memory + 1);
+        Vector from = { points, points + 3 * n, points + 12 }, same = from; Fresh(); g_triangle = t; g_points = &from; g_size = 12 * n; g_ups = 0;
+        CHECK(Construct(t, 0, &g_owner, &from) == t && g_ups == 1 && Finished());
+        CHECK(t->Up[0] == 1.0f && t->Up[1] == 2.0f && t->Up[2] == 3.0f && memory[0] == 0xCDCDCDCD && memory[12] == 0xCDCDCDCD);
+        CHECK(!std::memcmp(points, before, sizeof points) && !std::memcmp(&from, &same, sizeof from));
+    }
     std::printf("00761b90_TEST PASS\n");
     return 0;
 }

@@ -1,4 +1,5 @@
-// CV_StatueMasterScript::GetTimeOfDayFraction() -- converts the game interface's HHMM clock (virtual slot 647 on the interface at +0x40) to a fraction of a day: (minutes / 60 + hours) / 24
+// CV_StatueMasterScript::GetAngleBasedOnTimeOfDay() -- converts the game interface's HHMM clock (virtual slot 647 on the interface at +0x40) to a fraction of a day: (minutes / 60 + hours) / 24
+// Leaf: ?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@NScript@@QAEMXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ED43D0, length 80 bytes.
 // Callees: virtual slot 647 (+0xa1c) of the interface pointer at +0x40 (returns a long HHMM time). Float pool: 1/60 @ 0x0125BB08,
 // 1/24 @ 0x0122DC88.
@@ -24,16 +25,21 @@ class CV_StatueMasterScript {
 public:
     unsigned char _pad[0x40];
     IGameInterface* m_pGameInterface;               // +0x40
-    float GetTimeOfDayFraction();
+    float GetAngleBasedOnTimeOfDay();
 };
 } // namespace NScript
 using NScript::CV_StatueMasterScript;
 
-float NScript::CV_StatueMasterScript::GetTimeOfDayFraction()
+inline float NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay()
 {
     IGameInterface* game = m_pGameInterface;
     long time = game->m_pVtable->GetTimeOfDay(game);
     long hours = time / 100;
     long minutes = time - hours * 100;           // retail derives the remainder from the quotient (no idiv)
     return ((1.0f / 60.0f) * (float)minutes + (float)hours) * (1.0f / 24.0f);
+}
+
+// Fidelity: scaffolding, not retail. GetAngleBasedOnTimeOfDay is an inline function of its class (FableWin.pdb: v_statuemaster.hpp 47-58); this helper takes its address, so that the compiler writes it.
+namespace {
+float (NScript::CV_StatueMasterScript::*AngleAddress())() { return &NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay; }
 }

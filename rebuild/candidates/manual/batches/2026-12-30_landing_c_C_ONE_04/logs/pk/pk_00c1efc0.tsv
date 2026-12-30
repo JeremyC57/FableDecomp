@@ -1,0 +1,14 @@
+# leaf ?Create@CFactory@@SIPAUCItem@@KPAU2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1225
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1221
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1217
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1219
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1227
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1223
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1218
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1226
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1222
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1220
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1228
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1224
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Create@CFactory@@SIPAUCItem@@KPAU2@@Z

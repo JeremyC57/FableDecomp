@@ -29,32 +29,10 @@
 //   0x0143CD20, g_dwIMELevel 0x0143CD1C. Variable names are the SDK source's (no PDB data symbols).
 // Shape: `bUnicodeImm` in bl, the imm32 handle in esi, GetProcAddress in edi; `if (!g_himcOrg) bDisable = true;` folds
 //   into a direct jump to the shared failure tail, which stores `g_bInitialized = bDisable` from bl.
-struct HWND__ { int unused; };   typedef HWND__* HWND;
-struct HIMC__ { int unused; };   typedef HIMC__* HIMC;
-struct HIMCC__ { int unused; };  typedef HIMCC__* HIMCC;
-struct HKL__  { int unused; };   typedef HKL__*  HKL;
-struct HINSTANCE__ { int unused; };   typedef HINSTANCE__* HMODULE;
+#include "engine/ImeUiInputContext.h"                // the Win32 types and the class of the font
+struct HINSTANCE__;   typedef HINSTANCE__* HMODULE;
 typedef int (__stdcall* FARPROC)();
-struct tagRECT { long left, top, right, bottom; };   typedef tagRECT RECT;
 struct tagCANDIDATELIST;   typedef tagCANDIDATELIST* LPCANDIDATELIST;
-struct tagINPUTCONTEXT2;   typedef tagINPUTCONTEXT2* LPINPUTCONTEXT2;
-class CImeUiFont_Base;
-struct IMEUI_VERTEX;
-struct OSVERSIONINFOA {                             // 0x94 bytes
-    unsigned long dwOSVersionInfoSize;
-    unsigned long dwMajorVersion;
-    unsigned long dwMinorVersion;
-    unsigned long dwBuildNumber;
-    unsigned long dwPlatformId;
-    char          szCSDVersion[128];
-};
-struct CompStringAttribute {
-    unsigned int     caretX, caretY;
-    CImeUiFont_Base* pFont;
-    unsigned long    colorComp;                     // +0x0c
-    unsigned long    colorCand;
-    RECT             margins;
-};
 #define VER_PLATFORM_WIN32_NT 2
 #define LANG_KOREAN           0x12
 #define GETLANG()       ((unsigned short)((unsigned long)(g_hklCurrent) & 0xffff))

@@ -70,6 +70,7 @@ namespace NScript {
 }
 using NScript::CIsThingAlive;
 class CEntityScriptBase { public:
+    void SetPredicate(const NScript::CPredicateBase& predicate);   // 0x00F35B10
     bool IsActiveThreadTerminating() const;   // 0x00F35B30 (Ego_r.pdb ?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ)
 };
 namespace NScript {
@@ -85,7 +86,6 @@ public:
     virtual ~CDarkwoodAssassinSpawn();
     CGameScriptInterface* Game;                          // +0x04
     CScriptThing Me;                                     // +0x08
-    void SetPredicate(CIsThingAlive& filter);            // 0x00F35B10
 private:
     virtual void Main();                          // PDB ?Main@CDarkwoodAssassinSpawn@CQ_TraderEscortScript@NScript@@EAEXXZ
 };
@@ -95,7 +95,7 @@ void NScript::CQ_TraderEscortScript::CDarkwoodAssassinSpawn::Main()
 {
     {
         CIsThingAlive filter(Me);
-        SetPredicate(filter);
+        ((CEntityScriptBase*)this)->SetPredicate(filter);
     }
     Game->NewScriptFrame();
     do { if (((CEntityScriptBase*)this)->IsActiveThreadTerminating()) return; } while (0);

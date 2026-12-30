@@ -1,5 +1,9 @@
-#pragma optimize("s",on)
-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
-void __stdcall ListNode_AllocateNode_00cd2d37(unsigned long variant);
-struct ListNodeOwner_00cd2d37 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00cd2d37* CList_InitSentinelNode(unsigned long unused,unsigned long variant); };
-ListNodeOwner_00cd2d37* ListNodeOwner_00cd2d37::CList_InitSentinelNode(unsigned long,unsigned long variant){ListNode_AllocateNode_00cd2d37(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+// Leaf: ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@@Z
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/EScriptActiveStatus.h"
+#include "stlport/fable_map.h"
+namespace std {
+template _Rb_tree<CCharString, pair<CCharString const, EScriptActiveStatus>, _Select1st<pair<CCharString const, EScriptActiveStatus> >, less<CCharString>, allocator<pair<CCharString const, EScriptActiveStatus> > >::_Rb_tree(const less<CCharString>&, const allocator<pair<CCharString const, EScriptActiveStatus> >&);
+}

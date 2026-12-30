@@ -80,6 +80,7 @@
 #define FABLE_RETAIL_C3DKEYFRAME_BLEND
 #define FABLE_RETAIL_C4DVECTOR
 #define FABLE_RETAIL_GFGETINTERPOLATEDVALUE_NAMED
+#define FABLE_RETAIL_CMATRIX4X4_SIMD_ORIGINAL_FLAG
 #include "engine/CMatrix3x4.h"
 #include "engine/CMatrix4x4.h"
 #include "engine/C3DBone2.h"
@@ -97,6 +98,7 @@
 #include "engine/C3DAnimationManager.h"
 #include "engine/GFFloatToLongNear.h"
 #include "engine/GFGetInterpolatedValue.h"
+namespace std { template<> void vector<unsigned long>::_M_insert_overflow(unsigned long*, const unsigned long&, const __true_type&, size_type, bool); }   // 0x00464ACE: called, not expanded
 extern float GFastArcCosTable[1026];       // 0x013CB530
 extern float GFastCosTable[1025];          // 0x013CD550
 extern "C" double __cdecl sqrt(double);

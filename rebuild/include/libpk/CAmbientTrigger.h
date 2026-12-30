@@ -10,6 +10,9 @@ public:
     unsigned long m_time;                                   // +0x04 due time
     long          m_handle;                                 // +0x08 (-1: not playing)
     float         m_offset[3];                              // +0x0C
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_CTOR_ONE
+    CAmbientTrigger(unsigned long soundId);                 // opt-in (row 0x00C62320): 0x00C62320. Declaration only.
+#endif
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0

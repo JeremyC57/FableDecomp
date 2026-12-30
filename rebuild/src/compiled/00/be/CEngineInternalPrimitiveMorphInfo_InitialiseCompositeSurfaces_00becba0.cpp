@@ -18,7 +18,7 @@
 // Shape: reserve / _M_insert_overflow / __uninitialized_copy / __uninitialized_fill_n bodies visible, kept out of line (the STLport
 //   _vector.c pattern): VC7.1 then keeps the new map's finish in edi across the loop (0x00BECBE3 `mov edi,[esp+28h]`); with any of
 //   them declared only the leaf differs (615v569). The emitted copies of reserve, _M_insert_overflow, LowerBound,
-//   __uninitialized_copy (both const and non-const source) and __uninitialized_fill_n equal retail 0x00BEEB80 / 0x00BEEF90 /
+//   __uninitialized_copy and __uninitialized_fill_n equal retail 0x00BEEB80 / 0x00BEEF90 /
 //   0x00BED2A0 / 0x00BEDB60 / 0x00BEDBB0. vector<CCompositeBlendDesc>::operator= is called (its body would emit a copy that is not
 //   retail's 0x006CADE0 shape in this TU), so it is declared as the explicit specialization, as the landed 0x005BFB96 row does for
 //   vector<long>; the leaf is the same with or without its body.
@@ -36,7 +36,6 @@
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
-#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
