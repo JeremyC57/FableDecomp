@@ -1,0 +1,17 @@
+// std::__insertion_sort(unsigned long* first, unsigned long* last, CBankFile::CompareDataOffset comp) -- STLport insertion sort of a bank's entry indices by each entry's data offset (packed array or runtime record), __linear_insert inlined: an index whose data comes first shifts the run up one slot with memmove and goes first, anything else goes through the out-of-line __unguarded_linear_insert
+// Leaf: ??$__insertion_sort@PAKVCompareDataOffset@CBankFile@@@std@@YIXPAK0VCompareDataOffset@CBankFile@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3B90, 217 bytes, `ret 4` (__fastcall: first in ecx, last in edx, the
+// one-pointer comparator on the stack -- the SGI/STLport algorithm TUs are /Gr).
+// Callees: 0x00A629F0 CPackedUIntArray::operator[](unsigned long), 0x00BFEAE6 memmove, 0x009D2FC0
+// __unguarded_linear_insert(last, value, comp) (landed as global_unguardedlinearinsert_009d2fc0, whose retail CBankFile
+// model -- RuntimeData +0x20, PackedDataOffset +0x38, packed when its Size word is non-zero -- this source reuses;
+// engine/CBankFile.h's default donor layout disagrees with the bytes and its FABLE_RETAIL_BANK_FILE view is opaque).
+// Label: catalogued as `_Insertion_sort1<unsigned long*, CBankFile::CompareDataOffset, unsigned long>` (Dinkumware
+// name); the code is STLport's `__insertion_sort` with `__linear_insert(first, i, *i, comp)` inlined.
+// Shape: the comparator's bank pointer lives in edi and its dead argument slot is reused for the running byte count
+// `(i - first) * 4` (strength-reduced, `add edx,4` per pass); GetEntryDataOffset is inlined twice (value first, the
+// first element read into ebp up front); unsigned `<` (`jae`); copy_backward of a scalar element is STLport's
+// __copy_trivial_backward over void*, counted in BYTES (`n = (char*)last - (char*)first ; if (n > 0) memmove((char*)
+// result - n, first, n)` -- an element count adds `sar eax,2 ; shl eax,2`); `*first = val` re-reads `first`.
+// Written out by the unit of 0x009CC640.
+#include "../src/compiled/00/9c/CompareDataOffset_operator_009cc640.cpp"

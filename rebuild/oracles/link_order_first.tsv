@@ -8189,13 +8189,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cddb10	00dc5f80	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00e799f0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00ef7ab0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef7b10	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef7b50	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef7b90	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00ef84d0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef8700	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef8740	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
-00cddb10	00ef8780	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00efb360	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00efb8c0	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
 00cddb10	00efbe20	??_GCIsThingConscious@NScript@@UAEPAXI@Z	same	False
@@ -8398,10 +8392,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00cdf160	00ef54a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef5670	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef7600	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef7800	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef7b10	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef7b50	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
-00cdf160	00ef7b90	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
+00cdf160	00ef84d0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef7be0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef80a0	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
 00cdf160	00ef8d30	??_GCIsThingAlive@NScript@@UAEPAXI@Z	same	False
@@ -8423,10 +8414,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00ef5b80	00ef7be0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	False
 00ef5b80	00ef80a0	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	False
 00ef5b80	00ef8d30	??_G?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	False
-00ef7b10	00ef7b50	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	False
-00ef7b10	00ef7b90	??_G?$CPredicate_And@VCIsThingConscious@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z	same	False
-00ef8700	00ef8740	??_G?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAEPAXI@Z	same	False
-00ef8700	00ef8780	??_G?$CPredicate_And@VCIsThingConscious@NScript@@V12@@NScript@@UAEPAXI@Z	same	False
 00f25b40	00f34f80	??_GCArenaRoundDef@@UAEPAXI@Z	same	False
 00f25b00	00f261a0	??$_Construct@VCArenaRoundDef@@V1@@std@@YIXPAVCArenaRoundDef@@ABV1@@Z	same	True
 00f26df0	00f35780	??_GCHeroSoulsRoundDef@@UAEPAXI@Z	same	False

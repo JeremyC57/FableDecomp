@@ -1363,3 +1363,17 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
   - C_ONE_08 (173) in B2's full check; joint CTCPhysicsBase.h 607a6bf281da sent 16:35 (FullDecomp-C 988c9380b5).
   - Lane 1 agent a622760c0e2bc05f5: C_ONE_11 (178). Lane 2 agent a409d402812958f20: C_ONE_15 (112). B2 next: C_NMIX_24, C_ONE_10.
   - New dry checks: names1/step3b.sh KITDIR (steps 1b, 3, 3b); EXPECTED_MOVES agree_descriptive for DESCRIPTIVE rows; common headers of all kits in flight.
+- 17:06 real: C_NTEXT_1 LANDED bb8026b56c, compared, claims done, census filled (landed.sh)
+- 17:34 real: C_ONE_08 LANDED ecf6fb1ab0, compared, claims done, census filled (landed.sh)
+- 18:36 real: C_NMIX_24 LANDED c4279a09f2, compared, claims done, census filled (landed.sh)
+- 18:59 real: C_NHARD_2 LANDED 88713810c4, compared, claims done, census filled (landed.sh)
+
+## State of 2026-12-30, 19:05 UTC (newest)
+- Landed since 16:46: C_NTEXT_1, C_ONE_08, C_NMIX_24 (c4279a09f2), C_NHARD_2 (88713810c4), all compared, 0 files differ. Addresses with more than one name: **803** (506 split_unknown, 288 split_fixable, 9 split_pdb_multi).
+- Lane 1 (agent a622760c0e2bc05f5): C_ONE_11 (about 180 rows), last pass; then C_ONE_13 / C_NCURE_14 (full gate). Lane 2 (agent a409d402812958f20): C_ONE_15 (113 rows), one message with lists and claims is awaited, then the build. Machine B2 (one agent, owner decision 25): C_ONE_10 (177 rows), accepted after two cures (00ba95d0 enum names, 008d87c0 +0x30 by TEXT_SITE.tsv); MAY lines are in; it builds next.
+- C_ONE_13, 14, 16, 17 may be prepared now (C_NHARD_2's texts are landed).
+- New rules: orphan search (swarm/names1/orph.sh KIT) over all names a kit takes away, before the build; no @@ place left in a README; made-up enum names in changed lines are looked up in the PDBs; a full pass is repeated after a landing only when a row, a header or a retired name is shared.
+- Watcher: next number log_seen934.
+
+## OWNER DECISION 26
+26. (30 Dec 21:08) "Once second machine finishes current kit, end work on that machine, making sure in progress work is saved": C_ONE_10 is B2's LAST kit; no new kit or agent there; everything in progress saved on FullDecomp-B under B2/** and checked by main from here; then its agent and processes stop. All of its later kits (C_ONE_12, C_ONE_06 and the LATER list) move to this machine. This machine stays at 2 agents.
