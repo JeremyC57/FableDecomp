@@ -6562,3 +6562,4 @@ date	account	item	kind	status	note
 2026-12-30	C	004e32a6,004ead02	naming	claimed	C_ONE_07
 2026-12-30	C	007ea490,009cc190,engine/CTCBulletTime.h,engine/CBankFile.h,engine/CHitParameters.h,engine/CTCSpecialAbilities.h,engine/CDataOutputStream.h,engine/CEnginePrimitiveAnimatingMesh.h,engine/CTCWillLightning.h,engine/CTCBerserk.h,engine/CFileFormatBrush.h,engine/CDefendingCombatantInfo.h,engine/CRandomAppearanceMorph.h,engine/CTCBoastingPodium.h,engine/CSmallVector.h	naming	claimed	C_ONE_02
 2026-12-30	C	007ea2f0	naming	claimed	C_ONE_02
+2026-12-30	C	engine/CMinimapData.h,engine/CTCDExplosion.h,engine/CTCHeroAttachableAppearanceModifiers.h,engine/CTCRandomAppearanceMorph.h,engine/CTCVillage.h,engine/CThingAICreature.h,engine/NPlayerGui_CDrawQuestInfo.h	naming	claimed	C_NCURE_6
