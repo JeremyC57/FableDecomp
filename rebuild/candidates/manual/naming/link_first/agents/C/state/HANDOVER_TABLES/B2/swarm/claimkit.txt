@@ -5,7 +5,7 @@ import subprocess
 for l in subprocess.run(['git','-C','/home/user/FableDecomp','show','origin/FullDecomp-C:rebuild/candidates/manual/COORDINATION_CLAIMS.tsv'],capture_output=True).stdout.decode('utf-8','replace').split('\n'):
     p=l.rstrip('\n').split('\t')
     if len(p)<5: continue
-    for a in p[2].replace(' ','').split(','): last[re.sub('^0x','',a.lower().replace('rebuild/include/',''))]=(p[1],p[4],p[0],(p[5] if len(p)>5 else '')[:90])
+    for a in re.findall(r'(?:0x)?\b([0-9a-f]{8})\b|0x([0-9a-f]{8})',p[2].lower()): last[a[0] or a[1]]=(p[1],p[4],p[0],(p[5] if len(p)>5 else '')[:90])
 b=S+'/codex_review/kits/%s/ROWS.txt'%K; fs=[b] if os.path.exists(b) else []; fs+=glob.glob(S+'/lanes/*/in/%s/rows.txt'%K)
 rows=sorted({r for f in fs for r in re.findall(r'\b[0-9a-f]{8}\b',open(f).read().lower())}); n=0
 for a in rows:
