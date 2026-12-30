@@ -307,15 +307,31 @@ bad = 0; print('old_symbol\ttarget\ttable_lines_left\tsources_outside_kit')
 todo = [(r['symbol'].split(' -> ')[0], r['target'].lower()) for r in csv.DictReader(open(sys.argv[1]), delimiter='\t', quoting=csv.QUOTE_NONE) if r['action'] in ('replace', 'delete')]
 if os.path.exists(sys.argv[4]): todo += [(q[0], q[1].lower()) for q in (l.split('\t') for l in open(sys.argv[4]).read().splitlines()[1:] if l.strip())]
 NA = lambda s: re.sub(r'\?A0x[0-9a-f]{8}', '?A0x', s)   # (tools02f) table spellings compared up to the ?A0x hash
-def scan(old):   # the undecorated name and the text hits of one old symbol
+def pattern(old):   # the pattern of one old symbol, and the text that every file it hits holds
     dm = subprocess.run(['llvm-undname', old], capture_output=True, text=True).stdout.strip().splitlines()[-1]
     m = re.search(r'(\w+)::(~?\w+)\(', dm) or re.search(r'(\w+)::(\w+)$', dm)
-    pat = r'\b%s::%s\b' % (m.group(1), m.group(2)) if m else re.escape(old)
-    return subprocess.run(['grep', '-rlE', pat, 'rebuild/src/compiled', 'rebuild/tests'], capture_output=True, text=True).stdout.split()
+    return (r'\b%s::%s\b' % (m.group(1), m.group(2)), '%s::%s' % (m.group(1), m.group(2))) if m else (re.escape(old), old)
+DIRS = ['rebuild/src/compiled', 'rebuild/tests']
+def scan(pat, files=None):   # the text hits of one pattern, in the whole tree or in these files of it
+    if files is None: return subprocess.run(['grep', '-rlE', pat] + DIRS, capture_output=True, text=True).stdout.split()
+    out = []
+    for i in range(0, len(files), 2000): out += subprocess.run(['grep', '-lE', pat, '--'] + files[i:i + 2000], capture_output=True, text=True).stdout.split()
+    return out
 from concurrent.futures import ThreadPoolExecutor
-with ThreadPoolExecutor(int(os.environ.get('GATE_JOBS', '3'))) as ex: olds = sorted({o for o, _ in todo}); found = dict(zip(olds, ex.map(scan, olds)))
+with ThreadPoolExecutor(int(os.environ.get('GATE_JOBS', '3'))) as ex:
+    olds = sorted({o for o, _ in todo}); pats = dict(zip(olds, ex.map(pattern, olds)))
+    # (2026-12-30, account C's proposal) one search of the tree for all the texts, then each pattern over the files that hold its text: the same hits in the same order
+    # (test_census_scan.py). When that one search reports an error, each pattern searches the whole tree as before
+    one = subprocess.run(['grep', '-rlF', '-f', '-'] + DIRS, input='\n'.join(sorted({t for _, t in pats.values()})), capture_output=True, text=True) if olds else None
+    if one is None or one.returncode not in (0, 1): found = dict(zip(olds, ex.map(lambda o: scan(pats[o][0]), olds)))
+    else:
+        body = [(f, open(f, 'rb').read()) for f in one.stdout.split()]
+        found = dict(zip(olds, ex.map(lambda o: scan(pats[o][0], [f for f, b in body if pats[o][1].encode() in b]), olds)))
+lines = {}
+for q in tab:
+    if len(q) > 1: lines.setdefault((NA(q[0]), q[1].lower()), []).append(q)
 for old, tgt in todo:
-    left = [q for q in tab if len(q) > 1 and NA(q[0]) == NA(old) and q[1].lower() == tgt]
+    left = lines.get((NA(old), tgt), [])
     hits = [h for h in found[old] if h not in mine]
     flag = (left or hits) and old not in ok; bad += bool(flag)
     print(old, tgt, len(left), ';'.join(hits[:8]) or '-', 'RESIDUAL' if flag else 'ok', sep='\t')
