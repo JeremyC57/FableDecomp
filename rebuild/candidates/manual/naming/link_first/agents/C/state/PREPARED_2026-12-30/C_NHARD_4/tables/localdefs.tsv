@@ -1,0 +1,15 @@
+00aed2f0	C3DBoundingSphere	16	engine/C3DBoundingSphere.h:9	-
+00aed2f0	CMatrix3x4	48	engine/CMatrix3x4.h:30	-
+00aed2f0	CIEngine	12	engine/CIEngine.h:48	#ifdef FABLE_RETAIL_CIENGINE
+00aed2f0	CIEngine	12	engine/CIEngine.h:194	NOT(#ifdef FABLE_RETAIL_CIENGINE)
+00aed2f0	CEnginePrimitivePrepareInfo	116	engine/CEnginePrimitivePrepareInfo.h:8	#if defined(FABLE_RETAIL_STEALTH_DRAW) || defined(FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO)
+00aed2f0	CEnginePrimitivePrepareInfo	116	engine/CEnginePrimitivePrepareInfo.h:36	NOT(#if defined(FABLE_RETAIL_STEALTH_DRAW) || defined(FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO))
+00aed2f0	CParticleUpdateParameters	-	engine/NParticleEngine_CParticleUpdateParameters.h:29	-
+00aed2f0	CParticleUpdateParameters	-	engine/CParticleUpdateParameters.h:31	-
+00aed2f0	CParticleSystem	140	engine/CParticleSystem.h:35	-
+00aed2f0	CParticleSystem	140	engine/_quarantine/CParticleSystem.h:17	-
+00aed2f0	CParticleSystemPtr	-	no header:	-
+00aed2f0	CVector	12	engine/LHA_CEventPlayOptions.h:5	-
+00aed2f0	CParticleEmitter	376	engine/CParticleEmitter.h:46	#ifdef FABLE_RETAIL_CPARTICLEEMITTER
+00aed2f0	CParticleEmitter	376	engine/CParticleEmitter.h:260	NOT(#ifdef FABLE_RETAIL_CPARTICLEEMITTER) && #ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE
+00aed2f0	CParticleEmitter	376	engine/CParticleEmitter.h:262	NOT(#ifdef FABLE_RETAIL_CPARTICLEEMITTER) && NOT(#ifdef FABLE_RETAIL_CPARTICLEEMITTER_NPARTICLEENGINE_SCOPE)

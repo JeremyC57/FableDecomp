@@ -1,0 +1,3 @@
+C_NCURE_18 rows 66 stale 0 objects older than the newest header 0
+C_NCURE_18 kit names 6 hits 0
+C_NCURE_18 copies equal 1394 differing as at HEAD 91 COPIES DIFFERENT, NEW 0

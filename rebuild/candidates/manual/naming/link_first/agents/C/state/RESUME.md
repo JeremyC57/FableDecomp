@@ -1260,3 +1260,35 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 21:20 C_NTEXT_10 QUEUED by A (d42ce4692b). Later names: 00c0a860 OverrideLoopCount(int), 00c0a880 OverrideInterruptable(bool); rule: type records too.
 - 21:21 LHA CEventPlayOptions names -> C_ONE_17 (ANSWERS.md).
 - 21:30 C_NMIX_17 ACCEPTED db090a4216 (combined CTCVillage.h with C_NCURE_8, C_NCURE_8 lands first; store with SHIP_BEFORE). C_ONE_01 READY FOR BUILD (names1/in/C_ONE_01, sha of folder 9fea7df2ff).
+- 21:33 005fe830 = FindMarkerPositionsForActiveRegion (proven, FableWin call graph); C_ONE_01 headers+diffs read; callgraph way for all placeholders ordered (names1/callgraph_names.tsv).
+- 21:40 real: C_NTEXT_10 LANDED b782b9514d, compared, claims done, census filled (landed.sh)
+- 21:40 C_NTEXT_10 LANDED b782b9514d, LANDED_DONE. C_NCURE_8 gates pass, store running.
+- 21:47 C_NCURE_8 QUEUED by A (4348d604bb), then C_NMIX_17. A's third name list BODY_NAMES (100 addresses): 21 in our plan, all 21 the same name; 79 others (17/28/34) -> name-only kits after C_ONE_17.
+- 22:00 C_NCURE_8 LANDED 32d9fa8267; landed.sh runs, then store C_NMIX_17.
+- 22:01 CTCVillage.h order: C_NCURE_8 (landed), C_NMIX_17, C_NTEXT_8 (joint text swarm/hdr/JOINT/CTCVillage.C_NTEXT_8.h), then C_NCURE_6, C_NR402_1 on top. C_ONE_01 may build after swarm/landed/C_NCURE_8 (TAKEN line yes).
+- 22:04 C_NSOUND_2: four questions answered YES (six respelled tests, 00c259c0 with one try ??_GPKCThreadManager, three unwind rows).
+- deleted lanes/CB2/run_C_NTEXT_10 (landed b782b9514d, delchk 252/0).
+- 22:07 C_STRPARSER_1 built e54e5a2264, ACCEPTED, gate alone next. a47950: C_NCURE_14 ready to build (134, 0 clashes), prekit lists of C_NR402_1/C_NGDEL_1 yes, CPSCBase.h yes. Deleted cb1tmp/nip_basecmp, nip_dry2 (12 drafts kept in tmp1/nip_dry2_keep), v12/nr3/kt/head_300c647459. LATER: 00bca6b0 cures 00b9c110+00bca060 copies in 00bc9c30.
+- 22:13 real: C_NCURE_8 LANDED 32d9fa8267, compared, claims done, census filled (landed.sh)
+- 22:13 C_NCURE_8 LANDED_DONE; store C_NMIX_17 running.
+- 22:17 C_NMIX_17 STORED 002d78ff60 + announced. mktab.sh may take stlport/fable_*.h (yes to a47950, for C_NCURE_18).
+- 22:21 C_NMIX_17 QUEUED by A (516aa5285b); A takes the 18 dead data_vas lines out. A's wish: GetState -> GetChannels of the audio streams in one kit with the shared header, 0x00C888E0 included (names kits).
+- 22:24 C_NTEXT_8: DIFFCOPY_OK 2 lines (004db4d7 007f3fb0 v home 004d76b8) YES, checked: at HEAD, only .debug$F refs; preb.sh piece lane 4 YES. sha follows.
+- 22:32 C_STRPARSER_1 GATES_PASS, STORED a279ecda4c, announced. C_NCURE_18's GO again in the queue; go.sh gets the check patch = text.
+- 22:34 C_STRPARSER_1 QUEUED by A (b1da373d00), after C_NMIX_17. After its landing: landed.sh; C_NCURE_2 may build.
+- 22:39 C_NMIX_17 LANDED febc90b5e7; landed.sh runs (waits for G.lock). B2 told: C_NCURE_6, C_WCURE_16, C_NTEXT_2 free.
+- 22:43 real: C_NMIX_17 LANDED febc90b5e7, compared, claims done, census filled (landed.sh)
+- 22:43 C_NMIX_17 LANDED_DONE. Deleted lanes/CB1/{out,run_pre,run}_C_NCURE_8 (landed 32d9fa8267, delchk 152/0).
+- 22:48 C_STRPARSER_1 LANDED 7a318ea95b; landed.sh runs. Then C_NCURE_2 free.
+- 22:49 real: C_STRPARSER_1 LANDED 7a318ea95b, compared, claims done, census filled (landed.sh)
+- 22:49 C_STRPARSER_1 LANDED_DONE.
+- 22:57 C_NTEXT_8 (119) ACCEPTED 9af5c4a6a1; B2 gates. After landing: nohome_copies.tsv line 264 (005eda30) to A. C_NCURE_18 EXPECTED_ADD 2 lines yes.
+- 23:24 C_ONE_03: no MAY for 00a42af0/00af40b0 (both .cpp), cures ordered; 8 catalog_standin moves need ORACLE_EDITS; 15 names yes. C_ONE_01 third start 23:22. C_NR407_5 waits for main (census names).
+- 23:46 C_NTEXT_8 stored 0a2bf772ea, announced 0224a37fa7 (before C_ONE_01: CSubtitleRenderer.h; C_ONE_01 needs the joint header after its landing). C_WCURE_16 accepted 9c85d8abe7, B2 gates. C_ONE_03 precheck PASS, a622 builds after C_ONE_01. MAY wanted: 00661720 00668a80 (C_ONE_15).
+- 23:47 C_ONE_03 in/ read: 16 headers + all changed lines good; open: 00b919c0 Inline-budget + README line. MAY request for 00661720 00668a80 pushed (7b5c5be4d2).
+- 23:48 B2 C_NTEXT_2 questions: yes to all four (2 DIFFCOPY lines 005bc277/00707b10, 00689370/00c8cb70; preb pattern; #elif enum; 0094c900 const). C_NTEXT_2 (94 rows) in lane 4 after C_NSOUND_2.
+- 23:48 C_NCURE_18 accepted eb675813a6, gate by a6fad7. Then C_NCURE_2 in lane 2.
+- 23:49 A: C_NTEXT_8 QUEUED (23c1fc49ec); MAY has 00661720 00668a80 (4d5b0d3bfb).
+- C_ONE_03: 4 changed texts + --model 009fc150 00a43df0 00aee560 yes; draft folder v12/one03
+- 30 Dec 00:00 C_WCURE_16 stored 8445c95818 and announced; waits at A with C_NTEXT_8 (queued). C_NCURE_18 in its gate.
+- 30 Dec 00:07 OWNER (00:03): "i think we have too many agents going. an some have been running for a suspiciously long time. investigate". Found: 5 agents here (a47950 10 h re-laying ten waiting kits onto every new head = void after each landing; a844 waits for lane 1's lock since 23:26; workflow build agent C_NHARD_2 waits for the same lock; gate C_NCURE_18 PASSED 00:05:57; a622 names). Load 10 on 4 CPUs. DECISION main: workflow wf_4eda977e-e9d ended here (owner decision 18), 2 agents: lane 1 = a622 (names C_ONE), lane 2 = one agent. Kits are laid on the head only directly before their own build.

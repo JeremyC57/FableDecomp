@@ -1,0 +1,6 @@
+SELECTION 004ae2a0 strong -> pickany ??0CSkeletalMorphResourceManager@@QAE@XZ
+HEADPAIR strong ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z ['005ede37', '005edfd9', '005ee3b3', '005f3f7b', '005f4c8f', '005f519f'] also defined in ['005f1b10']
+HEADPAIR strong ?GetAbilityPDef@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@W4EHeroAbility@@@Z ['005ede37', '005ede93', '005ee3b3', '005f3f7b', '005f4c8f', '005f519f'] also defined in ['005f1b10', '005ee99d']
+HEADPAIR strong ?GetCategory@CTCInventoryAbilities@@QAE?AW4EUISpellCategory@1@W4EHeroAbility@@@Z ['005ede93', '005edfd9', '005ee3b3', '005f3f7b', '005f4c8f', '005f519f'] also defined in ['005f1b10']
+HEADPAIR strong ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ ['005ede37', '005ede93', '005edfd9', '005f3f7b', '005f4c8f', '005f519f'] also defined in ['005eede2', '0121ae9c', '005f59c7', '005f694d', '0122917a', '005f1b10']
+NEWDEF C_NCURE_18 base 4364c13a1f new names 570 strong 10 clashes 0

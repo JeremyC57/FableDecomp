@@ -1,0 +1,14 @@
+== main 29 Dec 03:25: the joined kit has about 69 rows (22+20+27 row files in KIT_FILES.tsv), not 47.
+06:27 main: run swarm/tool/localdefs.py over the kit (RULES.md, last point) and make the README table agree with it.
+09:00 main: the five header diffs of 08:59 (CMusicManager CPSCBase CParticleEmitter CParticleSystem CTCBuyableHouse) read and accepted. 64 rows accepted: 006e2570 stays at HEAD's text (its caller 006e11a0 is no row of the kit); 006c3a70 006c3ac0 out as in BACK.tsv.
+09:23 main: engine/CPSCBase.h: see OVERLAP.tsv (C_NTEXT_10 adds the same setter; it lands first; then write the setter once under both switches).
+10:01 main, answers to the PREPARE questions (for the cure):
+ 1. Header diffs accepted (09:00); CPSCBase.h as said 09:23: one setter under both switches after C_NTEXT_10.
+ 2. prekit: the 9 NO PAIR lines are accepted (write them alone into prekit.ok and test once with a wrong letter). The two KIT ROWS lines are NOT: they are pairs of caller and home that fit at HEAD and would not fit after the kit (RULES.md, name pairs). So take in: 00aee9f0 (CParticleEmitter::Update; draft in tmp1/ord/ready, local classes on the shared headers as far as one real try goes; it needs at least Update(const CParticleUpdateParameters<unsigned long,unsigned long>&)), and 006e2570 with its only caller 006e11a0 (your drafts dropped/ and prop/006e11a0.cpp). 00aee9f0 leaves C_NTEXT_5.
+ 3. MODEL_TESTS.tsv with the 8 rows accepted, 0076e6a0 too (reason in the README).
+ 4. 006be080: no helper. 00415d90 CDefString::ToWideString is inline in lib_definition_string.hpp line 67 (FableWin.pdb), so by the rule it is pick-any: take 00415d90 into the kit (inline body, HOME_CHANGE.tsv; the line in MAY_WANTED.tsv is written by main) and let 006be080 call it. If an object that holds a copy then differs from the home, say so before going on.
+ 5. 006c3a70 and 006c3ac0 stay out this round (LATER_ROWS.tsv).
+10:02 main, on the check: all must-fix points stand, cure them, and the three small ones too (00560720 length, 006c0fd0 comment, README 006bf6a0). The 16 homes are templates or members of class templates: no MAY line needed (A, 08:19). swarm/NEW_UNUSED.tsv: correct the length of 0076fde0 to 30 there as well.
+11:10 main: 006614f0 006dfda0 006e1b10 are in A's MAY list (11:05).
+== main 29 Dec 15:0x: the *.proposed.txt list in r/C_NHARD_4 (ahead check) is read and ACCEPTED; run ahead.sh again before the build, a changed line comes back to me. Condition: the build deletes the old table line.
+== main 29 Dec 22:07: CPSCBase.h.diff (SetUpdateStarted once, under either switch) read: ACCEPTED, as OVERLAP.tsv asks.

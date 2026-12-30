@@ -1,0 +1,331 @@
+address	where	text	wrong text	answer of the test
+00455dff	engine/CCombatTypeDef.h	std::vector<long> CombatSequenceDef;	long* CombatSequenceDef[3];	FAIL line 42: g_frees == 6 && FreedAt(root) > 0 && FreedAt(l
+00455dff	engine/CCombatTypeDef.h	std::vector<CCharString> CombatSequence;	void* CombatSequence[3];	FAIL line 44: strcmp(g_words, "strings5; base6; ") == 0 (bas
+0045709b	engine/CSpecialAbilitiesAssassinRushDef.h	std::vector<float> DashDistance;	float* DashDistance[3];	FAIL line 58: Destroy(g_object, 0, 0) == g_object && strcmp(
+0045773e	engine/CSpecialAbilitiesEnflameDef.h	std::vector<float,std::allocator<float> > RadiusOfEffect;	float* RadiusOfEffect[3];	FAIL line 58: Destroy(g_object, 0, 0) == g_object && strcmp(
+0047fe83	row	if (ActiveScreen == SCREEN_LOAD_GAME \|\| ActiveScreen == SCREEN_IN_GAME_MENU) {	if (ActiveScreen == SCREEN_LOAD_GAME) {	FAIL call 28: GetSaveSlotFileName(0), expected AddRegionAndT
+0047fe83	row	FileNames.resize(max_slots + i_offset);	FileNames.resize(max_slots);	FAIL call 19: names(L'AutoSave', L'Slot1', L'Empty'), expect
+0047fe83	row	GetSaveSlotFileName(i - i_offset);	GetSaveSlotFileName(i);	FAIL call 15: GetSaveSlotFileName(1), expected GetSaveSlotFi
+0047fe83	row	i_offset = 1;	;	FAIL call 19: names(L'Slot1', L'Empty', L'LostSlot'), expect
+0047fe83	row	FileNames.push_back(CUserProfileManager::Get().GetEmptySlotName());	(removed)	FAIL call 5: names(L'One', L'Lost', L'Empty'), expected name
+0047fe83	row	FileTimes.clear();	(removed)	FAIL call 11: GetSortedSaveNamesAndTimes(FAIL), expected Get
+0047fe83	row	autosave_exists = true;	(removed)	FAIL call 14: GetSaveSlotFileName(0), expected AddRegionAndT
+004a21f0	row	if (!SerialisingHeroState)\n        CQuestManager::Get().DeactivateAllQuests();	CQuestManager::Get().DeactivateAllQuests();	FAIL call 144: quests.DeactivateAllQuests(), expected file.R
+004a21f0	row	StartTime = GFGetTime() - total_time_played;	StartTime = GFGetTime();	FAIL call 82:    start 1000, played 1009, paused time cleare
+004a21f0	row	if (creature && !creature->IsDead()) {	if (creature) {	FAIL call 202:    start 1000, played 0, paused time cleared,
+004a21f0	row	GuildMasterMessagesEnabled, false	GuildMasterMessagesEnabled, true	FAIL call 38: Transfer(GuildMasterMessagesEnabled, 1), expec
+004a21f0	row	file_stream.ReadZlibCompressed(data.GetAsCArray() + header_size, body_size);	(removed)	FAIL call 22: OpenMemorySource(117 bytes, mixed, 117), expec
+004a21f0	row	AutoSaveLocked = false;	(removed)	FAIL call 79:    locked 1, frame 1001, disabled groups 1002,
+004a21f0	row	total_size > 0x7fffffff	total_size > 0x7fffffffffffff	    Host version: 6.18.44-fc-v5796
+004a21f0	row	if (CAFile::PathExists(auto_save))	(removed)	FAIL call 71: drives.DeleteFileW(L'leaving'), expected CAFil
+004a21f0	row	PrepareForLoad();	(removed)	FAIL call 11: GFGetTime(), expected world.PrepareForLoad()
+004a21f0	row	TimePlayed = total_time_played;	(removed)	FAIL call 82:    start -9, played 0, paused time cleared, ex
+004ae2a0	engine/CSkeletalMorphResourceManager.h	CSkeletalMorphResourceManager() { }	CSkeletalMorphResourceManager() { *(long*)&CachedMorphs = 0; }	FAIL line 41: header && !header->Black && header->Parent == 
+004ae2a0	engine/CTBaseSingleton.h	if (PClass.IsNull())\n            PClass.Reset(new T);	PClass.Reset(new T);	FAIL line 53: &Singleton::Get() == first && !*g_words (new 1
+004ae2a0	engine/CTBaseSingleton.h	if (PClass.IsNull())\n            PClass.Reset(new T);	if (PClass.IsNull())\n            new T;	FAIL line 46: &Singleton::Get() == 0 && !strcmp(g_words, "ne
+004ae2a0	engine/CTBaseSingleton.h	PClass.Reset(new T);\n        return *PClass;	PClass.Reset(new T);\n        return *(T*)&PClass;	FAIL line 46: &Singleton::Get() == 0 && !strcmp(g_words, "ne
+004b2510	row	if (NightActive) {	if (DayActive && NightActive) {	FAIL call 5: map.LoadThingsWithSectionNames('Hero', 0), expe
+004b2510	row	CCharString night_name = section + "%"	CCharString night_name = section + "_"	FAIL call 5: map.LoadThingsWithSectionNames('Hero', 'Hero_NI
+004b2510	row	sections.insert(section);	;	FAIL call 1: map.LoadThingsWithSectionNames(0), expected map
+004b2510	row	World->GetWorldMap().UpdateNavMaps(sections, CWorldMap::WAIT_FOR_LOAD);	(removed)	FAIL call 2: map.LoadThingsWithSectionNames('Guild', 'Guild%
+004b3ce0	row	script_data->Init();	(removed)	FAIL call 15: quests.LoadMasterScriptDataFromGameState(maste
+004b3ce0	row	script->Activate();	(removed)	FAIL call 21: quests.GetIndexFromRegisteredQuest('Hero'), ex
+004b3ce0	row	if (info.LoadResources) {	{	FAIL call 11: map.LoadThingsWithSectionNames('Guild', 'Hero'
+004b3ce0	row	if (info.PScriptInfo && g_QuestScriptsEnabled) {	if (info.PScriptInfo) {	FAIL call 54: quests.GetMasterScriptDataForScript(info of Gu
+004b3ce0	row	sections.LoadSectionLongName(info.QuestName);	;	FAIL call 5: quests.IsQuestActive('Plain'), expected section
+004b3ce0	row	MESSAGE_EVENT_QUEST_ACCEPTED, 50,	MESSAGE_EVENT_QUEST_ACCEPTED, 5,	FAIL call 23: messages.AddMessage(55, 5, 0, 0, 0, 0, 0, 0, 0
+004b3ce0	row	if (!quests_to_load_resources_for.empty())\n        LoadResourcesForQuests(quests_to_load_resources_for);	LoadResourcesForQuests(quests_to_load_resources_for);	FAIL call 63: map.LoadThingsWithSectionNames(0), expected
+004b4260	row	if (IsQuestRegistered(name)) {	{	FAIL call 2: infos.GetPScriptInfo('Hero'), expected quests.I
+004b4260	row	quests.push_back(CActivateQuestInfo(name, info, game_script, load_resources));	quests.push_back(CActivateQuestInfo(name, info, game_script, true));	FAIL call 56: map.LoadThingsWithSectionNames('Guild', 0), ex
+004b4260	row	quests.push_back(CActivateQuestInfo(name, 0, game_script, load_resources));\n                activated = true;	quests.push_back(CActivateQuestInfo(name, 0, game_script, load_resources));	FAIL call 48: 0, expected 1
+004b4260	row	NProgressDisplay::DisplayProgress(text, -1.0f, false, false);	(removed)	FAIL call 1: quests.IsQuestRegistered('Hero'), expected NPro
+004b4a10	row	quests.push_back(quest_name);\n	quests.push_back(quest_name); quests.push_back(quest_name);\n	FAIL call 4: NProgressDisplay::DisplayProgress('QuestManager
+004b4a10	row	return ActivateMultipleQuests(quests, flag, load_resources);	return ActivateMultipleQuests(quests, load_resources, flag);	FAIL call 8: quests.IsQuestActive('Guild'), expected map.Loa
+004b5500	row	FrameBoastsLastUpdated = CWorld::GetFrame();	(removed)	FAIL call 1: SkipPastString('START_QUEST_CARDS'), expected C
+004b5500	row	CreatureGenerationDisabledQuests.clear();	(removed)	FAIL call 60:    disabled 'old', expected    disabled 'One'
+004b5500	row	parser.ReadAsInteger() > 0	parser.ReadAsInteger() > 1	FAIL call 55:    card 'CARD_HERO' 'HeroScript' 0 -1, expecte
+004b5500	row	RuntimeQuestPersistence.LoadFromGameStateScript(text);	(removed)	FAIL call 15: SkipPastString('END_SAVED_QUESTS'), expected ?
+004b5500	row	ActivateMultipleQuests(names, false, true);	ActivateMultipleQuests(names, true, false);	FAIL call 28: quests.IsQuestActive('Hero'), expected map.Loa
+004b5500	row	BetweenStartAndEndScreenQuests.push_back(name);	CreatureGenerationDisabledQuests.push_back(name);	FAIL call 62:    disabled 'Three', expected    between 'Thre
+004b5500	row	CompletedQuestCards.push_back(CIntelligentPointer<CThing>(thing));	ActiveQuestCards.push_back(CIntelligentPointer<CThing>(thing));	FAIL call 59:    active thing1, expected    completed thing1
+004b5500	row	QuestCardsNeedUpdating = false;	(removed)	FAIL call 63:    next id 72, frame 4321, cards need updating
+004e6d17	row	Timer(0)	Timer(1)	FAIL line 75: AT(long, g_node, at) == 0 (base; pointer 12; p
+004e6d17	row	\n    : CTCBase(owner),	\n    : CTCBase((CThing&)*this),	FAIL line 73: (char*)node == g_node && strcmp(g_words, "base
+004e7683	engine/CTCLightningNode.h	CTCLightningNode(CThing&);                                           // ??0	void operator delete(void*) { }\n    CTCLightningNode(CThing&);                                           // ??0	FAIL line 65: Destroy(g_node, 0, 1) == g_node && strcmp(g_wo
+00531ec0	row	(*it)->SetParentZoom(RenderZoom);	(removed)	FAIL call 5: moved.SetRelativeParentZoom(9, 10), expected mo
+00531ec0	row	Time += deltaTime;	Time = deltaTime;	FAIL line 565: time == 3.5f && AT(void**, g_me, 0xc0) == tod
+00531ec0	row	deletion.AssociatedParents.erase(it);	(removed)	FAIL call 350: me.RemoveChild(3), expected c3.SetDeletion(0,
+00531ec0	row	(*it)->Deletion.Method == CDeletion::UI_DO_NOT_DELETE	(*it)->Deletion.Method != CDeletion::UI_DO_NOT_DELETE	FAIL call 391: c1.SetParent(0), expected c1.ChangeState(0)
+00531ec0	row	->GetCurrentStateIndex() == 2	->GetCurrentStateIndex() == 1	FAIL call 42: dying.ChangeState(0), expected -- position ind
+00531ec0	row	UpdateColour(deltaTime);	(removed)	FAIL call 4: moved.SetParentZoom(7, 8), expected me.UpdateCo
+00531ec0	row	Children[i]->SetParentColour(RenderColour);\n            Children[i]->Update(deltaTime);\n            CDeletion	Children[i]->Update(deltaTime);\n            CDeletion	FAIL call 24: child.Update(0.25), expected child.SetParentCo
+00532d90	row	\n    if (PParentViewport)	\n    if (0)	FAIL line 231: strcmp(g_words, "manager.RemoveObserver(me); 
+00532d90	row	(*it)->Valid = false;	(removed)	FAIL line 233: params1.Next == &q[0] && !FreedAt(&q[0]) && g
+00532d90	row	if (this == Children[i]->GetParent())	if (1)	FAIL line 231: strcmp(g_words, "manager.RemoveObserver(me); 
+00532d90	row	== CDeletion::UI_DO_NOT_DELETE)	!= CDeletion::UI_DO_NOT_DELETE)	FAIL line 231: strcmp(g_words, "manager.RemoveObserver(me); 
+00532d90	row	if (__val == *__first) erase	if (__val == *__first \|\| 1) erase	FAIL line 232: params0.Next == &p[0] && p[0].Next == &p[2] &
+00532d90	row	delete PActionsOnDestruction;	(removed)	FAIL line 231: strcmp(g_words, "manager.RemoveObserver(me); 
+00532d90	row	ChildrenToDelete[i]->SetParent(0);	ChildrenToDelete[i]->SetParent(this);	FAIL line 231: strcmp(g_words, "manager.RemoveObserver(me); 
+005334a0	row	PParent = 0;	(removed)	FAIL line 195: Is(0xb0, 0xcc, 0) (observer; name; def; )
+005334a0	row	PParentViewport = 0;	(removed)	FAIL line 196: AT(long, g_object, 0xd4) == 0 && AT(long, g_o
+005334a0	row	\n    ZoomTime = 0.0f;	(removed)	FAIL line 194: Is(0x34, 0xb0, 0) && AT(long, g_seen, 0x9c) =
+005334a0	row	DefIndex(def_index)	DefIndex(def_index + 1)	FAIL line 192: AT(long, g_seen, 0x130) == 4711 && AT(long, g
+005334a0	row	Flags(0)	Flags(1)	FAIL line 198: AT(long, g_object, 0x128) == 0 && Is(0x12c, 0
+005334a0	row	UI_DO_NOT_DELETE;	UI_DO_NOT_DELETE; Deletion.Method = (CDeletion::EDeletionMethod)1;	FAIL line 196: AT(long, g_object, 0xd4) == 0 && AT(long, g_o
+005334a0	row	Colour(0, 0, 0, 0), TargetColour	Colour(1, 0, 0, 0), TargetColour	FAIL line 194: Is(0x34, 0xb0, 0) && AT(long, g_seen, 0x9c) =
+00533720	row	PParent = 0;	(removed)	FAIL line 196: Is(0xb0, 0xcc, 0) (observer; name; def; )
+00533720	row	PParentViewport = 0;	(removed)	FAIL line 197: AT(long, g_object, 0xd4) == 0 && AT(long, g_o
+00533720	row	\n    ZoomTime = 0.0f;	(removed)	FAIL line 195: Is(0x34, 0xb0, 0) && AT(long, g_seen, 0x9c) =
+00533720	row	DefIndex = other.DefIndex;	DefIndex = other.DefIndex + 1;	FAIL line 193: AT(long, g_seen, 0x130) == 4711 && AT(long, g
+00533720	row	Flags(0)	Flags(1)	FAIL line 199: AT(long, g_object, 0x128) == 0 && Is(0x12c, 0
+00533720	row	UI_DO_NOT_DELETE;	UI_DO_NOT_DELETE; Deletion.Method = (CDeletion::EDeletionMethod)1;	FAIL line 197: AT(long, g_object, 0xd4) == 0 && AT(long, g_o
+00533720	row	Colour(0, 0, 0, 0), TargetColour	Colour(1, 0, 0, 0), TargetColour	FAIL line 195: Is(0x34, 0xb0, 0) && AT(long, g_seen, 0x9c) =
+00535ab0	engine/NUISystem_CComponent.h	virtual ~CComponent();\n    virtual void Update(float);	virtual ~CComponent();\n    void operator delete(void*) { }\n    virtual void Update(float);	FAIL line 181: Thunk(g_object + 0x4, 0, 1) == g_object && st
+00535ac0	engine/NUISystem_CComponent.h	virtual ~CComponent();\n    virtual void Update(float);	virtual ~CComponent();\n    void operator delete(void*) { }\n    virtual void Update(float);	FAIL line 181: Thunk(g_object + 0x18, 0, 1) == g_object && s
+00535c10	engine/NUISystem_CComponent.h	virtual ~CComponent();\n    virtual void Update(float);	virtual ~CComponent();\n    void operator delete(void*) { }\n    virtual void Update(float);	FAIL line 179: Destroy(g_object, 0, 1) == g_object && strcmp
+0053822b	row	FlagsSetTwo \|= 0x10;	FlagsSetTwo \|= 0x20;	FAIL line 38: g_list[0x12e] == (1 | 8 | 0x10) && AT(float, g
+0053822b	row	PositionOffsetToUse.X = -PositionOffsetToUse.X;	(removed)	FAIL line 39: AT(float, g_list, 0x188) == 2.5f && AT(float, 
+0053822b	row	PDefAlphaOffset = def->AlphaOffset;	(removed)	FAIL line 41: AT(float, g_list, 0x1f0) == 2.5f && AT(float, 
+0053822b	row	ScrollingChildrenVisibility.push_back(true);	ScrollingChildrenVisibility.push_back(false);	FAIL line 46: visible[i] == 1 (load; def gone; )
+0053822b	row	, i) == def->NonScrolling	, i) != def->NonScrolling	FAIL line 43: AT(void**, g_list, 0x168) == scrolling + 37 &&
+0053822b	row	PositionOffset = def->PositionOffset;\n    PositionOffsetToUse.X	PositionOffsetToUse.X	FAIL line 39: AT(float, g_list, 0x188) == 2.5f && AT(float, 
+00544d20	row	if (Time - LastInputTime < InputDelay)\n        return;	(removed)	FAIL line 249: AT(float, g_list, 0x15c) == 1.0f
+00544d20	row	SpellIndex = previous - 1;	SpellIndex = previous;	FAIL line 252: AT(long, g_list, 0x160) == 1
+00544d20	row	HideSpellSelectionChild();	(removed)	FAIL call 8: a.AcceptAssignments(), expected list.HideSpellS
+00544d20	row	if (slot != -1) {	if (slot == -1) {	FAIL call 60: manager.Action(new3{210 5:-1}), expected manag
+00544d20	row	to->GetTargetPosition() - from->GetTargetPosition(), 0.2f, false);\n        }\n        LastInputTime = Time;\n        break;\n    }\n    case UI_EVENT_SPELL_ROTATE_RIGHT	from->GetTargetPosition() - to->GetTargetPosition(), 0.2f, false);\n        }\n        LastInputTime = Time;\n        break;\n    }\n    case UI_EVENT_SPELL_ROTATE_RIGHT	FAIL call 36: s2.GetTargetPosition(), expected s0.GetTargetP
+00544d20	row	container->UnAssignSpell(SpellIndex);	container->UnAssignSpell(0);	FAIL call 79: a.UnAssignSpell(0), expected a.UnAssignSpell(2
+00544d20	row	->SetGraphicIndex(SpellToAssign)	->SetGraphicIndex(0)	FAIL call 55: UI_SPELL_TEMPLATE.SetGraphicIndex(0), expected
+0054dae0	engine/NUISystem_CActionParamString.h	CActionParam(UI_ACTION_PARAM_TYPE_STRING)	CActionParam(UI_ACTION_PARAM_TYPE_SLONG)	FAIL line 27: object == g_room && g_size == 12 && g_live == 
+0054db10	engine/NUISystem_CActionParamString.h	virtual ~CActionParamString() { }	virtual ~CActionParamString() { Value.~CWideString(); }	FAIL line 29: destroy(object, 0, 0) == object && g_live == 0
+0054df50	row	== UI_ACTION_TYPE_PLAY_MOVIE	!= UI_ACTION_TYPE_PLAY_MOVIE	FAIL line 48: strcmp(g_words, "load; new 16; new 12; ") == 0
+0054df50	row	InputDelay = def->InputDelay;	(removed)	FAIL line 45: strcmp(g_words, "load; def gone; ") == 0 && AT
+0054df50	row	Actions.push_back(action);	(removed)	FAIL line 48: strcmp(g_words, "load; new 16; new 12; ") == 0
+0054df50	row	if (def->Action) {	if (1) {	FAIL line 45: strcmp(g_words, "load; def gone; ") == 0 && AT
+0054df50	row	action->ActionType = def->Action;	action->ActionType = (EActionType)(def->Action + 1);	FAIL line 49: actions[0].Data->Type == 7 && actions[0].Info[
+0054df50	engine/NUISystem_CAction_CountedPointerOwner.h	if(data) Info=new CCPPointerInfo(1,DeleteData,(void*)Data);	if(data) Info=new CCPPointerInfo(2,DeleteData,(void*)Data);	FAIL line 49: actions[0].Data->Type == 7 && actions[0].Info[
+00550dc0	row	if (IsBastardChild() && parent) {	if (parent) {	FAIL line 89: strcmp(g_words, "component parent; ") == 0 && 
+00550dc0	row	relative_position.Y *= CManager::GetInstance()->GetUIScale().Y;	(removed)	FAIL line 84: Is(g_child[0], 0x54, 105, 58) && Is(g_child[0]
+00550dc0	row	zoom.X *= RenderZoom.X;\n	\n	FAIL line 84: Is(g_child[0], 0x54, 105, 58) && Is(g_child[0]
+00550dc0	row	RelativeRenderZoom.Y = parent->GetRelativeRenderZoom().Y * Zoom.Y;	RelativeRenderZoom.Y = parent->GetRelativeRenderZoom().Y;	FAIL line 83: Is(g_table, 0x54, 104, 56) && Is(g_table, 0xf8
+00550dc0	row	CRGBFloatColour(Children[i]->GetColour()) * render_colour	CRGBFloatColour(Children[i]->GetColour())	FAIL line 84: Is(g_child[0], 0x54, 105, 58) && Is(g_child[0]
+00550dc0	row	[parent->GetCurrentStateIndex()]	[0]	FAIL line 82: strcmp(g_words, "graphic 12; graphic 0; compon
+00553e60	stlport/fable_map.h	i=insert(i,value_type(k,V()));\n#endif\n        return (*i).second;	i=insert(i,value_type(k,V(1)));\n#endif\n        return (*i).second;	FAIL line 30: word == 0 && g_map.Count == (unsigned)i + 1 &&
+005542f0	row	PeekGraphicInfoFrame(pdefinition->States[count].GraphicIndex, 0)	PeekGraphicInfoFrame(pdefinition->States[0].GraphicIndex, 0)	FAIL line 76: strcmp(g_words, "def; " "load 2(0,16); remove 
+005542f0	row	GraphicIndices.insert(GraphicIndices.begin(), map_entry);	(removed)	FAIL line 78: AT(long, g_sprite, 0x190) == 4 && bankInfo[0] 
+005542f0	row	BeginLoading(0, 0x10)	BeginLoading(0, 0x11)	FAIL line 76: strcmp(g_words, "def; " "load 2(0,16); remove 
+005542f0	row	GetFrame(frame, 0, 1)	GetFrame(frame, 0, 0)	FAIL line 76: strcmp(g_words, "def; " "load 2(0,16); remove 
+005542f0	row	map_entry(count,	map_entry(count + 1,	FAIL line 81: ((Entry*)n)->Key == key && ((Entry*)n)->Value 
+0055fec0	row	list->ChangeState(5);	(removed)	FAIL call 94: last reference to(PC_LIST_POSITION_DUMMY), exp
+0055fec0	row	PConnectingMessage1->ChangeState(0);	(removed)	FAIL call 3: -- another menu, expected connecting.ChangeStat
+0055fec0	row	inventory->CurrentOpenMenu != 8	inventory->CurrentOpenMenu == 9	    Host version: 6.18.44-fc-v5796
+0055fec0	row	select_action->AddParam(entry.Data);	(removed)	FAIL call 24: entry.AddPreAction(new2{3014 4:Heroes}), expec
+0055fec0	row	frame->AddPositionChild(image);	(removed)	FAIL call 36: last reference to(PC_CLAN_IMAGE), expected PC_
+0055fec0	row	GetCachedImage(cache_name, it->ClanID)	GetCachedImage(cache_name, 41)	FAIL call 65: board.GetCachedImage(L'ClanData', 41), expecte
+0055fec0	row	UI_ACTION_TYPE_CHOOSE_CLAN	UI_ACTION_TYPE_CLOSE_ACTIVE_MENU	FAIL call 24: entry.AddPreAction(new2{274 4:Heroes entry+24}
+00577ac0	row	UndoableAbilityBuys.clear();	(removed)	FAIL line 591: AT(long, g_x, 0x144) == 0 && AT(long, g_x, 0x
+00577ac0	row	if (!OpenedExperienceSpending)	if (OpenedExperienceSpending)	FAIL line 592: g_sample == 501
+00577ac0	row	frame->AddPositionChild(pTextViewport);	;	FAIL call 40: manager.CreateComponent('PC_EXP_SPENDING_SLIDE
+00577ac0	row	Animators.push_front(strength);\n                Animators.push_front(skill);	Animators.push_front(skill);\n                Animators.push_front(strength);	FAIL call 152:    animator slider#6 from 101 to 30 of 201, r
+00577ac0	row	AnimIt->SetPlay(true);	(removed)	FAIL call 151:    animator slider#8 from 103 to 32 of 203, r
+00577ac0	row	remaining -=	remaining +=	FAIL call 151:    animator slider#8 from 103 to 32 of 203, r
+00577ac0	row	UIScale().Y * 52.0f	UIScale().X * 52.0f	FAIL call 70: manager.GetUIScale(), expected CUIScreenUnitCo
+00577ac0	row	PMousePointer = Components[0];	(removed)	FAIL call 79:    viewports PC_EXPERIENCE_SPENDING_MOVIE_VIEW
+00577ac0	row	new CActionParamSLONG(5)	new CActionParamSLONG(4)	FAIL call 66: PC_YESNO_GAME_NOBUTTON.AddActionOnLeftUnclicke
+0058af10	row	CurrentOpenMenu = (CURRENT_OPEN_MENU)4;	CurrentOpenMenu = (CURRENT_OPEN_MENU)3;	FAIL line 1034: AT(long, g_inventory, 0x21c) == 4
+0058af10	row	UI_ACTION_TYPE_RESTORE_DEFAULTS_AUDIO	UI_ACTION_TYPE_RESTORE_DEFAULTS_VIDEO	FAIL call 113: C_AUDIO_PREFS_LIST restore box resto.AddActio
+0058af10	row	gameplayPage->AddActionOnSelected(observeBack);	gameplayPage->AddActionOnInactive(observeBack);	FAIL call 92: PC_GAMEPLAY_PREFS_LIST.AddActionOnInactive(new
+0058af10	row	redefiner->SetAcceptButton(accept);	redefiner->SetAcceptButton(back);	FAIL call 144: PC_UI_REDEFINER_LIST.SetAcceptButton(PC_REDEF
+0058af10	row	"PC_OPTIONS_SLIDER_WHOLE_MUSIC", "PC_SLIDER_MUSIC"	"PC_OPTIONS_SLIDER_WHOLE_MUSIC", "PC_SLIDER_SOUND"	FAIL call 166: PC_OPTIONS_SLIDER_WHOLE_MUSIC.FindChild('PC_S
+0058af10	row	slider->Min.X == slider->Max.X &&	(removed)	FAIL call 556: up up PC_SLIDER_MESH_DETAIL.FindChild('PC_OPT
+0058af10	row	slider->MaxChild == 0 &&	(removed)	FAIL call 583: up _OPTIONS_REFRESH_RATE_TEXT_SLIDER.FindChil
+0058af10	row	case SURFACE_MULTISAMPLE_7:  levelText = GFIntToWideString(7) + L"X"; break;	(removed)	FAIL call 498: PC_OPTIONS_TEXT_IN_TEXT_SLIDER_TEMPL#9.SetVal
+0058af10	row	state->second.Colour.A = 0;	;	FAIL call 595:    colours of up up PC_SLIDER_TEXTURE_DETAIL 
+0058af10	row	list->ChangeState(5);	(removed)	FAIL call 594:    colours of REDEFINE_KEYS_LIST restore box 
+00592495	stlport/fable_containers.h	template<class U1,class U2> pair(const pair<U1,U2>& p):first(p.first),second(p.second){}	template<class U1,class U2> pair(const pair<U1,U2>& p):first(p.first),second(p.first){}	FAIL: the texts
+00597228	row	if (!got_world_frame)	if (got_world_frame)	FAIL call 64: added('the CurrentRegionName', 'the CurrentReg
+00597228	row	got_world_frame = true;	(removed)	FAIL call 64: added('the CurrentRegionName', 'the CurrentReg
+00597228	row	FilePlayTimes.push_back(world_frame);	FilePlayTimes.push_back(0);	FAIL call 64: added('the CurrentRegionName', 'the CurrentReg
+00597228	row	file_name + L".hs"	file_name + L".hdr"	FAIL call 2: manager.VerifySignatureCached(L'SAVE.hdr'), exp
+00597228	row	section.Context.Transfer("GuildSealRecallAngleXY", unused_angle);	(removed)	FAIL call 56: Transfer(CurrentRegionName, ''), expected Tran
+00597228	row	section.Context.Transfer("CurrentRegionName", region_name);	section.Context.Transfer("CurrentRegionName", world_name);	FAIL call 64: added('', 'the CurrentRegionMinimapGraphicName
+00597228	row	if (VerifySignatureCached(file_name) && CAFile::PathExists(file_name)) {	if (CAFile::PathExists(file_name)) {	FAIL call 23: CAFile::PathExists(L'SAVE'), expected manager.
+00597df7	row	names.resize(max_slots + first_slot);	names.resize(max_slots);	FAIL call 19: names(L'AutoSave', L'Slot1', L'Empty'), expect
+00597df7	row	GetSaveSlotFileName(i - first_slot);	GetSaveSlotFileName(i);	FAIL call 15: GetSaveSlotFileName(1), expected GetSaveSlotFi
+00597df7	row	first_slot = 1;	;	FAIL call 19: names(L'Slot1', L'Empty', L'LostSlot'), expect
+00597df7	row	name_it = names.erase(name_it);	++name_it;	FAIL call 59: names(L'AutoSave', L'Slot1', L'', L'LostSlot')
+00597df7	row	time_it = m_vFileTimes.erase(time_it);	++time_it;	FAIL call 60: times(1011, 1008, 0, 0), expected times(1011, 
+00597df7	row	m_vFileTimes.clear();	(removed)	FAIL call 11: GetSortedSaveNamesAndTimes(FAIL), expected Get
+00597df7	row	found_autosave = true;	(removed)	FAIL call 14: GetSaveSlotFileName(0), expected AddRegionAndT
+005a6ca1	row	buyable = false;\n            pmenu_entry	pmenu_entry	FAIL call 83: can be bought, expected cannot be bought
+005a6ca1	row	pmenu_entry->MakeUnavailable();\n        }\n    } else	}\n    } else	FAIL call 50: trade.IsSpecialCase(77), expected entry#2.Make
+005a6ca1	row	quantity > 0	quantity >= 0	FAIL call 132: manager.CreateMenuEntryComponent(L'INVALID NA
+005a6ca1	row	UI_ACTION_TYPE_CLOSE_ACTIVE_TRADE_MENU	UI_ACTION_ADD_MESH_CHILD	FAIL call 221: entry#6.AddActionOnBack(new66{2000}), expecte
+005a6ca1	row	AddParam(pviewport,	AddParam(pframe,	FAIL call 19: entry.AddActionOnSelected(new5{2009 3:77 frame
+005a6ca1	row	if (dynamic)	if (!dynamic)	FAIL call 32: list.AddScrollingChildDynamicallyAndSetOffsets
+005a6ca1	row	std::pair<long, long>(item_def, quantity)	std::pair<long, long>(quantity, item_def)	FAIL call 10: ItemsToBuy.insert(entry, 3, 77), expected Item
+005b76d1	row	bodyItems.push_back(items[i]);	legsItems.push_back(items[i]);	FAIL call 54: bank.GetTextBySymbol('TEXT_GUI_MENU_SUITS'), e
+005b76d1	row	count += partLists[i][j].second;	++count;	FAIL call 88: manager.CreateMenuEntryComponent(L'Head x 1', 
+005b76d1	row	if (i == 3) {	if (i == 2) {	FAIL call 170: entry#3.FindChild('UI_WEAPON_BUTTON_DYNAMIC_T
+005b76d1	row	!modifier->IsRemoveable	modifier->IsRemoveable	FAIL call 113: clothing.ConstructClothingList(1, 2;, UI_SCRO
+005b76d1	row	"OBJECT_HERO_NO_HAT"	"OBJECT_HERO_HAT"	FAIL call 25: ?.GetDefGlobalIndexFromName('OBJECT_HERO_HAT')
+005b76d1	row	list->SetDefaultChild(defaultChild);	(removed)	FAIL call 330: UI_SCROLLING_VIEWPORT_TEXT_AREA.delete(1), ex
+005b76d1	row	entry->MakeUnavailable();	(removed)	FAIL call 458: delete(new107), expected entry#8.MakeUnavaila
+005b76d1	row	it->second.Colour.B = (unsigned char)(it->second.Colour.B * 0.9f);	(removed)	FAIL call 351:    colour 80b32064, expected    colour 80b320
+005b76d1	row	subtitleText->SetName(text.ToCharString());	(removed)	FAIL call 104: new(16), expected UI_TEXT_WEAPONS_NAME_TEMPLA
+005b8743	row	bodyItems.push_back(items[i]);	legsItems.push_back(items[i]);	FAIL call 61: bank.GetTextBySymbol('TEXT_GUI_MENU_SUITS'), e
+005b8743	row	count += partLists[i][j].second;	++count;	FAIL call 93: manager.CreateMenuEntryComponent(L'Head x 1', 
+005b8743	row	if (i == 3) {	if (i == 2) {	FAIL call 163: entry#3.FindChild('PC_WEAPON_BUTTON_DYNAMIC_T
+005b8743	row	!modifier->IsRemoveable	modifier->IsRemoveable	FAIL call 114: clothing.ConstructClothingListPC(1, 2;, PC_DE
+005b8743	row	"OBJECT_HERO_NO_HAT"	"OBJECT_HERO_HAT"	FAIL call 30: ?.GetDefGlobalIndexFromName('OBJECT_HERO_HAT')
+005b8743	row	list->SetDefaultChild(defaultChild);	(removed)	FAIL call 299: PC_TITLE.delete(1), expected PC_SUB_LIST.SetD
+005b8743	row	entry->MakeUnavailable();	;	FAIL call 410: delete(new77), expected entry#8.MakeUnavailab
+005b8743	row	it->second.Colour.B = (unsigned char)(it->second.Colour.B * 0.9f);	(removed)	FAIL call 314:    colour 80b32064, expected    colour 80b320
+005b8743	row	subtitleText->SetName(text.ToCharString());	(removed)	FAIL call 104: new(16), expected PC_SUBTITLE.SetName('Head x
+005bacec	stlport/fable_map.h	{ if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }	{ if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);} else x=_S_right(x); }	FAIL line 20: Find(tree, i) == (k < 5 ? &n[k] : &header)
+005bacec	stlport/fable_map.h	{ if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }	{ if(_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }	FAIL line 20: Find(tree, i) == (k < 5 ? &n[k] : &header)
+005bacec	stlport/fable_map.h	{ if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }	{ if(!_M_key_compare(_S_key(x),key)) {x=_S_left(x);} else x=_S_right(x); }	FAIL line 20: Find(tree, i) == (k < 5 ? &n[k] : &header)
+005bacec	stlport/fable_map.h	{ if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else x=_S_right(x); }	{ if(!_M_key_compare(_S_key(x),key)) {y=x;x=_S_left(x);} else return y; }	FAIL line 20: Find(tree, i) == (k < 5 ? &n[k] : &header)
+005bbb7d	stlport/fable_map.h	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(position,value);}	iterator insert(iterator position,const value_type& value){return position;}	FAIL line 18: result == &g_Node && g_Calls == 1
+005bbb7d	stlport/fable_map.h	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(position,value);}	iterator insert(iterator position,const value_type& value){_M_t.insert_unique(position,value); return position;}	FAIL line 18: result == &g_Node && g_Calls == 1
+005bbb7d	stlport/fable_map.h	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(position,value);}	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(end(),value);}	FAIL line 19: g_Tree == map && g_Position == &node && g_Valu
+005bbb7d	stlport/fable_map.h	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(position,value);}	iterator insert(iterator position,const value_type& value){return _M_t.insert_unique(position,value_type(value));}	FAIL line 19: g_Tree == map && g_Position == &node && g_Valu
+005bbc4e	row	return _M_t.insert_unique(position, value);	return position;	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005bbc4e	row	return _M_t.insert_unique(position, value);	_M_t.insert_unique(position, value); return position;	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005bbc4e	stlport/fable_map.h	#else\n        if(i==end() \|\| key_comp()(k,(*i).first)) i=insert(i,value_type(k,V()));	#else\n        if(key_comp()(k,(*i).first)) i=insert(i,value_type(k,V()));	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005bbc4e	stlport/fable_map.h	#else\n        if(i==end() \|\| key_comp()(k,(*i).first)) i=insert(i,value_type(k,V()));	#else\n        if(i==end()) i=insert(i,value_type(k,V()));	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005bbc4e	stlport/fable_map.h	#else\n        if(i==end() \|\| key_comp()(k,(*i).first)) i=insert(i,value_type(k,V()));	#else\n        if(i==end() \|\| key_comp()(k,(*i).first)) i=insert(i,value_type(k,V(1)));	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005bbc4e	stlport/fable_map.h	#else\n        if(i==end() \|\| key_comp()(k,(*i).first)) i=insert(i,value_type(k,V()));	#else\n        i=insert(i,value_type(k,V())); i=end();	FAIL line 25: *flag == 0 && node->Key == order[i] && map.Cou
+005c71aa	row	if (i < last)	if (i < count)	FAIL call 15: text(L'Sword|Augmentations: Fire, Fire, |Detai
+005c71aa	row	RefreshActiveWeaponData();	(removed)	FAIL call 2: CGameDefinitionManager::Get(), expected weapons
+005c71aa	row	text += NEWLINE;	(removed)	FAIL call 15: text(L'Sword|Augmentations: Fire, FireDetails'
+005c71aa	row	++used;	++used; ++i;	FAIL call 15: text(L'Sword|Augmentations: Fire, Fire, |Detai
+005c71aa	row	}\n    } else {\n        text += bank.GetTextBySymbol("TEXT_GUI_MENU_NONE");	}\n    } else {\n        text += bank.GetTextBySymbol("TEXT_GUI_MENU_NOTHING");	FAIL call 74: bank.GetTextBySymbol('TEXT_GUI_MENU_NOTHING'),
+005f6793	row	init.GainFaderBits=0x20;	(removed)	FAIL line 48: Is(true, 3, "0=0 1=0 2=0 0=0 1=0 2=16 " SOUND)
+005f6793	row	if(*expression_it>0){valid_set=true;break;}	valid_set=true;break;	FAIL line 54: Is(true, 6, "0=0 1=0 2=0 0=27 1=0 2=0 ") (0=0 
+005f6793	row	if(expressions.empty())return;	(removed)	    Host version: 6.18.44-fc-v5796
+005f6793	row	=std::min(original_level,0L);	=original_level;	FAIL line 50: Is(true, 0, "0=0 1=0 2=0 0=11 1=0 2=13 " SOUND
+005f6793	row	if(++button_index==GetNumAssignableSpecialMoveButtons())break;	if(++button_index>GetNumAssignableSpecialMoveButtons())break;	FAIL line 48: Is(true, 3, "0=0 1=0 2=0 0=0 1=0 2=16 " SOUND)
+005f6793	row	-=GetNumAssignableSpecialMoveButtons()	-=1	FAIL line 52: Is(false, 1, "0=0 1=0 2=0 0=0 1=13 2=0 ") (0=0
+005f6a6f	row	ReceivedAbilityOrder.clear();	(removed)	FAIL line 44: strcmp(g_words, "UI_MISC_THINGS_DEF 1; def; cl
+005f6a6f	row	AssignedAbilitiesSave[i] = AssignedAbilities[i];	(removed)	FAIL line 46: saved[0] == 10 && saved[1] == 11 && saved[2] =
+005f6a6f	row	CycleAssignedAbilities(true)	CycleAssignedAbilities(false)	FAIL line 44: strcmp(g_words, "UI_MISC_THINGS_DEF 1; def; cl
+005f6a6f	row	, -GetNumAssignableSpecialMoveButtons());	, 0L);	FAIL line 49: strcmp(g_words, "UI_MISC_THINGS_DEF 1; def; cl
+005f6a6f	row	&& i < AssignedAbilitiesSave.size()	(removed)	FAIL line 45: AT(long*, g_component, 0x158) == order + 3 && 
+005f6e40	row	if (Abilities[ability].first >= 0 && !Abilities[ability].second.IsNull()) {	if (!Abilities[ability].second.IsNull()) {	FAIL call 3: context.TransferVector('HeroAbility', 'ability0
+005f6e40	row	ability_levels.push_back(Abilities[ability].first);	ability_levels.push_back(ability);	FAIL call 4: context.TransferVector('AbilityLevels', 1, 3, 4
+005f6e40	row	} else\n                ability_names.push_back("");\n        }	}\n        }	FAIL call 11: context.TransferVector('AbilityButton', 'abili
+005f6e40	row	InitialiseAbilities();	(removed)	FAIL call 26: context.TransferVector('HeroAbility'), expecte
+005f6e40	row	Initialised = initialised;	(removed)	FAIL call 74:    initialised 0, levels 1:0 3:2 4:1 7:3 9:2, 
+005f6e40	row	if (i < ability_levels.size())\n                        Abilities[ability_def->Ability].first = ability_levels[i];	(removed)	FAIL call 74:    initialised 1, levels 1:0 3:2 4:1 7:3, expe
+005f6e40	row	SetAbilityToButton(ability_def->Ability, button, true);	SetAbilityToButton(ability_def->Ability, 0, true);	FAIL call 53: abilities.SetAbilityToButton(2, 0, 1), expecte
+005f6e40	row	AssignedAbilitiesSave.clear();	(removed)	FAIL call 21:    assigned save 3 3 7 5 1 4 0, expected    as
+005f6e40	row	NInventory::CTCInventoryBase::OnSerialise(context, inGameSave);	(removed)	FAIL call 18:    received 3 7 5 1 4, expected abilities.OnSe
+00627be0	row	expressions_catC.push_back(items[count]);	expressions_catD.push_back(items[count]);	FAIL line 582: GetExpressionsListUI(g_menu, 0, count, parent
+00627be0	row	++tot_num_of_exp;	(removed)	FAIL line 581: GetExpressionsListUI(g_menu, 0, count, parent
+00627be0	row	pexpressions_list->InitialiseOffsets(4);	(removed)	FAIL call 46: bank.GetTextBySymbol('TEXT_GUI_MENU_SOCIAL'), 
+00627be0	row	QuickAccessItems[0] == items[i].first	QuickAccessItems[1] == items[i].first	FAIL call 204: new(16), expected manager.CreateComponent('UI
+00627be0	row	menu_entry->AddThingActionParam(items[i].first);	(removed)	FAIL call 74: UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK#2.AddScro
+00627be0	row	menu_title+=GFIntToWideString(items.size());	(removed)	FAIL call 48: manager.CreateMenuEntryComponent(L'Social x ',
+00627be0	row	inventory->AssignedIcons[3] = icon.Get();	(removed)	FAIL call 280:    ItemsMenuEntries[6] = entry#7, expected   
+00627be0	row	pmenu_entry_cat->MakeUnavailable();	(removed)	FAIL call 301: entry#12.delete(1), expected entry#12.MakeUna
+00628000	row	ptc_inventory->GetAssignedIcons().clear();	(removed)	FAIL line 890: AT(long, g_inventory, 0x200) == 0 && AT(long,
+00628000	row	UI_ACTION_TYPE_CLOSE_QUICK_ACCESS_MENU	UI_ACTION_TYPE_CLOSE_ACTIVE_MENU	FAIL call 286: entry#12.AddActionOnBack(new1{274}), expected
+00628000	row	if (tot_num_of_items > 0) {	if (tot_num_of_items > 9) {	FAIL call 283: manager.CreateMenuEntryComponent(L'Items', 0,
+00628000	row	2.0f / 3.0f	1.0f / 3.0f	FAIL call 294: manager.CreateMenuEntryComponent(L'Expression
+00628000	row	FirstRenderFrame = true;	(removed)	FAIL line 890: AT(double, g_menu, 0x20) == 12.5 && g_menu[0x
+00628000	row	plist->ChangeState(5);	(removed)	FAIL call 305: menu.GetPlayerManager(), expected UI_LIST_QUI
+00628000	row	delete plist;	(removed)	FAIL call 362: delete(new83), expected UI_LIST_QUICK_ACCESS_
+0063db30	row	corner_pos[c1].Z = 0.0f;	corner_pos[c1].Z = 1.0f;	FAIL line 87: Run(0.5f, 0.25f, 2, 3.5f, 0.25f, -1) && At3(2.
+0063db30	row	&& Area.BRY > result.Y	(removed)	FAIL line 85: !Run(0.5f, 8.25f, 2, 3.5f, 8.25f, -1) && strst
+0063db30	row	result = collision;	(removed)	FAIL line 78: Run(0.5f, 0.25f, 2, 3.5f, 0.25f, -1) && At3(2.
+0063db30	row	(base_x + base_y) % 2 == 1	(base_x + base_y) % 2 == 0	FAIL line 78: Run(0.5f, 0.25f, 2, 3.5f, 0.25f, -1) && At3(2.
+0063db30	row	if (direction.GetMagnitude() > DELTA_NOTIONAL_ZERO) {	if (1) {	FAIL line 83: !Run(2.5f, 0.25f, -1, 2.5f, 0.25f, -1) && At3(
+0063db30	row	pos.Z < next.Z ? pos.Z : next.Z	pos.Z	FAIL line 78: Run(0.5f, 0.25f, 2, 3.5f, 0.25f, -1) && At3(2.
+0063db30	engine/C3DVector.h	float result=a.X*b.X+a.Y*b.Y+a.Z*b.Z;	float result=a.X*b.X+a.Y*b.Y-a.Z*b.Z;	FAIL line 78: Run(0.5f, 0.25f, 2, 3.5f, 0.25f, -1) && At3(2.
+00666ef0	row	tries<10	tries<9	FAIL call 15: 0, expected house physics.GetPhysicsMeshInfo()
+00666ef0	row	!it->Get()->IsDead() &&	(removed)	FAIL call 254: dead point.GetPos(), expected point1.GetPos()
+00666ef0	row	it->Get()->GetType()==5	it->Get()->GetType()!=3	FAIL call 254: no point.GetPos(), expected point1.GetPos()
+00666ef0	row	if (found==building &&	if (	FAIL call 274: navigation.GetNearestNavigablePosTo(501, 500,
+00666ef0	row	!(original.X==position.X && original.Y==position.Y) &&	(removed)	FAIL call 254: house.IsPointInside(107, 200, 9), expected po
+00666ef0	row	radius*=0.5f;	radius*=0.25f;	FAIL call 108: navigation.GetNearbyWanderPosition(100, 200, 
+00666ef0	row	radius+=distance;	radius-=distance;	FAIL call 23: navigation.GetNearbyWanderPosition(100, 200, 1
+00666ef0	row	std::random_shuffle(points.begin(),points.end(),random);	(removed)	FAIL call 249: point1.GetPos(), expected point3.GetPos()
+0066cf00	row	case 6: minimapTheme = (RegionMinimapTheme)7; break;	case 6: minimapTheme = (RegionMinimapTheme)3; break;	FAIL call 107:    row 0: 4 0, 3 2.5, 8 0, 6 0,, expected    
+0066cf00	row	if (worldMap.IsPosInMap(world)) {	{	FAIL call 4: map.GetStrongestEngineThemeAt(110, 200, 0, 10),
+0066cf00	row	SetRegionMinimapThemeLighting(position, 0.0f);	;	FAIL call 107:    row 0: 4 7, 7 2.5, 8 7, 6 7,, expected    
+0066cf00	row	buildingBox.ClipTo(regionBox);	(removed)	FAIL call 101: map.GetGroundSizeZAt(90, 220, 0), expected ma
+0066cf00	row	world.Z + 100.0f	world.Z + 10.0f	FAIL call 77: ?.GetPointIntersectionFromTo(100, 200, 15, 100
+0066cf00	row	if (tgaBottomRight.Y < size)	if (tgaBottomRight.Y < 1)	FAIL call 88: ?.~CPhysicsMeshObject(), expected map.GetGroun
+0066cf00	row	(boundsCentre.X + boundsRadius)	(boundsCentre.X)	FAIL call 80: map.GetGroundSizeZAt(100, 210, 0), expected ma
+0066cf00	row	SetRegionMinimapThemeValue(position, (RegionMinimapTheme)8);	;	FAIL call 107:    row 0: 4 0, 7 2.5, 0 0, 6 0,, expected    
+00678760	row	(type, yMin, yMax, xMin, xMax,	(type, yMax, yMin, xMin, xMax,	FAIL line 81: Reads(".Add(4,MRBlob( 1, 2, 3, 4, 5, 6, 7 ))",
+00678760	row	name == "SecondaryCentred"	name == "Centred"	FAIL line 84: Reads(".Add(7,SecondaryCentred( 4, 1, 2, 3, 4,
+00678760	row	(type, xAxis, yAxis,	(type, yAxis, xAxis,	FAIL line 82: Reads(".Add(5,Pyramid( 2, 0.5, 1, 1.5, 3, -2, 
+00678760	row	centre[i] = opinion;	centre[4 - i] = opinion;	FAIL line 80: AT(long, g_new, 4) == 3 && AT(float*, g_new, 0
+00678760	row	context.PersistError(parser, "Unknown command for TOpinionTransientOffsetList");	;	Unknown command for TOpinionTransientOff' (1, 'FAIL line 86:
+006e11f0	row	NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.9f;	NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.95f;	FAIL line 132: Run(false, "wla(dg)t[C]AmenPR", g_thing, 0x59
+006e11f0	row	GetConstantFPS() * NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE)	GetConstantFPS() * 0.9)	FAIL line 132: Run(false, "wla(dg)t[C]AmenPR", g_thing, 0x59
+006e11f0	row	ptcd->IndependantObject = false;	ptcd->IndependantObject = true;	FAIL line 103: self == g_thing && At(g_object, 0x10) == 0 &&
+006e11f0	row	if (map_no > 0) {	if (map_no != 0) {	FAIL line 128: Run(true, "a", 0, 0x5C, same)
+006e11f0	row	pthing->Kill(false);	pthing->Kill(true);	FAIL line 112: self == g_thing && (flag & 0xFF) == 0
+006e11f0	row	CRightHandedSet axes = DEFAULT_RHSET;	CRightHandedSet axes;	FAIL line 98: position == g_position && memcmp(axes, g_axes,
+006e13e0	row	NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.9f;	NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.95f;	FAIL line 105: Run(0x50, 77, "icpmenPR", 0x51, 89)
+006e13e0	row	GetConstantFPS() * NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE)	GetConstantFPS() * 0.9)	FAIL line 105: Run(0x50, 77, "icpmenPR", 0x51, 89)
+006e13e0	row	WaitingForParticleToLoad = true;	WaitingForParticleToLoad = false;	FAIL line 105: Run(0x50, 77, "icpmenPR", 0x51, 89)
+006e13e0	row	new CParticleCreationParameters(ParticleTypeID, DEFAULT_RHSET)	new CParticleCreationParameters(ParticleTypeID, axes)	FAIL line 88: self == g_block && id == 77 && axes == &DEFAUL
+006e13e0	row	SetPEmitter(emitter);	(removed)	FAIL line 104: Run(0x50, 77, "icpmeS", 0x50, same)
+00785620	row	CurrentThemeChannel.ChannelIndex0=0;	(removed)	FAIL call 144:    inside 0, channel 1 0 0, updated 1, expect
+00785620	row	existing_channel.ChannelBlendFactor!=CurrentThemeChannel.ChannelBlendFactor	false	FAIL call 101: ?.GetPDefFromGlobalIndex(13), expected walker
+00785620	row	IS_THING_ALIVE(pcarried_thing)&&	(removed)	FAIL call 46: dead graphic.SetLightingChannel(1, 2, 3, 1, 1)
+00785620	row	PreviouslyUpdated&&	(removed)	FAIL call 6: ?.GetPDefFromGlobalIndex(11), expected    insid
+00785620	row	(GetParentThing().GetType()==1\|\|GetParentThing().GetType()==2)	GetParentThing().GetType()==1	FAIL call 113:    inside shop, channel 1 2 3, updated 1, exp
+00785620	row	&&!PThingInside->HasTC(TCI_TAVERN)	(removed)	FAIL call 35: ?.GetPDefFromGlobalIndex(12), expected    insi
+00785620	row	init.GainFaderBits=0x8010;	init.GainFaderBits=0x8000;	FAIL call 59: player.PlayAttachedSample(77, 77, 0, 1, 2, 3, 
+00785620	row	CSoundPair(sound,sound),init,true,false,false	CSoundPair(sound,sound),init,true,true,false	FAIL call 59: player.PlayAttachedSample(77, 77, 0, 1, 2, 3, 
+00785620	row	} else PThingInside=(CThing*)0;	}	FAIL call 17:    inside shop, channel 0 0 0, updated 1, expe
+00785620	row	CThingCompare_Nearest(GetParentThing().GetPos())	CThingCompare_Nearest(C3DVector(109,200,0))	FAIL call 20: tracker.PeekThingSearchTools(), expected walke
+00786700	row	parameter->SetCurrentValue(morph->Strength);	(removed)	FAIL line 56: strcmp(g_words, "reset; new 16; manager; targe
+00786700	row	PSkeletalMorph->Reset();	(removed)	FAIL line 53: strcmp(g_words, "reset; notify; ") == 0 && !g_
+00786700	row	PSkeletalMorph->NotifyParamUpdate();	(removed)	FAIL line 53: strcmp(g_words, "reset; notify; ") == 0 && !g_
+00786700	row	PSkeletalMorph->AddMorphParameter(parameter);	(removed)	FAIL line 56: strcmp(g_words, "reset; new 16; manager; targe
+009a3640	row	c_val*16	c_val*8	FAIL call 62:     30 0fff, expected     30 1fff
+009a3640	row	pixel_val\|=0x0fff;	(removed)	FAIL call 60:      0 0000, expected      0 0fff
+009a3640	row	pixel_val&=~pixel_format.GetAMask();	(removed)	FAIL call 103:      0 ffffffff, expected      0 fffff83f
+009a3640	row	glyphIndicesOffset+glyphIndicesSize	glyphIndicesOffset	FAIL call 18: ?.ReadData(adjustments, 660, 40), expected ?.R
+009a3640	row	GFontPixelLookupTable.resize(1024);	GFontPixelLookupTable.resize(2048);	FAIL call 102:    memory memory 524288, bytes 4, table 2048:
+009a3640	row	textureCacheSize=512*1024;	textureCacheSize=256*1024;	FAIL call 3: ?.InternalAllocate(262144, 0, 0), expected ?.In
+009a3640	row	if(!textureCacheMem) {	{	FAIL call 123: CMemoryAllocator::EnterSynchronisation(), exp
+009cda70	row	stream.WriteULONG(update->StateBlockCRC);	stream.WriteULONG(0);	FAIL line 58: strcmp(g_words, "2 2 1 5 2 " "42 0 5 20 16 100
+009cda70	row	++typeCounts[type];	(removed)	FAIL line 58: strcmp(g_words, "2 2 1 5 2 " "42 0 5 20 16 100
+009cda70	row	dataEnd = Max(dataEnd, end);	(removed)	FAIL line 59: g_live == 0 && AT(long, g_bank, 0xa4) == g_pos
+009cda70	row	FileSize = Max(FileSize, stream.GetPosition());	FileSize = stream.GetPosition();	FAIL line 59: g_live == 0 && AT(long, g_bank, 0xa4) == g_pos
+009cda70	row	if (!update->RequiresUpdate) {	if (1) {	FAIL line 58: strcmp(g_words, "2 2 1 5 2 " "42 0 5 20 16 100
+009cda70	row	stream.WriteULONG(Checksums[i]);	stream.WriteULONG(Checksums[0]);	FAIL line 58: strcmp(g_words, "2 2 1 5 2 " "42 0 5 20 16 100
+009fed30	row	data_size >>= 2;	data_size >>= 1;	FAIL call 32: ?.GetColourDepth(), expected stream(bytes, 777
+009fed30	row	if (byte_length == data_size && same_format) {	if (byte_length == data_size) {	FAIL call 81: texture.GetNoLevels(), expected ?.GetColourDep
+009fed30	row	unsigned long mipmap = mipmap_level + level;	unsigned long mipmap = level;	FAIL call 37: ReadCompressed(memory0, 256), expected ?.ReadW
+009fed30	row	long pitch = pixel_format.GetColourDepth() * width / 8;	long pitch = width / 8;	FAIL call 84: image.InitialiseAsImage(64, 32, 44, 0), expect
+009fed30	row	texture->GenerateMipmaps(0xffffffff, 0);	(removed)	FAIL call 90: image.Uninitialise(), expected texture.Generat
+009fed30	row	info->Header.TransparencyType == 2 ||	(removed)	FAIL call 23: frame.InitialiseAsSurface(texture, 16, 8, 1, 0
+009fed30	row	frame_width >>= 1;	(removed)	FAIL call 71: frame.InitialiseAsSurface(texture, 16, 4, 0, 0
+009fed30	row	surface.Unlock();	(removed)	FAIL call 14: level0.Uninitialise(), expected level0.Unlock(
+00a8b990	row	if (count == 0)	if (count == 1)	FAIL line 93: strcmp(g_words, want) == 0 (used 0; remap 0: ;
+00a8b990	row	for (unsigned long i = 0; i < count; ++i) {	for (unsigned long i = 1; i < count; ++i) {	FAIL line 93: strcmp(g_words, want) == 0 (used 1; remap 1: 0
+00a8b990	row	bone->OriginalNoChildren = 0;	(removed)	FAIL line 98: a.NameCRC == (unsigned long)(1000 + i) && a.Pa
+00a8b990	row	++bones[bone->Parent]->OriginalNoChildren;	++bone->OriginalNoChildren;	FAIL line 98: a.NameCRC == (unsigned long)(1000 + i) && a.Pa
+00a8b990	row	used[bones[i]->Parent] = true;	used[i] = true;	FAIL line 93: strcmp(g_words, want) == 0 (used 2; remap 1: 1
+00a8b990	row	Bones[new_index] = *bones[j];	(removed)	FAIL line 98: a.NameCRC == (unsigned long)(1000 + i) && a.Pa
+00a8b990	row	bone_remap[j] = new_index;	bone_remap[j] = j;	FAIL line 93: strcmp(g_words, want) == 0 (used 3; remap 2: 0
+00a8b990	row	used_bone_names[new_index] = bone_names[j];	used_bone_names[new_index] = bone_names[new_index];	FAIL line 93: strcmp(g_words, want) == 0 (used 3; remap 2: 0
+00a8b990	row	CalculateBoneKeyframes();	(removed)	FAIL line 93: strcmp(g_words, want) == 0 (used 0; remap 0: ;
+00ae3920	row	unsigned long bone_index = group.GetBoneIndex();	unsigned long bone_index = i;	FAIL line 38: k == list.Last - list.First && g_sets == k && 
+00ae3920	row	remap.find(bone_index) != remap.end()	true	FAIL: the map must not grow
+00ae3920	row	group.SetBoneIndex(remap[bone_index]);	group.SetBoneIndex(bone_index);	FAIL line 36: (unsigned long)g.BoneIndex == keys[at] * 7 % 5
+00ae3920	row	new_groups.push_back(group);	new_groups.push_back(groups[0]);	FAIL line 36: (unsigned long)g.BoneIndex == keys[at] * 7 % 5
+00ae3920	row	groups = new_groups;	(removed)	FAIL line 38: k == list.Last - list.First && g_sets == k && 
+00bec680	row	material->GetReflectionMapBankIndex()	material->GetBumpMapBankIndex()	FAIL line 48: strcmp(g_words, "mesh; size 5; size 6; size 8;
+00bec680	row	stats[key] = vertex_count;	stats[key] = 0;	FAIL line 46: strcmp(g_words, "mesh; vertices; ") == 0 && g_
+00bec680	row	stats[key] = triangle_count;	stats[0] = triangle_count;	FAIL line 47: strcmp(g_words, "mesh; triangles; ") == 0 && g
+00bec680	row	GetMesh(mesh, 0, 4)	GetMesh(mesh, 0, 0)	FAIL line 46: strcmp(g_words, "mesh; vertices; ") == 0 && g_
+00bec680	row	case ENGINE_PRIM_STAT_TRIANGLES: {	case ENGINE_PRIM_STAT_TRIANGLES: mesh->GetVertexCount(); {	FAIL line 47: strcmp(g_words, "mesh; triangles; ") == 0 && g

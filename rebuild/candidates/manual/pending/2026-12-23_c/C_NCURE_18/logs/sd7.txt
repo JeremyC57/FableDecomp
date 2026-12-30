@@ -1,0 +1,5 @@
+C_NCURE_18 rows 66 left out []
+new-self definers (N4_TOOLS3): 4 landed objects outside the kit define 5 of the 35 new selves (orphan cache census)
+strong-definition pre-check: 66 row objects, 1401 self hits compiled, 0 clashes, 33 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+new-self check (S2_CST-2): 35 new selves (0 homes define no copy, 1 anonymous-namespace), 2507 candidate objects read (314 landed compiled, 0 not compilable), 25 define the self: 25 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+SD7 C_NCURE_18 clashes 0 1

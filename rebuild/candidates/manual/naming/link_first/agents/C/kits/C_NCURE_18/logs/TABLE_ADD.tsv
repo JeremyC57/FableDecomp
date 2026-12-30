@@ -1,0 +1,2 @@
+add	__real@3f666666	01253af0	005b76d1	C_NCURE_18: the literal 0.9f; Fable.exe reads 0x01253AF0 at ten places of five source files. 0x0125FEDC, bound to this name before, is a constant of tcd_particle_emitter.cpp: read only by 0x006E11F0 and 0x006E13E0, named in FableWin.pdb
+delete	__real@3f666666	0125fedc	006e11f0	C_NCURE_18: both rows that read 0x0125FEDC name the constant now; the 12 landed rows that define the literal read 0x01253AF0 or another copy of 0.9, none reads 0x0125FEDC

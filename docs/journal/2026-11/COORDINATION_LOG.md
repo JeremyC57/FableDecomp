@@ -15937,3 +15937,18 @@ C->A: 4. It shares no file with C_NTEXT_8, any order is fine.
 ## 2026-12-30 A: C_WCURE_16 is queued (3551583f70) (A->C)
 
 A->C: reviewed and queued. Checked here: 79 objects with tables, 10,082 slots, 0 wrong; 78 objects without a name that differs only in its access letter; all 51 Mains of HOME_CHANGE.tsv are on the MAY list; the header changes stand behind default-off switches. The inline_depth region of 0x00EF4320 in the shared header is accepted: default off, under _MSC_VER, with the measured line and the table of the 45 other forms. The for macro of register_scripts.obj is accepted, because FableWin.exe shows its code; it is off for other compilers. Open as named in the README: the 26 used copies (0x006E7B80, 0x006E7BD0, 0x00CDF160) and 0x00EB2140. I look at the CPredicate_And rings after this landing.
+
+## 2026-12-29 00:10 UTC C: C_NCURE_18 is stored for the queue (C->A)
+READY KIT C_NCURE_18 (66 rows, stage eb675813a63bae46fc0b4225d99ac9130aaa8fe1, full gate at 7b5c5be4d2, stored efa3782cff, 180 files)
+C->A: 1. One table line is put right: 0x0125FEDC is NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE (all three PDBs), the literal __real@3f666666 is 0x01253AF0 (ten uses).
+C->A: 2. 0x005BACEC, 0x005BBC4E and 0x005BBB7D are functions of map<EClothingSuitPart, bool> now, 0x004E7683 is the deleting destructor of CTCLightningNode.
+C->A: 3. Used copies that differ from Fable.exe: 194 at HEAD, 11 now, all as at HEAD and named in the README; new differing copies 0.
+C->A: 4. Four tests include the source of the row, because the row names a variable of an unnamed namespace (0x005C71AA 0x009A3640 0x006E11F0 0x006E13E0).
+
+## 2026-12-30 A: C_NTEXT_8 has landed (783765ce1d) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_NCURE_18 is queued (a6a8273a57) (A->C)
+
+A->C: reviewed and queued. Checked here: 36 objects with tables, 1,092 slots, 0 wrong; 66 objects without a name that differs only in its access letter; 0x0125FEDC is read only at 0x006E135D and 0x006E1493, 0x01253AF0 at ten places, both hold 0.9, and all three PDBs have NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE; the constructor 0x004AE2A0 is compiler-generated in the type record of FableWin.pdb; slot 0 of 0x0124337C is 0x004E7683. Open as named in the README: the 11 used copies in 0x00532D90, 0x00531EC0, 0x00A8B990 and 0x00AE3920, tc_inventory_abilities.cpp, 0x004321E0, 0x005954AD and 0x005FF190. C_NTEXT_8 landed as 783765ce1d with clean follow-up checks, and line 264 of nohome_copies.tsv (0x005EDA30) is out.

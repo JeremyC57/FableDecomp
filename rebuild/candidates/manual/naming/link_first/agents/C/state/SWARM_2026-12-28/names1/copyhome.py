@@ -37,7 +37,7 @@ def search(f):
     fixed=len(x)-len(m); _f[k]=(('found' if out else 'not found')+(' (few fixed bytes: %d)'%fixed if fixed<8 else ''),out); return _f[k]
 def fns(sm): return {x[0]:(s[1],tuple(z for z in s[2])) for s in sm['secs'] or () if s[0].startswith('.text') for x in s[3] if x[0][:1] not in '$_' or x[0][:3]=='_$E'}
 def main(st,rows,out,tests):
-    H=head(rows); N=new(st,rows); WT={x:d['right'] for x,d in D.items()}; R=evaluate(rows,H,N,WT); T={}
+    H=head(rows); N=new(st,rows); WT={x:d['right'] for x,d in D.items()}; KIT=os.path.basename(os.path.abspath(st)); KA={l.split('\t')[0]:l.rstrip('\n').split('\t')[9] for l in open(HERE+'ADDR.tsv') if l.count('\t')>8}; R=evaluate(rows,H,N,WT); T={}
     if tests: T={l.split('\t')[0]:l.split('\t')[1] for l in open(tests) if '\t' in l}
     U=collections.defaultdict(lambda:collections.defaultdict(set))
     for a,s in pickle.load(open(HERE+'sum_head.pkl','rb')).items():
@@ -49,7 +49,7 @@ def main(st,rows,out,tests):
         me=R[a]['self']; b,nh=copies(a,H[a],N[a],me); A,B=fns(H[a]),fns(N[a]); why=[]
         hs=selfname(a,H[a],[P.get(a+'#self','')]) or ''; f1,f2=func(H[a],hs),func(N[a],me)
         if not f1 or not retail(a,f1)[0]: why.append('1: own function at HEAD')
-        if not f2 or not retail(a,f2)[0] or R[a]['own']!='equal' or R[a]['left']: why.append('1: own function now')
+        if not f2 or not retail(a,f2)[0] or R[a]['own']!='equal' or [z for z in R[a]['left'] if KA.get(z[0] if isinstance(z,tuple) else z)==KIT]: why.append('1: own function now')
         if f1 and f2 and [q[:2] for q in f1[1]]!=[q[:2] for q in f2[1]]: why.append('1: relocation places')
         if b: why.append('4: '+' '.join(b))
         ch=[s for s in B if s!=me and not(s in A and A[s]==B[s])]; homed=0
