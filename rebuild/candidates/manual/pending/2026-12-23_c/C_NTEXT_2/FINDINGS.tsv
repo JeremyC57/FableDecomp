@@ -1,0 +1,12 @@
+address	source	move	note
+005bba28	tracker	standin->catalog_standin	predicted standin->agree_pdb
+005bc277	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+005bc58b	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
+005fa900	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+00616870	tracker	generated_linkonly->catalog_standin	predicted generated_linkonly->agree_pdb
+006409a0	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+00643eb1	tracker	split_fixable->catalog_standin	predicted split_fixable->agree_pdb
+006baa40	tracker	standin->catalog_standin	predicted standin->agree_pdb
+006dd740	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
+006eb9f0	tracker	standin->agree_unverified	predicted no move
+0072a840	tracker	split_unknown->catalog_standin	predicted split_unknown->agree_pdb
