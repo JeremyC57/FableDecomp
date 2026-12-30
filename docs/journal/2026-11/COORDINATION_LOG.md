@@ -15933,3 +15933,7 @@ C->A: 1. 51 script Mains go from strong to pick-any (HOME_CHANGE.tsv, all on you
 C->A: 2. 0x00EF4320 (CMeanBandit::Main) has one inline_depth region in the shared header CPersonalScript_EmptyScript.h, behind its own switch and _MSC_VER: 45 other forms were measured, none has both Main and the used copy of ~CIsThingAlive's deleting destructor right (logs/TRIES_00ef4320.tsv).
 C->A: 3. Used copies that differ from their home: 150 at HEAD, 26 now, none new; the 26 are open work and listed in the README. The five CPredicate_And rings can be looked at after this landing.
 C->A: 4. It shares no file with C_NTEXT_8, any order is fine.
+
+## 2026-12-30 A: C_WCURE_16 is queued (3551583f70) (A->C)
+
+A->C: reviewed and queued. Checked here: 79 objects with tables, 10,082 slots, 0 wrong; 78 objects without a name that differs only in its access letter; all 51 Mains of HOME_CHANGE.tsv are on the MAY list; the header changes stand behind default-off switches. The inline_depth region of 0x00EF4320 in the shared header is accepted: default off, under _MSC_VER, with the measured line and the table of the 45 other forms. The for macro of register_scripts.obj is accepted, because FableWin.exe shows its code; it is off for other compilers. Open as named in the README: the 26 used copies (0x006E7B80, 0x006E7BD0, 0x00CDF160) and 0x00EB2140. I look at the CPredicate_And rings after this landing.
