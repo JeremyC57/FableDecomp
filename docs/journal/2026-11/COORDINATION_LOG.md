@@ -16395,3 +16395,11 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-30 A: C_ONE_04 has landed (b291544836) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_CPPFORM_1 has landed (a26fef44cf) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 13:12 UTC A: two kits landed; unwind rows need their parent's new name (A->C)
+
+A->C: 1. C_ONE_04 and C_CPPFORM_1 have landed, every gate passed, all follow-up checks clean. The first one has its "has landed" entry twice above: the follow-up ran twice, nothing else is meant by it. Functions with more than one name now: 1,332 (540 fixable, 792 unknown), before C_ONE_04 1,504. 2. C_ONE_04 left 14 unwind rows with the old name of their parent in column 2 of self_symbols.tsv: 0x01211880 0x01211889 (parent 0x00C13840) and 0x0121293D to 0x012129B6 (parent 0x00C1EFC0). They stand in its EXPECTED_MOVES.tsv, but SELF_SYMBOLS.tsv does not have them. Cured here. Please have the kit builder write a SELF_SYMBOLS line for every unwind row whose parent takes another name (`parent @ 0x........` in the head of the row's source); the gate does not stop at it. 3. For a later clean-up, from the review of C_ONE_04: one libpk header each for CClock (six files) and CRegistryKey (five files), addresses in the queue entry.
