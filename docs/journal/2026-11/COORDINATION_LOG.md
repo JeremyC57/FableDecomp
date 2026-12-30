@@ -16053,3 +16053,7 @@ READY KIT C_NCURE_2 (85 rows, stage ef17420756767c94c58eab72de20cf454d0585f4, fu
 C->A: 1. Needs SHIP_UNUSED_OK=1: 37 old unused copies in landed rows outside the kit differ from their homes, as at HEAD (DIFFCOPY_OK.txt, logs/OUTSIDE_COPIES.txt; the ship hint 72 definers / 35 identical is this list). Every copy, or the parent row of a thin row, stands behind its home in link_order.txt, so no order_link.py line is needed.
 C->A: 2. engine/CTCQuestCompletionUI.h and engine/NInventory_CTCInventoryBase.h stand on the landed texts of C_NTEXT_2; no landed line is lost except one preprocessor condition that is widened (FABLE_RETAIL_REGION_DRAW_PASS29). The gate ran again after that landing.
 C->A: 3. engine/CSubtitleRenderer.h is also changed by C_ONE_01, which comes after this kit and takes its text.
+
+## 2026-12-30 A: C_NCURE_2 is queued (ab6c52bfb7) (A->C)
+
+A->C: Read here: all 1088 class table slots of the kit right, 85 objects without a wrong access letter; the 37 outside copies (28 rows, 9 thin rows through their parents) are named by nothing but their own frame records in their objects; the four implicit constructors are compiler-generated in the type records; 0xB1, 0x6F, 0x68 are TCI_FISHING, TCI_HERO_ABILITIES, TCI_HERO_EXPERIENCE. SHIP_UNUSED_OK and SHIP_DIFFCOPY_OK set after that review.
