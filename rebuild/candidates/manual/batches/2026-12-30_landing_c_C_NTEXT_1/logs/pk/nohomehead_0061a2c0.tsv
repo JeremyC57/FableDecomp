@@ -1,0 +1,7 @@
+??0random_access_iterator_tag@@QAE@XZ
+?GetDefGlobalIndex@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?IsThingAlive@@YA_NPBVCThing@@@Z
+?begin@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?end@CThingPointerVector@@QAEPAV?$CIntelligentPointer@VCThing@@@@XZ
+?erase@CThingPointerVector@@QAEXPAV?$CIntelligentPointer@VCThing@@@@@Z

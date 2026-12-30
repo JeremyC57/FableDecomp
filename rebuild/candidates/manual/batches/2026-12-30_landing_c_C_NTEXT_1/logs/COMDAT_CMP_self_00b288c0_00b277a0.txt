@@ -1,0 +1,7 @@
+selection	2	2	same
+size	15	15	same
+value	0	0	same
+bytes	724a33eacd513c2d07fef7fec5a88b1daa1ef5ff	724a33eacd513c2d07fef7fec5a88b1daa1ef5ff	same
+relocs	1	1	same
+  reloc	+7	type 20	??0CEngineInterpolationInfo@@QAE@XZ
+IDENTICAL

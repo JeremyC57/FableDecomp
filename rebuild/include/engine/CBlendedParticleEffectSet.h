@@ -9,6 +9,10 @@ public:
     float Particle1Value;                                                // +0x04
     long Particle2Index;                                                 // +0x08
     float Particle2Value;                                                // +0x0c
+#ifdef FABLE_RETAIL_CBLENDEDPARTICLEEFFECTSET_TRANSFERBINARYOUT
+    // Opt-in (row 0x00469309): all three PDBs, public. Declaration only: no layout change.
+    void TransferBinaryOut(class CDataOutputStream& stream) const;       // 0x00469345
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CBlendedParticleEffectSet) == 16);
+FABLE_STATIC_ASSERT_AT(13, sizeof(CBlendedParticleEffectSet) == 16);
 #endif

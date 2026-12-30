@@ -1,16 +1,13 @@
-// CThing::IsIncludedInThingScans @ 0x0048bc40
-// Leaf: ?CThing_IsIncludedInThingScans@@YIHPAVCThing@@@Z
-// Reads flags byte at this+0x91. Returns 1 iff bits: 0x04 set, 0x08 set, 0x01 clear, 0x20 clear.
-class CThing { public:
-    char pad[0x91];
-    unsigned char flags;
-};
-
-int __fastcall CThing_IsIncludedInThingScans(CThing *thing)
-{
-    unsigned char f = thing->flags;
-    unsigned char nf = ~f;
-    if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-        return 1;
-    return 0;
+// CThing::IsIncludedInThingScans() const -- in the scans, activated, alive and not in limbo (the state bits of +0x91)
+// Leaf: ?IsIncludedInThingScans@CThing@@QBE_NXZ
+// Name: all three PDBs.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0048BC40, 36 bytes.
+// Most callers expand it; 0x005800D6, 0x005C0D9D, 0x0065F6DA and 0x0065F744 call it. Body: engine/CThing.h, the alive test as IsAlive().
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#include "engine/CThing.h"
+namespace {
+// Fidelity: scaffolding, not retail: takes the member's address, so the compiler emits the inline body.
+typedef bool (CThing::*TScanTest)() const;
+TScanTest GetScanTest() { return &CThing::IsIncludedInThingScans; }
 }

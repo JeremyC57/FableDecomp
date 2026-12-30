@@ -1,0 +1,26 @@
+SELECTION_CHANGE 004048e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CRGBColour@@QAE@XZ
+SELECTION_CHANGE 004426e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMiniMapDisplay@@UAEPAXI@Z
+SELECTION_CHANGE 00450774 NODUPLICATES -> ANY NOT STATED (template) ?_M_erase@?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@@Z
+SELECTION_CHANGE 0045087c NODUPLICATES -> ANY NOT STATED (template) ?_M_erase@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@2@@Z
+SELECTION_CHANGE 00450930 NODUPLICATES -> ANY NOT STATED (template) ?_M_erase@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@@Z
+SELECTION_CHANGE 0046bd11 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCMusicSetEntry@@IV1@@std@@YIPAVCMusicSetEntry@@PAV1@IABV1@@Z
+SELECTION_CHANGE 00479c94 NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCEngineLocalDetailLayerDef@@IV1@@std@@YIPAVCEngineLocalDetailLayerDef@@PAV1@IABV1@@Z
+SELECTION_CHANGE 0048bc40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?IsIncludedInThingScans@CThing@@QBE_NXZ
+SELECTION_CHANGE 00493503 NODUPLICATES -> ANY NOT STATED (template) ?allocate@?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@QAEPAVCEmbeddedHighlight@CSubtitleRenderer@@IPBX@Z
+SELECTION_CHANGE 004aa610 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 004d4033 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CShopItem@@QAE@XZ
+SELECTION_CHANGE 004e8bff NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCDefIndex@@IV1@@std@@YIPAVCDefIndex@@PAV1@IABV1@@Z
+SELECTION_CHANGE 0051a080 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCThingMapManager@NThingMap@@UAEPAXI@Z
+SELECTION_CHANGE 0056dab0 NODUPLICATES -> ANY NOT STATED (template) ??$?0JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAE@ABU?$pair@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@1@@Z
+SELECTION_CHANGE 0057eff0 NODUPLICATES -> ANY NOT STATED (template) ?allocate@?$allocator@VCHeroMarriageInfo@@@std@@QAEPAVCHeroMarriageInfo@@IPBX@Z
+SELECTION_CHANGE 0057f929 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 0057feb1 NODUPLICATES -> ANY NOT STATED (template) ?_M_lower_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAXM@std@@@2@ABQAX@Z
+SELECTION_CHANGE 00592d0a NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCContextSensitiveItem@CTCInventory@@PAV12@@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00592d68 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005ba81b NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@PAU12@@std@@YIPAU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@0@PAU10@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005bac98 NODUPLICATES -> ANY NOT STATED (template) ?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@ABJ@Z
+SELECTION_CHANGE 005bad11 NODUPLICATES -> ANY NOT STATED (template) ?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z
+SELECTION_CHANGE 005bad36 NODUPLICATES -> ANY NOT STATED (template) ?_M_upper_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z
+SELECTION_CHANGE 0082c4c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z
+SELECTION_CHANGE 00b288c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEngineComponentParams@@QAE@XZ
+SELECTION_CHANGE summary: 111 rows measured, 86 unchanged, 25 changed, 0 not measured

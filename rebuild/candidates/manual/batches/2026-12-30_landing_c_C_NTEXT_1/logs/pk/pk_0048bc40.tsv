@@ -1,0 +1,3 @@
+# leaf ?IsIncludedInThingScans@CThing@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?IsAlive@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?GetScanTest@?A0x90403894@@YAP8CThing@@BE_NXZXZ

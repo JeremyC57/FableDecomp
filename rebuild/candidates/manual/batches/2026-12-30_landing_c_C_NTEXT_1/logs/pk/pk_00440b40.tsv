@@ -1,0 +1,9 @@
+# leaf ??$__destroy_aux@U?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@0@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QBEAAVCSetTextInfo@CSubtitleRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_M_set_node@?$_Deque_iterator_base@VCSetTextInfo@CSubtitleRenderer@@@std@@QAEXPAPAVCSetTextInfo@CSubtitleRenderer@@@Z
+EQ	EQ	0043e3d0	b	pickany	35	35	n	n	??1CSetTextInfo@CSubtitleRenderer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?_M_increment@?$_Deque_iterator_base@VCSetTextInfo@CSubtitleRenderer@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_GCSetTextInfo@CSubtitleRenderer@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??E?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$_Destroy@VCSetTextInfo@CSubtitleRenderer@@@std@@YAXPAVCSetTextInfo@CSubtitleRenderer@@@Z

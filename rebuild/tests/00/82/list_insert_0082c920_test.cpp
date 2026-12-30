@@ -1,63 +1,33 @@
-// Behaviour test: list<CMiniMapDisplay::CMarkerInfo>::insert -- a new node holding a copy of the marker is linked before the position
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-
-class CThing { public: int id; };
-static int g_live = 0;
-struct CIntelligentPointer {                            // CIntelligentPointer<const CThing>: ctor/SetPItem/GetPItem/dtor counted
-    const CThing* item;
-    CIntelligentPointer(const CThing* p) : item(p) { ++g_live; }
-    CIntelligentPointer(const CIntelligentPointer& o) : item(o.item) { ++g_live; }
-    ~CIntelligentPointer() { --g_live; }
-    const CThing* GetPItem() const { return item; }
-};
-struct CMarkerInfo {                                    // CMiniMapDisplay::CMarkerInfo
-    CIntelligentPointer PThing;
-    long GraphicIndex;
-    bool AutoMarker;
-    CMarkerInfo(const CThing& thing, long graphicIndex, bool autoMarker) : PThing(&thing), GraphicIndex(graphicIndex), AutoMarker(autoMarker) { }
-};
-struct NodeBase { NodeBase* next; NodeBase* prev; };
-struct Node : NodeBase { CMarkerInfo data; };
-struct CMarkerList {                                    // STLport list<CMarkerInfo> (one sentinel pointer)
-    NodeBase* node;
-    NodeBase* insert(NodeBase* position, const CMarkerInfo& x)   // list::insert 0x0082C920
-    {
-        Node* tmp = (Node*)std::malloc(sizeof(Node));
-        new (&tmp->data) CMarkerInfo(x);
-        NodeBase* n = position;
-        NodeBase* prev = n->prev;
-        tmp->next = n;
-        tmp->prev = prev;
-        prev->next = tmp;
-        n->prev = tmp;
-        return tmp;
-    }
-    void push_back(const CMarkerInfo& x) { insert(node, x); }
-};
-
+// Behaviour test for 0x0082C920: std::list<CMiniMapDisplay::CMarkerInfo>::insert(position, value) -- a new node before the position with a copy of the marker
+// The pointer, the word at +8 and the byte at +0x0C are copied; the iterator is returned through the first address.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=_Unused")
+extern "C" void* __fastcall Function(void* self, void*, void** result, void* position, const void* value);
+#pragma comment(linker, "/alternatename:@Function@20=?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z")
+struct Marker { long table; long item; long word; unsigned char flag; unsigned char rest[3]; }; struct Node { Node *next, *prev; Marker marker; }; static Marker* g_made;
+extern "C" void* __fastcall Base(Marker* self) { g_made = self; self->table = 1; self->item = 0; Log("base"); return self; }
+extern "C" long __fastcall GetItem(const Marker* self) { return self->item; }
+extern "C" void __fastcall SetItem(Marker* self, void*, long item) { CHECK(self == g_made && self->table != 1); self->item = item; Log("set"); }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@Base@4")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
 int main()
 {
-    NodeBase sentinel;
-    sentinel.next = sentinel.prev = &sentinel;
-    CMarkerList l;
-    l.node = &sentinel;
-    CThing a = { 1 }, b = { 2 };
-    {
-        CMarkerInfo m1(a, 10, true);
-        CMarkerInfo m2(b, 20, false);
-        NodeBase* n1 = l.insert(&sentinel, m1);          // end(): append
-        NodeBase* n2 = l.insert(n1, m2);                 // before the first: new front
-        if (sentinel.next != n2 || n2->next != n1 || n1->next != &sentinel || sentinel.prev != n1 || n1->prev != n2 || n2->prev != &sentinel)
-            { std::printf("0082c920_TEST FAIL\n"); return 1; }
-        const CMarkerInfo& d1 = ((Node*)n1)->data;
-        const CMarkerInfo& d2 = ((Node*)n2)->data;
-        if (d1.PThing.GetPItem() != &a || d1.GraphicIndex != 10 || !d1.AutoMarker || d2.PThing.GetPItem() != &b || d2.GraphicIndex != 20 || d2.AutoMarker)
-            { std::printf("0082c920_TEST FAIL\n"); return 1; }
-    }
-    if (g_live != 2)                                     // the two node copies are still alive, the temporaries are gone
-        { std::printf("0082c920_TEST FAIL\n"); return 1; }
-    std::printf("0082c920_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    Node head, other, third; Node* list = &head; Node* result; for (int k = 0; k < 3; ++k) { head.next = third.prev = &other; other.next = head.prev = &third; third.next = other.prev = &head; Marker value; memset(&value, 0x33, sizeof value); value.item = 500 + k; value.word = 600 + k; value.flag = (unsigned char)(k + 1); Node* at = k ? &other : &head; Node* before = at->prev;
+        CHECK((Dirty(), Function(&list, 0, (void**)&result, at, &value)) == &result); EXPECT("base set "); CHECK(result->next == at && result->prev == before && at->prev == result && before->next == result && &result->marker == g_made && _msize(result) == 0x18);
+        CHECK(result->marker.item == 500 + k && result->marker.word == 600 + k && result->marker.flag == k + 1 && result->marker.table != value.table && value.item == 500 + k); free(result); }
+    CHECK(Here() == level);
+    printf(g_fails ? "0082c920_TEST FAIL\n" : "0082c920_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

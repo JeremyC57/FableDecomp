@@ -1,0 +1,12 @@
+# leaf ??$GFSerialiseMapBinaryOut@VCCharString@@JU?$less@J@std@@@@YIXAAVCDataOutputStream@@ABV?$map@JVCCharString@@U?$less@J@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@QBEXAAVCDataOutputStream@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QBEXAAVCDataOutputStream@@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$map@JVCCharString@@U?$less@J@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@std@@QBEPBU?$pair@$$CBJVCCharString@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?begin@?$map@JVCCharString@@U?$less@J@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$map@JVCCharString@@U?$less@J@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCCharString@@@std@@@2@XZ

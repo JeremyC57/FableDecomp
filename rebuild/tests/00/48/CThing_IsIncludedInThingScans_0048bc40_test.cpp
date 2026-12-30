@@ -1,52 +1,20 @@
+// Behaviour test for 0x0048BC40: CThing::IsIncludedInThingScans() const -- in the scans (4) and activated (8), not dead (1), not in limbo (0x20)
+// Every value of the byte at +0x91, with the bytes round it full and empty.
 #include <stdio.h>
-
-class CThing { public:
-    char pad[0x91];
-    unsigned char flags;
-};
-
-int __fastcall CThing_IsIncludedInThingScans(CThing *thing)
-{
-    unsigned char f = thing->flags;
-    unsigned char nf = ~f;
-    if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-        return 1;
-    return 0;
-}
-
-static int call_it(CThing *t)
-{
-    int r;
-    void *fn = (void*)&CThing_IsIncludedInThingScans;
-    __asm {
-        mov ecx, t
-        call fn
-        mov r, eax
-    }
-    return r;
-}
-
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" bool __fastcall Function(const void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?IsIncludedInThingScans@CThing@@QBE_NXZ")
+static unsigned char g_thing[0xA0];
 int main()
 {
-    CThing t;
-    // 0x04|0x08 = 0x0C -> should return 1
-    t.flags = 0x0C;
-    if (call_it(&t) != 1) { printf("FAIL flags=0x0C\n"); return 1; }
-    // missing 0x04
-    t.flags = 0x08;
-    if (call_it(&t) != 0) { printf("FAIL flags=0x08\n"); return 1; }
-    // missing 0x08
-    t.flags = 0x04;
-    if (call_it(&t) != 0) { printf("FAIL flags=0x04\n"); return 1; }
-    // 0x0C but 0x01 also set -> 0
-    t.flags = 0x0D;
-    if (call_it(&t) != 0) { printf("FAIL flags=0x0D\n"); return 1; }
-    // 0x0C but 0x20 also set -> 0
-    t.flags = 0x2C;
-    if (call_it(&t) != 0) { printf("FAIL flags=0x2C\n"); return 1; }
-    // extra harmless bits (0x40|0x80|0x02) + 0x0C -> 1
-    t.flags = 0xCE;
-    if (call_it(&t) != 1) { printf("FAIL flags=0xCE\n"); return 1; }
-    printf("OK_0x0048bc40\n");
-    return 0;
+    char* const level = Here();
+    for (int round = 0; round < 2; ++round) for (int state = 0; state < 256; ++state) { memset(g_thing, round ? 0xFF : 0, sizeof g_thing); g_thing[0x91] = (unsigned char)state; CHECK((Dirty(), Function(g_thing)) == ((state & 0x2D) == 0x0C)); }
+    CHECK(Here() == level);
+    printf(g_fails ? "0048bc40_TEST FAIL\n" : "OK_0x0048bc40\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,57 +1,26 @@
-// Behaviour test for std::__destroy_aux over deque<CSubtitleRenderer::CSetTextInfo> iterators (0x00440B40): every element from
-// first up to (not including) last is destroyed -- its four strings in reverse member order -- and the walk hops to the next
-// 4-element block when the cursor reaches a block end.
-#include <cstdio>
-static int g_log[64];
-static int g_count = 0;
-class CWideString { public:
-    int tag;
-    ~CWideString() { if (g_count < 64) g_log[g_count] = tag; ++g_count; }
-};
-struct CSetTextInfo {
-    CWideString Text, Button1Text, Button2Text, Button3Text;
-    unsigned long DisplayFlags;
-    float DisplayTime;
-    bool UpdateWhilePaused, ChangePlayerMode;
-};
-struct Iter {
-    CSetTextInfo* _M_cur; CSetTextInfo* _M_first; CSetTextInfo* _M_last; CSetTextInfo** _M_node;
-    enum { BUF = 4 };                              // retail: 128 / sizeof(CSetTextInfo) = 128 / 28
-    void _M_set_node(CSetTextInfo** n) { _M_last = (_M_first = *(_M_node = n)) + (int)BUF; }
-    Iter& operator++() { if (++_M_cur == _M_last) { _M_set_node(_M_node + 1); _M_cur = _M_first; } return *this; }
-    bool operator!=(const Iter& o) const { return _M_cur != o._M_cur; }
-};
-static void destroy_aux_model(Iter first, Iter last)
-{
-    for (; first != last; ++first)
-        first._M_cur->~CSetTextInfo();
-}
-static unsigned char g_blocks[3][4 * sizeof(CSetTextInfo)];
+// Behaviour test for 0x00440B40: std::__destroy_aux for two iterators of a deque<CSubtitleRenderer::CSetTextInfo> -- destroys every element from the first to before the last
+// Elements of 28 bytes with four strings, four in a buffer; every start and length over five buffers.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+struct Iterator { unsigned char *at, *first, *last, **node; };
+extern "C" void __fastcall Function(const void* tag, Iterator first, Iterator last);
+#pragma comment(linker, "/alternatename:@Function@36=??$__destroy_aux@U?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@0@0ABU__false_type@0@@Z")
+static unsigned char g_buffer[5][0x70]; static unsigned char* g_map[6]; static unsigned char* g_seen[100]; static int g_count;
+extern "C" void __fastcall Destroy(void* self) { if (g_count < 100) g_seen[g_count] = (unsigned char*)self; ++g_count; }
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@Destroy@4")
+static Iterator Make(int index) { Iterator it; it.node = g_map + index / 4; it.first = *it.node; it.last = it.first + 0x70; it.at = it.first + index % 4 * 28; return it; }
 int main()
 {
-    int bad = 0;
-    CSetTextInfo* blk[3];
-    for (int b = 0; b < 3; ++b) {
-        blk[b] = reinterpret_cast<CSetTextInfo*>(g_blocks[b]);
-        for (int e = 0; e < 4; ++e) {
-            CSetTextInfo& t = blk[b][e];
-            int id = (b * 4 + e) * 10;
-            t.Text.tag = id + 0; t.Button1Text.tag = id + 1; t.Button2Text.tag = id + 2; t.Button3Text.tag = id + 3;
-        }
-    }
-    // first = block 0 element 2, last = block 2 element 1: elements 2,3 | 4..7 | 8 -> 7 elements, 28 string dtors
-    Iter first; first._M_set_node(blk); first._M_cur = blk[0] + 2;
-    Iter last;  last._M_set_node(blk + 2); last._M_cur = blk[2] + 1;
-    destroy_aux_model(first, last);
-    if (g_count != 28) bad = 1;
-    static const int elems[7] = { 2, 3, 4, 5, 6, 7, 8 };
-    for (int i = 0; i < 7 && !bad; ++i)
-        for (int m = 0; m < 4; ++m)
-            if (g_log[i * 4 + m] != elems[i] * 10 + (3 - m)) bad = 1;
-    g_count = 0;
-    destroy_aux_model(last, last);                  // empty range
-    if (g_count != 0) bad = 1;
-    if (bad) { std::printf("00440b40_TEST FAIL\n"); return 1; }
-    std::printf("00440b40_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    int i, from, to; for (i = 0; i < 5; ++i) g_map[i] = g_buffer[(i * 2) % 5];
+    for (from = 0; from < 20; ++from) for (to = from; to < 20; ++to) { g_count = 0; (Dirty(), Function(0, Make(from), Make(to))); CHECK(g_count == (to - from) * 4);
+        for (i = 0; i < g_count && i < 100; ++i) CHECK(g_seen[i] == Make(from + i / 4).at + 12 - i % 4 * 4); }
+    CHECK(Here() == level);
+    printf(g_fails ? "00440b40_TEST FAIL\n" : "00440b40_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

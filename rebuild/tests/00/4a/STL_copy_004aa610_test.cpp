@@ -1,39 +1,25 @@
-#include <cstdio>
-
-// Behaviour model of __copy<CIntelligentPointer<CThing>*> (0x004AA610): n = last - first assignments through
-// operator= (SetPItem(other.GetPItem())), result advanced and returned.
-class CThing { public: int id; };
-static int g_sets = 0;
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-struct CBaseIntelligentPointer {
-    CThing* PItem;
-    CThing* GetPItem() const { return PItem; }
-    void SetPItem(CThing* item) { PItem = item; ++g_sets; }
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
-typedef CIntelligentPointer<CThing> TPointer;
-TPointer* __copy(TPointer* first, TPointer* last, TPointer* result, const random_access_iterator_tag&, int*)
-{
-    for (int n = (int)(last - first); n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
-
+// Behaviour test for 0x004AA610: std::__copy(CIntelligentPointer<CThing>* first, last, result, random access) -- each result takes the item of its source, the end of the result is returned
+// 0 to 5 pointers of 8 bytes; the class tables stay; a range that ends before it starts moves nothing.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void* __fastcall Function(void* first, void* last, void* result, const void* tag, int* distance);
+#pragma comment(linker, "/alternatename:@Function@20=??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z")
+struct Pointer { long table; long item; }; static Pointer g_from[7], g_to[7]; static int g_next;
+extern "C" long __fastcall GetItem(const Pointer* self) { CHECK(self == g_from + g_next); return self->item; }
+extern "C" void __fastcall SetItem(Pointer* self, void*, long item) { CHECK(self == g_to + g_next); self->item = item; ++g_next; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
 int main()
 {
-    CThing a = { 1 }, b = { 2 }, c = { 3 };
-    TPointer src[3], dst[5];
-    src[0].PItem = &a; src[1].PItem = &b; src[2].PItem = &c;
-    for (int i = 0; i < 5; ++i) dst[i].PItem = 0;
-    TPointer* r = __copy(src, src + 3, dst + 1, random_access_iterator_tag(), 0);
-    if (r != dst + 4 || g_sets != 3) { std::printf("004aa610_TEST FAIL\n"); return 1; }
-    if (dst[0].PItem != 0 || dst[1].PItem != &a || dst[2].PItem != &b || dst[3].PItem != &c || dst[4].PItem != 0) { std::printf("004aa610_TEST FAIL\n"); return 1; }
-    if (__copy(src, src, dst, random_access_iterator_tag(), 0) != dst || g_sets != 3) { std::printf("004aa610_TEST FAIL\n"); return 1; }
-    std::printf("004aa610_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    for (int count = -1; count <= 5; ++count) { int i, n = count < 0 ? 0 : count; for (i = 0; i < 7; ++i) { g_from[i].table = 1; g_from[i].item = 100 + i; g_to[i].table = 2; g_to[i].item = i; } g_next = 0;
+        CHECK((Dirty(), Function(g_from, g_from + count, g_to, 0, 0)) == g_to + n && g_next == n); for (i = 0; i < 7; ++i) CHECK(g_from[i].item == 100 + i && g_to[i].table == 2 && g_to[i].item == (i < n ? 100 + i : i)); }
+    CHECK(Here() == level);
+    printf(g_fails ? "004aa610_TEST FAIL\n" : "004aa610_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

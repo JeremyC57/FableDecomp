@@ -1,30 +1,30 @@
-// CThingHolySite::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- base CThingPhysical preparation, then the graphic-appearance component's
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083BA70, length 41 bytes (vtable 0x012452DC slot 36).
-// Callees: CThingPhysical::DrawPreparePrimitivesForRendering @ 0x006A64D0 (called non-virtually),
-// CTCGraphicAppearance::DrawPreparePrimitivesForRendering @ 0x004BE4E0 (manifest "CTCGraphicAppearance_PrepareForDraw").
-// Shape: the argument is read once into edi and pushed twice; the component pointer at +0x64
-// (CThing::PTCGraphicAppearance, retail offset) is used without a null test; bool result with
-// `mov al,1` / `xor al,al` exits (`if (base) { ...; return true; } return false;`).
-// The catalog label "vfunc_36" is the vtable slot; slot 36 of CThingPhysical-derived vtables is
-// DrawPreparePrimitivesForRendering (the base call 0x006A64D0 carries that name).
-class CEnginePrimitivePrepareInfo;
-struct CTCGraphicAppearance {
-    void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x004BE4E0
-};
-class CThingPhysical { public:
-    virtual void v00();
-    unsigned char         _pad04[0x60];
-    CTCGraphicAppearance* PTCGraphicAppearance;                // +0x64
-    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x006A64D0
-};
-class CThingHolySite : public CThingPhysical { public:
-    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
-};
+// CThingHolySite::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) -- the preparation of the base class, then the graphic appearance
+// Leaf: ?DrawPreparePrimitivesForRendering@CThingHolySite@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x0083BA70, 41 bytes.
+// Slot 36 of the class table 0x012452DC. Callees: CThingPhysical::DrawPreparePrimitivesForRendering 0x006A64D0,
+// NGraphicAppearance::CTCGraphicAppearance::Draw 0x004BE4E0.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGHOLYSITE_OVERRIDES
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DRAW
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CEnginePrimitivePrepareInfo.h"
+#include "engine/CThingHolySite.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
 bool CThingHolySite::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info)
 {
     if (CThingPhysical::DrawPreparePrimitivesForRendering(info)) {
-        PTCGraphicAppearance->DrawPreparePrimitivesForRendering(info);
+        PTCGraphicAppearance->Draw(info);
         return true;
     }
     return false;

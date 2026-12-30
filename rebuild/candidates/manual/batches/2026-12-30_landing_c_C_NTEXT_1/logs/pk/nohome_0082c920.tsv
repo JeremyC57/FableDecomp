@@ -1,0 +1,4 @@
+??0?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?_M_create_node@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@IAEPAU?$_List_node@VCMarkerInfo@CMiniMapDisplay@@@2@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+?allocate@?$allocator@U?$_List_node@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEPAU?$_List_node@VCMarkerInfo@CMiniMapDisplay@@@2@IPBX@Z

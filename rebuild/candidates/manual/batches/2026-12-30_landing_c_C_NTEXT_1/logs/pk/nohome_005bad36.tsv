@@ -1,0 +1,7 @@
+??R?$_Identity@W4EClothingSuitPart@@@std@@QBEABW4EClothingSuitPart@@ABW42@@Z
+??R?$less@W4EClothingSuitPart@@@std@@QBE_NABW4EClothingSuitPart@@0@Z
+?_M_root@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@IBEAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@XZ
+?_S_key@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIABW4EClothingSuitPart@@PAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@@Z
+?_S_left@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@PAU32@@Z
+?_S_right@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@PAU32@@Z
+?_S_value@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAW4EClothingSuitPart@@PAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@@Z

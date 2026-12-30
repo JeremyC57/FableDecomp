@@ -340,8 +340,8 @@ va	section	kind	evidence
 0x012380B4	.rdata	vftable	RTTI .?AVCInputProcessCombat@@
 0x01238164	.rdata	bound	?g_fSixteen@@3MB (witness 00d37530)
 0x012384BC	.rdata	vftable	RTTI .?AVCSubtitleRenderer@@
-0x012384E0	.rdata	bound	?g_FrontendInitialRepeatDelay_00494380@@3NA (witness 00494380)
-0x012384E8	.rdata	bound	?g_FrontendHeldRepeatDelay_00494380@@3NA (witness 00494380)
+0x012384E0	.rdata	bound	__real@3fd999999999999a (witness 00494380)
+0x012384E8	.rdata	bound	__real@3fd0000000000000 (witness 00494380)
 0x0123875C	.rdata	vftable	RTTI .?AVCFrontendGameComponent@@
 0x01238768	.rdata	vftable	RTTI .?AVCFrontendGameComponent@@
 0x012387A0	.rdata	vftable	RTTI .?AVCAProgressDisplay@@
@@ -4617,7 +4617,7 @@ va	section	kind	evidence
 0x01375478	.data	bound	?GKickoffSize@@3JA (witness 00402510)
 0x01375480	.data	bound	?g_PreparePrimitivesEnabled@@3_NA (witness 004be490)
 0x0137548C	.data	bound	?g_bRuntimeSaveBinary@@3_NA (witness 005239c0)
-0x0137548E	.data	bound	?g_ShowWeaponTrails@@3_NA (witness 00703590)
+0x0137548E	.data	bound	?GDrawWeaponTrails@@3_NA (witness 00663c40)
 0x0137548F	.data	bound	?g_bFrontEndFlag_137548F@@3_NA (witness 004138d0)
 0x01375490	.data	bound	?GStaticMapQuality@@3JA (witness 00435190)
 0x01375494	.data	bound	?g_InstallerBufferSize@@3JA (witness 00413c50)
@@ -5264,8 +5264,8 @@ va	section	kind	evidence
 0x013B8AC0	.data	bound	?MovieTexture@CMovie@NUISystem@@2PAVCTexture@@A (witness 00547b90)
 0x013B8AC4	.data	bound	?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A (witness 00556540)
 0x013B8AC8	.data	bound	?g_pSelectedKeyRedefiner@NUISystem@@3PAVCKeyRedefiner@1@A (witness 00557af0)
-0x013B8ACC	.data	bound	?g_buttonCountA@@3HA (witness 00557840)
-0x013B8AD0	.data	bound	?g_buttonCountB@@3HA (witness 00557840)
+0x013B8ACC	.data	bound	?ContextButtonCount@CKeyRedefiner@NUISystem@@0JA (witness 00557ca0)
+0x013B8AD0	.data	bound	?QuickAccessButtonCount@CKeyRedefiner@NUISystem@@0JA (witness 00557ca0)
 0x013B8AD4	.data	bound	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A (witness 0055bf10)
 0x013B8AD8	.data	bound	?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A (witness 0055c580)
 0x013B8AE0	.data	bound	?g_bScoreboardInitialised@@3_NA (witness 00562ec0)

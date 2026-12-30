@@ -1,168 +1,136 @@
-// CInputProcessInGameMenu::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- drive the in-game menu while no sub-page (+0xC8) is open: analogue keys 0x11/0x12 past +-0.6 send front-end events, pressed actions 0x25..0x28/0x21/0x22 send navigation events (left/right go to an active slider first), actions 3/2 close the menu (2 also queues game event 0x1A for the live hero), released 0x25/0x26 send 0/1
-// Leaf: ?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
-// NF478 (r467b, NAME_FIXES_QUEUE nf477, 2026-11-26): was the non-virtual ?ProcessInput@CInputProcessInGameMenu@@QAE... on a local class
-//   model; respelt onto engine/CInputProcessInGameMenu.h FABLE_RETAIL_INPUTPROCESS_VTABLE (Ego_r.pdb / FableWin.pdb public virtual, retail
-//   vftable slot 4), so the family vftables 0x00488D10 emits name this row. The base queries come from the retail view of
-//   engine/CInputProcessGameBase.h (the same PDB spellings). No body change.
-// NF64 (round 7, q10652): the local IsEventButtonPressed / Held / Released redeclarations on the derived class are gone; the calls bind
-//   the Ego_r.pdb + FableWin.pdb protected const CInputProcessGameBase members (overlay opt-in FABLE_RETAIL_CINPUTPROCESSGAMEBASE_ISEVENTBUTTON).
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+// CInputProcessInGameMenu::ProcessInput(const CInputEvent& event, CProcessedInput& processed_input) -- sticks and keys while the in-game menu is open: up, down, left, right, choose, back, close, and from the menu to the inventory
 // Flags: /GS
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00690480, 848 bytes, `ret 8` (/GS cookie 0x0139C8A8, __security_check_cookie 0x00BFE9F9).
-#include "engine/EGameAction.h"
+// Leaf: ?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x00690480, 836 bytes.
+// Slot 4 of the class table 0x01237CC0.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_INPUTPROCESS
 #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
 #define FABLE_RETAIL_CAINPUTPROCESS_INIT
 #define FABLE_RETAIL_INPUTPROCESS_VTABLE
 #define FABLE_RETAIL_INPUTPROCESS_ZTARGET
 #define FABLE_RETAIL_INPUTPROCESS_MOVEMENT
-#include "engine/CInputProcessGameBase.h"
-struct CMemoryBuffer {
-};
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x009F1760 ?AddData@CGameEvent@@QAEXJPBX@Z (was ?Copy@CMemoryBuffer@@QAEXKPBX@Z)
-class CGameEvent : public CMemoryBuffer { public:
-    long          Type;                            // +0x00
-    signed char   Player;                          // +0x04
-    unsigned char Data[32];                        // +0x05
-    unsigned char EndPos;                          // +0x25
-    bool          Valid;                           // +0x26
-    bool          Replacement;                     // +0x27
-    CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false) { }
-    void AddLong(long value) { reinterpret_cast<CGameEvent*>(this)->AddData(sizeof(value), &value); }
- public: void AddData(long, void const*); };
-class CProcessedInput {
-public:
-    void SetAsPerformedEvent();                             // 0x00A0D390 (Ego_r 0x00B74CA0 + FableWin 0x0318F830 ?SetAsPerformedEvent@CProcessedInput@@QAEXXZ; NF33, was SetAsPerformedEvent)
-};
-class C2DVector { public: float X, Y; };
-// Naming (NF160, 2026-11-20, q4300): the local CInputEvent model replaced by the shared engine/CInputEvent.h (Ego_r.pdb / FableWin.pdb
-//   spellings): 0x00A03B40 GetKey_00a03b40 -> GetType; 0x00A043A0 GetAnalogueVector -> GetJoystickPosition.
 #define FABLE_RETAIL_CINPUTEVENT_ACCESSORS
-#include "engine/CInputEvent.h"
-namespace NUISystem {
-class CManager {
-public:
-    virtual void SendEvent(long event);            // slot 0
-    static CManager* __fastcall GetInstance();   // 0x0041E5F2
-};
-}
-#define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { public:
-};
-class CThingPlayerCreature : public CThingCreatureBase { };
+#define FABLE_RETAIL_CINPUTEVENT_ALL_EVENTTYPES
+#define FABLE_RETAIL_CONTROL_CREATURE_INPUT_PASS27
+#define FABLE_RETAIL_CPROCESSEDINPUT_PERFORMED
+#define FABLE_RETAIL_CGAMEEVENT_INLINE
+#define FABLE_RETAIL_CGAMEEVENT_INLINE_ADDMORE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_ADDGAMEEVENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTCINGAMEMENU
+#define FABLE_RETAIL_CTCINGAMEMENU_LIFETIME
+#define FABLE_RETAIL_CTCINGAMEMENU_RECEIVINGINPUT
 #define FABLE_RETAIL_IS_THING_ALIVE
-#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER   // 0x0043DBD0, called with a visible body (VC7.1 then knows the reference is not kept)
-#include "engine/ThingAlive.h"
-class CPlayer {
-public:
-    CThingPlayerCreature* GetPControlledCreature() const;         // 0x00487DC0
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
-#include "engine/CPlayerManager.h"
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char   _pad00[0x1c];
-    CPlayerManager* PlayerManager;                 // +0x1C
-    void AddGameEvent(const CGameEvent& event);    // 0x0041649C
-};
-class CTCInGameMenu { public:
-    unsigned char _pad00[0xc8];
-    long          CurrentSubPage;                  // +0xC8 (descriptive; -1 = none)
-    bool IsAnySliderReceivingInput() const;              // 0x0047D483
-    bool IsQuitMenuReceivingInput() const;               // 0x0047D537
-    bool IsListReceivingInputA();                  // 0x0047D6F2 (descriptive)
-    bool IsLoadMenuReceivingInput() const;         // 0x0047D648 (NF334: Ego_r + FableWin)
-    void CloseInGameMenuViaGameEvent();            // 0x0047D21C
-};
-// Layout: engine/CInputProcessInGameMenu.h is a flattened view (PInGameMenu +0x28); the game-base methods need the
-// CInputProcessGameBase base, so the derived member is declared here.
+#define FABLE_RETAIL_IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "engine/EGameAction.h"
+#include "engine/EGameEventType.h"
+#include "engine/CInputEvent.h"
+#include "engine/CInputProcessGameBase.h"
 #include "engine/CInputProcessInGameMenu.h"
+#include "engine/CProcessedInput.h"
+#include "engine/CGameEvent.h"
+#include "engine/NUISystem_enums.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/ThingAlive.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CTCInGameMenu.h"
 
-void CInputProcessInGameMenu::ProcessInput(const CInputEvent& event, CProcessedInput& processed)
+void CInputProcessInGameMenu::ProcessInput(const CInputEvent& event, CProcessedInput& processed_input)
 {
-    if (PInGameMenu->CurrentSubPage != -1)
+    if (PInGameMenu->SaveGameIndex != -1)
         return;
-    if (event.GetType() == 0x11) {
+    if (event.GetType() == IE_JOYSTICK_POSITION) {
         C2DVector stick = event.GetJoystickPosition();
         if (stick.Y > 0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(1);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DOWN);
+            processed_input.SetAsPerformedEvent();
         } else if (stick.Y < -0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(0);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_UP);
+            processed_input.SetAsPerformedEvent();
         }
         if (stick.X > 0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(0x15);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_RIGHT);
+            processed_input.SetAsPerformedEvent();
         } else if (stick.X < -0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(0x14);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_LEFT);
+            processed_input.SetAsPerformedEvent();
         }
-    } else if (event.GetType() == 0x12) {
+    } else if (event.GetType() == IE_JOYSTICK_POSITION2) {
         C2DVector stick = event.GetJoystickPosition();
         if (stick.Y > 0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(7);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_DOWN);
+            processed_input.SetAsPerformedEvent();
         } else if (stick.Y < -0.6f) {
-            NUISystem::CManager::GetInstance()->SendEvent(6);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_RIGHT_STICK_UP);
+            processed_input.SetAsPerformedEvent();
         }
     } else if (IsEventButtonPressed(event)) {
         if (IsEventGameAction(GAME_ACTION_INVENTORY_UP, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(0);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_UP);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_DOWN, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(1);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DOWN);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_LEFT, event)) {
             if (PInGameMenu->IsAnySliderReceivingInput())
-                NUISystem::CManager::GetInstance()->SendEvent(0x14);
-            else if (!PInGameMenu->IsQuitMenuReceivingInput() && !PInGameMenu->IsListReceivingInputA() && !PInGameMenu->IsLoadMenuReceivingInput())
-                NUISystem::CManager::GetInstance()->SendEvent(5);
-            processed.SetAsPerformedEvent();
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_LEFT);
+            else if (!PInGameMenu->IsQuitMenuReceivingInput() && !PInGameMenu->IsSaveMenuReceivingInput() && !PInGameMenu->IsLoadMenuReceivingInput())
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_RIGHT, event)) {
             if (PInGameMenu->IsAnySliderReceivingInput())
-                NUISystem::CManager::GetInstance()->SendEvent(0x15);
-            else if (!PInGameMenu->IsQuitMenuReceivingInput() && !PInGameMenu->IsListReceivingInputA() && !PInGameMenu->IsLoadMenuReceivingInput())
-                NUISystem::CManager::GetInstance()->SendEvent(4);
-            processed.SetAsPerformedEvent();
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SLIDER_RIGHT);
+            else if (!PInGameMenu->IsQuitMenuReceivingInput() && !PInGameMenu->IsSaveMenuReceivingInput() && !PInGameMenu->IsLoadMenuReceivingInput())
+                NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SELECT);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_A, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(4);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_SELECT);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_B, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(5);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_BACK);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_OPEN_IN_GAME_MENU, event)) {
             PInGameMenu->CloseInGameMenuViaGameEvent();
-            processed.SetAsPerformedEvent();
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_OPEN_INVENTORY, event)) {
             PInGameMenu->CloseInGameMenuViaGameEvent();
-            CThingPlayerCreature* const& hero = CMainGameComponent::Get()->PlayerManager->GetMainPlayer().GetPControlledCreature();
+            CThingPlayerCreature* const& hero = CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature();
             if (IS_THING_ALIVE(hero)) {
-                CGameEvent gameEvent(0x1a);
-                gameEvent.Player = hero->GetPlayerNumber();
-                gameEvent.AddLong(4);
-                CMainGameComponent::Get()->AddGameEvent(gameEvent);
+                CGameEvent game_event(GAME_EVENT_OPEN_HERO_INFO_SCREEN);
+                game_event.SetPlayer(hero->GetPlayerNumber());
+                game_event.AddSLONG(4);
+                CMainGameComponent::Get()->AddGameEvent(game_event);
             }
-            processed.SetAsPerformedEvent();
+            processed_input.SetAsPerformedEvent();
         }
     } else if (IsEventButtonHeld(event)) {
         if (IsEventGameAction(GAME_ACTION_INVENTORY_UP, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(0);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_UP);
+            processed_input.SetAsPerformedEvent();
         } else if (IsEventGameAction(GAME_ACTION_INVENTORY_DOWN, event)) {
-            NUISystem::CManager::GetInstance()->SendEvent(1);
-            processed.SetAsPerformedEvent();
+            NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_DOWN);
+            processed_input.SetAsPerformedEvent();
         }
     }
 }

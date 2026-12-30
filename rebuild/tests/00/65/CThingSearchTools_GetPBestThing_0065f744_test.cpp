@@ -1,203 +1,40 @@
-#include <cstdio>
-class CThingSearchTools { public: void* WorldMap; void* PThingMapManager; void* ThingManager; };
-
-class CThing { public:
-    enum { ThingTypeMask = 0 };                       // every thing matches the CThing type mask
-    unsigned char _pad_0x00[0x20];
-    unsigned long UsingComponents[9];                 // +0x20 bitset of present thing components
-    unsigned char _pad_0x44[0x68 - 0x44];
-    long WorldFrameCreatedAt;
-    unsigned long ThingTypeFlags;                     // +0x6c THING_TYPE_* inheritance bits
-    unsigned char _pad_0x70[0x91 - 0x70];
-    unsigned char StateBits;                          // +0x91 Dead / IncludeInThingScans / Activated / InLimbo
-    int TestPass, TestCategory, TestDist; unsigned long TestVFlags;   // test-only fields
-
-    // CThing::IsIncludedInThingScans (out of line at 0x0048BC40), inlined here.
-    bool IsIncludedInThingScans() const
-    {
-        unsigned char f = StateBits;
-        unsigned char nf = ~f;
-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-            return true;
-        return false;
-    }
-};
-
-template <class T> inline bool IsThingOfType(const CThing* thing)
-{
-    unsigned long mask = T::ThingTypeMask;
-    return (thing->ThingTypeFlags & mask) == mask;
-}
-struct CThingList {
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
-    SNode* m_pHead;
-    struct iterator {
-        SNode* m_pNode;
-        iterator(SNode* node) : m_pNode(node) {}
-        CThing* operator*() const { return m_pNode->m_value; }
-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-};
-
-class CThingGameObject : public CThing { public:
-    enum { ThingTypeMask = 0x7 };
-};
-class CThingCreatureBase : public CThingGameObject { public:
-    enum { ThingTypeMask = 0xf };
-    long GetCreatureCategory() const;               // 0x00662000: def (+0xe0)->+0xc4
-};
-class CThingAICreature : public CThingCreatureBase { public:
-    enum { ThingTypeMask = 0x1f };
-};
-
-class CThingFilter_HasTC { public:
-    long Type;                                    // ETCInterfaceType
-    bool operator()(const CThing* thing) const;      // 0x006A80A0
-};
-class CThingCompare_Nearest { public:                       // out-of-line member template per thing type
-    float X, Y, Z;
-    template <class T> T* operator()(T* best, T* candidate) const;
-};
-
-struct CThingSearchToolsMethods : CThingSearchTools {
-    CThingList* PeekAllThings();                      // 0x0049C770: &ThingManager->(all-things list at +0x18)
-    CThingList* PeekTypeList(long type);              // 0x0049C780: the per-type thing list
-    template <class TFilter, class TThing> bool GetPFirstThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out);
-    template <class TFilter, class TCompare, class TThing> bool GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out);
-};
-
-template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstThing(const TFilter& filter, TThing** out)
-{
-    CThingList* things = PeekAllThings();
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (IsThingOfType<TThing>(thing) && thing->IsIncludedInThingScans() && filter((TThing*)thing))
-        {
-            *out = (TThing*)thing;
-            return true;
-        }
-    }
-    return false;
-}
-
-template <class TFilter, class TThing>
-bool CThingSearchToolsMethods::GetPFirstLeafThing(const TFilter& filter, TThing** out)
-{
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter((TThing*)thing))
-        {
-            *out = (TThing*)thing;
-            return true;
-        }
-    }
-    return false;
-}
-
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = PeekAllThings();
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        // `*it` is re-read for each use: VC7.1 drops a null test on a pointer it has seen dereferenced,
-        // and only a fresh `*it` keeps retail's `test esi,esi` after the type test.
-        if ((*it)->IsIncludedInThingScans() && IsThingOfType<TThing>(*it))
-        {
-            TThing* candidate = (TThing*)*it;
-            if (candidate && filter(candidate))
-                best = compare(best, candidate);
-        }
-    }
-    *out = best;
-    return best != 0;
-}
-
-template <class TFilter, class TCompare, class TThing>
-bool CThingSearchToolsMethods::GetPBestLeafThing(const TFilter& filter, const TCompare& compare, TThing** out)
-{
-    TThing* best = 0;
-    CThingList* things = PeekTypeList(TThing::ThingListType);
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && filter((TThing*)thing))
-            best = compare(best, (TThing*)thing);
-    }
-    *out = best;
-    return best != 0;
-}
-
-template bool CThingSearchToolsMethods::GetPBestThing<CThingFilter_HasTC, CThingCompare_Nearest, CThingAICreature >(const CThingFilter_HasTC&, const CThingCompare_Nearest&, CThingAICreature**);
-
-static CThingList g_list;
-static CThingList g_empty;
-CThingList* CThingSearchToolsMethods::PeekAllThings() { return &g_list; }
-CThingList* CThingSearchToolsMethods::PeekTypeList(long) { return &g_list; }
-bool CThingFilter_HasTC::operator()(const CThing* thing) const { return thing->TestPass != 0; }
-long CThingCreatureBase::GetCreatureCategory() const { return TestCategory; }
-template <class T> T* CThingCompare_Nearest::operator()(T* best, T* candidate) const
-{
-    if (!best || candidate->TestDist < best->TestDist) return candidate;
-    return best;
-}
-
-static void Link(CThingList& l, CThingList::SNode* head, CThingList::SNode* nodes, CThing** things, int n)
-{
-    l.m_pHead = head; head->m_pNext = head; head->m_pPrev = head;
-    for (int i = 0; i < n; ++i) {
-        CThingList::SNode* nd = &nodes[i];
-        nd->m_value = things[i];
-        nd->m_pPrev = head->m_pPrev; nd->m_pNext = head;
-        head->m_pPrev->m_pNext = nd; head->m_pPrev = nd;
-    }
-}
+// Behaviour test for 0x0065F744: CThingSearchTools::GetPBestThing(filter, compare, thing) const -- the nearest creature with a mind that is in the scans and has the component
+// Every state byte, type flags with one bit missing, the answers of the filter, distances in every order, the empty list. The comparison and the scan test of the same object run with it.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" bool __fastcall Function(const void* self, void*, const void* filter, const float* compare, void** thing);
+#pragma comment(linker, "/alternatename:@Function@20=??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z")
+struct Node { Node *next, *prev; unsigned char* thing; }; static unsigned char g_thing[4][0xA0]; static float g_pos[4][3]; static long g_tools, g_filter; static Node* g_list; static int g_pass;
+extern "C" void* __fastcall Classes(const void* self) { CHECK(self == &g_tools); return &g_list; }
+extern "C" bool __fastcall HasTC(const void* self, void*, const unsigned char* thing) { const int i = (thing - g_thing[0]) / 0xA0; char text[8]; CHECK(self == &g_filter); sprintf(text, "%d", i); Log(text); return (g_pass >> i & 1) != 0; }
+extern "C" const float* __fastcall Position(const unsigned char* thing) { return g_pos[(thing - g_thing[0]) / 0xA0]; }
+#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@Classes@4")
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=@HasTC@12")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@Position@4")
 int main()
 {
-    static CThingAICreature objs[5];
-    CThing* things[5];
-    // 0 hidden from scans; 1 untyped (CThing only); 2 typed, fails the filters; 3 and 4 typed and passing
-    const int vis[5] = { 0x00, 0x0c, 0x0c, 0x0c, 0x0c };
-    const int typ[5] = { 0xffff, 0, 0xffff, 0xffff, 0xffff };
-    const int pass[5] = { 1, 1, 0, 1, 1 };
-    const int dist[5] = { 0, 9, 7, 5, 2 };
-    const int born[5] = { 9, 1, 8, 3, 2 };
-    for (int i = 0; i < 5; ++i) {
-        CThing* t = &objs[i];
-        t->StateBits = (unsigned char)vis[i];
-        t->ThingTypeFlags = (unsigned long)typ[i];
-        t->TestPass = pass[i];
-        t->TestCategory = pass[i] ? 1 : 0;
-        t->TestDist = dist[i];
-        t->TestVFlags = pass[i] ? 0x8000u : 0u;
-        for (int w = 0; w < 9; ++w) t->UsingComponents[w] = 0;
-        if (pass[i]) t->UsingComponents[1] = 1u << 13;
-        t->WorldFrameCreatedAt = born[i];
-        things[i] = t;
+    char* const level = Here();
+    static const float compare[3] = { 10.0f, -20.0f, 5.0f }; static const unsigned long flags[8] = { 0x1F, 0xFFFFFFFF, 0x1E, 0x1D, 0x1B, 0x17, 0x0F, 0xFFFFFF00 }; Node head, node[4]; int i; g_list = &head;
+    for (int round = 0; round < 256 * 5; ++round) {
+        const int count = round < 256 ? 4 : round % 5; Node* last = &head; for (i = 0; i < count; ++i) { node[i].thing = g_thing[i]; last->next = &node[i]; node[i].prev = last; last = &node[i]; } last->next = &head; head.prev = last;
+        char want[80]; int best = -1; want[0] = 0; g_pass = round < 256 ? 15 : round >> 3 & 15;
+        for (i = 0; i < 4; ++i) {
+            const int state = round < 256 ? (round + i * 85) & 255 : 0x8C | (i & 1) << 4; const unsigned long type = round < 512 ? 0x1F : flags[(round >> 4) + i & 7]; const int far = (round * 7 + i * (round / 5 + 3)) % 4;
+            memset(g_thing[i], round & 1 ? 0xFF : 0, 0xA0); g_thing[i][0x91] = (unsigned char)state; At<unsigned long>(g_thing[i], 0x6C) = type; for (int k = 0; k < 3; ++k) g_pos[i][k] = compare[k]; g_pos[i][(round / 3 + i) % 3] += (round >> i & 1 ? -1.0f : 1.0f) * (1 + far);
+            if (i >= count || (state & 0x2D) != 0x0C || (type & 0x1F) != 0x1F) continue; sprintf(want + strlen(want), "%d ", i); if (!(g_pass >> i & 1)) continue;
+            if (best < 0) best = i; else { float a = 0, b = 0; for (int k = 0; k < 3; ++k) { a += (g_pos[i][k] - compare[k]) * (g_pos[i][k] - compare[k]); b += (g_pos[best][k] - compare[k]) * (g_pos[best][k] - compare[k]); } if (a <= b) best = i; }
+        }
+        void* result[2] = { &head, &head }; CHECK((Dirty(), Function(&g_tools, 0, &g_filter, compare, result)) == (best >= 0)); EXPECT(want); CHECK(result[0] == (best < 0 ? 0 : g_thing[best]) && result[1] == &head);
     }
-    CThingList::SNode head, nodes[5], head2;
-    Link(g_list, &head, nodes, things, 5);
-    Link(g_empty, &head2, nodes, things, 0);
-    CThingFilter_HasTC filter = CThingFilter_HasTC();
-    CThingCompare_Nearest compare = CThingCompare_Nearest();
-    CThingSearchToolsMethods tools;
-    CThingAICreature* out = 0;
-    bool ok = tools.GetPBestThing(filter, compare, &out);
-    if (!ok || out != (CThingAICreature*)things[4]) { std::printf("0065f744_TEST FAIL\n"); return 1; }
-    g_list = g_empty;
-    out = (CThingAICreature*)things[0];
-    ok = tools.GetPBestThing(filter, compare, &out);
-    if (ok || out != 0) { std::printf("0065f744_TEST FAIL\n"); return 1; }
-    std::printf("0065f744_TEST PASS\n");
-    return 0;
+    CHECK(Here() == level);
+    printf(g_fails ? "0065f744_TEST FAIL\n" : "0065f744_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

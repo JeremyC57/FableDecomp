@@ -111,6 +111,10 @@ private:
     void SetMode(EGameMode mode);                                             // 0x00495FE0
     void LoadProfile(const CWideString& profileName, bool loadProfile);       // 0x00494410
     void GetWorldNames();                                                     // 0x00495890
+#ifdef FABLE_RETAIL_CFRONTENDGAMECOMPONENT_CHANGESELECTION
+    // Opt-in (row 0x00494380): all three PDBs, private. Declaration only: no layout change.
+    bool ChangeSelection(NGameComponentHelpers::ECursorMovement movement);    // 0x00494380
+#endif
     bool CreateGame;                                                          // +0x10
     long CreateGameJoystickDeviceNumber;                                      // +0x14
     bool CreateEditor;                                                        // +0x18

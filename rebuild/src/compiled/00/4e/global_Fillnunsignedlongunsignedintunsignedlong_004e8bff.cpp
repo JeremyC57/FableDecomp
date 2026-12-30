@@ -1,14 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: ?Fill_n_ulong@@YIPAKPAKI0@Z
-// std::_Fill_n<unsigned long*, unsigned int, unsigned long>
-// __fastcall: ecx = dest, edx = count, [esp+4] = val (pointer to fill value)
-// Returns the one-past-the-end output iterator in eax (walked dest pointer).
-unsigned long * __fastcall Fill_n_ulong(unsigned long *dest, unsigned int count, unsigned long *val)
-{
-    for (; 0 < count; --count, ++dest)
-    {
-        if (dest != 0)
-            *dest = *val;
-    }
-    return dest;
-}
+// std::uninitialized_fill_n(CDefIndex* first, unsigned int n, const CDefIndex& value) -- n copies of the value into raw memory
+// Flags: /Gr
+// Leaf: ??$uninitialized_fill_n@PAVCDefIndex@@IV1@@std@@YIPAVCDefIndex@@PAV1@IABV1@@Z
+// Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E8BFF, 27 bytes.
+// Body: the shared template of stlport/fable_containers.h, instantiated on the proven types.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefIndex.h"
+template CDefIndex* std::uninitialized_fill_n<CDefIndex*,unsigned int,CDefIndex >(CDefIndex*, unsigned int, const CDefIndex&);

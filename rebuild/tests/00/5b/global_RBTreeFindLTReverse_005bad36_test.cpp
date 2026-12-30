@@ -1,67 +1,26 @@
+// Behaviour test for 0x005BAD36: std::_Rb_tree<EClothingSuitPart, EClothingSuitPart>::_M_upper_bound(key) const -- the first node whose key is greater
+// Every shape of a tree of seven places, every key round it, against a walk from left to right; the head when there is none.
 #include <stdio.h>
-
-struct Node {
-    unsigned int pad0;
-    unsigned int pad4;
-    Node* left;          // +8
-    Node* right;         // +0xc
-    int key;             // +0x10
-};
-struct Tree {
-    Node* head;          // +0
-};
-
-Node* __fastcall RBTree_FindLT_Reverse(Tree* self, void* /*edx*/, int* pkey)
-{
-    Node* result = self->head;
-    Node* cur = *(Node**)((char*)result + 4);
-    while (cur) {
-        if (*pkey < cur->key) {
-            result = cur;
-            cur = cur->left;
-        } else {
-            cur = cur->right;
-        }
-    }
-    return result;
-}
-
-// __fastcall shim: this=ecx, one stack arg (pkey)
-static Node* call_find(Tree* self, int* pkey)
-{
-    Node* r;
-    __asm {
-        mov  ecx, self
-        mov  eax, pkey
-        push eax
-        call RBTree_FindLT_Reverse   // callee pops arg (ret 4)
-        mov  r, eax
-    }
-    return r;
-}
-
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void* __fastcall Function(const void* self, void*, const long* key);
+#pragma comment(linker, "/alternatename:@Function@12=?_M_upper_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z")
+struct Node { long color; Node *parent, *left, *right; long key; };
 int main()
 {
-    Node n10, n20, n30, header;
-    n10.key = 10; n10.left = 0; n10.right = 0;
-    n30.key = 30; n30.left = 0; n30.right = 0;
-    n20.key = 20; n20.left = &n10; n20.right = &n30;
-    // header: [head+4] (pad4) points at root
-    header.pad4 = (unsigned int)&n20;
-
-    Tree t; t.head = &header;
-
-    int k;
-    k = 15; Node* r15 = call_find(&t, &k);   // expect n20
-    k = 25; Node* r25 = call_find(&t, &k);   // expect n30
-    k = 100; Node* r100 = call_find(&t, &k); // expect header (no key > 100)
-    k = 5;  Node* r5  = call_find(&t, &k);   // expect n10 (smallest key >5 is 10)
-
-    int ok = (r15 == &n20) && (r25 == &n30) && (r100 == &header) && (r5 == &n10);
-    if (ok) {
-        printf("OK_0x005bad36 r15=%d r25=%d r5=%d\n", r15->key, r25->key, r5->key);
-        return 0;
+    char* const level = Here();
+    for (int shape = 0; shape < 128; ++shape) {
+        if ((shape & 14) && !(shape & 1)) continue; Node head, node[7]; struct { Node* head; long count; } tree = { &head, 0 }; static const int order[] = { 3, 1, 5, 0, 2, 4, 6 }; int i; bool there[7];
+        for (i = 0; i < 7; ++i) there[i] = (shape >> i & 1) && (!i || there[(i - 1) / 2]); if (!there[0] && shape) continue;
+        for (i = 0; i < 7; ++i) { node[i].key = (long)(order[i] * 2 - 5 + 0); node[i].left = i < 3 && there[2 * i + 1] ? &node[2 * i + 1] : 0; node[i].right = i < 3 && there[2 * i + 2] ? &node[2 * i + 2] : 0; }
+        head.parent = there[0] ? &node[0] : 0; head.left = head.right = 0; head.key = 0;
+        for (int step = -7; step <= 9; ++step) { const long key = (long)(step + 0); void* want = &head; for (int place = 6; place >= 0; --place) for (i = 0; i < 7; ++i) if (order[i] == place && there[i] && node[i].key > key) want = &node[i]; CHECK((Dirty(), Function(&tree, 0, &key)) == want); }
     }
-    printf("FAIL r15=%p r25=%p r100=%p r5=%p\n", (void*)r15, (void*)r25, (void*)r100, (void*)r5);
-    return 1;
+    CHECK(Here() == level);
+    printf(g_fails ? "005bad36_TEST FAIL\n" : "OK_0x005bad36\n");
+    return g_fails ? 1 : 0;
 }

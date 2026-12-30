@@ -1,0 +1,5 @@
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?GetGameScriptInterface@CWorld@@QBEPAVCGameScriptInterface@@XZ

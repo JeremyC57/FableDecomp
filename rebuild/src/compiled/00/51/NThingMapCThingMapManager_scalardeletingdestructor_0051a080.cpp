@@ -1,14 +1,6 @@
-struct CThingMapManager {
-    void* vftable;
-};
-
-void __fastcall CThingMapManager_dtor(CThingMapManager* manager);
-void operator delete(void*);
-
-void* __fastcall CThingMapManager_scalar_deleting_destructor(CThingMapManager* manager, int edx_unused, unsigned int flags)
-{
-    CThingMapManager_dtor(manager);
-    if (flags & 1)
-        operator delete(manager);
-    return manager;
-}
+// NThingMap::CThingMapManager::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCThingMapManager@NThingMap@@UAEPAXI@Z
+// Name: all three PDBs.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0051A080, 30 bytes.
+// Unit: thin row of 0x005191E0, the constructor: that file writes the class table and with it this function.
+#include "../src/compiled/00/51/NThingMapCThingMapManager_CThingMapManager_005191e0.cpp"

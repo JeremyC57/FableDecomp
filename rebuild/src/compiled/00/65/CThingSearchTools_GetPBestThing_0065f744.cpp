@@ -12,6 +12,8 @@
 // Shape: explicit instantiation of engine/CThingSearchTools.h FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY in the CTCVillage TU
 //   setup of 0x00659800 (its caller in the same retail TU), with CTHINGFILTER_HASTC_OUTOFLINE (retail calls 0x006A80A0) and the NF115
 //   nested overlay opt-in CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST (retail's `test edi,edi ; je` before the filter).
+//   The headers stand in front of the size mode: the called copies of CThing::IsIncludedInThingScans 0x0048BC40 (written as IsAlive(),
+//   CTHING_SCANINCLUSION_ISALIVE) and of the list iterator have their bytes in Fable.exe that way.
 #define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
 
 #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
@@ -31,8 +33,6 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_SCOPED_PTR_RESET
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
@@ -45,6 +45,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_VILLAGE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
@@ -108,5 +109,7 @@
 #include "stlport/fable_count_if.h"
 #include "stlport/fable_algorithm.h"
 
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 template bool CThingSearchTools::GetPBestThing<CThingFilter_HasTC,CThingCompare_Nearest,CThingAICreature>(
     const CThingFilter_HasTC&,const CThingCompare_Nearest&,CThingAICreature**) const;

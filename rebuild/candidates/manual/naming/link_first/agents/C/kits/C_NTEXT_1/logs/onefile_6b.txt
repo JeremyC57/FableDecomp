@@ -1,0 +1,10 @@
+new-self definers (N4_TOOLS3): 403 landed objects outside the kit define 20 of the 85 new selves (orphan cache census)
+strong-definition pre-check: 112 row objects, 170 self hits compiled, 6 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 85 new selves (0 homes define no copy, 0 anonymous-namespace), 9919 candidate objects read (488 landed compiled, 0 not compilable), 424 define the self: 325 identical pick-any copies, 0 T3 pick-any debt, 93 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+0x0040E1E0 new self (pickany) v 0x0047F58B (pickany): ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ [comdat_cmp DIFFERENT and referenced from code in 0x0047F58B (.text section 114): fix it now]
+0x0040E1E0 new self (pickany) v 0x00597228 (pickany): ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ [comdat_cmp DIFFERENT and referenced from code in 0x00597228 (.text section 114): fix it now]
+0x0048BC40 new self (pickany) v 0x00659800 (pickany): ?IsIncludedInThingScans@CThing@@QBE_NXZ [comdat_cmp DIFFERENT and referenced from code in 0x00659800 (.text section 113): fix it now]
+0x0062ED40 new self (pickany) v 0x006C3E80 (pickany): ??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@A [comdat_cmp DIFFERENT and referenced in 0x006C3E80 (.text section 43): fix it now, an Option S thin row of the caller unit or a shared header body]
+0x006E9390 new self (strong) v 0x006ECEA0 (pickany): ?GetCombatantInfo@CCombatManager@@AAEAAUCCombatantInfo@@ABVCThingCreatureBase@@@Z [S2_CST-2: a landed object defines the new self]
+0x006E9390 new self (strong) v 0x006ED030 (pickany): ?GetCombatantInfo@CCombatManager@@AAEAAUCCombatantInfo@@ABVCThingCreatureBase@@@Z [S2_CST-2: a landed object defines the new self]

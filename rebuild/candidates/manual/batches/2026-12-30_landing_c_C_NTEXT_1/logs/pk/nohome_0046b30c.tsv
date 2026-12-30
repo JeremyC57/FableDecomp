@@ -1,0 +1,13 @@
+??$_Construct@VCAtmosBankEntry@@V1@@std@@YAXPAVCAtmosBankEntry@@ABV1@@Z
+??$_Destroy@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0@Z
+??$_Destroy@VCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@@Z
+??$__destroy@PAVCAtmosBankEntry@@V1@@std@@YAXPAVCAtmosBankEntry@@00@Z
+??$__destroy_aux@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCAtmosBankEntry@@PAV1@@std@@YAPAVCAtmosBankEntry@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCAtmosBankEntry@@IV1@@std@@YAPAVCAtmosBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_set@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXPAVCAtmosBankEntry@@00@Z
+?allocate@?$allocator@VCAtmosBankEntry@@@std@@QAEPAVCAtmosBankEntry@@IPBX@Z
+?deallocate@?$allocator@VCAtmosBankEntry@@@std@@QAEXPAVCAtmosBankEntry@@I@Z
+?size@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QBEIXZ

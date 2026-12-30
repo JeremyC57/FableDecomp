@@ -1,29 +1,22 @@
+// Behaviour test for 0x00445BA0: CGamePlayerInterface::IsToggleSneak() const -- the flag at +0x4A of the controls definition (+0x7A0)
+// Only that byte counts.
 #include <stdio.h>
-#include <stddef.h>
-class CDefPointeeBase;
-class CGamePlayerInterface { public: unsigned char _pad[0x7a0]; CDefPointeeBase* PControlsDef_Object; };
-class CControlsDef { public:
-    unsigned char _base[0x3c]; void* Controls[3];
-    bool ToggleZTarget, ToggleSpells, ToggleSneak, ToggleExpressionMenu, ToggleExpressionShift, FlourishNeedsAttackButtonHeld;
-};
-struct CGamePlayerInterface_Methods : CGamePlayerInterface {
-    const CControlsDef* GetControlsDef() const { return (const CControlsDef*)PControlsDef_Object; }
-    bool GetToggleSneak() const;
-};
-
-bool CGamePlayerInterface_Methods::GetToggleSneak() const
-{
-    return GetControlsDef()->ToggleSneak;
-}
-
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" bool __fastcall Function(const void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?IsToggleSneak@CGamePlayerInterface@@QBE_NXZ")
+static unsigned char g_interface[0x800], g_def[0x80];
 int main()
 {
-    static CGamePlayerInterface_Methods gpi; static CControlsDef def;
-    gpi.PControlsDef_Object = (CDefPointeeBase*)&def;
-    def.ToggleSneak = true;
-    bool ok = gpi.GetToggleSneak() && offsetof(CControlsDef, ToggleSneak) == 0x4a;
-    def.ToggleSneak = false;
-    ok = ok && !gpi.GetToggleSneak();
-    printf(ok ? "00445ba0_TEST PASS\n" : "00445ba0_TEST FAIL\n");
-    return ok ? 0 : 1;
+    char* const level = Here();
+    memset(g_interface, 0x5A, sizeof g_interface); At<void*>(g_interface, 0x7A0) = g_def;
+    for (int other = 0; other < 2; ++other) for (int flag = 0; flag < 2; ++flag) { memset(g_def, other, sizeof g_def); g_def[0x4A] = (unsigned char)flag; CHECK((Dirty(), Function(g_interface)) == (flag != 0)); }
+    CHECK(Here() == level);
+    printf(g_fails ? "00445ba0_TEST FAIL\n" : "00445ba0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

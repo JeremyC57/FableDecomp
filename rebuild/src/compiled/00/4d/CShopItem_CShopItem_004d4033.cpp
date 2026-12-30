@@ -1,22 +1,18 @@
+// CShopItem::CShopItem() -- an empty stock entry: price multiplier 1, restock period 1, everything else 0
+// Leaf: ??0CShopItem@@QAE@XZ
+// Name: FableWin.pdb and Ego_d.pdb. Retail: Fable.exe (TLC, VC7.1) @ 0x004D4033, 39 bytes.
+// Written in the class (FableWin.pdb: tc_shop.hpp, line 15), so the unit writes it as a pick-any copy. 0x00778280 expands it.
+#define FABLE_RETAIL_CSHOPITEM_INLINE_CTOR
 #pragma optimize("s", on)
-// CFloatRecord_004d4033::CFloatRecord_004d4033() -- default constructor of a 28-byte record: six floats (one of them 1.0f) and a long set to 1
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4033, length 39 bytes.
-// Callees: none. Size-optimised TU (odd address inside the /Os region): every float is stored through the x87
-// (`fldz`/`fld1` + `fstp`, 8 bytes a pair) instead of a 10-byte immediate; the long at +0xc is an immediate store
-// the scheduler hoists next to the first float. The manifest label "CDateAndTime::CDateAndTime" is propagated
-// from a same-length body; CDateAndTime holds no floats, so the class is named by address and shape.
-struct CFloatRecord_004d4033 {
-    float m_start;          // +0x00  0.0f
-    float m_scale;          // +0x04  1.0f
-    float m_offset;         // +0x08  0.0f
-    long  m_count;          // +0x0c  1
-    float m_a;              // +0x10  0.0f
-    float m_b;              // +0x14  0.0f
-    float m_c;              // +0x18  0.0f
-    CFloatRecord_004d4033();
-};
+#include "engine/CShopItem.h"
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
-CFloatRecord_004d4033::CFloatRecord_004d4033()
-    : m_start(0.0f), m_scale(1.0f), m_offset(0.0f), m_count(1), m_a(0.0f), m_b(0.0f), m_c(0.0f)
+namespace {
+// Fidelity: scaffolding, not retail (never called): an array takes the address of the constructor, so the unit writes it.
+CShopItem* MakeThree()
 {
+    return new CShopItem[3];
+}
 }

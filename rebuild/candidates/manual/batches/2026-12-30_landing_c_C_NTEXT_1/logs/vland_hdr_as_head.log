@@ -1,0 +1,172 @@
+addr       parity           behav  name
+0040d350   RELOCATION_MATCH PASS   Load
+0042dc94   RELOCATION_MATCH PASS   Update
+004426e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00445bc0   MATCH            PASS   IsRequireAttackButtonHeldForFlourish
+004569a7   RELOCATION_MATCH PASS   Transfer
+00469309   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+00479c94   RELOCATION_MATCH PASS   uninitialized_fill_n<CEngineLocalDetailLayerDef *, unsigned int, CEngineLocalDetailLayerDef>
+0048bd00   RELOCATION_MATCH PASS   CIntelligentPointer
+004bc620   RELOCATION_MATCH PASS   UpdateRenderedLastFrameFlag
+004c7770   MATCH            PASS   SetAsActivated
+004d4acc   RELOCATION_MATCH PASS   Alloc
+004d5aaa   RELOCATION_MATCH PASS   Alloc
+004daf4b   RELOCATION_MATCH PASS   Alloc
+004dce88   WARN STANDIN_LEAF ??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z (catalog CTCSoundAtmosphereVillage::`scalar_deleting_destructor'; names another function)
+004dce88   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00518850   RELOCATION_MATCH PASS   GetAllThings
+00523540   RELOCATION_MATCH PASS   CThingManager
+0057f8a7   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z -> 0057f24e labelled '_global::UninitCopy_CHeroMarriageInfo_0057f24e'
+0057f8a7   RELOCATION_MATCH PASS   _M_allocate_and_copy<CHeroMarriageInfo *>
+0061a2c0   RELOCATION_MATCH PASS   GetQuestPositionAndRemoveIt
+00663c40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveSprite (engine/CEnginePrimitiveSprite.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCCreatureFlyOnSpline (engine/CTCCreatureFlyOnSpline.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCCreatureHitNotification (engine/CTCCreatureHitNotification.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCEmoteIcon (engine/CTCEmoteIcon.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CGlobalDef (engine/CGlobalDef.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00663c40   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00663c40   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00703590   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0082a500   RELOCATION_MATCH PASS   AddAutoMarker
+0083ba70   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+00a5b260   RELOCATION_MATCH PASS   Open
+
+WINS: 23
+  0040d350 RELOCATION_MATCH CUserProfileManager::?Load@CUserProfileManager@@QAEXXZ
+  0042dc94 RELOCATION_MATCH CNewFrontendGameComponent::?Update@CNewFrontendGameComponent@@AAEXXZ
+  004426e0 RELOCATION_MATCH CMiniMapDisplay::??_GCMiniMapDisplay@@UAEPAXI@Z
+  00445bc0 MATCH CGamePlayerInterface::?IsRequireAttackButtonHeldForFlourish@CGamePlayerInterface@@QBE_NXZ
+  004569a7 RELOCATION_MATCH CExpressionDef::?Transfer@CExpressionDef@@UAEXAAVCPersistContext@@@Z
+  00469309 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAVCDataOutputStream@@ABV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@@Z
+  00479c94 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCEngineLocalDetailLayerDef@@IV1@@std@@YIPAVCEngineLocalDetailLayerDef@@PAV1@IABV1@@Z
+  0048bd00 RELOCATION_MATCH CIntelligentPointer<CThingPlayerCreature>::??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+  004bc620 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?UpdateRenderedLastFrameFlag@CTCGraphicAppearance@NGraphicAppearance@@IBEXXZ
+  004c7770 MATCH CThing::?SetAsActivated@CThing@@QAEX_N@Z
+  004d4acc RELOCATION_MATCH CTCUnholyPower::?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d5aaa RELOCATION_MATCH CTCTavernGameCardBlackjack::?Alloc@CTCTavernGameCardBlackjack@@SIPAVCTCBase@@AAVCThing@@@Z
+  004daf4b RELOCATION_MATCH CTCCreatedEntity::?Alloc@CTCCreatedEntity@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dce88 RELOCATION_MATCH CTCSoundAtmosphereVillage::??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
+  00518850 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z
+  00523540 RELOCATION_MATCH CThingManager::??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCNavigatorManager@@PAKKKK@Z
+  0057f8a7 RELOCATION_MATCH std::vector<CHeroMarriageInfo>::??$_M_allocate_and_copy@PAVCHeroMarriageInfo@@@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEPAVCHeroMarriageInfo@@IPAV2@0@Z
+  0061a2c0 RELOCATION_MATCH CTCInventoryQuests::?GetQuestPositionAndRemoveIt@CTCInventoryQuests@@QAEJJ@Z
+  00663c40 RELOCATION_MATCH CThingCreatureBase::?DrawPreparePrimitivesForRendering@CThingCreatureBase@@MAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00703590 RELOCATION_MATCH CThingObject::?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  0082a500 RELOCATION_MATCH CMiniMapDisplay::?AddAutoMarker@CMiniMapDisplay@@IAEXABVCThing@@J@Z
+  0083ba70 RELOCATION_MATCH CThingHolySite::?DrawPreparePrimitivesForRendering@CThingHolySite@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00a5b260 RELOCATION_MATCH CCachedFile::?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+addr       parity           behav  name
+0041ce6a   MATCH            PASS   ClearErrorMessage
+004379f0   MATCH            PASS   HideScreenshotMessage
+00445ba0   MATCH            PASS   IsToggleSneak
+0044a5a0   RELOCATION_MATCH PASS   CIntelligentPointer
+00464ced   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<float>
+0046b30c   RELOCATION_MATCH PASS   _M_insert_overflow
+0047d6f2   RELOCATION_MATCH PASS   IsSaveMenuReceivingInput
+004aa610   RELOCATION_MATCH PASS   __copy
+004bd200   RELOCATION_MATCH PASS   WasRenderedLastFrame
+004d4759   RELOCATION_MATCH PASS   Alloc
+004d4b12   RELOCATION_MATCH PASS   Alloc
+004d805c   RELOCATION_MATCH PASS   Alloc
+004db124   RELOCATION_MATCH PASS   Alloc
+004de36b   RELOCATION_MATCH PASS   Transfer
+005191e0   RELOCATION_MATCH PASS   CThingMapManager
+0056d4f0   RELOCATION_MATCH PASS   _M_insert
+0058044a   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@00ABU__false_type@0@@Z -> 0057f24e labelled '_global::UninitCopy_CHeroMarriageInfo_0057f24e'
+0058044a   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YIPAVCHeroMarriageInfo@@PAV1@IABV1@ABU__false_type@0@@Z -> 0057f2d1 labelled '_global::UninitFillN_CHeroMarriageInfo_0057f2d1'
+0058044a   RELOCATION_MATCH PASS   _M_insert_overflow
+00637980   MATCH            PASS   RemoveMapwhoNodeFromCell
+00690480   RELOCATION_MATCH PASS   ProcessInput
+00771230   RELOCATION_MATCH PASS   DrawPreparePrimitivesForRendering
+0082c4c0   RELOCATION_MATCH PASS   CMarkerInfo
+00896fd0   RELOCATION_MATCH PASS   ResetDeathRecoveryMarkerNameToDefault
+004dce57   RELOCATION_MATCH PASS   CTCSoundAtmosphereVillage
+
+WINS: 23
+  0041ce6a MATCH CManager::?ClearErrorMessage@CManager@NUISystem@@QAEXXZ
+  004379f0 MATCH CPlayerGui::?HideScreenshotMessage@CPlayerGui@@QAEXXZ
+  00445ba0 MATCH CGamePlayerInterface::?IsToggleSneak@CGamePlayerInterface@@QBE_NXZ
+  0044a5a0 RELOCATION_MATCH CIntelligentPointer<CThingPlayerCreature>::??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ
+  00464ced RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@M@@YIXAAVCDataOutputStream@@AAV?$vector@MV?$allocator@M@std@@@std@@@Z
+  0046b30c RELOCATION_MATCH std::vector<CAtmosBankEntry>::?_M_insert_overflow@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXPAVCAtmosBankEntry@@ABV3@ABU__false_type@2@I_N@Z
+  0047d6f2 RELOCATION_MATCH CTCInGameMenu::?IsSaveMenuReceivingInput@CTCInGameMenu@@QBE_NXZ
+  004aa610 RELOCATION_MATCH std::??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  004bd200 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?WasRenderedLastFrame@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ
+  004d4759 RELOCATION_MATCH CTCBoastingCrowdControl::?Alloc@CTCBoastingCrowdControl@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d4b12 RELOCATION_MATCH CTCForcePushed::?Alloc@CTCForcePushed@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d805c RELOCATION_MATCH CChestDef::?Alloc@CChestDef@@SIPAVCDefClassBase@@XZ
+  004db124 RELOCATION_MATCH CTCTavernTankard::?Alloc@CTCTavernTankard@@SIPAVCTCBase@@AAVCThing@@@Z
+  004de36b RELOCATION_MATCH COpinionOfHeroDef::?Transfer@COpinionOfHeroDef@@UAEXAAVCPersistContext@@@Z
+  005191e0 RELOCATION_MATCH NThingMap::CThingMapManager::??0CThingMapManager@NThingMap@@QAE@XZ
+  0056d4f0 RELOCATION_MATCH std::_Rb_tree::?_M_insert@?$_Rb_tree@PAVCMenuEntry@NUISystem@@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Select1st@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@U?$less@PAVCMenuEntry@NUISystem@@@4@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Nonconst_traits@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@2@0@Z
+  0058044a RELOCATION_MATCH std::vector<CHeroMarriageInfo>::?_M_insert_overflow@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@IAEXPAVCHeroMarriageInfo@@ABV3@ABU__false_type@2@I_N@Z
+  00637980 MATCH NThingMap::CThingMapManager::?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@IAEXAAVCThingMapCell@2@AAVCMapwhoNode@2@@Z
+  00690480 RELOCATION_MATCH CInputProcessInGameMenu::?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  00771230 RELOCATION_MATCH CTCDriverBase::?DrawPreparePrimitivesForRendering@CTCDriverBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0082c4c0 RELOCATION_MATCH CMiniMapDisplay::CMarkerInfo::??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z
+  00896fd0 RELOCATION_MATCH CGameScriptInterface::?ResetDeathRecoveryMarkerNameToDefault@CGameScriptInterface@@UBEXXZ
+  004dce57 RELOCATION_MATCH CTCSoundAtmosphereVillage::??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+0041e61b   RELOCATION_MATCH PASS   ShowErrorMessage
+00440b40   RELOCATION_MATCH PASS   __destroy_aux
+00445bb0   MATCH            PASS   IsToggleExpressionShift
+004522c6   RELOCATION_MATCH PASS   Transfer
+0046923d   RELOCATION_MATCH PASS   Transfer
+0047616e   WARN RELOC_NAME: ??$__destroy_aux@PAVCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z -> 00450a3c labelled '_global::DestroyRange_Elem0x50_00450a3c'
+0047616e   RELOCATION_MATCH PASS   erase
+0048bc40   MATCH            PASS   IsIncludedInThingScans
+004b1110   WARN RELOC_NAME: ?IsVignette@CTCQuestCard@@QBE_NXZ -> 007022e0 labelled 'CTCShotDefinitionBase::CanBeHitByMeleeStrike'
+004b1110   RELOCATION_MATCH PASS   IsBetweenQuestStartAndFinishScreensIgnoringVignettes
+004c0240   RELOCATION_MATCH PASS   SetPMeshEffect
+004d4a99   RELOCATION_MATCH PASS   Alloc
+004d5896   RELOCATION_MATCH PASS   Alloc
+004d8942   RELOCATION_MATCH PASS   Alloc
+004dc821   RELOCATION_MATCH PASS   Alloc
+004e676a   RELOCATION_MATCH PASS   Transfer
+0051a080   WARN STANDIN_LEAF ??_GCThingMapManager@NThingMap@@UAEPAXI@Z (catalog NThingMap::CThingMapManager::`scalar_deleting_destructor'; names another function)
+0051a080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0057f109   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut<CHeroMarriageInfo>
+005806df   RELOCATION_MATCH PASS   reserve
+00637a10   RELOCATION_MATCH PASS   RemoveThing
+006edc50   RELOCATION_MATCH PASS   RegisterCombatant
+0077d400   RELOCATION_MATCH PASS   RemoveQuestCard
+0082c920   RELOCATION_MATCH PASS   insert
+008970f0   RELOCATION_MATCH PASS   ResetWhetherToFailQuestOnDeathToDefault
+0052c610   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 23
+  0041e61b RELOCATION_MATCH _global::?ShowErrorMessage@@YIXW4ERRORMESSAGE_TYPE@@@Z
+  00440b40 RELOCATION_MATCH std::??$__destroy_aux@U?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@@std@@YIXU?$_Deque_iterator@VCSetTextInfo@CSubtitleRenderer@@U?$_Nonconst_traits@VCSetTextInfo@CSubtitleRenderer@@@std@@@0@0ABU__false_type@0@@Z
+  00445bb0 MATCH CGamePlayerInterface::?IsToggleExpressionShift@CGamePlayerInterface@@QBE_NXZ
+  004522c6 RELOCATION_MATCH CSmashableDef::?Transfer@CSmashableDef@@UAEXAAVCPersistContext@@@Z
+  0046923d RELOCATION_MATCH CMaterialDef::?Transfer@CMaterialDef@@UAEXAAVCPersistContext@@@Z
+  0047616e RELOCATION_MATCH std::vector::?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z
+  0048bc40 MATCH CThing::?IsIncludedInThingScans@CThing@@QBE_NXZ
+  004b1110 RELOCATION_MATCH CQuestManager::?IsBetweenQuestStartAndFinishScreensIgnoringVignettes@CQuestManager@@QBE_NXZ
+  004c0240 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@2@PAX@Z
+  004d4a99 RELOCATION_MATCH CTCDivineWrath::?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d5896 RELOCATION_MATCH CTCMultiStrike::?Alloc@CTCMultiStrike@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d8942 RELOCATION_MATCH CTCCombatLeader::?Alloc@CTCCombatLeader@@SIPAVCTCBase@@AAVCThing@@@Z
+  004dc821 RELOCATION_MATCH CTCInterestingToVillagers::?Alloc@CTCInterestingToVillagers@@SIPAVCTCBase@@AAVCThing@@@Z
+  004e676a RELOCATION_MATCH CRumbleDef::?Transfer@CRumbleDef@@UAEXAAVCPersistContext@@@Z
+  0051a080 RELOCATION_MATCH NThingMap::CThingMapManager::??_GCThingMapManager@NThingMap@@UAEPAXI@Z
+  0057f109 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCHeroMarriageInfo@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z
+  005806df RELOCATION_MATCH std::vector<CHeroMarriageInfo>::?reserve@?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXI@Z
+  00637a10 RELOCATION_MATCH NThingMap::CThingMapManager::?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z
+  006edc50 RELOCATION_MATCH CCombatManager::?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z
+  0077d400 RELOCATION_MATCH CTCHeroCentre::?RemoveQuestCard@CTCHeroCentre@@QAEXPAVCThing@@@Z
+  0082c920 RELOCATION_MATCH std::list<CMiniMapDisplay::CMarkerInfo>::?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+  008970f0 RELOCATION_MATCH CGameScriptInterface::?ResetWhetherToFailQuestOnDeathToDefault@CGameScriptInterface@@UBEXXZ
+  0052c610 RELOCATION_MATCH CThingManager::??_GCThingManager@@UAEPAXI@Z

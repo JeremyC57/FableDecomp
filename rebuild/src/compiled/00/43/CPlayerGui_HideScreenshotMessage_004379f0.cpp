@@ -1,11 +1,27 @@
-// Store -1 into a field of the object pointed to by this+0x248. __fastcall this=ecx.
-// Layout: engine/CPlayerGui.h (retail STLport 4.6 layout) has PDrawNPCName_Data at +0x248 (PDrawMouseCursor_Data is +0x240;
-//   the Ego_r layout had it at +0x248).
-#include "engine/CPlayerGui.h"  // retyped onto the PDB layout; byte parity re-verified
-#pragma pack(push,1)
-struct CDrawNPCName { char pad[0x2c]; int field; };
-struct CPlayerGui_Methods : CPlayerGui {
-    void Hide();
-};
-#pragma pack(pop)
-void CPlayerGui_Methods::Hide() { this->PDrawNPCName_Data->field = -1; }
+// CPlayerGui::HideScreenshotMessage() -- takes the screenshot message off the screen (counter of the NPC-name illustrator = -1)
+// Leaf: ?HideScreenshotMessage@CPlayerGui@@QAEXXZ
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x004379F0, 14 bytes.
+// PDrawNPCName +0x248; CDrawNPCName::HideScreenshotMessage is expanded here. Sister rows: ShowScreenshotMessage 0x004379E0.
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_SCREENSHOTMESSAGE
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_LAYOUT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_HIDESCREENSHOTMESSAGE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPlayerGui.h"
+#include "engine/NPlayerGui_CDrawNPCName.h"
+
+void CPlayerGui::HideScreenshotMessage()
+{
+    PDrawNPCName->HideScreenshotMessage();
+}

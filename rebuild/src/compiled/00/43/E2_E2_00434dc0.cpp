@@ -1,3 +1,9 @@
-struct C00434dc0 { int x; void M(int p0); };
-// Leaf: ?M@C00434dc0@@QAEXH@Z
-void C00434dc0::M(int p0){ }
+// CDisplayEngine::ChangeTextureColourDepth(long depth) -- empty in the PC build
+// Leaf: ?ChangeTextureColourDepth@CDisplayEngine@@QAEXJ@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x00434DC0, 3 bytes.
+#define FABLE_RETAIL_CDISPLAYENGINE_CHANGETEXTURECOLOURDEPTH
+#include "engine/CDisplayEngine.h"
+
+void CDisplayEngine::ChangeTextureColourDepth(long)
+{
+}

@@ -1,19 +1,9 @@
-// CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer() -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/44/CIntelligentPointer_CIntelligentPointer_0044a5a0.cpp: the constructor stores vtable 0x01231C4C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingPlayerCreature@@@@` = CIntelligentPointer<CThingPlayerCreature>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0044A5A0, 18 bytes.
-#include <stddef.h>
-class CBaseObject;
+// CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer() -- an empty pointer
+// Leaf: ??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ
+// Name: FableWin.pdb and Ego_d.pdb. Retail: Fable.exe (TLC, VC7.1) @ 0x0044A5A0, 18 bytes.
+// The class table 0x01231C4C it stores names CIntelligentPointer<CThingPlayerCreature> in its RTTI.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
 class CThingPlayerCreature;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer();
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer() : CBaseIntelligentPointer() { }
-template class CIntelligentPointer<CThingPlayerCreature>;
+template CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer();

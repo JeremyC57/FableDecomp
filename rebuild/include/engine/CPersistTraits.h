@@ -136,6 +136,36 @@ public:
     void TransferBinaryOut(CDataOutputStream& os,const CComboMultiplierData& value);              // 0x006DB060
 };
 #endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CBLENDEDPARTICLEEFFECTSET_BINARYOUT
+// Opt-in (row 0x00469309 GFSerialiseMapBinaryOut<CBlendedParticleEffectSet, long>): ?TransferBinaryOut@?$CPersistTraits@VCBlendedParticleEffectSet@@@@QAEXAAVCDataOutputStream@@
+// ABVCBlendedParticleEffectSet@@@Z (FableWin.pdb, Ego_d.pdb), expanded in retail. Needs FABLE_RETAIL_CBLENDEDPARTICLEEFFECTSET_TRANSFERBINARYOUT.
+#include "engine/CBlendedParticleEffectSet.h"
+template<> class CPersistTraits<CBlendedParticleEffectSet> {
+public:
+    CBlendedParticleEffectSet DefaultVal;
+    void TransferBinaryOut(CDataOutputStream& stream,const CBlendedParticleEffectSet& value) { value.TransferBinaryOut(stream); }
+};
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CHEROMARRIAGEINFO_BINARYOUT
+// Opt-in (row 0x0057F109 GFSerialiseVectorBinaryOut<CHeroMarriageInfo>): ?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z
+// (all three PDBs), out of line at 0x0057A3CD. Declaration only.
+#include "engine/CHeroMarriageInfo.h"
+template<> class CPersistTraits<CHeroMarriageInfo> {
+public:
+    CHeroMarriageInfo DefaultVal;
+    void TransferBinaryOut(CDataOutputStream& stream,const CHeroMarriageInfo& value);             // 0x0057A3CD
+};
+#endif
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYOUT
+// Opt-in (row 0x00472841 GFSerialiseMapBinaryOut<CCharString, long>): ?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QAEXAAVCDataOutputStream@@ABVCCharString@@@Z (FableWin.pdb,
+// Ego_d.pdb), expanded in retail: the text with its end mark. Needs FABLE_RETAIL_CCHARSTRING and fable_string.h.
+#include "engine/CDataOutputStream.h"
+template<> class CPersistTraits<CCharString> {
+public:
+    CCharString DefaultVal;
+    void TransferBinaryOut(CDataOutputStream& stream,const CCharString& value) { stream.WriteNullTerminatedString(value); }
+};
+#endif
 #ifdef FABLE_RETAIL_CPERSISTTRAITS_HEROSTATINCREASEDATA_BINARYOUT
 // NF88 opt-in (round 7, q11152 binder, row 0x006DC450 GFSerialiseMapBinaryOut<CHeroStatIncreaseData, EDamageAttribute>): the traits of
 // CHeroExperienceDef::StatIncreasePerHitType's value, as the CComboMultiplierData opt-in above: DefaultVal and the writer Ego_r.pdb

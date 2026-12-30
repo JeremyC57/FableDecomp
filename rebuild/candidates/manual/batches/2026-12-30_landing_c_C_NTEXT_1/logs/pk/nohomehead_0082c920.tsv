@@ -1,0 +1,8 @@
+??$_Construct@VCMarkerInfo@CMiniMapDisplay@@@std@@YAXPAVCMarkerInfo@CMiniMapDisplay@@ABV12@@Z
+??0?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+?GetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?SetPItem@?$CIntelligentPointer@$$CBVCThing@@@@QAEXPBVCThing@@@Z
+?_M_create_node@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEPAU?$_List_node@VCMarkerInfo@CMiniMapDisplay@@@2@ABVCMarkerInfo@CMiniMapDisplay@@@Z
+?end@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@@2@XZ
+?push_back@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXABVCMarkerInfo@CMiniMapDisplay@@@Z

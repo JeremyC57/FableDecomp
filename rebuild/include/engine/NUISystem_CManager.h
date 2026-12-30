@@ -10,6 +10,11 @@ class CThing;class CDefinitionManager;class CWideString;
 class C2DCoordI;class CRGBFloatColour;
 #endif
 
+#if defined(FABLE_RETAIL_CMANAGER_SHOWERRORMESSAGE) && !defined(FABLE_RETAIL_CMANAGER_ERRORMESSAGE)
+// Opt-in (row 0x0041E61B): the global enum and the free function, as FABLE_RETAIL_CMANAGER_ERRORMESSAGE declares them behind the class.
+enum ERRORMESSAGE_TYPE { EMT_CONTROLLER_DISCONNECT, EMT_DIRTY_DISC };      // all three PDBs
+void FABLE_FASTCALL ShowErrorMessage(ERRORMESSAGE_TYPE type);             // 0x0041E61B
+#endif
 enum EEngine2DLayer { ENGINE_2D_RANGE_SIZE=16,ENGINE_2D_RANGE_0_START=0,ENGINE_2D_RANGE_1_START=16,ENGINE_2D_RANGE_2_START=32,ENGINE_2D_RANGE_3_START=48,ENGINE_2D_RANGE_4_START=64,ENGINE_2D_LAYER_M3=64,ENGINE_2D_LAYER_M2=65,ENGINE_2D_LAYER_M1=66,ENGINE_2D_LAYER_0=67,ENGINE_2D_LAYER_1=68,ENGINE_2D_LAYER_2=69,ENGINE_2D_LAYER_3=70,ENGINE_2D_LAYER_4=71,ENGINE_2D_MESH_LAYER=72,ENGINE_2D_LAYER_5=73,ENGINE_2D_LAYER_6=74,ENGINE_2D_LAYER_7=75,ENGINE_2D_LAYER_8=76,ENGINE_2D_LAYER_9=77,ENGINE_2D_LAYER_10=78,ENGINE_2D_LAYER_11=79,ENGINE_2D_LAYER_12=80,ENGINE_2D_LAYER_13=81,ENGINE_2D_LAYER_SPELLS=82,ENGINE_NUM_2D_LAYERS=83,ENGINE_2D_NULL_LAYER=-1,ENGINE_2D_LAYER_FIRST=0 };
 namespace NUISystem {
 class CList;class CText;class CComponent;class CAction;class CFrontEndData;class CUIMiscThingsDef;class CUIIconsDef;
@@ -96,6 +101,10 @@ public: static void __fastcall Clear() { delete GPUniqueInstance; GPUniqueInstan
 // Declaration only; no layout change.
 protected: static NUISystem::CManager* GPUniqueInstance;               // 0x013B8710
 public:
+#endif
+#if defined(FABLE_RETAIL_CMANAGER_SHOWERRORMESSAGE) && !defined(FABLE_RETAIL_CMANAGER_ERRORMESSAGE)
+// Opt-in (row 0x0041E61B): all three PDBs, public. Declaration only: no layout change.
+public: void ShowErrorMessage(ERRORMESSAGE_TYPE type);                    // 0x0041DB84
 #endif
 #ifdef FABLE_RETAIL_CMANAGER_ERRORMESSAGE
 // Retail opt-in (chunk 1022, row 0x00418289 CMainGameComponent::Update): Ego_r.pdb (0x0042D784) / FableWin.pdb (0x01B0ED72)
@@ -252,7 +261,11 @@ protected: bool AssignmentSpellsSwapping;
 // 0x00438C20; retail 0x0041E61B right after GetInstance 0x0041E5F2): a global __fastcall forward to
 // CManager::GetInstance()->ShowErrorMessage(type) (Ego_r ?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z, 0x0041DB84).
 // ERRORMESSAGE_TYPE is a global enum (W4ERRORMESSAGE_TYPE@@); its enumerators are not in the extracts on disk.
+#ifdef FABLE_RETAIL_CMANAGER_ERRORMESSAGE_ENUMERATORS                         // opt-in (row 0x0042DC94): the enumerators of all three PDBs
+enum ERRORMESSAGE_TYPE { EMT_CONTROLLER_DISCONNECT, EMT_DIRTY_DISC };
+#else
 enum ERRORMESSAGE_TYPE { };
+#endif
 void __fastcall ShowErrorMessage(ERRORMESSAGE_TYPE type);                    // 0x0041E61B
 #endif
 #endif

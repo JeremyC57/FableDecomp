@@ -1,0 +1,4 @@
+005191e0.obj ??_7CThingMapManager@NThingMap@@6B@ retail 01244678 slots 1 OK notes 0
+  0 OK 0051a080 ??_ECThingMapManager@NThingMap@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 00650052 is in .text but no manifest function start (A4.1)
+GATE2 OK

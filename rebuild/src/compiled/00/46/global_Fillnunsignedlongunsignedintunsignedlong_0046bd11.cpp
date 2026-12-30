@@ -1,15 +1,16 @@
-// std::_Fill_n specialized for a 12-byte value type (3 unsigned longs).
-// __fastcall: ecx = dest pointer, edx = count; [esp+0xc] = pointer to value.
-// Returns the advanced dest pointer (left in eax), matching retail's induction
-// on eax. optimize("s") makes VC7.1 emit the movsd*3 struct copy the retail
-// build uses instead of an unrolled scalar mov sequence.
-#pragma optimize("s",on)
-struct V12 { unsigned long a, b, c; };
+// std::uninitialized_fill_n<CMusicSetEntry*> -- copies one entry into n raw places
+// Leaf: ??$uninitialized_fill_n@PAVCMusicSetEntry@@IV1@@std@@YIPAVCMusicSetEntry@@PAV1@IABV1@@Z
+// Inline-budget: __uninitialized_fill_n is __forceinline (switch of the shared header) -- Fable.exe has it expanded; with plain inline the size unit calls it: 19 bytes instead of 32.
+// Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x0046BD11, 32 bytes.
+// Flags: /Gr
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CSoundDef.h"
+#pragma optimize("s", on)
 
-V12* __fastcall Fill_n(V12* dest, unsigned int count, const V12* val)
-{
-    for (; count > 0; --count, ++dest)
-        if (dest)
-            *dest = *val;
-    return dest;
-}
+template CMusicSetEntry* FABLE_FASTCALL std::uninitialized_fill_n<CMusicSetEntry*, unsigned int, CMusicSetEntry>(CMusicSetEntry*, unsigned int, const CMusicSetEntry&);

@@ -1,0 +1,7 @@
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??$__copy_ptrs@V?$CIntelligentPointer@VCThing@@@@@std@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4CBaseIntelligentPointer@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,1 @@
+00663c40	004118c0	51	bytes	unused	DIFF at 4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z

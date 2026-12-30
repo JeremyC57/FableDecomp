@@ -19,6 +19,10 @@ class CPersistContext;
 class CEngineLocalDetailLayerDef : public CParentDefClassBase {
 public:
     CEngineLocalDetailLayerDef();                    // 0x004799A0 (??0CEngineLocalDetailLayerDef@@QAE@XZ)
+#ifdef FABLE_RETAIL_CENGINELOCALDETAILLAYERDEF_COPY_CTOR_DECL
+    // Opt-in (row 0x00479C94): the copy constructor, called out of line. Declaration only: no layout change.
+    CEngineLocalDetailLayerDef(const CEngineLocalDetailLayerDef& other);   // 0x004773F1
+#endif
     virtual ~CEngineLocalDetailLayerDef();              // slot 0 0x00477460 (scalar deleting); ~ 0x0047747C (??1CEngineLocalDetailLayerDef@@UAE@XZ)
     virtual void Transfer(CPersistContext&);                 // slot 18
     virtual void Copy(const CDefClassBase*);                 // slot 19
@@ -26,6 +30,6 @@ public:
     std::vector<float> SpacingFromLayer;                         // +0x3C
     std::vector<CEngineLocalDetailObjectDef> Objects;                                  // +0x48
 };
-FABLE_STATIC_ASSERT(sizeof(CEngineLocalDetailLayerDef) == 0x54);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CEngineLocalDetailLayerDef) == 0x54);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CENGINELOCALDETAILLAYERDEF_H

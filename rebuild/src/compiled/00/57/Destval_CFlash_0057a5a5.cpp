@@ -1,8 +1,25 @@
-// Leaf: ?Dtor@S@@QAEXXZ
-// Name fix (agentNF26, 2026-11-12, FAM09 follow-up): 0x013B8B0C is the anonymous-namespace CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME
-//   ("HERO_GUILD_RECOVERY_MARKER"; Ego_r.pdb + FableWin.pdb `dynamic initializer for '`anonymous namespace'::DEFAULT_DEATH_RECOVERY_MARKER_NAME'',
-//   initializer 0x0121A7AD landed by agentFAM09); was g_glob (an int read as a CCharString). The stand-in S::Dtor is untouched.
-class CCharString { public: void* Data; const CCharString& operator=(const CCharString& other); };   // 0x0099EFB0
+// CTCHeroStats::ResetDeathRecoverMarkerNameToDefault() -- the hero wakes up at the default marker again
+// Leaf: ?ResetDeathRecoverMarkerNameToDefault@CTCHeroStats@@QAEXXZ
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x0057A5A5, 17 bytes.
+// 0x013B8B0C is the string DEFAULT_DEATH_RECOVERY_MARKER_NAME ("HERO_GUILD_RECOVERY_MARKER") of an unnamed namespace, initialised by 0x0121A7AD.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_RESETDEATHDEFAULTS
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroStats.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+
 namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }   // 0x013B8B0C
-struct S { char pad[0x170]; void Dtor(); };
-void S::Dtor(){ *(CCharString*)((char*)this+0x170) = DEFAULT_DEATH_RECOVERY_MARKER_NAME; }
+
+void CTCHeroStats::ResetDeathRecoverMarkerNameToDefault()
+{
+    DeathRecoveryMarkerName = DEFAULT_DEATH_RECOVERY_MARKER_NAME;
+}

@@ -1,68 +1,40 @@
-// behaviour test for 0x0056D4F0 std::_Rb_tree::_M_insert [map<NUISystem::CMenuEntry*, CQuestManager::CBoast>](x, y, v, w): the first node becomes root, leftmost and rightmost; a key below y (or a non-null x hint) links left of y and updates leftmost; w != 0 or a key not below y links right and updates rightmost; the value is copied through its copy constructor once per node; the count grows and the rebalance hook sees each new node with the header's root slot
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-typedef unsigned int Key;                          // the instantiation's key (compared with the key type's operator<)
-static int gCopies = 0;
-static int gRebalanced = 0;
-struct Value {                                 // stands for the value type: an out-of-line copy constructor
-    int Tag;
-    explicit Value(int t) : Tag(t) { }
-    Value(const Value& o) : Tag(o.Tag) { ++gCopies; }
-};
-struct Entry { Key first; Value second; Entry(Key k, int t) : first(k), second(t) { } };
-struct NodeBase { bool color; NodeBase* parent; NodeBase* left; NodeBase* right; };
-struct Node : NodeBase { Entry value; };
-static void Rebalance(NodeBase* x, NodeBase*& root)          // _Rebalance stand-in: records the call, keeps the shape
-{
-    if (x != 0 && root != 0) ++gRebalanced;
-}
-struct Tree {
-    NodeBase* header; unsigned int count;
-    static Key KeyOf(NodeBase* x) { return ((Node*)x)->value.first; }
-    NodeBase* Insert(NodeBase* x, NodeBase* y, const Entry& v, NodeBase* w)   // the function under test (STLport 4.6)
-    {
-        Node* z;
-        if (y == header || (w == 0 && (x != 0 || v.first < KeyOf(y)))) {
-            z = (Node*)std::malloc(sizeof(Node));
-            z->value.first = v.first;
-            new (&z->value.second) Value(v.second);
-            y->left = z;
-            if (y == header) { header->parent = z; header->right = z; }
-            else if (y == header->left) header->left = z;
-        } else {
-            z = (Node*)std::malloc(sizeof(Node));
-            z->value.first = v.first;
-            new (&z->value.second) Value(v.second);
-            y->right = z;
-            if (y == header->right) header->right = z;
-        }
-        z->parent = y; z->left = 0; z->right = 0;
-        Rebalance(z, header->parent);
-        ++count;
-        return z;
-    }
-};
+// Behaviour test for 0x0056D4F0: std::_Rb_tree<NUISystem::CMenuEntry*, pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>>::_M_insert(x, y, value, w) -- a new node below y, left or right of it; the head keeps the root and both ends
+// Below the head, left and right of a node by key, by x and by w, at the ends and inside; the iterator is returned through the first address.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static void Litter(unsigned int size) { void* block[16]; int i; for (i = 0; i < 16; ++i) memset(block[i] = malloc(size), 0xA5, size); for (i = 0; i < 16; ++i) free(block[i]); }      // so that a new block is not all zero by chance
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=_Unused")
+extern "C" void* __fastcall Function(void* self, void*, void** result, void* x, void* y, const long* value, void* w);
+#pragma comment(linker, "/alternatename:@Function@28=?_M_insert@?$_Rb_tree@PAVCMenuEntry@NUISystem@@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Select1st@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@U?$less@PAVCMenuEntry@NUISystem@@@4@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Nonconst_traits@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@2@0@Z")
+struct Node { long color; Node *parent, *left, *right; unsigned long key; long value; }; static Node g_head, g_root, g_low, g_high; static struct { Node* head; long count; } g_tree; static Node* g_new;
+extern "C" void __cdecl Rebalance(Node* node, Node** root) { CHECK(root == &g_head.parent && !node->left && !node->right); g_new = node; Log("balance"); }
+#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_Rebalance")
+extern "C" void* __fastcall Boast(long* self, void*, const long* other) { *self = *other; Log("copy"); return self; }
+#pragma comment(linker, "/alternatename:??0CBoast@CQuestManager@@QAE@ABV01@@Z=@Boast@12")
 int main()
 {
-    int fail = 0;
-    Tree t;
-    NodeBase* h = (NodeBase*)std::malloc(sizeof(Node));
-    h->color = false; h->parent = 0; h->left = h; h->right = h;
-    t.header = h; t.count = 0;
-    NodeBase* a = t.Insert(0, h, Entry((Key)20, 2), 0);               // empty tree: y == header
-    if (h->parent != a || h->left != a || h->right != a || a->parent != h || t.count != 1) fail |= 1;
-    NodeBase* b = t.Insert(0, a, Entry((Key)10, 1), 0);               // below y: left child, new leftmost
-    if (a->left != b || h->left != b || h->right != a || b->parent != a || t.count != 2) fail |= 2;
-    NodeBase* c = t.Insert(0, a, Entry((Key)30, 3), 0);               // not below y: right child, new rightmost
-    if (a->right != c || h->right != c || h->left != b || c->parent != a || t.count != 3) fail |= 4;
-    NodeBase* d = t.Insert(c, c, Entry((Key)25, 7), 0);               // x hint: left of y regardless of the compare
-    if (c->left != d || h->left != b || d->parent != c || t.count != 4) fail |= 8;
-    NodeBase* e = t.Insert(0, b, Entry((Key)5, 9), b);                // w != 0: right of y even for a smaller key
-    if (b->right != e || h->right != c || e->parent != b || t.count != 5) fail |= 16;
-    if (e->left != 0 || e->right != 0 || ((Node*)d)->value.second.Tag != 7 || Tree::KeyOf(d) != (Key)25) fail |= 32;
-    if (gCopies != 5 || gRebalanced != 5) fail |= 64;
-    if (fail) { std::printf("0056d4f0_TEST FAIL %d\n", fail); return 1; }
-    std::printf("0056d4f0_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    long value[2]; Node* result; int k, kx, kw;
+    for (k = 0; k < 2; ++k) { g_head.parent = 0; g_head.left = g_head.right = &g_head; g_tree.head = &g_head; g_tree.count = 0; value[0] = 5; value[1] = 77; Litter(0x34); CHECK((Dirty(), Function(&g_tree, 0, (void**)&result, 0, &g_head, value, k ? &g_root : 0)) == &result); EXPECT("copy balance ");
+        CHECK(result == g_new && g_head.parent == result && g_head.left == result && g_head.right == result && result->parent == &g_head && g_tree.count == 1 && result->key == 5 && result->value == 77 && _msize(result) == 0x34); free(result); }
+    static const unsigned long keys[] = { 1, 10, 11, 0x80000000, 0xFFFFFFFF }; Node* below[] = { &g_low, &g_root, &g_high };
+    for (int at = 0; at < 3; ++at) for (k = 0; k < 5; ++k) for (kx = 0; kx < 2; ++kx) for (kw = 0; kw < 2; ++kw) {
+        g_head.parent = &g_root; g_head.left = &g_low; g_head.right = &g_high; memset(&g_root, 0, sizeof g_root); g_low = g_high = g_root; g_root.key = 100; g_low.key = 10; g_high.key = 0x90000000; g_tree.count = 3; Node* y = below[at]; value[0] = keys[k]; value[1] = 1000 + k; Litter(0x34);
+        CHECK((Dirty(), Function(&g_tree, 0, (void**)&result, kx ? &g_root : 0, y, value, kw ? &g_root : 0)) == &result); EXPECT("copy balance "); const bool left = !kw && (kx || keys[k] < y->key);
+        CHECK(result == g_new && g_tree.count == 4 && result->parent == y && result->key == keys[k] && result->value == 1000 + k && _msize(result) == 0x34 && y->left == (left ? result : 0) && y->right == (left ? 0 : result));
+        CHECK(g_head.parent == &g_root && g_head.left == (left && y == &g_low ? result : &g_low) && g_head.right == (!left && y == &g_high ? result : &g_high)); free(result);
+    }
+    CHECK(Here() == level);
+    printf(g_fails ? "0056d4f0_TEST FAIL\n" : "0056d4f0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

@@ -1,0 +1,10 @@
+# leaf ??$GFSerialiseMapBinaryOut@VCBlendedParticleEffectSet@@JU?$less@J@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@QBEXAAUCDataOutputStreamWriter@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCBlendedParticleEffectSet@@@@QBEXAAUCDataOutputStreamWriter@@ABVCBlendedParticleEffectSet@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@std@@QBEPBU?$pair@$$CBJVCBlendedParticleEffectSet@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@XZ

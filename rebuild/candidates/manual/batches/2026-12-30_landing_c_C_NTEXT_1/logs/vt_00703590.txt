@@ -1,0 +1,5 @@
+00703590.obj ??_7C3DOrientationInterpolator@@6B@ retail 01239824 slots 1 OK notes 0
+  0 OK 004c2130 ??_EC3DOrientationInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+00703590.obj ??_7C3DPositionInterpolator@@6B@ retail 0123981c slots 1 OK notes 0
+  0 OK 004c20f0 ??_EC3DPositionInterpolator@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

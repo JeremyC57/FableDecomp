@@ -1,29 +1,21 @@
+// Behaviour test for 0x004E8BFF: std::uninitialized_fill_n(CDefIndex*, unsigned int, const CDefIndex&) -- n copies of the value, the end is returned
+// 0 to 5 copies of 4 bytes; a null start writes nothing.
 #include <stdio.h>
-
-unsigned long * __fastcall Fill_n_ulong(unsigned long *dest, unsigned int count, unsigned long *val);
-
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" long* __fastcall Function(long* first, unsigned int n, const long* value);
+#pragma comment(linker, "/alternatename:@Function@12=??$uninitialized_fill_n@PAVCDefIndex@@IV1@@std@@YIPAVCDefIndex@@PAV1@IABV1@@Z")
 int main()
 {
-    unsigned long buf[8];
-    for (int i = 0; i < 8; ++i) buf[i] = 0xAAAAAAAA;
-    unsigned long v = 0x12345678;
-
-    // fill first 5, returns one-past-end
-    unsigned long *end = Fill_n_ulong(buf, 5, &v);
-
-    int ok = 1;
-    if (end != buf + 5) ok = 0;
-    for (int i = 0; i < 5; ++i) if (buf[i] != 0x12345678) ok = 0;
-    for (int i = 5; i < 8; ++i) if (buf[i] != 0xAAAAAAAA) ok = 0;
-
-    // count 0 = no-op, returns dest unchanged
-    unsigned long one = 0x99;
-    unsigned long w = 0xDEAD;
-    unsigned long *e2 = Fill_n_ulong(&one, 0, &w);
-    if (one != 0x99) ok = 0;
-    if (e2 != &one) ok = 0;
-
-    if (ok) printf("FILLN_OK\n");
-    else printf("FILLN_BAD\n");
-    return ok ? 0 : 1;
+    char* const level = Here();
+    long block[6], value[1]; int i; for (i = 0; i < 1; ++i) value[i] = 100 + i;
+    for (int n = 0; n < 6; ++n) { memset(block, 0x5A, sizeof block); CHECK((Dirty(), Function(block, n, value)) == block + n * 1); for (i = 0; i < 6 * 1; ++i) CHECK(block[i] == (i < n * 1 ? 100 + i % 1 : 0x5A5A5A5A)); }
+    CHECK((Dirty(), Function(0, 0, value)) == 0); CHECK((Dirty(), Function(0, 1, value)) == (long*)4);
+    CHECK(Here() == level);
+    printf(g_fails ? "004e8bff_TEST FAIL\n" : "FILLN_OK\n");
+    return g_fails ? 1 : 0;
 }

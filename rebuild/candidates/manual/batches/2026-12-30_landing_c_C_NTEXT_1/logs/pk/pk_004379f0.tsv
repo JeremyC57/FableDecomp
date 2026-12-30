@@ -1,0 +1,3 @@
+# leaf ?HideScreenshotMessage@CPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?HideScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawNPCName@NPlayerGui@@@@QBEPAVCDrawNPCName@NPlayerGui@@XZ

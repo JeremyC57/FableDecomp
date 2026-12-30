@@ -1,0 +1,10 @@
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetFrameStarted3DRendering@CWorld@@QBEJXZ
+?GetGameScriptInterface@CWorld@@QBEAAVCGameScriptInterface@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ

@@ -92,6 +92,11 @@ private:
  void RegisterCombatSequences();                                                                                     // 0x008B0D10
 public:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_OUTERRINGPREFERRER
+ // Opt-in (row 0x006EBA60): all three PDBs ?IsCreatureOuterRingPreferrer@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z, public, expanded
+ // in Fable.exe. Needs engine/CCombatTypeDef.h and CThingCreatureBase::GetCombatTypeDef. No layout change.
+ bool IsCreatureOuterRingPreferrer(const CThingCreatureBase& creature) const { return creature.GetCombatTypeDef().PreferOuterRing; }
+#endif
  void RegisterCombatant(CThingCreatureBase&,CThingCreatureBase&,bool);
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERREADY
  // Opt-in (row 0x00972CC0): Ego_r.pdb + FableWin.pdb ?SetAttackerAsReadyToAttack@CCombatManager@@QAEXABVCThingCreatureBase@@_N@Z (0x006EA450, landed).
@@ -144,6 +149,14 @@ private:
  void DeregisterAttackedCombatant(CThingCreatureBase& attacked);    // 0x006ED8C0
 public:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKING_CALLEES
+ // Opt-in (row 0x006ED510 DeregisterAttackingCombatant): the three PDBs, private, ?UpdateAttackingCombatantsList@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z
+ // and ?IncrementDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@@Z. Declarations only: no layout change.
+private:
+ void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force);   // 0x006ED030
+ void IncrementDefenderAttackPattern(CCombatantInfo& info);              // 0x006E8600
+public:
+#endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKINGCOMBATANT
  // Opt-in (row 0x006EDA80): Ego_r.pdb + FableWin.pdb, private, ?RegisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0_N@Z.
  // Declaration only: no layout change.
@@ -181,6 +194,14 @@ public:
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREONROTATINGCOMBATRING
  // Opt-in: Ego_r.pdb + FableWin.pdb ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z. Declaration only.
  bool IsCreatureOnRotatingCombatRing(const CThingCreatureBase& creature) const;                                       // 0x006E93C0
+#endif
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATANT
+ // Opt-in (row 0x006EDC50): private; GetWorld stands in FableWin.pdb (combat_manager.hpp, line 259) and Ego_d.pdb, UpdateAttackingCombatantsList in all three PDBs. No layout change.
+ // Not together with FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL, which has GetWorld too.
+private:
+ CWorld& GetWorld() const { return World; }
+ void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force);                                                // 0x006ED030
+public:
 #endif
 #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL
  // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb (0x007167A0) + FableWin.pdb (0x0241AD40) private

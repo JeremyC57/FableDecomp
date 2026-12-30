@@ -1,12 +1,10 @@
-// CThing::SetAsGameStatePersisted  0x004c7770
-// Sets bit 3 (0x08) of the byte bitfield at this+0x91 from a bool param.
-class CThing { public:
-    char pad[0x91];
-    unsigned char flags;   // +0x91
-};
+// CThing::SetAsActivated(bool activated) -- sets the flag Activated (bit 3 of +0x91)
+// Leaf: ?SetAsActivated@CThing@@QAEX_N@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x004C7770, 28 bytes.
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
 
-void __fastcall SetAsGameStatePersisted(CThing* self, void* /*edx*/, bool persisted)
+void CThing::SetAsActivated(bool activated)
 {
-    unsigned char v = (unsigned char)((unsigned char)persisted << 3);
-    self->flags ^= ((v ^ self->flags) & 0x08);
+    Activated = activated;
 }
