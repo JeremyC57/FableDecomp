@@ -181,7 +181,9 @@ EQUAL 008e7040 own  588 bytes 23 relocations ?IsAbilityValid@CMeleeCombatAbility
 EQUAL 00917130 own  451 bytes 29 relocations ?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ
 EQUAL 00979910 own  119 bytes 7 relocations ?IsInMeleeWithCombatWheelAttackers@?A0x2604b1a4@@YI_NABVCThingCreatureBase@@@Z
 EQUAL 00a2d6c0 own  65 bytes 2 relocations ?Set@CMeshBankStateBlock@@MAEXPBVCBankStateBlock@@@Z
-EXE C_ONE_08 rows 173 equal to Fable.exe 173 other bytes 0 other target 0
+EQUAL 007495b0 thin 30 bytes 2 relocations ??_GCTCStealth@@UAEPAXI@Z
+EQUAL 007e7010 thin 30 bytes 2 relocations ??_GCTCOracleMinigame@@UAEPAXI@Z
+EXE C_ONE_08 rows 175 equal to Fable.exe 175 other bytes 0 other target 0
 0045e33f	EQUAL	64 bytes in 1 sections, all targets proven
 00485348	EQUAL	42 bytes in 1 sections, all targets proven
 004d49dd	EQUAL	32 bytes in 1 sections, all targets proven
@@ -355,5 +357,7 @@ EXE C_ONE_08 rows 173 equal to Fable.exe 173 other bytes 0 other target 0
 00917130	EQUAL	451 bytes in 1 sections, all targets proven
 00979910	EQUAL	119 bytes in 1 sections, all targets proven
 00a2d6c0	EQUAL	65 bytes in 1 sections, all targets proven
-RETAIL rows 173 {'EQUAL': 173}
-rc 0 stage ff7b25bbc8b0493d5dc0ec48fd513b413937264c
+007495b0	EQUAL	30 bytes in 1 sections, all targets proven
+007e7010	EQUAL	30 bytes in 1 sections, all targets proven
+RETAIL rows 175 {'EQUAL': 175}
+rc 0 stage 22cc8530f130023e1ba151e21ad2bc7d49a751a4
