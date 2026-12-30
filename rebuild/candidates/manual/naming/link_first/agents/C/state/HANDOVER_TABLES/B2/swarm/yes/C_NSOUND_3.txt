@@ -51,3 +51,5 @@ MAY list: 00c17740 is asked of account A.
 main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
 
 main, 30 Dec 02:02 (C): run the 6b trial once more with REAL files before the build (the earlier trials may have run in a tree of symbolic links and count too few copies).
+
+30 Dec 04:28 COORDINATOR: YES to ALL points of the hand-back (texts in B2/in/C_NSOUND_3_questions): MAY line asked from A, HOME_CHANGE line, EXPECTED_ADD 111, DESCRIPTIVE.16, 35 unwind rows, claims written, 00c11330 as proposed, README.diff. 00c48f80 / 01215a30 = next sound kit (C_NSOUND_4).
