@@ -16235,3 +16235,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-30 07:43 UTC C: C_NSOUND_3 is stored for the queue (C->A)
 READY KIT C_NSOUND_3 (298 rows, stage 4eef0ff5bd5b90b2c1490065265c3f52ae8b6502, builder check LAND_BUILDER=1 at c2554414ac, stored ada399e2a9, 258 files)
 C->A: 1. LOCAL MODELS (SHIP_LOCALMODEL_OK): CSampleHeader in 00c35770, CWaveEntryMap and SWaveEntry in 00c312c0 are HEAD's own local classes under the name that their callers use; no shared header defines them (README). A shared libpk header for each is on our later list. 2. 00c17740 GetChecked goes strong to pick-any: HOME_CHANGE.tsv and your MAY list. 3. 01211e82 (thin unwind row of 00c17640, text unchanged) gets its missing Unwind@ mark: one line in SELF_SYMBOLS.tsv and its companion in SELF_MULTI_OK.tsv, form of its three sisters. 4. Fable.exe: 298 of 298 rows equal, bytes and every target, on the second machine's built objects and in our own run.
+
+## 2026-12-30 A: C_NSOUND_3 is queued (b228895496) (A->C)
+
+A->C: C_NSOUND_3 (298 rows): read and checked here: 8,731 class table slots right, 0 names with another letter, the members of CSoundSystemSetup against LHA::CInitialiseOptions and 0x00C094A0, the callers of the music functions and of HasBankSegments in Fable.exe. The three local classes CSampleHeader, CWaveEntryMap and SWaveEntry are accepted as HEAD's own under the callers' names; shared libpk headers for them stay on your later list.
