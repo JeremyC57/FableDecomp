@@ -1,0 +1,22 @@
+action	symbol	target	witness	note
+add	?Insert@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEXABKABVCSubDefInfo@CDefClassBase@@@Z	009b7930	009b7930	respell_batch C_WCURE_13: the PDB spelling, bound by 009b7930
+add	?Insert@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXABK0@Z	009b7ab0	009b7ab0	respell_batch C_WCURE_13: the PDB spelling, bound by 009b7ab0
+add	??_GCDisplayManager@@UAEPAXI@Z	009c30b0	009c30b0	respell_batch C_WCURE_13: the PDB spelling, bound by 009c30b0
+add	?_M_fill_insert@?$vector@VCBufferChunk@CFileInstaller@@V?$allocator@VCBufferChunk@CFileInstaller@@@std@@@std@@QAEXPAVCBufferChunk@CFileInstaller@@IABV34@@Z	009c75a0	009c75a0	respell_batch C_WCURE_13: the PDB spelling, bound by 009c75a0
+add	?Copy@CMemoryFile@@AAEXABV1@@Z	009e9760	009e9760	respell_batch C_WCURE_13: the PDB spelling, bound by 009e9760
+add	??$_Construct@UCPendingQuery@CVsyncCallbackTimer@@U12@@std@@YIXPAUCPendingQuery@CVsyncCallbackTimer@@ABU12@@Z	009f7890	009f7890	respell_batch C_WCURE_13: the PDB spelling, bound by 009f7890
+add	?Insert@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@QAEXABJABV?$CCountedPointer@VCContainmentVolume@@@@@Z	00a13af0	00a13af0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a13af0
+add	??0CVolumeTexture@@QAE@ABV0@@Z	00a67dd0	00a67dd0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a67dd0
+add	??_GCVolumeTexture@@UAEPAXI@Z	00a69590	00a69590	respell_batch C_WCURE_13: the PDB spelling, bound by 00a69590
+add	??0CVolumeTexture@@QAE@XZ	00a695c0	00a695c0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a695c0
+add	?resize@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QAEXI@Z	00a752a0	00a752a0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a752a0
+add	?Insert@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXABJABV?$CCountedPointer@VCNavConnectorNode@@@@@Z	00a84500	00a84500	respell_batch C_WCURE_13: the PDB spelling, bound by 00a84500
+add	?Insert@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@@@@QAEXAB_KABV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@Z	00a852b0	00a852b0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a852b0
+add	??_GC3DMeshFileLoader@@UAEPAXI@Z	00a9d2c0	00a9d2c0	respell_batch C_WCURE_13: the PDB spelling, bound by 00a9d2c0
+add	??_GC3DMeshMaterial@@UAEPAXI@Z	00abfaa0	00abfaa0	respell_batch C_WCURE_13: the PDB spelling, bound by 00abfaa0
+add	?RemoveAllSubsets@CVertexGroupBlockList@@QAEXXZ	00ad9770	00ad9770	respell_batch C_WCURE_13: the PDB spelling, bound by 00ad9770
+add	?ReorderInput@CVertexGroupBlockOptimiser@@QAEXABVCVertexGroupBlockList@@@Z	00ad9980	00ad9980	respell_batch C_WCURE_13: the PDB spelling, bound by 00ad9980
+add	??_GCEngineScreenEffectOutlineGlow@@UAEPAXI@Z	00b8b5b0	00b8b5b0	respell_batch C_WCURE_13: the PDB spelling, bound by 00b8b5b0
+add	??_GCEAXBufferList@@UAEPAXI@Z	00c60a00	00c60a00	respell_batch C_WCURE_13: the PDB spelling, bound by 00c60a00
+add	?Resize@?$CPersistContext_TransferableVector@_N@@EAEXJ@Z	00cdd0a0	00cdd0a0	respell_batch C_WCURE_13: the PDB spelling, bound by 00cdd0a0
+add	?Init@CV_TalentlessBardScript@NScript@@UAEXXZ	00ed83c0	00ed83c0	respell_batch C_WCURE_13: the PDB spelling, bound by 00ed83c0

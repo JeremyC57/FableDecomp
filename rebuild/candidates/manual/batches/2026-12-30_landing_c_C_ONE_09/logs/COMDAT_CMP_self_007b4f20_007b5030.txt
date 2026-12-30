@@ -1,0 +1,7 @@
+selection	2	2	same
+size	69	69	same
+value	0	0	same
+bytes	b2e30d4d1e157d16fbc6a91317cc73a3ffc6973b	b2e30d4d1e157d16fbc6a91317cc73a3ffc6973b	same
+relocs	1	1	same
+  reloc	+3b	type 20	?_M_insert_overflow@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXPAVCCrimeWaitingForBribe@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

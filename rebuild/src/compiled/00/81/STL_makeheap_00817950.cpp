@@ -1,5 +1,5 @@
 // std::__make_heap(THitLocationIntersectionElement* first, THitLocationIntersectionElement* last, THitLocationIntersectionElementPred comp, THitLocationIntersectionElement*, int*) -- SGI make_heap of the hit-location ray intersections by key: sift every parent down from (len-2)/2 to the root with __adjust_heap, each fed a by-value copy of the parent
-// Leaf: __make_heap
+// Leaf: ??$__make_heap@PAUTHitLocationIntersectionElement@?A0x47d2f829@@UTHitLocationIntersectionElementPred@2@U12@H@std@@YIXPAUTHitLocationIntersectionElement@?A0x47d2f829@@0UTHitLocationIntersectionElementPred@2@0PAH@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00817950, 120 bytes, `ret 0Ch` (__fastcall: first in ecx, last in edx, the
 // empty comparator's slot, the value-type pointer and the Distance* on the stack -- the SGI/STLport algorithm TUs are /Gr).
@@ -12,13 +12,14 @@
 // memberwise (C3DVector has a user copy constructor), built straight into the argument area (`sub esp,20h ; mov eax,esp`)
 // from a strength-reduced `first + parent*32 + 10h` pointer. Same element model as the matched 0x00817540 (chunk 356).
 // Label: catalogued as Dinkumware `_Make_heap<THitLocationIntersectionElement*, int, ..., THitLocationIntersectionElementPred>`.
-struct CHitLocation;
+namespace NHitLocations { class CHitLocation; }
 
 #include "engine/C3DVector.h"
 
+namespace {
 struct THitLocationIntersectionElement {           // 32 bytes (implicit memberwise copy, trivial assignment)
     long          key;                             // +0x00
-    CHitLocation* hit_location;                    // +0x04
+    NHitLocations::CHitLocation* hit_location;                    // +0x04
     C3DVector     intersection_pos;                // +0x08
     C3DVector     outward_normal;                  // +0x14
 };
@@ -26,21 +27,26 @@ struct THitLocationIntersectionElement {           // 32 bytes (implicit memberw
 struct THitLocationIntersectionElementPred {       // empty functor, passed in a 4-byte slot
     bool operator()(const THitLocationIntersectionElement& a, const THitLocationIntersectionElement& b) const { return a.key < b.key; }
 };
+}
 
-void __fastcall __adjust_heap(THitLocationIntersectionElement* first, int holeIndex, int len,
-                              THitLocationIntersectionElement value, THitLocationIntersectionElementPred comp);   // 0x008175D0
+namespace std {
+template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
+void __fastcall __adjust_heap(_RandomAccessIter first, _Distance holeIndex, _Distance len, _Tp value, _Compare comp);   // 0x008175D0
 
-void __fastcall __make_heap(THitLocationIntersectionElement* first, THitLocationIntersectionElement* last,
-                            THitLocationIntersectionElementPred comp, THitLocationIntersectionElement*, int*)
+template <class _RandomAccessIter, class _Compare, class _Tp, class _Distance>
+void __fastcall __make_heap(_RandomAccessIter first, _RandomAccessIter last, _Compare comp, _Tp*, _Distance*)
 {
     if (last - first < 2)
         return;
-    int len = last - first;
-    int parent = (len - 2) / 2;
+    _Distance len = last - first;
+    _Distance parent = (len - 2) / 2;
     for (;;) {
-        __adjust_heap(first, parent, len, THitLocationIntersectionElement(*(first + parent)), comp);
+        __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp);
         if (parent == 0)
             return;
         parent--;
     }
+}
+template void __fastcall __make_heap(THitLocationIntersectionElement*, THitLocationIntersectionElement*,
+                                     THitLocationIntersectionElementPred, THitLocationIntersectionElement*, int*);
 }

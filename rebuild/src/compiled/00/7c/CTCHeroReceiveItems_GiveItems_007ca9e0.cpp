@@ -1,5 +1,5 @@
 // CTCHeroReceiveItems::GiveItems(const vector<pair<long, CCharString> >& items, CThing& container, bool sendMessage) -- create each positive-def item at the hero, put it in limbo and queue it for display, then remember the container and start the display at its position
-// Leaf: ?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z
+// Leaf: ?GiveItems@CTCHeroReceiveItems@@QAEXABV?$vector@U?$pair@JVCCharString@@@std@@V?$allocator@U?$pair@JVCCharString@@@std@@@2@@std@@AAVCThing@@_N@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007CA9E0, 334 bytes (+ int3 padding), `ret 0Ch`, `and esp,-8` frame.
 //   Ego_r.pdb: `?GiveItems@CTCHeroReceiveItems@@QAEXABV?$vector@U?$pair@JVCCharString@@@std@@...@std@@AAVCThing@@_N@Z`.
@@ -25,6 +25,9 @@ class CBaseObject;
 class CRightHandedSet;
 
 #include "engine/C3DVector.h"
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
@@ -47,34 +50,12 @@ class CTCBase { public:
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-};
-typedef pair<CIntelligentPointer<CThingObject>, bool> SItemEntry;
+typedef std::pair<CIntelligentPointer<CThingObject>, bool> SItemEntry;
 #pragma pack(pop)
 
-struct SItemNode { SItemNode* _M_next; SItemNode* _M_prev; SItemEntry _M_data; };
-struct CItemListIterator {                              // STLport _List_iterator
-    SItemNode* _M_node;
-    CItemListIterator(SItemNode* node) : _M_node(node) { }
-    CItemListIterator(const CItemListIterator& other) : _M_node(other._M_node) { }
-};
-struct CItemList {                                      // STLport list (retail: the node pointer only)
-    SItemNode* _M_node;
-    CItemListIterator end() { return CItemListIterator(_M_node); }
-    CItemListIterator insert(CItemListIterator position, const SItemEntry& x);   // 0x007CBBC0
-    void push_back(const SItemEntry& x) { insert(end(), x); }
-};
-struct SGiveItem { long DefIndex; CCharString ScriptName; };   // pair<long, CCharString>
-struct CGiveItemVector {                                // STLport vector<pair<long, CCharString> >
-    SGiveItem* _M_start;
-    SGiveItem* _M_finish;
-    SGiveItem* _M_end_of_storage;
-    unsigned int size() const { return _M_finish - _M_start; }
-    const SGiveItem& operator[](unsigned int n) const { return _M_start[n]; }
-};
+typedef std::list<SItemEntry, std::allocator<SItemEntry> > CItemList;
+typedef std::pair<long, CCharString> SGiveItem;          // DefIndex, ScriptName
+typedef std::vector<SGiveItem, std::allocator<SGiveItem> > CGiveItemVector;
 
 class CTCHeroReceiveItems : public CTCBase { public:
     CItemList Items;                                    // +0x0c
@@ -95,9 +76,9 @@ public:
 void CTCHeroReceiveItems::GiveItems(const CGiveItemVector& items, CThing& container, bool sendMessage)
 {
     for (unsigned int i = 0; i < items.size(); ++i) {
-        if (items[i].DefIndex > 0) {
-            CThingObject* item = CThingObject::Create(items[i].DefIndex, ParentThing->GetPos(), 5, 0, 0,
-                                                      items[i].ScriptName);
+        if (items[i].first > 0) {
+            CThingObject* item = CThingObject::Create(items[i].first, ParentThing->GetPos(), 5, 0, 0,
+                                                      items[i].second);
             if (item && !item->IsDead()) {
                 item->SetInLimbo(true);
                 Items.push_back(SItemEntry(CIntelligentPointer<CThingObject>(item), false));

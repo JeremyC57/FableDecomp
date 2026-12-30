@@ -80,6 +80,11 @@ public:
     unsigned long GetTheme(long,long,unsigned long) const;      // 0x0082E330
     float GetCreationTime() const { return CreationTimeSeconds; }
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGLISTS
+    // Opt-in (rows 0x00820790, 0x008209C0): names of the PDBs, public. Declarations only; needs stlport/fable_containers.h with FABLE_RETAIL_STLP_LIST first.
+    void GetThingsToDelete(std::list<unsigned __int64>&) const;  // 0x0082E910
+    void GetThingsToAdd(std::list<unsigned __int64>&) const;     // 0x0082E9C0
+#endif
 #ifdef FABLE_RETAIL_CSCRIPTEDMAPBRUSH_GETNAME
     // Opt-in (row 0x004FF900 CWorldMap::RegisterScriptedMapBrush): Ego_r.pdb ?GetName@CScriptedMapBrush@@QBEABVCCharString@@XZ, out of line in retail
     // (0x0082E250). Declaration only: no layout change.

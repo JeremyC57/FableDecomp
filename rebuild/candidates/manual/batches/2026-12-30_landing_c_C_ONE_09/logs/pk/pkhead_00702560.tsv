@@ -1,0 +1,4 @@
+# leaf ?SetRegionName@CTCQuestCard_Methods@@QAEXABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?RegionName@CTCQuestCard_Methods@@QAEAAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ

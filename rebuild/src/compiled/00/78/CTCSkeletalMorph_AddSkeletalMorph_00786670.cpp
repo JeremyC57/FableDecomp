@@ -1,5 +1,5 @@
 // CTCSkeletalMorph::AddSkeletalMorph(long type, const CCharString& name, float value) -- append a skeletal-morph entry built from the arguments to the component's morph array and mark the morph as changed
-// Leaf: AddSkeletalMorph
+// Leaf: ?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00786670, 131 bytes (+ int3 padding to 144), __fastcall `ret 0Ch`.
 // Identity: Ego_r.pdb `?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z`; callers 0x0071E0D3, 0x00728331,
@@ -21,24 +21,8 @@ class CCharString { public:
     ~CCharString();                                      // 0x0099EAE0
 };
 
-struct __false_type { __false_type() { } };
-inline void* operator new(unsigned int, void* where) { return where; }
-
-template <class T> class CArray { public:                       // retail: the 12-byte STLport vector
-    T* _M_start;                                         // +0x00
-    T* _M_finish;                                        // +0x04
-    T* _M_end_of_storage;                                // +0x08
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned long fill_len, bool atend);
-    void push_back(const T& x)                           // out of line as 0x00787500
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // 0x00787380
+#include "stlport/fable_containers.h"
 
 class CTCBase {
 public:
@@ -62,15 +46,12 @@ public:
     };
 
     bool                              Changed;           // +0x0c
-    CArray<CSkeletalMorph>            Morphs;            // +0x10
+    std::vector<CSkeletalMorph>            Morphs;            // +0x10
     CCountedPointer<C3DSkeletalMorph> PSkeletalMorph;    // +0x1c
 
     void AddSkeletalMorph(long type, const CCharString& name, float value);
 };
 
-template <> void CArray<CTCSkeletalMorph::CSkeletalMorph>::_M_insert_overflow(
-    CTCSkeletalMorph::CSkeletalMorph* position, const CTCSkeletalMorph::CSkeletalMorph& x, const __false_type&,
-    unsigned long fill_len, bool atend);                 // 0x00787380
 
 void CTCSkeletalMorph::AddSkeletalMorph(long type, const CCharString& name, float value)
 {

@@ -1,5 +1,5 @@
-// std::__partial_sort(SKeyedBlock40* first, SKeyedBlock40* middle, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp) -- heap-select the smallest (long key, 36-byte payload) pairs into [first, middle) and sort them
-// Leaf: __partial_sort
+// void std::__partial_sort<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *,
+// Leaf: ??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0081D4D0, 175 bytes (+int3 pad), `ret 0Ch` (link-time __fastcall /Gr TU: first in ecx,
 //   middle in edx, then last, the value-type tag pointer and the empty comparator on the stack).
 // Callees: __make_heap @ 0x0081BB50 (first, middle, comp, 0, 0), __adjust_heap @ 0x0081AB40 (the inlined __pop_heap),
@@ -11,45 +11,43 @@
 //   T(*i) is a frame temporary (pair copy ctor: key dword, then `rep movsd` x9), `*i = *first` the implicit `rep movsd`
 //   x10, the __adjust_heap value argument copied memberwise into the argument area; middle is homed in the frame and
 //   reloaded after each pop.
-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
-    unsigned long m_words[9];
-};
-
-namespace std {
-template <class A, class B> struct pair {
-    A first;                                // +0x00
-    B second;                               // +0x04
-    pair(const pair& other) : first(other.first), second(other.second) {}
-};
-
-typedef pair<long, SPayload36> SKeyedBlock40;
-
-struct CKeyPairCompareLess {                // empty, passed by value
-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
-};
-
-void __fastcall __make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp, SKeyedBlock40*, int*);           // 0x0081BB50
-void __fastcall __adjust_heap(SKeyedBlock40* first, int holeIndex, int len, SKeyedBlock40 val, CKeyPairCompareLess comp);    // 0x0081AB40
-void __fastcall sort_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp);                              // 0x0081C700
-
-inline void make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp)
-{
-    __make_heap(first, last, comp, (SKeyedBlock40*)0, (int*)0);
-}
-
-template <class RandomAccessIter, class T, class Compare, class Distance>
-inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
-{
-    *result = *first;
-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
-}
-
-void __fastcall __partial_sort(SKeyedBlock40* first, SKeyedBlock40* middle, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp)
-{
-    make_heap(first, middle, comp);
-    for (SKeyedBlock40* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            __pop_heap(first, middle, i, SKeyedBlock40(*i), comp, (int*)0);
-    sort_heap(first, middle, comp);
-}
-}
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
+#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
+typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
+typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
+template void __fastcall std::__partial_sort(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);

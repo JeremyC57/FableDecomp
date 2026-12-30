@@ -1,20 +1,27 @@
-// Test for 0x007874C0 CTCSkeletalMorph::`scalar deleting destructor': includes the row's unit, so it exercises the landed text.
+// Test for 0x007874C0 CTCSkeletalMorph::`scalar deleting destructor', on the row's own object (its class table, deleting destructor and destructor).
 // The counted skeletal-morph pointer (+0x1c) is released first (its last owner runs DeleteFunc), then the morph array (+0x10), then
 // the CTCBase base; the object is freed only for flag bit 0.
 #include <stdio.h>
-#include "engine/ETCInterfaceType.h"
-#include "../src/compiled/00/78/CTCSkeletalMorph_scalardeletingdestructor_007874c0.cpp"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
+#define FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#define FABLE_RETAIL_VT_CTCSKELETALMORPH
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "engine/CTCSkeletalMorph.h"
 static int g_order[8]; static int g_n = 0;
-// The unit declares ~CCountedPointer only (retail calls its row 0x005BA4F1 out of line): the fixture is that row's text, { ReleaseData(); }.
-template<class T> CCountedPointer<T>::~CCountedPointer() { ReleaseData(); }
+// The header declares ~CCountedPointer only (retail calls its row 0x005BA4F1 out of line): the fixture is that row's text, { ReleaseData(); }.
+template<> CCountedPointer<C3DSkeletalMorph>::~CCountedPointer() { ReleaseData(); }
 CBaseClass::CBaseClass() { }
 CBaseClass::~CBaseClass() { }
 CBaseClassNonCopyable::CBaseClassNonCopyable() { }
 CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
 CTCBase::CTCBase(CThing&) : ParentThing(0), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { }
 CTCBase::~CTCBase() { g_order[g_n++] = 1; }
-// The virtual functions that the class table of the unit refers to; the test calls none of them.
-class CCharString { public: void* Data; };
+CTCSkeletalMorph::CTCSkeletalMorph(CThing& owner) : CTCBase(owner), Changed(false) { }
+// The virtual functions that the class table refers to; the test calls none of them.
+CCharString::CCharString() { }
+CCharString::~CCharString() { }
 void CTCBase::OnSerialise(CPersistContext&, bool) { }
 void CTCBase::OnRemove() { }
 void CTCBase::ConstructFromParams(const CTCParamsBase&) { }
@@ -44,17 +51,19 @@ ETCInterfaceType CTCSkeletalMorph::GetInterfaceType() const { return (ETCInterfa
 CCharString CTCSkeletalMorph::GetClassTypeName() const { return CCharString(); }
 void CTCSkeletalMorph::OnCreate() { }
 void CTCSkeletalMorph::Copy(const CTCBase&) { }
-CSkeletalMorphArray::CSkeletalMorphArray() : m_pData(0), m_size(0), m_capacity(0) { }
-CSkeletalMorphArray::~CSkeletalMorphArray() { g_order[g_n++] = 2; }
+// The array's destructor 0x00787340 is only declared by the header here.
+typedef std::vector<CTCSkeletalMorph::CSkeletalMorph> CSkeletalMorphVector;
+template<> CSkeletalMorphVector::~vector() { g_order[g_n++] = 2; }
 class C3DSkeletalMorph { public: int Tag; };
 static void FABLE_FASTCALL CountDelete(void*) { g_order[g_n++] = 3; }
 int main()
 {
     static char owner[4];
     C3DSkeletalMorph morph;
-    CTCSkeletalMorph* tc = Create_CTCSkeletalMorph(*(CThing*)owner);
-    tc->PSkeletalMorph.Data = &morph;
-    tc->PSkeletalMorph.Info = new CCPPointerInfo(1, CountDelete, &morph);
+    CTCSkeletalMorph* tc = new CTCSkeletalMorph(*(CThing*)owner);
+    CCountedPointer<C3DSkeletalMorph>* counted = (CCountedPointer<C3DSkeletalMorph>*)((char*)tc + 0x1c);   // PSkeletalMorph, a private member
+    counted->Data = &morph;
+    counted->Info = new CCPPointerInfo(1, CountDelete, &morph);
     CTCBase* base = tc;
     delete base;                                          // ??_G with bit 0: release, array, base, free
     int ok = g_n == 3 && g_order[0] == 3 && g_order[1] == 2 && g_order[2] == 1;

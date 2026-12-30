@@ -1,15 +1,27 @@
-struct CTCPhysicsStandard
-{
-    char pad_0000[0x1c8];
-    unsigned char flags1c8;
+// Leaf: ?GetHasInformation@CThingAICreature@@QBE_NXZ
 
-    unsigned char CanCollideWithLandscape_a();
-};
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_INFORMATION
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
 
-unsigned char CTCPhysicsStandard::CanCollideWithLandscape_a()
+bool CThingAICreature::GetHasInformation() const
 {
-    unsigned char v = flags1c8;
-    v = v >> 2;
-    v = v & 1;
-    return v;
+    return HasInformation;
 }

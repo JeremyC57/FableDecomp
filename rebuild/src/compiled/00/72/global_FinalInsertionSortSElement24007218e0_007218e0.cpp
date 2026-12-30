@@ -1,3 +1,4 @@
+// Leaf: ??$__final_insertion_sort@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
 // SGI __final_insertion_sort<SElement24*, Compare>(24-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007218E0, oracle length 81 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,23 +11,32 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement24 {
-    unsigned char _body[0x18];
-};
+#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_00721360(SElement24* first, SElement24* last, SCompare comp);   // 0x00721360
-void __fastcall UnguardedInsertionSortAux_0071fcf0(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x0071FCF0
-
-void __fastcall FinalInsertionSort_SElement24_007218e0(SElement24* first, SElement24* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00721360(first, first + 16, comp);
-        UnguardedInsertionSortAux_0071fcf0(first + 16, last, (SElement24*)0, comp);
-    }
-    else
-        InsertionSort_00721360(first, last, comp);
-}
+template void __fastcall std::__final_insertion_sort(std::pair<long, CTCHeroMorph::CTextureLayer>*, std::pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);

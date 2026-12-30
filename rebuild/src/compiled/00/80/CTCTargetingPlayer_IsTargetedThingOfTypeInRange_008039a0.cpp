@@ -6,6 +6,7 @@
 //   CDefClassBase::GetSubDef<CTargetingDef const> 0x007EA960, CTCCarrying::GetThingInPrimarySlot 0x006A1440, GetTargetingRangeForTargetType 0x008028D0, CThing::GetPos 0x004C73D0.
 // Shape: the squared distance is added in the order Z, X, Y.
 #define FABLE_RETAIL_TARGET_RANGE_COMPONENT_MAP_PASS30
+#define FABLE_RETAIL_NPLAYERTARGETING_UNNAMED_RANGE_ONE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

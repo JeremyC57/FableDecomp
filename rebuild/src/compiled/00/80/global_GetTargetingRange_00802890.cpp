@@ -1,5 +1,5 @@
 // GetTargetingRange(const CTargetingDef& def, ETargetingType type) -- the def's targeting range for one targeting type (its TargetingRanges map entry), 0 when the type has no entry
-// Leaf: ?GetTargetingRange@@YI
+// Leaf: ?GetTargetingRange@?A0x242f2253@@YIMABVCTargetingDef@@W4ETargetingType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00802890, 56 bytes (+ int3 padding), __fastcall (def in ecx, type in edx,
 //   `ret`), float result on the x87 stack. Callers: GetTargetingRangeForTargetType 0x008028D0 (three calls, ecx = def,
 //   edx = the ETargetingType immediate).
@@ -30,7 +30,10 @@ class CTargetingDef { public:
     }
 };
 
+namespace {
 float __fastcall GetTargetingRange(const CTargetingDef& def, ETargetingType type)
 {
     return def.GetTargetingRange(type);
 }
+}
+float (__fastcall *g_keepGetTargetingRange)(const CTargetingDef&, ETargetingType) = &GetTargetingRange;   // Fidelity: scaffolding, keeps the file-local body

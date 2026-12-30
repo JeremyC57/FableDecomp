@@ -15,7 +15,9 @@
 // Layout: Ego_r.pdb CTCObjectAugmentations (PDef +0x0c, LoadedFromSaveGame +0x10, Augmentations +0x14); CObjectAugmentationsDef
 // MaximumNumberOfSlots +0x2c.
 // Leaf: ?OnSerialise@CTCObjectAugmentations@@UAEXAAVCPersistContext@@_N@Z
-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "stlport/fable_containers.h"
 class CCharStringData;
 class CCharString { public:
     CCharStringData* PStringData;
@@ -28,8 +30,6 @@ inline void DestroyRange(CCharString* first, CCharString* last)
         first->~CCharString();
 }
 namespace std {
-template <class _Tp> class allocator;
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector;
 template <> class vector<CCharString, allocator<CCharString> > { public:                              // STLport vector<CCharString>
     CCharString* _M_start;
     CCharString* _M_finish;
@@ -80,15 +80,8 @@ template <class T> class CDefPointer { public:
     CDefPointer() : Object(0) { }
     T* operator->() const { return Object; }
 };
-struct CDefPointerVector {                              // STLport vector<CDefPointer<const CThingBaseDef> >
-    CDefPointer<const CThingBaseDef>* _M_start;
-    CDefPointer<const CThingBaseDef>* _M_finish;
-    CDefPointer<const CThingBaseDef>* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    CDefPointer<const CThingBaseDef>* begin() { return _M_start; }
-    CDefPointer<const CThingBaseDef>& operator[](unsigned long n) { return *(begin() + n); }
-    void resize(unsigned long n, const CDefPointer<const CThingBaseDef>& value);   // 0x0076BF80
-};
+typedef CDefPointer<const CThingBaseDef> TAugmentation;
+typedef std::vector<TAugmentation> CDefPointerVector;
 class CDefinitionManager { public:
     template <class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const;   // 0x00528760 <CThingBaseDef> (Ego_r / FableWin ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z)
 };

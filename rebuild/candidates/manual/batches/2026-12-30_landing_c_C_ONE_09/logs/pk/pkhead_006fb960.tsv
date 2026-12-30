@@ -1,0 +1,6 @@
+# leaf ?__unguarded_linear_insert@@YIXPAUSAnimEventPair@@U1@UCPairFirstLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??4CSmallVector_CEvent_32@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??1CSmallVector_CEvent_32@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4SAnimEventPair@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??RCPairFirstLess@@QBE_NKABUSAnimEventPair@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1SAnimEventPair@@QAE@XZ

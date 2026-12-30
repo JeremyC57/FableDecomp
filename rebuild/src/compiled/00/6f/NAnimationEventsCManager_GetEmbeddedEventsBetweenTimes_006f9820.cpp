@@ -1,5 +1,5 @@
 // NAnimationEvents::CManager::GetEmbeddedEventsBetweenTimes(long, CSmallVector<CEvent,32>&, float, float) -- for every timing event embedded in the animation's stats, append a CEvent (symbol index, externally-imported flag, normalised time) when its time / Duration lies in [start, end]; true when any was added
-// Leaf: GetEmbeddedEventsBetweenTimes
+// Leaf: ?GetEmbeddedEventsBetweenTimes@CManager@NAnimationEvents@@ABE_NKAAV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@MM@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006F9820, 311 bytes (`ret 0x10`).
 // Callees: the bank (+4) GetAnimationInfo 0x00A242C0 (labelled CTCInventoryAbilities::GetAbilityLevel), C3DAnimationInfo::
@@ -20,12 +20,14 @@ class CCharString { public:
     ~CCharString();                                // 0x0099EAE0
 };
 #include "engine/CCountedPointer.h"
+namespace std {
 template <class T> inline void _Destroy(T* first, T* last)
 {
     for (; first != last; ++first)
         first->~T();
 }
-template <class T> struct vector {                 // STLport vector, 12 bytes
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public:                 // STLport vector, 12 bytes
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -37,11 +39,12 @@ template <class T> struct vector {                 // STLport vector, 12 bytes
             free(_M_start);
     }
 };
+}
 class C3DAnimationStats { public:
     unsigned char _pad00[0x0c];
     float         Duration;                        // +0x0c
     float GetDuration() const { return Duration; }
-    void GetTimingEventNames(vector<CCharString>& names) const;   // 0x00A4EF90
+    void GetAllEventNames(std::vector<CCharString>& names) const;   // 0x00A4EF90
 public:
     float GetEventTime(const CCharString&) const;   // 0x00A4EAE0
 };
@@ -57,6 +60,11 @@ class CSymbolMap { public:
 public:
     long GetSymbolSLONG(const CCharString&) const;   // 0x009E5120
 };
+template <class T, int N> class CSmallVector { public:
+    T*   Start;                                    // +0x00
+    long Size;                                     // +0x04
+    void resize(long size, const T& fill);         // 0x006FADE0
+};
 namespace NAnimationEvents {
 class CEvent { public:                                    // 8 bytes
     unsigned long Index : 30;
@@ -65,23 +73,19 @@ class CEvent { public:                                    // 8 bytes
     float         Time;
     CEvent() { }
 };
-template <class T, int N> struct CSmallVector {
-    T*   Start;                                    // +0x00
-    long Size;                                     // +0x04
-    void resize(long size, const T& fill);         // 0x006FADE0
-};
 class CManager { public:
     void*           __vftable;                     // +0x00
     CMeshDataBank* Bank;                          // +0x04
     CSymbolMap      Symbols;                       // +0x08
-    bool GetEmbeddedEventsBetweenTimes(long animation, CSmallVector<CEvent, 32>& events, float start, float end);
+private:
+    bool GetEmbeddedEventsBetweenTimes(unsigned long animation, CSmallVector<CEvent, 32>& events, float start, float end) const;
 };
 
-bool CManager::GetEmbeddedEventsBetweenTimes(long animation, CSmallVector<CEvent, 32>& events, float start, float end)
+bool CManager::GetEmbeddedEventsBetweenTimes(unsigned long animation, CSmallVector<CEvent, 32>& events, float start, float end) const
 {
     CCountedPointer<const C3DAnimationStats> stats = Bank->PeekAnimation(animation)->GetAnimationStats();
-    vector<CCharString> names;
-    stats->GetTimingEventNames(names);
+    std::vector<CCharString> names;
+    stats->GetAllEventNames(names);
     bool found = false;
     for (CCharString* name = names._M_start; name != names._M_finish; ++name) {
         unsigned long index = Symbols.GetSymbolSLONG(*name);

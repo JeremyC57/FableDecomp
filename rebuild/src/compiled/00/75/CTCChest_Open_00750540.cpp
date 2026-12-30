@@ -32,6 +32,7 @@
 #define FABLE_RETAIL_CCHESTDEF_VIRTUAL_MODEL
 #define FABLE_RETAIL_CCHESTDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CTCCHEST_MEMBERS
+#define FABLE_RETAIL_CTCCHEST_SETTARGETABLE_ONE
 #define FABLE_RETAIL_CTCDPARTICLEEMITTER_FULL
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
@@ -79,6 +80,6 @@ void CTCChest::Open()
                 emitter->SetEmitterOrientation(ParentThing->GetPhysicsTC()->GetRHSet());
             }
         }
-        SetPushableByHero(false);
+        SetTargetable(false);
     }
 }

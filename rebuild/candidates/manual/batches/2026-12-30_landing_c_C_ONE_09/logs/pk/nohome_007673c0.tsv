@@ -1,0 +1,17 @@
+??0?$CAllocProxy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@@QAE@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z
+??0?$CAllocProxy@PAV?$CIntelligentPointer@VCThing@@@@@@QAE@PAV?$CIntelligentPointer@VCThing@@@@@Z
+??0?$CAllocProxy@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@@QAE@PAV?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@Z
+??0?$CAllocProxy@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@@QAE@PAV?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@Z
+??0?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??0?$CNodeAllocProxy@USSoundSetNode@@@@QAE@PAUSSoundSetNode@@@Z
+??0?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAE@XZ
+??0?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??0?$vector@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UAttackParticleAndEndPoints@@V?$allocator@UAttackParticleAndEndPoints@@@std@@@std@@@2@@std@@QAE@XZ
+??0?$vector@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@V?$allocator@V?$vector@UParticleAndEndPoints@@V?$allocator@UParticleAndEndPoints@@@std@@@std@@@2@@std@@QAE@XZ
+??0CSoundSetMap@@QAE@XZ
+??0CSoundSetTreeBase@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?allocate@?$CNodeAllocProxy@USSoundSetNode@@@@QAEPAUSSoundSetNode@@I@Z
+?resize@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEXI@Z

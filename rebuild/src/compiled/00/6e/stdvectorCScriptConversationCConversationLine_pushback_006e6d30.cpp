@@ -1,5 +1,5 @@
 // std::vector<CScriptConversation::CConversationLine>::push_back(const CConversationLine& line) -- STLport push_back: copy-construct the line in place (null-checked placement new) and advance _M_finish, else the reallocating _M_insert_overflow
-// Leaf: ?push_back@?$vector@VCConversationLine@CScriptConversation@@
+// Leaf: ?push_back@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QAEXABVCConversationLine@CScriptConversation@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E6D30, 86 bytes, thiscall, `ret 4`.
 // Identity: the only caller is CScriptConversation::AddLineToConversation 0x006E58A0 (this chunk), which pushes its
 //   16-byte CConversationLine temporary on `lea ecx,[esi+14h]` (the retail STLport Conversation vector). The catalog's
@@ -40,8 +40,10 @@ public:
     _Tp* _M_finish;
     _Tp* _M_end_of_storage;
 
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
                             bool __atend);              // 0x006E6BC0
+public:
     void push_back(const _Tp& __x)
     {
         if (_M_finish != _M_end_of_storage) {

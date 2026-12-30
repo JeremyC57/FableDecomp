@@ -1,0 +1,7 @@
+# leaf ??_GCTCStealth@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCStealthDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCDangerThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCDangerThing@@@@QAE@ABU?$CAllocator@UCDangerThing@@@@PAUCDangerThing@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCDangerThing@@@@QAE@ABU?$CAllocator@UCDangerThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@UCDangerThing@@@@QAE@XZ
+EQ	EQ	00747820	b,c	strong	102	102	n	n	??0CTCStealth@@QAE@AAVCThing@@@Z

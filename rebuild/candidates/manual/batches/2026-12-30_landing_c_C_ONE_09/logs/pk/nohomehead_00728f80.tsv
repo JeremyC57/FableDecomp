@@ -1,0 +1,11 @@
+??0?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@PAVCEngineTextureMorph@@@Z
+??0?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@@Z
+??0?$allocator@VCEngineTextureMorph@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ
+??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureMorph@@@1@@Z
+??0SKeyedItems_00728f80@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCEngineTextureMorph@@V1@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+??1?$allocator@VCEngineTextureMorph@@@std@@QAE@XZ
+??1SKeyedItems_00728f80@@QAE@XZ
+?deallocate@?$allocator@VCEngineTextureMorph@@@std@@QAEXPAVCEngineTextureMorph@@I@Z

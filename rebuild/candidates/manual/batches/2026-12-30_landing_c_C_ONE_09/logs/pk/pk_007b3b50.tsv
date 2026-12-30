@@ -1,0 +1,3 @@
+# leaf ?_M_destroy_nodes@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXPAPAVCCrimeWaitingForBribe@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEXPAVCCrimeWaitingForBribe@@I@Z

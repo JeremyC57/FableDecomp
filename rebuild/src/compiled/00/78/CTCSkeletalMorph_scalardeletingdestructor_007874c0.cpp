@@ -10,7 +10,7 @@
 // Layout: PDB CTCSkeletalMorph (40 bytes) puts Morphs at +0x10 and PSkeletalMorph at +0x20; the retail
 // CArray is 0x0c bytes (wave 23 rule), so the counted pointer sits at +0x1c (the `lea ecx,[esi+1Ch]`).
 // Shape: own vtable store, member destructors in reverse declaration order, then the base destructor;
-// a `new` factory pulls the vtable (and so the `??_G`) into the TU, the virtual destructor is inline.
+// an internal helper pulls the vtable (and so the `??_G`) into the TU, the virtual destructor is inline.
 // Advisor kit r20 (2026-12-15): the counted pointer member is the shared engine/CCountedPointer.h class (Ego_r: PSkeletalMorph is a
 // CCountedPointer<C3DSkeletalMorph>), which this destructor calls out of line (`call 0x005BA4F1` at 0x007874CC); it replaces the local
 // `CCountedPointerSkeletalMorph` stand-in. The header's FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY declares the destructor only (the
@@ -18,40 +18,21 @@
 // and ReleaseData (53 bytes each, measured) where retail kept the clothing TU's /Os bodies (0x005BA4F1: 5 bytes, 0x005BA0F8: 44 bytes).
 // The leaf is the same either way (`call` the destructor).
 #define FABLE_RETAIL_CTCBASE
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CTCSKELETALMORPH_ELEMENT
+#define FABLE_RETAIL_TC_SKELETAL_MORPH_LIFETIME_PASS33
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
-#include "engine/CCountedPointer.h"
-#include "engine/CTCBase.h"
-class CCharString; class CTCBase; enum ETCInterfaceType;
-class C3DSkeletalMorph;
-class CThing;
+#define FABLE_RETAIL_VT_CTCSKELETALMORPH
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE   // 0x00787340
+#include "engine/CTCSkeletalMorph.h"
 
-
-struct CSkeletalMorphArray {                       // CArray<CTCSkeletalMorph::CSkeletalMorph>, 0x0c bytes
-    void* m_pData;
-    long  m_size;
-    long  m_capacity;
-    CSkeletalMorphArray();
-    ~CSkeletalMorphArray();                        // 0x00787340
-};
-
-
-class CTCSkeletalMorph : public CTCBase {   // vtable 0x0126B6F4
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
-    virtual void OnCreate();
-    virtual void Copy(const CTCBase &);
-public:
-    bool                         Changed;          // +0x0c
-    CSkeletalMorphArray          Morphs;           // +0x10
-    CCountedPointer<C3DSkeletalMorph> PSkeletalMorph; // +0x1c
-    CTCSkeletalMorph(CThing& owner) : CTCBase(owner) { }
-};
-
-CTCSkeletalMorph* Create_CTCSkeletalMorph(CThing& owner)
+FABLE_FORCEINLINE CTCSkeletalMorph::~CTCSkeletalMorph()
 {
-    return new CTCSkeletalMorph(owner);
+}
+
+// Fidelity: scaffolding, not retail: makes the compiler write the vtable and with it the deleting destructor; internal to this TU, never called.
+namespace {
+void EmitCTCSkeletalMorphDestructor(CTCSkeletalMorph* p)
+{
+    p->CTCSkeletalMorph::~CTCSkeletalMorph();
+}
 }

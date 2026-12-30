@@ -1,5 +1,5 @@
 // CKeyedVectorVector_00728f80::resize(unsigned int newSize) -- STLport one-argument resize of a vector of {key, vector} records: resize(newSize, value_type()) with a default record (key left unset, empty vector) built and destroyed in the frame
-// Leaf: resize
+// Leaf: ?resize@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00728F80, length 46 bytes, `ret 4`; no references (an unreferenced
 // instantiation in the CTCCreatureExpression neighbourhood). The two-argument resize 0x00728F20 (manifest
 // "vector<unsigned int>::resize", propagated) strides 16 bytes (`sar edi,4`); the record's only destructor call is on its
@@ -12,23 +12,18 @@
 // Name fix (agentNF54, nf44:5): the local CItemVector_00728f80 stand-in is gone: the member is the shared std::vector<CEngineTextureMorph>
 //   (engine/CEngineTextureMorph.h), whose destructor stays the out-of-line COMDAT (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE) and binds
 //   FableWin.pdb ??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ (retail 0x005BC0D3).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CArray.h"
 #include "engine/CEngineTextureMorph.h"
-struct SKeyedItems_00728f80 {                                // 0x10 bytes
-    long                 m_key;                              // +0x00 (not initialised by the default ctor)
-    std::vector<CEngineTextureMorph> m_items;                            // +0x04
-    SKeyedItems_00728f80() { }
-};
+#include "engine/CTCAppearanceMorphBase.h"
+typedef CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts TParts;
 
-struct CKeyedVectorVector_00728f80 {                         // std::vector<SKeyedItems_00728f80>
-    SKeyedItems_00728f80* _M_start;
-    SKeyedItems_00728f80* _M_finish;
-    SKeyedItems_00728f80* _M_end_of_storage;
-    void resize(unsigned int newSize, const SKeyedItems_00728f80& value);    // 0x00728F20
-    void resize(unsigned int newSize);
-};
-
-void CKeyedVectorVector_00728f80::resize(unsigned int newSize)
-{
-    resize(newSize, SKeyedItems_00728f80());
-}
+template void std::vector<TParts>::resize(unsigned int);

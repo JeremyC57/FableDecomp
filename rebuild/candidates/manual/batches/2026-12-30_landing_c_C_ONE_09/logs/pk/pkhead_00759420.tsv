@@ -1,0 +1,5 @@
+# leaf ?__partial_sort@std@@YIXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@000UCKeyPairCompareLess@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCKeyPairCompareLess@std@@QBE_NABU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?make_heap@std@@YAXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@1@0UCKeyPairCompareLess@1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	??$__pop_heap@PAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@std@@U12@UCKeyPairCompareLess@2@H@std@@YAXPAU?$pair@W4EBodyLocation@@UCWoundMorphsEntry@@@0@00U10@UCKeyPairCompareLess@0@PAH@Z

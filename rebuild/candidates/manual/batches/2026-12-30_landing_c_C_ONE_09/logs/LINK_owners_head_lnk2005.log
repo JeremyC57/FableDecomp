@@ -1,0 +1,4 @@
+007442d0.obj : error LNK2005: "void __fastcall CGuiVarTransferBool_TransferToGui(class CGuiVarTransferBool *)" (?CGuiVarTransferBool_TransferToGui@@YIXPAVCGuiVarTransferBool@@@Z) already defined in 00722070.obj
+007442f0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 007220c0.obj
+0081e1d0.obj : error LNK2005: "void __fastcall OnInitialActivate(class CTCVillage *)" (?OnInitialActivate@@YIXPAVCTCVillage@@@Z) already defined in 007220c0.obj
+00825f70.obj : error LNK2005: "public: __thiscall CRetailTree_erase00824870::~CRetailTree_erase00824870(void)" (??1CRetailTree_erase00824870@@QAE@XZ) already defined in 00825880.obj

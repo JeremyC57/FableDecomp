@@ -1,5 +1,5 @@
-// std::__partial_sort(pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* first, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* middle, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>* last, pair<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess comp) -- heap-select the smallest keys into [first, middle) and sort them
-// Leaf: __partial_sort
+// void std::__partial_sort<std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> *, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>(std::pair<unsigned long, CTCCreatureModeManager::C
+// Leaf: ??$__partial_sort@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@000V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00743470, 107 bytes, `ret 0Ch` (link-time __fastcall: first in ecx, middle in edx,
 //   then last, the value-type tag pointer and the empty comparator on the stack).
 // Callees: __make_heap(first, middle, comp, 0, 0) @ 0x0073DF30, __adjust_heap @ 0x0073D7C0 (landed; the inlined
@@ -11,54 +11,21 @@
 //   __pop_heap(first, middle, i, T(*i), comp, DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` -- the
 //   comparator dword stays in ebp, `last` is re-read from its slot; in the inlined __pop_heap the value (already in
 //   edx/ecx from the compare) is built in the argument slot after `*i = *first`, the length is (middle - first) >> 3.
-class CThing;
-class CTCCreatureModeManager {
-public:
-    class CModeBase;
-    class CRegisteredModeInfo { public:                         // Ego_r.pdb 4 bytes
-        CModeBase* (__cdecl* AllocFunc)(CThing*);
-    };
-};
-
-namespace std {
-template <class A, class B> struct pair {
-    A first;                                             // +0x00
-    B second;                                            // +0x04
-    pair(const pair& other) : first(other.first), second(other.second) {}
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess {  // empty, passed by value
-public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCCreatureModeManager.h"
 
 typedef std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModePair;
-typedef CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo> TModeLess;
-
-namespace std {
-void __fastcall __make_heap(TModePair* first, TModePair* last, TModeLess comp, TModePair*, int*);              // 0x0073DF30
-void __fastcall __adjust_heap(TModePair* first, int holeIndex, int len, TModePair val, TModeLess comp);       // 0x0073D7C0
-void __fastcall sort_heap(TModePair* first, TModePair* last, TModeLess comp);                                 // 0x007423D0
-
-inline void make_heap(TModePair* first, TModePair* last, TModeLess comp)
-{
-    __make_heap(first, last, comp, (TModePair*)0, (int*)0);
-}
-
-template <class RandomAccessIter, class T, class Compare, class Distance>
-inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
-{
-    *result = *first;
-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
-}
-
-void __fastcall __partial_sort(TModePair* first, TModePair* middle, TModePair* last, TModePair*, TModeLess comp)
-{
-    make_heap(first, middle, comp);
-    for (TModePair* i = middle; i < last; ++i)
-        if (comp(*i, *first))
-            __pop_heap(first, middle, i, TModePair(*i), comp, (int*)0);
-    sort_heap(first, middle, comp);
-}
-}
+template void __fastcall std::__partial_sort(std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, std::pair<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>*, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>);

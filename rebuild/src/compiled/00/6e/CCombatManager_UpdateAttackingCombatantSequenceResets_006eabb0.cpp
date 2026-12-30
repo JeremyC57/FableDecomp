@@ -15,6 +15,7 @@
 // into callee-saved registers up front (parent edi, attacked ebp, sequence esi). Two exits: the first
 // condition's body returns, the second is the fall-through `if`.
 // Name fix (agentNF24): 0x006621C0 respelled CThingCreatureBase::IsFreeToFinishAction() const (Ego_r/FableWin ?IsFreeToFinishAction@CThingCreatureBase@@QBE_NXZ; was non-const)
+class CThingCreatureBase;
 class CThing;
 
 class CThingCreatureBase { public:
@@ -56,10 +57,10 @@ struct CCombatantInfo {
 
 class CCombatManager { public:
     private: void PerformSequenceReset(CThingCreatureBase& creature); public:   // 0x006EA2C0 (NF313: AAE, both PDBs)
-    void UpdateCurrentAction(CThingCreatureBase* creature);    // 0x006E8400
+        // 0x006E8400
 private:
     void UpdateAttackingCombatantSequenceResets(CCombatantInfo& info);
-};
+ private: void PerformCurrentActionReset(CThingCreatureBase&); public: };
 
 void CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo& info)
 {
@@ -74,6 +75,6 @@ void CCombatManager::UpdateAttackingCombatantSequenceResets(CCombatantInfo& info
     }
     if (sequence->IsResetOnTargetLost() && sequence->IsReadyToReset() && !NCreatureMode::IsAbleToBeAttacked(*attacked)) {
         PerformSequenceReset(*parent);
-        UpdateCurrentAction(parent);
+        ((CCombatManager*)this)->PerformCurrentActionReset(*(CThingCreatureBase*)parent);
     }
 }

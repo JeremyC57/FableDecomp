@@ -1,5 +1,5 @@
 // CPersistContext::TransferVectorOfSubComponents<CShoveHaPennyRegionDef>(std::vector<CShoveHaPennyRegionDef>& value) -- binary persist of a vector of def sub-components: the element count, then each element's own virtual Transfer
-// Leaf: TransferVectorOfSubComponents
+// Leaf: ??$TransferVectorOfSubComponents@VCShoveHaPennyRegionDef@@@CPersistContext@@QAEXAAV?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007D2740, 232 bytes, `ret 4`. Called from CTavernGameShoveHaPennyDef::Transfer (0x007D0A40) for Regions (retail +0x1A4, PDB +0x1A8).
 // Callees: CPersistContext::CheckCRC 0x00404500 (with the pooled empty key 0x0122D70E), CDataOutputStream::WriteSLONG
 //   0x00993EB0 (catalogued "WriteCBYTE"), CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0,
@@ -10,6 +10,7 @@
 //   `push ecx` frame word; the fast path keeps the value in edi), resizes and transfers each element. Element accesses
 //   re-read the vector's start each pass (the virtual call may move it). CPersistContext offsets from Ego_r.pdb.
 #include "fable_compiler.h"
+
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
 
@@ -59,14 +60,19 @@ public:
     unsigned char _body[0x30 - 4];
 };
 
-template <class T> struct vector {
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
+public:
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
     long size() const { return _M_finish - _M_start; }
     T& operator[](long index) { return _M_start[index]; }
-    void resize(long count);               // 0x007D2640 for this T
+    void resize(unsigned int count);               // 0x007D2640 for this T
 };
+}
+using std::vector;
 
 class CPersistContext { public:
     unsigned char           _pad00[0x18];

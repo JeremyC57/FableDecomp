@@ -1,33 +1,13 @@
-// CRetailTree_erase00817280::~CRetailTree_erase00817280() -- std::map/set destructor: erase all nodes through 0x00817280, reset the head, free it
+// STLport map destructor of map<EHitLocationCodelet, function>: the lower address of the pair is the tree, the higher the map, as in the ten named pairs (0x00553C00 / 0x00553F20, ...).
+// Leaf: ??1?$map@W4EHitLocationCodelet@@P6IXAAVCThing@@ABVCHitParameters@@@ZU?$less@W4EHitLocationCodelet@@@std@@V?$allocator@U?$pair@$$CBW4EHitLocationCodelet@@P6IXAAVCThing@@ABVCHitParameters@@@Z@std@@@5@@std@@QAE@XZ
+// Naming (R1, 2026-12-24): the self was ??1CRetailTree_erase00817280@@QAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00817FB0, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x00817280 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
-
-struct CRetailTree_erase00817280 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00817280
-    ~CRetailTree_erase00817280();
-};
-
-CRetailTree_erase00817280::~CRetailTree_erase00817280()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
+#include "fable_compiler.h"
+#include "stlport/fable_map.h"
+class CThing;
+class CHitParameters;
+enum EHitLocationCodelet { };
+template std::map<EHitLocationCodelet, void (__fastcall*)(CThing&, const CHitParameters&) >::~map();

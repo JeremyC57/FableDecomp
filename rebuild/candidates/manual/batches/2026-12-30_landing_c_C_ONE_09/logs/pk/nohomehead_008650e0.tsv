@@ -1,0 +1,10 @@
+??$_Destroy@VCFlash@NCreatureHitNotification@@@@YAXPAVCFlash@NCreatureHitNotification@@@Z
+??$__copy@VCFlash@NCreatureHitNotification@@@@YAPAVCFlash@NCreatureHitNotification@@PAV01@00ABUrandom_access_iterator_tag@@PAH@Z
+??0random_access_iterator_tag@@QAE@XZ
+??1CFlash@NCreatureHitNotification@@QAE@XZ
+??1CWeaponTrailList@@QAE@XZ
+??4CFlash@NCreatureHitNotification@@QAEAAV01@ABV01@@Z
+?begin@CFlashVector@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+?clear@CWeaponTrailList@@QAEXXZ
+?end@CFlashVector@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+?erase@CFlashVector@@QAEPAVCFlash@NCreatureHitNotification@@PAV23@@Z

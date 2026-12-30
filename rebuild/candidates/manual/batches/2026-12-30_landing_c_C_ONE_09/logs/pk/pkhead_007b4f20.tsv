@@ -1,0 +1,7 @@
+# leaf ??4?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@@std@@@std@@QAE@AAV?$vector@VCCrimeWaitingForBribe@@@1@@Z
+NEQ	NEQ	007b4be0	a	pickany	34	259	y	y	?_M_insert_overflow@?$vector@VCCrimeWaitingForBribe@@@std@@QAEXPAVCCrimeWaitingForBribe@@ABV3@ABU__false_type@2@I_N@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCCrimeWaitingForBribe@@V1@@std@@YAXPAVCCrimeWaitingForBribe@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?push_back@?$vector@VCCrimeWaitingForBribe@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z

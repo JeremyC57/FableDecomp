@@ -1,0 +1,7 @@
+selection	2	2	same
+size	119	119	same
+value	0	0	same
+bytes	67468ea54ffe6fb6b4f02aaec93134472250fcd3	67468ea54ffe6fb6b4f02aaec93134472250fcd3	same
+relocs	1	1	same
+  reloc	+5f	type 20	??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+IDENTICAL

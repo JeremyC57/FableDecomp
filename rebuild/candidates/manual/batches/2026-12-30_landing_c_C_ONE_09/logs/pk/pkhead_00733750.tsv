@@ -1,0 +1,3 @@
+# leaf ?GetCombatAbilityData@CTCCombat@@ABE_NAAUCCombatAbilityConstIterator@@W4ECombatAbilityInterfaceType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCombatAbilityIterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CCombatAbilityConstIterator@@QAE@ABUCCombatAbilityIterator@@@Z

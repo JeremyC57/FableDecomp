@@ -1,14 +1,5 @@
-class CTCShop { public:
-    void* vftable;
-};
-
-void __fastcall CTCShop_dtor(CTCShop* shop);
-void operator delete(void*);
-
-void* __fastcall CTCShop_scalar_deleting_destructor(CTCShop* shop, int edx_unused, unsigned int flags)
-{
-    CTCShop_dtor(shop);
-    if (flags & 1)
-        operator delete(shop);
-    return shop;
-}
+// CTCShop::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCShop@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007783D0.
+// Unit: thin row of 0x007744A0: that file writes the class table and with it this function.
+#include "../src/compiled/00/77/CTCShop_CTCShop_007744a0.cpp"

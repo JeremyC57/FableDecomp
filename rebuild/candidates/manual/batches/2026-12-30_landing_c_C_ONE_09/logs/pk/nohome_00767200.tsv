@@ -1,0 +1,12 @@
+??$Min@J@@YAABJABJ0@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??A?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEAAV?$CDefPointer@$$CBVCThingBaseDef@@@@I@Z
+??A?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEAAVCCharString@@K@Z
+??C?$CDefPointer@$$CBVCObjectAugmentationsDef@@@@QBEPBVCObjectAugmentationsDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?DestroyRange@@YAXPAVCCharString@@0@Z
+?begin@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QAEPAV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+?size@?$vector@V?$CDefPointer@$$CBVCThingBaseDef@@@@V?$allocator@V?$CDefPointer@$$CBVCThingBaseDef@@@@@std@@@std@@QBEIXZ
+?size@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QBEKXZ

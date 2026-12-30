@@ -13,80 +13,38 @@
 //   _M_insert_overflow with the empty __false_type homed in the dead `entry` slot), then `Dirty = true` and the map's inline
 //   Sort -- `if (Dirty) { sort(begin, end, Compare); Dirty = false; }`, the test folded -- which passes the 1-byte comparator
 //   by value (`xor edx,edx ; mov dl,[ebx+0Ch] ; push edx`).
-enum EHeroMorphType { EHeroMorphType_FIRST };
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-inline void* __cdecl operator new(unsigned int, void* where) { return where; }
-
-class CDefString { public:                                         // 4 bytes: the definition string-table position
-    long TablePos;
-};
-
-namespace std {
-struct __false_type { __false_type() {} };
-
-template <class A, class B> struct pair {
-    A first;                                     // +0x00
-    B second;                                    // +0x04
-    pair(const A& a, const B& b) : first(a), second(b) {}
-    pair(const pair& other) : first(other.first), second(other.second) {}
-};
-
-template <class T> class vector {
-public:
-    T* _M_start;                                 // +0x00
-    T* _M_finish;                                // +0x04
-    T* _M_end_of_storage;                        // +0x08
-    void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fillLength, bool atEnd);   // 0x0081C990
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1UL, true);
-    }
-};
-}
-
-template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-
-template <class K, class V, class C> class CVectorMap : public std::vector<std::pair<K, V> > {
-public:
-    C    Compare;                                // +0x0C
-    bool Dirty;                                  // +0x0D
-};
-
-class CParticleMorphs {
-public:
-    class CEntry {                               // Ego_r.pdb, 36 bytes
-    public:
-        EHeroMorphType MorphType;                // +0x00
-        bool       Blending;                     // +0x04
-        long       Location;                     // +0x08 EMeshLocationPoint
-        CDefString LocationName;                 // +0x0c
-        long       LocationIndex;                // +0x10
-        long       ParticleIndex;                // +0x14
-        long       SecondParticleIndex;          // +0x18
-        float      StartAtMorphStrength;         // +0x1c
-        float      EndAtMorphStrength;           // +0x20
-    };
-    typedef CKeyPairCompareLess<EHeroMorphType, CEntry> TCompare;
-    typedef std::pair<EHeroMorphType, CEntry> TPair;
-    CVectorMap<EHeroMorphType, CEntry, TCompare> Morphs;   // +0x00
-    void Add(const CEntry& entry);
-};
-
-void __fastcall sort(CParticleMorphs::TPair* first, CParticleMorphs::TPair* last, CParticleMorphs::TCompare comp);   // 0x0081E090
-
-void CParticleMorphs::Add(const CEntry& entry)
+void CParticleMorphs::Add(const CParticleMorphs::CEntry& entry)
 {
-    Morphs.push_back(TPair(entry.MorphType, entry));
-    Morphs.Dirty = true;
-    if (Morphs.Dirty) {
-        sort(Morphs._M_start, Morphs._M_finish, Morphs.Compare);
-        Morphs.Dirty = false;
-    }
+    Morphs.Insert(EHeroMorphType(entry.MorphType), entry);
+    Morphs.Sort();
 }

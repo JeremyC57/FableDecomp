@@ -1,0 +1,5 @@
+??0iterator@CActionList@@QAE@PAUSActionNode@@@Z
+?GetCurrentAction@CTCScriptedControl@@QAEPAUCActionBase@@XZ
+?begin@CActionList@@QBE?AUiterator@1@XZ
+?empty@CActionList@@QBE_NXZ
+?front@CActionList@@QBEPAUCActionBase@@XZ

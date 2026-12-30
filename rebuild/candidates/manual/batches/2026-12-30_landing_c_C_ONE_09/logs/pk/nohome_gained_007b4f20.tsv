@@ -1,0 +1,17 @@
+??$_Destroy@PAVCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@0@Z
+??$_Destroy@VCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@@Z
+??$__destroy@PAVCCrimeWaitingForBribe@@V1@@std@@YAXPAVCCrimeWaitingForBribe@@00@Z
+??$__destroy_aux@PAVCCrimeWaitingForBribe@@@std@@YAXPAVCCrimeWaitingForBribe@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAVCCrimeWaitingForBribe@@PAV1@@std@@YAPAVCCrimeWaitingForBribe@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCCrimeWaitingForBribe@@IV1@@std@@YAPAVCCrimeWaitingForBribe@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAE@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@1@@Z
+??D?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@XZ
+??E?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAE?AV01@H@Z
+??E?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@XZ
+?_M_clear@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXPAVCCrimeWaitingForBribe@@00@Z
+?allocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEPAVCCrimeWaitingForBribe@@IPBX@Z
+?deallocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEXPAVCCrimeWaitingForBribe@@I@Z
+?push_back@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXABVCCrimeWaitingForBribe@@@Z
+?size@?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QBEIXZ

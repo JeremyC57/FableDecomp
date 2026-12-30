@@ -1,6 +1,6 @@
 // std::sort_heap(THitLocationIntersectionElement* first, THitLocationIntersectionElement* last, THitLocationIntersectionElementPred comp) -- order a heap of hit-location intersections by key by repeatedly popping the front to the back
 // Flags: /Gr
-// Leaf: sort_heap
+// Leaf: ??$sort_heap@PAUTHitLocationIntersectionElement@?A0x59893955@@UTHitLocationIntersectionElementPred@2@@std@@YIXPAUTHitLocationIntersectionElement@?A0x59893955@@0UTHitLocationIntersectionElementPred@2@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe @ 0x008182E0, 212 bytes (/O2). Callee: STLport __adjust_heap<THitLocationIntersectionElement*,
 // int,THitLocationIntersectionElement,THitLocationIntersectionElementPred> 0x008175D0 (`__fastcall`: first ecx,
@@ -16,18 +16,20 @@
 // Label correction: catalog `_Sort_heap<THitLocationIntersectionElement*,THitLocationIntersectionElementPred>`
 // is the Ego_r (Dinkumware) spelling; retail is STLport sort_heap.
 #include "fable_compiler.h"
-namespace N008182e0 {
-struct CHitLocation;
+namespace NHitLocations { class CHitLocation; }
 #include "engine/C3DVector.h"
+namespace {
 struct THitLocationIntersectionElement {                  // _anon_5EBD2A70, 0x20 bytes
     long key;                                             // +0x00
-    CHitLocation* hit_location;                           // +0x04
+    NHitLocations::CHitLocation* hit_location;                           // +0x04
     C3DVector intersection_pos;                           // +0x08
     C3DVector outward_normal;                             // +0x14
 };
 struct THitLocationIntersectionElementPred {              // _anon_5EBD2A70
     bool operator()(const THitLocationIntersectionElement& a, const THitLocationIntersectionElement& b) const { return a.key < b.key; }
 };
+}
+namespace std {
 template <class _Tp> inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
 template <class _Tp> inline int* __distance_type(const _Tp*) { return (int*)0; }
 template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>

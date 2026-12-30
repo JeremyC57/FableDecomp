@@ -12,7 +12,7 @@ class CBrainOutput { public: unsigned long words[18]; CBrainOutput(); };
 class CTCScriptedControl { public: bool IsActionListEmpty() const; void InterruptControl(); void Update(); };
 class CTCLook { public: bool TrackNearestInterestingThing(bool now); };
 class CAIBrain { public: bool IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone); bool ForceReset(CBrainOutput& output); };
-class CThingAICreature { protected: bool UpdateAI(bool brain_updated, const CBrainOutput& output, C3DVector& to_pos); public: bool UpdateBrain(long dt, CBrainOutput* output); protected: void UpdateMovement(float dt); };
+class CThingAICreature { protected: bool UpdateAI(bool brain_updated, const CBrainOutput& output, C3DVector& to_pos); bool UpdateBrain(long dt, CBrainOutput& output); void UpdateMovement(float dt); };
 struct Run : CThingAICreature { void Go(float dt) { UpdateMovement(dt); } };
 static char g_log[40]; static int g_n, g_dead, g_freed; static long g_priority, g_zone, g_dt; static bool g_empty, g_ready, g_reset, g_brain, g_ai, g_told, g_now; static float g_x;
 static const CBrainOutput *g_made, *g_ai_out; static const void *g_control, *g_look, *g_mind, *g_self, *g_look_at, *g_where; static unsigned long *g_block, g_references = 2; static bool g_broken;
@@ -33,7 +33,7 @@ bool CTCLook::TrackNearestInterestingThing(bool now) { Log('l'); g_look = this; 
 bool CAIBrain::IsReadyToRunStateGroupWithHigherScriptPriorityThan(long priority, long zone) { Log('r'); g_mind = this; g_priority = priority; g_zone = zone; return g_ready; }
 bool CAIBrain::ForceReset(CBrainOutput& output) { Log(&output == g_made ? 'R' : '!'); g_mind = this; return g_reset; }
 bool CThingAICreature::UpdateAI(bool brain_updated, const CBrainOutput& output, C3DVector& to_pos) { Log(&output == g_made ? 'a' : '!'); g_self = this; g_told = brain_updated; to_pos.X = 12.5f; g_where = &to_pos; return g_ai; }
-bool CThingAICreature::UpdateBrain(long dt, CBrainOutput* output) { Log(output == g_made ? 'b' : '!'); g_dt = dt; return g_brain; }
+bool CThingAICreature::UpdateBrain(long dt, CBrainOutput& output) { Log(&output == g_made ? 'b' : '!'); g_dt = dt; return g_brain; }
 static int g_wrong;
 static void __fastcall Move(void*, void*, const C3DVector* to) { Log('m'); g_x = to->X; if (to != g_where) ++g_wrong; }
 static void __fastcall Wrong(void*, void*, const C3DVector*) { ++g_wrong; }

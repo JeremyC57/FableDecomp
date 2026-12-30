@@ -23,7 +23,7 @@ void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator
 template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
 void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
                               _Compare __comp);                                               // 0x00776E50
-template <class T1, class T2> void __fastcall _Sort_heap(T1, T1, T2);   // 0x00777EE0
+template <class T1, class T2> void __fastcall sort_heap(T1, T1, T2);   // 0x00777EE0
 
 template <class _Tp> inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
 template <class _Tp> inline int* __distance_type(const _Tp*) { return (int*)0; }
@@ -50,7 +50,7 @@ void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __mi
     for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
         if (__comp(*__i, *__first))
             __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, __distance_type(__first));
-    std::_Sort_heap< long*,std::less<long> >(__first, __middle, __comp);
+    std::sort_heap< long*,std::less<long> >(__first, __middle, __comp);
 }
 
 template void __fastcall __partial_sort<long*, long, less<long> >(long*, long*, long*, long*, less<long>);

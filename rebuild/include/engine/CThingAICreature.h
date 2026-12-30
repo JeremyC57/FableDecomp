@@ -182,6 +182,9 @@ public:
     // CanCollideWithLandscape" there is a propagated label of a byte-identical getter). Declaration only.
     bool GetHasInformation() const;                                      // 0x008300D0
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_CONTINUEAIWITHINFORMATION_ONE
+    bool GetContinueAIWithInformation() const;                           // 0x00830100 ?GetContinueAIWithInformation@CThingAICreature@@QBE_NXZ (both PDBs)
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_IMMUNETOATTACK
     // Nested opt-in (chunk 854, row 0x00924C70 CAIStateGroup_KrakenAttack::Update): FableWin.pdb ?SetAsImmuneToAttack@CThingAICreature@@QAEX_N@Z
     // (Ego_r.pdb has the ?IsImmuneToAttack@..QBE_NXZ twin), inline in retail: `or cl,40h` on +0x1C8 = bit 6 ImmuneToAttack below.

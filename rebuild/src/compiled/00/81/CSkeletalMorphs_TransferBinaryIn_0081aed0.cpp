@@ -1,5 +1,5 @@
 // CSkeletalMorphs::TransferBinaryIn(CMemoryDataInputStream* stream) -- read the morph count, resize the morph map's vector, then read each (key, name, index, enabled) entry and mark the map clean
-// Leaf: TransferBinaryIn
+// Leaf: ?TransferBinaryIn@CSkeletalMorphs@@QAEXAAVCMemoryDataInputStream@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081AED0, length 452 bytes (__fastcall, ret 4).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, vector<pair<ulong,CEntry>>::resize(n, const T&)
 // @ 0x0081D9F0 (manifest label vector<CBrainBehaviour>::resize, propagated), CDefString::TransferBinaryIn @ 0x0044FC00
@@ -54,24 +54,16 @@ class CDefString { public:
     void TransferBinaryIn(CDataInputStream&);   // 0x0044FC00
 };
 
-struct CEntry {
-    CDefString Name;          // +0
-    short m_index;            // +4
-    bool m_enabled;           // +6
-};
-struct CMorphPair {
-    unsigned long first;      // +0
-    CEntry second;            // +4
-    CMorphPair() : first(0) {}
-};
-struct CMorphVector {
-    CMorphPair* _M_start;
-    CMorphPair* _M_finish;
-    CMorphPair* _M_end_of_storage;
-    void resize(unsigned long count, const CMorphPair& value);   // 0x0081D9F0
-};
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x0081D9F0
+#include "stlport/fable_containers.h"
 class CSkeletalMorphs { public:
-    CMorphVector Morphs;      // +0
+    class CEntry { public:
+        CDefString Name;      // +0
+        short m_index;        // +4
+        bool m_enabled;       // +6
+    };
+    typedef std::pair<unsigned long, CEntry> CMorphPair;
+    std::vector<CMorphPair> Morphs;   // +0
     bool Compare;             // +0xc
     bool Dirty;               // +0xd
     void TransferBinaryIn(CMemoryDataInputStream& stream);
@@ -82,8 +74,8 @@ void CSkeletalMorphs::TransferBinaryIn(CMemoryDataInputStream& stream)
     unsigned long count = stream.ReadULong();
     Morphs.resize(count, CMorphPair());
     for (unsigned long i = 0; i < count; ++i) {
-        Morphs._M_start[i].first = stream.ReadULong();
-        CEntry& entry = Morphs._M_start[i].second;
+        Morphs[i].first = stream.ReadULong();
+        CEntry& entry = Morphs[i].second;
         entry.Name.TransferBinaryIn(*reinterpret_cast<CDataInputStream*>((&stream)));
         short index;
         stream.Read(&index, sizeof(index));

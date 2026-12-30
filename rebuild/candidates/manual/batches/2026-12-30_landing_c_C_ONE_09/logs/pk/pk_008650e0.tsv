@@ -1,0 +1,20 @@
+# leaf ?UpdateHitNotification@CTCCreatureHitNotification@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXPAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CFlash@NCreatureHitNotification@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	004da1a4	a2,b,c	pickany	39	39	n	n	?clear@?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@U12@V?$allocator@U?$_List_node@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00865710	c	pickany	59	59	n	n	??$__copy@PAVCFlash@NCreatureHitNotification@@PAV12@H@std@@YIPAVCFlash@NCreatureHitNotification@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	004db5bb	b,c	pickany	23	23	n	n	??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCFlash@NCreatureHitNotification@@PAV12@@std@@YAPAVCFlash@NCreatureHitNotification@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CFlash@NCreatureHitNotification@@QAE@XZ
+NEQ	NEQ	004dfd8a	b,c	pickany	30	28	n	n	??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCFlash@NCreatureHitNotification@@@std@@YAXPAVCFlash@NCreatureHitNotification@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?erase@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAEPAVCFlash@NCreatureHitNotification@@PAV34@@Z

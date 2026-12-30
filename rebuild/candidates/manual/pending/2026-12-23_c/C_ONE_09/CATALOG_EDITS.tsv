@@ -1,0 +1,68 @@
+address	field	old	new
+006e6bc0	Module	std::vector	std::vector<CScriptConversation::CConversationLine, std::allocator<CScriptConversation::CConversationLine>>
+006e8400	Module	CAIStateGroup_MeleeCombatNearbyBase	CCombatManager
+006fb960	Module	_global	std
+006fbd60	Module	_global	std
+00705180	Module	CGuiControlListBox	CTCCarryable
+00719c30	Module	_global	CCreatureAction_SummonerLightningOrbInto
+0071edd0	Module	_global	std
+00721360	Module	_global	std
+007218e0	Module	_global	std
+00722070	Module	CGuiVarTransferBool	CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>
+007220c0	Module	CTCVillage	CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>
+00727500	Module	_global	std
+00728f80	Module	CKeyedVectorVector_00728f80	std::vector<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts, std::allocator<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts>>
+00730440	Module	_unattributed	CTCDummyVillager
+0073a5d0	Module	CModeWithTwoFilters_0073a5d0	NCreatureMode::CModeDragonBase
+0073d7c0	Module	_global	std
+007423d0	Module	_global	std
+00743430	Module	_global	std
+007441d0	Module	_global	std
+007442d0	Module	_global	CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>
+007442f0	Module	_global	CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>
+007504e0	Module	_unattributed	CTCChest
+00755d00	Module	CPersistTraits<std::pair<long,long> >	CPersistTraits<std::pair<long, long>>
+007583f0	Module	_global	std
+0075c0e0	Module	CameraState	CTCCameraPointDefinitionBase
+0076bc70	Module	_global	std::vector<AttackParticleAndEndPoints, std::allocator<AttackParticleAndEndPoints>>
+00770230	Module	_global	std
+00770cd0	Module	_global	std::vector<std::vector<std::pair<C3DVector, C3DVector>, std::allocator<std::pair<C3DVector, C3DVector>>>, std::allocator<std::vector<std::pair<C3DVector, C3DVector>, std::allocator<std::pair<C3DVector, C3DVector>>>>>
+00776750	Module	_global	std
+007813d0	Module	CFirePoint	NFire::CFirePoint
+00781d30	Module	_global	std::vector<NFire::CFirePoint, std::allocator<NFire::CFirePoint>>
+00787500	Module	CArray<CSkeletalMorph>	std::vector<CTCSkeletalMorph::CSkeletalMorph, std::allocator<CTCSkeletalMorph::CSkeletalMorph>>
+0078be40	Module	_global	CTCBerserk
+007b3b50	Module	_global	std::_Deque_base<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>
+007b3fa0	Module	CBankFileAsyncData	std::_Deque_base<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>
+007b4d60	Module	std::deque<CUnprovenElement_007b4d60>	std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>
+007b4f20	Module	std::back_insert_iterator<vector<CCrimeWaitingForBribe> >	std::back_insert_iterator<std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>>
+007b5130	Module	CTCCountedComponent_007b5130	CTCGuard
+007b9830	Module	~vector<CConversation,std	std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>
+007c2b30	Module	std::_Rb_tree<CUnprovenKey_007c2b30,CUnprovenValue_007c2b30,CUnprovenKeyOfValue_007c2b30,std::less<CUnprovenKey_007c2b30>,std::allocator<CUnprovenValue_007c2b30> >	std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long>>, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long>>>
+007cbbc0	Module	std::list	std::list<std::pair<CIntelligentPointer<CThingObject>, bool>, std::allocator<std::pair<CIntelligentPointer<CThingObject>, bool>>>
+007fffa0	Module	_global	CTCHaste
+00800380	Module	std::vector	std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char>>>
+00800ca0	Module	std::vector	std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char>>>
+00802890	Module	_global	`anonymous namespace'
+00805890	Module	CThingFilter_IsValidTargetForPlayerCreature	`anonymous namespace'::CThingFilter_IsValidTargetForPlayerCreature
+008059f0	Module	CGetBestTargetInDirection	`anonymous namespace'::CGetBestTargetInDirection
+00805a90	Module	CGetBestTargetInDirection	`anonymous namespace'::CGetBestTargetInDirection
+008090e0	Module	CThingFilter_IsInTargetingRangeAndFOV	`anonymous namespace'::CThingFilter_IsInTargetingRangeAndFOV
+0080e480	Module	CThingFilter_IsAffectedByObstructions	`anonymous namespace'::CThingFilter_IsAffectedByExplosions
+008170d0	Module	_global	std
+00817fb0	Module	CRetailTree_erase00817280	std::map<EHitLocationCodelet, void (__fastcall *)(CThing &, CHitParameters const &), std::less<EHitLocationCodelet>, std::allocator<std::pair<EHitLocationCodelet const, void (__fastcall *)(CThing &, CHitParameters const &)>>>
+00819bc0	Module	_global	std
+00819ec0	Module	_unattributed	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>
+0081d820	Module	CVectorMap	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>
+0081e090	Module	_global	std
+0081e170	Module	CVectorMap<T_40_0081e170>	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>
+0081e1d0	Module	_global	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>
+00824870	Module	_unattributed	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+00824eb0	Module	_global	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+00825880	Module	CRetailTree_erase00824870	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+00825a80	Module	_Rb_tree	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+00825f70	Module	CRetailTree_erase00824870	std::map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+008260c0	Module	_Rb_tree	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>
+008300d0	Module	CTCPhysicsStandard	CThingAICreature
+00830100	Module	_global	CThingAICreature
+00af3fb0	Module	CParticleSystem	NParticleEngine::CParticleSystem

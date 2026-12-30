@@ -1,5 +1,5 @@
 // std::for_each(map<CThingCreatureBase*,CAttackingCombatantInfo*>::iterator first, iterator last, CGetBestAttackerForProng f) -- apply the best-attacker scorer to every (attacker, info) entry, return the functor
-// Leaf: ??$for_each@
+// Leaf: ??$for_each@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@std@@VCGetBestAttackerForProng@?A0x5c6950ab@@@std@@YI?AVCGetBestAttackerForProng@?A0x5c6950ab@@U?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@0@0V12@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006F34B0, 127 bytes, `ret 0x24` (/Gr; hidden functor result in ecx).
 // Label correction: catalog "CDefendingCombatantInfo_ApplyAttackerFunctor" -> std::for_each over the
 //   map<CThingCreatureBase*, CAttackingCombatantInfo*> iterator with the anonymous-namespace CGetBestAttackerForProng.
@@ -67,7 +67,8 @@ struct _Rb_tree_base_iterator {
     void _M_increment() { _M_node = _Rb_global_inst::_M_increment(_M_node); }
 };
 
-template<class Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+template<class Value> struct _Nonconst_traits;
+template<class Value, class Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     Value& operator*() const { return ((_Rb_tree_node<Value>*)_M_node)->_M_value_field; }
     _Rb_tree_iterator& operator++()
     {
@@ -76,7 +77,7 @@ template<class Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     }
 };
 
-template<class Value> inline bool operator!=(const _Rb_tree_iterator<Value>& x, const _Rb_tree_iterator<Value>& y)
+template<class Value, class Traits> inline bool operator!=(const _Rb_tree_iterator<Value, Traits>& x, const _Rb_tree_iterator<Value, Traits>& y)
 {
     return x._M_node != y._M_node;
 }
@@ -108,5 +109,6 @@ public:
 }
 
 typedef std::pair<CThingCreatureBase* const, CAttackingCombatantInfo*> SAttackerEntry;
-template CGetBestAttackerForProng __fastcall std::for_each(std::_Rb_tree_iterator<SAttackerEntry> first, std::_Rb_tree_iterator<SAttackerEntry> last,
+typedef std::_Rb_tree_iterator<SAttackerEntry, std::_Nonconst_traits<SAttackerEntry> > TAttackerIterator;
+template CGetBestAttackerForProng __fastcall std::for_each(TAttackerIterator first, TAttackerIterator last,
                                                            CGetBestAttackerForProng f);

@@ -1,0 +1,9 @@
+# leaf ?ScriptedMapBrushRemoveThings@CMap@@MAEXABVCScriptedMapBrush@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0UIDList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?Clear@UIDList@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??1UIDList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetMapNumberAt@CWorldMap@@QBEJABVC2DCoordI@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetThingManager@CWorld@@QAEAAVCThingManager@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?GetPThingWithUID@CWorld@@QAEPAVCThing@@_K@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?PeekWorldMap@CWorld@@QBEABVCWorldMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetWorld@CMap@@QAEAAVCWorld@@XZ
