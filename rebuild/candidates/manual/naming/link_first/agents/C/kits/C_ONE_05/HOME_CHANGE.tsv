@@ -1,0 +1,6 @@
+address	from	to	rule
+0041c700	NODUPLICATES	ANY	inline in lib_graphic_frame.hpp line 102 (FableWin.pdb); the row is a thin row of 0x0041C090
+004347d0	NODUPLICATES	ANY	inline in lib_coord.hpp lines 387-389 (FableWin.pdb); the row is a thin row of 0x007AA880
+00a03870	NODUPLICATES	ANY	inline in lib_handle_based_memory_pool.hpp line 224 (FableWin.pdb); the row is a thin row of 0x00A039F0
+00a8d190	NODUPLICATES	ANY	inline in lib_handle_based_memory_pool.hpp line 221 (FableWin.pdb); the row is a thin row of 0x00A8D7C0
+00a0a610	NODUPLICATES	ANY	inline in lib_mesh_bank_manager.hpp line 35 (FableWin.pdb); the row is a thin row of 0x00A0A550

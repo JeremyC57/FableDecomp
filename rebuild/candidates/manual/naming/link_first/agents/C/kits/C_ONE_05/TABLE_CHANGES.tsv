@@ -1,0 +1,76 @@
+action	symbol	target	witness	note
+delete	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ	006c4ce0	006c4ce0	respell_batch C_ONE_05: every binder of this spelling is respelt (006c4ce0)
+delete	?CActiveFile_FrameUpdate_566dc0@@YIXPAUCActiveFile@@@Z	00566dc0	00567f80	respell_batch C_ONE_05: every binder of this spelling is respelt (00567f80)
+delete	?Clear@CRetailListOd_009f7aa0@@QAEXXZ	009f7830	009f7aa0	respell_batch C_ONE_05: every binder of this spelling is respelt (009f7aa0)
+delete	?Clear@CRetailListOd_009f7ce0@@QAEXXZ	009f7830	009f7ce0	respell_batch C_ONE_05: every binder of this spelling is respelt (009f7ce0)
+delete	?DeleteOcclusionGroup@CEngineSceneGridCell@@QAEXJ_N@Z	00b92450	00b936e0	respell_batch C_ONE_05: every binder of this spelling is respelt (00b92450,00b936e0)
+delete	?Detach_00569a80@CTCCarryable@@QAEXI@Z	00569a80	00569df0	respell_batch C_ONE_05: every binder of this spelling is respelt (00569df0,0056a290)
+delete	?Detach_009d7430@CTCCarryable@@QAEXI@Z	009d7430	009d7670	respell_batch C_ONE_05: every binder of this spelling is respelt (009d7670,009d7a90)
+delete	?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z	00b90700	00b91140	respell_batch C_ONE_05: every binder of this spelling is respelt (00b90700,00b91140)
+delete	?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@QAEXABVCMatrix3x4@@K@Z	00b906c0	00b91140	respell_batch C_ONE_05: every binder of this spelling is respelt (00b91140)
+delete	?Dtor@CTCHeroOnlineScoreboard@@QAEXXZ	00562ff0	0056a740	respell_batch C_ONE_05: every binder of this spelling is respelt (0056a740)
+delete	?Erase@CRetailTree_erase00569a80@@QAEXPAUnode@1@@Z	00569a80	0056a320	respell_batch C_ONE_05: every binder of this spelling is respelt (00569a80,0056a320,0056a5c0)
+delete	?Erase@CRetailTree_erase009d7430@@QAEXPAUnode@1@@Z	009d7430	009d7b80	respell_batch C_ONE_05: every binder of this spelling is respelt (009d7b80,009d7e50)
+delete	?IsJoystickEventInQueue@CInputManager@@QAE_NJJPAVCInputEvent@@J@Z	009f4c60	005bc5c6	respell_batch C_ONE_05: every binder of this spelling is respelt (005bc5c6,0068fb90,007a7000,007a9960,009f4c60)
+delete	?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCInputEvent@@J@Z	009f4c60	00651b04	respell_batch C_ONE_05: every binder of this spelling is respelt (00651b04)
+delete	?PInputManager@@3PAVCInputManager@@A	013b8388	00651b04	respell_batch C_ONE_05: every binder of this spelling is respelt (00651b04)
+delete	?Push@CInputEventQueue@@QAEXABVCInputEvent@@@Z	00a0dfc0	0068fb90	respell_batch C_ONE_05: every binder of this spelling is respelt (0068fb90)
+delete	?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@QAEXPAVCEngineInternalPrimitiveBase@@@Z	00b91140	00b91340	respell_batch C_ONE_05: every binder of this spelling is respelt (00b91340)
+delete	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAX0@Z	00b903d0	00b906c0	respell_batch C_ONE_05: every binder of this spelling is respelt (00b906c0)
+delete	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@QAEXPAXABVCMatrix3x4@@@Z	00b903d0	00b90700	respell_batch C_ONE_05: every binder of this spelling is respelt (00b90700,00b90cd0)
+delete	?Reset@CEnginePrimitiveOcclusionManagerMethods@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b92450	respell_batch C_ONE_05: every binder of this spelling is respelt (00b92450)
+delete	?SetVisible@CEnginePrimitiveOcclusionManager@@QAEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b91140	respell_batch C_ONE_05: every binder of this spelling is respelt (00b91140)
+delete	?_M_erase@?$CMap@$0BI@@@QAEXPAUSRbTreeNodeBase@@@Z	00566110	00562ff0	respell_batch C_ONE_05: every binder of this spelling is respelt (00562ff0)
+delete	?_M_erase@?$CMap@$0BM@@@QAEXPAUSRbTreeNodeBase@@@Z	00567980	00562ff0	respell_batch C_ONE_05: every binder of this spelling is respelt (00562ff0)
+delete	?_M_erase@?$CMap@$0CA@@@QAEXPAUSRbTreeNodeBase@@@Z	00569a80	00562ff0	respell_batch C_ONE_05: every binder of this spelling is respelt (00562ff0)
+delete	?_M_erase@CClanScoreboardMap@@QAEXPAUSScoreboardNode@@@Z	00569a80	005625f0	respell_batch C_ONE_05: every binder of this spelling is respelt (005625f0)
+delete	?_M_erase@CPointerSet@@QAEXPAUSRbTreeNode@@@Z	009d7430	009d5a90	respell_batch C_ONE_05: every binder of this spelling is respelt (009d5a90)
+delete	?clear@?$CList@$0BE@@@QAEXXZ	00566e10	00562ff0	respell_batch C_ONE_05: every binder of this spelling is respelt (00562ff0)
+delete	?clear@?$CList@$0BM@@@QAEXXZ	00566dc0	00562ff0	respell_batch C_ONE_05: every binder of this spelling is respelt (00562ff0)
+delete	?clear@CPendingQueryList@@QAEXXZ	009f7830	009f7330	respell_batch C_ONE_05: every binder of this spelling is respelt (009f7330)
+delete	?clear@list_T_00567800@std@@QAEXXZ	00566dc0	00567800	respell_batch C_ONE_05: every binder of this spelling is respelt (00567800)
+delete	?clear_00569df0@@YIXPAVCTCCarryable@@@Z	00569df0	00569df0	respell_batch C_ONE_05: every binder of this spelling is respelt (00569df0)
+delete	?clear_0056a290@@YIXPAVCTCCarryable@@@Z	0056a290	0056a290	respell_batch C_ONE_05: every binder of this spelling is respelt (0056a290)
+delete	?clear_009d7670@@YIXPAVCTCCarryable@@@Z	009d7670	009d7670	respell_batch C_ONE_05: every binder of this spelling is respelt (009d7670)
+delete	?clear_009d7a90@@YIXPAVCTCCarryable@@@Z	009d7a90	009d7a90	respell_batch C_ONE_05: every binder of this spelling is respelt (009d7a90)
+delete	?r_h2@@YI_NPAX@Z	006622c0	00865e00	respell_batch C_ONE_05: every binder of this spelling is respelt (00865e00,00865e10)
+add	??1CGraphicFrame@@QAE@XZ	0041c700	0041c700	respell_batch C_ONE_05: the PDB spelling, bound by 0041c700
+add	?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ	004347d0	004347d0	respell_batch C_ONE_05: the PDB spelling, bound by 004347d0
+add	??0CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ	00517810	00517810	respell_batch C_ONE_05: the PDB spelling, bound by 00517810
+add	??1CTCHeroOnlineScoreboard@@UAE@XZ	00562ff0	00562ff0	respell_batch C_ONE_05: the PDB spelling, bound by 00562ff0
+add	??1list_T_00567800@std@@QAE@XZ	00567800	00567800	respell_batch C_ONE_05: the PDB spelling, bound by 00567800
+add	?clear@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEXXZ	00569df0	00569df0	respell_batch C_ONE_05: the PDB spelling, bound by 00569df0
+add	?clear@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEXXZ	0056a290	0056a290	respell_batch C_ONE_05: the PDB spelling, bound by 0056a290
+add	??1?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ	0056a320	0056a320	respell_batch C_ONE_05: the PDB spelling, bound by 0056a320
+add	??1?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ	0056a5c0	0056a5c0	respell_batch C_ONE_05: the PDB spelling, bound by 0056a5c0
+add	??_GCTCHeroOnlineScoreboard@@UAEPAXI@Z	0056a740	0056a740	respell_batch C_ONE_05: the PDB spelling, bound by 0056a740
+add	?IsInvulnerableDuringGenericResponse@CThingCreatureBase@@QBE_NXZ	006622c0	006622c0	respell_batch C_ONE_05: the PDB spelling, bound by 006622c0
+add	?ProcessInput@CInputProcessCombat@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	0068fb90	0068fb90	respell_batch C_ONE_05: the PDB spelling, bound by 0068fb90
+add	?FrameUpdate@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z	00a0dfc0	0068fb90	respell_batch C_ONE_05: the PDB spelling, bound by 0068fb90
+add	??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ	006c4ce0	006c4ce0	respell_batch C_ONE_05: the PDB spelling, bound by 006c4ce0
+add	??0CDelayedAnimation@CAnimateThing@@QAE@ABV01@@Z	00711d70	00711d70	respell_batch C_ONE_05: the PDB spelling, bound by 00711d70
+add	?IsToCauseRecoil@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865e00	00865e00	respell_batch C_ONE_05: the PDB spelling, bound by 00865e00
+add	?IsToCauseRecoil@CCombatAction_GenericStrikeResponseKnockdown@@UBE_NXZ	00865e10	00865e10	respell_batch C_ONE_05: the PDB spelling, bound by 00865e10
+add	??$iter_swap@PAVC3DVector@@PAV1@@std@@YIXPAVC3DVector@@0@Z	008e3150	008e3150	respell_batch C_ONE_05: the PDB spelling, bound by 008e3150
+add	??$_Destroy@UCSubTitle@@@std@@YIXPAUCSubTitle@@@Z	009bdfa0	009bdfa0	respell_batch C_ONE_05: the PDB spelling, bound by 009bdfa0
+add	?clear@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ	009d7670	009d7670	respell_batch C_ONE_05: the PDB spelling, bound by 009d7670
+add	?clear@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ	009d7a90	009d7a90	respell_batch C_ONE_05: the PDB spelling, bound by 009d7a90
+add	??1?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ	009d7b80	009d7b80	respell_batch C_ONE_05: the PDB spelling, bound by 009d7b80
+add	??1?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ	009d7e50	009d7e50	respell_batch C_ONE_05: the PDB spelling, bound by 009d7e50
+add	?clear@?$_List_base@UCPendingQuery@CVsyncCallbackTimer@@V?$allocator@UCPendingQuery@CVsyncCallbackTimer@@@std@@@std@@QAEXXZ	009f7830	009f7330	respell_batch C_ONE_05: the PDB spelling, bound by 009f7330
+add	??1CRetailListOd_009f7aa0@@QAE@XZ	009f7aa0	009f7aa0	respell_batch C_ONE_05: the PDB spelling, bound by 009f7aa0
+add	??1CRetailListOd_009f7ce0@@QAE@XZ	009f7ce0	009f7ce0	respell_batch C_ONE_05: the PDB spelling, bound by 009f7ce0
+add	?Clear@CScopedMemoryHandle@@QAEXXZ	00a03870	00a03870	respell_batch C_ONE_05: the PDB spelling, bound by 00a03870
+add	??$GFSizeof@$$CBVCMeshDataBankInfo@CMeshBankManager@@@@YIKABVCMeshDataBankInfo@CMeshBankManager@@@Z	00a0a550	00a0a550	respell_batch C_ONE_05: the PDB spelling, bound by 00a0a550
+add	?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ	00a0a610	00a0a610	respell_batch C_ONE_05: the PDB spelling, bound by 00a0a610
+add	?StopAllScansAndRemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d5f0	00a0d5f0	respell_batch C_ONE_05: the PDB spelling, bound by 00a0d5f0
+add	??$_Destroy@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@@Z	00a70130	00a70130	respell_batch C_ONE_05: the PDB spelling, bound by 00a70130
+add	??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ	00a7dad0	00a7dad0	respell_batch C_ONE_05: the PDB spelling, bound by 00a7dad0
+add	?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ	00a7daf0	00a7daf0	respell_batch C_ONE_05: the PDB spelling, bound by 00a7daf0
+add	??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z	00a7ef90	00a7ef90	respell_batch C_ONE_05: the PDB spelling, bound by 00a7ef90
+add	??1CScopedMemoryHandle@@QAE@XZ	00a8d190	00a8d190	respell_batch C_ONE_05: the PDB spelling, bound by 00a8d190
+add	?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b2fa40	respell_batch C_ONE_05: the PDB spelling, bound by 00b2fa40
+add	?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z	00b906c0	00b906c0	respell_batch C_ONE_05: the PDB spelling, bound by 00b906c0
+add	?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z	00b903d0	00b906c0	respell_batch C_ONE_05: the PDB spelling, bound by 00b906c0
+add	?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z	00b90700	00b90700	respell_batch C_ONE_05: the PDB spelling, bound by 00b90700
+add	?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@@Z	00b91140	00b91140	respell_batch C_ONE_05: the PDB spelling, bound by 00b91140
