@@ -1,0 +1,14 @@
+address	module	name	manifest_name_now	manifest_module_now
+006e8b60	CDefendingCombatantInfo::CCombatRing	Reset	Reset	CCombatRing
+006e8bd0	CDefendingCombatantInfo::CCombatWheel	ResetRings	ResetRings	CCombatWheel
+006e9140	CDefendingCombatantInfo::CProng	SetBlocked	SetBlocked	CProng
+006ebee0	CDefendingCombatantInfo::CCombatRing	AssignAttackerToProng	AssignAttackerToProng	CCombatRing
+006f17a0	CDefendingCombatantInfo::CProng	SetPOccupyingAttacker	SetPOccupyingAttacker	CProng
+0079f910	CTCWillLightning	SetTargetOverride	AssignTarget_0079f910	_unattributed
+00806990	std	__push_heap	_Push_heap	_global
+00807520	std	__adjust_heap	_Adjust_heap	_global
+008081b0	std	__pop_heap	__pop_heap	_global
+0080b4f0	std	sort	Sort_SElement8_0080b4f0	_global
+0084b1c0	CQuestManager	SetMostRecentValidUsedTarget	AssignTarget_0084b1c0	_unattributed
+008abc90	CTCTargetingPlayer	SetPTargetOnlyThing	AssignTarget_008abc90	_unattributed
+009428a0	CAIStateGroup_WorkAtSchool	StandAndTeach	Teach	CAIStateGroup_WorkAtSchool
