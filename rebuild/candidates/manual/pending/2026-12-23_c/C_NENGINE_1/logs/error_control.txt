@@ -1,0 +1,218 @@
+Each line: how many errors were made in the own function of the row, one at a time, and how many the test noticed. jump = condition turned round, store / field / number / mask = one bit of the displacement or number changed, without = the store taken out.
+99 rows, 1686 errors, 1573 noticed
+
+0047b330 errors 5 noticed 5
+00594f78 errors 2 noticed 2
+005f4c45 errors 12 noticed 12
+005f83d7 errors 5 noticed 4
+    field at +21 lea eax, [ebp + 0xb]: the address of an empty tag that the callee never reads
+005f847f errors 15 noticed 14
+    without at +28 and dword ptr [esi], 0: the next store at +2Fh writes the new pointer to the same place in every case
+005f8c0a errors 3 noticed 2
+    field at +5 lea eax, [ebp + 0xb]: the address of an empty tag that the callee never reads
+005f9f37 errors 2 noticed 2
+005f9f5a errors 9 noticed 9
+005fa10a errors 16 noticed 15
+    without at +36 and dword ptr [ebp - 4], 0: the slot holds the old number of elements, which is 0 on this path already
+005fa3a5 errors 15 noticed 13
+    number at +23 push 1: another number than 1 for `true`; it is only tested for zero
+    field at +27 lea eax, [ebp + 0xb]: the address of an empty tag that the callee never reads
+0065b854 errors 268 noticed 257
+    field at +38 mov ebx, dword ptr [ebx + 4]: the end of the component map is only compared with the entry that was found, and the entry is always there, because the bit of the component was tested first
+    number at +3f cmp dword ptr [eax], 0x23: the kind of the found entry is compared with a number that is larger still; the entry is always there, because the bit of the component was tested first
+    field at +4b mov ebx, dword ptr [ebp + 8]: the path for a thing without a village component; every thing that comes here has one, as the read of [ebp+8] after it shows no test
+    field at +388 mov esi, dword ptr [esi + 4]: the end of the component map is only compared with the entry that was found, and the entry is always there, because the bit of the component was tested first
+    number at +3b9 push 1: another number than 1 for `true`; it is only tested for zero
+    number at +3f7 push 1: another number than 1 for `true`; it is only tested for zero
+    field at +425 mov esi, dword ptr [esi + 4]: the end of the component map is only compared with the entry that was found, and the entry is always there, because the bit of the component was tested first
+    field at +4a0 mov ebx, dword ptr [ebx + 4]: the end of the component map is only compared with the entry that was found, and the entry is always there, because the bit of the component was tested first
+    field at +546 call dword ptr [eax + 4]: the last reference to the definition; the village itself holds one, so the count never gets to 0 here
+    field at +552 call dword ptr [eax + 4]: the last reference to the definition; the village itself holds one, so the count never gets to 0 here
+    number at +5c7 push 1: another number than 1 for `true`; it is only tested for zero
+0065be6c errors 59 noticed 57
+    field at +4c call dword ptr [eax + 4]: the last reference to the definition; the village itself holds one, so the count never gets to 0 here
+    field at +58 call dword ptr [eax + 4]: the last reference to the definition; the village itself holds one, so the count never gets to 0 here
+0065d507 errors 12 noticed 12
+0065d533 errors 12 noticed 12
+0065d5a0 errors 12 noticed 12
+0065da6b errors 12 noticed 12
+0065e935 errors 2 noticed 2
+0065e951 errors 2 noticed 2
+0065e96d errors 2 noticed 2
+0065ea75 errors 23 noticed 22
+    number at +36 mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065ead6 errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065eb30 errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065eb8a errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065ebe4 errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065ec3e errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065ec98 errors 22 noticed 21
+    number at +2f mov bl, 1: another number than 1 for `true`; it is only tested for zero
+0065edba errors 4 noticed 4
+0065edf0 errors 2 noticed 2
+0065ee0c errors 3 noticed 3
+0065f116 errors 1 noticed 1
+0065f943 errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065f9e0 errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fa0a errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fa34 errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fa5e errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fa88 errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fab2 errors 6 noticed 5
+    field at +19 lea edx, [ebp + 0x13]: the address of an empty tag that the callee never reads
+0065fe69 errors 5 noticed 5
+0065fe9a errors 5 noticed 5
+0065fecb errors 5 noticed 5
+0065ff5e errors 5 noticed 4
+    field at +1a lea ecx, [ebp + 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+0065ff8e errors 9 noticed 9
+00660141 errors 7 noticed 7
+0066016b errors 7 noticed 7
+00660195 errors 7 noticed 7
+00660240 errors 16 noticed 15
+    field at +42 lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660298 errors 16 noticed 15
+    field at +42 lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+006602f0 errors 16 noticed 15
+    field at +42 lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660348 errors 16 noticed 15
+    field at +42 lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660787 errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660894 errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+0066090a errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660980 errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+006609f6 errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660a6c errors 24 noticed 23
+    field at +5f lea eax, [ebp - 0xc]: the address of a result that nobody reads (the slot is dead after the call)
+00660ae2 errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+00660b5d errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+00660bd8 errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+00660c53 errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+00660cce errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+00660d49 errors 19 noticed 17
+    field at +63 lea eax, [ebp + 0x10]: the address of a result that nobody reads (the slot is dead after the call)
+    without at +48 mov dword ptr [eax], ecx: the end of the search range; the search stops before it, because the task is in the list
+006cb010 errors 14 noticed 14
+006e54d0 errors 6 noticed 6
+00706370 errors 17 noticed 17
+007066a0 errors 41 noticed 37
+    store at +144 mov dword ptr [esi + 4], esi: the head of the local list, which is freed next
+    without at +c2 mov dword ptr [eax + 4], ecx: the back link of a new list node; the list is only read forwards and freed
+    without at +141 mov dword ptr [esi], esi: the head of the local list, which is freed next
+    without at +144 mov dword ptr [esi + 4], esi: the head of the local list, which is freed next
+00706880 errors 21 noticed 21
+00706950 errors 36 noticed 36
+00706b50 errors 36 noticed 32
+    store at +124 mov dword ptr [esi + 4], esi: the head of the local list, which is freed next
+    without at +dc mov dword ptr [ebx], 0: overwritten by a later store before anything reads it (+F4h)
+    without at +121 mov dword ptr [esi], esi: the head of the local list, which is freed next
+    without at +124 mov dword ptr [esi + 4], esi: the head of the local list, which is freed next
+00706d10 errors 54 noticed 42
+    store at +43 mov dword ptr [esi + 0x24], ebx: overwritten by a later store before anything reads it (+4Bh)
+    store at +65 mov dword ptr [esi + 0x30], ebx: overwritten by a later store before anything reads it (+7Bh)
+    store at +68 mov dword ptr [esi + 0x34], ebx: overwritten by a later store before anything reads it (+7Eh)
+    store at +6d mov dword ptr [esi + 0x38], ebx: overwritten by a later store before anything reads it (+81h)
+    store at +7e mov dword ptr [esi + 0x34], eax: overwritten by a later store before anything reads it (+BEh)
+    without at +13 mov dword ptr [esi + 0xc], 0: overwritten by a later store before anything reads it (+28h)
+    without at +43 mov dword ptr [esi + 0x24], ebx: overwritten by a later store before anything reads it (+4Bh)
+    without at +65 mov dword ptr [esi + 0x30], ebx: overwritten by a later store before anything reads it (+7Bh)
+    without at +68 mov dword ptr [esi + 0x34], ebx: overwritten by a later store before anything reads it (+7Eh)
+    without at +6d mov dword ptr [esi + 0x38], ebx: overwritten by a later store before anything reads it (+81h)
+    without at +7e mov dword ptr [esi + 0x34], eax: overwritten by a later store before anything reads it (+BEh)
+    without at +8c mov dword ptr [esp + 0x18], ebx: the end of the capacity of an empty list; the copy constructor reads begin and end only
+00706e00 errors 15 noticed 15
+00706ec0 errors 9 noticed 9
+00708600 errors 8 noticed 8
+00709030 errors 5 noticed 5
+00709090 errors 6 noticed 5
+    number at +5 mov eax, 0x2aaaaaab: the last bit of the multiplier for the division by 12; the quotient is the same for ranges of up to a few hundred million bytes
+007092b0 errors 6 noticed 6
+007093c0 errors 19 noticed 12
+    store at +13 mov dword ptr [esi + 4], ebp: overwritten by a later store before anything reads it (+38h)
+    store at +38 mov dword ptr [esi + 4], eax: overwritten by a later store before anything reads it (+67h)
+    without at +11 mov dword ptr [esi], ebp: overwritten by a later store before anything reads it (+36h)
+    without at +13 mov dword ptr [esi + 4], ebp: overwritten by a later store before anything reads it (+38h)
+    without at +16 mov dword ptr [esi + 8], ebp: overwritten by a later store before anything reads it (+3Bh)
+    without at +38 mov dword ptr [esi + 4], eax: overwritten by a later store before anything reads it (+67h)
+    without at +46 mov dword ptr [esp + 0x18], ebp: the end of the capacity of an empty list; the copy constructor reads begin and end only
+007094d0 errors 6 noticed 5
+    field at +a lea ebx, [ebx]: a filler instruction before the loop
+00709510 errors 8 noticed 8
+00709580 errors 8 noticed 8
+00709660 errors 13 noticed 13
+00709970 errors 3 noticed 3
+0070a570 errors 50 noticed 48
+    without at +2e mov dword ptr [esp + 0x28], ebx: overwritten by a later store before anything reads it (+37h)
+    without at +1ec mov dword ptr [esp + 0x20], ebx: the counter of the local map, which ends here
+0070a860 errors 12 noticed 12
+0070aaf0 errors 20 noticed 15
+    store at +37 mov dword ptr [edi + 4], eax: overwritten by a later store before anything reads it (+59h)
+    without at +32 mov dword ptr [edi - 4], eax: overwritten by a later store before anything reads it (+54h)
+    without at +35 mov dword ptr [edi], eax: overwritten by a later store before anything reads it (+57h)
+    without at +37 mov dword ptr [edi + 4], eax: overwritten by a later store before anything reads it (+59h)
+    without at +57 mov dword ptr [edi], eax: overwritten by a later store before anything reads it (+68h)
+0070b240 errors 14 noticed 14
+0070b350 errors 6 noticed 6
+0075e460 errors 15 noticed 15
+0075e4c0 errors 69 noticed 56
+    without at +18e mov dword ptr [esp + 0x20], ebp: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1a3 mov dword ptr [esp + 0xbc], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1ae mov dword ptr [esp + 0xc0], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1b9 mov dword ptr [esp + 0xc4], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1c4 mov dword ptr [esp + 0xa0], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1cf mov dword ptr [esp + 0xa4], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1da mov dword ptr [esp + 0xa8], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1e5 mov dword ptr [esp + 0x90], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1f0 mov dword ptr [esp + 0x4c], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +1f8 mov dword ptr [esp + 0x60], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +200 mov dword ptr [esp + 0x64], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +208 mov dword ptr [esp + 0x48], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+    without at +210 mov dword ptr [esp + 0x70], 0: the default value of a field in the branch for saving; only the modes that load or clear read a default
+0075f130 errors 6 noticed 5
+    number at +7 mov eax, 0x92492493: the last bit of the multiplier for the division by 56; the quotient is the same for ranges of up to a few hundred million bytes
+0075f860 errors 23 noticed 22
+    without at +4f mov dword ptr [esp + 0x1c], 0: the slot holds the argument n, which is 0 on this path already
+0075faa0 errors 8 noticed 7
+    number at +25 push 1: another number than 1 for `true`; it is only tested for zero
+0075fae0 errors 7 noticed 7
+00a4b020 errors 11 noticed 11
+00a4b1d0 errors 4 noticed 3
+    without at +10 mov dword ptr [esp + 8], eax: the end of the capacity of an empty frame; copies read begin and end only
+00b2e830 errors 11 noticed 11
+00b2ef70 errors 8 noticed 8
+00b2f5e0 errors 25 noticed 21
+    number at +8e add esp, 4: the release of the blends of an empty record: it has no block, so the place is not reached
+    without at +41 mov dword ptr [esp + 0x14], esi: the first number of the default record; its 0 is copied as a constant, the slot is never read
+    without at +45 mov dword ptr [esp + 0x18], esi: the second number of the default record; its 0 is copied as a constant, the slot is never read
+    without at +51 mov dword ptr [esp + 0x24], esi: the end of the capacity of an empty list; the copy constructor reads begin and end only
+00bef9c0 errors 10 noticed 10
+00befbc0 errors 12 noticed 12
+0065f96d errors 8 noticed 8
+0065ffca errors 7 noticed 6
+    field at +f lea esi, [ebp + 0xf]: the address of the empty tag, which __find_if never reads
