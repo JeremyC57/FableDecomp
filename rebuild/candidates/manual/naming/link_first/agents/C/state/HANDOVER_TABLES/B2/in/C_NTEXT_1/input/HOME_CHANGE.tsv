@@ -1,6 +1,0 @@
-address	from	to	rule
-0048bc40	NODUPLICATES	ANY	written in the class: most callers expand it; both PDBs take the function from global_console.obj, not from thing.obj (MAY list)
-004048e0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has its line in lib_colour.hpp, line 36 (srclines.py); 0x00B03CA0 hands its address to the array constructor loop; other rows hold inline copies of it
-004d4033	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has its line in tc_shop.hpp, line 15 (srclines.py); 0x00778280 expands it, 0x00775350 and 0x00778280 hold inline copies
-00b288c0	NODUPLICATES	ANY	compiler-generated default constructor: no line in FableWin.pdb; 0x00B25950 and 0x00B277A0 hold copies of it
-0082c4c0	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has its line in mini_map_display.hpp, line 26 (srclines.py); no call in Fable.exe goes to it, its caller 0x0082A500 expands it: the copy that the linker kept

@@ -1,1 +1,0 @@
-N=$1; shift; while [ $# -gt 0 ]; do f=$1; shift; r=$(basename $f .cpp); r=${r:0:8}; g=$(awk -v r=$r -F'\t' '$1==r&&$2!="-"{print $2}' $N/flags.tsv | sed 's#/O2 /Oy /W3##;s#/O2##'); case $r in none) g="$g";; esac; echo "#### $(basename $f .cpp) $g"; timeout -k 3 40 python3 -B $N/mv.py $f $r $g pk $X 2>&1; [ $? = 124 ] && echo TIMEOUT; done

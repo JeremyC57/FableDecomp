@@ -1,3 +1,0 @@
-NEW PAIR, not at HEAD: ?ResetDeathRecoverMarkerNameToDefault@CTCHeroStats@@QAEXXZ | home 0057a5a5, strong | row 00896fd0, copy strong
-HEADPAIRS STOP 1 pairs that HEAD does not have
-rc 1

@@ -1,2 +1,0 @@
-# stl.sh LEAFREGEX [n]: landed rows of that template on the shared stlport headers, without local vector/allocator classes
-cd SCRATCH/wt_cb3_t/rebuild/src/compiled; grep -rlE "^// Leaf: $1" . | xargs grep -lE 'include "stlport/fable_' | xargs grep -LE '^ *(template <[^>]*> )?class (vector|allocator|list|_Rb_tree|_STLP_alloc_proxy)' | xargs ls -Sr 2>/dev/null > SCRATCH/lanes/CB3/nx1/stl.lst; wc -l < SCRATCH/lanes/CB3/nx1/stl.lst; head -${2:-2} SCRATCH/lanes/CB3/nx1/stl.lst | while read f; do echo "-- $f"; grep -vE '^//|^ *$' $f | cut -c1-200 | head -40; done

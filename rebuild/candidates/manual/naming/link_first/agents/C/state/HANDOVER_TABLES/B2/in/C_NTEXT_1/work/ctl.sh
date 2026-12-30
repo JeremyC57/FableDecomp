@@ -1,2 +1,0 @@
-# ctl.sh : the kit's own error control (lanes/CB3/nx1/rt.py, only the paths differ), eight rows at a time. End word CTLDONE
-source SCRATCH/lanes/CD2/nt1/env.sh; cd $X; : > out/ctl.log; set -- $(grep -v '0057a5a5\|00663c40' $I/rows.txt); while [ $# -gt 0 ]; do flock $S/lanes/trial4.lock nice -n 19 python3 -B rtk.py $K $X/obj/n "${@:1:8}" >> out/ctl.log 2>&1; [ $# -gt 8 ] && shift 8 || shift $#; done; echo CTLDONE >> out/ctl.log

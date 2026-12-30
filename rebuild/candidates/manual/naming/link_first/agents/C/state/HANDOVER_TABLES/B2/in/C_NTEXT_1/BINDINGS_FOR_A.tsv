@@ -1,2 +1,0 @@
-file	old_line	new_line	why
-rebuild/oracles/data_vas.tsv	0x0137548E .data bound ?g_ShowWeaponTrails@@3_NA (witness 00703590)	0x0137548E .data bound ?GDrawWeaponTrails@@3_NA (witness 00703590)	bool GDrawWeaponTrails in all three PDBs; its neighbours there and in Fable.exe agree (GStaticMapQuality 0x01375490)
