@@ -1,0 +1,72 @@
+address	field	old	new
+005bc7a6	name	CCategory::SetQuestPersistentFlagForItems	NInventory::CCategory::SetQuestPersistentFlagForItems
+005bf97d	name	CCategory::GetAllNonEmptyInventoryItemsInCategory	NInventory::CCategory::GetAllNonEmptyInventoryItemsInCategory
+005db6b0	name	_global::GetRotationInAnimationBetweenTimes	`anonymous namespace'::GetRotationInAnimationBetweenTimes
+005dc000	name	std::_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	CAnimationEntry::GetRotationInAnimationBetweenTimes
+005e1310	name	std::_Push_heap	std::__push_heap
+005e1e60	name	CRetailVector_pairDefPointer::erase	std::vector<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>, std::allocator<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>>::erase
+005e3170	name	CArray<std::pair<unsigned long, CAnimationEntry> >::DeallocateMemory	CArray<std::pair<unsigned long, CAnimationEntry>>::DeallocateMemory
+005e3920	name	CArray<std::pair<unsigned long, CAnimationEntry> >::DeallocateUnusedMemory	CArray<std::pair<unsigned long, CAnimationEntry>>::DeallocateUnusedMemory
+005e3d50	name	_global::CVectorMap_Sort_005e3d50	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>::Sort
+005e3d70	name	_global::CVectorMap_SortIfDirty_005e3d70	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>::Update
+005f823b	name	_unattributed::Forward_CForwarder_005f823b	std::__copy_ptrs
+005f8250	name	_unattributed::Forward_CForwarder_005f8250	std::__copy_ptrs
+005f8310	name	_unattributed::Forward_CForwarder_005f8310	std::__copy_ptrs
+005f870c	name	_unattributed::Forward_CForwarder_005f870c	std::__copy_backward_ptrs
+005f8721	name	_unattributed::Forward_CForwarder_005f8721	std::__copy_backward_ptrs
+005f8dfd	name	_unattributed::Forward_CForwarder_005f8dfd	std::__copy_backward_aux
+005f8e58	name	_unattributed::Forward_CForwarder_005f8e58	std::__copy_backward_aux
+005f8f50	name	LinkedList_PushBack	std::list<EHeroAbility, std::allocator<EHeroAbility>>::push_back
+00617d30	name	CThing::GetTCDriver<CTCDExperienceOrb>	CThing::PeekTCDriver
+00618ca0	name	std::vector<CTCInventoryMap::CUIMiniMapMarker>::push_back	std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker>>::push_back
+0062e2b0	name	CRetailList_CountedPointer::clear	std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>::clear
+0062e820	name	_global::StdList_Dtor_0062e820	std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>::~_List_base
+0062e8e0	name	_global::StdList_Dtor_0062e8e0	std::list<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>::~list
+006327a0	name	CPersistContext::TransferMapBinary<ETableSprites,long>	CPersistContext::TransferMap
+006327e0	name	_global::GFSerialiseMapBinaryOut	GFSerialiseMapBinaryOut
+00632af0	name	CPersistContext::TransferMapBinary<unsigned long,CCharString>	CPersistContext::TransferMap
+00632b30	name	_global::GFSerialiseMapBinaryOut	GFSerialiseMapBinaryOut
+00640040	name	CBaseIntelligentPointer::CBaseIntelligentPointer	CDisplayViewManager::CDisplayViewManager
+00655705	name	_unattributed::Forward_CForwarder_00655705	std::__copy_backward_ptrs
+0065571a	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::uninitialized_fill_n
+00655a52	name	std::list<NPlayerGui::CStatBar::CChangeText>::erase	std::list<NPlayerGui::CStatBar::CChangeText, std::allocator<NPlayerGui::CStatBar::CChangeText>>::erase
+00655b84	name	std_list_insert_node_before_2	std::list<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>::insert
+00655bc4	name	std_list_insert_node_before_3	std::list<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>::insert
+00655df6	name	_unattributed::Forward_CForwarder_00655df6	std::__copy_ptrs
+00655e0b	name	_unattributed::Forward_CForwarder_00655e0b	std::__copy_ptrs
+00655e2b	name	_unattributed::Forward_CForwarder_00655e2b	std::__copy_backward_ptrs
+00655f36	name	std::list<NPlayerGui::CMultiStatBar::CStatUpdate>::push_back	std::list<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>::push_back
+00655f62	name	CChangeLog_AddObject_Thunk	std::list<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>::push_back
+0065600a	name	_global::StdList_Insert_0065600a	std::list<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText>>::insert
+0065605f	name	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::_M_clear	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>::_M_clear
+006561c8	name	Lua_Closure_Factory	std::list<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText>>::push_back
+006566c3	name	std::vector<CIntelligentPointer<CParticleEmitter> >::_M_insert_overflow	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>::_M_insert_overflow
+006568f2	name	std::vector<CIntelligentPointer<CParticleEmitter> >::_M_fill_insert	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>::_M_fill_insert
+0065bfbc	name	CInputProcessGameBase::AddToInterface	CTCVillage::SetStanceToHero
+0065e8b8	name	std::__advance<_List_iterator<CIntelligentPointer<CThingBuilding> >,int>	std::__advance
+0065f8b2	name	std::advance<std::_List_iterator<CIntelligentPointer<CThingBuilding> >,int>	std::advance
+0065fefc	name	CRetailList_CValue_0065d5cc::clear	std::_List_base<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>::clear
+00662190	name	CTCPhysicsBase::GetAirResistance	CThingCreatureBase::GetDamageMeleeUnarmed
+00668ab0	name	CThingFindHeightZBelowAt::operator	`anonymous namespace'::CThingFindHeightZBelowAt::operator()
+00672530	name	_global::GFSerialiseVectorBinaryIn<ENavigatorType>	GFSerialiseVectorBinaryIn
+00674a80	name	std::_Cons_val<std::allocator<std::pair<CCharString_const_,bool>_>,std::pair<CCharString_const_,bool>,std::pair<class_CCharString_const_,bool>_>	std::_Construct
+00674ce0	name	_global::UninitCopy_CVectorMap12_00674ce0	std::__uninitialized_copy
+0069d300	name	vector<CQuake>::_M_insert_overflow	std::vector<CGameCameraManager::CQuake, std::allocator<CGameCameraManager::CQuake>>::_M_insert_overflow
+006a2eb0	name	_global::CopyBackward_PairLongThing_006a2eb0	std::__copy_backward
+006a3d30	name	_global::FinalInsertionSort_SElement12_006a3d30	std::__final_insertion_sort
+006a3f20	name	_global::Sort_SElement12_006a3f20	std::sort
+006a3f80	name	_global::CVectorMap_Sort_006a3f80	CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>::Sort
+006b63c0	name	operator=	CEnvironment::CEnvironmentGameTickState::operator=
+006b7f70	name	std::vector<CGameMapCell>::_M_insert_overflow	std::vector<CGameMapCell, std::allocator<CGameMapCell>>::_M_insert_overflow
+006b8300	name	_global::SetMemberConst_006b8300	CEnvironmentSpellEffectInterpolator::CancelRadialBlurFade
+006b8350	name	NScript::GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	CEnvironmentSpellEffectInterpolator::GetRadialBlurParam
+006baf40	name	_global::FinalInsertionSort_SElement12_006baf40	std::__final_insertion_sort
+006bb140	name	_global::Sort_SElement12_006bb140	std::sort
+006c78f0	name	CPersistTraits<std::pair<long,COpinionDeed*> >::TransferOut	CPersistTraits<std::pair<long, COpinionDeed *>>::TransferOut
+006c7960	name	CPersistTraits<COpinionDeed*>::TransferOut	CPersistTraits<COpinionDeed *>::TransferOut
+006cd7f0	name	CTCCreatureNavigation::`scalar_deleting_destructor'	CTCCreatureNavigation::`scalar deleting dtor'
+006d4730	name	CTCWife::`scalar_deleting_destructor'	CTCWife::`scalar deleting dtor'
+007898f0	name	_global::ReturnConst_50_007898f0	CTCMoneyReceiver::GetDefaultAmountOfMoneyWanted
+00789900	name	CTCBribable_00789900::GetBribeAmount	CTCMoneyReceiver::GetAmountOfMoneyWanted
+0078be50	name	_global::GetMember_float0x28_0078be50	CTCBerserk::GetBerserkDamageToEnemyMultiplier
+0086d5e0	name	_global::CopyBackward_SPairWithVectorMap18_0086d5e0	std::__copy_backward

@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CMeshBankStateBlock.h
++++ b/rebuild/include/engine/CMeshBankStateBlock.h
+@@ -31,6 +31,9 @@
+ #ifdef FABLE_RETAIL_STLP_NAMES_DTOR
+         ~CLODStateBlock();
+ #endif
++#ifdef FABLE_RETAIL_CMESHBANKSTATEBLOCK_CLODSTATEBLOCK_ASSIGN_ONE
++        CLODStateBlock& operator=(const CLODStateBlock& other);              // opt-in (row 0x00A2D6C0): out of line in retail, 0x00A2CF50. Declaration only.
++#endif
+         TBoneLODSet BoneLODs;
+         CCountedPointer<C3DBoundingBox> MinXYZRange;
+     };

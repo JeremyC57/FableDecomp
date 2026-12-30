@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CTCHeroExperience.h
++++ b/rebuild/include/engine/CTCHeroExperience.h
+@@ -373,6 +373,10 @@
+ #pragma pack(push, 1)
+ class CTCHeroExperience {
+ public:
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FLAT_GETEXPERIENCEPICKUPMULTIPLIER_ONE
++    // Opt-in (row 0x008E7040) for the flattened view: both PDBs. Declaration only.
++    long GetExperiencePickUpMultiplier() const;                          // 0x006D6570
++#endif
+     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char    _base_0x04[0x8];                        // +0x04 flattened base-class subobject(s)
+     long             FishingLevel;                           // +0x0c

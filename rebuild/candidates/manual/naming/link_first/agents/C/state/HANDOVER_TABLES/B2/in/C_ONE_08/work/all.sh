@@ -1,0 +1,2 @@
+# all.sh: grades of all rows (background), end word ALLDONE in w/all.out
+source ./e8.sh; python3 -B ownhdr.py && python3 -B hdrmin.py w/$K t/own && python3 -B $W/tools/decomp_pipeline/linux_lane/lane_tools/lane_merge/pin_asserts.py $W/rebuild/include w/$K/rebuild/include $(cd w/$K/rebuild/include; find . -name "*.h" | sed "s,^./,,") | tail -1 && cp -r newhdr/. w/$K/rebuild/include/ && python3 -B leaf.py w/$K @w/$K/rows && python3 -B chk.py w/$K @w/$K/rows > w/all.chk 2>&1; echo ALLDONE

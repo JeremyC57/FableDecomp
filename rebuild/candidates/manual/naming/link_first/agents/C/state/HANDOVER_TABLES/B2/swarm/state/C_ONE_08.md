@@ -1,5 +1,10 @@
 # C_ONE_08 (30 Dec, 04:42): preparation started, folder swarm/names1c (copy of the pack), W = wt_cd2_t
 
+## 30 Dec, last entry: waits_for_main. Prepared, all trials good, nothing built
+- Input: swarm/names1c/in/C_ONE_08 (README.md, logs/), header diffs swarm/hdr/C_ONE_08 (17). Base b96a3f6e28 (C_ONE_02 and C_NHARD_4 in it). 172 rows + thin 007ed420 (--model), 174 addresses, 174 measured moves.
+- Pre-check PASS, 3d rc 0 (NOHOME_BOOK.tsv + NOHOME.add: addr 00675750), 6b 0 clashes, pk5 0 findings, header text 6,471 readers 0 differ, inctests 0, usednow NEW 0, 172 tests pass (10 with the object).
+- Deleted at the end: ahead/pp_cache, inc, out3d, out6b, run, w/cs (own census links; fillcs.sh makes them again: mkdir -p w/cs/census/logs w/cs/census/work and copy drv.py first), the assembled kit in wt_cd2_t.
+
 ## 10:56 last round running (names1c/ahead/round.sh, log w/round.out, end word ahead/log/ROUND); after it the kit is prepared: waits_for_main
 - Head of the trials 3ffbbcc14b (C_ONE_01 03 07, C_NSOUND_3, C_NHARD_4 landed). 172 rows + thin 007ed420 (--model), 174 addresses, 173 measured moves (in/C_ONE_08/EXPECTED_ADD.tsv), 10 tests that link the object, 17 headers (CTCBerserk.h and CEnvironmentSpellEffectInterpolator.h on C_ONE_02's texts: newhdr/).
 - 6b: 12 clashes at first, 0 now. Cures (n15.py): 006bfb10 thin of 006c1250; 006c6010 006c5630 006c58f0 thin of 006c6e80; 006753f0 on the shared vector. Left for a later kit: own names of 00698b20 and 0070c0d0.
@@ -29,3 +34,4 @@
 - n7.py = texts 00890180..00a2d6c0.
 - 04:55: 41 of the write rows right (n1.py n2.py n3.py, helpers hx.py var.py sis.py who.py nm.py cg.py cat.py; n.sh = all texts again, gow.sh ROWS = compile and grade); ADDR_ADD.tsv = addresses that joined (own stand-in names of rows of the kit), addadd.py after every setup.sh
 - 05:05: n1..n5.py done (up to 006c6010, all right but listed in the next line); var.py ROW SWITCHES.. -m N tries switch subsets and 'S:old=>new' texts; next n6.py from 006c78f0 on
+- 30 Dec 11:45 (main): 006b8310: two needless *(&pos) taken out in the stage and in in/ by hand (grade 1 as before).

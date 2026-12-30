@@ -1,0 +1,37 @@
+--- a/rebuild/include/stlport/fable_deque.h
++++ b/rebuild/include/stlport/fable_deque.h
+@@ -41,6 +41,11 @@
+  return ptrdiff_t(__buffer_size)*(_M_node-x._M_node-1)+(_M_cur-_M_first)+(x._M_last-x._M_cur);
+ }
+ #endif
++#ifdef FABLE_RETAIL_STLP_DEQUE_MDECREMENT_BODY_ONE
++// Opt-in (row 0x005959AB): the STLport 4.6 body of the _M_decrement that FABLE_RETAIL_STLP_DEQUE_BACK_POP_BODIES declares;
++// retail calls the deque<NUISystem::CComponent*> instance out of line (0x0059AC41).
++template<class T> void _Deque_iterator_base<T>::_M_decrement(){if(_M_cur==_M_first){_M_set_node(_M_node-1);_M_cur=_M_last;}--_M_cur;}
++#endif
+ template<class T,class Traits>struct _Deque_iterator:public _Deque_iterator_base<T> {
+  typedef T value_type;typedef random_access_iterator_tag iterator_category;typedef ptrdiff_t difference_type;
+  typedef typename Traits::reference reference;typedef typename Traits::pointer pointer;
+@@ -197,6 +202,10 @@
+  size_type size()const{return this->_M_finish-this->_M_start;}
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_STLP_DEQUE_COPY_CTOR_DECL_ONLY_ONE
++ // Opt-in (row 0x005959AB): the copy constructor declared only; retail calls the deque<NUISystem::CComponent*> instance out of line (0x0059B4FE).
++ deque(const deque& x);
++#endif
+ #ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+  ~deque();
+ #else
+@@ -235,6 +244,11 @@
+ #endif
+ #endif
+ };
++#ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_EXPANDED_ONE
++// Opt-in (row 0x005959AB), with FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY: the STLport 4.6 body of ~deque, expanded; ~_Deque_base stays declared
++// only (retail calls it out of line, 0x0059AC77).
++template<class T,class A> inline deque<T,A>::~deque(){std::_Destroy(this->_M_start,this->_M_finish);}
++#endif
+ #if defined(FABLE_RETAIL_STLP_DEQUE_POP_BACK_AUX_BODY) && defined(FABLE_RETAIL_STLP_DEQUE_BACK_POP_BODIES) && !defined(FABLE_STLPORT_DEQUE_PUSH_BACK)
+ // NF83 per-TU opt-in (round 7, row 0x0059AD35, the out-of-line deque<NUISystem::CComponent*> COMDAT itself): STLport 4.6 _deque.c
+ // _M_pop_back_aux: free the finish buffer, step the finish iterator to the previous node, point it at that buffer's last element

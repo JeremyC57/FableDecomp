@@ -1,0 +1,4 @@
+# vt.sh : class tables of every trial object with a ??_7, HEAD's and the kit's (vtgate2.py unchanged), into chk/vt; list of verdicts chk/vt.txt
+source ./e8.sh; mkdir -p chk/vt; G=$W/tools/decomp_pipeline/linux_lane/lane_tools/coordinator; rm -f chk/vt/*; : > chk/vt.txt
+for a in $(cat w/$K/rows); do o=w/$K/one/obj/$a.obj; h=w/$K/headobj/obj/$a.obj; grep -qa '??_7' $o $h || continue
+nice python3 -B $G/vtgate2.py $h > chk/vt/h_$a.txt 2>&1; nice python3 -B $G/vtgate2.py $o > chk/vt/n_$a.txt 2>&1; v=$(tail -1 chk/vt/n_$a.txt); b=-; [ "$v" = "$(tail -1 chk/vt/h_$a.txt)" ] || b=$(python3 -B $G/vtbetter.py $a chk/vt/h_$a.txt chk/vt/n_$a.txt 2>&1 | tail -1); d=$(diff -q chk/vt/h_$a.txt chk/vt/n_$a.txt >/dev/null && echo same || echo differs); printf '%s\t%s\t%s\t%s\t%s\n' $a "$(tail -1 chk/vt/h_$a.txt|cut -c1-60)" "$(echo $v|cut -c1-60)" $d "$b" >> chk/vt.txt; done; echo VTDONE >> chk/vt.txt

@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
++++ b/rebuild/include/engine/CEnvironmentSpellEffectInterpolator.h
+@@ -27,6 +27,9 @@
+  void RadialBlurSetCenterWorldPos(void*,const C3DVector&);
+  CEnvironmentSpellEffectInterface::CRadialBlurParams GetRadialBlurParam(void*)const;
+ #endif
++#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CANCELRADIALBLURFADE_ONE
++    void CancelRadialBlurFade();                                         // opt-in (rows 0x006B8300, 0x00890180): both PDBs, 0x006B8300. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_SCRIPTFORWARDS
+     // Opt-in (NF431, rows 0x008901A0 / 0x008901E0, the CGameScriptInterface forwarders): Ego_r.pdb / FableWin.pdb
+     // ?RadialBlurSetCenterWorldPos@CEnvironmentSpellEffectInterpolator@@QAEXPAXABVC3DVector@@@Z (retail 0x006B8310) and
