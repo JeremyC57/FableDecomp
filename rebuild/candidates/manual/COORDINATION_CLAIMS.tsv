@@ -6595,3 +6595,4 @@ date	account	item	kind	status	note
 2026-12-30	C	0065ffca,0065f96d	naming	claimed	C_NENGINE_1 (second builder machine): one switch line in 0065ffca so that its copy of ~CCountedPointer<CVillageTaskHorn> is the 5 bytes of 0x0065E2DB; 0065f96d is its thin row
 2026-12-30	C	007b5130	naming	claimed	C_ONE_09; taken from ED1, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
 2026-12-30	C	005bfa44	naming	claimed	C_ONE_08 (second builder machine); taken from ED1, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-30	C	0079f910,0084b1c0,008abc90,engine/CAIStateGroup_HoverHornetQueen.h,engine/CAIStateGroup_OpinionReactionRoot.h,engine/CDefendingCombatantInfo.h,engine/CQuestManager.h,engine/CTCCreatedEntity.h,engine/CTCMeshAutomaticEntityCreator.h,engine/CTCShop.h,engine/CTCTargetingPlayer.h,engine/CTCWillLightning.h,engine/CThingManager.h	naming	claimed	C_NIPT2_2 (83 rows): shared headers with switches off by default, one new header
