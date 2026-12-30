@@ -1353,3 +1353,13 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - 14:03 C_ONE_09 STORED 9c69d5d51d, QUEUED by A 5a488bf6b3 (00733750 accepted by A). 14:16 C_WCURE_13 (59b5ae14ef, 75 rows) STORED c5fe6e2d3f before C_ONE_08, QUEUED 9d593494ca; its header stlport/fable_deque.h = joint text: C_ONE_08 finds it at HEAD (set base sha1 in FILES.tsv, no rebuild). A takes the two ring lines out after the landing.
 - build6.sh makes the names_here list itself now (as gateb.sh); fin.sh without finx_ok.py. New: swarm/tool/inflightkit.py ROWFILE (rows on the ended lists ED1/ED2/ED4 -> claim line "taken from EDn, given by A 2026-12-27 21:07").
 - Lane 2 (a409): prepares C_ONE_15 (112 rows, no overlap with kits in flight). Lane 1 (a622): C_NIPT2_2 packed in wt_cb1, RESIDUAL_OK line 377e2f54 YES, sha to come, build only after C_ONE_09 landed + refill; then C_ONE_11, C_NHARD_2.
+- 14:27 real: C_ONE_09 LANDED 12a66c59a9, compared, claims done, census filled (landed.sh)
+- 14:40 real: C_WCURE_13 LANDED 87af870fe0, compared, claims done, census filled (landed.sh)
+- 15:35 real: C_NENGINE_1 LANDED 0cf2b9ceb4, compared, claims done, census filled (landed.sh)
+- 15:53 real: C_NIPT2_2 LANDED 1703eba044, compared, claims done, census filled (landed.sh)
+- **30 Dec 16:45 STATE.** 2 agents here (owner), 1 on B2 (owner decision 25). Naming at 15:46: 1,166 of 65,563 addresses with more than one name.
+  - C_NTEXT_1 (111) stored 98a61f4f2d, announced 362b50550b; must land before C_ONE_08 and C_NHARD_2 (CCombatManager.h, CTCPhysicsBase.h).
+  - C_NHARD_2 (70, stage 9525cbe8) accepted, builds in lanes/CB1 (gateb.out); notes for the announcement: new header CGetMaxComboStage.h, CTCHeroExperience.h shared with C_ONE_08, FOREIGN_OK 49 names, 11 homes strong -> pick-any, 6 model tests, pragma in 005dab10.
+  - C_ONE_08 (173) in B2's full check; joint CTCPhysicsBase.h 607a6bf281da sent 16:35 (FullDecomp-C 988c9380b5).
+  - Lane 1 agent a622760c0e2bc05f5: C_ONE_11 (178). Lane 2 agent a409d402812958f20: C_ONE_15 (112). B2 next: C_NMIX_24, C_ONE_10.
+  - New dry checks: names1/step3b.sh KITDIR (steps 1b, 3, 3b); EXPECTED_MOVES agree_descriptive for DESCRIPTIVE rows; common headers of all kits in flight.
