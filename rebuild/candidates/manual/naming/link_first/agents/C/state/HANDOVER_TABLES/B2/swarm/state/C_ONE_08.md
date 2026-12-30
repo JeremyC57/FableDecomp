@@ -1,5 +1,11 @@
 # C_ONE_08 (30 Dec, 04:42): preparation started, folder swarm/names1c (copy of the pack), W = wt_cd2_t
 
+## 05:25 all 175 rows at grade 1 or 2 (all.sh -> w/all.chk), local_models OK
+- n.sh writes everything (n1..n8, snapshot w/pre9, n9 = shared containers, n10 = last rows); go.sh / all.sh also copy newhdr/ (new header CTCMoneyReceiver.h) into the stage.
+- Rows that joined: 005e0760 00632b30 0065e8b8 006b7c10 006566c3 0065605f 005e3170 (claims).
+- evalx.py (this pack's reader, no gate tool): two names that differ only in the ?A0x number count as the same (0x00917130).
+- Next: leaf, stale, sample.py, exe.py, tests, tables.py, copyhome.py, mkinput.py, eqdry.py.
+
 ## 05:20 two more checks (main, 04:47 and 04:49, end of RULES.md)
 - `bash lm.sh` = local_models.py on the stage w/C_ONE_08 (-> w/lm.out): must end OK, no exception. First run: 44 new models, STOP. Being cured: shared headers (n8.py). A file that cannot be done leaves the kit with HEAD's text, home and callers together.
 - `eqdry.py` (7c/7d dry) comes after sample.py; rows that fail RENAME but pass leaf go to w/C_ONE_08/leafonly.
