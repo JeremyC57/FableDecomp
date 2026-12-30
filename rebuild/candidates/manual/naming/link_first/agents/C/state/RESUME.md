@@ -1337,3 +1337,5 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 - A differing copy that was unused at HEAD but is USED in the new object counts as NEW (compare bytes AND use with HEAD).
 - Store lessons (C_ONE_07): USED_OK.txt with row addresses; DIFFCOPY_OK.txt "- home 0xHOME NAME: 0xCOPY, N bytes"; empty LEFT.tsv keeps its heading; no scratch path in logs/land_check.log; a reloc_bindings line the kit deletes can show copies as NEWDIFF: README sentence first, then the override.
 - README master copy of lane 1: lanes/CB1/k/KIT.README.md. Never edit a running script in place.
+
+**OWNER DECISION 25 (30 Dec, about 10:45):** "decrease to one agent on second machine once the next kit is done there". The next kit there = C_ONE_04; after its hand-over B2 runs ONE agent (C_ONE_08, C_NENGINE_1, C_NTEXT_1, C_NMIX_24, then the rest). This machine stays at 2 agents (DECISION 18). Told to B2.
