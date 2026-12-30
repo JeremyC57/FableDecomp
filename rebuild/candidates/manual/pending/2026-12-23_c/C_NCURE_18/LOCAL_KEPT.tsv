@@ -1,0 +1,3 @@
+row	class	why it stays
+00666ef0	RandFunc	the file's own functor of std::random_shuffle, in an anonymous namespace; no shared header has it
+0066cf00	RegionMinimapLightingMap	element type of the file's table 0x0137E9D8 (Ego_r.pdb name); no shared header has it
