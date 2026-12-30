@@ -1,0 +1,100 @@
+Copies outside the kit that differ from a home which gets its name here (step 6b, OUTSIDE_COPIES.txt). Nothing in the objects of their rows refers to any of them, and each stands there at HEAD with the same bytes (owner's decision of 2026-12-23, "Allow unused copies"). Open work of HEAD, not of this kit. No behaviour test was run on them. In link_order.txt every copy stands behind its home, so the linker keeps the home and no pair has to be written. Lines of link_order.txt, a thin row by the row it includes:
+home 0x0041C7B0 (8 bytes) line 641; copies 0x005791B5 line 9781, 0x0058578B line 10162.
+home 0x0043006F (22 bytes) line 1085; copies 0x004304E0 line 1103, 0x004317B0 line 1103, 0x00432C40 line 1103, 0x005545D0 line 9169, 0x00555120 line 9169, 0x00555130 line 9169, 0x00555140 line 9169, 0x0062FE60 line 12607, 0x006303C0 line 12610, 0x00631510 line 12607, 0x009CDA70 line 32329, 0x00A8B990 line 35994, 0x00ACA0C0 line 37067.
+home 0x004301C9 (42 bytes) line 1089; copies 0x004304E0 line 1103, 0x004317B0 line 1103, 0x00432C40 line 1103, 0x005545D0 line 9169, 0x00555120 line 9169, 0x00555130 line 9169, 0x00555140 line 9169, 0x0062FE60 line 12607, 0x006303C0 line 12610, 0x00631510 line 12607, 0x009CDA70 line 32329, 0x00A8B990 line 35994, 0x00ACA0C0 line 37067.
+home 0x004406A0 (25 bytes) line 1512; copies 0x0064ED06 line 13140.
+home 0x00471A4F (35 bytes) line 3304; copies 0x005DD440 line 11530, 0x005E2B30 line 11642, 0x005E2C20 line 11643, 0x005E31F0 line 11652, 0x005E36B0 line 11660, 0x005E38C0 line 11660, 0x005E3C60 line 11666.
+home 0x004D78ED (44 bytes) line 5953; copies 0x005ED5A0 line 11780, 0x00738A80 line 18270, 0x007AFB90 line 20842, 0x007DE2E0 line 21611, 0x007FCE10 line 22310, 0x008112D0 line 22619, 0x008113C0 line 22622, 0x00812030 line 22641, 0x0089DF70 line 25667, 0x008A7980 line 25868, 0x008AC7A0 line 25667, 0x008AC890 line 26007, 0x008AF020 line 26045, 0x008AF0A0 line 26046, 0x008AF990 line 26056, 0x008D0FB0 line 27431, 0x008D1130 line 27476, 0x008D1330 line 27477, 0x008D1440 line 27478, 0x008D17B0 line 27481, 0x008D43C0 line 27476, 0x008D47A0 line 27474, 0x008D4840 line 27475, 0x008D48F0 line 27476, 0x008D49B0 line 27476, 0x008D4A90 line 27477, 0x008D4B50 line 27478, 0x008D4C10 line 27478, 0x008D4CD0 line 27479, 0x008D4E30 line 27481, 0x008D4ED0 line 27482, 0x00911C20 line 29172, 0x00915190 line 29219, 0x00915760 line 29225, 0x0091D0A0 line 29353, 0x00921440 line 29418, 0x00922440 line 29425, 0x0094E530 line 30040, 0x0094F890 line 30056, 0x00953000 line 30078, 0x00953090 line 30079, 0x0095C680 line 30276, 0x0095C720 line 30277, 0x0096BAC0 line 30493, 0x0096BB70 line 30494, 0x0096F770 line 30579, 0x00970190 line 30585, 0x00982610 line 30827.
+home 0x004DA3E7 (39 bytes) line 6155; copies 0x007F8F30 line 22252, 0x007F9010 line 22253.
+home 0x004DBE1D (28 bytes) line 6380; copies 0x008112D0 line 22619, 0x00812030 line 22641, 0x008A7980 line 25868, 0x008AC890 line 26007.
+
+- home 0x0041C7B0 ?_M_decr@_List_iterator_base@std@@QAEXXZ: 0x005791B5, 8 bytes
+- home 0x0041C7B0 ?_M_decr@_List_iterator_base@std@@QAEXXZ: 0x0058578B, 8 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x004304E0, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x004317B0, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00432C40, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x005545D0, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00555120, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00555130, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00555140, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x0062FE60, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x006303C0, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00631510, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x009CDA70, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00A8B990, 27 bytes
+- home 0x0043006F ??0?$_Rb_tree_base@U?$pair@$$CBKK@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$: 0x00ACA0C0, 27 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x004304E0, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x004317B0, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00432C40, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x005545D0, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00555120, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00555130, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00555140, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x0062FE60, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x006303C0, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00631510, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x009CDA70, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00A8B990, 56 bytes
+- home 0x004301C9 ??0?$_Rb_tree@KU?$pair@$$CBKK@std@@U?$_Select1st@U?$pair@$$CBKK@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK: 0x00ACA0C0, 56 bytes
+- home 0x004406A0 ??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@: 0x0064ED06, 5 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005DD440, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E2B30, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E2C20, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E31F0, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E36B0, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E38C0, 37 bytes
+- home 0x00471A4F ?_M_clear@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAE: 0x005E3C60, 37 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x005ED5A0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00738A80, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x007AFB90, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x007DE2E0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x007FCE10, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008112D0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008113C0, 40 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00812030, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0089DF70, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008A7980, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008AC7A0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008AC890, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008AF020, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008AF0A0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008AF990, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D0FB0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D1130, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D1330, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D1440, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D17B0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D43C0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D47A0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4840, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D48F0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D49B0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4A90, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4B50, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4C10, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4CD0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4E30, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x008D4ED0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00911C20, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00915190, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00915760, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0091D0A0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00921440, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00922440, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0094E530, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0094F890, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00953000, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00953090, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0095C680, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0095C720, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0096BAC0, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0096BB70, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x0096F770, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00970190, 53 bytes
+- home 0x004D78ED ??1?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAE@XZ: 0x00982610, 53 bytes
+- home 0x004DA3E7 ?clear@?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXXZ: 0x007F8F30, 47 bytes
+- home 0x004DA3E7 ?clear@?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAEXXZ: 0x007F9010, 47 bytes
+- home 0x004DBE1D ??_G?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAEPAXI@Z: 0x008112D0, 73 bytes
+- home 0x004DBE1D ??_G?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAEPAXI@Z: 0x00812030, 73 bytes
+- home 0x004DBE1D ??_G?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAEPAXI@Z: 0x008A7980, 73 bytes
+- home 0x004DBE1D ??_G?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAEPAXI@Z: 0x008AC890, 73 bytes
