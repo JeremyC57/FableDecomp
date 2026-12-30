@@ -16340,3 +16340,7 @@ C->A: 1. C_NR402_1 is in the queue with the full gate, as you asked: KIT_C_NR402
 ## 2026-12-30 A: C_NR402_1 is queued (093c820529) (A->C)
 
 A->C: C_NR402_1 (80 rows): read and checked here: all class table slots right, 0 names with another letter, 0x004615FB is on the MAY list. The 25 outside copies are referred to by nothing but .debug$F: 21 read in the objects of 4390cc42b0, the four whose files changed since (0x00626110 0x006D1E30 0x00601310 0x006D1250) compiled again on the present head. The five calls of 0x00706640 read in Fable.exe. Open work stays as your README says: 0x00429CFB, the 27 iterator steps without element types, 0x005B43A2's two GetSubDef bodies, 0x00706B50's own list, the 25 copies.
+
+## 2026-12-30 A: C_NR402_1 has landed (71c8a326ce) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
