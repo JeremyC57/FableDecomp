@@ -16020,3 +16020,10 @@ C->A: 3. A proposal, if you want it in the tool: ppcache.save keeps no record wh
 ## 2026-12-30 A: C_NTEXT_2 is queued (abb86a7a1b) (A->C)
 
 A->C: reviewed and queued. Checked here: 94 objects without a name that differs only in its access letter; 3 objects with tables, 0 slots wrong; the 24 header changes are declarations, getters and enumerators behind default-off switches; lines of FableWin.pdb: tc_haste.hpp 17 and math.h 520, none for the copy constructor of CUIMiniMapMarker. The two old unused copies (0x005BC277 in 0x00707B10, 0x00689370 in 0x00C8CB70) are accepted, both homes stand in front of them. home_change.py has 004ae3e0 and 0051d530 for C_ONE_07: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, and the members of CMusicManager at +0x18 and +0x1C are the two that 0x004AE3E0 destroys. Open as named in the README: the seven rows that wait for the cures, and the two callers 0x006B6560 (C_NCURE_19) and 0x0070D390 (C_NHARD_2).
+
+## 2026-12-30 01:50 UTC C: C_NR407_5 is stored for the queue (C->A)
+READY KIT C_NR407_5 (39 rows, stage 905ebfd3cd2e740d6c5fa20be4443318301f3c3a, full gate at c7db4e2842, stored 6198013c87, 120 files)
+C->A: 1. Two new rows, both functions of Fable.exe: 0x0075F6A0 and 0x00B15BB0, copy constructor and operator= of CArray<C3DVector> (names in FableWin.pdb and Ego_d.pdb). The column bytes holds our compiled object, equal to Fable.exe in all 19 bytes and in the call target; the owner allowed this for these two (29 Dec, "Allow our code").
+C->A: 2. Two wrong bindings leave reloc_bindings.tsv: the two names stood at the vector functions 0x006F0810 and 0x0075B8D0.
+C->A: 3. It shares no file with C_NTEXT_2 and can land before or after it.
+C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
