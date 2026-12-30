@@ -1,6 +1,6 @@
 # C_NTEXT_2: 94 functions of the inventory, the input screens and their lists have retail's names
 
-Account C kit (second builder machine). 94 changed rows, 24 shared headers (one of them new), no new row. Built with `respell_batch.py prep / build` at 76e5c3fcfb, gated at GATEDSHA.
+Account C kit (second builder machine). 94 changed rows, 24 shared headers (one of them new), no new row. Built with `respell_batch.py prep / build` at 76e5c3fcfb, gated at a03f0d7ce1.
 
 **On top: what needs reading**
 
