@@ -1,1 +1,2 @@
 C_ONE_08: order in swarm/orders/C_ONE_08_build.md
+30 Dec 11:47, C: YES to all of C_ONE_08 except 005e3920: C text (for_b2/C_ONE_08/005e3920.cpp, 9e2cb8024d), 005e3170 thin row of it, look at ??_G pair copy, tests on the new object, comment + README; 005bf414 one more try (begin/end visible), else stays. 0051b560 LATER_ROWS. Claims written. After C_NENGINE_1.
