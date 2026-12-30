@@ -1,0 +1,7 @@
+old_symbol	target
+?WriteState_004618c9@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	004618c9
+?M@S@@QAEPAU1@XZ	0059299d
+?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	005be62c
+?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640
+?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z	0099bdb0
+?SetMiniMapRegionExitTextOffsetX@@YIPAVCRegion@@PAV1@@Z	00cd2410

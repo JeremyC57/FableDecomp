@@ -1,0 +1,4 @@
+address	source	move	note
+0122a550	tracker	agree_std->standin	predicted no move
+0129a8e0	tracker	split_unknown->agree_unverified	predicted no move
+0122a550	worse	agree_std->standin	agree -> open

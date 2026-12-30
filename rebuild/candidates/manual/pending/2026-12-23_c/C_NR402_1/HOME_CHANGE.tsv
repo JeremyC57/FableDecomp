@@ -1,0 +1,2 @@
+address	from	to	rule
+004615fb	NODUPLICATES	ANY	inline virtual member CArmourDef::Transfer: FableWin.pdb has its lines 129 to 140 in the header tc_hit_locations_def.hpp, so every unit that writes the class table writes a copy
