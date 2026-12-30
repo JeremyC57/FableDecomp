@@ -1,26 +1,8 @@
-// SPairLongCSecond_0056d490::SPairLongCSecond_0056d490(const SPairLongCSecond_0056d490&) -- copy constructor of a {unsigned long, CSecond_0056d490} pair: scalar copied inline, CSecond_0056d490 copy ctor @ 0x0056D490
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056DAB0, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[esp+4] ; push esi ; mov esi,ecx ; mov ecx,[eax] ; add eax,4 ; mov [esi],ecx ; push eax ; lea ecx,[esi+4] ; call CSecond_0056d490::CSecond_0056d490(const CSecond_0056d490&) ; mov eax,esi ; pop esi ; ret 4
-// Copy constructor of a std::pair-like {unsigned long, CSecond_0056d490} value (the map node value of the
-// manifest label `pair<unsigned_long,...>`): the scalar first member is copied inline and the
-// second member through its out-of-line copy constructor @ 0x0056D490; `this` is returned.
-// The second type is named from the constructor's label when unique. One of 13 bodies.
-struct CSecond_0056d490 {
-    void* m_data;
-    CSecond_0056d490(const CSecond_0056d490& other);           // 0x0056D490
-};
-
-struct SPairLongCSecond_0056d490 {
-    unsigned long first;                   // +0
-    CSecond_0056d490 second;                         // +4
-    SPairLongCSecond_0056d490(const SPairLongCSecond_0056d490& other);
-};
-
-SPairLongCSecond_0056d490::SPairLongCSecond_0056d490(const SPairLongCSecond_0056d490& other)
-    : first(other.first)
-    , second(other.second)
-{
-}
+// std::pair<const long, vector<NUISystem::CMenuEntry*> >::pair(const pair<long, vector<NUISystem::CMenuEntry*> >&) -- copies the number and the vector
+// Leaf: ??$?0JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAE@ABU?$pair@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@1@@Z
+// Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0056DAB0, 29 bytes.
+// Body: the shared template of stlport/fable_containers.h, instantiated on the proven types.
+#include "stlport/fable_containers.h"
+namespace NUISystem { class CMenuEntry; }
+template std::pair<long const, std::vector<NUISystem::CMenuEntry *, std::allocator<NUISystem::CMenuEntry *> > >::pair(std::pair<long, std::vector<NUISystem::CMenuEntry *, std::allocator<NUISystem::CMenuEntry *> > > const &);

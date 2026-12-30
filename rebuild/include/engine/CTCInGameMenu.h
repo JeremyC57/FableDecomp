@@ -56,6 +56,15 @@ public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
     virtual ETCInterfaceType GetInterfaceType() const;               // slot 21 0x0048616C
     static CTCBase* FABLE_FASTCALL Alloc(CThing& thing);             // 0x004D559D
+#ifdef FABLE_RETAIL_CTCINGAMEMENU_RECEIVINGINPUT
+    // Opt-in (rows 0x0047D6F2, 0x00690480): all three PDBs, public. Declarations only: no layout change.
+    bool IsAnySliderReceivingInput() const;                          // 0x0047D483
+    bool IsQuitMenuReceivingInput() const;                           // 0x0047D537
+    bool IsLoadMenuReceivingInput() const;                           // 0x0047D648
+    bool IsSaveMenuReceivingInput() const;                           // 0x0047D6F2
+    void CloseInGameMenuViaGameEvent();                              // 0x0047D21C
+    friend class CInputProcessInGameMenu;                            // 0x00690480 reads the private SaveGameIndex; no PDB has an accessor (friends stand in no PDB: inferred)
+#endif
     static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCInGameMenu", -1); }
     virtual CCharString GetClassTypeName() const;                    // slot 22 0x00486172
     CTCInGameMenu(CThing& thing);                                    // 0x0047DF8A

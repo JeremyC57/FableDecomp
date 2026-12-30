@@ -1,0 +1,12 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@1@@Z
+??C?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBEPBU?$pair@$$CBJVCBlendedParticleEffectSet@@@1@XZ
+??D?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBEABU?$pair@$$CBJVCBlendedParticleEffectSet@@@1@XZ
+??E?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAEAAU01@XZ
+?TransferBinaryOut@?$CPersistTraits@J@@QAEXAAVCDataOutputStream@@J@Z
+?TransferBinaryOut@?$CPersistTraits@VCBlendedParticleEffectSet@@@@QAEXAAVCDataOutputStream@@ABVCBlendedParticleEffectSet@@@Z
+?begin@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@XZ
+?begin@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@XZ
+?end@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@XZ
+?end@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Const_traits@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@2@XZ
+?size@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QBEIXZ
+?size@?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QBEIXZ

@@ -1,0 +1,8 @@
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?GetFrameStarted3DRendering@CWorld@@QBEJXZ
+?GetGameScriptInterface@CWorld@@QBEAAVCGameScriptInterface@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ

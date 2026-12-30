@@ -1,67 +1,29 @@
-#include <cstdio>
-
-static int g_slot0_calls = 0;
-static int g_slot48_calls = 0;
-static int g_arg0 = -1;
-static int g_arg48 = -1;
-
-struct ICanvas {
-    virtual void slot0(int a) { g_slot0_calls++; g_arg0 = a; }
-    virtual void v1() {} virtual void v2() {} virtual void v3() {}
-    virtual void v4() {} virtual void v5() {} virtual void v6() {}
-    virtual void v7() {} virtual void v8() {} virtual void v9() {}
-    virtual void v10() {} virtual void v11() {} virtual void v12() {}
-    virtual void v13() {} virtual void v14() {} virtual void v15() {}
-    virtual void v16() {} virtual void v17() {} virtual void v18() {}
-    virtual void v19() {} virtual void v20() {} virtual void v21() {}
-    virtual void v22() {} virtual void v23() {} virtual void v24() {}
-    virtual void v25() {} virtual void v26() {} virtual void v27() {}
-    virtual void v28() {} virtual void v29() {} virtual void v30() {}
-    virtual void v31() {} virtual void v32() {} virtual void v33() {}
-    virtual void v34() {} virtual void v35() {} virtual void v36() {}
-    virtual void v37() {} virtual void v38() {} virtual void v39() {}
-    virtual void v40() {} virtual void v41() {} virtual void v42() {}
-    virtual void v43() {} virtual void v44() {} virtual void v45() {}
-    virtual void v46() {} virtual void v47() {}
-    virtual void slot48(int a) { g_slot48_calls++; g_arg48 = a; }
-};
-
-struct CManager {
-    char pad[0x9c];
-    char flag9c;
-    char pad2[3];
-    ICanvas* canvas;
-};
-
-void __fastcall CManager_ClearErrorMessage(CManager* self)
-{
-    ICanvas* c = self->canvas;
-    self->flag9c = 0;
-    c->slot48(0);
-    c = self->canvas;
-    if (c) {
-        c->slot0(1);
-    }
-    self->canvas = 0;
-}
-
+// Behaviour test for 0x0041CE6A: NUISystem::CManager::ClearErrorMessage() -- takes the flag back (+0x9C), hides the message (+0xA0), deletes it and forgets it
+// A message that takes itself away while it is hidden is not deleted a second time.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?ClearErrorMessage@CManager@NUISystem@@QAEXXZ")
+static unsigned char g_manager[0xB0]; static void* g_table[0x40]; static void** g_messages[2] = { g_table, g_table }; static bool g_gone; static int g_which;
+#define g_message g_messages[g_which]                                 // two addresses, one with and one without the bit 4
+static void __stdcall Wrong() { CHECK(!"wrong slot"); }
+static void* __fastcall Delete(void* self, void*, unsigned int flags) { CHECK(self == &g_message && flags == 1 && g_manager[0x9C] == 0); Log("delete"); return self; }
+static void __fastcall ChangeState(void* self, void*, unsigned long state) { CHECK(self == &g_message && state == 0 && g_manager[0x9C] == 0); if (g_gone) At<void*>(g_manager, 0xA0) = 0; Log("hide"); }
 int main()
 {
-    ICanvas canvas;
-    CManager mgr;
-    mgr.flag9c = 1;
-    mgr.canvas = &canvas;
-
-    CManager_ClearErrorMessage(&mgr);
-
-    int ok = 1;
-    if (mgr.flag9c != 0) ok = 0;
-    if (g_slot48_calls != 1 || g_arg48 != 0) ok = 0;
-    if (g_slot0_calls != 1 || g_arg0 != 1) ok = 0;
-    if (mgr.canvas != 0) ok = 0;
-
-    if (ok) { std::printf("CManager_0041ce6a_TEST PASS\n"); return 0; }
-    std::printf("CManager_0041ce6a_TEST FAIL f=%d s48=%d(%d) s0=%d(%d) cv=%p\n",
-        mgr.flag9c, g_slot48_calls, g_arg48, g_slot0_calls, g_arg0, mgr.canvas);
-    return 1;
+    char* const level = Here();
+    int i; for (i = 0; i < 0x40; ++i) g_table[i] = (void*)Wrong; g_table[0] = (void*)Delete; g_table[0x30] = (void*)ChangeState;
+    for (int k = 0; k < 4; ++k) { g_gone = k & 1; g_which = k >> 1; memset(g_manager, 0x5A, sizeof g_manager); At<void*>(g_manager, 0xA0) = &g_message; (Dirty(), Function(g_manager)); EXPECT(g_gone ? "hide " : "hide delete ");
+        for (i = 0; i < 0xB0; ++i) CHECK(g_manager[i] == (i == 0x9C || (i >= 0xA0 && i < 0xA4) ? 0 : 0x5A)); }
+    CHECK(Here() == level);
+    printf(g_fails ? "0041ce6a_TEST FAIL\n" : "CManager_0041ce6a_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

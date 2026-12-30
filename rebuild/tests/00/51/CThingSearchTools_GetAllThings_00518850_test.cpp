@@ -1,210 +1,39 @@
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-#endif
-struct __true_type { __true_type() {} };
-class CBaseObject { public: int Tag; };
-
-class CThing { public:
-    enum { ThingTypeMask = 0 };
-    unsigned char UsingComponents[0x24];
-    unsigned long ThingTypeFlags;
-    unsigned char StateBits;                          // Dead 1 / IncludeInThingScans 4 / Activated 8 / InLimbo 0x20
-    unsigned long Accept;                             // test: which out-of-line filter instances accept the thing
-
-    bool IsIncludedInThingScans() const
-    {
-        unsigned char f = StateBits;
-        unsigned char nf = ~f;
-        if ((f & 0x04) && (f & 0x08) && (nf & 0x01) && !(f & 0x20))
-            return true;
-        return false;
-    }
-};
-template <class T> inline bool IsThingOfType(const CThing* thing)
-{
-    unsigned long mask = T::ThingTypeMask;
-    return (thing->ThingTypeFlags & mask) == mask;
-}
-template <class T> inline T* ThingCast(CThing* thing) { return (T*)thing; }
-struct CThingList {
-    struct SNode { SNode* m_pNext; SNode* m_pPrev; CThing* m_value; };
-    SNode* m_pHead;
-    struct iterator {
-        SNode* m_pNode;
-        iterator(SNode* node) : m_pNode(node) {}
-        CThing* operator*() const { return m_pNode->m_value; }
-        iterator& operator++() { m_pNode = m_pNode->m_pNext; return *this; }
-        bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
-    };
-    iterator begin() { return iterator(m_pHead->m_pNext); }
-    iterator end() { return iterator(m_pHead); }
-};
-
-template <class T> struct CResultVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    void _M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend);
-    void push_back(const T& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-// test stand-in for the out-of-line STLport overflow: grow, copy, fill, (copy the tail)
-template <class T> void CResultVector<T>::_M_insert_overflow(T* position, const T& x, const __true_type&, unsigned long fill_len, bool atend)
-{
-    unsigned long size = (unsigned long)(_M_finish - _M_start);
-    unsigned long cap = size + (size > fill_len ? size : fill_len);
-    T* mem = (T*)malloc(cap * sizeof(T));
-    T* out = mem;
-    T* p;
-    unsigned long i;
-    for (p = _M_start; p != position; ++p, ++out) *out = *p;
-    for (i = 0; i < fill_len; ++i, ++out) *out = x;
-    if (!atend) for (p = position; p != _M_finish; ++p, ++out) *out = *p;
-    free(_M_start);
-    _M_start = mem; _M_finish = out; _M_end_of_storage = mem + cap;
-}
-template <class A, class B> class CFilter_Bind2 { public:     // both filters, held by reference
-    const A& First;
-    const B& Second;
-    template <class T> bool operator()(const T& thing) const { return First(thing) && Second(thing); }
-};
-template <class A, class B, class C> class CFilter_Bind3 { public:
-    const A& First;
-    const B& Second;
-    const C& Third;
-    template <class T> bool operator()(const T& thing) const { return First(thing) && Second(thing) && Third(thing); }
-};
-template <class A, class B, class C, class D, class E> class CFilter_Bind5 { public:
-    const A& First;
-    const B& Second;
-    const C& Third;
-    const D& Fourth;
-    const E& Fifth;
-    template <class T> FABLE_FORCEINLINE bool operator()(const T& thing) const
-    { return First(thing) && Second(thing) && Third(thing) && Fourth(thing) && Fifth(thing); }
-};
-template <class A> class CFilter_Not { public:               // the negated filter, held by reference
-    const A& Filter;
-    template <class T> bool operator()(const T& thing) const { return !Filter(thing); }
-};
-class CThingFilter_HasTC { public:
-    long Data;
-    bool operator()(const CThing& thing) const { return ((thing.Accept >> Data) & 1) != 0; }
-};
-class CThingFilter_InArea { public:
-    long Data;
-    bool operator()(const CThing& thing) const { return ((thing.Accept >> Data) & 1) != 0; }
-};
-class CThingFilter_IsInQuestOrNullQuest { public:
-    long Data;
-    bool operator()(const CThing& thing) const { return ((thing.Accept >> Data) & 1) != 0; }
-};
-
-struct CThingSearchToolsMethods {
-    CThingList* AllThings;
-    CThingList* TypeList;
-    long        LastType;
-    CThingList* PeekAllThings() { return AllThings; }
-    CThingList* PeekTypeList(long type) { LastType = type; return TypeList; }
-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
-    template <class TThing, class TContainer, class TFilter> void GetAllLeafThings(const TFilter& filter, TContainer& result);
-};
-// Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
-template <class TThing, class TContainer, class TFilter>
-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
-{
-    CThingList* things = PeekAllThings();
-    for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
-    {
-        CThing* thing = *it;
-        if (thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))
-            result.push_back(ThingCast<TThing>(thing));
-    }
-}
-
-CBaseObject g_building;
-static const int N = 128;
-CThing g_things[N];
-CThingList::SNode g_nodes[N + 1];
-bool useSecond;
-
-static bool Expected(const CThing& t)
-{
-    return (t.StateBits & 4) && (t.StateBits & 8) && !(t.StateBits & 1) && !(t.StateBits & 0x20) && (t.ThingTypeFlags & CThing::ThingTypeMask) == CThing::ThingTypeMask && ((((t.Accept >> 0) & 1) != 0) && (((t.Accept >> 1) & 1) != 0) && (((t.Accept >> 2) & 1) != 0));
-}
-
-static int RunOnce(bool second)
-{
-    static const unsigned long masks[9] = { 0, 3, 7, 0xf, 0x1f, 0x47, 0x87, 0x8007, 0xffff };
-    static const unsigned char states[6] = { 0x0c, 0x04, 0x08, 0x0d, 0x2c, 0x1e };
-    int i = 0;
-    useSecond = second;
-    CThingList::SNode* head = &g_nodes[N];
-    head->m_pNext = head; head->m_pPrev = head;
-    for (i = 0; i < N; ++i) {
-        CThing& t = g_things[i];
-        int j = 0;
-        for (j = 0; j < 0x24; ++j) t.UsingComponents[j] = 0;
-        t.UsingComponents[0xc] = (unsigned char)((i * 5) & 0x18);
-        t.ThingTypeFlags = masks[i % 9];
-        t.StateBits = (i % 5 == 4) ? states[(i / 5) % 6] : 0x0c;
-        t.Accept = (unsigned long)(i % 64);
-
-        CThingList::SNode* n = &g_nodes[i];
-        n->m_value = &t;
-        n->m_pNext = head; n->m_pPrev = head->m_pPrev;
-        head->m_pPrev->m_pNext = n; head->m_pPrev = n;
-    }
-    CThingList list;
-    list.m_pHead = head;
-    CThingSearchToolsMethods tools;
-    tools.AllThings = &list; tools.TypeList = &list; tools.LastType = -1;
-    CThingFilter_IsInQuestOrNullQuest filt2 = { 0 };
-    CThingFilter_HasTC filt3 = { 1 };
-    CThingFilter_InArea filt4 = { 2 };
-    CFilter_Bind3<CThingFilter_IsInQuestOrNullQuest, CThingFilter_HasTC, CThingFilter_InArea > filt1 = { filt2, filt3, filt4 };
-    CResultVector<CThing*> result;
-    result._M_start = (CThing**)malloc(2 * sizeof(CThing*));
-    result._M_finish = result._M_start;
-    result._M_end_of_storage = result._M_start + 2;
-    tools.GetAllThings<CThing >(filt1, result);
-
-    int count = 0;
-    int got = 0;
-    {
-        int k = 0;
-        int idx = 0;
-        for (idx = 0; result._M_start + idx != result._M_finish; ++idx) {
-            const CThing* item = (const CThing*)result._M_start[idx];
-            while (k < N && !Expected(g_things[k])) ++k;
-            if (k >= N || item != &g_things[k]) return 0;
-            ++k; ++got;
-        }
-    }
-    for (i = 0; i < N; ++i)
-        if (Expected(g_things[i])) ++count;
-    if (count != got) return 0;
-    return count;
-}
-
+// Behaviour test for 0x00518850: CThingSearchTools::GetAllThings(filter, result) const -- the things that are in the scans and pass all three filters go behind the result
+// Every state byte, every answer of the filters, results with and without room.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __fastcall Function(const void* self, void*, void* const* filter, long** result);
+#pragma comment(linker, "/alternatename:@Function@16=??$GetAllThings@VCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@V?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind3@VCThingFilter_IsInQuestOrNullQuest@@VCThingFilter_HasTC@@VCThingFilter_InArea@@@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z")
+struct Node { Node *next, *prev; unsigned char* thing; }; static unsigned char g_thing[3][0xA0]; static long g_tools, g_filter[3]; static Node* g_list; static int g_pass[3];
+extern "C" void* __fastcall Classes(const void* self) { CHECK(self == &g_tools); return &g_list; }
+static bool Ask(int which, const void* self, const void* thing) { int i = ((const unsigned char*)thing - g_thing[0]) / 0xA0; char text[8]; CHECK(self == &g_filter[which]); sprintf(text, "%d%c", i, 'a' + which); Log(text); return (g_pass[i] >> which & 1) != 0; }
+extern "C" bool __fastcall Quest(const void* self, void*, const void* thing) { return Ask(0, self, thing); }
+extern "C" bool __fastcall HasTC(const void* self, void*, const void* thing) { return Ask(1, self, thing); }
+extern "C" bool __fastcall InArea(const void* self, void*, const void* thing) { return Ask(2, self, thing); }
+#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@Classes@4")
+#pragma comment(linker, "/alternatename:??RCThingFilter_IsInQuestOrNullQuest@@QBE_NABVCThing@@@Z=@Quest@12")
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=@HasTC@12")
+#pragma comment(linker, "/alternatename:??RCThingFilter_InArea@@QBE_NABVCThing@@@Z=@InArea@12")
 int main()
 {
-    int a = RunOnce(false);
-    int b = RunOnce(true);
-    if (a <= 0 || b <= 0) { std::printf("00518850_TEST FAIL\n"); return 1; }
-    std::printf("00518850_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    void* filter[3] = { &g_filter[0], &g_filter[1], &g_filter[2] }; Node head, node[3]; int i, round; g_list = &head;
+    for (round = 0; round < 256 + 512; ++round) for (int room = 0; room < 3; ++room) {
+        const int count = round < 256 ? 3 : (round >> 6) % 4; Node* last = &head; for (i = 0; i < count; ++i) { node[i].thing = g_thing[i]; last->next = &node[i]; node[i].prev = last; last = &node[i]; } last->next = &head; head.prev = last;
+        char want[80]; long expected[4]; int n = 1; want[0] = 0; expected[0] = 7;
+        for (i = 0; i < 3; ++i) { const int state = round < 256 ? (round + i * 85) & 255 : 0x8C | (i & 1) << 4; memset(g_thing[i], round & 1 ? 0xFF : 0, 0xA0); g_thing[i][0x91] = (unsigned char)state; g_pass[i] = round < 256 ? 7 : (round >> i) & 7; if (i >= count || (state & 0x2D) != 0x0C) continue;
+            for (int f = 0; f < 3; ++f) { sprintf(want + strlen(want), "%d%c ", i, 'a' + f); if (!(g_pass[i] >> f & 1)) break; } if (g_pass[i] == 7) expected[n++] = (long)g_thing[i]; }
+        long* result[4]; result[0] = (long*)malloc(4 * (1 + room)); result[0][0] = 7; result[1] = result[0] + 1; result[2] = result[0] + 1 + room; result[3] = (long*)0x5A5A5A5A; Dirty(); Function(&g_tools, 0, filter, result);
+        EXPECT(want); CHECK(result[1] - result[0] == n && result[2] >= result[1] && result[3] == (long*)0x5A5A5A5A); for (i = 0; i < n; ++i) CHECK(result[0][i] == expected[i]); free(result[0]);
+    }
+    CHECK(Here() == level);
+    printf(g_fails ? "00518850_TEST FAIL\n" : "00518850_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

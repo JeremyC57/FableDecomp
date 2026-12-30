@@ -1,19 +1,21 @@
+// CSmashableDef::Transfer(CPersistContext& context) -- the three members in the order of the class
 // Leaf: ?Transfer@CSmashableDef@@UAEXAAVCPersistContext@@@Z
-#define FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x004522C6, 46 bytes.
+// Slot 18 of the class table 0x01231F7C.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#pragma optimize("s",on)
-#include "engine/CSmashableDef.h"  // retyped onto the PDB layout; byte parity re-verified
+#define FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
+#include "fable_string.h"
+#include "engine/CDefIndex.h"
+#include "engine/CPersistContext.h"
+#include "engine/CSmashableDef.h"
+#pragma optimize("s", on)
 
-class CPersistContext { public:
-    template <class T> void Transfer(T& value);
-    void PersistB(unsigned char* p);
-};
-
-void CSmashableDef::Transfer(class CPersistContext& ctx)
+void CSmashableDef::Transfer(CPersistContext& context)
 {
-    CSmashableDef* def = this;
-    ctx.Transfer(*(bool*)(reinterpret_cast<unsigned char*>(&def->Smashable)));
-    ctx.PersistB(reinterpret_cast<unsigned char*>(&def->ReplacementObject_Val));
-    ctx.Transfer(*(long*)(reinterpret_cast<int*>(&def->SmashParticleEmitter)));
+    context.Transfer(Smashable);
+    context.Transfer(ReplacementObject);
+    context.Transfer(SmashParticleEmitter);
 }
-// Flatten route (flatten_pilot v5, NF330): CSmashableDef_Transfer -> CSmashableDef::Transfer, the RTTI-placed PDB member; class model: engine/CSmashableDef.h opt-in FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL, FABLE_RETAIL_DEF_CLASS_BASE.

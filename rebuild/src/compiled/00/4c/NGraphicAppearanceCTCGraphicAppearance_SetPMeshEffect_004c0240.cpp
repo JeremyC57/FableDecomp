@@ -1,146 +1,64 @@
-// NGraphicAppearance::CTCGraphicAppearance::SetPMeshEffect(CIVCountedPointer<CEngineMeshEffect>, bool, bool, bool, EAppearanceMeshEffectPriority, void*) -- register (or, for a null effect, clear) the owner's mesh effect on this appearance unless it is a weapon the effect must not touch, spread it to the graphic appearance of every carried thing when asked (weapons only when asked), then re-render
-// Leaf: SetPMeshEffect
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C0240, length 485 bytes, `ret 18h` (the by-value counted pointer is
-//         destroyed by the callee). Ego_r.pdb `?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@2@PAX@Z`.
-// Callees: CTCGraphicAppearance::ClearMeshEffect(void*) @ 0x004BFE20 (landed), the MeshEffects map's operator[](const key&)
-//          @ 0x004C5B90 (entry by reference), CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020,
-//          CTCCarrying::GetAllCarriedThings @ 0x006A2220, itself recursively, free @ 0x00BFEA14, CThing::AddToRenderList
-//          @ 0x004C7AC0, the effect's virtual slot 1 on release.
-// Layout: as the landed SetLightingChannel 0x004BFB40 / ClearMeshEffect 0x004BFE20: ParentThing +0x04, MeshEffects +0x0c,
-//          UpdatePrimitiveReasons +0x58; CMeshEffectPriorityEntry {PEffect, Priority +4, EffectsCarriedItems +8,
-//          EffectsWeapons +9, InheritedFromCarrier +0xa}; retail CThing bitset +0x20 (weapon 0x48 = word 2 bit 8,
-//          carrying 0x46 = bit 6, graphic appearance 0x5b = bit 27), interface map +0x44.
-// Shape: the SetLightingChannel carried-thing walk with the presence tests in the bitset::test form through a named bool
-//          (`shr ; and al,1`, the bool homed in a dead argument slot; the lane reproduces the homing); the parent's own test
-//          reads the thing through a named local inside a __forceinline helper so the pointer's register dies at the word
-//          load (`mov eax,[eax+28h]`; a direct member read keeps it in a second register, a local in the body hoists the
-//          load above the branch); the entry is assigned from a temporary whose counted pointer is body-assigned
-//          (`xor edi,edi ; test ebp,ebp` + load/inc/store), rides in edi and is released after the memberwise copy.
-#include "fable_compiler.h"
-#include "stlport/fable_map.h"
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-
-class CTCBase;
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-#include "stlport/fable_containers.h"                // std::vector<CThing*> (STLport 4.6, 12 bytes)
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                         // +0x20
-    CInterfaceMap m_interfaces;                             // +0x44
-    void AddToRenderList();                                 // 0x004C7AC0
-    bool TestTC(long interfaceType) const                   // std::bitset::test
-    {
-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
-    }
-    bool IsWeapon() const                                   // the test's bool is a named local (stored)
-    {
-        bool weapon = TestTC(0x48);
-        return weapon;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        bool has = TestTC(interfaceType);
-        if (has) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-        }
-        return has;
-    }
-};
-
-
-class CTCCarrying { public:
-    void GetAllCarriedThings(std::vector<CThing*>& things) const;   // 0x006A2220
-};
-
-class CEngineMeshEffect { public:
-    virtual void v00();
-    virtual void Destroy();                                 // slot 1
-    long RefCount;                                          // +0x04
-    void AddRef() { ++RefCount; }
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-template<class T> class CIVCountedPointer { public:
-    T* Object;
-    CIVCountedPointer() : Object(0) { }
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    ~CIVCountedPointer() { if (Object) Object->Release(); }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                Object->Release();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                Object->AddRef();
-        }
-        return *this;
-    }
-};
-enum EAppearanceMeshEffectPriority { MESH_EFFECT_PRIORITY_DEFAULT };
+// NGraphicAppearance::CTCGraphicAppearance::SetPMeshEffect(..) -- gives the mesh an effect on behalf of an owner, or takes it away when there is none; the things carried get it too when asked
+// Leaf: ?SetPMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXV?$CIVCountedPointer@VCEngineMeshEffect@@@@_N11W4EAppearanceMeshEffectPriority@2@PAX@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x004C0240, 485 bytes.
+// Callees: ClearMeshEffect 0x004BFE20, the operator[] of the map 0x004C5B90, the LowerBound of the component map 0x0040F020,
+// CTCCarrying::GetAllCarriedThings 0x006A2220, CThing::AddToRenderList 0x004C7AC0, itself for each thing carried.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCCARRYING_ALLCARRIED
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MESHEFFECT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_HIGHLIGHT
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCCarrying.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
 namespace NGraphicAppearance {
 
-class CTCGraphicAppearance { public:
-    struct CMeshEffectPriorityEntry {
-        CIVCountedPointer<CEngineMeshEffect> PEffect;       // +0x0
-        EAppearanceMeshEffectPriority        Priority;      // +0x4
-        bool                                 EffectsCarriedItems;   // +0x8
-        bool                                 EffectsWeapons;        // +0x9
-        bool                                 InheritedFromCarrier;  // +0xa
-        CMeshEffectPriorityEntry(const CIVCountedPointer<CEngineMeshEffect>& effect, EAppearanceMeshEffectPriority priority,
-                                 bool effectsCarriedItems, bool effectsWeapons, bool inheritedFromCarrier)
-            : Priority(priority), EffectsCarriedItems(effectsCarriedItems),
-              EffectsWeapons(effectsWeapons), InheritedFromCarrier(inheritedFromCarrier) { PEffect = effect; }
-    };
-
-    void*          __vftable;                               // +0x00 (CTCBase)
-    CThing*        ParentThing;                             // +0x04
-    unsigned char  _pad08[0x0c - 0x08];
-    // NF93 (q11437): the STLport map of stlport/fable_map.h (12 bytes: header node, count, comparator); its operator[] is the out-of-line
-    //   ??A?$map@PAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@..@std@@QAEAAU..@ABQAX@Z 0x004C5B90 (FableWin.pdb
-    //   0x01D131C0), declared only by the default fable_map.h branch. Was the local CMeshEffectMap stand-in.
-    std::map<void*, CMeshEffectPriorityEntry> MeshEffects;  // +0x0c
-    unsigned char  _pad18[0x58 - 0x18];
-    unsigned char  UpdatePrimitiveReasons;                  // +0x58
-    void ClearMeshEffect(void* owner);                      // 0x004BFE20
-    FABLE_FORCEINLINE bool ParentIsWeapon() const               // the parent in a named local (its register dies at the word load)
-    {
-        CThing* parent = ParentThing;
-        return parent->IsWeapon();
-    }
-    void SetPMeshEffect(CIVCountedPointer<CEngineMeshEffect> effect, bool effectsCarriedItems, bool effectsWeapons,
-                        bool inheritedFromCarrier, EAppearanceMeshEffectPriority priority, void* owner);
-};
-
-void CTCGraphicAppearance::SetPMeshEffect(CIVCountedPointer<CEngineMeshEffect> effect, bool effectsCarriedItems,
-                                          bool effectsWeapons, bool inheritedFromCarrier,
-                                          EAppearanceMeshEffectPriority priority, void* owner)
+// FableWin.pdb 0x01D07550: the constructor makes only the counted pointer; retail expands it here.
+inline CTCGraphicAppearance::CMeshEffectPriorityEntry::CMeshEffectPriorityEntry()
 {
-    if (effectsWeapons || !ParentIsWeapon()) {
-        if (!effect.Object)
+}
+
+void CTCGraphicAppearance::SetPMeshEffect(CIVCountedPointer<CEngineMeshEffect> effect, bool effects_carried_items, bool effects_weapons,
+                                          bool inherited_from_carrier, EAppearanceMeshEffectPriority priority, void* owner)
+{
+    if (effects_weapons || !ParentThing->HasTC(TCI_WEAPON)) {
+        if (effect.IsNull())
             ClearMeshEffect(owner);
-        MeshEffects[owner] = CMeshEffectPriorityEntry(effect, priority, effectsCarriedItems, effectsWeapons, inheritedFromCarrier);
+        CMeshEffectPriorityEntry entry;
+        entry.PEffect = effect;
+        entry.Priority = priority;
+        entry.EffectsCarriedItems = effects_carried_items;
+        entry.EffectsWeapons = effects_weapons;
+        entry.InheritedFromCarrier = inherited_from_carrier;
+        MeshEffects[owner] = entry;
     }
     CTCCarrying* carrying;
-    if (effectsCarriedItems && ParentThing->GetInterface(&carrying, 0x46)) {
+    if (effects_carried_items && ParentThing->GetTC(TCI_CARRYING, &carrying)) {
         std::vector<CThing*> carried;
         carrying->GetAllCarriedThings(carried);
-        for (unsigned int i = 0; i < carried.size(); ++i) {
+        for (unsigned long i = 0; i < carried.size(); ++i) {
             CThing* thing = carried[i];
             CTCGraphicAppearance* appearance;
-            if ((effectsWeapons || !thing->IsWeapon()) && thing->GetInterface(&appearance, 0x5b))
-                appearance->SetPMeshEffect(effect, effectsCarriedItems, effectsWeapons, true, priority, owner);
+            if ((effects_weapons || !thing->HasTC(TCI_WEAPON)) && thing->GetTC(TCI_GRAPHIC_APPEARANCE_NEW, &appearance))
+                appearance->SetPMeshEffect(effect, effects_carried_items, effects_weapons, true, priority, owner);
         }
     }
     ParentThing->AddToRenderList();

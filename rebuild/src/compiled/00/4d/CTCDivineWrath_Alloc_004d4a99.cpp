@@ -1,22 +1,15 @@
-#pragma optimize("s",on)
-// CTCDivineWrath::Alloc(CThing&) -- factory: new CTCDivineWrath(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4A99, oracle length 32 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0xc8 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCDivineWrath::CTCDivineWrath ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCDivineWrath) = 0xc8 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x0078ECD0 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
-class CThing;
+// CTCDivineWrath::Alloc(CThing& thing) -- the registry factory: a new CTCDivineWrath for `thing`, returned as its CTCBase
+// Leaf: ?Alloc@CTCDivineWrath@@SIPAVCTCBase@@AAVCThing@@@Z
+// Name: all three PDBs (public static __fastcall). Class: engine/CTCDivineWrath.h.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D4A99, 32 bytes: operator new(0xc8) 0x00BFEA1A, null-checked, then the constructor 0x0078ECD0.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCDivineWrath.h"
+#pragma optimize("s", on)
 
-class CTCDivineWrath { public:
-    unsigned char _body[0xc8];       // sizeof(CTCDivineWrath) = 0xc8
-    CTCDivineWrath(CThing& owner);                   // 0x0078ECD0 ??0CTCDivineWrath@@QAE@AAVCThing@@@Z (Ego_r / FableWin)
-};
-
-CTCDivineWrath* __fastcall CTCDivineWrath_Alloc(CThing* owner)
+CTCBase* FABLE_FASTCALL CTCDivineWrath::Alloc(CThing& thing)
 {
-    return new CTCDivineWrath(*owner);
+    return new CTCDivineWrath(thing);
 }

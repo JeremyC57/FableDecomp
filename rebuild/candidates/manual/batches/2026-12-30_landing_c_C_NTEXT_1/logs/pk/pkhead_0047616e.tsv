@@ -1,0 +1,4 @@
+# leaf ?erase@?$vector@VCQuickAccessItemButtonGuiDef@@V?$allocator@VCQuickAccessItemButtonGuiDef@@@std@@@std@@QAEPAVCQuickAccessItemButtonGuiDef@@PAV3@0@Z  source_a=yes  
+EQ	EQ	00450a3c	a	pickany	28	28	y	y	??$__destroy_aux@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$__destroy@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAVCQuickAccessItemButtonGuiDef@@0@Z

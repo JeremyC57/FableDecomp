@@ -41,6 +41,12 @@ class CEnginePrimitiveHandle;
 class CEnginePrimitivePrepareInfo;
 #endif
 class CTCInventoryQuests : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_GETQUESTPOSITIONANDREMOVEIT
+    // Opt-in (row 0x0061A2C0): all three PDBs, public. Declaration only: no layout change.
+public:
+    long GetQuestPositionAndRemoveIt(long quest_def_index);              // 0x0061A2C0
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_VT_CTCINVENTORYQUESTS
     // Opt-in of the row that stores the class table 0x012585B4: every virtual function as FableWin.pdb lists it for the class, and the constructor.

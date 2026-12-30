@@ -1,0 +1,39 @@
+address	name	evidence
+004048e0	CRGBColour::CRGBColour	FableWin.pdb and Ego_d.pdb
+0040e1e0	CPersistContext::GetDefaultVal<CCharString>	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0041e61b	ShowErrorMessage	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00434dc0	CDisplayEngine::ChangeTextureColourDepth	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00445ba0	CGamePlayerInterface::IsToggleSneak	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00445bb0	CGamePlayerInterface::IsToggleExpressionShift	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00445bc0	CGamePlayerInterface::IsRequireAttackButtonHeldForFlourish	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00450774	std::_Rb_tree<ECombatCreatureType, std::pair<const ECombatCreatureType, long>, std::_Select1st<std::pair<const ECombatCreatureType, long> >, std::less<ECombatCreatureType >, std::allocator<std::pair<const ECombatCreatureType, long> > >::_M_erase	STLport 4.6 member on the proven element types
+0045087c	std::_Rb_tree<EOpinionAttitudeType, std::pair<const EOpinionAttitudeType, bool>, std::_Select1st<std::pair<const EOpinionAttitudeType, bool> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<const EOpinionAttitudeType, bool> > >::_M_erase	STLport 4.6 member on the proven element types
+00450930	std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass >, std::less<EWeaponClass >, std::allocator<EWeaponClass > >::_M_erase	STLport 4.6 member on the proven element types
+0046b30c	std::vector<CAtmosBankEntry>::_M_insert_overflow	STLport 4.6 member on the proven element types
+0046bd11	std::uninitialized_fill_n<CMusicSetEntry *, unsigned int, CMusicSetEntry>	STLport 4.6 member on the proven element types
+0046c5f8	std::vector<CObjectFamilyEntry>::_M_insert_overflow	STLport 4.6 member on the proven element types
+00479c94	std::uninitialized_fill_n<CEngineLocalDetailLayerDef *, unsigned int, CEngineLocalDetailLayerDef>	STLport 4.6 member on the proven element types
+0047d6f2	CTCInGameMenu::IsSaveMenuReceivingInput	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00493503	std::allocator<CSubtitleRenderer::CEmbeddedHighlight>::allocate	STLport 4.6 member on the proven element types
+0049dbd0	CWorld::PopDontPopulateNextLoadedRegion	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+004ac0f0	std::vector<CIntelligentPointer<CThing> >::erase	STLport 4.6 member on the proven element types
+004e8bff	std::uninitialized_fill_n<CDefIndex *, unsigned int, CDefIndex>	STLport 4.6 member on the proven element types
+0051df60	CThingManager::AddToPhysicalList	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0051df70	CThingManager::AddToGameObjectList	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0051dff0	CThingManager::RemoveFromGameObjectList	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+00557840	NUISystem::CKeyRedefiner::ResetButtonCounts	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0056d5c0	std::_Rb_tree<NUISystem::CMenuEntry *, std::pair<NUISystem::CMenuEntry * const, NUISystem::CComponent *>, std::_Select1st<std::pair<NUISystem::CMenuEntry * const, NUISystem::CComponent *> >, std::less<NUISystem::CMenuEntry * >, std::allocator<std::pair<NUISystem::CMenuEntry * const, NUISystem::CComponent *> > >::_M_insert	STLport 4.6 member on the proven element types
+0056dab0	std::pair<const long, std::vector<NUISystem::CMenuEntry *> >::pair<long, std::vector<NUISystem::CMenuEntry *> >	STLport 4.6 member on the proven element types
+0057a5a5	CTCHeroStats::ResetDeathRecoverMarkerNameToDefault	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0057a5b6	CTCHeroStats::ResetWhetherToFailQuestOnDeathToDefault	Ego_r.pdb, FableWin.pdb and Ego_d.pdb
+0057eff0	std::allocator<CHeroMarriageInfo>::allocate	STLport 4.6 member on the proven element types
+0057f929	std::__copy_ptrs<CHeroMarriageInfo *, CHeroMarriageInfo *>	STLport 4.6 member on the proven element types
+0057feb1	std::_Rb_tree<void *, std::pair<void * const, float>, std::_Select1st<std::pair<void * const, float> >, std::less<void * >, std::allocator<std::pair<void * const, float> > >::_M_lower_bound	STLport 4.6 member on the proven element types
+00592d0a	std::__copy_ptrs<CTCInventory::CContextSensitiveItem *, CTCInventory::CContextSensitiveItem *>	STLport 4.6 member on the proven element types
+00592d68	std::__copy_ptrs<CFadeInFadeOutBase *, CFadeInFadeOutBase *>	STLport 4.6 member on the proven element types
+005ba81b	std::__copy_ptrs<std::pair<EClothingSuitPart, NUISystem::CComponent *> *, std::pair<EClothingSuitPart, NUISystem::CComponent *> *>	STLport 4.6 member on the proven element types
+005bac98	std::_Rb_tree<long, std::pair<const long, CEnginePrimitiveHandle>, std::_Select1st<std::pair<const long, CEnginePrimitiveHandle> >, std::less<long >, std::allocator<std::pair<const long, CEnginePrimitiveHandle> > >::_M_lower_bound	STLport 4.6 member on the proven element types
+005bad11	std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart >, std::less<EClothingSuitPart >, std::allocator<EClothingSuitPart > >::_M_lower_bound	STLport 4.6 member on the proven element types
+005bad36	std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart >, std::less<EClothingSuitPart >, std::allocator<EClothingSuitPart > >::_M_upper_bound	STLport 4.6 member on the proven element types
+0082c920	std::list<CMiniMapDisplay::CMarkerInfo>::insert	STLport 4.6 member on the proven element types
+00b288c0	CEngineComponentParams::CEngineComponentParams	FableWin.pdb and Ego_d.pdb

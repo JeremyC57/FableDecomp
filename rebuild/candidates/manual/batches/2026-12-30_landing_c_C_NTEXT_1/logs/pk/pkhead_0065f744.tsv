@@ -1,0 +1,16 @@
+# leaf ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z  source_a=yes  
+NEQ	NEQ	0041c780	b	pickany	14	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NEQ	NEQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+NEQ	NEQ	0041c7c0	b	pickany	21	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NEQ	NEQ	0048bc40	a,b,c	pickany	25	36	y	y	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTypeFlags@CThing@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?StatGetTypeFlags@CThingAICreature@@SIKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QBEABQAVCClass@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0065da97	a,b,c	pickany	147	147	y	y	??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThingAICreature@@PAV1@0@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QBE?AU?$_List_iterator@PAVCClass@@U?$_Const_traits@PAVCClass@@@std@@@2@XZ

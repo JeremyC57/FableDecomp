@@ -1,55 +1,27 @@
-#include <cstdio>
-
-struct CThingMapManager {
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CThingMapManager* g_last_dtor = 0;
-
-void __fastcall CThingMapManager_dtor(CThingMapManager* manager)
-{
-    g_last_dtor = manager;
-    manager->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CThingMapManager_scalar_deleting_destructor(CThingMapManager* manager, int edx_unused, unsigned int flags)
-{
-    CThingMapManager_dtor(manager);
-    if (flags & 1)
-        operator delete(manager);
-    return manager;
-}
-
+// Behaviour test for 0x0051A080: NThingMap::CThingMapManager::`scalar deleting destructor'(unsigned int) -- the destructor, then operator delete when bit 0 is set
+// The other bits do not count; the object is returned.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??0CBaseClassNonCopyable@@IAE@XZ=_Unused")
+extern "C" void* __fastcall Function(void* self, void*, unsigned int flags);
+#pragma comment(linker, "/alternatename:@Function@12=??_GCThingMapManager@NThingMap@@UAEPAXI@Z")
+static long g_object;
+void operator delete(void* block) { CHECK(block == &g_object); Log("delete"); }
+extern "C" void __fastcall Destroy(void* self) { CHECK(self == &g_object); Log("destroy"); }
+#pragma comment(linker, "/alternatename:??1CThingMapManager@NThingMap@@UAE@XZ=@Destroy@4")
 int main()
 {
-    CThingMapManager a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CThingMapManager_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CThingMapManager b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CThingMapManager_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_0051a080_TEST PASS\n");
-    return 0;
+    char* const level = Here();
+    static const unsigned int flags[] = { 0, 1, 2, 3, 0xFFFFFFFE, 0xFFFFFFFF }; for (int i = 0; i < 6; ++i) { CHECK((Dirty(), Function(&g_object, 0, flags[i])) == &g_object); EXPECT(flags[i] & 1 ? "destroy delete " : "destroy "); }
+    CHECK(Here() == level);
+    printf(g_fails ? "0051a080_TEST FAIL\n" : "CLandscapeBackgroundPatch_0051a080_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

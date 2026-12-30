@@ -1,39 +1,32 @@
-// std::__copy<CContextSensitiveItem*, CContextSensitiveItem*, int>(first, last, result, const random_access_iterator_tag&, int*) -- counted forward copy of 12-byte context-sensitive item records
-// Leaf: __copy
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0059266B, 45 bytes, `ret 0Ch` (`/Gr` `__fastcall`: first in ecx, last in edx;
-// result, the empty tag reference and the null distance pointer on the stack; returns the advanced result).
-// Callers: the `__copy_aux`/copy forwarder 0x00592D0A (no callers of its own) and vector<CTCInventory::
-// CContextSensitiveItem>::erase(iterator) @ 0x0059310D (`copy(position + 1, _M_finish, position)`), which the landed
-// RemoveContextSensitivePreferredItem 0x005829CD calls on the static list @ 0x013B8B40.
-// Label: the catalog "_Move<CMusicSetEntry*,CMusicSetEntry*>" is a propagated Dinkumware spelling of a byte-identical
-// body: here it is STLport 4.x `__copy` for random-access iterators over the 12-byte PDB record
-// CTCInventory::CContextSensitiveItem {ThingDefIndex, ButtonIndex, Priority}.
-// Shape: the element count `last - first` is computed once (`sub ; push 0Ch ; cdq ; pop esi ; idiv`), each pass
-// copies one record with three `movsd` while the result slot itself is advanced in memory (`add [esp+0Ch],0Ch`) and
-// re-read at the end. Size TU: `#pragma optimize("s", on)`, frameless.
+// std::__copy(CTCInventory::CContextSensitiveItem* first, last, result, random access) -- assigns the items one by one
+// Leaf: ??$__copy@PAVCContextSensitiveItem@CTCInventory@@PAV12@H@std@@YIPAVCContextSensitiveItem@CTCInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+// Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0059266B, 45 bytes.
+// Body: the shared template of stlport/fable_containers.h, instantiated on the proven types. Callers: the __copy_ptrs of the
+// same type 0x00592D0A and vector<CContextSensitiveItem>::erase 0x0059310D.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
 #pragma optimize("s", on)
-
-struct CContextSensitiveItem {                       // CTCInventory::CContextSensitiveItem, 12 bytes (Ego_r.pdb)
-    long ThingDefIndex;                              // +0x00
-    long ButtonIndex;                                // +0x04
-    long Priority;                                   // +0x08
-};
-
-namespace std {
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
-                              const random_access_iterator_tag&, _Distance*)
-{
-    for (_Distance __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
-}
-
-template CContextSensitiveItem* __fastcall __copy(CContextSensitiveItem*, CContextSensitiveItem*, CContextSensitiveItem*,
-                                                  const random_access_iterator_tag&, int*);
-}
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CRGBColour.h"
+#include "engine/CDefPointer.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CTCInventory.h"
+template CTCInventory::CContextSensitiveItem* __fastcall std::__copy(CTCInventory::CContextSensitiveItem*, CTCInventory::CContextSensitiveItem*, CTCInventory::CContextSensitiveItem*, const std::random_access_iterator_tag&, int*);

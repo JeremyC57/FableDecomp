@@ -1,12 +1,15 @@
-// CNetworkClient::Update @ 0x004ae9d0  (__fastcall, ret 0xc)
-// Leaf: ?CNetworkClient_Update@@YIXPAUCNetworkClient@@PAXHHH@Z
+// CNetworkClient::Update(long, unsigned long, unsigned long) -- a local game takes over the frame number and the two checksums
+// Leaf: ?Update@CNetworkClient@@QAEXJKK@Z
+// Name: all three PDBs.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004AE9D0, 43 bytes.
+#define FABLE_RETAIL_CNETWORKCLIENT_UPDATE
+#include "engine/CNetworkClient.h"
 
-#include "engine/CNetworkClient.h"  // retyped onto the PDB layout; byte parity re-verified
-void __fastcall CNetworkClient_Update(CNetworkClient *client, void * /*edx*/, int a, int b, int c)
+void CNetworkClient::Update(long frame, unsigned long checksum1, unsigned long checksum2)
 {
-    if (client->LocalGame) {
-        client->LocalFrame = a;
-        client->Checksum1 = b;
-        client->Checksum2 = c;
+    if (LocalGame) {
+        LocalFrame = frame;
+        Checksum1 = checksum1;
+        Checksum2 = checksum2;
     }
 }

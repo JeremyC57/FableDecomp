@@ -1,0 +1,5 @@
+# leaf ??0CThingMapManager@NThingMap@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CLongSetBase@@QAE@XZ
+EQ	EQ	005157f0	b	pickany	54	54	n	n	??0CLongSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@VCThingMapInfo@CThingMapManager@NThingMap@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CArray@PAVCThingMapInfo@CThingMapManager@NThingMap@@@@QAE@XZ

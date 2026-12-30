@@ -1,0 +1,8 @@
+# leaf ?_M_upper_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_M_root@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@IBEAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_left@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_right@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??R?$less@W4EClothingSuitPart@@@std@@QBE_NABW4EClothingSuitPart@@0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_value@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIAAW4EClothingSuitPart@@PAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??R?$_Identity@W4EClothingSuitPart@@@std@@QBEABW4EClothingSuitPart@@ABW42@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?_S_key@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@KIABW4EClothingSuitPart@@PAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@@Z

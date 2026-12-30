@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+0052c610.obj : error LNK2005: "public: __thiscall CThingManager::CThingManager(class CMainGameComponent const &,class CGameDefinitionManager const &,class CWorld &,class CPlayerManager &,class CNavigatorManager &,unsigned long *,unsigned long,unsigned long,unsigned long)" (??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCNavigatorManager@@PAKKKK@Z) already defined in 00523540.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NTEXT_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

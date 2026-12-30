@@ -39,6 +39,10 @@ protected:
     std::set<long> ActiveGameMaps;
     long NoThings;
     C2DExtentsI Dimensions;
+#ifdef FABLE_RETAIL_CTHINGMAPMANAGER_REMOVEMAPWHONODEFROMCELL
+    // Opt-in (rows 0x00637980, 0x00637A10): all three PDBs, protected. Declaration only: no layout change.
+    void RemoveMapwhoNodeFromCell(CThingMapCell& cell, CMapwhoNode& node);   // 0x00637980
+#endif
     unsigned char GetThingMapwhoLevel(float radius) const;
     const CThingMapInfo* PeekMapInfoAt(const C2DCoordI&) const;
     void InitPos(const C2DCoordI&,CMapCellPosInfo&,long) const;

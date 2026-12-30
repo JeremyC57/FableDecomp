@@ -1,17 +1,16 @@
-#include "rebuild_abi.h"
+// CSoundThemeDef::Copy(const CDefClassBase* other) -- a copy of the other sound theme definition
+// Leaf: ?Copy@CSoundThemeDef@@UAEXPBVCDefClassBase@@@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x0045C549, 5 bytes.
+// A jump to CSoundThemeDef::operator= 0x0045C54E.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_PASS22
+#define FABLE_RETAIL_CSOUNDTHEMEDEF_COPY
+#include "fable_string.h"
+#include "engine/CSoundThemeDef.h"
 
-// 0x0045c549 CSoundThemeDef::Copy — a 5-byte incremental-linker style tail-call thunk:
-//   e9 <rel32>   ->   jmp <target>
-// The target is relocation-masked, so any plausible extern callee byte-matches.
-// Model the this-only member as a free __fastcall(objptr, arg).
-
-class CSoundThemeDef;
-
-// The real implementation this thunk tail-jumps to (relocation-masked target).
-extern void __fastcall CSoundThemeDef_Copy_impl(CSoundThemeDef* thisptr, void* src);
-
-void __fastcall CSoundThemeDef_Copy(CSoundThemeDef* thisptr, void* src)
+void CSoundThemeDef::Copy(const CDefClassBase* other)
 {
-    // Pure tail call -> compiles to `jmp CSoundThemeDef_Copy_impl` (e9 rel32).
-    CSoundThemeDef_Copy_impl(thisptr, src);
+    *this = *(const CSoundThemeDef*)other;
 }

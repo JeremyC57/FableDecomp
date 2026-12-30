@@ -1,75 +1,26 @@
+// Behaviour test for 0x005BAD11: std::_Rb_tree<EClothingSuitPart, EClothingSuitPart>::_M_lower_bound(key) const -- the first node whose key is not less
+// Every shape of a tree of seven places, every key round it, against a walk from left to right; the head when there is none.
 #include <stdio.h>
-
-struct RBNode {
-    char pad[8];
-    RBNode* left;
-    RBNode* right;
-    int key;
-};
-struct RBTree { RBNode* head; };
-
-RBNode* __fastcall RBTree_FindLE_Reverse(RBTree* self, void* /*edx*/, int* pkey)
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void* __fastcall Function(const void* self, void*, const long* key);
+#pragma comment(linker, "/alternatename:@Function@12=?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z")
+struct Node { long color; Node *parent, *left, *right; long key; };
+int main()
 {
-    RBNode* header = self->head;
-    RBNode* result = header;
-    RBNode* cur = *(RBNode**)((char*)header + 4);
-    if (cur != 0) {
-        int key = *pkey;
-        do {
-            if (cur->key >= key) {
-                result = cur;
-                cur = cur->left;
-            } else {
-                cur = cur->right;
-            }
-        } while (cur != 0);
+    char* const level = Here();
+    for (int shape = 0; shape < 128; ++shape) {
+        if ((shape & 14) && !(shape & 1)) continue; Node head, node[7]; struct { Node* head; long count; } tree = { &head, 0 }; static const int order[] = { 3, 1, 5, 0, 2, 4, 6 }; int i; bool there[7];
+        for (i = 0; i < 7; ++i) there[i] = (shape >> i & 1) && (!i || there[(i - 1) / 2]); if (!there[0] && shape) continue;
+        for (i = 0; i < 7; ++i) { node[i].key = (long)(order[i] * 2 - 5 + 0); node[i].left = i < 3 && there[2 * i + 1] ? &node[2 * i + 1] : 0; node[i].right = i < 3 && there[2 * i + 2] ? &node[2 * i + 2] : 0; }
+        head.parent = there[0] ? &node[0] : 0; head.left = head.right = 0; head.key = 0;
+        for (int step = -7; step <= 9; ++step) { const long key = (long)(step + 0); void* want = &head; for (int place = 6; place >= 0; --place) for (i = 0; i < 7; ++i) if (order[i] == place && there[i] && node[i].key >= key) want = &node[i]; CHECK((Dirty(), Function(&tree, 0, &key)) == want); }
     }
-    return result;
-}
-
-static RBNode* mknode(int k) {
-    RBNode* n = new RBNode();
-    n->left = 0; n->right = 0; n->key = k;
-    return n;
-}
-
-static RBNode* call_find(RBTree* t, int* pkey) {
-    RBNode* r;
-    __asm {
-        mov  ecx, t
-        mov  eax, pkey
-        push eax
-        call RBTree_FindLE_Reverse
-        mov  r, eax
-    }
-    return r;
-}
-
-int main() {
-    RBNode* n50 = mknode(50);
-    RBNode* n30 = mknode(30);
-    RBNode* n70 = mknode(70);
-    RBNode* n20 = mknode(20);
-    RBNode* n40 = mknode(40);
-    n50->left = n30; n50->right = n70;
-    n30->left = n20; n30->right = n40;
-
-    RBNode* header = new RBNode();
-    header->left = 0; header->right = 0; header->key = 0;
-    *(RBNode**)((char*)header + 4) = n50;
-
-    RBTree tree; tree.head = header;
-
-    int k;
-    k = 35; if (RBTree_FindLE_Reverse(&tree, 0, &k) != n40) { printf("FAIL a\n"); return 1; }
-    k = 30; if (RBTree_FindLE_Reverse(&tree, 0, &k) != n30) { printf("FAIL b\n"); return 1; }
-    k = 50; if (RBTree_FindLE_Reverse(&tree, 0, &k) != n50) { printf("FAIL c\n"); return 1; }
-    k = 15; if (RBTree_FindLE_Reverse(&tree, 0, &k) != n20) { printf("FAIL d\n"); return 1; }
-    k = 100; if (RBTree_FindLE_Reverse(&tree, 0, &k) != header) { printf("FAIL e\n"); return 1; }
-    k = 65; if (RBTree_FindLE_Reverse(&tree, 0, &k) != n70) { printf("FAIL f\n"); return 1; }
-
-    k = 40; if (call_find(&tree, &k) != n40) { printf("FAIL shim\n"); return 1; }
-
-    printf("OK_0x005bad11\n");
-    return 0;
+    CHECK(Here() == level);
+    printf(g_fails ? "005bad11_TEST FAIL\n" : "OK_0x005bad11\n");
+    return g_fails ? 1 : 0;
 }

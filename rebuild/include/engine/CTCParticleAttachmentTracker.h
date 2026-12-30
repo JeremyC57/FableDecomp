@@ -9,6 +9,10 @@ class CTCParticleAttachmentTracker : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_PARTICLE_ATTACHMENT_TRACKER; }
     void SetParticleAsAttached(CThing&);
+#ifdef FABLE_RETAIL_CTCPARTICLEATTACHMENTTRACKER_UPDATEATTACHEDPARTICLES
+    // Opt-in (row 0x00703590): all three PDBs, public. Declaration only: no layout change.
+    void UpdateAttachedParticles(float time);                        // 0x0071A9C0
+#endif
 private:
     std::list<CIntelligentPointer<CThing> > AttachedParticles;
 #ifdef FABLE_RETAIL_VT_CTCPARTICLEATTACHMENTTRACKER

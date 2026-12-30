@@ -1,0 +1,16 @@
+# leaf ?_M_insert_overflow@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXPAVCAtmosBankEntry@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?_M_set@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXPAVCAtmosBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCAtmosBankEntry@@@std@@QAEPAVCAtmosBankEntry@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?deallocate@?$allocator@VCAtmosBankEntry@@@std@@QAEXPAVCAtmosBankEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$_Construct@VCAtmosBankEntry@@V1@@std@@YAXPAVCAtmosBankEntry@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_fill_n@PAVCAtmosBankEntry@@IV1@@std@@YAPAVCAtmosBankEntry@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PAVCAtmosBankEntry@@PAV1@@std@@YAPAVCAtmosBankEntry@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCAtmosBankEntry@@V1@@std@@YAXPAVCAtmosBankEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCAtmosBankEntry@@@std@@YAXPAVCAtmosBankEntry@@0@Z
+EQ	EQ	00460d67	b,c	pickany	14	14	n	n	?_M_clear@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXXZ

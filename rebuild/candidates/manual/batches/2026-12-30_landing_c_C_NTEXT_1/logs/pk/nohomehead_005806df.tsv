@@ -1,0 +1,5 @@
+?_M_clear@?$vector@VCHeroMarriageInfo@@@std@@QAEXXZ
+?_M_set@?$vector@VCHeroMarriageInfo@@@std@@QAEXPAVCHeroMarriageInfo@@00@Z
+?capacity@?$vector@VCHeroMarriageInfo@@@std@@QBEIXZ
+?deallocate@?$allocator@VCHeroMarriageInfo@@@std@@QAEXPAVCHeroMarriageInfo@@I@Z
+?size@?$vector@VCHeroMarriageInfo@@@std@@QBEIXZ

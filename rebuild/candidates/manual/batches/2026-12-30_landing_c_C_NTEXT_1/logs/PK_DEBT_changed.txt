@@ -1,0 +1,6 @@
+004bd200 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+004c0240 no-home debt copy changed: ??1?$CIVCountedPointer@VCEngineMeshEffect@@@@QAE@XZ
+004c0240 no-home debt copy changed: ??1CMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@QAE@XZ
+0065f744 no-home debt copy changed: ??0C3DVector@@QAE@MMM@Z
+0065f744 no-home debt copy changed: ??GC3DVector@@QBE?BV0@ABV0@@Z
+0065f744 no-home debt copy changed: ?StatGetTypeFlags@CThingAICreature@@SIKXZ

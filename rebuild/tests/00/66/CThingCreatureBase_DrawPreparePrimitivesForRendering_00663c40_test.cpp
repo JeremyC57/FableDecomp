@@ -67,7 +67,7 @@ struct Thing {
 };
 
 static float g_primitiveDrawDistanceScale;
-static bool g_ShowWeaponTrails;
+static bool GDrawWeaponTrails;
 
 static bool DistanceSmallerThan(const Vec& a, const Vec& b, float distance)
 {
@@ -85,7 +85,7 @@ static bool DrawPreparePrimitivesForRendering(Thing& t)
         float distance = t.FadeDistance * (g_primitiveDrawDistanceScale + 1.0f);
         if (DistanceSmallerThan(t.LODCentre, t.Pos, distance)) {
             Log(A_APPEARANCE_DRAW);
-            if (g_ShowWeaponTrails) {
+            if (GDrawWeaponTrails) {
                 if (t.HasTC(TC_WEAPON_TRAIL) && t.GetTC(TC_WEAPON_TRAIL) >= 0)
                     Log(A_WEAPON_TRAILS);
                 if (t.HasTC(TC_CREATURE_HIT_NOTIFICATION) && t.GetTC(TC_CREATURE_HIT_NOTIFICATION) >= 0)
@@ -138,7 +138,7 @@ int main()
     Thing t;
     int fails = 0;
     g_primitiveDrawDistanceScale = 0.0f;
-    g_ShowWeaponTrails = true;
+    GDrawWeaponTrails = true;
 
     // physical pass false: the fly-on-spline TC still prepares, then false
     Reset(t);
@@ -166,9 +166,9 @@ int main()
     Reset(t);
     t.AddTC(TC_WEAPON_TRAIL, 4);
     t.AddTC(TC_CREATURE_HIT_NOTIFICATION, 3);
-    g_ShowWeaponTrails = false;
+    GDrawWeaponTrails = false;
     { int e[] = { A_APPEARANCE_DRAW }; if (!DrawPreparePrimitivesForRendering(t) || !Expect(e, 1)) ++fails; }
-    g_ShowWeaponTrails = true;
+    GDrawWeaponTrails = true;
 
     // out of range (distance 5 vs fade 10 * (scale -0.6 + 1) = 4): clear appearance and emote icon
     Reset(t);

@@ -1,25 +1,16 @@
-#pragma optimize("s",on)
-// CForwarder_00592d68::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x005926CE with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592D68, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x005926CE together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
+// std::__copy_ptrs(CFadeInFadeOutBase* first, last, result, __false_type) -- passes the range to std::__copy 0x005926CE
+// Leaf: ??$__copy_ptrs@PAVCFadeInFadeOutBase@@PAV1@@std@@YIPAVCFadeInFadeOutBase@@PAV1@00ABU__false_type@0@@Z
+// Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00592D68, 21 bytes.
+// Body: the shared template of stlport/fable_containers.h, instantiated on the proven types. The callee is only declared.
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#include "engine/CFadeInFadeOutBase.h"
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#include "stlport/fable_containers.h"
 
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00592d68 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x005926CE
-    void* Forward_CForwarder_00592d68(void* first, void* unused);
-};
-
-void* CForwarder_00592d68::Forward_CForwarder_00592d68(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
+namespace std {
+template <> CFadeInFadeOutBase* FABLE_FASTCALL __copy<CFadeInFadeOutBase*, CFadeInFadeOutBase*, int>(CFadeInFadeOutBase*, CFadeInFadeOutBase*, CFadeInFadeOutBase*, const random_access_iterator_tag&, int*);
+template CFadeInFadeOutBase* FABLE_FASTCALL __copy_ptrs<CFadeInFadeOutBase*, CFadeInFadeOutBase*>(CFadeInFadeOutBase*, CFadeInFadeOutBase*, CFadeInFadeOutBase*, const __false_type&);
 }

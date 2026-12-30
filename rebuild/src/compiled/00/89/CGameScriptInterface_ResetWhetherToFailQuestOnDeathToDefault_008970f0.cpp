@@ -1,44 +1,36 @@
+// CGameScriptInterface::ResetWhetherToFailQuestOnDeathToDefault() const -- a death of the live hero fails the quest again
 // Leaf: ?ResetWhetherToFailQuestOnDeathToDefault@CGameScriptInterface@@UBEXXZ
-// CGameScriptInterface::ResetWhetherToFailQuestOnDeathToDefault
-// Plan phase 5 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members root/header are the header CArray base's begin() / end() (STLport vector start +0 / finish +4).
-// __fastcall, void, 1 param (this)
-
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x008970F0, 84 bytes.
+// Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::GetPControlledCreature 0x00487DC0, the LowerBound of the component map 0x0040F020,
+// CTCHeroStats::ResetWhetherToFailQuestOnDeathToDefault 0x0057A5B6.
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"  // retyped onto the PDB layout; byte parity re-verified
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef std::pair<ETCInterfaceType, CTCBase*> MapNode;
-
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > Map;
-
-class CThingPlayerCreature;
-class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };   // 0x00487DC0
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_BRIBE
+#define FABLE_RETAIL_CTCHEROSTATS_RESETDEATHDEFAULTS
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
 #include "engine/CPlayerManager.h"
- /* 0x00449970 CPlayerManager::GetMainPlayer (Ego_r 0x004450F0) */
-extern void __fastcall Consume(void* value);
-
+#include "engine/CTCHeroStats.h"
+#include "engine/CGameScriptInterface.h"
 
 void CGameScriptInterface::ResetWhetherToFailQuestOnDeathToDefault() const
 {
-    CGameScriptInterface* self = const_cast<CGameScriptInterface*>(this);
-    CPlayer* a = (&((CPlayerManager*)self->PlayerManager)->GetMainPlayer());
-    unsigned char* eax = (unsigned char*)a->GetPControlledCreature();
-    if (!eax) return;
-    if (eax[0x91] & 0x1) return;
-    if (!(eax[0x20] & 0x10)) return;
-
-    Map* map = (Map*)((char*)eax + 0x44);
-    ETCInterfaceType key = (ETCInterfaceType)(4);
-    MapNode* node = map->LowerBound(key);
-    MapNode* endNode = map->end();
-    MapNode* sel;
-    if (node == endNode) sel = endNode;
-    else if (node->first <= 4) sel = node;
-    else sel = endNode;
-    Consume(((void*)sel->second));
+    CThingPlayerCreature* hero = PlayerManager->GetMainPlayer().GetPControlledCreature();
+    if (hero && !hero->IsDead()) {
+        CTCHeroStats* stats;
+        if (hero->GetTC(TCI_HERO_STATS, &stats))
+            stats->ResetWhetherToFailQuestOnDeathToDefault();
+    }
 }
-// Flatten route (flatten_pilot v4, NF324): CGameScriptInterface_ResetWhetherToFailQuestOnDeathToDefault -> CGameScriptInterface::ResetWhetherToFailQuestOnDeathToDefault, the RTTI-placed PDB member; class model: engine/CGameScriptInterface.h under FABLE_RETAIL_NSCRIPT.

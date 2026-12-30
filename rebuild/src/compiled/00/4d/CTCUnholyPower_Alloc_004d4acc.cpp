@@ -1,22 +1,17 @@
-#pragma optimize("s",on)
-// CTCUnholyPower::Alloc(CThing&) -- factory: new CTCUnholyPower(owner)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4ACC, oracle length 32 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0xd0 ; mov esi,ecx ; call operator new ; test eax,eax ; pop ecx ; je N ; push esi ; mov ecx,eax ; call CTCUnholyPower::CTCUnholyPower ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A __fastcall factory: allocates sizeof(CTCUnholyPower) = 0xd0 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the constructor @ 0x007941D0 on it with the
-// argument, returning the new object (or null). One of 338 bodies of this shape; the class
-// is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
-class CThing;
+// CTCUnholyPower::Alloc(CThing& thing) -- the registry factory: a new CTCUnholyPower for `thing`, returned as its CTCBase
+// Leaf: ?Alloc@CTCUnholyPower@@SIPAVCTCBase@@AAVCThing@@@Z
+// Name: all three PDBs (public static __fastcall). Class: engine/CTCUnholyPower.h.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D4ACC, 32 bytes: operator new(0xd0) 0x00BFEA1A, null-checked, then the constructor 0x007941D0.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCUnholyPower.h"
+#pragma optimize("s", on)
 
-class CTCUnholyPower { public:
-    unsigned char _body[0xd0];       // sizeof(CTCUnholyPower) = 0xd0
-    CTCUnholyPower(CThing& owner);                   // 0x007941D0
-};
-
-CTCUnholyPower* __fastcall CTCUnholyPower_Alloc(CThing* owner)
+CTCBase* FABLE_FASTCALL CTCUnholyPower::Alloc(CThing& thing)
 {
-    return new CTCUnholyPower(*owner);
+    return new CTCUnholyPower(thing);
 }

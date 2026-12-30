@@ -1,0 +1,6 @@
+?AddSLONG@CGameEvent@@QAEXJ@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetPlayerManager@CMainGameComponent@@QAEAAVCPlayerManager@@XZ
+?GetPlayerNumber@CThing@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?SetPlayer@CGameEvent@@QAEXJ@Z

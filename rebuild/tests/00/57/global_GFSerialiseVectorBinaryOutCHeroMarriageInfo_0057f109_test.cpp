@@ -1,44 +1,26 @@
-// Behaviour test for 0x0057F109 GFSerialiseVectorBinaryOut<CHeroMarriageInfo>: the count first, then each record in
-// order through the traits writer (two 64-bit UIDs, the state, the flag).
-#include <cstdio>
-
-class CHeroMarriageInfo { public: unsigned long long WifeUID; unsigned long long MaritalHomeUID; int State; bool GayMarriage; };
-struct Stream {
-    unsigned long long log[64]; int n;
-    void WriteLong(int v) { log[n++] = (unsigned long long)(unsigned int)v; }
-    void WriteUInt64(unsigned long long v) { log[n++] = v; }
-    void WriteEBOOL(bool v) { log[n++] = v ? 1 : 0; }
-};
-struct Traits {
-    CHeroMarriageInfo DefaultVal;
-    void TransferBinaryOut(Stream* s, const CHeroMarriageInfo* v)
-    {
-        s->WriteUInt64(v->WifeUID); s->WriteUInt64(v->MaritalHomeUID); s->WriteLong(v->State); s->WriteEBOOL(v->GayMarriage);
-    }
-};
-struct Vec { CHeroMarriageInfo* start; CHeroMarriageInfo* finish; unsigned int size() const { return (unsigned int)(finish - start); } };
-
-static void SerialiseOut(Stream& stream, Vec& value)
-{
-    Traits traits;
-    int count = (int)value.size();
-    stream.WriteLong(count);
-    for (int i = 0; i < count; ++i)
-        traits.TransferBinaryOut(&stream, &value.start[i]);
-}
-
+// Behaviour test for 0x0057F109: GFSerialiseVectorBinaryOut<CHeroMarriageInfo> -- the number of marriages, then each through the traits
+// Vectors of 0 to 6 elements of 24 bytes.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static void Dirty() { static unsigned int seed; unsigned char waste[4096]; seed = seed * 69069 + 1; memset(waste, seed >> 16 & 1 ? 0 : 0xA5, sizeof waste); }      // what lies on the stack before the call: 0xA5 or 0
+static char* Here() { char here; return &here; }                                                                                     // the height of the stack
+extern "C" void __fastcall Function(void* stream, void* vector);
+#pragma comment(linker, "/alternatename:@Function@8=??$GFSerialiseVectorBinaryOut@VCHeroMarriageInfo@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@Z")
+static unsigned char g_values[7][24]; static long g_stream, g_length; static int g_next;
+extern "C" void __fastcall Long(void* self, void*, long value) { CHECK(self == &g_stream && value == g_length && g_next == 0); Log("long"); }
+extern "C" void __fastcall Element(void* self, void*, void* stream, const void* value) { CHECK(stream == &g_stream && g_next < g_length && value == g_values[g_next]); ++g_next; }
+#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=@Long@12")
+#pragma comment(linker, "/alternatename:?TransferBinaryOut@?$CPersistTraits@VCHeroMarriageInfo@@@@QAEXAAVCDataOutputStream@@ABVCHeroMarriageInfo@@@Z=@Element@16")
 int main()
 {
-    CHeroMarriageInfo m[2] = { { 0x1111000022220000ull, 7, 1, false }, { 42, 0x99ull << 40, 2, true } };
-    Vec v = { m, m + 2 };
-    Stream s; s.n = 0;
-    SerialiseOut(s, v);
-    bool ok = s.n == 9 && s.log[0] == 2 && s.log[1] == 0x1111000022220000ull && s.log[2] == 7 && s.log[3] == 1 &&
-              s.log[4] == 0 && s.log[5] == 42 && s.log[6] == (0x99ull << 40) && s.log[7] == 2 && s.log[8] == 1;
-    Vec e = { m, m };
-    Stream t; t.n = 0;
-    SerialiseOut(t, e);
-    ok = ok && t.n == 1 && t.log[0] == 0;
-    std::printf(ok ? "0057f109_TEST PASS\n" : "0057f109_TEST FAIL\n");
-    return ok ? 0 : 1;
+    char* const level = Here();
+    for (g_length = 0; g_length < 7; ++g_length) { void* vector[3] = { g_values, g_values + g_length, g_values + 7 }; g_next = 0; (Dirty(), Function(&g_stream, vector)); EXPECT("long "); CHECK(g_next == g_length); }
+    CHECK(Here() == level);
+    printf(g_fails ? "0057f109_TEST FAIL\n" : "0057f109_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

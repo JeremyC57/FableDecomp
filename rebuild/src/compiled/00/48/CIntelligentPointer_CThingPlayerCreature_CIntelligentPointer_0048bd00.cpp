@@ -1,20 +1,11 @@
-// CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer(T* item) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
-// Leaf: ??0?$CIntelligentPointer@
-// Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/48/CIntelligentPointer_CIntelligentPointer_0048bd00.cpp: the constructor stores vtable 0x01231C4C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingPlayerCreature@@@@` = CIntelligentPointer<CThingPlayerCreature>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0048BD00, 32 bytes.
-#include <stddef.h>
-class CBaseObject;
+// CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer(CThingPlayerCreature* item) -- a pointer to the item
+// Leaf: ??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@PAVCThingPlayerCreature@@@Z
+// Name: all three PDBs. Retail: Fable.exe (TLC, VC7.1) @ 0x0048BD00, 32 bytes.
+// The class table 0x01231C4C it stores names CIntelligentPointer<CThingPlayerCreature> in its RTTI. Callees: the base constructor 0x00A01B10, SetPItem
+// 0x00A01B90.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+#include "engine/CIntelligentPointer.h"
+
 class CThingPlayerCreature;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-public:
-    void SetPItem(CBaseObject*);   // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();                                  // this instantiation's own vtable
-    CIntelligentPointer(T* item);
-};
-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-template class CIntelligentPointer<CThingPlayerCreature>;
+template CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer(CThingPlayerCreature*);

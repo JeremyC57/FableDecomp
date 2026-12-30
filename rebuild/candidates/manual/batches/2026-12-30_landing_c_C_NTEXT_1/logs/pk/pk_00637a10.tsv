@@ -1,0 +1,6 @@
+# leaf ?RemoveThing@CThingMapManager@NThingMap@@QAEXAAVCTCMapwho@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBLNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBRNode@CTCMapwho@@QAEAAVCMapwhoNode@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?SetInMap@CTCMapwho@@QAEX_N@Z

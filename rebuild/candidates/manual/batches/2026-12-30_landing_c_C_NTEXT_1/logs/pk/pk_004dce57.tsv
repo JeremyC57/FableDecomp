@@ -1,0 +1,6 @@
+# leaf ??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	004d6b70	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAEXXZ
+EQ	EQ	004d9b0f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@QAE@XZ
+EQ	EQ	004db47d	a2,b	pickany	32	32	n	y	??1CTCSoundAtmosphere@@UAE@XZ
+EQ	EQ	004dce88	b,c	pickany	28	28	n	y	??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x783e07d4@@YAPAXAAVCThing@@@Z
