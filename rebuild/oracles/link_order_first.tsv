@@ -43,7 +43,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009d83e0	00656837	??_G?$pair@VC3DVector@@VCCharString@@@std@@QAEPAXI@Z	same	False
 004942a2	00443e20	??_GCSubtitleRenderer@@UAEPAXI@Z	same	False
 00449320	00446d10	?push_back@?$vector@V?$CCountedPointer@$$CBVCInputTypeBase@@@@V?$allocator@V?$CCountedPointer@$$CBVCInputTypeBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@$$CBVCInputTypeBase@@@@@Z	same	True
-00455c64	00455c43	??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z	same	False
 00456010	00455fca	??1CCreatureGenerationFamilyDef@@UAE@XZ	same	False
 0045c2a2	0045c212	?_M_create_node@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@ABU?$pair@$$CBJVCBlendedParticleEffectSet@@@2@@Z	same	True
 0045c4d2	0045c442	?_M_create_node@?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@ABU?$pair@$$CBW4ECombatCreatureType@@J@2@@Z	same	True
@@ -5139,7 +5138,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00451ac6	0078d250	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	same	True
 00451ac6	00812170	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	same	True
 00451ac6	00854dd0	??1?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@M@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	same	True
-0045359e	00455c43	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ	same	True
+0045359e	0045c0e1	??1?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAE@XZ	same	True
 004537e9	007498e0	??4CTCNoiseDef@@QAEAAV0@ABV0@@Z	same	True
 004538eb	00678760	??0COpinionSet@@QAE@XZ	same	True
 004538eb	00701750	??0COpinionSet@@QAE@XZ	same	True
@@ -8459,12 +8458,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 004da6c8	00816ac0	??1CHitLocation@NHitLocations@@QAE@XZ	same	False
 00450e6e	00693c70	??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
 0045170f	00693c70	??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z	same	True
-00457b56	00457b35	??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z	not decided	True
-00457b72	00457b35	??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ	not decided	True
-00457e5b	00457e3a	??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z	not decided	True
-00457e77	00457e3a	??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ	not decided	True
-004584e8	004584c7	??_GCAttackPatternDef@@UAEPAXI@Z	not decided	True
-00458504	004584c7	??1CAttackPatternDef@@UAE@XZ	not decided	True
 004c31e0	004c3250	??0C3DMeshObject@@QAE@XZ	not decided	False
 0053fd00	00429f43	??1CAction@NUISystem@@QAE@XZ	not decided	True
 005797a4	005785b3	??0SExpSpendUndo@@QAE@XZ	not decided	True
