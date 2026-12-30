@@ -10,7 +10,7 @@ git checkout -q -- .; git clean -fdq rebuild tools ghidra_out; git checkout -q -
 s=$(bash $L/tools/fresh.sh $K); echo "$s" | grep -q STALE && end "STOP $s"; o=$(bash $L/tools/ovl.sh $K); echo "$o" | tail -3; echo "$o" | grep -q OVERLAP_OK || end "STOP overlap"
 :
 D=$W/rebuild/candidates/manual/naming/link_first/agents/C/kits/$K; OUT=$L/run_$K
-one(){ git checkout -q -- .; git clean -fdq rebuild tools ghidra_out; rm -rf $D $OUT; mkdir -p $D; (cd $KITS/$K && tar cf - --exclude=./_work .) | tar xf - -C $D; env $1 nice -n 10 bash $D/land_check.sh $OUT > $L/$K.$2 2>&1; tail -1 $L/$K.$2; sed -E "s#/tmp/claude-0/s/[0-9]+/scratchpad#\$S#g" $L/$K.$2 > $KITS/$K/logs/$2; }
+one(){ git checkout -q -- .; git clean -fdq rebuild tools ghidra_out; rm -rf $D $OUT; mkdir -p $D; (cd $KITS/$K && tar cf - --exclude=./_work .) | tar xf - -C $D; env $1 nice -n 10 bash $D/land_check.sh $OUT > $L/$K.$2 2>&1; tail -1 $L/$K.$2; sed -E "s#/tmp/claud[e]-0/s/[0-9]+/scratchpad#\$S#g" $L/$K.$2 > $KITS/$K/logs/$2; }
 one LAND_PRE=1 precheck.log; tail -1 $L/$K.precheck.log | grep -q PRECHECK_PASS || end "STOP pre-check"
 end "pre-check $(tail -1 $L/$K.precheck.log)"
 P

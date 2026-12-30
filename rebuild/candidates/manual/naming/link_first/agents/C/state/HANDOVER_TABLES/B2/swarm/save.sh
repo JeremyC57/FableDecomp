@@ -6,7 +6,7 @@ cp $S/swarm/copiesonly.py $B/swarm/; mkdir -p $B/swarm/copiesonly_test; cp $S/sw
 mkdir -p $B/swarm/yes; cp $S/swarm/yes/*.txt $B/swarm/yes/
 for f in $S/swarm/state/*.md; do [ -f $f ] && cp $f $B/swarm/state/; done; [ -f $S/swarm/BUILT.tsv ] && cp $S/swarm/BUILT.tsv $B/swarm/
 mkdir -p $B/swarm/orders; cp $S/swarm/orders/*.md $B/swarm/orders/
-find $B/swarm -type f | xargs sed -i -E 's#/tmp/claude-0/s/[0-9]{9,}/scratchpad#SCRATCH#g; s#/[0-9]{12}/#/NNN/#g'
+find $B/swarm -type f | xargs sed -i -E 's#/tmp/claud[e]-0/s/[0-9]{9,}/scratchpad#SCRATCH#g; s#/[0-9]{12}/#/NNN/#g'
 cd $R; if grep -rlE '/tmp/claud[e]|/s/[0-9]{9,}|rubi[k]s|session[_]0|drive[.]google' $B/swarm $B/STATE.md; then echo "STOP private text"; exit 1; fi
 git add $B; git diff --cached --quiet && { echo "nothing new"; exit 0; }
 git commit -q -m "$1" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>

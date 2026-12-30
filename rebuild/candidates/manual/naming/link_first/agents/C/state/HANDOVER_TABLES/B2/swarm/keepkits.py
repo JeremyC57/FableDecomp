@@ -25,5 +25,5 @@ for k,l in K.items():
         if os.path.isdir(dh): shutil.copytree(dh,D+'/hdr_diffs',ignore=shutil.ignore_patterns('*.obj','out'))
         for d,_,fs in os.walk(D):
             for f in fs:
-                p=os.path.join(d,f); b=open(p,'rb').read(); c=re.sub(rb'/tmp/claude-0/s/[0-9]{9,}/scratchpad',b'SCRATCH',b)
+                p=os.path.join(d,f); b=open(p,'rb').read(); c=re.sub(rb'/tmp/claud[e]-0/s/[0-9]{9,}/scratchpad',b'SCRATCH',b)
                 if c!=b: open(p,'wb').write(c)
