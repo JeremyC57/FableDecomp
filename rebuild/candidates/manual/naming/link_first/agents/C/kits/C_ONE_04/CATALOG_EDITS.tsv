@@ -1,0 +1,64 @@
+address	field	old	new
+00be9140	Module	CFourierAnalysis	CWaterSeaGenerator
+00be9150	Module	_global	CWaterSeaGenerator
+00bedb60	Module	_global	std
+00c13840	Module	std::vector	std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>
+00c16670	Module	CTimer	_global
+00c16680	Module	CTimer	_global
+00c19610	Module	CTexture	PKCTRAllocator
+00c1e640	Module	CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>	CPtrArray<CBlendEntry *>
+00c26280	Module	CWorld	CStreamBuffer
+00c2a340	Module	_unattributed	CGridCursorWorld
+00c2d0f0	Module	_global	CClock
+00c30840	Module	CInstanceOwner_00c30840	CLoadLog
+00c31970	Module	CUnprovenRecord_00c31970	PKSerialiseCParser
+00c38550	Module	CAIStateGroupBase	CSoundAtmosChannel
+00c3e760	Module	CAudioDevice_00c3e760	CSalPlatform
+00c3e890	Module	CAudioDevice_00c3e760	CSalPlatform
+00c40e20	Module	CScriptThing	CCodaEnvironment
+00c438f0	Module	CBankFile	CCodaSource
+00c4bfa0	Module	CBankFile	CRACBuffer
+00c4bfc0	Module	_global	CRACBuffer
+00c4c030	Module	_unattributed	CRACBuffer
+00c59890	Module	CCodaVoice	CSalBaseVoice
+00c5ab50	Module	CCodaVoice	CSalSwBaseVoice
+00c5db30	Module	CFourierAnalysis	CDSoundAccelerationQuery
+00c61be0	Module	CFixedArray	CPKArray
+00c62150	Module	CTools	CAmbientChannel
+00c62320	Module	CStreamCursor_00c62320	CAmbientTrigger
+00c73820	Module	_global	CRegistryKey
+00c77780	Module	_global	CFloatReverbParameterTranslator
+00ca8090	Module	_global	CBasePin
+00cb62f0	Module	_global	std
+00cb6b00	Module	_global	std
+00cb7d60	Module	CScriptManager	CScriptBase
+00cba1f0	Module	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>
+00cbc2b0	Module	_global	std
+00cd237a	Module	std::pair<const CCharString, CUnprovenValue4_00cd237a>	std::pair<CCharString const, EScriptActiveStatus>
+00cd283c	Module	_global	std::_Rb_tree_base<std::pair<CCharString const, EScriptActiveStatus>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>
+00cd2c3a	Module	_global	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>
+00cd2d28	Module	CIndexBuffer	std::vector<CScreenFilterSThingByPass, std::allocator<CScreenFilterSThingByPass>>
+00cd2d37	Module	_global	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>
+00cd3604	Module	CRetailList_node0x24	std::_Rb_tree<CCharString, std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Select1st<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>>
+00cd3640	Module	std::map<T_00cd3640>	std::map<CCharString, EScriptActiveStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>
+00cdb790	Module	_global	std
+00cdb7c0	Module	_global	std
+00cdb7f0	Module	_global	std
+00d15170	Module	TeleportData	NScript::CQ_BountyHuntScript::TeleportData
+00d18c50	Module	TeleportData	NScript::CQ_BountyHuntScript::TeleportData
+00d34e80	Module	CRetailVector_poly0x34	std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>
+00d9ecf0	Module	CMC_MinionGuard	NScript::CQ_MinionCampScript::CMC_MinionGuard
+00e32fe0	Module	CChunkCollectionIndicator	NScript::CV_ArcheryCompetitionScript
+00e54c10	Module	CRetailVector_poly0x5c	std::vector<CConversation, std::allocator<CConversation>>
+00e57530	Module	CBS_Teacher	NScript::CV_BookCollectingScript::CBS_Teacher
+00e6af20	Module	CV_ChapelOfEvilScript	NScript::CV_ChapelOfEvilScript
+00e76040	Module	CGameflowScript	NScript::CV_ExposeMayorScript
+00e7f7f0	Module	CBountyHuntActivationChecker	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker
+00e7fb80	Module	CBountyHuntActivationChecker	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker
+00e9a270	Module	CV_HeroDuelScript	NScript::CV_HeroDuelScript
+00ed99d0	Module	CTB_Bard	NScript::CV_TalentlessBardScript::CTB_Bard
+00efe9f0	Module	CBenTestScriptsScript	NScript::CBenTestScriptsScript
+00f079d0	Module	CAT_BanditAlly	NScript::CQ_AmbushTradersScript::CAT_BanditAlly
+00f27d10	Module	CRetailVector_poly0x38	std::vector<CHeroSoulsWaveDef, std::allocator<CHeroSoulsWaveDef>>
+00f2d1c0	Module	CRetailVector_poly0x64	std::vector<CFeatDef, std::allocator<CFeatDef>>
+00c19610	CompilerFlags	-	/O2 /Oy /W3 /EHsc
