@@ -151,4 +151,8 @@ FOREIGN_BODIES_2026-12-29.tsv (names1/from_a)	173 strong functions in landed obj
 00bca6b0	C_NCURE_14	kit C_NCURE_14 leaves two wrong deleting destructors (00b9c110 00bca060) in the object of 00bc9c30, as at HEAD; cure belongs in 00bca6b0
 00c888e0	names, after C_ONE_17	GetState -> GetChannels of all audio stream classes in one kit with libpk/IAudioStream.h (A 22:19; slot 5 returns the channel count)
 004db4d7 007f3fb0	C_NTEXT_8	unused 53-byte copy of ~CCountedPointer<CLinearSpline>, home 004d76b8 has 44; cure without spoiling 004a9710 / 007f4780
-005066e0	optimize pragmas need the _MSC_VER guard (A, review of C_NTEXT_8, 29 Dec 23:48); goes with the next kit that opens the row
+005066e0	optimize pragmas need the _MSC_VER guard (A, review of C_NTEXT_8, 29 Dec 23:48); goes with the next kit that opens the row	main 29 Dec
+00c46ed0	third function with the body of ToC2DCoordI, among libpk's grid functions (00c46e20 .. 00c46f40, users CGridCursor 00c36ea0 and 00c46xxx), no caller; libpk has no PDB. It cannot be C2DVector::ToC2DCoordI (that is 00405f40; one name stands once in Fable.exe). Wants a descriptive name in the style of libpk/CGridCursorOwners.h: with the libpk kits	main 30 Dec
+0063fd40	one text of CThingFilter_OverlappingCircle::operator() (0063ef50) is to be found that squares dx first out of line (0063ef50 0063f2c0 00669040) and dy first where 0063fd40 and 0066a1e0 expand it; then both rows lose their differing copies	main 30 Dec
+0066a1e0	catalog_standin -> agree_pdb: into a name kit (left C_NCURE_6); copies as 0063fd40	main 30 Dec
+CCategory.h	line 26: the C_ONE_01 block stands also in the global stand-in struct CCategory of the layout-only part (name and signature right, namespace not); take out with the next change of the header	main 30 Dec

@@ -43,3 +43,10 @@ rebuild/include/engine/CPSCBase.h	C_NTEXT_10	C_NHARD_4	both add SetUpdateStarted
 C_NHARD_2	C_NTEXT_2	0070d030	C_NHARD_2 calls CAnimSet::Update by its PDB name; C_NTEXT_2 must rename the home
 rebuild/include/engine/NCreatureMode_CModeScorpionKingTailPlunge.h	C_NCURE_17	C_NHEAD_5	C_NCURE_17 landed the switch _SPIKE; C_NHEAD_5 uses it and adds only _RECOVER behind it
 rebuild/src/compiled/00/ae/CParticleProgram_RemapBoneIndices_00ae3920.cpp	C_NCURE_18	C_NMIX_24	both kits replace the row; C_NCURE_18 (built 29 Dec 23:33) adds six #define switches and two comment lines below FABLE_RETAIL_STLP_MAP; the later kit keeps them
+engine/CSubtitleRenderer.h	C_ONE_01 C_NCURE_2	main 30 Dec: both add a switch of their own (ISTHIRDBUTTONACTIVE_ONE; ISALLOWEDTOSETTEXT). The kit that is stored second takes the landed text plus its own lines, new base sha in FILES.tsv.
+engine/CTCHeroOnlineScoreboard.h	C_NTEXT_2 C_ONE_05	main 30 Dec: C_NCURE_18 (landed) changed it too. C_NTEXT_2: joint text B2/in/JOINT_HEADERS/C_NTEXT_2 (accepted). C_ONE_05: lay its lines on the head's text before the build; the second of the two to land takes the landed text.
+engine/CTCQuestCompletionUI.h, engine/NInventory_CTCInventoryBase.h	C_NTEXT_2 C_NCURE_2	main 30 Dec 01:50: joint texts swarm/hdr/JOINT/C_NCURE_2 (C_NTEXT_2 lands first)
+engine/CCategory.h, engine/CTCInventoryMap.h	C_NTEXT_2 C_ONE_01	main 30 Dec 01:50: joint texts swarm/hdr/JOINT/C_ONE_01 (with CSubtitleRenderer.h of C_NCURE_2)
+engine/CTCInventoryAbilities.h	C_NCURE_6 C_ONE_01	main 30 Dec 02:24: C_NCURE_6 first; joint text swarm/hdr/JOINT/C_ONE_01/CTCInventoryAbilities.h
+engine/CTCInventoryAbilities.h	C_ONE_01 C_ONE_07	main 30 Dec: C_ONE_01 first; C_ONE_07 merges directly before its build
+engine/CTCInventoryAbilities.h	C_ONE_01 C_NCURE_6	main 30 Dec 02:36: NEW ORDER, C_ONE_01 first; C_NCURE_6 takes the landed text plus its 4 lines
