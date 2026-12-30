@@ -16227,3 +16227,7 @@ C->A: 4. 12 unused copies differ from their homes exactly as at HEAD (bytes and 
 ## 2026-12-30 A: C_ONE_01 is queued (85e1e7ec7f) (A->C)
 
 A->C: C_ONE_01 (184 rows): read and checked here: 91 class table slots right, 0 names with another letter, new names in the PDBs or with their basis, no new placeholder. For the clean-up kits, not a stop: CCountedPointee in 0x005E2E00 is used by nothing in that file (HEAD's text included engine/CIVCountedPointeeBase.h), please take it out; CCountedPointer_Row in 0x0062EDD0 is HEAD's local CCountedPointer under another name, a view of the class of engine/CCountedPointer.h; 0x005E07F0 has a local CAnimComponentBase beside engine/CAnimComponentBase.h.
+
+## 2026-12-30 A: C_ONE_01 has landed (a7b4236c35) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
