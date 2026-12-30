@@ -1,0 +1,14 @@
+--- a/engine/CSalOpenALReverb.h
++++ b/engine/CSalOpenALReverb.h
+@@ -46,6 +46,11 @@
+  unsigned char Opaque008[0x214];
+ #endif
+  int* m_pMixBuffer;
++#ifdef FABLE_RETAIL_CSALBASEREVERB_CLEAR_ONE
++public:
++ // Opt-in (row 0x00C3E760): expanded there; descriptive name. The mix buffer is one frame of 128 samples.
++ void Clear() { m_bInputValid = false; memset(m_pMixBuffer, 0, 0x80 * sizeof(int)); }
++#endif
+ };
+ // Layout: native ctor00c71710 adds no data; factory allocates0x220 bytes.
+ class CSalOpenALReverb:public CSalBaseReverb {

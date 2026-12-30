@@ -1,0 +1,12 @@
+--- a/libpk/CAmbientSource.h
++++ b/libpk/CAmbientSource.h
+@@ -37,6 +37,9 @@
+     CDueListView       m_triggers;                      // +0x08 waiting triggers (CAmbientTrigger)
+ #endif
+     float GetVolume();                                  // 0x00C46F40
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_UPDATE_ONE
++    void Update();                                      // opt-in (row 0x00C37970): 0x00C47300. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIST_KEY
+     void* const& GetDefinition() const { return m_pDefinition; }        // opt-in: the key of CAmbientSourceList (libpk/CAmbientSourceList.h)
+ #endif

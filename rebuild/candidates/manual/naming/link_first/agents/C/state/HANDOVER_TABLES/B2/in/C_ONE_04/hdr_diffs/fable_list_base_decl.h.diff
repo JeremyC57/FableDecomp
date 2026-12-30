@@ -1,0 +1,12 @@
+--- a/stlport/fable_list_base_decl.h
++++ b/stlport/fable_list_base_decl.h
+@@ -8,6 +8,9 @@
+ template <class _Tp, class _Alloc> class _List_base {
+ public:
+     ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries
++#ifdef FABLE_RETAIL_STLP_LIST_BASE_DECL_CLEAR_ONE
++    void clear();                                      // opt-in (rows 0x00CDB530, 0x00CDB730): 0x00CD4DF0 for CScriptThing. Declaration only.
++#endif
+     void* _M_node;
+ };
+ template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };

@@ -1,0 +1,17 @@
+--- a/engine/CQ_HeroSoulsNostroScript.h
++++ b/engine/CQ_HeroSoulsNostroScript.h
+@@ -43,6 +43,14 @@
+         virtual void Main();                                             // 0x00D886B0
+     };
+ #endif
++#ifdef FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_ENTITIES_ONE
++    // Opt-in (row 0x00D87CB0): the five entity classes that Main binds, declared only; the row defines them. Names from Ego_r.pdb and FableWin.pdb.
++    class CSummonerToKill;                                               // Alloc 0x00D88420
++    class CGuardNearGraveyardPath;                                       // Alloc 0x00D885E0
++    class CUndeadSoldier;                                                // Alloc 0x00D88EC0
++    class CNostro;                                                       // Alloc 0x00D892A0
++    class CSUMMONED_CREATURE;                                            // Alloc 0x00D890A0
++#endif
+ #ifdef FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_SUMMONERTOKILL
+     // Opt-in (row 0x00D88540): the nested entity class, declared only; the row defines it. FableWin.pdb and Ego_r.pdb:
+     // ?Main@CSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@EAEXXZ.

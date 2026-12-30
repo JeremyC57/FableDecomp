@@ -1,0 +1,169 @@
+address	test	why
+006bb1e0	rebuild/tests/00/6b/CGameTimeManager_IsDay_006bb1e0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+006bb790	rebuild/tests/00/6b/CGameTimeManager_IsNightSounds_006bb790_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0076e4d0	rebuild/tests/00/76/CTCWeaponTrail_GetLastWeaponTrailPoints_0076e4d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007735d0	rebuild/tests/00/77/CTCShop_GetAttitudeBuyPriceMultiplier_007735d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00773790	rebuild/tests/00/77/CTCShop_GetAttitudeSellPriceMultiplier_00773790_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007b7a70	rebuild/tests/00/7b/CTCOverheadDisplay_vfunc9_007b7a70_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007b7c30	rebuild/tests/00/7b/CTCOverheadDisplay_AddDamageChange_007b7c30_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007b7c80	rebuild/tests/00/7b/CTCOverheadDisplay_AddRepairChange_007b7c80_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+007b7cd0	rebuild/tests/00/7b/CTCOverheadDisplay_AddRenownChange_007b7cd0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00919a10	rebuild/tests/00/91/CAIStateGroupBuyFromSeller_ShouldBuyFromSeller_00919a10_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0091a390	rebuild/tests/00/91/CAIStateGroupBuyFromSeller_IsRunnable_0091a390_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009d5240	rebuild/tests/00/9d/CBankFileAsync_SetEnableFailureHandling_009d5240_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009d52d0	rebuild/tests/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+009d86b0	rebuild/tests/00/9d/MicroThread_SetStack_009d86b0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009d87f0	rebuild/tests/00/9d/MicroThread_SwitchToMicroThread_009d87f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009e1c70	rebuild/tests/00/9e/global_GFGetFastSubFrameTimer_009e1c70_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+009e24b0	rebuild/tests/00/9e/global_GFRecalibrateFastSubFrameTimer_009e24b0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00aa0fa0	rebuild/tests/00/aa/C3DAnimationManager_CalcBoneTransformation_00aa0fa0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00aa2110	rebuild/tests/00/aa/C3DAnimationManager_CalcBlendedBoneTransformation_00aa2110_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00af4e10	rebuild/tests/00/af/NParticleEngineCParticleSystem_CParticleSystem_00af4e10_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00b6d420	rebuild/tests/00/b6/CEngineWaterRenderer_LoadSea_00b6d420_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00bc9d60	rebuild/tests/00/bc/unattributed_CStringOwner00bc9d60_00bc9d60_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00bdc150	rebuild/tests/00/bd/CEngineLandscapeMap_IsBackgroundAtFullDetailInArea_00bdc150_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00bdcbb0	rebuild/tests/00/bd/CEngineLandscapeMap_InvalidateEdge_00bdcbb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00be9140	rebuild/tests/00/be/CFourierAnalysis_CFourierAnalysis_00be9140_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00be9150	rebuild/tests/00/be/E2_E2_00be9150_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00becba0	rebuild/tests/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseCompositeSurfaces_00becba0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00bedb60	rebuild/tests/00/be/global_UninitCopyPairLongCompositeSurfaceInfo00bedb60_00bedb60_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00bee990	rebuild/tests/00/be/std_sortheap_00bee990_test.cpp	own function unchanged, classes replaced; 11 copies without a home, none called by the row
+00beeb80	rebuild/tests/00/be/STLvector_reserve_00beeb80_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00bf67f0	rebuild/tests/00/bf/CLandscapeBackgroundTreeNode_InvalidateEdge_00bf67f0_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00bf6cd0	rebuild/tests/00/bf/CLandscapeBackgroundSubNodeSplitBranch_InvalidateEdge_00bf6cd0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c0ddb0	rebuild/tests/00/c0/CString_AppendSigned00C0DDB0_00c0ddb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c0de00	rebuild/tests/00/c0/CString_AppendSigned00C0DE00_00c0de00_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c13840	rebuild/tests/00/c1/stdvector_Xlen_00c13840_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c14080	rebuild/tests/00/c1/stdvector_Insertn_00c14080_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c16670	rebuild/tests/00/c1/CTimer_Dtor_00c16670_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c16680	rebuild/tests/00/c1/CTimer_Dtor_00c16680_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c16690	rebuild/tests/00/c1/global_StoreSoundAllocator00c16690_00c16690_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c19610	rebuild/tests/00/c1/CTexture_GetNoLevels_00c19610_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c1c230	rebuild/tests/00/c1/CTripleResource00c1c230_CTripleResource00c1c230_00c1c230_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c1e640	rebuild/tests/00/c1/CUnprovenPointerArrayCUnprovenPointerElement00C1E640_Expand_00c1e640_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c1efc0	rebuild/tests/00/c1/CFactory_Create_00c1efc0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c20c50	rebuild/tests/00/c2/CSoundEvent_SetParam70_00c20c50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c20c80	rebuild/tests/00/c2/CSoundEvent_SetUserGain_00c20c80_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c20e50	rebuild/tests/00/c2/CSoundEvent_Set3DPosition_00c20e50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c20eb0	rebuild/tests/00/c2/CSoundEvent_Set2DPosition_00c20eb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c25cb0	rebuild/tests/00/c2/CSampleRef_Release_00c25cb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c26280	rebuild/tests/00/c2/CWorld_DrawGetEnvironment_00c26280_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c2a210	rebuild/tests/00/c2/global_AsyncThreadProc_00c2a210_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c2a340	rebuild/tests/00/c2/unattributed_LookupMappedValue_00c2a340_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c2d0f0	rebuild/tests/00/c2/CInputEvent_GetKey_00c2d0f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c30840	rebuild/tests/00/c3/CInstanceOwner00c30840_CreateNewInstance_00c30840_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
+00c31970	rebuild/tests/00/c3/CUnprovenRecord00c31970_CUnprovenRecord00c31970_00c31970_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c334f0	rebuild/tests/00/c3/global_operator_00c334f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c37970	rebuild/tests/00/c3/unattributed_sub00c37970_00c37970_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c38550	rebuild/tests/00/c3/CAIStateGroupBase_PeekThingSearchTools_00c38550_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c3a970	rebuild/tests/00/c3/CInterpolatedFloat_CInterpolatedFloat_00c3a970_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c3d090	rebuild/tests/00/c3/CAudioSystem_SetError_00c3d090_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c3e760	rebuild/tests/00/c3/CAudioDevice00c3e760_BeginFrame_00c3e760_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c3e890	rebuild/tests/00/c3/CAudioDevice00c3e760_RenderFrame_00c3e890_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c40e20	rebuild/tests/00/c4/CScriptThing_func00c40e20_00c40e20_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c40f50	rebuild/tests/00/c4/global_AmplitudeToMillibels_00c40f50_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00c438f0	rebuild/tests/00/c4/CBankFile_SetBankUpdateStatus_00c438f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c44ab0	rebuild/tests/00/c4/CAmbientEmitter_Initialize_00c44ab0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c4bfa0	rebuild/tests/00/c4/CBankFile_IsAligned_00c4bfa0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c4bfc0	rebuild/tests/00/c4/DrawGetEnvironment_DrawGetEnvironment_00c4bfc0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c4c030	rebuild/tests/00/c4/unattributed_IsAligned_00c4c030_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c56ec0	rebuild/tests/00/c5/CWaveFormatExtensible_CWaveFormatExtensible_00c56ec0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c59890	rebuild/tests/00/c5/CCodaVoice_UpdateVibrato_00c59890_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c5ab50	rebuild/tests/00/c5/CCodaVoice_UpdateModulation_00c5ab50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c5db30	rebuild/tests/00/c5/CFourierAnalysis_CFourierAnalysis_00c5db30_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c5dd70	rebuild/tests/00/c5/CDSoundAccelerationQuery_GetAccelerationLevel_00c5dd70_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c61be0	rebuild/tests/00/c6/CFixedArray_Add_00c61be0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c62150	rebuild/tests/00/c6/CTools_GetWorld_00c62150_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c62320	rebuild/tests/00/c6/CStreamCursor00c62320_CStreamCursor00c62320_00c62320_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c6bdc0	rebuild/tests/00/c6/global_GetFrequencyTableEntry_00c6bdc0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00c73820	rebuild/tests/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c73820_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c77780	rebuild/tests/00/c7/AddExclusiveObserver_AddExclusiveObserver_00c77780_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c8db10	rebuild/tests/00/c8/ogg_stream_packetout_00c8db10_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c8db20	rebuild/tests/00/c8/libogg_oggstreampacketpeek_00c8db20_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00c9cb60	rebuild/tests/00/c9/global_MathComputeByteChunkCount_00c9cb60_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ca6080	rebuild/tests/00/ca/CBaseVideoRenderer_NonDelegatingQueryInterface_00ca6080_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ca8090	rebuild/tests/00/ca/CEngineInternalPrimitiveBase_AddChildPrimitive_00ca8090_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ca9b70	rebuild/tests/00/ca/CDynamicOutputPin_ChangeMediaTypeHelper_00ca9b70_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00caa3c0	rebuild/tests/00/ca/CMemAllocator_ReallyFree_00caa3c0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cb5180	rebuild/tests/00/cb/global_ImeUiInitialize_00cb5180_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cb62f0	rebuild/tests/00/cb/global_CopyBackwardPairCharStringScriptInfo00cb62f0_00cb62f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cb6b00	rebuild/tests/00/cb/global_popheap_00cb6b00_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00cb6ea0	rebuild/tests/00/cb/STL_insertionsort_00cb6ea0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00cb6f10	rebuild/tests/00/cb/std_sortheap_00cb6f10_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00cb72a0	rebuild/tests/00/cb/CStringKeyedRecordMap00cb72a0_Add_00cb72a0_test.cpp	own function unchanged, classes replaced; 9 copies without a home, none called by the row
+00cb7d60	rebuild/tests/00/cb/CScriptManager_FindScriptBinding_00cb7d60_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00cba1f0	rebuild/tests/00/cb/CVectorMapCCharStringCScriptBindingPtrCCompareStringCScriptBindingPtr_LowerBound_00cba1f0_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00cbbe50	rebuild/tests/00/cb/STL_insertionsort_00cbbe50_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
+00cbc2b0	rebuild/tests/00/cb/global_FinalInsertionSortSElement2400cbc2b0_00cbc2b0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00cd237a	rebuild/tests/00/cd/stdpairconstCCharStringCUnprovenValue400cd237a_pair_00cd237a_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cd283c	rebuild/tests/00/cd/global_CListAllocateNode_00cd283c_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00cd2c3a	rebuild/tests/00/cd/CRetailListnode0x18_Buynode_00cd2c3a_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
+00cd2d28	rebuild/tests/00/cd/CIndexBuffer_CIndexBuffer_00cd2d28_test.cpp	own function unchanged, classes replaced; 7 copies without a home, none called by the row
+00cd2d37	rebuild/tests/00/cd/global_CListInitSentinelNode_00cd2d37_test.cpp	own function unchanged, classes replaced; 9 copies without a home, none called by the row
+00cd3604	rebuild/tests/00/cd/CRetailListnode0x24_Buynode_00cd3604_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
+00cd3640	rebuild/tests/00/cd/std_map_T_00cd3640_map_00cd3640_test.cpp	own function unchanged, classes replaced; 11 copies without a home, none called by the row
+00cdb530	rebuild/tests/00/cd/std_list_T_00cdb530_dtor_00cdb530_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cdb730	rebuild/tests/00/cd/std_list_T_00cdb730_dtor_00cdb730_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00cdb790	rebuild/tests/00/cd/global_Destroy00cdb790_00cdb790_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00cdb7c0	rebuild/tests/00/cd/global_Destroy00cdb7c0_00cdb7c0_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00cdb7f0	rebuild/tests/00/cd/global_Destroy00cdb7f0_00cdb7f0_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
+00cff9a0	rebuild/tests/00/cf/NScriptCQAwakeningTheOracleScript_PlayCutscene_00cff9a0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00d15170	rebuild/tests/00/d1/TeleportData_operator_00d15170_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00d18c50	rebuild/tests/00/d1/TeleportData_TeleportData_00d18c50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00d34e80	rebuild/tests/00/d3/CRetailVectorpoly0x34_CRetailVectorpoly0x34_00d34e80_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00d6b240	rebuild/tests/00/d6/NScriptCQHangingTreeEvilScriptCHTEAudience_Main_00d6b240_test.cpp	own function unchanged, classes replaced; 5 copies without a home, none called by the row
+00d701c0	rebuild/tests/00/d7/NScriptCQHangingTreeGoodScriptCHTGFreedomFighter_Main_00d701c0_test.cpp	own function unchanged, classes replaced; 9 copies without a home, none called by the row
+00d7f880	rebuild/tests/00/d7/NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880_test.cpp	own function unchanged, classes replaced; 5 copies without a home, none called by the row
+00d9e9e0	rebuild/tests/00/d9/NScriptCQMinionCampScriptCBriarRose_Init_00d9e9e0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00d9ecf0	rebuild/tests/00/d9/CMCMinionGuard_SetTarget_00d9ecf0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00da0c40	rebuild/tests/00/da/NScriptCQMinionCampScript_RunSpawnPointControl_00da0c40_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00da0d90	rebuild/tests/00/da/NScriptCQMinionCampScript_FindFurthestSpawnPoint_00da0d90_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00da0e40	rebuild/tests/00/da/NScriptCQMinionCampScript_GetRandomSpawnPoint_00da0e40_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00dc0830	rebuild/tests/00/dc/NScriptCQOakValeBanditRaidScript_DepopulateLevel_00dc0830_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00df2090	rebuild/tests/00/df/NScriptCQSummoningTheShipScriptCSTSBriarRose_FollowHero_00df2090_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e02e50	rebuild/tests/00/e0/NScriptCQTraderEscortScriptCDarkwoodAssassinSpawn_Main_00e02e50_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e1e040	rebuild/tests/00/e1/CPersistTraitsNScriptCQREscortTraderScriptEscortTraderQuestStage_TransferBinaryIn_00e1e040_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e38eb0	rebuild/tests/00/e3/CPersistTraitsNScriptCVAssassinAttacksScriptAALocationIdentifier_TransferBinaryIn_00e38eb0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e54c10	rebuild/tests/00/e5/CRetailVectorpoly0x5c_CRetailVectorpoly0x5c_00e54c10_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00e57530	rebuild/tests/00/e5/CBSTeacher_LookForBook_00e57530_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e6af20	rebuild/tests/00/e6/CVChapelOfEvilScript_WatchForAcolyteHit_00e6af20_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e76040	rebuild/tests/00/e7/CGameflowScript_DeclareGossipCategories_00e76040_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e7f410	rebuild/tests/00/e7/NScriptCVFishingCompetitionScriptCBountyHuntActivationChecker_Main_00e7f410_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e7f7f0	rebuild/tests/00/e7/CBountyHuntActivationChecker_RespawnFishermen_00e7f7f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00e7fb80	rebuild/tests/00/e7/CBountyHuntActivationChecker_RemoveFishermen_00e7fb80_test.cpp	own function unchanged, classes replaced; 15 copies without a home, none called by the row
+00e9a270	rebuild/tests/00/e9/CVHeroDuelScript_WatchForHeroEnteringCave_00e9a270_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ed41d0	rebuild/tests/00/ed/NScriptCVStatueMasterScriptCStatueMasterStatue_Main_00ed41d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ed43d0	rebuild/tests/00/ed/NScriptCVStatueMasterScript_GetTimeOfDayFraction_00ed43d0_test.cpp	own function unchanged, classes replaced; 1 copies without a home, none called by the row
+00ed4420	rebuild/tests/00/ed/NScriptCVStatueMasterScript_GetStatuePointingPosition_00ed4420_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00ed99d0	rebuild/tests/00/ed/CTBBard_GetRandomSpeech_00ed99d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00efe9f0	rebuild/tests/00/ef/CBenTestScriptsScript_FadeEntityOut_00efe9f0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00f079d0	rebuild/tests/00/f0/CATBanditAlly_SwitchBanditAllegience_00f079d0_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00f25980	rebuild/tests/00/f2/stdvectorCArenaRoundDef_operator_00f25980_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00f25f90	rebuild/tests/00/f2/stdvectorCArenaCreatureDef_operator_00f25f90_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00f26920	rebuild/tests/00/f2/stdvectorCArenaWaveDef_operator_00f26920_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00f26c30	rebuild/tests/00/f2/stdvectorCHeroSoulsRoundDef_operator_00f26c30_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+00f27d10	rebuild/tests/00/f2/CRetailVectorpoly0x38_CRetailVectorpoly0x38_00f27d10_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00f2d1c0	rebuild/tests/00/f2/CRetailVectorpoly0x64_CRetailVectorpoly0x64_00f2d1c0_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
+00f35a00	rebuild/tests/00/f3/CSpawnedFuncBase_TestPredicate_00f35a00_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+00f37d30	rebuild/tests/00/f3/std_copybackwardptrs_00f37d30_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+0121ac30	rebuild/tests/01/21/global_EFORTYFIVEDEGREESORIENTATION_0121ac30_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121ac70	rebuild/tests/01/21/staticinit_RIGHTFORTYFIVEDEGREESORIENTATION_0121ac70_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121aca0	rebuild/tests/01/21/staticinit_LEFTFORTYFIVEDEGREESORIENTATION_0121aca0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121acd0	rebuild/tests/01/21/global_EUPSIDEDOWNFORTYFIVEDEGREESORIENTATION_0121acd0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121ad20	rebuild/tests/01/21/global_EUPSIDEDOWNRIGHTFORTYFIVEDEGREESORIENTATION_0121ad20_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121ad50	rebuild/tests/01/21/global_EUPSIDEDOWNLEFTFORTYFIVEDEGREESORIENTATION_0121ad50_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121ad80	rebuild/tests/01/21/staticinit_BACKWARDSFORTYFIVEDEGREESORIENTATION_0121ad80_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121adc0	rebuild/tests/01/21/staticinit_BACKWARDSRIGHTFORTYFIVEDEGREESORIENTATION_0121adc0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121adf0	rebuild/tests/01/21/staticinit_BACKWARDSLEFTFORTYFIVEDEGREESORIENTATION_0121adf0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121e3d0	rebuild/tests/01/21/global_EMINSPEECHFRAMES_0121e3d0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121ed60	rebuild/tests/01/21/staticinit_DEFAULTUNARMEDCOMBATIDLECOUNT_0121ed60_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121f220	rebuild/tests/01/21/global_EVALUEDISPLAYDURATION_0121f220_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+0121f630	rebuild/tests/01/21/staticinit_NCreatureAICOSOFTHEANGLENEEDEDTOFACEGUARD_0121f630_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01221bf0	rebuild/tests/01/22/staticinit_MINTIMETOLEAVEBETWEENSITTINGS_01221bf0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01221c00	rebuild/tests/01/22/staticinit_RANGETIMETOLEAVEBETWEENSITTINGS_01221c00_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01221c10	rebuild/tests/01/22/staticinit_TIMETOLEAVESHOUTMESSAGE_01221c10_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01221cc0	rebuild/tests/01/22/staticinit_TIMETOLEAVEBETWEENSPEAKING_01221cc0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01221cf0	rebuild/tests/01/22/staticinit_TOTALFRAMESTORUN_01221cf0_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01223c80	rebuild/tests/01/22/staticinit_TIMETOLEAVESHOUTMESSAGE_01223c80_test.cpp	own function unchanged, classes replaced; 0 copies without a home, none called by the row
+01224c30	rebuild/tests/01/22/staticinit_gscaled0143e8c4_01224c30_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+01224c40	rebuild/tests/01/22/staticinit_gscaled0143e8c0_01224c40_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function

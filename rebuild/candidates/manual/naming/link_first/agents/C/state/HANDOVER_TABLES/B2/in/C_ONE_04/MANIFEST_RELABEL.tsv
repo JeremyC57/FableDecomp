@@ -1,0 +1,70 @@
+address	module	name	manifest_name_now	manifest_module_now
+00be9140	CWaterSeaGenerator	CWaterSeaGenerator	CFourierAnalysis	CFourierAnalysis
+00be9150	CWaterSeaGenerator	~CWaterSeaGenerator	Nop_ret0_00be9150	_global
+00bedb60	std	__uninitialized_copy	UninitCopy_PairLongCompositeSurfaceInfo_00bedb60	_global
+00bf67f0	CLandscapeBackgroundTreeNode	InvalidateEdge	InvalidateEdge	_global
+00c0ddb0	CString	Append	AppendSigned_00C0DDB0	CString
+00c0de00	CString	Append	AppendSigned_00C0DE00	CString
+00c13840	std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>	_Xlen	_Xlen	std::vector
+00c16670	_global	PoolAlloc	~CTimer	CTimer
+00c16680	_global	PoolFree	~CTimer	CTimer
+00c19610	PKCTRAllocator	FreeAndClear	GetNoLevels	CTexture
+00c1e640	CPtrArray<CBlendEntry *>	Grow	Expand	CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>
+00c26280	CStreamBuffer	Covers	DrawGetEnvironment	CWorld
+00c2a340	CGridCursorWorld	FindTrack	LookupMappedValue	_unattributed
+00c2d0f0	CClock	GetTime	GetMember_dword0x0_00c2d0f0	_global
+00c31970	PKSerialiseCParser	PKSerialiseCParser	CUnprovenRecord_00c31970	CUnprovenRecord_00c31970
+00c334f0	_global	CODA_Release	operator()	CThingFilter_IsValid
+00c38550	CSoundAtmosChannel	Update	PeekThingSearchTools	CAIStateGroupBase
+00c3d090	CCodaContext	SetError	SetError	CAudioSystem
+00c3e760	CSalPlatform	ReadyToProcess	BeginFrame	CAudioDevice_00c3e760
+00c3e890	CSalPlatform	ProcessOutput	Audio_SubmitAndProcess	_global
+00c40e20	CCodaEnvironment	Process	func_00c40e20	CScriptThing
+00c40f50	_global	sal_gainToLevel	AmplitudeToMillibels	_global
+00c438f0	CCodaSource	SetPlayCursor	SetBankUpdateStatus	CBankFile
+00c44ab0	CAmbientEmitter	GetAdjustedVolume	Initialize	CMouseCursor
+00c4bfa0	CRACBuffer	IsAligned	IsAligned	CBankFile
+00c4bfc0	CRACBuffer	GetAlignment	GetMember_dword0xc_00c4bfc0	_global
+00c4c030	CRACBuffer	IsAligned	IsAligned	_unattributed
+00c59890	CSalBaseVoice	CalcPitchLFO	UpdateVibrato	CCodaVoice
+00c5ab50	CSalSwBaseVoice	CalcMultiFuncLFO	UpdateModulation	CCodaVoice
+00c5db30	CDSoundAccelerationQuery	CDSoundAccelerationQuery	CFourierAnalysis	CFourierAnalysis
+00c61be0	CPKArray	Add	GetFramesRemaining	CCreatureActionBase
+00c62150	CAmbientChannel	GetHandleTable	GetWorld	CTools
+00c62320	CAmbientTrigger	CAmbientTrigger	CStreamCursor_00c62320	CStreamCursor_00c62320
+00c73820	CRegistryKey	Attach	SetMember_dword0x4_00c73820	_global
+00c77780	CFloatReverbParameterTranslator	Create	SetMember_dword0x28_00c77780	_global
+00c9cb60	_global	LACING_ADJUST	Math_ComputeByteChunkCount	_global
+00ca8090	CBasePin	CompleteConnect	ReturnZero_ret4_00ca8090	_global
+00cb62f0	std	__copy_backward	CopyBackward_PairCharStringScriptInfo_00cb62f0	_global
+00cb6b00	std	__pop_heap	__pop_heap	_global
+00cb7d60	CScriptBase	IsEntityScriptBound	FindScriptBinding	CScriptManager
+00cba1f0	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>	LowerBound	LowerBound	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >
+00cbc2b0	std	__final_insertion_sort	FinalInsertionSort_SElement24_00cbc2b0	_global
+00cd237a	std::pair<CCharString const, EScriptActiveStatus>	pair	pair	std::pair<CCharString const, CUnprovenValue4_00cd237a>
+00cd283c	std::_Rb_tree_base<std::pair<CCharString const, EScriptActiveStatus>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>	_Rb_tree_base	CList_AllocateNode	_global
+00cd2c3a	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>	_M_create_node	RbTree_CreateNode_sz0x18_00cd2c3a	_global
+00cd2d28	std::vector<CScreenFilterSThingByPass, std::allocator<CScreenFilterSThingByPass>>	vector	CIndexBuffer	CIndexBuffer
+00cd2d37	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>	_Rb_tree	CList_InitSentinelNode	_global
+00cd3604	std::_Rb_tree<CCharString, std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Select1st<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>>	_M_create_node	Buynode	CRetailList_node0x24
+00cd3640	std::map<CCharString, EScriptActiveStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>	map	map	std::map<T_00cd3640>
+00cdb790	std	_Destroy	Destroy_00cdb790	_global
+00cdb7c0	std	_Destroy	Destroy_00cdb7c0	_global
+00cdb7f0	std	_Destroy	Destroy_00cdb7f0	_global
+00d15170	NScript::CQ_BountyHuntScript::TeleportData	operator=	operator=	TeleportData
+00d18c50	NScript::CQ_BountyHuntScript::TeleportData	TeleportData	TeleportData	TeleportData
+00d34e80	std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>	_M_clear	~CRetailVector_poly0x34	CRetailVector_poly0x34
+00d9ecf0	NScript::CQ_MinionCampScript::CMC_MinionGuard	SetTarget	SetTarget	CMC_MinionGuard
+00e32fe0	NScript::CV_ArcheryCompetitionScript	UpdateGameScore	OnPredicateFail	NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator
+00e54c10	std::vector<CConversation, std::allocator<CConversation>>	_M_clear	~CRetailVector_poly0x5c	CRetailVector_poly0x5c
+00e6af20	NScript::CV_ChapelOfEvilScript	WatchForAcolyteHit	WatchForAcolyteHit	CV_ChapelOfEvilScript
+00e76040	NScript::CV_ExposeMayorScript	GossipSetup	DeclareGossipCategories	CGameflowScript
+00e7f7f0	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker	RespawnFishermen	RespawnFishermen	CBountyHuntActivationChecker
+00e7fb80	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker	RemoveFishermen	RemoveFishermen	CBountyHuntActivationChecker
+00e9a270	NScript::CV_HeroDuelScript	WatchForHeroEnteringCave	WatchForHeroEnteringCave	CV_HeroDuelScript
+00ed43d0	NScript::CV_StatueMasterScript	GetAngleBasedOnTimeOfDay	GetTimeOfDayFraction	NScript::CV_StatueMasterScript
+00efe9f0	NScript::CBenTestScriptsScript	FadeEntityOut	FadeEntityOut	CBenTestScriptsScript
+00f079d0	NScript::CQ_AmbushTradersScript::CAT_BanditAlly	SwitchBanditAllegience	SwitchBanditAllegience	CAT_BanditAlly
+00f27d10	std::vector<CHeroSoulsWaveDef, std::allocator<CHeroSoulsWaveDef>>	_M_clear	~CRetailVector_poly0x38	CRetailVector_poly0x38
+00f2d1c0	std::vector<CFeatDef, std::allocator<CFeatDef>>	_M_clear	~CRetailVector_poly0x64	CRetailVector_poly0x64
+00f37d30	std	__copy_backward_ptrs	__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry>	std
