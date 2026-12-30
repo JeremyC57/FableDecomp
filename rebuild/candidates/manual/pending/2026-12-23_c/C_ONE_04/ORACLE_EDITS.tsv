@@ -1,0 +1,70 @@
+address	field	old	new
+00be9140	name	CFourierAnalysis::CFourierAnalysis	CWaterSeaGenerator::CWaterSeaGenerator
+00be9150	name	_global::Nop_ret0_00be9150	CWaterSeaGenerator::~CWaterSeaGenerator
+00bedb60	name	_global::UninitCopy_PairLongCompositeSurfaceInfo_00bedb60	std::__uninitialized_copy
+00bf67f0	name	InvalidateEdge	CLandscapeBackgroundTreeNode::InvalidateEdge
+00c0b180	name	_global::MultiplyMaskedParams	MultiplyMaskedParams
+00c0ddb0	name	CString::AppendSigned_00C0DDB0	CString::Append
+00c0de00	name	CString::AppendSigned_00C0DE00	CString::Append
+00c13840	name	std::vector::_Xlen	std::vector<PKCStreamRequest *, std::allocator<PKCStreamRequest *>>::_Xlen
+00c16670	name	CTimer::~CTimer	PoolAlloc
+00c16680	name	CTimer::~CTimer	PoolFree
+00c19610	name	CTexture::GetNoLevels	PKCTRAllocator::FreeAndClear
+00c1e640	name	CUnprovenPointerArray<CUnprovenPointerElement_00C1E640>::Expand	CPtrArray<CBlendEntry *>::Grow
+00c26280	name	CWorld::DrawGetEnvironment	CStreamBuffer::Covers
+00c2a340	name	_unattributed::LookupMappedValue	CGridCursorWorld::FindTrack
+00c2d0f0	name	_global::GetMember_dword0x0_00c2d0f0	CClock::GetTime
+00c31970	name	CUnprovenRecord_00c31970::CUnprovenRecord_00c31970	PKSerialiseCParser::PKSerialiseCParser
+00c334f0	name	CThingFilter_IsValid::operator()	CODA_Release
+00c38550	name	CAIStateGroupBase::PeekThingSearchTools	CSoundAtmosChannel::Update
+00c3e760	name	CAudioDevice_00c3e760::BeginFrame	CSalPlatform::ReadyToProcess
+00c3e890	name	CAudioDevice_00c3e760::RenderFrame	CSalPlatform::ProcessOutput
+00c40e20	name	CScriptThing::func_00c40e20	CCodaEnvironment::Process
+00c40f50	name	AmplitudeToMillibels	sal_gainToLevel
+00c438f0	name	CBankFile::SetBankUpdateStatus	CCodaSource::SetPlayCursor
+00c44ab0	name	CMouseCursor::Initialize	CAmbientEmitter::GetAdjustedVolume
+00c4bfa0	name	CBankFile::IsAligned	CRACBuffer::IsAligned
+00c4bfc0	name	_global::GetMember_dword0xc_00c4bfc0	CRACBuffer::GetAlignment
+00c4c030	name	_unattributed::IsAligned	CRACBuffer::IsAligned
+00c59890	name	CCodaVoice::UpdateVibrato	CSalBaseVoice::CalcPitchLFO
+00c5ab50	name	CCodaVoice::UpdateModulation	CSalSwBaseVoice::CalcMultiFuncLFO
+00c5db30	name	CFourierAnalysis::CFourierAnalysis	CDSoundAccelerationQuery::CDSoundAccelerationQuery
+00c61be0	name	CCreatureActionBase::GetFramesRemaining	CPKArray::Add
+00c62150	name	CTools::GetWorld	CAmbientChannel::GetHandleTable
+00c62320	name	CStreamCursor_00c62320::CStreamCursor_00c62320	CAmbientTrigger::CAmbientTrigger
+00c73820	name	_global::SetMember_dword0x4_00c73820	CRegistryKey::Attach
+00c77780	name	_global::SetMember_dword0x28_00c77780	CFloatReverbParameterTranslator::Create
+00c9cb60	name	Math_ComputeByteChunkCount	LACING_ADJUST
+00ca8090	name	_global::ReturnZero_ret4_00ca8090	CBasePin::CompleteConnect
+00cb62f0	name	_global::CopyBackward_PairCharStringScriptInfo_00cb62f0	std::__copy_backward
+00cb6b00	name	_global::__pop_heap	std::__pop_heap
+00cb7d60	name	CScriptManager::FindScriptBinding	CScriptBase::IsEntityScriptBound
+00cba1f0	name	CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound	CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase>>>::LowerBound
+00cbc2b0	name	_global::FinalInsertionSort_SElement24_00cbc2b0	std::__final_insertion_sort
+00cd237a	name	std::pair<CCharString const, CUnprovenValue4_00cd237a>::pair	std::pair<CCharString const, EScriptActiveStatus>::pair
+00cd283c	name	CList_AllocateNode	std::_Rb_tree_base<std::pair<CCharString const, EScriptActiveStatus>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::_Rb_tree_base
+00cd2c3a	name	_global::RbTree_CreateNode_sz0x18_00cd2c3a	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::_M_create_node
+00cd2d28	name	CIndexBuffer::CIndexBuffer	std::vector<CScreenFilterSThingByPass, std::allocator<CScreenFilterSThingByPass>>::vector
+00cd2d37	name	CList_InitSentinelNode	std::_Rb_tree<CCharString, std::pair<CCharString const, EScriptActiveStatus>, std::_Select1st<std::pair<CCharString const, EScriptActiveStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::_Rb_tree
+00cd3604	name	CRetailList_node0x24::Buynode	std::_Rb_tree<CCharString, std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Select1st<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>>>::_M_create_node
+00cd3640	name	std::map<T_00cd3640>::map	std::map<CCharString, EScriptActiveStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, EScriptActiveStatus>>>::map
+00cdb790	name	_global::Destroy_00cdb790	std::_Destroy
+00cdb7c0	name	_global::Destroy_00cdb7c0	std::_Destroy
+00cdb7f0	name	_global::Destroy_00cdb7f0	std::_Destroy
+00d15170	name	TeleportData::operator=	NScript::CQ_BountyHuntScript::TeleportData::operator=
+00d18c50	name	TeleportData::TeleportData	NScript::CQ_BountyHuntScript::TeleportData::TeleportData
+00d34e80	name	CRetailVector_poly0x34::~CRetailVector_poly0x34	std::vector<CFireHeartPatternDef, std::allocator<CFireHeartPatternDef>>::_M_clear
+00d9ecf0	name	CMC_MinionGuard::SetTarget	NScript::CQ_MinionCampScript::CMC_MinionGuard::SetTarget
+00e32fe0	name	NScript::CQ_AwakeningTheOracleScript::CChunkCollectionIndicator::OnPredicateFail	NScript::CV_ArcheryCompetitionScript::UpdateGameScore
+00e54c10	name	CRetailVector_poly0x5c::~CRetailVector_poly0x5c	std::vector<CConversation, std::allocator<CConversation>>::_M_clear
+00e6af20	name	CV_ChapelOfEvilScript::WatchForAcolyteHit	NScript::CV_ChapelOfEvilScript::WatchForAcolyteHit
+00e76040	name	CGameflowScript::DeclareGossipCategories	NScript::CV_ExposeMayorScript::GossipSetup
+00e7f7f0	name	CBountyHuntActivationChecker::RespawnFishermen	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::RespawnFishermen
+00e7fb80	name	CBountyHuntActivationChecker::RemoveFishermen	NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::RemoveFishermen
+00e9a270	name	CV_HeroDuelScript::WatchForHeroEnteringCave	NScript::CV_HeroDuelScript::WatchForHeroEnteringCave
+00ed43d0	name	NScript::CV_StatueMasterScript::GetTimeOfDayFraction	NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay
+00efe9f0	name	CBenTestScriptsScript::FadeEntityOut	NScript::CBenTestScriptsScript::FadeEntityOut
+00f079d0	name	CAT_BanditAlly::SwitchBanditAllegience	NScript::CQ_AmbushTradersScript::CAT_BanditAlly::SwitchBanditAllegience
+00f27d10	name	CRetailVector_poly0x38::~CRetailVector_poly0x38	std::vector<CHeroSoulsWaveDef, std::allocator<CHeroSoulsWaveDef>>::_M_clear
+00f2d1c0	name	CRetailVector_poly0x64::~CRetailVector_poly0x64	std::vector<CFeatDef, std::allocator<CFeatDef>>::_M_clear
+00f37d30	name	std::__copy_backward_ptrs<CGPUScratchBufferTextureManager::CResourceEntry>	std::__copy_backward_ptrs

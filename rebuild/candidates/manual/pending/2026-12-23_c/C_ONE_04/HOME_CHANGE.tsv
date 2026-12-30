@@ -1,0 +1,3 @@
+address	from	to	rule
+00d701c0	NODUPLICATES	ANY	inline: FableWin.pdb has NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::Main in a header, q_hangingtreegood.hpp lines 1348-1370 (register_scripts.obj), as the other Main functions of the script classes
+00ed43d0	NODUPLICATES	ANY	inline: FableWin.pdb has NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay in a header, v_statuemaster.hpp lines 47-58 (register_scripts.obj); Fable.exe expands it in 0x00ED4420
