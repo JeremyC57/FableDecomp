@@ -1,6 +1,6 @@
 // std::vector::push_back(const pair<CCharString,unsigned long>& x) -- vector<pair<CCharString,unsigned long>>::push_back: copy-construct x at the end, or grow through _M_insert_overflow when full
 // Flags: /Gr
-// Leaf: ?push_back@?$vector@U?$pair@VCCharString@@K@std@@
+// Leaf: ?push_back@?$vector@U?$pair@VCCharString@@K@std@@V?$allocator@U?$pair@VCCharString@@K@std@@@2@@std@@QAEXABU?$pair@VCCharString@@K@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B7CA0, 72 bytes (+ int3 padding), thiscall `ret 4`.
 // Identity: the element is 8 bytes {CCharString, dword} = the CVectorMap<CCharString, unsigned long> storage whose grow
 //   path 0x009B71B0 the landed CDefinitionManager::CheckDependencies 0x009B05F0 also calls (its inline push_back is this
@@ -44,8 +44,8 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef __false_type _IsPODType;
     void push_back(const _Tp& __x);
-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
-                            bool __atend = false);   // 0x009B71B0
+    protected: void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
+                            bool __atend = false); public:   // 0x009B71B0
 private:
     _Tp* _M_start;                                      // +0x00
     _Tp* _M_finish;                                     // +0x04

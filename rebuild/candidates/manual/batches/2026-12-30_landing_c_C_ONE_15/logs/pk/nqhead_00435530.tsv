@@ -1,0 +1,5 @@
+00434740	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
+00434d60	?IsRenderingNormalScene@CDisplayEngine@@QBE_NXZ
+004360f0	??_G?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z
+00436900	??1?$_List_base@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAE@XZ
+00436d60	??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_OverlappingCircle@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_OverlappingCircle@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z

@@ -53,7 +53,7 @@ class CAnimateThing { public:                          // the thing's animation 
     unsigned char _pad20[0x51 - 0x20];
     unsigned char m_stateFlags;                 // +0x51 (bit 1: finished)
     void SetMainAnim(const CAnimInit& init, long mode, long delay);   // 0x0070D580
-    bool IsFinished() const { return m_pCurrent == m_pEnd || (m_stateFlags & 2); }
+    bool IsMainAnimFinished() const { return m_pCurrent == m_pEnd || (m_stateFlags & 2); }
 };
 class CTCAnimationComplex { public:
     CAnimateThing& GetAnimation();              // 0x0070B460
@@ -108,7 +108,7 @@ void CTCBed::UpdateAnimation()
                 Empty = true;
             }
         }
-        if (animate.IsFinished())
+        if (animate.IsMainAnimFinished())
             Animating = false;
     }
 }

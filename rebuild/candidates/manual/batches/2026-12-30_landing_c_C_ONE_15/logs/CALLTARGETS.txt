@@ -1,0 +1,12 @@
+stand-in 00402510 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00402510 -> 009a6610 ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@ | home self ?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+stand-in 004138d0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 00491ad2 -> 00a0ccd0 ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z | home self ?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@_W@Z
+stand-in 0051f980 -> 0052b270 ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@V?$a | home self ??$GetAllThings@VCThingAICreature@@U?$CResultVector@PAVCThingAICreatur
+stand-in 00665860 -> 00662820 ?IsAnimCombinationAnim@CThingCreatureBase@@QBE_NJ@Z | home self ?IsAnimCombinationAnim@CThingCreatureBase_Methods@@QAE_NJ@Z
+stand-in 00689df0 -> 009f1760 ?Copy@CMemoryBuffer@@QAEXKPBX@Z | home self ?AddData@CGameEvent@@QAEXJPBX@Z
+stand-in 00689df0 -> 0068a01d $notRedefined$4416 | home self $notRedefined$4401
+stand-in 009b0ac0 -> 009baa70 ?InitClearMode@CPersistContext@@QAEXXZ | home self ?fn_009baa70@@YIXPAUIC@@@Z
+CALLTARGETS C_ONE_15: 2684 references, 0 BAD, 0 BAD VALUE, 11 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

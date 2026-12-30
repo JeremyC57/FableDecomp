@@ -35,6 +35,20 @@
 #include "engine/CDefString.h"
 #include "engine/CFactionManager.h"
 #include "engine/CWorld.h"
+// The list base constructor's copy in the size form of its home 0x00655AD8; the constructor below expands it as before.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template <> inline _List_base<CIntelligentPointer<const CThing>, allocator<CIntelligentPointer<const CThing> > >::_List_base(const allocator<CIntelligentPointer<const CThing> >&)
+    : _M_node(allocator<_List_node<CIntelligentPointer<const CThing> > >(), 0)
+{
+    _List_node<CIntelligentPointer<const CThing> >* n=_M_node.allocate(1);n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif

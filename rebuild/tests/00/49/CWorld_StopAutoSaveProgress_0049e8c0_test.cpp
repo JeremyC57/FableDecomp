@@ -27,7 +27,7 @@ double __fastcall GFGetTime() { return g_now; }
 void __fastcall NProgressDisplay::DisplayProgress(const CCharString&, float progress, bool a, bool b) { if (g_textsAlive == 1 && g_text[0] == 0 && progress == -1.0f && !a && !b) ++g_displays; }
 void __fastcall NProgressDisplay::StopProgress(bool stopNow, bool keepScreen) { if (stopNow && !keepScreen) ++g_stops; }
 void __fastcall NProgressDisplay::SetProgressDisplay(CCountedPointer<CAProgressDisplay>& d) { ++g_sets; g_restored = &d; g_restoredData = d.Data; }
-bool g_bAutoSaveProgressShown = false;
+bool GDisplaySavingGameState = false;
 double g_AutoSaveProgressEndTime = 0.25;
 CCountedPointer<CAProgressDisplay> GOldAutoSaveProgressDisplay;
 struct CWorldAccess : public CWorld { static void Stop(CWorld* world) { (world->*&CWorldAccess::StopAutoSaveProgress)(); } };
@@ -42,16 +42,16 @@ int main()
     CAProgressDisplay* old = reinterpret_cast<CAProgressDisplay*>(storage);
     CCPPointerInfo block(1, DestroyDisplay, old);
     GOldAutoSaveProgressDisplay.Data = old; GOldAutoSaveProgressDisplay.Info = &block;
-    g_bAutoSaveProgressShown = true;
+    GDisplaySavingGameState = true;
     ResetObservations();
     CWorldAccess::Stop(world);
     if (g_sleeps != 3 || g_displays != 3 || g_stops != 2 || g_sets != 1 || g_restored != &GOldAutoSaveProgressDisplay || g_restoredData != old || g_destroyCalls != 1 || g_destroyedObject != old
-        || g_deleteCalls != 1 || g_deletedReference != &block || GOldAutoSaveProgressDisplay.Data != 0 || GOldAutoSaveProgressDisplay.Info != 0 || g_bAutoSaveProgressShown || g_textsAlive != 0)
+        || g_deleteCalls != 1 || g_deletedReference != &block || GOldAutoSaveProgressDisplay.Data != 0 || GOldAutoSaveProgressDisplay.Info != 0 || GDisplaySavingGameState || g_textsAlive != 0)
         { printf("0049e8c0_TEST FAIL\n"); return 1; }
 
-    g_bAutoSaveProgressShown = true;                                     // the time has passed and no display was kept: one stop, no sleep
+    GDisplaySavingGameState = true;                                     // the time has passed and no display was kept: one stop, no sleep
     CWorldAccess::Stop(world);
-    if (g_sleeps != 3 || g_stops != 3 || g_sets != 2 || g_destroyCalls != 1 || g_bAutoSaveProgressShown) { printf("0049e8c0_TEST FAIL\n"); return 1; }
+    if (g_sleeps != 3 || g_stops != 3 || g_sets != 2 || g_destroyCalls != 1 || GDisplaySavingGameState) { printf("0049e8c0_TEST FAIL\n"); return 1; }
     printf("0049e8c0_TEST PASS\n");
     return 0;
 }

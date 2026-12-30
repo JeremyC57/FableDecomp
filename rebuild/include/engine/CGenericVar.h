@@ -53,6 +53,10 @@ public:
     // 0x00413883). No layout change.
     bool GetBool() const { return ValBool; }
 #endif
+#ifdef FABLE_RETAIL_CGENERICVAR_GETSLONG_ONE
+    // ?GetSLONG@CGenericVar@@QBEJXZ (Ego_r.pdb, FableWin.pdb); expanded in retail: row 0x0051FA00 reads ValSLONG (+0x0C) in place.
+    long GetSLONG() const { return ValSLONG; }
+#endif
 protected:
 #ifdef FABLE_RETAIL_CGENERICVAR_READFROMPARSERAS
     // Opt-in (rows 0x00A64230, 0x00A64360): the five protected readers, one per type, as all three PDBs have them. ReadFromParserAsString is

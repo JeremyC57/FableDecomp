@@ -22,6 +22,10 @@
 #define FABLE_RETAIL_CANIMINIT_CTORS
 #define FABLE_RETAIL_CANIMSET_TYPE
 #define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+namespace NCreatureMode { class CModeStrafe; }
 #define FABLE_RETAIL_CANIMSET_ISLOOPING
 #define FABLE_RETAIL_CANIMATETHING_MAINANIM
 #define FABLE_RETAIL_CMODEHOVERBASE_UPDATEHOVERANIM
@@ -83,7 +87,7 @@ void CModeHoverBase::UpdateHoverAnim()
         if (state)
             PCurrentState = (CHoverState*)state;
         CCharString name(PCurrentState->AnimName);
-        if ((CurrentName != name && animation.PeekMainAnim().IsLooping()) || animation.PeekMainAnim().IsFinished()) {
+        if ((CurrentName != name && animation.PeekMainAnim().IsLooping()) || animation.IsMainAnimFinished()) {
             const CAnimationEntry& defaultEntry = creature.GetRandomAnimFromName("DEFAULT", -1);
             const CAnimationEntry& entry = creature.GetRandomAnimFromName(name, -1);
             if (&entry != &defaultEntry)

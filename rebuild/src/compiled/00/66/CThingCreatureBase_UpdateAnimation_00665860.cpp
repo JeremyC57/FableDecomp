@@ -5,9 +5,9 @@
 //   ?UpdateAnimation@CThingCreatureBase@@IAEXM@Z (protected; callers 0x00665DE2, 0x006ADA7F, 0x0082FDF0, 0x0083485F).
 // Callees: CTCAnimationComplex::GetAnimation 0x0070B460; CThing::PeekComponent 0x004C7A70 (its result only names the static
 //   CMainGameComponent::ConstantFPS 0x01375550); GetAnimationSpeedMultiplier 0x006655A0; CTCCreatureModeManager::GetCurrentMode 0x0073A6E0
-//   (CModeBase slot 1 GetType, slot 2 AnimUpdate); CAnimateThing ClearAllAnims 0x0070EC30, SetMainAnim 0x0070D580, IsMainAnimFinished
+//   (CModeBase slot 1 GetType, slot 2 AnimUpdate); CAnimateThing ClearAllAnims 0x0070EC30, SetMainAnim 0x0070D580, IsAnimationFinished
 //   0x0070C0E0, GetFirstCombinationAnimFromType 0x0070C4E0, AddCombinationAnim 0x0070D780, RemoveCombinationAnimsOfType 0x0070D8C0,
-//   Update 0x0070E8B0; CAnimSet::IsFinished 0x00668A80; GetAnimFromName 0x00662A00; IsAnimCombinationAnim 0x00662820;
+//   Update 0x0070E8B0; CAnimateThing::IsMainAnimFinished 0x00668A80; GetAnimFromName 0x00662A00; IsAnimCombinationAnim 0x00662820;
 //   CAnimationEntry GetAnimateThingFlags 0x005DC390, GetDelayTime 0x005DC1F0, GetTimeToBlendIn 0x005DC230; CAnimInit ctor 0x005B33F4 /
 //   Init 0x0070C050; CTCCreatureNavigation::GetNavigatorType 0x006CB6A0; CTCLook::IsInsideAnimationRange 0x00751BC0;
 //   CTCCreatureExpression::Update 0x00729200; CTCTalk::Update 0x006E3B90; CCreatureActionBase::UpdateActionAnimation 0x00694890
@@ -52,8 +52,8 @@
 #define FABLE_RETAIL_CANIMATETHING_MAINANIM
 #define FABLE_RETAIL_CANIMATETHING_CLEARALLANIMS
 #define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
-#define FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED   // NF59 (q10507): IsMainAnimFinished is the public inline wrapper of the private const
-                                                  //   ?IsAnimationFinished@CAnimateThing@@ABE_NXZ 0x0070C0E0 (Ego_r 0x005752F0 / FableWin 0x01E96330)
+#define FABLE_RETAIL_CANIMATETHING_ISANIMATIONFINISHED
+#define FABLE_RETAIL_CANIMATETHING_ISMAINANIMFINISHED_ONE
 #define FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
 #define FABLE_RETAIL_CANIMATIONENTRY_BLENDTIMES
 #define FABLE_RETAIL_CTCPHYSICSBASE
@@ -119,7 +119,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
         animation.SetInterruptable(true);
     } else {
         bool update_main_anim = true;
-        if (animation.IsMainAnimFinished() || animation.IsInterruptable()) {
+        if (animation.IsInterruptable()) {
             if (PCurrentAction.Data && !PCurrentAction.Data->IsFinished()) {
                 long action_anim = PCurrentAction.Data->GetAnimationIndex();
                 if (action_anim) {
@@ -129,7 +129,7 @@ void CThingCreatureBase::UpdateAnimation(float time)
                     if (combination)
                         combination->SetAsFinished(3);
                 }
-            } else if (animation.GetMainAnimType() == 7 && !animation.PeekMainAnim().IsFinished()) {
+            } else if (animation.GetMainAnimType() == 7 && !animation.IsMainAnimFinished()) {
                 update_main_anim = false;
             }
         }

@@ -108,7 +108,7 @@ namespace std { template<> void vector<CWideString>::push_back(const CWideString
 
 extern CDisplayManager* GPDisplayManager;                                // 0x013B8390
 extern double VIRTUAL_SCREEN_HEIGHT;                                     // 0x013961F0
-extern bool g_bLeftAlignText;                                            // 0x013B861B (descriptive: the "LeftAlignText" config flag)
+extern bool GLeftAlignText;                                            // 0x013B861B (descriptive: the "LeftAlignText" config flag)
 float __fastcall GFVXToAX(float x);                                      // 0x009E1E10
 long __fastcall GetNumberOfCharactersOfTypeInString(const CWideString& text, unsigned short character);   // 0x0048DBF9
 
@@ -223,7 +223,7 @@ void CSubtitleRenderer::ProcessEmbeddedHighlightTags()
             EmbeddedHighlights[i].Offset.Y -= (float)++num_newlines;
             if (EmbeddedHighlights[i].Offset.Y > 0.0f)
                 EmbeddedHighlights[i].Offset.Y -= PFont->GetFontMaxHeight();
-            if (!g_bLeftAlignText) {
+            if (!GLeftAlignText) {
                 CWideString remaining_text = formatted_text.GetSubString(EmbeddedHighlights[i].CharIndex, formatted_text.GetLength());
                 CWStringParser remaining_text_parser(remaining_text);
                 CWideString remaining_line = remaining_text_parser.ReadAsStringUntilCharacter(L'\n');

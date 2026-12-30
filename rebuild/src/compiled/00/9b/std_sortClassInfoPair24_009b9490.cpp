@@ -1,40 +1,33 @@
-// SGI sort<SElement24*, Compare>(24-byte elements) -- introsort loop @ 0x009B9320 to depth 2*lg(n), then the final insertion sort @ 0x009B91F0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009B9490, oracle length 83 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 24) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
-// `__final_insertion_sort` out of line @ 0x009B91F0.
-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
-struct SElement24 {
-    unsigned char _body[0x18];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_009b9320(SElement24* first, SElement24* last, SElement24* valueType, long depthLimit, SCompare comp);   // 0x009B9320
-
-
-void __fastcall FinalInsertionSort_009b91f0(SElement24* first, SElement24* last, SCompare comp);   // 0x009B91F0
-
-void __fastcall Sort_SElement24_009b9490(SElement24* first, SElement24* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_009b9320(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_009b91f0(first, last, comp);
-    }
-}
+// std::sort over pair<unsigned long, CDefinitionManager::CDefClassInfo> (24-byte elements) -- introsort loop to depth 2*lg(n), then the final insertion sort
+// Leaf: ??$sort@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009B9490, 83 bytes, __fastcall (first in ecx, last in edx, the comparator pushed).
+// Callers: CDefinitionManager::AddDefClass 0x009B0AC0, CVectorMap::Sort 0x009B94F0, CVectorMap::Update 0x009B9510.
+// Callees: __introsort_loop 0x009B9320, __final_insertion_sort 0x009B91F0 (out of line). The body is the shared header's (STLport 4.6 _algo.c).
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CDEFCLASSINFO_NAMED
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_ADDSYMBOLDIRTY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_INSTANTIATEDEF
+#define FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
+#define FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_QUERIES
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#include "engine/CCRC.h"
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo> Element;
+typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo> Compare;
+template void __fastcall std::sort(Element*, Element*, Compare);

@@ -1,0 +1,6 @@
+# leaf ??1CNamedShaderTable@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CRbTree_0098d9f0@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CRbTree_0098d9f0@@QAE@XZ
+EQ	EQ	004133a0	b,c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Destroy@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@SAXPAVCCharString@@0@Z
+EQ	EQ	00414ea0	b	pickany	49	49	n	n	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

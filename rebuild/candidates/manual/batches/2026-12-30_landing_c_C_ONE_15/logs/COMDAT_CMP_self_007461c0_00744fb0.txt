@@ -1,0 +1,9 @@
+selection	2	2	same
+size	154	154	same
+value	0	0	same
+bytes	d446fdb7d5cf83e8d4ec9c1b23f38f5afda1340d	d446fdb7d5cf83e8d4ec9c1b23f38f5afda1340d	same
+relocs	3	3	same
+  reloc	+8	type 20	?PeekTypeList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@J@Z
+  reloc	+46	type 20	??RCThingFilter_NoiseCameFromThing@@QBE_NABVCThing@@@Z
+  reloc	+57	type 20	??RCThingFilter_NoiseCanBeHeardFromPosition@@QBE_NABVCThing@@@Z
+IDENTICAL

@@ -1,6 +1,10 @@
 #ifdef FABLE_RETAIL_EXPRESSION_FRAME
 #ifndef FABLE_ENGINE_CGAMEPLAYERINTERFACE_H
 #define FABLE_ENGINE_CGAMEPLAYERINTERFACE_H
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETMOUSEMOVEMENT_ONE
+class C2DVector;
+class CInputEvent;
+#endif
 #include "engine/CInputProcessManager.h"
 #include "engine/CSavedInputEvent.h"
 #include "engine/CDiskFileWin32.h"
@@ -107,6 +111,10 @@ public:
 #ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
 public:
     static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETMOUSEMOVEMENT_ONE
+public:
+    C2DVector GetMouseMovement(CInputEvent const&) const;
 #endif
 };
 FABLE_STATIC_ASSERT_AT(92, sizeof(CGamePlayerInterface)==2200);
@@ -750,6 +758,10 @@ public:
 #ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETACTIONNAME_DECL
 public:
     static bool __fastcall GetActionName(CActionInputControl const&, CWideString&, bool);
+#endif
+#ifdef FABLE_RETAIL_CGAMEPLAYERINTERFACE_GETMOUSEMOVEMENT_ONE
+public:
+    C2DVector GetMouseMovement(CInputEvent const&) const;
 #endif
 };
 #pragma pack(pop)

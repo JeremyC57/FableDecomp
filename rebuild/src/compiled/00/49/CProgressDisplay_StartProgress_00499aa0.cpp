@@ -33,6 +33,9 @@
 #define FABLE_RETAIL_CFONTBANK
 #include "engine/CTexture.h"
 #include "engine/CSystemManager.h"
+#include "engine/CCountedPointer.h"
+class CFontBank;
+template<> CCountedPointer<CFontBank>& CCountedPointer<CFontBank>::operator=(const CCountedPointer<CFontBank>&);   // 0x00419463, SIZE code: called, no copy here
 #include "engine/CFontBank.h"
 #include "engine/CFontManager.h"
 #include "engine/CMainGameComponent.h"
@@ -42,10 +45,10 @@ double __fastcall GFGetTime();                                           // 0x00
 void __fastcall WordWrap_SetOption(unsigned int option, unsigned int value);   // 0x00A0FDB0 ?WordWrap_SetOption@@YIXII@Z
 extern bool   g_bProgressDisplayEnabled;                    // 0x01375445
 extern bool   g_bProgressDisplaySuppressed;                 // 0x013B89D3
-extern bool   g_bAutoSaveProgressShown;                     // 0x013B89C1
+extern bool   GDisplaySavingGameState;                     // 0x013B89C1
 extern double g_AutoSaveProgressEndTime;                    // 0x013B89C8
 extern bool   g_ProgressDebugDisplay;                       // 0x013B85F0
-extern bool   g_bCompileFrontendDefinitions;                // 0x013B8648
+extern bool GOnlyBuildStaticMaps;                // 0x013B8648
 
 void CProgressDisplay::StartProgress(bool fullScreen, bool forRelaunch, bool forFrontEnd, bool blackScreen, bool forFileInstaller, bool renderFlag)
 {
@@ -54,7 +57,7 @@ void CProgressDisplay::StartProgress(bool fullScreen, bool forRelaunch, bool for
     if (!g_bProgressDisplaySuppressed) {
         if (Initialised)
             return;
-        if (g_bAutoSaveProgressShown)
+        if (GDisplaySavingGameState)
             g_AutoSaveProgressEndTime = GFGetTime() + 3.0;
     }
     LastUpdateTime = 0.0;
@@ -67,7 +70,7 @@ void CProgressDisplay::StartProgress(bool fullScreen, bool forRelaunch, bool for
     GuildSealFrameIndex = 0;
     StageCount = 0;
     DebugDisplay = g_ProgressDebugDisplay;
-    if ((CMainGameComponent::Get() && CMainGameComponent::Get()->IsEditorActive()) || g_bCompileFrontendDefinitions)
+    if ((CMainGameComponent::Get() && CMainGameComponent::Get()->IsEditorActive()) || GOnlyBuildStaticMaps)
         DebugDisplay = true;
     Initialised = true;
     FullScreen = fullScreen;

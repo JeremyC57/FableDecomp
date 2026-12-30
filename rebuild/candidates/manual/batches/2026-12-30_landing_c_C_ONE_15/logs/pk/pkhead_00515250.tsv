@@ -1,0 +1,4 @@
+# leaf ?_Destroy_range_CMapInfo@@YIXPAVCMapInfo@@0USAllocator@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointerCMap@@QAE@XZ
+EQ	EQ	0050f910	b	pickany	73	73	n	n	??1CMapInfo@@QAE@XZ
+EQ	EQ	00512050	c	pickany	98	98	n	n	??_GCMapInfo@@QAEPAXI@Z

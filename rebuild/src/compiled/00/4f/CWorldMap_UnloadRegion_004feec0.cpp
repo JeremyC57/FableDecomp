@@ -60,8 +60,9 @@ class CQuestManager { public:
 };
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
 // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
-struct CEngineManager {
-    static CEngineManager& __fastcall Get();                 // 0x00436FB0 CTBaseSingleton<CEngineManager>::Get
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#include "engine/CTBaseSingleton.h"
+class CEngineManager { public:                               // reached through CTBaseSingleton<CEngineManager>::Get 0x00436FB0
     void SetMapAsUnloaded(long map);                                // 0x00640430
 };
 struct CThingManager {
@@ -123,7 +124,7 @@ void CWorldMap::UnloadRegion(long region, bool b)
         long map = maps[i];
         if (IsMapLoaded(map)) {
             Maps[map].Activated = false;
-            CEngineManager::Get().SetMapAsUnloaded(map);
+            CTBaseSingleton<CEngineManager>::Get().SetMapAsUnloaded(map);
             LoadedMaps.erase(std::find(LoadedMaps.begin(), LoadedMaps.end(), map));
             Maps[map].PMap.ReleaseData();
         }

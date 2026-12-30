@@ -1,0 +1,18 @@
+selection	2	2	same
+size	480	480	same
+value	0	0	same
+bytes	487ddb4098187ac3072cc16364c64f10ff518100	487ddb4098187ac3072cc16364c64f10ff518100	same
+relocs	12	12	same
+  reloc	+84	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+a1	type 20	??$__copy_backward@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+b6	type 20	??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+e3	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+108	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+129	type 20	??$__copy@PAVCMapInfo@@PAV1@H@std@@YIPAVCMapInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+164	type 20	_malloc
+  reloc	+180	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+193	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+1a3	type 20	??$__uninitialized_copy@PAVCMapInfo@@PAV1@@std@@YIPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+  reloc	+1b4	type 20	??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z
+  reloc	+1c0	type 20	_free
+IDENTICAL

@@ -19,16 +19,16 @@ CCountedPointer<CAProgressDisplay> __fastcall GetProgressDisplay();             
 void __fastcall SetProgressDisplay(CCountedPointer<CAProgressDisplay>& display);        // 0x009E9FD0
 void __fastcall StartProgress(bool, bool, bool, bool, bool, bool);                      // 0x009E9EF0
 }
-extern bool g_bAutoSaveProgressShown;                                                   // 0x013B89C1
+extern bool GDisplaySavingGameState;                                                   // 0x013B89C1
 extern CCountedPointer<CAProgressDisplay> GOldAutoSaveProgressDisplay;                  // 0x013B89E0
 
 void CWorld::StartAutoSaveProgress()
 {
-    if (!g_bAutoSaveProgressShown) {
+    if (!GDisplaySavingGameState) {
         GOldAutoSaveProgressDisplay = NProgressDisplay::GetProgressDisplay();
         CCountedPointer<CAProgressDisplay> display(new CProgressDisplay);
         NProgressDisplay::SetProgressDisplay(display);
-        g_bAutoSaveProgressShown = true;
+        GDisplaySavingGameState = true;
         NProgressDisplay::StartProgress(true, true, true, false, false, false);
     }
 }

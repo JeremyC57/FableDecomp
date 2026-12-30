@@ -58,6 +58,10 @@ public:
     bool                        StartedCurrentLineSpeech;    // +0x29
     bool                        PlayDuringCutScenes;         // +0x2a
     unsigned char               _pad_0x2b[0x1];              // +0x2b
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_DCSCRIPTCONVERSATION_ONE
+public:
+    ~CScriptConversation();
+#endif
 };
 #pragma pack(pop)
 #ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31

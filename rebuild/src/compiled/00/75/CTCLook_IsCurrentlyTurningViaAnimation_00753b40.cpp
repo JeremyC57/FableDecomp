@@ -26,6 +26,10 @@
 #define FABLE_RETAIL_CANIMATETHING_MAINANIM
 #define FABLE_RETAIL_CANIMSET_TYPE
 #define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+namespace NCreatureMode { class CModeStrafe; }
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #include "engine/CTCAnimationComplex.h"
@@ -35,8 +39,8 @@ bool CTCLook::IsCurrentlyTurningViaAnimation() const
 {
     const CTCAnimationComplex* animation;
     ParentThing->PeekTC(TCI_ANIMATION, &animation);
-    const CAnimSet& current = animation->PeekAnimation().PeekMainAnim();
-    if (current.GetType() == 7 && !current.IsFinished())
+    const CAnimateThing& current = animation->PeekAnimation();
+    if (current.PeekMainAnim().GetType() == 7 && !current.IsMainAnimFinished())
         return true;
 
     return false;

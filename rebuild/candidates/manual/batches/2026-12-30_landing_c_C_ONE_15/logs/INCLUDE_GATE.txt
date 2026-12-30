@@ -1,0 +1,8 @@
+includer	00401620	rebuild/src/compiled/00/40/CAFile_CAFile_00401620.cpp	../src/compiled/00/40/global_GFMain_00402510.cpp	rebuild/src/compiled/00/40/global_GFMain_00402510.cpp	carried
+includer	005150e0	rebuild/src/compiled/00/51/global_CopyCElement7200513bf0005150e0_005150e0.cpp	../src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp	rebuild/src/compiled/00/51/stdvectorCMapInfo_MrangeinsertconstCMapInfo_00519cd0.cpp	carried
+includer	0076c810	rebuild/src/compiled/00/76/CTCEnemy_SetFaction_0076c810.cpp	../src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	rebuild/src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	carried
+includer	0076d900	rebuild/src/compiled/00/76/CTCEnemy_scalardeletingdestructor_0076d900.cpp	../src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	rebuild/src/compiled/00/76/CTCEnemy_CTCEnemy_0076c8a0.cpp	carried
+includer	0098de90	rebuild/src/compiled/00/98/CShaderRenderManager_scalardeletingdestructor_0098de90.cpp	../src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp	rebuild/src/compiled/00/98/CShaderRenderManager_CShaderRenderManager_0098abf0.cpp	carried
+includer	0049e8c0	rebuild/tests/00/49/CWorld_StopAutoSaveProgress_0049e8c0_test.cpp	../src/compiled/00/49/CWorld_StopAutoSaveProgress_0049e8c0.cpp	rebuild/src/compiled/00/49/CWorld_StopAutoSaveProgress_0049e8c0.cpp	carried
+includer	0049e7c0	rebuild/tests/00/49/global_AutoSaveStartProgress_0049e7c0_test.cpp	../src/compiled/00/49/global_AutoSaveStartProgress_0049e7c0.cpp	rebuild/src/compiled/00/49/global_AutoSaveStartProgress_0049e7c0.cpp	carried
+include_gate: 114 changed path(s), 7 includer line(s) (0 not carried, 0 flags_differ); 7 src/compiled include(s) checked in 229 file(s)

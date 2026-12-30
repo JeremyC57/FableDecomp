@@ -1,5 +1,5 @@
-// std::__copy_ptrs(pair<unsigned long, CAnimationEntry>* first, pair<unsigned long, CAnimationEntry>* last, pair<unsigned long, CAnimationEntry>* result, const __false_type&) -- STLport: assign [first, last) over result element by element (the non-memmove copy), return the end of the destination
-// Leaf: __copy_ptrs
+// std::__copy_ptrs(const pair<unsigned long, CAnimationEntry>* first, const pair<unsigned long, CAnimationEntry>* last, pair<unsigned long, CAnimationEntry>* result, const __false_type&) -- STLport: assign [first, last) over result element by element (the non-memmove copy), return the end of the destination
+// Leaf: ??$__copy_ptrs@PBU?$pair@KVCAnimationEntry@@@std@@PAU12@@std@@YIPAU?$pair@KVCAnimationEntry@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004719CE, 59 bytes, `ret 8` (__fastcall: first in ecx, last in edx; result and the
 //   __false_type tag on the stack).
 // Identity: the catalog's "VectorInsert_CopyAnimations" is behavioural. Both callers are the vector operator= @ 0x00471865
@@ -58,5 +58,5 @@ OutputIter __fastcall __copy_ptrs(InputIter first, InputIter last, OutputIter re
 }
 
 typedef pair<unsigned long, CAnimationEntry> _AnimEntry;
-template _AnimEntry* __fastcall __copy_ptrs(_AnimEntry* first, _AnimEntry* last, _AnimEntry* result, const __false_type&);
+template _AnimEntry* __fastcall __copy_ptrs(const _AnimEntry* first, const _AnimEntry* last, _AnimEntry* result, const __false_type&);
 }

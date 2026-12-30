@@ -1,0 +1,10 @@
+# leaf ?AnimUpdate@CModeSitBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z  source_a=yes  
+EQ	EQ	004cdae0	b,c	pickany	47	47	n	n	?GFRandom@@YIKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAnimFrameInfo@@QAE@XZ
+NEQ	NEQ	005b33f4	b,c	pickany	59	49	n	n	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CAnimSet@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekMainAnim@CAnimateThing@@QBEABVCAnimSet@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@FV?$allocator@F@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?IsFinished@CAnimSet@@QBE_NXZ

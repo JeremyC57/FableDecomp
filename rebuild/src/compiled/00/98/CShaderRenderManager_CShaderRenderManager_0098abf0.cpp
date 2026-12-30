@@ -23,6 +23,8 @@
 #define FABLE_RETAIL_CPIXELSHADER_DTOR_LOCAL_DATA
 #define FABLE_RETAIL_CPIXELSHADER_CTOR_INLINE
 #define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+class CCharString;
+template <class T0> class CIndexedArray;
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 
 class CBaseClassNonCopyable {
@@ -82,9 +84,9 @@ public:
 
 #include "fable_compiler.h"
 #include "engine/CPixelShader.h"
-class CIndexedArray_CCharString {                       // CIndexedArray<CCharString>, 0x18 bytes in retail
+template <> class CIndexedArray<CCharString> {                       // CIndexedArray<CCharString>, 0x18 bytes in retail
 public:
-    ~CIndexedArray_CCharString();                       // 0x0098D9F0
+    ~CIndexedArray();                       // 0x0098D9F0
     unsigned char _body[0x18];
 };
 
@@ -106,7 +108,7 @@ public:
     CPixelShader                            CurrentPixelShader;           // +0x1e0
     unsigned char                           _pad1e8[0x1c0];               // +0x1e8 matrices, flags, cycle textures
     CArray<CCountedPointer<CShaderResource> > ResourceManagers;           // +0x3a8
-    CIndexedArray_CCharString               PSConstNames;                 // +0x3b4
+    CIndexedArray<CCharString>               PSConstNames;                 // +0x3b4
     CPODArray<float>                        PSConstTable;                 // +0x3cc CArray<C4DVector>
     unsigned long                           UpdateFlags;                  // +0x3d8
     CPODArray<float>                        BoneMatrices;                 // +0x3dc CArray<CPreTransposedBoneMatrix>

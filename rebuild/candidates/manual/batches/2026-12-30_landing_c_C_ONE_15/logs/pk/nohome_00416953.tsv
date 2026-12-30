@@ -1,0 +1,4 @@
+??C?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+??D?$scoped_ptr@VCDisplayEngine@@@boost@@QBEAAVCDisplayEngine@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ

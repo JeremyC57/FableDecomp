@@ -11,7 +11,6 @@
 //   NUISystem_CManager.h (the PhotoInput namespace, PhotoCapture / InputEvent / Manager stand-ins and member-pointer vtable calls deleted).
 #define FABLE_RETAIL_INPUTPROCESS
 #define FABLE_RETAIL_INPUTPROCESS_ZTARGET
-#define FABLE_RETAIL_INPUTPROCESS_GETMOUSEMOVEMENT
 #define FABLE_RETAIL_CINPUTEVENT_GETCHAR
 #define FABLE_RETAIL_CINPUTPROCESSPHOTOJOURNALCAPTURE_PROCESSINPUT
 #define FABLE_RETAIL_CMANAGER
@@ -43,7 +42,7 @@ void CInputProcessPhotojournalCapture::ProcessInput(const CInputEvent& event, CP
     {
         if (IsEventGameAction(GAME_ACTION_MOVE_MOUSE_ON_GUI, event))
         {
-            C2DVector movement = GetMouseMovement(event);
+            C2DVector movement(*(const float*)&event.Data.Raw[0x0C], *(const float*)&event.Data.Raw[0x10]);   // the event's mouse movement (FableWin.pdb: read here from the event's data)
             NUISystem::CManager::GetInstance()->SetMouseMovement(movement);
             NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
         }
@@ -54,7 +53,7 @@ void CInputProcessPhotojournalCapture::ProcessInput(const CInputEvent& event, CP
     }
     else if (IsEventGameAction(GAME_ACTION_MOVE_MOUSE_ON_GUI, event))
     {
-        C2DVector movement = GetMouseMovement(event);
+        C2DVector movement(*(const float*)&event.Data.Raw[0x0C], *(const float*)&event.Data.Raw[0x10]);   // the event's mouse movement (FableWin.pdb: read here from the event's data)
         NUISystem::CManager::GetInstance()->SetMouseMovement(movement);
         NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
     }

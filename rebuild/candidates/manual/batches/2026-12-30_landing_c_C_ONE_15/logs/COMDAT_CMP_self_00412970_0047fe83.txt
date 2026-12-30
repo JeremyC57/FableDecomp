@@ -1,0 +1,7 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	db066f876e904c908c1f1f24590c923e7bb2bb33	db066f876e904c908c1f1f24590c923e7bb2bb33	same
+relocs	1	1	same
+  reloc	+38	type 20	?_M_insert_overflow@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@IAEXPAVCDateAndTime@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

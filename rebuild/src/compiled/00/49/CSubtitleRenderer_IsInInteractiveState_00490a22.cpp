@@ -2,7 +2,7 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00490A22, 446 bytes, plain `ret`; /Os frame-pointer TU like the landed siblings 0x00490927/0x0048DB46.
 // Callees: CSubtitleRenderer::IsTextReadyForClickPast 0x0048E072 (Ego_r.pdb + FableWin.pdb; NF34 respelled the stand-in IsTextFullyShown), IsWaitingForClickPast 0x0048DB46, CPlayerManager::GetMainPlayer 0x00449970,
 //   CPlayer::PeekPControlledCreature 0x00487DD0 / GetPControlledCreature 0x00487DC0, IS_THING_ALIVE<CThing*> 0x0043DBF0, bitset::test 0x00410DE0,
-//   LowerBound const 0x004365B0 / non-const 0x0040F020, front-end predicate 0x00434D60 on CMainGameComponent::Get()+0x28, CPlayerGui::GetPHeroInfoScreensManager 0x00437CD0.
+//   LowerBound const 0x004365B0 / non-const 0x0040F020, CDisplayEngine::IsRenderingNormalScene 0x00434D60 on CMainGameComponent::Get()+0x28, CPlayerGui::GetPHeroInfoScreensManager 0x00437CD0.
 #include "fable_compiler.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -190,7 +190,8 @@ class CPlayer { public:
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
    // 0x00449970
-struct CFrontEnd { bool IsActive(); };             // 0x00434D60
+#define FABLE_RETAIL_CDISPLAYENGINE_RENDERING_NORMAL_PASS26
+#include "engine/CDisplayEngine.h"                 // IsRenderingNormalScene 0x00434D60
 class CMainGameComponent {
 protected:
     static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
@@ -200,7 +201,7 @@ private: public:
     unsigned char _pad0[0x1c];
     CPlayerManager* PPlayerManager;                // +0x1C
     unsigned char _pad1[0x8];
-    CFrontEnd* m_pFrontEnd;                        // +0x28
+    CDisplayEngine* PDisplayEngine;                // +0x28
 };
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
@@ -238,7 +239,7 @@ bool CSubtitleRenderer::IsInInteractiveState() const
                 CThingCreatureBase* h3 = CMainGameComponent::Get()->PPlayerManager->GetMainPlayer().GetPControlledCreature();
                 if (h3->HasInterface(0xc6))
                     b = h3->GetTC<CTCB>(0xc6);
-                return CMainGameComponent::Get()->m_pFrontEnd->IsActive() || (a && a->m_d) || (b && b->m_c)
+                return CMainGameComponent::Get()->PDisplayEngine->IsRenderingNormalScene() || (a && a->m_d) || (b && b->m_c)
                     || CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->IsOpen();
             }
         }

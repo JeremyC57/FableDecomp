@@ -56,7 +56,7 @@
 #include "engine/GFGetTime.h"
 #include <string.h>
 
-extern bool g_bAutoSaveProgressShown;                                    // 0x013B89C1
+extern bool GDisplaySavingGameState;                                    // 0x013B89C1
 extern CWideString GResetProgressTipText;                                // 0x013B89D8
 extern CWideString GResetProgressTipTitleText;                           // 0x013B89DC
 namespace NResourceDirectoryNames { CWideString __fastcall GetMiscDir(); }   // 0x0041A0A0
@@ -71,7 +71,7 @@ struct RandFunc {
 
 void CProgressDisplay::InitialiseTextures(bool single_background, bool reduced)
 {
-    if (g_bAutoSaveProgressShown)
+    if (GDisplaySavingGameState)
         return;
     CDisplayManager* display = GFGetSystemManager()->GetDisplayManager();
     if (display == 0)
@@ -89,7 +89,7 @@ void CProgressDisplay::InitialiseTextures(bool single_background, bool reduced)
             CAFile::ConvertPathToFullPath(NResourceDirectoryNames::GetMiscDir() + L"splash.tga"), 2);
     } else {
         LoadingScreenTextures.clear();
-        if (reduced && !g_bAutoSaveProgressShown) {
+        if (reduced && !GDisplaySavingGameState) {
             ProgressTextures.clear();
             GuildSealTextures.clear();
         } else {
@@ -139,7 +139,7 @@ void CProgressDisplay::InitialiseTextures(bool single_background, bool reduced)
                 }
             }
         }
-        if ((FullScreen && !reduced) || g_bAutoSaveProgressShown) {
+        if ((FullScreen && !reduced) || GDisplaySavingGameState) {
             size = C2DExtentsI(0x40, 0x20);
             ProgressTextures[1].Initialise(size, 1, format, 0, (ESurfacePool)1, false, false);
             ProgressTextures[1].GetSurfaceLevel(0).LoadFromBitmapFileToPreallocatedSurface(
@@ -156,7 +156,7 @@ void CProgressDisplay::InitialiseTextures(bool single_background, bool reduced)
             ProgressTextures[4].Initialise(size, 1, format, 0, (ESurfacePool)1, false, false);
             ProgressTextures[4].GetSurfaceLevel(0).LoadFromBitmapFileToPreallocatedSurface(
                 CAFile::ConvertPathToFullPath(NResourceDirectoryNames::GetMiscDir() + L"LoadProgress\\Ybar_seg.dds"), 2);
-            if (!g_bAutoSaveProgressShown) {
+            if (!GDisplaySavingGameState) {
                 size = C2DExtentsI(0x100, 0x80);
                 ProgressTextures[5].Initialise(size, 1, format, 0, (ESurfacePool)1, false, false);
                 ProgressTextures[5].GetSurfaceLevel(0).LoadFromBitmapFileToPreallocatedSurface(
@@ -170,7 +170,7 @@ void CProgressDisplay::InitialiseTextures(bool single_background, bool reduced)
     }
     TextTags.clear();
     TextTagsPC.clear();
-    if (FullScreen && !g_bAutoSaveProgressShown) {
+    if (FullScreen && !GDisplaySavingGameState) {
         SetToDisplayText(true);
         CDiskFileWin32 file(CAFile::ConvertPathToFullPath(NResourceDirectoryNames::GetMiscDir() + L"LoadProgress\\TextTags.txt"), FILE_ACCESS_READ, 2);
         if (file.IsOpen()) {

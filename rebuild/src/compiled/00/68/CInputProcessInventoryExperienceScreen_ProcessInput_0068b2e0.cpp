@@ -12,7 +12,6 @@
 #define FABLE_RETAIL_INPUTPROCESS_VTABLE
 #define FABLE_RETAIL_INPUTPROCESS_ZTARGET
 #define FABLE_RETAIL_INPUTPROCESS_MOVEMENT
-#define FABLE_RETAIL_INPUTPROCESS_GETMOUSEMOVEMENT
 #define FABLE_RETAIL_INPUT_WHEEL_PASS33
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_SETMOUSEMOVEMENT
@@ -130,7 +129,7 @@ void CInputProcessInventoryExperienceScreen::ProcessInput(const CInputEvent& eve
         } else
             return;
     } else if (IsEventGameAction(GAME_ACTION_MOVE_MOUSE_ON_GUI, event)) {
-        C2DVector position = GetMouseMovement(event);
+        C2DVector position(*(const float*)&event.Data.Raw[0x0C], *(const float*)&event.Data.Raw[0x10]);   // the event's mouse movement (FableWin.pdb: read here from the event's data)
         NUISystem::CManager::GetInstance()->SetMouseMovement(position);
         NUISystem::CManager::GetInstance()->SetEvent(NUISystem::UI_EVENT_MOUSE_MOVEMENT);
     } else if (IsEventGameAction(GAME_ACTION_SCROLL_MENU, event))

@@ -18,6 +18,8 @@
 // Kit C_UITABLES_4 (2026-12-25): the strings and std::vector come from fable_string.h and stlport/fable_containers.h; every copy of a vector member in this
 //   object now equals its home (0x00412130, 0x00412330). CDiskFileWin32 comes from engine/CDiskFileWin32.h and its table 0x0122D06C is whole.
 //   All of them were local classes with their own bodies.
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_INSTALLERPATHS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
@@ -28,14 +30,14 @@
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
 #define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
+#include "engine/CAFile.h"
 #include "engine/CDiskFileWin32.h"
 void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
 void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
-struct CFileScanState { long _body[2]; };
-bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
-bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
+    // 0x00999C50
+     // 0x00999CB0
 void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
-void __fastcall SortWideStrings(CWideString* first, CWideString* last);   // 0x009B8440 (std::sort<CWideString*>)
+namespace std { template <class _RandomAccessIter> void __fastcall sort(_RandomAccessIter first, _RandomAccessIter last); }   // 0x009B8440 (std::sort<CWideString*>)
 struct CSymbolTable { void Finalise(); };              // 0x009E5C30
 
 class CDefinitionManager {
@@ -56,15 +58,15 @@ void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths
     for (const CWideString* path = paths.begin(); path != paths.end(); ++path) {
         CWideString fileName;
         CCharString functionName("DefinitionManager : DoCompilePathList");
-        CFileScanState scan;
+        CAFile::CFileScanInfo scan;
         std::vector<CWideString> files;
-        if (ScanFirstFile(*path, scan, fileName)) {
+        if (CAFile::StartFileScan(*path, scan, fileName)) {
             do {
                 files.push_back(fileName.ToCharString().GetAsLowerCase().ToWideString());
-            } while (ScanNextFile(*path, scan, fileName));
+            } while (CAFile::ScanNextFile(*path, scan, fileName));
         }
         long count = files.size();
-        SortWideStrings(files.begin(), files.end());
+        std::sort(files.begin(), files.end());
         for (long i = 0; i < count; ++i) {
             CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
             char* buffer = new char[file.GetLength() + 1];

@@ -323,6 +323,12 @@ public:
 private:
     void FillRenderListsWithAllEntities();                              // 0x0051EA30
 #endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_SCRIPTCOMMANDS_ONE
+private:
+    // The two script commands of rows 0x0051F980 and 0x0051FA00; Ego_r.pdb / FableWin.pdb: private static, __fastcall. Declarations only.
+    static void FABLE_FASTCALL SetSuspendAllAI(CThingManager& thing_manager, const std::vector<class CGenericVar>& params);           // 0x0051F980
+    static void FABLE_FASTCALL SetAllBossesToBossPhase(CThingManager& thing_manager, const std::vector<class CGenericVar>& params);   // 0x0051FA00
+#endif
 protected:
     virtual void OnCreateClass(CClass&);
     virtual void OnDeleteClass(CClass&);

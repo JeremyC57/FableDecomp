@@ -1,0 +1,8 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??GC2DVector@@QBE?BV0@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCInventoryMap@@J@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetTC@CThing@@QAEPAVCTCInventoryMap@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?SetMouseMovement@CManager@NUISystem@@QAEXAAVC2DVector@@@Z

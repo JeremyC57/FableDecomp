@@ -1,0 +1,5 @@
+# leaf ??4CMapInfo@@QAEAAV0@ABV0@@Z  source_a=yes  
+EQ	EQ	0050d240	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+EQ	EQ	0050ea20	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCMap@@@@QAEXPAVCMap@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCMap@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?ReferenceAssign@?A0x8261c809@@YAAAVCMapInfo@@AAV2@ABV2@@Z

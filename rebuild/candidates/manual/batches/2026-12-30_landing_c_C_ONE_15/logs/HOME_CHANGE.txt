@@ -1,0 +1,5 @@
+HOME_CHANGE 00661720 NODUPLICATES -> ANY, as measured (inline member: FableWin.pdb line 281 of animate_thing.hpp; 00665860 expands it)
+HOME_CHANGE 00668a80 NODUPLICATES -> ANY, as measured (inline member: FableWin.pdb and Ego_d.pdb have CAnimateThing::IsMainAnimFinished; landed rows hold identical pick-any copies (00663e90 00862780 008e0990 008e0d20 008e10e0 008e9b70))
+HOME_CHANGE 00513bf0 NODUPLICATES -> ANY, as measured (compiler-generated operator= in both PDBs (home_change.py MAY list); landed rows write the same copy)
+HOME_CHANGE 0041c7b0 NODUPLICATES -> ANY, as measured (inline member of the STLport header stl/_list.h; landed rows write identical pick-any copies)
+HOME_CHANGE 004ae760 NODUPLICATES -> ANY, as measured (inline in script_conversation_manager.hpp line 53 (FableWin.pdb))

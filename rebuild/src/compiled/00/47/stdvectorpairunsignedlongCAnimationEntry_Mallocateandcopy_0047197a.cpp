@@ -1,5 +1,5 @@
 // std::vector<pair<unsigned long, CAnimationEntry> >::_M_allocate_and_copy(unsigned int n, const pair<unsigned long, CAnimationEntry>* first, const pair<unsigned long, CAnimationEntry>* last) -- STLport: malloc n 20-byte animation-map entries (none for zero), copy-construct [first, last) into them, return the new block
-// Leaf: _M_allocate_and_copy
+// Leaf: ??$_M_allocate_and_copy@PBU?$pair@KVCAnimationEntry@@@std@@@?$vector@U?$pair@KVCAnimationEntry@@@std@@V?$allocator@U?$pair@KVCAnimationEntry@@@std@@@2@@std@@IAEPAU?$pair@KVCAnimationEntry@@@1@IPBU21@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0047197A, 84 bytes, `ret 0Ch` (thiscall: n, first, last; the empty allocator `this` is unused).
 // Identity: the catalog's "AnimationVector_AllocCopy" is behavioural. The single caller is the vector operator= @ 0x00471865
 //   (catalog "CAnimationSet::AssignAnimations") of CAnimationSet::Anims, a CVectorMap<unsigned long, CAnimationEntry>
@@ -50,7 +50,7 @@ FABLE_FORCEINLINE ForwardIter __uninitialized_copy(InputIter first, InputIter la
     return cur;
 }
 
-template <class T> struct allocator {
+template <class T> class allocator { public:
     FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? static_cast<T*>(malloc(n * sizeof(T))) : 0; }
 };
 
@@ -59,17 +59,17 @@ public:
     T* _M_start;                                    // +0x00
     T* _M_finish;                                   // +0x04
     struct : A { T* _M_data; } _M_end_of_storage;   // +0x08
-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last);
+protected:
+    template <class ForwardIterator> T* _M_allocate_and_copy(unsigned int n, ForwardIterator first, ForwardIterator last)
+    {
+        T* result = _M_end_of_storage.allocate(n);
+        __uninitialized_copy(first, last, result, __false_type());
+        return result;
+    }
+public:
+    void Instantiate(unsigned int n, const T* first, const T* last) { _M_allocate_and_copy(n, first, last); }
 };
 
-template <class T, class A> T* vector<T, A>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last)
-{
-    T* result = _M_end_of_storage.allocate(n);
-    __uninitialized_copy(first, last, result, __false_type());
-    return result;
-}
-
 typedef pair<unsigned long, CAnimationEntry> _AnimEntry;
-template _AnimEntry* vector<_AnimEntry, allocator<_AnimEntry> >::_M_allocate_and_copy(unsigned int n, const _AnimEntry* first,
-                                                                                      const _AnimEntry* last);
+template class vector<_AnimEntry, allocator<_AnimEntry> >;
 }

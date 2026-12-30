@@ -167,7 +167,7 @@ protected:
     bool IsEventButtonReleased(const CInputEvent& event) const;                 // 0x00687BD0
 public:
     bool IsEventGameAction(EGameAction action, const CInputEvent& event) const;   // 0x00687CF0
-    C2DVector GetMouseMovement(const CInputEvent& event) const { return event.MouseMovement; }
+    C2DVector GetMouseMovement(const CInputEvent& event) const;       // 0x00687D20, not called here
 };
 class CInputProcessInventoryBase : public CInputProcessGameBase {
 public:
@@ -464,7 +464,7 @@ notRedefined:
             processed.SetAsPerformedEvent();
         }
     } else if (IsEventGameAction((EGameAction)0x47, event)) {
-        C2DVector movement = GetMouseMovement(event);
+        C2DVector movement = event.MouseMovement;
         NUISystem::CManager::GetInstance()->SetMouseMovement(movement);
         NUISystem::CManager::GetInstance()->SetEvent((NUISystem::EEvent)0x19);
         processed.SetAsPerformedEvent();

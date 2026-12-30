@@ -119,6 +119,15 @@ public:
  // `or byte [animator+94h],1`), ?GetMainAnimType@CAnimateThing@@QBEJXZ (inline: MainAnimSet.Type +0x50) and Ego_r.pdb / FableWin.pdb
  // ?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z (0x0070D8C0). Needs FABLE_RETAIL_CANIMATETHING_MAINANIM (PeekMainAnim) and
  // FABLE_RETAIL_CANIMSET_TYPE.
+#ifdef FABLE_RETAIL_CANIMATETHING_ISMAINANIMFINISHED_ONE
+ // Opt-in (rows 0x00668A80 and 0x00665860): FableWin.pdb / Ego_d.pdb ?IsMainAnimFinished@CAnimateThing@@QBE_NXZ, out of line in retail at
+ // 0x00668A80: no anim in the main set, or the set's Finished bit. 0x00661720 is ?IsInterruptable@CAnimateThing@@QBE_NXZ: FableWin.pdb has it
+ // on line 281 of animate_thing.hpp, and FableWin.exe 0x01D9FC00 asks IsAnimationFinished first, then the bit, as Fable.exe does there;
+ // UpdateAnimation expands it. No layout change.
+ bool IsMainAnimFinished() const;                                      // 0x00668A80
+ bool IsInterruptable() const { return IsAnimationFinished() || Interruptable; }   // 0x00661720
+#endif
+#ifndef FABLE_RETAIL_CANIMATETHING_ISMAINANIMFINISHED_ONE
 #ifdef FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
  // FableWin 01D92820 checks the vector, then calls CAnimSet::IsFinished.
 #ifdef FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
@@ -135,7 +144,10 @@ public:
 #else
  bool IsMainAnimFinished()const;                                       // 0x0070C0E0
 #endif
+#endif
+#ifndef FABLE_RETAIL_CANIMATETHING_ISMAINANIMFINISHED_ONE
  bool IsInterruptable()const{return Interruptable;}
+#endif
  void SetInterruptable(bool interruptable){Interruptable=interruptable;}
  long GetMainAnimType()const{return CurrentAnim.MainAnimSet.GetType();}
  void RemoveCombinationAnimsOfType(long type);                         // 0x0070D8C0

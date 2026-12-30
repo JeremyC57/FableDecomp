@@ -28,6 +28,14 @@
 #define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
 #include "fable_string.h"
 #include "engine/CDiskFileWin32.h"
+class CCharString;
+namespace std { template <class T0> struct _Select1st; }
+namespace std { template <class T0> struct less; }
+namespace std { template <class T0> class allocator; }
+namespace std { template <class T0, class T1, class T2, class T3, class T4> class _Rb_tree; }
+namespace std { template <class T0, class T1> struct pair; }
+class CCharString;
+namespace std { template <class T0> struct _Rb_tree_node; }
 bool __fastcall PathExists(const CWideString& path);   // 0x00999230
 struct CFileDataOutputStream {                     // 0xc bytes
     void* m_pFile;
@@ -36,28 +44,19 @@ struct CFileDataOutputStream {                     // 0xc bytes
     virtual ~CFileDataOutputStream();                      // 0x00994430
 };
 
-struct SRbTreeNode {
+namespace std { template <> struct _Rb_tree_node<std::pair<CCharString const, long> > {
     long Color;                                    // +0x00
-    SRbTreeNode* Parent;                           // +0x04
-    SRbTreeNode* Left;                             // +0x08
-    SRbTreeNode* Right;                            // +0x0c
-};
-struct CStringMap {                                // STLport map<CCharString, long>
-    SRbTreeNode* Header;                           // +0x00 (_STLP_alloc_proxy data)
+    std::_Rb_tree_node<std::pair<CCharString const, long> >* Parent;                           // +0x04
+    std::_Rb_tree_node<std::pair<CCharString const, long> >* Left;                             // +0x08
+    std::_Rb_tree_node<std::pair<CCharString const, long> >* Right;                            // +0x0c
+}; }
+class CDefStringTable; namespace std { template <> class _Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > > { public:                                // STLport map<CCharString, long>
+    std::_Rb_tree_node<std::pair<CCharString const, long> >* Header;                           // +0x00 (_STLP_alloc_proxy data)
     unsigned long NodeCount;                       // +0x04
     unsigned long Compare;                         // +0x08 empty less<> padded
-    void Erase(SRbTreeNode* node);                 // 0x0043020A _M_erase
-    void clear()
-    {
-        if (NodeCount != 0) {
-            Erase(Header->Parent);
-            Header->Left = Header;
-            Header->Parent = 0;
-            Header->Right = Header;
-            NodeCount = 0;
-        }
-    }
-};
+    friend class CDefStringTable; private: void _M_erase(std::_Rb_tree_node<std::pair<CCharString const, long> >* node); public:                 // 0x0043020A _M_erase
+    void clear();
+}; }
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
@@ -65,7 +64,7 @@ struct CStringMap {                                // STLport map<CCharString, l
 class CDataOutputStream;
 class CDefStringTable {
 public:
-    CStringMap StringMap;                          // +0x00
+    std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > > StringMap;                          // +0x00
     unsigned char _pad[0x24];                      // StringStream, StringCount, SharedCount, RandomID
     CWideString TableFilename;                     // +0x30
     bool Locked;                                   // +0x34
@@ -73,6 +72,24 @@ public:
     void WriteTable(CDataOutputStream&) const;   // 0x009D4A50
     void SaveTable(bool lock);
 };
+
+typedef std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long> >, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > > CNameTree;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+inline void CNameTree::clear()                      // expanded below; its home 0x0043027A is built for size
+{
+    if (NodeCount != 0) {
+        _M_erase(Header->Parent);
+        Header->Left = Header;
+        Header->Parent = 0;
+        Header->Right = Header;
+        NodeCount = 0;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 void CDefStringTable::SaveTable(bool lock)
 {

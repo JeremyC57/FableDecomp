@@ -59,7 +59,7 @@
 extern bool        g_bSaveLoadFailed;                  // 0x013B89C0
 extern CWideString GForceLevel;                        // 0x013B8668
 extern CWideString GForceStartingHolySite;             // 0x013B866C
-extern bool        g_bCompileFrontendDefinitions;      // 0x013B8648
+extern bool GOnlyBuildStaticMaps;      // 0x013B8648
 extern bool        g_bRuntimeLevelFiles;               // 0x013B8616
 extern CCharString GRunLUAScript;                      // 0x013B8674
 
@@ -84,7 +84,7 @@ void CMainGameComponent::PostInit()
             filename = NResourceDirectoryNames::GetLevelDir() + L"updatedscenic.wld";
         }
         PWorld->Load(filename);
-        if (g_bCompileFrontendDefinitions) {
+        if (GOnlyBuildStaticMaps) {
             CWideString static_map_filename = PWorld->ConvertWorldToStaticMapPath(filename);
             CDiskFileWin32 static_map_file(static_map_filename, FILE_ACCESS_READ, 2);
             CWideString xbox_static_map_filename = PWorld->ConvertWorldToStaticMapPath(filename, true, g_bRuntimeLevelFiles);

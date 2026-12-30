@@ -27,38 +27,37 @@ protected:
 //   ??_7CIDrawWorldMap@@6B@ 0x01244284 (both PDB / RTTI names).
 #define FABLE_RETAIL_CIDRAWWORLDMAP_INLINE_DTOR
 #include "engine/CIDrawWorldMap.h"
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    ~CCountedPointer()
-    {
-        if (Info) {
-            if (--Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+typedef std::_Rb_tree<CCharString, std::pair<const CCharString, long>, std::_Select1st<std::pair<const CCharString, long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, long> > > CNameTree;
+// Both are expanded in the destructor below; their own copies have the size form of their homes (clear 0x0043027A, ~_Rb_tree 0x004302CD).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template <> inline void CNameTree::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<_Rb_tree_node<pair<const CCharString, long> >*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
     }
-    void Release()
-    {
-        if (Info) {
-            if (--Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Info = 0;
-        Data = 0;
-    }
-    T* operator->() const { return Data; }
-};
+}
+template <> inline CNameTree::~_Rb_tree() { clear(); }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#include "engine/CTBaseSingleton.h"
 template <class T> struct CRetailVector {
     T* _M_start;
     T* _M_finish;
@@ -88,9 +87,7 @@ struct CRegionVector {
         if (_M_start) free(_M_start);
     }
 };
-class CMapInfo { public: unsigned char _body[0x48]; };
-struct SAllocTag { SAllocTag() {} };
-void __fastcall DestroyMapInfoRange(CMapInfo* first, CMapInfo* last, const SAllocTag& alloc);   // 0x00515250
+#include "engine/CMapInfo.h"
 struct CMapInfoArray {
     CMapInfo* _M_start;
     CMapInfo* _M_finish;
@@ -98,26 +95,8 @@ struct CMapInfoArray {
     long size() const { return _M_finish - _M_start; }
     ~CMapInfoArray()
     {
-        DestroyMapInfoRange(_M_start, _M_finish, SAllocTag());
+        std::__destroy_aux(_M_start, _M_finish, std::__false_type());   // 0x00515250
         if (_M_start) free(_M_start);
-    }
-};
-struct SRbNode { char _M_color; SRbNode* _M_parent; SRbNode* _M_left; SRbNode* _M_right; long key; long value; };
-struct CScriptedBrushMap {
-    SRbNode* _M_header;
-    long     _M_node_count;
-    long     _M_compare;
-    void _M_erase(SRbNode* node);                      // 0x0043020A
-    ~CScriptedBrushMap()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-        if (_M_header) free(_M_header);
     }
 };
 struct CThingMapManager { virtual ~CThingMapManager(); };
@@ -126,7 +105,6 @@ template <class T> struct CAutoPtr {
     ~CAutoPtr() { if (P) delete P; }
 };
 class CEngineManager { public:
-    static CEngineManager* __fastcall Get();           // 0x00436FB0
     void RemoveMap(long map);                          // 0x006403D0
 };
 class CWADBank { public:
@@ -190,7 +168,7 @@ public:
     void*                          World;              // +0x08
     void*                          Component;          // +0x0C
     CAutoPtr<CThingMapManager>     PThingMapManager;   // +0x10
-    CScriptedBrushMap              LoadedScriptedMapBrushes; // +0x14
+    std::map<CCharString, long>    LoadedScriptedMapBrushes; // +0x14
     CMapInfoArray                  Maps;               // +0x20
     CRegionVector                  Regions;            // +0x2C
     CRetailVector<long>            RegionTime;         // +0x38
@@ -219,8 +197,8 @@ CWorldMap::~CWorldMap()
     if (LevelWADBank.Data)
     {
         LevelWADBank->Close();
-        LevelWADBank.Release();
+        LevelWADBank.Reset(0);
     }
     for (long i = 1; i < Maps.size(); ++i)
-        CEngineManager::Get()->RemoveMap(i);
+        CTBaseSingleton<CEngineManager>::Get().RemoveMap(i);
 }

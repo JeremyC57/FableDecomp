@@ -1,0 +1,9 @@
+selection	2	2	same
+size	79	79	same
+value	0	0	same
+bytes	1b5008890da7eee44284ab49c94c0cae2a42a414	1b5008890da7eee44284ab49c94c0cae2a42a414	same
+relocs	3	3	same
+  reloc	+17	type 20	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@Z
+  reloc	+3d	type 20	_free
+  reloc	+46	type 20	??3@YAXPAX@Z
+IDENTICAL

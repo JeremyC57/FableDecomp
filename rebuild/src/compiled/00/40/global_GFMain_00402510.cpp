@@ -27,6 +27,7 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER_COMPILEDDEFDIR
 #define FABLE_RETAIL_CDEFINITIONMANAGER_STARTUP_SETTERS
+#define FABLE_RETAIL_CDEFINITIONMANAGER_CREATECHECKSUMS_ONE
 #define FABLE_RETAIL_CBANKFILEASYNC_SETENABLEFAILUREHANDLING
 #define FABLE_RETAIL_CFILEINSTALLER_SETIGNORETIMESTAMP_INLINE
 #define FABLE_RETAIL_CXMVPLAYER_TEXTLAYOUT_SETTERS
@@ -101,9 +102,9 @@ CWideString __fastcall GetWindowTitle();
 // it is in NAME_FIXES.tsv for the landing respell. GDisableCapsLock (Ego_d.pdb) is the one exception: the landed
 // ?g_KeyRedefinerFlag@@3EA is an unsigned char and cannot bind CPersistContext::Transfer(const char*, bool&, bool).
 extern bool GAllowDataGeneration,g_bUseCompiledSoundSymbols,g_bRunFromDVD,GPreventInstallation,GIgnoreTimestampOnInstall,GStartVTuneDisabled,GUseAsyncLoadingMemoryHandler;
-extern bool g_bLeftAlignText,GNoHangulWordWrap,GDisableCapsLock,g_bRuntimeLevelFiles,g_bStartMainGame,g_bUseCompiledDefs,GForcePrimary,GSoundOn;
+extern bool GLeftAlignText,GNoHangulWordWrap,GDisableCapsLock,g_bRuntimeLevelFiles,g_bStartMainGame,g_bUseCompiledDefs,GForcePrimary,GSoundOn;
 extern long GResolutionWidth,GResolutionHeight,GResolutionDepth,GZBufferDepth,GResolutionRefreshRate,GPushBufferSize,GKickoffSize;
-extern bool g_PresentationInterval,GAntialiasingOn,GAntialiasing9x,g_bFrontEndFlag_137544A,GAllowBackgroundProcessing,GSkipConfigDetection,g_bCompileFrontendDefinitions;
+extern bool GPresentImmidiate,GAntialiasingOn,GAntialiasing9x,g_bFrontEndFlag_137544A,GAllowBackgroundProcessing,GSkipConfigDetection,GOnlyBuildStaticMaps;
 extern bool g_bFrontEndFlag_137548F,g_bSaveBinarySoundSymbols,g_bLoadBinarySoundSymbols;
 extern bool g_bParticlesEnabled,g_FeatureA,g_FeatureF,g_FeatureG;
 extern CGame GGame;                       // 0x013B83D0 (Ego_r.pdb dynamic initializer 'GGame'; landed spelling)
@@ -142,13 +143,13 @@ long __fastcall GFMain(HINSTANCE__*instance_handle,char*command_line,int show)
    CCharString script;script.LoadFromFile(file,0,-1);
    CStringParser parser(script,0,CCharString(""),0);
    CPersistContext context(parser,0,true,0,0,0);
-   context.Transfer("LeftAlignText",g_bLeftAlignText,false);
+   context.Transfer("LeftAlignText",GLeftAlignText,false);
    context.Transfer("NoHangulWordWrap",GNoHangulWordWrap,false);
    context.Transfer("DisableCapsLock",GDisableCapsLock,false);
    NUISystem::CIME::LoadIMESettings(context);
   }
  }
- CXMVPlayer::SetLeftAlignText(g_bLeftAlignText);CXMVPlayer::SetNoHangulWordWrap(GNoHangulWordWrap);
+ CXMVPlayer::SetLeftAlignText(GLeftAlignText);CXMVPlayer::SetNoHangulWordWrap(GNoHangulWordWrap);
  NProfileTimer::EndProfile(0);
  NProfileTimer::StartProfile("Setup basic retail banks",0);
  NBankFileManager::GBankFileManager.SetUsingRetailBanks(g_bRuntimeLevelFiles);
@@ -210,7 +211,7 @@ long __fastcall GFMain(HINSTANCE__*instance_handle,char*command_line,int show)
  if(GSoundOn==true){sys_init.Flags=21;sys_init.SoundManagerInit.Setting08=32.0f;sys_init.SoundManagerInit.Setting0C=5.0f;sys_init.SoundManagerInit.Scale=1.0f;sys_init.SoundManagerInit.ChannelMask=0x100;sys_init.SoundManagerInit.ResourceMemory=0x10000;}
  sys_init.DisplayManagerInit.Depth=GResolutionDepth;sys_init.DisplayManagerInit.Width=GResolutionWidth;sys_init.DisplayManagerInit.Height=GResolutionHeight;
  sys_init.DisplayManagerInit.ZBufferDepth=(unsigned char)GZBufferDepth;sys_init.DisplayManagerInit.RefreshRate=GResolutionRefreshRate;
- sys_init.DisplayManagerInit.PresentImmediate=g_PresentationInterval;sys_init.DisplayManagerInit.PushBufferSize=GPushBufferSize;sys_init.DisplayManagerInit.KickOffSize=GKickoffSize;
+ sys_init.DisplayManagerInit.PresentImmediate=GPresentImmidiate;sys_init.DisplayManagerInit.PushBufferSize=GPushBufferSize;sys_init.DisplayManagerInit.KickOffSize=GKickoffSize;
  sys_init.DisplayManagerInit.ShaderResourcePath=GetShaderBankDir();
  if(GAntialiasingOn)sys_init.DisplayManagerInit.MultisampleType=GAntialiasing9x?SURFACE_MULTISAMPLE_9:SURFACE_MULTISAMPLE_4;
  sys_init.DisplayManagerInit.UseRenderManager=true;sys_init.DisplayManagerInit.NoBackBuffers=1;
@@ -218,10 +219,10 @@ long __fastcall GFMain(HINSTANCE__*instance_handle,char*command_line,int show)
  sys_init.TempPath=GetCacheDir();sys_init.StreamingFontBankHandle=NLocalisation::GetStreamingFontBankName();
  sys_init.WaitWhileInactive=!GAllowBackgroundProcessing;
  sys_init.InputManagerInit.UseJoystick=true;sys_init.InputManagerInit.UseKeyboard=true;sys_init.InputManagerInit.UseMouse=true;sys_init.SkipConfigDetection=GSkipConfigDetection;
- if(g_bCompileFrontendDefinitions){sys_init.SkipConfigDetection=true;g_bParticlesEnabled=false;}
+ if(GOnlyBuildStaticMaps){sys_init.SkipConfigDetection=true;g_bParticlesEnabled=false;}
  else{
   if(!EULA::DoEULAThings())exit(1);
-  if(!sys_init.SkipConfigDetection&&!g_bCompileFrontendDefinitions){if(!GFConfigDetection())exit(1);GFFreeConfigDetection();}
+  if(!sys_init.SkipConfigDetection&&!GOnlyBuildStaticMaps){if(!GFConfigDetection())exit(1);GFFreeConfigDetection();}
  }
  if(g_FeatureA)sys_init.DisplayManagerInit.RenderManagerInitFlags|=1;
  if(!g_FeatureF)sys_init.DisplayManagerInit.RenderManagerInitFlags|=2;

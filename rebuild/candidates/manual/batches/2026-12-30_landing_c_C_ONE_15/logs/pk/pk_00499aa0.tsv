@@ -1,0 +1,5 @@
+# leaf ?StartProgress@CProgressDisplay@@UAEX_N00000@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCFontManager@@@@QBEPAVCFontManager@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCFontBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetFontManager@CSystemManager@@QAEPAVCFontManager@@XZ

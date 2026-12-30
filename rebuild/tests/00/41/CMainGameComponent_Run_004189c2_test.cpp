@@ -10,7 +10,7 @@ static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what)
 template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
 extern "C" bool __fastcall Function(void* self, void*, void** next);
 #pragma comment(linker, "/alternatename:@Function@12=?Run@CMainGameComponent@@UAE_NPAPAVCGameComponent@@@Z")
-extern "C" { void* g_last; unsigned char g_load, g_save, g_interval; char g_file, g_memory, g_displayManager; void* g_memoryPointer = &g_memory; void* g_displayPointer = &g_displayManager; }
+extern "C" { void* g_last; unsigned char g_save, g_load, g_interval; char g_file, g_memory, g_displayManager; void* g_memoryPointer = &g_memory; void* g_displayPointer = &g_displayManager; }
 static unsigned char g_game[0x161E8]; static double g_clock; static const char* g_answers; static char g_map, g_profile, g_profiler, g_definitions; static unsigned char g_system[0x100], g_engineOwner[0x40], g_region[0x58]; static double g_duration;
 struct Counted { void** Table; long References; }; static Counted g_def; static int g_deleted; static bool g_touched; static void* g_worldTable[14]; static void** g_world = g_worldTable; static void* g_engineTable[56]; static void** g_engine = g_engineTable;
 static void __fastcall Wrong() { CHECK(!"wrong slot"); }
@@ -69,19 +69,19 @@ extern "C" void __fastcall Shutdown(void* self) { CHECK(self == g_game && g_game
 #pragma comment(linker, "/alternatename:?PMemoryAllocator@CMemoryAllocator@@1PAV1@A=_g_memoryPointer")
 #pragma comment(linker, "/alternatename:?GOldGameComponentToDelete@@3PAVCGameComponent@@A=_g_last")
 #pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_g_displayPointer")
-#pragma comment(linker, "/alternatename:?g_PresentationInterval@@3_NA=_g_interval")
-#pragma comment(linker, "/alternatename:?g_SaveEventPackages@@3_NA=_g_save")
-#pragma comment(linker, "/alternatename:?g_LoadEventPackages@@3_NA=_g_load")
+#pragma comment(linker, "/alternatename:?GPresentImmidiate@@3_NA=_g_interval")
+#pragma comment(linker, "/alternatename:?GLoadInputs@@3_NA=_g_load")
+#pragma comment(linker, "/alternatename:?GSaveInputs@@3_NA=_g_save")
 #pragma comment(linker, "/alternatename:?GInputFileName@@3VCWideString@@A=_g_file")
 int main()
 {
     int i; void* next; g_next = &next; static void* defTable[2] = { (void*)Wrong, (void*)Drop }; g_def.Table = defTable; for (i = 0; i < 13; ++i) g_worldTable[i] = (void*)Wrong; g_worldTable[13] = (void*)WorldMap; for (i = 0; i < 55; ++i) g_engineTable[i] = (void*)Wrong; g_engineTable[55] = (void*)NewScene;
     for (int options = 0; options < 64; ++options) {
-        g_load = options & 1; g_save = (options >> 1) & 1; g_interval = (options >> 2) & 1; bool forced = (options & 8) != 0, profiler = (options & 16) != 0; g_after = options & 32 ? &g_map : 0;
+        g_save = options & 1; g_load = (options >> 1) & 1; g_interval = (options >> 2) & 1; bool forced = (options & 8) != 0, profiler = (options & 16) != 0; g_after = options & 32 ? &g_map : 0;
         memset(g_game, 0x5A, sizeof g_game); At<void*>(g_game, 0x24) = &g_world; At<void*>(g_game, 0x28) = g_engineOwner; At<void*>(g_engineOwner, 0x2C) = &g_engine; g_game[0x34] = forced; At<void*>(g_game, 0x161C4) = g_after; At<void*>(g_system, 0xF8) = profiler ? &g_profiler : 0;
         g_last = 0; next = &g_file; g_clock = 100; g_answers = "10312"; int held = (options >> 3) & 3; At<void*>(g_region, 0x24) = held ? &g_def : 0; g_def.References = held - 1; g_deleted = 0;
         CHECK(Function(g_game, 0, &next) == (g_after != 0)); CHECK(next == g_after && g_last == g_game && g_game[8] == 1 && g_game[9] == 0 && !*g_answers); CHECK(g_deleted == (!g_interval && held == 1)); if (held) CHECK(g_def.References == held - 1);
-        char want[1024], frame[128]; sprintf(frame, "%s%s", profiler ? "profiler " : "", forced ? "forced 1 " : "counter regular 1.5 "); sprintf(want, "sync %s%sapply scene memory stats | %slog defs | 1 log defs | 1 log defs | %slog defs | 1 log defs shutdown ", g_load ? "saving " : g_save ? "loading " : "", g_interval ? "interval " : "region ", frame, frame); EXPECT(want);
+        char want[1024], frame[128]; sprintf(frame, "%s%s", profiler ? "profiler " : "", forced ? "forced 1 " : "counter regular 1.5 "); sprintf(want, "sync %s%sapply scene memory stats | %slog defs | 1 log defs | 1 log defs | %slog defs | 1 log defs shutdown ", g_save ? "saving " : g_load ? "loading " : "", g_interval ? "interval " : "region ", frame, frame); EXPECT(want);
     }
     printf(g_fails ? "004189c2_TEST FAIL\n" : "004189c2_TEST PASS\n");
     return g_fails ? 1 : 0;

@@ -1,0 +1,4 @@
+00401620 no-home debt copy changed: ?SetCreateChecksums@CDefinitionManager@@SIX_N@Z
+00655a52 no-home debt copy changed: ??$_Destroy@VCChangeText@CStatBar@NPlayerGui@@@std@@YAXPAVCChangeText@CStatBar@NPlayerGui@@@Z
+00655a52 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+007461c0 no-home debt copy changed: ??$?RVCThingNoise@@@CThingCompare_GetMostRecentlyCreatedThing@@QBEPAVCThingNoise@@PAV1@0@Z

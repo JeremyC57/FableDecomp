@@ -28,7 +28,9 @@ class CStringParser;
 // The three flags the start-up setters write, spelled as the landed rows spell the addresses (Ego_d.pdb names them
 // ?CreateCompiledDefs@ / ?CreateChecksums@ / ?UsingCompiledDefs@CDefinitionManager@@1_NA: NAME_FIXES).
 extern bool g_bSaveBinaryDefinitions;                                // 0x0138E188 (CDefinitionManager::Compile 0x009B08C0)
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER_CREATECHECKSUMS_ONE
 extern bool g_bCheckDefDependencies;                                 // 0x0138E189 (CDefinitionManager::CheckDependencies 0x009B05F0)
+#endif
 extern bool g_bLoadBinaryDefinitions;                                // 0x013CA7D8 (CDefinitionManager::Compile 0x009B08C0)
 #endif
 class CDefinitionManager : public CResourceList {
@@ -94,7 +96,16 @@ public:
     // ?SetCompiledDefDirectory@CDefinitionManager@@SIXABVCWideString@@@Z, all inline in retail (GFMain stores 0x0138E188 / 0x0138E189 /
     // 0x013CA7D8 and assigns CompiledDefDirectory 0x013CA7DC in place). Needs FABLE_RETAIL_CDEFINITIONMANAGER_COMPILEDDEFDIR.
     static void __fastcall SetCreatingCompiledDefs(bool value) { g_bSaveBinaryDefinitions = value; }
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CREATECHECKSUMS_ONE
+    // Opt-in (row 0x00402510): the flag under its Ego_d.pdb name ?CreateChecksums@CDefinitionManager@@1_NA (protected static).
+protected:
+    static bool CreateChecksums;                                        // 0x0138E189
+public:
+    static void __fastcall SetCreateChecksums(bool value) { CreateChecksums = value; }
+#endif
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER_CREATECHECKSUMS_ONE
     static void __fastcall SetCreateChecksums(bool value) { g_bCheckDefDependencies = value; }
+#endif
     static void __fastcall SetCompiledDefDirectory(const CWideString& directory) { CompiledDefDirectory = directory; }
     static void __fastcall SetUsingCompiledDefs(bool value) { g_bLoadBinaryDefinitions = value; }
 #endif

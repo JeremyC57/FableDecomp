@@ -52,7 +52,7 @@ extern double VIRTUAL_SCREEN_WIDTH;                   // 0x013961E8
 extern double VIRTUAL_SCREEN_HEIGHT;                  // 0x013961F0
 extern bool   g_bProgressDisplayEnabled;                // 0x01375445
 extern bool   g_bProgressDisplaySuppressed;             // 0x013B89D3
-extern bool   g_ProgressBlackScreenA;                  // 0x013B89C1
+extern bool   GDisplaySavingGameState;                  // 0x013B89C1
 extern bool   g_bSaveLoadFailed;                  // 0x013B89C0
 
 void CProgressDisplay::StopProgress(bool showStoppingText, bool clearScreen)
@@ -79,7 +79,7 @@ void CProgressDisplay::StopProgress(bool showStoppingText, bool clearScreen)
             }
         } else if (!DebugDisplay && showStoppingText) {
             bool oldBlackScreen = BlackScreen;
-            if (g_ProgressBlackScreenA || g_bSaveLoadFailed) {
+            if (GDisplaySavingGameState || g_bSaveLoadFailed) {
                 BlackScreen = true;
                 SetToDisplayText(false);
             }

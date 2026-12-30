@@ -5,11 +5,17 @@
 #include <cstdio>
 #include <string.h>
 
-struct CAnimationVector { CAnimationVector& operator=(const CAnimationVector& right); };
+namespace std {
+template <class T1, class T2> struct pair;
+template <class T> class allocator;
+template <class T, class A> class vector;
+template <> class vector<pair<unsigned long, CAnimationEntry>, allocator<pair<unsigned long, CAnimationEntry> > > { public: vector& operator=(const vector& x); };   // the callee 0x00471865
+}
+typedef std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry> > > CEntryVector;
 static int g_calls = 0;
 static const void* g_this = 0;
 static const void* g_right = 0;
-CAnimationVector& CAnimationVector::operator=(const CAnimationVector& right) { ++g_calls; g_this = this; g_right = &right; return *this; }
+CEntryVector& CEntryVector::operator=(const CEntryVector& right) { ++g_calls; g_this = this; g_right = &right; return *this; }
 
 int main()
 {

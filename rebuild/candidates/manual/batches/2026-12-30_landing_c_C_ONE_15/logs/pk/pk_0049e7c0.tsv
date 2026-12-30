@@ -1,0 +1,5 @@
+# leaf ?StartAutoSaveProgress@CWorld@@IAEXXZ  source_a=yes  
+EQ	EQ	00403790	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCAProgressDisplay@@@@QAEXXZ
+EQ	EQ	004a88a0	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCAProgressDisplay@@@@QAEXPAVCAProgressDisplay@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00403cb0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCAProgressDisplay@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCAProgressDisplay@@@@QAEAAV0@ABV0@@Z

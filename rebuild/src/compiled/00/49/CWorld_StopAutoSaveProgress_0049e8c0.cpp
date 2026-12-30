@@ -23,13 +23,13 @@ void __fastcall DisplayProgress(const CCharString&, float, bool, bool);         
 void __fastcall StopProgress(bool stopNow, bool keepScreen);                            // 0x009E9F20
 void __fastcall SetProgressDisplay(CCountedPointer<CAProgressDisplay>& display);        // 0x009E9FD0
 }
-extern bool g_bAutoSaveProgressShown;                                                   // 0x013B89C1
+extern bool GDisplaySavingGameState;                                                   // 0x013B89C1
 extern double g_AutoSaveProgressEndTime;                                                // 0x013B89C8
 extern CCountedPointer<CAProgressDisplay> GOldAutoSaveProgressDisplay;                  // 0x013B89E0
 
 void CWorld::StopAutoSaveProgress()
 {
-    if (g_bAutoSaveProgressShown) {
+    if (GDisplaySavingGameState) {
         while (GFGetTime() < g_AutoSaveProgressEndTime) {
             Sleep(100);
             NProgressDisplay::DisplayProgress("", -1.0f, false, false);
@@ -39,6 +39,6 @@ void CWorld::StopAutoSaveProgress()
         if (GOldAutoSaveProgressDisplay.Data)
             NProgressDisplay::StopProgress(true, false);
         GOldAutoSaveProgressDisplay.Reset(0);
-        g_bAutoSaveProgressShown = false;
+        GDisplaySavingGameState = false;
     }
 }

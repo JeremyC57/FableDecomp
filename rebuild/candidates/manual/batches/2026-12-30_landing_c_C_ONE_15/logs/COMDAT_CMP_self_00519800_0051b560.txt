@@ -1,0 +1,10 @@
+selection	2	2	same
+size	164	164	same
+value	0	0	same
+bytes	e09ea084a49dcef625a44d84b7be7f28d499cd17	e09ea084a49dcef625a44d84b7be7f28d499cd17	same
+relocs	4	4	same
+  reloc	+48	type 20	??$_M_allocate_and_copy@PAVCMapInfo@@@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@IAEPAVCMapInfo@@IPAV2@0@Z
+  reloc	+59	type 20	??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z
+  reloc	+65	type 20	_free
+  reloc	+7b	type 20	_malloc
+IDENTICAL

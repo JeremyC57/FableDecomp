@@ -1,0 +1,7 @@
+??0CAnimFrameInfo@@QAE@XZ
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+?GetType@CAnimSet@@QBEJXZ
+?IsFinished@CAnimSet@@QBE_NXZ
+?PeekMainAnim@CAnimateThing@@QBEABVCAnimSet@@XZ
+?empty@?$vector@FV?$allocator@F@std@@@std@@QBE_NXZ

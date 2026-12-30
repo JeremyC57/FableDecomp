@@ -1,0 +1,14 @@
+rc=145 LNK2005/LNK1169 lines=13
+00402510.obj : error LNK2005: "long __fastcall GFMain(struct HINSTANCE__ *,char *,int)" (?GFMain@@YIJPAUHINSTANCE__@@PADH@Z) already defined in 00401620.obj
+004ae710.obj : error LNK2005: "public: __thiscall CRetailTree_erase004ae490::~CRetailTree_erase004ae490(void)" (??1CRetailTree_erase004ae490@@QAE@XZ) already defined in 004ae6c0.obj
+004ae760.obj : error LNK2005: "public: __thiscall CRetailTree_erase004ae490::~CRetailTree_erase004ae490(void)" (??1CRetailTree_erase004ae490@@QAE@XZ) already defined in 004ae6c0.obj
+004ae810.obj : error LNK2005: "public: __thiscall CRetailTree_erase004ae490::~CRetailTree_erase004ae490(void)" (??1CRetailTree_erase004ae490@@QAE@XZ) already defined in 004ae6c0.obj
+00618790.obj : error LNK2005: "public: void __thiscall std::vector<class CThingAICreature *>::_M_insert_overflow(class CThingAICreature * *,class CThingAICreature * const &,struct __true_type const &,unsigned long,bool)" (?_M_insert_overflow@?$vector@PAVCThingAICreature@@@std@@QAEXPAPAVCThingAICreature@@ABQAV3@ABU__true_type@@K_N@Z) already defined in 006186f0.obj
+007468c0.obj : error LNK2005: "public: bool __thiscall CAnimateThing::IsFinished(void)const " (?IsFinished@CAnimateThing@@QBE_NXZ) already defined in 00661720.obj
+00753b40.obj : error LNK2005: "public: bool __thiscall CAnimSet::IsFinished(void)const " (?IsFinished@CAnimSet@@QBE_NXZ) already defined in 00668a80.obj
+0076c8a0.obj : error LNK2005: "public: void __thiscall CTCEnemy::SetFaction(class CCharString const &)" (?SetFaction@CTCEnemy@@QAEXABVCCharString@@@Z) already defined in 0076c810.obj
+0076c8a0.obj : error LNK2005: "public: __thiscall CTCEnemy::CTCEnemy(class CThing &)" (??0CTCEnemy@@QAE@AAVCThing@@@Z) already defined in 0076c810.obj
+008d6ac0.obj : error LNK2005: "public: bool __thiscall CAnimSet::IsFinished(void)const " (?IsFinished@CAnimSet@@QBE_NXZ) already defined in 00668a80.obj
+008ea9f0.obj : error LNK2005: "public: bool __thiscall CAnimSet::IsFinished(void)const " (?IsFinished@CAnimSet@@QBE_NXZ) already defined in 00668a80.obj
+0098de90.obj : error LNK2005: "public: virtual __thiscall CShaderRenderManager::~CShaderRenderManager(void)" (??1CShaderRenderManager@@UAE@XZ) already defined in 0098abf0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_15\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

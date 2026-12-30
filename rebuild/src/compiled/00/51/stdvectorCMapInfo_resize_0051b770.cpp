@@ -21,7 +21,7 @@ template <class T1, class T2, class T3> T2 __fastcall __copy(T1, T1, T2, std::ra
 template <class _InputIter, class _OutputIter>
 inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    return std::__copy< CMapInfo const*,CMapInfo*,int >((CMapInfo const*)__first, (CMapInfo const*)__last, __result, random_access_iterator_tag(), (int*)0);
+    return std::__copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
 template <class _ForwardIterator>
 void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);

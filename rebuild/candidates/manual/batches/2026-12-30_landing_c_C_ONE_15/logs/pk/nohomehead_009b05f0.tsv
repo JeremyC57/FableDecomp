@@ -1,0 +1,15 @@
+??0CFileChecksum@@QAE@ABU0@@Z
+??0CFileChecksum@@QAE@ABVCCharString@@ABK@Z
+??0CFileChecksumMap@@QAE@XZ
+??0SScalarTag@@QAE@XZ
+??1CFileChecksum@@QAE@XZ
+??1CFileChecksumMap@@QAE@XZ
+??ACFileChecksumMap@@QAEAAUCFileChecksum@@K@Z
+??_GCFileChecksum@@QAEPAXI@Z
+?Add@CFileChecksumMap@@QAEXABVCCharString@@ABK@Z
+?Sort@CFileChecksumMap@@QAEXXZ
+?UpdateCRC@@YAKKPBXK@Z
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+?push_back@CFileChecksumMap@@QAEXABUCFileChecksum@@@Z
+?size@CFileChecksumMap@@QBEKXZ

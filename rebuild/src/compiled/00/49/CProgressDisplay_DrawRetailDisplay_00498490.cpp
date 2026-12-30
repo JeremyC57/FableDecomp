@@ -84,7 +84,7 @@ extern CDisplayManager* GPDisplayManager;                                // 0x01
 extern bool g_bUseCompiledWorldFiles;                                    // 0x013B8618
 extern bool g_bUseCompiledGlobalThings;                                  // 0x013B8609
 extern bool GAllowDataGeneration;                                           // 0x01375459 (Ego_r / FableWin / Ego_d publics; NF236: was g_WADBuildEnabled)
-extern bool g_bAutoSaveProgressShown;                                    // 0x013B89C1
+extern bool GDisplaySavingGameState;                                    // 0x013B89C1
 extern bool g_bSaveLoadFailed;                                           // 0x013B89C0
 extern bool g_bProgressDisplaySuppressed;                                // 0x013B89D3
 extern double g_AutoSaveProgressEndTime;                                 // 0x013B89C8
@@ -121,10 +121,10 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
             total += 347;
         if (GAllowDataGeneration)
             total += 1788;
-        if (g_bAutoSaveProgressShown)
+        if (GDisplaySavingGameState)
             total = 300;
         ++StageCount;
-        if (g_bAutoSaveProgressShown)
+        if (GDisplaySavingGameState)
             StageCount = (long)(300.0 - (g_AutoSaveProgressEndTime - GFGetTime()) * 100.0);
         bool restarted = false;
         float fraction = (float)GFLimitReturn(StageCount, 0L, total) / total;
@@ -141,12 +141,12 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
                 }
             }
         }
-        if (!g_bAutoSaveProgressShown && (StageCount == total / 2 || restarted)) {
+        if (!GDisplaySavingGameState && (StageCount == total / 2 || restarted)) {
             ++LoadingScreenIndex;
             if (LoadingScreenIndex == (long)LoadingScreenTextures.size())
                 LoadingScreenIndex = 0;
         }
-        if (g_bAutoSaveProgressShown) {
+        if (GDisplaySavingGameState) {
             if (CPlayerGui::IsSingletonSetup()) {
                 CPlayerGui::Get().ChangeGraphicsBankScene();
                 const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
@@ -173,7 +173,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
             renderer.Draw2DTexture(C2DBoxF(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT),
                                    CRGBColour(255, 255, 255, 255), LoadingScreenTextures[LoadingScreenIndex], 0);
         }
-        if ((!ProgressTextures.empty() || g_bAutoSaveProgressShown) && !g_bSaveLoadFailed) {
+        if ((!ProgressTextures.empty() || GDisplaySavingGameState) && !g_bSaveLoadFailed) {
             float renderHeight = (float)display.GetRenderTargetDimensions().Y;
             float barX = GFAXToVX((float)display.GetRenderTargetDimensions().X) * 0.5f - GFAXToVX(96.0f);
             C2DVector barPosition(barX, GFAYToVY(renderHeight + 380.0f - 480.0f));
@@ -182,7 +182,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
             box.TLY = GFRoundVYToNearestPixel(box.TLY);
             box.BRX = GFRoundVXToNearestPixel(box.BRX);
             box.BRY = GFRoundVYToNearestPixel(box.BRY);
-            if (g_bAutoSaveProgressShown) {
+            if (GDisplaySavingGameState) {
                 const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
                 renderer.Draw2DScaledGraphic(box, CPlayerGui::Get().PeekGraphicBank(), def.LoadProgressBarLeftGraphic, 0, 1);
             } else
@@ -194,7 +194,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
             box.TLY = GFRoundVYToNearestPixel(box.TLY);
             box.BRX = GFRoundVXToNearestPixel(box.BRX);
             box.BRY = GFRoundVYToNearestPixel(box.BRY);
-            if (g_bAutoSaveProgressShown) {
+            if (GDisplaySavingGameState) {
                 const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
                 renderer.Draw2DScaledGraphic(box, CPlayerGui::Get().PeekGraphicBank(), def.LoadProgressBarMidGraphic, 0, 1);
             } else
@@ -205,7 +205,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
             box.TLY = GFRoundVYToNearestPixel(box.TLY);
             box.BRX = GFRoundVXToNearestPixel(box.BRX);
             box.BRY = GFRoundVYToNearestPixel(box.BRY);
-            if (g_bAutoSaveProgressShown) {
+            if (GDisplaySavingGameState) {
                 const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
                 renderer.Draw2DScaledGraphic(box, CPlayerGui::Get().PeekGraphicBank(), def.LoadProgressBarRightGraphic, 0, 1);
             } else
@@ -218,13 +218,13 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
                 box.TLY = GFRoundVYToNearestPixel(box.TLY);
                 box.BRX = GFRoundVXToNearestPixel(box.BRX);
                 box.BRY = GFRoundVYToNearestPixel(box.BRY);
-                if (g_bAutoSaveProgressShown) {
+                if (GDisplaySavingGameState) {
                     const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
                     renderer.Draw2DScaledGraphic(box, CPlayerGui::Get().PeekGraphicBank(), def.LoadProgressBarInnerGraphic, 0, 0);
                 } else
                     renderer.Draw2DTexture(box, CRGBColour(255, 255, 255, 255), ProgressTextures[4], 1);
             }
-            if (!g_bAutoSaveProgressShown) {
+            if (!GDisplaySavingGameState) {
                 position = C2DVector(GFAXToVX(display.GetRenderTargetDimensions().X * 0.5f - 129.0f), GFAYToVY(renderHeight + 315.0f - 480.0f));
                 box = C2DBoxF(position, C2DExtentsF(GFAXToVX(256.0f), GFAYToVY(128.0f)));
                 box.TLX = GFRoundVXToNearestPixel(box.TLX);
@@ -239,7 +239,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
         C2DBoxF screen(0.0f, 0.0f, (float)VIRTUAL_SCREEN_WIDTH, (float)VIRTUAL_SCREEN_HEIGHT);
         renderer.Draw2DBox(screen, CRGBColour(0, 0, 0, 255), 0);
     }
-    if (!g_bAutoSaveProgressShown && !g_bSaveLoadFailed && !ForFrontEnd) {
+    if (!GDisplaySavingGameState && !g_bSaveLoadFailed && !ForFrontEnd) {
         // Half the screen width, less half the seal and a 4-pixel margin. The parenthesised half is retail's spelling: VC7.1 keeps
         // a no-code paren tuple for it that its list scheduler counts, which issues the `fsub 4.0` before `mov ecx,edi` (0x0049908E).
         float sealX = (GFAXToVX((float)display.GetRenderTargetDimensions().X) * 0.5f) - GFAXToVX(32.0f) - 4.0f;
@@ -274,7 +274,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
     if (FullScreen) {
         CWideString text(GResetProgressTipText);
         CWideString title(GResetProgressTipTitleText);
-        if (g_bAutoSaveProgressShown) {
+        if (GDisplaySavingGameState) {
             text = L"";
             title = L"";
         }
@@ -290,7 +290,7 @@ void CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float prog
                         tag = tag.GetSubString(0, tag.GetLength() - 3);
                     title = textBank->GetTextBySymbol(tag + "_TITLE");
                 }
-                if (g_bAutoSaveProgressShown) {
+                if (GDisplaySavingGameState) {
                     text = textBank->GetTextBySymbol("TEXT_GUI_SAVE_SAVING_EXTENDED_10");
                     NGameText::ConstructString(text, CUserProfileManager::Get().GetAutoSaveDisplayName());
                     title = L"";

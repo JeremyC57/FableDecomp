@@ -1,55 +1,46 @@
 // CArray<CMapInfo>::DeallocateUnusedMemory() -- shrink the map-info array to fit: when it has spare capacity, copy the elements into an exactly reserved temporary, release the old storage and swap the temporary in
-// Leaf: ?DeallocateUnusedMemory@
+// Leaf: ?DeallocateUnusedMemory@?$CArray@VCMapInfo@@@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051B560, length 180 bytes (+ int3 padding); called from the CWorldMap TU (0x0050997B).
 // The manifest's CArray<std::pair<unsigned long,...>> label is propagated; the 0x38E38E39 / `sar 4` reciprocal is the 72-byte
 // CMapInfo stride (landed CWorldMap::DeleteAllLevels 0x005022F0 models the same vector).
 // Callees: vector<CMapInfo>::reserve 0x00519800 (on the temporary), vector<CMapInfo>::_M_range_insert(pos, first, last,
 // forward_iterator_tag) 0x00519CD0, CArray<CMapInfo>::DeallocateMemory 0x0051A350, the range destroy 0x00515250 (__fastcall
 // first, last, tag; the temporary's inline destructor), free 0x00BFEA14.
-// Shape: `capacity() > size()` computes the size first (ecx) and compares unsigned (`jbe`); the temporary's inline constructor
-// zeroes its three words (immediate stores) after the size push. The hand-over is written as the swap-plus-destroy it
-// compiles to: the old start/finish are detached through `Exchange(slot, new)` (old start in edi, old finish in edx), the old
-// range is destroyed and freed. A real `swap(temp)` + inline temporary destructor gives the same behaviour but VC7.1 keeps
-// the dead stores back into the (escaped) temporary (189v180), so the model's temporary carries no destructor.
-// Both empty tags share frame byte 3.
-extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
+// Shape: the text of landed 0x009B79B0 (the same member for pair<unsigned long, CSubDefInfo>): `capacity() > size()`, an exactly reserved temporary, insert,
+//   DeallocateMemory, swap. The shared header's reserve and _M_range_insert bodies stay in view (out of line): only then the compiler knows that the temporary does
+//   not escape and drops the stores back into it. Their copies are byte for byte 0x00519800 and 0x00519CD0. Both empty tags share frame byte 3.
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CArray.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CMAPINFO_ASSIGN_BODY      // operator= is the pick-any function 0x00513BF0
+#define FABLE_RETAIL_CMAPINFO_LOADBINARY
+#include "engine/CMapInfo.h"
 
-class CMapInfo { public:                                       // 0x48 bytes
-    unsigned char _body[0x48];
-};
-struct forward_iterator_tag { forward_iterator_tag() { } };
-struct __false_type { __false_type() { } };
-
-void __fastcall DestroyRange(CMapInfo* first, CMapInfo* last, const __false_type& tag);   // 0x00515250
-
-template<class T> class CArray { public:
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    unsigned long capacity() const { return (unsigned long)(_M_end_of_storage - _M_start); }
-    T* begin() { return _M_start; }
-    T* end() { return _M_finish; }
-    void reserve(unsigned long n);                                                         // 0x00519800
-    void _M_range_insert(T* pos, T* first, T* last, const forward_iterator_tag& tag);      // 0x00519CD0
-    void insert(T* pos, T* first, T* last) { _M_range_insert(pos, first, last, forward_iterator_tag()); }
-    void DeallocateMemory();                                                               // 0x0051A350
-    void DeallocateUnusedMemory();
-};
-
-template<class P> P Exchange(P& slot, P value) { P old = slot; slot = value; return old; }
-
-template<> void CArray<CMapInfo>::DeallocateUnusedMemory()
+template<class T> void CArray<T>::DeallocateUnusedMemory()
 {
-    if (capacity() > size()) {
-        CArray<CMapInfo> temp;
-        temp.reserve(size());
-        temp.insert(temp.begin(), begin(), end());
+    if (this->capacity() > this->size()) {
+        CArray<T> temp;
+        temp.reserve(this->size());
+        temp.insert(temp.begin(), this->begin(), this->end());
         DeallocateMemory();
-        CMapInfo* p = Exchange(_M_start, temp._M_start);
-        CMapInfo* l = Exchange(_M_finish, temp._M_finish);
-        _M_end_of_storage = temp._M_end_of_storage;
-        DestroyRange(p, l, __false_type());
-        if (p)
-            free(p);
+        this->swap(temp);
     }
 }
+template void CArray<CMapInfo>::DeallocateUnusedMemory();

@@ -56,9 +56,9 @@ public:
         else
             _M_insert_overflow(this->_M_finish, __x, _IsPODType(), 1UL, true);
     }
+protected:
     void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __false_type&, unsigned int __fill_len,
                             bool __atend = false);   // 0x009B71B0
-protected:
     _Tp* _M_start;                                      // +0x00
     _Tp* _M_finish;                                     // +0x04
     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;  // +0x08

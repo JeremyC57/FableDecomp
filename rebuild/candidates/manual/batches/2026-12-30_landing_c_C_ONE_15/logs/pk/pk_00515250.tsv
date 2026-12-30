@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAVCMapInfo@@@std@@YIXPAVCMapInfo@@0ABU__false_type@0@@Z  source_a=yes  
+EQ	EQ	0050d280	c	pickany	53	53	n	n	??1?$CCountedPointer@VCMap@@@@QAE@XZ
+EQ	EQ	0050f910	b	pickany	73	73	n	n	??1CMapInfo@@QAE@XZ
+EQ	EQ	00512050	c	pickany	98	98	n	n	??_GCMapInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	75	-	n	n	??$_Destroy@VCMapInfo@@@std@@YAXPAVCMapInfo@@@Z

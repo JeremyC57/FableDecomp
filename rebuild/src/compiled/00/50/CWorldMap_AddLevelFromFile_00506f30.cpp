@@ -11,6 +11,8 @@
 // Shape: a null-initialised slot pointer set inside the search loop (VC drops the test on the loop-exhausted path),
 //   size() re-evaluated each iteration (`imul 38E38E39h ; sar 4` = /0x48); the box is a struct assignment, then
 //   translated so its top-left sits at the position.
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#include "engine/CTBaseSingleton.h"
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL            // 0x0051BE20
 #define FABLE_RETAIL_CCHARSTRING
@@ -22,7 +24,6 @@
 #include "engine/CMapInfo.h"
 #include "stlport/fable_containers.h"
 class CEngineManager { public:
-    static CEngineManager& __fastcall Get();           // 0x00436FB0 CTBaseSingleton<CEngineManager>::Get
     void AddMap(long map);                             // 0x006403A0
 };
 class CWorldMap {
@@ -63,7 +64,7 @@ long CWorldMap::AddLevelFromFile(const C2DCoordI& position, const CCharString& l
     info->Area.TLX = position.X;
     info->Area.TLY = position.Y;
     info->MapUID = AllocateMapUID(map);
-    CEngineManager::Get().AddMap(map);
+    CTBaseSingleton<CEngineManager>::Get().AddMap(map);
     LoadLoadableGlobalThingsForLevel(map);
     return map;
 }

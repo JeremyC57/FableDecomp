@@ -2,9 +2,9 @@
 // Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
 //   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AEF60, length 625 bytes (`ret 8`).
-// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0 / operator= 0x0099EFB0 / ToLower 0x0099ED10 / ToWideString 0x0099E480,
-//   CWideString() 0x0099AED0 / copy ctor 0x0099B720 / ~CWideString 0x0099B510 / ConvertToCharString 0x0099B2C0, ScanFirstFile 0x00999C50 /
-//   ScanNextFile 0x00999CB0 (__fastcall), vector<CWideString>::_M_insert_overflow 0x00412330, std::sort
+// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0 / operator= 0x0099EFB0 / GetAsLowerCase 0x0099ED10 / ToWideString 0x0099E480,
+//   CWideString() 0x0099AED0 / copy ctor 0x0099B720 / ~CWideString 0x0099B510 / ConvertToCharString 0x0099B2C0, CAFile::StartFileScan 0x00999C50 /
+//   CAFile::ScanNextFile 0x00999CB0 (__fastcall), vector<CWideString>::_M_insert_overflow 0x00412330, std::sort
 //   0x009B8440 (__fastcall), CDiskFileWin32(const CWideString&, FileAccessType, unsigned long) 0x0099AD80 / Read 0x0099A960 / Close 0x0099A920,
 //   ~CBaseClassNonCopyable 0x0099A300, operator new[] / delete[], GFRemoveComments 0x00A60410 (__fastcall), ParseStringForSymbols 0x009ADE90, symbol-table
 //   finalise 0x009E5C30, CRT free 0x00BFEA14.
@@ -28,20 +28,19 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
+#define FABLE_RETAIL_STLP_SORT2_FASTCALL
 #include "rebuild_abi.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_INSTALLERPATHS
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
 #define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
 #include "engine/CDiskFileWin32.h"
 void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
 void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
-struct CFileScanState { long _body[2]; };
-bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
-bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
 void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
-void __fastcall SortWideStrings(CWideString* first, CWideString* last);   // 0x009B8440 (std::sort<CWideString*>)
 class CSymbolMap { public: void UpdateDirty() const; };   // 0x009E5C30 (Ego_r.pdb / FableWin.pdb ?UpdateDirty@CSymbolMap@@QBEXXZ)
 
 class CDefinitionManager {
@@ -62,15 +61,15 @@ void CDefinitionManager::CreateSymbolsFromPathList(const std::vector<CWideString
     CCharString functionName("DefinitionManager : CreateSymbolsFromPathList");
     for (const CWideString* path = paths.begin(); path != paths.end(); ++path) {
         CWideString fileName;
-        CFileScanState scan;
+        CAFile::CFileScanInfo scan;
         std::vector<CWideString> files;
-        if (ScanFirstFile(*path, scan, fileName)) {
+        if (CAFile::StartFileScan(*path, scan, fileName)) {
             do {
                 files.push_back(fileName.ToCharString().GetAsLowerCase().ToWideString());
-            } while (ScanNextFile(*path, scan, fileName));
+            } while (CAFile::ScanNextFile(*path, scan, fileName));
         }
         long count = files.size();
-        SortWideStrings(files.begin(), files.end());
+        std::sort(files.begin(), files.end());
         for (long i = 0; i < count; ++i) {
             CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
             char* buffer = new char[file.GetLength() + 1];

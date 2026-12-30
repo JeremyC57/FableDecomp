@@ -1,14 +1,12 @@
+// CCountedPointer<NEntityEvents::CEventBase>::`scalar deleting destructor'(unsigned int) -- ~CCountedPointer 0x004D78ED, then operator delete when bit 0 of the flags is set
+// Leaf: ??_G?$CCountedPointer@VCEventBase@NEntityEvents@@@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBE1D; nothing refers to it (VC7.1 writes it beside an explicit destructor call, as for the list node in 0x004DFB5E).
+// Name: the class of the destructor it calls, as the twin 0x004DBEE7. Was the stand-in ScalarDeletingDestructor_004dbe1d.
 #pragma optimize("s", on)
-// Leaf: ?ScalarDeletingDestructor_004dbe1d@@YIPAXPAXHI@Z
-// Name: ScalarDeletingDestructor_004dbe1d is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor; no reference found by gtable.py; class not determinable.
-extern void __fastcall AutoTinyScalarDestructor_004d78ed(void* self);
-void* __fastcall ScalarDeletingDestructor_004dbe1d(void* self, int, unsigned int flags)
-{
-    AutoTinyScalarDestructor_004d78ed(self);
-    if (flags & 1)
-        operator delete(self);
-    return self;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#include "engine/CCountedPointer.h"
+namespace NEntityEvents { class CEventBase; }
+namespace {
+// Fidelity: scaffolding, not retail; never called, its `delete` makes the compiler write the deleting destructor.
+void DeleteOne(CCountedPointer<NEntityEvents::CEventBase>* p) { delete p; }
 }

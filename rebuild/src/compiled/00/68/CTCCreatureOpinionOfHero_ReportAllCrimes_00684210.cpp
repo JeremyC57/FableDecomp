@@ -1,7 +1,7 @@
 // CTCCreatureOpinionOfHero::ReportAllCrimes(CTCCreatureOpinionOfHero* informed) -- for a villager with a village that has a
 // guard: every crime this creature knows of (the 92 known-deed lists, then the pending list) that the village has not yet
 // handled is passed on -- told to the given creature, or reported to the village when none is given
-// Leaf: ReportAllCrimes
+// Leaf: ?ReportAllCrimes@CTCCreatureOpinionOfHero@@QAEXPAV1@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 //
 // Retail 0x00684210, 519 bytes (`ret 4`).
@@ -64,7 +64,7 @@ class CThingFilter_AICreatureHasProperty { public:
     CThingFilter_AICreatureHasProperty(long property) : Property(property) { }
 };
 class CThingSearchTools { public:
-    bool GetPFirstLeafThing(const CThingFilter_AICreatureHasProperty& filter, CThingAICreature** out) const;   // 0x00685EE0
+    template <class TFilter, class TThing> bool GetPFirstLeafThing(const TFilter& filter, TThing** out) const;   // 0x00685EE0
 };
 class COpinionDeed { public:
     long          Type;                                      // +0x00

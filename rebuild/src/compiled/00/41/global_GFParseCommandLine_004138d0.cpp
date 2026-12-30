@@ -9,7 +9,7 @@
 // ToWideString 0x0099E480, CWideString::operator= 0x0099B7D0 / operator!=(const wchar_t*) 0x0099B150 / dtor 0x0099B510, the
 // parser's comment-list dtor 0x004046B0 and ~CBaseClass 0x0099A2E0.
 // Data: options "-" "staticmap" "\"" "q" "build_retail_static_maps" "enable_map_optimizations" (0x0122E630..0x0122E5E8,
-// 0x0122DF24); GForceLevel 0x013B8668, g_bCompileFrontendDefinitions 0x013B8648, g_bRuntimeLevelFiles 0x013B8616,
+// 0x0122DF24); GForceLevel 0x013B8668, GOnlyBuildStaticMaps 0x013B8648, g_bRuntimeLevelFiles 0x013B8616,
 // g_bStartMainGame 0x013B8605 (names as landed elsewhere); 0x013B864A / 0x013B864B / 0x01375490 / 0x0137548F / 0x0137544A
 // named descriptively.
 // Shape: the option compares are an inline case-insensitive equality taking `const CCharString&`, so each literal is an
@@ -85,7 +85,7 @@ public:
 };
 
 extern CWideString GForceLevel;                  // 0x013B8668
-extern bool g_bCompileFrontendDefinitions;         // 0x013B8648
+extern bool GOnlyBuildStaticMaps;         // 0x013B8648
 extern bool GBuildRetailStaticMaps;              // 0x013B864A (Ego_r / FableWin / Ego_d publics; NF236: was g_bBuildRetailStaticMaps)
 extern bool g_bEnableMapOptimisations;             // 0x013B864B
 extern bool g_bRuntimeLevelFiles;                  // 0x013B8616
@@ -110,7 +110,7 @@ void GFParseCommandLine(const char* commandLine)
                 GForceLevel = parser.ReadAsStringUntilString("\"").ToWideString();
                 if (GForceLevel != (const unsigned short*)L"") {
                     worldSpecified = true;
-                    g_bCompileFrontendDefinitions = true;
+                    GOnlyBuildStaticMaps = true;
                 }
             }
             else if (option.EqualsNoCase("q"))
@@ -118,7 +118,7 @@ void GFParseCommandLine(const char* commandLine)
             else if (option.EqualsNoCase("build_retail_static_maps")) {
                 GBuildRetailStaticMaps = true;
                 g_bRuntimeLevelFiles = true;
-                g_bCompileFrontendDefinitions = true;
+                GOnlyBuildStaticMaps = true;
                 g_bEnableMapOptimisations = true;
             }
             else if (option.EqualsNoCase("enable_map_optimizations"))

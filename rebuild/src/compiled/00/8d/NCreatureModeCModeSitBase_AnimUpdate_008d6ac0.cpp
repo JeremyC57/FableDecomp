@@ -21,7 +21,7 @@
 //   CAnimationEntry / CCreatureAction_PlayAnimation / CSoundPair stand-ins replaced by the shared headers: engine/NCreatureMode_CModeSitFloor.h
 //   (overlay opt-in FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE) over the shared nested CModeBase, the landed sibling 0x008D6580 define
 //   set (GetNoFramesBeforePlayingCombinationIdleAnims, CWorld::GetWorldSeed, GFRandom), engine/CThingCreatureBase.h (ANIMATION: the const&
-//   GetAnimFromName), engine/CAnimSet.h / CAnimateThing.h (PeekMainAnim().IsFinished() / GetType()), engine/CAnimInit.h, engine/CAnimationEntry.h
+//   GetAnimFromName), engine/CAnimSet.h / CAnimateThing.h (IsMainAnimFinished() / PeekMainAnim().GetType()), engine/CAnimInit.h, engine/CAnimationEntry.h
 //   and engine/CCreatureAction_PlayAnimation.h (IMPLICIT_DTOR: the temporary is destroyed through ~CCreatureActionBase 0x00693EF0, the self
 //   leaf there). Own leaf QAE -> UAE (the slot-2 override). RELOCATION_MATCH in two forms (the first loaded ParentThing late: 444v446).
 #define FABLE_RETAIL_CCHARSTRING
@@ -45,6 +45,10 @@
 #define FABLE_RETAIL_LOOK_HEAD_ANIM
 #define FABLE_RETAIL_CANIMSET_TYPE
 #define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+#define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+#define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+#define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+namespace NCreatureMode { class CModeStrafe; }
 #define FABLE_RETAIL_CANIMATETHING_MAINANIM
 #define FABLE_RETAIL_CANIMATIONENTRY_ACCESSORS
 #define FABLE_RETAIL_CANIMATIONENTRY_BLENDTIMES
@@ -74,7 +78,7 @@ void NCreatureMode::CModeSitBase::AnimUpdate(CAnimateThing& anim)
     if (PRemoveAction.Data == 0) {
         --IdleCounter;
         CThingCreatureBase& creature = (CThingCreatureBase&)ParentThing;
-        if (!anim.PeekMainAnim().IsFinished() && anim.PeekMainAnim().GetType() == 0x15) {
+        if (!anim.IsMainAnimFinished() && anim.PeekMainAnim().GetType() == 0x15) {
             if (!PlayingIdle && IdleCounter < 0) {
                 bool started;
                 {

@@ -99,7 +99,7 @@ static void __fastcall Wrong(void*) { printf("unexpected virtual call\n"); exit(
 #pragma comment(linker, "/alternatename:?GetStringWidth@CFontBank@@QBEMABVCWideString@@@Z=@StringWidth@12")
 #pragma comment(linker, "/alternatename:?GPDisplayManager@@3PAVCDisplayManager@@A=_g_displayPointer")
 #pragma comment(linker, "/alternatename:?VIRTUAL_SCREEN_HEIGHT@@3NA=_g_screenHeight")
-#pragma comment(linker, "/alternatename:?g_bLeftAlignText@@3_NA=_g_left")
+#pragma comment(linker, "/alternatename:?GLeftAlignText@@3_NA=_g_left")
 extern "C" void __fastcall Function(void* self);
 #pragma comment(linker, "/alternatename:@Function@4=?ProcessEmbeddedHighlightTags@CSubtitleRenderer@@AAEXXZ")
 static Str* g_name[8];

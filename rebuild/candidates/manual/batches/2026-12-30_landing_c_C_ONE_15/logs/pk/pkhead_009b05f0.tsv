@@ -1,0 +1,18 @@
+# leaf ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SScalarTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CFileChecksum@@QAE@ABVCCharString@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CFileChecksumMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CFileChecksumMap@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACFileChecksumMap@@QAEAAUCFileChecksum@@K@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@CFileChecksumMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CFileChecksum@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CFileChecksum@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?UpdateCRC@@YAKKPBXK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCFileChecksum@@QAEPAXI@Z
+NEQ	NEQ	009b71b0	a	strong	203	248	y	y	?InsertGrow@CFileChecksumMap@@QAEXPAUCFileChecksum@@ABU2@ABUSScalarTag@@K_N@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??1CFileChecksumMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	?push_back@CFileChecksumMap@@QAEXABUCFileChecksum@@@Z
+NOADDR	NOADDR	-	-	pickany	135	-	n	n	?Add@CFileChecksumMap@@QAEXABVCCharString@@ABK@Z

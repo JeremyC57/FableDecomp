@@ -1,40 +1,12 @@
-// CTreeOwner_004ae490::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list, CMember_004ae0e0 member at +0x14 destroyed first
+// std::_Rb_tree<long, pair<const long, CScriptConversation>, ..>::_M_erase(node*) -- STLport 4.6: erases the right subtree (+0x0C), goes on with the left child (+0x08); the CScriptConversation at +0x14 is destroyed first
+// Leaf: ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004AE490, oracle length 59 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; lea ecx,[esi+0x14] ; call CMember_004ae0e0::~CMember_004ae0e0 ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
-// +0x8, destroys the node's CMember_004ae0e0 member at +0x14 (destructor @ 0x004AE0E0), frees the
-// node (free @ 0x00BFEA14) and continues with the sibling. The manifest label
-// (`LTextTreeWalkThrough::BuildTreeArray`) is propagated; the owner is named descriptively.
-// One of 12 bodies of this shape.
-extern "C" void __cdecl free(void* block);
-
-struct CMember_004ae0e0 {
-    void* m_data;
-    ~CMember_004ae0e0();                             // 0x004AE0E0
-};
-
-struct SNode {
-    unsigned char _pad[0x8];
-    SNode* m_next;                       // +0x8
-    SNode* m_child;                       // +0xc
-    unsigned char _gap2[0x4];
-    CMember_004ae0e0 m_name;        // +0x14
-};
-
-struct CTreeOwner_004ae490 {
-    void FreeTree_CTreeOwner_004ae490(SNode* node);
-};
-
-void CTreeOwner_004ae490::FreeTree_CTreeOwner_004ae490(SNode* node)
-{
-    while (node) {
-        FreeTree_CTreeOwner_004ae490(node->m_child);
-        SNode* next = node->m_next;
-        node->m_name.~CMember_004ae0e0();
-        free(node);
-        node = next;
-    }
-}
+// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call _M_erase ; mov edi,[esi+0x8] ; lea ecx,[esi+0x14] ; call CScriptConversation::~CScriptConversation ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+// Name: 0x004AE7B0 (the map's erase) calls it under this name; the value destroyed at +0x14 is a CScriptConversation (destructor 0x004AE0E0).
+#define FABLE_RETAIL_CSCRIPTCONVERSATION_DCSCRIPTCONVERSATION_ONE      // ~CScriptConversation 0x004AE0E0, called for each value
+#include "engine/CScriptConversationManager.h"
+typedef std::_Rb_tree<long, std::pair<const long, CScriptConversation>, std::_Select1st<std::pair<const long, CScriptConversation> >, std::less<long>, std::allocator<std::pair<const long, CScriptConversation> > > CConversationTree;
+template void CConversationTree::_M_erase(std::_Rb_tree_node<std::pair<const long, CScriptConversation> >*);

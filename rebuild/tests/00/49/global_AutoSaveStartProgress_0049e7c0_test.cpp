@@ -21,7 +21,7 @@ bool CProgressDisplay::IsActive() const { return true; }
 static void FABLE_FASTCALL DeleteDisplay(void* data) { delete static_cast<CAProgressDisplay*>(data); }
 template <> CCountedPointer<CAProgressDisplay>::CCountedPointer(CAProgressDisplay* data) : Data(data), Info(data ? new CCPPointerInfo(1, DeleteDisplay, data) : 0) { }
 
-bool g_bAutoSaveProgressShown = false;
+bool GDisplaySavingGameState = false;
 CCountedPointer<CAProgressDisplay> GOldAutoSaveProgressDisplay;
 static CCountedPointer<CAProgressDisplay> g_installed;
 static int g_starts = 0, g_sets = 0;
@@ -30,7 +30,7 @@ CCountedPointer<CAProgressDisplay> __fastcall NProgressDisplay::GetProgressDispl
 void __fastcall NProgressDisplay::SetProgressDisplay(CCountedPointer<CAProgressDisplay>& display) { ++g_sets; g_installed = display; }
 void __fastcall NProgressDisplay::StartProgress(bool a, bool b, bool c, bool d, bool e, bool f)
 {
-    ++g_starts; g_shownAtStart = g_bAutoSaveProgressShown;
+    ++g_starts; g_shownAtStart = GDisplaySavingGameState;
     if (!(a && b && c && !d && !e && !f)) g_argumentsRight = false;
 }
 struct CWorldAccess : public CWorld { static void Start(CWorld* world) { (world->*&CWorldAccess::StartAutoSaveProgress)(); } };
@@ -43,7 +43,7 @@ int main()
     if (g_displaysAlive != 1 || g_installed.Info->RefCount != 1) return 1;
 
     CWorldAccess::Start(world);
-    if (!g_bAutoSaveProgressShown || g_starts != 1 || g_sets != 1 || !g_argumentsRight || !g_shownAtStart) return 2;
+    if (!GDisplaySavingGameState || g_starts != 1 || g_sets != 1 || !g_argumentsRight || !g_shownAtStart) return 2;
     if (GOldAutoSaveProgressDisplay.Data != old || GOldAutoSaveProgressDisplay.Info->RefCount != 1) return 3;
     if (g_installed.Data == old || g_installed.Data == 0 || g_installed.Info->RefCount != 1 || g_displaysAlive != 2) return 4;
 

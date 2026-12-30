@@ -17,14 +17,16 @@
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
+class CThingFilter_HasTC;
+class CThingBuilding;
 class CThing;
 class CThingFilter_HasTC { public:
     long m_tc;
     CThingFilter_HasTC(long tc) : m_tc(tc) {}
 };
 class CThingSearchTools { public:
-    bool GetPFirstLeafThing(const CThingFilter_HasTC& filter, CThing** out);   // 0x005C0D9D
-};
+       // 0x005C0D9D
+ public: template <class T0, class T1> bool GetPFirstLeafThing(CThingFilter_HasTC const&, CThingBuilding**) const; public: };
 class CTCBase { public:
     virtual ~CTCBase();                         // vfptr +0x00 (declaration only)
 protected:                      // the PDB base the accessor belongs to (empty here: offset 0)
@@ -40,7 +42,7 @@ class CTCInventoryBase : public CTCBase { public:
 bool NInventory::CTCInventoryBase::GetInventoryGuildValidity()
 {
     CThing* building = 0;
-    GetThingSearchTools().GetPFirstLeafThing(CThingFilter_HasTC(0x6A), &building);
+    ((CThingSearchTools*)(&(GetThingSearchTools())))->GetPFirstLeafThing<CThingFilter_HasTC, CThingBuilding>(CThingFilter_HasTC(0x6A), (CThingBuilding**)(&building));
     if (building) {
         pBuildingThing = building;
         return true;

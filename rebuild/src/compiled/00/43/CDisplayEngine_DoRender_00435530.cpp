@@ -203,7 +203,7 @@ void CDisplayEngine::DoRender(const CInterpolationInfo* info, bool world_updated
     g_013B8A10 = 0;
     GPDisplayManager->BeginRender();
     GPRenderManager->ClearRenderTarget(CRGBColour(0, 0, 0, 0), 0);
-    if (IsRenderingNormalScene()) {
+    if (DrawGame) {
         CTBaseSingleton<CEngineManager>::Get().OnRender();
         if (NUISystem::CManager::GetInstance()->HasErrorMessage())
             NUISystem::CManager::GetInstance()->RenderErrorMessage(*Engine3D);

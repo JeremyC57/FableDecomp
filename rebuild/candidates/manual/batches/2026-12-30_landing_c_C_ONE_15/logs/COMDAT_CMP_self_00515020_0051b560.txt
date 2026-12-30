@@ -1,0 +1,8 @@
+selection	2	2	same
+size	78	78	same
+value	0	0	same
+bytes	e76df8f6894d28d7dceb223ce5f8e77c856c7b85	e76df8f6894d28d7dceb223ce5f8e77c856c7b85	same
+relocs	2	2	same
+  reloc	+13	type 20	_malloc
+  reloc	+3a	type 20	??0CMapInfo@@QAE@ABV0@@Z
+IDENTICAL

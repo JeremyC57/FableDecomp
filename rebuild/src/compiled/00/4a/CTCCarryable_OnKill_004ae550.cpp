@@ -1,41 +1,9 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: ?clear_004ae550@@YIXPAVCTCCarryable@@@Z
-// Name: clear_004ae550 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
-
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
-
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach_004ae490(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall clear_004ae550(CTCCarryable* self)
-{
-    if (self->ParentThing != 0) {
-        self->Detach_004ae490(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
-}
+// std::_Rb_tree<long, pair<const long, CScriptConversation>, ..>::clear() -- STLport 4.6: when the tree holds nodes, _M_erase of the root (0x004AE490), then
+//   leftmost = header, root = 0, rightmost = header, node count = 0
+// Leaf: ?clear@?$_Rb_tree@JU?$pair@$$CBJVCScriptConversation@@@std@@U?$_Select1st@U?$pair@$$CBJVCScriptConversation@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCScriptConversation@@@std@@@2@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004AE550, 51 bytes.
+// Name: the callee 0x004AE490 is the _M_erase of this tree (it destroys a CScriptConversation at node +0x14). Was the stand-in clear_004ae550.
+#include "engine/CScriptConversationManager.h"
+typedef std::_Rb_tree<long, std::pair<const long, CScriptConversation>, std::_Select1st<std::pair<const long, CScriptConversation> >, std::less<long>, std::allocator<std::pair<const long, CScriptConversation> > > CConversationTree;
+namespace std { template <> void CConversationTree::_M_erase(_Rb_tree_node<pair<const long, CScriptConversation> >* node); }   // 0x004AE490 has its own row
+template void CConversationTree::clear();

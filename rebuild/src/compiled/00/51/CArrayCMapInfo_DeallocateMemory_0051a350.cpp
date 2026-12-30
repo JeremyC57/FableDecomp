@@ -17,7 +17,7 @@
 extern "C" void __cdecl free(void* block);              // 0x00BFEA14
 
 struct __true_type { __true_type() {} };
-struct __false_type { __false_type() {} };
+namespace std { struct __false_type { __false_type() {} }; }
 
 class CMapInfo { public:                                       // 0x48 bytes (CWorldMap::Maps element)
     unsigned char _body[0x48];

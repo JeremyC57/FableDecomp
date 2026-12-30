@@ -1,0 +1,16 @@
+??$_Construct@VCMapInfo@@V1@@std@@YAXPAVCMapInfo@@ABV1@@Z
+??$_Destroy@PAVCMapInfo@@@std@@YAXPAVCMapInfo@@0@Z
+??$_Destroy@VCMapInfo@@@std@@YAXPAVCMapInfo@@@Z
+??$__copy_backward_ptrs@PAVCMapInfo@@PAV1@@std@@YAPAVCMapInfo@@PAV1@00ABU__false_type@0@@Z
+??$advance@PBVCMapInfo@@I@std@@YAXAAPBVCMapInfo@@I@Z
+??$copy@PBVCMapInfo@@PAV1@@std@@YAPAVCMapInfo@@PBV1@0PAV1@@Z
+??$distance@PBVCMapInfo@@I@std@@YAXABQBVCMapInfo@@0AAI@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0input_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?allocate@?$allocator@VCMapInfo@@@std@@QAEPAVCMapInfo@@IPBX@Z
+?deallocate@?$allocator@VCMapInfo@@@std@@QAEXPAVCMapInfo@@I@Z
+?size@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEIXZ

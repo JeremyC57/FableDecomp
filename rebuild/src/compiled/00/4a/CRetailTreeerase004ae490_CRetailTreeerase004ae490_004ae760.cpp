@@ -1,33 +1,13 @@
-// CRetailTree_erase004ae490::~CRetailTree_erase004ae490() -- std::map/set destructor: erase all nodes through 0x004AE490, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AE760, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x004AE490 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// CScriptConversationManager::~CScriptConversationManager() -- not written in the class: it destroys the map Conversations (+0x00), expanded in place
+// Leaf: ??1CScriptConversationManager@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004AE760, 66 bytes: _M_erase 0x004AE490 on the root, header reset, count zeroed, header node freed (0x00BFEA14).
+// Name: FableWin.pdb. boost::checked_delete<CScriptConversationManager> 0x004AE810 expands the same destructor.
+#include "fable_compiler.h"
+#include "engine/CScriptConversationManager.h"
+typedef std::_Rb_tree<long, std::pair<const long, CScriptConversation>, std::_Select1st<std::pair<const long, CScriptConversation> >, std::less<long>, std::allocator<std::pair<const long, CScriptConversation> > > CConversationTree;
+namespace std { template <> void CConversationTree::_M_erase(_Rb_tree_node<pair<const long, CScriptConversation> >* node); }   // 0x004AE490 has its own row
 
-struct CRetailTree_erase004ae490 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x004AE490
-    ~CRetailTree_erase004ae490();
-};
-
-CRetailTree_erase004ae490::~CRetailTree_erase004ae490()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
+namespace {
+// Fidelity: scaffolding, not retail: a qualified call makes VC7.1 emit the implicit destructor as its own COMDAT. Never called.
+void ReferenceDestructor(CScriptConversationManager* manager) { manager->CScriptConversationManager::~CScriptConversationManager(); }
 }

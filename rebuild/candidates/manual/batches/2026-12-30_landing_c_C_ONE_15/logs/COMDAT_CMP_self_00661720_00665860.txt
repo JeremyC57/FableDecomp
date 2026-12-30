@@ -1,0 +1,7 @@
+selection	2	2	same
+size	32	32	same
+value	0	0	same
+bytes	2342fa44c4b5d7501ede179bcbe4abeb4f49cb05	2342fa44c4b5d7501ede179bcbe4abeb4f49cb05	same
+relocs	1	1	same
+  reloc	+4	type 20	?IsAnimationFinished@CAnimateThing@@ABE_NXZ
+IDENTICAL

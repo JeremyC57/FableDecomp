@@ -72,10 +72,10 @@
 
 void __fastcall GFLogMemoryUse();                  // 0x00415E85
 extern CDisplayManager* GPDisplayManager;          // 0x013B8390
-extern bool g_LoadEventPackages;                   // 0x013B85F6
-extern bool g_SaveEventPackages;                   // 0x013B85F5
+extern bool GSaveInputs;                           // 0x013B85F6
+extern bool GLoadInputs;                           // 0x013B85F5
 extern CWideString GInputFileName;                 // 0x013B865C
-extern bool g_PresentationInterval;                // 0x013B8628
+extern bool GPresentImmidiate;                     // 0x013B8628 (spelt so in the PDBs)
 extern CGameComponent* GOldGameComponentToDelete;  // 0x013B7D58
 
 bool CMainGameComponent::Run(CGameComponent** next)
@@ -85,12 +85,12 @@ bool CMainGameComponent::Run(CGameComponent** next)
     Running = true;
     Quit = false;
     LastRenderFrameStartTime = GetCurrentGameTime();
-    if (g_LoadEventPackages)
+    if (GSaveInputs)
         BeginInputSaving(GInputFileName);
-    else if (g_SaveEventPackages)
+    else if (GLoadInputs)
         BeginInputLoading(GInputFileName);
-    if (g_PresentationInterval)
-        GPDisplayManager->ChangePresentationInterval(g_PresentationInterval, 1, true);
+    if (GPresentImmidiate)
+        GPDisplayManager->ChangePresentationInterval(GPresentImmidiate, 1, true);
     else {
         const CWorld& world = PeekWorld();
         world.PeekWorldMap().GetRegion(world.PeekWorldMap().GetLoadedRegion()).GetPRegionDef();

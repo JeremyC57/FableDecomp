@@ -1,0 +1,10 @@
+??$?RVCThingGameObject@@@?$CFilter_Bind2@V?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@V?$CFilter_Not@VCThingFilter_In2DRange@@@@@@QBE_NABVCThingGameObject@@@Z
+??$?RVCThingGameObject@@@?$CFilter_Not@VCThingFilter_In2DRange@@@@QBE_NABVCThingGameObject@@@Z
+??$IsThingOfType@VCThingGameObject@@@@YA_NPBVCThing@@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+??R?$const_mem_fun_ref_t@_NVCThingGameObject@@@std@@QBE_NABVCThingGameObject@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
