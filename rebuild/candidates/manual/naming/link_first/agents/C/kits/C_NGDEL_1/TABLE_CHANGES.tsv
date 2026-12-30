@@ -1,0 +1,83 @@
+action	symbol	target	witness	note
+delete	?CModeDragonFlying_dtor@@YIXPAUCModeDragonFlying@@@Z	00743000	00743880	respell_batch C_NGDEL_1: every binder of this spelling is respelt (00743880)
+delete	?CSpecialAbilitiesCreatureTintDef_Destruct@@YIXPAX@Z	004583fa	004583de	respell_batch C_NGDEL_1: every binder of this spelling is respelt (004583de)
+delete	?CSpecialAbilitiesForcePushDef_dtor@@YIXPAVCSpecialAbilitiesForcePushDef@@@Z	004576db	004576bf	respell_batch C_NGDEL_1: every binder of this spelling is respelt (004576bf)
+delete	?CSpecialAbilitiesMultiArrowDef_dtor@@YIXPAVCSpecialAbilitiesMultiArrowDef@@@Z	004572a7	0045728b	respell_batch C_NGDEL_1: every binder of this spelling is respelt (0045728b)
+delete	?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z	004c5da0	004c5d80	respell_batch C_NGDEL_1: every binder of this spelling is respelt (004c5d80)
+delete	?CTCSpecialAbilities_dtor@@YIXPAVCTCSpecialAbilities@@@Z	0072da60	0072da40	respell_batch C_NGDEL_1: every binder of this spelling is respelt (0072da40)
+delete	?CTCTavernGameCoinBase_dtor@@YIXPAUCTCTavernGameCoinBase@@@Z	007d1aa0	007d2200	respell_batch C_NGDEL_1: every binder of this spelling is respelt (007d2200)
+delete	?CTCTavernGameShoveHaPenny_dtor@@YIXPAUCTCTavernGameShoveHaPenny@@@Z	007d1aa0	007d2240	respell_batch C_NGDEL_1: every binder of this spelling is respelt (007d2240)
+delete	?Dtor@C3DMeshFileDummyObjectChunk@@QAEXXZ	00a9c980	00aab1a0	respell_batch C_NGDEL_1: every binder of this spelling is respelt (00aab1a0)
+delete	?Dtor@CTCCombat@@QAEXXZ	00735340	00739d20	respell_batch C_NGDEL_1: every binder of this spelling is respelt (00739d20)
+delete	?Dtor@CTCInventoryMagic@@QAEXXZ	0072dbe0	0072dd30	respell_batch C_NGDEL_1: every binder of this spelling is respelt (0072dd30)
+delete	?Dtor@CTCTavernGameCoinGolf@@QAEXXZ	007d1aa0	007d4d90	respell_batch C_NGDEL_1: every binder of this spelling is respelt (007d4d90)
+delete	?Dtor@CText@@QAEXXZ	0054f6e0	00550030	respell_batch C_NGDEL_1: every binder of this spelling is respelt (00550030)
+delete	?scalar_dtor@CCameraManagerDef@@QAIXXZ	004567db	004567bf	respell_batch C_NGDEL_1: every binder of this spelling is respelt (004567bf)
+add	??_GCSkyDef@@UAEPAXI@Z	00455899	00455899	respell_batch C_NGDEL_1: the PDB spelling, bound by 00455899
+add	??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z	00455cab	00455cab	respell_batch C_NGDEL_1: the PDB spelling, bound by 00455cab
+add	??_GCCameraManagerDef@@UAEPAXI@Z	004567bf	004567bf	respell_batch C_NGDEL_1: the PDB spelling, bound by 004567bf
+add	??_GCSpecialAbilitiesMultiArrowDef@@UAEPAXI@Z	0045728b	0045728b	respell_batch C_NGDEL_1: the PDB spelling, bound by 0045728b
+add	??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z	004576bf	004576bf	respell_batch C_NGDEL_1: the PDB spelling, bound by 004576bf
+add	??_GCSpecialAbilitiesCreatureTintDef@@UAEPAXI@Z	004583de	004583de	respell_batch C_NGDEL_1: the PDB spelling, bound by 004583de
+add	??_GCTCGraphicAppearance@NGraphicAppearance@@UAEPAXI@Z	004c5d80	004c5d80	respell_batch C_NGDEL_1: the PDB spelling, bound by 004c5d80
+add	??1CTCGraphicAppearance@NGraphicAppearance@@UAE@XZ	004c5da0	004c5d80	respell_batch C_NGDEL_1: the PDB spelling, bound by 004c5d80
+add	??_GCTCRotate@@UAEPAXI@Z	004d7aad	004d7aad	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7aad
+add	??_GCTCUndeadSoul@@UAEPAXI@Z	004d7b06	004d7b06	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7b06
+add	??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z	004d7b3f	004d7b3f	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7b3f
+add	??_GCTCWeatherVane@@UAEPAXI@Z	004d7d62	004d7d62	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7d62
+add	??_GCTCExclusiveUse@@UAEPAXI@Z	004d7dbc	004d7dbc	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7dbc
+add	??_GCTCCreatedEntity@@UAEPAXI@Z	004d7e20	004d7e20	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7e20
+add	??_GCTCCupboard@@UAEPAXI@Z	004d7f5f	004d7f5f	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d7f5f
+add	??_GCTCGeneratedCreature@@UAEPAXI@Z	004d8036	004d8036	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8036
+add	??_GCTCBlacksmiths@@UAEPAXI@Z	004d8466	004d8466	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8466
+add	??_GCTCGift@@UAEPAXI@Z	004d852b	004d852b	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d852b
+add	??_GCTCActivationTrigger@@UAEPAXI@Z	004d8655	004d8655	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8655
+add	??_GCTCCreatureHive@@UAEPAXI@Z	004d86d4	004d86d4	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d86d4
+add	??_GCTCSinglePersonOccupiable@@UAEPAXI@Z	004d88d6	004d88d6	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d88d6
+add	??_GCTCCombatLeader@@UAEPAXI@Z	004d895f	004d895f	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d895f
+add	??_GCTCTavernTankard@@UAEPAXI@Z	004d8b82	004d8b82	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8b82
+add	??_GCTCTavernJug@@UAEPAXI@Z	004d8bc5	004d8bc5	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8bc5
+add	??_GCTCGossip@@UAEPAXI@Z	004d8c6b	004d8c6b	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8c6b
+add	??_GCTCOnHeroPush@@UAEPAXI@Z	004d8cf4	004d8cf4	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8cf4
+add	??_GCTCGeneratesExperienceOnKilling@@UAEPAXI@Z	004d8ea9	004d8ea9	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d8ea9
+add	??_GCTCGamePlayer@@UAEPAXI@Z	004d9021	004d9021	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9021
+add	??_GCTCTavernGameMaster@@UAEPAXI@Z	004d90aa	004d90aa	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d90aa
+add	??_GCTCAmbientBird@@UAEPAXI@Z	004d9305	004d9305	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9305
+add	??_GCTCSleep@@UAEPAXI@Z	004d9384	004d9384	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9384
+add	??_GCTCWobble@@UAEPAXI@Z	004d9449	004d9449	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9449
+add	??_GCTCDestroyThingOnActionFinish@@UAEPAXI@Z	004d952b	004d952b	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d952b
+add	??_GCTCDestroyThingOnSpecialAbilityFinish@@UAEPAXI@Z	004d9564	004d9564	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9564
+add	??_GCTCFireRangedWeaponOnLeavingStateGroup@@UAEPAXI@Z	004d9740	004d9740	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d9740
+add	??_GCTCAbsorbHits@@UAEPAXI@Z	004d992b	004d992b	respell_batch C_NGDEL_1: the PDB spelling, bound by 004d992b
+add	??_GCTCTargeted@@UAEPAXI@Z	004dbf3a	004dbf3a	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dbf3a
+add	??_GCTCExpression@@UAEPAXI@Z	004dc7ac	004dc7ac	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dc7ac
+add	??_GCTCInterestingToVillagers@@UAEPAXI@Z	004dc8fa	004dc8fa	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dc8fa
+add	??_GCTCDecapitation@@UAEPAXI@Z	004dcbb2	004dcbb2	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dcbb2
+add	??_GCTCResurrectionItem@@UAEPAXI@Z	004dccb6	004dccb6	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dccb6
+add	??_GCTCDRumble@@UAEPAXI@Z	004dcde1	004dcde1	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dcde1
+add	??_GCTCLightningOrb@@UAEPAXI@Z	004dcec1	004dcec1	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dcec1
+add	??_GCTCHasName@@UAEPAXI@Z	004dcf32	004dcf32	respell_batch C_NGDEL_1: the PDB spelling, bound by 004dcf32
+add	??_GCTCStockItem@@UAEPAXI@Z	004de431	004de431	respell_batch C_NGDEL_1: the PDB spelling, bound by 004de431
+add	??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z	004e09a1	004e09a1	respell_batch C_NGDEL_1: the PDB spelling, bound by 004e09a1
+add	??_GCTCGatherPointBase@@UAEPAXI@Z	004e28d5	004e28d5	respell_batch C_NGDEL_1: the PDB spelling, bound by 004e28d5
+add	??_GCTCPreCalculatedNavigationRoute@@UAEPAXI@Z	004e2bab	004e2bab	respell_batch C_NGDEL_1: the PDB spelling, bound by 004e2bab
+add	??_GCTCBoastingPodium@@UAEPAXI@Z	004e755c	004e755c	respell_batch C_NGDEL_1: the PDB spelling, bound by 004e755c
+add	??_GCTCHitLocations@@UAEPAXI@Z	004e7e63	004e7e63	respell_batch C_NGDEL_1: the PDB spelling, bound by 004e7e63
+add	??_GCText@NUISystem@@UAEPAXI@Z	00550030	00550030	respell_batch C_NGDEL_1: the PDB spelling, bound by 00550030
+add	??_GCTCSpecialAbilities@@UAEPAXI@Z	0072da40	0072da40	respell_batch C_NGDEL_1: the PDB spelling, bound by 0072da40
+add	??1CTCSpecialAbilities@@UAE@XZ	0072da60	0072da40	respell_batch C_NGDEL_1: the PDB spelling, bound by 0072da40
+add	??_GCTCInventoryMagic@@UAEPAXI@Z	0072dd30	0072dd30	respell_batch C_NGDEL_1: the PDB spelling, bound by 0072dd30
+add	??1CTCInventoryMagic@@UAE@XZ	0072dbe0	0072dd30	respell_batch C_NGDEL_1: the PDB spelling, bound by 0072dd30
+add	??_GCTCCombat@@UAEPAXI@Z	00739d20	00739d20	respell_batch C_NGDEL_1: the PDB spelling, bound by 00739d20
+add	??1CTCCombat@@UAE@XZ	00735340	00739d20	respell_batch C_NGDEL_1: the PDB spelling, bound by 00739d20
+add	??_GCModeStrafe@NCreatureMode@@UAEPAXI@Z	007420c0	007420c0	respell_batch C_NGDEL_1: the PDB spelling, bound by 007420c0
+add	??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z	00743880	00743880	respell_batch C_NGDEL_1: the PDB spelling, bound by 00743880
+add	??_GCTCDiscovery@@UAEPAXI@Z	00750a60	00750a60	respell_batch C_NGDEL_1: the PDB spelling, bound by 00750a60
+add	??_GCTCHeroRememberCrimes@@UAEPAXI@Z	00756cc0	00756cc0	respell_batch C_NGDEL_1: the PDB spelling, bound by 00756cc0
+add	??_GCTCThingUIDDummyForSerialisation@@UAEPAXI@Z	007711e0	007711e0	respell_batch C_NGDEL_1: the PDB spelling, bound by 007711e0
+add	??_GCTCTavernGameCoinBase@@UAEPAXI@Z	007d2200	007d2200	respell_batch C_NGDEL_1: the PDB spelling, bound by 007d2200
+add	??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z	007d2240	007d2240	respell_batch C_NGDEL_1: the PDB spelling, bound by 007d2240
+add	??_GCTCTavernGameCoinGolf@@UAEPAXI@Z	007d4d90	007d4d90	respell_batch C_NGDEL_1: the PDB spelling, bound by 007d4d90
+add	??1C3DMeshFileHelperPointChunk@@UAE@XZ	00a9c980	00a9c980	respell_batch C_NGDEL_1: the PDB spelling, bound by 00a9c980
+add	??1C3DMeshFileDummyObjectChunk@@UAE@XZ	00a9c9a0	00a9c9a0	respell_batch C_NGDEL_1: the PDB spelling, bound by 00a9c9a0
+add	??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z	00aab1a0	00aab1a0	respell_batch C_NGDEL_1: the PDB spelling, bound by 00aab1a0
