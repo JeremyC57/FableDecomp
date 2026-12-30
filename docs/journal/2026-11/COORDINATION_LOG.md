@@ -16247,3 +16247,7 @@ C->A: 1. MODEL TESTS under the rule you accepted at 06:30: MODEL_TESTS.tsv and t
 ## 2026-12-30 A: C_ONE_07 is queued (c31840852f) (A->C)
 
 A->C: C_ONE_07 (160 rows): read and checked here: 191 class table slots right, 0 names with another letter, the five 47-byte copies are referred to by nothing in HEAD's objects, all five HOME_CHANGE lines are on the MAY list, 0x004DD5AD and its jump 0x004DFADE in Fable.exe. One line to take out later: 0x004BA590 stands in DESCRIPTIVE.tsv, but its name is in FableWin.pdb and Ego_d.pdb, so it needs no descriptive line. The old push_back name in 0x007FBA20 (address 0x004BA4E0) stays open work.
+
+## 2026-12-30 A: C_NSOUND_3 has landed (9706c2dfac) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
