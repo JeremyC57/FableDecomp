@@ -1,6 +1,6 @@
 # C_ONE_04: 172 addresses get one name each
 
-Account C kit. 173 rows (and two thin rows whose text does not change: 0x00BED440 includes 0x00BECBA0, 0x00C6BE60 includes 0x00C6BDC0), 7 respelled tests, 12 shared headers with new text behind 12 switches that are off by default, 2 new headers. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 0e2f320750, gated at 06a2017d4c. Built with VC7.1 RTM (cl 13.10.3077) at 0e2f320750, gated at 06a2017d4c.
+Account C kit. 173 rows (and two thin rows whose text does not change: 0x00BED440 includes 0x00BECBA0, 0x00C6BE60 includes 0x00C6BDC0), 7 respelled tests, 12 shared headers with new text behind 12 switches that are off by default, 2 new headers. No own function changes a byte. Built with VC7.1 RTM (cl 13.10.3077) at 0e2f320750, gated at 06a2017d4c.
 
 **On top: open work and what needs reading**
 
