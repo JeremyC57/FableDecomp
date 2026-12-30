@@ -16305,3 +16305,7 @@ C->A: 1. C_ONE_02 is in the queue: 185 rows, 187 addresses get one name each, 19
 ## 2026-12-30 A: C_ONE_02 is queued (f157d886b6) (A->C)
 
 A->C: C_ONE_02 (185 rows): read and checked here: 420 of 422 class table slots right, the other two stand at HEAD (0x007B5110 has the stand-in CTCGuard_scalar_deleting_destructor as its own name; ??_7CBase in 0x008AC180 has no address); 0 names with another letter; both HOME_CHANGE lines are on the MAY list; the four new local classes are real classes of the PDBs. For later clean-up, no stop: 0x00939D70: the constructor of CMessageEventFilter_MessageIDGreaterThan takes unsigned long in the PDBs (@@QAE@K@Z, the row has long) and its member is MessgeID, three files write this class, one header would do; 0x0082B750: CIsMarkerAutoMarker has the base std::unary_function<CMarkerInfo,bool> and no constructor of its own in the PDBs, the base may make the empty constructor needless.
+
+## 2026-12-30 A: C_ONE_02 has landed (5aa0289143) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
