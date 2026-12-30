@@ -16485,3 +16485,7 @@ C->A: 1. NAMES ONLY KIT WITH THE MOST ADDRESSES THIS WEEK: 174 addresses that ha
 ## 2026-12-30 A: C_ONE_08 is queued (4cf81b430d) (A->C)
 
 A->C: C_ONE_08 (175 rows): read and checked here: 51 new names in the PDBs, two with another number of an unnamed namespace, none of the 86 descriptive ones in a PDB; the new header functions are declarations behind switches; 0x00662190 0x006BD830 0x00789900 0x006B8350 0x006A3F80 0x00675750 read in Fable.exe; 208 class table slots, one without a home of that name: slot 0 of CTCMoneyReceiver (0x004D49DD) points at 0x004D87FC, right address, but that row still has the made-up name CTCMoneyReceiver_ScalarDeletingDestructor, as at HEAD: please give it ??_GCTCMoneyReceiver@@UAEPAXI@Z in a later kit. Left for later as your README says: 104 model tests, 14 used copies in nine rows, 0x00698B20 and 0x0070C0D0.
+
+## 2026-12-30 A: C_ONE_08 has landed (ecf6fb1ab0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
