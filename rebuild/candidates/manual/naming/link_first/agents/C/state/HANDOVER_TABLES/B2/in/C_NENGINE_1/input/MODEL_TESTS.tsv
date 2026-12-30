@@ -1,8 +1,0 @@
-address	test	why
-005ee0e7	rebuild/tests/00/5e/CTCInventoryAbilities_SetAllAbilitiesAsAvailable_005ee0e7_test.cpp	names only
-0075ef00	rebuild/tests/00/75/CKeyCamera_operator_0075ef00_test.cpp	names only
-0075f0e0	rebuild/tests/00/75/std_copybackwardCKeyCameraCKeyCameraint_0075f0e0_test.cpp	names only
-0075f180	rebuild/tests/00/75/CKeyCamera_CKeyCamera_0075f180_test.cpp	names only
-0075f1f0	rebuild/tests/00/75/CKeyCamera_CKeyCamera_0075f1f0_test.cpp	names only
-0075f3e0	rebuild/tests/00/75/std_uninitializedcopyCKeyCameraCKeyCamera_0075f3e0_test.cpp	names only
-00a495f0	rebuild/tests/00/a4/CLipSyncSampleData_ReadFromFile_00a495f0_test.cpp	copies only

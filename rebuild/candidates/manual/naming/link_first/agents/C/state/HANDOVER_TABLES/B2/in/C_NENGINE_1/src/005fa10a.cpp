@@ -29,6 +29,8 @@ template<> inline CDefPointer<const CHeroAbilityDef>* __fastcall __uninitialized
     CDefPointer<const CHeroAbilityDef>* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
 }
 }
+#ifdef _MSC_VER
 #pragma optimize("y", off)
 #pragma optimize("s", on)
+#endif
 template void std::vector<CDefPointer<const CHeroAbilityDef> >::_M_insert_overflow(CDefPointer<const CHeroAbilityDef>*, const CDefPointer<const CHeroAbilityDef>&, const std::__false_type&, unsigned int, bool);

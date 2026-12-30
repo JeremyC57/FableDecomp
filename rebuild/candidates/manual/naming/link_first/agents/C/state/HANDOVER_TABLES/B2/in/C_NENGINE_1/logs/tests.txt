@@ -1,5 +1,5 @@
 0047b330 PASS | own object needed
-005ee0e7 PASS | MODEL: links alone (PASS)
+00594f78 PASS | own object needed
 005f4c45 PASS | own object needed
 005f83d7 PASS | own object needed
 005f847f PASS | own object needed
@@ -87,15 +87,12 @@
 0075e460 PASS | own object needed
 0075e4c0 PASS | own object needed
 0075ef00 PASS | MODEL: links alone (PASS)
-0075f0e0 PASS | MODEL: links alone (PASS)
 0075f130 PASS | own object needed
 0075f180 PASS | MODEL: links alone (PASS)
 0075f1f0 PASS | MODEL: links alone (PASS)
-0075f3e0 PASS | MODEL: links alone (PASS)
 0075f860 PASS | own object needed
 0075faa0 PASS | own object needed
 0075fae0 PASS | own object needed
-00a495f0 PASS | MODEL: links alone (PASS)
 00a4b020 PASS | own object needed
 00a4b1d0 PASS | own object needed
 00b2e830 PASS | own object needed
@@ -103,4 +100,3 @@
 00b2f5e0 PASS | own object needed
 00bef9c0 PASS | own object needed
 00befbc0 PASS | own object needed
-KIT_TESTS C_NENGINE_1 106 rows, 0 not PASS

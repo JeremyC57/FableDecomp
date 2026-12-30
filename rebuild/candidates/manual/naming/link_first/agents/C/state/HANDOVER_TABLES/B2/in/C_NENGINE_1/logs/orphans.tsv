@@ -1,0 +1,13 @@
+symbol	row	use	verdict
+??0CLipSyncFrameData@@QAE@ABV0@@Z	00a4aa10	defines	booked addr:00a4a870 EQ
+??0CLipSyncFrameData@@QAE@ABV0@@Z	00a4aa70	defines	booked addr:00a4a870 EQ
+??0CLipSyncFrameData@@QAE@ABV0@@Z	00a4af00	defines	booked addr:00a4a870 EQ
+??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ	0065f96d	defines	booked addr:0065d5a0 EQ
+??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ	0065ffca	defines	booked addr:0065d5a0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	006e3b90	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a43e80	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a43ee0	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a43f80	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a440f0	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a4aa10	defines	booked addr:006e54d0 EQ
+??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	00a4aa70	defines	booked addr:006e54d0 EQ

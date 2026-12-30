@@ -1,0 +1,207 @@
+diff -urN SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCHeroAttachableAppearanceModifiers.h SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCHeroAttachableAppearanceModifiers.h
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCHeroAttachableAppearanceModifiers.h	2026-12-29 10:57:51.369183678 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCHeroAttachableAppearanceModifiers.h	2026-12-30 10:55:57.563484967 +0000
+@@ -108,6 +108,10 @@
+     // at 0x00706950. Declaration only: no layout change.
+     void AddAppearanceModifierWithReplace(long modifierDefIndex);   // 0x00706950
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ISNAKED
++    // Opt-in (row 0x00706290): Ego_r.pdb / FableWin.pdb ?IsNaked@CTCHeroAttachableAppearanceModifiers@@QBE_NXZ. Declaration only: no layout change.
++    bool IsNaked() const;                                    // 0x00706290
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_HIDDENMATERIALS
+     // Opt-in (row 0x004BD6E0 CTCGraphicAppearance::SetPrimitive): Ego_r.pdb
+     // ?GetHiddenMaterialNames@CTCHeroAttachableAppearanceModifiers@@QBE_NAAV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@@Z
+@@ -117,6 +121,11 @@
+     void GetMeshesAndMorphSets(std::vector<std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> >&) const;
+ #endif   // 0x00706860
+ #endif
++#if defined(FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_GETMESHES) && !defined(FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW)
++    // Opt-in (row 0x00707B10): ?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@
++    // VCEngineTextureMorphSet@@@std@@.. (public). Declaration only: no layout change.
++    void GetMeshesAndMorphSets(std::vector<std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> >&) const;   // 0x00707B10
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+     void GetAppearanceModifierList(std::list<long>&,EHeroAttachableAppearanceModifierType)const;
+ #ifdef FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30
+diff -urN SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCInventoryAbilities.h SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCInventoryAbilities.h
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCInventoryAbilities.h	2026-12-29 10:57:51.369268902 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCInventoryAbilities.h	2026-12-30 10:55:57.563667790 +0000
+@@ -124,6 +124,15 @@
+     void SetAbilityAsAvailable(EHeroAbility ability, bool available, bool reassign);                             // 0x005F6BD6
+     bool IsAbleToUseAbility(EHeroAbility ability, bool checkCost) const;                                         // 0x005EE49A
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ASSIGNABILITYSWAPPINGPC
++    // Opt-in (row 0x005F4519): Ego_r.pdb and FableWin.pdb, public. Declaration only: no layout change.
++    void AssignAbilitySwappingPC(long ability, unsigned long slot, long fromSlot,
++                                 NUISystem::CComponent* slotComponent, NUISystem::CComponent* fromComponent);    // 0x005F4519
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNED
++    // Nested opt-in (row 0x005F694D): ?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ. Declaration only: no layout change.
++    void ResetAssignedAbilities();                                                                               // 0x005F694D
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNEDPC
+     // Nested opt-in (row 0x005F6A6F): ?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ (Ego_r.pdb + FableWin.pdb), out of line in retail.
+     void ResetAssignedAbilitiesPC();                                                                             // 0x005F6A6F
+@@ -254,6 +263,11 @@
+ #endif
+     float GetAbilityMoralityCostFactor(EHeroAbility);
+     long GetExperienceCostToUpgradeAbility(EHeroAbility,long,bool) const;
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SETEXPERIENCESPENTONABILITY_ONE
++    // Opt-in (rows 0x005EDF1F / 0x00572689): Ego_r.pdb / FableWin.pdb ?SetExperienceSpentOnAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
++    // (public). Declaration only.
++    void SetExperienceSpentOnAbility(EHeroAbility ability, long amount);                         // 0x005EDF1F
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETEXPERIENCESPENTONABILITY
+     // NF168 opt-in (rows 0x005EE136 / 0x005724CD): Ego_r.pdb 0x0057CC91 ?GetExperienceSpentOnAbility@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+     // (public const), out of line at 0x005EE136: `return ExperienceSpentOnAbilities[ability];` (the +0x148 vector, 8b8148010000 ...
+@@ -351,6 +365,14 @@
+ #endif
+     virtual CWideString GetScreenName() const;                                      // CBase slot 0, 0x005EDFA2
+ #endif // FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETBUTTONABILITYISSETTO_ONE
++public:
++    bool GetButtonAbilityIsSetTo(EHeroAbility, long&) const;
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ONSPECIALABILITYBUTTONRELEASED_ONE
++public:
++    void OnSpecialAbilityButtonReleased();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(219, sizeof(CTCInventoryAbilities)==0x1d8);
+ #else // FABLE_RETAIL_CTCINVENTORYABILITIES
+@@ -459,6 +481,14 @@
+     long          CurrentAssignedExpressionLevel;            // +0x1b8
+     unsigned char ReceivedExpressionOrder[0xc];              // +0x1bc vector<long,std::allocator<long>_>
+     unsigned char ExpressionButtons[0x10];                   // +0x1c8 CVectorMap<long,long,CKeyPairCompareLess<long,long>_>
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETBUTTONABILITYISSETTO_ONE
++public:
++    bool GetButtonAbilityIsSetTo(EHeroAbility, long&) const;
++#endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ONSPECIALABILITYBUTTONRELEASED_ONE
++public:
++    void OnSpecialAbilityButtonReleased();
++#endif
+ };
+ #pragma pack(pop)
+ 
+diff -urN SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCVillage.h SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCVillage.h
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/hdr/CTCVillage.h	2026-12-29 10:57:51.369372875 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/hdr/CTCVillage.h	2026-12-30 10:55:57.563357304 +0000
+@@ -34,6 +34,23 @@
+ #endif
+ class CVillageTaskTorch; class CVillageTaskHorn; class CVillageTaskPatrol; class CVillageTaskPickCrops;
+ class CVillageTaskSecuritySweep; class CVillageTaskCarryCrate;
++#ifdef FABLE_RETAIL_CTCVILLAGE_PEOPLE_LIST_DTORS_SPEED_BODY
++// Opt-in (rows 0x0065B598 0x0065C36E), for the people list of the village what FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY of stlport/fable_containers.h is
++// for list<CIntelligentPointer<CThing> >. Fidelity: scaffolding, not retail. The two bodies are the shared ~_List_base and ~list for this element, token for token; as
++// explicit specialisations they are compiled in speed mode here, like their homes 0x00512890 and 0x005142E0, while the rows are size mode. ~list is forced inline so
++// that a size-mode row still expands it. Use with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE. Ends with optimize("", on), the command-line mode: a size-mode row sets its
++// optimize pragma after this include.
++#ifndef FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#error FABLE_RETAIL_CTCVILLAGE_PEOPLE_LIST_DTORS_SPEED_BODY needs FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#endif
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++namespace std {
++template<> inline _List_base<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
++template<> FABLE_FORCEINLINE list<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~list() { }
++}
++#endif
+ #pragma pack(push, 1)
+ class CTCVillage : public CTCBase {
+ #ifdef FABLE_RETAIL_VILLAGE_ADD_TORCH_PASS33
+@@ -171,6 +188,20 @@
+     // 0x006D09A9 -> 0x0065935E with ecx = the village TC (GetTC on each CThingVillage). Declaration only.
+     void OnHeroSlept();                                      // 0x0065935E
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_TOGGLETORCHTYPES
++    // Opt-in (row 0x00659295): ?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z, private. Declaration only: no layout change.
++private:
++    void InitialiseToggleTorchTypes(CThingObject& object);   // 0x00659295
++public:
++#endif
++#if defined(FABLE_RETAIL_CTCVILLAGE_ONKILL) && !defined(FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS)
++    // Opt-in (row 0x0065B0B4): ?OnKill@CTCVillage@@UAEXXZ, class table slot 14; FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS has it too. Declaration only: no layout change.
++    virtual void OnKill();                                   // 0x0065B0B4
++#endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_RESETCRIER
++    // Opt-in (row 0x0065935E): ?ResetCrier@CTCVillage@@QAEXXZ. Declaration only: no layout change.
++    void ResetCrier();                                       // 0x00658E73
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_FINEDIALOGUE
+     // Retail opt-in (wf17, row 0x007E2A60 CTCFineDialogue::GlobalUpdate): Ego_r.pdb ?IsHeroMurderer@CTCVillage@@QAE_NXZ (0x0065A1FD),
+     // ?ClearCrimes@CTCVillage@@QAEXXZ (0x0065C2D0) and ?EndSecuritySweep@CTCVillage@@QAEXXZ (0x006590BF, body `jmp 0x006590A0`: the
+@@ -213,6 +244,13 @@
+     void SetGuardFollowingPlayer(CThingAICreature* guard);   // 0x0090C780
+     CThingAICreature* GetGuardFollowingPlayer() { return reinterpret_cast<CIntelligentPointer<CThingAICreature>*>(GuardFollowingPlayer)->Get(); }
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED
++    // Opt-in (rows 0x0090C670, 0x0090C780): Ego_r.pdb / FableWin.pdb ?SetGuardFollowingPlayer@CTCVillage@@QAEXPAVCThingAICreature@@@Z and
++    // FableWin.pdb ?SetNextFrameToFollowPlayer@CTCVillage@@QAEXJ@Z (inline in retail: the store to +0xC8), with GuardFollowingPlayer as the
++    // Ego_r.pdb type. Not together with FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW. Same layout.
++    void SetGuardFollowingPlayer(CThingAICreature* guard);   // 0x0090C780
++    void SetNextFrameToFollowPlayer(long frame) { NextFrameToFollowPlayer = frame; }
++#endif
+     FABLE_FORCEINLINE CDefPointer<const CVillageDef> GetPDef() const { return PDef; }   // FableWin ?GetPDef@CTCVillage@@QBE?AV?$CDefPointer@$$CBVCVillageDef@@@@XZ (inline)
+ #ifdef FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEPEOPLE
+     // Retail opt-in (chunk Q23, row 0x006C1250 CTCBuyableHouse::FrameUpdate, expanding IsHouseBeingUsed): FableWin.pdb
+@@ -377,6 +415,10 @@
+     // Ego_r/FableWin original private const member template; six retail instances 00660ae2..00660d49.
+     template<class T> void RemoveThingFromTask(CIntelligentPointer<CVillageTaskBase> task, const CThing& thing, std::list<CCountedPointer<T> >& task_list) const;
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_UPDATECROWDS
++    // Opt-in (row 0x006594BB): Ego_r.pdb / FableWin.pdb ?UpdateCrowds@CTCVillage@@AAEXXZ. Declaration only.
++    void UpdateCrowds();                                     // 0x006594BB
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_TASKLIST_MEMBERS
+     // Opt-in (rows 0x0065FF5E 0x0065FF8E 0x00660787 0x00660894 0x0066090A 0x00660980 0x006609F6 0x00660A6C): Ego_r.pdb / FableWin.pdb private const
+     // member templates. Declarations only.
+@@ -448,7 +490,12 @@
+     unsigned char    _pad_0xb5[0x3];                         // +0xb5
+     float            InitialSecuritySweepRadius;             // +0xb8
+     bool             TeacherTeaching;                        // +0xbc
++#if defined(FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_TYPED) || defined(FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS)
++    CIntelligentPointer<CThingAICreature> GuardFollowingPlayer;   // +0xbd
++    unsigned char    _pad_0xc5[0x3];                         // +0xc5
++#else
+     unsigned char    GuardFollowingPlayer[0xb];              // +0xbd CIntelligentPointer<CThingAICreature>
++#endif
+     long             NextFrameToFollowPlayer;                // +0xc8
+     bool             LightActiveStateToChange;               // +0xcc
+     unsigned char    _pad_0xcd[0x3];                         // +0xcd
+@@ -473,6 +520,11 @@
+     virtual bool IsComponentSerialisable() const;  // slot 23, 0x00661248
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTCVILLAGE_ONSERIALISE_DECL
++    // Opt-in (row 0x0065CE9B): the override ?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z, in all three PDBs. Declaration only.
++public:
++    virtual void OnSerialise(CPersistContext& context, bool full_save);    // 0x0065CE9B
++#endif
+ #ifdef FABLE_RETAIL_CTCVILLAGE_VSLOTS3
+ // agentFAM05 (2026-11-11): retail virtual overrides this declaration lacks, declaration only (no layout change; the vtable exists). Slots from the TLC
+ // vtable (agentFAM03 proof, re-verified by agentFAM05); spellings from the Ego_r / FableWin name sets. SetVillageLimbo: Ego_r.pdb
+@@ -486,7 +538,21 @@
+     void RemoveVillageMember(const CThing& thing);  // 0x0065B6DD
+ public:
+ #endif // FABLE_RETAIL_CTCVILLAGE_VSLOTS3
++#ifdef FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS
++// Opt-in (row 0x0065B598, the destructor; use with VSLOTS and VSLOTS3): GuardFollowingPlayer above with its Ego_r.pdb type, which the destructor releases, and the
++// other five overrides of the class table 0x0125A9AC. Spellings: Ego_r.pdb and FableWin.pdb. Declarations only.
++public:
++    virtual CCharString GetClassTypeName() const;  // slot 22, 0x0066122E
++    virtual void FrameUpdate();  // slot 9, 0x0065C781
++    virtual void OnCreate();  // slot 4, 0x00659164
++    virtual void OnSerialise(CPersistContext&, bool);  // slot 1, 0x0065CE9B
++    virtual void OnKill();  // slot 14, 0x0065B0B4
++#endif
+ };
++#ifdef FABLE_RETAIL_CTCVILLAGE_GUARDFOLLOW_SET_BODY
++// Nested opt-in (row 0x0090C670 CAIStateGroup_MinionGuardFollowPlayer::OnReplace, where retail expands it): the body of the row 0x0090C780, inline.
++inline void CTCVillage::SetGuardFollowingPlayer(CThingAICreature* guard) { GuardFollowingPlayer = guard; }
++#endif
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(286, sizeof(CTCVillage) == 0xe8);
+ FABLE_STATIC_ASSERT_AT(287, offsetof(CTCVillage, TorchTasksUpdateFrame) == 0xc);

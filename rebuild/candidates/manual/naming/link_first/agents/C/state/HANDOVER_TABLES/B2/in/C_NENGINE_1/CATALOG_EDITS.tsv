@@ -37,3 +37,4 @@ address	field	old	new
 00b2ef70	Module	CRetailTree_00b2ef70	std::_Rb_tree
 00bef9c0	Module	CEntryVector_00bef9c0	std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >
 00befbc0	Module	CEntryTable_00befbc0	CVectorMap<std::pair<long, long>, CEngineTextureDecal>
+00594f78	Module	_global	CVirtualKeyboard

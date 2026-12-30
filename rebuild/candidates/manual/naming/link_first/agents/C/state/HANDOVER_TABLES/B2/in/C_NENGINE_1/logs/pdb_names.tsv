@@ -1,5 +1,6 @@
 row	Ego_r	Ego_d	FableWin	symbol
 0047b330	0	1	1	??_GCHeroLogBookEntry@CHeroLogBook@@QAEPAXI@Z
+00594f78	0	1	1	??_GCVirtualKeyboard@@QAEPAXI@Z
 005ee0e7	1	1	1	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z
 005f4c45	1	2	2	?GetAvailableAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z
 005f83d7	0	0	0	??$_M_allocate_and_copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV2@0@Z

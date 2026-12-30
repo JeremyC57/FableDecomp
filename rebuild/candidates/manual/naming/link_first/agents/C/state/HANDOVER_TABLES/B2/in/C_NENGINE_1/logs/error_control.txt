@@ -1,7 +1,8 @@
 Each line: how many errors were made in the own function of the row, one at a time, and how many the test noticed. jump = condition turned round, store / field / number / mask = one bit of the displacement or number changed, without = the store taken out.
-98 rows, 1684 errors, 1571 noticed
+99 rows, 1686 errors, 1573 noticed
 
 0047b330 errors 5 noticed 5
+00594f78 errors 2 noticed 2
 005f4c45 errors 12 noticed 12
 005f83d7 errors 5 noticed 4
     field at +21 lea eax, [ebp + 0xb]: the address of an empty tag that the callee never reads

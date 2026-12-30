@@ -1,45 +1,51 @@
-import re,glob,os,sys
-S='SCRATCH'; L=S+'/lanes/CB3/'; X=L+'ne1/'; I=L+'in/C_NENGINE_1/'
-rows=open(X+'rows0.txt').read().split(); sys.dont_write_bytecode=True; sys.path.insert(0,L+'in/C_NEWROWS_1/control'); import fill_bytes as F
-EQ={l.split('\t')[0] for l in open(X+'retail_n.tsv') if '\tEQUAL\t' in l}
-def size(r):       # the section of the own function alone; the number of retail_n.tsv counts tables and unwind blocks too
-    lf=re.search(r'^// Leaf: *(\S+)',open(X+'src/%s.cpp'%r).read(),re.M)[1]; d,sec,sy=F.read(X+'obj/n/%s.obj'%r); return sec[[x[2] for x in sy.values() if x[0]==lf and x[2]>0][0]-1][3]
-assert set(rows)<=EQ,set(rows)-EQ
-SZ={r:size(r) for r in rows}
-part={k:set() for k in(1,2,3)}
-for k in part:
-    for p,_,fs in os.walk(L+'ord/C_NENGINE_%d'%k):
-        for f in fs:
-            m=re.search(r'([0-9a-f]{8})(?:_test)?\.cpp$',f)
-            if m: part[k].add(m[1])
-AM='CTCHeroAttachableAppearanceModifiers'; MV='vector<CModifierEntry>'; H='CDefPointer<const CHeroAbilityDef>'; K='CKeyCamera'
-T='local class templates give way to the shared STLport'
-N={'0047b330':('`CHeroLogBook::CHeroLogBookEntry`, deleting destructor','name; shared class instead of a made-up one'),'005bacec':('`_Rb_tree::_M_lower_bound`, map<EClothingSuitPart, bool>','name; '+T),'005bbb7d':('`map<EClothingSuitPart, bool>::insert(iterator, ..)`','whole name'),'005bbc4e':('`map<EClothingSuitPart, bool>::operator[]`',T+'; its copy of `insert` was wrong'),
-'005ee0e7':('`CTCInventoryAbilities::SetAllAbilitiesAsAvailable`','name; shared classes'),'005f4c45':('`CTCInventoryAbilities::GetAvailableAbilityDefs`','name; shared classes'),'005f83d7':('`vector<%s >::_M_allocate_and_copy`'%H,'name; '+T),'005f847f':('`std::__copy<const %s*, ..>`'%H,'whole name; joined (section 2)'),'005f8c0a':('`std::__copy_ptrs<const %s*, ..>`'%H,'name; '+T),'005f9f37':('`vector<%s >::_M_clear`'%H,'name (HEAD: OnReadFinished); '+T),'005f9f5a':('`vector<%s >::operator=`'%H,T),'005fa10a':('`vector<%s >::_M_insert_overflow`'%H,'two copies were wrong'),'005fa3a5':('`vector<%s >::push_back`'%H,T),
-'0065b854':('`CTCVillage::AddThingToVillage`','shared classes; 17 copies were wrong'),'0065be6c':('`CTCVillage::UpdateHornTasks`','calls `ReleaseData` by its name')}
-for a,t in(('0065d507','Patrol'),('0065d533','PickCrops'),('0065d5a0','Horn'),('0065da6b','Base')): N[a]=('`CCountedPointer<CVillageTask%s>::ReleaseData`'%t,'name (HEAD: the destructor); one shared body')
-for a,t in(('0065e935','Horn'),('0065e951','Patrol'),('0065e96d','PickCrops')): N[a]=('`CCountedPointer<CVillageTask%s>`, deleting destructor'%t,'name; shared class' if t=='Horn' else 'shared class')
-N['0065ea75']=('`std::__find_if`, torch tasks, CIsThingInvolvedWithTask','whole name; '+T)
-TL={'Torch':('0065ead6','00660240','00660787','00660ae2'),'Horn':('0065eb30','00660298','00660894',None),'Patrol':('0065eb8a',None,'0066090a',None),'PickCrops':('0065ebe4',None,'00660980',None),'SecuritySweep':('0065ec3e','006602f0','006609f6','00660cce'),'CarryCrate':('0065ec98','00660348','00660a6c','00660d49')}
-for t,q in TL.items():
-    for a,n in zip(q,('`std::__find_if`, %s, CIsTask','`list<CCountedPointer<CVillageTask%s> >::remove_if<CIsTask>`','`CTCVillage::RemoveThingFromTaskList<CVillageTask%s>`','`CTCVillage::RemoveThingFromTask<CVillageTask%s>`')):
-        if a: N[a]=(n%t if 'find' not in n else n%('list of CVillageTask'+t),'member template of the shared header' if 'CTCVillage' in n else T)
-N.update({'0065edba':('`CVillageTaskHorn::CVillageTaskHorn`','unchanged; thin row of 0x0065BE6C'),'0065edf0':('`CVillageTaskHorn`, deleting destructor','unchanged; thin row of 0x0065BE6C'),'0065ee0c':('`CVillageTaskHorn::~CVillageTaskHorn`','unchanged; thin row of 0x0065BE6C'),'0065f116':('`CIsHornTaskWithThisHorn::operator()`','name; shared classes, the expression of FableWin.exe'),'0065f943':('`std::find_if`, torch tasks, CIsThingInvolvedWithTask','whole name; '+T),
-'0065ff5e':('`CTCVillage::IsThingInTaskList<CVillageTaskTorch>`','whole name; shared classes'),'0065ff8e':('`CTCVillage::IsTaskTaken<CVillageTaskTorch>`','whole name; shared classes')})
-for a,t in(('0065fe69','Horn'),('0065fe9a','Patrol'),('0065fecb','PickCrops')): N[a]=('`_List_base<CCountedPointer<CVillageTask%s> >::clear`'%t,('name; ' if t=='Patrol' else '')+T)
-for a,t in(('00660141','Horn'),('0066016b','Patrol'),('00660195','PickCrops')): N[a]=('`list<CCountedPointer<CVillageTask%s> >::erase`'%t,T)
-N.update({'006cb010':('`vector<CCompositeBlendDesc>::push_back`','whole name; one copy was wrong'),'006e54d0':('`CLipSyncFrameData::~CLipSyncFrameData`','name (HEAD: `~vector<CLipSyncPhoneme>`); thin row of 0x00A4B020'),
-'00706370':('`%s::RemoveAppearanceModifier`'%AM,'whole name; shared classes; both lookups'),'007066a0':('`%s::RemoveAppearanceModifiersCoveringBodyArea`'%AM,'whole name; shared classes; both lookups'),'00706880':('`%s::AddAppearanceModifier`'%AM,'shared classes; both lookups'),'00706950':('`%s::AddAppearanceModifierWithReplace`'%AM,'shared classes; both lookups'),'00706b50':('`%s::GetAppearanceModifierListWithCoversBodyAreaFlags`'%AM,'whole name; shared classes; both lookups, strong as at HEAD'),
-'00706d10':('`%s::%s`'%(AM,AM),'shared class'),'00706e00':('`%s::~%s`'%(AM,AM),'shared class'),'00706ec0':('`%s::Copy`'%AM,'shared class'),'00708600':('`%s::erase`'%MV,'whole name; '+T),'00709030':('`std::__uninitialized_copy<const %s*, ..>`'%MV,'name; '+T),'00709090':('`std::__copy<const %s*, ..>`'%MV,'name; '+T),'007092b0':('`vector<%s >::_M_allocate_and_copy`'%MV,'whole name; '+T),'007093c0':('`vector<%s >::vector(size_type)`'%MV,'whole name; '+T),'007094d0':('`std::_Destroy<%s*>`'%MV,'whole name; '+T),'00709510':('`vector<%s >::_M_clear`'%MV,'name; '+T),'00709580':('`vector<%s >::~vector`'%MV,'name; '+T),'00709660':('`vector<%s >::operator=`'%MV,'whole name; three copies were wrong'),'00709970':('`%s`, deleting destructor'%AM,'thin row of 0x00706E00'),
-'0070a570':('`CTCTextureDecal::PeekEngineDecals`',T+'; two copies were wrong'),'0070a860':('`_Rb_tree::find`, map<long, CEngineTextureDecal>','member template of the tree; '+T),'0070aaf0':('`std::__uninitialized_fill_n<CEngineTextureDecal*, ..>`','whole name; joined (section 2)'),'0070b240':('`vector<CEngineTextureDecal>::_M_insert_overflow`','whole name; two copies were wrong'),'0070b350':('`vector<CEngineTextureDecal>::push_back`',T),
-'0075e460':('`CTCCameraPointScriptedSpline::EditUpdateInsert`','name (HEAD: InsertSample of a made-up class); shared classes'),'0075ef00':('`%s::operator=`'%K,'the class is nested in CTCCameraPointScriptedSpline'),'0075f0e0':('`std::__copy_backward<%s*, ..>`'%K,'the same'),'0075f180':('`%s::%s(position, direction, ..)`'%(K,K),'the same'),'0075f1f0':('`%s::%s(const %s&)`'%(K,K,K),'the same'),'0075f3e0':('`std::__uninitialized_copy<%s*, ..>`'%K,'the same'),'0075f860':('`vector<%s>::_M_insert_overflow`'%K,'the same'),'0075faa0':('`vector<%s>::push_back`'%K,'name; '+T),'0075fae0':('`vector<%s>::insert`'%K,'the same'),
-'00a495f0':('`CLipSyncSampleData::ReadFromFile`','only its copies change'),'00a4b020':('`vector<CLipSyncFrameData>::_M_fill_insert`',T+'; compiled with /Gr'),'00a4b1d0':('`vector<CLipSyncFrameData>::resize(size_type)`',T+'; one copy was wrong; compiled with /Gr'),'00b2e830':('`_Rb_tree::_M_lower_bound`, map<pair<long, long>, CEngineTextureMorph>','whole name; joined (section 2)'),'00b2ef70':('`_Rb_tree::_M_create_node`, the same map','name; '+T),'00b2f5e0':('`map<pair<long, long>, CEngineTextureMorph>::operator[]`','whole name; one copy was wrong'),'00bef9c0':('`vector<pair<pair<long, long>, CEngineTextureDecal> >::push_back`','name; '+T),'00befbc0':('`CVectorMap<pair<long, long>, CEngineTextureDecal>::Insert`','name (HEAD: AddEntry of a made-up class); shared class')})
-for a in('005bacec','005bbb7d','005bbc4e'): N.pop(a)
-for a,k in(('00660b5d','Horn'),('00660bd8','Patrol'),('00660c53','PickCrops')): N[a]=('`CTCVillage::RemoveThingFromTask<CVillageTask%s>`'%k,'member template of the shared header; its copies were wrong')
-for a,k in(('0065f9e0','Torch'),('0065fa0a','Horn'),('0065fa34','Patrol'),('0065fa5e','PickCrops'),('0065fa88','SecuritySweep'),('0065fab2','CarryCrate')): N[a]=('`std::find_if`, list of CVillageTask%s, CIsTask'%k,'its copy of `__find_if` calls `ReleaseData` by its name')
-N['0075f130']=('`std::__copy<CKeyCamera*, ..>`','name; '+T); N['0075e4c0']=('`CTCCameraPointScriptedSpline::OnSerialseLeaf`','shared classes; two copies are only declared now')
-assert set(N)==set(rows),(set(rows)-set(N),set(N)-set(rows))
-def P(r): p=[str(k) for k in part if r in part[k]]; return ', '.join(p) or 'joined (section 2)'
-tab='\n'.join('| 0x%s | %s | %d | %s | %s |'%(r.upper(),N[r][0],SZ[r],P(r),N[r][1]) for r in rows)
-t=open(X+'readme.txt').read().replace('@ROWS@',tab)
-open(L+'sh2/README_C_NENGINE_1.md','w').write(t); print(len(rows),len(t),{k:len(v&set(rows)) for k,v in part.items()})
+"""readme.py : lanes/CD2/readme_nengine1.md from the accepted README (lane 3, left as it is); every change stands here with an assert. BASESHA / GATEDSHA stay open for the build"""
+S='SCRATCH/'; t=open(S+'lanes/CB3/sh2/README_C_NENGINE_1.md').read()
+def r(a,b,n=1):
+    global t
+    assert t.count(a)==n,(t.count(a),a[:90]); t=t.replace(a,b)
+def para(start,new):
+    global t
+    L=t.split('\n'); i=[k for k,l in enumerate(L) if l.startswith(start)]; assert len(i)==1,(len(i),start); L[i[0]:i[0]+1]=new.split('\n') if new else []; t='\n'.join(L)
+r('# C_NENGINE_1: 105 rows','# C_NENGINE_1: 106 rows'); r('105 rows, 102 of them with new text, 98 new tests, 6 shared headers','106 rows, 103 of them with new text, 99 new tests, 6 shared headers')
+r('(all 105 rows, trial objects)','(all 106 rows, trial objects)'); r('| in total | 65 | 4 |','| in total | 63 | 4 |'); r('| of these new | | 0 |','| of these new, or with other bytes than at HEAD | | 0 |')
+r('No row outside the kit binds the old names (section 4).','No row outside the kit binds the old names. The rows 0x0065F96D and 0x0065FFCA still hold a copy of the destructor of `CCountedPointer<CVillageTaskHorn>` with the body written into it: 44 bytes, equal to 0x0065D5A0, booked there (NOHOME_BOOK.tsv).')
+para('- **It lands after C_NCURE_6','- **C_NCURE_6 and C_NCURE_8 have landed.** Copies in 0x005F64DD, 0x005F4B30 and 0x0070B1C0 met homes that get their whole names here; with the texts of those two kits at HEAD step 6b finds 0 clashes.')
+para('- **Fourteen rows join**','- **Fifteen rows join** because of names (section 2): three homes that rows of the kit call, eleven rows whose copies differed from homes that get their real names, or that call one by the old name, and 0x00594F78, which was written under the made-up name that 0x0065E935 loses.')
+para('- **Selections: 16','- **Selections: 17 functions go from strong to pick-any,** all of them templates, members of class templates or deleting destructors: 0x0047B330 0x00594F78 0x005F8C0A 0x005F9F37 0x0065E935 0x0065FE9A 0x0065FF8E 0x00709030 0x00709090 0x007093C0 0x00709510 0x00709580 0x0075F130 0x0075FAA0 0x00B2EF70 0x00BEF9C0 0x00BEFBC0. HOME_CHANGE.tsv is not needed.\n- **New inline controls, each between `#ifdef _MSC_VER` and `#endif`:**\n  - 005f4c45: `optimize("y", off)` at the end of the file, so that the copy of push_back 0x005FA3A5 has the frame pointer of its home.\n  - 005fa10a: `optimize("y", off)` after the two helpers (below), for the function itself.\n  - 007066a0: `optimize("s", on)` at the end of the file, the mode of the template copies.\n  - 00706b50: `optimize` lines round the two lookups (size, frame pointer) and at the end of the file (size, for the template copies).\n  - CEngineTextureMorph: `optimize` inside the block of the new switch, for the body of the copy constructor 0x005BB9FA.\n  - 0065b854: no new pragma; the landed switch FABLE_RETAIL_CTHING_HASTC_FORCEINLINE makes `CThing::HasTC` a forceinline member in this file (next but one).')
+para('- **An unused copy of `CThing::HasTC`','- **The unused copy of `CThing::HasTC` in 0x0065B854 equals its home now** (0x004118C0, 58 bytes; HEAD 12). 0x0065B854 calls `bitset<274>::test`, the home has it expanded. Two landed switches give both: HasTC is expanded in the function down to that call, and `test` gets its body behind the last include (stlport/fable_thing_bitset.h), so the copies of HasTC and of `test` 0x00410DE0 have their homes\' bytes. The own function is the same with and without.')
+para('- **65 addresses move','- **61 addresses move in the name tracker,** announced in EXPECTED_MOVES.tsv and measured by the pre-check on the input; none goes down. Two of them are no rows of the kit but lose a second name through it: 0x0070B1C0 and 0x00A49C60 (section 4).')
+r('Fable.exe in 105 of 105 rows','Fable.exe in 106 of 106 rows'); r('*Behaves as retail:* 98 rows','*Behaves as retail:* 99 rows'); r("HEAD's 105 files define 554","HEAD's 106 files define 554")
+r('| 0x005EE0E7 | `CTCInventoryAbilities::SetAllAbilitiesAsAvailable` |','| 0x00594F78 | `CVirtualKeyboard`, deleting destructor | 28 | joined (section 2) | name (HEAD: a free function `CLandscapeBackgroundPatch_ScalarDeletingDestructor`); written by the compiler for the shared class |\n| 0x005EE0E7 | `CTCInventoryAbilities::SetAllAbilitiesAsAvailable` |')
+r('**Names of HEAD that were wrong or made up,** among 50 that change:','**Names of HEAD that were wrong or made up,** among 51 that change:'); r('(0x0065E935), `IsListedNodeActive`','(0x0065E935 and 0x00594F78), `IsListedNodeActive`')
+r('- **0x005F847F `std::__copy`** has','- **0x00594F78 is `CVirtualKeyboard`\'s deleting destructor** (Ego_d.pdb and FableWin.pdb; it calls ~CVirtualKeyboard 0x00851720). Its file defined a free function with the made-up name of 0x0065E935, which has no address any more.\n- **0x005F847F `std::__copy`** has')
+r('| engine/CTCHeroAttachableAppearanceModifiers.h | `.._EDIT` | three members, declared | 42, 0 differ |\n| | `.._CMODIFIERENTRY_VISIBLE` | the explicit instantiations name `CModifierEntry` | |\n| | `.._ENTRY_CTOR` | constructor of `CModifierEntry` (FableWin.pdb), inline | |','| engine/CTCHeroAttachableAppearanceModifiers.h | `.._ENTRY_CTOR` | constructor of `CModifierEntry` (FableWin.pdb), inline; the switches `.._EDIT` and `.._CMODIFIERENTRY_VISIBLE` that the rows use too are at HEAD already | 52, 0 differ |')
+for a,b in(('| 131, 0 differ |','| 149, 0 differ |'),('| 216, 0 differ |','| 231, 0 differ |'),('| 520, 0 differ |','| 575, 0 differ |'),('| 14, 0 differ |','| 15, 0 differ |')): r(a,b)
+i=t.index('## 4. For the tables of account A'); j=t.index('- Homes that 0x0065B854 calls',i)
+t=t[:i]+'''## 4. The tables
+
+The kit takes these lines of rebuild/oracles/reloc_bindings.tsv away itself (TABLE_CHANGES.tsv); nothing is left for account A.
+
+| Address | Name that goes | Name that stands there |
+|---|---|---|
+| 0x0065D507 | `??1?$CCountedPointer@VCVillageTaskPatrol@@@@QAE@XZ` | `?ReleaseData@?$CCountedPointer@VCVillageTaskPatrol@@@@QAEXXZ` |
+| 0x0065D533 | `??1?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@XZ` | `?ReleaseData@?$CCountedPointer@VCVillageTaskPickCrops@@@@QAEXXZ` |
+| 0x0065D5A0 | `??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ` | `?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ` |
+| 0x0065DA6B | `??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ` | `?ReleaseData@?$CCountedPointer@VCVillageTaskBase@@@@QAEXXZ` |
+| 0x006E54D0 | `??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ` | `??1CLipSyncFrameData@@QAE@XZ` |
+| 0x00A49C60 | `??0CLipSyncFrameData@@QAE@ABV0@@Z` | `??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z` |
+
+Three of the names that go are right names of functions that no landed row has as its own. Landed rows hold copies of them, so NOHOME_BOOK.tsv books each at the address whose bytes and call targets the copies have; all twelve copies in rows outside the kit are equal there (orphan_check.py).
+
+- The four destructors `??1?$CCountedPointer@..` are at 0x0065E1D6, 0x0065E219, 0x0065E2DB and 0x0065E684 (5 bytes each, a jump to `ReleaseData`).
+- 0x00A49C60 is the copy constructor of `vector<CLipSyncPhoneme>`. That of CLipSyncFrameData is 0x00A4A870 (19 bytes), which calls it. 0x00A4A4F0 has the same bytes and belongs to `CArray<CLipSyncPhoneme>`.
+- `~vector<CLipSyncPhoneme>` has the bytes of 0x006E54D0, 0x006E53D0 and 0x006E5430; which of them is its own body is not known.
+'''+t[j:]
+r('105 of 105 rows equal, all call targets proven','106 of 106 rows equal, all call targets proven')
+para('- **Before the build, on trial objects:**','- **Before the build, on trial objects at BASESHA:** step 6b finds 0 clashes (logs/step6b.txt); 0 new local models; the 26 class tables of eight rows have the right function in every slot; 106 of 106 tests pass and none of the 99 new ones links without the object of its row; 998 rows read a changed header and none outside the kit gets another text; 570 call targets, 0 wrong, six of them in 0x0065B854 go to homes that still have a made-up name of their own (section 4); no used copy differs that was unused or absent at HEAD.')
+para('- **Pairs of HEAD that the check','- **Pairs of HEAD in step 6b: eleven, on seven names** (logs/step6b.txt), with the same name, home, row and selections as at HEAD. They are the two lookups of the appearance modifiers: `GetSubDef<CAppearanceModifierDef>` pick-any in 0x00706370, 0x007066A0, 0x00706880 and 0x00706950 beside its strong home 0x0057FF92, and strong in 0x00706B50; `GetDef<CThingObjectDef>` strong in 0x00706B50 beside its pick-any home 0x0042B040. Another kit makes the lookup homes and their strong holders pick-any. The other five are in 0x0075E4C0: its four strong `Transfer` copies beside their pick-any homes, and the pick-any copy of `CKeyCamera::GetEvent` beside its strong home 0x0075C9B0. One copy outside the kit differs from a home that gets its name here: `CVectorMap<pair<long, long>, CEngineTextureDecal>::Insert` 0x00BEFBC0 in 0x00BECDE0, unused, the bytes of HEAD.')
+r('- **Tests.** 98 rows have','- **Tests.** 99 rows have'); r('Each fills about 1 KB of the stack with 0x5B before the call','Each of the 98 from the first pass fills about 1 KB of the stack with 0x5B before the call, that of 0x00594F78 with 0x5A (not those of 0x0065E935, 0x0065E951 and 0x0065E96D, whose functions keep no value of their own on the stack),')
+r('raw search of the three PDB files for all 105 symbols','raw search of the three PDB files for all 106 symbols')
+r('- **Error control of the 98 tests,**','- **Error control of the 99 tests,**'); r('1,684 errors, 1,571 noticed','1,686 errors, 1,573 noticed')
+r('land: 105 rows of the ability','land: 106 rows of the ability')
+r('fills about 1 KB of the stack with 0x5B before the call, that of','fills about 1 KB of the stack with 0x5B before the call, that of')
+open(S+'lanes/CD2/readme_nengine1.md','w').write(t); print(len(t)); import re; print([l[:140] for l in t.split('\n') if re.search(r'\b105\b|BINDINGS_FOR_A|\b98\b|C_NCURE',l)])

@@ -1,0 +1,136 @@
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/BASE.tsv	2026-12-29 10:57:51.485466938 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/BASE.tsv	2026-12-30 10:55:57.690181716 +0000
+@@ -1,9 +1,10 @@
+ /rebuild/include/engine/CEngineTextureMorph.h	95066ad2ee1774302c2cb13bdb9256fe84a87a78
+ /rebuild/include/engine/CTCCameraPointScriptedSpline.h	a0b660c7819afa08dee018c46b62ef0a07e71fc5
+-/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	55711167a75e66d2b55d4ae7162fb7672b8ce4e6
+-/rebuild/include/engine/CTCInventoryAbilities.h	694902ca1fd340cb129e7aa9e82ef5df95b5475b
+-/rebuild/include/engine/CTCVillage.h	8c72923ed16919be19ee30379017f163045d7a36
++/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	39d002ea9fb47a6231ccfc0398e748d245be90dc
++/rebuild/include/engine/CTCInventoryAbilities.h	d675df887f50b56c63700c718afc5918c40b92e6
++/rebuild/include/engine/CTCVillage.h	2752177bd2787795f0f2c425d5d22a5715dfeaae
+ 0047b330	f1770adb06022e33cd159dd77a629eb98311ad90
++00594f78	f67ed2940962420c88848c4c67567da78fe3b405
+ 005ee0e7	f80a07638596bd7996c04d1a240851c1aef9b9c6
+ 005f4c45	7e670b963d6401ab4cf941b12e68741cd0de2fa3
+ 005f83d7	88eb6136b5632da99c706b75ddbadae19c3ac554
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/CATALOG_EDITS.tsv	2026-12-29 11:12:55.347360254 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/CATALOG_EDITS.tsv	2026-12-30 10:55:57.568080712 +0000
+@@ -37,3 +37,4 @@
+ 00b2ef70	Module	CRetailTree_00b2ef70	std::_Rb_tree
+ 00bef9c0	Module	CEntryVector_00bef9c0	std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >
+ 00befbc0	Module	CEntryTable_00befbc0	CVectorMap<std::pair<long, long>, CEngineTextureDecal>
++00594f78	Module	_global	CVirtualKeyboard
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/DESCRIPTIVE.tsv	2026-12-29 11:12:55.388071068 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/DESCRIPTIVE.tsv	2026-12-30 10:55:57.568601972 +0000
+@@ -14,9 +14,9 @@
+ add	00709030	??$__uninitialized_copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@PAV12@@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@PBV10@0PAV10@ABU__false_type@0@@Z	one-source:caller-binding	STLport 4.6 _uninitialized.h on vector<CModifierEntry>; operator= 0x00709660 calls it; in no PDB
+ add	00709090	??$__copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@PBV10@0PAV10@ABUrandom_access_iterator_tag@0@PAH@Z	one-source:caller-binding	STLport 4.6 _algobase.h on vector<CModifierEntry>; operator= 0x00709660 calls it; in no PDB
+ add	007092b0	??$_M_allocate_and_copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@IAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@1@IPBV21@0@Z	one-source:caller-binding	STLport 4.6 _vector.h of vector<vector<CModifierEntry> >; operator= 0x00709660 calls it; in no PDB
+-replace	007094d0	??$_Destroy@PAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@0@Z	one-source:caller-binding	STLport 4.6 _construct.h on vector<CModifierEntry>; operator= 0x00709660 calls it; in no PDB
++replace	007094d0	??$_Destroy@PAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@0@Z	one-source:caller-binding	STLport 4.6 _construct.h on vector<CModifierEntry>; operator= 0x00709660 calls it; in no PDB; was:??$_Destroy@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@0@0@Z
+ add	00709510	?_M_clear@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@IAEXXZ	one-source:caller-binding	STLport 4.6 _vector.h of vector<vector<CModifierEntry> >; operator= 0x00709660 calls it; in no PDB
+-replace	0070a860	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@1@ABJ@Z	one-source:caller-binding	STLport 4.6 _tree.h member template find of the tree of map<long, CEngineTextureDecal>; PeekEngineDecals 0x0070A570 calls it; in no PDB
++replace	0070a860	??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@1@ABJ@Z	one-source:caller-binding	STLport 4.6 _tree.h member template find of the tree of map<long, CEngineTextureDecal>; PeekEngineDecals 0x0070A570 calls it; in no PDB; was:?find@?$map@JVCEngineTextureDecal@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@ABJ@Z
+ add	0070aaf0	??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z	one-source:caller-binding	STLport 4.6 _uninitialized.h on CEngineTextureDecal; _M_insert_overflow 0x0070B240 calls it; in no PDB
+ add	0070b240	?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z	one-source:caller-binding	STLport 4.6 _vector.c of vector<CEngineTextureDecal>; PeekEngineDecals 0x0070A570, push_back 0x0070B350 call it; in no PDB
+ add	0075f0e0	??$__copy_backward@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@H@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	one-source:caller-binding	STLport 4.6 _algobase.h on CTCCameraPointScriptedSpline::CKeyCamera; insert 0x0075FAE0 calls it; in no PDB
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/EXPECTED_ADD.tsv	2026-12-29 11:12:55.985710287 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/EXPECTED_ADD.tsv	2026-12-30 10:55:57.569114386 +0000
+@@ -1,4 +1,4 @@
+-0047b330	standin	agree_pdb
++0047b330	generated_linkonly	agree_pdb
+ 004bd390	split_fixable	agree_pdb
+ 005794c3	split_unknown	agree_std
+ 005bb346	split_fixable	agree_pdb
+@@ -12,19 +12,17 @@
+ 005f9f5a	split_fixable	agree_pdb
+ 005fa10a	agree_std	agree_descriptive
+ 005fa3a5	split_fixable	agree_pdb
+-0065e935	standin	agree_descriptive
++0065e935	agree_unverified	agree_descriptive
+ 0065ea75	agree_std	agree_descriptive
+ 0065f943	split_unknown	agree_descriptive
+-0065fe69	split_unknown	agree_descriptive
++0065fe69	agree_std	agree_descriptive
+ 0065fe9a	split_unknown	agree_descriptive
+-0065fecb	split_unknown	agree_descriptive
+ 0065ff5e	split_fixable	agree_pdb
+ 0065ff8e	split_fixable	agree_pdb
+ 006ac690	split_fixable	agree_pdb
+ 006cac20	split_unknown	agree_std
+ 006cb010	split_fixable	agree_pdb
+ 007066a0	split_unknown	agree_pdb
+-00706e00	split_fixable	agree_pdb
+ 00708600	agree_unverified	agree_descriptive
+ 00708830	split_fixable	agree_pdb
+ 00708ca0	split_fixable	agree_pdb
+@@ -33,12 +31,9 @@
+ 007092b0	agree_std	agree_descriptive
+ 00709350	split_unknown	agree_std
+ 007093c0	agree_unverified	agree_pdb
+-007094d0	split_unknown	agree_descriptive
+ 00709510	split_unknown	agree_descriptive
+ 00709580	split_unknown	agree_pdb
+ 00709660	split_unknown	agree_pdb
+-00709970	agree_unverified	agree_pdb
+-0070a860	split_unknown	agree_descriptive
+ 0070aa50	split_unknown	agree_std
+ 0070aaf0	agree_std	agree_descriptive
+ 0070adb0	split_unknown	agree_std
+@@ -56,6 +51,7 @@
+ 0075f860	split_unknown	agree_descriptive
+ 0075faa0	standin	agree_pdb
+ 0075fae0	split_unknown	agree_descriptive
++00a49c60	split_pdb_multi	agree_pdb
+ 00b2e830	split_unknown	agree_descriptive
+ 00b2ef70	split_unknown	agree_descriptive
+ 00b2f240	split_unknown	agree_std
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/HAND.tsv	2026-12-29 11:07:50.639004569 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/HAND.tsv	2026-12-30 10:55:57.567866108 +0000
+@@ -1,5 +1,6 @@
+ owner	old	new	target
+ 0047b330	?ScalarDeletingDestructor_0047b330@@YIPAXPAXHI@Z	??_GCHeroLogBookEntry@CHeroLogBook@@QAEPAXI@Z	0047b330
++00594f78	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCVirtualKeyboard@@QAEPAXI@Z	00594f78
+ 005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z	005ee0e7
+ 005ee0e7	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	005ee02e
+ 005ee0e7	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	?LearnAbility@CThingPlayerCreature@@QAE_NW4EHeroAbility@@_NJ1@Z	006ac690
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/MODEL.tsv	2026-12-29 10:57:51.485750382 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/MODEL.tsv	2026-12-30 10:55:57.567524847 +0000
+@@ -1,5 +1,6 @@
+ row
+ 0047b330
++00594f78
+ 005ee0e7
+ 005f4c45
+ 005f83d7
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/NOHOME_BOOK.tsv	1970-01-01 00:00:00.000000000 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/NOHOME_BOOK.tsv	2026-12-30 10:55:57.569526412 +0000
+@@ -0,0 +1,4 @@
++symbol	shape	source	note
++??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ	addr:0065d5a0	C_NENGINE_1	copies of the destructor in the landed rows 0x0065F96D and 0x0065FFCA: their class expands ReleaseData in it, so each copy has the 44 bytes and the call of CCountedPointer<CVillageTaskHorn>::ReleaseData 0x0065D5A0; the destructor itself is 0x0065E2DB, a jump of 5 bytes to that address, and no landed row
++??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	addr:006e54d0	C_NENGINE_1	copy in the landed rows 0x006E3B90 0x00A43E80 0x00A43EE0 0x00A43F80 0x00A440F0 0x00A4AA10 0x00A4AA70: 49 bytes and two calls as at 0x006E54D0 (CLipSyncFrameData::~CLipSyncFrameData), 0x006E53D0 and 0x006E5430; no landed row has this destructor as its own function
++??0CLipSyncFrameData@@QAE@ABV0@@Z	addr:00a4a870	C_NENGINE_1	unused copy of the class's own copy constructor in the landed rows 0x00A495F0 0x00A4AA10 0x00A4AA70 0x00A4AF00 0x00A4B020 and two more of the kit: 19 bytes, equal at 0x00A4A870, which calls the copy constructor of vector<CLipSyncPhoneme> 0x00A49C60 and returns the object; no landed row has it as its own function
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/TABLE_ADD.tsv	1970-01-01 00:00:00.000000000 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/TABLE_ADD.tsv	2026-12-30 10:55:57.569831593 +0000
+@@ -0,0 +1 @@
++delete	??0CLipSyncFrameData@@QAE@ABV0@@Z	00a49c60	00a495f0	C_NENGINE_1: dead line; 0x00A49C60 is ??0?$vector@VCLipSyncPhoneme@@..@@QAE@ABV01@@Z, the row 0x00A495F0 calls nothing by this name, and no landed row binds it (census of all rows); the constructor itself is 0x00A4A870
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/DROP.txt	1970-01-01 00:00:00.000000000 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/DROP.txt	2026-12-30 10:55:57.569303217 +0000
+@@ -0,0 +1,2 @@
++007094d0
++0070a860
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/rows.txt	2026-12-29 10:57:51.485624919 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/rows.txt	2026-12-30 10:55:57.567437881 +0000
+@@ -1,4 +1,5 @@
+ 0047b330
++00594f78
+ 005ee0e7
+ 005f4c45
+ 005f83d7
+--- SCRATCH/lanes/CB3/in/C_NENGINE_1/NOHOME.add	1970-01-01 00:00:00.000000000 +0000
++++ SCRATCH/lanes/CD2/in/C_NENGINE_1/NOHOME.add	2026-12-30 10:55:57.570065736 +0000
+@@ -0,0 +1,3 @@
++??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ	addr:0065d5a0	C_NENGINE_1	copies of the destructor in the landed rows 0x0065F96D and 0x0065FFCA: their class expands ReleaseData in it, so each copy has the 44 bytes and the call of CCountedPointer<CVillageTaskHorn>::ReleaseData 0x0065D5A0; the destructor itself is 0x0065E2DB, a jump of 5 bytes to that address, and no landed row
++??1?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@XZ	addr:006e54d0	C_NENGINE_1	copy in the landed rows 0x006E3B90 0x00A43E80 0x00A43EE0 0x00A43F80 0x00A440F0 0x00A4AA10 0x00A4AA70: 49 bytes and two calls as at 0x006E54D0 (CLipSyncFrameData::~CLipSyncFrameData), 0x006E53D0 and 0x006E5430; no landed row has this destructor as its own function
++??0CLipSyncFrameData@@QAE@ABV0@@Z	addr:00a4a870	C_NENGINE_1	unused copy of the class's own copy constructor in the landed rows 0x00A495F0 0x00A4AA10 0x00A4AA70 0x00A4AF00 0x00A4B020 and two more of the kit: 19 bytes, equal at 0x00A4A870, which calls the copy constructor of vector<CLipSyncPhoneme> 0x00A49C60 and returns the object; no landed row has it as its own function

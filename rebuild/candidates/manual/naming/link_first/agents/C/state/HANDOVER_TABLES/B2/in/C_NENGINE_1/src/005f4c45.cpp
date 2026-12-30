@@ -30,4 +30,6 @@ void CTCInventoryAbilities::GetAvailableAbilityDefs(std::vector<CDefPointer<cons
     }
 }
 // The copy of push_back 0x005FA3A5 stands in frame-pointer form, as its home.
+#ifdef _MSC_VER
 #pragma optimize("y", off)
+#endif

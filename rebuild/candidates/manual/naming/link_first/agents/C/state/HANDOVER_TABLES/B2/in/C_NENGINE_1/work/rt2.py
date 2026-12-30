@@ -1,10 +1,10 @@
 """rt.py KIT OBJDIR [ROW...]: tests of in/KIT on the objects: plain, operator delete filling the block with 0xDD is not needed where the test has its own; without the object; each conditional jump of the own function turned round"""
 import sys,os,subprocess,shutil,re
 from pathlib import Path
-S='SCRATCH'; L=S+'/lanes/CB3/'; H=S+'/wt_cb3_t'; os.environ.update(S=S,W=H,FABLE_ROOT=H,FABLE_REPO=H); os.chdir(H); K,OD=sys.argv[1:3]; OD=os.path.abspath(OD); only=sys.argv[3:]; I=L+'ne1/'
-sys.path[:0]=[H+'/tools/decomp_pipeline',L+'in/C_NEWROWS_1/control']; sys.argv=['x']; sys.dont_write_bytecode=True
+S=os.environ["S"]; L=S+"/lanes/CD2/"; H=os.environ["T"]; os.environ.update(FABLE_ROOT=H,W=H,FABLE_REPO=H); os.chdir(H); K,OD=sys.argv[1:3]; OD=os.path.abspath(OD); only=sys.argv[3:]; I=os.environ["X"]+"/tt/"
+sys.path[:0]=[H+'/tools/decomp_pipeline',S+"/lanes/CB3/in/C_NEWROWS_1/control"]; sys.argv=['x']; sys.dont_write_bytecode=True
 from capstone import *
-import verify_and_land as V, fill_bytes as F; e=V.env(); T=Path(L+'ne1/tt_'+str(os.getpid())); shutil.rmtree(T,ignore_errors=True); T.mkdir(); bad=0
+import verify_and_land as V, fill_bytes as F; e=V.env(); T=Path(os.environ["X"]+"/rt_"+str(os.getpid())); shutil.rmtree(T,ignore_errors=True); T.mkdir(); bad=0
 PAT={a:p for a,p in re.findall(r"Address = '(\w{8})'.*?PassPattern = '([^']*)'",open(H+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(),re.S)}
 def run(objs):
     x=T/'x.exe'; x.unlink(missing_ok=True); lk=subprocess.run([V.WINE,str(V.VC/'bin'/'link.exe')]+V.tool_args(['/nologo',f'/out:{x}']+[str(o) for o in objs]),capture_output=True,text=True,errors='replace',env=V.toolset_env(e),stdin=subprocess.DEVNULL)

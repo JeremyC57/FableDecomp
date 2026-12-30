@@ -1,0 +1,5 @@
+# st6t.sh KIT_OUT NAME: gate step 6 again as the gate runs it: with the kit's own TABLE_CHANGES.tsv in reloc_bindings.tsv (land_check.sh applies the tables in step 3, before step 6). step6.sh and st6fix.sh
+# unchanged; the lane's chain runs them on HEAD's table, which cannot know the kit's own class-table names. The caller holds build.lock. The table is put back at the end.
+S=SCRATCH; L=$S/lanes/CD2; K=$1; source $L/cb.sh; cd $W; T=rebuild/oracles/reloc_bindings.tsv; [ -z "$(git status --porcelain -- rebuild tools)" ] || { echo "STOP tree not clean"; exit 1; }
+python3 $LT/naming_batch/apply_table.py $L/b/$K/TABLE_CHANGES.tsv > $L/ne1/out/st6t.apply.log 2>&1 && grep -q "misses 0" $L/ne1/out/st6t.apply.log || { tail -3 $L/ne1/out/st6t.apply.log; git checkout -q -- $T; echo "STOP apply_table"; exit 1; }   # the gate's own tool
+bash $RS/RS1/tools/step6.sh $L/b/$K write > $L/$K.step6.txt 2>&1; bash $L/tools/st6fix.sh $K; git checkout -q -- $T; git status --porcelain -- rebuild tools | head -3; echo "step 6 with the kit's tables: $(grep -c ' OK$' $L/$K.step6.txt) OK, $(grep -c BETTER $L/$K.step6.txt) BETTER, $(grep -c ' STOP' $L/$K.step6.txt) STOP"

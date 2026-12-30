@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E198/0x0065E1DB (retail calls it); no copy here
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE   // HasTC is expanded here, down to the call of bitset<274>::test 0x00410DE0
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
@@ -65,6 +66,7 @@
 #define FABLE_RETAIL_STLP_LIST   // 0x004BA4E0 as in Fable.exe
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // 0x004BA4E0 as in Fable.exe
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // 0x00410DE0 as in Fable.exe
+#define FABLE_RETAIL_STLP_THING_BITSET_TEST_SPEED_LATE_P50   // the copies of CThing::HasTC 0x004118C0 and of test 0x00410DE0 have their homes' bytes
 #define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 as in Fable.exe
 #include "fable_string.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
@@ -91,6 +93,7 @@
 #include "engine/CThingTrackNode.h"
 #include "engine/CVillageTaskPatrol.h"
 #include "engine/CVillageTaskPickCrops.h"
+#include "stlport/fable_thing_bitset.h"   // the last include: its block needs test only declared in all the others
 #ifdef _MSC_VER
 #pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
 #endif

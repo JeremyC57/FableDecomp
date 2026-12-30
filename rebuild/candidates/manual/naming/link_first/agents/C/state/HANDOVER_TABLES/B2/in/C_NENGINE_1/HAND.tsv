@@ -1,5 +1,6 @@
 owner	old	new	target
 0047b330	?ScalarDeletingDestructor_0047b330@@YIPAXPAXHI@Z	??_GCHeroLogBookEntry@CHeroLogBook@@QAEPAXI@Z	0047b330
+00594f78	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCVirtualKeyboard@@QAEPAXI@Z	00594f78
 005ee0e7	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities_Retail@@QAEX_N@Z	?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z	005ee0e7
 005ee0e7	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities_Retail@@QAE_NJ@Z	?IsAbilityPotentiallyAvailable@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@@Z	005ee02e
 005ee0e7	?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	?LearnAbility@CThingPlayerCreature@@QAE_NW4EHeroAbility@@_NJ1@Z	006ac690

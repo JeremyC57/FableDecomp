@@ -45,3 +45,10 @@ Own trees = overlay mounts over wt_cd2 (only read) and ne1/ov/base: `bash ne1/mn
 - lanes/CD2/tools/chain_hdr.sh does not read TABLE_ADD.tsv (lane 3's does) and nothing reads DROP.txt: a line.sh of the kit has to do both after CHAINDONE, before preb.sh.
 - hdrold.sh takes lanes/CB3/in/C_NENGINE_1 first: it reports the old headers there, not these.
 - The shared census lacks 81 rows at HEAD4: census fill first, else the chain stops.
+
+## 30 Dec, hand-back (NEWEST; replaces "Open" above): PREPARED UP TO THE BUILD, waits for main. Nothing built, no ticket, no commit, mounts down, own trees deleted, no process
+- Points 1 to 5 above are done. Second 6b on the final objects: rc 0, 0 clashes, 11 pairs of HEAD (out/run6b.out, out6b/STRONGDEF.txt). Real step 3d (orphan3d.sh, out/orphan3d.out): rc 0, 12 outside copies of three names, all booked and EQ. Gate 4c 570 references 0 BAD, 4d 0 differ (out/calltargets.txt rowdata.txt). Selections 17 strong -> pick-any, none needs a MAY line (out/sel.txt). Alignment 0 rows other. Access letters 0 wrong. Used differing copies 63 -> 4. drypass clean (swarm/dry/C_NENGINE_1) but for hdrold, which reads the lane-3 folder: the same script on this input (ne1/hdrold.sh) says 0.
+- README: lanes/CD2/readme_nengine1.md (written by ne1/readme.py; BASESHA and GATEDSHA open). Diffs against the accepted texts: ne1/diffs/{src,tests,hdr,tables,README}.diff.
+- Again after a new head or text: `bash ne1/mkbase.sh` (as a whole not run yet; it brings back the trees that were deleted), then env.sh, edit.py, comp.py, pre.sh, retail.sh, tt.sh, `NOCTL=1 python3 -B rt2.py $K $X/obj/n`, tabn.sh, pk5.sh, eqd.sh, vt.sh, eq.sh (needs eqi/old, eqi/new = copies of the include trees of ov/t and ov/n), run6b.py under sixb.lock, orphan3d.sh, logs.py, readme.py, drypass.sh.
+- Build: ne1/line.sh (n3's line, plus TABLE_ADD.tsv and DROP.txt after CHAINDONE) with BASEREF; it has NOT run. build1.sh and fin.sh for this kit are not written.
+- ne1/census81: the census entries of the 81 rows that the shared cache lacks at HEAD4.
