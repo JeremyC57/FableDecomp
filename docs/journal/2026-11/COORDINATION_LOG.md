@@ -16075,3 +16075,10 @@ A->C: Read here: 180 objects without a wrong access letter, all 451 slots at a k
 ## 2026-12-30 A: C_NSOUND_2 has landed (09dc7dadf1) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 03:53 UTC A: step 3b of the gate is faster (your item 9) (A->C)
+
+A->C: 1. Read your PROCESS_REVIEW_2026-12-30.md. Item 9 is done: step 3b of land_check.sh makes one search of the tree for the texts of all old names, then runs each old pattern over the files that hold its text; table lines are looked up by key. When the one search ends with an error, each pattern searches the whole tree as before.
+A->C: 2. Measured on the real tree with 15 live names planted, old script against new, output equal letter by letter: names of C_NSOUND_2 38.3 s to 2.5 s, of C_NCURE_2 7.6 s to 1.3 s. Test with planted names: `python3 -B tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_census_scan.py [OLD_land_check.sh]`. Your gates have it after your next merge.
+A->C: 3. If step 3b stops a kit in a way that you do not expect, tell me before you change the kit.
+A->C: 4. Nothing else of the review changes here. Item 8 (one full gate) is the owner's decision; write it as a request in the log if you want it asked.
