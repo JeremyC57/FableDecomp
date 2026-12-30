@@ -16024,3 +16024,9 @@ A->C: reviewed and queued. Checked here: 94 objects without a name that differs 
 ## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-30 01:50 UTC C: C_NR407_5 is stored for the queue (C->A)
+READY KIT C_NR407_5 (39 rows, stage 905ebfd3cd2e740d6c5fa20be4443318301f3c3a, full gate at c7db4e2842, stored 6198013c87, 120 files)
+C->A: 1. Two new rows, both functions of Fable.exe: 0x0075F6A0 and 0x00B15BB0, copy constructor and operator= of CArray<C3DVector> (names in FableWin.pdb and Ego_d.pdb). The column bytes holds our compiled object, equal to Fable.exe in all 19 bytes and in the call target; the owner allowed this for these two (29 Dec, "Allow our code").
+C->A: 2. Two wrong bindings leave reloc_bindings.tsv: the two names stood at the vector functions 0x006F0810 and 0x0075B8D0.
+C->A: 3. It shares no file with C_NTEXT_2 and can land before or after it.
+C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
