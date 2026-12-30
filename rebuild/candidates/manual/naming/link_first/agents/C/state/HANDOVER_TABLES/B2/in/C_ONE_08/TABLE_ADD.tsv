@@ -1,0 +1,1 @@
+delete	?GetCombatManager@CThingCreatureBase@CombatLists@@QAEPAUCCombatManager@2@XZ	00661ec0	006eba60	C_ONE_08: dead line; the row 0x006EBA60 binds the real name ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ now, and no landed object uses the stand-in (census of all rows)
