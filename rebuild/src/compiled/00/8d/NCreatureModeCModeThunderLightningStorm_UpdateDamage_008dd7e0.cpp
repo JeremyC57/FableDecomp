@@ -1,7 +1,8 @@
 // NCreatureMode::CModeThunderLightningStorm::UpdateDamage() -- damage every live creature in the storm's 2D range that it has not hit yet: electrocute it (adding the effect TC when missing), hit it with the thunder battle def's lightning damage away from the caster (no move-back), raise the hit-by-special-ability event while it lives and remember it in HitThings
-// Grade: RELOCATION_MATCH (hand4d 2026-11-19). The parked local model (DIFFER 744v744: InSphere filter guess, hand CThing / def / vector
-//   stand-ins) is replaced by a port over the shared headers in FableWin.pdb's statement order (0x02859F70) with Ego_d.pdb's locals.
+// On the shared headers, in FableWin.pdb's statement order (0x02859F70) with Ego_d.pdb's locals.
 // Leaf: ?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+// Flags: /Gr
+// /Gr: the range helpers 0x004AA140 / 0x004AA190 that vector::_M_insert_overflow 0x004AC940 calls take first / last in ecx / edx.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008DD7E0, 744 bytes, thiscall, plain `ret`. Name: Ego_r.pdb 0x0081FDA0 / FableWin.pdb 0x02859F70
 //   ?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ (private; header engine/NCreatureMode_CModeThunderLightningStorm.h).
 // Locals: Ego_d.pdb record (VC10 /Od, debug length 2102): function scope lifetime_in_seconds, hit_creatures, lifetime_of_main_beams,
@@ -45,6 +46,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL   // the copy constructor holds the item in a local, as 0x004AA190 does
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT

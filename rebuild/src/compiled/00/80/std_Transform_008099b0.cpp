@@ -1,5 +1,7 @@
 // std::transform(CThing** first, CThing** last, back_insert_iterator<vector<CIntelligentPointer<CThing> > > result, CToIntelligentPointer op) -- wrap every raw thing pointer of [first, last) in an intelligent pointer and push it onto the destination vector, return the advanced back inserter
-// Leaf: ??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x
+// Leaf: ??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0x1491a608@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0x1491a608@@@Z
+// Flags: /Gr
+// /Gr: the range helpers 0x004AA140 / 0x004AA190 that vector::_M_insert_overflow 0x004AC940 calls take first / last in ecx / edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008099B0, length 181 bytes (+ int3 padding), `ret 0Ch`.
 // Callers: CTCTargetingPlayer::PostProcessTargetedThing @ 0x00803B20 (call 0x00803BFD: `ecx` = the returned inserter's
 //   slot, `edx` = first, then last, the back inserter and the one-byte functor pushed).
@@ -20,7 +22,7 @@
 //   `_M_insert_overflow(_M_finish, x, __false_type(), 1, true)` with the tag homed in a frame byte -- then the temporary's
 //   destructor. The 8-byte temporary gives VC7.1's `and esp,-8` frame.
 #include "fable_compiler.h"
-// Name fix (agentNF54): the local CBaseIntelligentPointer / CIntelligentPointer / std::vector / back_insert_iterator stand-ins replaced by
+// Name fix: the local CBaseIntelligentPointer / CIntelligentPointer / std::vector / back_insert_iterator stand-ins replaced by
 //   the shared engine/CIntelligentPointer.h (retail branch, FABLE_RETAIL_CINTELLIGENTPOINTER_COPY) over engine/CThing.h and
 //   stlport/fable_containers.h (STLport 4.6 vector with its allocator, FABLE_RETAIL_STLP_BACK_INSERTER): the overflow call 0x004AC940 binds
 //   ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
@@ -28,6 +30,7 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL   // the copy constructor holds the item in a local, as 0x004AA190 does
 #define FABLE_RETAIL_STLP_BACK_INSERTER
 #define FABLE_RETAIL_STLP_TRANSFORM_PASS30
 #include "stlport/fable_containers.h"

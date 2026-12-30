@@ -1,7 +1,7 @@
 // CTCInventoryWeapons::RefreshWeaponDescriptions() -- re-texts the weapons screen: the augmentation entry's "Augment x<count>" title, then every weapon description of the weapons list is replaced by a fresh description container rebuilt against the damage of the active weapon of its kind (melee / ranged)
 // Leaf: ?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005CACB9, 1135 bytes, thiscall `leave ; ret`, frame 0x44; optimize("s",on).
-// Identity: Ego_r.pdb / FableWin.pdb ?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ (Ego_r donor 0x006299F1, after
+// Identity: Ego_r.pdb / FableWin.pdb ?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ (Ego_r 0x006299F1, after
 //   CloseInventory 0x005CAC8D); the weapons twin of CTCInventoryClothing::RefreshDescriptions 0x005B690B (landed).
 // Callees: GetDef<CUIMiscThingsDef> 0x0042B312, list<CComponent*>() 0x0042ABAF / ~ 0x0042ABCA, CComponent::FindChild (slot 3),
 //   FindAllChildren (slot 5), FindChildNonRecursive (slot 8), SetDeletion (62), GetParent (52), AddChildDynamically (60), SetName (83),
@@ -21,8 +21,12 @@
 //   around a second fetch tested again (`test eax,eax` then `cmp eax,ebx`, 0x005CB054..0x005CB064; the ternary form keeps a
 //   null arm); the container is created in an if/else over IsLiveGUIMode() (two CreateComponent calls, as 0x005C90FC);
 //   FABLE_RETAIL_CDELETION_BODIES schedules the Method store right before the copy constructor (0x005CAFA2).
-// Name fix (agentNF7 2026-11-10): 0x0042AF3C is CDefinitionManager::GetDef<CThingBaseDef> (FableWin.pdb; NF5/NF6 STATUS): the out handle retyped CDefPointer<const CThingBaseDef> (shared engine/CThingBaseDef.h), so the template binds that instantiation.
-#pragma optimize("s", on)
+// Name fix (2026-11-10): 0x0042AF3C is CDefinitionManager::GetDef<CThingBaseDef> (FableWin.pdb; NF5/NF6 STATUS): the out handle retyped CDefPointer<const CThingBaseDef> (shared engine/CThingBaseDef.h), so the template binds that instantiation.
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE + _BODY_PASS22 (shared header) -- equal_range 0x005CC2D6 and operator[] 0x0042D1B7 call the walks 0x0042AD91 / 0x005CBF72;
+// the visible bodies tell VC7.1 that the key is not kept (declared only: 1,139 for 1,135 bytes).
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -52,8 +56,15 @@
 #define FABLE_RETAIL_CPLAYERGUI
 #define FABLE_RETAIL_CPLAYERGUI_LIVEGUI
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the headers that hold speed code (they end with optimize("", on))
+#endif
 #include "engine/CTCInventoryWeapons.h"
 #include "engine/CTCInventoryStats.h"
 #include "engine/CTCWeapon.h"
@@ -78,7 +89,6 @@ extern const CCharString WEAPON_DESCRIPTION_STRING;                            /
 extern const CCharString AUGMENTATIONS_MENU_ENTRY_NAME;                        // 0x013B8BC0 "Augmentations_Menu_Entry_Name"
 }
 
-#pragma auto_inline(off)
 template <class T>
 bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
 {
@@ -102,7 +112,6 @@ bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
     }
     return false;
 }
-#pragma auto_inline(on)
 
 void CTCInventoryWeapons::RefreshWeaponDescriptions()
 {

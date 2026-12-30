@@ -15,13 +15,22 @@
 // The intelligent-pointer callees keep the raw item in PData, so the QuestCards vector can be read back directly. The test
 // compares the ordered event list (Kill, reserve, def lookups, Create with all its arguments, string assignments, AddData,
 // AddGameEvent), the final card list, every quest card component and the centre's fields with the independent model in RunModel(),
-// and checks that pointer constructions and destructions balance.
+// and checks that pointer constructions and destructions balance. The stack below the call holds 0x5A before it, every pointer that is
+// ended has to carry the table of CIntelligentPointer (the constructor of the base class writes another one), and every block of memory
+// has to be given back.
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall SetUnhandledExceptionFilter(void*);
 extern "C" __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 static long __stdcall Crash(void*) { ExitProcess(3); return 0; }
+extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();
+extern "C" __declspec(dllimport) void* __stdcall HeapAlloc(void*, unsigned long, unsigned long);
+extern "C" __declspec(dllimport) int __stdcall HeapFree(void*, unsigned long, void*);
+static long g_blocks;
+extern "C" void* __cdecl malloc(size_t size) { ++g_blocks; return HeapAlloc(GetProcessHeap(), 0, (unsigned long)size); }
+extern "C" void __cdecl free(void* p) { if (p) { --g_blocks; HeapFree(GetProcessHeap(), 0, p); } }
+static void Dirty() { char below[12000]; memset(below, 0x5a, sizeof below); }
 
 extern "C" void __fastcall CallFrameUpdate(void* self);
 #pragma comment(linker, "/alternatename:@CallFrameUpdate@4=?FrameUpdate@CTCHeroCentre@@UAEXXZ")
@@ -117,9 +126,9 @@ static long DefIndexOfChars(const char* chars)
 }
 
 // ---- the callees
-static void* g_elementVtable[1];
-extern "C" void __fastcall StubPointerCtor(void* self) { At<void*>(self, 4) = 0; g_pointerCtors++; }
-extern "C" void __fastcall StubPointerDtor(void* self) { (void)self; g_pointerDtors++; }
+static void* g_elementVtable[1]; static void* g_baseVtable[1];
+extern "C" void __fastcall StubPointerCtor(void* self) { At<void*>(self, 0) = g_baseVtable; At<void*>(self, 4) = 0; g_pointerCtors++; }
+extern "C" void __fastcall StubPointerDtor(void* self) { if (At<void*>(self, 0) == g_baseVtable) Fail("table of a pointer"); g_pointerDtors++; }
 extern "C" void* __fastcall StubPointerScalarDtor(void* self, int, unsigned long flags) { if (flags) Fail("element deleted"); g_pointerDtors++; return self; }
 extern "C" void* __fastcall StubGetPItem(void* self) { return At<void*>(self, 4); }
 extern "C" void __fastcall StubSetPItem(void* self, int, void* item) { At<void*>(self, 4) = item; }
@@ -434,6 +443,7 @@ int main()
         memcpy(g_centre, centre0, sizeof centre0); memcpy(g_questManager, manager0, sizeof manager0); memcpy(g_things, things0, sizeof things0);
         g_createNext = 8; g_pointerCtors = g_pointerDtors = 0;
 
+        long blocks = g_blocks; Dirty();
         CallFrameUpdate(g_centre);
 
         int bad = g_fail;
@@ -478,6 +488,7 @@ int main()
             if (!bad && memcmp(&t, &things0[i], sizeof(Thing))) { printf("FAIL case %d: thing %d was written\n", n, i); bad = 1; }
         }
         free(At<char*>(g_centre, 0x18));
+        if (!bad && g_blocks != blocks - 1) { printf("FAIL case %d: %ld blocks of memory are left\n", n, g_blocks - blocks + 1); bad = 1; }
         if (bad) { printf("FAIL\n"); return 1; }
         cases++;
     }

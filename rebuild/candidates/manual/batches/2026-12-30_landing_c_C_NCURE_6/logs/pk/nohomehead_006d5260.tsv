@@ -1,0 +1,17 @@
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThing@@@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingAICreature@@@@@@YA_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@@YAXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??$_Destroy@V?$CIntelligentPointer@VCThingAICreature@@@@@@YAXPAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+?SetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QAEXPAVCThingAICreature@@@Z
+?begin@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@XZ
+?begin@?$CRetailList@V?$CIntelligentPointer@VCThingAICreature@@@@@@QBEPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@@XZ
+?end@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QBEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@XZ
+?end@?$CRetailList@V?$CIntelligentPointer@VCThingAICreature@@@@@@QBEPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@@XZ
+?erase@?$CRetailList@V?$CIntelligentPointer@VCThing@@@@@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@@PAU2@@Z
+?erase@?$CRetailList@V?$CIntelligentPointer@VCThingAICreature@@@@@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@@PAU2@@Z

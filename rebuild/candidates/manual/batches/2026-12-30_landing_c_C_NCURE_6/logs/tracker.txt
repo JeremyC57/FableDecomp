@@ -1,0 +1,10 @@
+moves 7 expected 7
+
+MOVE	005bbc93	split_unknown	->	agree_std	1	??$__uninitialized_copy@PBVCEngineTextureMorph@@PAV1@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z
+MOVE	005c0c24	split_fixable	->	agree_pdb	1	??4CItem@NInventory@@QAEAAV01@ABV01@@Z
+MOVE	005c1121	split_unknown	->	agree_pdb	1	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+MOVE	0065b349	split_fixable	->	agree_pdb	1	?TryToRespawnDefNamed@CTCVillage@@QAEPAVCThingAICreature@@ABVCCharString@@ABVC3DVector@@@Z
+MOVE	00660dd8	standin	->	agree_pdb	1	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+MOVE	0079a610	split_fixable	->	agree_pdb	1	?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ
+MOVE	007e2780	split_unknown	->	agree_pdb	1	?Reset@CTCFineDialogue@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -1,0 +1,3 @@
+SELECTION_CHANGE 005c1121 NODUPLICATES -> ANY NOT STATED (template) ??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+SELECTION_CHANGE 00660dd8 NODUPLICATES -> ANY NOT STATED (template) ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+SELECTION_CHANGE summary: 76 rows measured, 74 unchanged, 2 changed, 0 not measured

@@ -1,0 +1,10 @@
+005ba5ad	??0?$_Vector_base@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@IABV?$allocator@VCEngineTextureMorph@@@1@@Z
+005baa6b	??0?$_Vector_base@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@IABV?$allocator@VCCompositeBlendDesc@@@1@@Z
+005bb346	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+005bb9fa	??0CEngineTextureMorph@@QAE@ABV0@@Z
+005bbbce	??_GCEngineTextureMorph@@QAEPAXI@Z
+005bbc93	??$__uninitialized_copy@VCEngineTextureMorph@@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z
+005bbdf1	??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z
+005bc0d3	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+005bc277	??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z
+00709d60	?_M_insert_overflow@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@IAEXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@ABU32@ABU__false_type@2@I_N@Z

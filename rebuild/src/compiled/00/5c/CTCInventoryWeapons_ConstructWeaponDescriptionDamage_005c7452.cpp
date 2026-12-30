@@ -61,12 +61,12 @@
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
 
+namespace std { template<> void vector<long>::resize(size_type, const long&); }   // 0x004428F0
 namespace { extern const CWideString NEWLINE; }                  // 0x013B8BA8 (`anonymous namespace'::NEWLINE of this TU, L"\n")
 
 // Same-TU bodies of the def lookups retail's TU holds (out of line in retail: GetDef<CUIMiscThingsDef> 0x0042B312,
 // GetSubDef<CWeaponDef> 0x0042B1A6, GetSubDef<CObjectAugmentationsDef> 0x0042AF9E): VC7.1 sees that they only write through the
 // out pointer, so the CDefPointer locals whose addresses they take stay unaliased.
-#pragma auto_inline(off)
 template <class T>
 bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
 {
@@ -90,7 +90,6 @@ bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
     }
     return false;
 }
-#pragma auto_inline(on)
 
 void CTCInventoryWeapons::ConstructWeaponDescriptionDamage(CWideString& text, long itemDefIndex, float damage) const
 {

@@ -765,7 +765,6 @@ _puts	00bfeaf2	00565360
 ?PushBack@CItemVectorCalls@@QAEXABUCItem@@@Z	005c2996	005bf97d
 ?GetAllNonEmptyInventoryItemsInCategory@CCategory_Retail@@QAEXAAUCItemVector@@_N@Z	005bf97d	005bfa44
 ??1CCategory@NInventory@@QAE@XZ	005c2739	005c024a
-?Destroy@Pair@@QAEXPAUAllocator@@@Z	005c0c24	005c1121
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
 ??_7CTCWeapon@@6B@	012554fc	005da6a0
@@ -6465,7 +6464,6 @@ _fclose	00bfea20	00402130
 ??$__introsort_loop@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@HV?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@00HV?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fd1e0	006fd1e0
 ??$__partial_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@000V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fcea0	006fd1e0
 ??$__unguarded_partition@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fbee0	006fd1e0
-??$__uninitialized_copy@VCEngineTextureMorph@@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z	005bbc93	00707b10
 ??0?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@ABV01@@Z	005bbdf1	00707b10
 ?AddTextureMorph@CEngineTextureMorphSet@@QAEXJABVCCompositeBlendDesc@@@Z	006ca950	00707b10
 ?_M_insert_overflow@?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@IAEXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@2@ABU32@ABU__false_type@2@I_N@Z	00709d60	00707b10
@@ -12882,7 +12880,6 @@ _IID_IDirectInput8W	012acbf4	00a60050
 ?GetAngleXY@CCamera@@QBEMXZ	00a0c380	00697760
 ?GetCurrentMaxMovementSpeed@CThingPlayerCreature@@IBEMXZ	006ab5d0	006ab770
 ?GetActiveComboMultiplierData@CTCHeroExperience@@ABEABVCComboMultiplierData@@XZ	006d72d0	006d7570
-?TryToRespawnDefNamed@CTCVillage_Retail@@QAEPAVCThing@@ABVCCharString@@J@Z	0065b349	00896120
 ?IsAbleToFire@CAIStateGroup_CreatureRangedCombat2@@ABE_NXZ	0091ea70	0091eb60
 ?InsertIntoTree@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@1@0@Z	00a64e70	00a650f0
 ?InsertAreaIntoFreeList@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryArea@2@@Z	00a650f0	00a65410
@@ -18111,7 +18108,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	0052e890	0055c5d0
 ??_7CBase@NCameraModes@@6B@	0124dd74	0056e0e0
 ??0CItem@NInventory@@QAE@ABV01@@Z	005c08e6	005c2831
-?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121	005c2831
 ??$__uninitialized_copy@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@00ABU__false_type@0@@Z	005f79f7	005fa10a
 ??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@IABV1@ABU__false_type@0@@Z	005f7a1d	005fa10a
 ?TransferBinaryIn@CThingComponentSet@@QAEXAAVCMemoryDataInputStream@@@Z	008707a0	00676be0
@@ -22637,7 +22633,6 @@ __imp__GetUserDefaultLCID@0	0143fe58	00a0d980
 ?GotoNextScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@_N@Z	00596763	00596917
 ?Initialize@CVirtualKeyboard@@QAEJXZ	00851770	00596917
 ?BANK_HANDLE@?A0x26a245ff@@3VCCharString@@A	013b8ba4	005bff07
-?GetCost@CTCSpellCost@@QAEJXZ	0079a610	005eea9b
 ?IsAbleToUseAbility@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@_N@Z	005ee49a	005eea9b
 ?ToggleUsingAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z	0072ac90	005eea9b
 ?UseSpecialAbility@CTCSpecialAbilities@@QAE_NW4EHeroAbility@@@Z	0072cf40	005eea9b
@@ -26541,7 +26536,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?UpdateBuyActionsList@CTCInventoryTrade@@AAEXXZ	0059de04	005af64e
 ?UpdateSellActionsList@CTCInventoryTrade@@AAEXXZ	0059de76	005af64e
 ?WEAPONS_SUBTITLE@?A0x69cbc62b@@3VCCharString@@A	013b8b70	005af64e
-?OnVillageKilled@CTCInterface243@@QAEXXZ	007e2780	0065b0b4
 ?CreateFish@CTCFishing@@IAE_N_N@Z	007b1a30	007b1eb0
 ?PlayGame@CTCOracleMinigame@@QAEXXZ	007e5d20	00895b60
 ?CancelAbilitiesForCutscene@CTCSpecialAbilities@@QAEXXZ	0072bc60	0089d690
@@ -48658,3 +48652,7 @@ __real@40490fdb	0128f604	00c0b4c0
 ?RenderUntexturedStaticMeshPrimitive@CEnginePrimitiveManagerOcclusionBase@@AAEXPAVC3DPrimitive2@@ABVCMatrix3x4@@@Z	00b903d0	00b906c0
 ?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z	00b90700	00b90700
 ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@@Z	00b91140	00b91140
+??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121	005c1121
+?Reset@CTCFineDialogue@@QAEXXZ	007e2780	0065b0b4
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	00660dd8	00660dd8
+?TryToRespawnDefNamed@CTCVillage@@QAEPAVCThingAICreature@@ABVCCharString@@ABVC3DVector@@@Z	0065b349	00896120

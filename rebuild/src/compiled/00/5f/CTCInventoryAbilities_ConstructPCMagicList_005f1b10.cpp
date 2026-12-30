@@ -8,15 +8,18 @@
 //   stores 0x005F1BED / 0x005F1BF2).
 // CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
 //   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // 0x005F9E60 / 0x005F9EA5 call _M_lower_bound (0x005F8992 / 0x005F89B7)
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22   // their bodies stay visible: declared only, the row differs at 0x3cf
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_PCMAGIC
+#define FABLE_RETAIL_CABILITYDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_EXPRESSIONS
 #define FABLE_RETAIL_CTCINVENTORYABILITIES
@@ -53,6 +56,13 @@
 #define FABLE_RETAIL_CTCBASE_COMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code
+#include "rebuild_abi.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below engine/CVectorMap.h, whose switch ends with optimize("", on)
+#endif
 #include "stlport/fable_algorithm.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
@@ -79,13 +89,7 @@
 #include "engine/NUISystem_CUIMiscThingsDef.h"
 #include "engine/CHeroAbilityDef.h"
 #include "engine/EHeroAbility.h"
-// CAbilityDef has no shared header (as CTCInventory::AssignThingPC 0x00584B86): RTTI .?AVCAbilityDef@@ : CSubDefClassBase,
-// Ego_r.pdb member Ability +0x28.
-class CAbilityDef : public CSubDefClassBase {
-public:
-    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CAbilityDef", -1); }
-    EHeroAbility Ability;                                            // +0x28
-};
+#include "engine/CAbilityDef.h"
 CCharString FABLE_FASTCALL GFIntToCharString(long value);            // 0x0099F830
 CWideString FABLE_FASTCALL GFIntToWideString(long value);            // 0x00405F00
 using NUISystem::CComponent;
@@ -93,17 +97,17 @@ using NUISystem::CAction;
 using NUISystem::CActionParamSLONG;
 using NUISystem::CActionParamULONG;
 
-#pragma auto_inline(off)
 // Same-TU callees, earlier in retail's source file (real bodies; landed rows 0x005EDE37 / 0x005EDFD9): out of line, but their
 // register use is known to the caller (retail keeps edx live across both calls, 0x005F1CD0 / 0x005F3454).
+// They stay ordinary functions, as at their own addresses. GetAbilityGraphicIndex 0x005EDE7F is inline: it is expanded and leaves no copy here.
 CTCInventoryAbilities::EUISpellCategory CTCInventoryAbilities::GetCategory(EHeroAbility ability)
 {
     switch (ability) {
-    case 1: case 2: case 5: case 6: case 10:
+    case HERO_ABILITY_FORCE_PUSH: case HERO_ABILITY_TIME_SPELL: case HERO_ABILITY_TURNCOAT_SPELL: case HERO_ABILITY_DRAIN_LIFE_SPELL: case HERO_ABILITY_SUMMON_SPELL:
         return SPELL_CATEGORY_SURROUND;
-    case 3: case 9: case 11: case 12: case 16:
+    case HERO_ABILITY_ENFLAME_SPELL: case HERO_ABILITY_DOUBLE_STRIKE: case HERO_ABILITY_LIGHTNING_SPELL: case HERO_ABILITY_BATTLE_CHARGE: case HERO_ABILITY_FIREBALL_SPELL:
         return SPELL_CATEGORY_ATTACK;
-    case 4: case 8: case 13: case 14: case 15: case 17:
+    case HERO_ABILITY_PHYSICAL_SHIELD_SPELL: case HERO_ABILITY_BERSERK: case HERO_ABILITY_ASSASSIN_RUSH: case HERO_ABILITY_HEAL_LIFE_SPELL: case HERO_ABILITY_GHOST_SWORD_SPELL: case HERO_ABILITY_MULTI_ARROW:
         return SPELL_CATEGORY_PHYSICAL;
     default:
         return SPELL_CATEGORY_ATTACK;
@@ -120,12 +124,11 @@ const CDefPointer<const NUISystem::CUIMiscThingsDef> CTCInventoryAbilities::GetM
     CGameDefinitionManager::Get().GetDef(index, &def);
     return def;
 }
-#pragma auto_inline(on)
 long CTCInventoryAbilities::GetAbilityLevel(EHeroAbility ability) const
 {
     return Abilities[ability].first;
 }
-long CTCInventoryAbilities::GetAbilityGraphicIndex(EHeroAbility ability) const
+inline long CTCInventoryAbilities::GetAbilityGraphicIndex(EHeroAbility ability) const
 {
     return Abilities[ability].second->IconGraphicIndex;
 }
@@ -151,8 +154,8 @@ CComponent* CTCInventoryAbilities::ConstructPCMagicList(CComponent* parent)
     unsigned long assigned=AssignedAbilities.size();
     if(assigned<misc->TotalSpellsInPalettes) {
         for(unsigned long n=0;n<misc->TotalSpellsInPalettes-assigned;++n) {
-            EHeroAbility empty=static_cast<EHeroAbility>(0);
-            EHeroAbility savedEmpty=static_cast<EHeroAbility>(0);
+            EHeroAbility empty=HERO_ABILITY_NULL;
+            EHeroAbility savedEmpty=HERO_ABILITY_NULL;
             AssignedAbilities.push_back(empty);
             AssignedAbilitiesSave.push_back(savedEmpty);
         }
@@ -360,7 +363,7 @@ CComponent* CTCInventoryAbilities::ConstructPCMagicList(CComponent* parent)
     for(std::list<EHeroAbility>::iterator it=owned.begin();it!=owned.end();++it) {
         CWideString caption,displayName;
         CTCInventoryExperience* experience;
-        if(ParentThing->GetTC(static_cast<ETCInterfaceType>(22),&experience)) {
+        if(ParentThing->GetTC(TCI_INVENTORY_EXPERIENCE,&experience)) {
             caption=displayName=experience->GetExperienceAbilityName(*it);
             caption+=misc->SpaceSeparator;
             caption+=GFIntToWideString(GetAbilityLevel(*it)+1);
@@ -401,7 +404,7 @@ CComponent* CTCInventoryAbilities::ConstructPCMagicList(CComponent* parent)
         entry->AddChild(name);
         if(frame) frame->AddPositionChild(name.Get());
         CCountedPointer<CComponent> abilityIcon(ui->CreateComponent("PC_ICON",false));
-        if(abilityIcon->GetType()==static_cast<NUISystem::EType>(0))
+        if(abilityIcon->GetType()==NUISystem::UI_TYPE_SPRITE)
             static_cast<NUISystem::CSprite*>(abilityIcon.Get())->SetGraphicIndex(Abilities[*it].second->IconGraphicIndex);
         entry->AddChild(abilityIcon);
         if(frame) frame->AddPositionChild(abilityIcon.Get());

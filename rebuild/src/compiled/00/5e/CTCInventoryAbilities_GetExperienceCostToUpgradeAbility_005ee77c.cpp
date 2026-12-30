@@ -13,9 +13,9 @@
 //   retail copies it through the dead ability slot), and the reduced cost kept in its own `result` copied from cost before
 //   the applyMorality test (retail loads eax from cost ahead of the `je`, the fistp result reusing cost's slot [ebp+0Ch]);
 //   `return cost - ...` or `cost -= ...` load cost after the fistp, 265 v 267.
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -29,6 +29,12 @@
 #define FABLE_RETAIL_CTCHEROSTATS
 #define FABLE_RETAIL_CTCHEROSTATS_MORALITY
 #define FABLE_RETAIL_CTCHEROSTATS_MORALITYMAX
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // LowerBound const 0x004365B0 is the /O2 /Oy body
+#include "engine/CVectorMap.h"
+// The bodies above end with optimize("", on), the command-line mode: the size setting of this row starts here.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/GFFloatToLongNear.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"

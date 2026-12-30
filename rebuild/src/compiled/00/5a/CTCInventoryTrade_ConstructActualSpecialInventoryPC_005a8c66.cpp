@@ -3,7 +3,7 @@
 //   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
 //   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005A8C66, 2135 bytes, plain `ret`. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005A8C66, 2135 bytes, plain `ret`. Frame-pointer size TU: optimize("s", on).
 // Callees: map<CComponent*,CComponent*>::clear 0x0042ADE5 (ItemBuyLists), ResetInventoryTradeItems 0x0059D9AD, GetBuildingThing 0x005BC4C4,
 //   bitset::test 0x00410DE0 + CVectorMap::LowerBound 0x0040F020 / const 0x004365B0 (inline GetTC / PeekTC), InitialiseBuyableItems
 //   0x005A30A1, CTCInventoryBase::GetAllItems 0x005BF482, CTCShop::IsBarberShop 0x00772490 / IsTattooShop 0x00772510 / IsTitleShop
@@ -21,13 +21,18 @@
 //   test is one `&&` chain whose last term is a CIVCountedPointer temporary (VC homes its "constructed" flag in [ebp-0Ch]); the wide
 //   price string is built and never used (dead in the PC variant, as retail); the six clickables are looked up by name and observed
 //   for mouse movement through the UI manager (CObserver subobject at +4).
-// Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+// Name fix (2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // Reset<CComponent> 0x00429C6F
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
@@ -55,6 +60,13 @@
 #define FABLE_RETAIL_CTATTOODEF
 #define FABLE_RETAIL_CTCINVENTORYITEM
 #define FABLE_RETAIL_CTCINVENTORYITEM_CARDDEFS
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER               // LowerBound 0x0040F020 is the /O2 /Oy body
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // LowerBound const 0x004365B0 is the /O2 /Oy body
+#include "engine/CVectorMap.h"
+// The bodies above end with optimize("", on), the command-line mode: the size setting of this row starts here.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
@@ -74,9 +86,7 @@
 #include "engine/NUISystem_CViewport.h"
 #include "engine/NUISystem_CText.h"
 #include "engine/CCountedPointer.h"
-// The controlled creature is only PeekTC'd here: a complete stand-in derived from CThing is enough (the landed
-// NPlayerGui rows, e.g. 0x0064DB2B, model it the same way; engine/CThingPlayerCreature.h needs the whole creature tree).
-class CThingPlayerCreature : public CThing { };
+#include "engine/CThingPlayerCreature.h"
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);          // 0x00405F00 ?GFIntToWideString@@YI?AVCWideString@@J@Z
 
@@ -187,7 +197,7 @@ void CTCInventoryTrade::ConstructActualSpecialInventoryPC()
 
     PCurrentOpenTradeMenu = pParentList;
     pParentList->Initialise();
-    PCurrentOpenTradeMenu->ChangeState(5);
+    PCurrentOpenTradeMenu->ChangeState(UI_STATE_LIST_ACTIVE);
     Components.push_back(PCurrentOpenTradeMenu);
 
     CComponent* pClickable = pParentList->FindChild("SCROLL_LIST_UP");

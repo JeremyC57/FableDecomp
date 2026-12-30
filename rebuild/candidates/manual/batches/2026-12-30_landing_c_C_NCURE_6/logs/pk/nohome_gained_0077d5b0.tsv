@@ -1,0 +1,15 @@
+??$_Construct@PAVCThingObject@@PAV1@@std@@YIXPAPAVCThingObject@@ABQAV1@@Z
+??$_Destroy@PAPAVCThingObject@@@std@@YIXPAPAVCThingObject@@0@Z
+??$_Destroy@PAV?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+??$_Destroy@V?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@@Z
+??$__copy_ptrs@PAV?$CIntelligentPointer@VCThing@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAPAVCThingObject@@PAV1@@std@@YIXPAPAVCThingObject@@00@Z
+??$__destroy@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00@Z
+??$__destroy_aux@PAPAVCThingObject@@@std@@YIXPAPAVCThingObject@@0ABU__true_type@0@@Z
+??$__destroy_aux@PAV?$CIntelligentPointer@VCThing@@@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0ABU__false_type@0@@Z
+??$fill_n@PAPAVCThingObject@@IPAV1@@std@@YIPAPAVCThingObject@@PAPAV1@IABQAV1@@Z
+??$find@PAV?$CIntelligentPointer@VCThing@@@@V1@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0ABV1@@Z
+??$max@I@std@@YIABIABI0@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SIKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SIII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SIII@Z

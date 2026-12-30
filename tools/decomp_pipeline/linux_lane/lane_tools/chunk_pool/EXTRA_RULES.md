@@ -1850,6 +1850,14 @@ Check before building: raw-scan the image for about 10 of the game rows in pool 
 - Coordinator: reviews the kit, then `ship.sh`, which marks it ONE_GATE. The landing runs the full gate, and land_followon also stops when step 6b finds a definer of a new self that is not identical, unless the coordinator put DIFFCOPY_OK.txt in the kit.
 - `landq4.sh` sets a refused kit aside ($S/landq.aside, reason included) and goes on. Two refusals in a row, a failed commit or an incomplete restore still stop the queue.
 - Account B builds on its own machine and keeps its own full gate.
+- Extended 2026-12-30 to account C. Owner, in account A's session, asked whether C's kits may come without C's own full check, with the full check at landing as it is: "Allow one full check".
+  - Before the hand-over C runs the pre-check (`LAND_PRE=1`, `logs/precheck.log`), `kit_tests.py` (`logs/kit_tests.log`) and, on the final stage and a clean tree,
+    `LAND_BUILDER=1 bash <kit>/land_check.sh $OUT > <kit>/logs/land_check.log 2>&1`: this same script with every step up to 6b, the tracker and the size guard. Its last line is
+    `KIT_<kit>_BUILDER_PASS <fingerprint>`; the fingerprint covers path and text of every staged file. After any change of the stage it runs again. Reset the tree afterwards.
+    `home_change.py --report` stays C's work too: step 7d is not in this run.
+  - Left to the landing alone: the links 7 and 7b, the comparisons with HEAD's objects 7c and 7d, the booking.
+  - A's `ship_c.sh` takes such a kit only when that line is the last of the log, the stage and FILES.tsv are the ones it was made from, and the pre-check passed. A kit whose log holds GATES_PASS comes in as before.
+  - Nothing lands without GATES_PASS of the full gate at landing. A kit that the landing stops is set aside, and C cures it.
 - The pre-check does not run the behaviour tests, so the builder runs `link_first/coordinator/kit_tests.py KIT` first (every row's test, compiled and linked as the gate does) and keeps the output
   as `<kit>/logs/kit_tests.log`; its last line must say `0 not PASS`. (2026-12-22, NE2: a kit passed its pre-check while a test still defined a callee with its old parameters.)
 - Since 2026-12-22 the pre-check also runs step 3b (residual binders); that step had refused PB1_TINST_2 at landing.

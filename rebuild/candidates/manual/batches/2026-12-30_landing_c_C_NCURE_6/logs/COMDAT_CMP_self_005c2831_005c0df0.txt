@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	ca4f53bff642cc5b4d621517811a5e88ea7b3e1e	ca4f53bff642cc5b4d621517811a5e88ea7b3e1e	same
+relocs	1	1	same
+  reloc	+15	type 20	??0CItem@NInventory@@QAE@ABV01@@Z
+IDENTICAL

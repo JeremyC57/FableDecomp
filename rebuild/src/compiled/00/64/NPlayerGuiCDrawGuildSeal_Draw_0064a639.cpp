@@ -1,11 +1,9 @@
 // 0064a639 NPlayerGui::CDrawGuildSeal::Draw
 // Leaf: ?Draw@CDrawGuildSeal@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Retail:0x0064A639,911bytes,thiscall.
-// Flags: none
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#endif
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_STLP_QUEUE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -63,6 +61,16 @@
 #define FABLE_RETAIL_CWORLD_DEFINITION_REFERENCE_PASS23
 #define FABLE_RETAIL_CWORLD_UPDATEINPUT
 #define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+// Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS (shared header) -- the size-mode string less expands the pointer tests before its call of 0x00429950;
+// without it a used copy is wrong.
+#define FABLE_RETAIL_STLP_LESS_CCHARSTRING_SIZE_BODY
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#include "fable_string.h"
+#include "stlport/fable_ui_size_copies.h"   // map<CCharString,long>::_M_find 0x0042B467
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
 #include "engine/EEnginePrimitiveType.h"
 #include "engine/C2DVector.h"
 #include "engine/CRGBColour.h"
@@ -94,9 +102,6 @@ inline C2DVector FABLE_FASTCALL NPlayerGui::GFAnchorToBottomLeft(const C2DVector
  return C2DVector(pos.X,(float)GPDisplayManager->GetRenderTargetDimensions().Y+pos.Y-480.0f);
 }
 
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#endif
 void NPlayerGui::CDrawGuildSeal::Draw(const CEnginePrimitivePrepareInfo& info)
 {
  if(ReadyToLevelUp&&!World.IsPaused()){
@@ -145,3 +150,7 @@ void NPlayerGui::CDrawGuildSeal::Draw(const CEnginePrimitivePrepareInfo& info)
  }
  if(FlashCycles==0)SetEnabled(false);
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

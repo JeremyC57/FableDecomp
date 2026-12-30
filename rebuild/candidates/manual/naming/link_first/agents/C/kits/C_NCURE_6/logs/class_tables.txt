@@ -1,0 +1,108 @@
+0059f51e.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+0059f51e.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+005ec8a0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+005ec8a0.obj ??_7CTCTavernGame@@6B@ retail 012560bc slots 51 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+005f1526.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+005f1526.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 OK notes 0
+005f1526.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 OK notes 0
+GATE2 OK
+005f1b10.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+005f1b10.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 OK notes 0
+005f1b10.obj ??_7CActionParamULONG@NUISystem@@6B@ retail 0122f844 slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+00607330.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+00607330.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 3 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+00621a20.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+00642a30.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+GATE2 OK
+0064a2db.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+00659800.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+GATE2 OK
+006c1e70.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+GATE2 OK
+006d5260.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+006d5260.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+0077d5b0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+0078809b.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+0078809b.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 3 OK notes 0
+GATE2 OK
+GATE2 OK
+007ce1f0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+GATE2 OK
+008099b0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+0080cc40.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+00863ca0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+00896120.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 OK notes 0
+GATE2 OK
+008bc1a0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+008dd7e0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+00970f30.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK
+009710d0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+GATE2 OK

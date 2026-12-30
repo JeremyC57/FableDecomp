@@ -1,0 +1,7 @@
+??$__uninitialized_copy@VCEngineTextureMorph@@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z	005bbc93
+?Destroy@Pair@@QAEXPAUAllocator@@@Z	005c0c24
+?GetCost@CTCSpellCost@@QAEJXZ	0079a610
+?GetInterface_0x23@CThingComponents_00660dd8@@QAE_NPAPAVCTCBase@@@Z	00660dd8
+?OnVillageKilled@CTCInterface243@@QAEXXZ	007e2780
+?TryToRespawnDefNamed@CTCVillage_Retail@@QAEPAVCThing@@ABVCCharString@@J@Z	0065b349
+?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121

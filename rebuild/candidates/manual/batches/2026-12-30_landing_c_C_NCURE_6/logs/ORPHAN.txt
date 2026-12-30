@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13452 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 38895 landed candidate objects
+orphan check: preprocessor cache 40643 hits, 2062 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38857 hits (3810 of them thin rows read from their unit), 38 compiled ($S/orphan_cache)
+  ??$__uninitialized_copy@VCEngineTextureMorph@@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy@Pair@@QAEXPAUAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCost@CTCSpellCost@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterface_0x23@CThingComponents_00660dd8@@QAE_NPAPAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnVillageKilled@CTCInterface243@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TryToRespawnDefNamed@CTCVillage_Retail@@QAEPAVCThing@@ABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z: 0 landed objects define or reference it, 0 not cleared

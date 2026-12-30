@@ -1,24 +1,24 @@
 // NPlayerGui::CDrawAbilityButtons::DrawAbilityList(CEnginePrimitivePrepareInfo*, float) -- draw the hero's ability grid: for a live hero with the abilities component (0x6f), scale by 0.75, fetch the ability def list, and starting at the row after the scroll row draw every row that holds at least one ability (each column at its slot offset), then wrap round to the rows before the scroll row, numbering the drawn rows consecutively from 0
 // Leaf: ?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
-// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
+// Flags: /Gr
+// The home 0x005F9F14 of the vector destructor calls __destroy_aux with ecx / edx
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064DB2B, length 546 bytes (frame pointer /Os TU, `ret 8`).
 // Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::PeekPControlledCreature 0x00487DD0, IS_THING_ALIVE 0x0043DBF0
-//   (__fastcall, by reference; same-TU stand-in body), virtual slot 5 (slot-offset fill), std::bitset::test 0x00410DE0, LowerBound
-//   0x004365B0 (const; same-TU stand-in body), CTCHeroAbilities ability-list fill 0x005F4B30, the ability vector dtor 0x005F9F14,
+//   (__fastcall, by reference), virtual slot 5 GetAbilityButtonMapping, std::bitset::test 0x00410DE0, LowerBound
+//   0x004365B0 (const), CTCInventoryAbilities::GetPrioritisedAbilityDefs 0x005F4B30, the ability vector dtor 0x005F9F14,
 //   DrawAbilityButton 0x0064AE80, CRT free 0x00BFEA14 (offset vector storage).
 // Layout: as the landed CDrawMeleeActionButtonEffects::Update 0x0064BE45 (same TU): PlayerManager +0x08, Columns +0x28 (PDB +0x2c,
-//   retail 4 smaller); hero thing presence bits +0x20, interface map +0x44; abilities component scroll index +0x144. Modelled locally.
-// Shape: /Os via optimize("y",off)+("s",on); the GetInterface out-param idiom with the null component tested in the same condition;
+//   retail 4 smaller); hero thing presence bits +0x20, interface map +0x44; CurrentAssignedAbilityLevel +0x144.
+// Shape: /Os via optimize("s",on); the GetInterface out-param idiom with the null component tested in the same condition;
 //   the drawn-row counter is initialised as `firstRow - 1` (initialising it from the scrollRow local swaps two registers).
 // NF51 (2026-11-17): the local bitset / CVectorMap / CThing / IS_THING_ALIVE / CPlayer / LongVector / AbilityVector /
 //   CTCHeroAbilities / CDrawAbilityButtons models and the same-TU LowerBound stand-in body replaced by the shared headers of the
 //   landed same-TU DrawAbilityButton 0x0064AE80 (its define set): engine/NPlayerGui_CDrawAbilityButtons.h (PASS23; slot 5 is
 //   GetAbilityButtonMapping), CThing::PeekTC (GETTC_EXPANDED; LowerBound const 0x004365B0), ThingAlive.h (IS_THING_ALIVE noinline),
 //   CTCInventoryAbilities (interface 0x6F TCI_HERO_ABILITIES; GetPrioritisedAbilityDefs 0x005F4B30, GetHUDAssignedAbilityLevel, the FableWin.pdb inline reader of CurrentAssignedAbilityLevel +0x144: overlay opt-in _HUDLEVEL).
-#ifdef _MSC_VER
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#endif
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -76,6 +76,7 @@
 #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
 #define FABLE_RETAIL_CTCSPECIALABILITIES_USE
 #define FABLE_RETAIL_CTCSPECIALABILITIES_GUI_DRAW_PASS23
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // 0x004365B0 as in Fable.exe
 #include "engine/EEnginePrimitiveType.h"
 #include "engine/C2DVector.h"
 #include "engine/C2DBoxF.h"
@@ -98,6 +99,9 @@
 #include "engine/Win32Types.h"
 #include "engine/Direct3D9Types.h"
 #include "engine/CDisplayManager.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 
 namespace NPlayerGui {
 void CDrawAbilityButtons::DrawAbilityList(const CEnginePrimitivePrepareInfo& info, float scale)

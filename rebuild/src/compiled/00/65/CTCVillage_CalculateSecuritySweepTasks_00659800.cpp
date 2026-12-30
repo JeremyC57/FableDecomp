@@ -3,7 +3,9 @@
 // Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
 //   TU calls the home row 0x0065E2E0 (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
 //   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
-// Flags: none
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
 
 #define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
@@ -23,8 +25,6 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_SCOPED_PTR_RESET
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
@@ -77,6 +77,9 @@
 #define FABLE_RETAIL_CVILLAGETASKPATROL_CTOR
 #define FABLE_RETAIL_CVILLAGETASKPICKCROPS_CTOR
 #define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // 0x00410DE0 as in Fable.exe
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE   // 0x0048BC40 as in Fable.exe
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 as in Fable.exe
 #include "fable_string.h"
 // Name fix (NF202, 2026-11-20, q12231): the element release this row calls is CCountedPointer<CVillageTaskSecuritySweep>::ReleaseData (FableWin.pdb
 //   ?ReleaseData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAEXXZ + the body: the destructor is the 5-byte `jmp` COMDAT(s) 0x0065E31E / 0x0065F939);
@@ -110,6 +113,25 @@
 #include "engine/HasGuardProperty.h"
 #include "stlport/fable_count_if.h"
 #include "stlport/fable_algorithm.h"
+// Two template members whose homes are speed code (0x004A8D80, 0x004AA6C0) while this unit ends in size mode: the text of the shared headers as
+// explicit specializations, compiled here in the command-line mode.
+template<> inline CThing* CThingCompare_Nearest::operator()(CThing* a, CThing* b) const
+{
+    if (!a)
+        return b;
+    if (!b)
+        return a;
+    return (a->GetPos() - Pos).GetSquaredMagnitude() < (b->GetPos() - Pos).GetSquaredMagnitude() ? a : b;
+}
+namespace std {
+template<> inline bool binary_compose<logical_or<bool>, CThingFilter_HasTC, CThingFilter_HasTC>::operator()(const CThing& x) const
+{
+    return _M_fn1(_M_fn2(x), _M_fn3(x));
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 void CTCVillage::CalculateSecuritySweepTasks()
 {
     long num_guards;

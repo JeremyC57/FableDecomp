@@ -1,0 +1,6 @@
+# leaf ??0?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@IABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@ABV?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@IU12@@std@@YAPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PAU10@IABU10@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_STLP_alloc_proxy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@1@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	y	?allocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@I@Z
+NEQ	NEQ	005f885c	a,b,c	pickany	50	52	y	y	??0?$_Vector_base@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@IABV?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@1@@Z

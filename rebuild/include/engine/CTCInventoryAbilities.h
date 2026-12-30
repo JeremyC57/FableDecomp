@@ -129,6 +129,10 @@ public:
     void AssignAbilitySwappingPC(long ability, unsigned long slot, long fromSlot,
                                  NUISystem::CComponent* slotComponent, NUISystem::CComponent* fromComponent);    // 0x005F4519
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNED
+    // Nested opt-in (row 0x005F694D): ?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ. Declaration only: no layout change.
+    void ResetAssignedAbilities();                                                                               // 0x005F694D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNEDPC
     // Nested opt-in (row 0x005F6A6F): ?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ (Ego_r.pdb + FableWin.pdb), out of line in retail.
     void ResetAssignedAbilitiesPC();                                                                             // 0x005F6A6F
@@ -351,6 +355,14 @@ public:
 #endif
     virtual CWideString GetScreenName() const;                                      // CBase slot 0, 0x005EDFA2
 #endif // FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETBUTTONABILITYISSETTO_ONE
+public:
+    bool GetButtonAbilityIsSetTo(EHeroAbility, long&) const;
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ONSPECIALABILITYBUTTONRELEASED_ONE
+public:
+    void OnSpecialAbilityButtonReleased();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(219, sizeof(CTCInventoryAbilities)==0x1d8);
 #else // FABLE_RETAIL_CTCINVENTORYABILITIES
@@ -459,6 +471,14 @@ public:
     long          CurrentAssignedExpressionLevel;            // +0x1b8
     unsigned char ReceivedExpressionOrder[0xc];              // +0x1bc vector<long,std::allocator<long>_>
     unsigned char ExpressionButtons[0x10];                   // +0x1c8 CVectorMap<long,long,CKeyPairCompareLess<long,long>_>
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETBUTTONABILITYISSETTO_ONE
+public:
+    bool GetButtonAbilityIsSetTo(EHeroAbility, long&) const;
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ONSPECIALABILITYBUTTONRELEASED_ONE
+public:
+    void OnSpecialAbilityButtonReleased();
+#endif
 };
 #pragma pack(pop)
 

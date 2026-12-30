@@ -1,0 +1,7 @@
+??0?$allocator@W4EHeroAbility@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAW4EHeroAbility@@W41@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@XZ
+??1?$allocator@W4EHeroAbility@@@std@@QAE@XZ
+?allocate@?$allocator@W4EHeroAbility@@@std@@QAEPAW4EHeroAbility@@IPBX@Z
+?deallocate@?$allocator@W4EHeroAbility@@@std@@QAEXPAW4EHeroAbility@@I@Z
+??0?$_STLP_alloc_proxy@PAW4EHeroAbility@@W41@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@PAW4EHeroAbility@@@Z

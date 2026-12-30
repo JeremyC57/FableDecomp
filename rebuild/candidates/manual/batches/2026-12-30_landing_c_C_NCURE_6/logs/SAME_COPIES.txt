@@ -1,0 +1,8 @@
+SAME	0x005C1121 new self (pickany) v 0x005C2831 (pickany): ??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z [comdat_cmp IDENTICAL]
+SAME	0x00660DD8 new self (pickany) v 0x0065B598 (pickany): ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00660DD8 new self (pickany) v 0x0065B854 (pickany): ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z [comdat_cmp IDENTICAL]
+SAME	0x00660DD8 new self (pickany) v 0x0066126B (pickany): ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005C2831 selection 1 -> 2 (pickany) v 0x005C0DF0 (pickany): ??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x005C2831 selection 1 -> 2 (pickany) v 0x005C276C (pickany): ??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z [comdat_cmp IDENTICAL]
+SAME	0x005C2831 selection 1 -> 2 (pickany) v 0x005C0E1B (pickany): ??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@ [comdat_cmp IDENTICAL]
+SAME	0x005C2831 selection 1 -> 2 (pickany) v 0x005C276C (pickany): ??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@ [comdat_cmp IDENTICAL]

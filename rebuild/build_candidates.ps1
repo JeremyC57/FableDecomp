@@ -63207,7 +63207,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1121'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5c/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c1121.cpp'
         TestSource = '00/5c/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c1121_test.cpp'
         PassPattern = 'DESTROY_RANGE_OK'
@@ -67027,7 +67027,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0079a610'
-        Module = '_global'
+        Module = 'CTCSummonSpell'
         Source = '00/79/CountReferences_CountReferences_0079a610.cpp'
         TestSource = '00/79/CountReferences_CountReferences_0079a610_test.cpp'
         PassPattern = 'OK_0079a610'
@@ -68353,7 +68353,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007e2780'
-        Module = '_global'
+        Module = 'CTCFineDialogue'
         Source = '00/7e/CXMVPlaybackInfo_CXMVPlaybackInfo_007e2780.cpp'
         TestSource = '00/7e/CXMVPlaybackInfo_CXMVPlaybackInfo_007e2780_test.cpp'
         PassPattern = 'OK_007e2780'
@@ -159407,7 +159407,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00660dd8'
-        Module = '_unattributed'
+        Module = 'CThing'
         Source = '00/66/unattributed_GetInterface0x23_00660dd8.cpp'
         TestSource = '00/66/unattributed_GetInterface0x23_00660dd8_test.cpp'
         PassPattern = '00660dd8_TEST PASS'
@@ -159582,7 +159582,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00656677'
-        Module = '_unattributed'
+        Module = 'CThing'
         Source = '00/65/unattributed_GetInterface0xa8_00656677.cpp'
         TestSource = '00/65/unattributed_GetInterface0xa8_00656677_test.cpp'
         PassPattern = '00656677_TEST PASS'
@@ -239623,6 +239623,7 @@ $catalog = @(
         Module = 'CAIStateGroup_CreatureUseCoverBase'
         Source = '00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0.cpp'
         TestSource = '00/97/CAIStateGroupCreatureUseCoverBase_RefreshCoverList_009710d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009710d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -244613,6 +244614,7 @@ $catalog = @(
         Module = 'CTCDExplosion'
         Source = '00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40.cpp'
         TestSource = '00/80/CTCDExplosion_SetSpecificThingsToHit_0080cc40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0080cc40_TEST PASS'
     }
     [pscustomobject]@{
@@ -253996,6 +253998,7 @@ $catalog = @(
         Module = 'CTCInventoryAbilities'
         Source = '00/5f/CTCInventoryAbilities_GetPrioritisedAbilityDefs_005f4b30.cpp'
         TestSource = '00/5f/CTCInventoryAbilities_GetPrioritisedAbilityDefs_005f4b30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '005f4b30_TEST PASS'
     }
     [pscustomobject]@{
@@ -257909,6 +257912,7 @@ $catalog = @(
         Module = 'CAIStateGroup_CreatureUseCoverBase'
         Source = '00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp'
         TestSource = '00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00970f30_TEST PASS'
     }
     [pscustomobject]@{
@@ -268798,6 +268802,7 @@ $catalog = @(
         Module = 'NPlayerGui::CDrawAbilityButtons'
         Source = '00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b.cpp'
         TestSource = '00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityList_0064db2b_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0064db2b_TEST PASS'
     }
     [pscustomobject]@{
@@ -287832,6 +287837,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_Transform_008099b0.cpp'
         TestSource = '00/80/std_Transform_008099b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008099b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -292138,6 +292144,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/5e/std_linearinsert_005e1a40.cpp'
         TestSource = '00/5e/std_linearinsert_005e1a40_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '005e1a40_TEST PASS'
     }
     [pscustomobject]@{
@@ -296038,6 +296045,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/7c/std_copy_007ce1f0.cpp'
         TestSource = '00/7c/std_copy_007ce1f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '007ce1f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -317053,6 +317061,7 @@ $catalog = @(
         Module = 'CTCHeroAttachableAppearanceModifiers'
         Source = '00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10.cpp'
         TestSource = '00/70/CTCHeroAttachableAppearanceModifiers_GetMeshesAndMorphSets_00707b10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00707b10_TEST PASS'
     }
     [pscustomobject]@{
@@ -394252,7 +394261,7 @@ $catalog = @(
         Module = 'CTCInventoryAbilities'
         Source = '00/5f/CTCInventoryAbilities_CycleAssignedAbilities_005f64dd.cpp'
         TestSource = '00/5f/CTCInventoryAbilities_CycleAssignedAbilities_005f64dd_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /O1 /d2inlS20'
         PassPattern = '005f64dd_TEST PASS'
     }
     [pscustomobject]@{
@@ -395609,6 +395618,7 @@ $catalog = @(
         Module = 'CThingBodyReorienter'
         Source = '00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0.cpp'
         TestSource = '00/86/CThingBodyReorienter_FillBodyReorientationPossibleIntersecting_00863ca0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00863ca0_TEST PASS'
     }
     [pscustomobject]@{
@@ -402246,6 +402256,7 @@ $catalog = @(
         Module = 'CTCInventoryQuests'
         Source = '00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp'
         TestSource = '00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00621a20_TEST PASS'
     }
     [pscustomobject]@{
@@ -402253,6 +402264,7 @@ $catalog = @(
         Module = 'NCreatureMode::CModeThunderLightningStorm'
         Source = '00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0.cpp'
         TestSource = '00/8d/NCreatureModeCModeThunderLightningStorm_UpdateDamage_008dd7e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008dd7e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -403187,7 +403199,7 @@ $catalog = @(
         Module = 'CTCHeroCentre'
         Source = '00/77/CTCHeroCentre_FrameUpdate_0077d5b0.cpp'
         TestSource = '00/77/CTCHeroCentre_FrameUpdate_0077d5b0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /GS'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '0077d5b0_TEST PASS'
     }
     [pscustomobject]@{

@@ -57,9 +57,19 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
 #define FABLE_RETAIL_CHEROLOGBOOKENTRY_ACCESSORS
 #define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33   // 0x0042B4C3 as in Fable.exe
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27   // 0x0041CCE4 as in Fable.exe
+#define FABLE_RETAIL_CANIMFILTERNOGROUP_DTOR_SIZE_BODY   // 0x00429A45 as in Fable.exe
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY   // map::operator[] 0x00618BE0: the visible hinted insert gives the late store of the pair's second word
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY          // 0x004294E2, 0x004292C0 are size code
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29   // enumerators of EEngineGraphicType
+#include "engine/EEngineGraphicType.h"
+#undef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryMap.h"
@@ -95,7 +105,7 @@ using namespace NUISystem;
 // COMDAT; GetPDefFromGlobalIndex 0x009AD9E0 is called directly from the row), so the same text is repeated here without noinline.
 // One difference from the header text: the null test is spelled `!def.IsNull()` (CDefPointer.h `Object == 0`), not `def.Get()`.
 // Both test the same word, but the def.Get() spelling flips the IL order of the category loop's &vector[i] to `lea esi,[eax+ecx]`
-// at 0x006090E7 (retail `lea esi,[ecx+eax]`); !def.IsNull() is the spelling that gives retail's bytes (graded both, repair session).
+// at 0x006090E7 (retail `lea esi,[ecx+eax]`); !def.IsNull() is the spelling that gives retail's bytes (graded both).
 template <class T>
 bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
 {
@@ -121,7 +131,7 @@ CComponent* CTCInventoryMap::ConstructLogbookList(CComponent* parent)
     if (viewport) {
         // Eight one-use named locals, not one reused `desc`: byte-neutral except for one IL-order effect -- with a single reused
         // local c2 emits `lea esi,[eax+ecx]` at 0x006090E7 (category loop, &vector[i]); retail has `lea esi,[ecx+eax]`, which only
-        // this spelling reproduces (20+ category-loop spellings tried, all [eax+ecx]; NOTES.md session 2).
+        // this spelling reproduces (20+ category-loop spellings tried, all [eax+ecx]).
         CComponent* basics_desc = categories->FindChild("UI_LOGBOOK_BASICS_DESC");
         if (basics_desc) static_cast<CViewport*>(viewport)->AddFakeChild(basics_desc);
         CComponent* objects_desc = categories->FindChild("UI_LOGBOOK_OBJECTS_DESC");
@@ -202,11 +212,11 @@ CComponent* CTCInventoryMap::ConstructLogbookList(CComponent* parent)
             mesh->SetMeshIndex(def->Graphic.BankIndex);
             CRightHandedSet orientation = CTCInventoryItem::GetStartingRightHandedSet(book);
             mesh->SetOrientation(orientation);
-            if (def->Graphic.Type == 4) {
+            if (def->Graphic.Type == ENGINE_GRAPHIC_ANIMATING_MESH) {
                 CDefPointer<const CAppearanceDef> appearance;
                 def->GetSubDef(&appearance);
                 mesh->SetAnimationIndex(appearance->Animation.GetAnim("DEFAULT", 0, CAnimFilterNoGroup()).BankIndex);
-                mesh->SetMeshType((EEngineGraphicType)4);
+                mesh->SetMeshType(ENGINE_GRAPHIC_ANIMATING_MESH);
             }
             entry->AddChild(component);
             CCountedPointer<CComponent> details(manager->CreateComponent("UI_TEXT_WEAPONS_DESCRIPTION_TEMPLATE_NEW", false));

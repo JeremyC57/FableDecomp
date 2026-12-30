@@ -1,0 +1,67 @@
+== CMinimapData.h
+engine/CMinimapData.h: seen by 16 rows (0 of them through another row's source) and 0 other headers
+16
+equiv rc 0
+rows checked 16 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCDExplosion.h
+engine/CTCDExplosion.h: seen by 39 rows (13 of them through another row's source) and 0 other headers
+39
+equiv rc 0
+rows checked 39 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCFineDialogue.h
+engine/CTCFineDialogue.h: seen by 3 rows (2 of them through another row's source) and 0 other headers
+3
+equiv rc 0
+rows checked 3 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCHeroAttachableAppearanceModifiers.h
+engine/CTCHeroAttachableAppearanceModifiers.h: seen by 50 rows (8 of them through another row's source) and 0 other headers
+50
+equiv rc 0
+rows checked 50 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCInventoryAbilities.h
+engine/CTCInventoryAbilities.h: seen by 142 rows (24 of them through another row's source) and 0 other headers
+142
+equiv rc 0
+rows checked 142 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCRandomAppearanceMorph.h
+engine/CTCRandomAppearanceMorph.h: seen by 8 rows (1 of them through another row's source) and 0 other headers
+8
+equiv rc 0
+rows checked 8 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCSpecialAbilities.h
+engine/CTCSpecialAbilities.h: seen by 114 rows (16 of them through another row's source) and 0 other headers
+114
+equiv rc 0
+rows checked 114 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CTCVillage.h
+engine/CTCVillage.h: seen by 226 rows (26 of them through another row's source) and 0 other headers
+226
+equiv rc 0
+rows checked 226 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CThingAICreature.h
+engine/CThingAICreature.h: seen by 1237 rows (250 of them through another row's source) and 15 other headers
+1237
+equiv rc 0
+rows checked 1237 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== CThingBodyReorienter.h
+engine/CThingBodyReorienter.h: seen by 3796 rows (630 of them through another row's source) and 24 other headers
+3796
+equiv rc 0
+rows checked 3796 -> differing lines in EQUIV.tsv
+rows that differ: 0
+== NPlayerGui_CDrawQuestInfo.h
+engine/NPlayerGui_CDrawQuestInfo.h: seen by 119 rows (12 of them through another row's source) and 0 other headers
+119
+equiv rc 0
+rows checked 119 -> differing lines in EQUIV.tsv
+rows that differ: 0
+OFFDONE

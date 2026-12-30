@@ -1,7 +1,7 @@
 // std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> >, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*> > >::insert_unique(const value_type&) -- STLport 4.6 insert_unique(const value_type&): descend comparing keys, --j on a left-most miss, insert through _M_insert unless the key exists; pair<iterator,bool> through the hidden pointer
 // Leaf: ?insert_unique@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005F91E5, 134 bytes.
-// Types (proven, agentFAM11, 2026-11-12): map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> (node 0x18 = 0x10 + 4 + 4). Sources: (1) retail: the landed
+// Types (proven, 2026-11-12): map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*> (node 0x18 = 0x10 + 4 + 4). Sources: (1) retail: the landed
 //   hinted insert_unique(iterator, const value_type&) 0x005F9714 (proven: its only caller is the map<CTCInventoryAbilities::EUISpellCategory,
 //   NUISystem::CComponent*>::insert(iterator, const value_type&) forwarder 0x005F9C88, bound with these types) calls this tree's _M_insert
 //   0x005F915D and insert_unique(const value_type&) 0x005F91E5; _M_insert builds the node with _M_create_node 0x005F8C1F; (2) Ego_r.pdb
@@ -11,8 +11,8 @@
 // Model: the shared stlport/fable_map.h (STLport 4.6 _Rb_tree; FABLE_RETAIL_STLP_MAP, the _tree.c insert bodies under
 //   FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY) and engine/CTCInventoryAbilities.h (nested EUISpellCategory, FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC)
 //   replace the copied STLport text; /Os TU as retail (the landed 0x005F9714 neighbour's pragmas); the explicit instantiation emits the member.
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL   // the /Gr library form; _M_create_node 0x005F8C1F expands it
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY

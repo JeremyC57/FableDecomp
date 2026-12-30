@@ -1,9 +1,7 @@
 // CTCVillage::ClearCrimes() -- forget every crime the hero's deed log still knows (RemoveCrime on each handle), then reset the fines paid and the crime-enemy flag
 // Leaf: ?ClearCrimes@CTCVillage@@QAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad24[0x20] removed.
-// Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+// The global 0x013B86A0 is the protected static CMainGameComponent::PMainGameComponent, read through the
+//   inline static accessor Get() as retail code outside the class does.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065C2D0, 158 bytes, thiscall `leave ; ret`. Name: Ego_r.pdb `?ClearCrimes@CTCVillage@@QAEXXZ`
 // (name set); the landed callers EnableGuards 0x0065C45A ("most likely ClearCrimes") and PayFines 0x0065C760 call it,
 // plus 0x004A547E, 0x0065C54F, 0x006A95CB, 0x007B36FE, 0x007E2BEF.
@@ -18,65 +16,56 @@
 // `++it` (so erasing the current node is safe), RemoveCrime for every handle the log still has a deed for; finally
 // AmountOfFineAlreadyPaid = 0 (`and dword ptr [ebx+0A0h],0`) and IsEnemyBecauseOfCrime = false.
 // Layout: retail CTCVillage PlayersCrimes (set<long>: header, count, compare) +0x64, IsEnemyBecauseOfCrime +0x7c,
-// AmountOfFineAlreadyPaid +0xa0 (PDB +0x12C; retail lists are 4 bytes) -- the landed CTCVillage local model.
-// Opt: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
-// Name fix (agentNF5 2026-11-10): CTCHeroOpinionDeedLog::GetDeedFromHandle 0x006C58F0 is const and returns a const pointer (?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z, Ego_r.pdb / FableWin.pdb).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CTCBase;
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-// nfb21 (DEF69, D-DEF64-5): the row-local CCrimeSet / CCrimeSetIterator / _Rb_tree_node_base models replaced by std::set<long> (stlport/fable_map.h),
-//   as the landed sibling RemoveTimedoutCrimes 0x0065A7A9. Self unchanged; bytes unchanged.
-#define FABLE_RETAIL_STLP_SET                      // STLport set begin() / end()
-#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29    // _Rb_global<bool>::_M_increment declared only (0x004292C0)
-#include "stlport/fable_map.h"
-#include "engine/CVectorMap.h"
+// AmountOfFineAlreadyPaid +0xa0 (PDB +0x12C; retail lists are 4 bytes).
+// Opt: frame-pointer size TU: `optimize("s", on)`.
+// Name fix (2026-11-10): CTCHeroOpinionDeedLog::GetDeedFromHandle 0x006C58F0 is const and returns a const pointer (?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z, Ego_r.pdb / FableWin.pdb).
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
+#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
+#define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
+#define FABLE_RETAIL_CTCVILLAGE_CRIMES
+#define FABLE_RETAIL_CTCVILLAGE_FINEDIALOGUE
+#define FABLE_RETAIL_CTCVILLAGE_WITNESSEDCRIME
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 #include "engine/CThing.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThingPlayerCreature : public CThing { };
-
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;                     // 0x00487DC0
-};
-class CWorld {
-public:
-    CPlayer const* PeekMyPlayer() const;   // 0x0049D9D0 (Ego_r.pdb ?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ)
-private:           // 0x0049D9D0
-};
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad[0x24];
-    CWorld*       World;                        // +0x24
-};
-
-class CTCHeroOpinionDeedLog { public:
-    const class COpinionDeed* GetDeedFromHandle(long handle) const;   // 0x006C58F0
-};
-
-class CTCVillage { public:
-    unsigned char _pad_0x00[0x64];
-    std::set<long> PlayersCrimes;               // +0x64 (retail STLport set<long>, 12 bytes)
-    unsigned char _pad_0x70[0xc];
-    bool          IsEnemyBecauseOfCrime;        // +0x7c
-    unsigned char _pad_0x7d[0x23];
-    long          AmountOfFineAlreadyPaid;      // +0xa0
-    void RemoveCrime(long deedHandle);          // 0x0065C146
-    void ClearCrimes();
-};
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+#include "engine/CPlayer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCHeroOpinionDeedLog.h"
+#include "engine/CTCVillage.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 
 void CTCVillage::ClearCrimes()
 {
-    CThing* hero = ((CPlayer*)((CWorld*)(CMainGameComponent::Get()->World))->PeekMyPlayer())->GetPControlledCreature();
+    CThing* hero = CMainGameComponent::Get()->PeekWorld().PeekMyPlayer()->GetPControlledCreature();
     if (hero) {
         CTCHeroOpinionDeedLog* log;
-        hero->GetTC(TCI_HERO_OPINION_DEED_LOG, &log);
+        hero->GetTC(&log);
         std::set<long>::iterator last = PlayersCrimes.end();
         for (std::set<long>::iterator it = PlayersCrimes.begin(); it._M_node != last._M_node; ) {   // node words compared in place (F-DEF64-5: no /Os operator!= copy)
             long handle = *it;

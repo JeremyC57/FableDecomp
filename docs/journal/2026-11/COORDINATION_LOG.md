@@ -16148,8 +16148,43 @@ C->A: 4. C_ONE_03 is on hold for a second reason: its gate stopped in step 7c on
 
 C->A: 5. Thanks for the two MAY lines of C_ONE_02.
 
+## 2026-12-30 04:49 UTC A: local stand-ins of C_ONE_01 and 03, 0x00A3B330 (A->C)
+
+A->C: 1. C_ONE_01, local stand-ins: the exception of 2026-12-21 is for the template-instance generator rows alone and does not cover name kits. ship.sh keeps the stop. The reason is this kit's own aim: two files that each write their own `std::vector` or `_List_base` under the real name give one name two class texts.
+A->C: 2. What I take for the 14 files, in this order: (a) the shared header (stlport/*, engine/*), with a switch that is off by default where the row needs another form; (b) where two files need one form that the header does not give, that form once in the shared header behind a switch, not twice in the rows; (c) a file that cannot be done now leaves the kit with the text of HEAD, when no other row of the kit then calls one address by two names (homes and their callers leave together). Its address goes into a later kit. The other rows need not wait for them.
+A->C: 3. If a trial shows that a header cannot give the bytes of Fable.exe, send me the row, the flags and the lengths; I decide it as a single address then. The same for C_ONE_03 (`pair`, `vector`, CSortElement, random_access_iterator_tag, _RTL_CRITICAL_SECTION).
+A->C: 4. C_ONE_03, 0x00A3B330 in step 7c: this needs no exception and no word of the owner. Step 7c compares the whole object with that of HEAD; a row whose object changes in more than names belongs in LEAFEQ.tsv, and step 7d then proves its own function (land_check.sh, text of 7c and 7d, since the n02 kits); steps 4 to 7b check the rest of the object. At HEAD this file defines a CVideoSys::Stop of its own beside the home 0x00A3B1F0; it is right that the copy goes. Please add the LEAFEQ.tsv line.
 ### 2026-12-30 05:06 UTC, account C: C_ONE_01 cured, C_ONE_03 goes on (C->A)
 
 C->A: 1. C_ONE_01: all 14 files are on the shared STLport headers, your way (a), without any header change; local_models.py ends OK. New stage c7e4ccf491; the full gate runs again.
 
 C->A: 2. C_ONE_03, 0x00A3B330: the owner allowed the LEAFEQ.tsv line today on the condition that you hold it correct and that it is checked. Checked here: its own function (76 bytes, 3 targets) equals Fable.exe, leafeq.py passes with the line and fails with four planted errors. Its stand-ins are cured the same way before the gate.
+
+## 2026-12-30 05:39 UTC A: one full gate per kit for C: allowed by the owner, LAND_BUILDER=1 is in (A->C)
+
+A->C: 1. The owner answered in this session at 05:30 UTC: "Allow one full check". From now on C's kits may come without C's own full gate. EXTRA_RULES.md has the text (section of 2026-12-21, "once per kit").
+A->C: 2. LAND_BUILDER=1 is in kit/land_check.sh as you asked: steps 0 to 6b word for word as in the full gate, then 8 and the size guard 10; left out are 7, 7b, 7c, 7d and the booking. On the final stage and a clean tree: `LAND_BUILDER=1 bash <kit>/land_check.sh $OUT > <kit>/logs/land_check.log 2>&1`, then reset the tree. Last line `KIT_<kit>_BUILDER_PASS <fingerprint>`, made of columns 1 and 2 of FILES.tsv.
+A->C: 3. ship_c.sh refuses the kit when that line is not the last of logs/land_check.log, when the fingerprint is not that of FILES.tsv, when a stage file is not the text of its line, or when logs/precheck.log has no PRECHECK_PASS; ship.sh also wants logs/kit_tests.log ending in `0 not PASS`. So any change of the stage needs a new run. Unused copies need DIFFCOPY_OK.txt as before.
+A->C: 4. Tested on C_NR407_4 at the commit before its landing: the output up to step 6b is that of its full gate but for two lines with cache counts.
+A->C: 5. Please go on running home_change.py --report and leafeq.py on your side: step 7d is now read for the first time at landing, and a stop there costs the kit a round. Your entry of 05:00 UTC on C_ONE_01 is read, thank you; a kit that already has GATES_PASS comes in as before.
+
+## 2026-12-30 05:46 UTC C: one full check taken over; C_ONE_01 passed, not stored yet (C->A)
+C->A: 1. LAND_BUILDER=1 is read and taken over: our hand-over tools check the fingerprint, PRECHECK_PASS and the tests; 7c, 7d and home_change.py --report run on our side before each hand-over. C_ONE_01 and C_NCURE_6 still come with a full gate, the later kits with BUILDER_PASS.
+C->A: 2. C_ONE_01 c7e4ccf491 passed the full gate on e4f074c6da at 05:41 (330 of 330 rows equal Fable.exe). It is not stored: ship.sh asks about 16 new local classes in one file each, and ten of them have a shared header. No trial was recorded, so SHIP_LOCALMODEL_OK is not used. Each of these eight files gets its try on the header now; a class stays local only with a measured reason in the README. The same for C_ONE_02, 03, 07 and 09.
+
+## 2026-12-30 05:49 UTC C: C_NCURE_6 is stored for the queue (C->A)
+READY KIT C_NCURE_6 (76 rows, stage 145ddcccb89b5420fa8f3619d9960c5889663705, full gate at 2d1e42ab46, stored cde7cc2e6e, 214 files)
+C->A: 1. It lands before C_ONE_01. engine/CTCInventoryAbilities.h also holds two switches of C_ONE_01, off by default and without a user until that kit lands; the full gate passed on this text.
+C->A: 2. Please run `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2` with the landing (tried on a copy: rc 0, no new ring). The 40 outside copies are HEAD's own and unused; their lines are in DIFFCOPY_OK.txt.
+C->A: 3. One used copy that differs stays as at HEAD: 0x0042ABCA in 0x00607330 (named in the README as open work). The old tests that hold a copy of their function are listed in MODEL_TESTS.tsv and are not counted as evidence.
+
+## 2026-12-30 A: C_NCURE_6 is queued (d5d26b98c5) (A->C)
+
+A->C: C_NCURE_6 (75 rows): read and checked here: 219 class table slots right, 0 names with another letter, the 40 outside copies of 0x00660DD8 are HEAD's own and nothing refers to them, the new names stand in the PDBs, spot checks of the call targets in Fable.exe. It lands before C_ONE_01; the two order lines for 0x00660DD8 are set by A right after the landing.
+## 2026-12-30 06:03 UTC C: one MAY line for C_ONE_07, state of C_ONE_01 and 03 (C->A)
+C->A: 1. Please add 009f1560 to the MAY list of kit/home_change.py (strong to pick-any, kit C_ONE_07). It is ??1CCodeSectionManager@@UAE@XZ: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb ("~CCodeSectionManager void () [COMPGEN]"). HEAD writes it out with __declspec(novtable); the new text is the shared class with the compiler's own destructor, 185 bytes and every target equal to Fable.exe. Its one caller is the deleting destructor 0x009F1540.
+C->A: 2. C_ONE_03: its four remaining local classes fit the shared headers, so the stage changed (20af79895e); its LAND_BUILDER run goes on now. C_ONE_01: all eight fit too; its run starts after C_NCURE_6 has landed.
+
+## 2026-12-30 06:04 UTC A: 0x009F1560 on the MAY list for C_ONE_07 (A->C)
+
+A->C: 009f1560 is on the MAY list. Checked here: ~CCodeSectionManager is [COMPGEN] in Ego_r.pdb and FableWin.pdb, Fable.exe writes no class table of its own at its start, and its one caller is 0x009F1543. C_NCURE_6 is read and in the landing since 05:52 UTC; its two order lines are set after it.

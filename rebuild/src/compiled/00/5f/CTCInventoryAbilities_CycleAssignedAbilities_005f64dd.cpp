@@ -1,7 +1,9 @@
 // 005f64dd CTCInventoryAbilities::CycleAssignedAbilities
 // Leaf: ?CycleAssignedAbilities@CTCInventoryAbilities@@QAEX_N@Z
 // Retail: 005f64dd,508 bytes.
-// Flags: /O1 /Oy-
+// Flags: /O1 /d2inlS20
+// Inline-budget: /d2inlS20 -- _Construct inside push_back 0x005FA3A5 and _Destroy inside ~vector 0x005F9F14: retail expands both, the default budget of a size unit
+//   leaves calls. No /Oy-: VC7.1 frames the row itself, the frameless callees are right only without it. The leaf is unchanged.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -13,6 +15,10 @@
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
 #define FABLE_RETAIL_CASOUNDBANK_SOUNDINDEX
 #define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22   // _M_allocate_and_copy 0x005F83D7 is protected, as in STLport
+// Inline-budget: noinline by FABLE_STLP_OUTOFLINE_UNINIT_COPY -- operator= 0x005F9F5A calls 0x005F7B30; without it the copy is 196 bytes, retail 177.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY   // operator= 0x005F9F5A calls __uninitialized_copy 0x005F7B30
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N   // _M_insert_overflow 0x005FA10A calls __uninitialized_copy 0x005F79F7 and __uninitialized_fill_n 0x005F7A1D
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_MOREACCESS
 #define FABLE_RETAIL_CTHINGPHYSICAL
@@ -22,6 +28,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // 0x005F9F14 as in Fable.exe
 #include "engine/CTCInventoryAbilities.h"
 #include "engine/CHeroAbilityDef.h"
 #include "engine/CThingCreatureBase.h"
@@ -29,7 +36,7 @@
 #include "engine/CSoundInit.h"
 #include "engine/CASoundManager.h"
 
-// Complete original helper: donor01ebd809 and native005f4b30..005f4c44.
+// GetPrioritisedAbilityDefs 0x005F4B30: the body of its own row; VC7.1 calls it, as Fable.exe does.
 void CTCInventoryAbilities::GetPrioritisedAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& abilities)const
 {
  const CThingCreatureBase& creature=static_cast<const CThingCreatureBase&>(GetParentThing());
