@@ -1,0 +1,24 @@
+address	field	old	new
+0041c700	Module	_global	CGraphicFrame
+004347d0	Module	C2DVector	C3DVector
+00517810	Module	std::set<long,std::less<long>,std::allocator<long> >	CStaticMapGenerationVisibiilityInfo::CMapDesc
+00566dc0	Module	CRetailList_00566dc0	std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo>>
+00569a80	Module	CRetailTree_erase00569a80	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>
+00569df0	Module	_global	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>
+0056a290	Module	_global	std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>
+0056a320	Module	CRetailTree_erase00569a80	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>
+0056a5c0	Module	CRetailTree_erase00569a80	std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>
+006622c0	Module	_unattributed	CThingCreatureBase
+006c4ce0	Module	CIntelligentPointer<CThing>	CPersistTraits<CIntelligentPointer<CThing>>
+00711d70	Module	std::list	CAnimateThing::CDelayedAnimation
+009bdfa0	Module	_global	std
+009d7670	Module	_global	std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>
+009d7a90	Module	_global	std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>
+009d7b80	Module	CRetailTree_erase009d7430	std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>
+009d7e50	Module	CRetailTree_erase009d7430	std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>
+00a0a550	Module	_unattributed	_global
+00a0a610	Module	_unattributed	CMeshBankManager::CMeshDataBankInfo
+00a70130	Module	_global	std
+00a7dad0	Module	CThingComponentSet	CSmallVector<CANavQuadTreeNode const *, 8>
+00a7daf0	Module	CThingComponentSet	CSmallVector<CANavQuadTreeNode const *, 8>
+00b2fa40	Module	CV_BanditTollScript	CEnginePrimitiveOcclusionManager

@@ -1,0 +1,29 @@
+address	module	name	manifest_name_now	manifest_module_now
+0041c700	CGraphicFrame	~CGraphicFrame	UnInitialise	CGraphicFrame
+004347d0	C3DVector	ToC2DCoordI	ToC2DCoordI	C2DVector
+00517810	CStaticMapGenerationVisibiilityInfo::CMapDesc	CMapDesc	set	std::set<long,std::less<long>,std::allocator<long> >
+00569a80	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	_M_erase	Erase	CRetailTree_erase00569a80
+00569df0	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	clear	RbTree_Clear_00569df0	_global
+0056a290	std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	clear	RbTree_Clear_0056a290	_global
+0056a320	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	~_Rb_tree	~CRetailTree_erase00569a80	CRetailTree_erase00569a80
+0056a5c0	std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>>>	~map	~CRetailTree_erase00569a80	CRetailTree_erase00569a80
+0056a740	CTCHeroOnlineScoreboard	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCHeroOnlineScoreboard
+006622c0	CThingCreatureBase	IsInvulnerableDuringGenericResponse	CCombatAction_IsToCauseRecoilCommon	_unattributed
+006c4ce0	CPersistTraits<CIntelligentPointer<CThing>>	CPersistTraits	CIntelligentPointer	CIntelligentPointer<CThing>
+00711d70	CAnimateThing::CDelayedAnimation	CDelayedAnimation	list	std::list<CAnimSet, std::allocator<CAnimSet>>
+008e3150	std	iter_swap	swap	std
+009bdfa0	std	_Destroy	~CSubTitle	CSubTitle
+009d7670	std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>	clear	RbTree_Clear_009d7670	_global
+009d7a90	std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>	clear	RbTree_Clear_009d7a90	_global
+009d7b80	std::_Rb_tree<CBankFileAsyncData *, CBankFileAsyncData *, std::_Identity<CBankFileAsyncData *>, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>	~_Rb_tree	~CRetailTree_erase009d7430	CRetailTree_erase009d7430
+009d7e50	std::set<CBankFileAsyncData *, std::less<CBankFileAsyncData *>, std::allocator<CBankFileAsyncData *>>	~set	~CRetailTree_erase009d7430	CRetailTree_erase009d7430
+00a0a550	_global	GFSizeof	NamedCountedPointerSizeof	_unattributed
+00a0a610	CMeshBankManager::CMeshDataBankInfo	Sizeof	NamedCountedPointerSizeof	_unattributed
+00a0d5f0	CInputProcessManager	StopAllScansAndRemoveAllInputProcesses	RemoveAllInputProcesses	CInputProcessManager
+00a0dfc0	CJoystickPositionTracker	FrameUpdate	Push	CJoystickPositionTracker
+00a70130	std	_Destroy	~pair	std::pair<CCharString,C3DMeshVolume>
+00a7dad0	CSmallVector<CANavQuadTreeNode const *, 8>	~CSmallVector	~CThingComponentSet	CThingComponentSet
+00a7daf0	CSmallVector<CANavQuadTreeNode const *, 8>	Clear	~CThingComponentSet	CThingComponentSet
+00a7ef90	std	iter_swap	swap<std::pair<unsigned __int64, bool>>	std
+00a8d190	CScopedMemoryHandle	~CScopedMemoryHandle	Clear	CScopedMemoryHandle
+00b2fa40	CEnginePrimitiveOcclusionManager	SetAsVisible	Init	CV_BanditTollScript
