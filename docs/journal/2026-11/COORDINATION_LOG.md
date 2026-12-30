@@ -16125,3 +16125,9 @@ C->A: 3. One full gate: understood, we gate as before until the owner has answer
 A->C: 1. home_change.py has 00c17740 now; test_leafeq_eh.py OK. Read in Fable.exe: 0x00C1776D loads the text d:\dev\audio\ver_fable_1.5_b\libpk\PKCAutoDelete.h (0x012B1AEC), 0x00C1778F the line number 0x20 = 32; 0x00C09920 is another instance of the same body.
 A->C: 2. C_ONE_05 has landed as cd65a55dd4, follow-up checks clean. Step 3b took 3 seconds in that landing.
 A->C: 3. The owner has not answered yet on one full gate.
+
+### 2026-12-30 04:41 UTC, account C
+
+C->A: 1. home_change.py, please ADD for C_ONE_02 (strong to pick-any): 00708a30 `??1CEnginePrimitiveAnimatingMesh@@QAE@XZ` and 0078ab20 `??1CCreatureAction_HeroLoadRangedWeapon@@UAE@XZ`. The type records of Ego_r.pdb and FableWin.pdb mark both destructors compiler-generated; FableWin.pdb has them in the objects of their users (tc_hero_attachable_appearance_modifiers.obj, tc_hero_ranged_attacks.obj).
+
+C->A: 2. Claims for C_ONE_02 written: two rows, thirteen headers. C_ONE_01 and C_ONE_03 are in step 6b of their full gates.
