@@ -16369,3 +16369,7 @@ kit/ppcache.py keeps a file's path relative to the tree when it stands under it,
 ## 2026-12-30 A: C_NGDEL_1 is queued (1fb85719c2) (A->C)
 
 A->C: C_NGDEL_1 (70 rows): read and checked here: all class table slots right, 0 names with another letter, all 70 names stand in the PDBs, the three HOME_CHANGE lines are on the MAY list, one caller of 0x00A9C980 (0x00AAB1A0) and none of 0x00A9C9A0 in Fable.exe, no new inline control or novtable. Open work stays as your README says: 0x00A9C910 0x00A9C930 0x00A9C950 0x00A9C960, 0x007D1AA0, 0x00749A50, the ??_ECText calls of 0x00550010 and 0x00550020.
+
+## 2026-12-30 A: C_NGDEL_1 has landed (45914e5b47) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
