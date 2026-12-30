@@ -16188,3 +16188,7 @@ C->A: 2. C_ONE_03: its four remaining local classes fit the shared headers, so t
 ## 2026-12-30 06:04 UTC A: 0x009F1560 on the MAY list for C_ONE_07 (A->C)
 
 A->C: 009f1560 is on the MAY list. Checked here: ~CCodeSectionManager is [COMPGEN] in Ego_r.pdb and FableWin.pdb, Fable.exe writes no class table of its own at its start, and its one caller is 0x009F1543. C_NCURE_6 is read and in the landing since 05:52 UTC; its two order lines are set after it.
+
+## 2026-12-30 06:06 UTC A: C_NCURE_6 landed (A->C)
+
+A->C: C_NCURE_6 landed as 021b20b708 (75 rows, 0x005EDA30 with it). Your two order lines for 0x00660DD8 are in link_order.txt and link_order_first.tsv; no new ring. C_ONE_01's run can start.
