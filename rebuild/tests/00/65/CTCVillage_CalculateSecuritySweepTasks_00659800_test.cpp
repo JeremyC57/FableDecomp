@@ -1,469 +1,402 @@
-// Self-contained full-body test: real shared class models and controlled external operations.
-#include <assert.h>
+// Behaviour test of 0x00659800, run on the object of the row: the guards of the village get places round the hero, on a circle that shrinks with the time and ends before the nearest exit; a place that cannot be reached is turned aside
+// Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
+// piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
+#define ROW "00659800"
+#define OWN_NAMES
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __int64 long long
-#define __declspec(x)
-#define FABLE_PORTABLE
-#include <strings.h>
-#define _stricmp strcasecmp
-enum ESex{};enum EAIStateGroupType{};enum EScriptAIPriority{};enum EReactionSpeechType{FixtureReactionZero};enum ESaveGameLoadStatus{};enum ERegionLoadStatus{};enum EPlayerSpawnStatus{};enum ESaveType{};enum EEnginePrimitiveStatIndex{};
-#endif
-#include "engine/EPlayerMode.h"
-#include "engine/ETCInterfaceType.h"
-#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
-#define FABLE_RETAIL_STLP_HOST_TAGS_PASS23
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND
-#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
-#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
-#define FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT
-#define FABLE_RETAIL_CDEFPOINTER_RESET
-#define FABLE_RETAIL_CCLASSFACTORY
-#define FABLE_RETAIL_CGAME_CORE_PASS23
-#define FABLE_RETAIL_CINITBASECLASS
-#define FABLE_RETAIL_CGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT
-#define private public
-#define protected public
+#include <stdarg.h>
+typedef unsigned long D;
+#define FIELD(base, offset, type) (*(type*)((char*)(base) + (offset)))
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("%s line %d: %s after %s\n", ROW, __LINE__, #c, g_log + (g_len > 300 ? g_len - 300 : 0)); } } while (0)
 
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CWORLD
-#define FABLE_RETAIL_CWORLD_CTOR_PASS23
-#include "engine/EMessageEventType.h"
-#define FABLE_RETAIL_CTCTHINGOWNER_CTOR_PASS23
-#include "engine/fable_ai_action_enums.h"
-#define FABLE_RETAIL_GFFASTONEOVERSQRT_HOST_BITS_PASS23
-// Selected production source, pasted verbatim.
-// 00659800 CTCVillage::CalculateSecuritySweepTasks
-// Leaf: ?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
-// Flags: none
-#define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
+// The log: one word per call that leaves the function, with its arguments; what was written into a watched object since the last call stands before it.
+static char g_log[60000]; static int g_len;
+static void Put(const char* form, ...) { char b[600]; va_list a; va_start(a, form); int n = _vsnprintf(b, sizeof b - 1, form, a); va_end(a); b[sizeof b - 1] = 0; if (n < 0) n = (int)strlen(b); for (char* c = b; *c; ++c) if (*c == '\n') *c = '/'; else if (*c == '\r') *c = '^'; if (g_len + n < (int)sizeof g_log) { memcpy(g_log + g_len, b, n + 1); g_len += n; } }
 
-#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
-#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D
-#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D_ORIGINAL_SUM_PASS23
-#define FABLE_RETAIL_C3DVECTOR_SQUARED2D_ONE_EXPRESSION_PASS23
-#define FABLE_RETAIL_STLP_BINARY_COMPOSE
-#define FABLE_RETAIL_STLP_FIND_IF_INPUT
-#define FABLE_RETAIL_STLP_COUNT_IF_CALLED_FASTCALL_PASS23
-#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
-#define FABLE_RETAIL_SECURITY_SWEEP_LIFETIMES_PASS23
-#define FABLE_RETAIL_KID_EVADE_LIFETIMES_PASS23
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
-#define FABLE_RETAIL_SCOPED_PTR_RESET
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_CDEFSTRING_GETSTRING
-#define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CDEFINITIONMANAGER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_VILLAGE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR
-#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGCREATUREBASE_PROPERTY
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CTHINGBUILDING
-#define FABLE_RETAIL_CTCPHYSICSBASE
-#define FABLE_RETAIL_CTCTHINGOWNER
-#define FABLE_RETAIL_CTCVILLAGE
-#define FABLE_RETAIL_CTCVILLAGE_MEMBERS
-#define FABLE_RETAIL_CWORLD
-#define FABLE_RETAIL_CWORLD_TYPED_MEMBERS
-#define FABLE_RETAIL_CWORLD_DEFINITION_REFERENCE_PASS23
-#define FABLE_RETAIL_CWORLD_GAMETIME
-#define FABLE_RETAIL_CTCBASE_GETWORLD
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
-#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
-#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
-#define FABLE_RETAIL_CTCCREATURENAVIGATION
-#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
-#define FABLE_RETAIL_C3DVECTOR_NORMALISE
-#define FABLE_RETAIL_CPLAYERMANAGER
-#define FABLE_RETAIL_PLAYER
-#define FABLE_RETAIL_CGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
-#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_CVILLAGETASKPATROL_CTOR
-#define FABLE_RETAIL_CVILLAGETASKPICKCROPS_CTOR
-#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
-#include "fable_string.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
-#include "engine/CDefClassBase.h"
-#include "engine/CSubDefClassBase.h"
-#include "engine/CDefString.h"
-#include "engine/CIntelligentPointer.h"
-#include "engine/CThingAICreature.h"
-#include "engine/CThingBuilding.h"
-#include "engine/CThingMarker.h"
-#include "engine/CTCPhysicsBase.h"
-#include "engine/CTCThingOwner.h"
-#include "engine/CTCVillageMember.h"
-#include "engine/CTCVillage.h"
-#include "engine/CWorld.h"
-#include "engine/CThingPlayerCreature.h"
-#include "engine/CPlayerManager.h"
-#include "engine/CPlayer.h"
-#include "engine/CThingSearchTools.h"
-#include "engine/CThingFilter_HasTC.h"
-#include "engine/CTCCreatureNavigation.h"
-#include "engine/CVillageTaskSecuritySweep.h"
-#include "engine/CMainGameComponent.h"
-#include <math.h>
-#include "engine/CThingCompare_Nearest.h"
-#include "engine/HasGuardProperty.h"
-#include "stlport/fable_count_if.h"
-#include "stlport/fable_algorithm.h"
-void CTCVillage::CalculateSecuritySweepTasks()
+// Watched objects. A counted one has its reference count at +4: that is not logged, it has to be the old one at the end. In the first run others hold five references
+// beside those that the function gets; in the second nobody does, so the count starts at 1 and the last release has to end the object (g_ends: name and place in the log).
+// In the third the count is one short: there the release of a copy has to end the object although one other place holds it.
+static long g_others; static char g_ends[3000];
+struct Object { char name[72]; char* at; int size; char* old; bool counted; };
+static Object g_objects[400]; static int g_count; static char g_space[900000]; static int g_used;
+static Object* Find(D p) { for (int i = g_count; i--; ) if (p >= (D)g_objects[i].at && p < (D)g_objects[i].at + g_objects[i].size) return &g_objects[i]; return 0; }
+static Object* Named(const char* name) { for (int i = 0; i < g_count; ++i) if (!strcmp(g_objects[i].name, name)) return &g_objects[i]; return 0; }
+static Object* Make(const char* name, int size, void** table = 0, bool counted = false)
 {
-    long num_guards;
-    CThing* pguard;
-    {
-                num_guards = std::count_if(VillagePeople.begin(), VillagePeople.end(), HasGuardProperty());
-        std::list<CIntelligentPointer<CThingAICreature> >::iterator guard_it =
-            std::find_if(VillagePeople.begin(), VillagePeople.end(), HasGuardProperty());
-        if (guard_it == VillagePeople.end())
-            return;
-        pguard = guard_it->Get();
+    Object* o = &g_objects[g_count++]; CHECK(g_count < 400 && g_used + 2 * size < (int)sizeof g_space); strncpy(o->name, name, 71); o->name[71] = 0; o->size = size; o->at = g_space + g_used; o->old = o->at + size; g_used += 2 * size;
+    memset(o->at, 0, 2 * size); if (table) *(void***)o->at = table; o->counted = counted; if (counted) *(long*)(o->at + 4) = g_others; return o;
+}
+static void Known(Object* o) { memcpy(o->old, o->at, o->size); }
+
+// Memory: never given out twice, so nothing freed is read; everything has to be given back once.
+static char g_heap[400000]; static unsigned g_top; struct Piece { char* at; unsigned size; bool live; }; static Piece g_pieces[3000]; static int g_piece; static bool g_inside;
+static void* Take(unsigned size) { CHECK(!(size & 3)); Piece& p = g_pieces[g_piece++]; p.at = g_heap + g_top; p.size = size; p.live = true; g_top += (size + 15) & ~15u; CHECK(g_top < sizeof g_heap && g_piece < 3000); memset(p.at, 0x5a, size); return p.at; }
+static Piece* Part(D a) { for (int i = g_piece; i--; ) if (a >= (D)g_pieces[i].at && a < (D)g_pieces[i].at + g_pieces[i].size) return &g_pieces[i]; return 0; }
+static void Give(void* a) { if (!a) return; Piece* p = Part((D)a); if (!p || p->at != a || !p->live) { CHECK(!"gives back what is not there"); return; } p->live = false; }
+extern "C" void* __cdecl malloc(unsigned size) { static char own[100000]; static unsigned at; if (g_inside) return Take(size); void* p = own + at; at += (size + 15) & ~15u; return at < sizeof own ? p : 0; }
+extern "C" void __cdecl free(void* p) { if (g_inside) Give(p); }
+static int g_new, g_lack;   // the call of new with this number finds no memory
+void* __cdecl operator new(unsigned size) { if (g_inside && ++g_new == g_lack) return 0; return Take(size); }
+void __cdecl operator delete(void* p) { Give(p); }
+
+// Texts: a string object holds the address of a plain text of the test; made and ended once.
+static const void* g_live[600]; static int g_lives;
+static const char* Keep(const char* a) { static char pool[200000]; static int at; for (int i = 0; i < at; i += (int)strlen(pool + i) + 1) if (!strcmp(pool + i, a)) return pool + i; char* p = pool + at; strcpy(p, a); at += (int)strlen(p) + 1; CHECK(at < 199000); return p; }
+static D Word(const char* text) { return (D)Keep(text); }
+static int Lives(const void* p) { for (int i = 0; i < g_lives; ++i) if (g_live[i] == p) return i; return -1; }
+static void NewText(D s, const char* text) { CHECK(Lives((void*)s) < 0); *(D*)s = Word(text); g_live[g_lives++] = (void*)s; }
+static void EndText(D s) { int i = Lives((void*)s); if (i < 0) { CHECK(!"ends a text that is not there"); return; } g_live[i] = g_live[--g_lives]; }
+static const char* Text(D s) { const char* t = *(const char**)s; return t ? t : ""; }
+
+// What the outside answers: "Name=1,0,2" gives the answers in turn, the last one stays.
+static const char* g_answers; static int g_asked[60];
+static double Answer(const char* name, double usual)
+{
+    const char* p = g_answers; int n = (int)strlen(name), k = 0;
+    for (; p && *p; ++k) {
+        const char* e = strchr(p, ';');
+        if (!strncmp(p, name, n) && p[n] == '=') { p += n; for (int i = g_asked[k]++; ; --i) { ++p; const char* c = strpbrk(p, ",;"); if (i <= 0 || !c || *c == ';') return atof(p); p = c; } }
+        p = e ? e + 1 : 0;
     }
-    CTCCreatureNavigation* ptc_navigation = 0;
-    pguard->GetTC(&ptc_navigation);
-    CThingPlayerCreature* pplayer = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
-    if (!pplayer)
-        return;
-    float radius_of_catchment_circle;
-    const C3DVector* exit_position;
-    {
-    const C3DVector& player_position = pplayer->GetPos();
-    CThing* nearest_exit = 0;
-    PositionPlayerWasInWhenSecuritySweepCalculated = player_position;
-    CMainGameComponent::Get()->GetWorld().PeekMyPlayer()->GetPControlledCreature();
-    GetWorld().PeekThingSearchTools().GetPBestThing(
-        std::compose2(std::logical_or<bool>(), CThingFilter_HasTC(TCI_REGION_EXIT), CThingFilter_HasTC(TCI_TELEPORTER)),
-        CThingCompare_Nearest(PositionPlayerWasInWhenSecuritySweepCalculated), &nearest_exit);
-    if (!nearest_exit)
-        return;
-    radius_of_catchment_circle = InitialSecuritySweepRadius -
-        (float)((PeekWorld().GetFrame() - FrameStartedSecuritySweep) / CMainGameComponent::GetConstantFPS()) * 0.4f;
-    {
-    CThingAICreature* nearest_guard;
-    if (GetWorld().PeekThingSearchTools().GetPBestThing(CThingFilter_HasTC(TCI_GUARD),
-            CThingCompare_Nearest(PositionPlayerWasInWhenSecuritySweepCalculated), &nearest_guard)) {
-        float guard_dist = (PositionPlayerWasInWhenSecuritySweepCalculated - nearest_guard->GetPos()).GetMagnitude2D();
-        if (radius_of_catchment_circle > guard_dist) {
-            InitialSecuritySweepRadius -= radius_of_catchment_circle - guard_dist;
-            radius_of_catchment_circle = guard_dist;
+    return usual;
+}
+
+// One value of memory as text: an object of the test by name, a piece of memory with what it holds, a number, or a float.
+static void Value(D v, int depth); static void Real(float f);
+static void Inside(char* at, int size, int depth) { Put("<"); for (int i = 0; i + 4 <= size; i += 4) { D v = *(D*)(at + i); if (i) Put(" "); if ((v == 0x5a5a5a5a || v == 0xa5a5a5a5)) Put("?"); else if (depth <= 0) Put("."); else Value(v, depth - 1); } Put(">"); }
+static void* g_bare[2];   // the table that the constructor of a base class writes: the function has to write its own after it
+static void Value(D v, int depth)
+{
+    if (v == (D)g_bare) { Put("bare"); return; } if (v == 0x5a5a5a5a || v == 0xa5a5a5a5) { Put("?"); return; }
+    Object* o = Find(v); if (o) { Put(v == (D)o->at ? "%s" : "%s+%lx", o->name, v - (D)o->at); return; }
+    Piece* p = Part(v); if (p) { if (v != (D)p->at) Put("+%lx of ", v - (D)p->at); if (!p->live) Put("gone"); else if (depth > 0) Inside(p->at, (int)p->size, depth); else Put("mem"); return; }
+    if (v < 0x10000 || v > 0xffff0000) { Put("%ld", (long)v); return; }
+    if (v >= 0x400000 && v < 0x2000000) { Put("static"); return; }
+    if ((v & 0x7f800000) >= 0x30000000 && (v & 0x7f800000) <= 0x50000000) { Real(*(float*)&v); Put("f"); return; }
+    Put("%08lx", v);
+}
+static void Look()
+{
+    for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (!memcmp(o->at, o->old, o->size)) continue; for (int k = 0; k + 4 <= o->size; k += 4) if (memcmp(o->at + k, o->old + k, 4)) { if (o->counted && k == 4) continue;
+#ifdef OWN_NAMES
+        if ((o->size == 0x400 && (k == 0x24 || k == 0x28) && strcmp(o->name, "this")) || !strcmp(o->name, "states")) continue;   // told at the end
+#endif
+        Put("{%s+%x=", o->name, k); Value(*(D*)(o->at + k), 0); Put("} "); *(D*)(o->old + k) = *(D*)(o->at + k); } }
+}
+// A number that nobody has written is garbage of the stack: far too large or far too small.
+static void Real(float f) { float g = f < 0 ? -f : f; if (f != 0 && !(g > 1e-20f && g < 1e15f) || *(D*)&f == 0xa5a5a5a5) Put("?"); else { char b[30]; sprintf(b, "%g", f); if ((float)atof(b) != f) sprintf(b, "%.9g", f); Put("%s", b); } }
+static void Reals(const float* v, int n) { for (int i = 0; i < n; ++i) { if (i) Put(" "); Real(v[i]); } }
+static bool Stack(D p) { char here; return p > (D)&here - 0x100 && p < (D)&here + 0x8000; }
+
+struct Sig { const char* name; bool member; const char* args; char back; const char* cls; };
+static void* t_Def[24];
+
+static void** Table(const char* cls, const char* name) { (void)cls; (void)name;    return 0; }
+#define DEFTABLE t_Def
+static void Special(const Sig& s, D self, D hidden, D* a);
+static void Whose(const char* name, D self, bool known); static float g_shift; static bool Quiet(const char* name);                              // whose call it is, when the object is none of the test
+static void Fill(Object* o, const char* name, const char* words, D* a);   // the row's own contents of a new object
+static void Side(const char* name, D self, D* a);                         // what a call writes back
+static float g_float;
+static D Do(const Sig& s, D self, D second, D* stack)
+{
+    int g_len0 = g_len; D regs[2]; regs[0] = self; regs[1] = second; int used = 0, wide = 0; D hidden = 0, a[14]; Look(); g_len0 = g_len; bool big = strchr("SW23LXDOZ", s.back) != 0;
+    if (s.member) { if (big) hidden = *stack++; Object* o = Find(self); if ((self == 0x5a5a5a5a || self == 0xa5a5a5a5)) Put("unset."); if (o && strcmp(o->name, "this")) Put(self == (D)o->at ? "%s." : "%s+%lx.", o->name, self - (D)o->at); else if (o && self != (D)o->at) Put("this+%lx.", self - (D)o->at);
+#ifdef OWN_NAMES
+        g_shift = 0; Whose(s.name, self, o != 0);
+#endif
+    }
+    else if (big) hidden = regs[used++];
+    int start = g_len0; Put("%s(", s.name); int first = g_len; char words[72]; words[0] = 0;
+    for (int i = 0; s.args[i]; ++i) {
+        char c = s.args[i]; if (i) Put(",");
+        if (!s.member && used < 2 && !strchr("fvwGqh4d", c)) a[i] = regs[used++]; else { a[i] = strchr("vwq4d", c) ? (D)stack : c == 'G' ? (D)stack : *stack; if (c == 't') a[i] = (D)stack; stack += c == 'v' || c == 'G' || c == 'd' ? 2 : c == 'w' ? 3 : c == 'q' || c == '4' ? 4 : 1; }
+        switch (c) {
+        case 's': case 'z': { const char* t = c == 's' ? Text(a[i]) : (const char*)a[i]; Put("'%s'", t); if (!words[0]) strncpy(words, t, 70); break; }
+        case 'd': { D* v = (D*)a[i]; Put("%ld", (long)v[0]); D* h = (D*)v[1]; for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(h); break; }   // a deletion and its list of parents, by value: the called function ends it
+        case 'R': Put("%s", Text(a[i] + 0x18)); break;
+        case 'u': { char t[80]; int k = 0; for (const unsigned short* w = (const unsigned short*)a[i]; *w && k < 79; ++w) t[k++] = *w == '\n' ? '/' : (char)*w; t[k] = 0; Put("L'%s'", t); break; }
+        case 't': Put("'%s'", Text(a[i])); if (!words[0]) strncpy(words, Text(a[i]), 70); EndText(a[i]); break;
+        case 'f': Real(*(float*)&a[i]); break;
+        case 'b': Put("%d", (int)(a[i] & 0xff)); break;
+        case 'h': Put("#%08lx", a[i]); break;
+        case '2': case 'v': { Reals((float*)a[i], 2); break; }
+        case '3': case 'w': { Reals((float*)a[i], 3); break; }
+        case '4': case 'q': { Reals((float*)a[i], 4); break; }
+        case 'g': case 'G': { D* v = (D*)a[i]; Value(v[0], 7); if (v[1]) Put("*%ld", *(long*)v[1]); break; }
+        case 'r': Put("%ld", *(long*)a[i]); break;
+        case 'P': { long* v = (long*)a[i]; Put("(%ld,%ld)", v[0], v[1]); break; }
+        case 'V': { D* v = (D*)a[i]; Put("["); for (D* e = (D*)v[0]; e < (D*)v[1]; ++e) { if (e != (D*)v[0]) Put(" "); Value(*e, 1); } Put("]"); break; }
+        case 'L': { D* h = *(D**)a[i]; Put("["); for (D* e = (D*)h[0]; e != h; e = (D*)e[0]) { if (e != (D*)h[0]) Put(" "); Value(e[2], 1); } Put("]"); break; }
+        case 'I': Value(((D*)a[i])[1], 0); break;
+        case 'B': { long* v = (long*)a[i]; Put("%ld %ld %ld %ld", v[0], v[1], v[2], v[3]); break; }
+        case 'e': Value(a[i], 0); if (a[i]) --*(long*)(a[i] + 4); break;   // a pointer to a definition by value: the called function lets it go
+        case 'p': if (!a[i]) Put("0"); else if (Stack(a[i])) Put("out"); else Value(a[i], 7); break;
+        default: Put("%ld", (long)a[i]);
         }
     }
+    (void)wide; int last = g_len; Put(") ");
+#ifdef OWN_NAMES
+    bool quiet = Quiet(s.name);
+#else
+    bool quiet = false;
+#endif
+    Side(s.name, self, a); D r = hidden; char full[72]; int n = last - first; if (n > 50) n = 50; memcpy(full, g_log + first, n); full[n] = 0; if (quiet) { g_len = start; g_log[g_len] = 0; }
+    switch (s.back) {
+    case 'v': return 0;
+    case 'b': return Answer(s.name, 1) != 0;
+    case 'i': return (D)(long)Answer(s.name, 7);
+    case 'f': g_float = (float)Answer(s.name, 1.5); return 0;
+    case 'T': return self;
+    case 'S': {
+        char b[80];
+#ifdef OWN_NAMES
+        Object* o = s.member ? Find(self) : 0; _snprintf(b, 79, "%.30s%s%.20s%s%.24s%s", o ? o->name : "", o ? "." : "", s.name, words[0] || full[0] ? "(" : "", words[0] ? words : full, words[0] || full[0] ? ")" : ""); b[79] = 0;
+#else
+        sprintf(b, words[0] ? "%s'%s'" : "%s", s.name, words);
+#endif
+        if (!strcmp(s.name, "GetTextBySymbol")) strcpy(b, words);
+        NewText(r, b); break; }
+    case '2': case '3': { static float f; f = (float)Answer(s.name, 10); 
+#ifdef OWN_NAMES
+        f += g_shift;
+#endif
+        for (int i = 0; i < s.back - '0'; ++i) ((float*)r)[i] = f + i; break; }
+    case 'D': { if (!s.args[0]) { Special(s, self, hidden, a); break; } char b[72]; long k = (long)a[s.args[0] == 's' ? 1 : 0]; if (Answer("nodef", -1) == k || !k || !Answer(s.name, 1)) { *(D*)r = 0; break; } sprintf(b, "def%ld", k); Object* o = Named(b); if (!o) { int first = g_count; o = Make(b, 0x240, DEFTABLE, true); Fill(o, b, words, a); while (first < g_count) Known(&g_objects[first++]); } ++*(long*)(o->at + 4); *(D*)r = (D)o->at; break; }
+    case 'p': {
+        if (!Answer(s.name, 1)) return 0;
+#ifdef OWN_NAMES
+        if (!strcmp(s.name, "GetStates")) return self + 0x24;
+        if (!strcmp(s.name, "GetChildren")) return self + 0xb0;
+        if (words[0] && !Answer(words, 1)) return 0;
+#endif
+        char b[72]; if (words[0]) strncpy(b, words, 70); else {
+#ifdef OWN_NAMES
+            Object* w = s.member && !full[0] ? Find(self) : 0; if (w && strcmp(w->name, "this")) _snprintf(b, 71, "%.40s.%.28s", w->name, s.name); else
+#endif
+            _snprintf(b, 71, full[0] ? "%s(%s)" : "%s", s.name, full); } b[70] = 0; Object* o = Named(b);
+        if (o && !strncmp(s.name, "Create", 6)) { int k = 2; char c[72]; do _snprintf(c, 71, "%.60s#%d", b, k++); while (Named(c)); strcpy(b, c); o = 0; }
+        if (!o) { int first = g_count; o = Make(b, 0x400, Table(s.cls, b)); Fill(o, s.name, words, a); while (first < g_count) Known(&g_objects[first++]); }
+        return (D)o->at; }
+    default: Special(s, self, hidden, a);
     }
-    const float minimumRadius = 2.0f;
-    if (SecuritySweepUrgent)
-        radius_of_catchment_circle = minimumRadius;
-    if (radius_of_catchment_circle < minimumRadius)
-        radius_of_catchment_circle = minimumRadius;
-    exit_position = &nearest_exit->GetPos();
-    }
-    C3DVector guard_vector = *exit_position - PositionPlayerWasInWhenSecuritySweepCalculated;
-    float distance_to_exit = guard_vector.GetSquaredMagnitude2D();
-    if (distance_to_exit < radius_of_catchment_circle * radius_of_catchment_circle)
-        radius_of_catchment_circle = (float)sqrt(distance_to_exit) * 0.8f;
-    guard_vector.Normalise();
-    guard_vector *= radius_of_catchment_circle;
-    float angle_per_turn = 1.0f / num_guards;
-    for (long c1 = 0; c1 < num_guards; ++c1) {
-        float current_angle_mod = 0.0f;
-        C3DVector t_guard_vector = guard_vector;
-        C3DVector pos_to_go_to;
-        while (!ptc_navigation->GetNearestNavigablePosTo(t_guard_vector + PositionPlayerWasInWhenSecuritySweepCalculated, 5.0f, pos_to_go_to)) {
-            t_guard_vector = guard_vector;
-            if (current_angle_mod >= 0.0f) {
-                current_angle_mod += angle_per_turn * 0.2f;
-                if (current_angle_mod >= angle_per_turn)
-                    goto nextGuard;
-            }
-            else
-                current_angle_mod *= -1.0f;
-            t_guard_vector.RotateXY(current_angle_mod);
-        }
-        SecuritySweepTasks.push_back(CCountedPointer<CVillageTaskSecuritySweep>(
-            new CVillageTaskSecuritySweep(pos_to_go_to, 5.0f, PositionPlayerWasInWhenSecuritySweepCalculated, 0.25f)));
-    nextGuard:
-        guard_vector.RotateXY(angle_per_turn);
-    }
+    return r;
 }
-#include "engine/CWorld.h"
-#include "engine/CWorldMap.h"
-#include "engine/CGame.h"
-#include "engine/CMainGameComponent.h"
-#include "engine/CMainGameComponentInit.h"
-#include "engine/CThingManager.h"
-#include "engine/CGameDefinitionManager.h"
-#include "engine/CPlayerManager.h"
-#include "engine/CNavigatorManager.h"
-#include "engine/CDefString.h"
-#include "engine/CWorldInit.h"
-#include "engine/CThingBaseDef.h"
-#include "engine/CSubDefClassBase.h"
-#include "engine/CCamera.h"
-// Unused owning fields stay null; their external deleters assert that contract.
-namespace boost {
-template<> inline void checked_delete<CEnvironment>(CEnvironment*p){assert(!p);}
-template<> inline void checked_delete<CGameTimeManager>(CGameTimeManager*p){assert(!p);}
-template<> inline void checked_delete<CAIGameCameraBase>(CAIGameCameraBase*p){assert(!p);}
-template<> inline void checked_delete<CGameScriptInterface>(CGameScriptInterface*p){assert(!p);}
-template<> inline void checked_delete<CCombatManager>(CCombatManager*p){assert(!p);}
-template<> inline void checked_delete<CFactionManager>(CFactionManager*p){assert(!p);}
-template<> inline void checked_delete<CBulletTimeManager>(CBulletTimeManager*p){assert(!p);}
-template<> inline void checked_delete<CScriptConversationManager>(CScriptConversationManager*p){assert(!p);}
-}
-static int born,died,tokensBorn,tokensDied,strings;
-struct FixtureToken {public:CBaseObject*Owner;FixtureToken(CBaseObject*p):Owner(p){}};
-static std::vector<FixtureToken*> Tokens;
-static void Invalidate(CBaseObject*p){for(unsigned n=0;n<Tokens.size();++n)if(Tokens[n]->Owner==p)Tokens[n]->Owner=0;}
-CBaseObject::~CBaseObject(){Invalidate(this);}
-CBaseIntelligentPointer::CBaseIntelligentPointer():PData(0){++born;}
-CBaseIntelligentPointer::~CBaseIntelligentPointer(){SetPItem(0);++died;}
-CBaseObject*CBaseIntelligentPointer::GetPItem()const{return PData?reinterpret_cast<FixtureToken*>(PData)->Owner:0;}
-void CBaseIntelligentPointer::SetPItem(CBaseObject*p){FixtureToken*t=reinterpret_cast<FixtureToken*>(PData);if(t){bool found=false;for(unsigned n=0;n<Tokens.size();++n)if(Tokens[n]==t){Tokens.erase(Tokens.begin()+n);found=true;break;}assert(found);delete t;PData=0;++tokensDied;}if(p){t=new FixtureToken(p);PData=reinterpret_cast<CBaseObjectPointer*>(t);Tokens.push_back(t);++tokensBorn;}}
-CBaseClass::CBaseClass(){} CBaseClass::~CBaseClass(){}
-CBaseClassNonCopyable::CBaseClassNonCopyable(){} CBaseClassNonCopyable::~CBaseClassNonCopyable(){}
-CInitBaseClass::CInitBaseClass():Valid(false){}CInitBaseClass::~CInitBaseClass(){}
+#define SIG(n, m, a, b, c) static const Sig s = { n, m, a, b, c }
+#define CALL0(id, sig) extern "C" D __fastcall id(D x, D y) { sig; return Do(s, x, y, 0); }
+#define CALL(n, id, sig) extern "C" D __fastcall id(D x, D y, A##n z) { sig; return Do(s, x, y, z.v); }
+#define FCALL0(id, sig) extern "C" float __fastcall id(D x, D y) { sig; Do(s, x, y, 0); return g_float; }
+#define FCALL(n, id, sig) extern "C" float __fastcall id(D x, D y, A##n z) { sig; Do(s, x, y, z.v); return g_float; }
+struct A1 { D v[1]; }; struct A2 { D v[2]; }; struct A3 { D v[3]; }; struct A4 { D v[4]; };
 
-CWideString::CWideString():PStringData(0){}CWideString::~CWideString(){}
-CTCBase::CTCBase(CThing&t):ParentThing(&t){}CTCBase::~CTCBase(){}
-CResource::CResource():ResourceList(0),PrevResource(0),NextResource(0),ResourceSize(0),LastUsedFrame(0){}CResource::~CResource(){}
-CDefClassBase::CDefClassBase():PDefManager(0),GlobalIndex(0),Setup(false),Template(false),DefaultValsApplied(false){}
-CSubDefClassBase::CSubDefClassBase(){}CParentDefClassBase::CParentDefClassBase(){}CParentDefClassBase::~CParentDefClassBase(){}
-CDefinitionManager::~CDefinitionManager(){}CFailedAllocationHandler::~CFailedAllocationHandler(){}CResourceList::~CResourceList(){}
-void CIVCountedPointeeBase::Delete()const{abort();}
-CClassFactory::CClassFactory(unsigned char){}CClassFactory::~CClassFactory(){}
-CGameDefinitionManager::CGameDefinitionManager(){}CGameDefinitionManager::~CGameDefinitionManager(){}
-CGame::CGame():CurrentGameComponent(0),Quit(false){}CGame::~CGame(){}
-CGameComponent::CGameComponent(CGame&g):Quit(false),Running(false),Game(g){}CGameComponent::~CGameComponent(){}
-void CGameComponent::Init(){}void CGameComponent::SetQuit(){Quit=true;}
-CMainGameComponent::CMainGameComponent(CGame&g,const CMainGameComponentInit&):CGameComponent(g){}CMainGameComponent::~CMainGameComponent(){}
-CMainGameComponentInit::CMainGameComponentInit(){}CMainGameComponentInit::~CMainGameComponentInit(){}
-CThingManager::CThingManager(const CMainGameComponent&c,const CGameDefinitionManager&d,CWorld&w,CPlayerManager&p,CNavigatorManager&n,unsigned long*seed,unsigned long,unsigned long,unsigned long):CClassFactory(0),Component(c),DefinitionManager(d),World(w),WorldMap(*w.PWorldMap),WorldSeed(seed),PlayerManager(p),NavigationManager(n){}CThingManager::~CThingManager(){}
+// The components of a thing: the presence bit at +0x20 and the sorted map of (kind, component) at +0x44.
+static void Component(Object* thing, long kind, D component) { static D pairs[16][64]; static int at; D* m = (D*)(thing->at + 0x44); if (!m[0]) { m[0] = m[1] = (D)pairs[at++ & 15]; m[2] = m[0] + 256; } ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31); D* e = (D*)m[1]; while (e > (D*)m[0] && (long)e[-2] > kind) { e[0] = e[-2]; e[1] = e[-1]; e -= 2; } e[0] = kind; e[1] = component; m[1] += 8; }
+// A component of a thing with neighbours of the two next kinds, so that a wrong kind finds a wrong object. Where it is missing, the first bits of its byte and of its word are set, so that a wrong mask finds one.
+static D Has(Object* thing, long kind, const char* name, bool there = true) { for (int k = -1; k < 2; ++k) { if (!k && !there) continue; D* m = (D*)(thing->at + 0x44); bool old = false; for (D* e = (D*)m[0]; e < (D*)m[1]; e += 2) if ((long)e[0] == kind + k) { if (!k) e[1] = (D)Make(name, 0x400)->at; old = true; } if (old) continue; char b[40]; sprintf(b, "kind%ld", kind + k); Component(thing, kind + k, (D)Make(k ? b : name, 0x400)->at); } if (!there) for (int b = 7; b < 32; b += 24) if (kind & b) ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31 & ~b); Object* o = Named(name); return there ? (D)o->at : 0; }
+// What the test kept in memory is given back.
+static void Rest() { int n = 0; for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++n; g_pieces[i].live = false; } Put("kept %d ", n); }
+// The stack below the tested function holds 0x5A before each call (0xA5 in the second run), so that a start value that is not written shows.
+static void Dirty() { char below[12000]; memset(below, g_others ? 0x5a : 0xa5, sizeof below); }
+// A ring { next, previous, value .. }: EndRing writes the values and gives it back.
+static D* RingHead(D at) { D* h = (D*)Take(12); h[0] = h[1] = (D)h; *(D**)at = h; return h; }
+static D* RingAdd(D at, int size) { D* h = *(D**)at; D* n = (D*)Take(size); memset(n, 0, size); n[0] = (D)h; n[1] = h[1]; ((D*)h[1])[0] = (D)n; h[1] = (D)n; return n; }
+static void EndRing(D at, const char* name, int words) { D* h = *(D**)at; Put("%s ", name); D* before = h; for (D* n = (D*)h[0]; n != h; ) { CHECK(n[1] == (D)before); before = n; for (int i = 0; i < words; ++i) { Value(n[2 + i], 1); Put(i + 1 < words ? "," : " "); } D* k = n; n = (D*)n[0]; Give(k); } CHECK(h[1] == (D)before || h[1] == (D)h); Give(h); }
+// Every word of an object holds the address of the same place of a second object, whose name ends in "'s".
+static void Through(Object* o) { char b[72]; _snprintf(b, 71, "%.60s's", o->name); b[71] = 0; Object* in = Make(b, o->size); for (int k = 0; k + 4 <= o->size; k += 4) FIELD(o->at, k, D) = (D)in->at + k; }
+extern "C" void __fastcall Trap(D self, D) { Object* o = Find(self); printf("%s: a table place that has no stand-in, on %s, after %s\n", ROW, o ? o->name : "?", g_log); exit(3); }
+extern "C" int Unused[1024]; int Unused[1024];
+extern "C" D __fastcall BitTest(D self, D, A1 a) { return ((D*)self)[a.v[0] >> 5] >> (a.v[0] & 31) & 1; }
+extern "C" D __fastcall Item(D self, D) { return *(D*)(self + 4); }
+// CDefClassBase, slot 14 GetPSubDefInfo: the index of the part of that name; "part:NAME=0" says that there is none.
+extern "C" D __fastcall SubDef(D self, D, A1 a) { static long info[64]; static int at; Look(); Object* o = Find(self); CHECK(o != 0); Put("%s.Part('%s') ", o ? o->name : "?", Text(a.v[0])); char b[80]; sprintf(b, "part:%.60s", Text(a.v[0])); long k = (long)Answer(b, 100 + (o ? atol(o->name + 3) : 0)); if (!k) return 0; info[at &= 63] = k; return (D)&info[at++]; }
+extern "C" void __fastcall EndDef(D self, D) { Object* o = Find(self); CHECK(o && g_others < 1 && !*(long*)(self + 4)); int n = (int)strlen(g_ends); CHECK(n < 2900); sprintf(g_ends + n, "%.60s@%d ", o ? o->name : "?", g_len); }
 
+CALL0(GetPlayerManager, SIG("GetPlayerManager", true, "", 'p', "CPlayerManager"))
+CALL0(GetMainPlayer, SIG("GetMainPlayer", true, "", 'p', "CPlayer"))
+CALL0(GetPControlledCreature, SIG("GetPControlledCreature", true, "", 'p', "CThingPlayerCreature"))
+CALL0(GetPos, SIG("GetPos", true, "", 'p', "C3DVector"))
+CALL0(PeekMyPlayer, SIG("PeekMyPlayer", true, "", 'p', "CPlayer"))
+CALL0(GetWorld, SIG("GetWorld", true, "", 'p', "CWorld"))
+CALL0(PeekWorld, SIG("PeekWorld", true, "", 'p', "CWorld"))
+CALL0(GetFrame, SIG("GetFrame", false, "", 'i', ""))
+CALL(3, GetNearestNavigablePosTo, SIG("GetNearestNavigablePosTo", true, "3f3", 'b', ""))
+CALL(4, MakeCVillageTaskSecuritySweep, SIG("MakeCVillageTaskSecuritySweep", true, "3f3f", 'T', ""))
+CALL(1, op, SIG("op", true, "p", 'b', ""))
+static void* t_Pointer[2]; static int g_pointers;
+extern "C" void __fastcall EndPointer(D self, D) { Look(); --g_pointers; if (FIELD(self, 0, D) == (D)g_bare) Put("bare "); Put("~"); Value(FIELD(self, 4, D), 0); Put(" "); }
+extern "C" D __fastcall DropPointer(D self, D, A1 a) { EndPointer(self, 0); if (a.v[0] & 1) operator delete((void*)self); return self; }
+extern "C" D __fastcall MakePointer(D* self, D) { t_Pointer[0] = g_bare[0] = (void*)DropPointer; self[0] = (D)g_bare; self[1] = 0; ++g_pointers; return (D)self; }
+extern "C" void __fastcall SetPointer(D* self, D, A1 a) { self[1] = a.v[0]; }
+static void Pointer(D* at, D thing) { MakePointer(at, 0); at[0] = (D)t_Pointer; at[1] = thing; }
+static D g_all; static void One(const char* name, unsigned state, unsigned flags) { Object* o = Named(name); if (!o) o = Make(name, 0x240); FIELD(o->at, 0x91, char) = (char)state; FIELD(o->at, 0x6c, D) = flags; RingAdd((D)&g_all, 12)[2] = (D)o->at; }
+static void Everybody(unsigned flags) { RingHead((D)&g_all); One("one", 12, flags); One("still", 8, flags); One("asleep", 4, flags); One("dead", 13, flags); One("in limbo", 0x2c, flags); One("other kind", 12, flags & (flags - 1)); One("two", 12, 0xffffffff); One("three", 12, flags); }
+extern "C" D g_GFastOneOverSqrtTable[128]; D g_GFastOneOverSqrtTable[128]; extern "C" double __cdecl sqrt(double);
+static void SqrtTable() { for (unsigned i = 0; i < 128; ++i) { unsigned bits = (126U << 23) + (i << 17) + 0x10000U; float f = 1.0f / (float)sqrt(*(float*)&bits); g_GFastOneOverSqrtTable[i] = (*(unsigned*)&f & 0x7fffffU) >> 15; } }
+extern "C" double __cdecl sin(double); extern "C" double __cdecl cos(double);
+extern "C" D __fastcall ClassList(D self, D) { Look(); Value(self, 0); Put(".PeekClassList() "); return (D)&g_all; }
+static bool Guards(D thing) { return thing && FIELD(thing, 0x90, char) == 1; }
+extern "C" D __fastcall IsGuard(D, D, A2 a) { bool guard = Guards(a.v[1]); EndPointer((D)a.v, 0); return guard; }   // the pointer comes by value: it ends here
+extern "C" void __fastcall RotateXY(float* v, D, A1 a) { double t = *(float*)&a.v[0] * 6.283185307; float x = v[0], y = v[1]; v[0] = (float)(x * cos(t) - y * sin(t)); v[1] = (float)(x * sin(t) + y * cos(t)); Look(); Put("turn %.3f ", *(float*)&a.v[0]); }
+extern "C" D __fastcall CountTask(D* p, D, A1 a) { p[0] = a.v[0]; p[1] = 0; if (a.v[0]) { D* c = (D*)Take(12); c[0] = 1; c[1] = 0; c[2] = a.v[0]; p[1] = (D)c; } return (D)p; }
+extern "C" void __fastcall LetTask(D* p, D) { D* c = (D*)p[1]; Look(); if (c) Put("let go *%ld ", --*(long*)c); p[0] = p[1] = 0; }
+class CThingAICreature; struct HasGuardProperty { char none; }; namespace std { template <class T> struct _Nonconst_traits; template <class T, class R> struct _List_iterator { D node; }; template <class I, class P> int __fastcall count_if(I first, I last, P property); }
+template <class T> class CIntelligentPointer; typedef std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Nonconst_traits<CIntelligentPointer<CThingAICreature> > > CPeople;
+template <> int __fastcall std::count_if(CPeople first, CPeople last, HasGuardProperty) { int n = 0; for (D k = first.node; k != last.node; k = *(D*)k) if (Guards(((D*)k)[3])) ++n; Look(); Put("count_if=%d ", n); return n; }
+static void Place(const char* name, float x, float y, float z) { char b[72]; sprintf(b, "%.40s.GetPos", name); Object* o = Make(b, 0x400); FIELD(o->at, 0, float) = x; FIELD(o->at, 4, float) = y; FIELD(o->at, 8, float) = z; }
 
-CBaseObject::CBaseObject():IntelligentPointer(0){}CBaseObject::CBaseObject(const CBaseObject&):IntelligentPointer(0){}
-CIDrawWorld::~CIDrawWorld(){}
-static void StringBorn(const char*){++strings;}
-CCharString::CCharString():PStringData(0){}
-CCharString::CCharString(const char*s,long n){assert(n==-1);PStringData=new CCharStringData;PStringData->Data.PData=const_cast<char*>(s);PStringData->Data.StringLength=(unsigned long)strlen(s);PStringData->NoRefs=1;StringBorn(s);}
-CCharString::CCharString(const CCharString&s):PStringData(s.PStringData){if(PStringData){++PStringData->NoRefs;++strings;}}
-CCharString::~CCharString(){if(PStringData){assert(strings>0);--strings;if(--PStringData->NoRefs==0)delete PStringData;}}
-const char CCharString::NullChar=0;
-CWorldInit::CWorldInit():Component(0),ScavengeWorld(0),PlayerManager(0),DefinitionManager(0),DisplayEngine(0){}
-static CWorldInit WorldInit;
-namespace std {template<> _Vector_base<CEnginePrimitiveHandle,allocator<CEnginePrimitiveHandle> >::~_Vector_base(){assert(!_M_start);}template<> vector<CEnginePrimitiveHandle>::~vector(){assert(!_M_start&&!_M_finish);}}
-CWorld::CWorld(const CWorldInit&i):Component(i.Component),PlayerManager(i.PlayerManager),DefinitionManager(*i.DefinitionManager){PWorldMap.reset(new CWorldMap);Paused=false;}
-CWorld::~CWorld(){}
-static CGame*Game;static CMainGameComponent*Component;static CGameDefinitionManager*Definitions;static CPlayerManager*Players;static CNavigatorManager*Navigation;
-void CBaseObject::Validate() const { abort(); }
-void CClass::Save(CCharString&) { abort(); }
-void CThingGameObject::OnHit(CHitParameters&) { abort(); }
-void CThingCreatureBase::OnHit(CHitParameters&) { abort(); }
-bool CThingCreatureBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info) { abort(); }
-void CTCBase::OnSerialise(CPersistContext&, bool) { abort(); }
-void CTCBase::OnRemove() { abort(); }
-void CTCBase::ConstructFromParams(const CTCParamsBase&) { abort(); }
-void CTCBase::OnCreate() { abort(); }
-void CTCBase::InitialActivate() { abort(); }
-void CTCBase::OnInitialActivate() { abort(); }
-void CTCBase::RenderUpdate(float) { abort(); }
-bool CTCBase::HasFrameUpdate() const { abort(); }
-void CTCBase::FrameUpdate() { abort(); }
-void CTCBase::BulletTimeFrameUpdate() { abort(); }
-void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) { abort(); }
-void CTCBase::Copy(const CTCBase&) { abort(); }
-void CTCBase::OnDie() { abort(); }
-void CTCBase::OnKill() { abort(); }
-void CTCBase::OnLevelUnload() { abort(); }
-void CTCBase::OnSetInLimbo(bool) { abort(); }
-bool CTCBase::Validate(CCharString&) const { abort(); }
-bool CTCBase::IsFreeForDeletion() const { abort(); }
-bool CTCBase::IsSerialiseCreatable() const { abort(); }
-bool CTCBase::IsSerialisableForHeroState() const { abort(); }
-bool CTCBase::IsComponentSerialisable() const { abort(); }
-bool CTCBase::IsDriver() const { abort(); }
-bool CTCBase::IsCopyable() const { abort(); }
-void CTCBase::GlobalUpdate(bool) { abort(); }
-void CTCBase::HandleMessage(const NTCMessages::CMessageBase&) { abort(); }
-bool CResource::UnloadResource() { abort(); }
-unsigned long CResource::GetUnloadableMemory() const { abort(); }
-bool CResource::IsResourceLoaded() const { abort(); }
-void CResource::OnResourceLoaded() { abort(); }
-bool CResource::CanAbortResourceLoad(long) const { abort(); }
-void CResource::OnResourceLoadAborted() { abort(); }
-unsigned long CResource::GetDebugMemoryInUse() const { abort(); }
-void CResource::ResetDebugMemoryInUse() { abort(); }
-bool CResourceList::HandleFailedAllocation(unsigned long) { abort(); }
-bool CDefClassBase::UnloadResource() { abort(); }
-CDefString CDefClassBase::GetInstantiationName() const { abort(); }
-void CDefClassBase::SetInstantiationName(CDefString) { abort(); }
-void CDefClassBase::AddSubDef(const CCharString&, long, long) { abort(); }
-void CDefClassBase::RemoveSubDef(const CCharString&) { abort(); }
-CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) { abort(); }
-const CDefClassBase::CSubDefInfo* CDefClassBase::GetPSubDefInfo(const CCharString&) const { abort(); }
-bool CDefClassBase::IsParentDef() const { abort(); }
-void CDefClassBase::PostTransfer() { abort(); }
-void CDefClassBase::InternalSaveBinary(CDataOutputStream&) { abort(); }
-void CDefClassBase::InternalLoadBinary(CDataInputStream&) { abort(); }
-void CDefClassBase::Validate(const CValidateDefinitionInitBase&, const CCharString&) const { abort(); }
-CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CDefClassBase::GetPSubDefInfoMap() { abort(); }
-CDefString CParentDefClassBase::GetInstantiationName() const { abort(); }
-void CParentDefClassBase::SetInstantiationName(CDefString) { abort(); }
-void CParentDefClassBase::AddSubDef(const CCharString&, long, long) { abort(); }
-void CParentDefClassBase::RemoveSubDef(const CCharString&) { abort(); }
-CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) { abort(); }
-const CDefClassBase::CSubDefInfo* CParentDefClassBase::GetPSubDefInfo(const CCharString&) const { abort(); }
-bool CParentDefClassBase::IsParentDef() const { abort(); }
-void CParentDefClassBase::InternalSaveBinary(CDataOutputStream&) { abort(); }
-void CParentDefClassBase::InternalLoadBinary(CDataInputStream&) { abort(); }
-CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >* CParentDefClassBase::GetPSubDefInfoMap() { abort(); }
-void CClassFactory::AddNewClassType(const CClassTypeInit&) { abort(); }
-void CClassFactory::OnCreateClass(CClass&) { abort(); }
-void CClassFactory::OnDeleteClass(CClass&) { abort(); }
-void CThingManager::OnCreateClass(CClass&) { abort(); }
-void CThingManager::OnDeleteClass(CClass&) { abort(); }
-void CGameDefinitionManager::InitAndCompile() { abort(); }
-bool CMainGameComponent::Run(CGameComponent**) { abort(); }
-void CMainGameComponent::ChangeTextureColourDepth(long) { abort(); }
-void CMainGameComponent::OnPreDeviceReset() { abort(); }
-bool CMainGameComponent::OnPostDeviceReset() { abort(); }
-void CWorld::PostLoadInit() { abort(); }
-void CWorld::LoadWorldFromFile(CAFile& file, long version) { abort(); }
-CThingManager& CWorld::GetThingManager() { abort(); }
-const CThingManager& CWorld::PeekThingManager() const { abort(); }
-CCamera CWorld::GetCurrentRenderCamera() const { abort(); }
-CCamera CWorld::GetCurrentRenderCamera(const CInterpolationInfo& info) const { abort(); }
-void CWorld::PostInit(CDisplayEngine& displayEngine) { abort(); }
-C3DVector CWorld::GetGameLODCentre() const { abort(); }
-void CWorld::Init() { abort(); }
-void CWorld::Uninitialise() { abort(); }
-void CWorld::PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info) { abort(); }
-CWorldMap& CWorld::GetWorldMap() { abort(); }
-const CWorldMap& CWorld::PeekWorldMap() const { abort(); }
-const CProceduralTexture* CWorld::DrawGetProceduralTexture() const { abort(); }
-const CIDrawWorldMap* CWorld::DrawGetWorldMap() const { abort(); }
-const CIDrawEnvironment* CWorld::DrawGetEnvironment() const { abort(); }
-unsigned long GFastOneOverSqrtTable[128];
-// External operations record the receiver/arguments; actual shared owning containers execute normally.
-struct Scenario {int guards,player,exit,nearest,urgent,initial,elapsed,partial,guardDistance,exitDistance,exitZ,failures,vary;};
-static Scenario scenario;
-struct FixtureState {int phase,predicate,lists,controlled,nav,guard,attempt,created,destroyed,inner,outer;float radius,step;};
-static FixtureState fs;
-static CWorld* ActiveWorld;static CPlayer* ActivePlayer;static CThingPlayerCreature* ActiveHero;static CTCVillage* ActiveVillage;static CTCCreatureNavigation* ActiveNav;
-static std::list<CClass*> ScanThings;
-struct PositionRecord {const CThing* thing;C3DVector position;bool guard;};static PositionRecord Positions[12];static int PositionCount;
-static PositionRecord& Rec(const CThing*p){for(int i=0;i<PositionCount;++i)if(Positions[i].thing==p)return Positions[i];abort();}
-static C3DVector Center(32,64,4);
-static bool Close(float a,float b){return fabs(a-b)<=0.001f;}
-static void InitThing(CThing&t,C3DVector pos,bool guard){memset(&t.UsingComponents,0,sizeof t.UsingComponents);t.Dead=false;t.InLimbo=false;t.Activated=true;t.IncludeInThingScans=true;t.ThingTypeFlags=31;assert(PositionCount<12);PositionRecord&r=Positions[PositionCount++];r.thing=&t;r.position=pos;r.guard=guard;}
-static void Flag(CThing&t,ETCInterfaceType type){unsigned id=(unsigned)type;t.UsingComponents._M_w[id/(8*sizeof(unsigned long))]|=1UL<<(id%(8*sizeof(unsigned long)));}
-static void AddNavigation(CThing&t,CTCBase*p){typedef std::pair<ETCInterfaceType,CTCBase*> Entry;assert(!t.Components._M_start);t.Components._M_start=std::allocator<Entry>().allocate(1);t.Components._M_finish=t.Components._M_start;t.Components._M_end_of_storage._M_data=t.Components._M_start+1;t.Components.push_back(std::make_pair(TCI_NAVIGATION,p));Flag(t,TCI_NAVIGATION);}
-CPlayerManager::CPlayerManager(CMainGameComponent&c,const CGameDefinitionManager&d):Component(&c),DefinitionManager(const_cast<CGameDefinitionManager*>(&d)){}
-CThingPlayerCreature::CThingPlayerCreature(){}
-CThingSearchTools::CThingSearchTools(CThingManager&t,CWorldMap&m):WorldMap(m),PThingMapManager(0),ThingManager(t){}
-CThingSearchTools::~CThingSearchTools(){assert(AreaMaps.empty());}
-CTCVillage::CTCVillage(CThing&t):CTCBase(t){}
-CTCVillage::~CTCVillage(){}
-class FixtureVillage:public CTCVillage {public:FixtureVillage(CThing&t):CTCVillage(t){}ETCInterfaceType GetInterfaceType()const{abort();}CCharString GetClassTypeName()const{abort();}};
-CTCCreatureNavigation::CTCCreatureNavigation(CThing&t):CTCBase(t){}
-CTCCreatureNavigation::~CTCCreatureNavigation(){}
-class FixtureNavigation:public CTCCreatureNavigation {public:FixtureNavigation(CThing&t):CTCCreatureNavigation(t){}ETCInterfaceType GetInterfaceType()const{abort();}CCharString GetClassTypeName()const{abort();}};
-bool HasGuardProperty::operator()(CIntelligentPointer<CThingAICreature> p)const{assert(fs.phase==0&&p.Get());++fs.predicate;return Rec(p.Get()).guard;}
-namespace std {
-template<class I,class P>typename iterator_traits<I>::difference_type FABLE_FASTCALL count_if(I first,I last,P pred){typename iterator_traits<I>::difference_type n=0;for(;first!=last;++first)if(pred(*first))++n;return n;}
-// Genuine selected shared find_if/__find_if bodies execute end to end here.
-}
-CPlayerManager& CTCBase::GetPlayerManager(){assert(this==ActiveVillage&&fs.phase==0);fs.phase=1;return*Players;}
-CPlayer&CPlayerManager::GetMainPlayer(){assert(this==::Players&&fs.phase==1);fs.phase=2;return*ActivePlayer;}
-CThingPlayerCreature*CPlayer::GetPControlledCreature()const{assert(this==ActivePlayer);++fs.controlled;if(fs.controlled==1){assert(fs.phase==2);fs.phase=3;return scenario.player?ActiveHero:0;}assert(fs.controlled==2&&fs.phase==5);fs.phase=6;return ActiveHero;}
-const CPlayer*CWorld::PeekMyPlayer()const{assert(this==ActiveWorld&&fs.phase==4);fs.phase=5;return ActivePlayer;}
-CWorld& CTCBase::GetWorld()const{assert(this==ActiveVillage&&(fs.phase==6||fs.phase==10));++fs.phase;return*ActiveWorld;}
-const CWorld& CTCBase::PeekWorld()const{assert(this==ActiveVillage&&fs.phase==8);fs.phase=9;return*ActiveWorld;}
-long FABLE_FASTCALL CWorld::GetFrame(){assert(fs.phase==9);fs.phase=10;return 100+scenario.elapsed*25+scenario.partial;}
-const std::list<CClass*>&CThingSearchTools::PeekClassList()const{assert(this==ActiveWorld->PThingSearchTools.get());++fs.lists;if(fs.lists==1){assert(fs.phase==7);fs.phase=8;}else{assert(fs.lists==2&&fs.phase==11);fs.phase=12;}return ScanThings;}
-const C3DVector&CThing::GetPos()const{PositionRecord&r=Rec(this);if(this==ActiveHero){assert(fs.phase==3);fs.phase=4;}else if(fs.phase==12&&!r.guard){assert(r.position.X==Center.X+scenario.exitDistance&&r.position.Z==Center.Z+scenario.exitZ);fs.phase=13;}else assert(fs.phase==8||fs.phase==12);return r.position;}
-static int RequiredFailures(int guard){return scenario.vary?(scenario.failures+guard)%6:scenario.failures;}
-static C3DVector ExpectedVector(float angle){double a=(double)angle*6.2831853071795864769;double length=sqrt((double)scenario.exitDistance*scenario.exitDistance+(double)scenario.exitZ*scenario.exitZ);double x=(double)scenario.exitDistance*fs.radius/length,z=(double)scenario.exitZ*fs.radius/length;return C3DVector((float)(x*cos(a)),(float)(x*sin(a)),(float)z);}
-bool CTCCreatureNavigation::GetNearestNavigablePosTo(const C3DVector&candidate,float radius,C3DVector&out)const{assert(this==ActiveNav&&fs.phase==13&&radius==5.0f&&fs.guard<scenario.guards&&fs.attempt<5);float angle=fs.guard*fs.step+fs.attempt*fs.step*0.2f;C3DVector v=ExpectedVector(angle);assert(Close(candidate.X,Center.X+v.X)&&Close(candidate.Y,Center.Y+v.Y)&&Close(candidate.Z,Center.Z+v.Z));++fs.nav;bool success=fs.attempt>=RequiredFailures(fs.guard);out=C3DVector(64.0f+fs.guard,128.0f+fs.attempt,2);++fs.attempt;return success;}
-void C3DVector::RotateXY(float angle){assert(fs.phase==13);if(angle==fs.step){++fs.outer;++fs.guard;fs.attempt=0;}else{assert(fs.attempt>0&&fs.attempt<5&&fabs(angle-fs.attempt*fs.step*0.2f)<0.000001);++fs.inner;}double a=(double)angle*6.2831853071795864769;float x=(float)(X*cos(a)-Y*sin(a));float y=(float)(X*sin(a)+Y*cos(a));X=x;Y=y;}
-CVillageTaskBase::CVillageTaskBase(){}CVillageTaskBase::~CVillageTaskBase(){}
-CVillageTaskSecuritySweep::CVillageTaskSecuritySweep(const C3DVector&p,float radius,const C3DVector&look,float angle):PositionToGoTo(p),RadiusAroundThePositionToStay(radius),PositionToLookTowards(look),AngleToLookTowards(angle),HasBecomeInvalid(false){assert(fs.phase==13&&fs.guard<scenario.guards&&fs.attempt==RequiredFailures(fs.guard)+1&&RequiredFailures(fs.guard)<5);assert(p.X==64+fs.guard&&p.Y==128+RequiredFailures(fs.guard)&&p.Z==2&&radius==5&&look.X==Center.X&&look.Y==Center.Y&&look.Z==Center.Z&&angle==0.25f);++fs.created;}
-CVillageTaskSecuritySweep::~CVillageTaskSecuritySweep(){++fs.destroyed;}
-C3DVector CVillageTaskSecuritySweep::GetPositionToGoTo(){return PositionToGoTo;}
-float CVillageTaskSecuritySweep::GetRadiusAroundThePositionToStay(){return RadiusAroundThePositionToStay;}
-C3DVector CVillageTaskSecuritySweep::GetPositionToLookTowards(){return PositionToLookTowards;}
-float CVillageTaskSecuritySweep::GetAngleToLookTowards(){return AngleToLookTowards;}
-EVillageTaskType CVillageTaskSecuritySweep::GetTaskType()const{return VILLAGE_TASK_SECURITY_SWEEP;}
-bool CVillageTaskSecuritySweep::IsValid()const{return !HasBecomeInvalid;}
-bool CVillageTaskSecuritySweep::IsTaskAvailable()const{return CreatureAssignedToTask.Get()==0;}
-bool CVillageTaskSecuritySweep::IsCreatureAssignedToTask(const CThing&)const{abort();}
-void CVillageTaskSecuritySweep::AssignCreatureToTask(const CThing&){abort();}
-bool CVillageTaskSecuritySweep::IsThingInvolvedWithTask(const CThing&)const{abort();}
-void CVillageTaskSecuritySweep::RemoveThingFromTask(const CThing&,bool&){abort();}
-CMainGameComponent*CMainGameComponent::PMainGameComponent=0;long CMainGameComponent::ConstantFPS=25;
-struct Context {
- CThing Owner;CThingPlayerCreature Hero;CThingAICreature Guard[4],Other,Exit;FixtureNavigation Nav;FixtureVillage Village;
- Context():Nav(Guard[0]),Village(Owner){PositionCount=0;InitThing(Owner,C3DVector(0,0,0),false);InitThing(Hero,Center,false);InitThing(Other,C3DVector(512,512,0),false);InitThing(Exit,Center+C3DVector((float)scenario.exitDistance,0,(float)scenario.exitZ),false);
-  Village.VillagePeople.push_back(CIntelligentPointer<CThingAICreature>(&Other));
-  for(int i=0;i<4;++i){InitThing(Guard[i],Center+C3DVector((float)(scenario.guardDistance+i*4),0,128),true);if(i<scenario.guards){Village.VillagePeople.push_back(CIntelligentPointer<CThingAICreature>(&Guard[i]));if(scenario.nearest)Flag(Guard[i],TCI_GUARD);ScanThings.push_back(&Guard[i]);}}
-  // InitThing clears presence; initialize the first guard's real navigation registry after it.
-  if(scenario.guards)AddNavigation(Guard[0],&Nav);
-  if(scenario.exit)Flag(Exit,scenario.exit==1?TCI_REGION_EXIT:TCI_TELEPORTER);ScanThings.push_back(&Exit);ScanThings.push_back(&Other);
-  Village.FrameStartedSecuritySweep=100;Village.InitialSecuritySweepRadius=(float)scenario.initial;Village.SecuritySweepUrgent=scenario.urgent!=0;Village.PositionPlayerWasInWhenSecuritySweepCalculated=C3DVector(-1,-2,-4);
-  ActiveHero=&Hero;ActiveVillage=&Village;ActiveNav=&Nav;
- }
- ~Context(){ScanThings.clear();}
+static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a;  printf("no answer for %s\n", s.name); exit(4); }
+static void Fill(Object* o, const char* name, const char* words, D* a) { (void)o; (void)name; (void)words; (void)a; if (!strcmp(name, "GetPControlledCreature")) { Place(o->name, 10, 20, 5); } if (!strcmp(name, "GetWorld")) Through(o); }
+static void Whose(const char* name, D self, bool known) { (void)name; (void)self; (void)known; g_shift = 0; }
+static bool Quiet(const char* name) { return strstr("", name) != 0; }
+static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a; if (!strcmp(name, "GetNearestNavigablePosTo")) { float* p = (float*)a[2]; float* q = (float*)a[0]; p[0] = q[0] + 0.5f; p[1] = q[1]; p[2] = 77; } if (!strcmp(name, "op")) Put("by %ld ", *(long*)self); if (!strncmp(name, "MakeCVillageTask", 16)) memset((void*)self, 0, Part(self)->size); }
+extern "C" D g_PMainGameComponent[16]; D g_PMainGameComponent[16];
+extern "C" D g_ConstantFPS[16]; D g_ConstantFPS[16];
+ 
+extern "C" void __fastcall Subject(D self, D edx);
+#pragma comment(linker, "/alternatename:@Subject@8=?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@8")
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@BitTest@12")
+#pragma comment(linker, "/alternatename:?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ=@GetPlayerManager@8")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@GetMainPlayer@8")
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@GetPControlledCreature@8")
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@8")
+#pragma comment(linker, "/alternatename:?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ=@PeekMyPlayer@8")
+#pragma comment(linker, "/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=@GetWorld@8")
+#pragma comment(linker, "/alternatename:?PeekWorld@CTCBase@@IBEABVCWorld@@XZ=@PeekWorld@8")
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@8")
+#pragma comment(linker, "/alternatename:?GetNearestNavigablePosTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@@Z=@GetNearestNavigablePosTo@20")
+#pragma comment(linker, "/alternatename:?RotateXY@C3DVector@@QAEXM@Z=@RotateXY@12")
+#pragma comment(linker, "/alternatename:??0CVillageTaskSecuritySweep@@QAE@ABVC3DVector@@M0M@Z=@MakeCVillageTaskSecuritySweep@24")
+#pragma comment(linker, "/alternatename:??0?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@PAVCVillageTaskSecuritySweep@@@Z=@CountTask@12")
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAEXXZ=@LetTask@8")
+#pragma comment(linker, "/alternatename:?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ=@ClassList@8")
+#pragma comment(linker, "/alternatename:??RCThingFilter_HasTC@@QBE_NABVCThing@@@Z=@op@12")
+#pragma comment(linker, "/alternatename:??RHasGuardProperty@@QBE_NV?$CIntelligentPointer@VCThingAICreature@@@@@Z=@IsGuard@16")
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@8")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetPointer@12")
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_PMainGameComponent")
+#pragma comment(linker, "/alternatename:?ConstantFPS@CMainGameComponent@@1JA=_g_ConstantFPS")
+#pragma comment(linker, "/alternatename:?GFastOneOverSqrtTable@@3PAKA=_g_GFastOneOverSqrtTable")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@8")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z=_Unused")
+struct Case { const char* answers; int set; const char* log; const char* ends[2]; };
+static const Case g_cases[] = {
+    { "GetFrame=200;op=1", 2, "count_if=2 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(16.2286949 28.304924 5.62286949,5,? ? ?) MakeCVillageTaskSecuritySweep(16.7286949 28.304924 77,5,10 20 5,0.25) let go *1 "
+     "turn 0.500 navigation.GetNearestNavigablePosTo(3.77130604 11.695075 5.62286949,5,16.7286949 28.304924 77) MakeCVillageTaskSecuritySweep(4.27130604 11.695075 77,5,10 20 "
+     "5,0.25) let go *1 turn 0.500 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> <0 0 0 0 0 0 0 0 0 0 0 0 0> kept "
+     "13 pointers 4 ", { "", "" } }, // two guards, the circle is still wide; the second is asked for the exit first
+    { "GetFrame=900;op=1", 3, "count_if=3 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(11.1978254 21.5971012 5.11978245,5,? ? ?) MakeCVillageTaskSecuritySweep(11.6978254 21.5971012 77,5,10 20 5,0.25) let go "
+     "*1 turn 0.333 navigation.GetNearestNavigablePosTo(8.01795673 20.2387962 5.11978245,5,11.6978254 21.5971012 77) MakeCVillageTaskSecuritySweep(8.51795673 20.2387962 "
+     "77,5,10 20 5,0.25) let go *1 turn 0.333 navigation.GetNearestNavigablePosTo(10.7842178 18.1641026 5.11978245,5,8.51795673 20.2387962 77) "
+     "MakeCVillageTaskSecuritySweep(11.2842178 18.1641026 77,5,10 20 5,0.25) let go *1 turn 0.333 people static,farmer static,guard static,second guard static,third guard "
+     "tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> <0 0 0 0 0 0 0 0 0 0 0 0 0> <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 15 pointers 4 ", { "", "" } }, // three guards later
+    { "GetFrame=200;op=1;GetNearestNavigablePosTo=0,0,1,0", 2, "count_if=2 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(16.2286949 28.304924 5.62286949,5,? ? ?) turn 0.100 navigation.GetNearestNavigablePosTo(10.1576071 30.3799591 "
+     "5.62286949,5,16.7286949 28.304924 77) turn 0.200 navigation.GetNearestNavigablePosTo(4.02631903 28.4902039 5.62286949,5,10.6576071 30.3799591 77) "
+     "MakeCVillageTaskSecuritySweep(4.52631903 28.4902039 77,5,10 20 5,0.25) let go *1 turn 0.500 navigation.GetNearestNavigablePosTo(3.77130604 11.695075 "
+     "5.62286949,5,4.52631903 28.4902039 77) turn 0.100 navigation.GetNearestNavigablePosTo(9.84239292 9.62003994 5.62286949,5,4.27130604 11.695075 77) turn 0.200 "
+     "navigation.GetNearestNavigablePosTo(15.9736805 11.5097971 5.62286949,5,10.3423929 9.62003994 77) turn 0.300 navigation.GetNearestNavigablePosTo(19.8232269 16.6425247 "
+     "5.62286949,5,16.4736805 11.5097971 77) turn 0.400 navigation.GetNearestNavigablePosTo(19.9206314 23.0576916 5.62286949,5,20.3232269 16.6425247 77) turn 0.500 people "
+     "static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 11 pointers 4 ", { "", "" } }, // the first place is found at the third attempt, the second at none
+    { "GetFrame=200;op=1;radius=60;exit=14", 1, "count_if=1 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "{this+b8=41.7994995f} one.GetPos() navigation.GetNearestNavigablePosTo(13.9889011 59.8890038 7.99167538,5,? ? ?) MakeCVillageTaskSecuritySweep(14.4889011 59.8890038 "
+     "77,5,10 20 5,0.25) let go *1 turn 1.000 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 11 pointers 4 ", { "", "" } }, // the exit is nearer than the circle
+    { "GetFrame=200;op=1", 18, "count_if=2 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(11.1978254 21.5971012 5.11978245,5,? ? ?) MakeCVillageTaskSecuritySweep(11.6978254 21.5971012 77,5,10 20 5,0.25) let go "
+     "*1 turn 0.500 navigation.GetNearestNavigablePosTo(8.80217457 18.4028988 5.11978245,5,11.6978254 21.5971012 77) MakeCVillageTaskSecuritySweep(9.30217457 18.4028988 "
+     "77,5,10 20 5,0.25) let go *1 turn 0.500 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> <0 0 0 0 0 0 0 0 0 0 0 "
+     "0 0> kept 13 pointers 4 ", { "", "" } }, // the sweep is urgent
+    { "GetFrame=200;op=0", 2, "count_if=2 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 op(two) "
+     "by 221 op(two) by 100 op(three) by 221 op(three) by 100 people static,farmer static,guard static,second guard static,third guard tasks kept 9 pointers 4 ", { "", "" } }, // no exit
+    { "GetFrame=200;op=0,0,0,1,0", 1, "count_if=1 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 op(two) "
+     "by 221 op(two) by 100 op(three) by 221 op(three) by 100 PeekWorld() GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 op(three) by 180 "
+     "other kind.GetPos() navigation.GetNearestNavigablePosTo(17.5498428 27.152483 5,5,? ? ?) MakeCVillageTaskSecuritySweep(18.0498428 27.152483 77,5,10 20 5,0.25) let go *1 "
+     "turn 1.000 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 11 pointers 4 ", { "", "" } }, // an exit by the second filter, no guard near
+    { "GetFrame=200", 0, "count_if=0 ~farmer ~guard ~second guard ~third guard people static,farmer static,guard static,second guard static,third guard tasks kept 9 pointers 4 ", { "", "" } }, // no guards
+    { "GetFrame=200;GetPControlledCreature=0", 1, "count_if=1 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() people static,farmer static,guard "
+     "static,second guard static,third guard tasks kept 9 pointers 4 ", { "", "" } }, // no hero
+    { "GetFrame=200;op=1;third=10;third y=70.1", 2, "count_if=2 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 "
+     "one.GetPos() other kind.GetPos() op(two) by 221 op(two) by 100 one.GetPos() two.GetPos() op(three) by 221 op(three) by 100 one.GetPos() three.GetPos() PeekWorld() "
+     "GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 one.GetPos() two.GetPos() op(three) by 180 one.GetPos() three.GetPos() one.GetPos() "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(16.2286949 28.304924 5.62286949,5,? ? ?) MakeCVillageTaskSecuritySweep(16.7286949 28.304924 77,5,10 20 5,0.25) let go *1 "
+     "turn 0.500 navigation.GetNearestNavigablePosTo(3.77130604 11.695075 5.62286949,5,16.7286949 28.304924 77) MakeCVillageTaskSecuritySweep(4.27130604 11.695075 77,5,10 20 "
+     "5,0.25) let go *1 turn 0.500 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> <0 0 0 0 0 0 0 0 0 0 0 0 0> kept "
+     "13 pointers 4 ", { "", "" } }, // two exits nearly as far: the height decides
+    { "GetFrame=200;op=1,1,0;radius=80", 1, "count_if=1 ~farmer ~guard GetPlayerManager() GetPlayerManager.GetMainPlayer() GetPlayerManager.GetMainPlayer.GetPControlledCreature() "
+     "GetPlayerManager.GetMainPlayer.GetPControlledCreature.GetPos() {this+14=10f} {this+18=20f} {this+1c=5f} game's+24.PeekMyPlayer() "
+     "game's.PeekMyPlayer.GetPControlledCreature() GetWorld() GetWorld's+20.PeekClassList() op(one) by 221 op(one) by 100 op(other kind) by 221 op(other kind) by 100 op(two) "
+     "by 221 op(two) by 100 op(three) by 221 op(three) by 100 PeekWorld() GetFrame() GetWorld() GetWorld's+20.PeekClassList() op(one) by 180 op(two) by 180 op(three) by 180 "
+     "one.GetPos() navigation.GetNearestNavigablePosTo(33.9565163 51.9420242 7.39565182,5,? ? ?) MakeCVillageTaskSecuritySweep(34.4565163 51.9420242 77,5,10 20 5,0.25) let go "
+     "*1 turn 1.000 people static,farmer static,guard static,second guard static,third guard tasks <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 11 pointers 4 ", { "", "" } }, // the exit is inside the circle, and no guard is near
 };
-static void RunCase(){assert(Tokens.empty()&&ScanThings.empty());int beforeBorn=born,beforeDied=died,beforeTB=tokensBorn,beforeTD=tokensDied;memset(&fs,0,sizeof fs);int expectedTasks=0,expectedNav=0,expectedInner=0;
- {Context c;float initial=(float)scenario.initial;bool active=scenario.guards&&scenario.player&&scenario.exit;
-  if(active){float r=initial-(float)scenario.elapsed*0.4f;if(scenario.nearest&&r>scenario.guardDistance){initial-=r-scenario.guardDistance;r=(float)scenario.guardDistance;}if(scenario.urgent||r<2)r=2;if(scenario.exitDistance<r)r=(float)scenario.exitDistance*0.8f;fs.radius=r;fs.step=1.0f/scenario.guards;
-   for(int i=0;i<scenario.guards;++i){int f=RequiredFailures(i);if(f<5)++expectedTasks;expectedNav+=f<5?f+1:5;expectedInner+=f<5?f:4;}
-  }
-  c.Village.CalculateSecuritySweepTasks();
-  assert(fs.predicate==(scenario.guards?scenario.guards+3:2));assert(fs.controlled==(scenario.guards?(scenario.player?2:1):0));assert(fs.lists==(scenario.guards&&scenario.player?(scenario.exit?2:1):0));
-  assert(fs.nav==expectedNav&&fs.inner==expectedInner&&fs.outer==(active?scenario.guards:0)&&fs.created==expectedTasks&&fs.destroyed==0);assert(c.Village.InitialSecuritySweepRadius==initial);C3DVector snapshot=c.Village.PositionPlayerWasInWhenSecuritySweepCalculated;assert(snapshot.X==(scenario.guards&&scenario.player?Center.X:-1)&&snapshot.Y==(scenario.guards&&scenario.player?Center.Y:-2)&&snapshot.Z==(scenario.guards&&scenario.player?Center.Z:-4));
-  int tasks=0;std::list<CCountedPointer<CVillageTaskSecuritySweep> >::iterator it=c.Village.SecuritySweepTasks.begin();for(int i=0;i<scenario.guards;++i)if(active&&RequiredFailures(i)<5){assert(it!=c.Village.SecuritySweepTasks.end());CVillageTaskSecuritySweep*p=it->Get();C3DVector pos=p->GetPositionToGoTo(),look=p->GetPositionToLookTowards();assert(pos.X==64+i&&pos.Y==128+RequiredFailures(i)&&pos.Z==2&&look.X==Center.X&&look.Y==Center.Y&&look.Z==Center.Z&&p->GetRadiusAroundThePositionToStay()==5&&p->GetAngleToLookTowards()==0.25f&&p->GetTaskType()==VILLAGE_TASK_SECURITY_SWEEP&&p->IsValid()&&p->IsTaskAvailable());assert(it->GetReferenceCount()==1);++it;++tasks;}assert(it==c.Village.SecuritySweepTasks.end()&&tasks==expectedTasks);
- }assert(fs.destroyed==expectedTasks&&Tokens.empty()&&born-beforeBorn==died-beforeDied&&tokensBorn-beforeTB==tokensDied-beforeTD&&!strings);
+// The same cases when one call of new finds no memory: { case, number of the call, characters that stay at the start and at the end of the log, what stands between them }.
+struct Lack { int at, call, head, tail; const char* log; };
+static const Lack g_lacks[] = {
+    { 0, 1, 842, 12, "turn 0.500 navigation.GetNearestNavigablePosTo(3.77130604 11.695075 5.62286949,5,16.7286949 28.304924 77) MakeCVillageTaskSecuritySweep(4.27130604 11.695075 77,5,10 20 "
+     "5,0.25) let go *1 turn 0.500 people static,farmer static,guard static,second guard static,third guard tasks 0 <0 0 0 0 0 0 0 0 0 0 0 0 0> kept 11" },
+};
+static void Run(const Case& c)
+{
+    g_len = 0; g_log[0] = 0; g_lives = 0; g_count = 0; g_used = 0; g_top = 0; g_piece = 0; g_answers = c.answers; memset(g_asked, 0, sizeof g_asked); g_new = 0; g_ends[0] = 0; int set = c.set; (void)set;
+    D self = (D)Make("this", 0x400)->at; (void)self; 
+    Everybody(0x1f); SqrtTable(); Object* game = Make("game", 0x200); Through(game); g_PMainGameComponent[0] = (D)game->at; g_ConstantFPS[0] = 25; FIELD(self, 0x10, long) = 100; FIELD(self, 0xb4, char) = (char)(set >> 4 & 1); FIELD(self, 0xb8, float) = (float)Answer("radius", 12);
+    RingHead(self + 0x2c); static const char* names[] = { "farmer", "guard", "second guard", "third guard" }; for (int k = 0; k < 4; ++k) { Object* o = Make(names[k], 0x240); FIELD(o->at, 0x90, char) = (char)(k && k <= (set & 15)); Pointer(RingAdd(self + 0x2c, 16) + 2, (D)o->at); if (k == 1) Has(o, 7, "navigation"); } RingHead(self + 0x5c);
+    Place("hero", 10, 20, 5); Place("one", (float)Answer("exit", 40), 60, 8); Place("other kind", 200, 200, 5); Place("two", 100, 90, 5); Place("three", (float)Answer("third", 10), (float)Answer("third y", 200), 0);
+    for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
+    g_inside = true; Dirty(); Subject(self, 0); g_inside = false; Look(); EndRing(self + 0x2c, "people", 2); EndRing(self + 0x5c, "tasks", 1); Give((void*)0); Rest(); Put("pointers %d ", g_pointers); g_pointers = 0;
+    CHECK(g_lives == 0); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
+    for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && *(long*)(g_objects[i].at + 4) != g_others) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
-int main(){for(unsigned i=0;i<128;++i){unsigned int bits=(i|0x1f80u)<<17;float value;memcpy(&value,&bits,4);float inverse=(float)(1.0/sqrt((double)value));memcpy(&bits,&inverse,4);GFastOneOverSqrtTable[i]=((bits+0x2000u)>>15)&0xffu;}GFastOneOverSqrtTable[64]=255;CGame game;Game=&game;CGameDefinitionManager definitions;Definitions=&definitions;CMainGameComponentInit ci;CMainGameComponent component(game,ci);Component=&component;CMainGameComponent::PMainGameComponent=&component;CPlayerManager players(component,definitions);Players=&players;CPlayer player;ActivePlayer=&player;CNavigatorManager navigation;Navigation=&navigation;WorldInit.Component=&component;WorldInit.PlayerManager=&players;WorldInit.DefinitionManager=&definitions;component.PWorld.reset(new CWorld(WorldInit));ActiveWorld=component.PWorld.get();unsigned long seed=1;ActiveWorld->PThingManager.reset(new CThingManager(component,definitions,*ActiveWorld,players,navigation,&seed,0,0,0));ActiveWorld->PThingSearchTools.reset(new CThingSearchTools(*ActiveWorld->PThingManager,*ActiveWorld->PWorldMap));unsigned cases=0;
- const int guards[]={1,2,4};const int initials[]={4,8,16};const int distances[]={1,4,16};const int exits[]={2,8,32};const int failures[]={0,1,4,5};
- for(int g=0;g<3;++g)for(int urgency=0;urgency<2;++urgency)for(int initial=0;initial<3;++initial)for(int elapsed=0;elapsed<3;++elapsed)for(int partial=0;partial<2;++partial)for(int nearest=0;nearest<2;++nearest)for(int distance=0;distance<3;++distance)for(int exit=0;exit<3;++exit)for(int z=0;z<2;++z)for(int fail=0;fail<4;++fail)for(int vary=0;vary<2;++vary){scenario.guards=guards[g];scenario.player=1;scenario.exit=1+(exit&1);scenario.nearest=nearest;scenario.urgent=urgency;scenario.initial=initials[initial];scenario.elapsed=elapsed*5;scenario.partial=partial*24;scenario.guardDistance=distances[distance];scenario.exitDistance=exits[exit];scenario.exitZ=z*8;scenario.failures=failures[fail];scenario.vary=vary;RunCase();++cases;}
- for(int guard=0;guard<2;++guard)for(int player=0;player<2;++player)for(int exit=0;exit<2;++exit){scenario.guards=guard;scenario.player=player;scenario.exit=exit;scenario.nearest=0;scenario.urgent=0;scenario.initial=8;scenario.elapsed=0;scenario.partial=0;scenario.guardDistance=4;scenario.exitDistance=8;scenario.exitZ=0;scenario.failures=0;scenario.vary=0;RunCase();++cases;}
- assert(cases==31112);puts("00659800_TEST PASS");return 0;}
+int main()
+{
+    int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
+
+    for (i = 0; i < (int)(sizeof g_cases / sizeof *g_cases); ++i) {
+        for (int run = 0; run < 3; ++run) {
+            g_others = run ? 1 - run : 5;
+            Run(g_cases[i]);
+            if (strcmp(g_log, g_cases[i].log)) { ++g_fails; printf("case %d ran\n%s\nexpected\n%s\n", i, g_log, g_cases[i].log); }
+            if (strcmp(g_ends, run ? g_cases[i].ends[run - 1] : "")) { ++g_fails; printf("case %d run %d ends %s\n", i, run, g_ends); }
+        }
+    }
+    g_others = 5;
+    for (i = 0; i < (int)(sizeof g_lacks / sizeof *g_lacks); ++i) {
+        const Lack& l = g_lacks[i]; const char* whole = g_cases[l.at].log; int n = (int)strlen(l.log);
+        g_lack = l.call; Run(g_cases[l.at]); g_lack = 0;
+        if (g_len != l.head + n + l.tail || memcmp(g_log, whole, l.head) || memcmp(g_log + l.head, l.log, n) || strcmp(g_log + l.head + n, whole + strlen(whole) - l.tail)) { ++g_fails; printf("case %d without memory for call %d ran\n%s\n", l.at, l.call, g_log); }
+    }
+    if (g_fails) { printf("00659800 FAIL\n"); return 1; }
+    printf("00659800_TEST PASS\n");
+    return 0;
+}

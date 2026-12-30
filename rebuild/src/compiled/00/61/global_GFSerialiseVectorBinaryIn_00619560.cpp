@@ -5,7 +5,7 @@
 //   resize ?resize@?$vector@VCUIRegionInfo@CTCInventoryMap@@...@QAEXIABV34@@Z 0x006190C0 and the CTCInventoryMap::UIRegionsInfo transfer
 //   caller 0x006197D0 fix T. The catalog label GFSerialiseVectorBinaryIn<CBrainUpdateZone> is propagated (wrong).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (the count's slow path), vector<CUIRegionInfo>::resize(n, const T&)
-//   0x006190C0 (out of line: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), CPersistTraits<CTCInventoryMap::CUIRegionInfo>::
+//   0x006190C0 (out of line: FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY), CPersistTraits<CTCInventoryMap::CUIRegionInfo>::
 //   TransferBinaryIn(CMemoryDataInputStream&, CUIRegionInfo&) 0x00614DA0 (FableWin.pdb spelling, QAEXAAV...).
 // Shape: `long count = stream.ReadSLONG(); CPersistTraits<T> traits; out.resize(count, traits.DefaultVal); for (...)
 //   traits.TransferBinaryIn(stream, out[i]);` -- the resize default IS the traits object's DefaultVal (Ego_r.pdb
@@ -14,7 +14,7 @@
 //   TransferBinaryIn `this` (`lea ecx,[esp+1Ch]` after two pushes, 0x006195FD). The October drafts passed a separate T() temporary
 //   to resize and an empty traits object, which the frame packer put on the count word (`[esp+18h]`); the inline count read is the
 //   shared CDataInputStream::ReadSLONG (bounds-checked chunk copy, ReadWithSrcChunkOverflow slow path).
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS

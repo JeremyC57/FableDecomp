@@ -7034,7 +7034,7 @@ address	symbol	status	leaf_given
 0066073c	??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z	RELOCATION_MATCH	??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z
 006607fd	?GetInterface_0x7@CThingComponents_006607fd@@QAE_NPAPAVCTCBase@@@Z	RELOCATION_MATCH	GetInterface_0x7
 00660848	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z	RELOCATION_MATCH	??$PeekTC@$$CBVCTCCrateStack@@@CThing@@QBE_NPAPBVCTCCrateStack@@@Z
-00660dd8	?GetInterface_0x23@CThingComponents_00660dd8@@QAE_NPAPAVCTCBase@@@Z	RELOCATION_MATCH	GetInterface_0x23
+00660dd8	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	RELOCATION_MATCH	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
 00660e23	??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z	RELOCATION_MATCH	??$GetTC@VCTCVolumeContainmentTracker@@@CThing@@QAE_NPAPAVCTCVolumeContainmentTracker@@@Z
 00660e6e	??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z	RELOCATION_MATCH	??$GetTC@VCTCTrespassable@@@CThing@@QAE_NPAPAVCTCTrespassable@@@Z
 00660eba	??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z	RELOCATION_MATCH	??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NPAPAVCTCFineDialogue@@@Z
@@ -36553,3 +36553,6 @@ address	symbol	status	leaf_given
 00a03870	?Clear@CScopedMemoryHandle@@QAEXXZ	RELOCATION_MATCH	?Clear@CScopedMemoryHandle@@QAEXXZ
 00a7ef90	??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z	RELOCATION_MATCH	??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z
 00a8d190	??1CScopedMemoryHandle@@QAE@XZ	RELOCATION_MATCH	??1CScopedMemoryHandle@@QAE@XZ
+005c1121	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z	RELOCATION_MATCH	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+0079a610	?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ	RELOCATION_MATCH	?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ
+007e2780	?Reset@CTCFineDialogue@@QAEXXZ	RELOCATION_MATCH	?Reset@CTCFineDialogue@@QAEXXZ

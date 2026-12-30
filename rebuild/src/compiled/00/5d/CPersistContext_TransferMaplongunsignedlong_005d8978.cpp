@@ -17,14 +17,13 @@
 //   - the generic CPersistTraits<T>::TransferOut body visible (FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT; still called out of line):
 //     VC7.1 then knows the save loop's empty key and value traits are never read and homes both in the dead map slot [ebp+0Ch]
 //     (0x005D8C23 / 0x005D8C40); declaration-only gives the key traits its own frame word (754 v 754, one operand);
-//   - map::erase(const key_type&) with its STLport body visible (FABLE_RETAIL_STLP_TREE_ERASE_KEY), called out of line.
+//   - map::erase(const key_type&) with its STLport body visible (FABLE_RETAIL_STLP_TREE_ERASE_KEY over _TREE_BOUNDS_OUTOFLINE), called out of line.
 //   The text load needs no map::find: the old entry would only seed the value the long traits then overwrite.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CPARSEDITEM
 #define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CSTRINGPARSER_DTOR_OUTOFLINE   // ~CStringParser 0x004047A0 is called; its member ~_List_base 0x004046B0 is speed code
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
 #define FABLE_RETAIL_CPERSISTCONTEXT_SETASFOUNDITEM
@@ -32,10 +31,13 @@
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // erase(const key_type&) 0x005D8730, equal_range 0x005D8676, erase(first, last) 0x005D8561: the texts of their rows
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22   // _M_lower_bound 0x005D84F2 / _M_upper_bound 0x005D8446 visible: the key is only read (declared only, the row differs at +5)
 #define FABLE_RETAIL_STLP_TREE_ERASE
 #define FABLE_RETAIL_STLP_TREE_ERASE_KEY
 #define FABLE_RETAIL_STLP_TREE_POSTINC
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE   // 0x005D8730 as in Fable.exe
 #include <string.h>
 #include "fable_string.h"
 #include "stlport/fable_map.h"
@@ -43,6 +45,15 @@
 #include "engine/CPersistContext.h"
 #include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
+// CPersistTraits<long>::TransferOut 0x005CC6C0 is the speed form of the generic body (30 bytes, no frame).
+template<> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
+{
+    long longValue = value;
+    CPersistTraitsSLONG::TransferOut(context, out, longValue);
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 
 template<> void CPersistContext::TransferMap<long,unsigned long>(const char* name, std::map<unsigned long,long>& map, const long& defaultValue)
 {

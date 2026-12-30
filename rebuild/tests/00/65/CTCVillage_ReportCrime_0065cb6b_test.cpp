@@ -1,265 +1,325 @@
-// Behaviour test for 0x0065CB6B CTCVillage::ReportCrime(long): the row's defines, includes and body verbatim over the shared headers,
-// run on zeroed object images. Doubles: bitset::test (bit table), CVectorMap::LowerBound (pair table), PeekMyPlayer /
-// GetPControlledCreature, the deed-log calls (SetVillageForCrimes, SetCrimeDeedReportedToVillage, GetDeedFromHandle, PeekPDeedEffectsDef,
-// FindCriminalDeed), GetPlayerManager / GetMainPlayer, GetPItem, UpdateScoreForActivity, RemoveCrime and the set<long> insert_unique;
-// the set's find walks a real one-node STLport tree. Cases: no player (handle kept / -1), no deed, fine -1 / 0 / 50 with and without
-// hero stats, murder with each related crime found or not, assault / GBH with no murder, with a reported murder, with an unreported
-// murder (recursive report), and the other deed types; negative non-sentinel values (-2, -3, -4, -5, -7) at every `!= -1` test.
+// Behaviour test of 0x0065CB6B, run on the object of the row: a reported crime is told to the log, costs its fine and counts; a murder makes the village an enemy and swallows the lesser crimes against the same victim, and a lesser crime after the murder is not kept
+// Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
+// piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
+#define ROW "0065cb6b"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-#include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CMAINGAMECOMPONENT
-#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
-#define FABLE_RETAIL_CWORLD
-#define FABLE_RETAIL_PLAYER
-#define FABLE_RETAIL_CTCHEROSTATS
-#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
-#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
-#define FABLE_RETAIL_CTCHEROSTATS_CRIMECOUNTS
-#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
-#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_DEEDS
-#define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG_CRIMES
-#define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF
-#define FABLE_RETAIL_STLP_SET
-#define FABLE_RETAIL_STLP_TREE_CONSTFIND
-#define FABLE_RETAIL_CTCVILLAGE
-#define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
-#define FABLE_RETAIL_CTCVILLAGE_CRIMES
-#define FABLE_RETAIL_CTCVILLAGE_WITNESSEDCRIME
-#include "fable_string.h"
-#include "engine/ETCInterfaceType.h"
-#include "engine/CThing.h"
-#include "engine/CTCBase.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CMainGameComponent.h"
-#include "engine/CWorld.h"
-#include "engine/CPlayer.h"
-#include "engine/CThingPlayerCreature.h"
-#include "engine/CPlayerManager.h"
-#include "engine/CTCHeroStats.h"
-#include "engine/CTCHeroOnlineScoreboard.h"
-#include "engine/CTCHeroOpinionDeedLog.h"
-#include "engine/COpinionDeed.h"
-#include "engine/COpinionDeedEffectsDef.h"
-#include "engine/CTCVillage.h"
+#include <stdarg.h>
+typedef unsigned long D;
+#define FIELD(base, offset, type) (*(type*)((char*)(base) + (offset)))
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("%s line %d: %s after %s\n", ROW, __LINE__, #c, g_log + (g_len > 300 ? g_len - 300 : 0)); } } while (0)
 
-static int g_bad=0;
-static void check(bool ok, int line) { if (!ok) { printf("check failed line %d\n", line); ++g_bad; } }
-static long g_ins[8]; static int n_ins;
-typedef std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> > TCrimeTree;
-template<> std::pair<TCrimeTree::iterator,bool> TCrimeTree::insert_unique(const long& v)
-{ g_ins[n_ins++]=v; return std::pair<TCrimeTree::iterator,bool>(TCrimeTree::iterator(this->_M_header._M_data),true); }
+// The log: one word per call that leaves the function, with its arguments; what was written into a watched object since the last call stands before it.
+static char g_log[60000]; static int g_len;
+static void Put(const char* form, ...) { char b[600]; va_list a; va_start(a, form); int n = _vsnprintf(b, sizeof b - 1, form, a); va_end(a); b[sizeof b - 1] = 0; if (n < 0) n = (int)strlen(b); for (char* c = b; *c; ++c) if (*c == '\n') *c = '/'; else if (*c == '\r') *c = '^'; if (g_len + n < (int)sizeof g_log) { memcpy(g_log + g_len, b, n + 1); g_len += n; } }
 
-void CTCVillage::ReportCrime(long deed_handle)
+// Watched objects. A counted one has its reference count at +4: that is not logged, it has to be the old one at the end. In the first run others hold five references
+// beside those that the function gets; in the second nobody does, so the count starts at 1 and the last release has to end the object (g_ends: name and place in the log).
+// In the third the count is one short: there the release of a copy has to end the object although one other place holds it.
+static long g_others; static char g_ends[3000];
+struct Object { char name[72]; char* at; int size; char* old; bool counted; };
+static Object g_objects[400]; static int g_count; static char g_space[900000]; static int g_used;
+static Object* Find(D p) { for (int i = g_count; i--; ) if (p >= (D)g_objects[i].at && p < (D)g_objects[i].at + g_objects[i].size) return &g_objects[i]; return 0; }
+static Object* Named(const char* name) { for (int i = 0; i < g_count; ++i) if (!strcmp(g_objects[i].name, name)) return &g_objects[i]; return 0; }
+static Object* Make(const char* name, int size, void** table = 0, bool counted = false)
 {
-    CThingPlayerCreature* player = CMainGameComponent::Get()->PeekWorld().PeekMyPlayer()->GetPControlledCreature();
-    if (player) {
-        CTCHeroOpinionDeedLog* ptc_deed_log;
-        player->GetTC(&ptc_deed_log);
-        ptc_deed_log->SetVillageForCrimes(GetParentThing());
-        ptc_deed_log->SetCrimeDeedReportedToVillage(deed_handle);
-        {
-            const COpinionDeed* deed = ptc_deed_log->GetDeedFromHandle(deed_handle);
-            if (deed) {
-                CDefPointer<const COpinionDeedEffectsDef> pdeed_effects_def = ptc_deed_log->PeekPDeedEffectsDef(deed->DeedType);
-                long cur_fine_amount = pdeed_effects_def->CrimeFineAmount;
-                if (cur_fine_amount != -1) {
-                    CTCHeroStats* HeroStats;
-                    if (player->GetTC(&HeroStats)) {
-                        HeroStats->SetNumberOfCrimes(HeroStats->GetNumberOfCrimes() + 1);
-                        HeroStats->SetTotalFine(HeroStats->GetTotalFine() + cur_fine_amount);
-                        CTCHeroOnlineScoreboard* ptc_hero_scoreboard;
-                        GetPlayerManager().GetMainPlayer().GetPPlayerCharacter()->GetTC(&ptc_hero_scoreboard);
-                        ptc_hero_scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x23, (float)HeroStats->GetTotalFine(), false);
-                        ptc_hero_scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0x22, (float)HeroStats->GetNumberOfCrimes(), false);
-                    }
-                }
-                if (deed->DeedType == OPINION_DEED_TYPE_CRIME_MURDER) {
-                    CTCHeroStats* ptc_hero_stats;
-                    IsEnemyBecauseOfCrime = true;
-                    long old_crime = ptc_deed_log->FindCriminalDeed(OPINION_DEED_TYPE_CRIME_ASSAULT, deed->PTarget.Get());
-                    if (old_crime != -1)
-                        RemoveCrime(old_crime);
-                    old_crime = ptc_deed_log->FindCriminalDeed(OPINION_DEED_TYPE_CRIME_GBH, deed->PTarget.Get());
-                    if (old_crime != -1)
-                        RemoveCrime(old_crime);
-                    player->GetTC(&ptc_hero_stats);
-                    ptc_hero_stats->SetNumberOfCrimesOfMurder(ptc_hero_stats->GetNumberOfCrimesOfMurder() + 1);
-                    CTCHeroOnlineScoreboard* ptc_hero_scoreboard;
-                    player->GetTC(&ptc_hero_scoreboard);
-                    ptc_hero_scoreboard->UpdateScoreForActivity((CTCHeroOnlineScoreboard::EOnlineScoreboardActivity)0, (float)ptc_hero_stats->GetNumberOfCrimesOfMurder(), false);
-                } else if (deed->DeedType == OPINION_DEED_TYPE_CRIME_ASSAULT || deed->DeedType == OPINION_DEED_TYPE_CRIME_GBH) {
-                    long old_crime = ptc_deed_log->FindCriminalDeed(OPINION_DEED_TYPE_CRIME_MURDER, deed->PTarget.Get());
-                    if (old_crime != -1) {
-                        if (PlayersCrimes.find(old_crime) == PlayersCrimes.end())
-                            ReportCrime(old_crime);
-                        RemoveCrime(deed_handle);
-                        deed_handle = -1;
-                    }
-                }
-            }
+    Object* o = &g_objects[g_count++]; CHECK(g_count < 400 && g_used + 2 * size < (int)sizeof g_space); strncpy(o->name, name, 71); o->name[71] = 0; o->size = size; o->at = g_space + g_used; o->old = o->at + size; g_used += 2 * size;
+    memset(o->at, 0, 2 * size); if (table) *(void***)o->at = table; o->counted = counted; if (counted) *(long*)(o->at + 4) = g_others; return o;
+}
+static void Known(Object* o) { memcpy(o->old, o->at, o->size); }
+
+// Memory: never given out twice, so nothing freed is read; everything has to be given back once.
+static char g_heap[400000]; static unsigned g_top; struct Piece { char* at; unsigned size; bool live; }; static Piece g_pieces[3000]; static int g_piece; static bool g_inside;
+static void* Take(unsigned size) { CHECK(!(size & 3)); Piece& p = g_pieces[g_piece++]; p.at = g_heap + g_top; p.size = size; p.live = true; g_top += (size + 15) & ~15u; CHECK(g_top < sizeof g_heap && g_piece < 3000); memset(p.at, 0x5a, size); return p.at; }
+static Piece* Part(D a) { for (int i = g_piece; i--; ) if (a >= (D)g_pieces[i].at && a < (D)g_pieces[i].at + g_pieces[i].size) return &g_pieces[i]; return 0; }
+static void Give(void* a) { if (!a) return; Piece* p = Part((D)a); if (!p || p->at != a || !p->live) { CHECK(!"gives back what is not there"); return; } p->live = false; }
+extern "C" void* __cdecl malloc(unsigned size) { static char own[100000]; static unsigned at; if (g_inside) return Take(size); void* p = own + at; at += (size + 15) & ~15u; return at < sizeof own ? p : 0; }
+extern "C" void __cdecl free(void* p) { if (g_inside) Give(p); }
+static int g_new, g_lack;   // the call of new with this number finds no memory
+void* __cdecl operator new(unsigned size) { if (g_inside && ++g_new == g_lack) return 0; return Take(size); }
+void __cdecl operator delete(void* p) { Give(p); }
+
+// Texts: a string object holds the address of a plain text of the test; made and ended once.
+static const void* g_live[600]; static int g_lives;
+static const char* Keep(const char* a) { static char pool[200000]; static int at; for (int i = 0; i < at; i += (int)strlen(pool + i) + 1) if (!strcmp(pool + i, a)) return pool + i; char* p = pool + at; strcpy(p, a); at += (int)strlen(p) + 1; CHECK(at < 199000); return p; }
+static D Word(const char* text) { return (D)Keep(text); }
+static int Lives(const void* p) { for (int i = 0; i < g_lives; ++i) if (g_live[i] == p) return i; return -1; }
+static void NewText(D s, const char* text) { CHECK(Lives((void*)s) < 0); *(D*)s = Word(text); g_live[g_lives++] = (void*)s; }
+static void EndText(D s) { int i = Lives((void*)s); if (i < 0) { CHECK(!"ends a text that is not there"); return; } g_live[i] = g_live[--g_lives]; }
+static const char* Text(D s) { const char* t = *(const char**)s; return t ? t : ""; }
+
+// What the outside answers: "Name=1,0,2" gives the answers in turn, the last one stays.
+static const char* g_answers; static int g_asked[60];
+static double Answer(const char* name, double usual)
+{
+    const char* p = g_answers; int n = (int)strlen(name), k = 0;
+    for (; p && *p; ++k) {
+        const char* e = strchr(p, ';');
+        if (!strncmp(p, name, n) && p[n] == '=') { p += n; for (int i = g_asked[k]++; ; --i) { ++p; const char* c = strpbrk(p, ",;"); if (i <= 0 || !c || *c == ';') return atof(p); p = c; } }
+        p = e ? e + 1 : 0;
+    }
+    return usual;
+}
+
+// One value of memory as text: an object of the test by name, a piece of memory with what it holds, a number, or a float.
+static void Value(D v, int depth); static void Real(float f);
+static void Inside(char* at, int size, int depth) { Put("<"); for (int i = 0; i + 4 <= size; i += 4) { D v = *(D*)(at + i); if (i) Put(" "); if ((v == 0x5a5a5a5a || v == 0xa5a5a5a5)) Put("?"); else if (depth <= 0) Put("."); else Value(v, depth - 1); } Put(">"); }
+static void* g_bare[2];   // the table that the constructor of a base class writes: the function has to write its own after it
+static void Value(D v, int depth)
+{
+    if (v == (D)g_bare) { Put("bare"); return; } if (v == 0x5a5a5a5a || v == 0xa5a5a5a5) { Put("?"); return; }
+    Object* o = Find(v); if (o) { Put(v == (D)o->at ? "%s" : "%s+%lx", o->name, v - (D)o->at); return; }
+    Piece* p = Part(v); if (p) { if (v != (D)p->at) Put("+%lx of ", v - (D)p->at); if (!p->live) Put("gone"); else if (depth > 0) Inside(p->at, (int)p->size, depth); else Put("mem"); return; }
+    if (v < 0x10000 || v > 0xffff0000) { Put("%ld", (long)v); return; }
+    if (v >= 0x400000 && v < 0x2000000) { Put("static"); return; }
+    if ((v & 0x7f800000) >= 0x30000000 && (v & 0x7f800000) <= 0x50000000) { Real(*(float*)&v); Put("f"); return; }
+    Put("%08lx", v);
+}
+static void Look()
+{
+    for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (!memcmp(o->at, o->old, o->size)) continue; for (int k = 0; k + 4 <= o->size; k += 4) if (memcmp(o->at + k, o->old + k, 4)) { if (o->counted && k == 4) continue;
+#ifdef OWN_NAMES
+        if ((o->size == 0x400 && (k == 0x24 || k == 0x28) && strcmp(o->name, "this")) || !strcmp(o->name, "states")) continue;   // told at the end
+#endif
+        Put("{%s+%x=", o->name, k); Value(*(D*)(o->at + k), 0); Put("} "); *(D*)(o->old + k) = *(D*)(o->at + k); } }
+}
+// A number that nobody has written is garbage of the stack: far too large or far too small.
+static void Real(float f) { float g = f < 0 ? -f : f; if (f != 0 && !(g > 1e-20f && g < 1e15f) || *(D*)&f == 0xa5a5a5a5) Put("?"); else { char b[30]; sprintf(b, "%g", f); if ((float)atof(b) != f) sprintf(b, "%.9g", f); Put("%s", b); } }
+static void Reals(const float* v, int n) { for (int i = 0; i < n; ++i) { if (i) Put(" "); Real(v[i]); } }
+static bool Stack(D p) { char here; return p > (D)&here - 0x100 && p < (D)&here + 0x8000; }
+
+struct Sig { const char* name; bool member; const char* args; char back; const char* cls; };
+static void* t_Def[24];
+
+static void** Table(const char* cls, const char* name) { (void)cls; (void)name;    return 0; }
+#define DEFTABLE t_Def
+static void Special(const Sig& s, D self, D hidden, D* a);
+static void Fill(Object* o, const char* name, const char* words, D* a);   // the row's own contents of a new object
+static void Side(const char* name, D self, D* a);                         // what a call writes back
+static float g_float;
+static D Do(const Sig& s, D self, D second, D* stack)
+{
+    int g_len0 = g_len; D regs[2]; regs[0] = self; regs[1] = second; int used = 0, wide = 0; D hidden = 0, a[14]; Look(); g_len0 = g_len; bool big = strchr("SW23LXDOZ", s.back) != 0;
+    if (s.member) { if (big) hidden = *stack++; Object* o = Find(self); if ((self == 0x5a5a5a5a || self == 0xa5a5a5a5)) Put("unset."); if (o && strcmp(o->name, "this")) Put(self == (D)o->at ? "%s." : "%s+%lx.", o->name, self - (D)o->at); else if (o && self != (D)o->at) Put("this+%lx.", self - (D)o->at);
+#ifdef OWN_NAMES
+        g_shift = 0; Whose(s.name, self, o != 0);
+#endif
+    }
+    else if (big) hidden = regs[used++];
+    int start = g_len0; Put("%s(", s.name); int first = g_len; char words[72]; words[0] = 0;
+    for (int i = 0; s.args[i]; ++i) {
+        char c = s.args[i]; if (i) Put(",");
+        if (!s.member && used < 2 && !strchr("fvwGqh4d", c)) a[i] = regs[used++]; else { a[i] = strchr("vwq4d", c) ? (D)stack : c == 'G' ? (D)stack : *stack; if (c == 't') a[i] = (D)stack; stack += c == 'v' || c == 'G' || c == 'd' ? 2 : c == 'w' ? 3 : c == 'q' || c == '4' ? 4 : 1; }
+        switch (c) {
+        case 's': case 'z': { const char* t = c == 's' ? Text(a[i]) : (const char*)a[i]; Put("'%s'", t); if (!words[0]) strncpy(words, t, 70); break; }
+        case 'd': { D* v = (D*)a[i]; Put("%ld", (long)v[0]); D* h = (D*)v[1]; for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(h); break; }   // a deletion and its list of parents, by value: the called function ends it
+        case 'R': Put("%s", Text(a[i] + 0x18)); break;
+        case 'u': { char t[80]; int k = 0; for (const unsigned short* w = (const unsigned short*)a[i]; *w && k < 79; ++w) t[k++] = *w == '\n' ? '/' : (char)*w; t[k] = 0; Put("L'%s'", t); break; }
+        case 't': Put("'%s'", Text(a[i])); if (!words[0]) strncpy(words, Text(a[i]), 70); EndText(a[i]); break;
+        case 'f': Real(*(float*)&a[i]); break;
+        case 'b': Put("%d", (int)(a[i] & 0xff)); break;
+        case 'h': Put("#%08lx", a[i]); break;
+        case '2': case 'v': { Reals((float*)a[i], 2); break; }
+        case '3': case 'w': { Reals((float*)a[i], 3); break; }
+        case '4': case 'q': { Reals((float*)a[i], 4); break; }
+        case 'g': case 'G': { D* v = (D*)a[i]; Value(v[0], 7); if (v[1]) Put("*%ld", *(long*)v[1]); break; }
+        case 'r': Put("%ld", *(long*)a[i]); break;
+        case 'P': { long* v = (long*)a[i]; Put("(%ld,%ld)", v[0], v[1]); break; }
+        case 'V': { D* v = (D*)a[i]; Put("["); for (D* e = (D*)v[0]; e < (D*)v[1]; ++e) { if (e != (D*)v[0]) Put(" "); Value(*e, 1); } Put("]"); break; }
+        case 'L': { D* h = *(D**)a[i]; Put("["); for (D* e = (D*)h[0]; e != h; e = (D*)e[0]) { if (e != (D*)h[0]) Put(" "); Value(e[2], 1); } Put("]"); break; }
+        case 'I': Value(((D*)a[i])[1], 0); break;
+        case 'B': { long* v = (long*)a[i]; Put("%ld %ld %ld %ld", v[0], v[1], v[2], v[3]); break; }
+        case 'e': Value(a[i], 0); if (a[i]) --*(long*)(a[i] + 4); break;   // a pointer to a definition by value: the called function lets it go
+        case 'p': if (!a[i]) Put("0"); else if (Stack(a[i])) Put("out"); else Value(a[i], 7); break;
+        default: Put("%ld", (long)a[i]);
         }
     }
-    if (deed_handle != -1)
-        PlayersCrimes.insert(deed_handle);
+    (void)wide; int last = g_len; Put(") ");
+#ifdef OWN_NAMES
+    bool quiet = Quiet(s.name);
+#else
+    bool quiet = false;
+#endif
+    Side(s.name, self, a); D r = hidden; char full[72]; int n = last - first; if (n > 50) n = 50; memcpy(full, g_log + first, n); full[n] = 0; if (quiet) { g_len = start; g_log[g_len] = 0; }
+    switch (s.back) {
+    case 'v': return 0;
+    case 'b': return Answer(s.name, 1) != 0;
+    case 'i': return (D)(long)Answer(s.name, 7);
+    case 'f': g_float = (float)Answer(s.name, 1.5); return 0;
+    case 'T': return self;
+    case 'S': {
+        char b[80];
+#ifdef OWN_NAMES
+        Object* o = s.member ? Find(self) : 0; _snprintf(b, 79, "%.30s%s%.20s%s%.24s%s", o ? o->name : "", o ? "." : "", s.name, words[0] || full[0] ? "(" : "", words[0] ? words : full, words[0] || full[0] ? ")" : ""); b[79] = 0;
+#else
+        sprintf(b, words[0] ? "%s'%s'" : "%s", s.name, words);
+#endif
+        if (!strcmp(s.name, "GetTextBySymbol")) strcpy(b, words);
+        NewText(r, b); break; }
+    case '2': case '3': { static float f; f = (float)Answer(s.name, 10); 
+#ifdef OWN_NAMES
+        f += g_shift;
+#endif
+        for (int i = 0; i < s.back - '0'; ++i) ((float*)r)[i] = f + i; break; }
+    case 'D': { if (!s.args[0]) { Special(s, self, hidden, a); break; } char b[72]; long k = (long)a[s.args[0] == 's' ? 1 : 0]; if (Answer("nodef", -1) == k || !k || !Answer(s.name, 1)) { *(D*)r = 0; break; } sprintf(b, "def%ld", k); Object* o = Named(b); if (!o) { int first = g_count; o = Make(b, 0x240, DEFTABLE, true); Fill(o, b, words, a); while (first < g_count) Known(&g_objects[first++]); } ++*(long*)(o->at + 4); *(D*)r = (D)o->at; break; }
+    case 'p': {
+        if (!Answer(s.name, 1)) return 0;
+#ifdef OWN_NAMES
+        if (!strcmp(s.name, "GetStates")) return self + 0x24;
+        if (!strcmp(s.name, "GetChildren")) return self + 0xb0;
+        if (words[0] && !Answer(words, 1)) return 0;
+#endif
+        char b[72]; if (words[0]) strncpy(b, words, 70); else {
+#ifdef OWN_NAMES
+            Object* w = s.member && !full[0] ? Find(self) : 0; if (w && strcmp(w->name, "this")) _snprintf(b, 71, "%.40s.%.28s", w->name, s.name); else
+#endif
+            _snprintf(b, 71, full[0] ? "%s(%s)" : "%s", s.name, full); } b[70] = 0; Object* o = Named(b);
+        if (o && !strncmp(s.name, "Create", 6)) { int k = 2; char c[72]; do _snprintf(c, 71, "%.60s#%d", b, k++); while (Named(c)); strcpy(b, c); o = 0; }
+        if (!o) { int first = g_count; o = Make(b, 0x400, Table(s.cls, b)); Fill(o, s.name, words, a); while (first < g_count) Known(&g_objects[first++]); }
+        return (D)o->at; }
+    default: Special(s, self, hidden, a);
+    }
+    return r;
 }
+#define SIG(n, m, a, b, c) static const Sig s = { n, m, a, b, c }
+#define CALL0(id, sig) extern "C" D __fastcall id(D x, D y) { sig; return Do(s, x, y, 0); }
+#define CALL(n, id, sig) extern "C" D __fastcall id(D x, D y, A##n z) { sig; return Do(s, x, y, z.v); }
+#define FCALL0(id, sig) extern "C" float __fastcall id(D x, D y) { sig; Do(s, x, y, 0); return g_float; }
+#define FCALL(n, id, sig) extern "C" float __fastcall id(D x, D y, A##n z) { sig; Do(s, x, y, z.v); return g_float; }
+struct A1 { D v[1]; }; struct A2 { D v[2]; }; struct A3 { D v[3]; };
 
-// ---- doubles ----
-struct SPair { long key; void* value; };
-static SPair g_pairs[32]; static void* g_map_owner[32]; static int g_npairs;
-CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::iterator
-CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> >::LowerBound(const ETCInterfaceType& key)
-{
-    for (int i=0;i<g_npairs;++i) if (g_map_owner[i]==(void*)this && g_pairs[i].key==(long)key) return (iterator)&g_pairs[i];
-    return end();
+// The components of a thing: the presence bit at +0x20 and the sorted map of (kind, component) at +0x44.
+static void Component(Object* thing, long kind, D component) { static D pairs[16][64]; static int at; D* m = (D*)(thing->at + 0x44); if (!m[0]) { m[0] = m[1] = (D)pairs[at++ & 15]; m[2] = m[0] + 256; } ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31); D* e = (D*)m[1]; while (e > (D*)m[0] && (long)e[-2] > kind) { e[0] = e[-2]; e[1] = e[-1]; e -= 2; } e[0] = kind; e[1] = component; m[1] += 8; }
+// A definition by number with one reference more, and the end of a vector whose entries of `step` words hold references at word `at`.
+static void Numbers(Object* o, long base) { for (int k = 0; k < o->size; k += 4) if (!(o->counted && k < 8)) FIELD(o->at, k, long) = base + k; }
+// A component of a thing with neighbours of the two next kinds, so that a wrong kind finds a wrong object. Where it is missing, the first bits of its byte and of its word are set, so that a wrong mask finds one.
+static D Has(Object* thing, long kind, const char* name, bool there = true) { for (int k = -1; k < 2; ++k) { if (!k && !there) continue; D* m = (D*)(thing->at + 0x44); bool old = false; for (D* e = (D*)m[0]; e < (D*)m[1]; e += 2) if ((long)e[0] == kind + k) { if (!k) e[1] = (D)Make(name, 0x400)->at; old = true; } if (old) continue; char b[40]; sprintf(b, "kind%ld", kind + k); Component(thing, kind + k, (D)Make(k ? b : name, 0x400)->at); } if (!there) for (int b = 7; b < 32; b += 24) if (kind & b) ((D*)(thing->at + 0x20))[kind >> 5] |= 1 << (kind & 31 & ~b); Object* o = Named(name); return there ? (D)o->at : 0; }
+// The stack below the tested function holds 0x5A before each call (0xA5 in the second run), so that a start value that is not written shows.
+static void Dirty() { char below[12000]; memset(below, g_others ? 0x5a : 0xa5, sizeof below); }
+// A map by key: "0/8/12" makes nodes of `size` bytes, each the right child of the one before; EndTree writes all of them in order and gives them back.
+static D* TreeHead(D at) { D* h = (D*)Take(16); h[0] = 0; h[1] = 0; h[2] = h[3] = (D)h; ((D*)at)[0] = (D)h; ((D*)at)[1] = 0; return h; }
+static D* TreeAdd(D at, long key, int size) { D* h = *(D**)at; D* n = (D*)Take(size); memset(n, 0, size); n[4] = key; n[1] = h[1] ? h[3] : (D)h; if (h[1]) ((D*)h[3])[3] = (D)n; else { h[1] = (D)n; h[2] = (D)n; } h[3] = (D)n; ++((D*)at)[1]; return n; }
+static void EndNodes(D* n, int words, int depth) { if (!n || depth > 40) return; EndNodes((D*)n[2], words, depth + 1); if (Find(n[4])) { Value(n[4], 0); Put(":"); } else Put("%ld:", (long)n[4]); for (int i = 0; i < words; ++i) { Value(n[5 + i], 1); Put(i + 1 < words ? "," : " "); } EndNodes((D*)n[3], words, depth + 1); Give(n); }
+static void EndTree(D at, const char* name, int words) { D* h = *(D**)at; Put("%s(%ld) ", name, ((D*)at)[1]); if (h[1]) { D* a = (D*)h[1]; while (a[2]) a = (D*)a[2]; D* b = (D*)h[1]; while (b[3]) b = (D*)b[3]; CHECK(h[2] == (D)a && h[3] == (D)b && ((D*)h[1])[1] == (D)h); } else CHECK(h[2] == (D)h && h[3] == (D)h); EndNodes((D*)h[1], words, 0); Give(h); }
+// Every word of an object holds the address of the same place of a second object, whose name ends in "'s".
+static void Through(Object* o) { char b[72]; _snprintf(b, 71, "%.60s's", o->name); b[71] = 0; Object* in = Make(b, o->size); for (int k = 0; k + 4 <= o->size; k += 4) FIELD(o->at, k, D) = (D)in->at + k; }
+extern "C" void __fastcall Trap(D self, D) { Object* o = Find(self); printf("%s: a table place that has no stand-in, on %s, after %s\n", ROW, o ? o->name : "?", g_log); exit(3); }
+extern "C" int Unused[1024]; int Unused[1024];
+extern "C" D __fastcall BitTest(D self, D, A1 a) { return ((D*)self)[a.v[0] >> 5] >> (a.v[0] & 31) & 1; }
+extern "C" D __fastcall Item(D self, D) { return *(D*)(self + 4); }
+// CDefClassBase, slot 14 GetPSubDefInfo: the index of the part of that name; "part:NAME=0" says that there is none.
+extern "C" D __fastcall SubDef(D self, D, A1 a) { static long info[64]; static int at; Look(); Object* o = Find(self); CHECK(o != 0); Put("%s.Part('%s') ", o ? o->name : "?", Text(a.v[0])); char b[80]; sprintf(b, "part:%.60s", Text(a.v[0])); long k = (long)Answer(b, 100 + (o ? atol(o->name + 3) : 0)); if (!k) return 0; info[at &= 63] = k; return (D)&info[at++]; }
+extern "C" void __fastcall EndDef(D self, D) { Object* o = Find(self); CHECK(o && g_others < 1 && !*(long*)(self + 4)); int n = (int)strlen(g_ends); CHECK(n < 2900); sprintf(g_ends + n, "%.60s@%d ", o ? o->name : "?", g_len); }
+
+CALL0(PeekMyPlayer, SIG("PeekMyPlayer", true, "", 'p', "CPlayer"))
+CALL0(GetPControlledCreature, SIG("GetPControlledCreature", true, "", 'p', "CThingPlayerCreature"))
+CALL(1, SetVillageForCrimes, SIG("SetVillageForCrimes", true, "p", 'v', ""))
+CALL(1, SetCrimeDeedReportedToVillage, SIG("SetCrimeDeedReportedToVillage", true, "i", 'v', ""))
+CALL(1, GetDeedFromHandle, SIG("GetDeedFromHandle", true, "i", 'p', "COpinionDeed"))
+CALL(2, PeekPDeedEffectsDef, SIG("PeekPDeedEffectsDef", true, "i", 'D', ""))
+CALL0(GetPlayerManager, SIG("GetPlayerManager", true, "", 'p', "CPlayerManager"))
+CALL0(GetMainPlayer, SIG("GetMainPlayer", true, "", 'p', "CPlayer"))
+CALL(3, UpdateScoreForActivity, SIG("UpdateScoreForActivity", true, "ifb", 'v', ""))
+CALL(2, FindCriminalDeed, SIG("FindCriminalDeed", true, "ip", 'i', ""))
+CALL(1, RemoveCrime, SIG("RemoveCrime", true, "i", 'v', ""))
+CALL(2, insert_unique, SIG("insert_unique", true, "r", 'O', ""))
+namespace std { template <class T> struct _Rb_tree_node; template <class T> struct _Identity; template <class T> struct less; template <class T> class allocator; template <class K, class V, class F, class C, class A> class _Rb_tree { private: template <class Q> _Rb_tree_node<V>* _M_find(const Q& key) const; };
 }
-template<> bool std::bitset<274>::test(size_t n) const { return (((const unsigned long*)this)[n>>5] >> (n&31)) & 1; }
-static unsigned char g_mgc[0x40], g_world[0x40], g_myplayer[0x80], g_mainplayer[0x80], g_pm[0x20];
-static unsigned char g_player[0x200], g_maincharthing[0x200], g_villthing[0x40], g_village[0xe8], g_targetthing[0x10];
-static unsigned char g_log[0x40], g_stats[0x200], g_sb_main[0x40], g_sb_player[0x40];
-static unsigned char g_deeds[4][0x40]; static long g_deed_handles[4]; static int g_ndeeds;
-static unsigned char g_def[0x80];
-static bool g_has_player;
-static int n_setvillage, n_setreported, n_peek; static void* g_setvillage_arg; static long g_setreported_arg; static long g_peek_type;
-static long g_find_ret[16]; static long g_find_types[8]; static const void* g_find_targets[8]; static int n_find;
-static long g_removed[8]; static int n_removed;
-static void* g_sb_this[8]; static long g_sb_act[8]; static float g_sb_score[8]; static bool g_sb_flag[8]; static int n_sb;
-CMainGameComponent* CMainGameComponent::PMainGameComponent;
-struct SMgcAccess : CMainGameComponent { static void Set(CMainGameComponent* p) { PMainGameComponent = p; } };
-const CPlayer* CWorld::PeekMyPlayer() const { check((const void*)this==g_world, __LINE__); return (const CPlayer*)g_myplayer; }
-CThingPlayerCreature* CPlayer::GetPControlledCreature() const { check((const void*)this==g_myplayer, __LINE__); return g_has_player ? (CThingPlayerCreature*)g_player : 0; }
-void CTCHeroOpinionDeedLog::SetVillageForCrimes(CThing& village) { check((void*)this==g_log, __LINE__); check(n_setreported==n_setvillage, __LINE__); ++n_setvillage; g_setvillage_arg=&village; }
-void CTCHeroOpinionDeedLog::SetCrimeDeedReportedToVillage(long h) { check((void*)this==g_log, __LINE__); ++n_setreported; g_setreported_arg=h; }
-const COpinionDeed* CTCHeroOpinionDeedLog::GetDeedFromHandle(long h) const
-{ check((const void*)this==g_log, __LINE__); for (int i=0;i<g_ndeeds;++i) if (g_deed_handles[i]==h) return (const COpinionDeed*)g_deeds[i]; return 0; }
-CDefPointer<const COpinionDeedEffectsDef> CTCHeroOpinionDeedLog::PeekPDeedEffectsDef(EOpinionDeedType t) const
+typedef std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > CLongTree;
+template <> template <> std::_Rb_tree_node<long>* CLongTree::_M_find<long>(const long& key) const { Look(); Put("find(%ld) ", key); D* h = *(D**)this; for (D* n = (D*)h[1]; n; n = (D*)n[key < (long)n[4] ? 2 : 3]) if ((long)n[4] == key) return (std::_Rb_tree_node<long>*)n; return (std::_Rb_tree_node<long>*)h; }
+static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a; if (!strcmp(s.name, "insert_unique")) { ((D*)hidden)[0] = 0; ((D*)hidden)[1] = 0; return; } printf("no answer for %s\n", s.name); exit(4); }
+static void Fill(Object* o, const char* name, const char* words, D* a) { (void)o; (void)name; (void)words; (void)a; if (!strcmp(name, "GetPControlledCreature")) { Has(o, 81, "log"); D s = Has(o, 4, "stats", Answer("stats", 1) != 0); if (s) Numbers(Find(s), 0); Has(o, 269, "board"); }
+    if (!strcmp(o->name, "GetMainPlayer")) { Object* c = Make("character", 0x240); Has(c, 269, "board of the character"); for (int k = 0; k < o->size; k += 4) FIELD(o->at, k, D) = (D)c->at; }
+    if (!strcmp(name, "GetDeedFromHandle")) { FIELD(o->at, 0, long) = strstr(o->name, "(9)") || strstr(o->name, "(41)") ? 9 : (long)Answer("deed", 8); Object* v = Make("victim", 0x100); FIELD(o->at, 0x1c, D) = (D)v->at; }
+    if (o->counted) { Numbers(o, 1000); FIELD(o->at, 0x74, long) = (long)Answer("fine", 300); } }
+static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a;  }
+extern "C" D g_PMainGameComponent[16]; D g_PMainGameComponent[16];
+extern "C" void __fastcall Subject(D self, D edx, A1 a);
+#pragma comment(linker, "/alternatename:@Subject@12=?ReportCrime@CTCVillage@@QAEXJ@Z")
+#pragma comment(linker, "/alternatename:?PeekMyPlayer@CWorld@@QBEPBVCPlayer@@XZ=@PeekMyPlayer@8")
+#pragma comment(linker, "/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@GetPControlledCreature@8")
+#pragma comment(linker, "/alternatename:?test@?$bitset@$0BBC@@std@@QBE_NI@Z=@BitTest@12")
+#pragma comment(linker, "/alternatename:?SetVillageForCrimes@CTCHeroOpinionDeedLog@@QAEXAAVCThing@@@Z=@SetVillageForCrimes@12")
+#pragma comment(linker, "/alternatename:?SetCrimeDeedReportedToVillage@CTCHeroOpinionDeedLog@@QAEXJ@Z=@SetCrimeDeedReportedToVillage@12")
+#pragma comment(linker, "/alternatename:?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z=@GetDeedFromHandle@12")
+#pragma comment(linker, "/alternatename:?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z=@PeekPDeedEffectsDef@16")
+#pragma comment(linker, "/alternatename:?GetPlayerManager@CTCBase@@IAEAAVCPlayerManager@@XZ=@GetPlayerManager@8")
+#pragma comment(linker, "/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@GetMainPlayer@8")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Item@8")
+#pragma comment(linker, "/alternatename:?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z=@UpdateScoreForActivity@20")
+#pragma comment(linker, "/alternatename:?FindCriminalDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@PBVCThing@@@Z=@FindCriminalDeed@16")
+#pragma comment(linker, "/alternatename:?RemoveCrime@CTCVillage@@QAEXJ@Z=@RemoveCrime@12")
+#pragma comment(linker, "/alternatename:?insert_unique@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@std@@_N@2@ABJ@Z=@insert_unique@16")
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_g_PMainGameComponent")
+struct Case { const char* answers; int set; const char* log; const char* ends[2]; };
+static const Case g_cases[] = {
+    { "deed=8;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(8) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) this+64.insert_unique(7) crimes(2) 41:43:", { "def8@416 ", "" } }, // bodily harm
+    { "deed=7;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(7) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) this+64.insert_unique(7) crimes(2) 41:43:", { "def7@416 ", "" } }, // an assault
+    { "deed=6;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(6) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) this+64.insert_unique(7) crimes(2) 41:43:", { "def6@385 ", "" } }, // something else
+    { "deed=9;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(9) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) {this+7c=1} log.FindCriminalDeed(7,victim) log.FindCriminalDeed(8,victim) {stats+f8=249} "
+     "board.UpdateScoreForActivity(0,249,0) this+64.insert_unique(7) crimes(2) 41:43:", { "def9@512 ", "" } }, // a murder
+    { "deed=9;FindCriminalDeed=43,44", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(9) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) {this+7c=1} log.FindCriminalDeed(7,victim) RemoveCrime(43) log.FindCriminalDeed(8,victim) RemoveCrime(44) "
+     "{stats+f8=249} board.UpdateScoreForActivity(0,249,0) this+64.insert_unique(7) crimes(2) 41:43:", { "def9@544 ", "" } }, // a murder after an assault and after bodily harm
+    { "deed=7;FindCriminalDeed=43,-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(7) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) find(43) RemoveCrime(7) crimes(2) 41:43:", { "def7@440 ", "" } }, // an assault after a murder that the village knows
+    { "deed=7;FindCriminalDeed=41", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(7) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) find(41) RemoveCrime(7) crimes(2) 41:43:", { "def7@440 ", "" } }, // the same with another handle
+    { "deed=8;FindCriminalDeed=9,-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(8) {stats+f4=245} {stats+fc=552} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,552,0) "
+     "board of the character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) find(9) game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() "
+     "log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(9) log.GetDeedFromHandle(9) log.PeekPDeedEffectsDef(9) {stats+f4=246} {stats+fc=852} "
+     "GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,852,0) board of the character.UpdateScoreForActivity(34,246,0) "
+     "{this+7c=1} log.FindCriminalDeed(7,victim) log.FindCriminalDeed(8,victim) {stats+f8=249} board.UpdateScoreForActivity(0,249,0) this+64.insert_unique(9) RemoveCrime(7) "
+     "crimes(2) 41:43:", { "def9@936 def8@976 ", "" } }, // bodily harm after a murder that the village does not know yet
+    { "deed=8;fine=-1;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(8) log.FindCriminalDeed(9,victim) this+64.insert_unique(7) crimes(2) 41:43:", { "def8@222 ", "" } }, // a deed without a fine
+    { "deed=8;fine=0;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(8) {stats+f4=245} GetPlayerManager() GetPlayerManager.GetMainPlayer() board of the character.UpdateScoreForActivity(35,252,0) board of the "
+     "character.UpdateScoreForActivity(34,245,0) log.FindCriminalDeed(9,victim) this+64.insert_unique(7) crimes(2) 41:43:", { "def8@401 ", "" } }, // a fine of nothing
+    { "deed=8;stats=0;FindCriminalDeed=-1", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "log.PeekPDeedEffectsDef(8) log.FindCriminalDeed(9,victim) this+64.insert_unique(7) crimes(2) 41:43:", { "def8@222 ", "" } }, // a hero without the crime statistics
+    { "GetDeedFromHandle=0", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() log.SetVillageForCrimes(village thing) log.SetCrimeDeedReportedToVillage(7) log.GetDeedFromHandle(7) "
+     "this+64.insert_unique(7) crimes(2) 41:43:", { "", "" } }, // the log has forgotten the deed
+    { "GetPControlledCreature=0", 0, "game's+24.PeekMyPlayer() PeekMyPlayer.GetPControlledCreature() this+64.insert_unique(7) crimes(2) 41:43:", { "", "" } }, // there is no hero
+};
+static void Run(const Case& c)
 {
-    check((const void*)this==g_log, __LINE__); ++n_peek; g_peek_type=t; *(long*)(g_def+4)+=1;
-    CDefPointer<const COpinionDeedEffectsDef> r; *(const void**)&r=g_def; return r;
+    g_len = 0; g_log[0] = 0; g_lives = 0; g_count = 0; g_used = 0; g_top = 0; g_piece = 0; g_answers = c.answers; memset(g_asked, 0, sizeof g_asked); g_new = 0; g_ends[0] = 0; int set = c.set; (void)set;
+    D self = (D)Make("this", 0x400)->at; (void)self; 
+    Object* game = Make("game", 0x200); Through(game); g_PMainGameComponent[0] = (D)game->at; FIELD(self, 4, D) = (D)Make("village thing", 0x240)->at; TreeHead(self + 0x64); TreeAdd(self + 0x64, 41, 20); TreeAdd(self + 0x64, 43, 20);
+    for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
+    g_inside = true; Dirty(); { A1 a = { { 7 } }; Subject(self, 0, a); } g_inside = false; Look(); EndTree(self + 0x64, "crimes", 0);
+    CHECK(g_lives == 0); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
+    for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && *(long*)(g_objects[i].at + 4) != g_others) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
-long CTCHeroOpinionDeedLog::FindCriminalDeed(EOpinionDeedType t, const CThing* target)
-{ check((void*)this==g_log, __LINE__); g_find_types[n_find]=t; g_find_targets[n_find]=target; ++n_find; return g_find_ret[t]; }
-CPlayerManager& CTCBase::GetPlayerManager() { check((void*)this==g_village, __LINE__); return *(CPlayerManager*)g_pm; }
-CPlayer& CPlayerManager::GetMainPlayer() { check((void*)this==g_pm, __LINE__); return *(CPlayer*)g_mainplayer; }
-CBaseObject* CBaseIntelligentPointer::GetPItem() const
-{
-    if ((const void*)this==(const void*)(g_mainplayer+0x34)) return (CBaseObject*)g_maincharthing;
-    for (int i=0;i<4;++i) if ((const void*)this==(const void*)(g_deeds[i]+0x18)) return (CBaseObject*)g_targetthing;
-    check(false, __LINE__); return 0;
-}
-void CTCHeroOnlineScoreboard::UpdateScoreForActivity(EOnlineScoreboardActivity a, float s, bool f)
-{ g_sb_this[n_sb]=this; g_sb_act[n_sb]=a; g_sb_score[n_sb]=s; g_sb_flag[n_sb]=f; ++n_sb; }
-void CTCVillage::RemoveCrime(long h) { check((void*)this==g_village, __LINE__); g_removed[n_removed++]=h; }
-static void set_bit(unsigned char* thing, long type) { ((unsigned long*)(thing+0x20))[type>>5] |= 1UL<<(type&31); }
-static void add_tc(unsigned char* thing, long type, void* tc) { set_bit(thing,type); g_map_owner[g_npairs]=thing+0x44; g_pairs[g_npairs].key=type; g_pairs[g_npairs].value=tc; ++g_npairs; }
-static std::_Rb_tree_node<long> g_hdr, g_node;
-static void setup(bool player, bool stats, long fine, long murder_in_set)
-{
-    memset(g_player,0,sizeof g_player); memset(g_maincharthing,0,sizeof g_maincharthing); memset(g_village,0,sizeof g_village);
-    memset(g_stats,0,sizeof g_stats); memset(g_def,0,sizeof g_def); memset(g_deeds,0,sizeof g_deeds);
-    g_npairs=0; g_ndeeds=0; n_ins=0; n_setvillage=n_setreported=n_peek=n_find=n_removed=n_sb=0; g_peek_type=-1; g_setreported_arg=0; g_setvillage_arg=0;
-    for (int i=0;i<16;++i) g_find_ret[i]=-1;
-    *(void**)(g_mgc+0x24)=g_world; SMgcAccess::Set((CMainGameComponent*)g_mgc);
-    g_has_player=player;
-    static SPair endpair[2]; endpair[0].value=endpair[1].value=0;
-    *(void**)(g_player+0x44+4)=&endpair[0]; *(void**)(g_maincharthing+0x44+4)=&endpair[1];
-    add_tc(g_player,TCI_HERO_OPINION_DEED_LOG,g_log);
-    if (stats) add_tc(g_player,TCI_HERO_STATS,g_stats);
-    add_tc(g_player,TCI_HERO_ONLINE_SCOREBOARD,g_sb_player);
-    add_tc(g_maincharthing,TCI_HERO_ONLINE_SCOREBOARD,g_sb_main);
-    *(void**)(g_village+4)=g_villthing;
-    // PlayersCrimes: a real STLport header with one node (key murder_in_set) or none
-    g_hdr._M_left=g_hdr._M_right=&g_hdr; g_hdr._M_parent=0;
-    if (murder_in_set!=-1) { g_node._M_parent=&g_hdr; g_node._M_left=g_node._M_right=0; g_node._M_value_field=murder_in_set; g_hdr._M_parent=&g_node; g_hdr._M_left=g_hdr._M_right=&g_node; }
-    *(void**)(g_village+0x64)=&g_hdr;
-    *(long*)(g_def+4)=1; *(long*)(g_def+0x74)=fine;
-}
-static void add_deed(long handle, long type) { g_deed_handles[g_ndeeds]=handle; *(long*)g_deeds[g_ndeeds]=type; ++g_ndeeds; }
-static CTCVillage* V() { return (CTCVillage*)g_village; }
-static long& NC() { return *(long*)(g_stats+0xf4); }
-static long& NM() { return *(long*)(g_stats+0xf8); }
-static long& TF() { return *(long*)(g_stats+0xfc); }
 int main()
 {
-    // no player: only the final insert, kept handle
-    setup(false,true,5,-1); V()->ReportCrime(42);
-    check(n_setvillage==0 && n_peek==0 && n_find==0, __LINE__); check(n_ins==1 && g_ins[0]==42, __LINE__);
-    // no player, handle -1: nothing inserted
-    setup(false,true,5,-1); V()->ReportCrime(-1); check(n_ins==0, __LINE__);
-    // player, no deed: the log is told, handle inserted
-    setup(true,true,5,-1); V()->ReportCrime(7);
-    check(n_setvillage==1 && g_setvillage_arg==g_villthing, __LINE__); check(n_setreported==1 && g_setreported_arg==7, __LINE__);
-    check(n_peek==0 && n_find==0 && n_sb==0, __LINE__); check(n_ins==1 && g_ins[0]==7, __LINE__);
-    // fine -1, theft (6): no stats, no lookups
-    setup(true,true,-1,-1); add_deed(7,6); NC()=3; TF()=100; V()->ReportCrime(7);
-    check(n_peek==1 && g_peek_type==6, __LINE__); check(NC()==3 && TF()==100 && n_sb==0 && n_find==0, __LINE__);
-    check(*(long*)(g_def+4)==1, __LINE__); check(n_ins==1 && g_ins[0]==7 && V()->IsEnemyBecauseOfCrime==false, __LINE__);
-    // fine 0 (not -1) but no hero stats: nothing counted
-    setup(true,false,0,-1); add_deed(7,6); V()->ReportCrime(7); check(n_sb==0 && n_ins==1, __LINE__);
-    // fine 0 with stats: counted, fine unchanged
-    setup(true,true,0,-1); add_deed(7,6); NC()=3; TF()=100; V()->ReportCrime(7);
-    check(NC()==4 && TF()==100 && n_sb==2, __LINE__);
-    // fine 50 with stats: count and fine, two scoreboard updates on the main player's character
-    setup(true,true,50,-1); add_deed(7,6); NC()=3; TF()=100; NM()=9; V()->ReportCrime(7);
-    check(NC()==4 && TF()==150 && NM()==9, __LINE__);
-    check(n_sb==2 && g_sb_this[0]==g_sb_main && g_sb_act[0]==0x23 && g_sb_score[0]==150.0f && g_sb_flag[0]==false, __LINE__);
-    check(g_sb_this[1]==g_sb_main && g_sb_act[1]==0x22 && g_sb_score[1]==4.0f && g_sb_flag[1]==false, __LINE__);
-    check(n_find==0 && n_ins==1 && g_ins[0]==7, __LINE__);
-    // murder, fine -1: assault found (11), GBH not; murder counted, scoreboard on the player
-    setup(true,true,-1,-1); add_deed(8,9); NM()=2; NC()=5; g_find_ret[7]=11; V()->ReportCrime(8);
-    check(V()->IsEnemyBecauseOfCrime==true, __LINE__);
-    check(n_find==2 && g_find_types[0]==7 && g_find_types[1]==8 && g_find_targets[0]==g_targetthing && g_find_targets[1]==g_targetthing, __LINE__);
-    check(n_removed==1 && g_removed[0]==11, __LINE__); check(NM()==3 && NC()==5, __LINE__);
-    check(n_sb==1 && g_sb_this[0]==g_sb_player && g_sb_act[0]==0 && g_sb_score[0]==3.0f && g_sb_flag[0]==false, __LINE__);
-    check(n_ins==1 && g_ins[0]==8, __LINE__);
-    // murder: GBH found (12) only
-    setup(true,true,-1,-1); add_deed(8,9); NM()=0; g_find_ret[8]=12; V()->ReportCrime(8);
-    check(n_removed==1 && g_removed[0]==12 && NM()==1 && g_sb_score[0]==1.0f, __LINE__);
-    // murder with fine 50: both stat blocks run
-    setup(true,true,50,-1); add_deed(8,9); NM()=0; NC()=0; TF()=0; V()->ReportCrime(8);
-    check(n_removed==0 && NC()==1 && TF()==50 && NM()==1 && n_sb==3 && g_sb_act[2]==0 && g_sb_this[2]==g_sb_player, __LINE__);
-    // assault (7), no murder known: kept
-    setup(true,true,-1,-1); add_deed(30,7); V()->ReportCrime(30);
-    check(n_find==1 && g_find_types[0]==9 && g_find_targets[0]==g_targetthing && n_removed==0 && V()->IsEnemyBecauseOfCrime==false, __LINE__);
-    check(n_ins==1 && g_ins[0]==30, __LINE__);
-    // GBH (8), murder 200 already reported: folded into it (removed, not inserted), no recursive report
-    setup(true,true,-1,200); add_deed(31,8); add_deed(200,9); g_find_ret[9]=200; V()->ReportCrime(31);
-    check(n_find==1 && n_removed==1 && g_removed[0]==31 && n_ins==0 && n_setreported==1, __LINE__);
-    // GBH (8), murder 200 reported in the set under another key: not found -> recursive report of the murder
-    setup(true,true,-1,150); add_deed(31,8); add_deed(200,9); g_find_ret[9]=200; g_find_ret[7]=-1; g_find_ret[8]=-1; V()->ReportCrime(31);
-    check(n_setreported==2 && g_setreported_arg==200, __LINE__); check(V()->IsEnemyBecauseOfCrime==true, __LINE__);
-    check(n_removed==1 && g_removed[0]==31, __LINE__); check(n_ins==1 && g_ins[0]==200, __LINE__);
-    // assault (7), murder 250 with an empty set: recursive report
-    setup(true,true,-1,-1); add_deed(32,7); add_deed(250,9); g_find_ret[9]=250; V()->ReportCrime(32);
-    check(n_setreported==2 && n_removed==1 && g_removed[0]==32 && n_ins==1 && g_ins[0]==250, __LINE__);
-    // other deed types (6 and 10): no murder lookup
-    setup(true,true,-1,-1); add_deed(33,10); g_find_ret[9]=250; V()->ReportCrime(33); check(n_find==0 && n_ins==1 && g_ins[0]==33, __LINE__);
-    setup(true,true,-1,-1); add_deed(33,6); g_find_ret[9]=250; V()->ReportCrime(33); check(n_find==0 && n_ins==1, __LINE__);
-    // audit e11: the -1 sentinels are equality tests (retail `cmp ...,-1 ; je/jne`): other negative values are not sentinels
-    // fine -2 (not -1) with stats: counted, the fine added
-    setup(true,true,-2,-1); add_deed(7,6); NC()=3; TF()=100; V()->ReportCrime(7); check(NC()==4 && TF()==98 && n_sb==2, __LINE__);
-    // murder: assault -5 and GBH -7 found (not -1): both removed
-    setup(true,true,-1,-1); add_deed(8,9); g_find_ret[7]=-5; g_find_ret[8]=-7; V()->ReportCrime(8);
-    check(n_removed==2 && g_removed[0]==-5 && g_removed[1]==-7, __LINE__);
-    // GBH, murder handle -3 (not -1) already in the set: folded into it, nothing inserted
-    setup(true,true,-1,-3); add_deed(31,8); g_find_ret[9]=-3; V()->ReportCrime(31);
-    check(n_removed==1 && g_removed[0]==31 && n_ins==0 && n_setreported==1, __LINE__);
-    // no player, handle -4 (not -1): inserted
-    setup(false,true,5,-1); V()->ReportCrime(-4); check(n_ins==1 && g_ins[0]==-4, __LINE__);
-    if (g_bad==0) printf("0065cb6b_TEST PASS\n");
-    return g_bad;
+    int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
+
+    for (i = 0; i < (int)(sizeof g_cases / sizeof *g_cases); ++i) {
+        for (int run = 0; run < 3; ++run) {
+            g_others = run ? 1 - run : 5;
+            Run(g_cases[i]);
+            if (strcmp(g_log, g_cases[i].log)) { ++g_fails; printf("case %d ran\n%s\nexpected\n%s\n", i, g_log, g_cases[i].log); }
+            if (strcmp(g_ends, run ? g_cases[i].ends[run - 1] : "")) { ++g_fails; printf("case %d run %d ends %s\n", i, run, g_ends); }
+        }
+    }
+    g_others = 5;
+    if (g_fails) { printf("0065cb6b FAIL\n"); return 1; }
+    printf("0065cb6b_TEST PASS\n");
+    return 0;
 }

@@ -1,0 +1,6 @@
+??$GetTC@VCTCFineDialogue@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCFineDialogue@@@Z
+??D?$scoped_ptr@VCGameTimeManager@@@boost@@QBEAAVCGameTimeManager@@XZ
+?GetGameTimeManager@CWorld@@QAEAAVCGameTimeManager@@XZ
+?IsDead@CThing@@QBE_NXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

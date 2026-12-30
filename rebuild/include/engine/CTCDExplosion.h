@@ -84,6 +84,11 @@ public:
     static CThing* FABLE_FASTCALL Create(long def_index, const C3DVector& start_pos, const C3DVector& end_pos);   // 0x0080C500
 #endif
     CDefPointer<const CExplosionDef> GetPExplosionDef() const { return PExplosionDef; }
+#ifdef FABLE_RETAIL_CTCDEXPLOSION_SETSPECIFICTHINGS
+    // Opt-in (row 0x0080CC40): ?SetSpecificThingsToHit@CTCDExplosion@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z, public.
+    // Declaration only: no layout change.
+    void SetSpecificThingsToHit(const std::vector<CThing*>& things);     // 0x0080CC40
+#endif
 #ifdef FABLE_RETAIL_CTCDEXPLOSION_CONSTRUCT
 private:
     void Construct(const C3DVector& position);                           // 0x0080C250; private in both PDBs

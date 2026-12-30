@@ -1,0 +1,11 @@
+??$_Construct@VCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@ABV12@@Z
+??$__copy_backward_ptrs@PAVCItem@NInventory@@PAV12@@std@@YAPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??$uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YAPAVCItem@NInventory@@PAV12@IABV12@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+??1CItem@NInventory@@QAE@XZ
+?_M_set@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXPAVCItem@NInventory@@00@Z
+?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

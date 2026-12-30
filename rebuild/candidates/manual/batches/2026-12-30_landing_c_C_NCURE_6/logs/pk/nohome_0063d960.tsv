@@ -1,0 +1,13 @@
+??0C2DCoordI@@QAE@JJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GFDotProduct@@YIMABVC3DVector@@0@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?GFSqr@@YIMM@Z
+?GetNormal@CPlane@@QBEABVC3DVector@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?Normalise@C3DVector@@QAEAAV1@XZ
+?sqrt@@YAMM@Z
+_sqrtf

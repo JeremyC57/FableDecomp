@@ -20,6 +20,9 @@
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #include "fable_compiler.h"
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CCHARSTRING
@@ -124,3 +127,9 @@ void CTCVillage::ReportCrime(long deed_handle)
     if (deed_handle != -1)
         PlayersCrimes.insert(deed_handle);
 }
+
+// Copies: VC7.1 writes the pick-any template copies at the END of the TU, in the optimize mode that holds there. Retail's
+// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (0x0040F020) and std::set<long>::insert (0x00514230) is the /O2 body, so the size mode of this row's own code ends here (back to the command line).
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

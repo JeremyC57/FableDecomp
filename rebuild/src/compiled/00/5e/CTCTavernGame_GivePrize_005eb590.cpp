@@ -52,6 +52,9 @@
 #define FABLE_RETAIL_CTCHEROOPINIONDEEDLOG
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_STLP_LIST
 // NF246 (2026-11-22, the 0x004AB4F0 family, nf243 NOTES section 2): FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE (a noinline `~list() {}`,
 //   so the leaf called ~list and bound it at 0x004AB4F0) -> FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE (NF241's swap): ~list
@@ -64,6 +67,7 @@
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
 #define FABLE_RETAIL_SCOPED_PTR
 #include "stlport/fable_containers.h"
+#include "engine/EOpinionPostDeedType.h"
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefinitionManager.h"
 // GetSubDef<CTavernGameDef> 0x005ED4A0 (landed, same body, now from the shared header; as the landed FrameUpdate 0x005EB9E0): retail's TU holds it, so VC7.1 sees
@@ -114,7 +118,7 @@ void CTCTavernGame::GivePrize()
             owned_entity->GetPOwner()->GetPhysicsTC()->GetBoundingInfo(centre, radius);
             PeekThingSearchTools().GetAllThings<CThingAICreature>(CThingFilter_OverlappingCircle(centre, radius), creatures);
             for (std::list<CThingAICreature*>::iterator it = creatures.begin(); it != creatures.end(); ++it)
-                deed_log->PostDeed(OPINION_DEED_TYPE_TAVERN_GAME_WIN, hero->GetPos(), 0, *it, (EOpinionPostDeedType)1, false, false, 0,
+                deed_log->PostDeed(OPINION_DEED_TYPE_TAVERN_GAME_WIN, hero->GetPos(), 0, *it, OPINION_POST_DEED_TYPE_RECIPIENT, false, false, 0,
                                    false, 0);
         }
     }

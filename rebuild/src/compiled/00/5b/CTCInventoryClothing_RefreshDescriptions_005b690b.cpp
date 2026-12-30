@@ -1,7 +1,7 @@
 // CTCInventoryClothing::RefreshDescriptions() -- re-texts the clothing menu: every "CLOTHING TITLE" text under ClothingList gets the title string, every "Clothing_Description" text the description of the item it shows (positive item indices only)
 // Leaf: ?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005B690B, 290 bytes, thiscall `leave ; ret`, frame 0x14. Ego_r.pdb / FableWin.pdb
-//   ?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ (Ego_r donor 0x005609A0).
+//   ?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ (Ego_r 0x005609A0).
 // Shape: one list collects both passes (FindAllChildren appends; it is not cleared in between); the description is the
 //   CTCInventoryBase slot-78 virtual GetItemDescription (Clothing override 0x005B5CF8); the text is CText::SetValue(const CWideString&,
 //   bool, bool), slot 144. The description pass keys the map with a named CComponent* local and STLport's operator[] body is
@@ -17,6 +17,8 @@
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22   // map<CComponent*, long>::operator[] calls _M_lower_bound 0x0042AD91, as its home 0x0042D1B7 (0x0042D1C4)
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE

@@ -1,0 +1,15 @@
+??$GetTC@VCTCHeroOnlineScoreboard@@@CThing@@QAE_NPAPAVCTCHeroOnlineScoreboard@@@Z
+??$GetTC@VCTCHeroOnlineScoreboard@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroOnlineScoreboard@@@Z
+??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NPAPAVCTCHeroOpinionDeedLog@@@Z
+??$GetTC@VCTCHeroOpinionDeedLog@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroOpinionDeedLog@@@Z
+??$GetTC@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@@Z
+??$GetTC@VCTCHeroStats@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCHeroStats@@@Z
+??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Nonconst_traits@J@std@@@1@@Z
+??0?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@QAE@PAU?$_Rb_tree_node@J@1@@Z
+??0?$pair@U?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@std@@_N@std@@QAE@ABU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@AB_N@Z
+??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+?Release@?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAEXXZ
+?end@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+?end@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@XZ
+?find@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@ABJ@Z
+?find@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@2@ABJ@Z

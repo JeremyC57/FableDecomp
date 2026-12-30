@@ -1,0 +1,23 @@
+# leaf ?OnHeroSlept@CTCVillage@@QAEXXZ  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0_List_iterator_base@std@@QAE@XZ
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCDrunkenness@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetDrunkenness@CTCDrunkenness@@QAEXM@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?StatGetInterfaceType@CTCScriptedControl@@SI?AW4ETCInterfaceType@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+EQ	EQ	0040f020	a,a2,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCDrunkenness@@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCScriptedControl@@@Z
+EQ	EQ	006606f0	c	pickany	76	76	n	n	??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NPAPAVCTCDrunkenness@@@Z
+EQ	EQ	0066073c	c	pickany	75	75	n	n	??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NPAPAVCTCScriptedControl@@@Z

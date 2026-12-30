@@ -1,7 +1,5 @@
 // CThing::PeekTC<const CTCBattleCharge> checks TCI_BATTLE_CHARGE and writes the component pointer on success.
 // Leaf: ??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed; map pointer made const (the row grades the const LowerBound).
-// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00656677, oracle length 76 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -46,3 +44,9 @@ bool (CThing::*EmitPeekTC())(const CTCBattleCharge**) const
     return &CThing::PeekTC<const CTCBattleCharge>;
 }
 }
+
+// Copies: VC7.1 writes the pick-any template copies at the END of the TU, in the optimize mode that holds there. Retail's
+// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound (const, 0x004365B0) is the /O2 body, so the size mode of this row's own code ends here (back to the command line).
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

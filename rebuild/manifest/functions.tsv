@@ -11907,7 +11907,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c0e81	TransferOut	CPersistTraits<NInventory::CItem>	__thiscall	void	4	CPersistTraits<NInventory::CItem> *,CPersistContext *,CCharString *,CItem *	1	yes	accepted									
 005c10cc	__uninitialized_copy<NInventory::CItem const*,NInventory::CItem*>	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005c10f7	_M_allocate_and_copy<NInventory::CItem *>	std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>	__fastcall	void	3	ulong *,long,int *	1	yes	accepted									
-005c1121	ForEachElem0x14_operator__005c1121	_global	__fastcall	void	3	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,CAnimationEntry> *,allocator<std::pair<unsigned_long,CAnimationEntry>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c1121.cpp
+005c1121	fill	std	__fastcall	void	3	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,CAnimationEntry> *,allocator<std::pair<unsigned_long,CAnimationEntry>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c1121.cpp
 005c1140	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\std_Umove_005c1140.cpp
 005c1153	__find_if	std	unknown	undefined	0		0	yes	accepted									
 005c11fa	__find_if	std	unknown	undefined	0		0	yes	accepted									
@@ -13879,7 +13879,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0064a4e9	CQuestInfoElementTimer	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer	__thiscall	undefined	3	_Pair_base<CCharString,unsigned_long> *,CCharString *,ulong *	0	yes	accepted									
 0064a515	~CQuestInfoElementMiniGameBar	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	__thiscall	void	1	CQuestInfoElementMiniGameBar *	1	yes	accepted									
 0064a568	Update	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	__thiscall	bool	1	CQuestInfoElementMiniGameBar *	1	yes	accepted									
-0064a639	Draw	CDrawGuildSeal	__thiscall	void	2	CDrawGuildSeal *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
+0064a639	Draw	NPlayerGui::CDrawGuildSeal	__thiscall	void	2	CDrawGuildSeal *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 0064a9c8	DisplayNextMessage	CDrawGuildSeal	__thiscall	void	1	CDrawGuildSeal *	1	yes	accepted									
 0064ae66	Clear	NPlayerGui::CDrawQuestInfo::CQuestInfoElement	__thiscall	void	1	CQuestInfoElement *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\64\CQuestInfoElement_Clear_0064ae66.cpp
 0064ae80	DrawAbilityButton	CDrawAbilityButtons	__thiscall	void	7	CDrawAbilityButtons *,CEnginePrimitivePrepareInfo *,vector<CDefPointer<CHeroAbilityDef_const_>,std::allocator<CDefPointer<CHeroAbilityDef_const_>_>_> *,long,long,long,float	1	yes	accepted									
@@ -14092,7 +14092,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00656595	GetInterface_0x27	_unattributed	unknown	undefined	0		0	yes	accepted									
 006565e0	GetInterface_0xd	_unattributed	unknown	undefined	0		0	yes	accepted									
 0065662b	GetInterface_0x90	_unattributed	unknown	undefined	0		0	yes	accepted									
-00656677	GetInterface_0xa8	_unattributed	unknown	undefined	0		0	yes	accepted									
+00656677	PeekTC<CTCBattleCharge const>	CThing	unknown	undefined	0		0	yes	accepted									
 006566c3	_M_insert_overflow	std::vector<CIntelligentPointer<CParticleEmitter> >	unknown	undefined	0		0	yes	accepted									
 0065676f	_M_reserve_map_at_back	std::deque	__thiscall	long	1	CTCUserActionPointBase *	1	yes	accepted									
 00656795	CQuestInfoElement	NPlayerGui::CDrawQuestInfo::CQuestInfoElement	__thiscall	undefined	1	CVsyncCallbackTimerInfo *	0	yes	accepted									
@@ -14545,7 +14545,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00660c53	RemoveThingFromTask<CVillageTaskPickCrops>	CTCVillage	__thiscall	void	4	CTCVillage *,CIntelligentPointer<CVillageTaskBase>,CThing *,list<CCountedPointer<CVillageTaskPickCrops>,std::allocator<CCountedPointer<CVillageTaskPickCrops>_>_> *	1	yes	accepted									
 00660cce	RemoveThingFromTask<CVillageTaskSecuritySweep>	CTCVillage	__thiscall	void	4	CTCVillage *,CIntelligentPointer<CVillageTaskBase>,CThing *,list<CCountedPointer<CVillageTaskPickCrops>,std::allocator<CCountedPointer<CVillageTaskPickCrops>_>_> *	1	yes	accepted									
 00660d49	RemoveThingFromTask<CVillageTaskCarryCrate>	CTCVillage	__thiscall	void	4	CTCVillage *,CIntelligentPointer<CVillageTaskBase>,CThing *,list<CCountedPointer<CVillageTaskPickCrops>,std::allocator<CCountedPointer<CVillageTaskPickCrops>_>_> *	1	yes	accepted									
-00660dd8	GetInterface_0x23	_unattributed	unknown	undefined	0		0	yes	accepted									
+00660dd8	GetTC<CTCVillageMember>	CThing	unknown	undefined	0		0	yes	accepted									
 00660e23	GetInterface_0x75	_unattributed	unknown	undefined	0		0	yes	accepted									
 00660e6e	GetInterface_0xbd	_unattributed	unknown	undefined	0		0	yes	accepted									
 00660eba	GetInterface_0xf3	_unattributed	unknown	undefined	0		0	yes	accepted									
@@ -21737,7 +21737,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079a4d0	~CTCShopKeeper	CTCShopKeeper	unknown	undefined	0		0	yes	accepted									
 0079a5f0	OnKill	CTCSummonSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0079a600	OnRemove	CTCSummonSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0079a610	GetMember_dword0xc_deref0x54_0079a610	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CountReferences_CountReferences_0079a610.cpp
+0079a610	GetResetCreatureManaCost	CTCSummonSpell	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CountReferences_CountReferences_0079a610.cpp
 0079a620	~CTCSummonSpell	CTCSummonSpell	__thiscall	void	1	CTCActionUseBuyOrSteal *	1	yes	accepted									
 0079a660	CancelForCutscene	CTCSummonSpell	__thiscall	void	1	CTCSummonSpell *	1	yes	accepted									
 0079a6a0	ResumeForCutscene	CTCSummonSpell	__thiscall	void	1	CTCSummonSpell *	1	yes	accepted									
@@ -23072,7 +23072,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e2710	`scalar_deleting_destructor'	CTCElectrocuteOnTouch	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CLandscapeBackgroundPatch_vectordeletingdestructor_007e2710.cpp
 007e2730	CTCFineDialogue	CTCFineDialogue	__thiscall	undefined	2	CTCQuickAccessMenu *,CThing *	0	yes	accepted									
 007e2760	~CTCFineDialogue	CTCFineDialogue	__thiscall	void	1	CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CInputProcessManager_CInputProcessManager_007e2760.cpp
-007e2780	SetMemberConst_007e2780	_global	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CXMVPlaybackInfo_CXMVPlaybackInfo_007e2780.cpp
+007e2780	Reset	CTCFineDialogue	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CXMVPlaybackInfo_CXMVPlaybackInfo_007e2780.cpp
 007e2790	IsAllowed	CTCFineDialogue	__thiscall	bool	1	CTCFineDialogue *	1	yes	accepted									
 007e27f0	Show	CTCFineDialogue	__thiscall	void	4	CTCFineDialogue *,long,long,CTCVillage *	1	yes	accepted									
 007e2a60	GlobalUpdate	CTCFineDialogue	__thiscall	void	2	CTCFineDialogue *,bool	1	yes	accepted									

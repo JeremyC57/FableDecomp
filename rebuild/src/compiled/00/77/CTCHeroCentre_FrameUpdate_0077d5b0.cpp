@@ -1,6 +1,7 @@
 // CTCHeroCentre::FrameUpdate() -- while waiting for the training tutorial: once no subtitle text is shown and the world is not paused, stop waiting and, for a hero with the experience inventory, queue the open-training-screen game event; otherwise, when the quest card list is new or the quest manager asks for an update: kill the old cards, then for every available quest card type reuse the matching card object already in the world or create one at the next card position (a feat card carries the type's feat index and names), list it, and kill the leftover card objects
 // Leaf: ?FrameUpdate@CTCHeroCentre@@UAEXXZ
-// Flags: /GS
+// Flags: /Gr /GS
+// /Gr: the range helpers 0x004AA140 / 0x004AA190 that vector::_M_insert_overflow 0x004AC940 calls take first / last in ecx / edx.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0077D5B0, 1491 bytes, plain `ret` (/GS cookie 0x0139C8A8, `and esp,-8` frame); CTCBase slot 9.
 // Identity: Ego_r.pdb / FableWin.pdb / Ego_d.pdb ?FrameUpdate@CTCHeroCentre@@UAEXXZ; locals as Ego_d.pdb lists them (phero, game_event;
 //   rhset, quest_card_types, existing_quest_cards, position_index; it, pquest_card (CIntelligentPointer<CThing>&); it, pquest_card
@@ -47,6 +48,8 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL   // the copy constructor holds the item in a local, as 0x004AA190 does
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN   // 0x004A9760, called by vector::erase 0x004AC0F0
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_IS_THING_ALIVE
@@ -84,6 +87,7 @@
 #define FABLE_RETAIL_CTCQUESTCARD_SCRIPTQUESTNAME
 #define FABLE_RETAIL_CTCQUESTCARD_FEATACCESSORS
 #define FABLE_RETAIL_CTCHEROCENTRE_CLASS
+#define FABLE_RETAIL_CONTROL_CREATURE_INPUT_PASS27   // enumerators of EGameEventType
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_algorithm.h"
@@ -100,6 +104,7 @@
 #include "engine/CPlayer.h"
 #include "engine/CPlayerGui.h"
 #include "engine/CGameEvent.h"
+#include "engine/EGameEventType.h"
 #include "engine/CMainGameComponent.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CQuestManager.h"
@@ -121,7 +126,7 @@ void CTCHeroCentre::FrameUpdate()
 
                 if (phero->HasTC(TCI_INVENTORY_EXPERIENCE))
                 {
-                    CGameEvent game_event(0x1a);
+                    CGameEvent game_event(GAME_EVENT_OPEN_HERO_INFO_SCREEN);
                     game_event.AddULONG(0xb);
                     game_event.SetPlayer(PeekPlayerManager().GetMainPlayerNumber());
                     CMainGameComponent::Get()->AddGameEvent(game_event);

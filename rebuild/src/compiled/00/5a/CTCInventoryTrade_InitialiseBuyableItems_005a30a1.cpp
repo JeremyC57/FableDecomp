@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005A30A1, 917 bytes; size TU.
 // Callers: CTCInventoryTrade::SellHighlightedItem 0x005A3436, BuyHighlightedItem 0x005A3581, ConstructActualSellInventoryPC 0x005A4CDD,
 //   ConstructActualSpecialInventoryPC 0x005A8C66 (and unlanded 0x005A96EC / 0x005AC184 / 0x005AD00F).
-// Name fix (agentNF91, q11199 / q11202 / q11204): Ego_r.pdb + FableWin.pdb
+// Name fix: Ego_r.pdb + FableWin.pdb
 //   ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@Z (engine/CTCInventoryTrade.h
 //   declares it at this address). The old row defined it on a row-local 20-class model (own leaf AAU?$vector stand-in; it bound 0x005BF482 as
 //   ?GetAllItems@CTCInventoryItem@@.. and 0x0059C6B0 as a public QAEXJJ AddItemOfTypeToInventory). Now the same-TU body of the landed
@@ -15,6 +15,12 @@
 //   the thing def lives in ebx across the title test (retail 0x005A3247 region) and both stores keep their own operator[] call. Binds
 //   0x005BF482 as the const PDB GetAllItems and 0x0059C6B0 as the private ?AddItemOfTypeToInventory@CTCInventoryTrade@@AAE_NJJ@Z.
 #pragma optimize("s", on)
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER               // LowerBound 0x0040F020 is the /O2 /Oy body
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE   // map<long,long>::operator[] 0x005B30BB calls lower_bound 0x005B1DD9
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27   // LowerBound const 0x004365B0 is the /O2 /Oy body
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -26,6 +32,8 @@
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
 #define FABLE_RETAIL_CTCINVENTORYTRADE
+#define FABLE_RETAIL_TRADE_CATEGORY_IDENT_PASS29
+#define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
 #define FABLE_RETAIL_CTCINVENTORYTRADE_PCINVENTORY
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CCLASS
@@ -90,12 +98,16 @@
 #include "engine/NUISystem_CText.h"
 #include "engine/NUISystem_enums.h"
 #include "engine/CCountedPointer.h"
+// The shared LowerBound bodies end with optimize("", on): the row's size setting again.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std { template<> void vector<pair<long, long> >::push_back(const pair<long, long>&); }   // 0x005947B6
 using namespace NUISystem;
 using NGameText::CDataBank;
 
 
 
-#pragma auto_inline(off)
 template <class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
 {
     for (;;) {
@@ -115,13 +127,12 @@ template <class T> bool CBasicString<T>::operator==(const T* text) const
 {
     return Compare(PData, text) == 0;
 }
-#pragma auto_inline(on)
 
 void CTCInventoryTrade::InitialiseBuyableItems(std::vector<std::pair<long, long> >& items)
 {
     SpecialItemsToDelete.clear();
     long total = 0;
-    CategoryIdent = (EInventoryCategoryIdentifier)0xb;
+    CategoryIdent = NInventory::INVENTORY_CATEGORY_IDENTIFIER_TRADE_BUY;
     CTCShop* pShop = 0;
     GetBuildingThing()->GetTC(TCI_SHOP, &pShop);
     std::map<long, long> stock = pShop->GetStockList();

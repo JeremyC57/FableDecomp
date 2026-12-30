@@ -1,0 +1,5 @@
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+??1CItem@NInventory@@QAE@XZ
+?__copy_backward_ptrs@@YAPAVCItem@NInventory@@PAV12@00ABU__false_type@std@@@Z

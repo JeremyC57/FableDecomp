@@ -1,19 +1,15 @@
-#pragma optimize("s",on)
-// Leaf: ?Destroy_range_pair_unsigned_long_CAnimationEntry@@YIXPAUPair@@0PAUAllocator@@@Z
-// Byte-exact reconstruction of std::_Destroy_range<allocator<pair<unsigned long,CAnimationEntry>>>
-// retail 0x005c1121
-
-struct Allocator { char dummy; };
-
-struct Pair {
-    unsigned long key;
-    char value[0x10];      // total sizeof = 0x14
-    void Destroy(Allocator* al);   // __fastcall: ecx=this, stack=al, ret 4
-};
-
-void __fastcall Destroy_range_pair_unsigned_long_CAnimationEntry(
-        Pair* first, Pair* last, Allocator* al)
-{
-    for (; first != last; ++first)
-        first->Destroy(al);
-}
+// std::fill(NInventory::CItem* first, NInventory::CItem* last, const NInventory::CItem& value) -- STLport _algobase.h: assign value to every item
+// Leaf: ??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005C1121. Caller: vector<CItem>::_M_fill_insert 0x005C2831.
+// Model: the shared engine headers with their opt-ins.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+#pragma optimize("s", on)
+template void __fastcall std::fill<NInventory::CItem*, NInventory::CItem>(NInventory::CItem*, NInventory::CItem*, const NInventory::CItem&);

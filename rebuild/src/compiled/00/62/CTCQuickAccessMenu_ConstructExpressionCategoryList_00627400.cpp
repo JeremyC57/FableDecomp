@@ -10,22 +10,20 @@
 // vtable: CComponent FindChild +0x0C, AddChild +0xEC, SetDeletion +0xF8, MakeUnavailable +0x170;
 // CList AddScrollingChildAndSetOffsets +0x260, InitialiseOffsets +0x270, SetDefaultChild +0x278.
 // Leaf: ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCComponent@4@@Z
+// Inline-budget: inline_depth(0) -- round the declarations of plist_cat_component and pactions_list (Fable.exe calls the constructor 0x00429C15 there and expands it at pmenu_entry_cat) and round
+//   SetDeletion (it calls the CDeletion copy constructor 0x0042CD84). The size owners in the shared headers are otherwise expanded at each site.
 #define FABLE_RETAIL_CTCQUICKACCESSMENU_EXPRESSIONS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CTCBASE
-// STLport list opt-ins (shared header rebuild/include/stlport/fable_containers.h, real STLport 4.6 bodies, no local specialisation):
-// retail calls ~list<NUISystem::CComponent*> out of line (`call 0x0042ABCA` at 0x0062758A, the landed row
-// 00/42/stdlistNUISystemCComponent_list_0042abca.cpp: clear() then deallocate the sentinel, i.e. STLport's empty ~list plus the
-// inline ~_List_base), and that COMDAT calls _List_base::clear out of line (0x0042A18F, landed as
-// 00/42/CGuiControlTreePane_SortTreeRecursively_0042a18f.cpp, manifest std::list<NUISystem::CComponent*>::clear). Same opt-ins as
-// the landed callers 0x005A887D (FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE) and 0x005FCBE0 (FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE).
-// NF241 (2026-11-22, the list<CComponent*> family pass): the out-of-line list destructor call binds _List_base<CComponent*>'s
-//   destructor 0x0042ABCA (was FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, binding list's own name there; retail 0x0042B6D2 is list's
-//   size-optimised `~list() {}`, a 5-byte `jmp 0x0042ABCA`). Same bytes.
-#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
-#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
+// The list destructor call at 0x0062758A binds ~_List_base<CComponent*> 0x0042ABCA (NF241, 2026-11-22; list's own ~list 0x0042B6D2 is a 5-byte jump to it), which calls
+//   _List_base::clear 0x0042A18F out of line. The size owners below give both.
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32   // 0x004291DE / 0x00429C15 / 0x00429C53 are SIZE code in Fable.exe
+#define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27    // so are the members of list<CComponent*> (0x0042A18F, 0x0042ABCA, 0x0042B4C3, ..)
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CDELETION_SIZE_BODIES                    // and the CDeletion constructors 0x0042BED4 / 0x0042CD84
+#include "stlport/fable_nuisystem_list_owners.h"
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CTCBase.h"
@@ -62,15 +60,33 @@ void CTCQuickAccessMenu::ConstructExpressionCategoryList(CWideString& menuparam,
         if(arrow) {
             CDeletion delete_arrow;
             delete_arrow.Method=CDeletion::UI_DELETE_THIS_INSTANCE;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             arrow->SetDeletion(delete_arrow);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         }
         pmenu_entry_cat->MakeUnavailable();
     } else {
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         CCountedPointer<CComponent> plist_cat_component(pmanager->CreateComponent("UI_LIST_WIELD_AUGMENT_TEMPLATE_QUICK_ACCESS",false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         CList* plist_cat=static_cast<CList*>(plist_cat_component.Get());
         pmenu_entry_cat->AddChild(plist_cat_component);
         plist_cat->InitialiseOffsets(items.size());
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
         CCountedPointer<CComponent> pactions_list(CManager::GetInstance()->CreateComponent("UI_QUICK_ACCESS_LIST_ITEMS_ACTIONS",false));
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
         static_cast<CList*>(pactions_list.Get())->SetDefaultChild(0L);
         ContructItemLists(items,plist_cat,ptop_list,pactions_list);
     }

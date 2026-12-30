@@ -1,0 +1,10 @@
+stand-in 005c7452 -> 005c30d3 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ | home self ?RefreshActiveWeaponData@CTCInventoryWeapons@@QAEXXZ
+stand-in 005d8978 -> 005cc6c0 ?TransferOut@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCCharStrin | home self ?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharStrin
+stand-in 005f4b30 -> 005fa3a5 ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocato | home self ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXA
+stand-in 005f4b30 -> 005fa3a5 ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocato | home self ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXA
+stand-in 005f4b30 -> 005fa3a5 ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocato | home self ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEXA
+stand-in 005f4b30 -> 005f9f5a ??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDe | home self ??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAV01@ABV0
+stand-in 005f4b30 -> 005f9f14 ??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDe | home self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+stand-in 005f64dd -> 005f9f14 ??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDe | home self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+stand-in 0064db2b -> 005f9f14 ??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDe | home self ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+CALLTARGETS C_NCURE_6: 2228 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

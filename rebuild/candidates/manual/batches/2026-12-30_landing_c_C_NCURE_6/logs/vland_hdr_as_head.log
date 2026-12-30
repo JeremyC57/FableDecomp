@@ -1,0 +1,84 @@
+addr       parity           behav  name
+005a8c66   RELOCATION_MATCH PASS   ConstructActualSpecialInventoryPC
+005c2831   RELOCATION_MATCH PASS   _M_fill_insert
+005ec8a0   RELOCATION_MATCH PASS   CTCTavernGame
+005f1b10   WARN RELOC_NAME: ??0?$_List_base@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@ABV?$allocator@W4EHeroAbility@@@1@@Z -> 005f88ed labelled 'std_CircularList_Construct'
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+005f9bfe   RELOCATION_MATCH PASS   vector
+00642a30   RELOCATION_MATCH PASS   CMinimapData
+0064fadf   RELOCATION_MATCH PASS   AddTick
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065a8ee   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a8ee   RELOCATION_MATCH PASS   IsTimeToGoToSchool
+006c1e70   RELOCATION_MATCH PASS   operator=
+0080cc40   RELOCATION_MATCH PASS   SetSpecificThingsToHit
+008bc1a0   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 11
+  005a8c66 RELOCATION_MATCH CTCInventoryTrade::?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005c2831 RELOCATION_MATCH std::vector<NInventory::CItem>::?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXPAVCItem@NInventory@@IABV34@@Z
+  005ec8a0 RELOCATION_MATCH CTCTavernGame::??0CTCTavernGame@@QAE@AAVCThing@@@Z
+  005f1b10 RELOCATION_MATCH CTCInventoryAbilities::?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  005f9bfe RELOCATION_MATCH std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::??0?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@IABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@ABV?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@1@@Z
+  00642a30 RELOCATION_MATCH CMinimapData::??0CMinimapData@@QAE@XZ
+  0064fadf RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddTick@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@_NM@Z
+  0065a8ee RELOCATION_MATCH CTCVillage::?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z
+  006c1e70 RELOCATION_MATCH back_insert_iterator<list<CIntelligentPointer<CThingAICreature>>>::??4?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+  0080cc40 RELOCATION_MATCH CTCDExplosion::?SetSpecificThingsToHit@CTCDExplosion@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  008bc1a0 RELOCATION_MATCH CCreatureAction_CastWillRaiseDeadSpell::?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ
+addr       parity           behav  name
+005b3c95   RELOCATION_MATCH PASS   OnItemAdded
+005c552c   RELOCATION_MATCH PASS   RemoveWeaponsFromSheathes
+005eea9b   RELOCATION_MATCH PASS   OnSpecialAbilityUsed
+005f4b30   RELOCATION_MATCH PASS   GetPrioritisedAbilityDefs
+00618be0   RELOCATION_MATCH PASS   operator[]
+0064f93f   RELOCATION_MATCH PASS   AddTimer
+00659295   RELOCATION_MATCH PASS   InitialiseToggleTorchTypes
+0065b0b4   RELOCATION_MATCH PASS   OnKill
+006d5260   RELOCATION_MATCH PASS   CullNullFollowers
+00863ca0   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasPhysicsMesh@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasPhysicsMesh@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 00863e70 labelled 'CThingSearchTools::GetAllThingsInRoughArea<CThing,std::vector<CThing*>,CThingFilter_HasPhysicsMesh>'
+00863ca0   RELOCATION_MATCH PASS   FillBodyReorientationPossibleIntersecting
+005eda30   WARN STANDIN_LEAF ??_GCTCTavernGame@@UAEPAXI@Z (catalog CTCTavernGame::`scalar_deleting_destructor'; names another function)
+005eda30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 11
+  005b3c95 RELOCATION_MATCH CTCInventoryClothing::?OnItemAdded@CTCInventoryClothing@@MAEXJ_N0@Z
+  005c552c RELOCATION_MATCH CTCInventoryWeapons::?RemoveWeaponsFromSheathes@CTCInventoryWeapons@@QAEXXZ
+  005eea9b RELOCATION_MATCH CTCInventoryAbilities::?OnSpecialAbilityUsed@CTCInventoryAbilities@@QAEXW4EHeroAbility@@_N@Z
+  005f4b30 RELOCATION_MATCH CTCInventoryAbilities::?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z
+  00618be0 RELOCATION_MATCH std::map<CHeroLogBook::CHeroLogBookEntry::ECategory, NUISystem::CComponent*>::??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@7@@std@@QAEAAPAVCComponent@NUISystem@@ABW4ECategory@CHeroLogBookEntry@CHeroLogBook@@@Z
+  0064f93f RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z
+  00659295 RELOCATION_MATCH CTCVillage::?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z
+  0065b0b4 RELOCATION_MATCH CTCVillage::?OnKill@CTCVillage@@UAEXXZ
+  006d5260 RELOCATION_MATCH CTCFollowed::?CullNullFollowers@CTCFollowed@@IAEXXZ
+  00863ca0 RELOCATION_MATCH CThingBodyReorienter::?FillBodyReorientationPossibleIntersecting@CThingBodyReorienter@@AAEXXZ
+  005eda30 RELOCATION_MATCH CTCTavernGame::??_GCTCTavernGame@@UAEPAXI@Z
+addr       parity           behav  name
+005bf00b   RELOCATION_MATCH PASS   RemoveItem
+005e9820   RELOCATION_MATCH PASS   Resize
+005eede2   RELOCATION_MATCH PASS   InitialiseAbilities
+005f694d   RELOCATION_MATCH PASS   ResetAssignedAbilities
+0063d960   RELOCATION_MATCH PASS   FindLastUnblockedGroundPositionAndReportCollision
+0064fa77   RELOCATION_MATCH PASS   AddCounterList
+0065935e   RELOCATION_MATCH PASS   OnHeroSlept
+0065c2d0   RELOCATION_MATCH PASS   ClearCrimes
+00707b10   RELOCATION_MATCH PASS   GetMeshesAndMorphSets
+00896120   RELOCATION_MATCH PASS   TryToRespawnDefNamed
+
+WINS: 10
+  005bf00b RELOCATION_MATCH NInventory::CItem::?RemoveItem@CItem@NInventory@@QAEXJ@Z
+  005e9820 RELOCATION_MATCH CPersistContext_TransferableVector<unsigned long>::?Resize@?$CPersistContext_TransferableVector@K@@EAEXJ@Z
+  005eede2 RELOCATION_MATCH CTCInventoryAbilities::?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ
+  005f694d RELOCATION_MATCH CTCInventoryAbilities::?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ
+  0063d960 RELOCATION_MATCH CWorldMap::?FindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@@0AAV2@@Z
+  0064fa77 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?AddCounterList@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z
+  0065935e RELOCATION_MATCH CTCVillage::?OnHeroSlept@CTCVillage@@QAEXXZ
+  0065c2d0 RELOCATION_MATCH CTCVillage::?ClearCrimes@CTCVillage@@QAEXXZ
+  00707b10 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@V?$allocator@U?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@2@@std@@@Z
+  00896120 RELOCATION_MATCH CGameScriptInterface::?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharString@@ABVC3DVector@@@Z

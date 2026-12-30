@@ -2,7 +2,7 @@
 // Leaf: ?ConstructRegionDescriptionBuyableBuildings@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@PAVCUIRegionInfo@1@_N3@Z
 // Retail: Fable.exe 0x00600B60, 1963 bytes, `ret 14h`, esp frame (sub esp,50h). Name: Ego_r.pdb + FableWin.pdb (both name sets)
 //   ?ConstructRegionDescriptionBuyableBuildings@CTCInventoryMap@@IAEXPAVCComponent@NUISystem@@AAVCRegion@@PAVCUIRegionInfo@1@_N3@Z
-//   (protected; Ego_r donor 0x0064E6C0 right after ConstructRegionDescriptionShops 0x0064DB30, as retail 0x00600B60 follows Shops
+//   (protected; Ego_r 0x0064E6C0 right after ConstructRegionDescriptionShops 0x0064DB30, as retail 0x00600B60 follows Shops
 //   0x006001E0; its sole caller is ConstructRegionDescription 0x00605B6D, which passes the same five arguments as to Shops; the strings
 //   TEXT_GUI_MENU_HOUSE(S)_OWNED / SHOP(S)_OWNED / HOUSE(S)_FOR_SALE / SHOP(S)_FOR_SALE and the CUIRegionInfo writes ShopsForSale +0x14 /
 //   HousesForSale +0x18 / ShopsOwned +0x1C / HousesOwned +0x20 are this function's).
@@ -27,6 +27,10 @@
 //   for sale B=G=0x80. The first PC/UI template choice keeps both complete arms; VC7.1 tail-merges the other three (as in Shops).
 // Levers (from the landed Shops row): the same-TU bodies of GetAllLeafThings (FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY), of GetDef<T>
 //   and of map::operator[]. Graded RELOCATION_MATCH at the first grade.
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- map<unsigned long, CUIState>::operator[] 0x0042D5B1 calls the tree walk 0x0042AD6C;
+// with the switch the copy of it has the bytes of its home.
+// Inline-budget: FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE (shared header) -- Fable.exe calls 0x0042D5B1 at every state lookup here; without it VC7.1 expands
+// the size body (2,425 for 1,963 bytes).
 #define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CWORLDMAP
@@ -47,6 +51,8 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_LEAFBODY
+// GetAllLeafThings<CThingBuilding, ..> 0x00617A90: the scan test is IsAlive, as in its own row.
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CTEXT
@@ -69,6 +75,10 @@
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
+// map<unsigned long, CUIState>::operator[] 0x0042D5B1 (size body, visible, out of line) and the tree members it calls.
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_OWNERS_PASS28
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_CUISTATE_MAP_GETSIZE_OUTOFLINE
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "fable_string.h"
@@ -97,16 +107,7 @@ namespace NGameText {
 bool __fastcall ConstructString(CWideString& text, long value);          // 0x009C7B70
 }
 
-#pragma auto_inline(off)
 // (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
-// Same-TU body of map<unsigned long, CUIState>::operator[] (retail calls the instance through 0x0042D5B1; as Shops 0x006001E0): VC7.1
-// then stores each `GetStates()[0]` key after its argument push.
-template<class K,class V,class C,class A> V& std::map<K,V,C,A>::operator[](const K& key) {
-    iterator i=lower_bound(key);
-    if(i==end() || key_comp()(key,i->first))i=insert(i,value_type(key,V()));
-    return i->second;
-}
-#pragma auto_inline(on)
 
 void CTCInventoryMap::ConstructRegionDescriptionBuyableBuildings(NUISystem::CComponent* parent, CRegion& region, CUIRegionInfo* info, bool compute, bool pc)
 {

@@ -1,3 +1,10 @@
-struct C007e2780 { char pad[0x14]; unsigned char f; void M(); };
-// Leaf: ?M@C007e2780@@QAEXXZ
-void C007e2780::M(){ this->f = 1u; }
+// CTCFineDialogue::Reset() -- the player gets the chance to pay the fine again
+// Leaf: ?Reset@CTCFineDialogue@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E2780.
+#define FABLE_RETAIL_CTCFINEDIALOGUE_RESET
+#include "engine/CTCFineDialogue.h"
+
+void CTCFineDialogue::Reset()
+{
+    GivePlayerChanceToPayFine = true;
+}

@@ -1,6 +1,7 @@
 // CTCInventoryQuests::InitialiseQuestCardList() -- rebuild the quest screen's categories: clear the category list, collect the quest cards (the quest manager's active cards on the inventory screen, else the building's hero-centre cards when the screen is enabled), count them, add one category per card that has a quest-card component (its def's inventory category, associated with the card thing) and select the first category
 // Leaf: ?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
-// Flags: none
+// Flags: /Gr
+// /Gr: the range helpers 0x004AA140 / 0x004AA190 that vector::_M_insert_overflow 0x004AC940 calls take first / last in ecx / edx.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00621A20, length 600 bytes, plain `ret`; no EH frame (the CTCInventoryQuests TU, as
 //   OpenInventory 0x00622A00).
 // Shape: FableWin.pdb ?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ (FableWin 0x01F7D6C0), statement for statement, with the
@@ -16,8 +17,7 @@
 //   ecx = first, edx = last, tag pushed, 0x00621A4E..0x00621A51) and FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND (PeekTC's const
 //   LowerBound expanded in place, 0x00621BA4..0x00621BD3, while GetTC's non-const LowerBound stays the call 0x0040F020).
 // Same-TU helper: __copy<NInventory::CCategory*> grades RELOCATION_MATCH at its own address 0x00625820. The range destroy the row
-//   calls, 0x005C2A8E, is the copy the linker kept from the NInventory base TU (27 bytes, ~CCategory called out of line); this TU's
-//   COMDAT copy (~CCategory expanded) is discarded, as it is in retail.
+//   calls, 0x005C2A8E, is size code of the NInventory TU (27 bytes, ~CCategory called out of line): declared only below.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -32,11 +32,12 @@
 #define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL   // the copy constructor holds the item in a local, as 0x004AA190 does
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #define FABLE_RETAIL_CQUESTMANAGER
-// F40-1 (agent DEF42, 2026-12-07): ~vector<NInventory::CItem> declared as an explicit specialization (out of line at 0x005C1E30, as
+// F40-1 (2026-12-07): ~vector<NInventory::CItem> declared as an explicit specialization (out of line at 0x005C1E30, as
 //   retail's NInventory TUs call it), so this TU no longer defines the expanded pick-any ~vector / __destroy_aux<CItem> / ??_GCItem copies
 //   that read NEQ at 0x005C1E30 / 0x005C18C6 / 0x005C1390. Leaf bytes unchanged (symeq-identical to the previous source's).
 #define FABLE_RETAIL_CTCQUESTCARD
@@ -54,6 +55,7 @@
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENINVENTORY
 #define FABLE_RETAIL_CTCINVENTORYQUESTS_RESETCATEGORYLIST
+#define FABLE_RETAIL_CCATEGORY_ASSIGN_DECL   // 0x006255B0 as in Fable.exe
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CThing.h"
@@ -67,6 +69,8 @@
 #include "engine/CTCInventoryQuests.h"
 namespace std {
 template<> vector<NInventory::CItem>::~vector();
+// 0x005C2A8E (size code, from the NInventory TU) is called here; declared only, so that this TU writes no speed copy of it.
+template<> void FABLE_FASTCALL __destroy_aux<NInventory::CCategory*>(NInventory::CCategory*, NInventory::CCategory*, const __false_type&);
 }
 
 void CTCInventoryQuests::InitialiseQuestCardList()

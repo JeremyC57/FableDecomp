@@ -1,0 +1,14 @@
+??$GetTC@VCTCDrunkenness@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCDrunkenness@@@Z
+??$GetTC@VCTCScriptedControl@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCScriptedControl@@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+??0_List_iterator_base@std@@QAE@XZ
+??C?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+??D?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QBEAAV?$CIntelligentPointer@VCThingAICreature@@@@XZ
+??E?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEAAU01@XZ
+?Get@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+?SetDrunkenness@CTCDrunkenness@@QAEXM@Z
+?StatGetInterfaceType@CTCDrunkenness@@SI?AW4ETCInterfaceType@@XZ
+?StatGetInterfaceType@CTCScriptedControl@@SI?AW4ETCInterfaceType@@XZ
+?begin@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ
+?end@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@XZ

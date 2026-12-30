@@ -8,12 +8,12 @@
 //   70 AddActionOnInactive, 74 AddActionOnDropped, 124 AddPositionChild.
 // CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
 //   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+// GetTC / PeekTC test UsingComponents themselves (bitset test 0x00410DE0): no copy of HasTC 0x004118C0 in this unit.
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#ifdef _MSC_VER
-#pragma optimize("s", on)
-#endif
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -39,6 +39,13 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #define FABLE_RETAIL_CACTIONPARAMULONG
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26   // 0x0053FD00 as in Fable.exe
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code
+#include "rebuild_abi.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below engine/CVectorMap.h, whose switch ends with optimize("", on)
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryAbilities.h"
@@ -101,7 +108,7 @@ void CTCInventoryAbilities::ConstructPCItemLists(std::vector<std::pair<long, lon
             frame->AddPositionChild(nameComponent.Get());
         if (CTCInventoryItem::GetEngineGraphic(items[i].first).BankIndex != 0) {
             CCountedPointer<NUISystem::CComponent> icon(ui->CreateComponent("PC_ICON_INDEPENDANT", false));
-            if (icon->GetType() == static_cast<NUISystem::EType>(0))
+            if (icon->GetType() == NUISystem::UI_TYPE_SPRITE)
                 static_cast<NUISystem::CSprite*>(icon.Get())->SetGraphicIndex(CTCInventoryItem::GetEngineGraphic(items[i].first).BankIndex);
             entry->AddChild(icon);
             if (frame)

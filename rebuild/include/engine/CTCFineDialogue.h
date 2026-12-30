@@ -23,5 +23,9 @@ public:                                                     // class table 0x012
     bool        WaitingForConfirmation;                     // +0x15
     CTCVillage* Village;                                    // +0x18
     CTCFineDialogue(CThing& thing);                         // 0x007E2730, ??0CTCFineDialogue@@QAE@AAVCThing@@@Z
+#ifdef FABLE_RETAIL_CTCFINEDIALOGUE_RESET
+    // Opt-in (rows 0x007E2780, 0x0065B0B4): ?Reset@CTCFineDialogue@@QAEXXZ. Declaration only: no layout change.
+    void Reset();                                           // 0x007E2780
+#endif
 };
 #endif

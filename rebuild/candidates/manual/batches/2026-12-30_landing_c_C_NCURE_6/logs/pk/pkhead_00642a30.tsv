@@ -1,0 +1,10 @@
+# leaf ??0CMinimapData@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??0CSurface@@QAE@XZ
+NEQ	NEQ	0041c9c0	c	pickany	30	36	n	y	??_GCSurface@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAW4MinimapTheme@CMinimapData@@W412@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV?$allocator@W4MinimapTheme@CMinimapData@@@1@PAW4MinimapTheme@CMinimapData@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCRGBColour@@V1@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV?$allocator@VCRGBColour@@@1@PAVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV?$allocator@W4MinimapTheme@CMinimapData@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV?$allocator@VCRGBColour@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAE@ABV?$allocator@W4MinimapTheme@CMinimapData@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV?$allocator@VCRGBColour@@@1@@Z

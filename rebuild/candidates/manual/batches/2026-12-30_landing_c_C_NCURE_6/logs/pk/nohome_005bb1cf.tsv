@@ -1,0 +1,11 @@
+??$_Construct@U?$pair@JJ@std@@U12@@std@@YIXPAU?$pair@JJ@0@ABU10@@Z
+??$_Construct@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@V12@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@ABV10@@Z
+??0?$allocator@U?$pair@JJ@std@@@std@@QAE@ABV01@@Z
+??0?$pair@JJ@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JJ@std@@U12@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JJ@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$pair@JJ@std@@@std@@QAEXPAU?$pair@JJ@2@I@Z
+?get_allocator@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBE?AV?$allocator@U?$pair@JJ@std@@@2@XZ
+?size@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QBEIXZ

@@ -1,7 +1,11 @@
 // CTCInventoryAbilities::GetPrioritisedAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& defs) const -- for an adult
+// Leaf: ?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z
 // hero, lists the received abilities' defs in order, keeps them up to the last received one and pads with null defs to a whole
 // number of rows of assignable special-move buttons.
-// Retail 0x005F4B30, 277 bytes, `ret 4`. Frame-pointer size TU: optimize("y", off) + ("s", on).
+// Retail 0x005F4B30, 277 bytes, `ret 4`. Size TU: optimize("s", on); VC7.1 frames this function itself.
+// Flags: /d2inlS20
+// Inline-budget: /d2inlS20 -- _Construct inside push_back 0x005FA3A5 and _Destroy inside ~vector 0x005F9F14: retail expands both, the default budget of a size unit
+//   leaves calls. The leaf is unchanged.
 // Name: Ego_r.pdb + FableWin.pdb ?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef
 // @@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z (engine/CTCInventoryAbilities.h PRIORITISED).
 // Callees: CThingCreatureBase::IsChild() const 0x00661F70 (Ego_r.pdb ?IsChild@CThingCreatureBase@@QBE_NXZ, on ParentThing),
@@ -19,6 +23,15 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL   // __destroy_aux 0x005F939F
+// Inline-budget: noinline by the next two switches -- _M_insert_overflow 0x005FA10A calls __uninitialized_copy 0x005F79F7 and __uninitialized_fill_n 0x005F7A1D;
+// without them this object's copy has 235 bytes, Fable.exe 176. The leaf is unchanged.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISCHILD
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYABILITIES
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
@@ -27,11 +40,10 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryAbilities.h"
-#pragma optimize("y", off)
+#include "engine/CThingCreatureBase.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
-class CThingCreatureBase { public:
-    bool IsChild() const;                            // 0x00661F70
-};
+#endif
 
 void CTCInventoryAbilities::GetPrioritisedAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& defs) const
 {

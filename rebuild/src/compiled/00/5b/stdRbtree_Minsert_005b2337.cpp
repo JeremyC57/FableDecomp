@@ -17,6 +17,7 @@
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL   // _M_create_node 0x005B200C hands the pair to _Construct 0x005B1B20 in ecx / edx
 #include "stlport/fable_map.h"
 namespace NUISystem { class CComponent; }
 namespace std {

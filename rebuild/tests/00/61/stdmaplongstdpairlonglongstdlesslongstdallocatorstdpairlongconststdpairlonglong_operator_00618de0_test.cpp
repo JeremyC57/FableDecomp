@@ -1,309 +1,253 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-// std::map<long,pair<long,long> >::operator[] -- actual lowerbound/hinted insertion/value reference.
-// Leaf: ??A?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAEAAU?$pair@JJ@1@ABJ@Z
-// Flags: /O2 /Oy /W3
-#ifndef _MSC_VER
-#define __cdecl
-#define __fastcall
-#endif
-#include <new>
-extern "C" void*__cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-namespace std{
-typedef unsigned int size_t;typedef int ptrdiff_t;
-struct input_iterator_tag{};struct forward_iterator_tag:public input_iterator_tag{};struct bidirectional_iterator_tag:public forward_iterator_tag{};
-template<class A,class B>struct pair{typedef A first_type;typedef B second_type;A first;B second;pair():first(A()),second(B()){}pair(const A&a,const B&b):first(a),second(b){}template<class X,class Y>pair(const pair<X,Y>&p):first(p.first),second(p.second){}pair(const pair&p):first(p.first),second(p.second){}};
-template<class A,class B,class C>struct binary_function{typedef A first_argument_type;typedef B second_argument_type;typedef C result_type;};
-template<class A,class B>struct unary_function{typedef A argument_type;typedef B result_type;};
-template<class T,class U>inline void __fastcall _Construct(T*p,const U&x){::new(static_cast<void*>(p))T(x);}
-template<class T>struct less:public binary_function<T,T,bool>{bool operator()(const T&a,const T&b)const{return a<b;}};
-template<class P>struct _Select1st:public unary_function<P,typename P::first_type>{const typename P::first_type&operator()(const P&p)const{return p.first;}};
-template<class T>class allocator{public:typedef T value_type;template<class U>struct rebind{typedef allocator<U>other;};allocator(){}allocator(const allocator&){}template<class U>allocator(const allocator<U>&){}T*allocate(size_t n,const void* =0){return n?static_cast<T*>(malloc(n*sizeof(T))):0;}void deallocate(T*p,size_t){free(p);}};
-template<class T,class A>struct _Alloc_traits{typedef typename A::template rebind<T>::other allocator_type;};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(const A&a,V p):A(a),_M_data(p){}};
-typedef bool _Rb_tree_Color_type;
-struct _Rb_tree_node_base{typedef _Rb_tree_node_base*_Base_ptr;_Rb_tree_Color_type _M_color;_Base_ptr _M_parent,_M_left,_M_right;};
-template<class V>struct _Rb_tree_node:public _Rb_tree_node_base{V _M_value_field;};
-template<class Dummy>class _Rb_global{public:typedef _Rb_tree_node_base*_Base_ptr;static void __cdecl _Rebalance(_Base_ptr,_Base_ptr&);static _Base_ptr __cdecl _M_increment(_Base_ptr);static _Base_ptr __cdecl _M_decrement(_Base_ptr);};
-typedef _Rb_global<bool>_Rb_global_inst;
-struct _Rb_tree_base_iterator{typedef _Rb_tree_node_base*_Base_ptr;typedef bidirectional_iterator_tag iterator_category;typedef ptrdiff_t difference_type;_Base_ptr _M_node;bool operator==(const _Rb_tree_base_iterator&x)const{return _M_node==x._M_node;}bool operator!=(const _Rb_tree_base_iterator&x)const{return _M_node!=x._M_node;}};
-template<class T>struct _Nonconst_traits{typedef T value_type;typedef T&reference;typedef T*pointer;};
-template<class V,class Traits>struct _Rb_tree_iterator:public _Rb_tree_base_iterator{
- typedef V value_type;typedef typename Traits::reference reference;typedef typename Traits::pointer pointer;typedef _Rb_tree_iterator<V,Traits>_Self;typedef _Rb_tree_node<V>*_Link_type;
- _Rb_tree_iterator(){_M_node=0;}_Rb_tree_iterator(_Link_type p){_M_node=p;}_Rb_tree_iterator(const _Rb_tree_iterator<V,_Nonconst_traits<V> >&p){_M_node=p._M_node;}
- reference operator*()const{return _Link_type(_M_node)->_M_value_field;}
- _Self&operator++(){_M_node=_Rb_global_inst::_M_increment(_M_node);return*this;}_Self&operator--(){_M_node=_Rb_global_inst::_M_decrement(_M_node);return*this;}
-};
-template<class V,class A>struct _Rb_tree_base{
- typedef _Rb_tree_node<V>_Node;typedef typename _Alloc_traits<V,A>::allocator_type allocator_type;
- _Rb_tree_base(const allocator_type&);~_Rb_tree_base();
-protected:typedef typename _Alloc_traits<_Node,A>::allocator_type _M_node_allocator_type;_STLP_alloc_proxy<_Node*,_Node,_M_node_allocator_type>_M_header;
-};
-template<class K,class V,class Key,class Compare,class A=allocator<V> >class _Rb_tree:public _Rb_tree_base<V,A>{
- typedef _Rb_tree_base<V,A>_Base;
-protected:typedef _Rb_tree_node_base*_Base_ptr;typedef _Rb_tree_node<V>_Node;typedef _Rb_tree_Color_type _Color_type;
-public:typedef K key_type;typedef V value_type;typedef V*pointer;typedef const V*const_pointer;typedef V&reference;typedef const V&const_reference;typedef _Rb_tree_node<V>*_Link_type;typedef size_t size_type;typedef ptrdiff_t difference_type;typedef bidirectional_iterator_tag _Iterator_category;typedef typename _Base::allocator_type allocator_type;
-protected:size_type _M_node_count;Compare _M_key_compare;
- _Link_type _M_create_node(const value_type&x){_Link_type n=this->_M_header.allocate(1);_Construct(&n->_M_value_field,x);return n;}
- _Link_type&_M_leftmost()const{return(_Link_type&)this->_M_header._M_data->_M_left;}
- static _Link_type&__cdecl _S_parent(_Link_type p){return(_Link_type&)p->_M_parent;}
- _Link_type&_M_root()const{return(_Link_type&)this->_M_header._M_data->_M_parent;}
- _Link_type&_M_rightmost()const{return(_Link_type&)this->_M_header._M_data->_M_right;}
- static _Link_type&__cdecl _S_left(_Link_type p){return(_Link_type&)p->_M_left;}
- static _Link_type&__cdecl _S_right(_Link_type p){return(_Link_type&)p->_M_right;}
- static reference __cdecl _S_value(_Link_type p){return p->_M_value_field;}
- static const K&__cdecl _S_key(_Link_type p){return Key()(_S_value(p));}
- static _Link_type&__cdecl _S_right(_Base_ptr p){return(_Link_type&)p->_M_right;}
- static reference __cdecl _S_value(_Base_ptr p){return((_Link_type)p)->_M_value_field;}
- static const K&__cdecl _S_key(_Base_ptr p){return Key()(_S_value(_Link_type(p)));}
-public:typedef _Rb_tree_iterator<V,_Nonconst_traits<V> >iterator;
-private:iterator _M_insert(_Base_ptr,_Base_ptr,const value_type&,_Base_ptr=0);
-private:_Link_type _M_lower_bound(const key_type&key)const{_Link_type y=this->_M_header._M_data;_Link_type x=_M_root();while(x!=0)if(!_M_key_compare(_S_key(x),key))y=x,x=_S_left(x);else x=_S_right(x);return y;}
-public:iterator begin(){return iterator(_M_leftmost());}iterator lower_bound(const key_type&key){return iterator(_M_lower_bound(key));}iterator end(){return iterator(this->_M_header._M_data);}Compare key_comp()const{return _M_key_compare;}
- size_type size()const{return _M_node_count;}pair<iterator,bool>insert_unique(const value_type&);iterator insert_unique(iterator,const value_type&);
-};
+// Behaviour test of 0x00618DE0, run on the object of the row: the pair of numbers for a key, a new key gets two zeros
+// Every call that leaves the function goes to a stand-in, which writes its name and arguments into a log; writes into watched objects stand in the log too. Every text and every
+// piece of memory has to be given back once, and the reference counts of the definitions have to be the old ones at the end.
+#define ROW "00618de0"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+typedef unsigned long D;
+#define FIELD(base, offset, type) (*(type*)((char*)(base) + (offset)))
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("%s line %d: %s after %s\n", ROW, __LINE__, #c, g_log + (g_len > 300 ? g_len - 300 : 0)); } } while (0)
 
-template<class K,class V,class Key,class C,class A>typename _Rb_tree<K,V,Key,C,A>::iterator _Rb_tree<K,V,Key,C,A>::_M_insert(_Base_ptr x0,_Base_ptr y0,const value_type&value,_Base_ptr w0){_Link_type w=(_Link_type)w0,x=(_Link_type)x0,y=(_Link_type)y0,z;if(y==this->_M_header._M_data||(w==0&&(x!=0||_M_key_compare(Key()(value),_S_key(y))))){z=_M_create_node(value);_S_left(y)=z;if(y==this->_M_header._M_data){_M_root()=z;_M_rightmost()=z;}else if(y==_M_leftmost())_M_leftmost()=z;}else{z=_M_create_node(value);_S_right(y)=z;if(y==_M_rightmost())_M_rightmost()=z;}_S_parent(z)=y;_S_left(z)=0;_S_right(z)=0;_Rb_global_inst::_Rebalance(z,this->_M_header._M_data->_M_parent);++_M_node_count;return iterator(z);}
-template<class K,class V,class Key,class C,class A>pair<typename _Rb_tree<K,V,Key,C,A>::iterator,bool> _Rb_tree<K,V,Key,C,A>::insert_unique(const value_type&value){_Link_type y=this->_M_header._M_data,x=_M_root();bool comp=true;while(x!=0){y=x;comp=_M_key_compare(Key()(value),_S_key(x));x=comp?_S_left(x):_S_right(x);}iterator j=iterator(y);if(comp){if(j==begin())return pair<iterator,bool>(_M_insert(y,y,value),true);else --j;}if(_M_key_compare(_S_key(j._M_node),Key()(value)))return pair<iterator,bool>(_M_insert(x,y,value),true);return pair<iterator,bool>(j,false);}
-template <class _Key, class _Value, class _KeyOfValue, 
-          class _Compare, class _Alloc> typename _Rb_tree<_Key,_Value,_KeyOfValue,_Compare,_Alloc>::iterator 
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc> ::insert_unique(iterator __position, const _Value& __v)
+// The log: one word per call that leaves the function, with its arguments; what was written into a watched object since the last call stands before it.
+static char g_log[60000]; static int g_len;
+static void Put(const char* form, ...) { char b[600]; va_list a; va_start(a, form); int n = _vsnprintf(b, sizeof b - 1, form, a); va_end(a); b[sizeof b - 1] = 0; if (n < 0) n = (int)strlen(b); for (char* c = b; *c; ++c) if (*c == '\n') *c = '/'; else if (*c == '\r') *c = '^'; if (g_len + n < (int)sizeof g_log) { memcpy(g_log + g_len, b, n + 1); g_len += n; } }
+
+// Watched objects. A counted one has its reference count at +4: that is not logged, it has to be the old one at the end. In the first run others hold five references
+// beside those that the function gets; in the second nobody does, so the count starts at 1 and the last release has to end the object (g_ends: name and place in the log).
+// In the third the count is one short: there the release of a copy has to end the object although one other place holds it.
+static long g_others; static char g_ends[3000];
+struct Object { char name[72]; char* at; int size; char* old; bool counted; };
+static Object g_objects[400]; static int g_count; static char g_space[900000]; static int g_used;
+static Object* Find(D p) { for (int i = g_count; i--; ) if (p >= (D)g_objects[i].at && p < (D)g_objects[i].at + g_objects[i].size) return &g_objects[i]; return 0; }
+static Object* Named(const char* name) { for (int i = 0; i < g_count; ++i) if (!strcmp(g_objects[i].name, name)) return &g_objects[i]; return 0; }
+static Object* Make(const char* name, int size, void** table = 0, bool counted = false)
 {
-  if (__position._M_node == this->_M_header._M_data->_M_left) { // begin()
+    Object* o = &g_objects[g_count++]; CHECK(g_count < 400 && g_used + 2 * size < (int)sizeof g_space); strncpy(o->name, name, 71); o->name[71] = 0; o->size = size; o->at = g_space + g_used; o->old = o->at + size; g_used += 2 * size;
+    memset(o->at, 0, 2 * size); if (table) *(void***)o->at = table; o->counted = counted; if (counted) *(long*)(o->at + 4) = g_others; return o;
+}
+static void Known(Object* o) { memcpy(o->old, o->at, o->size); }
 
-    // if the container is empty, fall back on insert_unique.
-    if (size() <= 0)
-      return insert_unique(__v).first;
+// Memory: never given out twice, so nothing freed is read; everything has to be given back once.
+static char g_heap[400000]; static unsigned g_top; struct Piece { char* at; unsigned size; bool live; }; static Piece g_pieces[3000]; static int g_piece; static bool g_inside;
+static void* Take(unsigned size) { CHECK(!(size & 3)); Piece& p = g_pieces[g_piece++]; p.at = g_heap + g_top; p.size = size; p.live = true; g_top += (size + 15) & ~15u; CHECK(g_top < sizeof g_heap && g_piece < 3000); memset(p.at, 0x5a, size); return p.at; }
+static Piece* Part(D a) { for (int i = g_piece; i--; ) if (a >= (D)g_pieces[i].at && a < (D)g_pieces[i].at + g_pieces[i].size) return &g_pieces[i]; return 0; }
+static void Give(void* a) { if (!a) return; Piece* p = Part((D)a); if (!p || p->at != a || !p->live) { CHECK(!"gives back what is not there"); return; } p->live = false; }
+extern "C" void* __cdecl malloc(unsigned size) { static char own[100000]; static unsigned at; if (g_inside) return Take(size); void* p = own + at; at += (size + 15) & ~15u; return at < sizeof own ? p : 0; }
+extern "C" void __cdecl free(void* p) { if (g_inside) Give(p); }
+static int g_new, g_lack;   // the call of new with this number finds no memory
+void* __cdecl operator new(unsigned size) { if (g_inside && ++g_new == g_lack) return 0; return Take(size); }
+void __cdecl operator delete(void* p) { Give(p); }
 
-    if ( _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node)))
-      return _M_insert(__position._M_node, __position._M_node, __v);
-    // first argument just needs to be non-null 
-    else
-      {
-	bool __comp_pos_v = _M_key_compare( _S_key(__position._M_node), _KeyOfValue()(__v) );
-	
-	if (__comp_pos_v == false)  // compare > and compare < both false so compare equal
-	  return __position;
-	//Below __comp_pos_v == true
+// Texts: a string object holds the address of a plain text of the test; made and ended once.
+static const void* g_live[600]; static int g_lives;
+static const char* Keep(const char* a) { static char pool[200000]; static int at; for (int i = 0; i < at; i += (int)strlen(pool + i) + 1) if (!strcmp(pool + i, a)) return pool + i; char* p = pool + at; strcpy(p, a); at += (int)strlen(p) + 1; CHECK(at < 199000); return p; }
+static D Word(const char* text) { return (D)Keep(text); }
+static int Lives(const void* p) { for (int i = 0; i < g_lives; ++i) if (g_live[i] == p) return i; return -1; }
+static void NewText(D s, const char* text) { CHECK(Lives((void*)s) < 0); *(D*)s = Word(text); g_live[g_lives++] = (void*)s; }
+static void EndText(D s) { int i = Lives((void*)s); if (i < 0) { CHECK(!"ends a text that is not there"); return; } g_live[i] = g_live[--g_lives]; }
+static const char* Text(D s) { const char* t = *(const char**)s; return t ? t : ""; }
 
-	// Standard-conformance - does the insertion point fall immediately AFTER
-	// the hint?
-	iterator __after = __position;
-	++__after;
-
-	// Check for only one member -- in that case, __position points to itself,
-	// and attempting to increment will cause an infinite loop.
-	if (__after._M_node == this->_M_header._M_data)
-	  // Check guarantees exactly one member, so comparison was already
-	  // performed and we know the result; skip repeating it in _M_insert
-	  // by specifying a non-zero fourth argument.
-	  return _M_insert(0, __position._M_node, __v, __position._M_node);
-		
-	
-	// All other cases:
-	
-	// Optimization to catch insert-equivalent -- save comparison results,
-	// and we get this for free.
-	if(_M_key_compare( _KeyOfValue()(__v), _S_key(__after._M_node) )) {
-	  if (_S_right(__position._M_node) == 0)
-	    return _M_insert(0, __position._M_node, __v, __position._M_node);
-	  else
-	    return _M_insert(__after._M_node, __after._M_node, __v);
-	} else {
-	    return insert_unique(__v).first;
-	}
-      }
-
-  } else if (__position._M_node == this->_M_header._M_data) { // end()
-    if (_M_key_compare(_S_key(_M_rightmost()), _KeyOfValue()(__v)))
-      // pass along to _M_insert that it can skip comparing
-      // v, Key ; since compare Key, v was true, compare v, Key must be false.
-      return _M_insert(0, _M_rightmost(), __v, __position._M_node); // Last argument only needs to be non-null
-    else
-      return insert_unique(__v).first;
-  } else {
-    iterator __before = __position;
-    --__before;
-    
-    bool __comp_v_pos = _M_key_compare(_KeyOfValue()(__v), _S_key(__position._M_node));
-
-    if (__comp_v_pos
-      && _M_key_compare( _S_key(__before._M_node), _KeyOfValue()(__v) )) {
-
-      if (_S_right(__before._M_node) == 0)
-        return _M_insert(0, __before._M_node, __v, __before._M_node); // Last argument only needs to be non-null
-      else
-        return _M_insert(__position._M_node, __position._M_node, __v);
-    // first argument just needs to be non-null 
-    } else
-      {
-	// Does the insertion point fall immediately AFTER the hint?
-	iterator __after = __position;
-	++__after;
-	
-	// Optimization to catch equivalent cases and avoid unnecessary comparisons
-	bool __comp_pos_v = !__comp_v_pos;  // Stored this result earlier
-	// If the earlier comparison was true, this comparison doesn't need to be
-	// performed because it must be false.  However, if the earlier comparison
-	// was false, we need to perform this one because in the equal case, both will
-	// be false.
-	if (!__comp_v_pos) __comp_pos_v = _M_key_compare(_S_key(__position._M_node), _KeyOfValue()(__v));
-	
-	if ( (!__comp_v_pos) // comp_v_pos true implies comp_v_pos false
-	     && __comp_pos_v
-	     && (__after._M_node == this->_M_header._M_data ||
-	        _M_key_compare( _KeyOfValue()(__v), _S_key(__after._M_node) ))) {
-	  
-	  if (_S_right(__position._M_node) == 0)
-	    return _M_insert(0, __position._M_node, __v, __position._M_node);
-	  else
-	    return _M_insert(__after._M_node, __after._M_node, __v);
-	} else {
-	  // Test for equivalent case
-	  if (__comp_v_pos == __comp_pos_v)
-	    return __position;
-	  else
-	    return insert_unique(__v).first;
-	}
-      }
-  }
+// What the outside answers: "Name=1,0,2" gives the answers in turn, the last one stays.
+static const char* g_answers; static int g_asked[60];
+static double Answer(const char* name, double usual)
+{
+    const char* p = g_answers; int n = (int)strlen(name), k = 0;
+    for (; p && *p; ++k) {
+        const char* e = strchr(p, ';');
+        if (!strncmp(p, name, n) && p[n] == '=') { p += n; for (int i = g_asked[k]++; ; --i) { ++p; const char* c = strpbrk(p, ",;"); if (i <= 0 || !c || *c == ';') return atof(p); p = c; } }
+        p = e ? e + 1 : 0;
+    }
+    return usual;
 }
 
-template<class K,class V,class Compare=less<K>,class A=allocator<pair<const K,V> > >class map{
-public:typedef K key_type;typedef V mapped_type;typedef pair<const K,V>value_type;typedef Compare key_compare;
-private:typedef _Rb_tree<K,value_type,_Select1st<value_type>,key_compare,A>_Rep_type;_Rep_type _M_t;
-public:typedef typename _Rep_type::iterator iterator;
- iterator end(){return _M_t.end();}key_compare key_comp()const{return _M_t.key_comp();}
- iterator lower_bound(const key_type&key){return _M_t.lower_bound(key);}
- iterator insert(iterator hint,const value_type&value){return _M_t.insert_unique(hint,value);}
- V&operator[](const key_type&key);
+// One value of memory as text: an object of the test by name, a piece of memory with what it holds, a number, or a float.
+static void Value(D v, int depth); static void Real(float f);
+static void Inside(char* at, int size, int depth) { Put("<"); for (int i = 0; i + 4 <= size; i += 4) { D v = *(D*)(at + i); if (i) Put(" "); if ((v == 0x5a5a5a5a || v == 0xa5a5a5a5)) Put("?"); else if (depth <= 0) Put("."); else Value(v, depth - 1); } Put(">"); }
+static void* g_bare[2];   // the table that the constructor of a base class writes: the function has to write its own after it
+static void Value(D v, int depth)
+{
+    if (v == (D)g_bare) { Put("bare"); return; } if (v == 0x5a5a5a5a || v == 0xa5a5a5a5) { Put("?"); return; }
+    Object* o = Find(v); if (o) { Put(v == (D)o->at ? "%s" : "%s+%lx", o->name, v - (D)o->at); return; }
+    Piece* p = Part(v); if (p) { if (v != (D)p->at) Put("+%lx of ", v - (D)p->at); if (!p->live) Put("gone"); else if (depth > 0) Inside(p->at, (int)p->size, depth); else Put("mem"); return; }
+    if (v < 0x10000 || v > 0xffff0000) { Put("%ld", (long)v); return; }
+    if (v >= 0x400000 && v < 0x2000000) { Put("static"); return; }
+    if ((v & 0x7f800000) >= 0x30000000 && (v & 0x7f800000) <= 0x50000000) { Real(*(float*)&v); Put("f"); return; }
+    Put("%08lx", v);
+}
+static void Look()
+{
+    for (int i = 0; i < g_count; ++i) { Object* o = &g_objects[i]; if (!memcmp(o->at, o->old, o->size)) continue; for (int k = 0; k + 4 <= o->size; k += 4) if (memcmp(o->at + k, o->old + k, 4)) { if (o->counted && k == 4) continue;
+#ifdef OWN_NAMES
+        if ((o->size == 0x400 && (k == 0x24 || k == 0x28) && strcmp(o->name, "this")) || !strcmp(o->name, "states")) continue;   // told at the end
+#endif
+        Put("{%s+%x=", o->name, k); Value(*(D*)(o->at + k), 0); Put("} "); *(D*)(o->old + k) = *(D*)(o->at + k); } }
+}
+// A number that nobody has written is garbage of the stack: far too large or far too small.
+static void Real(float f) { float g = f < 0 ? -f : f; if (f != 0 && !(g > 1e-20f && g < 1e15f) || *(D*)&f == 0xa5a5a5a5) Put("?"); else { char b[30]; sprintf(b, "%g", f); if ((float)atof(b) != f) sprintf(b, "%.9g", f); Put("%s", b); } }
+static void Reals(const float* v, int n) { for (int i = 0; i < n; ++i) { if (i) Put(" "); Real(v[i]); } }
+static bool Stack(D p) { char here; return p > (D)&here - 0x100 && p < (D)&here + 0x8000; }
+
+struct Sig { const char* name; bool member; const char* args; char back; const char* cls; };
+static void* t_Def[24];
+
+static void** Table(const char* cls, const char* name) { (void)cls; (void)name;    return 0; }
+#define DEFTABLE t_Def
+static void Special(const Sig& s, D self, D hidden, D* a);
+static void Fill(Object* o, const char* name, const char* words, D* a);   // the row's own contents of a new object
+static void Side(const char* name, D self, D* a);                         // what a call writes back
+static float g_float;
+static D Do(const Sig& s, D self, D second, D* stack)
+{
+    int g_len0 = g_len; D regs[2]; regs[0] = self; regs[1] = second; int used = 0, wide = 0; D hidden = 0, a[14]; Look(); g_len0 = g_len; bool big = strchr("SW23LXDOZ", s.back) != 0;
+    if (s.member) { if (big) hidden = *stack++; Object* o = Find(self); if ((self == 0x5a5a5a5a || self == 0xa5a5a5a5)) Put("unset."); if (o && strcmp(o->name, "this")) Put(self == (D)o->at ? "%s." : "%s+%lx.", o->name, self - (D)o->at); else if (o && self != (D)o->at) Put("this+%lx.", self - (D)o->at);
+#ifdef OWN_NAMES
+        g_shift = 0; Whose(s.name, self, o != 0);
+#endif
+    }
+    else if (big) hidden = regs[used++];
+    int start = g_len0; Put("%s(", s.name); int first = g_len; char words[72]; words[0] = 0;
+    for (int i = 0; s.args[i]; ++i) {
+        char c = s.args[i]; if (i) Put(",");
+        if (!s.member && used < 2 && !strchr("fvwGqh4d", c)) a[i] = regs[used++]; else { a[i] = strchr("vwq4d", c) ? (D)stack : c == 'G' ? (D)stack : *stack; if (c == 't') a[i] = (D)stack; stack += c == 'v' || c == 'G' || c == 'd' ? 2 : c == 'w' ? 3 : c == 'q' || c == '4' ? 4 : 1; }
+        switch (c) {
+        case 's': case 'z': { const char* t = c == 's' ? Text(a[i]) : (const char*)a[i]; Put("'%s'", t); if (!words[0]) strncpy(words, t, 70); break; }
+        case 'd': { D* v = (D*)a[i]; Put("%ld", (long)v[0]); D* h = (D*)v[1]; for (D* n = (D*)h[0]; n != h; ) { D* k = n; n = (D*)n[0]; Give(k); } Give(h); break; }   // a deletion and its list of parents, by value: the called function ends it
+        case 'R': Put("%s", Text(a[i] + 0x18)); break;
+        case 'u': { char t[80]; int k = 0; for (const unsigned short* w = (const unsigned short*)a[i]; *w && k < 79; ++w) t[k++] = *w == '\n' ? '/' : (char)*w; t[k] = 0; Put("L'%s'", t); break; }
+        case 't': Put("'%s'", Text(a[i])); if (!words[0]) strncpy(words, Text(a[i]), 70); EndText(a[i]); break;
+        case 'f': Real(*(float*)&a[i]); break;
+        case 'b': Put("%d", (int)(a[i] & 0xff)); break;
+        case 'h': Put("#%08lx", a[i]); break;
+        case '2': case 'v': { Reals((float*)a[i], 2); break; }
+        case '3': case 'w': { Reals((float*)a[i], 3); break; }
+        case '4': case 'q': { Reals((float*)a[i], 4); break; }
+        case 'g': case 'G': { D* v = (D*)a[i]; Value(v[0], 7); if (v[1]) Put("*%ld", *(long*)v[1]); break; }
+        case 'r': Put("%ld", *(long*)a[i]); break;
+        case 'P': { long* v = (long*)a[i]; Put("(%ld,%ld)", v[0], v[1]); break; }
+        case 'V': { D* v = (D*)a[i]; Put("["); for (D* e = (D*)v[0]; e < (D*)v[1]; ++e) { if (e != (D*)v[0]) Put(" "); Value(*e, 1); } Put("]"); break; }
+        case 'L': { D* h = *(D**)a[i]; Put("["); for (D* e = (D*)h[0]; e != h; e = (D*)e[0]) { if (e != (D*)h[0]) Put(" "); Value(e[2], 1); } Put("]"); break; }
+        case 'I': Value(((D*)a[i])[1], 0); break;
+        case 'B': { long* v = (long*)a[i]; Put("%ld %ld %ld %ld", v[0], v[1], v[2], v[3]); break; }
+        case 'e': Value(a[i], 0); if (a[i]) --*(long*)(a[i] + 4); break;   // a pointer to a definition by value: the called function lets it go
+        case 'p': if (!a[i]) Put("0"); else if (Stack(a[i])) Put("out"); else Value(a[i], 7); break;
+        default: Put("%ld", (long)a[i]);
+        }
+    }
+    (void)wide; int last = g_len; Put(") ");
+#ifdef OWN_NAMES
+    bool quiet = Quiet(s.name);
+#else
+    bool quiet = false;
+#endif
+    Side(s.name, self, a); D r = hidden; char full[72]; int n = last - first; if (n > 50) n = 50; memcpy(full, g_log + first, n); full[n] = 0; if (quiet) { g_len = start; g_log[g_len] = 0; }
+    switch (s.back) {
+    case 'v': return 0;
+    case 'b': return Answer(s.name, 1) != 0;
+    case 'i': return (D)(long)Answer(s.name, 7);
+    case 'f': g_float = (float)Answer(s.name, 1.5); return 0;
+    case 'T': return self;
+    case 'S': {
+        char b[80];
+#ifdef OWN_NAMES
+        Object* o = s.member ? Find(self) : 0; _snprintf(b, 79, "%.30s%s%.20s%s%.24s%s", o ? o->name : "", o ? "." : "", s.name, words[0] || full[0] ? "(" : "", words[0] ? words : full, words[0] || full[0] ? ")" : ""); b[79] = 0;
+#else
+        sprintf(b, words[0] ? "%s'%s'" : "%s", s.name, words);
+#endif
+        if (!strcmp(s.name, "GetTextBySymbol")) strcpy(b, words);
+        NewText(r, b); break; }
+    case '2': case '3': { static float f; f = (float)Answer(s.name, 10); 
+#ifdef OWN_NAMES
+        f += g_shift;
+#endif
+        for (int i = 0; i < s.back - '0'; ++i) ((float*)r)[i] = f + i; break; }
+    case 'D': { if (!s.args[0]) { Special(s, self, hidden, a); break; } char b[72]; long k = (long)a[s.args[0] == 's' ? 1 : 0]; if (Answer("nodef", -1) == k || !k || !Answer(s.name, 1)) { *(D*)r = 0; break; } sprintf(b, "def%ld", k); Object* o = Named(b); if (!o) { int first = g_count; o = Make(b, 0x240, DEFTABLE, true); Fill(o, b, words, a); while (first < g_count) Known(&g_objects[first++]); } ++*(long*)(o->at + 4); *(D*)r = (D)o->at; break; }
+    case 'p': {
+        if (!Answer(s.name, 1)) return 0;
+#ifdef OWN_NAMES
+        if (!strcmp(s.name, "GetStates")) return self + 0x24;
+        if (!strcmp(s.name, "GetChildren")) return self + 0xb0;
+        if (words[0] && !Answer(words, 1)) return 0;
+#endif
+        char b[72]; if (words[0]) strncpy(b, words, 70); else {
+#ifdef OWN_NAMES
+            Object* w = s.member && !full[0] ? Find(self) : 0; if (w && strcmp(w->name, "this")) _snprintf(b, 71, "%.40s.%.28s", w->name, s.name); else
+#endif
+            _snprintf(b, 71, full[0] ? "%s(%s)" : "%s", s.name, full); } b[70] = 0; Object* o = Named(b);
+        if (o && !strncmp(s.name, "Create", 6)) { int k = 2; char c[72]; do _snprintf(c, 71, "%.60s#%d", b, k++); while (Named(c)); strcpy(b, c); o = 0; }
+        if (!o) { int first = g_count; o = Make(b, 0x400, Table(s.cls, b)); Fill(o, s.name, words, a); while (first < g_count) Known(&g_objects[first++]); }
+        return (D)o->at; }
+    default: Special(s, self, hidden, a);
+    }
+    return r;
+}
+#define SIG(n, m, a, b, c) static const Sig s = { n, m, a, b, c }
+#define CALL0(id, sig) extern "C" D __fastcall id(D x, D y) { sig; return Do(s, x, y, 0); }
+#define CALL(n, id, sig) extern "C" D __fastcall id(D x, D y, A##n z) { sig; return Do(s, x, y, z.v); }
+#define FCALL0(id, sig) extern "C" float __fastcall id(D x, D y) { sig; Do(s, x, y, 0); return g_float; }
+#define FCALL(n, id, sig) extern "C" float __fastcall id(D x, D y, A##n z) { sig; Do(s, x, y, z.v); return g_float; }
+struct A1 { D v[1]; }; struct A2 { D v[2]; };
+
+// The stack below the tested function holds 0x5A before each call (0xA5 in the second run), so that a start value that is not written shows.
+static void Dirty() { char below[12000]; memset(below, g_others ? 0x5a : 0xa5, sizeof below); }
+// A map by key: "0/8/12" makes nodes of `size` bytes, each the right child of the one before; EndTree writes all of them in order and gives them back.
+static D* TreeHead(D at) { D* h = (D*)Take(16); h[0] = 0; h[1] = 0; h[2] = h[3] = (D)h; ((D*)at)[0] = (D)h; ((D*)at)[1] = 0; return h; }
+static D* TreeAdd(D at, long key, int size) { D* h = *(D**)at; D* n = (D*)Take(size); memset(n, 0, size); n[4] = key; n[1] = h[1] ? h[3] : (D)h; if (h[1]) ((D*)h[3])[3] = (D)n; else { h[1] = (D)n; h[2] = (D)n; } h[3] = (D)n; ++((D*)at)[1]; return n; }
+static void EndNodes(D* n, int words, int depth) { if (!n || depth > 40) return; EndNodes((D*)n[2], words, depth + 1); if (Find(n[4])) { Value(n[4], 0); Put(":"); } else Put("%ld:", (long)n[4]); for (int i = 0; i < words; ++i) { Value(n[5 + i], 1); Put(i + 1 < words ? "," : " "); } EndNodes((D*)n[3], words, depth + 1); Give(n); }
+static void EndTree(D at, const char* name, int words) { D* h = *(D**)at; Put("%s(%ld) ", name, ((D*)at)[1]); if (h[1]) { D* a = (D*)h[1]; while (a[2]) a = (D*)a[2]; D* b = (D*)h[1]; while (b[3]) b = (D*)b[3]; CHECK(h[2] == (D)a && h[3] == (D)b && ((D*)h[1])[1] == (D)h); } else CHECK(h[2] == (D)h && h[3] == (D)h); EndNodes((D*)h[1], words, 0); Give(h); }
+// Every word of an object holds the address of the same place of a second object, whose name ends in "'s".
+extern "C" void __cdecl Rebalance(D node, D* root) { *(char*)node = 1; }
+extern "C" void __fastcall Trap(D self, D) { Object* o = Find(self); printf("%s: a table place that has no stand-in, on %s, after %s\n", ROW, o ? o->name : "?", g_log); exit(3); }
+extern "C" int Unused[1024]; int Unused[1024];
+// CDefClassBase, slot 14 GetPSubDefInfo: the index of the part of that name; "part:NAME=0" says that there is none.
+extern "C" D __fastcall SubDef(D self, D, A1 a) { static long info[64]; static int at; Look(); Object* o = Find(self); CHECK(o != 0); Put("%s.Part('%s') ", o ? o->name : "?", Text(a.v[0])); char b[80]; sprintf(b, "part:%.60s", Text(a.v[0])); long k = (long)Answer(b, 100 + (o ? atol(o->name + 3) : 0)); if (!k) return 0; info[at &= 63] = k; return (D)&info[at++]; }
+extern "C" void __fastcall EndDef(D self, D) { Object* o = Find(self); CHECK(o && g_others < 1 && !*(long*)(self + 4)); int n = (int)strlen(g_ends); CHECK(n < 2900); sprintf(g_ends + n, "%.60s@%d ", o ? o->name : "?", g_len); }
+
+static void Special(const Sig& s, D self, D hidden, D* a) { (void)self; (void)hidden; (void)a;  printf("no answer for %s\n", s.name); exit(4); }
+static void Fill(Object* o, const char* name, const char* words, D* a) { (void)o; (void)name; (void)words; (void)a;  }
+static void Side(const char* name, D self, D* a) { (void)name; (void)self; (void)a;  }
+extern "C" D __fastcall Subject(D self, D edx, A1 a);
+#pragma comment(linker, "/alternatename:@Subject@12=??A?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAEAAU?$pair@JJ@1@ABJ@Z")
+#pragma comment(linker, "/alternatename:?_Rebalance@?$_Rb_global@_N@std@@SAXPAU_Rb_tree_node_base@2@AAPAU32@@Z=_Rebalance")
+struct Case { const char* answers; int set; const char* log; const char* ends[2]; };
+static const Case g_cases[] = {
+    { "", 1027, "found 300,301 map(4) 3:77,301 5:500,501 9:900,901 12:1200,1201 ", { "", "" } }, // the first key is there
+    { "", 1033, "found 900,901 map(4) 3:300,301 5:500,501 9:77,901 12:1200,1201 ", { "", "" } }, // a key in the middle is there
+    { "", 1036, "found 1200,1201 map(4) 3:300,301 5:500,501 9:900,901 12:77,1201 ", { "", "" } }, // the last key is there
+    { "", 1025, "found 0,0 {this+4=5} map(5) 1:77,0 3:300,301 5:500,501 9:900,901 12:1200,1201 ", { "", "" } }, // a new first key
+    { "", 1028, "found 0,0 {this+4=5} map(5) 3:300,301 4:77,0 5:500,501 9:900,901 12:1200,1201 ", { "", "" } }, // a new key between two others
+    { "", 1034, "found 0,0 {this+4=5} map(5) 3:300,301 5:500,501 9:900,901 10:77,0 12:1200,1201 ", { "", "" } }, // a new key before the last
+    { "", 1037, "found 0,0 {this+4=5} map(5) 3:300,301 5:500,501 9:900,901 12:1200,1201 13:77,0 ", { "", "" } }, // a new last key
+    { "", 5, "found 0,0 {this+4=1} map(1) 5:77,0 ", { "", "" } }, // an empty map
+    { "", 258, "found 0,0 {this+4=2} map(2) 2:77,0 3:300,301 ", { "", "" } }, // a new key before the only one
+    { "", 507, "found 0,0 {this+4=2} map(2) -5:77,0 3:300,301 ", { "", "" } }, // a negative key
 };
-template<class K,class V,class C,class A>V&map<K,V,C,A>::operator[](const key_type&key){
- iterator i=lower_bound(key);
- if(i==end()||key_comp()(key,(*i).first))i=insert(i,value_type(key,V()));
- return(*i).second;
+static void Run(const Case& c)
+{
+    g_len = 0; g_log[0] = 0; g_lives = 0; g_count = 0; g_used = 0; g_top = 0; g_piece = 0; g_answers = c.answers; memset(g_asked, 0, sizeof g_asked); g_new = 0; g_ends[0] = 0; int set = c.set; (void)set;
+    D self = (D)Make("this", 0x400)->at; (void)self; 
+    static const long keys[] = { 3, 5, 9, 12 }; TreeHead(self); for (int k = 0; k < (set >> 8); ++k) { D* e = TreeAdd(self, keys[k], 28); for (int w = 0; w < 2; ++w) e[5 + w] = 100 * keys[k] + w; } static long key; key = (signed char)(set & 0xff);
+    for (int k = 0; k < g_count; ++k) Known(&g_objects[k]);
+    g_inside = true; Dirty(); { A1 a = { { (D)&key } }; D* value = (D*)Subject(self, 0, a); Put("found %ld,%ld ", (long)value[0], (long)value[1]); value[0] = 77; } g_inside = false; Look(); EndTree(self, "map", 2);
+    CHECK(g_lives == 0); for (int i = 0; i < g_piece; ++i) if (g_pieces[i].live) { ++g_fails; printf("%s: %u bytes are left over after %s\n", ROW, g_pieces[i].size, g_log); break; }
+    for (int i = 0; i < g_count; ++i) if (g_objects[i].counted && *(long*)(g_objects[i].at + 4) != g_others) { ++g_fails; printf("%s: count of %s is %ld after %s\n", ROW, g_objects[i].name, *(long*)(g_objects[i].at + 4), g_log); }
 }
-template pair<long,long>&map<long,pair<long,long> >::operator[](const long&);
-}
+int main()
+{
+    int i; for (i = 0; i < 24; ++i) t_Def[i] = (void*)Trap; t_Def[0] = t_Def[1] = (void*)EndDef; t_Def[14] = (void*)SubDef;
 
-using std::_Rb_tree_node_base;
-static void testRotateLeft(_Rb_tree_node_base*__x,_Rb_tree_node_base*&__root){
-  _Rb_tree_node_base* __y = __x->_M_right;
-  __x->_M_right = __y->_M_left;
-  if (__y->_M_left !=0)
-    __y->_M_left->_M_parent = __x;
-  __y->_M_parent = __x->_M_parent;
-
-  if (__x == __root)
-    __root = __y;
-  else if (__x == __x->_M_parent->_M_left)
-    __x->_M_parent->_M_left = __y;
-  else
-    __x->_M_parent->_M_right = __y;
-  __y->_M_left = __x;
-  __x->_M_parent = __y;
-}
-static void testRotateRight(_Rb_tree_node_base*__x,_Rb_tree_node_base*&__root){
-  _Rb_tree_node_base* __y = __x->_M_left;
-  __x->_M_left = __y->_M_right;
-  if (__y->_M_right != 0)
-    __y->_M_right->_M_parent = __x;
-  __y->_M_parent = __x->_M_parent;
-
-  if (__x == __root)
-    __root = __y;
-  else if (__x == __x->_M_parent->_M_right)
-    __x->_M_parent->_M_right = __y;
-  else
-    __x->_M_parent->_M_left = __y;
-  __y->_M_right = __x;
-  __x->_M_parent = __y;
-}
-template<class D>void __cdecl std::_Rb_global<D>::_Rebalance(_Rb_tree_node_base*__x,_Rb_tree_node_base*&__root){
-  __x->_M_color = false;
-  while (__x != __root && __x->_M_parent->_M_color == false) {
-    if (__x->_M_parent == __x->_M_parent->_M_parent->_M_left) {
-      _Rb_tree_node_base* __y = __x->_M_parent->_M_parent->_M_right;
-      if (__y && __y->_M_color == false) {
-        __x->_M_parent->_M_color = true;
-        __y->_M_color = true;
-        __x->_M_parent->_M_parent->_M_color = false;
-        __x = __x->_M_parent->_M_parent;
-      }
-      else {
-        if (__x == __x->_M_parent->_M_right) {
-          __x = __x->_M_parent;
-          ::testRotateLeft(__x, __root);
+    for (i = 0; i < (int)(sizeof g_cases / sizeof *g_cases); ++i) {
+        for (int run = 0; run < 3; ++run) {
+            g_others = run ? 1 - run : 5;
+            Run(g_cases[i]);
+            if (strcmp(g_log, g_cases[i].log)) { ++g_fails; printf("case %d ran\n%s\nexpected\n%s\n", i, g_log, g_cases[i].log); }
+            if (strcmp(g_ends, run ? g_cases[i].ends[run - 1] : "")) { ++g_fails; printf("case %d run %d ends %s\n", i, run, g_ends); }
         }
-        __x->_M_parent->_M_color = true;
-        __x->_M_parent->_M_parent->_M_color = false;
-        ::testRotateRight(__x->_M_parent->_M_parent, __root);
-      }
     }
-    else {
-      _Rb_tree_node_base* __y = __x->_M_parent->_M_parent->_M_left;
-      if (__y && __y->_M_color == false) {
-        __x->_M_parent->_M_color = true;
-        __y->_M_color = true;
-        __x->_M_parent->_M_parent->_M_color = false;
-        __x = __x->_M_parent->_M_parent;
-      }
-      else {
-        if (__x == __x->_M_parent->_M_left) {
-          __x = __x->_M_parent;
-          ::testRotateRight(__x, __root);
-        }
-        __x->_M_parent->_M_color = true;
-        __x->_M_parent->_M_parent->_M_color = false;
-        ::testRotateLeft(__x->_M_parent->_M_parent, __root);
-      }
-    }
-  }
-  __root->_M_color = true;
+    g_others = 5;
+    if (g_fails) { printf("00618de0 FAIL\n"); return 1; }
+    printf("00618de0_TEST PASS\n");
+    return 0;
 }
-template<class D>_Rb_tree_node_base*__cdecl std::_Rb_global<D>::_M_increment(_Rb_tree_node_base*_M_node){
-  if (_M_node->_M_right != 0) {
-    _M_node = _M_node->_M_right;
-    while (_M_node->_M_left != 0)
-      _M_node = _M_node->_M_left;
-  }
-  else {
-    _Base_ptr __y = _M_node->_M_parent;
-    while (_M_node == __y->_M_right) {
-      _M_node = __y;
-      __y = __y->_M_parent;
-    }
-    if (_M_node->_M_right != __y)
-      _M_node = __y;
-  }
-  return _M_node;
-}
-template<class D>_Rb_tree_node_base*__cdecl std::_Rb_global<D>::_M_decrement(_Rb_tree_node_base*_M_node){
-  if (_M_node->_M_color == false && _M_node->_M_parent->_M_parent == _M_node)
-    _M_node = _M_node->_M_right;
-  else if (_M_node->_M_left != 0) {
-    _Base_ptr __y = _M_node->_M_left;
-    while (__y->_M_right != 0)
-      __y = __y->_M_right;
-    _M_node = __y;
-  }
-  else {
-    _Base_ptr __y = _M_node->_M_parent;
-    while (_M_node == __y->_M_left) {
-      _M_node = __y;
-      __y = __y->_M_parent;
-    }
-    _M_node = __y;
-  }
-  return _M_node;
-}
-
-static void check(bool b){if(!b)std::abort();}
-typedef std::pair<long,long>Mapped;typedef std::pair<const long,Mapped>Value;typedef std::_Rb_tree_node<Value>Node;typedef std::map<long,Mapped>Map;
-static int validate(Node*p,std::_Rb_tree_node_base*parent,long lower,long upper,unsigned&seen){if(!p)return 1;check(p->_M_parent==parent&&p->_M_value_field.first>lower&&p->_M_value_field.first<upper);if(!p->_M_color){check(!p->_M_left||p->_M_left->_M_color);check(!p->_M_right||p->_M_right->_M_color);}++seen;int left=validate(static_cast<Node*>(p->_M_left),p,lower,p->_M_value_field.first,seen),right=validate(static_cast<Node*>(p->_M_right),p,p->_M_value_field.first,upper,seen);check(left==right);return left+(p->_M_color?1:0);}
-static void clearNodes(Node*p){if(!p)return;clearNodes(static_cast<Node*>(p->_M_left));clearNodes(static_cast<Node*>(p->_M_right));free(p);}
-int main(){check(sizeof(Map)==12&&sizeof(Node)==28);union Storage{double align;unsigned char bytes[12];}store;std::memset(&store,0,sizeof store);Map*map=reinterpret_cast<Map*>(store.bytes);Node header;std::memset(&header,0,sizeof header);header._M_color=false;header._M_left=header._M_right=&header;std::_Rb_tree_node_base*h=&header;std::memcpy(map,&h,sizeof h);long queries[]={5,2,8,1,4,10,-7,6,4,5,9,0};long known[12],first[12],second[12];unsigned count=0;
-for(unsigned i=0;i<sizeof queries/sizeof queries[0];++i){long key=queries[i];unsigned slot=0;while(slot<count&&known[slot]!=key)++slot;bool fresh=slot==count;Mapped&value=(*map)[key];if(fresh){check(value.first==0&&value.second==0);known[count++]=key;}else check(value.first==first[slot]&&value.second==second[slot]);first[slot]=100+i;second[slot]=-200-(long)i;value.first=first[slot];value.second=second[slot];check(&(*map)[key]==&value);unsigned actualCount;std::memcpy(&actualCount,store.bytes+4,sizeof actualCount);check(actualCount==count&&header._M_parent->_M_color);unsigned seen=0;validate(static_cast<Node*>(header._M_parent),&header,-100,100,seen);check(seen==count);long minimum=known[0],maximum=known[0];for(unsigned k=1;k<count;++k){if(known[k]<minimum)minimum=known[k];if(known[k]>maximum)maximum=known[k];}check(static_cast<Node*>(header._M_left)->_M_value_field.first==minimum&&static_cast<Node*>(header._M_right)->_M_value_field.first==maximum);for(unsigned k=0;k<count;++k){Mapped&prior=(*map)[known[k]];check(prior.first==first[k]&&prior.second==second[k]);}}
-clearNodes(static_cast<Node*>(header._M_parent));std::puts("00618de0_TEST PASS");return 0;}

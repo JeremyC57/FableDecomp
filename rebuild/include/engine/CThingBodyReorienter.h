@@ -19,6 +19,12 @@ private:
     // Ego_r 008325F0 and FableWin 02834530 identify this private method.
     void CheckForNewBodyReorientationAngle();                           // 0x008637D0
 #endif
+#ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_FILL
+    // Opt-in (row 0x00863CA0): ?FillBodyReorientationPossibleIntersecting@CThingBodyReorienter@@AAEXXZ (private) and the accessor GetThingSearchTools, which
+    // Fable.exe expands (private): both in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Needs engine/CMainGameComponent.h and engine/CWorld.h before. No layout change.
+    class CThingSearchTools& GetThingSearchTools() const { return CMainGameComponent::Get()->GetWorld().GetThingSearchTools(); }
+    void FillBodyReorientationPossibleIntersecting();                   // 0x00863CA0
+#endif
     enum ERotationDirection { RD_NULL, RD_CLOCKWISE, RD_ANTI_CLOCKWISE };
     bool BodyReorientationDone, ReorientingBody;
     long ReorientationCount;
