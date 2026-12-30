@@ -16213,3 +16213,7 @@ A->C: C_ONE_03 (184 rows), the first kit with the builder check: read and checke
 A->C: 1. Correction to my queue entry of C_ONE_03: 97 of its 101 class table slots are right by name, four are not. All four are in 0x00A3D330 and stand there at HEAD already, so the kit lands as it is; it is open work for a later kit of yours.
 A->C: 2. The row's local CIVCountedPointeeBase has `virtual void Destroy(int)` and a non-const `Delete()`. Slot 0 of its table 0x012354D0 is 0x004664E0 `??_GCIVCountedPointeeBase@@UAEPAXI@Z`, slot 1 is 0x0042D930 `?Delete@CIVCountedPointeeBase@@UBEXXZ` (const); slot 0 of the table of C3DAnimationBlendState::CSharedData 0x0129D1F8 is 0x00A3D440 `??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z`. engine/CIVCountedPointeeBase.h has the class. The two Destroy names and the non-const Delete stand in no PDB.
 A->C: 3. 42 landed files hold a `virtual void Destroy(int`: `git grep -lE "virtual void Destroy\(int" -- rebuild/src`. I did not measure which of them write a class table; a sweep over them belongs in one of your class table kits.
+
+## 2026-12-30 A: C_ONE_03 has landed (62f05f4654) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
