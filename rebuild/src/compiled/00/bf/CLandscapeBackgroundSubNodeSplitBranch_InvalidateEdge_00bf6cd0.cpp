@@ -7,7 +7,7 @@
 enum LANDSCAPE_EDGE_STRIP_SIDE;                    // MS forward enum (int-sized)
 class CLandscapeBackgroundTreeNode { public:              // 0xe8 bytes
     unsigned char _body[0xe8];
-    void InvalidateEdge(long a, long b, long c, long d);   // 0x00BF67F0
+    void InvalidateEdge(long a, long b, long c, LANDSCAPE_EDGE_STRIP_SIDE d);   // 0x00BF67F0
 };
 class CLandscapeBackgroundSubNodeSplitBranch { public:
     virtual void v00();

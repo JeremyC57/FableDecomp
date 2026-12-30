@@ -1,0 +1,10 @@
+??$_Destroy@U?$pair@JM@std@@@std@@YAXPAU?$pair@JM@0@@Z
+??0?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+??C?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QBEPAU?$pair@JM@1@XZ
+??D?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QBEAAU?$pair@JM@1@XZ
+??E?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAEAAU01@XZ
+?begin@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@XZ
+?deallocate@?$allocator@U?$_List_node@U?$pair@JM@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@JM@std@@@2@I@Z
+?end@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@XZ
+?erase@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@U32@@Z

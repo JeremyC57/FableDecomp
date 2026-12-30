@@ -51,7 +51,7 @@ class CV_ExposeMayorScript : public CScriptBase { public:
     void Main();
     void DoMission();
     void PreventConflictWithTCE();
-    void DeclareGossipCategories();
+    void GossipSetup();
 };
 }
 static int g_failed = 0;
@@ -86,7 +86,7 @@ static void EachFrame() { g_script->Frame(); }
 void Script::Frame() { }
 static void __fastcall PostAddScriptedEntities(void* self, int) { CHECK(self == g_game); Log("PostAddScriptedEntities"); }
 static void __fastcall ActivateQuest(void* self, int, const CCharString& a0) { CHECK(self == g_game); Log("ActivateQuest %s", Text(a0)); }
-void NScript::CV_ExposeMayorScript::DeclareGossipCategories() { Log("DeclareGossipCategories"); CHECK((void*)this == (void*)g_script); }
+void NScript::CV_ExposeMayorScript::GossipSetup() { Log("GossipSetup"); CHECK((void*)this == (void*)g_script); }
 void NScript::CV_ExposeMayorScript::PreventConflictWithTCE() { Log("PreventConflictWithTCE"); CHECK((void*)this == (void*)g_script); }
 void NScript::CV_ExposeMayorScript::DoMission() { Log("DoMission"); CHECK((void*)this == (void*)g_script); }
 CCountedPointer<CEntityScriptBase> __fastcall NScript::CV_ExposeMayorScript::CEM_SuspiciousVillager::Alloc(NScript::CV_ExposeMayorScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
@@ -144,7 +144,7 @@ static const char* const g_expected[] = {
     "DoMission",
     "spawn PreventConflictWithTCE 0 ",
     "PreventConflictWithTCE",
-    "DeclareGossipCategories",
+    "GossipSetup",
     0
 };
 static unsigned char g_memory[0x400];

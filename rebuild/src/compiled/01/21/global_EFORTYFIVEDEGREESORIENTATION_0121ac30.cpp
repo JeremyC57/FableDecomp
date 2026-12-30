@@ -28,5 +28,5 @@ public:
 };
 
 namespace {
-const CRightHandedSet FORTY_FIVE_DEGREES_ORIENTATION(C3DVector(sqrt(0.5f), -sqrt(0.5f), 0.0f), C3DVector(-sqrt(0.5f), -sqrt(0.5f), 0.0f));
+extern const CRightHandedSet FORTY_FIVE_DEGREES_ORIENTATION(C3DVector(sqrt(0.5f), -sqrt(0.5f), 0.0f), C3DVector(-sqrt(0.5f), -sqrt(0.5f), 0.0f));
 }

@@ -15,7 +15,8 @@
 #define FABLE_RETAIL_CBASEVIDEORENDERER
 #define FABLE_RETAIL_STRMBASE_TABLES
 #include "engine/CBaseVideoRenderer.h"
-long __stdcall GetInterface(IUnknown* unknown, void** ppv);                 // 0x00CACBE0 (combase.cpp)
+
+extern "C" long __stdcall GetInterface(IUnknown* unknown, void** ppv);                 // 0x00CACBE0 (combase.cpp)
 extern "C" const GUID IID_IQualProp;                                         // 0x012AAB04
 extern "C" const GUID IID_IQualityControl;                                   // 0x012A99B4
 

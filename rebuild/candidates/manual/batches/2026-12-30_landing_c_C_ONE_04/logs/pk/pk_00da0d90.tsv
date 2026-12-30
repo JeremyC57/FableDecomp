@@ -1,0 +1,7 @@
+# leaf ?FindFurthestSpawnPoint@CQ_MinionCampScript@NScript@@QAE_NABV?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@AAPBVCScriptThing@@AAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_const_iterator@VCScriptThing@@@std@@QBEABVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_const_iterator@VCScriptThing@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_const_iterator@VCScriptThing@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_const_iterator@VCScriptThing@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ

@@ -1,5 +1,10 @@
-// CThingFilter_IsValid::operator() — forward to virtual slot 1 on the ARGUMENT.
-// __fastcall this=ecx (unused), thing=stack (ret 4).
-struct Thing { virtual void v0(); virtual bool IsValid(); };
-struct T { bool Check(Thing* thing); };
-bool T::Check(Thing* thing) { return thing->IsValid(); }
+// CODA_Release(object) -- the library's exported release: slot 1 of the object.
+// Leaf: _CODA_Release@4
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C334F0.
+#define FABLE_RETAIL_CCODACONTEXT_SETERROR
+#define FABLE_RETAIL_CCODACONTEXT_LIFETIME
+#include "engine/CCodaContext.h"
+extern "C" void __stdcall CODA_Release(void* object)
+{
+    static_cast<CCodaContext*>(object)->Release();
+}

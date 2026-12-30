@@ -24,5 +24,5 @@
                                         // constructor (Ego_r ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z) expanded in place
 
 namespace {
-const CRightHandedSet LEFT_FORTY_FIVE_DEGREES_ORIENTATION(C3DVector(-sqrt(0.5f), -sqrt(0.5f), 0.0f), C3DVector(0.0f, 0.0f, -1.0f));
+extern const CRightHandedSet LEFT_FORTY_FIVE_DEGREES_ORIENTATION(C3DVector(-sqrt(0.5f), -sqrt(0.5f), 0.0f), C3DVector(0.0f, 0.0f, -1.0f));
 }

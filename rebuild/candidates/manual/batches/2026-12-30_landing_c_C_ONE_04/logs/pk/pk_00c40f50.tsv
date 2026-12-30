@@ -1,0 +1,5 @@
+# leaf ?sal_gainToLevel@@YAHM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?FtoL@@YAJM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	_log10f
+NOADDR	NOADDR	-	-	static	13	-	n	n	?sal_round@@YAHM@Z
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?GainToLevelAddress@?A0x6f01b74e@@YAP6AHM@ZXZ

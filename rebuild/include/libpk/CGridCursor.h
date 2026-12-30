@@ -115,6 +115,9 @@ struct CGridListenerLink {
     unsigned char Unrecovered00[4];
     CGridListenerHolder* Holder;
 };
+#ifdef FABLE_RETAIL_CGRIDCURSORWORLD_KEYINDEX_ONE
+#include "libpk/CResourceLists.h"          // opt-in (row 0x00C2A340): CResourceKeyIndex, the map at +68
+#endif
 struct CGridCursorWorld {
     CGridListenerLink* Link;
 #ifdef FABLE_RETAIL_AMBIENT_EVENT_PASS32
@@ -122,7 +125,14 @@ struct CGridCursorWorld {
     unsigned char Unrecovered04[0xc4];
     float InterpolationTime;               // +C8, passed to the zone cube at 00C36466
 #else
+#ifdef FABLE_RETAIL_CGRIDCURSORWORLD_KEYINDEX_ONE
+    unsigned char Unrecovered04[0x64];
+    CResourceKeyIndex ByHandle;             // +68, as CResourceRegistry has it: searched with the handle that the provider gives
+    unsigned char Unrecovered98[0x34];
+#endif
+#ifndef FABLE_RETAIL_CGRIDCURSORWORLD_KEYINDEX_ONE
     unsigned char Unrecovered04[0xc8];
+#endif
 #endif
     bool ProviderDisabled;                 // +CC, checked by both provider queries
     bool Disabled;                         // +CD, suppresses grid updates and due events

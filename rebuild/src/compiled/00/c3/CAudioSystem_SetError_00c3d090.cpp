@@ -13,7 +13,7 @@
 //   (the sibling call rewrites the argument slot and jumps).
 typedef void (__stdcall* TAudioErrorCallback)(long code);
 
-extern long g_lastError_0143bb48;                  // 0x0143BB48
+extern int CODA_Error;                             // 0x0143BB48, GameCODA SDK
 
 class CAudioSystem {
 public:
@@ -24,8 +24,8 @@ public:
 
 void CAudioSystem::SetError(long code)
 {
-    if (g_lastError_0143bb48 == 0) {
-        g_lastError_0143bb48 = code;
+    if (CODA_Error == 0) {
+        CODA_Error = code;
         if (m_pfnErrorCallback)
             m_pfnErrorCallback(code);
     }

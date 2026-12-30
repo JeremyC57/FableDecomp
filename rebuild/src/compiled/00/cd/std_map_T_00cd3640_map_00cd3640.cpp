@@ -1,31 +1,13 @@
 // std::map<T_00cd3640>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00CD2D37); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00cd3640@std@@
+// Leaf: ??0?$map@VCCharString@@W4EScriptActiveStatus@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@4@@std@@QAE@XZ
 // Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/cd/CDisplayManager_CopyBackBufferToTexture_00cd3640.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00CD2D37 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/EScriptActiveStatus.h"
+#include "stlport/fable_map.h"
 
-
-namespace std {
-struct map_T_00cd3640 {
-    void _Rb_tree_00cd2d37(char* a, char* b);
-    map_T_00cd3640* map();
-};
-}
-
-std::map_T_00cd3640* std::map_T_00cd3640::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_00cd2d37(p, q);
-    return (map_T_00cd3640*)this;
-}
+template std::map<CCharString, EScriptActiveStatus>::map();

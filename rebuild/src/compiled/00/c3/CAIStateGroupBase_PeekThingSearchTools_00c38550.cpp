@@ -1,34 +1,13 @@
-// Byte-exact reconstruction of CAIStateGroupBase::PeekThingSearchTools @ 0x00c38550
-// Leaf: ?CAIStateGroupBase_PeekThingSearchTools@@YIPAVCThingSearchTools@@PAVCAIStateGroupBase@@@Z
-class CThingSearchTools;
+// CSoundAtmosChannel::Update() -- step the ramp of the channel gain by one update period
+// Leaf: ?Update@CSoundAtmosChannel@@QAEXXZ
+#define FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME
+#define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
+#define FABLE_RETAIL_CSOUNDSYSTEM_TIMERUPDATE
+#include "libpk/CSoundAtmos.h"
+#define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
+#include "libpk/CSoundSystemOwner.h"
 
-struct Inner3 {
-    char pad[0x70];
-    float rate; // +0x70
-};
-struct Inner2 {
-    char pad[4];
-    Inner3* p4; // +4
-};
-struct Inner1 {
-    char pad[4];
-    Inner2* p4; // +4
-};
-
-struct Sub;
-// method at self+0xc, __fastcall, float arg -> CThingSearchTools*
-extern "C" CThingSearchTools* __fastcall SubPeek(Sub* self, float scaled);
-
-class CAIStateGroupBase { public:
-    char pad0[4];
-    Inner1* PBrain;     // +4
-    char pad8[4];   // +8
-    char sub[4];    // +0xc subobject
-};
-
-extern const float g_const; // 0x1252370
-
-CThingSearchTools* __fastcall CAIStateGroupBase_PeekThingSearchTools(CAIStateGroupBase* self)
+void CSoundAtmosChannel::Update()
 {
-    return SubPeek((Sub*)((char*)self + 0xc), g_const / self->PBrain->p4->p4->rate);
+    m_gain.Update(1000.0f / m_pAtmos->m_pSystem->m_pSoundSystem->UpdateRate);
 }

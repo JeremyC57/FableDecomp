@@ -1,0 +1,7 @@
+selection	2	2	same
+size	66	66	same
+value	0	0	same
+bytes	97419343cb62cdb464998d886794d250d07a5f25	97419343cb62cdb464998d886794d250d07a5f25	same
+relocs	1	1	same
+  reloc	+1b	type 6	??_7CCompositeSurfaceInfo@@6B@
+IDENTICAL

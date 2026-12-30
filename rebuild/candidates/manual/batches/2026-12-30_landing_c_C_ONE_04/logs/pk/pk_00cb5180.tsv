@@ -1,0 +1,4 @@
+# leaf ?ImeUi_Initialize@@YI_NPAUHWND__@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	strong	7	-	n	n	?ImeUi_SetWindow@@YIXPAUHWND__@@@Z
+NOADDR	NOADDR	-	-	static	50	-	n	n	?SetSupportLevel@@YIXK@Z
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?ImeUi_SetSupportLevel@@YIXK@Z

@@ -1,4 +1,5 @@
 // CBountyHuntActivationChecker::RemoveFishermen() -- remove the fishing competition's organiser if he is alive, then every living competitor
+// Leaf: ?RemoveFishermen@CBountyHuntActivationChecker@CV_FishingCompetitionScript@NScript@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E7FB80, 456 bytes (464 with padding), plain `ret`.
 // Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, operator delete 0x00BFE9BC (the counted
 //   pointer's info block), ~CBaseClass 0x0099A2E0, CScriptThing's virtual destructor (slot 0) and free 0x00BFEA14 (the
@@ -10,71 +11,36 @@
 //   counted-pointer destructor, a local STLport vector with a __forceinline destructor (free); the competitor count is
 //   read once.
 #include "fable_compiler.h"
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-extern "C" void free(void* p);                         // 0x00BFEA14 (MSVCR71)
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::~CScriptThing() {}
-
-template <class T> FABLE_FORCEINLINE void _Destroy(T* first, T* last)
-{
-    for (; first != last; ++first)
-        first->~T();
-}
-
-namespace std {
-template <class T> class allocator;
-template <class T, class A = allocator<T> > class vector {
-public:                     // STLport vector (retail 12 bytes), malloc_alloc storage
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    long size() const { return _M_finish - _M_start; }
-    T& operator[](long n) { return _M_start[n]; }
-    FABLE_FORCEINLINE ~vector()
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
-}
-using std::vector;
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
+#include "engine/CEntityScriptBase.h"
+#define FABLE_RETAIL_CV_FISHINGCOMPETITIONSCRIPT_CBOUNTYHUNTACTIVATIONCHECKER_ONE
+#include "engine/NScript_CV_FishingCompetitionScript.h"
+inline CScriptThing::~CScriptThing() { }
 
-struct CBountyHuntActivationChecker {
-    void*                 __vftable;               // +0x00
-    CGameScriptInterface* Game;                    // +0x04
-    CScriptThing          Me;                      // +0x08
-    void*                 ParentClass;             // +0x14 CV_FishingCompetitionScript*
-    void*                 PMasterData;             // +0x18
+class NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker : public CEntityScriptBase {
+public:
+    virtual CScriptBase* GetParentScript() const;
+protected:
+    CV_FishingCompetitionScript& ParentClass;      // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;           // +0x18
+private:
+    virtual void Main();
     void RemoveFishermen();
 };
 
-void CBountyHuntActivationChecker::RemoveFishermen()
+void NScript::CV_FishingCompetitionScript::CBountyHuntActivationChecker::RemoveFishermen()
 {
     if (Game->GetThingWithScriptName("FishCompOrganiser").IsAlive())
         Game->RemoveThing(Game->GetThingWithScriptName("FishCompOrganiser"), false, true);
-    vector<CScriptThing> competitors;
+    std::vector<CScriptThing> competitors;
     Game->GetAllThingsWithScriptName("FishCompCompetitor", competitors);
     long count = competitors.size();
     if (count != 0) {

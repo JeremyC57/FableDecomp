@@ -21,5 +21,5 @@ public:
 //   TIME_TO_LEAVE_SHOUT_MESSAGE = retail 0x01223C60 -> this (FPS*5). Anniv360 Test PDB (third source): S_LDATA32 const long
 //   TIME_TO_LEAVE_SHOUT_MESSAGE (internal linkage). Was g_scaled_013bc3a4.
 namespace {
-const long TIME_TO_LEAVE_SHOUT_MESSAGE = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BC3A4
+extern const long TIME_TO_LEAVE_SHOUT_MESSAGE = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BC3A4
 }

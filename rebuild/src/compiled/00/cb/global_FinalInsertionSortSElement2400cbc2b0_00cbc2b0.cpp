@@ -1,4 +1,5 @@
-// SGI __final_insertion_sort<SElement24*, Compare>(24-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
+// std::__final_insertion_sort over the 24-byte pairs of a unique id and its CPersistInfo -- insertion sort of the first 16, unguarded insertion sort of the rest
+// Leaf: ??$__final_insertion_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@0V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBC2B0, oracle length 81 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,23 +11,26 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement24 {
-    unsigned char _body[0x18];
-};
+#include "engine/CRuntimeScriptedEntityPersist.h"
+#include "engine/CVectorMap.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
+namespace std {
+template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
+template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
+template <class _It, class _Cmp> void __fastcall __final_insertion_sort(_It, _It, _Cmp);
+}
+typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement24;
 
-void __fastcall InsertionSort_00cbbe50(SElement24* first, SElement24* last, SCompare comp);   // 0x00CBBE50
-void __fastcall UnguardedInsertionSortAux_00cb9e40(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x00CB9E40
+typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
 
-void __fastcall FinalInsertionSort_SElement24_00cbc2b0(SElement24* first, SElement24* last, SCompare comp)
+namespace std {
+template <> void __fastcall __final_insertion_sort(SElement24* first, SElement24* last, SCompare comp)
 {
     if (last - first > 16) {
-        InsertionSort_00cbbe50(first, first + 16, comp);
-        UnguardedInsertionSortAux_00cb9e40(first + 16, last, (SElement24*)0, comp);
+        std::__insertion_sort(first, first + 16, comp);
+        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement24*)0, comp);
     }
     else
-        InsertionSort_00cbbe50(first, last, comp);
+        std::__insertion_sort(first, last, comp);
+}
 }

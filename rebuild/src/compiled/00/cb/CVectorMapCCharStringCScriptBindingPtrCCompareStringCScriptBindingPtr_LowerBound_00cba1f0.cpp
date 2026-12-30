@@ -1,62 +1,18 @@
-// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@UCScriptBindingPtr@@V?$CCompareString@UCScriptBindingPtr@@@@@@QAEPAU?$pair@VCCharString@@UCScriptBindingPtr@@@std@@ABVCCharString@@@Z
-// CVectorMap<CCharString,CScriptBindingPtr,CCompareString<CScriptBindingPtr> >::LowerBound(const CCharString& key) -- binary search of the sorted 12-byte entries for the first entry whose key does not sort before the key
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, 91 bytes, `__fastcall`, `ret 4`, the entry pointer (STLport iterator) in eax.
-// Instance: a second CCharString -> CCountedPointer<CEntityScriptBindingBase> map with CCharString::FastCompare (callers CScriptManager::FindScriptBinding 0x00CB7D60, 0x00CBAE30); byte-identical to 0x00CBA190 apart from the call displacement. The manifest's value types are propagated across byte-identical bodies (the
-//   entry stride here is 12 bytes), so the payload after the CCharString key is modelled opaque (8 bytes).
-// Callees: CCharString::FastCompare(const CCharString&) const @ 0x009E6530 (the CCompareString "less", called on the
-//   middle entry's key with the caller's key reference re-pushed every iteration).
-// Body: Dinkumware-style lower bound -- count = (last - first) / sizeof(entry); halve, compare the middle entry,
-//   step past it (`count -= half + 1`, emitted `or -1 ; sub ; add`) or keep the lower half.
-// Order: the count is computed before `first` is copied from First (the other order loads First straight into ebp
-//   and drops retail's `mov ebp,esi`).
-// Layout: STLport vector {first, last, end_of_storage}; entry pair<CCharString, value>, key at +0 (one data pointer).
-template <class C> class CBasicString {
-public:
-    bool operator<(const CBasicString& other) const;     // 0x00429950
-};
-class CCharString {
-public:
-    CBasicString<char>* PData;
-    bool FastCompare(const CCharString& other) const;   // 0x009E6530
-};
-struct CScriptBindingPtr {
-    unsigned char _payload[8];                      // opaque value
-};
-namespace std {
-template <class A, class B> struct pair {
-    A first;
-    B second;
-};
-}
-template <class V> class CCompareString { public:
-    bool operator()(const std::pair<CCharString, V>& entry, const CCharString& key) const { return entry.first.FastCompare(key); }
-};
-template <class K, class V, class C> class CVectorMap {
-public:
-    typedef std::pair<K, V> value_type;
-    value_type* First;                                   // +0x00
-    value_type* Last;                                    // +0x04
-    value_type* EndOfStorage;                            // +0x08
-    value_type* LowerBound(const K& key);
-};
-template <class K, class V, class C>
-typename CVectorMap<K, V, C>::value_type* CVectorMap<K, V, C>::LowerBound(const K& key)
-{
-    int count = Last - First;
-    value_type* first = First;
-    C comp;
-    while (count > 0)
-    {
-        int half = count / 2;
-        value_type* middle = first + half;
-        if (comp(*middle, key))
-        {
-            first = middle + 1;
-            count -= half + 1;
-        }
-        else
-            count = half;
-    }
-    return first;
-}
-template class CVectorMap<CCharString, CScriptBindingPtr, CCompareString<CScriptBindingPtr> >;
+// CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase> >::LowerBound(const key&) const -- binary search of the sorted 12-byte entries
+// Leaf: ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CBA1F0, thiscall `ret 4`; the iterator is a plain pointer in eax.
+// Identity: the const overload of the same map type: called by FindScriptBinding 0x00CB7D60 (const) and the const Find 0x00CBAF50. FableWin.pdb and Ego_r.pdb hold it.
+// Model: the shared engine/CVectorMap.h and one explicit instantiation of the member (form of landed 0x009E6910).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CSYMBOLMAP_FINDSYMBOL
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32
+#define FABLE_RETAIL_SYMBOL_MAP_CONST_COMPARE_PASS33
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST
+#include "fable_string.h"
+#include "engine/CSymbolMap.h"
+#include "engine/CCountedPointer.h"
+class CEntityScriptBindingBase;
+template std::pair<CCharString, CCountedPointer<CEntityScriptBindingBase> > const* CVectorMap<CCharString, CCountedPointer<CEntityScriptBindingBase>, CCompareString<CCountedPointer<CEntityScriptBindingBase> > >::LowerBound(CCharString const&) const;

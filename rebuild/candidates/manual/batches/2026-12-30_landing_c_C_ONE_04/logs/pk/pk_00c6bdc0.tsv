@@ -1,0 +1,5 @@
+# leaf ?macroFXGetITD@@YAIMM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?FloatToLongTrunc@@YAJM@Z
+EQ	EQ	00c6be60	b,c	strong	226	226	n	n	?SAL_CalcMacroFxGains@@YAXMMMMPAM@Z

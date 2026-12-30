@@ -69,7 +69,7 @@ namespace MicroThread
     };
 
     static MicroThreadDetails* PActiveScript;             // 0x013CA894 (TU-static: only this TU touches it; Ego_d S_LDATA32)
-    extern unsigned char*   StackTop;                     // 0x013CA8A0
+    extern unsigned char*   PScriptStackTop;                     // 0x013CA8A0
 
     void __fastcall MicroThreadSleep();                   // 0x009D8650
 
@@ -86,13 +86,13 @@ namespace MicroThread
 #else
     static inline void RestoreStack(std::vector<unsigned char>& stack)
     {
-        PGlobalStackPointer = StackTop - stack.size();
+        PGlobalStackPointer = PScriptStackTop - stack.size();
         memmove(PGlobalStackPointer, stack.begin(), stack.size());
     }
 
     static inline void PreserveStack(std::vector<unsigned char>& stack)
     {
-        unsigned int size = StackTop - PGlobalStackPointer;
+        unsigned int size = PScriptStackTop - PGlobalStackPointer;
         stack.resize(size);
         memmove(stack.begin(), PGlobalStackPointer, size);
     }

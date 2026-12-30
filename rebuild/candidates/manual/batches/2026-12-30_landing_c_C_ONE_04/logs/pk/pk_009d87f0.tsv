@@ -1,0 +1,7 @@
+# leaf ?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsDead@MicroThreadInfo@MicroThread@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NEQ	NEQ	004861df	b,c	pickany	25	24	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	static	37	-	n	n	?RestoreStack@MicroThread@@YAXAAV?$vector@EV?$allocator@E@std@@@std@@@Z
+NOADDR	NOADDR	-	-	static	55	-	n	n	?PreserveStack@MicroThread@@YAXAAV?$vector@EV?$allocator@E@std@@@std@@@Z

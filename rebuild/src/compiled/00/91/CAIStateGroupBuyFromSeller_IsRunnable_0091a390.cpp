@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_BuyFromSeller@@UAE_NXZ
 // CAIStateGroup_BuyFromSeller::IsRunnable()
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0091A390, length 73 bytes.
 // Callees: GFGetFrameCount @ 0x0049D870 (__fastcall, reads the frame counter global),
@@ -12,7 +13,7 @@
 //   engine/CMainGameComponent.h), read through the inline public accessor GetConstantFPS() (Ego_r + FableWin
 //   ?GetConstantFPS@CMainGameComponent@@SIJXZ) as retail code outside the class does; was the row-local stand-in g_framesPerSecond.
 #include "engine/CMainGameComponent.h"
-extern unsigned long g_minSecondsBetweenBuys;   // 0x0138C694
+extern unsigned long TIME_BEFORE_MORE_PURCHASING;   // 0x0138C694
 class CWorld {
 public:
     static long __fastcall GetFrame();   // 0x0049D870
@@ -42,7 +43,7 @@ struct CAIStateGroup_BuyFromSeller : CAIStateGroup_WorkBase<CAIStateGroupBase> {
 bool CAIStateGroup_BuyFromSeller::IsRunnable()
 {
     long frames = CWorld::GetFrame() - FrameLastBought;
-    if (frames / CMainGameComponent::GetConstantFPS() > g_minSecondsBetweenBuys && IsInWorkHours()) {
+    if (frames / CMainGameComponent::GetConstantFPS() > TIME_BEFORE_MORE_PURCHASING && IsInWorkHours()) {
         if (!HasSeller())
             AcquireSeller();
         return HasSeller() ? true : false;

@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include "../src/compiled/00/7b/CTCOverheadDisplay_vfunc9_007b7a70.cpp"
 struct Node { Node* next; Node* prev; long first; float second; };      // a list node with its value
-float g_OverheadValueExpiryFrames = 2.0f;
+namespace { extern const float VALUE_DISPLAY_DURATION = 2.0f; }
 static void* g_freed[16]; static int g_nfree, g_armed;
 extern "C" void __cdecl free(void* p) { if (g_armed) g_freed[g_nfree++] = p; }   /* spy; nodes below are static */
 static Node nodes[3][4];

@@ -6,7 +6,7 @@
 #include "engine/CMainGameComponent.h"
 long CMainGameComponent::ConstantFPS = 0;
 struct CConstantFPSTestAccess : CMainGameComponent { static void Set(long value) { ConstantFPS = value; } };
-extern "C" float ScaleGlobalIntToInt64_0066fab0_Scale = 1.0f;
+float g_spiritOffScreenSeconds = 1.0f;
 
 extern "C" __int64 __cdecl ScaleGlobalIntToInt64_0066fab0();
 
@@ -26,22 +26,22 @@ int main()
     int ok = 1;
 
     CConstantFPSTestAccess::Set(11);
-    ScaleGlobalIntToInt64_0066fab0_Scale = 1.5f;
+    g_spiritOffScreenSeconds = 1.5f;
     ok &= Check(ScaleGlobalIntToInt64_0066fab0(), 16,
                 "positive fractional results must truncate");
 
     CConstantFPSTestAccess::Set(-11);
-    ScaleGlobalIntToInt64_0066fab0_Scale = 1.5f;
+    g_spiritOffScreenSeconds = 1.5f;
     ok &= Check(ScaleGlobalIntToInt64_0066fab0(), -16,
                 "negative fractional results must truncate toward zero");
 
     CConstantFPSTestAccess::Set(400000);
-    ScaleGlobalIntToInt64_0066fab0_Scale = 10000.0f;
+    g_spiritOffScreenSeconds = 10000.0f;
     ok &= Check(ScaleGlobalIntToInt64_0066fab0(), 4000000000I64,
                 "conversion must preserve results wider than 32 bits");
 
     CConstantFPSTestAccess::Set(0);
-    ScaleGlobalIntToInt64_0066fab0_Scale = 123.0f;
+    g_spiritOffScreenSeconds = 123.0f;
     ok &= Check(ScaleGlobalIntToInt64_0066fab0(), 0,
                 "zero input must remain zero");
 

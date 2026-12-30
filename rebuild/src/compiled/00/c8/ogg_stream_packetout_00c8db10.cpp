@@ -67,7 +67,7 @@ typedef struct {
 } ogg_packet;
 
 /* 0x00C8D9D0 */
-static int _packetout(ogg_stream_state *os,ogg_packet *op,int adv){
+extern "C" static int _packetout(ogg_stream_state *os,ogg_packet *op,int adv){
 
   /* The last part of decode. We have the stream broken into packet
      segments.  Now we need to group them into packets (or return the

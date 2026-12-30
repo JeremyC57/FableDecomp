@@ -1,0 +1,9 @@
+??$_Construct@VCArenaWaveDef@@V1@@std@@YAXPAVCArenaWaveDef@@ABV1@@Z
+??$_Destroy@VCArenaWaveDef@@@std@@YAXPAVCArenaWaveDef@@@Z
+??$__copy@PBVCArenaWaveDef@@PAV1@H@std@@YIPAVCArenaWaveDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCArenaWaveDef@@PAV1@@std@@YIPAVCArenaWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy_aux@PAVCArenaWaveDef@@@std@@YIXPAVCArenaWaveDef@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCArenaWaveDef@@PAV1@@std@@YIPAVCArenaWaveDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?capacity@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@QBEIXZ

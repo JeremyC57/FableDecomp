@@ -1,0 +1,4 @@
+# leaf ?LowerBound@?$CVectorMap@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@V?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@ABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QBEPBU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@V?$allocator@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??R?$CCompareString@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@@QBE_NABVCCharString@@0@Z

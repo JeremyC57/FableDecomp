@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCFireHeartPatternDef@@@std@@QAEXPAVCFireHeartPatternDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCFireHeartPatternDef@@V1@@std@@YAXPAVCFireHeartPatternDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCFireHeartPatternDef@@@std@@YAXPAVCFireHeartPatternDef@@0@Z

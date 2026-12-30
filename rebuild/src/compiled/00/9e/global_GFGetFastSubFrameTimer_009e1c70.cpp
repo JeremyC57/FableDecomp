@@ -11,13 +11,13 @@
 // Body after the asm block is ordinary C++: the 64-bit subtraction through the frame words, `fild qword [esp] ;
 // fdiv qword [g]`.
 #include "engine/GFGetCycleCount.h"
-extern __int64 g_FastTimerBase;           // 0x013CA9F8
+extern __int64 GFastSubFrameTimerBaseCycleCount;           // 0x013CA9F8
 extern double g_CyclesPerSecond;          // 0x01396680 (1.0e9)
 
 double __fastcall GFGetFastSubFrameTimer()
 {
     __int64 now;
     GF_GET_CYCLE_COUNT(now);
-    now -= g_FastTimerBase;
+    now -= GFastSubFrameTimerBaseCycleCount;
     return (double)now / g_CyclesPerSecond;
 }

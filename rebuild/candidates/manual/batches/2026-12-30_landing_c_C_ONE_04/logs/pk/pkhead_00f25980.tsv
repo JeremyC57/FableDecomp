@@ -1,0 +1,4 @@
+# leaf ??4?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__uninitialized_copy@PBVCArenaRoundDef@@PAV1@@std@@YIPAVCArenaRoundDef@@PBV1@0PAV1@ABU__false_type@0@@Z

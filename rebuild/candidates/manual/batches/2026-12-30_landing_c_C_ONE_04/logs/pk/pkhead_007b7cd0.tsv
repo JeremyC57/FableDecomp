@@ -1,0 +1,10 @@
+# leaf ?AddRenownChange@CTCOverheadDisplay@@QAEXM@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?_M_hook@_List_node_base@std@@QAEXPAU12@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCOverheadDisplayDef@@@@QBEPBVCOverheadDisplayDef@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@JM@std@@QAE@ABJABM@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@JM@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?_M_insert@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@IAEXU?$_List_iterator@U?$pair@JM@std@@U?$_Nonconst_traits@U?$pair@JM@std@@@2@@2@ABU?$pair@JM@2@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?push_back@?$list@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEXABU?$pair@JM@2@@Z

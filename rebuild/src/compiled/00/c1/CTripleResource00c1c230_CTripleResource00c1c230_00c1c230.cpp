@@ -15,7 +15,7 @@ class CCodaEnvironment;
 extern "C" void __stdcall CODA_EnvironmentRelease(CCodaEnvironment* pEnvironment);    // 0x00C33990
 #define FABLE_RETAIL_CODA_API
 #include "engine/CodaPositionApi.h"   // the CODA C API
-void __stdcall ReleaseC_00c334f0(void* resource);    // 0x00C334F0
+extern "C" void __stdcall CODA_Release(void* resource);    // 0x00C334F0
 
 CAudioResources::~CAudioResources()
 {
@@ -28,7 +28,7 @@ CAudioResources::~CAudioResources()
         m_pVoice = 0;
     }
     if (m_pStream) {
-        ReleaseC_00c334f0(m_pStream);
+        CODA_Release(m_pStream);
         m_pStream = 0;
     }
 }

@@ -1,0 +1,2 @@
+# leaf ?GetStatuePointingPosition@CV_StatueMasterScript@NScript@@QAEJXZ  source_a=yes  
+EQ	EQ	00ed43d0	b,c	pickany	68	68	n	n	?GetAngleBasedOnTimeOfDay@CV_StatueMasterScript@NScript@@QAEMXZ

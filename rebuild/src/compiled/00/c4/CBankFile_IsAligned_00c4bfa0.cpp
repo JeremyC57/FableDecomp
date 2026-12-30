@@ -1,9 +1,9 @@
-#include "rebuild_abi.h"
-// CBankFile::IsAligned @ 0x00c4bfa0
+// CRACBuffer::IsAligned(unsigned long value)  @ 0x00c4bfa0 -- is the value a multiple of the alignment
+// Leaf: ?IsAligned@CRACBuffer@@QAE_NK@Z
 // mov eax,[esp+4]; xor edx,edx; div [ecx+0xc]; mov eax,edx; neg;sbb;inc; ret 4
-// Return whether n is an exact multiple of this->m_alignment (n % align == 0).
-class CBankFile { public: char pad00[0xc]; unsigned int m_alignment; bool IsAligned(unsigned int n); };
-bool CBankFile::IsAligned(unsigned int n)
+#include "libpk/CRACBuffer.h"
+
+bool CRACBuffer::IsAligned(unsigned long value)
 {
-    return (n % m_alignment) == 0;
+    return (value % m_alignment) == 0;
 }

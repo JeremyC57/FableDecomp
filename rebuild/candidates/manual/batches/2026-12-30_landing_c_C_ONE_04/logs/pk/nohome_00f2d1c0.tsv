@@ -1,0 +1,6 @@
+??$_Destroy@PAVCFeatDef@@@std@@YAXPAVCFeatDef@@0@Z
+??$_Destroy@VCFeatDef@@@std@@YAXPAVCFeatDef@@@Z
+??$__destroy@PAVCFeatDef@@V1@@std@@YAXPAVCFeatDef@@00@Z
+??$__destroy_aux@PAVCFeatDef@@@std@@YAXPAVCFeatDef@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCFeatDef@@@std@@QAEXPAVCFeatDef@@I@Z

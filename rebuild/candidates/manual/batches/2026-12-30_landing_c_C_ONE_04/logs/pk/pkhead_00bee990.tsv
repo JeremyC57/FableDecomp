@@ -1,0 +1,11 @@
+# leaf ?sort_heap@@YIXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCompositeSurfaceInfo@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBase@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSurfacePair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CCompositeSurfaceInfo@@QAE@ABV0@@Z
+NEQ	NEQ	00beda30	c	pickany	30	81	n	y	??_GCCompositeSurfaceInfo@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0CSurfacePair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?__pop_heap_aux@@YAXPAUCSurfacePair@@00UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?pop_heap@@YAXPAUCSurfacePair@@0UCKeyPairCompareLess@@@Z

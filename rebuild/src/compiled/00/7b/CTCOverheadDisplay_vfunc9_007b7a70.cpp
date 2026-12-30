@@ -11,7 +11,7 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_VECTOR
 #include "engine/CTCOverheadDisplay.h"
-extern float g_OverheadValueExpiryFrames;               // 0x013BAE68
+namespace { extern const float VALUE_DISPLAY_DURATION; }               // 0x013BAE68
 
 typedef std::list<std::pair<long, float> > CValueList;
 
@@ -19,21 +19,21 @@ void CTCOverheadDisplay::FrameUpdate()
 {
     CValueList::iterator value = DamageValues.begin();
     while (value != DamageValues.end()) {
-        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+        if ((float)--value->first <= -VALUE_DISPLAY_DURATION)
             value = DamageValues.erase(value);
         else
             ++value;
     }
     value = RepairValues.begin();
     while (value != RepairValues.end()) {
-        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+        if ((float)--value->first <= -VALUE_DISPLAY_DURATION)
             value = RepairValues.erase(value);
         else
             ++value;
     }
     value = RenownValues.begin();
     while (value != RenownValues.end()) {
-        if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+        if ((float)--value->first <= -VALUE_DISPLAY_DURATION)
             value = RenownValues.erase(value);
         else
             ++value;

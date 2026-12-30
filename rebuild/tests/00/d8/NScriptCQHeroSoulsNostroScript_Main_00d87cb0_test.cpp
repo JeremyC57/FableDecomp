@@ -38,7 +38,7 @@ public:
     struct CGuardNearGraveyardPath { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
     struct CUndeadSoldier { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
     struct CNostro { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
-    struct CSummonedCreature { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
+    struct CSUMMONED_CREATURE { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };
     CGameScriptInterface* Game;
     CNostroMasterData*    PMasterData;
     unsigned char         _pad_0x48[5];
@@ -103,7 +103,7 @@ CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript:
 CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Alloc(NScript::CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
 CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript::CUndeadSoldier::Alloc(NScript::CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
 CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript::CNostro::Alloc(NScript::CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
-CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript::CSummonedCreature::Alloc(NScript::CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
+CCountedPointer<CEntityScriptBase> __fastcall NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE::Alloc(NScript::CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing) { Unexpected(__LINE__); return Alloc(parent, data, thing); }
 void __fastcall AddLogbookStoryEntryString(const CCharString& a0) { Log("AddLogbookStoryEntryString %s", Text(a0)); }
 template <> CCountedPointer<CActiveEntityScriptBase> CEntityScriptBinding<NScript::CQ_HeroSoulsNostroScript >::CreateActiveEntityScript(const CScriptThing& thing, FableNScriptUInt64 id) { Unexpected(__LINE__); return CreateActiveEntityScript(thing, id); }
 bool CScriptBase::IsActiveThreadTerminating() { CHECK((void*)this == (void*)g_script); return g_frame >= g_stopAt; }
@@ -117,7 +117,7 @@ void CScriptBase::AddEntityScriptBinding(CEntityScriptBindingBase* binding)
     if (b->ClassAllocFunc == &NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Alloc) alloc = "CGuardNearGraveyardPath";
     if (b->ClassAllocFunc == &NScript::CQ_HeroSoulsNostroScript::CUndeadSoldier::Alloc) alloc = "CUndeadSoldier";
     if (b->ClassAllocFunc == &NScript::CQ_HeroSoulsNostroScript::CNostro::Alloc) alloc = "CNostro";
-    if (b->ClassAllocFunc == &NScript::CQ_HeroSoulsNostroScript::CSummonedCreature::Alloc) alloc = "CSummonedCreature";
+    if (b->ClassAllocFunc == &NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE::Alloc) alloc = "CSUMMONED_CREATURE";
     ++g_held; Log("bind %s %s %d", Text(binding->GetEntityScriptName()), alloc, (int)b->Flags);
 }
 CCountedPointer<const NScript::CPredicateBase>::~CCountedPointer() { }
@@ -147,7 +147,7 @@ static const char* const g_expected[] = {
     "bind GuardNearGraveyardPath CGuardNearGraveyardPath 1",
     "bind UndeadSoldier CUndeadSoldier 0",
     "bind Nostro CNostro 0",
-    "bind SUMMONED_CREATURE CSummonedCreature 0",
+    "bind SUMMONED_CREATURE CSUMMONED_CREATURE 0",
     "post",
     "PostAddScriptedEntities",
     "IsRegionLoaded GraveyardCircle = 0",

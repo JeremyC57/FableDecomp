@@ -1,43 +1,17 @@
-// CBankFile::SetBankUpdateStatus  @ 0x00c438f0
-// void __fastcall(CBankFile* this, CCharString* status)
-//   this->field_f0 = status;
-//   if (this->sub_50) this->sub_50->vtbl[14](status);
+// CCodaSource::SetPlayCursor(unsigned int cbPlayCursor) -- keep the cursor and pass it to the voice, when there is one
+// Leaf: ?SetPlayCursor@CCodaSource@@QAEXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C438F0. Name: SDK 2.10 of CODA.
+// Callee: CSalVoice::SetPlayCursor, virtual slot 14, as a tail jump.
 
-class CCharString;
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CCODASOURCE_SETPLAYCURSOR_ONE
+#include "engine/CCodaSource.h"
+#include "engine/CSalVoice.h"
 
-struct Sub
+void CCodaSource::SetPlayCursor(unsigned int cbPlayCursor)
 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void Notify(CCharString* status);   // slot 14 -> vtbl+0x38
-};
-
-class CBankFile
-{ public:
-    char pad0[0x50];
-    Sub* sub;             // +0x50
-    char pad1[0xf0 - 0x54];
-    CCharString* status;  // +0xf0
-
-    void SetBankUpdateStatus(CCharString* s);
-};
-
-void CBankFile::SetBankUpdateStatus(CCharString* s)
-{
-    this->status = s;
-    Sub* p = this->sub;
-    if (p)
-        p->Notify(s);
+    m_cbPlayCursor = cbPlayCursor;
+    CSalVoice* voice = m_pVoice;
+    if (voice)
+        voice->SetPlayCursor(cbPlayCursor);
 }

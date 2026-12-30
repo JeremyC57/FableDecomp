@@ -1,5 +1,5 @@
 // CEngineLandscapeMap::InvalidateEdge(long x, long y, long length, long direction) -- invalidate a landscape edge span: parts of the span that fall outside this map are forwarded (cell by cell through the world map grid) to the neighbouring maps' landscapes, the in-map remainder goes to this map's background tree; directions 0/1 run along y (1 probes the cell to the left), 2/3 along x (3 probes the cell above)
-// Leaf: InvalidateEdge
+// Leaf: ?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDCBB0, length 1328 bytes (`ret 10h`, no EH frame).
 // Callees: CLandscapeBackgroundTreeNode::InvalidateEdge @ 0x00BF67F0, itself (neighbour landscapes; the self calls on `this` are
@@ -11,7 +11,7 @@
 //   PeekMap (retail reloads it after every call).
 #include "fable_compiler.h"
 class CLandscapeBackgroundTreeNode { public:
-    void InvalidateEdge(long x, long y, long length, long direction);   // 0x00BF67F0
+    void InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE );   // 0x00BF67F0
 };
 class CEngineLandscapeMap;
 class CEngineMap { public:
@@ -51,10 +51,10 @@ class CEngineLandscapeMap { public:
     CLandscapeBackgroundTreeNode* BackgroundTree;  // +0x04
     unsigned char                 _pad08[0xc];
     CEngineMap*                   Map;             // +0x14
-    void InvalidateEdge(long x, long y, long length, long direction);
+    void InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE direction);
 };
 
-void CEngineLandscapeMap::InvalidateEdge(long x, long y, long length, long direction)
+void CEngineLandscapeMap::InvalidateEdge(long x, long y, long length, enum LANDSCAPE_EDGE_STRIP_SIDE direction)
 {
     if (direction == 0 || direction == 1) {
         long testX = x;

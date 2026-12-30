@@ -21,5 +21,5 @@ public:
 //   this (FPS*60, the frame budget the landed CAIStateGroupReactToDeadLeader rows read). Anniv360 Test PDB (third source):
 //   S_LDATA32 const long TOTAL_FRAMES_TO_RUN (internal linkage). Was g_scaled_013bb738.
 namespace {
-const long TOTAL_FRAMES_TO_RUN = CMainGameComponent::GetConstantFPS() * 60;    // 0x013BB738
+extern const long TOTAL_FRAMES_TO_RUN = CMainGameComponent::GetConstantFPS() * 60;    // 0x013BB738
 }

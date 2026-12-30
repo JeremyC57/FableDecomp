@@ -1,0 +1,11 @@
+# leaf ??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?capacity@?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	??$__copy@PBVCArenaCreatureDef@@PAV1@H@std@@YIPAVCArenaCreatureDef@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCArenaCreatureDef@@@std@@YAXPAVCArenaCreatureDef@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCArenaCreatureDef@@V1@@std@@YAXPAVCArenaCreatureDef@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??$__copy_ptrs@PBVCArenaCreatureDef@@PAV1@@std@@YIPAVCArenaCreatureDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__destroy_aux@PAVCArenaCreatureDef@@@std@@YIXPAVCArenaCreatureDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$__uninitialized_copy@PBVCArenaCreatureDef@@PAV1@@std@@YIPAVCArenaCreatureDef@@PBV1@0PAV1@ABU__false_type@0@@Z

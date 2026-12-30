@@ -1,0 +1,3 @@
+00c1c230.obj ??_7CAudioResources@@6B@ retail 012b3290 slots 1 OK notes 0
+  BOUND 012b3290 from the landed bindings; stored by the instruction at 00c1c238, 00c1c71a
+GATE2 OK

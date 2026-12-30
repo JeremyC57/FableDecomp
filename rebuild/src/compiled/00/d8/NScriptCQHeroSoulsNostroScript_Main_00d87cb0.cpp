@@ -9,67 +9,44 @@
 //   name; manifest label "Main_InitializeFourierAnalysis_2" is junk), AddLogbookStoryEntryString 0x00CBE960 (__fastcall);
 //   allocators 0x00D88420 / 0x00D885E0 / 0x00D88EC0 / 0x00D892A0 / 0x00D890A0; threads DealWithCreatureGeneration
 //   0x00D89710, WatchForNostroHit 0x00D88260; CGameScriptInterface slots 7, 12, 64, 288, 295, 296, 309, 374, 376, 655.
-// Layout: CScriptBase 0x40, Game +0x40, PMasterData +0x44 (its bool +0x68 = Nostro defeated), QuestStartScreenShown +0x4D.
+// Layout: CScriptBase 0x40, Game +0x40, MasterScriptData +0x44 (its CollectedSoulFromNostro +0x68), KickedOffQuestStartScreen +0x4D.
 // Shape: binding model and WAIT_UNTIL loops of the landed CV_ChickenKickingScript::Main 0x00E62A00.
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
 //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-};
-// Layout: CSpawnedFuncBase is the retail polymorphic suspendable-process chain from the shared headers
-//   (FABLE_RETAIL_SUSPENDABLE_PROCESS opt-in: CSpawnedFuncBase : CSuspendableProcessMicrothread : CASuspendableProcess :
-//   CBaseClassNonCopyable : CBaseClass, 0x34 bytes, vtable 0x012C2F9C; ctor 0x00CDD450).
+// Headers and entity classes as the landed CQ_HeroSoulsGuildmasterScript::Main 0x00D84D60.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
-#include "engine/CCountedPointer.h"                     // CCountedPointer<T> for CSpawnedFuncBase::PPredicate (header contract)
-#include "engine/CSpawnedFuncBase.h"
-#include "engine/CSpawnedFunc.h"                         // vtable per instantiation; ctor inline, slot 4 SuspendableProcess
-
-class CScriptThing;
-class CScriptDataBase;
-class CEntityScriptBase;
-class CActiveEntityScriptBase;
+#define FABLE_RETAIL_CQ_HEROSOULSNOSTROSCRIPT_ENTITIES_ONE
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-
-#define FABLE_RETAIL_NSCRIPT
-// CEntityScriptBinding<T>: the shared retail template. Class table 0x012D4E68: GetEntityScriptName 0x00D88250, CreateActiveEntityScript 0x00D89580; the names stand in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CQ_HeroSoulsNostroScript.h"
 #include "engine/CEntityScriptBinding.h"
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
-#include "engine/CScriptBase.h"
+#include "engine/CSpawnedFuncBase.h"
+#include "engine/CSpawnedFunc.h"
 void __fastcall AddLogbookStoryEntryString(const CCharString& text);   // 0x00CBE960
-struct CNostroMasterData {
-    unsigned char _pad[0x68];
-    bool NostroDefeated;                                 // +0x68
-};
+
 namespace NScript {
-class CQ_HeroSoulsNostroScript : public CScriptBase {
-public:
-    struct CSummonerToKill { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };          // 0x00D88420
-    struct CGuardNearGraveyardPath { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };  // 0x00D885E0
-    struct CUndeadSoldier { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };           // 0x00D88EC0
-    struct CNostro { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };                  // 0x00D892A0
-    struct CSummonedCreature { static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsNostroScript& parent, CScriptDataBase* data, const CScriptThing& thing); };        // 0x00D890A0
-    CGameScriptInterface* Game;                          // +0x40
-    CNostroMasterData*    PMasterData;                   // +0x44
-    unsigned char         _pad_0x48[5];
-    bool                  QuestStartScreenShown;         // +0x4D
-    void Main();
-    void PlayCutscene(CCharString name);                 // 0x00D89AD0; NF303: PDB name, was PlayCutScene
-    void DealWithCreatureGeneration();                   // 0x00D89710
-    void WatchForNostroHit();                            // 0x00D88260
-};
-} // namespace NScript
-using NScript::CQ_HeroSoulsNostroScript;
+#define FABLE_HSN_ENTITY(Name) \
+    class CQ_HeroSoulsNostroScript::Name : public CEntityScriptBase { \
+    public: \
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HeroSoulsNostroScript&, CScriptDataBase*, const CScriptThing&); \
+    };
+FABLE_HSN_ENTITY(CSummonerToKill)            // Alloc 0x00D88420
+FABLE_HSN_ENTITY(CGuardNearGraveyardPath)    // Alloc 0x00D885E0
+FABLE_HSN_ENTITY(CUndeadSoldier)             // Alloc 0x00D88EC0
+FABLE_HSN_ENTITY(CNostro)                    // Alloc 0x00D892A0
+FABLE_HSN_ENTITY(CSUMMONED_CREATURE)         // Alloc 0x00D890A0
+#undef FABLE_HSN_ENTITY
+}
 
 void NScript::CQ_HeroSoulsNostroScript::Main()
 {
@@ -77,7 +54,7 @@ void NScript::CQ_HeroSoulsNostroScript::Main()
     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("GuardNearGraveyardPath", this, &CGuardNearGraveyardPath::Alloc, 1));
     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("UndeadSoldier", this, &CUndeadSoldier::Alloc, 0));
     AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("Nostro", this, &CNostro::Alloc, 0));
-    AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("SUMMONED_CREATURE", this, &CSummonedCreature::Alloc, 0));
+    AddEntityScriptBinding(new CEntityScriptBinding<CQ_HeroSoulsNostroScript>("SUMMONED_CREATURE", this, &CSUMMONED_CREATURE::Alloc, 0));
     PostAddScriptedEntities();
     Game->PostAddScriptedEntities();
     while (!Game->IsRegionLoaded("GraveyardCircle")) {
@@ -90,12 +67,12 @@ void NScript::CQ_HeroSoulsNostroScript::Main()
     PlayCutscene("CS_HEROSOULS_SOUL3_NOSTRO_START");
     Game->GiveHeroQuestCardDirectly("OBJECT_QUEST_CARD_HERO_SOULS_NOSTRO", Game->GetActiveQuestName(), true);
     Game->KickOffQuestStartScreen(Game->GetActiveQuestName(), true, false);
-    QuestStartScreenShown = true;
+    KickedOffQuestStartScreen = true;
     Game->SetQuestCardObjective("Q_HeroSouls", "TEXT_QUEST_HERO_SOULS_OBJECTIVE_13", "GraveyardCircle", "Graveyard");
     AddSpawnedFunction(new CSpawnedFunc<CQ_HeroSoulsNostroScript>("DealWithCreatureGeneration", 0, this, &NScript::CQ_HeroSoulsNostroScript::DealWithCreatureGeneration), CCharString(""));
     AddSpawnedFunction(new CSpawnedFunc<CQ_HeroSoulsNostroScript>("WatchForNostroHit", 0, this, &NScript::CQ_HeroSoulsNostroScript::WatchForNostroHit), CCharString(""));
     Game->FadeScreenIn();
-    while (!PMasterData->NostroDefeated) {
+    while (!MasterScriptData->CollectedSoulFromNostro) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

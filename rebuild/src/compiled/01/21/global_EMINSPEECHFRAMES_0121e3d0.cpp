@@ -22,5 +22,5 @@ public:
 //   0x0121E420 ("ATTACK_PATTERN_CONTINUOUS"). Anniv360 Test PDB (third source): S_LDATA32 const long MIN_SPEECH_FRAMES
 //   (internal linkage). Was g_scaled_013bab90.
 namespace {
-const long MIN_SPEECH_FRAMES = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BAB90
+extern const long MIN_SPEECH_FRAMES = CMainGameComponent::GetConstantFPS() * 5;    // 0x013BAB90
 }

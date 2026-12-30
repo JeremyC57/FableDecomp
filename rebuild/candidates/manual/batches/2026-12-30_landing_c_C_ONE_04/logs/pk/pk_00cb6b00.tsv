@@ -1,0 +1,7 @@
+# leaf ??$__pop_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@U12@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@H@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@00U10@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CScriptInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4CScriptInfo@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0CScriptInfo@@QAE@ABV0@@Z
+EQ	EQ	00cb6000	b,c	pickany	19	19	n	n	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??4?$pair@VCCharString@@VCScriptInfo@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	00cb5f50	b	pickany	57	57	n	n	??0?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@ABU01@@Z

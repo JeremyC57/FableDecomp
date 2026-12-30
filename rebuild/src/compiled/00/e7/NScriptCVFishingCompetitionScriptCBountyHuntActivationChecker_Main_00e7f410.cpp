@@ -75,6 +75,7 @@ class CV_FishingCompetitionScript::CBountyHuntActivationChecker : public CEntity
 public:
     CV_FishingCompetitionScript* ParentClass;          // +0x14
     void*                        PMasterData;          // +0x18 CQ_SunnyvaleMasterData*
+private:
     void RespawnFishermen();                           // 0x00E7F7F0
     void RemoveFishermen();                            // 0x00E7FB80
 private:

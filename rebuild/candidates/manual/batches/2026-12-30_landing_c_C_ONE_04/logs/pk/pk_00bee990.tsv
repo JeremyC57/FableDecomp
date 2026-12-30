@@ -1,0 +1,19 @@
+# leaf ??$sort_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z  source_a=yes  
+EQ	EQ	00b2e870	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VCCompositeSurfaceCache@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??1CCompositeSurfaceInfo@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0CCompositeSurfaceInfo@@QAE@ABV0@@Z
+EQ	EQ	00beda30	c	pickany	81	81	n	y	??_GCCompositeSurfaceInfo@@UAEPAXI@Z
+EQ	EQ	00bed010	c	pickany	67	67	n	n	?ShareData@?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEXPAVCCompositeSurfaceCache@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1?$pair@JVCCompositeSurfaceInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??0?$pair@JVCCompositeSurfaceInfo@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCCompositeSurfaceCache@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??4CCompositeSurfaceInfo@@QAEAAV0@ABV0@@Z
+EQ	EQ	00bed640	b,c	pickany	78	78	n	n	??4?$pair@JVCCompositeSurfaceInfo@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	00bee070	a,b	pickany	206	206	y	y	??$__pop_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@H@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@00U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??$__pop_heap_aux@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YAXPAU?$pair@JVCCompositeSurfaceInfo@@@0@00V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??$pop_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YAXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z

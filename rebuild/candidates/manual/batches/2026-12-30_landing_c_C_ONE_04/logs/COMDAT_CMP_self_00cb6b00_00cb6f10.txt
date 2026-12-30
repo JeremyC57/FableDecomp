@@ -1,0 +1,13 @@
+selection	2	2	same
+size	171	171	same
+value	0	0	same
+bytes	61377956c90168ea07e525f8f4250f3ac05dfb4c	61377956c90168ea07e525f8f4250f3ac05dfb4c	same
+relocs	7	7	same
+  reloc	+f	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+27	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+49	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+64	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+8f	type 20	??$__adjust_heap@PAU?$pair@VCCharString@@VCScriptInfo@@@std@@HU12@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@HHU10@V?$CKeyPairCompareLess@VCCharString@@VCScriptInfo@@@@@Z
+  reloc	+98	type 20	??1CCharString@@QAE@XZ
+  reloc	+a1	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

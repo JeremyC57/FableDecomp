@@ -1,0 +1,6 @@
+??0?$_List_const_iterator@VCScriptThing@@@std@@QAE@PAU_List_node_base@1@@Z
+??9?$_List_const_iterator@VCScriptThing@@@std@@QBE_NABU01@@Z
+??D?$_List_const_iterator@VCScriptThing@@@std@@QBEABVCScriptThing@@XZ
+??E?$_List_const_iterator@VCScriptThing@@@std@@QAEAAU01@XZ
+?begin@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ
+?end@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AU?$_List_const_iterator@VCScriptThing@@@2@XZ

@@ -18,5 +18,5 @@ extern const double g_angle_01276e18;     // 0x01276E18 = 1.5707963705062866
 //   FableWin.pdb (0x03FF72D0); both PDBs name NCreatureAI::COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD (a float initializer) = retail
 //   this, cos of the pi/2 constant 0x01276E18; Anniv360 Test PDB (third source): S_LDATA32 const float. Was g_cos_013baf94.
 namespace NCreatureAI {
-const float COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD = (float)cos(g_angle_01276e18);    // 0x013BAF94 (internal linkage)
+extern const float COS_OF_THE_ANGLE_NEEDED_TO_FACE_GUARD = (float)cos(g_angle_01276e18);    // 0x013BAF94
 }

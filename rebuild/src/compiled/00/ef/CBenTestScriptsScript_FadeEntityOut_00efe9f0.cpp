@@ -1,4 +1,5 @@
 // CBenTestScriptsScript::FadeEntityOut(const CScriptThing* thing, bool hideAtEnd) -- test-script helper: fade an entity's alpha from the start value down to zero, one step per script frame (stopping if the script is being terminated), then optionally hide it
+// Leaf: ?FadeEntityOut@CBenTestScriptsScript@NScript@@QAEXABVCScriptThing@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EFE9F0, 131 bytes (+13 int3), __fastcall, ret 8.
 // Callees: the quest interface (+0x40) virtual slots 510 (+0x7F8, set the thing's alpha: thing, alpha, true),
 // 7 (+0x1C, tick) and 108 (+0x1B0, called as (thing, false, true) to hide it); CScriptBase::
@@ -88,24 +89,26 @@ struct CQuestCalls {
 class CScriptBase { public:   // the PDB base the accessor belongs to (empty here: offset 0)
     bool IsActiveThreadTerminating();   // 0x00CB7940 (Ego_r.pdb CScriptBase)
 };
-class CBenTestScriptsScript : public CScriptBase {
+namespace NScript { class CBenTestScriptsScript; }
+class NScript::CBenTestScriptsScript : public CScriptBase {
+public:
 public:
     void* __vftable;                                    // +0x00
     unsigned char _base[0x3c];                          // +0x04 (CScriptBase)
     CQuestCalls* PQuest;                                // +0x40
-    void FadeEntityOut(const CScriptThing* thing, bool hideAtEnd);
+    void FadeEntityOut(const CScriptThing& thing, bool hideAtEnd);
 };
 
-void CBenTestScriptsScript::FadeEntityOut(const CScriptThing* thing, bool hideAtEnd)
+void NScript::CBenTestScriptsScript::FadeEntityOut(const CScriptThing& thing, bool hideAtEnd)
 {
     float alpha = g_fadeStartAlpha;
     while (alpha > 0.0f) {
-        PQuest->SetThingAlpha(thing, alpha, true);
+        PQuest->SetThingAlpha(&thing, alpha, true);
         alpha -= g_fadeAlphaStep;
         PQuest->Tick();
         if (IsActiveThreadTerminating())
             return;
     }
     if (hideAtEnd)
-        PQuest->SetThingVisible(thing, false, true);
+        PQuest->SetThingVisible(&thing, false, true);
 }

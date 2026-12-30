@@ -4,13 +4,12 @@
 //   CCountedPointer<const NScript::CPredicateBase> members; header contract met here: engine/CCountedPointer.h included before it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00E75BA0, 848 bytes. Catalog label "CQ_SummoningTheShipScript::Main" is propagated:
 //   the row's only reference is the vtable at 0x012E96D4, its strings are the EM_ (Expose Mayor) entities, and it
-//   ends in the landed DeclareGossipCategories 0x00E76040 (the mayor gossip categories; landed under the
-//   propagated CGameflowScript label).
+//   ends in GossipSetup 0x00E76040 (the mayor gossip categories).
 // Callees: operator new 0x00BFEA1A, CCharString(const char*, long) 0x0099EBF0 / CCharString(const CCharString&)
 //   0x0099EC30 / ~CCharString 0x0099EAE0, CScriptBase::AddEntityScriptBinding 0x00CB8230, CScriptBase::
 //   PostAddScriptedEntities 0x00CB8930, CSpawnedFuncBase 0x00CDD450 (CSpawnedFunc vtable 0x012E96E0),
 //   CScriptBase::AddSpawnedFunction 0x00CB7E50; entity Allocs 0x00E76360 0x00E76470 0x00E76730 0x00E765D0 0x00E76800;
-//   DoMission 0x00E7A410, PreventConflictWithTCE 0x00E75EF0, DeclareGossipCategories 0x00E76040; game script
+//   DoMission 0x00E7A410, PreventConflictWithTCE 0x00E75EF0, GossipSetup 0x00E76040; game script
 //   interface PostAddScriptedEntities (slot 64, +0x100) and ActivateQuest (slot 276, +0x450).
 // Layout: CEntityScriptBinding<CV_ExposeMayorScript> (0x1C bytes, vtable 0x012E97DC) as the landed
 //   CQ_DragonBossFightScript::Main 0x00D255E0; the first two bindings carry Flags 1.
@@ -73,7 +72,7 @@ class CV_ExposeMayorScript : public CScriptBase { public:
     void Main();
     void DoMission();   // 0x00E7A410
     void PreventConflictWithTCE();   // 0x00E75EF0
-    void DeclareGossipCategories();   // 0x00E76040
+    void GossipSetup();   // 0x00E76040
 };
 void CV_ExposeMayorScript::Main()
 {
@@ -87,6 +86,6 @@ void CV_ExposeMayorScript::Main()
     GSI->ActivateQuest("V_ExposeMayorRhodri");
     AddSpawnedFunction(new CSpawnedFunc<CV_ExposeMayorScript>("DoMission", 0, this, &CV_ExposeMayorScript::DoMission), CCharString(""));
     AddSpawnedFunction(new CSpawnedFunc<CV_ExposeMayorScript>("PreventConflictWithTCE", 0, this, &CV_ExposeMayorScript::PreventConflictWithTCE), CCharString(""));
-    DeclareGossipCategories();
+    GossipSetup();
 }
 }

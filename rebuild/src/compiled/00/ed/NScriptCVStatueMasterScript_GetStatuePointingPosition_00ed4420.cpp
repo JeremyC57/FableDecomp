@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ED4420, length 157 bytes (padded to 160).
 // Callees: CGameScriptInterface::GetTimeOfDay (slot 647, +0xa1c) of the interface at +0x40 (HHMM long), __ftol2 @ 0x00BFEA70.
 // Float pool: 1/60 @ 0x0125BB08, 1/24 @ 0x0122DC88, the angle tolerance @ 0x0125B25C.
-// Shape: the sibling CV_StatueMasterScript::GetTimeOfDayFraction (landed 0x00ED43D0) is inlined here (defined in the class),
+// Shape: the sibling CV_StatueMasterScript::GetAngleBasedOnTimeOfDay (landed 0x00ED43D0) is inlined here (defined in the class),
 // so the 80-bit fraction is copied (`fld st(0)`) for the `(long)` truncation and `f - (float)(long)f` spills to one frame float.
 // Layout (retail = PDB - 0x14): Game interface +0x40, AnglesToFaceList float[4] +0x48 (the loop starts at element 1, +0x4c).
 // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
@@ -27,7 +27,7 @@ namespace NScript {
 class CV_StatueMasterScript : public CQuestScriptObject {
 public:
     float AnglesToFaceList[4];                     // +0x48
-    float GetTimeOfDayFraction()                   // 0x00ED43D0
+    float GetAngleBasedOnTimeOfDay()                   // 0x00ED43D0
     {
         long time = Game->GetTimeOfDay();
         long hours = time / 100;
@@ -40,7 +40,7 @@ public:
 using NScript::CV_StatueMasterScript;
 long NScript::CV_StatueMasterScript::GetStatuePointingPosition()
 {
-    float day = GetTimeOfDayFraction();
+    float day = GetAngleBasedOnTimeOfDay();
     float frac = day - (float)(long)day;
     for (long i = 1; i < 4; ++i) {
         if (AnglesToFaceList[i] - 0.04f < frac && AnglesToFaceList[i] + 0.04f > frac)

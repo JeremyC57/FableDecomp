@@ -24,7 +24,7 @@
 // &PShopKeeper, which then takes edi after ParentThing, `this` falls to ebp, the thing def shares esi with the map / reaction
 // temporaries (reloaded from its slot after find and after GetTradeSkill) and the zero constant sits in ebx, pushed at 0x007737EA.
 // Headers (overlay $W/hdr): engine/CTCHeroStats.h FABLE_RETAIL_CTCHEROSTATS_TRADESKILL (declares GetTradeSkill).
-// Name note: g_TradeSkillAttitudeScale (0x01382998) is a descriptive name; the original is in no PDB / string source searched.
+// Name note: MAXIMUM_TRADE_SKILL (0x01382998) is a descriptive name; the original is in no PDB / string source searched.
 #define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
@@ -74,7 +74,7 @@
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThingPlayerCreature.h"
 
-extern const float g_TradeSkillAttitudeScale;             // 0x01382998
+namespace { extern float MAXIMUM_TRADE_SKILL; }             // 0x01382998
 
 float CTCShop::GetAttitudeSellPriceMultiplier() const
 {
@@ -102,7 +102,7 @@ float CTCShop::GetAttitudeSellPriceMultiplier() const
         CTCHeroStats* stats;
         if (hero->GetTC(TCI_HERO_STATS, &stats)) {
             float skill = stats->GetTradeSkill();
-            multiplier += (1.0f - multiplier) * (skill * g_TradeSkillAttitudeScale);
+            multiplier += (1.0f - multiplier) * (skill * MAXIMUM_TRADE_SKILL);
         }
     }
     return multiplier;

@@ -1,0 +1,6 @@
+# leaf ?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z  source_a=yes  
+EQ	EQ	00c5da70	a,b,c	strong	45	45	y	y	?IsWindows9x@@YA_NXZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L389
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L390
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L391
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetAccelerationLevel@CDSoundAccelerationQuery@@QAEHPBU_GUID@@@Z

@@ -17,7 +17,7 @@ double __fastcall GFGetTime();                            // 0x009E1BC0
 
 extern double g_LastRecalibrateTime;                      // 0x013CAA20
 extern UHUGE g_LastRecalibrateCycleCount;                 // 0x013CAA18
-extern UHUGE g_FrameStartCycleCount;                      // 0x013CA9F8
+extern __int64 GFastSubFrameTimerBaseCycleCount;                      // 0x013CA9F8
 extern double g_CyclesPerSecond;                          // 0x01396680
 
 void __fastcall GFRecalibrateFastSubFrameTimer()
@@ -28,7 +28,7 @@ void __fastcall GFRecalibrateFastSubFrameTimer()
         return;
     UHUGE cycles = GFGetCycleCount();
     g_CyclesPerSecond = (double)(__int64)(cycles - g_LastRecalibrateCycleCount) / elapsed;
-    g_FrameStartCycleCount = cycles;
+    GFastSubFrameTimerBaseCycleCount = cycles;
     g_LastRecalibrateCycleCount = cycles;
     g_LastRecalibrateTime = now;
 }

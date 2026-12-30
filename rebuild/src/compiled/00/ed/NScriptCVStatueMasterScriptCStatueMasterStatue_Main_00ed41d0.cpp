@@ -1,7 +1,7 @@
 // NScript::CV_StatueMasterScript::CStatueMasterStatue::Main() -- the rotating statue entity script: every frame face the statue along the parent's time-of-day angle and, whenever the position it points at changes, retag its readable text (Bowerstone / Greatwood / nowhere)
 // Leaf: ?Main@CStatueMasterStatue@CV_StatueMasterScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ED41D0, length 505 bytes (padded to 512).
-// Callees: CV_StatueMasterScript::GetStatueAngle @ 0x00ED43D0 (float; manifest "CGameCameraManager::HasCameraMode" is
+// Callees: CV_StatueMasterScript::GetAngleBasedOnTimeOfDay @ 0x00ED43D0 (float; manifest "CGameCameraManager::HasCameraMode" is
 //   propagated) and GetStatuePointingPosition @ 0x00ED4420; IsDone @ 0x00F35B30 (on `this`); `_CIfmod` @ 0x00BFEB28;
 //   CCharString() @ 0x0099E4B0, CCharString(const char*, long) @ 0x0099EBF0, ~CCharString @ 0x0099EAE0; CBaseClass::~CBaseClass
 //   @ 0x0099A2E0 and operator delete @ 0x00BFE9BC (the inlined ~CScriptThing); the game interface's slots 7
@@ -45,7 +45,7 @@ inline CScriptThing::~CScriptThing() { }
 namespace NScript {
 class CV_StatueMasterScript {
 public:
-    float GetStatueAngle();                                 // 0x00ED43D0
+    float GetAngleBasedOnTimeOfDay();                                 // 0x00ED43D0
     long GetStatuePointingPosition();                       // 0x00ED4420
 public:
     class CStatueMasterStatue;       // the entity class below (naming wave 35)
@@ -80,7 +80,7 @@ void NScript::CV_StatueMasterScript::CStatueMasterStatue::Main()
     for (;;) {
         if (IsActiveThreadTerminating())
             break;
-        float angle = ParentClass->GetStatueAngle() + 0.5f;
+        float angle = ParentClass->GetAngleBasedOnTimeOfDay() + 0.5f;
         Game->EntitySetFacingAngle(Me, (float)fmod((double)angle, 1.0), true);
         long previous = lastPosition;
         long position = ParentClass->GetStatuePointingPosition();
