@@ -225,3 +225,4 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - fin.sh / finkit.sh read the lane's pb.log; with nopreb there is none and the kit keeps the generated README: put the accepted text in by hand (tokens), read its first 60 lines before the push.
 - 30 Dec 08:15: 6b on trial objects: ORPHAN_CACHE must be the shared warm $S/orphan_cache (keyed by content); an own empty folder costs an hour.
 - 30 Dec 08:27 (C): a differing copy unused at HEAD but USED in the new object counts as NEW: names1/usednow.py STAGE ROWS (NEW 0) on trial objects before every build.
+- 30 Dec 09:55 (main): the build's step6.sh copies a ready VT_GONE.tsv line for some script rows (00e0ad40 ..). A row whose object still emits all of HEAD's class tables must not have it: put a VT_GONE.tsv with the heading alone into the kit's input. Look at vt n_ROW against h_ROW before you take the line.
