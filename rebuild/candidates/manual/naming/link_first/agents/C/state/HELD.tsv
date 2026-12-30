@@ -304,3 +304,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 303	C_NMIX_17	62	db090a4216	dbec5e8269	KIT_C_NMIX_17_GATES_PASS	agents/C/kits/C_NMIX_17	nothing
 304	C_STRPARSER_1	16	e54e5a2264	a52669f3ac	KIT_C_STRPARSER_1_GATES_PASS	agents/C/kits/C_STRPARSER_1	nothing
 305	C_NTEXT_8	119	9af5c4a6a1	3716148568	KIT_C_NTEXT_8_GATES_PASS	agents/C/kits/C_NTEXT_8	nothing
+306	C_WCURE_16	78	9c85d8abe7	0224a37fa7	KIT_C_WCURE_16_GATES_PASS	agents/C/kits/C_WCURE_16	nothing

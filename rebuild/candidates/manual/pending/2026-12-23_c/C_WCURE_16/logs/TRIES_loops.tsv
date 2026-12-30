@@ -1,0 +1,40 @@
+row	form of the text (body of ~CScriptThing, or of the handle's destructor, in sight)	bytes of Main	Fable.exe
+00ef25e0	endless loop as `while (!IsActiveThreadTerminating())`, HEAD's statement with the temporary, no control	632	568
+00ef25e0	the same, a never-called helper in front that ends a thing by hand; the helper before the body, behind it, or directly before Main	632	568
+00ef25e0	the same, a helper that copies a thing, one that takes a thing from the game, one that deletes a thing; each at the three places	632	568
+00ef25e0	the same, inline_depth(0) round the statement; at its semicolon; between its arguments	569	568
+00ef25e0	the same, inline_depth(1) or (2) round the statement; inline_depth(0) at the end of a block round it	632	568
+00ef25e0	the same, a named orb	717	568
+00ef25e0	the same, a named orb in its own block	632	568
+00ef25e0	the same, a named orb or a const reference to it, inline_depth(0) at the end of its block	568, equal	568
+00ef25e0	named position, inline_depth(0) round the call (the text of the first draft)	568, equal	568
+00ef25e0	`while` with the checks as do { } while (0), with TRetVoid, with both	632	568
+00ef25e0	`for (;; Game.NewScriptFrame())` with the check at its head, no check behind the loop; the same with do { } while (0), with TRetVoid, with both	632	568
+00ef25e0	`for (; !false; Game.NewScriptFrame())`, check at the head and behind the loop, checks as do { } while (0)	632	568
+00ef25e0	`for (; !false; Game.NewScriptFrame())`, check at the head and behind the loop; also with TRetVoid	568, equal	568
+00ef25e0	`for (;; Game.NewScriptFrame())` under the unit's `for` macro, check at the head and behind the loop (the text of the kit)	568, equal	568
+00ef2ba0	`while`, no control	1010	882
+00ef2ba0	the loop of the kit, no control	882, equal	882
+00ef45b0	`while`, no control	588	518
+00ef45b0	the loop of the kit, no control	518, equal	518
+00ef12f0	`while`, no control	745	693
+00ef12f0	`for (; !false; ..)` with both checks, the fade loop without the macro	732	693
+00ef12f0	`for (; !false; ..)` with both checks, the fade loop under the macro	693, equal	693
+00ef12f0	both loops under the macro (the text of the kit)	693, equal	693
+00e7bb30	shared handle class, no control	217	162
+00e7bb30	shared handle class, its release only declared (destructor copy 25 bytes for 66)	179	162
+00e7bb30	shared handle class, helpers that make and end a handle	217	162
+00e7bb30	shared handle class, inline_depth(0) at the end of Main (the text of the kit)	162, equal	162
+00e6ea30	`while (!IsActiveThreadTerminating())`, no control	1604	1549
+00e6ea30	`for (;; Game->NewScriptFrame())` under the unit's macro, check at the head and behind the loop, no control (the text of the kit)	1549, equal	1549
+00e7bb30	do { } while (!IsActiveThreadTerminating()), no control at the end of Main	217	162
+00e7bb30	`for (;; Game->NewScriptFrame())` under the macro, check at the head and behind the loop, no control at the end of Main	233	162
+00e7bb30	`while (true)` with the check in it and once more behind it, no control at the end of Main (the text of the kit)	162, equal	162
+00ec8300	the exit of the talk without its control (the text of the kit)	6394, equal	6394
+00ef2290	the end of Main without its control (the text of the kit)	394, equal	394
+00ebe620	the movie handle's declaration without its control: do { } while as at HEAD	1500	1482
+00ebe620	the same with `while (true)` and the check behind it	1500	1482
+00ebe620	the same with `for (;; Game.NewScriptFrame())` under the macro, check at the head and behind the loop	1480	1482
+00eb8900	the first loop's wait without its control	2820	2964
+00e6fc40	loop of the unit, release 0x006E7AB0 in sight, helper that uses the movie handle	1648	1664 with the jump table
+00e6fc40	the same without that helper	1684	1664 with the jump table
