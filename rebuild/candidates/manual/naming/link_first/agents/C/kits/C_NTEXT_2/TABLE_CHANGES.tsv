@@ -1,0 +1,66 @@
+action	symbol	target	witness	note
+delete	??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPAVCAnimComponentCombatComboChain@@@Z	00738980	00738f90	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00738f90)
+delete	??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z	00ae4ea0	00ae6c70	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00ae4ea0,00ae6c70)
+delete	??$__uninitialized_fill_n@PAVCUnprovenRecord_00ae6c70@@IV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@IABV1@ABU__false_type@0@@Z	00ae4ee0	00ae6c70	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00ae6c70)
+delete	??0CMember_006ba420Member@@QAE@XZ	006ba420	006baa40	respell_batch C_NTEXT_2: every binder of this spelling is respelt (006baa40)
+delete	??0CTCSimpleAppearanceMorph@@QAE@J@Z	00727580	004d2a14	respell_batch C_NTEXT_2: every binder of this spelling is respelt (004d2a14)
+delete	??0value_type@CRetailList_node0x10@@QAE@ABU01@@Z	0059256c	0059330e	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0059330e)
+delete	??_GCUnprovenRecord_005bbdcc@@QAEPAXI@Z	005bba28	005bbdcc	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005bba28,005bbdcc)
+delete	?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z	00654593	007e62d0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (007e62d0)
+delete	?EmptyHook_005bc58b@CTCInventoryBase@NInventory@@QAEXXZ	005bc58b	0056e59b	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0056e59b)
+delete	?FinishAction@Base@@UAEXXZ	00694430	008ed830	respell_batch C_NTEXT_2: every binder of this spelling is respelt (008ed830)
+delete	?GetBestFishWeight@CTCInventory_Retail@@QAEMJ@Z	005bfc90	00895a10	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00895a10)
+delete	?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z	006eae20	006eb9f0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (006eb9f0)
+delete	?GetCategoryName@CCategory_Retail@@QBE?AVCWideString@@XZ	005bdac5	005bdb68	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005bdb68)
+delete	?GetCurrentRelativeMovementAngleXY@Creature@@QBEMXZ	006a9640	00857b70	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00857b70)
+delete	?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z	005bcf61	005bf24a	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005bcf61,005bf24a)
+delete	?GetSelectedCategory@CTCInventoryExperience@@QAEPAVCCategory@NInventory@@XZ	005bcace	0056e674	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0056e674,00572636)
+delete	?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ	0070b470	006d5af0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (006d5af0)
+delete	?GetVisibilityMultiplier@CTCVisibility68@@QBEMXZ	006d6620	00747660	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00747660)
+delete	?GetWheelDelta@CInputEvent@@QBEMXZ	00a03bb0	0068b2e0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0068b2e0,0068b7c0,00691130)
+delete	?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z	006aeb60	0094c900	respell_batch C_NTEXT_2: every binder of this spelling is respelt (006aeb60,0094c900)
+delete	?LowerBound@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QBEPBU?$pair@JW4EHeroAbility@@@@ABJ@Z	005f7f89	005ee365	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005ee365)
+delete	?MakeNoise@CThing@@QAEXABVCCharString@@@Z	00662110	007cc4d0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (007cc4d0)
+delete	?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	0082b7c0	00643e9a	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00643e9a)
+delete	?OnShownByCreature@CTCTrophy@@QAEXPAVCThing@@@Z	006dd740	00845850	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00845850)
+delete	?OnSoulHarvested@CTCSpecialAbilities@@QAEXXZ	0072a840	008ba970	respell_batch C_NTEXT_2: every binder of this spelling is respelt (008ba970)
+delete	?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z	005fb140	0068b2e0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0068b2e0,0068b7c0)
+delete	?Release@COwner@@QAEXH@Z	005bc499	005d8e20	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005d8e20)
+delete	?RemoveItem@CItem_Methods@@QAEXJ@Z	005bf00b	005bf24a	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005bf24a)
+delete	?SetAsInDanger@CTCStealth@@QAEXPAVCThingCreatureBase@@W4EDangerStatus@@@Z	00747b80	006eda80	respell_batch C_NTEXT_2: every binder of this spelling is respelt (006eda80)
+delete	?TeleportHeroToTeleporter@CTCInventoryMap@@QAEXPAVCThing@@@Z	005fbd20	005fc840	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005fbd20,005fc840)
+delete	?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z	0070e8b0	0077d190	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0077d190,007f8e20)
+delete	?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABU32@ABU__false_type@2@I_N@Z	00721060	00721740	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00721740)
+delete	?_M_lower_bound@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QBEPAU_Rb_tree_node_base@2@ABJ@Z	00593375	005949c3	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005949c3)
+delete	?erase@CMultiplierMap@@QAEKABQAX@Z	0058119b	0079d2d0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0079d2d0)
+delete	?h_005fa0c3@@YGHHHH@Z	005f9d4e	005fa0c3	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005fa0c3)
+delete	?h_005fa0d5@@YGHHHH@Z	005f9da3	005fa0d5	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005fa0d5)
+delete	?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U32@ABU?$pair@$$CBJPAVCComponent@NUISystem@@@2@@Z	00594821	005949c3	respell_batch C_NTEXT_2: every binder of this spelling is respelt (005949c3)
+delete	?iter_swap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@0@Z	0071fdf0	00720c00	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00720c00)
+delete	@TCShop_GetName@4	00706290	0089b330	respell_batch C_NTEXT_2: every binder of this spelling is respelt (0089b330)
+delete	_ForwardCall_00616870	00616870	00616870	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00616870)
+delete	_ForwardTarget_00615420	00615420	00616870	respell_batch C_NTEXT_2: every binder of this spelling is respelt (00616870)
+delete	_ForwardTarget_007280c0	007280c0	007283f0	respell_batch C_NTEXT_2: every binder of this spelling is respelt (007283f0)
+add	??0CTCSimpleAppearanceMorph@@QAE@AAVCThing@@@Z	00727580	004d2a14	respell_batch C_NTEXT_2: the PDB spelling, bound by 004d2a14
+add	?UpdateLayout@CTCInventoryBase@NInventory@@QAEXXZ	005bc58b	0056e59b	respell_batch C_NTEXT_2: the PDB spelling, bound by 0056e59b
+add	??0?$pair@VCCharString@@V1@@std@@QAE@ABU01@@Z	0059256c	0059330e	respell_batch C_NTEXT_2: the PDB spelling, bound by 0059330e
+add	?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@2@U32@ABU?$pair@$$CBJPAVCComponent@NUISystem@@@2@@Z	00594821	005949c3	respell_batch C_NTEXT_2: the PDB spelling, bound by 005949c3
+add	??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z	005bba28	005bba28	respell_batch C_NTEXT_2: the PDB spelling, bound by 005bba28
+add	?GetCategoryName@CCategory@NInventory@@QBE?AVCWideString@@XZ	005bdac5	005bdac5	respell_batch C_NTEXT_2: the PDB spelling, bound by 005bdac5
+add	?GetCategoryNameWithIndex@CTCInventoryBase@NInventory@@QBEXJAAVCWideString@@@Z	005bdb68	005bdb68	respell_batch C_NTEXT_2: the PDB spelling, bound by 005bdb68
+add	?RemoveSelectedItem@CCategory@NInventory@@QAEXXZ	005bf24a	005bf24a	respell_batch C_NTEXT_2: the PDB spelling, bound by 005bf24a
+add	??$__partial_sort@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@000V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005f9d4e	005fa0c3	respell_batch C_NTEXT_2: the PDB spelling, bound by 005fa0c3
+add	??$__partial_sort@PAU?$pair@JJ@std@@U12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@000V?$CKeyPairCompareLess@JJ@@@Z	005f9da3	005fa0d5	respell_batch C_NTEXT_2: the PDB spelling, bound by 005fa0d5
+add	??1?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ	00616870	00616870	respell_batch C_NTEXT_2: the PDB spelling, bound by 00616870
+add	?GetBlockValue@CMyAtmosMap@CAtmosProcess@@UAEJABVC2DCoordI@@@Z	006b1580	006b1580	respell_batch C_NTEXT_2: the PDB spelling, bound by 006b1580
+add	?GetBlockHeight@CMyAtmosMap@CAtmosProcess@@UAEMABVC2DCoordI@@@Z	006b15c0	006b15c0	respell_batch C_NTEXT_2: the PDB spelling, bound by 006b15c0
+add	??0?$CPersistTraits@VCFaction@@@@QAE@XZ	006baa40	006baa40	respell_batch C_NTEXT_2: the PDB spelling, bound by 006baa40
+add	?OnShowTrophyFinishAction@CTCTrophy@@QAEXAAVCThing@@@Z	006dd740	006dd740	respell_batch C_NTEXT_2: the PDB spelling, bound by 006dd740
+add	?HasSequenceAgainstAttacked@CCombatManager@@QAE_NABVCThingCreatureBase@@@Z	006eb9f0	006eb9f0	respell_batch C_NTEXT_2: the PDB spelling, bound by 006eb9f0
+add	??$swap@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@YIXAAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0@Z	0071fdf0	0071fdf0	respell_batch C_NTEXT_2: the PDB spelling, bound by 0071fdf0
+add	?AddHarvestedSoul@CTCSpecialAbilities@@QAEXXZ	0072a840	0072a840	respell_batch C_NTEXT_2: the PDB spelling, bound by 0072a840
+add	?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z	0072dd10	0072dd10	respell_batch C_NTEXT_2: the PDB spelling, bound by 0072dd10
+add	?GetBestFishWeight@CTCInventoryBase@NInventory@@QBEMJ@Z	005bfc90	00895a10	respell_batch C_NTEXT_2: the PDB spelling, bound by 00895a10
+add	??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z	00ae4ea0	00ae4ea0	respell_batch C_NTEXT_2: the PDB spelling, bound by 00ae4ea0
+add	??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z	00ae4ee0	00ae4ee0	respell_batch C_NTEXT_2: the PDB spelling, bound by 00ae4ee0
+add	?_M_insert_overflow@?$vector@VCParticleConstraintDebugLine@@V?$allocator@VCParticleConstraintDebugLine@@@std@@@std@@IAEXPAVCParticleConstraintDebugLine@@ABV3@ABU__false_type@2@I_N@Z	00ae6c70	00ae6c70	respell_batch C_NTEXT_2: the PDB spelling, bound by 00ae6c70
