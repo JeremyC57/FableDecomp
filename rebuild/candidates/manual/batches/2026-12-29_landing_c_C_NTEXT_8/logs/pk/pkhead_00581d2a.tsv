@@ -1,0 +1,6 @@
+# leaf ?GetContextSensitiveFadeAlpha@CTCInventory_Retail@@QAEMJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@UCFadeInFadeOutBaseCalls@@@@QBEAAUCFadeInFadeOutBaseCalls@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@UCFadeInFadeOutBaseCalls@@@@QAE@PAUCFadeInFadeOutBaseCalls@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$CRetailVector@UCFadeInFadeOutBaseCalls@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@UCFadeInFadeOutBaseCalls@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCFadeInFadeOutBaseCalls@@@@QAEAAUCFadeInFadeOutBaseCalls@@K@Z

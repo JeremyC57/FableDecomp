@@ -270,6 +270,12 @@ public:
     void SpecialAbilityUnfreezeControls();                       // 0x00487150
     void SpecialAbilityFreezeControls();                         // 0x00487170
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_INITMODES_DECL
+    // Opt-in (row 0x00636E50): ?InitModes@CPlayer@@AAEXXZ (private), in all three PDBs. Declaration only.
+private:
+    void InitModes();                                            // 0x00636E50
+public:
+#endif
 #ifdef FABLE_RETAIL_CPLAYER_SETUPCONTROLSBASEDONAGGRESSIVEMODE
     // NF79 opt-in (row 0x00487DE0): Ego_r.pdb ?SetUpControlsBasedOnAggressiveMode@CPlayer@@AAEXXZ (private; callers SetAggressiveMode
     // 0x00487EB0 / ToggleAggressiveMode 0x00487E90). Declaration only.
@@ -680,6 +686,11 @@ public:
     bool                                                         KeepAbilitiesDuringCutscenes; // +0x224
     unsigned char                                                _pad_0x225[0x3]; // +0x225
     long                                                         JoystickDeviceNumber; // +0x228
+#ifdef FABLE_RETAIL_CPLAYER_UNINITCHARACTER_DECL
+    // Opt-in (row 0x00449B40 CPlayerManager::RemovePlayerCharacter): Ego_r.pdb / FableWin.pdb ?UninitCharacter@CPlayer@@QAEXXZ. Declaration only.
+public:
+    void UninitCharacter();                                               // 0x00487BD0
+#endif
 #ifdef FABLE_RETAIL_CPLAYER_PREPAREFORLOAD
     // Add-only opt-in (naming agent NF302, 2026-11-23, binder 0x00449C30 CPlayerManager::PrepareForLoad): Ego_r.pdb / FableWin.pdb
     // ?PrepareForLoad@CPlayer@@QAEXXZ (public; retail 0x00487550, landed; also called by 0x004A0220). Declaration only: no layout change.

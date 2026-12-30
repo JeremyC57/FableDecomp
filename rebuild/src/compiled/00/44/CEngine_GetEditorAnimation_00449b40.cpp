@@ -1,12 +1,13 @@
-#include "rebuild_abi.h"
-// CSpellContainerList::AddChild @ 0x006a4dd0
-// mov eax,[esp+4]; push eax; call h1; mov ecx,eax; call h2; ret 4
-// Wrap the argument via a __cdecl factory, then pass the result (in ecx) to a __fastcall consumer.
-struct CSpellNode;
-extern "C" CSpellNode *FABLE_STDCALL FableSpellWrap_6a4dd0(void *arg);
-extern "C" void FABLE_FASTCALL FableSpellConsume_6a4dd0_00487bd0(CSpellNode *node);
-struct CSpellContainerList { void AddChild(void *arg); };
-void CSpellContainerList::AddChild(void *arg)
+// CPlayerManager::RemovePlayerCharacter(long number) -- take the character away from the player with this number: GetPlayer(number).UninitCharacter()
+// Leaf: ?RemovePlayerCharacter@CPlayerManager@@QAEXJ@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00449B40, `mov eax,[esp+4] ; push eax ; call 0x004498C0 ; mov ecx,eax ; call 0x00487BD0 ; ret 4`.
+// Callees: CPlayerManager::GetPlayer(long) 0x004498C0, CPlayer::UninitCharacter() 0x00487BD0.
+#define FABLE_RETAIL_CPLAYERMANAGER_REMOVEPLAYERCHARACTER_DECL
+#define FABLE_RETAIL_CPLAYER_UNINITCHARACTER_DECL
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+
+void CPlayerManager::RemovePlayerCharacter(long number)
 {
-    FableSpellConsume_6a4dd0_00487bd0(FableSpellWrap_6a4dd0(arg));
+    GetPlayer(number).UninitCharacter();
 }

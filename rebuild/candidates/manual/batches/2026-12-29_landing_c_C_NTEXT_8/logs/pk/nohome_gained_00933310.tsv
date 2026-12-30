@@ -1,0 +1,9 @@
+??$?9VCThingPlayerCreature@@@@YI_NABV?$CIntelligentPointer@VCThingPlayerCreature@@@@H@Z
+??$GetTC@VCTCGuard@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCGuard@@@Z
+??C?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetBribePool@CTCGuard@@QBEJXZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetFrameLastBribeAdded@CTCGuard@@QBEJXZ
+?GetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@ABEPAVCThingPlayerCreature@@XZ

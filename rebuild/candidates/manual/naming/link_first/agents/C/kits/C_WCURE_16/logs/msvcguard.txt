@@ -1,0 +1,1 @@
+MSVCGUARD C_WCURE_16 files 84 with new unguarded pragmas 0

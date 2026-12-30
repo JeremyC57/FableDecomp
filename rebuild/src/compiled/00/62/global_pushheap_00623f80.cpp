@@ -1,5 +1,5 @@
-// _global::__push_heap(CTestQuest* first, int holeIndex, int topIndex, CTestQuest value, CTestQuestNameCompare comp) -- STLport heap sift-up for the test-quest sort: move parents that sort before `value` down into the hole, then store `value`
-// Leaf: __push_heap
+// std::__push_heap(CTestQuest* first, int holeIndex, int topIndex, CTestQuest value, CTestQuestNameCompare comp) -- STLport heap sift-up for the test-quest sort: move parents that sort before `value` down into the hole, then store `value`
+// Leaf: ??$__push_heap@PAVCTestQuest@@HV1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@HHV1@VCTestQuestNameCompare@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00623F80, 234 bytes, `ret 24h`.
 // Identity: the catalog label `_Push_heap<CTestQuest*,int,CTestQuest,CTestQuestNameCompare>` is right in
 // substance; the STLport spelling is
@@ -14,35 +14,21 @@
 // and the empty comparator on the stack. The signed `/ 2` is `cdq ; sub eax,edx ; sar 1`. The implicit
 // memberwise CTestQuest::operator= is inlined in the loop and called out of line for the last store; the
 // by-value `val` is destroyed by the callee. Layout from the landed CTestQuest sources (PDB names).
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-};
-
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const;   // 0x006238A0
-};
-
-void __fastcall __push_heap(CTestQuest* first, int holeIndex, int topIndex, CTestQuest val, CTestQuestNameCompare comp)
+namespace std {
+template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
+void __fastcall __push_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val, _Compare __comp)
 {
-    int parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
-        *(first + holeIndex) = *(first + parent);
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
+    _Distance __parent = (__holeIndex - 1) / 2;
+    while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
+        *(__first + __holeIndex) = *(__first + __parent);
+        __holeIndex = __parent;
+        __parent = (__holeIndex - 1) / 2;
     }
-    *(first + holeIndex) = val;
+    *(__first + __holeIndex) = __val;
+}
+template void __fastcall __push_heap(CTestQuest*, int, int, CTestQuest, CTestQuestNameCompare);
 }

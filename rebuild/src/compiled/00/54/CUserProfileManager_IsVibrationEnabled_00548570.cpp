@@ -1,15 +1,13 @@
-// Leaf: ?CUserProfileManager_IsVibrationEnabled@@YIDPAVCUserProfileManager@@@Z
-class CUserProfileManager { public:
-    char pad0[0xc];
-    char UseNewProfileValues;    // +0xc
-    char SubtitlingEnabled;      // +0xd
-    char VibrationEnabled;    // +0xe
-    char pad1[0xce - 0xf];
-    char VibrationEnabledNewProfile;   // +0xce
-};
+// CUserProfileManager::IsVibrationEnabled() const -- the controller vibration option: the new profile's value while UseNewProfileValues (+0x0c) is set, else the current one
+// Leaf: ?IsVibrationEnabled@CUserProfileManager@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00548570. Members: +0x0e / +0xce.
+// Name: in FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEVALUES
+#include "engine/CUserProfileManager.h"
 
-char __fastcall CUserProfileManager_IsVibrationEnabled(CUserProfileManager* manager) {
-    if (manager->UseNewProfileValues)
-        return manager->VibrationEnabledNewProfile;
-    return manager->VibrationEnabled;
+bool CUserProfileManager::IsVibrationEnabled() const
+{
+    if (UseNewProfileValues)
+        return VibrationEnabledNewProfile;
+    return VibrationEnabled;
 }

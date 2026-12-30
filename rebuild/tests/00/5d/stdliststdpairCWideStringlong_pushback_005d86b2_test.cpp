@@ -1,62 +1,38 @@
-// Behaviour test for std::list<pair<CWideString,long> >::push_back (0x005D86B2): forwards to insert(end(), x) with the
-// caller's element reference. The source is copied verbatim; insert is a recording stub.
-#include "fable_compiler.h"
+// Behaviour test of 0x005D86B2, run on the object of the row: the value is put in before the end of the list
+#define ROW "005d86b2"
 #include <stdio.h>
-static const void* g_x = 0; static const void* g_pos = 0; static int g_calls = 0;
-// ---- source (verbatim) ----
-// std::list<std::pair<CWideString,long> >::push_back(const value_type& x) -- STLport: insert(end(), x), the insert out of line
-// Leaf: ?push_back@?$list@U?$pair@VCWideString@@J@std@@
-// Retail: Fable.exe (TLC, VC7.1) @ 0x005D86B2, 26 bytes, thiscall `ret 4`; frame-pointer size TU.
-// Identity: the sole caller is the landed CTCInventoryStats::ConvertMap 0x005CD6B7, whose Ego_r.pdb / FableWin.pdb
-//   signature is ConvertMap(const map<unsigned long,long>&, list<pair<CWideString,long> >&): it appends to that list.
-//   FableWin.pdb / Ego_r.pdb carry list<pair<CWideString,long> > instantiations (push_back among them). The callee
-//   0x005D8626 is the list's insert(iterator, const value_type&). The earlier generated ListPushFrontWrapper_005d86b2 /
-//   catalog "Lua_CreateClosure" labels were propagated.
-// Shape: `end()` is the sentinel node word (`mov edx,[ecx]`); the iterator has a user copy constructor, so the by-value
-//   argument is copy-built in its stack slot (`push ecx ; mov eax,esp ; mov [eax],edx`); the hidden iterator result
-//   reuses the dead `x` argument slot (`lea eax,[ebp+8]`).
-#pragma optimize("s", on)
-#pragma optimize("y", off)
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
 class CWideString;
-
-namespace std {
-template <class _Tp> class allocator;
-template <class _T1, class _T2> struct pair;
-struct _List_node_base;
-
-template <class _Tp> struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node_base* __x) : _M_node(__x) { }
-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
-public:
-    typedef _List_iterator<_Tp> iterator;
-    _List_node_base* _M_node;                   // +0x00 the sentinel node
-    iterator end() { return iterator(_M_node); }
-    iterator insert(iterator __position, const _Tp& __x);   // 0x005D8626 for pair<CWideString,long>
-    void push_back(const _Tp& __x) { insert(end(), __x); }
-};
-
-template void list<pair<CWideString, long> >::push_back(const pair<CWideString, long>& __x);
-}
-
-// ---- stubs ----
-class CWideString { public: void* p; };
-namespace std {
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-typedef list<pair<CWideString, long> > TList;
-template <> TList::iterator TList::insert(iterator __position, const pair<CWideString, long>& __x)
-{ ++g_calls; g_pos = __position._M_node; g_x = &__x; return __position; }
-}
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class list; }
+namespace std { template <class> struct _Nonconst_traits; }
+namespace std { template <class, class> struct _List_iterator; }
+namespace std { template<> class list<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > > { public: void push_back(std::pair<CWideString, long> const & a0); public: std::_List_iterator<std::pair<CWideString, long>, std::_Nonconst_traits<std::pair<CWideString, long> > > insert(std::_List_iterator<std::pair<CWideString, long>, std::_Nonconst_traits<std::pair<CWideString, long> > > a0, std::pair<CWideString, long> const & a1);  friend int __cdecl ::main(); }; }
+namespace std { template<> struct _List_iterator<std::pair<CWideString, long>, std::_Nonconst_traits<std::pair<CWideString, long> > > {  public: void* Node; _List_iterator(void* node) : Node(node) { } friend int __cdecl ::main(); }; }
+std::_List_iterator<std::pair<CWideString, long>, std::_Nonconst_traits<std::pair<CWideString, long> > > std::list<std::pair<CWideString, long>, std::allocator<std::pair<CWideString, long> > >::insert(std::_List_iterator<std::pair<CWideString, long>, std::_Nonconst_traits<std::pair<CWideString, long> > > a0, std::pair<CWideString, long> const & a1) { Did('i', (long)this, (long)a0.Node, (long)&a1); return a0; }
+static void Stack() { char room[0x400]; memset(room, 0x5A, sizeof room); }
 int main()
 {
-    static unsigned char sentinel[16];
-    std::TList l; l._M_node = (std::_List_node_base*)sentinel;
-    std::pair<CWideString, long> v; v.first.p = 0; v.second = 5;
-    l.push_back(v);
-    int ok = g_calls == 1 && g_x == &v && g_pos == sentinel;
-    printf(ok ? "005d86b2_TEST PASS\n" : "005d86b2_TEST FAIL\n");
-    return ok ? 0 : 1;
+    long node[2]; long list[1] = { (long)node }, value[2]; Stack(); ((std::list<std::pair<CWideString, long> >*)list)->push_back(*(std::pair<CWideString, long>*)value); WAS 'i', (long)list, (long)node, (long)value); END; CHECK(list[0] == (long)node);
+    if (g_bad) { printf("005d86b2 FAIL\n"); return 1; }
+    printf("005d86b2_TEST PASS\n");
+    return 0;
 }

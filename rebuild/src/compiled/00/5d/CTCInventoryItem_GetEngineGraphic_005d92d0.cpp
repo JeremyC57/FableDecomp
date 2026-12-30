@@ -1,26 +1,21 @@
-// Leaf: ?CTCInventoryItem_GetEngineGraphic@@YIPAVCEngineGraphic@@PAVCTCInventoryItem@@@Z
-struct RcVtbl {
-    void (__fastcall *dtor)(void *self);
-    void (__fastcall *release_dtor)(void *self);
-};
-struct RcObj {
-    RcVtbl *vtbl;
-    long    refs;
-};
-class CTCInventoryItem { public:
-    char    pad[0x0c];
-    RcObj  *m_holder;
-};
-class CEngineGraphic;
-CEngineGraphic * __fastcall CTCInventoryItem_GetEngineGraphic(CTCInventoryItem *self)
+// CTCInventoryItem::GetEngineGraphic() const -- the engine graphic of the item's def (+0x25 of the def object), read through a counted def pointer that is released again
+// Leaf: ?GetEngineGraphic@CTCInventoryItem@@QBEABVCEngineGraphic@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005D92D0. Name: Ego_r.pdb / FableWin.pdb.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_PDEF
+#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
+#define FABLE_RETAIL_CTCINVENTORYITEM_ENGINEGRAPHIC
+#include "fable_string.h"
+#include "engine/CInventoryItemDef.h"
+#include "engine/CTCInventoryItem.h"
+
+const CEngineGraphic& CTCInventoryItem::GetEngineGraphic() const
 {
-    RcObj *p = self->m_holder;
-    if (p)
-        ++p->refs;
-    CEngineGraphic *ret = (CEngineGraphic *)((char *)p + 0x25);
-    if (p) {
-        if (--p->refs == 0)
-            p->vtbl->release_dtor(p);
-    }
-    return ret;
+    CDefPointer<const CInventoryItemDef> def(PDef);
+    return def->Graphic;
 }
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif

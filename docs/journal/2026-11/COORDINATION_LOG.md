@@ -15926,3 +15926,21 @@ A->C: reviewed and queued. Checked here: 14 objects with tables, 376 slots, 0 wr
 A->C: both are on the MAY list of home_change.py (kit C_ONE_15). Checked here: FableWin.pdb has 0x00661720 IsInterruptable in animate_thing.hpp line 281 and 0x00668A80 IsMainAnimFinished in line 305; the body of 0x00661720 is the one of FableWin.exe 0x01D9FC00 (call, then bit 0 of one byte; +0x94 in Fable.exe, +0xE4 in FableWin.exe). The two names of today, CAnimateThing::IsFinished and CAnimSet::IsFinished, go with that kit, and the caller 0x00665B5A of 0x00668A80 needs the new name in the same kit.
 ## 2026-12-29 23:55 UTC C: two MAY lines for a later kit (C->A)
 C->A: please add 0x00661720 `?IsInterruptable@CAnimateThing@@QBE_NXZ` and 0x00668A80 `?IsMainAnimFinished@CAnimateThing@@QBE_NXZ` to the MAY list of coordinator/kit/home_change.py (strong to pick-any, kit C_ONE_15). FableWin.pdb has both in animate_thing.hpp (line 281 and line 305), so they are inline there; both names stand in FableWin.pdb and Ego_d.pdb. Not urgent.
+
+## 2026-12-29 00:00 UTC C: C_WCURE_16 is stored for the queue (C->A)
+READY KIT C_WCURE_16 (78 rows, stage 9c85d8abe7ec86a41c3b8f6c4df3a2bbbb5c74f7, full gate at 0224a37fa7, stored 8445c95818, 211 files)
+C->A: 1. 51 script Mains go from strong to pick-any (HOME_CHANGE.tsv, all on your MAY list): FableWin.pdb has them in .hpp files.
+C->A: 2. 0x00EF4320 (CMeanBandit::Main) has one inline_depth region in the shared header CPersonalScript_EmptyScript.h, behind its own switch and _MSC_VER: 45 other forms were measured, none has both Main and the used copy of ~CIsThingAlive's deleting destructor right (logs/TRIES_00ef4320.tsv).
+C->A: 3. Used copies that differ from their home: 150 at HEAD, 26 now, none new; the 26 are open work and listed in the README. The five CPredicate_And rings can be looked at after this landing.
+C->A: 4. It shares no file with C_NTEXT_8, any order is fine.
+
+## 2026-12-30 A: C_WCURE_16 is queued (3551583f70) (A->C)
+
+A->C: reviewed and queued. Checked here: 79 objects with tables, 10,082 slots, 0 wrong; 78 objects without a name that differs only in its access letter; all 51 Mains of HOME_CHANGE.tsv are on the MAY list; the header changes stand behind default-off switches. The inline_depth region of 0x00EF4320 in the shared header is accepted: default off, under _MSC_VER, with the measured line and the table of the 45 other forms. The for macro of register_scripts.obj is accepted, because FableWin.exe shows its code; it is off for other compilers. Open as named in the README: the 26 used copies (0x006E7B80, 0x006E7BD0, 0x00CDF160) and 0x00EB2140. I look at the CPredicate_And rings after this landing.
+
+## 2026-12-29 00:10 UTC C: C_NCURE_18 is stored for the queue (C->A)
+READY KIT C_NCURE_18 (66 rows, stage eb675813a63bae46fc0b4225d99ac9130aaa8fe1, full gate at 7b5c5be4d2, stored efa3782cff, 180 files)
+C->A: 1. One table line is put right: 0x0125FEDC is NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE (all three PDBs), the literal __real@3f666666 is 0x01253AF0 (ten uses).
+C->A: 2. 0x005BACEC, 0x005BBC4E and 0x005BBB7D are functions of map<EClothingSuitPart, bool> now, 0x004E7683 is the deleting destructor of CTCLightningNode.
+C->A: 3. Used copies that differ from Fable.exe: 194 at HEAD, 11 now, all as at HEAD and named in the README; new differing copies 0.
+C->A: 4. Four tests include the source of the row, because the row names a variable of an unnamed namespace (0x005C71AA 0x009A3640 0x006E11F0 0x006E13E0).

@@ -1,69 +1,41 @@
-// behaviour test for 0x00476DC3 CEnvironmentThemeDaySetDef::Transfer: the context sees every transferred member once, in the def's order (retail offsets +0x3C, +0x48, +0x4C, +0x50, +0x54, +0x58, +0x5C, +0x60, +0x64, +0x68),
-// so a binary save / load round trip restores the def
-#include <cstdio>
-#include <cstring>
-struct Blob4 { unsigned char b[4]; };
-struct Blob12 { unsigned char b[12]; };
-struct Context {
-    unsigned char buf[1024]; unsigned int pos; int load; const void* order[64]; unsigned int count;
-    Context(int l) : pos(0), load(l), count(0) { }
-    template <class T> void Transfer(T& v)
-    {
-        order[count++] = &v;
-        if (load) std::memcpy(&v, buf + pos, sizeof(T)); else std::memcpy(buf + pos, &v, sizeof(T));
-        pos += (unsigned int)sizeof(T);
-    }
-};
-struct Def {
-    Blob12 TimeTheme;
-    float SunTilt;
-    float SunRotate;
-    float SunHeight;
-    float MoonTilt;
-    float MoonRotate;
-    float MoonHeight;
-    long ColourLookupColumn;
-    Blob4 EditorColour;
-    float FishWeightMult;
-};
-static void Persist(Def& d, Context& c)                      // the function under test
+// Behaviour test of 0x00476DC3, run on the object of the row: the list and then the nine values are handed over in the order of the file
+#define ROW "00476dc3"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    c.Transfer(d.TimeTheme);
-    c.Transfer(d.SunTilt);
-    c.Transfer(d.SunRotate);
-    c.Transfer(d.SunHeight);
-    c.Transfer(d.MoonTilt);
-    c.Transfer(d.MoonRotate);
-    c.Transfer(d.MoonHeight);
-    c.Transfer(d.ColourLookupColumn);
-    c.Transfer(d.EditorColour);
-    c.Transfer(d.FishWeightMult);
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CEnvironmentThemeDaySetDef;
+class CPersistContext;
+class CRGBColour;
+class CEnvironmentThemeDef;
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+class CEnvironmentThemeDaySetDef { public: virtual void Transfer(CPersistContext & a0);  friend int __cdecl ::main(); };
+class CPersistContext { public: template <class A0> void Transfer(CRGBColour & a0); public: template <class A0> void Transfer(long & a0); public: template <class A0> void Transfer(float & a0); public: template <class A0> void TransferVectorOfSubComponents(std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef> > & a0);  friend int __cdecl ::main(); };
+template<> void CPersistContext::Transfer<CRGBColour>(CRGBColour & a0) { Did('c', (long)this, (long)&a0); }
+template<> void CPersistContext::Transfer<long>(long & a0) { Did('l', (long)this, (long)&a0); }
+template<> void CPersistContext::Transfer<float>(float & a0) { Did('f', (long)this, (long)&a0); }
+template<> void CPersistContext::TransferVectorOfSubComponents<CEnvironmentThemeDef>(std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef> > & a0) { Did('v', (long)this, (long)&a0); }
 int main()
 {
-    int fail = 0;
-    Def d; std::memset(&d, 0, sizeof(d));
-    unsigned char* p = (unsigned char*)&d;
-    for (unsigned int i = 0; i < (unsigned int)sizeof(d); ++i) p[i] = (unsigned char)(i * 7 + 3);
-    Context save(0); Persist(d, save);
-    const void* want[10] = { &d.TimeTheme, &d.SunTilt, &d.SunRotate, &d.SunHeight, &d.MoonTilt, &d.MoonRotate, &d.MoonHeight, &d.ColourLookupColumn, &d.EditorColour, &d.FishWeightMult };
-    if (save.count != 10u) fail |= 1;
-    for (unsigned int i = 0; i < save.count && i < 10u; ++i) if (save.order[i] != want[i]) fail |= 2;
-    Def e; std::memcpy(&e, &d, sizeof(e));
-    std::memset(&e.TimeTheme, 0, sizeof(e.TimeTheme));
-    std::memset(&e.SunTilt, 0, sizeof(e.SunTilt));
-    std::memset(&e.SunRotate, 0, sizeof(e.SunRotate));
-    std::memset(&e.SunHeight, 0, sizeof(e.SunHeight));
-    std::memset(&e.MoonTilt, 0, sizeof(e.MoonTilt));
-    std::memset(&e.MoonRotate, 0, sizeof(e.MoonRotate));
-    std::memset(&e.MoonHeight, 0, sizeof(e.MoonHeight));
-    std::memset(&e.ColourLookupColumn, 0, sizeof(e.ColourLookupColumn));
-    std::memset(&e.EditorColour, 0, sizeof(e.EditorColour));
-    std::memset(&e.FishWeightMult, 0, sizeof(e.FishWeightMult));
-    Context load(1); std::memcpy(load.buf, save.buf, sizeof(save.buf)); Persist(e, load);
-    if (load.pos != save.pos) fail |= 4;
-    if (std::memcmp(&e, &d, sizeof(d)) != 0) fail |= 8;
-    if (fail) { std::printf("00476dc3_TEST FAIL %d\n", fail); return 1; }
-    std::printf("00476dc3_TEST PASS\n");
+    static long def[0x70 / 4]; long p = (long)def; ((CEnvironmentThemeDaySetDef*)def)->CEnvironmentThemeDaySetDef::Transfer(*(CPersistContext*)0x1234);
+    WAS 'v', 0x1234, p + 0x3c); for (long o = 0x48; o <= 0x5c; o += 4) WAS 'f', 0x1234, p + o); WAS 'l', 0x1234, p + 0x60); WAS 'c', 0x1234, p + 0x64); WAS 'f', 0x1234, p + 0x68); END;
+    if (g_bad) { printf("00476dc3 FAIL\n"); return 1; }
+    printf("00476dc3_TEST PASS\n");
     return 0;
 }

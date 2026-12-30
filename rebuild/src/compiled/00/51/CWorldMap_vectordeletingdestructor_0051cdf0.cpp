@@ -10,13 +10,13 @@
 //   catalog's "CWorldMap::vfunc_11" is a slot placeholder.
 // How it is emitted: a compiler thunk has no source of its own; VC7.1 emits it with the vtable, i.e. in the TU that defines the
 //   PDB constructor ??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z (retail 0x005066E0, landed). The
-//   rest of this file is that landed constructor source verbatim (rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp);
-//   only the thunk is graded here.
+//   rest of this file is an older text of that constructor (rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp), with
+//   local classes; only the thunk is graded here.
 // CWorldMap::CWorldMap(const CMainGameComponent& component, CWorld& world, const C2DBoxI& area, unsigned long granularityShift) -- build an empty world map over the area: one default map info and region, four empty player-position slots, the map-placement grid sized from the granularity, and a fresh thing map manager; sound themes start disabled
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005066E0, 601 bytes, `ret 10h`. Ego_r.pdb / FableWin.pdb
 //   ??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z.
 // Callees: CBaseClassNonCopyable() 0x0099A2F0, malloc 0x00BFEA0E (STLport tree header / vector storage),
-//   CArray<CMapInfo>(unsigned int) 0x00515AD0, CRegion() 0x006BC410, CRegion(const CRegion&) 0x0051A900,
+//   vector<CMapInfo>(unsigned int) 0x00515AD0 (the inline CArray constructor calls it), CRegion() 0x006BC410, CRegion(const CRegion&) 0x0051A900,
 //   ~CRegion 0x0051A110, CBaseIntelligentPointer() 0x00A01B10, vector<unsigned short>::resize 0x00517900,
 //   operator new 0x00BFEA1A, NThingMap::CThingMapManager() 0x005191E0.
 // Layout (retail; Ego_r.pdb CWorldMap with 12-byte STLport containers, everything after +0x14 sits lower than the PDB):
@@ -196,9 +196,10 @@ __declspec(noinline) void vector<_Tp, _Alloc>::resize(unsigned int __new_size, c
 template <class T> class CArray : public std::vector<T> {
 public:
     CArray() { }
-    explicit CArray(unsigned int count);               // 0x00515AD0 for CMapInfo
+    explicit CArray(unsigned int count) : std::vector<T>(count) { }
 };
 class CMapInfo { unsigned char _body[0x48]; };
+namespace std { template <> vector<CMapInfo>::vector(unsigned int __n); }   // 0x00515AD0, declared only
 class CRegion {
 public:
     CRegion();                                         // 0x006BC410

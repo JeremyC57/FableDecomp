@@ -1,26 +1,17 @@
-#pragma optimize("s",on)
-// _Uninit_fill_n<CElement72_004787f6*> -- placement-copy `count` copies of value from first (72-byte elements, copy ctor @ 0x004787F6), return the advanced pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00478EBC, oracle length 38 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test edx,edx ; push esi ; mov esi,ecx ; jbe E ; push edi ; mov edi,edx ; L: test esi,esi ; je S ; push [value] ; mov ecx,esi ; call CElement72_004787f6::CElement72_004787f6(const CElement72_004787f6&) ; S: add esi,0x48 ; dec edi ; jne L ; pop edi ; E: mov eax,esi ; pop esi ; ret 4
-// Retail std::vector helper (Dinkumware `_Uninit_fill_n`, __fastcall: first in ecx, count in edx,
-// the value reference on the stack): copy-constructs `count` elements in place with
-// placement new (hence the null test on the destination) through the out-of-line copy
-// constructor @ 0x004787F6 and returns the advanced destination. `ret 4` pops the value
-// reference. The element type is named from the copy constructor's label when
-// unique. One of 26 bodies.
-#include <new>
-
-struct CElement72_004787f6 {
-    unsigned char _body[0x48];
-    CElement72_004787f6(const CElement72_004787f6& other);           // 0x004787F6
-};
-
-CElement72_004787f6* __fastcall UninitFillN_CElement72_004787f6_00478ebc(CElement72_004787f6* first, unsigned long count, const CElement72_004787f6& value)
-{
-    for (; 0 < count; --count, ++first)
-        new (first) CElement72_004787f6(value);
-    return first;
-}
+// std::uninitialized_fill_n(CAbilityTrackLevelDef* __first, unsigned int __n, const CAbilityTrackLevelDef& __x) -- construct n copies of x in raw slots, return the end
+// Leaf: ??$uninitialized_fill_n@PAVCAbilityTrackLevelDef@@IV1@@std@@YIPAVCAbilityTrackLevelDef@@PAV1@IABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00478EBC, 38 bytes, `__fastcall` (first ecx, n edx, x on the stack), `ret 4` (size-optimised module).
+// Callee: CAbilityTrackLevelDef's copy constructor 0x004787F6; 72-byte stride = sizeof(CAbilityTrackLevelDef).
+// Shape: as the landed row 0x0046C16A: STLport `return __uninitialized_fill_n(__first, __n, __x, __false_type());` with the loop inline.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_VIRTUALS
+#define FABLE_RETAIL_CABILITYTRACKLEVELDEF_COPY_CTOR_DECL
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAbilityTrackLevelDef.h"
+#pragma optimize("s", on)
+template CAbilityTrackLevelDef* FABLE_FASTCALL std::uninitialized_fill_n<CAbilityTrackLevelDef*, unsigned int, CAbilityTrackLevelDef>(CAbilityTrackLevelDef*, unsigned int, const CAbilityTrackLevelDef&);

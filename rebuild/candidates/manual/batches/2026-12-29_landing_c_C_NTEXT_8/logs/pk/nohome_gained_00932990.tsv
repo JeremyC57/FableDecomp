@@ -1,0 +1,5 @@
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z
+?Get@?$CIntelligentPointer@VCThingPlayerCreature@@@@QBEPAVCThingPlayerCreature@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?IsDead@CThing@@QBE_NXZ

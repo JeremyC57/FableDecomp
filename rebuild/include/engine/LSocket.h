@@ -123,6 +123,11 @@ public:
     // stlport/fable_containers.h). Declaration only: no layout change.
     static bool FABLE_FASTCALL CheckForActivity(std::list<LSocket*>& sockets, LSOCKET_SELECT mode, unsigned long timeoutMs);   // 0x008F8540
 #endif
+#ifdef FABLE_RETAIL_LSOCKET_LISTEN_DECL
+    // Opt-in (row 0x008F8CC0): ?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z, in all three PDBs. Declaration only.
+public:
+    bool Listen(LAddress& address);                                                           // 0x008F8CC0
+#endif
 #ifdef FABLE_RETAIL_LSOCKET_THINK
     // Opt-in (NF42 round 5, row 0x008F84A0 LSocket::Think): Ego_r.pdb ?Think@LSocket@LHNetworkLib@@SI_NXZ (public static __fastcall),
     // ?TryToSendDataFromQueue@LSocket@LHNetworkLib@@AAE_NXZ (private, 0x008F8440) and the public static GlobalList (0x013BB000, the

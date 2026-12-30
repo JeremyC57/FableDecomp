@@ -1,0 +1,5 @@
+# leaf ??1CTCLightningOrb@@UAE@XZ  source_a=yes  
+EQ	EQ	004d6bd8	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCLightningOrbDef@@@@QAEXXZ
+EQ	EQ	004d9b6f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCLightningOrbDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?DestroyLightningOrb@?A0xb8cde592@@YAXPAVCTCLightningOrb@@@Z

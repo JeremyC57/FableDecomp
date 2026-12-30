@@ -1,0 +1,3 @@
+address	from	to	rule
+00661600	NODUPLICATES	ANY	inline member: FableWin.pdb has CTCPerceiveThing::IsThingPerceived on line 41 of tc_perceive_thing.hpp; on the MAY list of home_change.py
+006a92b0	NODUPLICATES	ANY	constructor of CJoystick::CInitRumble, inline in engine/CJoystick.h: two PDBs take it from thing_player_creature.obj, the own functions of the class stand in lib_joystick.obj; expanded at 007a8681 and 007b0f32 in two other objects; on the MAY list of home_change.py

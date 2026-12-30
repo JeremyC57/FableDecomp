@@ -1,0 +1,194 @@
+# changed objects that pass (address TAB offset TAB instruction and change TAB kind). Sorted by the kind of the instruction, not proven one by one; the removed stores were read one by one.
+006e8b60	+0x1c	lea esp, [esp] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+006ebee0	+0x30	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+006ebee0	+0x4f	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+0072ddb0	+0xf	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0072ddb0	+0x30	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0072ddb0	+0x84	push 0 address+4	argument: any value but 0 counts, or the log of the call shows the object and not its address
+0072ddb0	+0xd9	test ah, 0x44 bit 2 off	float comparison: the bit for "not a number", no case has one
+0072ddb0	+0x173	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0072df50	+0xf	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0072df50	+0x30	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0072df50	+0x84	push 0 address+4	argument: any value but 0 counts, or the log of the call shows the object and not its address
+0072df50	+0xdf	test ah, 0x44 bit 2 off	float comparison: the bit for "not a number", no case has one
+0072df50	+0x1b7	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0074ac80	+0x2c	lea eax, [esp + 0x14] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+007949f0	+0x48	mov ebp, dword ptr [esp + 0x10] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0079fe90	+0xb9	jne 0xb4 turned round	counting loop: only "0 or not" is asked, one round gives the same
+007a0310	+0xb	mov dword ptr [esp + 0x10], ecx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+007cdd10	+0xa	mov dword ptr [esp + 0x18], ebx stack+4	store: the called function or a later store writes the word before it is read
+007cdd10	+0xa	mov dword ptr [esp + 0x18], ebx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+007cdd10	+0x51	mov dword ptr [esp + 0x18], ebp stack+4	store: the called function or a later store writes the word before it is read
+007cdd10	+0x51	mov dword ptr [esp + 0x18], ebp removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+007cdd10	+0x9f	mov ebx, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+007cdd10	+0xb1	mov byte ptr [esp + 0x13], bl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+007cdd10	+0xb7	mov edi, dword ptr [esp + 0x14] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+007cdd10	+0x230	mov edi, 0 address+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+0080f5e0	+0x9	mov dword ptr [esp + 0x14], ebx stack+4	store: the called function or a later store writes the word before it is read
+0080f5e0	+0x9	mov dword ptr [esp + 0x14], ebx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+0080f5e0	+0x27	mov dword ptr [esp + 0x18], ebx stack+4	store: the called function or a later store writes the word before it is read
+0080f5e0	+0x27	mov dword ptr [esp + 0x18], ebx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+0080f5e0	+0x52	mov ebx, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+0080f5e0	+0x81	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+0080f5e0	+0x253	mov eax, dword ptr [esi + 0x60] offset+4	load: the two neighbouring words were just written with the same value
+008771a0	+0x1a7	mov bl, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+008771a0	+0x22c	push 0x3e800000 constant+4	float argument: the last bits, less than the log of the call writes
+008771a0	+0x28f	push 0x3e800000 constant+4	float argument: the last bits, less than the log of the call writes
+008771a0	+0x3cb	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+008771a0	+0x440	push 0x3e800000 constant+4	float argument: the last bits, less than the log of the call writes
+00877840	+0x46	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+00877840	+0x65	mov dword ptr [esp + 0x18], 0 stack+4	store: the called function or a later store writes the word before it is read
+00877840	+0x65	mov dword ptr [esp + 0x18], 0 removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+00877840	+0x65	mov dword ptr [esp + 0x18], 0 constant+4	store: the called function or a later store writes the word before it is read
+00877840	+0xec	mov byte ptr [esp + 0x13], 1 constant+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00877840	+0xf3	mov edi, dword ptr [esp + 0x24] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00877840	+0xf7	mov ebp, dword ptr [esp + 0x28] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00877840	+0xfb	mov esi, dword ptr [esp + 0x20] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00877840	+0xff	mov ebx, dword ptr [esp + 0x2c] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00877840	+0x1a8	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+00877840	+0x1e3	mov byte ptr [esp + 0x13], 1 constant+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00877840	+0x28f	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+00877840	+0x2ca	mov byte ptr [esp + 0x13], 1 constant+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00877840	+0x37a	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+00877c40	+0x62	lea eax, [esp + 0x48] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+008b9c90	+0xb7	mov edi, 0 address+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+008bd610	+0x15	lea ecx, [esp + 8] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+008db620	+0x6	mov dword ptr [esp + 0x10], 0 stack+4	store: the called function or a later store writes the word before it is read
+008db620	+0x6	mov dword ptr [esp + 0x10], 0 removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+008db620	+0x6	mov dword ptr [esp + 0x10], 0 constant+4	store: the called function or a later store writes the word before it is read
+008db620	+0x31	mov dword ptr [esp + 0x20], 0 stack+4	store: the called function or a later store writes the word before it is read
+008db620	+0x31	mov dword ptr [esp + 0x20], 0 removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+008db620	+0x31	mov dword ptr [esp + 0x20], 0 constant+4	store: the called function or a later store writes the word before it is read
+008db620	+0x3e	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+008db620	+0x72	mov ebx, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+008db620	+0xaa	mov ebx, 3 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+008db620	+0xb6	mov byte ptr [esp + 0xf], 1 removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+008db620	+0xb6	mov byte ptr [esp + 0xf], 1 constant+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 2 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 3 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 4 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 5 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 6 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd bit 7 off	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008db620	+0xcb	and ebx, 0xfffffffd constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+008e9460	+0x18	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+008e9460	+0x1d	lea eax, [esp + 0x24] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+008e9460	+0x79	mov esi, dword ptr [esp + 0x54] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+008e9460	+0xa9	push 0x42340000 constant+4	float argument: the last bits, less than the log of the call writes
+008e9460	+0xc4	mov bl, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+008e9460	+0xed	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+008e9460	+0x18f	fld dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x195	fmul dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1a1	test ah, 0x41 bit 6 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1c2	test ah, 5 bit 0 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1c2	test ah, 5 bit 2 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1c7	mov dword ptr [esp + 0xc], 0xbf800000 stack+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1c7	mov dword ptr [esp + 0xc], 0xbf800000 removed	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1c7	mov dword ptr [esp + 0xc], 0xbf800000 constant+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1d5	fcomp dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1dd	test ah, 0x41 bit 6 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1e2	mov dword ptr [esp + 0xc], 0x3f800000 stack+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1e2	mov dword ptr [esp + 0xc], 0x3f800000 removed	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x1e2	mov dword ptr [esp + 0xc], 0x3f800000 constant+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x210	test ah, 5 bit 0 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x210	test ah, 5 bit 2 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x227	test ah, 0x41 bit 6 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x24e	fdiv dword ptr [esp + 0xc] stack+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x25a	test ah, 5 bit 0 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x25a	test ah, 5 bit 2 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x25f	mov edx, dword ptr [esp + 0x54] stack+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x265	fld dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x26f	mov al, 1 constant+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x272	add esp, 0x44 constant+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x278	fcom dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x280	test ah, 0x41 bit 6 off	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+008e9460	+0x287	fld dword ptr [0] address+4	guard that numbers cannot reach here: cosine beyond 1 or -1, place in the animation beyond 0 or 1, or the limit that sets the same value
+00911630	+0x40	push 0x3b360a13 constant+4	float argument: the last bits, less than the log of the call writes
+00911630	+0x84	lea ecx, [esp + 0x23] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+00911630	+0x89	push 0x40000000 constant+4	float argument: the last bits, less than the log of the call writes
+00929820	+0x40	and dl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+00929820	+0x43	mov byte ptr [esp + 0x13], dl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0x43	mov byte ptr [esp + 0x13], dl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0x73	mov ebp, dword ptr [esp + 0x18] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00929820	+0xac	mov byte ptr [esp + 0x13], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0xac	mov byte ptr [esp + 0x13], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0x14c	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+00929820	+0x192	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+00929820	+0x195	mov byte ptr [esp + 0x13], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0x195	mov byte ptr [esp + 0x13], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+00929820	+0x1c5	mov eax, dword ptr [esp + 0x18] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0092e890	+0x2d	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+0092e890	+0x42	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+0092e890	+0x57	test ah, 0x41 bit 6 off	float comparison: the bit for "equal" or "less" has no case that shows it
+0092e950	+0xad	cmp ebx, dword ptr [esp + 0x20] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0092e950	+0xc3	mov eax, dword ptr [esp + 0x20] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009352c0	+0x2f	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009352c0	+0x32	mov byte ptr [esp + 0x13], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009352c0	+0x32	mov byte ptr [esp + 0x13], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009352c0	+0x62	mov ebx, dword ptr [esp + 0x20] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009352c0	+0x6c	and al, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009352c0	+0x6e	mov byte ptr [esp + 0x13], al stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009352c0	+0x6e	mov byte ptr [esp + 0x13], al removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009352c0	+0xa5	mov ebp, dword ptr [esp + 0x18] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009352c0	+0xdb	push 0x3c638e39 constant+4	float argument: the last bits, less than the log of the call writes
+009352c0	+0x21d	je 0x160 turned round	counting loop: only "0 or not" is asked, one round gives the same
+009432c0	+0x60	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009432c0	+0x63	mov byte ptr [esp + 0x1f], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009432c0	+0x63	mov byte ptr [esp + 0x1f], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009432c0	+0x93	mov ecx, dword ptr [esp + 0x20] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009432c0	+0x9c	lea edx, [esp + 0x58] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+009432c0	+0xda	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+009432c0	+0x1a8	mov dword ptr [edi], ecx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+009432c0	+0x239	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009432c0	+0x23c	mov byte ptr [esp + 0x1f], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009432c0	+0x23c	mov byte ptr [esp + 0x1f], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009432c0	+0x312	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+009432c0	+0x340	push 0x3b360a13 constant+4	float argument: the last bits, less than the log of the call writes
+009432c0	+0x419	push 0x3f800000 constant+4	float argument: the last bits, less than the log of the call writes
+009432c0	+0x45c	mov dword ptr [edi], ecx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+009432c0	+0x47d	fadd dword ptr [0] address+4	number in the constant pool: the neighbouring number gives the same result in the cases of the test
+0094ce60	+0x60	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+0094ce60	+0x63	mov byte ptr [esp + 0x17], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+0094ce60	+0x96	mov ecx, dword ptr [esp + 0x18] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0094ce60	+0x17b	mov dword ptr [esi], ecx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+0094dac0	+0x40	mov ecx, dword ptr [esp + 0xc] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0094dac0	+0x97	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+00952e80	+0x56	mov esi, dword ptr [esp + 0x10] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0095aa60	+0x8d	mov eax, dword ptr [esp + 8] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+0095b5a0	+0x3f	mov ecx, dword ptr [esp + 8] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00961e80	+0x62	lea ecx, [esp + 0xc] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+00961fb0	+0xb	mov dword ptr [esp + 0x10], ebx stack+4	store: the called function or a later store writes the word before it is read
+00961fb0	+0xb	mov dword ptr [esp + 0x10], ebx removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+00961fb0	+0x105	fcomp dword ptr [0] address+4	number in the constant pool: the neighbouring number gives the same result in the cases of the test
+00961fb0	+0x112	mov bl, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+00961fb0	+0x167	test ah, 5 bit 0 off	float comparison: the bit for "equal" or "less" has no case that shows it
+00961fb0	+0x167	test ah, 5 bit 2 off	float comparison: the bit for "not a number", no case has one
+00961fb0	+0x16f	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+00961fb0	+0x178	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+00961fb0	+0x182	lea ecx, [ebx + 0x14] offset+4	other: no difference in the cases of the test
+00961fb0	+0x18a	lea ecx, [esp + 0x14] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+00961fb0	+0x193	dec dword ptr [edi + 4] removed	store: the word holds the value already (push of the same register), or the called function or a later store writes it before it is read
+00961fb0	+0x193	dec dword ptr [edi + 4] offset+4	other: no difference in the cases of the test
+00961fb0	+0x196	jne 0x19f turned round	counting loop: only "0 or not" is asked, one round gives the same
+00961fb0	+0x1a2	mov al, 1 constant+4	number in a register: any value but 0 counts, or the bits for live temporaries that nothing asks
+00961fb0	+0x1a5	add esp, 0xc constant+4	stack frame
+00972280	+0x42	mov eax, dword ptr [esp + 8] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009723d0	+0x42	mov eax, dword ptr [esp + 8] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009725b0	+0x42	mov eax, dword ptr [esp + 8] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009812c0	+0x67	lea ecx, [esp + 0x10] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+009812c0	+0x72	lea ecx, [esp + 0x18] stack+4	address of a stack object: an empty tag, or a word that the called function only writes
+009857d0	+0x18	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009857d0	+0x1b	mov byte ptr [esp + 0xf], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009857d0	+0x1b	mov byte ptr [esp + 0xf], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009857d0	+0x4b	mov eax, dword ptr [esp + 0x10] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+009859a0	+0x18	and cl, 1 constant+4	mask of a flag word: the bit has the same state in the cases of the test, or any value but 0 counts
+009859a0	+0x1b	mov byte ptr [esp + 0xf], cl stack+4	flag byte on the stack: nothing reads it, or any value but 0 counts
+009859a0	+0x1b	mov byte ptr [esp + 0xf], cl removed	flag byte on the stack: nothing reads it, or any value but 0 counts
+009859a0	+0x4b	mov eax, dword ptr [esp + 0x10] stack+4	load from the stack: the neighbouring word holds the same value, or the path is one that the original leaves undefined
+00807520	text	number 1+1	which element is handed to the comparison: it draws a coin and does not look at the elements
+0080a240	text	number 0+1	null pointer that only carries a type
+0080af70	text	number 2+1	choice of the middle element or depth limit: the comparison draws a coin and does not look at the elements
+0080af70	text	number 1+1	which element is handed to the comparison: it draws a coin and does not look at the elements
+0080af70	text	number 0+1	null pointer that only carries a type
+0080b4f0	text	number 0+1	null pointer that only carries a type
+0080b4f0	text	number 2+1	choice of the middle element or depth limit: the comparison draws a coin and does not look at the elements

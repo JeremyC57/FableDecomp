@@ -1,0 +1,25 @@
+07:40 main: 00970190 (CTCEntityEvents::GetEvent<CEventHitBy, CIsHitEventHitAndKnockedDownBy>) and the caller 0096f770 are in C_NIPT2_1, which lands first: leave both out. 008081b0 and 00807320 stay with you.
+08:30 main: the twelve header diffs of 08:26 are read and accepted (seven names searched raw in the three PDBs, five bodies looked at in Fable.exe). In README note: SetErrorFlag and GetMostRecentValidUsedTarget stand in FableWin.pdb and Ego_d.pdb, not in Ego_r.pdb. Several of these headers are also edited by other kits: hunks apply side by side; the reader comparison once at the end under swarm/equiv.lock.
+08:30 main: C_NTEXT_9 (built, lands first) makes nearly the same change in CAIStateGroup_HoverHornetQueenTakeDamage.h (swarm/hdr/C_NTEXT_9): take its switch and its text word for word and drop your own diff of that header; your row that sets it then uses C_NTEXT_9's switch. If your trial tree does not have it, lay it on as a private overlay and write in the state file that the kit builds only after C_NTEXT_9 has landed. CQuestManager.h (C_CPPFORM_1), CTCShop.h (C_NTEXT_10), CTCTargetingPlayer.h (C_NTEXT_9, C_NIPT2_1): the hunks fit together, tried by main.
+09:23 main: CTCCreatedEntity.h.diff and NCreatureMode_CModeDragonFireBeam.h.diff (09:21) read and accepted. 005ed440 SetPCreator: ask FableWin.pdb whether it stands in the .hpp (then inline, pick-any) or the .cpp, and write the row so.
+10:36 main: A has put the eight homes into the MAY list (10:35): 005ed440 006f17a0 0074d0d0 007898a3 0084b1c0 0085ab00 008abc90 0091c080. A asks: 005ed440, 0074d0d0 and 0085ab00 have the same form (71 bytes, member at +0xC) and stand-in names today. Write into the README, for each of the three, which callers in Fable.exe prove its class (caller address, its own proven name, type of the object it passes in ecx). If callers do not decide it, say so and name what does (neighbours in the .obj order, the argument).
+11:04 main: 008bd610 asked at A for the MAY list too (your HOME_CHANGE.tsv has nine rows); claimed.
+11:10 main: 008bd610 is in A's MAY list (11:05).
+
+11:24 main: all 84 texts and the README read. Accepted, with these points for the cure:
+1. 0072ddb0 and 0072df50 each define CTCMeshAutomaticEntityCreator with another part of its members. One class = one text: make engine/CTCMeshAutomaticEntityCreator.h (members and declarations of Ego_r.pdb/FableWin.pdb, size check), diff into swarm/hdr/C_NIPT2_2 (yes for the new file under these words; main reads it).
+2. 006e8bd0 calls CCombatRing::Reset, which 006e8b60 gives up. Caller and home fitted at HEAD: 006e8bd0 JOINS the kit (claimed) on the shared header; if it needs more than one hour of work, write why and name the later kit.
+3. 00961ab0 00961b90 00961c50: does a call and its home fit at HEAD and not any more? If yes they join too, if no one README sentence is enough.
+4. 007949f0: FableWin.pdb has SetThingToIgnoreObstruction inline (007898a3), retail expands it here: try ptcd_obstruction->SetThingToIgnoreObstruction(ParentThing) instead of the vector access; keep today's text if bytes or copies differ.
+5. Controls: 81 passed because "the component is always there". Every row whose own text tests the answer of GetTC/PeekTC gets one run without the component; where the text does not test the answer, say so with the number of places.
+
+11:30 main, on the check's faults: all are to be cured, the two "may" rows too where it costs nothing.
+- volatile in the tests: OUT. Fill the stack through a pointer that the compiler cannot follow, for example
+  `static void* (__cdecl* g_fill)(void*, int, size_t) = memset; static void Dirt(int fill) { unsigned char room[0x800]; g_fill(room, fill, sizeof room); }`
+  (g_fill not const). Show once in the listing that the fill stays in the test's object. All tests and one round of controls again.
+- 00962c10: start again from HEAD's landed text (C_GETSUBDEF_1) and change only what this kit needs.
+- Casts: out wherever the row stays equal without them.
+- Comments: read each head comment of the 84 rows once against the final code; a comment describes only what stands there.
+
+12:10 main: all changed texts, the README, the new header CTCMeshAutomaticEntityCreator.h and the added switch in CDefendingCombatantInfo.h read: ALL ACCEPTED, 84 rows, ready to build after C_NIPT2_1 and C_NTEXT_9 have landed. The nine Reference<Name>() functions in unnamed namespaces are accepted, exact names in the kit's list, tested once with a wrong letter. All 84 rows are claimed.
+READY FOR BUILD 22:35 83 rows (lane 2: 00911630 left; reader 0 clashes; header proof 1,018 rows 0 outside; exe 83, retail 83, tests 83 PASS; packed on 52bf96e2eb, CTCShop.h on top of C_NTEXT_10)

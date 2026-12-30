@@ -1,0 +1,9 @@
+??$copy_backward@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@@std@@YAPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00@Z
+??0?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@ABV0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+??4?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXXZ

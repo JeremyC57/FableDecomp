@@ -1,0 +1,69 @@
+address	classes gone	enums gone	classes that stay	enums that stay	new
+00e6ea30	CBase, CCPPointerInfo, CCountedPointer, CDF_ShineLight, CEntityScriptBase, CIsThingAlive, CScriptGameResourceObjectBase, CScriptGameResourceObjectMovieBase, CScriptGameResourceObjectScriptedThingBase, CV_DemonDoorsScript	EScriptAIPriority, ETextGroupSelectionMethod			
+00e6fc40		EScriptAIPriority			
+00e70bc0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00e740c0		EScriptAIPriority, ETextGroupSelectionMethod			
+00e7bb30	CCountedPointerWords, CFishermanWasp, CScriptGameResourceObjectScriptedThingBase, CV_FishermanScript				
+00e801a0		EScriptAIPriority, EScriptEntityMoveType			
+00e8bef0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00e998f0	CBase, CCharString, CEntityScriptBase, CIsThingAlive, CQ_HeroDuelScript, CScriptGameResourceObjectScriptedThingBase, CScriptThing, CV_HeroDuelScript	EScriptAIPriority	CSpectator		
+00e9e420		EScriptAIPriority, ETextGroupSelectionMethod			
+00ea0090	CKGG_VillagerOutside, CV_KnotholeGladeGatesScript	EScriptAIPriority, ETextGroupSelectionMethod			
+00ea0b10	CKGG_SurpriseBalverine, CV_KnotholeGladeGatesScript				
+00ea59e0		EScriptAIPriority, ETextGroupSelectionMethod			
+00ea8f40		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eaafe0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eabb30		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eac5b0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eacf00		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eadbb0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eae820	CLevelScriptBase, CMurderTwistBuriedGem, CScriptBase, CV_MurderTwistScript, __false_type, allocator, vector				
+00eaed90	CEntityScriptBase, CGameScriptInterfaceBase, CMurderTwistSheriff, CScriptGameResourceObjectScriptedThingBase, CV_MurderTwistFinalScript				
+00eb7b00		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00eb8900		EScriptAIPriority, ETextGroupSelectionMethod			
+00ebfd10		EScriptAIPriority, EScriptEntityMoveType			
+00ec0ba0	CCharString, CScriptGameResourceObjectScriptedThingBase, CSecretWhisperingFriend, CV_ParanoidWhispersScript	EScriptAIPriority, EScriptEntityMoveType			
+00ec1ef0	CCharString, CCountBlock, CCountedPointer, CCountedPointerWords, CEntityScriptBase, CGameScriptInterface, CIsThingAlive, CRandomPopulationCreature, CScriptGameResourceObjectScriptedThingBase, CScriptThing, CV_RandomPopulationSimScript	EScriptAIPriority			
+00ec42f0	CEntityScriptBase, CIsThingAlive, CM_RTFERockTrollTrigger, CQ_RTFEScript, CScriptThing, CV_RockTrollFirstEncounterScript				
+00ec4a00		EScriptAIPriority			
+00ec5de0		EHeroAbility, EScriptAIPriority, ETextGroupSelectionMethod			
+00ec68a0		EOpinionPostDeedType, EScriptAIPriority, EScriptEntityMoveType, ETextGroupSelectionMethod		ECrime, ELeaderState	
+00ec8300		EScriptAIPriority, ETextGroupSelectionMethod			
+00ec9d30		EScriptAIPriority			
+00ecb0e0		EHeroAbility, EOpinionPostDeedType, EScriptAIPriority, ETextGroupSelectionMethod		ECrime	
+00ecd530	CSickChildFishingSpot, CV_SickChildScript				
+00ecd9e0		EHeroAbility, EScriptAIPriority			
+00ece7f0		EScriptAIPriority			
+00ee06b0	CCharString, CTH_Trigger_Oakvale_Gossip, CTravellingHeroesMasterData, CV_TravellingHeroesScript				
+00ee0a20	CCharString, CTH_Trigger_Oakvale, CTravellingHeroesMasterData, CV_TravellingHeroesScript				
+00ee3b20	CCharString, CIsThingAlive, CQ_SunnyvaleMasterData, CTH_Trigger_Guild_Maze, CV_TravellingHeroesScript				
+00ee3ee0	CCharString, CEntityScriptBase, CGameScriptInterface, CIsThingAlive, CQ_SunnyvaleMasterData, CTH_Trigger_Guild_Rose, CV_TravellingHeroesScript				
+00ee3fc0	CCharString, CTH_Trigger_NorthernWastes, CV_TravellingHeroesScript				
+00ee8390		EScriptAIPriority			
+00eed8b0	CCharString, CPersonalScript_alextestScript, CStopDrawing				
+00ef12f0	CCharString, CCrateDeathMarker, CPersonalScript_EmptyScript				
+00ef1690	CCharString, CWhispie				
+00ef1e10	CCharString, CPersonalScript_EmptyScript, CTrappedMan				
+00ef2290	CCharString, CPersonalScript_EmptyScript, CSwordChest				
+00ef25e0	CCharString, CEntityScriptBase, CPersonalScript_EmptyScript, CTriggerCrate, GameCalls				
+00ef2ba0	CCharString, CEntityScriptBase, CIsThingAlive, CPersonalScript_EmptyScript, CScrumpyCrate	ETextGroupSelectionMethod			
+00ef3200	CBeggar, CCharString, CPersonalScript_EmptyScript				
+00ef34a0	CCharString, CEntityScriptBase, CIsThingAlive, CPersonalScript_EmptyScript, CUndeadDude	EScriptAIPriority, EScriptEntityMoveType			
+00ef3840	CPersonalScript_EmptyScript, CTestPos				
+00ef3aa0	CCharString, CEntityScriptBase, CIsThingAlive, CPersonalScript_EmptyScript, CWalker	EScriptAIPriority, EScriptEntityMoveType			
+00ef45b0	CCharString, CCountBlock, CCountedPointer, CCountedPointerWords, CEntityScriptBase, CGhostDude, CHeroLogBook, CHeroLogBookEntry, CIsThingAlive, CPersonalScript_EmptyScript, CPredicateBase, CScriptGameResourceObjectScriptedThingBase, CScriptThing, GameCalls, InlineCopy				
+00ef4b40		EScriptAIPriority, ETextGroupSelectionMethod			
+00ef54a0	CCharString, CCrate1, CPersonalScript_EmptyScript				
+00ef5670	CCharString, CCrate2, CPersonalScript_EmptyScript				
+00ef5b50	CPredicate_And				
+00ef5bc0	CPredicate_And				
+00ef5c40	CPredicate_And				
+00ef6d50	CPredicate_And				
+00ef6d90	CPredicate_And				
+00ef6de0	CPredicate_And				
+00ef6f00	CPredicate_And				
+00ef6fa0	CPredicate_And				
+00ef7020	CPredicate_And				
+00ef70b0	CPredicate_And				
+00ef7100	CPredicate_And				
+00ef7160	CPredicate_And				

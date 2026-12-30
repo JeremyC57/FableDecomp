@@ -1,0 +1,188 @@
+row	place	error	instruction	reason
+0047042a	+3	another number	sub esp,0x1c	a larger frame on the stack; every place in it is the same
+0047042a	+1b	condition	jg 0x21	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+25	condition	jl 0x2e	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+27	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047042a	+96	condition	jg 0x9c	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+a0	condition	jl 0xa9	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+a2	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047042a	+f0	condition	jg 0xf6	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+fa	condition	jl 0x103	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+fc	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047042a	+14b	condition	jg 0x151	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+155	condition	jl 0x15e	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+157	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047042a	+1ce	condition	jg 0x1d4	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+1d8	condition	jl 0x1e2	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+1da	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047042a	+239	another number	sar eax,0x3	the number is only compared with 0: a list of whole records is empty or not
+0047042a	+248	condition	jg 0x24e	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+252	condition	jl 0x25c	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047042a	+254	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+0047652b	+3	another number	sub esp,0x60	a larger frame on the stack; every place in it is the same
+0047652b	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+0047652b	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047652b	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+004769d0	+3	another number	sub esp,0x50	a larger frame on the stack; every place in it is the same
+004769d0	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+004769d0	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+004769d0	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00476e3e	+5	another number	sub esp,0xc8	a larger frame on the stack; every place in it is the same
+00476e3e	+50	store removed	mov DWORD PTR [ebp+0x7c],eax	the place holds this value already
+00476e3e	+79	condition	jg 0x7f	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00476e3e	+83	condition	jl 0x8d	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00476e3e	+e8	store removed	mov DWORD PTR [ebp+0x70],esi	the place holds this value already
+00479466	+3	another number	sub esp,0x54	a larger frame on the stack; every place in it is the same
+00479466	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+00479466	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00479466	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+004798ab	+3	another number	sub esp,0x58	a larger frame on the stack; every place in it is the same
+004798ab	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+004798ab	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+004798ab	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00479ef4	+3	another number	sub esp,0x4c	a larger frame on the stack; every place in it is the same
+00479ef4	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+00479ef4	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+00479ef4	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047a2f5	+3	another number	sub esp,0x54	a larger frame on the stack; every place in it is the same
+0047a2f5	+44	store removed	mov DWORD PTR [ebp+0x8],eax	the place holds this value already
+0047a2f5	+6c	condition	jg 0x72	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047a2f5	+76	condition	jl 0x80	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+0047c8c0	+18	another place	mov eax,DWORD PTR [edi+0x4]	the first node is only a hint for the search; the entry gets the same place
+0047c8c0	+1d	condition	ja 0x42	the hint only saves a search; the entry gets the same place
+0047c8c0	+9a	another number	push 0x0	the insert function asks for this argument only when its last one is 0, and here it is not
+0047c8c0	+b0	another place	cmp ebp,DWORD PTR [eax+0x10]	the hint only saves a search; the entry gets the same place
+0047c8c0	+c5	another number	push 0x0	the insert function asks for this argument only when its last one is 0, and here it is not
+0047c8c0	+101	condition	jne 0x139	the hint only saves a search; the entry gets the same place
+0047c8c0	+103	another place	mov ecx,DWORD PTR [eax+0xc]	the hint only saves a search; the entry gets the same place
+0047c8c0	+118	another number	push 0x0	the insert function asks for this argument only when its last one is 0, and here it is not
+0047c8c0	+13d	store removed	mov DWORD PTR [esp+0x20],esi	the place holds this value already
+0047c8c0	+154	store removed	mov BYTE PTR [esp+0x24],al	the hint only saves a search; the entry gets the same place
+0047c8c0	+173	another number	push 0x0	the insert function asks for this argument only when its last one is 0, and here it is not
+0047c8c0	+1a6	store removed	mov DWORD PTR [esp+0x20],esi	the hint only saves a search; the entry gets the same place
+0047c8c0	+1d6	another place	cmp ebp,DWORD PTR [eax+0x10]	the hint only saves a search; the entry gets the same place
+0047e651	+3	another number	sub esp,0x20	a larger frame on the stack; every place in it is the same
+0047e651	+fa	another number	and DWORD PTR [ebp-0x4],0x0	and with 1 keeps the lowest bit of what stood there; it is 0 in every case of the test
+0047f30f	+3	another number	sub esp,0x20	a larger frame on the stack; every place in it is the same
+0047f30f	+f5	another number	and DWORD PTR [ebp-0x4],0x0	and with 1 keeps the lowest bit of what stood there; it is 0 in every case of the test
+00485c90	+20	store removed	mov DWORD PTR [esi+0x14],0x0	the place is written again before it is read
+00485c90	+20	another number	mov DWORD PTR [esi+0x14],0x0	the place is written again before it is read
+0048608c	+3	another number	sub esp,0x1c	a larger frame on the stack; every place in it is the same
+0048608c	+6a	another number	push 0x0	an argument that only chooses the overload; the called function does not read it
+00490927	+97	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+00490927	+d4	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+0049b6b0	+25	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+0049be90	+c4	another number	mov DWORD PTR [esp+0x14],0x7f7fffff	the start of the search for the smallest number: one step below the greatest float
+0049be90	+20a	store removed	fstp st(0)	takes a number off the x87 stack; the test does not see what is left there (a limit of the test)
+0049be90	+2bc	another place	mov ecx,DWORD PTR [ecx+0x8]	the place is written again before it is read
+0049be90	+2bf	store removed	mov DWORD PTR [esi+0x8],ecx	the place is written again before it is read
+0049be90	+2bf	another place	mov DWORD PTR [esi+0x8],ecx	the place is written again before it is read
+004a0d90	+f2	another number	mov ecx,0x9	the way of an empty command: the texts differ at the first byte
+004a0d90	+107	another number	mov ecx,0xd	the way of an empty command: the texts differ at the first byte
+004a0d90	+30c	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+004a0d90	+350	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+004a0d90	+97c	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+00545370	+3e	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+00583bd5	+2f	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+00583bd5	+73	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+00583bd5	+cd	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005be284	+3	another number	sub esp,0xc	a larger frame on the stack; every place in it is the same
+005be284	+84	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005be284	+c3	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005be284	+102	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005beb57	+3	another number	sub esp,0xc	a larger frame on the stack; every place in it is the same
+005c19a3	+3	another number	sub esp,0x48	a larger frame on the stack; every place in it is the same
+005c19a3	+6	another number	or DWORD PTR [ebp-0x2c],0xffffffff	only read when the item has its own data; then it is written before
+005c19a3	+6	store removed	or DWORD PTR [ebp-0x2c],0xffffffff	only read when the item has its own data; then it is written before
+005c19a3	+24	store removed	mov DWORD PTR [ebp-0x3c],ecx	only read when the item has its own data; then it is written before
+005c19a3	+27	store removed	mov DWORD PTR [ebp-0x38],ecx	only read when the item has its own data; then it is written before
+005c19a3	+2a	store removed	mov DWORD PTR [ebp-0x34],ecx	only read when the item has its own data; then it is written before
+005c19a3	+2d	another number	mov BYTE PTR [ebp-0x30],0x1	only read when the item has its own data; then it is written before
+005c19a3	+2d	store removed	mov BYTE PTR [ebp-0x30],0x1	only read when the item has its own data; then it is written before
+005c19a3	+33	condition	jg 0x39	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+3d	condition	jl 0x46	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+3f	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+8a	condition	jg 0x90	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+94	condition	jl 0x9e	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+96	another number	cmp edx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+f7	condition	jg 0xfd	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+101	condition	jl 0x10b	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+103	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+1a4	condition	jg 0x1aa	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+1ae	condition	jl 0x1b8	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+1b0	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+1f7	condition	jg 0x1fd	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+201	condition	jl 0x20b	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+203	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+24a	condition	jg 0x250	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+254	condition	jl 0x25e	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+256	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+29d	condition	jg 0x2a3	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+2a7	condition	jl 0x2b1	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+2a9	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+2f0	condition	jg 0x2f6	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+2fa	condition	jl 0x304	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+2fc	another number	cmp ecx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+34d	condition	jg 0x353	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+357	condition	jl 0x361	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+359	another number	cmp edx,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c19a3	+3bb	condition	jg 0x3c1	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+3c5	condition	jl 0x3ce	upper half of a 64-bit comparison: 0 on both sides for every place in the stream
+005c19a3	+3c7	another number	cmp eax,0x7fffffff	the last byte below 2 GB: read by one of the reads only, tested there
+005c3a95	+3	another number	sub esp,0x14	a larger frame on the stack; every place in it is the same
+005c3a95	+b9	another place	mov edi,DWORD PTR [edi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005c3a95	+15f	store removed	mov BYTE PTR [ebp-0x2],0x0	the place holds this value already
+005ee6bf	+14	another number	and DWORD PTR [ebp-0x8],0x0	and with 1 keeps the lowest bit of what stood there; it is 0 in every case of the test
+005ee6bf	+3e	another place	mov esi,DWORD PTR [esi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+005ee6bf	+45	another number	cmp DWORD PTR [eax],0x4	the entry found has the type asked for; the comparison tells it from a greater one
+005ee6bf	+8d	store removed	fstp st(0)	takes a number off the x87 stack; the test does not see what is left there (a limit of the test)
+005ee6bf	+b4	store removed	fstp st(0)	takes a number off the x87 stack; the test does not see what is left there (a limit of the test)
+0064a060	+4e	another place	mov edi,DWORD PTR [edi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+0065196c	+77	another place	mov edi,DWORD PTR [edi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+0065196c	+7e	another number	cmp DWORD PTR [eax],0x68	the entry found has the type asked for; the comparison tells it from a greater one
+00798e70	+3b	store removed	mov DWORD PTR [esi+0x1c],ebx	the place is written again before it is read
+00798e70	+3b	another place	mov DWORD PTR [esi+0x1c],ebx	the place is written again before it is read
+00798e70	+3e	store removed	mov DWORD PTR [esi+0x20],ebx	the place is written again before it is read
+00798e70	+3e	another place	mov DWORD PTR [esi+0x20],ebx	the place is written again before it is read
+00798e70	+43	store removed	mov DWORD PTR [esi+0x24],ebx	the place is written again before it is read
+00798e70	+43	another place	mov DWORD PTR [esi+0x24],ebx	the place is written again before it is read
+00798e70	+4e	store removed	mov DWORD PTR [esi+0x20],eax	the place is written again before it is read (the end of the list is set after the fill)
+00798e70	+4e	another place	mov DWORD PTR [esi+0x20],eax	the place is written again before it is read (the end of the list is set after the fill)
+00798e70	+63	another place	mov edi,DWORD PTR [esi+0x1c]	begin and end of the list are the same before the fill
+00877720	+c7	store removed	mov DWORD PTR [esp+0x2c],ecx	the place holds this value already (the first search got the same sphere)
+00877720	+cf	store removed	mov DWORD PTR [esp+0x34],eax	the place holds this value already (the first search got the same sphere)
+00877720	+d3	store removed	mov DWORD PTR [esp+0x30],edx	the place holds this value already (the first search got the same sphere)
+00877720	+d7	store removed	mov DWORD PTR [esp+0x38],ecx	the place holds this value already (the first search got the same sphere)
+00877720	+e4	store removed	mov DWORD PTR [esp+0x1c],eax	the place holds this value already (the first search got the same sphere)
+0095b820	+12a	another place	mov edi,DWORD PTR [edi+0x4]	the end of the map is loaded a second time; the bit of the thing says that the entry is there, so the search never ends at the end
+00969e70	+55	store removed	mov DWORD PTR [esp+0x20],ecx	the filter is an empty class; its place is not read
+00969e70	+a3	condition	je 0xae	free(0) does nothing
+00969e70	+ab	another number	add esp,0x4	the end of the function restores the stack from the frame of the test: the return value and the kept registers are the same
+00972f30	+3	another number	and esp,0xfffffff8	a stack place with another alignment
+00972f30	+6	another number	sub esp,0x5c	a larger frame on the stack; every place in it is the same
+00972f30	+134	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+00972f30	+261	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+00972f30	+3f6	call removed	call 0x3fb	the check of the stack cookie; the test does not damage the stack
+009ae390	+b5	store removed	mov DWORD PTR [esp+0x14],edi	the place is written again before it is read
+009ae390	+b9	store removed	mov DWORD PTR [esp+0x18],edi	the place is written again before it is read
+009ae390	+bd	store removed	mov DWORD PTR [esp+0x1c],edi	the place is written again before it is read
+009ae390	+d1	store removed	mov DWORD PTR [esp+0x1c],eax	the place is written again before it is read
+009ae390	+f4	store removed	mov DWORD PTR [esp+0x18],eax	the place is written again before it is read
+009ae390	+152	condition	jne 0x15b	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+156	store removed	mov DWORD PTR [edi+0x4],eax	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+156	another place	mov DWORD PTR [edi+0x4],eax	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+167	another number	add esp,0xc	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+16c	store removed	mov DWORD PTR [edi+0x4],eax	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+16c	another place	mov DWORD PTR [edi+0x4],eax	the cut of a longer list: the list is empty here, so this way is never taken
+009ae390	+1e1	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it
+009ae390	+207	another place	mov eax,DWORD PTR [ebx+0x4]	the end is compared with itself: the tail that is moved is empty
+009ae390	+20e	condition	jne 0x214	the end is compared with itself: one way always
+009ae390	+220	another number	add esp,0xc	behind the memmove of an empty tail: never reached
+00a3ad20	+1f	another number	add eax,0xd	2n + 12 and 2n + 13 pass and fail the limit 0x7fffffff for the same n
+00a3ad20	+27	condition	jg 0x2d	n below 2 GB each: the upper half is never above 0 without the test behind it saying no as well
+00a3ad20	+83	store removed	mov BYTE PTR [esp+0x2c],0x0	the place holds this value already
+00a5b650	+74	another place	mov eax,DWORD PTR [esi+0x10]	the end is compared with itself: the tail that is moved is empty
+00a5b650	+7f	condition	jne 0x85	the end is compared with itself: one way always
+00a5b650	+92	another number	add esp,0xc	behind the memmove of an empty tail: never reached
+00a5b650	+98	another number	push 0x0	an argument that only chooses the overload; the called function does not read it
+00eda8c0	+6a	another number	push 0x1	a flag of the grow function: every number but 0 means the same, or the body does not use it

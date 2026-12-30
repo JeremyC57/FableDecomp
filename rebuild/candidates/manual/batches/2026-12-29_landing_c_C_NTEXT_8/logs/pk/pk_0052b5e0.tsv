@@ -1,0 +1,17 @@
+# leaf ??$__copy@PBVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PBV123@0PAV123@ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?capacity@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@E@std@@QAEXPAEI@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PBEPAE@std@@YAPAEPBE0PAEABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@E@std@@YAPAEPBE0PAEABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@E@std@@QAEPAEIPBX@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_M_allocate_and_copy@PBE@?$vector@EV?$allocator@E@std@@@std@@QAEPAEIPBE0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAEE@std@@YAXPAE00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAE@std@@YAXPAE0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@EV?$allocator@E@std@@@std@@IAEXXZ
+EQ	EQ	005295b0	a,b,c	pickany	218	218	y	y	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z
+NOHOME_EQ	NOHOME_EQ	0052aab0	nohome	pickany	19	-	n	n	??4?$CArray@E@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??4CEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@QAEAAV012@ABV012@@Z

@@ -1,0 +1,6 @@
+// CArenaRoundDef::CArenaRoundDef(const CArenaRoundDef&) -- copy the actual base, scalar and typed vector.
+// Leaf: ??0CArenaRoundDef@@QAE@ABV0@@Z
+// Identity: proven; own virtual Transfer slot18 literals NumWaves/Waves, original donor named records/types and PDB class-V/Copy/Transfer/copy-ctor signatures; original CDefClassBase copy ctor0046644c/operator=00431f10, true scalar Transfer<long>(name,long&,const long&)00410be0. Catalog CClanMember/CAbilityTrack labels are propagated and false. STLport _Construct is the genuine placement-copy template matching ECX destination/EDX source.
+// Layout: original CIV/CResource/CDefPointee/CDefClassBase packed37, derived scalar+40 and genuine STLport vector+44 giving56. The element class of the vector comes from engine/CArenaWaveDef.h. Unknown unused definition slots2–17 explicit, actual Transfer18/Copy19. Available shared base headers retained as aliases. Source names anchored by actual record producer/consumer, PDB addresses used only as namesets.
+// TU: the compiler writes this copy constructor (FableWin.pdb: compiler-generated, register_scripts.obj); it stands beside _Construct 0x00F25B00, which calls it (thin row).
+#include "../src/compiled/00/f2/std_ConstructCArenaRoundDefCArenaRoundDef_00f25b00.cpp"

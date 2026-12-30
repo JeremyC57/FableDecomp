@@ -1,102 +1,43 @@
 // CPlayerGui::PrepareForLoad() -- before a load: let every illustrator prepare, reset the guild seal and quest info displays, deactivate the minimap, prepare the subtitles, leave live-GUI mode, and restore the default display flags
+// Leaf: ?PrepareForLoad@CPlayerGui@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00438460, length 136 bytes.
-// Callees: for_each<CDrawBase**, mem_fun_t> @ 0x0043F310 with the CDrawBase::PrepareForLoad vcall thunk @ 0x0043E430,
+// Callees: for_each<CDrawBase**, mem_fun_t> @ 0x0043F310 with the CDrawBase::ClearPrimitives vcall thunk @ 0x0043E430,
 // the guild seal reset @ 0x0064AE66, CDrawQuestInfo::Clear @ 0x00647319, CDrawMiniMap::SetAsActive(bool) @ 0x00643E2E,
 // the subtitle renderer's load preparation @ 0x004933E6, CPlayerGui::ToggleLiveGui @ 0x00438310.
-// Layout: see the CPlayerGui model below (retail offsets derived from engine/CPlayerGui.h).
+// Layout: engine/CPlayerGui.h (retail offsets under FABLE_RETAIL_CPLAYERGUI_MEMBERS).
 // Shape: straight-line; the six flag stores are in declaration order of the source (ForcedClosed, ShowTime,
 // ShowMoneyBag, ScreenMessagingEnabled, ForceAllowSubtitleToRender, DisplayBottomHalfGUI).
-namespace NPlayerGui {
-class CDrawBase { public:                                          // PDB NPlayerGui::CDrawBase
-    virtual void Clear();                                   // slot 0 (the vcall thunk 0x0043E420 jumps through [vtbl+0])
-    virtual void PrepareForLoad();                          // slot 1 (the vcall thunk 0x0043E430)
-    void*         PlayerGui;                                // +0x04
-    void*         PlayerManager;                            // +0x08
-    void*         World;                                    // +0x0c
-    void*         Component;                                // +0x10
-    void*         Bank;                                     // +0x14
-    bool          Drawing;                                  // +0x18
-};
-class CDrawHealth            { public: void ClearEffects(); };     // 0x00644644 ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ (Ego_r.pdb + FableWin.pdb; was the stand-in ClearDisplay; name-fix 2026-11-12)
-class CDrawStamina           { public: void ClearEffects(); };     // 0x0064464C ?ClearEffects@CDrawStamina@NPlayerGui@@QAEXXZ (Ego_r.pdb + FableWin.pdb; was the stand-in ClearDisplay; name-fix 2026-11-12)
-class CDrawAbilityButtons    { public: void ClearEffects(); };     // 0x0064528A ?ClearEffects@CDrawAbilityButtons@NPlayerGui@@QAEXXZ (Ego_r.pdb + FableWin.pdb; was the stand-in ClearDisplay; name-fix 2026-11-12)
-class CDrawQuickAccessIcons  { public: void ClearEffects(); };     // 0x00645605 ?ClearEffects@CDrawQuickAccessIcons@NPlayerGui@@QAEXXZ (Ego_r.pdb + FableWin.pdb; was the stand-in ClearDisplay; name-fix 2026-11-12)
-class CDrawMeleeActionButtonEffects { public: void ClearEffects(); };   // 0x00645821 ?ClearEffects@CDrawMeleeActionButtonEffects@NPlayerGui@@QAEXXZ (Ego_r.pdb + FableWin.pdb; was the stand-in ClearDisplay; name-fix 2026-11-12)
-class CDrawMiniMap           { public: void SetAsActive(bool active); };   // 0x00643E2E
-class CDrawQuestInfo         { public: void Clear(); };            // 0x00647319
-class CDrawGuildSeal         { public: void PrepareForLoad(); };   // 0x0064AE66 (manifest: CQuestInfoElement::Clear)
-}
-
-template <class R, class T> class mem_fun_t {               // SGI functor holding a 4-byte pointer-to-member
-public:
-    explicit mem_fun_t(R (T::*pfn)()) : m_pfn(pfn) {}
-    R operator()(T* object) const { return (object->*m_pfn)(); }
-private:
-    R (T::*m_pfn)();
-};
-template <class R, class T> inline mem_fun_t<R, T> mem_fun(R (T::*pfn)()) { return mem_fun_t<R, T>(pfn); }
-template <class It, class F> F __fastcall for_each(It first, It last, F f);   // 0x0043F310 (SGI, /Gr)
-
-class CSubtitleRenderer { public:
-    void Clear(bool flag);                                  // 0x00492BAB
-    void PrepareForLoad();                                  // 0x004933E6 (manifest label propagated)
-};
-
-struct CIllustratorVector {                                 // STLport vector<NPlayerGui::CDrawBase*> (12 bytes)
-    NPlayerGui::CDrawBase** _M_start;
-    NPlayerGui::CDrawBase** _M_finish;
-    NPlayerGui::CDrawBase** _M_end_of_storage;
-};
-
-// CPlayerGui in retail layout: the counted draw pointers sit 8 below the Ego_r.pdb offsets (engine/CPlayerGui.h),
-// the three ability vectors are 12 bytes, so the flags from DrawGui on sit 0x14 lower, and 0x10 lower from
-// HeroCentreUID (8-aligned) on.
-class CPlayerGui { public:
-    void*                       __vftable;                  // +0x000
-    unsigned char               _pad004[0x18 - 0x04];       // World, PlayerManager, InputInterface, Component, Graphics
-    CSubtitleRenderer           SubtitleRenderer;           // +0x018
-    unsigned char               _pad019[0x140 - 0x19];
-    NPlayerGui::CDrawHealth*    PDrawHealth;                // +0x140 (PDB +0x148)
-    void*                       PDrawHealth_Info;
-    NPlayerGui::CDrawStamina*   PDrawStamina;               // +0x148
-    unsigned char               _pad14c[0x160 - 0x14c];
-    NPlayerGui::CDrawMiniMap*   PDrawMiniMap;               // +0x160
-    unsigned char               _pad164[0x1c8 - 0x164];
-    NPlayerGui::CDrawQuestInfo* PDrawQuestInfo;             // +0x1c8
-    void*                       PDrawQuestInfo_Info;
-    NPlayerGui::CDrawGuildSeal* PDrawGuildSeal;             // +0x1d0
-    void*                       PDrawGuildSeal_Info;
-    NPlayerGui::CDrawQuickAccessIcons* PDrawQuickAccessIcons;   // +0x1d8
-    unsigned char               _pad1dc[0x200 - 0x1dc];
-    NPlayerGui::CDrawAbilityButtons* PDrawAbilityButtons;   // +0x200
-    unsigned char               _pad204[0x220 - 0x204];
-    NPlayerGui::CDrawMeleeActionButtonEffects* PDrawMeleeActionButtonEffects;   // +0x220
-    unsigned char               _pad224[0x29c - 0x224];
-    bool                        ForcedClosed;               // +0x29c
-    bool                        ShowTime;                   // +0x29d
-    bool                        ShowMoneyBag;               // +0x29e
-    bool                        ShowStatBars;               // +0x29f
-    float                       Alpha;                      // +0x2a0
-    unsigned char               _pad2a4[4];
-    unsigned __int64            HeroCentreUID;              // +0x2a8
-    bool                        DrawingSafeAreas;           // +0x2b0
-    bool                        DrawingDebugTGA;            // +0x2b1
-    unsigned char               _pad2b2[0x2bc - 0x2b2];     // DebugTGATexture
-    bool                        ScreenMessagingEnabled;     // +0x2bc
-    bool                        ForceAllowSubtitleToRender; // +0x2bd
-    bool                        LiveGuiMode;                // +0x2be
-    CIllustratorVector          Illustrators;               // +0x2c0
-    unsigned char               _pad2cc[0x330 - 0x2cc];     // stat bars, primitive handles, lists, info screens
-    bool                        DisplayBottomHalfGUI;       // +0x330
-    void ToggleLiveGui();                                   // 0x00438310
-    void ClearGui();
-    void PrepareForLoad();
-};
+#define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
+#define FABLE_RETAIL_STLP_MEM_FUN_PTR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_QUEUE
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWGUILDSEAL_PASS23
+#define FABLE_RETAIL_DISPLAYNEXTMESSAGE_PASS30
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_MEMBERS
+#define FABLE_RETAIL_PLAYER_GUI_UNIT
+#define FABLE_RETAIL_CPLAYERGUI_TOGGLE_LIVE_PASS26
+#define FABLE_RETAIL_CPLAYERGUI_PREPAREFORLOAD_DECL
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CSUBTITLERENDERER_PREPAREFORLOAD_DECL
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETASACTIVE_DECL
+#include "engine/NPlayerGui_CCrimeStatBar.h"
+#include "engine/CEnginePrimitive2DSprite.h"
+class CEnginePrimitivePrepareInfo;
+#include "engine/NPlayerGui_CDrawGuildSeal.h"
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#include "engine/CDrawMiniMap.h"
+#include "stlport/fable_algorithm.h"
 
 void CPlayerGui::PrepareForLoad()
 {
-    for_each(Illustrators._M_start, Illustrators._M_finish, mem_fun(&NPlayerGui::CDrawBase::PrepareForLoad));
-    PDrawGuildSeal->PrepareForLoad();
+    std::for_each(Illustrators.begin(), Illustrators.end(), std::mem_fun(&NPlayerGui::CDrawBase::ClearPrimitives));
+    PDrawGuildSeal->ClearMessages();
     PDrawQuestInfo->Clear();
     PDrawMiniMap->SetAsActive(true);
     SubtitleRenderer.PrepareForLoad();

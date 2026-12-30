@@ -1,58 +1,31 @@
+// Behaviour test of 0x00434AD0, run on the object of the row: the fade is set to closing, unlocked, both times to 0, nothing else is touched
+#define ROW "00434ad0"
 #include <stdio.h>
 #include <string.h>
-
-// Definition of function-under-test (mirrors source.cpp)
-class CPlayerGui { public:
-    char pad_c8[0xc8];
-    unsigned char b_c8;   // +0xc8
-    unsigned char b_c9;   // +0xc9
-    char pad_ca[0xd8-0xc9-1];
-    unsigned char b_d8;   // +0xd8
-    char pad_d9[0xf0-0xd8-1];
-    unsigned int  d_f0;   // +0xf0
-    unsigned int  d_f4;   // +0xf4
-};
-
-void __fastcall CPlayerGui_ForceOpen(CPlayerGui *this_)
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    this_->b_c9 = 0;
-    this_->b_c8 = 1;
-    this_->b_d8 = 0;
-    this_->d_f0 = 0;
-    this_->d_f4 = 0;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CDisplayEngine;
+class CDisplayEngine { public: void PrepareForLoad();  friend int __cdecl ::main(); };
 int main()
 {
-    // Pre-fill with 0xAA so we can see exactly which bytes get written.
-    unsigned char buf[0x100];
-    memset(buf, 0xAA, sizeof(buf));
-    CPlayerGui *p = (CPlayerGui*)buf;
-
-    // Invoke via __fastcall shim (this=ecx).
-    void *fn = (void*)&CPlayerGui_ForceOpen;
-    __asm {
-        mov ecx, p
-        mov eax, fn
-        call eax
-    }
-
-    int ok = 1;
-    if (buf[0xc8] != 1)    ok = 0;
-    if (buf[0xc9] != 0)    ok = 0;
-    if (buf[0xd8] != 0)    ok = 0;
-    if (*(unsigned int*)(buf+0xf0) != 0) ok = 0;
-    if (*(unsigned int*)(buf+0xf4) != 0) ok = 0;
-    // Untouched neighbour bytes must remain 0xAA.
-    if (buf[0xc7] != 0xAA) ok = 0;
-    if (buf[0xca] != 0xAA) ok = 0;
-
-    if (ok) {
-        printf("OK_0x00434ad0\n");
-        return 0;
-    }
-    printf("FAIL c8=%02x c9=%02x d8=%02x f0=%08x f4=%08x\n",
-        buf[0xc8], buf[0xc9], buf[0xd8],
-        *(unsigned int*)(buf+0xf0), *(unsigned int*)(buf+0xf4));
-    return 1;
+    unsigned char raw[0x200]; memset(raw, 0x55, sizeof raw); ((CDisplayEngine*)raw)->PrepareForLoad();
+    for (unsigned i = 0; i < sizeof raw; ++i) { int want = i == 0xc8 ? 1 : i == 0xc9 || i == 0xd8 || i >= 0xf0 && i < 0xf8 ? 0 : 0x55; if (raw[i] != want) { CHECK(!"byte"); printf("+%x %x\n", i, raw[i]); } }
+    if (g_bad) { printf("00434ad0 FAIL\n"); return 1; }
+    printf("OK_0x00434ad0\n");
+    return 0;
 }

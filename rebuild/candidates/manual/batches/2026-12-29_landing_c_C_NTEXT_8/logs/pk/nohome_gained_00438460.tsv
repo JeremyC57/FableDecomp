@@ -1,0 +1,7 @@
+??$mem_fun@XVCDrawBase@NPlayerGui@@@std@@YA?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+??0?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@QAE@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+??C?$CCountedPointer@VCDrawGuildSeal@NPlayerGui@@@@QBEPAVCDrawGuildSeal@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawMiniMap@NPlayerGui@@@@QBEPAVCDrawMiniMap@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEPAVCDrawQuestInfo@NPlayerGui@@XZ
+?begin@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+?end@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ

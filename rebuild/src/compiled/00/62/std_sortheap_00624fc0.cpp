@@ -1,5 +1,5 @@
 // std::sort_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp) -- SGI sort_heap over the test-quest list: pop the root to the back until one element remains
-// Leaf: sort_heap
+// Leaf: ??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00624FC0, length 199 bytes (+ int3 padding), `ret 4`.
 // Identity: the catalog label `_Sort_heap<pair<unsigned long,C3DHelperPoint>*,...>` is propagated over the
 // byte-identical skeleton; the only non-string callee is the landed SGI `__pop_heap<CTestQuest*, ...,
@@ -11,41 +11,29 @@
 // inlined here (the __pop_heap TU calls an out-of-line copy at 0x004A89D0): six CCharString copy constructors
 // in member order with the ColourIndex dword moved between HSPName and DisplayName. Layout from the landed
 // CTestQuest sources (PDB member names).
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-};
+namespace std {
+template <class _RandomAccessIter, class _Tp, class _Compare, class _Distance>
+void __fastcall __pop_heap(_RandomAccessIter __first, _RandomAccessIter __last, _RandomAccessIter __result, _Tp __value, _Compare __comp, _Distance*);   // 0x00624800
 
-class CTestQuestNameCompare { public: };
-
-void __fastcall __pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value,
-                           CTestQuestNameCompare comp, long*);   // 0x00624800
-
-inline void __pop_heap_aux(CTestQuest* first, CTestQuest* last, CTestQuest*, CTestQuestNameCompare comp)
+template <class _RandomAccessIter, class _Tp, class _Compare>
+inline void __pop_heap_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)
 {
-    __pop_heap(first, last - 1, last - 1, CTestQuest(*(last - 1)), comp, (long*)0);
+    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
 }
-
-inline void pop_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp)
+template <class _RandomAccessIter, class _Compare>
+inline void pop_heap(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
 {
-    __pop_heap_aux(first, last, (CTestQuest*)0, comp);
+    __pop_heap_aux(__first, __last, __first, __comp);   // the third argument only names the value type
 }
-
-void __fastcall sort_heap(CTestQuest* first, CTestQuest* last, CTestQuestNameCompare comp)
+template <class _RandomAccessIter, class _Compare>
+void __fastcall sort_heap(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
 {
-    while (last - first > 1)
-        pop_heap(first, last--, comp);
+    while (__last - __first > 1)
+        pop_heap(__first, __last--, __comp);
+}
+template void __fastcall sort_heap(CTestQuest*, CTestQuest*, CTestQuestNameCompare);
 }

@@ -1,0 +1,1 @@
+ROWDATA C_NTEXT_8: 119 rows read, 40 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

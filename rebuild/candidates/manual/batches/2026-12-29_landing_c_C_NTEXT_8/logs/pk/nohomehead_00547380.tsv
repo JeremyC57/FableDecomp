@@ -1,0 +1,8 @@
+??$find_if@PAU?$pair@KM@@VCSwappingStateIs@NUISystem@@@@YAPAU?$pair@KM@@PAU0@0VCSwappingStateIs@NUISystem@@@Z
+??0CSwappingStateIs@NUISystem@@QAE@K@Z
+??0random_access_iterator_tag@@QAE@XZ
+??A?$vector@U?$pair@KM@@@@QAEAAU?$pair@KM@@K@Z
+?begin@?$vector@U?$pair@KM@@@@QAEPAU?$pair@KM@@XZ
+?empty@?$vector@U?$pair@KM@@@@QBE_NXZ
+?end@?$vector@U?$pair@KM@@@@QAEPAU?$pair@KM@@XZ
+?size@?$vector@U?$pair@KM@@@@QBEKXZ

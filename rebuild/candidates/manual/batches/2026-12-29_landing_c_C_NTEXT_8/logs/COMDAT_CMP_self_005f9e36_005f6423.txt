@@ -1,0 +1,7 @@
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	9882b2be63bc9e384f998b213e2de859f40e8986	9882b2be63bc9e384f998b213e2de859f40e8986	same
+relocs	1	1	same
+  reloc	+1d	type 20	?push_back@?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEXABU?$pair@JW4EHeroAbility@@@2@@Z
+IDENTICAL

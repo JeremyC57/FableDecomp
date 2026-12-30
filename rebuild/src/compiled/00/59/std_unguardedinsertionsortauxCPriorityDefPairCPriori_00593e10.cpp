@@ -1,5 +1,5 @@
 // std::__unguarded_insertion_sort_aux<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>(first, last, T*, comp) -- finish the introsort with unguarded insertion steps over [first, last)
-// Leaf: __unguarded_insertion_sort_aux
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00593E10, 41 bytes, `ret 8` (`/Gr` `__fastcall`: first in ecx, last in edx; the
 // unused value-type pointer and the 4-byte comparator slot on the stack).
 // Element: std::pair<long, CDefPointer<const CContextSensitiveItemDef> > (8 bytes), its out-of-line copy ctor
@@ -11,32 +11,17 @@
 // Shape: size TU (`#pragma optimize("s", on)`), frameless.
 #pragma optimize("s", on)
 
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+#include "engine/CContextSensitivePriorityCompare.h"
+
 class CContextSensitiveItemDef;
-
-template <class T> class CDefPointer {
-public:
-    T* PDef;                                         // the reference-counted def
-};
-
-namespace std {
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const pair& other);                         // 0x00592DFB
-    ~pair();                                         // 0x005930F3
-};
-}
-
 typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > CPriorityDefPair;
 
-class CContextSensitivePriorityCompare {
-public:
-    bool operator()(const CPriorityDefPair& left, const CPriorityDefPair& right) const;   // 0x005928A8
-};
-
 namespace std {
-void __fastcall __unguarded_linear_insert(CPriorityDefPair* __last, CPriorityDefPair __val,
-                                          CContextSensitivePriorityCompare __comp);           // 0x00593924
+template <class _RandomAccessIter, class _Tp, class _Compare>
+void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00593924
 
 template <class _RandomAccessIter, class _Tp, class _Compare>
 void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)

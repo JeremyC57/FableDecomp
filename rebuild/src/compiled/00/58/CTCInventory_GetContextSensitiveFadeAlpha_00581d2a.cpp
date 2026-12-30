@@ -1,59 +1,34 @@
-#pragma optimize("s",on)
-// CTCInventory::GetContextSensitiveFadeAlpha(long)
+// Leaf: ?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z
+// CTCInventory::GetContextSensitiveFadeAlpha(long index) const -- the alpha of a context-sensitive button: 1 while its fader is inactive
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581D2A, oracle length 36 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
 //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
 //
 // Retail bytes:  mov eax,[esp+4] ; mov ecx,[ecx+160h] ; imul eax,eax,1Ch ; add ecx,eax ; cmp byte ptr [ecx],0 ; jne C ; fld [__real@1.0] ; jmp R ; C: call CFadeInFadeOutBase::GetAlpha ; R: ret 4
-// The 0x1C-byte elements are CFadeInFadeOutBase (engine header: +0x00 Active). Retail keeps the
-// ContextSensitiveFadeTimes vector (`first` at +0) at +0x160 (PDB +0x188: ten std containers
-// precede it and each is 4 bytes smaller in the shipped build). An inactive fader reads as fully opaque (1.0f, .rdata
-// 0x0122DED8); otherwise its current alpha comes from the fader (0x004348D0, __fastcall).
-//
-// Lane feedback: element access through a retail-vector iterator object materialises the element pointer
-// (`add ecx,eax ; cmp byte ptr [ecx],0`) like retail; the shared `ret 4` needs the "s" pragma,
-// which the lander sweep applies. RELOCATION_MATCH["s"].
-// Retail std::vector (12 bytes: first/last/end, no allocator slot) with an iterator OBJECT.
-// VC7.1 does not fold `*(begin() + n)` through the iterator temporary the way it folds
-// `first[n]`: the element pointer is materialised and the `first` load is not reused, which
-// is exactly the retail instruction order. A plain `first[n]` differs by 2-4 bytes.
-template<class T> struct CRetailVector {
-    T* first; T* last; T* end_of_storage;
-    struct iterator {
-        T* p;
-        explicit iterator(T* q) : p(q) {}
-        iterator operator+(long n) const { return iterator(p + n); }
-        T& operator*() const { return *p; }
-    };
-    iterator begin() { return iterator(first); }
-    unsigned long size() const { return (unsigned long)(last - first); }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-};
+// ContextSensitiveFadeTimes (vector<CFadeInFadeOutBase>, 0x1C bytes an element) at +0x160; GetFadeInOutAlpha 0x004348D0.
+#define FABLE_RETAIL_STLP_VECTOR_INDEX_START
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_ISACTIVE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#define FABLE_RETAIL_CRGBCOLOUR
+#include "engine/CRGBColour.h"
+#include "engine/CFadeInFadeOutBase.h"
+namespace NUISystem { class CComponent; class CList; }
+#include "engine/CTCInventory.h"
+#pragma optimize("s", on)
 
-// Call-surface view of CFadeInFadeOutBase (0x1C-byte element of the vector).
-struct CFadeInFadeOutBaseCalls {
-    bool          Active;                // +0x00
-    unsigned char _rest[0x1B];
-};
-
-// Retail CTCInventory view: the vector sits at +0x160 (PDB +0x188; every container member
-// ahead of it is 4 bytes smaller in retail -- see the batch README container-size rule).
-struct CTCInventory_Retail {
-    unsigned char                          _pad_0x000[0x160];
-    CRetailVector<CFadeInFadeOutBaseCalls> ContextSensitiveFadeTimes;   // +0x160
-    float GetContextSensitiveFadeAlpha(long index);
-};
-
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x004348D0 ?GetFadeInOutAlpha@CFadeInFadeOutBase@@QBEMXZ (was ?GetAlpha@CFadeInFadeOutBaseCalls@@QAEMXZ)
-class CFadeInFadeOutBase { public: float GetFadeInOutAlpha() const; };
-float CTCInventory_Retail::GetContextSensitiveFadeAlpha(long index)
+float CTCInventory::GetContextSensitiveFadeAlpha(long index) const
 {
-    // Inactive fader => fully opaque (1.0f from the .rdata constant pool), else the fader's alpha.
-    // Retail shares one `ret 4` between the two arms: that is the size-optimised layout, which
-    // the lander's pragma sweep selects (#pragma optimize("s",on)).
-    if (!this->ContextSensitiveFadeTimes[index].Active)
+    if (!ContextSensitiveFadeTimes[index].IsActive())
         return 1.0f;
-    return reinterpret_cast<const CFadeInFadeOutBase*>(&(this->ContextSensitiveFadeTimes[index]))->GetFadeInOutAlpha();
+    return ContextSensitiveFadeTimes[index].GetFadeInOutAlpha();
 }

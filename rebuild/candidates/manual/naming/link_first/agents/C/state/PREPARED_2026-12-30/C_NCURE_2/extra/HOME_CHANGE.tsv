@@ -1,0 +1,5 @@
+address	from	to	rule
+00455c43	NODUPLICATES	ANY	implicit constructor: the type records of Ego_r.pdb and FableWin.pdb mark ??0CEnvironmentThemeDaySetDef@@QAE@XZ compiler-generated; the row is a thin row of the Alloc function of the class
+00457b35	NODUPLICATES	ANY	implicit constructor: the type records of Ego_r.pdb and FableWin.pdb mark ??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ compiler-generated; the row is a thin row of the Alloc function of the class
+00457e3a	NODUPLICATES	ANY	implicit constructor: the type records of Ego_r.pdb and FableWin.pdb mark ??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ compiler-generated; the row is a thin row of the Alloc function of the class
+004584c7	NODUPLICATES	ANY	implicit constructor: the type records of Ego_r.pdb and FableWin.pdb mark ??0CAttackPatternDef@@QAE@XZ compiler-generated; the row is a thin row of the Alloc function of the class

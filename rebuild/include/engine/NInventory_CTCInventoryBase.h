@@ -131,6 +131,10 @@ public:
 namespace NInventory {
 class CPerItemData {
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_COPY_DECL
+    // Opt-in (rows 0x005BEC40, 0x005C14C4): ??0CPerItemData@NInventory@@QAE@ABV01@@Z, in all three PDBs. Declaration only.
+    CPerItemData(const CPerItemData& other);                             // 0x005C14C4
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
     // Nested opt-in (chunk 1002, CTCInventoryWeapons description rows 0x005C71AA / 0x005C6B26): Ego_r.pdb ??0CPerItemData@NInventory@@QAE@XZ,
     // expanded inline in retail: the vector and the three counts zeroed, QuestPersistent true, QuestPersistentRefCount -1

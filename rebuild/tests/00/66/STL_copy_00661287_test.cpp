@@ -1,63 +1,40 @@
-// Behaviour test for 0x00661287 std::copy(set iterator, set iterator, back_insert_iterator<vector<unsigned long> >):
-// copy forwards (first, last, result) to __copy_aux with a __false_type tag and returns the inserter __copy_aux returns.
-// __copy_aux is a working stand-in that walks a node list and appends to the vector.
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-
-namespace std {
-
-struct __false_type { __false_type() { } };
-
-struct _Rb_tree_node_base { _Rb_tree_node_base* Next; unsigned long Value; };
-template <class T> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() { }
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
-};
-
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-};
-
-template <class C> struct back_insert_iterator {
-    C* container;
-    explicit back_insert_iterator(C& x) : container(&x) { }
-};
-
-typedef _Rb_tree_iterator<unsigned long> TSetIterator;
-typedef back_insert_iterator<vector<unsigned long> > TInserter;
-
-static int g_auxCalls = 0;
-TInserter __fastcall __copy_aux(TSetIterator first, TSetIterator last, TInserter result, const __false_type& tag)
+// Behaviour test of 0x00661287, run on the object of the row: first, last and target are handed on, the answer comes back
+#define ROW "00661287"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    ++g_auxCalls;
-    for (; first._M_node != last._M_node; first._M_node = first._M_node->Next)
-        *result.container->_M_finish++ = first._M_node->Value;
-    return result;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-TInserter __fastcall copy(TSetIterator first, TSetIterator last, TInserter result)
-{
-    return __copy_aux(first, last, result, __false_type());
-}
-
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+namespace std { template <class> class back_insert_iterator; }
+namespace std { template <class> struct _Const_traits; }
+namespace std { template <class, class> struct _Rb_tree_iterator; }
+namespace std { struct __false_type; }
+namespace std { template<> class back_insert_iterator<std::vector<long, std::allocator<long> > > {  public: void* Container; explicit back_insert_iterator(void* container) : Container(container) { } friend int __cdecl ::main(); }; }
+namespace std { template<> struct _Rb_tree_iterator<long, std::_Const_traits<long> > {  public: void* Node; _Rb_tree_iterator(void* node) : Node(node) { } friend int __cdecl ::main(); }; }
+namespace std { template <class A0, class A1> std::back_insert_iterator<std::vector<long, std::allocator<long> > > __fastcall copy(std::_Rb_tree_iterator<long, std::_Const_traits<long> > a0, std::_Rb_tree_iterator<long, std::_Const_traits<long> > a1, std::back_insert_iterator<std::vector<long, std::allocator<long> > > a2); }
+namespace std { template <class A0, class A1> std::back_insert_iterator<std::vector<long, std::allocator<long> > > __fastcall __copy_aux(std::_Rb_tree_iterator<long, std::_Const_traits<long> > a0, std::_Rb_tree_iterator<long, std::_Const_traits<long> > a1, std::back_insert_iterator<std::vector<long, std::allocator<long> > > a2, std::__false_type const & a3); }
+namespace std { template<> std::back_insert_iterator<std::vector<long, std::allocator<long> > > __fastcall __copy_aux<std::_Rb_tree_iterator<long, std::_Const_traits<long> >, std::back_insert_iterator<std::vector<long, std::allocator<long> > > >(std::_Rb_tree_iterator<long, std::_Const_traits<long> > a0, std::_Rb_tree_iterator<long, std::_Const_traits<long> > a1, std::back_insert_iterator<std::vector<long, std::allocator<long> > > a2, std::__false_type const & a3) { Did('c', (long)a0.Node, (long)a1.Node, (long)a2.Container); return std::back_insert_iterator<std::vector<long> >((void*)0x99); } }
 int main()
 {
-    using namespace std;
-    _Rb_tree_node_base header, n3, n2, n1;
-    n1.Next = &n2; n1.Value = 4; n2.Next = &n3; n2.Value = 8; n3.Next = &header; n3.Value = 15;
-    unsigned long storage[8];
-    vector<unsigned long> v; v._M_start = storage; v._M_finish = storage; v._M_end_of_storage = storage + 8;
-    TInserter out = copy(TSetIterator(&n1), TSetIterator(&header), TInserter(v));
-    if (g_auxCalls != 1 || out.container != &v || v._M_finish != storage + 3 || storage[0] != 4 || storage[1] != 8 || storage[2] != 15) {
-        std::printf("00661287_TEST FAIL\n"); return 1;
-    }
-    std::printf("00661287_TEST PASS\n");
+    typedef std::_Rb_tree_iterator<long, std::_Const_traits<long> > I; typedef std::back_insert_iterator<std::vector<long> > O;
+    O o = std::copy<I, O>(I((void*)0x10), I((void*)0x20), O((void*)0x30)); CHECK(o.Container == (void*)0x99); WAS 'c', 0x10, 0x20, 0x30, 0); END;
+    if (g_bad) { printf("00661287 FAIL\n"); return 1; }
+    printf("00661287_TEST PASS\n");
     return 0;
 }

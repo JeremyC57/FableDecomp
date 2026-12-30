@@ -1,14 +1,13 @@
-class CThingTrackNode;
-class CEditControlCentre { public:
-    char pad0[0xc];
-    char m_flag;
-    char pad1[0x108 - 0xd];
-    CThingTrackNode* m_connectedNode;
-};
+// CUserProfileManager::GetRefreshRate() const -- the refresh rate: the new profile's value while UseNewProfileValues (+0x0c) is set, else the current one
+// Leaf: ?GetRefreshRate@CUserProfileManager@@QBEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005486D0. Members: +0x4c / +0x108.
+// Name: in FableWin.pdb and Ego_d.pdb.
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEVALUES
+#include "engine/CUserProfileManager.h"
 
-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(const CEditControlCentre* self)
+unsigned long CUserProfileManager::GetRefreshRate() const
 {
-    if (self->m_flag)
-        return self->m_connectedNode;
-    return *(CThingTrackNode* const*)((const char*)self + 0x4c);
+    if (UseNewProfileValues)
+        return RefreshRateNewProfile;
+    return RefreshRate;
 }

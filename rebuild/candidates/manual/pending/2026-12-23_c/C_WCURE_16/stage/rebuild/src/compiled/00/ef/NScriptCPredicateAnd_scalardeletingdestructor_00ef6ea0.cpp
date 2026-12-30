@@ -1,0 +1,11 @@
+// NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>,
+// CIsThingAlive>::`scalar deleting destructor'(unsigned int flags) -- ~CPredicate_And() out of line, then free this when bit 0 of
+// flags is set; returns this
+// Leaf: ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EF6EA0, 30 bytes, thiscall, `ret 4`.
+// Identity: slot 2 of vtable 0x012F678C, the five-term And's vtable: the landed destructor 0x00EF6DE0 (FableWin.pdb ??1 of this
+//   instantiation; four derived vtable stores, five CIsThingAlive leaves) stores it first, the landed copy constructor 0x00EF7060
+//   and Clone 0x00EF7100 (slot 1) and operator() 0x00EF6CF0 (slot 0) belong to it; this body calls that destructor.
+// Shape: the class table of the instantiation is written in the host file, and with it this ??_G; it calls the destructor 0x00EF6DE0, as in retail.
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

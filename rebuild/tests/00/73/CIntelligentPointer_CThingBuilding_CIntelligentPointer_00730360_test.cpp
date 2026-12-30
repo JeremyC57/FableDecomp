@@ -1,6 +1,36 @@
-#include <cstdio>
-class CBaseObject { public: int x; };
-static CBaseObject* g_item = 0; static int g_base = 0;
-struct CBaseIntelligentPointer { virtual void v00() { } CBaseIntelligentPointer() { ++g_base; } CBaseObject* GetPItem() const { return m; } void SetPItem(CBaseObject* i) { m = i; g_item = i; } CBaseObject* m; };
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: virtual void v00() { } CIntelligentPointer() : CBaseIntelligentPointer() { } CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); } CIntelligentPointer(const CIntelligentPointer<T>& o) : CBaseIntelligentPointer() { SetPItem(o.GetPItem()); } };
-int main() { CBaseObject o; CIntelligentPointer<CBaseObject> a; a.SetPItem(&o); CIntelligentPointer<CBaseObject> b(&o); CIntelligentPointer<CBaseObject> c(b); bool ok = g_base == 3 && b.GetPItem() == &o && c.GetPItem() == &o; std::printf(ok ? "00730360_TEST PASS\n" : "00730360_TEST FAIL\n"); return ok ? 0 : 1; }
+// Behaviour test of 0x00730360, run on the object of the row: the base is built and the table is the one of the pointer
+#define ROW "00730360"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CThingBuilding;
+template <class> class CIntelligentPointer;
+class CBaseIntelligentPointer;
+class CBaseIntelligentPointer { public: CBaseIntelligentPointer(); public: virtual ~CBaseIntelligentPointer();  public: long Item; friend int __cdecl ::main(); };
+template<> class CIntelligentPointer<CThingBuilding> : public CBaseIntelligentPointer { public: CIntelligentPointer();  friend int __cdecl ::main(); };
+CBaseIntelligentPointer::CBaseIntelligentPointer() { Did('c', (long)this); }
+void __cdecl operator delete(void * a0) { Did('d', (long)a0); }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { Did('x', (long)this); }
+int main()
+{
+    typedef CIntelligentPointer<CThingBuilding> P; long m[2] = { 0, 0 }; new (m) P; WAS 'c', (long)m); END; CHECK(m[0] != 0); (*(void (__fastcall**)(void*, int, unsigned))m[0])(m, 0, 0); WAS 'x', (long)m); END;
+    if (g_bad) { printf("00730360 FAIL\n"); return 1; }
+    printf("00730360_TEST PASS\n");
+    return 0;
+}

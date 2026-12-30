@@ -1,0 +1,4 @@
+address	field	old	new
+0099b070	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099bdb0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0099bdb0	PassPattern	SETSUBSTRING_OK	0099bdb0_TEST PASS

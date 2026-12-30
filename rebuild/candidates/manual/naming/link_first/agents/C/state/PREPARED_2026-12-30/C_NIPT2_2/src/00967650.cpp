@@ -1,0 +1,83 @@
+// CAIStateGroup_TavernServer::IsRunnable() -- runnable while carrying a jug; otherwise, for a village member with a live pub (adopted from the creature's workplace when unset), a live bar (or one found), a serving point (or one found) and a jug: free the old points and drop the jug pointer
+// Leaf: ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
+// Identity (P4A_E3C): self ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ (protected virtual), slot 11 of CAIStateGroup_TavernServer's
+//   vftable 0x0128CD14, in the Ego_r.pdb and FableWin.pdb name sets; declared by the retail branch of engine/CAIStateGroup_TavernServer.h
+//   (FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER, with _METHODS / _GETBAR / TAVERN_SERVER_REPLACE_PASS32 for the six callees).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00967650, length 322 bytes (+ int3 padding).
+// Callees: IsCarryingJug @ 0x00966CF0, CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0x23 =
+//          CTCVillageMember, bit 3 of +0x24 tested as a byte), CTCVillageMember::GetPVillage @ 0x007EE540,
+//          CBaseIntelligentPointer ctor/GetPItem/SetPItem/dtor (temporary vtable 0x01244344; the creature's workplace
+//          pointer at +0x170), IS_THING_ALIVE<CIntelligentPointer<...>> @ 0x0078B2A0 (__fastcall, PBar), GetBar
+//          @ 0x00966AF0, GetServingPoint @ 0x00966DA0, FreeServingPoint @ 0x009670A0 / FreeBarPoint @ 0x00967110 (manifest
+//          labels name CAIStateGroup_TavernKeeper, propagated), GetJug @ 0x00967180, CIntelligentPointer(CThing*)
+//          @ 0x0065E133 and operator= @ 0x007B82C0 (out of line).
+// Shape: masked HasTC + entry pick; the pub is adopted through a frame temporary; the
+//          final jug reset is an implicit conversion from 0 into the out-of-line operator=.
+// Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29              // the constructor 0x0065E133 is size-mode code
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33            // the deleting destructor 0x0065D7BA is size-mode code
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_METHODS
+#define FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER_GETBAR
+#define FABLE_RETAIL_TAVERN_SERVER_REPLACE_PASS32
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_BUILDING_GETTERS_PASS26
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CTCVillageMember.h"
+#include "engine/CAIStateGroup_TavernServer.h"
+
+// ?IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 is called out of line for PBar.
+template<> bool FABLE_FASTCALL IS_THING_ALIVE(const CIntelligentPointer<CThingObject>& thing);
+
+bool CAIStateGroup_TavernServer::IsRunnable()
+{
+    if (IsCarryingJug())
+        return true;
+    CTCVillageMember* member;
+    if (GetCreature().GetTC(&member)) {
+        CTCVillage* village = member->GetPVillage();
+        if (!PPub.Get())
+            PPub = GetCreature().GetWorkBuilding();
+        if (IS_THING_ALIVE(PPub) && village
+            && (IS_THING_ALIVE(PBar) || GetBar())
+            && (ServingActionPointIndex != -1 || GetServingPoint())) {
+            FreeServingPoint();
+            if (GetJug()) {
+                FreeBarPoint();
+                PJug = 0;
+                return true;
+            }
+        }
+    }
+    return false;
+}

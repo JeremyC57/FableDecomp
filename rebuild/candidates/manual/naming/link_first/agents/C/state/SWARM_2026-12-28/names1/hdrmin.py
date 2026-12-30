@@ -7,7 +7,7 @@ def strip(s,keep,idx=False):
     for i,l in enumerate(s.split('\n')):
         m=re.match(r'\s*#\s*(if\w*)\b\s*(.*?)\s*$',l)
         if m:
-            n=re.match(r'(FABLE_RETAIL_\w+_ONE)\b',m[2]); w=n[1] if n else None
+            n=re.match(r'(FABLE_RETAIL_\w+_ONE\d?)\b',m[2]); w=n[1] if n else None
             if w and w not in keep and w in NEW: st.append(('drop' if m[1]=='ifdef' else 'unwrap')); assert m[1] in('ifdef','ifndef'),l; continue
             st.append('')
         elif re.match(r'\s*#\s*endif',l):
@@ -20,7 +20,7 @@ def strip(s,keep,idx=False):
 rd=lambda p:open(p,encoding='latin1',newline='').read()
 st=sys.argv[1].rstrip('/'); trees=sys.argv[2:] or ['t/hdr']
 use=set()
-for p in glob.glob(st+'/rebuild/src/compiled/*/*/*.cpp'): use|=set(re.findall(r'#define\s+(FABLE_RETAIL_\w+_ONE)\b',rd(p)))
+for p in glob.glob(st+'/rebuild/src/compiled/*/*/*.cpp'): use|=set(re.findall(r'#define\s+(FABLE_RETAIL_\w+_ONE\d?)\b',rd(p)))
 out=st+'/rebuild/include/engine/'; os.makedirs(out,exist_ok=True)
 for p in glob.glob(out+'*.h'): os.remove(p)
 done={};n=0
@@ -28,7 +28,7 @@ for t in trees:
     for p in sorted(glob.glob(t+'/rebuild/include/engine/*.h')):
         b=os.path.basename(p)
         if os.path.islink(p) or not os.path.exists(W+b): continue
-        s=rd(p); h=rd(W+b); NEW=set(re.findall(r'FABLE_RETAIL_\w+_ONE\b',s))-set(re.findall(r'FABLE_RETAIL_\w+_ONE\b',h)); k=(NEW&use)-set(done)
+        s=rd(p); h=rd(W+b); NEW=set(re.findall(r'FABLE_RETAIL_\w+_ONE\d?\b',s))-set(re.findall(r'FABLE_RETAIL_\w+_ONE\d?\b',h)); k=(NEW&use)-set(done)
         if not k: continue
         at=strip(s,set(),True); L=s.split('\n'); hl=h.split('\n')
         if len(at)==len(hl) and all(L[i].strip()==x.strip() for i,x in zip(at,hl)):            # only the indent of a line was lost

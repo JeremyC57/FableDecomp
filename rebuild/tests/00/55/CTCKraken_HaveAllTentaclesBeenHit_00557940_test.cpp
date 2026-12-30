@@ -1,40 +1,30 @@
-
-#include <cstdio>
-#include <cstring>
-
-class CTCKraken { public:
-    char pad[0x1a8];
-    int  m_phase;      // +0x1a8
-    int  m_remaining;  // +0x1ac
-};
-
-char __fastcall CTCKraken_HaveAllTentaclesBeenHit(CTCKraken *kraken)
+// Behaviour test of 0x00557940, run on the object of the row: only the keyboard (kind 2) with no key counts as undefined
+#define ROW "00557940"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (kraken->m_phase != 2)
-        return 0;
-    return kraken->m_remaining == 0;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+namespace NUISystem { class CKeyRedefiner; }
+namespace NUISystem { class CKeyRedefiner { public: bool IsUndefined() const;  friend int __cdecl ::main(); }; }
 int main()
 {
-    CTCKraken k;
-    memset(&k, 0, sizeof(k));
-
-    // phase != 2 -> 0, regardless of remaining
-    k.m_phase = 0; k.m_remaining = 0;
-    if (CTCKraken_HaveAllTentaclesBeenHit(&k) != 0) { printf("FAIL case1\n"); return 1; }
-
-    k.m_phase = 1; k.m_remaining = 5;
-    if (CTCKraken_HaveAllTentaclesBeenHit(&k) != 0) { printf("FAIL case2\n"); return 1; }
-
-    // phase == 2, remaining != 0 -> 0
-    k.m_phase = 2; k.m_remaining = 3;
-    if (CTCKraken_HaveAllTentaclesBeenHit(&k) != 0) { printf("FAIL case3\n"); return 1; }
-
-    // phase == 2, remaining == 0 -> 1
-    k.m_phase = 2; k.m_remaining = 0;
-    if (CTCKraken_HaveAllTentaclesBeenHit(&k) != 1) { printf("FAIL case4\n"); return 1; }
-
+    static long m[0x1b0 / 4]; const NUISystem::CKeyRedefiner* p = (NUISystem::CKeyRedefiner*)m; CHECK(!p->IsUndefined()); W(m, 0x1a8) = 2; CHECK(p->IsUndefined()); W(m, 0x1ac) = 0x100; CHECK(!p->IsUndefined()); W(m, 0x1ac) = 0; W(m, 0x1a8) = 3; CHECK(!p->IsUndefined());
+    if (g_bad) { printf("00557940 FAIL\n"); return 1; }
     printf("OK_0x00557940\n");
     return 0;
 }

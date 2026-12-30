@@ -1,28 +1,24 @@
+// NPlayerGui::CDrawMiniMap::SetAsActive(bool active) -- store the active flag; when it goes off and the fader runs, let the fader close
+// Leaf: ?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00643E2E.
+// Name: Ego_r.pdb / FableWin.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_SETASACTIVE_DECL
 #pragma optimize("s",on)
-struct Sub {
-    char present;   // +0x00 (this+0x100)
-    char pad[0xb];  // +0x01..0x0b
-    char f_c;       // +0x0c
-    char f_d;       // +0x0d
-};
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_ISACTIVE
+#define FABLE_RETAIL_CRGBCOLOUR
+#include "fable_string.h"
+#include "engine/CRGBColour.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/CDrawMiniMap.h"
 
-struct CDrawMiniMap {
-    char pad0[0xe9];   // 0x00..0xe8
-    char active;       // 0xe9
-    char pad1[0x16];   // 0xea..0xff
-    Sub sub;           // 0x100
 
-    void SetAsActive(bool active);
-};
-
-void CDrawMiniMap::SetAsActive(bool active)
+void NPlayerGui::CDrawMiniMap::SetAsActive(bool active)
 {
-    this->active = active;
-    if (!active) {
-        Sub* p = &this->sub;
-        if (p->present != 0) {
-            p->f_d = 0;
-            p->f_c = 1;
-        }
-    }
+    Active = active;
+    if (!active && FadeInOut.IsActive())
+        FadeInOut.Close();
 }

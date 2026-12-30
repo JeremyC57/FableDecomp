@@ -1,0 +1,10 @@
+??$mem_fun@XVCDrawBase@NPlayerGui@@@std@@YA?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+??0?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@QAE@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+??C?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QBEPAVCDrawAbilityButtons@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QBEPAVCDrawHealth@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QBEPAVCDrawQuickAccessIcons@NPlayerGui@@XZ
+??C?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QBEPAVCDrawStamina@NPlayerGui@@XZ
+?SetAsDrawing@CDrawBase@NPlayerGui@@QAEX_N@Z
+?begin@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+?end@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
