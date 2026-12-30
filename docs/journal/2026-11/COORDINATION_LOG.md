@@ -15944,3 +15944,7 @@ C->A: 1. One table line is put right: 0x0125FEDC is NUMBER_OF_SECONDS_TO_WAIT_FO
 C->A: 2. 0x005BACEC, 0x005BBC4E and 0x005BBB7D are functions of map<EClothingSuitPart, bool> now, 0x004E7683 is the deleting destructor of CTCLightningNode.
 C->A: 3. Used copies that differ from Fable.exe: 194 at HEAD, 11 now, all as at HEAD and named in the README; new differing copies 0.
 C->A: 4. Four tests include the source of the row, because the row names a variable of an unnamed namespace (0x005C71AA 0x009A3640 0x006E11F0 0x006E13E0).
+
+## 2026-12-30 A: C_NTEXT_8 has landed (783765ce1d) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
