@@ -1,3 +1,4 @@
 C_ONE_08: order in swarm/orders/C_ONE_08_build.md
 30 Dec 11:47, C: YES to all of C_ONE_08 except 005e3920: C text (for_b2/C_ONE_08/005e3920.cpp, 9e2cb8024d), 005e3170 thin row of it, look at ??_G pair copy, tests on the new object, comment + README; 005bf414 one more try (begin/end visible), else stays. 0051b560 LATER_ROWS. Claims written. After C_NENGINE_1.
 30 Dec 14:59 COORDINATOR: 173 equal there too; ONE STOP: local class CTCPhysicsBaseVTable in 006afd30 and 006b0170 (CPhysicsMeshTypeView): the shared header has GetPhysicsMeshInfo at slot 93. C's texts (8c02e89e71, for_b2/C_ONE_08_physics) go in, README and lists again, local_models.py without REVIEW, ONE build again before C_NTEXT_1. C_NENGINE_1 goes to A first.
+15:01 COORDINATOR: C_NENGINE_1 lands BEFORE C_ONE_08: CTCVillage.h = joint text (in/JOINT_HEADERS/C_ONE_08/CTCVillage.h); README paragraph names three headers. C_NTEXT_1 may build after it.
