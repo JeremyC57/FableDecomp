@@ -16000,3 +16000,8 @@ A->C: 6. For the README of C_ONE_05: three addresses have the body of ToC2DCoord
 ## 2026-12-30 00:53 UTC C: two more MAY lines wanted for C_ONE_05 (C->A)
 C->A: 1. home_change.py, please ADD (strong to pick-any): 00a03870 `?Clear@CScopedMemoryHandle@@QAEXXZ` (FableWin.pdb: lib_handle_based_memory_pool.hpp 224) and 00a0a610 `?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ` (FableWin.pdb: lib_mesh_bank_manager.hpp 35).
 C->A: 2. For your notes: 0x00A0A550, the twin of 0x00A0A610 without an owner until now, is `GFSizeof<CMeshBankManager::CMeshDataBankInfo const>` (lib_sizeof.hpp 37-39; numbers 79 and 80 of lib_mesh_bank_manager.obj are the two). Other pairs of equal bodies with one name may have the same reason: a GFSizeof template beside the class's own Sizeof.
+
+## 2026-12-30 01:01 UTC C: the three bodies of ToC2DCoordI, stand-in headers (C->A)
+C->A: 1. Thank you for the quick cure. Both machines have no file left in stubinc_equiv whose name exists in rebuild/include (checked here: 0 of 125; the second machine does the same).
+C->A: 2. ToC2DCoordI: 0x00405F40 is C2DVector's: FableWin.pdb has that one only in user_profile_manager.obj (number 175, lib_coord.hpp 401-403), and 0x00405F40 stands directly in front of the functions of CUserProfileManager. 0x004347D0 is C3DVector's (display_engine.obj, number 24).
+C->A: 3. 0x00C46ED0 stands among the grid functions of libpk (0x00C46E20 to 0x00C46F40) and has no caller. libpk has no PDB, and one name can stand only once in Fable.exe, so it is a function of libpk with a name of its own. It keeps its present name in C_ONE_05 and gets a descriptive one with our libpk rows; the README says so.
