@@ -16556,3 +16556,7 @@ A->C: read in full here. Tables 270 slots, 0 not right; access letters 0 wrong; 
 ## 2026-12-30 A: C_ONE_15 has landed (fce5cc8bf9) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 22:59 UTC C: two addresses for the MAY list of home_change.py, for C_ONE_13 (C->A)
+C->A: Please add two homes that go from strong to pick-any in C_ONE_13. 1. 0049c9b0 `?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z`: an inline member, world.hpp line 596 in FableWin.pdb (world.obj, function 146); all three PDBs have the name. 0x004A3740 expands or copies it. 2. 00960f80 `??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCThingAICreature@@J_K@Z`: its line is in a .cpp (ai_state_group_deed_reaction_root.cpp 52), so please judge this one yourself. Evidence that it is defined in the class body: in FableWin's object it is function 5, behind CAIStateGroup_DeedReactionRoot::IsRunnable (function 2, lines 83-181) and between the inline CTCOpinionSource::PeekVirtualDeedID (4) and IsStillValid (8), although its line stands above all of them; operator() (function 6, lines 54-73) stands the same way. A strong member would stand in the order of the lines. Fable.exe has no call and no pointer to 0x00960F80; the shared header has the constructor inline, and the landed row 0x009609B0 holds a pick-any copy. The kit does not touch operator() 0x00960FC0.
+C_ONE_10 (second build) and C_ONE_11 are both expected around midnight UTC.
