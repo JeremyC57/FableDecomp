@@ -1,5 +1,5 @@
 // NGraphicAppearance::CTCGraphicAppearance::GetDummyObjectNamesStartingWith(vector<CCharString>& names, const CCharString& prefix) const -- gather every component's meshes, build each mesh's C3DMeshObject at unit scale and append its dummy-object names that start with the prefix
-// Leaf: GetDummyObjectNamesStartingWith
+// Leaf: ?GetDummyObjectNamesStartingWith@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCCharString@@@Z
 //
 // Retail 0x004BDD70, 288 bytes incl. padding (`ret 8`). Ego_r.pdb `?GetDummyObjectNamesStartingWith@CTCGraphicAppearance@
 // NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@...@std@@@std@@ABVCCharString@@@Z`.
@@ -14,7 +14,6 @@
 // with a non-zero index gets a block-scoped C3DMeshObject (inline default ctor: ~CBase base ctor out of line, vtable, zeroed
 // counted pointer, cleared flag; inline dtor: vtable, counted release re-reading the block, both words zeroed, ~CBase); the
 // vector's begin stays in eax for the trailing free; the prefix (not the names) is the argument kept in ebp.
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
 void __cdecl operator delete(void* p);                      // 0x00BFE9BC
 
 class CCharString;
@@ -22,6 +21,7 @@ class CCharString;
 //   stlport/fable_containers.h (was a CStdVector stand-in; NF108's 0x004BDB40 pattern, respelled in place in the existing local
 //   C3DMeshObject model). Own leaf: both PDBs (Ego_r.pdb 0x004C1330, FableWin.pdb 0x01D0BA90) spell it public const over
 //   std::vector<CCharString>&; the C3DMeshObject call binds the PDB ?GetDummyObjectNamesStartingWith@C3DMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCCharString@@@Z (0x00A35B50).
+#define FABLE_RETAIL_STLP_VECTOR
 #include "stlport/fable_containers.h"
 
 struct SCountBlock {
@@ -73,25 +73,7 @@ class CMeshInfo { public:                                          // Ego_r.pdb,
 
 }
 
-template <class T> struct CAllocator { CAllocator() { } };  // STLport allocator<T> (empty)
-template <class T> struct CAllocProxy : CAllocator<T> {     // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {                     // STLport _Vector_base<T, allocator<T> >
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-    ~CVectorBase() { if (_M_start) free(_M_start); }
-};
-template <class T> struct CRetailVector : CVectorBase<T> {  // STLport vector<T> (12 bytes), trivially destructible T
-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
-    T* begin() const { return this->_M_start; }
-    T* end() const { return this->_M_finish; }
-    void reserve(unsigned long count);                      // 0x004C46C0
-};
-typedef CRetailVector<NGraphicAppearance::CMeshInfo> CMeshVector;
+typedef std::vector<NGraphicAppearance::CMeshInfo> CMeshVector;   // reserve 0x004C46C0
 
 namespace NGraphicAppearance {
 

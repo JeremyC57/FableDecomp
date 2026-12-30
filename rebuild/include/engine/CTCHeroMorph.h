@@ -35,6 +35,10 @@ public:
 };
 class CTextureMorphs {
 public:
+#ifdef FABLE_RETAIL_CTEXTUREMORPHS_CTOR_ONE
+    // Opt-in (row 0x004E786C): declaration only.
+    CTextureMorphs();
+#endif
     bool GetAllMorphsOfType(EHeroMorphType type, std::vector<CTextureMorphEntry>& entries) const;   // 0x0081B0B0 family
 #ifdef FABLE_RETAIL_CTEXTUREMORPHS_ADD
     // Opt-in (row 0x0081B2A0): declaration only.

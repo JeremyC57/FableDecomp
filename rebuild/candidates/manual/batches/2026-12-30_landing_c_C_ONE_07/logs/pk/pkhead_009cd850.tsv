@@ -1,0 +1,15 @@
+# leaf ?CloseEntries@CBankFile@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1CBankFileEntryUpdateData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Reset@CDiskFilePointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Clear@CSymbolTree@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	??_GCBankFileEntryUpdateData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?capacity@?$CArray@UCRuntimeData@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$CArray@PAVCBankFileEntryUpdateData@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$CopyRange@USKeyPair@@@@YAPAUSKeyPair@@PAU0@00@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$CopyRange@UCRuntimeData@@@@YAPAUCRuntimeData@@PAU0@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAUCRuntimeData@@@@YAPAUCRuntimeData@@AAPAU0@PAU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$CopyRange@VCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@PAPAV0@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$Exchange@PAPAVCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@AAPAPAV0@PAPAV0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Clear@CCRCMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	118	-	n	n	?DeallocateMemory@?$CArray@UCRuntimeData@@@@QAEXXZ
+EQ	EQ	009d3160	c	pickany	73	73	n	n	?DeallocateMemory@?$CArray@PAVCBankFileEntryUpdateData@@@@QAEXXZ

@@ -1,25 +1,23 @@
-#pragma optimize("s",on)
-// CForwarder_004dbf08::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x004DA738 with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DBF08, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x004DA738 together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
+// std::__copy_backward_ptrs<std::pair<CCharString, CTCBase::CRegisteredTCInfo>*, std::pair<CCharString, CTCBase::CRegisteredTCInfo>*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: passes the range on to __copy_backward (0x004DA738)
+// Leaf: ??$__copy_backward_ptrs@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@PAU10@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DBF08, 21 bytes, `ret 8`: first in ecx, last in edx, result and the unread type tag on the stack. No call names it.
+// Identity: __copy_backward takes the same three iterators and the element type is the one of that home. Of the two rows of this shape (0x004DBF08, 0x004DD860) this one comes first, as __copy_backward_ptrs comes before __copy_backward_aux, which needs it.
+#pragma optimize("s", on)
 #pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_004dbf08 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x004DA738
-    void* Forward_CForwarder_004dbf08(void* first, void* unused);
-};
-
-void* CForwarder_004dbf08::Forward_CForwarder_004dbf08(void* first, void* unused)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CTCBase.h"
+typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> CEntry;
+namespace std {
+template <class RandomAccessIter, class BidirectionalIter, class Distance>
+BidirectionalIter __fastcall __copy_backward(RandomAccessIter first, RandomAccessIter last, BidirectionalIter result, const random_access_iterator_tag&, Distance*);   // 0x004DA738
+template <class Iter1, class Iter2>
+Iter2 __fastcall __copy_backward_ptrs(Iter1 first, Iter1 last, Iter2 result, const __false_type&)
 {
-    return Helper(first, SScalarTag(), 0);
+    return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+}
+template CEntry* __fastcall __copy_backward_ptrs(CEntry*, CEntry*, CEntry*, const __false_type&);
 }

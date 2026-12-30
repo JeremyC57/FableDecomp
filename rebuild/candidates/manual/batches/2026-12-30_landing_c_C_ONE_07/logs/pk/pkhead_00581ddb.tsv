@@ -1,0 +1,7 @@
+# leaf ?GetQuickAccessItemDef@CTCInventory@@QAE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLongVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACLongVector@@QAEAAJK@Z
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetQuickAccessItem@CTCInventory@@QAEJK@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d69bc	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+EQ	EQ	004d998f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ

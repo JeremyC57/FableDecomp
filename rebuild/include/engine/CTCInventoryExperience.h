@@ -530,6 +530,21 @@ public:
 private:
     class CTCHeroExperience* GetTCHeroExperience();          // 0x0056FF3D
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_EXTERNALSPENDABILITY_ONE
+    // Opt-in (row 0x00572689): Ego_r.pdb ?UpdateExternalExperienceSpendAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@J@Z (public) and
+    // ?GetTCInventoryAbilities@CTCInventoryExperience@@AAEPAVCTCInventoryAbilities@@XZ (private). Declarations only.
+public:
+    void UpdateExternalExperienceSpendAbility(enum EHeroAbility ability, long amount);       // 0x00572689
+private:
+    class CTCInventoryAbilities* GetTCInventoryAbilities();  // 0x0056FFC5
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSACTIONS_ONE
+    // Opt-in (rows 0x0057462C / 0x0057463B): FableWin.pdb ?ProcessExperienceActionAdd@CTCInventoryExperience@@QAEXXZ and
+    // ?ProcessExperienceActionRemove@CTCInventoryExperience@@QAEXXZ (public). Declarations only.
+public:
+    void ProcessExperienceActionAdd();                       // 0x0057462C
+    void ProcessExperienceActionRemove();                    // 0x0057463B
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
 public:
     void ProcessExperienceAction();

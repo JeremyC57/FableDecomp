@@ -1,0 +1,13 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CLookAtFront@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVC3DVector@@2_N@Z
+??1CSimplePointBase@NCameraModes@@UAE@XZ
+??C?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CIntelligentPointer@$$CBVCThingGameObject@@@@QBEPBVCThingGameObject@@XZ
+?GetObservedThing@CGameCameraManager@@QBEPBVCThingGameObject@@XZ
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetPointer@?$CIntelligentPointer@$$CBVCThingGameObject@@@@ABEPBVCThingGameObject@@XZ
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ

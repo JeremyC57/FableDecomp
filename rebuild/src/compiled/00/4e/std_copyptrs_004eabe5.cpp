@@ -1,6 +1,6 @@
 // std::__copy_ptrs(const CPrizeScoreDef* first, const CPrizeScoreDef* last, CPrizeScoreDef* result, const __false_type&) -- STLport assignment copy of def records: n = last - first, then `*result = *first` n times; returns the end of the copy
 // Flags: /Gr
-// Leaf: ??$__copy_ptrs@VCPrizeScoreDef@@@std@@YI
+// Leaf: ??$__copy_ptrs@PBVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EABE5, 75 bytes, __fastcall (first ecx, last edx, result and the empty tag on the stack), `ret 8`,
 //   frame pointer.
 // Identity (probable): its callers are the landed vector<CPrizeScoreDef>::operator= 0x004EAAD0 (assigning from the const source; stand-in ?copy@X_004eaad0@@YIPAUCPrizeScoreDef@1@...); stride 0x30, members +0x28 Score / +0x2C Mult = Ego_r.pdb CPrizeScoreDef.
@@ -50,10 +50,10 @@ FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIte
     }
     return __result;
 }
-template <class _Tp>
-inline _Tp* __fastcall __copy_ptrs(const _Tp* __first, const _Tp* __last, _Tp* __result, const __false_type&)
+template <class _InputIter, class _OutputIter>
+inline _OutputIter __fastcall __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
     return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
-template CPrizeScoreDef* __fastcall __copy_ptrs<CPrizeScoreDef>(const CPrizeScoreDef*, const CPrizeScoreDef*, CPrizeScoreDef*, const __false_type&);
+template CPrizeScoreDef* __fastcall __copy_ptrs(const CPrizeScoreDef*, const CPrizeScoreDef*, CPrizeScoreDef*, const __false_type&);
 }

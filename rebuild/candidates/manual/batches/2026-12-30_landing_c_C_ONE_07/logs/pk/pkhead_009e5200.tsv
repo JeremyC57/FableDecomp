@@ -1,0 +1,8 @@
+# leaf ??0CSymbolMap@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@VCCharString@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@U?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@@QAE@PAU?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@VCCharString@@V1@U?$less@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@U?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$set@VCCharString@@U?$less@VCCharString@@@std@@U?$allocator@VCCharString@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAE@XZ
+NEQ	NEQ	009e7bd0	b,c	pickany	30	48	n	y	??_GCSymbolMap@@UAEPAXI@Z

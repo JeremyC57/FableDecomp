@@ -1,0 +1,10 @@
+# leaf ?Evict@CTCBuyableHouse@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?HasTC@CThing@@QBEKJ@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CCreatureList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CCreatureList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CCreatureList@@QBE?AUCCreatureListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CCreatureList@@QBE?AUCCreatureListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBackInserter@@QAE@AAUCCreatureList@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?back_inserter@@YA?AUCBackInserter@@AAUCCreatureList@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCVillageMember@@@CThing@@QAEPAVCTCVillageMember@@J@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetTC@VCTCShopKeeper@@@CThing@@QAEPAVCTCShopKeeper@@J@Z

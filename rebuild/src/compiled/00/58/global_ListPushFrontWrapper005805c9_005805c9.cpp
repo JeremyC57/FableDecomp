@@ -1,6 +1,12 @@
-#include "fable_compiler.h"
-#pragma optimize("s",on)
-struct ListIterator_005805c9{unsigned long node;FABLE_FORCEINLINE ListIterator_005805c9(const ListIterator_005805c9& other):node(other.node){}};class ListWrapper_005805c9{public:ListIterator_005805c9 first;void InsertBefore(unsigned long* valueAddress,ListIterator_005805c9 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_005805c9(unsigned long value);};
-#pragma optimize("y",off)
-void ListWrapper_005805c9::ListPushFrontWrapper_005805c9(unsigned long value){InsertBefore(&value,first,value);}
-#pragma optimize("y",on)
+// std::list<const CThingAICreature*>::push_back(const CThingAICreature* const& x) -- insert(end(), x)
+// Leaf: ?push_back@?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXABQBVCThingAICreature@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005805C9, 26 bytes; size-optimised frame-pointer TU.
+// Identity: STLport 4.6 _list.h; calls list<const CThingAICreature*>::insert 0x0057FE01; its one caller is CTCHeroStats::GetWivesInMarriageState 0x0057AE53.
+#include <new>
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+class CThingAICreature;
+namespace std { template <> list<const CThingAICreature*>::iterator list<const CThingAICreature*>::insert(iterator, const CThingAICreature* const&); }   // 0x0057FE01, declared: no copy of it here
+template void std::list<const CThingAICreature*>::push_back(const CThingAICreature* const&);

@@ -1,0 +1,16 @@
+??0?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??0?$CDefPointer@VCQuestCardDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+??1?$CDefPointer@VCQuestCardDef@@@@QAE@XZ
+??1CBoast@@QAE@XZ
+??4?$CDefPointer@VCQuestCardDef@@@@QAEAAV0@ABV0@@Z
+??A?$vector@J@@QBEABJK@Z
+??C?$CDefPointer@VCQuestCardDef@@@@QBEPAVCQuestCardDef@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetOwner@CTCQuestCard@@QBEPAVCThing@@XZ
+?Release@CDef@@QAEXXZ
+?begin@?$vector@J@@QBEPBJXZ
+?size@?$vector@J@@QBEKXZ

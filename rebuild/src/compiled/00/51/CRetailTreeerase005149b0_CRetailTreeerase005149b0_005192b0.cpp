@@ -10,25 +10,17 @@
 // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
 // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
 // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/C2DVector.h"
 
 struct CRetailTree_erase005149b0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x005149B0
+    std::map<CCharString, C2DVector> Tree;      // {head, size}; its destructor calls _M_erase 0x005149B0
     ~CRetailTree_erase005149b0();
 };
 
 CRetailTree_erase005149b0::~CRetailTree_erase005149b0()
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
 }

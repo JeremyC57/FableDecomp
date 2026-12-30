@@ -1,15 +1,46 @@
-struct CNavigationLayer_t {
-    void* a;
-    void* b;
-    void* c;
-    char pad;
-    char flag;
-};
+// Leaf: ??0CTextureMorphs@@QAE@XZ
 
-CNavigationLayer_t* __fastcall CNavigationLayer(CNavigationLayer_t* self) {
-    self->a = 0;
-    self->b = 0;
-    self->c = 0;
-    self->flag = 0;
-    return self;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CTEXTUREMORPHS_CTOR_ONE
+#include <new>
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+
+inline CTextureMorphs::CTextureMorphs()
+{
+}
+// The compiler writes the inline constructor where an object is built; this helper is that place, nothing more (Fidelity: scaffolding, not retail).
+namespace {
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+void BuildOne(void* where) { ::new (where) CTextureMorphs; }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 }

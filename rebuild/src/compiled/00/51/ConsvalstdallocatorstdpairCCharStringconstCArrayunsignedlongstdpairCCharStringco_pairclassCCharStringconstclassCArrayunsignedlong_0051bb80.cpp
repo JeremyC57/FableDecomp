@@ -1,27 +1,14 @@
+// Leaf: ??$_Construct@VCNavigationLayerUpdate@CNavigationAreaUpdate@@V12@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@ABV12@@Z
 // _Cons_val for std::allocator<std::pair<CCharString const,CArray<unsigned long> > >
 // Copy-constructs a pair at *self from source *src.
 // Retail 0x0051bb80: __fastcall(self in ecx, src in edx)
-
-// CCharString: this-call copy-ctor helper (0x514eb0) -> only 'this' in ecx, src on stack
-class CCharString { public:
-    char pad[0x0c];
-    void CopyFrom(void* src);   // thiscall: this in ecx, src pushed
-};
-// CArray<unsigned long>: this-call copy-ctor helper (0x51b4c0)
-struct CArrayUL {
-    char pad[0x0c];
-    void CopyFrom(void* src);   // thiscall
-};
-
-struct PairKV {
-    CCharString first;   // 0x00
-    CArrayUL    second;  // 0x0c
-};
-
-void __fastcall Cons_val_pair(PairKV* self, PairKV* src)
-{
-    if (self) {
-        self->first.CopyFrom(&src->first);
-        self->second.CopyFrom(&src->second);
-    }
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#include "engine/CNavigationAreaUpdate.h"
+typedef CNavigationAreaUpdate::CSwitchableBlockage CSwitchableBlockage;
+typedef CNavigationAreaUpdate::CNavigationLayerUpdate CNavigationLayerUpdate;
+extern template std::vector<C2DLineF>::vector(const std::vector<C2DLineF>&);                         // 0x00514EB0
+extern template std::vector<CSwitchableBlockage>::vector(const std::vector<CSwitchableBlockage>&);   // 0x0051B4C0
+template void __fastcall std::_Construct(CNavigationLayerUpdate*, const CNavigationLayerUpdate&);

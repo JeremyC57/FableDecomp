@@ -1,6 +1,6 @@
 // std::uninitialized_fill_n(CPrizeScoreDef* first, unsigned int n, const CPrizeScoreDef& x) -- copy-construct n copies of x into raw storage; returns the end
 // Flags: /Gr
-// Leaf: ??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YI
+// Leaf: ??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YIPAVCPrizeScoreDef@@PAV1@IABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EDDF9, 34 bytes, __fastcall (first ecx, n edx, &x on the stack), `ret 4`.
 // Identity (proven): reloc_bindings ??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YIPAVCPrizeScoreDef@@PAV1@IABV1@@Z; its _Construct 0x004EAC30 is
 //   bound ??$_Construct@VCPrizeScoreDef@@@std@@ (0x30 stride); caller the landed vector<CPrizeScoreDef>::_M_fill_insert 0x004EDB3E.
@@ -15,7 +15,7 @@ public:
 };
 namespace std {
 struct __false_type { };
-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004EAC30
+template <class T1, class T2> void __fastcall _Construct(T1* p, const T2& val);                     // 0x004EAC30
 template <class _ForwardIter, class _Size, class _Tp>
 FABLE_FORCEINLINE _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
 {

@@ -1,4 +1,5 @@
 // CRetailVector_CRegion::push_back(const CRegion*) -- placement-copy at `last` when there is room (88-byte elements, copy ctor @ 0x0051A900), else InsertGrow @ 0x0051CF10
+// Leaf: ?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXABVCRegion@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051D200, oracle length 59 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,29 +12,11 @@
 // const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
 // that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
 // The element type is named from the copy constructor's label when unique. One of 17 bodies.
-#include <new>
-
-class CRegion { public:
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "stlport/fable_containers.h"
+class CRegion { public:                          // 0x58 bytes in retail; the copy constructor is all that is used
     unsigned char _body[0x58];
     CRegion(const CRegion& other);           // 0x0051A900
 };
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CRegion {
-    CRegion* first;
-    CRegion* last;
-    CRegion* end;
-    void InsertGrow(CRegion* where, const CRegion& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0051CF10
-    void PushBack_CRegion_0051d200(const CRegion& value);
-};
-
-void CRetailVector_CRegion::PushBack_CRegion_0051d200(const CRegion& value)
-{
-    if (last != end) {
-        new (last) CRegion(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<CRegion>::push_back(const CRegion&);

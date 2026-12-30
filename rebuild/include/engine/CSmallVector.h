@@ -43,7 +43,18 @@ protected:
     void Allocate(unsigned long n, const T& value);
 public:
 #endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_CLEAR_OUTOFLINE_ONE
+    // Opt-in (row 0x009D3100): the destructor calls Clear out of line. FableWin.pdb ?Clear@?$CSmallVector@..IAEXXZ (protected). Declaration only.
+    ~CSmallVector() { Clear(); }
+protected:
+    void Clear();
+public:
+#else
     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
+#endif
+#ifdef FABLE_RETAIL_CSMALLVECTOR_ERASE_ONE
+    T* erase(T* position);   // opt-in (row 0x008709F0): both PDBs, out of line in retail. Declaration only.
+#endif
     T* begin() { return Start; }
     T* end() { return Start + Size; }
 #ifdef FABLE_RETAIL_CSMALLVECTOR_CARRAY

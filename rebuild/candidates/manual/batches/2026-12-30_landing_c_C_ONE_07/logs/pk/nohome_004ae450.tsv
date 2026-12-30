@@ -1,0 +1,15 @@
+??$_Destroy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z
+??$_Destroy@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@@Z
+??$__destroy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@U12@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@00@Z
+??$__destroy_aux@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@@QAE@XZ
+??1?$CDefPointer@$$CBVCSoundDef@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@U12@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@QAE@XZ
+??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ
+??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+??_G?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAEPAXI@Z
+?Release@?$CDefPointer@$$CBVCSoundDef@@@@QAEXXZ
+?deallocate@?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@QAEXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@I@Z

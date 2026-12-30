@@ -1,5 +1,5 @@
 // std::__copy_ptrs(const CShoveHaPennyRegionDef* first, const CShoveHaPennyRegionDef* last, CShoveHaPennyRegionDef* result, const __false_type&) -- STLport __copy_ptrs for the non-POD shove-ha'penny region def: counted forward assignment of 48-byte elements, returns the advanced result
-// Leaf: __copy_ptrs
+// Leaf: ??$__copy_ptrs@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EAF33, 75 bytes, `ret 8` (/Gr __fastcall: first in ecx, last in edx; result and the
 //   tag reference on the stack).
 // Callers: vector<CShoveHaPennyRegionDef>::operator= @ 0x004EAE20.. (both copy branches, 0x004EAEA6 / 0x004EAED8).
@@ -52,11 +52,11 @@ FABLE_FORCEINLINE _OutputIter __copy(_RandomAccessIter first, _RandomAccessIter 
     }
     return result;
 }
-template <class _Tp>
-_Tp* __fastcall __copy_ptrs(const _Tp* first, const _Tp* last, _Tp* result, const __false_type&)
+template <class _InputIter, class _OutputIter>
+_OutputIter __fastcall __copy_ptrs(_InputIter first, _InputIter last, _OutputIter result, const __false_type&)
 {
     return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
 }
-template CShoveHaPennyRegionDef* __fastcall __copy_ptrs<CShoveHaPennyRegionDef>(const CShoveHaPennyRegionDef* first,
+template CShoveHaPennyRegionDef* __fastcall __copy_ptrs(const CShoveHaPennyRegionDef* first,
     const CShoveHaPennyRegionDef* last, CShoveHaPennyRegionDef* result, const __false_type&);
 }

@@ -1,3 +1,4 @@
+// Leaf: ?Insert@?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAEXABVCCharString@@ABVCRegisteredTCInfo@CTCBase@@@Z
 // CRegisteredTCTable_004e6d8a::Register(const CCharString& name, const CRegisteredTCInfo& info) -- push a (name, info) pair onto the table and mark it changed
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E6D8A, length 56 bytes.
 // Callees: std::pair<CCharString, CTCBase::CRegisteredTCInfo>::pair(const CCharString&, const
@@ -14,39 +15,14 @@
 // is named by what the body does.
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-class CCharString { public:
-    void* m_pStringData;
-    ~CCharString();                             // 0x0099EAE0
-};
-
-struct CRegisteredTCInfo {                      // 12 bytes
-    long        m_type;                         // +0x00
-    long        m_index;                        // +0x04
-    CCharString m_name;                         // +0x08
-};
-
-struct SPair {                                  // std::pair<CCharString, CRegisteredTCInfo>, 16 bytes
-    CCharString       first;                    // +0x00
-    CRegisteredTCInfo second;                   // +0x04
-    SPair(const CCharString& name, const CRegisteredTCInfo& info);   // 0x004D9D2F
-};
-
-struct CRetailVector_SPair {                    // VC6-era Dinkumware vector: first / last / end
-    SPair* first;
-    SPair* last;
-    SPair* end;
-    void push_back(const SPair& value);         // 0x004E40C3
-};
-
-struct CRegisteredTCTable_004e6d8a {
-    CRetailVector_SPair m_entries;              // +0x00
-    unsigned char       m_locked;               // +0x0c
-    unsigned char       m_changed;              // +0x0d
-    void Register(const CCharString& name, const CRegisteredTCInfo& info);
-};
-
-void CRegisteredTCTable_004e6d8a::Register(const CCharString& name, const CRegisteredTCInfo& info)
-{
-    m_entries.push_back(SPair(name, info));
-    m_changed = 1;
-}
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#include "fable_string.h"
+#include "engine/CTCBase.h"
+typedef std::pair<CCharString, CTCBase::CRegisteredTCInfo> CEntry;
+extern template std::pair<CCharString, CTCBase::CRegisteredTCInfo>::pair(const CCharString&, const CTCBase::CRegisteredTCInfo&);   // 0x004D9D2F
+extern template void std::vector<CEntry>::push_back(const CEntry&);                                                         // 0x004E40C3
+template void CVectorMap<CCharString, CTCBase::CRegisteredTCInfo>::Insert(const CCharString&, const CTCBase::CRegisteredTCInfo&);

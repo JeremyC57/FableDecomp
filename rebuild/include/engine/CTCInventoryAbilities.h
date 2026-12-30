@@ -258,6 +258,11 @@ public:
 #endif
     float GetAbilityMoralityCostFactor(EHeroAbility);
     long GetExperienceCostToUpgradeAbility(EHeroAbility,long,bool) const;
+#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_SETEXPERIENCESPENTONABILITY_ONE
+    // Opt-in (rows 0x005EDF1F / 0x00572689): Ego_r.pdb / FableWin.pdb ?SetExperienceSpentOnAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
+    // (public). Declaration only.
+    void SetExperienceSpentOnAbility(EHeroAbility ability, long amount);                         // 0x005EDF1F
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_GETEXPERIENCESPENTONABILITY
     // NF168 opt-in (rows 0x005EE136 / 0x005724CD): Ego_r.pdb 0x0057CC91 ?GetExperienceSpentOnAbility@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
     // (public const), out of line at 0x005EE136: `return ExperienceSpentOnAbilities[ability];` (the +0x148 vector, 8b8148010000 ...

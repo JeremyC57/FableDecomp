@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@VCObjective@CQuestManager@@V?$allocator@VCObjective@CQuestManager@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CObjective@CQuestManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCObjective@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCObjective@CQuestManager@@@2@I@Z
+EQ	EQ	004b7630	b,c	pickany	30	30	n	n	??_GCObjective@CQuestManager@@QAEPAXI@Z

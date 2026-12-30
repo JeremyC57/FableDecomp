@@ -59,7 +59,9 @@ public:
 #ifdef FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
     bool LoadFromFile(const CWideString&);
 #endif
+#ifndef FABLE_RETAIL_CSYMBOLMAP_IMPLICIT_DTOR_ONE                     // row 0x009E7BD0: the destructor is the compiler's own, expanded in the deleting one
     virtual ~CSymbolMap();
+#endif
 #if defined(FABLE_RETAIL_CSYMBOLMAP) && defined(FABLE_RETAIL_CSYMBOLMAP_CURRENTFILENAME)
     // agentFAM09 opt-in (row 0x01224190, its dynamic initializer): Ego_r.pdb / FableWin.pdb `dynamic initializer for
     // 'CSymbolMap::CurrentFilename'' (default CWideString at 0x013CAA34, after the TU's GNullName); protected static per

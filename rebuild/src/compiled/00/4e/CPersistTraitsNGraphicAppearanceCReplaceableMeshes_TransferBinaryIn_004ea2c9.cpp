@@ -1,4 +1,5 @@
 // CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CDataInputStream*, CReplaceableMeshes*) -- read the mesh-graphic count, resize the vector, then read the raw CEngineGraphic block
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCMemoryDataInputStream@@AAVCReplaceableMeshes@NGraphicAppearance@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EA2C9, 207 bytes, `ret 8` (__fastcall on the traits; called from the
 //   replaceable-mesh transfer helper 0x004EA21E with the 12-byte traits in ecx; the write twin is 0x004EA26B).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path, x2),
@@ -34,44 +35,30 @@ struct CDataInputStreamReader : CDataInputStream {
     }
 };
 
-#pragma pack(push, 1)              // PDB sizeof(CEngineGraphic) == 0x0E: the class is packed in retail
-class CEngineGraphic { public:
-    unsigned long BankIndex;        // +0x00
-    float         AnimStep;         // +0x04
-    float         RenderSizeX;      // +0x08
-    bool          AdditiveAlpha;    // +0x0C
-    unsigned char Type;             // +0x0D
-};
-#pragma pack(pop)
-
-template<class T> class CArray { public:   // STLport vector, 12 bytes in retail
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    FABLE_FORCEINLINE unsigned long size() const { return _M_finish - _M_start; }
-    FABLE_FORCEINLINE T* data() { return size() > 0 ? _M_start : (T*)this; }
-    void resize(unsigned long count);                   // 0x004EA398
-};
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // 0x004EA398
+#include "stlport/fable_containers.h"
+#include "engine/CEngineGraphic.h"
 
 namespace NGraphicAppearance {
 class CReplaceableMeshes { public:
-    CArray<CEngineGraphic> Vector;  // +0x00
+    std::vector<CEngineGraphic, std::allocator<CEngineGraphic> > Vector;  // +0x00
 };
 }
 
+class CMemoryDataInputStream;
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
-    void TransferBinaryIn(CDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);
+    void TransferBinaryIn(CMemoryDataInputStream& stream, NGraphicAppearance::CReplaceableMeshes& value);
 };
 
-void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value)
+void CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn(CMemoryDataInputStream& stream, NGraphicAppearance::CReplaceableMeshes& value)
 {
-    CDataInputStreamReader* in = (CDataInputStreamReader*)stream;
+    CDataInputStreamReader* in = (CDataInputStreamReader*)&stream;
     unsigned long count;
     in->Read(&count, sizeof(count));
-    value->Vector.resize(count);
-    CEngineGraphic* data = value->Vector.data();
-    long bytes = value->Vector.size() * sizeof(CEngineGraphic);
+    value.Vector.resize(count);
+    CEngineGraphic* data = value.Vector.size() > 0 ? &value.Vector[0] : (CEngineGraphic*)&value.Vector;
+    long bytes = value.Vector.size() * sizeof(CEngineGraphic);
     if (bytes > 0)
         in->Read(data, bytes);
 }

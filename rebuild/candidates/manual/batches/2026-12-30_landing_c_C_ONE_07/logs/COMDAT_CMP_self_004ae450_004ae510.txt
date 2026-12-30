@@ -1,0 +1,8 @@
+selection	2	2	same
+size	57	57	same
+value	0	0	same
+bytes	b556c07d63883df91f237f7c7ae192265841eccd	b556c07d63883df91f237f7c7ae192265841eccd	same
+relocs	2	2	same
+  reloc	+7	type 20	??1?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+  reloc	+2c	type 20	??3@YAXPAX@Z
+IDENTICAL

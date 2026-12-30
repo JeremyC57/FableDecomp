@@ -1,3 +1,4 @@
+// Leaf: ?AddHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z
 // CTCHeroStats::AddHousePosition(const CRegion*, const C3DVector&) -- remembers a house position for a region
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057CB4B, 51 bytes. Single caller 0x006C1871.
@@ -9,34 +10,27 @@
 // copy is a `movsd` block through esi/edi. Its address is pushed and the vector addressed with `add ecx,160h` (`this`
 // reused as the vector pointer).
 // Layout: retail HousePositions +0x160 (PDB +0x174); see RemoveHousePosition (0x0057ADF7).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-
-class CRegion;
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_HOUSEPOSITIONS_ONE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
-
-struct CHousePosition {                        // std::pair<const CRegion*, C3DVector>
-    const CRegion* first;
-    C3DVector      second;
-    CHousePosition(const CRegion* const& region, const C3DVector& position) : first(region), second(position) {}
-};
-
-struct CHousePositionVector {                  // retail std::vector: first, last, end
-    CHousePosition* m_pFirst;
-    CHousePosition* m_pLast;
-    CHousePosition* m_pEnd;
-    void push_back(const CHousePosition& value);   // 0x00581132
-};
-
-struct CTCHeroStats_Retail {
-    unsigned char        _pad_0x00[0x160];
-    CHousePositionVector HousePositions;       // +0x160 (PDB +0x174)
-
-    void AddHousePosition(const CRegion* region, const C3DVector& position);
-};
-
-void CTCHeroStats_Retail::AddHousePosition(const CRegion* region, const C3DVector& position)
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroStats.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#pragma optimize("y", off)
+typedef std::pair<const CRegion*, C3DVector> CHousePosition;
+extern template void std::vector<CHousePosition>::push_back(const CHousePosition&);   // 0x00581132
+void CTCHeroStats::AddHousePosition(const CRegion& region, const C3DVector& position)
 {
-    HousePositions.push_back(CHousePosition(region, position));
+    HousePositions.push_back(CHousePosition(&region, position));
 }

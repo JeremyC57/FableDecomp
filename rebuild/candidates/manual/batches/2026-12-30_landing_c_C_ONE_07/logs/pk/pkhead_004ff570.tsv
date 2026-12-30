@@ -1,0 +1,10 @@
+# leaf ?ShowPassabilityOverlay@CWorldMap@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CColourVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CColourVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACColourVector@@QAEAAVCRGBColour@@K@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetData@CColourVector@@QAEPAVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

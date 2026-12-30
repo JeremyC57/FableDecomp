@@ -1,0 +1,9 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	f1cb09d31be98819706cc2035c28786d7856dbe2	f1cb09d31be98819706cc2035c28786d7856dbe2	same
+relocs	3	3	same
+  reloc	+1c	type 20	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+  reloc	+29	type 20	_free
+  reloc	+38	type 20	_free
+IDENTICAL

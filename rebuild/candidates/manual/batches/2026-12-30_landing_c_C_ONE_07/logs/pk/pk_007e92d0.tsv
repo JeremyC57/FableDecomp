@@ -1,0 +1,4 @@
+# leaf ?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CThingFilter_HasTC@@QAE@W4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CThingFilter_InRegion@@QAE@ABVCWorldMap@@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@QAE@ABVCThingFilter_HasTC@@ABVCThingFilter_InRegion@@@Z

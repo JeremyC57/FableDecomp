@@ -1,0 +1,8 @@
+selection	2	2	same
+size	31	31	same
+value	0	0	same
+bytes	ff469af5c4fdcdafe08c25045b4fb3d83a61122e	ff469af5c4fdcdafe08c25045b4fb3d83a61122e	same
+relocs	2	2	same
+  reloc	+c	type 20	??0?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+18	type 20	??0?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

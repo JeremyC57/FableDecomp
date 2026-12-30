@@ -1,0 +1,11 @@
+??0?$CAllocProxy@VCMeshInfo@NGraphicAppearance@@@@QAE@ABU?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@PAVCMeshInfo@NGraphicAppearance@@@Z
+??0?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+??0?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+??0?$CVectorBase@VCMeshInfo@NGraphicAppearance@@@@QAE@ABU?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@@Z
+??0CCountedPointer@@QAE@XZ
+??1?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+??1?$CVectorBase@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+??1CCountedPointer@@QAE@XZ
+?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z
+?begin@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QBEPAVCMeshInfo@NGraphicAppearance@@XZ
+?end@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QBEPAVCMeshInfo@NGraphicAppearance@@XZ

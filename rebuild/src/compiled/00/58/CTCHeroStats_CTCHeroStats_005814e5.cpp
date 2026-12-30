@@ -22,6 +22,8 @@
 //   container destructors; ~CTCBase is a tail jump.
 // B_SH_SORT_SKELMORPH (2026-12-22): OutstandingCrimes is std::map<CCharString, MirroredCriminalStatus>, so the call binds ~_Rb_tree 0x00580A64 by its name; CCharString is the shared one. Bytes unchanged.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
@@ -37,6 +39,7 @@
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "stlport/fable_map.h"
 #include "fable_string.h"
+class CHeroMarriageInfo;
 struct CDefPointee {
     virtual void v00();
     virtual void Destroy();                         // slot 1
@@ -64,10 +67,6 @@ template <class T> struct CVectorStorage {          // STLport vector<T> (retail
 class CRegion;
 #include "engine/C3DVector.h"
 struct SHousePosition { const CRegion* Region; C3DVector Position; };   // pair<const CRegion*, C3DVector>
-struct CMarriageList {                              // list<CHeroMarriageInfo>
-    unsigned char _body[0x8];
-    ~CMarriageList();                               // 0x0057FDBD
-};
 class CSpecialAbilitiesDrunkennessDef : public CDefPointee { public:};
 class CThing;
 class CTCBase {
@@ -94,7 +93,7 @@ public:
     CDefPointer<CSpecialAbilitiesDrunkennessDef> PDef;  // +0x1bc
     CEnginePrimitiveHandle  PrimitiveHandle;        // +0x1c0
     unsigned char           _pad1c8[0x1d8 - 0x1c8]; // UCounter, VCounter, RotCounter, IsInCutSceneFirstTime
-    CMarriageList           Marriages;              // +0x1d8
+    std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo> > Marriages;   // +0x1d8, list<CHeroMarriageInfo>; ~_List_base 0x0057FDBD
     virtual ~CTCHeroStats();
 };
 

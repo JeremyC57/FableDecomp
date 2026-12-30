@@ -1,0 +1,4 @@
+# leaf ?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z  source_a=yes  
+EQ	EQ	004da5e2	a	pickany	28	28	y	y	??$__destroy_aux@VCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$__destroy@VCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCPrizeScoreDef@@@std@@YIXPAVCPrizeScoreDef@@0@Z

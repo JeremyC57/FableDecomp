@@ -1,0 +1,4 @@
+??0SDeadEntityPair@@QAE@ABU0@@Z
+?_M_create_node@CDeadEntityTree@@QAEPAUSDeadEntityNode@@ABUSDeadEntityPair@@@Z
+?_S_left@CDeadEntityTree@@SAAAPAU_Rb_tree_node_base@@PAU2@@Z
+?_S_right@CDeadEntityTree@@SAAAPAU_Rb_tree_node_base@@PAU2@@Z

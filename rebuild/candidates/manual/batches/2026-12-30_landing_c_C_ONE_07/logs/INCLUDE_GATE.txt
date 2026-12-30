@@ -1,0 +1,9 @@
+includer	004e32a6	rebuild/src/compiled/00/4e/CRumbleDef_scalardeletingdestructor_004e32a6.cpp	../src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp	rebuild/src/compiled/00/4e/CRumbleDef_CRumbleDef_004e1722.cpp	carried
+includer	004ead02	rebuild/src/compiled/00/4e/CTavernGameShoveHaPennyDef_Copy_004ead02.cpp	../src/compiled/00/4e/CTavernGameShoveHaPennyDef_operator_004ead07.cpp	rebuild/src/compiled/00/4e/CTavernGameShoveHaPennyDef_operator_004ead07.cpp	carried
+includer	009cc6c0	rebuild/src/compiled/00/9c/CBankFileEntryUpdateData_CBankFileEntryUpdateData_009cc6c0.cpp	../src/compiled/00/9c/CBankFile_InternalClose_009cd850.cpp	rebuild/src/compiled/00/9c/CBankFile_InternalClose_009cd850.cpp	carried
+includer	009cd3c0	rebuild/src/compiled/00/9c/CBankFile_DeleteEntry_009cd3c0.cpp	../src/compiled/00/9c/CBankFile_InternalClose_009cd850.cpp	rebuild/src/compiled/00/9c/CBankFile_InternalClose_009cd850.cpp	carried
+includer	009e7bd0	rebuild/src/compiled/00/9e/CSymbolMap_scalardeletingdestructor_009e7bd0.cpp	../src/compiled/00/9e/CSymbolMap_CSymbolMap_009e5200.cpp	rebuild/src/compiled/00/9e/CSymbolMap_CSymbolMap_009e5200.cpp	carried
+includer	00a8e040	rebuild/src/compiled/00/a8/C3DMeshStripifier_scalardeletingdestructor_00a8e040.cpp	../src/compiled/00/a8/C3DMeshStripifier_C3DMeshStripifier_00a8df70.cpp	rebuild/src/compiled/00/a8/C3DMeshStripifier_C3DMeshStripifier_00a8df70.cpp	carried
+includer	00b94a40	rebuild/src/compiled/00/b9/CEngineSceneMap_CEngineSceneMap_00b94a40.cpp	../src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp	rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp	carried
+includer	00b98560	rebuild/src/compiled/00/b9/CEngineSceneMap_scalardeletingdestructor_00b98560.cpp	../src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp	rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp	carried
+include_gate: 159 changed path(s), 8 includer line(s) (0 not carried, 0 flags_differ); 10 src/compiled include(s) checked in 334 file(s)

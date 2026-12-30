@@ -1,5 +1,5 @@
 // CTavernGameDef::operator=(const CTavernGameDef&) -- memberwise def assignment: CDefClassBase part, the tavern-game text/graphic/score-layout fields, the prize-score vector; returns *this
-// Leaf: ??4CTavernGameDef
+// Leaf: ??4CTavernGameDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004EA6DD, length 1011 bytes.
 // Callees: CDefClassBase::operator= @ 0x00431F10, vector<CPrizeScoreDef>::operator= @ 0x004EAAD0.
 // Identity: reached through the jmp thunk 0x004EA6D8 in slot 19 of vtable 0x012424BC = CTavernGameDef
@@ -13,17 +13,14 @@
 
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
+class CPrizeScoreDef;
 
 class CDefString { public:                     // a def-string table index (4 bytes, trivially copied)
     long Index;
 };
 
-struct CPrizeScoreDefVector {           // retail std::vector<CPrizeScoreDef> (12 bytes)
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    CPrizeScoreDefVector& operator=(const CPrizeScoreDefVector& other);   // 0x004EAAD0
-};
 
 // def vtable 0x012424BC: slot 0 0x004E2D54 (implicit inline dtor); real overrides from the def vtable scan
 class CTavernGameDef : public CDefClassBase { public:                             // vtable 0x012424BC
@@ -110,7 +107,7 @@ class CTavernGameDef : public CDefClassBase { public:                           
     float            MainMoneyX;                          // +0x168
     float            MainMoneyY;                          // +0x16c
     bool             BestScoreHigh;                       // +0x170
-    CPrizeScoreDefVector PrizeScores;                         // +0x174
+    std::vector<CPrizeScoreDef> PrizeScores;                         // +0x174
     long             Prize;                               // +0x180
     long             PrizeRenown;                         // +0x184
     float            MainGameScoreBoxX;                   // +0x188

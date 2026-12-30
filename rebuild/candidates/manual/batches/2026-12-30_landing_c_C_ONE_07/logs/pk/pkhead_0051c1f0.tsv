@@ -1,0 +1,22 @@
+# leaf ?_M_insert_overflow@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAEPAVCSwitchableBlockage@CNavigationAreaUpdate@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@QAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YAXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV12@@Z
+NEQ	NEQ	0051a880	a,b,c	pickany	42	109	y	y	??$__uninitialized_fill_n@PAVCSwitchableBlockage@CNavigationAreaUpdate@@IV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAEXPAU?$_List_node@VC2DLineF@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VC2DLineF@@@std@@YAXPAVC2DLineF@@@Z
+NEQ	NEQ	0051a810	a,b	pickany	46	109	y	y	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXXZ
+EQ	EQ	005127a0	b	pickany	62	62	n	n	??1?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCSwitchableBlockage@CNavigationAreaUpdate@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YAXPAVCSwitchableBlockage@CNavigationAreaUpdate@@@Z
+EQ	EQ	00519ef0	a,b	pickany	92	92	y	y	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YAXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_M_clear@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXXZ

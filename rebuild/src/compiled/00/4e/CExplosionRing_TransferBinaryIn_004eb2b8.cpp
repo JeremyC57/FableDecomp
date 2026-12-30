@@ -1,5 +1,5 @@
 // CExplosionRing::TransferBinaryIn(CDataInputStream* stream) -- read the ring back in the TransferBinaryOut order: NumExplosions (+4), then RingRadius (+0), AngleOffset (+8) and SecondsBeforeSpawnNewRing (+0xc)
-// Leaf: TransferBinaryIn@CExplosionRing
+// Leaf: ?TransferBinaryIn@CExplosionRing@@QAEXAAVCMemoryDataInputStream@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004EB2B8, length 359 bytes.
 // Pragma: #pragma optimize("s", on) (unaligned entry; ebp frame with `this` spilled to [ebp-4]).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the slow path of the inlined Read).
@@ -10,52 +10,23 @@
 //   (64-bit position range check, chunk fast path copying one dword with movsd, overflow reader) four times into one
 //   local homed in the dead stream-argument slot. The reads are by-value `ReadLong()`/`ReadFloat()` inline helpers
 //   (a shared address-taken local in the body puts `this` in eax for the first store; the helpers keep it in ecx).
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
+#define FABLE_RETAIL_CEXPLOSIONRING_BINARY_ONE
+#include "engine/CExplosionRing.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
 #pragma optimize("s", on)
-
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { public:
-    void* m_pVtable;                       // +0
-    unsigned long m_position;              // +4
-    long StreamSize;
-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
-    long SourceChunkStreamPos;
-    long m_remaining;                      // +0x14 bytes left in the current chunk
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (m_remaining >= size) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    FABLE_FORCEINLINE long ReadLong() { long v; Read(&v, sizeof(v)); return v; }
-    FABLE_FORCEINLINE float ReadFloat() { float v; Read(&v, sizeof(v)); return v; }
-private:
-    void ReadWithSrcChunkOverflow(unsigned char*, long);   // 0x00993CA0
-};
-
-class CExplosionRing { public:
-    float RingRadius;                      // +0x00
-    long  NumExplosions;                   // +0x04
-    float AngleOffset;                     // +0x08
-    float SecondsBeforeSpawnNewRing;       // +0x0c
-    void TransferBinaryIn(CDataInputStream* stream);
-};
-
-void CExplosionRing::TransferBinaryIn(CDataInputStream* stream)
+void CExplosionRing::TransferBinaryIn(CMemoryDataInputStream& stream)
 {
-    NumExplosions = stream->ReadLong();
-    RingRadius = stream->ReadFloat();
-    AngleOffset = stream->ReadFloat();
-    SecondsBeforeSpawnNewRing = stream->ReadFloat();
+    NumExplosions = stream.ReadSLONG();
+    RingRadius = stream.ReadFloat();
+    AngleOffset = stream.ReadFloat();
+    SecondsBeforeSpawnNewRing = stream.ReadFloat();
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)   // the copies of the templates are speed functions in Fable.exe
+#endif

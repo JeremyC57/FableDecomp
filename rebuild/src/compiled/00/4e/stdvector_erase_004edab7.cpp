@@ -33,8 +33,8 @@ public:
 };
 template <class _InputIter, class _OutputIter>
 _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&);   // 0x004EDAF3
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&);   // 0x004DA5E2 (defined below, ahead of erase)
+template <class _ForwardIterator>
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x004DA5E2 (defined below, ahead of erase)
 template <class _Tp>
 FABLE_FORCEINLINE void __destroy(_Tp* __first, _Tp* __last, _Tp*)
 {
@@ -46,6 +46,7 @@ FABLE_FORCEINLINE void _Destroy(_Tp* __first, _Tp* __last)
 {
     __destroy(__first, __last, (_Tp*)0);
 }
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector {          // STLport, 12 bytes
 public:
     typedef _Tp* pointer;
@@ -101,12 +102,12 @@ public:
     long Mult;                                         // +0x2C
 };
 namespace std {
-template <class _Tp>
-void __destroy_aux(_Tp* __first, _Tp* __last, const __false_type&)
+template <class _ForwardIterator>
+void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
     for (; __first != __last; ++__first)
-        __first->~_Tp();
+        _Destroy(&*__first);
 }
-template void __destroy_aux<CPrizeScoreDef >(CPrizeScoreDef*, CPrizeScoreDef*, const __false_type&);
+template void __fastcall __destroy_aux(CPrizeScoreDef*, CPrizeScoreDef*, const __false_type&);
 template vector<CPrizeScoreDef >::iterator vector<CPrizeScoreDef >::erase(iterator, iterator);
 }

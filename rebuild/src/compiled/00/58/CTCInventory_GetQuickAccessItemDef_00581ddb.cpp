@@ -1,7 +1,12 @@
+// public: CDefPointer<CInventoryItemDef const> __thiscall CTCInventory::GetQuickAccessItemDef(long) const
+// Leaf: ?GetQuickAccessItemDef@CTCInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00581DDB.
+// Name: as in the PDB name sets; the class is the one of the shared header.
 #include "fable_compiler.h"
+// Leaf: ?GetQuickAccessItemDef@CTCInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-// CTCInventory::GetQuickAccessItemDef(unsigned long index) -- inventory-item definition of the item in a combined slot, a null def pointer for an empty slot
+// CTCInventory::GetQuickAccessItemDef(long index) const -- inventory-item definition of the item in a combined slot, a null def pointer for an empty slot
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581DDB, length 88 bytes; size-optimised TU with a frame
 // pointer (`optimize("y",off)` + `("s",on)`).
 // Callees: CTCInventoryItem::GetPDef(long) 0x005D97D0 (__fastcall by-value CDefPointer<const CInventoryItemDef>: result slot in
@@ -32,6 +37,7 @@ struct CLongVector {
     long& operator[](unsigned long n) { return first[n]; }
 };
 
+class CInventoryItemDef;
 class CTCInventory { public:
     unsigned char _pad_0x000[0x148];
     CLongVector   QuickAccessItems;                  // +0x148 (PDB +0x168)
@@ -42,12 +48,13 @@ class CTCInventory { public:
             return ContextSensitiveItems[index];
         return QuickAccessItems[index - ContextSensitiveItems.size()];
     }
-    CDefPointer<const CInventoryItemDef> GetQuickAccessItemDef(unsigned long index);
+    public: CDefPointer<CInventoryItemDef const> GetQuickAccessItemDef(long) const;
 };
 
-CDefPointer<const CInventoryItemDef> CTCInventory::GetQuickAccessItemDef(unsigned long index)
+CDefPointer<CInventoryItemDef const> CTCInventory::GetQuickAccessItemDef(long index_) const
 {
-    long item = GetQuickAccessItem(index);
+    unsigned long index = (unsigned long)(index_);
+    long item = const_cast<CTCInventory*>(this)->GetQuickAccessItem(index);
     if (item > 0)
         return CTCInventoryItem::GetPDef(item);
     return CDefPointer<const CInventoryItemDef>();

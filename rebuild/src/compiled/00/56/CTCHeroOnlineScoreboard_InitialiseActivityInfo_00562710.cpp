@@ -8,36 +8,21 @@
 // +0x0d), as the landed CreateStringFromMyScores 0x0055F480.
 // Shape: one statement per field in retail order; operator[] is the inline _M_start[n], so every store reloads _M_start
 // through the cached &ActivityInfo (esi). The literals reused across activities are pooled by the linker.
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    const CCharString& operator=(const char* text);        // 0x0099EFE0
-};
-struct CActivity {                                   // CTCHeroOnlineScoreboard::CActivity (16 bytes)
-    CCharString   Name;                              // +0x00
-    CCharString   Description;                       // +0x04
-    CCharString   UnitOfMeasurement;                 // +0x08
-    unsigned char NumDecPlacesToShow;                // +0x0c
-    bool          LowerIsBetter;                     // +0x0d
-};
-struct CActivityVector {
-    CActivity* _M_start;
-    CActivity* _M_finish;
-    CActivity* _M_end_of_storage;
-    void resize(unsigned int n);                     // 0x0056A230
-    CActivity& operator[](unsigned int n) { return _M_start[n]; }
-};
-
-class CTCHeroOnlineScoreboard {
-public:
-    void*           __vftable;                       // +0x00
-    unsigned char   _pad04[0x28 - 0x04];
-    CActivityVector ActivityInfo;                    // +0x28
-    private:
-    void InitialiseActivityInfo();
-    public:
-};
-
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_INITIALISEACTIVITYINFO_ONE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCBase.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+typedef CTCHeroOnlineScoreboard::CActivity CActivity;
+extern template void std::vector<CActivity>::resize(unsigned int);   // 0x0056A230
 void CTCHeroOnlineScoreboard::InitialiseActivityInfo()
 {
     ActivityInfo.resize(39);

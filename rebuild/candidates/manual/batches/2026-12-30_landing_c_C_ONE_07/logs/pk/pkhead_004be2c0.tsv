@@ -1,0 +1,14 @@
+# leaf ?HasDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?GetAllMeshes@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAU?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QBEPAVCMeshInfo@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QBEPAVCMeshInfo@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CVectorBase@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+EQ	EQ	004c24c0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@VCMeshInfo@NGraphicAppearance@@@@QAE@ABU?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@PAVCMeshInfo@NGraphicAppearance@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCMeshInfo@NGraphicAppearance@@@@QAE@ABU?$CAllocator@VCMeshInfo@NGraphicAppearance@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCMeshInfo@NGraphicAppearance@@@@QAE@XZ

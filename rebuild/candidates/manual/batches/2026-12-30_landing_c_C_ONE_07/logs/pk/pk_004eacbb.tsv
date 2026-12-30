@@ -1,0 +1,4 @@
+# leaf ??$_M_allocate_and_copy@PBVCPrizeScoreDef@@@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEPAVCPrizeScoreDef@@IPBV2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCPrizeScoreDef@@@std@@QAEPAVCPrizeScoreDef@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PBVCPrizeScoreDef@@PAV1@@std@@YAPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z

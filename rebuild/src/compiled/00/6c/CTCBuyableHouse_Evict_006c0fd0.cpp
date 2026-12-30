@@ -19,14 +19,15 @@
 // ?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (Ego_r.pdb + FableWin.pdb), were the stand-ins SetHome / SetWorkplace(CThing*);
 // the members are the PDB's HomeBuilding / WorkBuilding.
 #include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 class CTCBase;
 class CBaseObject;
 class CThing;
 class CThingBuilding;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE      // 0x00510D40
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#include "stlport/fable_containers.h"
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -61,44 +62,18 @@ class CThingAICreature : public CThing { public:
     void SetHomeBuilding(CThingBuilding* building);     // 0x00512210 (out-of-line COMDAT)
     void SetWorkBuilding(CThingBuilding* building);     // 0x00512260 (out-of-line COMDAT)
 };
-struct SCreatureNode {
-    SCreatureNode*          _M_next;
-    SCreatureNode*          _M_prev;
-    CBaseIntelligentPointer _M_data;                    // +0x08
-};
-struct CCreatureListIterator { SCreatureNode* _M_node; };
-struct CCreatureList {                                  // STLport list<CIntelligentPointer<CThingAICreature>> (sentinel pointer)
-    SCreatureNode* _M_node;
-    CCreatureList() : _M_node(0)
-    {
-        SCreatureNode* node = (SCreatureNode*)malloc(sizeof(SCreatureNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~CCreatureList()
-    {
-        clear();
-        if (_M_node)
-            free(_M_node);
-    }
-    void clear();                                       // 0x00510D40
-    CCreatureListIterator begin() const { CCreatureListIterator it; it._M_node = _M_node->_M_next; return it; }
-    CCreatureListIterator end() const { CCreatureListIterator it; it._M_node = _M_node; return it; }
-};
-struct CBackInserter {                                  // back_insert_iterator: a user ctor makes it a non-POD return
-    CCreatureList* Container;
-    explicit CBackInserter(CCreatureList& list) : Container(&list) { }
-};
-inline CBackInserter back_inserter(CCreatureList& list) { return CBackInserter(list); }
+typedef std::list<CIntelligentPointer<CThingAICreature> > CCreatureList;
+namespace std {
+template <class _InputIter, class _OutputIter, class _Predicate>
+_OutputIter __fastcall copy_if(_InputIter first, _InputIter last, _OutputIter result, _Predicate pred);   // 0x006C1ED0 for the list below
+}
 class HasBuildingAsHomeOrWork { public:
     CThing* Building;
 };
-CBackInserter __fastcall copy_if(CCreatureListIterator first, CCreatureListIterator last, CBackInserter out,
-                                 HasBuildingAsHomeOrWork pred);   // 0x006C1ED0
 class CTCVillage { public:
     unsigned char _pad00[0x2c];
-    CCreatureList Residents;                            // +0x2c
+    const CCreatureList& PeekVillagePeople() const { return VillagePeople; }
+    CCreatureList VillagePeople;                        // +0x2c (Ego_r.pdb)
     void DetachFromDummyVillager(CThing* villager);     // 0x0065B2C4
 };
 class CTCVillageMember { public:
@@ -131,10 +106,10 @@ void CTCBuyableHouse::Evict()
             CCreatureList residents;
             HasBuildingAsHomeOrWork pred;
             pred.Building = house;
-            copy_if(village->Residents.begin(), village->Residents.end(), back_inserter(residents), pred);
-            SCreatureNode* end = residents._M_node;
-            for (SCreatureNode* node = end->_M_next; node != end; node = node->_M_next) {
-                CThingAICreature* creature = (CThingAICreature*)node->_M_data.GetPItem();
+            std::copy_if(village->PeekVillagePeople().begin(), village->PeekVillagePeople().end(), std::back_inserter(residents), pred);
+            CCreatureList::iterator end = residents.end();
+            for (CCreatureList::iterator it = residents.begin(); it != end; ++it) {
+                CThingAICreature* creature = (CThingAICreature*)(*it).GetPItem();
                 if (creature) {
                     if (((CThing*)creature->HomeBuilding.GetPItem()) == house) {
                         creature->SetHomeBuilding(0);

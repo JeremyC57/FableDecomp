@@ -1,0 +1,19 @@
+# leaf ?DeleteData@?$CCountedPointer@VCMusicManager@@@@SIXPAX@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCSoundDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@QAEXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@U12@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_G?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Destroy@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??$__destroy_aux@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$__destroy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@U12@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$_Destroy@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@std@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0@Z
+EQ	EQ	004ae040	a,a2,b	pickany	58	58	y	y	??1?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CRegisteredMusicMap@CMusicManager@@QAE@XZ
+EQ	EQ	004ae3e0	b,c	pickany	37	37	n	n	??1CMusicManager@@QAE@XZ
+EQ	EQ	004ae450	b,c	pickany	57	57	n	n	??_GCMusicManager@@QAEPAXI@Z

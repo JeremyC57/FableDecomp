@@ -1,0 +1,13 @@
+??$CopyRange@UCRuntimeData@@@@YAPAUCRuntimeData@@PAU0@00@Z
+??$CopyRange@USKeyPair@@@@YAPAUSKeyPair@@PAU0@00@Z
+??$CopyRange@VCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@PAPAV0@00@Z
+??$Exchange@PAPAVCBankFileEntryUpdateData@@@@YAPAPAVCBankFileEntryUpdateData@@AAPAPAV0@PAPAV0@@Z
+??$Exchange@PAUCRuntimeData@@@@YAPAUCRuntimeData@@AAPAU0@PAU0@@Z
+??1CBankFileEntryUpdateData@@QAE@XZ
+??_GCBankFileEntryUpdateData@@QAEPAXI@Z
+?Clear@CCRCMap@@QAEXXZ
+?Clear@CSymbolTree@@QAEXXZ
+?DeallocateMemory@?$CArray@UCRuntimeData@@@@QAEXXZ
+?Reset@CDiskFilePointer@@QAEXXZ
+?capacity@?$CArray@PAVCBankFileEntryUpdateData@@@@QBEKXZ
+?capacity@?$CArray@UCRuntimeData@@@@QBEKXZ

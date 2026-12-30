@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x7 ?g_itemButtonTable_last@@3PAUEntry@@A 0x013B8B44+0 == ?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A 0x013B8B40+4 = 0x013B8B44
+LEAFEQ PASS (32 bytes, 2 relocations, map 2 lines)

@@ -1,0 +1,12 @@
+# leaf ??0?$vector@VCRGBColour@@@std@@QAE@I@Z  source_a=yes  
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCRGBColour@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@VCRGBColour@@@std@@QAE@ABV?$allocator@VCRGBColour@@@1@PAVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCRGBColour@@@std@@QAEPAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??$_Construct@VCRGBColour@@V1@@std@@YAXPAVCRGBColour@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$_Vector_base@VCRGBColour@@@std@@QAE@IABV?$allocator@VCRGBColour@@@1@@Z
+NEQ	NEQ	00513b00	a,b,c	pickany	52	70	y	y	??$__uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YIPAVCRGBColour@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YAPAVCRGBColour@@PAV1@IABV1@@Z

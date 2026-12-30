@@ -1,0 +1,9 @@
+# leaf ?__destroy_aux@std@@YIXPAUCNavigationLayerUpdate@FableDestroy_0051cd80@@0ABU__false_type@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAUC2DLineF@FableDestroy_0051cd80@@0@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?_Destroy@std@@YAXPAUCSwitchableBlockage@FableDestroy_0051cd80@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@UC2DLineF@FableDestroy_0051cd80@@@FableDestroy_0051cd80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CRetailVector@UCSwitchableBlockage@FableDestroy_0051cd80@@@FableDestroy_0051cd80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??1CNavigationLayerUpdate@FableDestroy_0051cd80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??_GCNavigationLayerUpdate@FableDestroy_0051cd80@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??$_Destroy@UCNavigationLayerUpdate@FableDestroy_0051cd80@@@std@@YAXPAUCNavigationLayerUpdate@FableDestroy_0051cd80@@@Z

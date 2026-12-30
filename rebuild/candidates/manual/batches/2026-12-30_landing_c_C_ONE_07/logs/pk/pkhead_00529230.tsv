@@ -1,0 +1,7 @@
+# leaf ?_M_copy@CDeadEntityTree@@QAEPAUSDeadEntityNode@@PAU2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0SDeadEntityPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@CDeadEntityTree@@SAAAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@CDeadEntityTree@@SAAAPAU_Rb_tree_node_base@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	64	-	n	n	?_M_create_node@CDeadEntityTree@@QAEPAUSDeadEntityNode@@ABUSDeadEntityPair@@@Z
+EQ	EQ	00528930	a	pickany	81	81	y	y	?_M_clone_node@CDeadEntityTree@@QAEPAUSDeadEntityNode@@PAU2@@Z

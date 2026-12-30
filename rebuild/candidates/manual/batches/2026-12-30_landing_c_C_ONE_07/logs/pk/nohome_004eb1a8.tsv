@@ -1,0 +1,6 @@
+??0?$CPersistTraits@VCExplosionRing@@@@QAE@XZ
+??0CExplosionRing@@QAE@XZ
+??A?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEAAVCExplosionRing@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCExplosionRing@@@@QAEXAAVCDataOutputStream@@ABVCExplosionRing@@@Z
+?begin@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEPAVCExplosionRing@@XZ
+?size@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QBEIXZ

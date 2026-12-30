@@ -1,3 +1,4 @@
+// Leaf: ??$__copy_backward@PAVCMeshInfo@NGraphicAppearance@@PAV12@H@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 // SGI __copy_backward<SElement12*> (12-byte elements) -- counted backward copy, returns the moved-back result
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C2070, oracle length 76 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,15 +10,11 @@
 // result is returned. /Gr TU (__fastcall: first in ecx, last in edx, result + two tags on the
 // stack, `ret 0Ch`). The POD copy is a block move through pointer registers. The manifest
 // label (`_Move_backward` / `_Copy_backward`) is propagated from Dinkumware. One of 9 bodies.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SElement12* __fastcall CopyBackward_SElement12_004c2070(SElement12* first, SElement12* last, SElement12* result, SRandomAccessIteratorTag category, long* distance)
-{
-    for (long n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+#include "stlport/fable_containers.h"
+using NGraphicAppearance::CMeshInfo;
+namespace std {
+template CMeshInfo* __fastcall __copy_backward<CMeshInfo*, CMeshInfo*, int>(CMeshInfo*, CMeshInfo*, CMeshInfo*, const random_access_iterator_tag&, int*);
 }

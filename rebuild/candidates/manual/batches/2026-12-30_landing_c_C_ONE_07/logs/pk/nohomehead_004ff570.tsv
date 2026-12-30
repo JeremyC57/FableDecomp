@@ -1,0 +1,9 @@
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C2DCoordI@@QAE@JJ@Z
+??0CRGBColour@@QAE@EEEE@Z
+??1CColourVector@@QAE@XZ
+??ACColourVector@@QAEAAVCRGBColour@@K@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetData@CColourVector@@QAEPAVCRGBColour@@XZ
+?size@CColourVector@@QBEKXZ
+?size@CMapInfoVector@@QBEKXZ

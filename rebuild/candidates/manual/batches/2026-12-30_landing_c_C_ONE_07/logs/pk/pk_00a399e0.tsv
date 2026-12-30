@@ -1,0 +1,8 @@
+# leaf ??_GCCRCSymbolMap@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@U?$CKeyValuePair@KJ@@@@QAE@PAU?$CKeyValuePair@KJ@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@KKU?$less@K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@U?$CKeyValuePair@KJ@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QAE@XZ
+EQ	EQ	00a38500	b,c	strong	76	76	n	n	??0CCRCSymbolMap@@QAE@XZ

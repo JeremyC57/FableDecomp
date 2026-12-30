@@ -1,0 +1,9 @@
+??$GetTC@VCTCShopKeeper@@@CThing@@QAEPAVCTCShopKeeper@@J@Z
+??$GetTC@VCTCVillageMember@@@CThing@@QAEPAVCTCVillageMember@@J@Z
+??0CBackInserter@@QAE@AAUCCreatureList@@@Z
+??0CCreatureList@@QAE@XZ
+??1CCreatureList@@QAE@XZ
+?HasTC@CThing@@QBEKJ@Z
+?back_inserter@@YA?AUCBackInserter@@AAUCCreatureList@@@Z
+?begin@CCreatureList@@QBE?AUCCreatureListIterator@@XZ
+?end@CCreatureList@@QBE?AUCCreatureListIterator@@XZ
