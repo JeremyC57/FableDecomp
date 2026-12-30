@@ -57,4 +57,3 @@ HEAD	0063d960 (strong) v 0x0063D0A0 (strong): ?FindGroundCollisionPointWithinCel
 HEAD	0064a639 (pickany) v 0x00493AC2 (strong): ??0CEnginePrimitive2DSprite@@QAE@_KABVC2DVector@@W4EEngine2DLayer@@KKW4EEnginePrimitiveBlendMode@@W4EEngineInt
 HEAD	0064a639 (pickany) v 0x00643CDA (strong): ?GFAnchorToBottomLeft@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
 HEAD	0064a639 (pickany) v 0x00643BE2 (strong): ?GFToScreen@NPlayerGui@@YI?AVC2DVector@@ABV2@@Z
-HEAD	0066a1e0 (pickany) v 0x00661640 (strong): ??RCThingFilter_SolidToThing@@QBE_NABVCThing@@@Z

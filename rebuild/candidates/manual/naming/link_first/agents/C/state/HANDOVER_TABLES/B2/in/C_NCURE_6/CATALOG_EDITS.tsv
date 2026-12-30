@@ -4,11 +4,9 @@ address	field	old	new
 005f4b30	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
 005f64dd	CompilerFlags	/O2 /Oy /W3 /O1 /Oy-	/O2 /Oy /W3 /O1 /d2inlS20
 00621a20	CompilerFlags	-	/O2 /Oy /W3 /Gr
-0063fd40	CompilerFlags	-	/O2 /Oy /W3 /d2inlT200
 0064db2b	CompilerFlags	-	/O2 /Oy /W3 /Gr
 00656677	Module	_unattributed	CThing
 00660dd8	Module	_unattributed	CThing
-0066a1e0	CompilerFlags	-	/O2 /Oy /W3 /d2inlT200
 00707b10	CompilerFlags	-	/O2 /Oy /W3 /Gr
 0077d5b0	CompilerFlags	/O2 /Oy /W3 /GS	/O2 /Oy /W3 /Gr /GS
 0079a610	Module	_global	CTCSummonSpell

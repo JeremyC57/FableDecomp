@@ -38,7 +38,6 @@
 00621a20 PASS | does not link without the object of the row
 00627400 PASS | does not link without the object of the row
 00625340 PASS | MODEL: links alone (PASS)
-0063fd40 PASS | does not link without the object of the row
 0063d960 PASS | does not link without the object of the row
 00642a30 PASS | does not link without the object of the row
 0064db2b PASS | does not link without the object of the row
@@ -56,7 +55,6 @@
 0065cb6b PASS | does not link without the object of the row
 00656202 PASS | does not link without the object of the row
 00656677 PASS | does not link without the object of the row
-0066a1e0 PASS | MODEL: links alone (PASS)
 006604eb PASS | does not link without the object of the row
 00660dd8 PASS | does not link without the object of the row
 006c1e70 PASS | does not link without the object of the row
@@ -75,4 +73,4 @@
 008dd7e0 PASS | does not link without the object of the row
 00970f30 PASS | does not link without the object of the row
 009710d0 PASS | does not link without the object of the row
-KIT_TESTS C_NCURE_6 77 rows, 0 not PASS
+KIT_TESTS C_NCURE_6 75 rows, 0 not PASS

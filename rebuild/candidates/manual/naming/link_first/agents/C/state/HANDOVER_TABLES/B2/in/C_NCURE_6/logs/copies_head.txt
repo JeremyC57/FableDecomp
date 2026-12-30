@@ -159,8 +159,6 @@
 00627400	0042bf06	63	bytes	unused	DIFF at 0 CALL _malloc not 45cebf16 CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 514204cb	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
 00627400	0042cd84	73	bytes	USED by ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAV	DIFF at 0 CALL _malloc not 00478fff CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 7541cdd1	??0CDeletion@NUISystem@@QAE@ABV01@@Z
 00625340	00625350	163	bytes	USED by ?Copy@CUIStateDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	DIFF at 0 CALL ??4CDefClassBase@@QAEAAV0@ABV0@@Z not 47ee5340 CALL ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@ not 89aa9aff CALL ??4?$vector@KV	??4CUIStateDef@NUISystem@@QAEAAV01@ABV01@@Z
-0063fd40	0063ef50	95	bytes	USED by ??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCirc	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
-0063fd40	0063f2c0	49	bytes	unused	DIFF at 0 CALL ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@ not 8c5a7830	??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilterBase@CWorldMap@@@@QBE_NABVCThing@@@Z
 0063d960	0063d0a0	58	bytes	USED by ?FindLastUnblockedGroundPositionAndReportCollision@CWorldMap	DIFF at 0	?FindGroundCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z
 00642a30	0041c9c0	30	bytes	USED by ??_7CSurface@@6B@	DIFF at 3 CALL ??3@YAXPAX@Z not 09b5cadd	??_GCSurface@@UAEPAXI@Z
 0064db2b	004118c0	12	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 7312a3cc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
@@ -222,8 +220,6 @@
 00656202	0065533c	18	bytes	unused	DIFF at 0	??4?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QAEAAV0@ABV0@@Z
 00656202	006557fb	42	bytes	USED by ??$__copy_ptrs@V?$CIntelligentPointer@VCParticleEmitter@NPar, ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NPa	DIFF at 0	??$__copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEn
 00656677	004365b0	64	bytes	USED by ??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattle	DIFF at 0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterf
-0066a1e0	0063ef50	95	bytes	USED by ??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidTo	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
-0066a1e0	00669040	59	bytes	unused	DIFF at 0 CALL ??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@ not 00ea1475	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@
 006604eb	00405c10	8	bytes	unused	DIFF at 0	??2@YAPAXIPAX@Z
 006604eb	0041c780	14	bytes	unused	DIFF at 0	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
 006604eb	00a01c50	31	bytes	USED by ??_7CBaseIntelligentPointer@@6B@	DIFF at 0 CALL ??1CBaseIntelligentPointer@@UAE@XZ not 5ca6e41b CALL ??3@YAXPAX@Z not 8ba462f2	??_GCBaseIntelligentPointer@@UAEPAXI@Z

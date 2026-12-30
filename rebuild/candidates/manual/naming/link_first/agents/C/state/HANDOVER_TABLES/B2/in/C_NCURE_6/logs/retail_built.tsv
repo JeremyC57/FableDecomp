@@ -38,7 +38,6 @@
 00621a20	EQUAL	600 bytes in 1 sections, all targets proven
 00627400	EQUAL	929 bytes in 8 sections, all targets proven
 00625340	EQUAL	5 bytes in 1 sections, all targets proven
-0063fd40	EQUAL	661 bytes in 1 sections, all targets proven
 0063d960	EQUAL	461 bytes in 1 sections, all targets proven
 00642a30	EQUAL	45 bytes in 1 sections, all targets proven
 0064db2b	EQUAL	550 bytes in 2 sections, all targets proven
@@ -56,7 +55,6 @@
 0065cb6b	EQUAL	747 bytes in 1 sections, all targets proven
 00656202	EQUAL	55 bytes in 1 sections, all targets proven
 00656677	EQUAL	76 bytes in 1 sections, all targets proven
-0066a1e0	EQUAL	725 bytes in 1 sections, all targets proven
 006604eb	EQUAL	26 bytes in 1 sections, all targets proven
 00660dd8	EQUAL	75 bytes in 1 sections, all targets proven
 006c1e70	EQUAL	82 bytes in 1 sections, all targets proven

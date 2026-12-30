@@ -1,11 +1,11 @@
-# C_NCURE_6: every changed line against 6a378c66ab: 77 source files, 4529 lines. X is the class the row declares.
+# C_NCURE_6: every changed line against 20dbe638ed: 75 source files, 4511 lines. X is the class the row declares.
 # lines	files	pattern
 199	36	- };
 138	23	- (empty line)
 116	27	- }
 96	29	- public:
 71	23	- {
-61	52	+ (empty line)
+59	50	+ (empty line)
 23	23	+ #define FABLE_RETAIL_CCHARSTRING
 22	22	+ #define FABLE_RETAIL_DEF_CLASS_BASE
 20	20	+ #define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
@@ -536,7 +536,7 @@
 1	1	- } // ...
 1	1	- }; // ...
 
-# lines that fit no pattern, in full: 2759
+# lines that fit no pattern, in full: 2743
 0059f51e	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 0059f51e	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 0059f51e	- // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -1942,12 +1942,6 @@
 0063d960	- #pragma auto_inline(on)
 0063d960	-     if (direction.GetLength() > DELTA_NOTIONAL_ZERO) {
 0063d960	+     if (direction.GetMagnitude() > DELTA_NOTIONAL_ZERO) {
-0063fd40	- //   body the filter is a call (the old parked draft carried a local model of it). The one-expression GetSquaredMagnitude2D
-0063fd40	+ //   body the filter is a call. The one-expression GetSquaredMagnitude2D
-0063fd40	- //   needs for GetRadius. No flags.
-0063fd40	+ //   needs for GetRadius.
-0063fd40	+ // Flags: /d2inlT200
-0063fd40	+ // Inline-budget: /d2inlT200 -- the out-of-line Bind2 operator() 0x0063F2C0 expands CThingFilter_OverlappingCircle::operator() in retail; with the default budget this object's copy calls it and brings a circle copy that differs from 0x0063EF50.
 00642a30	- // Layout: retail CMinimapData (Ego_r.pdb names, STLport 12-byte vectors): MinimapExtents +0x00, MinimapThemeList +0x08,
 00642a30	- // MinimapSurface +0x14 (CSurface vtable 0x0122F84C), MinimapTexture +0x24, MaxMinimapThemeColours +0x2C, ColourMinimapTheme
 00642a30	- // +0x30; 0x3C bytes, which the constructor 0x00642A30 initialises member by member. No engine header for CMinimapData;
@@ -2534,16 +2528,6 @@
 00660dd8	-         *out = it->second;
 00660dd8	-         return true;
 00660dd8	-     return false;
-0066a1e0	- // Leaf: ??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@VCThingFindHeightZBelowAt@?A0x
-0066a1e0	+ // Leaf: ??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@VCThingFindHeightZBelowAt@?A0xb940e593@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@ABVCThingFindHeightZBelowAt@?A0xb940e593@@@Z
-0066a1e0	- //   empty test of the GetAllThingsInRoughArea copies gave 725v725 with a kept width; FableWin compares the edges). No flags.
-0066a1e0	- // Not this row: the out-of-line Bind3 copy 0x00669040 expands all three filters in retail; emitted from this TU it calls the flags and
-0066a1e0	- //   circle filters (the landed local model of 0x00669040 forces them inline). Recorded for the coordinator, no change made.
-0066a1e0	+ //   empty test of the GetAllThingsInRoughArea copies gave 725v725 with a kept width; FableWin compares the edges).
-0066a1e0	+ // The out-of-line Bind3 copy 0x00669040 expands all three filters in retail; with /d2inlT200 this TU's copy does so too,
-0066a1e0	+ //   but squares dy first (as does its unused circle copy) where retail's out-of-line copies square dx first.
-0066a1e0	+ // Flags: /d2inlT200
-0066a1e0	+ // Inline-budget: /d2inlT200 -- the out-of-line Bind3 operator() 0x00669040 expands CThingFilter_OverlappingCircle::operator() in retail; with the default budget this object's copy calls it and brings a circle copy that differs from 0x0063EF50.
 006c1e70	- // Leaf: ??4?$back_insert_iterator@
 006c1e70	+ // Leaf: ??4?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@std@@QAEAAV01@ABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
 006c1e70	- //   `SetPItem(other.GetPItem())` through the TYPED inline wrappers `T* GetPItem() const` / `SetPItem(T*)`: calling the

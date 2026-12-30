@@ -1,8 +1,6 @@
-NAMES_HERE 0066a1e0	??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@VCThingFindHeightZBelowAt@?A0xa07568a6@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABV?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@ABVCThingFindHeightZBelowAt@?A0xa07568a6@@@Z
 NAMES_HERE 008099b0	??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0xc84426c3@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0xc84426c3@@@Z
 NAMES_HERE ?AUGMENTATIONS_MENU_ENTRY_NAME@?A0xbb54973d@@3VCCharString@@B	013b8bc0
 NAMES_HERE ?WEAPON_DESCRIPTION_STRING@?A0xbb54973d@@3VCCharString@@B	013b8bac
-NAMES_HERE ??RCThingFindHeightZBelowAt@?A0xa07568a6@@QBE_NABVCThing@@@Z	00668ab0
 EQUAL 0059f51e own  1504 bytes 86 relocations ?AddSellItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJPAVCList
 EQUAL 005a30a1 own  917 bytes 34 relocations ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$al
 EQUAL 005a8c66 own  2135 bytes 134 relocations ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
@@ -44,7 +42,6 @@ EQUAL 00621a20 own  600 bytes 21 relocations ?InitialiseQuestCardList@CTCInvento
 EQUAL 00625340 own  5 bytes 1 relocations ?Copy@CUIStateDef@NUISystem@@UAEXPBVCDefClassBase@@@Z
 EQUAL 00627400 own  742 bytes 43 relocations ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCLis
 EQUAL 0063d960 own  461 bytes 6 relocations ?FindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@
-EQUAL 0063fd40 own  661 bytes 14 relocations ??$GetAllThingsInRoughArea@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@
 EQUAL 00642a30 own  45 bytes 1 relocations ??0CMinimapData@@QAE@XZ
 EQUAL 0064a2db own  83 bytes 4 relocations ?AddPerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z
 EQUAL 0064a639 own  911 bytes 31 relocations ?Draw@CDrawGuildSeal@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
@@ -63,7 +60,6 @@ EQUAL 0065c2d0 own  158 bytes 8 relocations ?ClearCrimes@CTCVillage@@QAEXXZ
 EQUAL 0065cb6b own  747 bytes 35 relocations ?ReportCrime@CTCVillage@@QAEXJ@Z
 EQUAL 006604eb own  26 bytes 1 relocations ?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CI
 EQUAL 00660dd8 own  75 bytes 2 relocations ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
-EQUAL 0066a1e0 own  725 bytes 14 relocations ??$ForEachInRoughArea@VCThingPhysical@@V?$CFilter_Bind3@VCThingFilter_SolidToThi
 EQUAL 006c1e70 own  82 bytes 5 relocations ??4?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?
 EQUAL 006d5260 own  340 bytes 22 relocations ?CullNullFollowers@CTCFollowed@@IAEXXZ
 EQUAL 00707b10 own  526 bytes 9 relocations ?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$
@@ -81,7 +77,7 @@ EQUAL 008dd7e0 own  744 bytes 34 relocations ?UpdateDamage@CModeThunderLightning
 EQUAL 00970f30 own  402 bytes 17 relocations ?IsRunnableLeaf@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ
 EQUAL 009710d0 own  250 bytes 10 relocations ?RefreshCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXXZ
 EQUAL 005eda30 thin 30 bytes 2 relocations ??_GCTCTavernGame@@UAEPAXI@Z
-EXE C_NCURE_6 rows 78 equal to Fable.exe 78 other bytes 0 other target 0
+EXE C_NCURE_6 rows 76 equal to Fable.exe 76 other bytes 0 other target 0
 0059f51e	EQUAL	1620 bytes in 7 sections, all targets proven
 005a30a1	EQUAL	917 bytes in 1 sections, all targets proven
 005a8c66	EQUAL	2618 bytes in 21 sections, all targets proven
@@ -123,7 +119,6 @@ EXE C_NCURE_6 rows 78 equal to Fable.exe 78 other bytes 0 other target 0
 00625340	EQUAL	5 bytes in 1 sections, all targets proven
 00627400	EQUAL	929 bytes in 8 sections, all targets proven
 0063d960	EQUAL	461 bytes in 1 sections, all targets proven
-0063fd40	EQUAL	661 bytes in 1 sections, all targets proven
 00642a30	EQUAL	45 bytes in 1 sections, all targets proven
 0064a2db	EQUAL	83 bytes in 1 sections, all targets proven
 0064a639	EQUAL	958 bytes in 5 sections, all targets proven
@@ -142,7 +137,6 @@ EXE C_NCURE_6 rows 78 equal to Fable.exe 78 other bytes 0 other target 0
 0065cb6b	EQUAL	747 bytes in 1 sections, all targets proven
 006604eb	EQUAL	26 bytes in 1 sections, all targets proven
 00660dd8	EQUAL	75 bytes in 1 sections, all targets proven
-0066a1e0	EQUAL	725 bytes in 1 sections, all targets proven
 006c1e70	EQUAL	82 bytes in 1 sections, all targets proven
 006d5260	EQUAL	340 bytes in 1 sections, all targets proven
 00707b10	EQUAL	526 bytes in 1 sections, all targets proven
@@ -160,5 +154,5 @@ EXE C_NCURE_6 rows 78 equal to Fable.exe 78 other bytes 0 other target 0
 00970f30	EQUAL	406 bytes in 2 sections, all targets proven
 009710d0	EQUAL	250 bytes in 1 sections, all targets proven
 005eda30	EQUAL	30 bytes in 1 sections, all targets proven
-RETAIL rows 78 {'EQUAL': 78}
-rc 0 stage 971e7666c51e568de8badfe2b91354871afcd35e
+RETAIL rows 76 {'EQUAL': 76}
+rc 0 stage f90e7bb8c973c32954868592f48761ce9c83ab89

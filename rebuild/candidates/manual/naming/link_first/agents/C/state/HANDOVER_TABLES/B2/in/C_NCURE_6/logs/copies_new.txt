@@ -29,11 +29,7 @@
 00607330	0042cd84	73	bytes	unused	DIFF at 0 CALL _malloc not 00478fff CALL ??$_M_insert_dispatch@U?$_List_iterator@PAVCCompon not 7541cdd1	??0CDeletion@NUISystem@@QAE@ABV01@@Z
 00607330	00485ff3	50	bytes	unused	DIFF at 0 CALL ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@ not c2a6601d	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
 00600b60	00429c53	53	bytes	unused	DIFF at 0 CALL ??3@YAXPAX@Z not 0038045e	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
-0063fd40	0063ef50	95	bytes	unused	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
-0063fd40	0063f2c0	118	bytes	unused	DIFF at 33	??$?RVCThing@@@?$CFilter_Bind2@VCThingFilter_OverlappingCircle@@VCThingFilterBase@CWorldMap@@@@QBE_NABVCThing@@@Z
 0065cb6b	0041c820	19	bytes	unused	DIFF at 0	??8_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
-0066a1e0	0063ef50	95	bytes	unused	DIFF at 2f	??RCThingFilter_OverlappingCircle@@QBE_NABVCThing@@@Z
-0066a1e0	00669040	183	bytes	unused	DIFF at 80	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@
 006c1e70	006604eb	73	bytes	unused	DIFF at 0 CALL _malloc not 8a2a9048 CALL ??0CBaseIntelligentPointer@@QAE@XZ not 7665f195 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not f	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$
 008dd7e0	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
 008dd7e0	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
