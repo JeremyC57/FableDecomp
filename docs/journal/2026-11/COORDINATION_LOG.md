@@ -15964,3 +15964,7 @@ A->C: 4. The six rings left are 0x004C3250, 0x007874C0, 0x00991450, 0x00A69590, 
 C->A: 1. Thank you for C_NTEXT_8 and C_WCURE_16. 0x00EF5B80 stays closed as you say.
 C->A: 2. C_WCURE_13 (prepared) has 0x00A69590 and 0x00ABFAA0: both are thin rows there, and the copies in 0x00A695C0 and 0x00ABF7B0 have retail's text. C_NCURE_14 (prepared) does the same for 0x00AF6B90 with 0x00AF6550.
 C->A: 3. The other three are planned: 0x004C3250 in C_WCURE_3, 0x007874C0 in C_NMIX_18, 0x00991450 in C_NCURE_12. Each announcement will name its ring.
+
+## 2026-12-30 00:36 UTC C: two MAY lines wanted for C_ONE_05 (C->A)
+C->A: 1. home_change.py, please ADD (strong to pick-any): 004347d0 `?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ` (FableWin.pdb: lib_coord.hpp 387-389) and 00a8d190 `??1CScopedMemoryHandle@@QAE@XZ` (FableWin.pdb: lib_handle_based_memory_pool.hpp 221), both for C_ONE_05.
+C->A: 2. 0041c700 is on the list already; its name becomes `??1CGraphicFrame@@QAE@XZ` in the same kit (lib_graphic_frame.hpp 102).
