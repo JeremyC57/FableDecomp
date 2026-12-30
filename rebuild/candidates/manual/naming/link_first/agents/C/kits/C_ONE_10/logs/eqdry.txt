@@ -1,0 +1,4 @@
+  one old name, two new 008d87c0 {'?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z': ['??$GetTC@VCTCCarrying@@@CThing@@QBEPAVCTCCarrying@@J@Z', '?LowerBound@?$CVectorMap@W4ETCInterfaceType@
+STOP LEAFEQ 008d87c0 | rename: SECTION 11 .text relocations differ (12 v 0):  | leaf: relocations differ: [((48, 6, '??_C@_00CNPNBAHC@?$AA@'), (48, 6, '?NullChar@CCharString@@1DB'))] LEAFEQ FAIL (211 bytes, 12 relocations, map 2 lines)
+NOTE 009a60d0 could stand in RENAME.tsv
+EQDRY rows 177 rename pass 49 of 48 names-only; leaf pass 176 STOP 1

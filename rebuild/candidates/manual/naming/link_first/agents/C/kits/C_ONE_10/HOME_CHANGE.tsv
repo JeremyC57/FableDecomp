@@ -1,0 +1,4 @@
+address	from	to	rule
+008cc280	NODUPLICATES	ANY	compiler-generated destructor of NCreatureMode::CModeSummonerLightningOrb, no source line in FableWin.pdb; written out by the unit of 0x008CC180
+00927dd0	NODUPLICATES	ANY	compiler-generated destructor of CCreatureAction_ShopkeeperPutAway, no source line in FableWin.pdb; written out by the unit of 0x0084C240
+009f99c0	NODUPLICATES	ANY	compiler-generated destructor of CProfileManager::CProfileTreeEntry, no source line in FableWin.pdb; written out by the unit of 0x009F9B30

@@ -1,0 +1,22 @@
+new 160 177 19:29:21
+new 177 177 19:29:25
+unused 008dae10 ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ home 00485033 at HEAD: unused ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+unused 008dae10 ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ home 0048550c at HEAD: unused ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+unused 00914aa0 ?IsIncludedInThingScans@CThing@@QBE_NXZ home 0048bc40 at HEAD: unused ?IsIncludedInThingScans@CThing@@QBE_NXZ
+old 009abdb0 ??M?$CBasicString@D@@QBE_NABV0@@Z home 00429950 at HEAD: used ??M?$CBasicString@D@@QBE_NABV0@@Z
+old 009abdb0 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAEAAU01@XZ home 009a9860 at HEAD: used ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?
+old 009abdb0 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAEAAU01@XZ home 009aa370 at HEAD: used ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?
+old 009abdb0 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z home 0042aab3 at HEAD: used ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+old 009b54e0 ??$__copy_backward_ptrs@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z home 009b2830 at HEAD: used ??$__copy_backward_ptrs@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00A
+unused 009d1260 ?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z home 0046496f at HEAD: unused ?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z
+unused 009d41b0 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z home 0042aab3 at HEAD: unused ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+old 009d4380 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z home 0042aab3 at HEAD: used ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+unused 009e2e30 ?ReleaseData@?$CCountedPointer@VCFontDataBank@@@@QAEXXZ home 009e29c0 at HEAD: unused ?ReleaseData@?$CCountedPointer@VCFontDataBank@@@@QAEXXZ
+old 009e2e30 ?DeleteData@?$CCountedPointer@VCFontDataBank@@@@SIXPAX@Z home 009e2960 at HEAD: used ?DeleteData@?$CCountedPointer@VCFontDataBank@@@@SIXPAX@Z
+old 009e2e30 ?DeleteData@?$CCountedPointer@VCStreamingFontDataBank@@@@SIXPAX@Z home 009e2970 at HEAD: used ?DeleteData@?$CCountedPointer@VCStreamingFontDataBank@@@@SIXPAX@Z
+old 009e2e30 ?DeleteData@?$CCountedPointer@VCSymbolMap@@@@SIXPAX@Z home 009b0e90 at HEAD: used ?DeleteData@?$CCountedPointer@VCSymbolMap@@@@SIXPAX@Z
+unused 009f8290 ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ home 004194b5 at HEAD: unused ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+unused 009f8920 ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ home 004194b5 at HEAD: unused ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
+unused 00a09dc0 ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ home 00429bf9 at HEAD: unused ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+unused 00a0a650 ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ home 00429bf9 at HEAD: unused ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
+USEDNOW rows 177 differing 19 used-now 9 NEW 0
