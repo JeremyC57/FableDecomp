@@ -7,7 +7,7 @@
 
 | Kit | State |
 |---|---|
-| C_ONE_10 | built on 91c1920314 (198 rows proven), pre-check PASS; its full check runs |
+| C_ONE_10 | built on 91c1920314 (198 rows proven), pre-check PASS; its full check runs | KIT_C_ONE_10_BUILDER_PASS at 6731e92a0b, sha f52d17af8a, in `kits/C_ONE_10`; C stores it, A lands it |
 
 ## Prepared, not built
 | What | Where | Laid on | What it needs |
