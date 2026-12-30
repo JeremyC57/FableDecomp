@@ -19,3 +19,6 @@ see in/LATER_DRAFTS	-	drafts of other work folders (hn nc6 ne1 ws2 mo nc17 sa sb
 00c42f50	C_ONE_04 (C, 30 Dec)	writes out the body of sal_gainToLevel; to stand on engine/SalMath.h (static function, home 00c40f50; more copies in Fable.exe at 00c42d00 00c88010)	-
 0051b560	C_ONE_08 (C, 30 Dec)	DeallocateUnusedMemory with a temporary without destructor and Exchange by hand; cure = plain CArray temporary with reserve body in sight (as 005e3920, 006fd0b0), 0051a350 beside it	-
 0065b854	C_NENGINE_1 (C, 30 Dec)	add the line "// Inline-budget:" for FABLE_RETAIL_CTHING_HASTC_FORCEINLINE when the row is next touched (measured: 1,490 bytes and a call of HasTC without it, 1,502 as Fable.exe with it)	-
+008f63c0 0081ed90	-	one shared header for CHeightMapInit (PDB name; both rows define it themselves); C_ONE_10 leaves it (C, 30 Dec 18:50)	-
+009d6490 009d66a0 009d5eb0 009d5ee0 009d5f10 009d6420 009d5a30 009d8140 009d7fc0 00b3e510 00b3e080	-	one shared header for CLoadingMemoryFailureHandler (PDB name; engine/CEngineResourceManager.h only declares it); C_ONE_10 leaves it (C, 30 Dec 18:50)	-
+00663490 008631b0 0086b6d0 008aee60 008f4320 009a6610 009fe8e0 00a69830 00a69ed0 00ab6240	-	15 casts from the shared class to a local view of the same bytes (C_ONE_10); open work: take the local views out	-
