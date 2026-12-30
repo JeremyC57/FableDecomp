@@ -1,0 +1,706 @@
+00512410	CRefCounted	-	no header:	-
+00512410	CBuildingSimDefinition	-	no header:	-
+00512410	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00512410	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00512410	CThingBuilding	240	engine/CThingBuilding.h:18	-
+00512410	CIsHouseLargerThan	-	engine/CIsHouseLargerThan.h:5	-
+0065d795	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065d795	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065d795	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0065d795	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0065d795	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065d795	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065e133	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065e133	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065e133	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0065e133	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0065e133	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065e133	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065f056	C3DVector	12	engine/C3DVector.h:211	-
+0065f056	CRefCounted	-	no header:	-
+0065f056	CBuildingSimDefinition	-	no header:	-
+0065f056	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065f056	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065f056	CThing	168	engine/CThing.h:79	-
+0065f056	CThing	168	engine/_quarantine/CThing.h:22	-
+0065f056	CThingBuilding	240	engine/CThingBuilding.h:18	-
+0065f056	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065f056	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065f056	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0065f056	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0065f056	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0065f056	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0065f056	CNearestBuildingWithProperty	24	no header:	-
+0065f317	CRetailList_node0x10	-	no header:	-
+0065f317	value_type_0065d7d6	-	no header:	-
+0065f317	node	-	no header:	-
+0065fcca	InsertNode_0065fcca	-	no header:	-
+006604d1	ListIterator_006604d1	-	no header:	-
+00692380	ActionRegistrar	-	no header:	-
+00692380	CCreatureActionBaseVirtuals	-	no header:	-
+006923a0	CAnimManager_Calls	-	no header:	-
+006f9130	CCPPointerInfo	12	engine/CCountedPointer.h:51	-
+006f9130	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+006f9130	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+006f9130	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+006f9130	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+006f9130	C3DAnimationStats	48	engine/C3DAnimationStats.h:15	-
+006f9130	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:47	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+006f9130	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:100	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
+006f9130	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:159	NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO)
+006f9130	CMeshDataBank	1272	engine/CMeshDataBank.h:100	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && #ifdef FABLE_RETAIL_CMESHDATABANK_CTOR
+006f9130	CMeshDataBank	1272	engine/CMeshDataBank.h:180	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_CTOR)
+006f9130	CMeshDataBank	1272	engine/CMeshDataBank.h:189	NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_BASES)
+006f9640	CSymbolMap	44	engine/CSymbolMap.h:40	#if defined(FABLE_RETAIL_STLP_NAMES_DTOR) && defined(_MSC_VER)
+006f9640	CSymbolMap	44	engine/CSymbolMap.h:42	NOT(#if defined(FABLE_RETAIL_STLP_NAMES_DTOR) && defined(_MSC_VER))
+006f9640	allocator	-	stlport/fable_containers.h:828	-
+006f9640	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+006f9640	allocator	-	libpk/DinkumwareVector.h:7	-
+006f9640	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+006f9640	pair	-	stlport/fable_containers.h:1908	-
+006f9640	input_iterator_tag	-	stlport/fable_containers.h:97	-
+006f9640	forward_iterator_tag	-	stlport/fable_containers.h:98	-
+006f9640	bidirectional_iterator_tag	-	stlport/fable_containers.h:99	-
+006f9640	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+006f9640	CEvent	8	engine/NAnimationEvents_CEvent.h:10	-
+006f9640	CSmallVector	-	engine/CNavNavigableLeafNode.h:60	#ifdef FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+006f9640	CSmallVector	-	engine/CBankFileEntryUpdateData.h:19	#ifdef FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL && #ifndef FABLE_CSMALLVECTOR_MINIMAL
+006f9640	CSmallVector	-	engine/CSmallVector.h:19	-
+006f9640	CSmallVector	-	candidates/nav_quad_tree_transition_points_compiled.h:8	#ifndef FABLETLC_NAV_QUAD_TREE_TRANSITION_POINTS_COMPILED_H
+006f9640	CKeyPairCompareLess	-	engine/CVectorMap.h:19	-
+006f9640	CKeyPairCompareLess	-	candidates/composed_texture_compiled.h:23	#ifndef FABLETLC_COMPOSED_TEXTURE_COMPILED_H
+006f9640	CFillEventNames	8	no header:	-
+006f9640	CFillEvents	8	no header:	-
+006f9640	CIsEventIndexEqualTo	4	no header:	-
+006f9640	CManager	256	engine/CManager.h:30	-
+006f9640	CManager	256	engine/NAnimationEvents_CManager.h:24	-
+006f9640	CManager	256	engine/NUISystem_CManager.h:17	-
+006f9640	CManager	256	engine/NHeroInformationScreens_CManager.h:20	-
+006f9720	CAnimationEventQuery_006f9720	-	no header:	-
+006f9790	C3DAnimationStats	48	engine/C3DAnimationStats.h:15	-
+006f9790	SCountBlock	-	no header:	-
+006f9790	CCountedPointer_C3DAnimationStats	-	no header:	-
+006f9790	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:47	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+006f9790	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:100	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
+006f9790	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:159	NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO)
+006f9790	CMeshDataBank	1272	engine/CMeshDataBank.h:100	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && #ifdef FABLE_RETAIL_CMESHDATABANK_CTOR
+006f9790	CMeshDataBank	1272	engine/CMeshDataBank.h:180	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_CTOR)
+006f9790	CMeshDataBank	1272	engine/CMeshDataBank.h:189	NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_BASES)
+006f9790	CAnimationBank	-	no header:	-
+006f9790	CManager	256	engine/CManager.h:30	-
+006f9790	CManager	256	engine/NAnimationEvents_CManager.h:24	-
+006f9790	CManager	256	engine/NUISystem_CManager.h:17	-
+006f9790	CManager	256	engine/NHeroInformationScreens_CManager.h:20	-
+00717f90	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00717f90	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00717f90	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+00717f90	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+00717f90	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00717f90	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00773c00	CTCShopKeeper	72	engine/CTCShopKeeper.h:23	-
+00773c00	CTBaseSingletonNoDefaultAlloc	-	engine/CTBaseSingletonNoDefaultAlloc.h:5	-
+00773c00	CPlayerGui	864	engine/CPlayerGui.h:88	#ifdef FABLE_RETAIL_CPLAYERGUI
+00773c00	CPlayerGui	864	engine/CPlayerGui.h:689	NOT(#ifdef FABLE_RETAIL_CPLAYERGUI)
+00773c00	CTCShop	100	engine/CTCShop.h:11	-
+00783380	CThingAICreatureInit	28	engine/CThingAICreatureInit.h:12	-
+00783380	CTCPlacement	-	no header:	-
+00783380	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+00783380	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+00783380	STCEntry	-	no header:	-
+00783380	CThing	168	engine/CThing.h:79	-
+00783380	CThing	168	engine/_quarantine/CThing.h:22	-
+00783380	CThingAICreature	528	engine/CThingAICreature.h:45	#ifdef FABLE_RETAIL_CTHINGAICREATURE
+00783380	CThingAICreature	528	engine/CThingAICreature.h:598	NOT(#ifdef FABLE_RETAIL_CTHINGAICREATURE)
+00783380	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00783380	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00783380	CTCBoastingCrowdControl	36	engine/CTCBoastingCrowdControl.h:10	-
+00783380	CThingCreatureBase	392	engine/CThingCreatureBase.h:52	#ifdef FABLE_RETAIL_CTHINGCREATUREBASE
+00783380	CThingCreatureBase	392	engine/CThingCreatureBase.h:909	NOT(#ifdef FABLE_RETAIL_CTHINGCREATUREBASE)
+007b9f60	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+007b9f60	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+007b9f60	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+007b9f60	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+007b9f60	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+007b9f60	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+007b9f60	CRetailVector	-	no header:	-
+007b9f60	iterator	-	stlport/fable_containers.h:871	#ifdef FABLE_RETAIL_ICON_REVERSE_ITERATOR_PASS29
+007b9f60	CTCTavernBar	36	engine/CTCTavernBar.h:11	-
+007f50b0	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+007f50b0	CRefCounted	-	no header:	-
+007f50b0	CRefVirtual	-	no header:	-
+007f50b0	CBuildingDef	-	no header:	-
+007f50b0	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+007f50b0	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+007f50b0	CThingBuilding	240	engine/CThingBuilding.h:18	-
+007f50b0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+007f50b0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+007f50b0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+007f50b0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+007f50b0	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+007f50b0	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+007f50b0	CBuildingList	-	no header:	-
+007f50b0	node	-	no header:	-
+007f50b0	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+007f50b0	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+007f50b0	CThing	168	engine/CThing.h:79	-
+007f50b0	CThing	168	engine/_quarantine/CThing.h:22	-
+007f50b0	CTCSoundAtmosphere	20	no header:	-
+007f50b0	CTCSoundAtmosphereVillage	28	no header:	-
+00856a20	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+00856a20	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+00856a20	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+00856a20	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+00856a20	CAnimManager_Calls	-	no header:	-
+00856a20	CThingCreatureBase_Calls	-	no header:	-
+00856a20	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00856a20	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00856a20	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+00856a20	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+00856a20	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00856a20	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00856a20	CAnimationEntry	16	engine/CAnimationEntry.h:42	-
+00856a20	CCombatActionBase	300	engine/CCombatActionBase.h:12	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)
+00856a20	CCombatActionBase	300	engine/CCombatActionBase.h:322	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+00856a20	CCombatActionBase	300	engine/CCombatActionBase.h:751	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && NOT(#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE)
+00856a20	CCombatActionBase	300	engine/_quarantine/CCombatActionBase.h:15	-
+00856a20	CThingCreatureBase	392	engine/CThingCreatureBase.h:52	#ifdef FABLE_RETAIL_CTHINGCREATUREBASE
+00856a20	CThingCreatureBase	392	engine/CThingCreatureBase.h:909	NOT(#ifdef FABLE_RETAIL_CTHINGCREATUREBASE)
+00858a20	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+00858a20	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+00858a20	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+00858a20	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+00858a20	CAnimEvent	-	no header:	-
+00858a20	CAnimEventVector	-	no header:	-
+00858a20	CManager	256	engine/CManager.h:30	-
+00858a20	CManager	256	engine/NAnimationEvents_CManager.h:24	-
+00858a20	CManager	256	engine/NUISystem_CManager.h:17	-
+00858a20	CManager	256	engine/NHeroInformationScreens_CManager.h:20	-
+00858a20	CThing	168	engine/CThing.h:79	-
+00858a20	CThing	168	engine/_quarantine/CThing.h:22	-
+00858a20	CAnimationEntry	16	engine/CAnimationEntry.h:42	-
+00858a20	CCombatActionBase	300	engine/CCombatActionBase.h:12	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)
+00858a20	CCombatActionBase	300	engine/CCombatActionBase.h:322	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+00858a20	CCombatActionBase	300	engine/CCombatActionBase.h:751	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && NOT(#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE)
+00858a20	CCombatActionBase	300	engine/_quarantine/CCombatActionBase.h:15	-
+00859a70	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+00859a70	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+00859a70	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+00859a70	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+00859a70	CAnimEvent	-	no header:	-
+00859a70	CAnimEventVector	-	no header:	-
+00859a70	CManager	256	engine/CManager.h:30	-
+00859a70	CManager	256	engine/NAnimationEvents_CManager.h:24	-
+00859a70	CManager	256	engine/NUISystem_CManager.h:17	-
+00859a70	CManager	256	engine/NHeroInformationScreens_CManager.h:20	-
+00859a70	CTCWeaponTrail	140	engine/CTCWeaponTrail.h:13	#if defined(_MSC_VER) && defined(FABLE_RETAIL_CTCWEAPONTRAIL_DTOR_NOVTABLE)
+00859a70	CTCWeaponTrail	140	engine/CTCWeaponTrail.h:15	NOT(#if defined(_MSC_VER) && defined(FABLE_RETAIL_CTCWEAPONTRAIL_DTOR_NOVTABLE))
+00859a70	CAnimationEntry	16	engine/CAnimationEntry.h:42	-
+00859a70	CCombatActionBase	300	engine/CCombatActionBase.h:12	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)
+00859a70	CCombatActionBase	300	engine/CCombatActionBase.h:322	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+00859a70	CCombatActionBase	300	engine/CCombatActionBase.h:751	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && NOT(#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE)
+00859a70	CCombatActionBase	300	engine/_quarantine/CCombatActionBase.h:15	-
+00859a70	CStrikeEvent	44	engine/CCombatActionBase.h:66	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE) && #ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+00859a70	CFindStrikeEventEnd	-	no header:	-
+00859a70	CStrikeEventNode	-	no header:	-
+00859a70	CStrikeEventList	-	no header:	-
+0085afd0	CTCCameraPointScriptedSpline	220	engine/CTCCameraPointScriptedSpline.h:25	-
+0085afd0	CThingFilter_IsValidCombatSpline	8	no header:	-
+0085b0d0	CThing	168	engine/CThing.h:79	-
+0085b0d0	CThing	168	engine/_quarantine/CThing.h:22	-
+0085b0d0	CThingList	-	no header:	-
+0085b0d0	SNode	-	no header:	-
+0085b0d0	iterator	-	stlport/fable_containers.h:871	#ifdef FABLE_RETAIL_ICON_REVERSE_ITERATOR_PASS29
+0085b0d0	allocator	-	stlport/fable_containers.h:828	-
+0085b0d0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0085b0d0	allocator	-	libpk/DinkumwareVector.h:7	-
+0085b0d0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0085b0d0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0085b0d0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0085b0d0	_Vector_base	-	stlport/fable_containers.h:926	-
+0085b0d0	CUnprovenThingFilter_0085afd0	-	no header:	-
+0085b0d0	CThingSearchToolsMethods	-	no header:	-
+008686e0	EDamageAttribute	-	engine/EDamageAttribute.h:4	-
+008686e0	EObjectAugmentationType	-	engine/EObjectAugmentationType.h:7	-
+008686e0	pair	-	stlport/fable_containers.h:1908	-
+008686e0	less	-	stlport/fable_containers.h:2827	-
+008686e0	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+008686e0	_Rb_tree_node	-	stlport/fable_map.h:56	-
+008686e0	_Rb_global	-	stlport/fable_map.h:57	-
+008686e0	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008686e0	map	-	stlport/fable_map.h:1117	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008686e0	multimap	-	stlport/fable_map.h:1339	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008686e0	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+008686e0	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+008686e0	CCompareDefPointer	-	engine/CCompareDefPointer.h:6	-
+008686e0	CArmourDef	124	engine/CArmourDef.h:16	#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER)
+008686e0	CArmourDef	124	engine/CArmourDef.h:18	NOT(#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER))
+008686e0	CArmourDef	124	engine/_quarantine/CArmourDef.h:13	-
+008687a0	EDamageAttribute	-	engine/EDamageAttribute.h:4	-
+008687a0	EObjectAugmentationType	-	engine/EObjectAugmentationType.h:7	-
+008687a0	pair	-	stlport/fable_containers.h:1908	-
+008687a0	less	-	stlport/fable_containers.h:2827	-
+008687a0	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+008687a0	_Rb_tree_node	-	stlport/fable_map.h:56	-
+008687a0	_Rb_global	-	stlport/fable_map.h:57	-
+008687a0	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008687a0	map	-	stlport/fable_map.h:1117	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008687a0	multimap	-	stlport/fable_map.h:1339	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+008687a0	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+008687a0	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+008687a0	CCompareDefPointer	-	engine/CCompareDefPointer.h:6	-
+008687a0	CArmourDef	124	engine/CArmourDef.h:16	#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER)
+008687a0	CArmourDef	124	engine/CArmourDef.h:18	NOT(#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER))
+008687a0	CArmourDef	124	engine/_quarantine/CArmourDef.h:13	-
+00868a80	EDamageAttribute	-	engine/EDamageAttribute.h:4	-
+00868a80	EObjectAugmentationType	-	engine/EObjectAugmentationType.h:7	-
+00868a80	pair	-	stlport/fable_containers.h:1908	-
+00868a80	less	-	stlport/fable_containers.h:2827	-
+00868a80	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+00868a80	_Rb_tree_node	-	stlport/fable_map.h:56	-
+00868a80	_Rb_global	-	stlport/fable_map.h:57	-
+00868a80	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+00868a80	map	-	stlport/fable_map.h:1117	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+00868a80	multimap	-	stlport/fable_map.h:1339	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+00868a80	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00868a80	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00868a80	CCompareDefPointer	-	engine/CCompareDefPointer.h:6	-
+00868a80	CArmourDef	124	engine/CArmourDef.h:16	#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER)
+00868a80	CArmourDef	124	engine/CArmourDef.h:18	NOT(#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER))
+00868a80	CArmourDef	124	engine/_quarantine/CArmourDef.h:13	-
+0088b870	CAIStateGroupBaseCalls	-	no header:	-
+0088b870	CStateGroupEntry	-	no header:	-
+0088b870	CStateGroupVectorMap	-	no header:	-
+0088b870	CAIBrain_Methods	-	no header:	-
+0088b870	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0088b870	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0088b910	SKeyedRecord	-	no header:	-
+0088b910	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+0088b910	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+0088b910	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0088b910	CKeyedRecordOwner0088b910	-	no header:	-
+0088bac0	CBrainOutput	72	engine/campfire_types.h:50	-
+0088bac0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0088bac0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0088bac0	CStateGroupEntry	-	no header:	-
+0088bac0	CBrainUpdateZone	12	engine/CBrainUpdateZone.h:4	#ifdef FABLE_RETAIL_FLIGHT_PASS29
+0088bac0	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+0088bac0	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+0088bac0	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+0088bac0	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+0088bac0	CThingAICreatureCalls	-	no header:	-
+0088bac0	CAIBrain	176	engine/CAIBrain.h:43	-
+0088bcb0	CCharString	4	fable_string.h:734	-
+0088bcb0	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0088bcb0	CBrainOutput	72	engine/campfire_types.h:50	-
+0088bcb0	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+0088bcb0	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+0088bcb0	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+0088bcb0	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+0088bcb0	CThingAICreature	528	engine/CThingAICreature.h:45	#ifdef FABLE_RETAIL_CTHINGAICREATURE
+0088bcb0	CThingAICreature	528	engine/CThingAICreature.h:598	NOT(#ifdef FABLE_RETAIL_CTHINGAICREATURE)
+0088bcb0	CBrainUpdateZone	12	engine/CBrainUpdateZone.h:4	#ifdef FABLE_RETAIL_FLIGHT_PASS29
+0088bcb0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0088bcb0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0088bcb0	CAIBrain	176	engine/CAIBrain.h:43	-
+008d5970	CSoundPair	8	engine/CSoundMap.h:23	#ifdef FABLE_RETAIL_CSOUNDMAP && NOT(#ifdef FABLE_RETAIL_CSOUNDMAP_SHARED_CSOUNDPAIR)
+008d5970	CSoundPair	8	engine/CSoundPair.h:3	-
+008d5970	CBaseObjectPointer	8	engine/CBaseObjectPointer.h:4	-
+008d5970	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+008d5970	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+008d5970	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+008d5970	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+008d5970	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+008d5970	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+008d5970	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+008d5970	CThing	168	engine/CThing.h:79	-
+008d5970	CThing	168	engine/_quarantine/CThing.h:22	-
+008d5970	CThingCreatureBase	392	engine/CThingCreatureBase.h:52	#ifdef FABLE_RETAIL_CTHINGCREATUREBASE
+008d5970	CThingCreatureBase	392	engine/CThingCreatureBase.h:909	NOT(#ifdef FABLE_RETAIL_CTHINGCREATUREBASE)
+008d5970	CCreatureActionBase	180	engine/CCreatureActionBase.h:32	#ifdef FABLE_RETAIL_CCREATUREACTIONBASE
+008d5970	CCreatureActionBase	180	engine/CCreatureActionBase.h:472	NOT(#ifdef FABLE_RETAIL_CCREATUREACTIONBASE)
+008d5970	NativeCountedDef	-	no header:	-
+008d5970	VTable	-	no header:	-
+008d5970	DefPointer	-	no header:	-
+008d5970	CMeleeCombatAbilityDef	136	engine/CMeleeCombatAbilityDef.h:10	#ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_WEAPONABILITIES_PASS27
+008d5970	CMeleeCombatAbilityDef	136	engine/_quarantine/CMeleeCombatAbilityDef.h:13	-
+008d5970	CTCCarrying	52	engine/CTCCarrying.h:14	-
+008d5970	CCreatureAction_FireMissileTest	192	engine/CCreatureAction_FireMissileTest.h:9	-
+008f47e0	CPhysicsBody	-	no header:	-
+008f47e0	CThing	168	engine/CThing.h:79	-
+008f47e0	CThing	168	engine/_quarantine/CThing.h:22	-
+008f47e0	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:35	#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE)
+008f47e0	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:297	NOT(#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE))
+008f47e0	CTC4D	-	no header:	-
+008f47e0	CPlayer	564	engine/CPlayer.h:131	#ifdef FABLE_RETAIL_PLAYER
+008f47e0	CPlayer	564	engine/CPlayer.h:133	NOT(#ifdef FABLE_RETAIL_PLAYER)
+008f47e0	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+008f47e0	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+008f47e0	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+008f47e0	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+008f47e0	C3DVectorVector	-	no header:	-
+008f47e0	SCountBlock	-	no header:	-
+008f47e0	CCountedActionPointer	-	no header:	-
+008f47e0	CModeDragonFlying	152	engine/NCreatureMode_CModeDragonFlying.h:10	-
+008f47e0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+008f47e0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+008f47e0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+008f47e0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+008f47e0	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+008f47e0	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+008f47e0	CCombatActionBase	300	engine/CCombatActionBase.h:12	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)
+008f47e0	CCombatActionBase	300	engine/CCombatActionBase.h:322	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+008f47e0	CCombatActionBase	300	engine/CCombatActionBase.h:751	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && NOT(#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE)
+008f47e0	CCombatActionBase	300	engine/_quarantine/CCombatActionBase.h:15	-
+008f47e0	CCreatureAction_DragonTakeOffIntoFlying	364	engine/CCreatureAction_DragonTakeOffIntoFlying.h:25	#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_VIRTUAL_MODEL
+008f47e0	CCreatureAction_DragonTakeOffIntoFlying	364	engine/CCreatureAction_DragonTakeOffIntoFlying.h:85	NOT(#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_VIRTUAL_MODEL)
+008f47e0	CTCSolidToThing	28	engine/CTCSolidToThing.h:18	#ifdef FABLE_RETAIL_CTCSOLIDTOTHING
+008f4b00	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:24	#ifdef FABLE_RETAIL_CTCPHYSICSBASE
+008f4b00	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:453	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && #ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
+008f4b00	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:620	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS)
+008f4b00	CAnimSet	92	engine/CAnimSet.h:29	-
+008f4b00	CAnimationEntry	16	engine/CAnimationEntry.h:42	-
+008f4b00	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+008f4b00	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+008f4b00	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+008f4b00	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+008f4b00	C3DVectorVector	-	no header:	-
+008f4b00	SCountBlock	-	no header:	-
+008f4b00	CCountedActionPointer	-	no header:	-
+008f4b00	CModeDragonFlying	152	engine/NCreatureMode_CModeDragonFlying.h:10	-
+008f4b00	CCombatActionBase	300	engine/CCombatActionBase.h:12	#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)
+008f4b00	CCombatActionBase	300	engine/CCombatActionBase.h:322	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+008f4b00	CCombatActionBase	300	engine/CCombatActionBase.h:751	NOT(#if defined(FABLE_RETAIL_LEADER_INITIALISE) || defined(FABLE_RETAIL_KRAKEN_ROAR) || defined(FABLE_RETAIL_BRIAR_ROSE) || defined(FABLE_RETAIL_JACK_STAGE1_UPDATE)) && NOT(#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE)
+008f4b00	CCombatActionBase	300	engine/_quarantine/CCombatActionBase.h:15	-
+008f4b00	CCreatureAction_DragonFlyInto	368	no header:	-
+008fcf50	C008fcf50	-	no header:	-
+0090c2d0	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+0090c2d0	CThing	168	engine/CThing.h:79	-
+0090c2d0	CThing	168	engine/_quarantine/CThing.h:22	-
+0090c2d0	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:35	#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE)
+0090c2d0	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:297	NOT(#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE))
+0090c2d0	CRefCounted	-	no header:	-
+0090c2d0	CBuildingSimDefinition	-	no header:	-
+0090c2d0	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0090c2d0	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0090c2d0	CThingBuilding	240	engine/CThingBuilding.h:18	-
+0090c2d0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0090c2d0	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0090c2d0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0090c2d0	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0090c2d0	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0090c2d0	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0090c2d0	CTCPlayerBuilding	-	no header:	-
+0090c2d0	CTCShopSign	-	no header:	-
+0090c2d0	CTCBuildingGuarded	-	no header:	-
+0090c2d0	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+0090c2d0	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+0090c2d0	CTCVillageMember	32	engine/CTCVillageMember.h:27	-
+0090c2d0	CPlayer	564	engine/CPlayer.h:131	#ifdef FABLE_RETAIL_PLAYER
+0090c2d0	CPlayer	564	engine/CPlayer.h:133	NOT(#ifdef FABLE_RETAIL_PLAYER)
+0090c2d0	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+0090c2d0	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+0090c2d0	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+0090c2d0	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+0090c2d0	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+0090c2d0	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+0090c2d0	CAIBrain	176	engine/CAIBrain.h:43	-
+0090c2d0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0090c2d0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0090c2d0	CAIStateGroup_MinionGuardFollowPlayer	28	engine/CAIStateGroup_MinionGuardFollowPlayer.h:6	-
+00917a10	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:24	#ifdef FABLE_RETAIL_CTCPHYSICSBASE
+00917a10	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:453	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && #ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
+00917a10	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:620	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS)
+00917a10	CRefCounted	-	no header:	-
+00917a10	CSimBuildingDef	76	engine/CSimBuildingDef.h:6	#ifdef FABLE_RETAIL_CSIMBUILDINGDEF
+00917a10	CSimBuildingDef	76	engine/_quarantine/CSimBuildingDef.h:13	-
+00917a10	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00917a10	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00917a10	CThingBuilding	240	engine/CThingBuilding.h:18	-
+00917a10	CAIStateGroup_Clean	40	engine/CAIStateGroup_Clean.h:15	-
+00917a10	CAIStateGroup_Clean	40	engine/_quarantine/CAIStateGroup_Clean.h:12	-
+00927df0	CAIBrain	176	engine/CAIBrain.h:43	-
+00927df0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+00927df0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+00927df0	CBaseIntelligentPointerCtor	-	no header:	-
+00927df0	CIntelligentPointerThing	-	no header:	-
+00927df0	CTCShop	100	engine/CTCShop.h:11	-
+00927df0	CTCShopKeeper	72	engine/CTCShopKeeper.h:23	-
+00927df0	CAIStateGroup_SetupWares	-	engine/CAIStateGroup_SetupWares.h:5	-
+00927ea0	CTCShop	100	engine/CTCShop.h:11	-
+00927ea0	CTCShopKeeper	72	engine/CTCShopKeeper.h:23	-
+0093b740	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+0093b740	CThing	168	engine/CThing.h:79	-
+0093b740	CThing	168	engine/_quarantine/CThing.h:22	-
+0093b740	CTCEnemyTracker	-	no header:	-
+0093b740	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:18	#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+0093b740	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:231	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && #ifdef FABLE_RETAIL_CTCPERCEIVETHING
+0093b740	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:406	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING)
+0093b740	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+0093b740	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+0093b740	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+0093b740	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+0093b740	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0093b740	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0093b740	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0093b740	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0093b740	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0093b740	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0093b740	CAIBrain	176	engine/CAIBrain.h:43	-
+0093c4e0	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+0093c4e0	CVectorMap	-	engine/CVectorMap.h:35	-
+0093c4e0	CVectorMap	-	candidates/composed_texture_compiled.h:26	#ifndef FABLETLC_COMPOSED_TEXTURE_COMPILED_H
+0093c4e0	CThing	168	engine/CThing.h:79	-
+0093c4e0	CThing	168	engine/_quarantine/CThing.h:22	-
+0093c4e0	CTCPerceiveThingMethods	-	no header:	-
+0093c4e0	CTCTargetingAI	84	engine/CTCTargetingAI.h:8	#ifdef FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+0093c4e0	CTCTargetingAI	84	engine/CTCTargetingAI.h:57	NOT(#ifdef FABLE_RETAIL_CTCTARGETINGAI_ATTACK)
+0093c4e0	CAIStateGroup_StealthSeekEnemy_Adapter	-	no header:	-
+0093c6d0	CAIBrain	176	engine/CAIBrain.h:43	-
+0093c6d0	CBaseIntelligentPointerCtor	-	no header:	-
+0093c6d0	CIntelligentPointerThing	-	no header:	-
+0093c6d0	CSoundPair	8	engine/CSoundMap.h:23	#ifdef FABLE_RETAIL_CSOUNDMAP && NOT(#ifdef FABLE_RETAIL_CSOUNDMAP_SHARED_CSOUNDPAIR)
+0093c6d0	CSoundPair	8	engine/CSoundPair.h:3	-
+0093c6d0	CCreatureActionBase	180	engine/CCreatureActionBase.h:32	#ifdef FABLE_RETAIL_CCREATUREACTIONBASE
+0093c6d0	CCreatureActionBase	180	engine/CCreatureActionBase.h:472	NOT(#ifdef FABLE_RETAIL_CCREATUREACTIONBASE)
+0093c6d0	CCreatureAction_PlayAnimation	192	engine/CCreatureAction_PlayAnimation.h:6	#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+0093c6d0	CCreatureAction_PlayAnimation	192	engine/CCreatureAction_PlayAnimation.h:50	NOT(#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION)
+0093c6d0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:18	#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+0093c6d0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:231	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && #ifdef FABLE_RETAIL_CTCPERCEIVETHING
+0093c6d0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:406	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING)
+0093c6d0	CAIStateGroup_StealthSeekEnemy	40	engine/CAIStateGroup_StealthSeekEnemy.h:25	#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_VIRTUAL_MODEL
+0093c6d0	CAIStateGroup_StealthSeekEnemy	40	engine/CAIStateGroup_StealthSeekEnemy.h:67	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_VIRTUAL_MODEL)
+0093c7b0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:18	#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL
+0093c7b0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:231	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && #ifdef FABLE_RETAIL_CTCPERCEIVETHING
+0093c7b0	CTCPerceiveThing	88	engine/CTCPerceiveThing.h:406	NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING_SMELL) && NOT(#ifdef FABLE_RETAIL_CTCPERCEIVETHING)
+0093c7b0	CAIStateGroup_StealthSeekEnemy	40	engine/CAIStateGroup_StealthSeekEnemy.h:25	#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_VIRTUAL_MODEL
+0093c7b0	CAIStateGroup_StealthSeekEnemy	40	engine/CAIStateGroup_StealthSeekEnemy.h:67	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_VIRTUAL_MODEL)
+00946730	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946730	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946730	CAIBrain	176	engine/CAIBrain.h:43	-
+00946730	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+00946730	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+00946730	CMessageEventFilter_IsOfType	4	engine/CMessageEventFilters.h:29	#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS
+00946730	CMessageEventFilter_HasExtraData	4	no header:	-
+00946730	CMessageEventFilter_IsForThing	-	no header:	-
+00946730	CMessageEventFilter_IsOriginatedByThing	8	engine/CMessageEventFilters.h:86	#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS && #ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+00946730	CFilter_Bind2	-	engine/CFilter_Bind2.h:5	-
+00946730	CFilter_Bind3	-	engine/CFilter_Bind3.h:4	-
+00946730	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00946730	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00946730	CAIStateGroupBaseW	-	no header:	-
+00946730	CTCVillageMember	32	engine/CTCVillageMember.h:27	-
+00946730	CTCLight	76	engine/CTCLight.h:12	-
+00946730	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:36	#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+00946730	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:72	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL)
+00946850	CRightHandedSet	24	engine/CRightHandedSet.h:8	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
+00946850	CRightHandedSet	24	engine/CRightHandedSet.h:10	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && NOT(#ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29)
+00946850	CRightHandedSet	24	engine/CRightHandedSet.h:16	NOT(#ifndef FABLE_RETAIL_CRIGHTHANDEDSET)
+00946850	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+00946850	CThing	168	engine/CThing.h:79	-
+00946850	CThing	168	engine/_quarantine/CThing.h:22	-
+00946850	CThingCreatureBase	392	engine/CThingCreatureBase.h:52	#ifdef FABLE_RETAIL_CTHINGCREATUREBASE
+00946850	CThingCreatureBase	392	engine/CThingCreatureBase.h:909	NOT(#ifdef FABLE_RETAIL_CTHINGCREATUREBASE)
+00946850	CTCUserActionPointBase	60	engine/CTCUserActionPointBase.h:25	#ifdef FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+00946850	CTCUserActionPointBase	60	engine/CTCNamedUserActionPoints.h:34	#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
+00946850	CTCUserActionPointBase	60	engine/campfire_types.h:142	NOT(#ifdef FABLE_RETAIL_CBRAINOUTPUT_ONLY)
+00946850	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946850	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946850	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+00946850	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+00946850	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946850	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946850	CCreatureActionBase	180	engine/CCreatureActionBase.h:32	#ifdef FABLE_RETAIL_CCREATUREACTIONBASE
+00946850	CCreatureActionBase	180	engine/CCreatureActionBase.h:472	NOT(#ifdef FABLE_RETAIL_CCREATUREACTIONBASE)
+00946850	CCreatureAction_UseObject	236	engine/CCreatureAction_UseObject.h:7	#ifdef FABLE_RETAIL_CCREATUREACTION_USEOBJECT
+00946850	CCreatureAction_UseObject	236	engine/CCreatureAction_UseObject.h:58	NOT(#ifdef FABLE_RETAIL_CCREATUREACTION_USEOBJECT)
+00946850	CAIBrain	176	engine/CAIBrain.h:43	-
+00946850	EAIActionReturn	-	engine/fable_ai_action_enums.h:5	-
+00946850	EAIActionReturn	-	engine/EAIAction.h:4	-
+00946850	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+00946850	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+00946850	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:36	#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+00946850	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:72	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL)
+00946b50	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+00946b50	CThing	168	engine/CThing.h:79	-
+00946b50	CThing	168	engine/_quarantine/CThing.h:22	-
+00946b50	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946b50	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946b50	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+00946b50	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+00946b50	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946b50	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946b50	CAIBrain	176	engine/CAIBrain.h:43	-
+00946b50	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+00946b50	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+00946b50	CRefCounted	-	no header:	-
+00946b50	CMaterialDef	180	engine/CMaterialDef.h:8	-
+00946b50	CMaterialDef	180	engine/_quarantine/CMaterialDef.h:13	-
+00946b50	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00946b50	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00946b50	CThingBuilding	240	engine/CThingBuilding.h:18	-
+00946b50	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:36	#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+00946b50	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:72	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL)
+00946b50	CAIStateGroup_LightHomeCandleV	-	no header:	-
+00946c60	ETCInterfaceType	-	engine/ETCInterfaceType.h:4	-
+00946c60	CThing	168	engine/CThing.h:79	-
+00946c60	CThing	168	engine/_quarantine/CThing.h:22	-
+00946c60	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946c60	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946c60	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+00946c60	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+00946c60	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00946c60	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00946c60	CTCUserActionPointBase	60	engine/CTCUserActionPointBase.h:25	#ifdef FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+00946c60	CTCUserActionPointBase	60	engine/CTCNamedUserActionPoints.h:34	#ifdef FABLE_RETAIL_CTCNAMEDUSERACTIONPOINTS
+00946c60	CTCUserActionPointBase	60	engine/campfire_types.h:142	NOT(#ifdef FABLE_RETAIL_CBRAINOUTPUT_ONLY)
+00946c60	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:36	#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+00946c60	CAIStateGroup_LightHomeCandle	28	engine/CAIStateGroup_LightHomeCandle.h:72	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL)
+00946c60	CIsCandleNeedingChanging	4	no header:	-
+0094feb0	CAIBrain	176	engine/CAIBrain.h:43	-
+0094feb0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0094feb0	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0094feb0	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:19	#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY
+0094feb0	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:76	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY) && #ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON
+0094feb0	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:200	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY) && NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON)
+0094feb0	CRightHandedSet	24	engine/CRightHandedSet.h:8	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
+0094feb0	CRightHandedSet	24	engine/CRightHandedSet.h:10	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && NOT(#ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29)
+0094feb0	CRightHandedSet	24	engine/CRightHandedSet.h:16	NOT(#ifndef FABLE_RETAIL_CRIGHTHANDEDSET)
+0094feb0	CDragonPhysics	-	no header:	-
+0094feb0	CDragonThing	-	no header:	-
+0094feb0	CDragonPointer	-	no header:	-
+0094feb0	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+0094feb0	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+0094feb0	DragonMethods	-	no header:	-
+00950c30	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00950c30	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00950c30	CAIBrain	176	engine/CAIBrain.h:43	-
+00950c30	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+00950c30	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+00950c30	CMessageEventFilter_IsOfType	4	engine/CMessageEventFilters.h:29	#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS
+00950c30	CMessageEventFilter_HasExtraData	4	no header:	-
+00950c30	CMessageEventFilter_IsForThing	-	no header:	-
+00950c30	CMessageEventFilter_IsOriginatedByThing	8	engine/CMessageEventFilters.h:86	#ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS && #ifdef FABLE_RETAIL_CMESSAGEEVENTFILTERS_PAYMENT
+00950c30	CFilter_Bind2	-	engine/CFilter_Bind2.h:5	-
+00950c30	CFilter_Bind3	-	engine/CFilter_Bind3.h:4	-
+00950c30	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00950c30	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00950c30	CAIStateGroupBaseW	-	no header:	-
+00950c30	SCountBlock	-	no header:	-
+00950c30	CCountedActionPointer	-	no header:	-
+00950c30	CModeDragonFlying	152	engine/NCreatureMode_CModeDragonFlying.h:10	-
+00950c30	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:19	#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY
+00950c30	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:76	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY) && #ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON
+00950c30	CAIStateGroup_JackDragon	320	engine/CAIStateGroup_JackDragon.h:200	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_MEMBERS_ONLY) && NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON)
+00969470	CRightHandedSet	24	engine/CRightHandedSet.h:8	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
+00969470	CRightHandedSet	24	engine/CRightHandedSet.h:10	#ifndef FABLE_RETAIL_CRIGHTHANDEDSET && NOT(#ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29)
+00969470	CRightHandedSet	24	engine/CRightHandedSet.h:16	NOT(#ifndef FABLE_RETAIL_CRIGHTHANDEDSET)
+00969470	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:29	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+00969470	CBaseIntelligentPointer	8	engine/CIntelligentPointer.h:246	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+00969470	CCreatureActionBase	180	engine/CCreatureActionBase.h:32	#ifdef FABLE_RETAIL_CCREATUREACTIONBASE
+00969470	CCreatureActionBase	180	engine/CCreatureActionBase.h:472	NOT(#ifdef FABLE_RETAIL_CCREATUREACTIONBASE)
+00969470	CCreatureAction_PlayIntoLoopOutOfAnimation	208	engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h:29	NOT(#ifndef FABLE_RETAIL_CCREATUREACTIONBASE)
+00969470	CCreatureAction_PlayIntoLoopOutOfAnimation	208	engine/_quarantine/CCreatureAction_PlayIntoLoopOutOfAnimation.h:15	-
+00969470	CAIBrain	176	engine/CAIBrain.h:43	-
+00969470	CTCShop	100	engine/CTCShop.h:11	-
+00969470	CTCShopKeeper	72	engine/CTCShopKeeper.h:23	-
+00969470	CTCVillageMember	32	engine/CTCVillageMember.h:27	-
+00969470	CTCScratch23	-	no header:	-
+00969470	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:24	#ifdef FABLE_RETAIL_CTCPHYSICSBASE
+00969470	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:453	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && #ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS
+00969470	CTCPhysicsBase	64	engine/CTCPhysicsBase.h:620	NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE) && NOT(#ifdef FABLE_RETAIL_CTCPHYSICSBASE_VIRTUALS)
+00969470	CThingBuildingModel	-	no header:	-
+00969470	CThingPos	-	no header:	-
+00969470	CIntelligentPointerObject	-	no header:	-
+00969470	CTCTavernBar	36	engine/CTCTavernBar.h:11	-
+00969470	CAIStateGroup_TavernKeeper	104	engine/CAIStateGroup_TavernKeeper.h:10	#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER
+00969470	CAIStateGroup_TavernKeeper	104	engine/CAIStateGroup_TavernKeeper.h:72	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER) && #ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_VIRTUAL_MODEL
+00969470	CAIStateGroup_TavernKeeper	104	engine/CAIStateGroup_TavernKeeper.h:143	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER) && NOT(#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_VIRTUAL_MODEL)
+00969470	CThingBuilding	240	engine/CThingBuilding.h:18	-
+00a36df0	C3DAnimationStats	48	engine/C3DAnimationStats.h:15	-
+00a36df0	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:47	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+00a36df0	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:100	#ifdef FABLE_RETAIL_C3DANIMATIONINFO && NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
+00a36df0	C3DAnimationInfo	40	engine/C3DAnimationInfo.h:159	NOT(#ifdef FABLE_RETAIL_C3DANIMATIONINFO)
+00a36df0	CMeshDataBank	1272	engine/CMeshDataBank.h:100	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && #ifdef FABLE_RETAIL_CMESHDATABANK_CTOR
+00a36df0	CMeshDataBank	1272	engine/CMeshDataBank.h:180	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_CTOR)
+00a36df0	CMeshDataBank	1272	engine/CMeshDataBank.h:189	NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_BASES)
+00a36df0	C3DAnimationBank	-	no header:	-
+00a36df0	SAnimationRecord	-	no header:	-
+00a36df0	CAnimationPlayer	-	no header:	-
+00a36df0	SAnimationHolder	-	no header:	-
+00a36df0	SAnimationRef	-	no header:	-
+00a36df0	SAnimationSource	-	no header:	-
+00a36df0	C3DMeshObject	120	engine/C3DMeshObject.h:17	-
+00ae37d0	C3DVertexBlend2	8	engine/C3DVertexBlend2.h:6	-
+00ae37d0	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00ae37d0	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00ae37d0	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00ae37d0	C3DGroup2	20	engine/C3DGroup2.h:14	#ifdef FABLE_RETAIL_C3DGROUP2
+00ae37d0	CParticleProgram	368	engine/CParticleProgram.h:52	#ifdef FABLE_RETAIL_CPARTICLEPROGRAM
+00ae37d0	CParticleProgram	368	engine/CParticleProgram.h:219	NOT(#ifdef FABLE_RETAIL_CPARTICLEPROGRAM)
+00ae7530	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00ae7530	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00ae7530	pair	-	stlport/fable_containers.h:1908	-
+00ae7530	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00ae7530	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00ae7530	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00ae7530	C3DGroup2	20	engine/C3DGroup2.h:14	#ifdef FABLE_RETAIL_C3DGROUP2
+00ae81f0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00ae81f0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00ae81f0	allocator	-	stlport/fable_containers.h:828	-
+00ae81f0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00ae81f0	allocator	-	libpk/DinkumwareVector.h:7	-
+00ae81f0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00ae81f0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00ae81f0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00ae81f0	_Vector_base	-	stlport/fable_containers.h:926	-
+00ae81f0	vector	-	stlport/fable_containers.h:991	-
+00ae81f0	C3DVertexBlend2	8	engine/C3DVertexBlend2.h:6	-
+00ae81f0	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00ae81f0	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00ae81f0	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00ae81f0	C3DGroup2	20	engine/C3DGroup2.h:14	#ifdef FABLE_RETAIL_C3DGROUP2
+00ae83d0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00ae83d0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00ae83d0	allocator	-	stlport/fable_containers.h:828	-
+00ae83d0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00ae83d0	allocator	-	libpk/DinkumwareVector.h:7	-
+00ae83d0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00ae83d0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00ae83d0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00ae83d0	_Vector_base	-	stlport/fable_containers.h:926	-
+00ae83d0	vector	-	stlport/fable_containers.h:991	-
+00ae83d0	C3DVertexBlend2	8	engine/C3DVertexBlend2.h:6	-
+00ae83d0	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00ae83d0	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00ae83d0	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00ae83d0	C3DGroup2	20	engine/C3DGroup2.h:14	#ifdef FABLE_RETAIL_C3DGROUP2
+00ae8490	CArrayVertexBlend2	-	no header:	-
+00ae8490	C3DGroup2	20	engine/C3DGroup2.h:14	#ifdef FABLE_RETAIL_C3DGROUP2
+00ae8490	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00ae8490	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00ae8490	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00ae8490	CArrayGroup2	-	no header:	-
+00b54100	C4DVector	16	engine/C4DVector.h:15	-
+00b54100	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00b54100	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00b54100	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00b54100	CShaderConstantRange	12	engine/CShaderConstantRange.h:7	-
+00b54100	CVertexShaderConstantLayout	336	engine/CVertexShaderConstantLayout.h:16	#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+00b54100	CVertexShaderConstantLayout	336	engine/CVertexShaderConstantLayout.h:155	NOT(#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT)
+00b54100	CShaderRenderManager	1040	fable_shader_render_manager.h:28	-
+00b54100	CShaderRenderManager	1040	engine/CShaderRenderManager.h:75	#ifdef FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+00b54100	CShaderRenderManager	1040	engine/CShaderRenderManager.h:472	NOT(#ifdef FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER)
+00b54100	CEngineWeatherSettingsView	-	no header:	-
+00b54100	CEngineWeatherRendererMethods	-	no header:	-
+00b54210	C4DVector	16	engine/C4DVector.h:15	-
+00b54210	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00b54210	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00b54210	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00b54210	CShaderConstantRange	12	engine/CShaderConstantRange.h:7	-
+00b54210	CVertexShaderConstantLayout	336	engine/CVertexShaderConstantLayout.h:16	#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT
+00b54210	CVertexShaderConstantLayout	336	engine/CVertexShaderConstantLayout.h:155	NOT(#ifdef FABLE_RETAIL_CVERTEXSHADERCONSTANTLAYOUT)
+00b54210	CShaderRenderManager	1040	fable_shader_render_manager.h:28	-
+00b54210	CShaderRenderManager	1040	engine/CShaderRenderManager.h:75	#ifdef FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER
+00b54210	CShaderRenderManager	1040	engine/CShaderRenderManager.h:472	NOT(#ifdef FABLE_RETAIL_PASS22_SHADER_ORIGINAL_METHOD_ORDER)
+00b54210	CEngineWeatherSettingsView	-	no header:	-
+00b54210	CEngineWeatherRendererMethods	-	no header:	-

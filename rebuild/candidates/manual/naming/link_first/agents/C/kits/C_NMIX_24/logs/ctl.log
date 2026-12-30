@@ -1,0 +1,336 @@
+0043e060 5 of 5 errors noticed 1 s
+00512410 NOT CAUGHT at +5 mov dword ptr [esp + 0xc], 0, store taken out
+00512410 NOT CAUGHT at +70 mov dword ptr [esp + 0xc], 0, store taken out
+00512410 NOT CAUGHT at +e8 mov dword ptr [esp + 0x18], 0, store taken out
+00512410 NOT CAUGHT at +9 mov dword ptr [esp + 0xc], 0, constant
+00512410 NOT CAUGHT at +ec mov dword ptr [esp + 0x18], 0, constant
+00512410 29 of 34 errors noticed 6 s
+0056ad40 NOT CAUGHT at +ea mov dword ptr [esp + 0x18], ebp, store taken out
+0056ad40 NOT CAUGHT at +12c je turned round
+0056ad40 NOT CAUGHT at +280 mov dword ptr [esp + 0x1c], 0, store taken out
+0056ad40 NOT CAUGHT at +2c5 je turned round
+0056ad40 NOT CAUGHT at +bdd mov dword ptr [eax], esi, store taken out
+0056ad40 NOT CAUGHT at +cdf mov dword ptr [esp + 0x108], esi, store taken out
+0056ad40 NOT CAUGHT at +e0c je turned round
+0056ad40 NOT CAUGHT at +e20 je turned round
+0056ad40 NOT CAUGHT at +f3a je turned round
+0056ad40 NOT CAUGHT at +fce mov dword ptr [esp + 0x20], esi, store taken out
+0056ad40 NOT CAUGHT at +5 and esp, 0xfffffff8, constant
+0056ad40 NOT CAUGHT at +366 push 0x10, constant
+0056ad40 NOT CAUGHT at +b8f push 0xc, constant
+0056ad40 109 of 122 errors noticed 17 s
+0056d130 12 of 12 errors noticed 3 s
+0065d795 1 of 1 errors noticed 0 s
+0065e133 1 of 1 errors noticed 1 s
+0065f056 21 of 21 errors noticed 1 s
+0065f317 NOT CAUGHT at +2 push 0x10, constant
+0065f317 2 of 3 errors noticed 0 s
+0065fcca 8 of 8 errors noticed 1 s
+006604d1 1 of 1 errors noticed 1 s
+00692380 2 of 2 errors noticed 1 s
+006923a0 5 of 5 errors noticed 2 s
+006f9130 17 of 17 errors noticed 3 s
+006f9640 NOT CAUGHT at +16 mov dword ptr [esp + 0x18], ebp, store taken out
+006f9640 15 of 16 errors noticed 1 s
+006f9720 3 of 3 errors noticed 0 s
+006f9790 11 of 11 errors noticed 1 s
+00717f90 1 of 1 errors noticed 0 s
+00773c00 NOT CAUGHT at +57 mov esi, dword ptr [esi + 4], displacement, 1 byte
+00773c00 NOT CAUGHT at +5e cmp dword ptr [eax], 0x90, constant
+00773c00 19 of 21 errors noticed 2 s
+007b9f60 8 of 8 errors noticed 1 s
+007f50b0 NOT CAUGHT at +88 mov dword ptr [esp + 0xc], 0, store taken out
+007f50b0 NOT CAUGHT at +34 cmp dword ptr [eax], 0x22, constant
+007f50b0 21 of 23 errors noticed 6 s
+00856a20 20 of 20 errors noticed 3 s
+00858a20 NOT CAUGHT at +220 mov dword ptr [esi + 0xc8], eax, store taken out
+00858a20 NOT CAUGHT at +22e mov dword ptr [esi + 0xc4], edx, store taken out
+00858a20 NOT CAUGHT at +23a mov dword ptr [esi + 0xd0], ecx, store taken out
+00858a20 NOT CAUGHT at +240 mov dword ptr [esi + 0xd4], edx, store taken out
+00858a20 NOT CAUGHT at +253 mov dword ptr [esi + 0xcc], eax, store taken out
+00858a20 NOT CAUGHT at +286 je turned round
+00858a20 42 of 48 errors noticed 23 s
+0088a5e0 NOT CAUGHT at +12 shr eax, 0x1f, constant
+0088a5e0 5 of 6 errors noticed 1 s
+0088aa30 NOT CAUGHT at +10 mov dword ptr [esp + 8], eax, store taken out
+0088aa30 2 of 3 errors noticed 1 s
+0088b870 10 of 10 errors noticed 1 s
+0088b910 NOT CAUGHT at +1e shr eax, 0x1f, constant
+0088b910 NOT CAUGHT at +51 shr eax, 0x1f, constant
+0088b910 10 of 12 errors noticed 1 s
+0088bac0 21 of 21 errors noticed 2 s
+0088bcb0 61 of 61 errors noticed 6 s
+008d5970 NOT CAUGHT at +a2 mov edi, dword ptr [edi + 4], displacement, 1 byte
+008d5970 24 of 25 errors noticed 2 s
+008f47e0 31 of 31 errors noticed 3 s
+008fcf50 3 of 3 errors noticed 0 s
+0090c2d0 NOT CAUGHT at +4 mov dword ptr [esp + 0xc], 0, store taken out
+0090c2d0 NOT CAUGHT at +1b2 mov dword ptr [esp + 0x14], 0, store taken out
+0090c2d0 NOT CAUGHT at +8 mov dword ptr [esp + 0xc], 0, constant
+0090c2d0 NOT CAUGHT at +cd mov esi, dword ptr [esi + 4], displacement, 1 byte
+0090c2d0 NOT CAUGHT at +229 mov esi, dword ptr [esi + 4], displacement, 1 byte
+0090c2d0 51 of 56 errors noticed 8 s
+00917a10 22 of 22 errors noticed 4 s
+00927df0 NOT CAUGHT at +31 cmp dword ptr [eax], 0x90, constant
+00927df0 23 of 24 errors noticed 2 s
+00927ea0 NOT CAUGHT at +2a mov esi, dword ptr [esi + 4], displacement, 1 byte
+00927ea0 NOT CAUGHT at +31 cmp dword ptr [eax], 0x90, constant
+00927ea0 15 of 17 errors noticed 1 s
+0093b740 NOT CAUGHT at +9f mov edi, dword ptr [edi + 4], displacement, 1 byte
+0093b740 28 of 29 errors noticed 4 s
+0093c4e0 NOT CAUGHT at +9f mov esi, dword ptr [esi + 4], displacement, 1 byte
+0093c4e0 24 of 25 errors noticed 2 s
+0093c6d0 17 of 17 errors noticed 1 s
+0093c7b0 NOT CAUGHT at +f lea ecx, [ecx], displacement, 1 byte
+0093c7b0 18 of 19 errors noticed 1 s
+00946730 NOT CAUGHT at +2a mov esi, dword ptr [esi + 4], displacement, 1 byte
+00946730 NOT CAUGHT at +6e mov esi, dword ptr [esi + 4], displacement, 1 byte
+00946730 20 of 22 errors noticed 4 s
+00946850 NOT CAUGHT at +2e mov byte ptr [esp + 0x13], cl, store taken out
+00946850 NOT CAUGHT at +4d mov edi, dword ptr [edi + 4], displacement, 1 byte
+00946850 40 of 42 errors noticed 15 s
+00946b50 25 of 25 errors noticed 3 s
+00946c60 NOT CAUGHT at +9e mov esi, dword ptr [esi + 4], displacement, 1 byte
+00946c60 23 of 24 errors noticed 2 s
+0094feb0 32 of 32 errors noticed 3 s
+00950c30 22 of 22 errors noticed 4 s
+00969470 NOT CAUGHT at +5 and esp, 0xfffffff8, constant
+00969470 NOT CAUGHT at +118 test dword ptr [eax + 0x34], 0x2000000, constant
+00969470 NOT CAUGHT at +14f lea ecx, [ecx], displacement, 1 byte
+00969470 40 of 43 errors noticed 4 s
+009b4a20 NOT CAUGHT at +1e push 1, constant
+009b4a20 8 of 9 errors noticed 13 s
+00a36df0 11 of 11 errors noticed 2 s
+00a868c0 51 of 51 errors noticed 12 s
+00ae37d0 NOT CAUGHT at +29 je turned round
+00ae37d0 NOT CAUGHT at +4f je turned round
+00ae37d0 NOT CAUGHT at +5 and esp, 0xfffffff8, constant
+00ae37d0 26 of 29 errors noticed 9 s
+00ae3920 NOT CAUGHT at +e4 je turned round
+00ae3920 NOT CAUGHT at +f7 jne turned round
+00ae3920 NOT CAUGHT at +fb je turned round
+00ae3920 NOT CAUGHT at +a mov eax, dword ptr [ebx + 4], displacement, 1 byte
+00ae3920 NOT CAUGHT at +12 sar eax, 4, constant
+00ae3920 NOT CAUGHT at +df lea ecx, [ecx], displacement, 1 byte
+00ae3920 25 of 31 errors noticed 2 s
+00ae7530 8 of 8 errors noticed 1 s
+00ae81f0 NOT CAUGHT at +2f shl eax, 4, constant
+00ae81f0 NOT CAUGHT at +56 cmp edx, 1, constant
+00ae81f0 19 of 21 errors noticed 3 s
+00ae83d0 NOT CAUGHT at +61 shl edx, 4, constant
+00ae83d0 23 of 24 errors noticed 4 s
+00ae8490 1 of 1 errors noticed 5 s
+00b54100 21 of 21 errors noticed 2 s
+00b54210 21 of 21 errors noticed 1 s
+00f3b970 NOT CAUGHT at +df je turned round
+00f3b970 NOT CAUGHT at +5f lea ecx, [ecx], displacement, 1 byte
+00f3b970 NOT CAUGHT at +95 push 1, constant
+00f3b970 25 of 28 errors noticed 9 s
+00f3ba70 NOT CAUGHT at +2a jne turned round
+00f3ba70 NOT CAUGHT at +53 mov byte ptr [esp + 0x64], 0, store taken out
+00f3ba70 NOT CAUGHT at +204 mov byte ptr [eax + ecx], 1, store taken out
+00f3ba70 NOT CAUGHT at +290 je turned round
+00f3ba70 NOT CAUGHT at +333 je turned round
+00f3ba70 NOT CAUGHT at +344 je turned round
+00f3ba70 NOT CAUGHT at +24 shr esi, 0x1f, constant
+00f3ba70 61 of 68 errors noticed 15 s
+00f3cf50 NOT CAUGHT at +60 mov byte ptr [esp + 0x1f], 0, store taken out
+00f3cf50 NOT CAUGHT at +90 mov dword ptr [esp + 0x28], 0xc0000000, store taken out
+00f3cf50 NOT CAUGHT at +e3 je turned round
+00f3cf50 NOT CAUGHT at +115 mov byte ptr [esp + 0x13], 0, store taken out
+00f3cf50 NOT CAUGHT at +11e mov dword ptr [edi + 4], edx, store taken out
+00f3cf50 NOT CAUGHT at +23f mov dword ptr [esp + 0x18], ecx, store taken out
+00f3cf50 NOT CAUGHT at +272 je turned round
+00f3cf50 NOT CAUGHT at +283 je turned round
+00f3cf50 NOT CAUGHT at +294 je turned round
+00f3cf50 NOT CAUGHT at +58 shr eax, 0x1f, constant
+00f3cf50 40 of 50 errors noticed 10 s
+00f3d200 NOT CAUGHT at +36 mov dword ptr [esp + 0x14], ecx, store taken out
+00f3d200 NOT CAUGHT at +3a mov dword ptr [esp + 0x18], esi, store taken out
+00f3d200 NOT CAUGHT at +3e jbe turned round
+00f3d200 NOT CAUGHT at +55 mov byte ptr [esp + 0x13], 0, store taken out
+00f3d200 NOT CAUGHT at +5f mov dword ptr [esp + 0x24], eax, store taken out
+00f3d200 NOT CAUGHT at +90 mov dword ptr [esp + 0x1c], 0xc0000000, store taken out
+00f3d200 NOT CAUGHT at +9e mov dword ptr [esp + 0x30], ecx, store taken out
+00f3d200 NOT CAUGHT at +cf jl turned round
+00f3d200 NOT CAUGHT at +d2 mov dword ptr [ebp + edi*4], eax, store taken out
+00f3d200 NOT CAUGHT at +d6 mov dword ptr [esp + 0x14], eax, store taken out
+00f3d200 NOT CAUGHT at +da mov byte ptr [edi + ebx], 1, store taken out
+00f3d200 NOT CAUGHT at +f2 jb turned round
+00f3d200 NOT CAUGHT at +fa je turned round
+00f3d200 NOT CAUGHT at +107 je turned round
+00f3d200 NOT CAUGHT at +f mov edi, dword ptr [edx + 4], displacement, 1 byte
+00f3d200 NOT CAUGHT at +52 lea esi, [edi + 1], displacement, 1 byte
+00f3d200 NOT CAUGHT at +59 mov byte ptr [esp + 0x13], 0, constant
+00f3d200 NOT CAUGHT at +8d sar eax, 2, constant
+00f3d200 NOT CAUGHT at +94 mov dword ptr [esp + 0x1c], 0xc0000000, constant
+00f3d200 NOT CAUGHT at +ce cmp esi, 0x10, constant
+00f3d200 NOT CAUGHT at +dd mov byte ptr [edi + ebx], 1, constant
+00f3d200 NOT CAUGHT at +e2 mov edi, dword ptr [edx + 4], displacement, 1 byte
+00f3d200 10 of 32 errors noticed 10 s
+00f3d830 NOT CAUGHT at +25 mov dword ptr [esp + 0x24], ebx, store taken out
+00f3d830 NOT CAUGHT at +40 je turned round
+00f3d830 NOT CAUGHT at +f1 je turned round
+00f3d830 NOT CAUGHT at +fe je turned round
+00f3d830 NOT CAUGHT at +127 je turned round
+00f3d830 NOT CAUGHT at +134 je turned round
+00f3d830 NOT CAUGHT at +b7 sar edi, 2, constant
+00f3d830 18 of 25 errors noticed 2 s
+00f3d980 NOT CAUGHT at +36 mov dword ptr [esp + 0x40], 0xffffffff, store taken out
+00f3d980 NOT CAUGHT at +51 jne turned round
+00f3d980 NOT CAUGHT at +73 mov dword ptr [esp + 0x3c], 0xffff, store taken out
+00f3d980 NOT CAUGHT at +8e jne turned round
+00f3d980 NOT CAUGHT at +b0 mov dword ptr [esp + 0x3c], 0xffff, store taken out
+00f3d980 NOT CAUGHT at +fc mov dword ptr [esp + 0x68], eax, store taken out
+00f3d980 NOT CAUGHT at +100 mov dword ptr [esp + 0x94], ebp, store taken out
+00f3d980 NOT CAUGHT at +1d7 mov dword ptr [esp + 0x2c], edx, store taken out
+00f3d980 NOT CAUGHT at +21a mov dword ptr [eax + ebx*4], edx, store taken out
+00f3d980 NOT CAUGHT at +225 je turned round
+00f3d980 NOT CAUGHT at +227 mov word ptr [esi], bx, store taken out
+00f3d980 NOT CAUGHT at +29c je turned round
+00f3d980 NOT CAUGHT at +2dd mov dword ptr [esp + 0x1c], ecx, store taken out
+00f3d980 NOT CAUGHT at +445 mov dword ptr [esp + 0x64], ebx, store taken out
+00f3d980 NOT CAUGHT at +682 mov dword ptr [esp + 0x80], 1, store taken out
+00f3d980 NOT CAUGHT at +698 jb turned round
+00f3d980 NOT CAUGHT at +722 je turned round
+00f3d980 NOT CAUGHT at +72f je turned round
+00f3d980 NOT CAUGHT at +764 je turned round
+00f3d980 NOT CAUGHT at +779 je turned round
+00f3d980 NOT CAUGHT at +78a je turned round
+00f3d980 NOT CAUGHT at +89 mov eax, dword ptr [edi + 4], displacement, 1 byte
+00f3d980 111 of 133 errors noticed 34 s
+00f3e120 NOT CAUGHT at +28 mov dword ptr [esp + 0x24], ebx, store taken out
+00f3e120 NOT CAUGHT at +1a1 mov dword ptr [esp + 0x7c], ebp, store taken out
+00f3e120 NOT CAUGHT at +1b3 mov dword ptr [esp + 0x88], ebp, store taken out
+00f3e120 NOT CAUGHT at +1f1 mov dword ptr [esp + 0x6c], ebp, store taken out
+00f3e120 NOT CAUGHT at +244 je turned round
+00f3e120 NOT CAUGHT at +25b je turned round
+00f3e120 NOT CAUGHT at +264 je turned round
+00f3e120 NOT CAUGHT at +278 je turned round
+00f3e120 NOT CAUGHT at +289 je turned round
+00f3e120 NOT CAUGHT at +29a je turned round
+00f3e120 NOT CAUGHT at +2d1 je turned round
+00f3e120 NOT CAUGHT at +2e6 je turned round
+00f3e120 NOT CAUGHT at +2ec je turned round
+00f3e120 NOT CAUGHT at +2fc jne turned round
+00f3e120 NOT CAUGHT at +304 je turned round
+00f3e120 NOT CAUGHT at +319 je turned round
+00f3e120 NOT CAUGHT at +32a je turned round
+00f3e120 NOT CAUGHT at +3b1 mov dword ptr [esp + 0x70], ebp, store taken out
+00f3e120 NOT CAUGHT at +3c0 mov dword ptr [esp + 0x88], ebp, store taken out
+00f3e120 NOT CAUGHT at +3de mov dword ptr [esp + 0x7c], ebp, store taken out
+00f3e120 NOT CAUGHT at +454 je turned round
+00f3e120 NOT CAUGHT at +46b je turned round
+00f3e120 NOT CAUGHT at +474 je turned round
+00f3e120 NOT CAUGHT at +488 je turned round
+00f3e120 NOT CAUGHT at +499 je turned round
+00f3e120 NOT CAUGHT at +4aa je turned round
+00f3e120 NOT CAUGHT at +4dd je turned round
+00f3e120 NOT CAUGHT at +4f2 je turned round
+00f3e120 NOT CAUGHT at +4f8 je turned round
+00f3e120 NOT CAUGHT at +508 jne turned round
+00f3e120 NOT CAUGHT at +510 je turned round
+00f3e120 NOT CAUGHT at +525 je turned round
+00f3e120 NOT CAUGHT at +536 je turned round
+00f3e120 NOT CAUGHT at +5f test esi, 0xfffffffc, constant
+00f3e120 NOT CAUGHT at +b2 sar edx, 2, constant
+00f3e120 NOT CAUGHT at +ed cmp eax, 3, constant
+00f3e120 NOT CAUGHT at +46f lea ecx, [ecx], displacement, 1 byte
+00f3e120 77 of 114 errors noticed 54 s
+00f3ea50 NOT CAUGHT at +f mov dword ptr [esp + 0x80], ecx, store taken out
+00f3ea50 NOT CAUGHT at +69 jne turned round
+00f3ea50 NOT CAUGHT at +91 jne turned round
+00f3ea50 NOT CAUGHT at +15b mov dword ptr [esp + 0x3c], ebx, store taken out
+00f3ea50 NOT CAUGHT at +1e9 mov dword ptr [esp + 0xd4], ebx, store taken out
+00f3ea50 NOT CAUGHT at +1fe mov dword ptr [esp + 0xf8], ebx, store taken out
+00f3ea50 NOT CAUGHT at +250 mov dword ptr [esp + 0x74], ebx, store taken out
+00f3ea50 NOT CAUGHT at +27a mov dword ptr [esp + 0x64], ebx, store taken out
+00f3ea50 NOT CAUGHT at +282 mov byte ptr [esp + 0x9c], 0, store taken out
+00f3ea50 NOT CAUGHT at +2e5 mov dword ptr [esp + 0x5c], ecx, store taken out
+00f3ea50 NOT CAUGHT at +2ee mov byte ptr [esp + 0x1f], 1, store taken out
+00f3ea50 NOT CAUGHT at +2f8 mov byte ptr [esp + 0x8c], 1, store taken out
+00f3ea50 NOT CAUGHT at +335 mov dword ptr [esp + 0xbc], ebx, store taken out
+00f3ea50 NOT CAUGHT at +34a mov dword ptr [esp + 0xec], ebx, store taken out
+00f3ea50 NOT CAUGHT at +35f mov dword ptr [esp + 0x88], ebx, store taken out
+00f3ea50 NOT CAUGHT at +4eb mov dword ptr [esp + 0x18], eax, store taken out
+00f3ea50 NOT CAUGHT at +515 jne turned round
+00f3ea50 NOT CAUGHT at +542 je turned round
+00f3ea50 NOT CAUGHT at +58a mov dword ptr [esp + 0x18], 1, store taken out
+00f3ea50 NOT CAUGHT at +59a jb turned round
+00f3ea50 NOT CAUGHT at +5e3 je turned round
+00f3ea50 NOT CAUGHT at +606 je turned round
+00f3ea50 NOT CAUGHT at +62a mov dword ptr [esp + 0x18], 1, store taken out
+00f3ea50 NOT CAUGHT at +632 mov dword ptr [esp + 0x20], eax, store taken out
+00f3ea50 NOT CAUGHT at +63a jb turned round
+00f3ea50 NOT CAUGHT at +682 je turned round
+00f3ea50 NOT CAUGHT at +6cf je turned round
+00f3ea50 NOT CAUGHT at +6de je turned round
+00f3ea50 NOT CAUGHT at +6eb je turned round
+00f3ea50 NOT CAUGHT at +6fc je turned round
+00f3ea50 NOT CAUGHT at +70d je turned round
+00f3ea50 NOT CAUGHT at +72a je turned round
+00f3ea50 NOT CAUGHT at +734 je turned round
+00f3ea50 NOT CAUGHT at +74b jne turned round
+00f3ea50 NOT CAUGHT at +74f je turned round
+00f3ea50 NOT CAUGHT at +763 je turned round
+00f3ea50 NOT CAUGHT at +777 je turned round
+00f3ea50 NOT CAUGHT at +78e je turned round
+00f3ea50 NOT CAUGHT at +794 je turned round
+00f3ea50 NOT CAUGHT at +7a8 jne turned round
+00f3ea50 NOT CAUGHT at +7ac je turned round
+00f3ea50 NOT CAUGHT at +7c1 je turned round
+00f3ea50 NOT CAUGHT at +7c7 je turned round
+00f3ea50 NOT CAUGHT at +7d7 jne turned round
+00f3ea50 NOT CAUGHT at +7df je turned round
+00f3ea50 NOT CAUGHT at +7f4 je turned round
+00f3ea50 NOT CAUGHT at +805 je turned round
+00f3ea50 NOT CAUGHT at +841 mov dword ptr [esp + 0x18], eax, store taken out
+00f3ea50 NOT CAUGHT at +845 jle turned round
+00f3ea50 NOT CAUGHT at +862 mov byte ptr [esp + 0x12], 0, store taken out
+00f3ea50 NOT CAUGHT at +86c mov dword ptr [esp + 0x44], edi, store taken out
+00f3ea50 NOT CAUGHT at +89b jne turned round
+00f3ea50 NOT CAUGHT at +89d mov byte ptr [eax], 1, store taken out
+00f3ea50 NOT CAUGHT at +8a7 jl turned round
+00f3ea50 NOT CAUGHT at +8ab je turned round
+00f3ea50 NOT CAUGHT at +8c8 je turned round
+00f3ea50 NOT CAUGHT at +8d4 je turned round
+00f3ea50 NOT CAUGHT at +8e4 jne turned round
+00f3ea50 NOT CAUGHT at +8e8 je turned round
+00f3ea50 NOT CAUGHT at +905 je turned round
+00f3ea50 NOT CAUGHT at +90b je turned round
+00f3ea50 NOT CAUGHT at +91b jne turned round
+00f3ea50 NOT CAUGHT at +920 je turned round
+00f3ea50 NOT CAUGHT at +934 je turned round
+00f3ea50 NOT CAUGHT at +2f2 mov byte ptr [esp + 0x1f], 1, constant
+00f3ea50 NOT CAUGHT at +439 push 1, constant
+00f3ea50 NOT CAUGHT at +589 cmp eax, 1, constant
+00f3ea50 112 of 179 errors noticed 36 s
+00f3f3a0 NOT CAUGHT at +b mov dword ptr [esp + 8], ecx, store taken out
+00f3f3a0 NOT CAUGHT at +4b jne turned round
+00f3f3a0 NOT CAUGHT at +6c mov dword ptr [edi + 4], eax, store taken out
+00f3f3a0 NOT CAUGHT at +a3 mov dword ptr [esp + 0x1c], ecx, store taken out
+00f3f3a0 NOT CAUGHT at +1d6 je turned round
+00f3f3a0 NOT CAUGHT at +1e7 je turned round
+00f3f3a0 NOT CAUGHT at +2b mov ecx, dword ptr [esi + 4], displacement, 1 byte
+00f3f3a0 NOT CAUGHT at +9a shr eax, 0x1f, constant
+00f3f3a0 NOT CAUGHT at +e3 shr eax, 0x1f, constant
+00f3f3a0 NOT CAUGHT at +136 shr eax, 0x1f, constant
+00f3f3a0 25 of 35 errors noticed 3 s
+00f3f5a0 NOT CAUGHT at +9 mov dword ptr [esp + 8], ecx, store taken out
+00f3f5a0 NOT CAUGHT at +77 mov dword ptr [esp + 0x24], edx, store taken out
+00f3f5a0 NOT CAUGHT at +83 mov dword ptr [esp + 0x30], edx, store taken out
+00f3f5a0 NOT CAUGHT at +c3 je turned round
+00f3f5a0 NOT CAUGHT at +d0 je turned round
+00f3f5a0 NOT CAUGHT at +e4 je turned round
+00f3f5a0 NOT CAUGHT at +4a push 1, constant
+00f3f5a0 NOT CAUGHT at +ac lea ebx, [ebx], displacement, 4 byte
+00f3f5a0 20 of 28 errors noticed 7 s
+00f3f820 6 of 6 errors noticed 14 s
+00f3f890 NOT CAUGHT at +1e shr eax, 0x1f, constant
+00f3f890 NOT CAUGHT at +3d shl eax, 2, constant
+00f3f890 NOT CAUGHT at +64 cmp edx, 1, constant
+00f3f890 15 of 18 errors noticed 3 s
+00ae80f0 NOT CAUGHT at +4b mov dword ptr [esp + 0x18], 0, store taken out
+00ae80f0 NOT CAUGHT at +4f mov dword ptr [esp + 0x18], 0, constant
+00ae80f0 19 of 21 errors noticed 2 s
+70 rows, 1673 of 1938 errors noticed
