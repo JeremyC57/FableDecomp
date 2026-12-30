@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+rewitness	??E_Rb_tree_iterator@@QAEAAU0@XZ	0059299d	0055e7f0	respell_batch: 0x0055E7F0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640	005b406d	respell_batch C_NR402_1: every binder of this spelling is respelt (005b3d7a,005b406d,005b425b,005b43a2,00706640)
+delete	?Successor@@YAPAUSNode@@PAU1@@Z	004292c0	005be3b1	respell_batch C_NR402_1: every binder of this spelling is respelt (005be3b1,005be62c,0065a28f,0065a686)
+delete	?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	004618c9	respell_batch C_NR402_1: every binder of this spelling is respelt (004618c9)
+delete	?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z	005baae3	005b43a2	respell_batch C_NR402_1: every binder of this spelling is respelt (005b43a2)
+delete	?g_emptyWideString@@3PAGA	0129a8e0	0099b070	respell_batch C_NR402_1: every binder of this spelling is respelt (0099b070)
+rewitness	_Helper	004292c0	00429cfb	respell_batch C_NR402_1: the witness is respelt; 1 binders remain
+delete	_RegionExitTextHelper	004292c0	0057f564	respell_batch C_NR402_1: every binder of this spelling is respelt (0057f564,005ba723,005d81b9)
+delete	_g_emptyWideStringData	0129a8e0	0099bdb0	respell_batch C_NR402_1: every binder of this spelling is respelt (0099bdb0)
+delete	_helper_4292c0	004292c0	00cd2410	respell_batch C_NR402_1: every binder of this spelling is respelt (00cd2410)
+delete	_sub	004292c0	005925ca	respell_batch C_NR402_1: every binder of this spelling is respelt (005925ca,005925db,0059299d,005929df,0059aa21,005ba50e,005ba539)
+add	?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z	004615fb	004615fb	respell_batch C_NR402_1: the PDB spelling, bound by 004615fb
+add	??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ	0059299d	0059299d	respell_batch C_NR402_1: the PDB spelling, bound by 0059299d
+add	?erase@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEPAU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@PAU32@@Z	005baae3	005b43a2	respell_batch C_NR402_1: the PDB spelling, bound by 005b43a2
+add	?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@PAVCTCQuestCard@@@Z	005be3b1	005be3b1	respell_batch C_NR402_1: the PDB spelling, bound by 005be3b1
+add	?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	005be62c	005be62c	respell_batch C_NR402_1: the PDB spelling, bound by 005be62c
+add	?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z	009cd140	009cd140	respell_batch C_NR402_1: the PDB spelling, bound by 009cd140

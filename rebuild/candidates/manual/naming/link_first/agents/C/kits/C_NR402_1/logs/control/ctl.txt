@@ -1,0 +1,344 @@
+004293f2 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+004293f2 | return this; } | return this + 1; }
+004293f2 | this->p = std:: | (this + 1)->p = std::
+00429403 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00429403 | return this; } | return this + 1; }
+00429403 | this->p = std:: | (this + 1)->p = std::
+004295fa | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+004295fa | return this; } | return this + 1; }
+004295fa | this->p = std:: | (this + 1)->p = std::
+00429db7 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00429db7 | return this; } | return this + 1; }
+00429db7 | this->p = std:: | (this + 1)->p = std::
+00578dda | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00578dda | return this; } | return this + 1; }
+00578dda | this->p = std:: | (this + 1)->p = std::
+00578e22 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00578e22 | return this; } | return this + 1; }
+00578e22 | this->p = std:: | (this + 1)->p = std::
+00578e39 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00578e39 | return this; } | return this + 1; }
+00578e39 | this->p = std:: | (this + 1)->p = std::
+0057f1f6 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+0057f1f6 | return this; } | return this + 1; }
+0057f1f6 | this->p = std:: | (this + 1)->p = std::
+0057f425 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+0057f425 | return this; } | return this + 1; }
+0057f425 | this->p = std:: | (this + 1)->p = std::
+0057f564 | **)out = old; | **)out = node;
+0057f564 | *(std::_Rb_tree_node_base**)out = old; | 
+0057f564 | **)self; | **)((int*)self + 1);
+0057f564 | _M_increment(old) | _M_increment(*(std::_Rb_tree_node_base**)out)
+005925ca | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+005925ca | return this; } | return this + 1; }
+005925ca | this->f0 = std:: | (this + 1)->f0 = std::
+005925db | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+005925db | return this; } | return this + 1; }
+005925db | this->f0 = std:: | (this + 1)->f0 = std::
+005929df | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+005929df | return this; } | return this + 1; }
+005929df | this->f0 = std:: | (this + 1)->f0 = std::
+0059aa21 | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+0059aa21 | return this; } | return this + 1; }
+0059aa21 | this->f0 = std:: | (this + 1)->f0 = std::
+005ba1cc | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005ba1cc | return this; } | return this + 1; }
+005ba1cc | this->p = std:: | (this + 1)->p = std::
+005ba3e4 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005ba3e4 | return this; } | return this + 1; }
+005ba3e4 | this->p = std:: | (this + 1)->p = std::
+005ba50e | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+005ba50e | return this; } | return this + 1; }
+005ba50e | this->f0 = std:: | (this + 1)->f0 = std::
+005ba539 | _M_increment(this->f0) | _M_increment(this->f0->_M_parent)
+005ba539 | return this; } | return this + 1; }
+005ba539 | this->f0 = std:: | (this + 1)->f0 = std::
+005ba723 | **)out = old; | **)out = node;
+005ba723 | *(std::_Rb_tree_node_base**)out = old; | 
+005ba723 | **)self; | **)((int*)self + 1);
+005ba723 | _M_increment(old) | _M_increment(*(std::_Rb_tree_node_base**)out)
+005c0822 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005c0822 | return this; } | return this + 1; }
+005c0822 | this->p = std:: | (this + 1)->p = std::
+005cbf2e | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005cbf2e | return this; } | return this + 1; }
+005cbf2e | this->p = std:: | (this + 1)->p = std::
+005d80f3 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005d80f3 | return this; } | return this + 1; }
+005d80f3 | this->p = std:: | (this + 1)->p = std::
+005d81b9 | **)out = old; | **)out = node;
+005d81b9 | *(std::_Rb_tree_node_base**)out = old; | 
+005d81b9 | **)self; | **)((int*)self + 1);
+005d81b9 | _M_increment(old) | _M_increment(*(std::_Rb_tree_node_base**)out)
+005d82bd | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005d82bd | return this; } | return this + 1; }
+005d82bd | this->p = std:: | (this + 1)->p = std::
+005f7aa6 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+005f7aa6 | return this; } | return this + 1; }
+005f7aa6 | this->p = std:: | (this + 1)->p = std::
+00cd2247 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00cd2247 | return this; } | return this + 1; }
+00cd2247 | this->p = std:: | (this + 1)->p = std::
+00cd2290 | _M_increment(this->p) | _M_increment(this->p->_M_parent)
+00cd2290 | return this; } | return this + 1; }
+00cd2290 | this->p = std:: | (this + 1)->p = std::
+0059299d @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right; |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_left;
+0059299d @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            if(node->_M_left!=0)
+0059299d @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            if(node==parent->_M_right)
+0059299d @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            if(node->_M_right!=parent)  |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            
+00cd2410 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right; |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_left;
+00cd2410 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            if(node->_M_left!=0)
+00cd2410 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            if(node==parent->_M_right)
+00cd2410 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            if(node->_M_right!=parent)  |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            
+004293f2 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right; |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_left;
+004293f2 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            if(node->_M_left!=0)
+004293f2 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            if(node==parent->_M_right)
+004293f2 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            if(node->_M_right!=parent)  |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            
+0057f564 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right; |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_left;
+0057f564 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            if(node->_M_left!=0)
+0057f564 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            if(node==parent->_M_right)
+0057f564 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            if(node->_M_right!=parent)  |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) {node=parent;parent=parent->_M_parent;}\n            
+004618c9 @engine/CPersistTraits.h | os.WriteSLONG(m.size()); | 
+004618c9 @engine/CPersistTraits.h | m.size() | m.size()+1
+004618c9 @engine/CPersistTraits.h | ktraits.TransferBinaryOut(os,it->first); | 
+004618c9 @engine/CPersistTraits.h | vtraits.TransferBinaryOut(os,it->second); | 
+004618c9 @engine/CPersistTraits.h | it->second | m.begin()->second
+004618c9 @engine/CPersistTraits.h | it=m.begin() | it=++m.begin()
+004618c9 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right; |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_left;
+004618c9 @stlport/fable_map.h |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            while(node==parent->_M_right) |  _M_increment(_Rb_tree_node_base* node) {\n        if(node->_M_right!=0) {\n            node=node->_M_right;\n            while(node->_M_left!=0) node=node->_M_left;\n        } else {\n            _Rb_tree_node_base* parent=node->_M_parent;\n            if(node==parent->_M_right)
+005b3d7a | modifiers->RemoveAllAppearanceModifiers(APPEARANCE_CLOTHING); | 
+005b3d7a | (APPEARANCE_CLOTHING) | ((EHeroAttachableAppearanceModifierType)1)
+005b3d7a | suit_def_index, &def | suit_def_index + 1, &def
+005b3d7a | def->GetSubDef(&suit); | def->GetSubDef(&suit); def->GetSubDef(&suit);
+005b3d7a | SuitParts.begin() | SuitParts.end()
+005b3d7a | (*it).second) > 0 | (*it).second) >= 0
+005b3d7a | (*it).second) > 0 | (*it).second) == 1
+005b3d7a | (*it).second) > 0 | (*it).second) != 0
+005b3d7a | GetNumberOfItemsOfTypeInInventory((*it).second) | GetNumberOfItemsOfTypeInInventory((*it).first)
+005b3d7a | Replace((*it).second); | Replace((*it).first);
+005b3d7a |         modifiers->UploadChangesToGraphics(); | 
+005b3d7a | if (thing.GetTC(&modifiers)) | thing.GetTC(&modifiers);
+005be62c | CreateFromCharString("") | CreateFromCharString(" ")
+005be62c | == QUEST_PREREQUISITE_RENOWN | != QUEST_PREREQUISITE_RENOWN
+005be62c | if ((*it).first == QUEST_PREREQUISITE_RENOWN) { | {
+005be62c | "TEXT_GUI_MENU_RENOWN" | "TEXT_GUI_MENU_RENOWNS"
+005be62c | GFIntToWideString((*it).second) | GFIntToWideString((*it).first)
+005be62c |  && stats) | )
+005be62c | stats->GetRenownLevel() | stats->GetRenownLevel() + 1
+005be62c | L")\\n\\n" | L")\\n"
+005be62c | GetTC(&stats) && stats | GetTC(&stats) && !stats
+005be62c | return result; | return CWideString::CreateFromCharString("");
+005be62c | CWideString(L"(") | CWideString(L"")
+005be3b1 | CreateFromCharString("") | CreateFromCharString(" ")
+005be3b1 | == QUEST_PREREQUISITE_RENOWN | != QUEST_PREREQUISITE_RENOWN
+005be3b1 | if ((*it).first == QUEST_PREREQUISITE_RENOWN) { | {
+005be3b1 | "TEXT_GUI_MENU_RENOWN" | "TEXT_GUI_MENU_RENOWNS"
+005be3b1 | GFIntToWideString((*it).second) | GFIntToWideString((*it).first)
+005be3b1 |  && stats) | )
+005be3b1 | stats->GetRenownLevel() | stats->GetRenownLevel() + 1
+005be3b1 | L")\\n\\n" | L")\\n"
+005be3b1 | GetTC(&stats) && stats | GetTC(&stats) && !stats
+005be3b1 | return result; | return CWideString::CreateFromCharString("");
+005be3b1 | CWideString(L"(") | CWideString(L"")
+005be62c | if (!pquest_def->Prerequisites.empty()) { | {
+005be62c | "TEXT_GUI_MENU_PREREQUISITES" | "TEXT_GUI_MENU_PREREQUISITE"
+005be62c | + L":"; | + L"";
+005be62c | "TEXT_GUI_MENU_RENOWN") + L":" | "TEXT_GUI_MENU_RENOWN") + L": "
+005be62c | CDefPointer<const CQuestCardDef> pquest_def)\n{ | CDefPointer<const CQuestCardDef> pquest_def)\n{ new CDefPointer<const CQuestCardDef>(pquest_def);
+005be3b1 | "TEXT_GUI_MENU_CURRENT_LEVEL" | "TEXT_GUI_MENU_LEVEL"
+005be3b1 | L": " | L":"
+005be3b1 | CWideString(L" ") | CWideString(L"")
+0065a28f | def.IsNull() \|\|  | 
+0065a28f |  \|\| !def->UseCrimes | 
+0065a28f | !def->UseCrimes | def->UseCrimes
+0065a28f | return 0.0f; | return 1.0f;
+0065a28f | long life = 1; | long life = 0;
+0065a28f | long longest = 0; | long longest = -100000;
+0065a28f | if (hero) { | {
+0065a28f | PlayersCrimes.begin() | PlayersCrimes.end()
+0065a28f |             if (deed) { |             {
+0065a28f | effects->KnowledgeLifeInSeconds * PeekComponent().GetConstantFPS() | effects->KnowledgeLifeInSeconds
+0065a28f | GetFramePlayerLastSeenByGuard() | deed->FrameHappened
+0065a28f |  + knowledge -  |  - 
+0065a28f | - GetWorld().GetFrame() | 
+0065a28f | left >= longest | left <= longest
+0065a28f | life = knowledge; | 
+0065a28f | longest = left; | 
+0065a28f | (float)longest / life | (float)(longest / life)
+0065a686 | LastFrameApologised != 0 &&  | 
+0065a686 | < 450 | <= 450
+0065a686 | < 450 | < 449
+0065a686 | \n        return false; | \n        return true;
+0065a686 | if (hero) { | {
+0065a686 | PlayersCrimes.begin() | PlayersCrimes.end()
+0065a686 |             if (deed) { |             {
+0065a686 | !deed_log->PeekPDeedEffectsDef(deed->DeedType)->CanApologise \|\|  | 
+0065a686 | !deed_log->Peek | deed_log->Peek
+0065a686 |  \|\| now - deed->FrameHappened > CMainGameComponent::GetConstantFPS() * seconds | 
+0065a686 | FrameHappened >  | FrameHappened >= 
+0065a686 | GetConstantFPS() * seconds | GetConstantFPS() + seconds
+0065a686 | now - deed->FrameHappened | deed->FrameHappened - now
+0065a686 |     return true;\n} |     return false;\n}
+006e75c0 | if (active) { | {
+006e75c0 | !IsInMovieSequence() &&  | 
+006e75c0 |  && !IsInCutscene() | 
+006e75c0 | GetConstantFPS() == 0 | GetConstantFPS() != 0
+006e75c0 | if (CWorld::GetFrame() % CMainGameComponent::GetConstantFPS() == 0) { | {
+006e75c0 | % CMainGameComponent::GetConstantFPS() | % 30
+006e75c0 | ScriptTimers.begin() | ScriptTimers.end()
+006e75c0 | it->second > 0 | it->second >= 0
+006e75c0 | it->second > 0 | it->second != 0
+006e75c0 | --it->second; | ++it->second;
+006e75c0 | --it->second; | it->second -= 2;
+0099b070 | !PStringData ? &NullChar | !PStringData ? L"q"
+0099b070 | return pos - GetAsCharArray(); | return pos - GetAsCharArray() + 1;
+0099b070 | return -1; | return 0;
+0099b070 | if (pos)\n         | if (pos && ch)\n        
+0099b070 | wcschr(GetAsCharArray(), ch) | wcschr(GetAsCharArray(), (char)ch)
+0099b070 | wcschr(GetAsCharArray(), ch) | wcsrchr(GetAsCharArray(), ch)
+0099bdb0 |     ++NoStrings;\n} | ;\n}
+0099bdb0 | !PStringData ? &NullChar | !PStringData ? L"zzz"
+0099bdb0 | no_chars == -1 ? | no_chars == -2 ?
+0099bdb0 |  && *string | 
+0099bdb0 | AllocStringData(string, length) | AllocStringData(string, -1)
+0099bdb0 | GetAsCharArray() + start | GetAsCharArray()
+0099bdb0 | end - start | end
+0099bdb0 | return sub_string; | return *this;
+009ccef0 | .GetAsLowerCase() | 
+009ccef0 | range.first; it | range.second; it
+009ccef0 | type == -1 \|\|  | 
+009ccef0 |  \|\| GetEntryDataType(index) == (unsigned long)type | 
+009ccef0 | excludeUnassigned &&  | 
+009ccef0 | symbol.FindCharPos('[') == -1 &&  | 
+009ccef0 |  && !symbol.StartsWith("UNASSIGNED") | 
+009ccef0 | if (!skip) | if (skip)
+009ccef0 | indices.push_back(index); | indices.push_back(type);
+009ccef0 | indices.push_back(index); | { indices.push_back(index); break; }
+009ccef0 | it != range.second | false
+009ccef0 | if (Symbols.empty()) | if (false)
+009ccef0 | Symbols.begin() + index | Symbols.begin() + index + 1
+009cc1d0 | if (Symbols.empty()) | if (false)
+009cc1d0 | Symbols.begin() + index | Symbols.begin() + index + 1
+009cc1d0 | "(Unknown)", -1 | "(Unknown)", 0
+009cc1d0 | g("(Unknown)" | g("Unknown"
+009ccef0 @engine/CBankFile.h | PackedDataType[index - 1] | PackedDataType[index]
+009ccef0 @engine/CBankFile.h | if (PackedDataType.GetSize()) | if (!PackedDataType.GetSize())
+009cd140 | filename += extension; | 
+009cd140 | filename, -1, false | filename, -1, true
+009cd140 | filename, -1, false | filename, 1, false
+009cd140 | FindIndicesByFilename(filename, | FindIndicesByFilename(pathname,
+009cd140 | unsigned long i = 0; | unsigned long i = 1;
+009cd140 | i < count | i + 1 < count
+009cd140 | EqualsCaseInsensitive(pathname) | EqualsCaseInsensitive(filename)
+009cd140 | Filenames.Start-> | Filenames.Start[1].
+009cd140 | return index; | return i;
+009cd140 | return 0; | return count;
+00706640 | AppearanceModifiers[type].clear(); | 
+00706640 | AppearanceModifiers[type] | AppearanceModifiers[0]
+00706640 | AppearanceModifiers[type].clear(); | AppearanceModifiers.clear();
+00706640 |     Changed = true;\n | 
+00706640 | Changed = true; | RecreatePrimitives = true;
+00706640 | Changed = true; | Changed = !Changed;
+00706640 | PeekWorld().GetFrame() | PeekWorld().GetFrame() + 1
+00706640 |     FrameLastChanged = PeekWorld().GetFrame();\n | 
+005b406d | modifiers->RemoveAllAppearanceModifiers(APPEARANCE_CLOTHING); | 
+005b406d | (APPEARANCE_CLOTHING) | (APPEARANCE_HORN)
+005b406d | CurrentClothingSelected.begin() | CurrentClothingSelected.end()
+005b406d | it->second > 0 | it->second >= 0
+005b406d | it->second > 0 | it->second != 0
+005b406d | it->second > 0 | it->second > 1
+005b406d | Replace(it->second) | Replace(it->first)
+005b406d | if (thing.GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers)) | thing.GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers);
+005b406d | TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS | (ETCInterfaceType)3
+005b425b | if (!PMannequin)\n        return; | 
+005b425b | !ParentThing->GetTC | ParentThing->GetTC
+005b425b | !PMannequin->GetTC | PMannequin->GetTC
+005b425b | PMannequin->GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &mannequinModifiers) | ParentThing->GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &mannequinModifiers)
+005b425b | heroModifiers->Get | mannequinModifiers->Get
+005b425b | (worn, APPEARANCE_CLOTHING) | (worn, APPEARANCE_HAIR)
+005b425b | mannequinModifiers->RemoveAllAppearanceModifiers(APPEARANCE_CLOTHING); | 
+005b425b | Modifiers(APPEARANCE_CLOTHING) | Modifiers(APPEARANCE_HORN)
+005b425b | mannequinModifiers->RemoveAll | heroModifiers->RemoveAll
+005b425b | node = worn.begin() | node = ++worn.begin()
+005b425b | node != worn.end(); ++node | node != worn.end(); node = worn.end()
+005b425b | Replace(*node) | Replace(*node + 1)
+005b43a2 | GetDef(item, &itemDef) | GetDef(item + 1, &itemDef)
+005b43a2 | (worn, APPEARANCE_CLOTHING) | (worn, APPEARANCE_HAIR)
+005b43a2 | if (wornModifier->IsRemoveable) | if (!wornModifier->IsRemoveable)
+005b43a2 | modifiers->RemoveAppearanceModifier(*node); | ;
+005b43a2 | keptParts.push_back(wornModifier->SuitPart); | ;
+005b43a2 | GetNumberOfItemsOfTypeInInventory(part->second) > 0 | true
+005b43a2 | part->second) > 0 | part->second) >= 0
+005b43a2 | kept == keptParts.end() | kept != keptParts.end()
+005b43a2 | Replace(part->second) | Replace(part->first)
+005b43a2 | suitPart = clothing->SuitPart; | ;
+005b43a2 | wornModifier->SuitPart == suitPart | wornModifier->SuitPart != suitPart
+005b43a2 | it = worn.erase(it); | ++it;
+005b43a2 | modifiers->RemoveAllAppearanceModifiers(APPEARANCE_CLOTHING); | 
+005b43a2 | Modifiers(APPEARANCE_CLOTHING) | Modifiers(APPEARANCE_HORN)
+005b43a2 | modifiers->AddAppearanceModifierWithReplace(item); | 
+005b43a2 | ParentThing == thing &&  | 
+005b43a2 |  && !clothing->IsRemoveable | 
+005b43a2 | ClothingMenuEntries.begin() | ClothingMenuEntries.end()
+005b43a2 | entry->first == clothing->SuitPart | entry->first != clothing->SuitPart
+005b43a2 | "PC_MENU_ENTRY_ARROW" | "PC_MENU_ENTRY_ARROWS"
+005b43a2 | CDeletion::UI_DELETE_THIS_INSTANCE | CDeletion::UI_DELETE_ALL_INSTANCES
+005b43a2 | arrow->SetDeletion(deletion); | 
+005b43a2 | entry->second->MakeUnavailableDynamically(); | 
+005b43a2 | entry = ClothingMenuEntries.erase(entry); | ++entry;
+005b43a2 |                 modifiers->AddAppearanceModifierWithReplace(*node); |                 ;
+00461660 @engine/CPersistContext.h | p)\n{\n    CheckCRC(""); | p)\n{\n    CheckCRC(""); CheckCRC("");
+00461660 @engine/CPersistContext.h | p)\n{\n    CheckCRC("") | p)\n{\n    CheckCRC("x")
+00461660 @engine/CPersistContext.h | p)\n{\n    CheckCRC("");\n    switch (Mode) {\n    case MODE_LOAD_BINARY | p)\n{\n    CheckCRC("");\n    switch (Mode) {\n    case MODE_LOAD_TEXT
+00461660 @engine/CPersistContext.h | p);\n        break;\n    case MODE_SAVE_BINARY | p);\n        break;\n    case MODE_CLEAR
+00461660 @engine/CPersistContext.h | GFSerialiseMapBinaryIn(*PLoadStream,map);\n        break; | GFSerialiseMapBinaryIn(*PLoadStream,map);
+00461660 @engine/CPersistContext.h | GFSerialiseMapBinaryIn(*PLoadStream,map); | GFSerialiseMapBinaryIn(*PLoadStream,map); CheckCRC("");
+00461660 @engine/CPersistContext.h | GFSerialiseMapBinaryOut(*PSaveStream,map); | GFSerialiseMapBinaryOut(*PSaveStream,map); CheckCRC("");
+00461894 @engine/CPersistContext.h | p)\n{\n    CheckCRC(""); | p)\n{\n    CheckCRC(""); CheckCRC("");
+00461894 @engine/CPersistContext.h | p)\n{\n    CheckCRC("") | p)\n{\n    CheckCRC("x")
+00461894 @engine/CPersistContext.h | p)\n{\n    CheckCRC("");\n    switch (Mode) {\n    case MODE_LOAD_BINARY | p)\n{\n    CheckCRC("");\n    switch (Mode) {\n    case MODE_LOAD_TEXT
+00461894 @engine/CPersistContext.h | p);\n        break;\n    case MODE_SAVE_BINARY | p);\n        break;\n    case MODE_CLEAR
+00461894 @engine/CPersistContext.h | GFSerialiseMapBinaryIn(*PLoadStream,map);\n        break; | GFSerialiseMapBinaryIn(*PLoadStream,map);
+00461894 @engine/CPersistContext.h | GFSerialiseMapBinaryIn(*PLoadStream,map); | GFSerialiseMapBinaryIn(*PLoadStream,map); CheckCRC("");
+00461894 @engine/CPersistContext.h | GFSerialiseMapBinaryOut(*PSaveStream,map); | GFSerialiseMapBinaryOut(*PSaveStream,map); CheckCRC("");
+00461695 @engine/CPersistTraits.h | os.WriteSLONG(m.size()); | 
+00461695 @engine/CPersistTraits.h | m.size() | m.size()+1
+00461695 @engine/CPersistTraits.h | ktraits.TransferBinaryOut(os,it->first); | 
+00461695 @engine/CPersistTraits.h | vtraits.TransferBinaryOut(os,it->second); | 
+00461695 @engine/CPersistTraits.h | it->second | m.begin()->second
+00461695 @engine/CPersistTraits.h | it=m.begin() | it=++m.begin()
+0099af00 | NullChar = 0; | NullChar = L'q';
+0099af00 |     return GetAsCharArray(); |     return 0;
+0099af00 | !PStringData ? &NullChar | !PStringData ? L""
+0099af00 | PStringData->PeekStringData(); | PStringData->PeekStringData() + 1;
+0099af10 | NullChar = 0; | NullChar = L'q';
+0099af10 | !PStringData ? &NullChar | !PStringData ? L""
+0099af10 | PStringData->PeekStringData(); | PStringData->PeekStringData() + 1;
+0099b070 | NullChar = 0; | NullChar = L'q';
+0099bdb0 | NullChar = 0; | NullChar = L'q';
+004615fb @engine/CArmourDef.h |     context.TransferMap(AugmentationResponse);\n | 
+004615fb @engine/CArmourDef.h | context.TransferMap(DamageTypeResponse); | 
+004615fb @engine/CArmourDef.h | context.TransferMap(ArmourThresholds); | 
+004615fb @engine/CArmourDef.h | (DamageTypeResponse) | (ArmourThresholds)
+004615fb @engine/CArmourDef.h | (AllHitsKnockdown) | (AllHitsNegated)
+004615fb @engine/CArmourDef.h | context.Transfer(AllHitsNegated); | 
+004615fb @engine/CArmourDef.h | context.Transfer(AllHitsCauseRecoil); | 
+004615fb @engine/CArmourDef.h | context.Transfer(DamageMaterial);\n    context.Transfer(BlockMaterial); | context.Transfer(BlockMaterial);\n    context.Transfer(DamageMaterial);
+004615fb @engine/CArmourDef.h | context.Transfer(BlockMaterial); | 
+00458573 | {\n} | {\n    AllHitsKnockdown = false;\n}
+00458573 | {\n} | {\n    BlockMaterial = 0;\n}
+00458573 | {\n} | {\n    *(void**)this = 0;\n}
+00458573 @engine/CArmourDef.h | context.TransferMap(ArmourThresholds); | 
+00458573 @engine/CArmourDef.h | context.Transfer(AllHitsKnockdown); | 
+00458573 @stlport/fable_map.h | {this->_M_header._M_data->_M_color=false; | {
+00458573 @stlport/fable_map.h | ;this->_M_header._M_data->_M_parent=0; | ;
+00458573 @stlport/fable_map.h | ;this->_M_header._M_data->_M_left=this->_M_header._M_data; | ;
+00458573 @stlport/fable_map.h | ;this->_M_header._M_data->_M_right=this->_M_header._M_data; | ;
+004585a1 @CArmourDef.h | virtual ~CArmourDef(); | virtual ~CArmourDef() { }
+005b425b @stlport/fable_containers.h | n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;\n    }\n#endif\n#endif\n#endif // FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE | n->_M_prev=n;_M_node._M_data=n;\n    }\n#endif\n#endif\n#endif // FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE
+005b425b @stlport/fable_containers.h | n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;\n    }\n#endif\n#endif\n#endif // FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE | n->_M_next=n;_M_node._M_data=n;\n    }\n#endif\n#endif\n#endif // FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE
+00579a1c @stlport/fable_containers.h | n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;\n    }\n#ifdef _MSC_VER\n    __declspec(noinline)\n#endif\n    ~_List_base() { clear() | n->_M_prev=n;_M_node._M_data=n;\n    }\n#ifdef _MSC_VER\n    __declspec(noinline)\n#endif\n    ~_List_base() { clear()
+00579a1c @stlport/fable_containers.h | n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;\n    }\n#ifdef _MSC_VER\n    __declspec(noinline)\n#endif\n    ~_List_base() { clear() | n->_M_next=n;_M_node._M_data=n;\n    }\n#ifdef _MSC_VER\n    __declspec(noinline)\n#endif\n    ~_List_base() { clear()
+00579a1c @stlport/fable_containers.h | insert(begin(),x.begin(),x.end()); } | insert(end(),++x.begin(),x.end()); }
+00579a1c @stlport/fable_containers.h | insert(begin(),x.begin(),x.end()); } | }
+00579a1c @stlport/fable_containers.h | insert(begin(),x.begin(),x.end()); } | insert(begin(),x.begin(),--x.end()); }

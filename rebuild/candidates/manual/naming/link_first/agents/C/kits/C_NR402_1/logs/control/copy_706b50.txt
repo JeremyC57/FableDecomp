@@ -1,0 +1,5 @@
+The unused copy of the copy constructor of list<long> in the object of 0x00706B50 (HEAD), 63 bytes, tested in place of the home 0x00579A1C.
+Program: the test of the row 0x00579A1C, that object, and _M_insert_dispatch from the object of the home. The program holds the body of the copy once and the body of the home not at all.
+unchanged copy: PASS
+one bit changed, one per byte, relocated bytes left out: found 43 of 55; not found: +0 bit 0, +1 bit 1, +5 bit 5, +8 bit 0, +9 bit 1, +a bit 2, +b bit 3, +1b bit 3, +27 bit 7, +28 bit 0, +29 bit 1, +32 bit 2
+Read: +0 and +1 are the two saved registers, which the test does not compare; +5 makes the head node larger; +8 to +b are the first store of a null pointer, written over later. The other five were not looked into.

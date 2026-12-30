@@ -1,0 +1,7 @@
+symbol	reason
+?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	respell_batch: the text census greps `CTCHeroAttachableAppearanceModifiers::RemoveAllAppearanceModifiers`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00706640
+_RegionExitTextHelper	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004292C0
+_helper_4292c0	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004292C0
+_sub	respell_batch: the text census greps `?::?`, which also matches 614 other landed rows and 446 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004292C0
+?M@S@@QAEPAU1@XZ	respell_batch: the text census greps `S::M`, which also matches 6 other landed rows and 56 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0059299D
+?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	respell_batch: the text census greps `CTCHeroAttachableAppearanceModifiers::RemoveAllAppearanceModifiers`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00706640
