@@ -1,5 +1,3 @@
 address	from	to	rule
 00d701c0	NODUPLICATES	ANY	inline: FableWin.pdb has NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::Main in a header, q_hangingtreegood.hpp lines 1348-1370 (register_scripts.obj), as the other Main functions of the script classes
-00c3d090	NODUPLICATES	ANY	inline: Fable.exe expands CCodaContext::SetError in functions of several files (0x00C33100, 0x00C3CEA0, 0x00C3D970, 0x00C3DA60 and others), whose landed objects have the copy pick-any (engine/CCodaContext.h); the SDK's CODAApi.lib has it as a function of its own (38 bytes)
-00c40f50	NODUPLICATES	ANY	inline: pick-any (selection 2) in three objects of the SDK's CODAApi.lib, 64 bytes there and in Fable.exe; Fable.exe expands it in 0x00C42F50
 00ed43d0	NODUPLICATES	ANY	inline: FableWin.pdb has NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay in a header, v_statuemaster.hpp lines 47-58 (register_scripts.obj); Fable.exe expands it in 0x00ED4420

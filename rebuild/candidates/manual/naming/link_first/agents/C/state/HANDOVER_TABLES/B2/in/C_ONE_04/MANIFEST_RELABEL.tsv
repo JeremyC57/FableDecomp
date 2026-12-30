@@ -16,7 +16,6 @@ address	module	name	manifest_name_now	manifest_module_now
 00c31970	PKSerialiseCParser	PKSerialiseCParser	CUnprovenRecord_00c31970	CUnprovenRecord_00c31970
 00c334f0	_global	CODA_Release	operator()	CThingFilter_IsValid
 00c38550	CSoundAtmosChannel	Update	PeekThingSearchTools	CAIStateGroupBase
-00c3d090	CCodaContext	SetError	SetError	CAudioSystem
 00c3e760	CSalPlatform	ReadyToProcess	BeginFrame	CAudioDevice_00c3e760
 00c3e890	CSalPlatform	ProcessOutput	Audio_SubmitAndProcess	_global
 00c40e20	CCodaEnvironment	Process	func_00c40e20	CScriptThing

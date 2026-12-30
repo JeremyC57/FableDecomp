@@ -49,7 +49,7 @@ Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0
 - **New local classes (kit/local_models.py): no STOP, 2 REVIEW lines, no header has them:** `CClock` (0x00C2D0F0, one member) and `CRegistryKey` (0x00C73820, two members). Fourteen texts were written for it on the shared headers: 0x01224C30 0x00B6D420 0x00BE9140 0x00BE9150 0x00C2A340 0x00C4BFA0 0x00C4BFC0 0x00C4C030 0x00CB72A0 0x00CDB530 0x00CDB730 0x00D87CB0 0x00DA0E40 0x00E7FB80.
 - **Gate steps 7c and 7d, run dry on the trial objects** (logs/eqdry.txt): {len(n1)} rows with an unchanged test equal HEAD's whole object under a map of names (RENAME.tsv); the own function of all {len(rows)} passes leafeq.py. {len(keep)} rows change names only in the code but gain a linker directive, `__fltused` or change order of two names, so they must not stand in RENAME.tsv: {XS(keep)}.
 - **For a later kit:** 0x00CB72A0 keeps HEAD's own name `CStringKeyedRecordMap00cb72a0::Add`; it is the Add or Insert of `CVectorMap<CCharString, CScriptInfo>`. `CGridCursorWorld` (0x00C2A340, 0x00C2A390) and `CResourceRegistry` are one object under two names.
-- **C_NSOUND_3, C_ONE_01, C_ONE_03 and C_ONE_07 have landed.** No common row and no renamed callee. The second name of 0x00C2A150 went with C_NSOUND_3; the kit gives its one name a descriptive line. 0x00C26280 takes the switch `FABLE_RETAIL_LIBPK_STREAM_BUFFER_COVERS` that C_NSOUND_3 brought; no header is common with these four kits or with C_ONE_05.
+- **C_NSOUND_3, C_NHARD_4, C_ONE_01, C_ONE_03 and C_ONE_07 have landed, C_ONE_02 is on its way.** No common row, no common header and no renamed callee. The second name of 0x00C2A150 went with C_NSOUND_3; the kit gives its one name a descriptive line. 0x00C26280 takes the switch `FABLE_RETAIL_LIBPK_STREAM_BUFFER_COVERS` that C_NSOUND_3 brought; no header is common with these four kits or with C_ONE_05.
 
 ## 1. What changes
 
@@ -72,7 +72,7 @@ Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0
 |---|---|---|
 '''+'\n'.join('| `%s` | %s | %s |'%(s[1],s[0],s[2] or 'file scope') for s in SW)+f'''
 
-## 3. Evidence, on trial objects (not the built ones), at 69b6f38e50; steps 5, 6, the selections and the header proof at {hd}, which differs from it in one tool file
+## 3. Evidence, on trial objects (not the built ones), at {hd}
 
 - Against Fable.exe alone: {len(rows)} of {len(rows)} rows EQUAL (`retail.sh`); `exe.py` {len(rows)} equal, 0 other bytes, 0 other targets.
 - Tests: {len(rows)} pass, {len(rows)-len(lk)} of them alone and {len(lk)} with the row's object.

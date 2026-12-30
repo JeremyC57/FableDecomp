@@ -82,7 +82,6 @@ owner	old	new	target
 00c38550	?g_const@@3MB	__real@447a0000	01252370
 00c38550	@SubPeek@8	?Update@CRampedParam@@QAEXM@Z	00c0b7b0
 00c3a970	?Reset@CInterpolatedFloat@@QAEXM@Z	?SetImmediate@CRampedParam@@QAEXM@Z	00c0b510
-00c3d090	?SetError@CAudioSystem@@QAEXJ@Z	?SetError@CCodaContext@@QAEXH@Z	00c3d090
 00c3d090	?g_lastError_0143bb48@@3JA	?CODA_Error@@3HA	0143bb48
 00c3e760	?BeginFrame@CAudioDevice_00c3e760@@QAE_NXZ	?ReadyToProcess@CSalPlatform@@QAE_NXZ	00c3e760
 00c3e890	?RenderFrame@CAudioDevice_00c3e760@@QAEJXZ	?ProcessOutput@CSalPlatform@@QAEHXZ	00c3e890

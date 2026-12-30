@@ -60,13 +60,10 @@ public:
 }
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingAlive::~CIsThingAlive() { }
-// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does. Without it the compiler
+//   expands the handle's destructor in Main (it calls ~CCountedPointer and ~CBaseObject); Fable.exe calls the destructor 0x007E74D0.
 namespace {
 void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
-}
-// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
-namespace {
-void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
 }
 inline void NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::Main()
 {

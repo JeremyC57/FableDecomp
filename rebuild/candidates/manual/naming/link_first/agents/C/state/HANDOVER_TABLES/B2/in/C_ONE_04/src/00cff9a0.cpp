@@ -132,6 +132,7 @@ private:
 public:
     map() : _M_t(_Compare(), allocator_type()) { }
     _Tp& operator[](const key_type& __k);               // 0x00CD3D2E for <CCharString, CScriptGameResourceObjectScriptedThingBase>
+    // Inline-budget: forceinline -- Fable.exe calls _Rb_tree::clear 0x00CD3699 directly at the clear() of this map.
     FABLE_FORCEINLINE void clear() { _M_t.clear(); }    // 0x009AACE0 <CCharString, CCharString>, 0x00CD3699 <CCharString, CScriptGameResourceObjectScriptedThingBase>
 };
 template <> void map<CCharString, CCharString>::clear();   // 0x009AACE0

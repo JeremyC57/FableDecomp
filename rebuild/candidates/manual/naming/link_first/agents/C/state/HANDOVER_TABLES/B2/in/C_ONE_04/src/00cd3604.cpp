@@ -9,5 +9,15 @@
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 #include "stlport/fable_map.h"
 namespace std {
-template _Rb_tree<CCharString, pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, _Select1st<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> >, less<CCharString>, allocator<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::_Link_type _Rb_tree<CCharString, pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, _Select1st<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> >, less<CCharString>, allocator<pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::_M_create_node(const pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>&);
+typedef pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> CNodeValue;
+typedef _Rb_tree<CCharString, CNodeValue, _Select1st<CNodeValue>, less<CCharString>, allocator<CNodeValue> > CNodeTree;
+// malloc and the copy constructor called directly, as Fable.exe does: STLport's body through allocate() writes a copy of allocate that differs from 0x00E9A270.
+template <>
+CNodeTree::_Link_type CNodeTree::_M_create_node(const CNodeValue& value)
+{
+    _Link_type node = (_Link_type)malloc(sizeof(_Rb_tree_node<CNodeValue>));
+    new (&node->_M_value_field) CNodeValue(value);
+    return node;
+}
+template CNodeTree::_Link_type CNodeTree::_M_create_node(const CNodeValue&);
 }

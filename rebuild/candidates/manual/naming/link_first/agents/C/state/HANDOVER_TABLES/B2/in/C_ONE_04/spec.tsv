@@ -20,7 +20,6 @@
 00c31970	PKSerialiseCParser	PKSerialiseCParser	the user 00c17940 builds the bank parser over a data stream and binds this name; the landed Transfer rows are the same class.; the compiled name of the row is ??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z
 00c334f0	_global	CODA_Release	SDK name (CODA.h line 505); the wrapper stands after CODA_Create 00c334d0 and the destructor of CAudioResources releases the context with it.; the compiled name of the row is _CODA_Release@4
 00c38550	CSoundAtmosChannel	Update	the visitor 00c2c740 binds it and libpk/CSoundAtmos.h declares it with this address.; the compiled name of the row is ?Update@CSoundAtmosChannel@@QAEXXZ
-00c3d090	CCodaContext	SetError	SDK name; 19 users bind it already through engine/CCodaContext.h.; the compiled name of the row is ?SetError@CCodaContext@@QAEXH@Z
 00c3e760	CSalPlatform	ReadyToProcess	SDK name (symbol of CODAApi.lib); CCodaContext::Process 00c3d470 calls the three functions in the SDK order and binds this name.; the compiled name of the row is ?ReadyToProcess@CSalPlatform@@QAE_NXZ
 00c3e890	CSalPlatform	ProcessOutput	SDK name (symbol of CODAApi.lib); CCodaContext::Process 00c3d470 calls the three functions in the SDK order and binds this name.; the compiled name of the row is ?ProcessOutput@CSalPlatform@@QAEHXZ
 00c40e20	CCodaEnvironment	Process	CCodaContext::Process 00c3d470 calls it on each environment and binds this SDK name.; the compiled name of the row is ?Process@CCodaEnvironment@@QAEXXZ

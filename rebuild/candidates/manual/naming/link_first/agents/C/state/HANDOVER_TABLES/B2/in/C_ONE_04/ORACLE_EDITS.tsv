@@ -17,7 +17,6 @@ address	field	old	new
 00c31970	name	CUnprovenRecord_00c31970::CUnprovenRecord_00c31970	PKSerialiseCParser::PKSerialiseCParser
 00c334f0	name	CThingFilter_IsValid::operator()	CODA_Release
 00c38550	name	CAIStateGroupBase::PeekThingSearchTools	CSoundAtmosChannel::Update
-00c3d090	name	CAudioSystem::SetError	CCodaContext::SetError
 00c3e760	name	CAudioDevice_00c3e760::BeginFrame	CSalPlatform::ReadyToProcess
 00c3e890	name	CAudioDevice_00c3e760::RenderFrame	CSalPlatform::ProcessOutput
 00c40e20	name	CScriptThing::func_00c40e20	CCodaEnvironment::Process

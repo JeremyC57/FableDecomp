@@ -22,7 +22,6 @@ add	00c30840	?AddError@CLoadLog@@QAEAAVCString@@XZ	best-evidence	seven landed ro
 add	00c31970	??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z	best-evidence	the user 00c17940 builds the bank parser over a data stream and binds this name; the landed Transfer rows are the same class.
 add	00c36170	?Release@CSemaphore@@QAEXXZ	best-evidence	landed home name: ReleaseSemaphore(m_handle, 1, 0); the member of the launcher is the same class.
 add	00c38550	?Update@CSoundAtmosChannel@@QAEXXZ	best-evidence	the visitor 00c2c740 binds it and libpk/CSoundAtmos.h declares it with this address.
-add	00c3d090	?SetError@CCodaContext@@QAEXH@Z	one-source:gamecoda-sdk	SDK name; 19 users bind it already through engine/CCodaContext.h.
 add	00c3e760	?ReadyToProcess@CSalPlatform@@QAE_NXZ	one-source:gamecoda-sdk	SDK name (symbol of CODAApi.lib); CCodaContext::Process 00c3d470 calls the three functions in the SDK order and binds this name.
 add	00c3e890	?ProcessOutput@CSalPlatform@@QAEHXZ	one-source:gamecoda-sdk	SDK name (symbol of CODAApi.lib); CCodaContext::Process 00c3d470 calls the three functions in the SDK order and binds this name.
 add	00c40e20	?Process@CCodaEnvironment@@QAEXXZ	one-source:gamecoda-sdk	CCodaContext::Process 00c3d470 calls it on each environment and binds this SDK name.

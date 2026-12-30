@@ -6,21 +6,9 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C40F50, 64 bytes, __cdecl, long in eax.
 // Library: libpk audio (no PDB/RTTI); descriptive name. Called once, from 0x00C424FD. Constants: 0x0122DEDC = 0.0f,
 //   0x012A2AD4 = 2000.0f. The manifest's "Math_ComputeLogValue" is propagated.
-#include "libpk/FtoL.h"
-#pragma intrinsic(log10)
-extern "C" double __cdecl log10(double x);
+#include "engine/SalMath.h"
 
-inline int __cdecl sal_gainToLevel(float amplitude)
-{
-    if (amplitude != 0.0f) {
-        long result = FtoL((float)log10(amplitude) * 2000.0f);
-        if (result >= -10000)
-            return result;
-    }
-    return -10000;
-}
-
-// Fidelity: scaffolding, not retail. sal_gainToLevel is a pick-any function of three objects of the SDK's CODAApi.lib, so it is inline; this helper takes its address, so that the compiler writes it.
+// Fidelity: scaffolding, not retail. sal_gainToLevel is a static function of the SDK's SalMath.h; this helper takes its address, so that the compiler writes it.
 namespace {
 int (__cdecl* GainToLevelAddress())(float) { return &sal_gainToLevel; }
 }

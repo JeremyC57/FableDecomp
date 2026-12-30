@@ -13,7 +13,6 @@ address	field	old	new
 00c30840	Module	CInstanceOwner_00c30840	CLoadLog
 00c31970	Module	CUnprovenRecord_00c31970	PKSerialiseCParser
 00c38550	Module	CAIStateGroupBase	CSoundAtmosChannel
-00c3d090	Module	CAudioSystem	CCodaContext
 00c3e760	Module	CAudioDevice_00c3e760	CSalPlatform
 00c3e890	Module	CAudioDevice_00c3e760	CSalPlatform
 00c40e20	Module	CScriptThing	CCodaEnvironment

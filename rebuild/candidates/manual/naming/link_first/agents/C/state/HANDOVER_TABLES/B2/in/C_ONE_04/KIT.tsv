@@ -21,7 +21,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c31970	C_ONE_04	self	self	hand_port	??0PKSerialiseCParser@@QAE@PAUIDataStream@@@Z	00c31970	
 00c334f0	C_ONE_04	self	self	hand_port	_CODA_Release@4	00c334f0	
 00c38550	C_ONE_04	self	self	hand_port	?Update@CSoundAtmosChannel@@QAEXXZ	00c38550	
-00c3d090	C_ONE_04	self	self	hand_port	?SetError@CCodaContext@@QAEXH@Z	00c3d090	
 00c3e760	C_ONE_04	self	self	hand_port	?ReadyToProcess@CSalPlatform@@QAE_NXZ	00c3e760	
 00c3e890	C_ONE_04	self	self	hand_port	?ProcessOutput@CSalPlatform@@QAEHXZ	00c3e890	
 00c40e20	C_ONE_04	self	self	hand_port	?Process@CCodaEnvironment@@QAEXXZ	00c40e20	
