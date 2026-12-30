@@ -1,0 +1,49 @@
+address	field	old	new
+009f1470	name	std::map<unsigned long, CSectionDesc, std::less<unsigned long>>::operator[]	std::map<unsigned long, CCodeSectionManager::CSectionDesc, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>>::operator[]
+009f1f10	name	CMemoryAllocator::GetAllocationCount	CMemoryAllocator::GetNoAllocations
+009f67e0	name	std::vector<CInputEvent>::erase	std::vector<CInputEvent, std::allocator<CInputEvent>>::erase
+009f8d60	name	_global::Nop_ret8_009f8d60	CProfileManager::DrawProfiles
+009fc160	name	CTCCoopSpirit::AddExperience	CResourceList::IncrementFrameCounter
+00a026d0	name	CDefinitionManager::GetDefClassIndexFromGlobalIndex	CHandleBasedMemoryPool::GetSizeFromHandle
+00a03780	name	std::vector::_M_insert_overflow	std::vector<CHandleBasedMemoryPool::CHeader *, std::allocator<CHandleBasedMemoryPool::CHeader *>>::_M_insert_overflow
+00a23ce0	name	_global::GetMember_float0x14_00a23ce0	C3DAnimationInfo::GetNonLoopingDuration
+00a37300	name	CClassFactory::ReregisterAllocatedClass	CClassFactory::MoveAllocatedClassInLists
+00a42af0	name	C3DMeshLODInfo::Sizeof	CLipSyncDataBankEntry::CData::Sizeof
+00a46680	name	_global::InsertionSort_SNamedRecord14_00a46680	std::__insertion_sort
+00a53650	name	std::vector<C3DTriangle2>::_M_allocate_and_copy	std::vector<C3DAnimationSequenceData::C3DVectorWord, std::allocator<C3DAnimationSequenceData::C3DVectorWord>>::_M_allocate_and_copy
+00a547c0	name	std::_Rb_tree::_M_copy	std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>::_M_copy
+00a55c00	name	Init	COpenCloseHelper::InitOpened
+00a5cab0	name	_unattributed::Transpose	CMatrix4x4::Transpose
+00a5cb00	name	CLayer::SetAllPolys	CMatrix4x4::SetInverse
+00a5d4e0	name	_global::SetMember_dword0x34_00a5d4e0	CShaderResource::SetVertexShaderDeclaration
+00a5dee0	name	std::vector<CVertexStreamFormat::CDataElement, std::allocator<CVertexStreamFormat::CDataElement>>::_M_allocate_and_copy<CVertexStreamFormat::CDataElement const *>	std::vector<CVertexStreamFormat::CDataElement, std::allocator<CVertexStreamFormat::CDataElement>>::_M_allocate_and_copy
+00a5e6a0	name	_global::Resize_CRetailVector_00a5e6a0	std::vector<CShaderBase *, std::allocator<CShaderBase *>>::resize
+00a61880	name	CDirectInputDeviceLists_00a61b10::CDirectInputDeviceLists_00a61b10	CBusyResourceManager::CBusyResourceManager
+00a61a80	name	CDirectInputDeviceLists_00a61b10::ReleaseAll	CBusyResourceManager::ClearAllQueries
+00a77540	name	CTCBuyableHouse::MovedInNotification	CNavQuadTree::IsActionPoint
+00a7dda0	name	_unattributed::UpperBound_CVectorMap_00a7dda0	CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>::UpperBound
+00a84380	name	_global::FinalInsertionSort_SElement12_00a84380	std::__final_insertion_sort
+00a8e770	name	CAnimatedBlock::SaveBinary	N3DPrimitive::CAnimatedBlock::SaveBinary
+00a9a350	name	_global::CCountedPointer_Release_00a9a350	CCountedPointer<CChunkedFileSuperChunk>::~CCountedPointer
+00a9d730	name	_global::SetMember_dword0x4_00a9d730	C3DAnimationManager::Initialise
+00ac0250	name	CShadowColourState_00ac0250::Reset	C3DMeshFileMaterialChunk::ResetParams
+00ac85d0	name	COptimisedPrimitive::CollapseSegments	QuadricOptimiserInternals::COptimisedPrimitive::CollapseSegments
+00adb670	name	std::_Rb_tree::_M_insert	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Select1st<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>::_M_insert
+00adbff0	name	std::map::operator[]	std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>::operator[]
+00ae5af0	name	std::_Push_heap	std::__push_heap
+00ae7110	name	_global::InsertionSort_SElement8_00ae7110	std::__insertion_sort
+00ae7d10	name	std::vector<std::pair<CCharString, unsigned long>>::resize	std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>::resize
+00aed020	name	CParticleEmitter::GetEmitterCost	NParticleEngine::CParticleEmitter::GetEmitterCost
+00aed290	name	CParticleEmitter::GetParticleStats	NParticleEngine::CParticleEmitter::GetParticleStats
+00af2d60	name	_global::CopyBackward_PairCharStringRegisteredPSCInfo_00af2d60	std::__copy_backward
+00af3000	name	CVectorMap<CCharString,CRegisteredPSCInfo,CKeyPairCompareLess<CCharString,CRegisteredPSCInfo> >::LowerBound	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>::LowerBound
+00af4010	name	CParticleSystem::Initialise	NParticleEngine::CParticleSystem::Initialise
+00af40b0	name	CParticleSystem::PreparePrimitives	NParticleEngine::CParticleSystem::PreparePrimitives
+00af4240	name	CParticleSystem::WriteBinary	NParticleEngine::CParticleSystem::WriteBinary
+00af7a10	name	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >::resize	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>::resize
+00b59760	name	CAIGameCameraBase::GetControlAngleXY	CEngineComponent::SetupEnableConsoleVariable
+00b6bba0	name	std::__uninitialized_fill_n	std::uninitialized_fill_n
+00b7ac20	name	_global::Copy_SElement28_00b7ac20	std::__copy
+00b847b0	name	std::_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	CEngineSubPrimitiveRenderer::ClearType
+00b852f0	name	_global::_Adjust_heap	std::__adjust_heap
+00bac990	name	_global::Resize_CRetailVector_00bac990	std::vector<CEngineInternalPrimitiveRepeatedZSprite *, std::allocator<CEngineInternalPrimitiveRepeatedZSprite *>>::resize

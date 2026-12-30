@@ -1,0 +1,9 @@
+stand-in 006cc6b0 -> 006cd5a0 ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig | home self ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig
+stand-in 006cc6b0 -> 006cd5a0 ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig | home self ?_M_insert_overflow@?$vector@PAVCNavigatorBase@@V?$allocator@PAVCNavig
+stand-in 00a10800 -> 00bfea30 __alloca_probe | home self __chkstk
+stand-in 00a45260 -> 006c3ac0 ?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletal | home self ?Reset@CCountedPointer_006c3a70@@QAEXPAX@Z
+stand-in 00a5d7c0 -> 009cc350 ?GetMaxEntryIndex@CBankFile@@QBEJXZ | home self ?GetMaxEntryIndex@CBankFile_Retail@@QBEJXZ
+stand-in 00aaab10 -> 009950f0 ?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ | home self ?Read3DVector@CDataInputStreamReader@@QAE?AVC3DVector@@XZ
+stand-in 00b3b8e0 -> 00b3b0c0 ?UninitialiseShaders@CEngineResourceManager@@AAEXXZ | home self ?UninitialiseShaders@CEngineResourceManagerNative@@QAEXXZ
+stand-in 00b3b8e0 -> 0098b280 ?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ | home self ?UnregisterVertexShaderConstantLayouts@@YIXPAUSelf@@@Z
+CALLTARGETS C_ONE_03: 887 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
