@@ -1,0 +1,93 @@
+address	field	old	new
+0044f71b	name	CTCNoiseDef::`scalar_deleting_destructor'	CTCNoiseDef::`scalar deleting dtor'
+006b55a0	name	_unattributed::ScalarDeletingDestructor_COwner_006b55a0	CEnvironmentSpellEffectInterpolator::`scalar deleting dtor'
+0084d270	name	CBaseInit::AllocMain	NCameraModes::CBaseInit::AllocMain
+0085e9c0	name	_unattributed::Destroy_CRetailVector_0085e9c0	std::vector<std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>, std::allocator<std::vector<NThingMap::CThingMapCell, std::allocator<NThingMap::CThingMapCell>>>>::_M_clear
+0085ecf0	name	NThingMap::CThingMap::`scalar_deleting_destructor'	NThingMap::CThingMap::`scalar deleting dtor'
+008631b0	name	CCreatureInteraction::RemoveCreature	CCreatureInteraction::RemoveParticipant
+0086b210	name	_global::GFWriteVectorMapMemDump	GFWriteVectorMapMemDump
+0086cff0	name	_global::FinalInsertionSort_SElement12_0086cff0	std::__final_insertion_sort
+0086dd20	name	_global::Sort_SElement12_0086dd20	std::sort
+0086de70	name	CVectorMap<T_12_0086de70>::Sort	CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>::Sort
+0086e070	name	_global::CVectorMap_SortIfDirty_0086e070	CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>::Update
+00878b00	name	CTimedState_00878b00::ResetDuration	NCameraModes::CProjectileWeapon::SetShotFired
+00883320	name	std::list<T_00883320>::~list	std::_List_base<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>>::~_List_base
+00883c80	name	std::list<T_00883c80>::~list	std::list<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry, std::allocator<NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry>>::~list
+00884be0	name	NScreenEffect::CScreenEffectPriorityStack::`scalar_deleting_destructor'	NScreenEffect::CScreenEffectPriorityStack::`scalar deleting dtor'
+0088ce60	name	_global::InsertionSort_SElement8_0088ce60	std::__insertion_sort
+0088d130	name	_global::Sort_SElement8_0088d130	std::sort
+008aee60	name	CDefinitionManager::GetDef_008aee60	CDefinitionManager::GetDef
+008b27d0	name	CRetailTree_erase008b1d40::~CRetailTree_erase008b1d40	std::_Rb_tree<ECombatSequenceIsValidType, std::pair<ECombatSequenceIsValidType const, bool (__fastcall *)(CThingCreatureBase const &, CThingCreatureBase const &)>, std::_Select1st<std::pair<ECombatSequenceIsValidType const, bool (__fastcall *)(CThingCreatureBase const &, CThingCreatureBase const &)>>, std::less<ECombatSequenceIsValidType>, std::allocator<std::pair<ECombatSequenceIsValidType const, bool (__fastcall *)(CThingCreatureBase const &, CThingCreatureBase const &)>>>::~_Rb_tree
+008b2860	name	CRetailTree_erase008b1d80::~CRetailTree_erase008b1d80	std::_Rb_tree<ECombatSequenceOnStartModuleType, std::pair<ECombatSequenceOnStartModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<ECombatSequenceOnStartModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<ECombatSequenceOnStartModuleType>, std::allocator<std::pair<ECombatSequenceOnStartModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::~_Rb_tree
+008b28f0	name	CRetailTree_erase008b1dc0::~CRetailTree_erase008b1dc0	std::_Rb_tree<ECombatSequenceOnStopModuleType, std::pair<ECombatSequenceOnStopModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<ECombatSequenceOnStopModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<ECombatSequenceOnStopModuleType>, std::allocator<std::pair<ECombatSequenceOnStopModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::~_Rb_tree
+008b2c60	name	CRetailTree_erase008b1d40::~CRetailTree_erase008b1d40	std::map<ECombatSequenceIsValidType, bool (__fastcall *)(CThingCreatureBase const &, CThingCreatureBase const &), std::less<ECombatSequenceIsValidType>, std::allocator<std::pair<ECombatSequenceIsValidType const, bool (__fastcall *)(CThingCreatureBase const &, CThingCreatureBase const &)>>>::~map
+008b2cf0	name	CRetailTree_erase008b1d80::~CRetailTree_erase008b1d80	std::map<ECombatSequenceOnStartModuleType, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &), std::less<ECombatSequenceOnStartModuleType>, std::allocator<std::pair<ECombatSequenceOnStartModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::~map
+008b2d80	name	CRetailTree_erase008b1dc0::~CRetailTree_erase008b1dc0	std::map<ECombatSequenceOnStopModuleType, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &), std::less<ECombatSequenceOnStopModuleType>, std::allocator<std::pair<ECombatSequenceOnStopModuleType const, void (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::~map
+008cc260	name	NCreatureMode::CModeSummonerLightningOrb::`scalar_deleting_destructor'	NCreatureMode::CModeSummonerLightningOrb::`scalar deleting dtor'
+008cc280	name	CModeStandNamed_008cc280::~CModeStandNamed_008cc280	NCreatureMode::CModeSummonerLightningOrb::~CModeSummonerLightningOrb
+008f8c00	name	LSocket::Attach	LHNetworkLib::LSocket::Attach
+008f8ea0	name	LSocket::Accept	LHNetworkLib::LSocket::Accept
+0090ac50	name	LSocketServer::GetAcceptedConnectionsOnSocket	LHNetworkLib::LSocketServer::GetAcceptedConnectionsOnSocket
+0090b450	name	LSocketServer::CheckForAcceptedConnectionsOnSocket	LHNetworkLib::LSocketServer::CheckForAcceptedConnectionsOnSocket
+00913690	name	FreeBufferArray	std::_Deque_base<CBezierCurve, std::allocator<CBezierCurve>>::_M_destroy_nodes
+009137c0	name	CBankFileAsyncData::FreeBuffer	std::_Deque_base<CBezierCurve, std::allocator<CBezierCurve>>::~_Deque_base
+00914aa0	name	CThingSearchTools::GetPFirstThing<CFilter_Bind2<CThingFilter_IsNot, CThingFilter_IsChild >, CThingAICreature>	CThingSearchTools::GetPFirstThing
+00927dd0	name	_global::Dtor_CCreatureActionBaseBase_00927dd0	CCreatureAction_ShopkeeperPutAway::~CCreatureAction_ShopkeeperPutAway
+0098d120	name	CRetailTree_erase0098d120::Erase	std::_Rb_tree<std::pair<CCharString, CCharString>, std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>, std::_Select1st<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>, std::less<std::pair<CCharString, CCharString>>, std::allocator<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>>::_M_erase
+0098d320	name	_global::RbTree_Clear_0098d320	std::_Rb_tree<std::pair<CCharString, CCharString>, std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>, std::_Select1st<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>, std::less<std::pair<CCharString, CCharString>>, std::allocator<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>>::clear
+0098d910	name	CRetailTree_erase0098d120::~CRetailTree_erase0098d120	std::_Rb_tree<std::pair<CCharString, CCharString>, std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>, std::_Select1st<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>, std::less<std::pair<CCharString, CCharString>>, std::allocator<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>>::~_Rb_tree
+0098dbe0	name	CRetailTree_erase0098d120::~CRetailTree_erase0098d120	std::map<std::pair<CCharString, CCharString>, `anonymous namespace'::CInitialisedValue<unsigned long, 0>, std::less<std::pair<CCharString, CCharString>>, std::allocator<std::pair<std::pair<CCharString, CCharString> const, `anonymous namespace'::CInitialisedValue<unsigned long, 0>>>>::~map
+00996970	name	_Cons_val_std::allocator_std::pair_unsigned_long,CAnimationEntry___,std::pair_unsigned_long,CAnimationEntry_,std::pair_unsigned_long,class_CAnimationEntry_&_	CDataOutputStream::CopyFrom
+009ab700	name	CRetailTree_erase009aa7c0::~CRetailTree_erase009aa7c0	std::_Rb_tree<CCharString, std::pair<CCharString const, CBankFileManager::CBankInfo>, std::_Select1st<std::pair<CCharString const, CBankFileManager::CBankInfo>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CBankFileManager::CBankInfo>>>::~_Rb_tree
+009ab750	name	std::list<T_009ab750>::~list	std::_List_base<CCountedPointer<NBankFileManager::CRetailBank>, std::allocator<CCountedPointer<NBankFileManager::CRetailBank>>>::~_List_base
+009ac200	name	CRetailTree_erase009aa7c0::~CRetailTree_erase009aa7c0	std::map<CCharString, CBankFileManager::CBankInfo, std::less<CCharString>, std::allocator<std::pair<CCharString const, CBankFileManager::CBankInfo>>>::~map
+009ac2b0	name	std::list<T_009ac2b0>::~list	std::list<CCountedPointer<NBankFileManager::CRetailBank>, std::allocator<CCountedPointer<NBankFileManager::CRetailBank>>>::~list
+009ac7a0	name	NBankFileManager::CRetailBank::`scalar_deleting_destructor'	NBankFileManager::CRetailBank::`scalar deleting dtor'
+009b6010	name	CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CDefPointer<CDefClassBase>>, std::_Select1st<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>>::~_Rb_tree
+009b6f80	name	CRetailTree_erase009b40f0::~CRetailTree_erase009b40f0	std::map<unsigned long, CDefPointer<CDefClassBase>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>>::~map
+009be150	name	std::list<T_009be150>::~list	std::_List_base<CSubTitle, std::allocator<CSubTitle>>::~_List_base
+009be190	name	std::list<T_009be190>::~list	std::list<CSubTitle, std::allocator<CSubTitle>>::~list
+009c6ec0	name	std::list<T_009c6ec0>::~list	std::_List_base<CCountedPointer<CFileInstaller::CFileInfo const>, std::allocator<CCountedPointer<CFileInstaller::CFileInfo const>>>::~_List_base
+009c7020	name	std::list<T_009c7020>::~list	std::list<CCountedPointer<CFileInstaller::CFileInfo const>, std::allocator<CCountedPointer<CFileInstaller::CFileInfo const>>>::~list
+009c72b0	name	CActiveFile::CActiveFile	CFileInstaller::CActiveFile::CActiveFile
+009c7580	name	std::list<T_009c7580>::~list	std::_List_base<CFileInstaller::CActiveFile, std::allocator<CFileInstaller::CActiveFile>>::~_List_base
+009c7760	name	std::list<T_009c7760>::~list	std::list<CFileInstaller::CActiveFile, std::allocator<CFileInstaller::CActiveFile>>::~list
+009caeb0	name	_global::Resize_CRetailVector_009caeb0	std::vector<NGameText::CDataBankEntry *, std::allocator<NGameText::CDataBankEntry *>>::resize
+009cc640	name	CompareDataOffset::operator()	CBankFile::CompareDataOffset::operator()
+009d0630	name	CPackedBlockAllocator::RebuildFreeList	CBankFile::InitBlockOrder
+009d1f90	name	CRetailTreeIterator::Increment	std::_Rb_tree_iterator<std::pair<CCharString const, CArray<unsigned long>>, std::_Nonconst_traits<std::pair<CCharString const, CArray<unsigned long>>>>::operator++
+009d23a0	name	CRetailTreeIterator::Decrement	std::_Rb_tree_iterator<std::pair<CCharString const, CArray<unsigned long>>, std::_Nonconst_traits<std::pair<CCharString const, CArray<unsigned long>>>>::operator--
+009d2e40	name	std::__median<unsigned long, CompareDataOffset>	std::__median
+009d2fc0	name	_global::__unguarded_linear_insert	std::__unguarded_linear_insert
+009d3040	name	std::_Push_heap	std::__push_heap
+009d3750	name	_global::_Adjust_heap	std::__adjust_heap
+009d3e80	name	std::_Rb_tree<CCharString,std::pair<const CCharString,CArray<unsigned long> >,...>::_M_erase	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::_M_erase
+009d4070	name	_global::RbTree_Clear_009d4070	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::clear
+009d40b0	name	std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>, std::_Select1st<std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>>>::_M_insert	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::_M_insert
+009d41b0	name	std::_Rb_tree::insert_unique	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::insert_unique
+009d42b0	name	std::sort_heap<unsigned long *, CompareDataOffset>	std::sort_heap
+009d4330	name	CRetailTree_erase009d3e80::~CRetailTree_erase009d3e80	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::~_Rb_tree
+009d4380	name	std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>, std::_Select1st<std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<unsigned long, std::allocator<unsigned long>>>>>::insert_unique	std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<unsigned long>>, std::_Select1st<std::pair<CCharString const, CArray<unsigned long>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::insert_unique
+009d4710	name	CRetailTree_erase009d3e80::~CRetailTree_erase009d3e80	std::map<CCharString, CArray<unsigned long>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<unsigned long>>>>::~map
+009d7fa0	name	std::list<T_009d7fa0>::~list	std::_List_base<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>::~_List_base
+009d80e0	name	std::list<T_009d80e0>::~list	std::list<CCountedPointer<CBankFileAsyncData>, std::allocator<CCountedPointer<CBankFileAsyncData>>>::~list
+009e3580	name	_global::Resize_CRetailVector_009e3580	std::vector<CVertexBufferWin32 *, std::allocator<CVertexBufferWin32 *>>::resize
+009e4470	name	ProcessMaintainedEvents	CJoystick::ProcessMaintainedEvents
+009e4830	name	std::list<T_009e4830>::~list	std::_List_base<CMaintainedEvent, std::allocator<CMaintainedEvent>>::~_List_base
+009e48f0	name	std::list<T_009e48f0>::~list	std::list<CMaintainedEvent, std::allocator<CMaintainedEvent>>::~list
+009ee7b0	name	std::_List_base<CConsoleCommandLine>::clear	std::_List_base<CConsoleCommandLine, std::allocator<CConsoleCommandLine>>::clear
+009eebb0	name	std::list<T_009eebb0>::~list	std::_List_base<CConsoleCommandLine, std::allocator<CConsoleCommandLine>>::~_List_base
+009eef20	name	std::list<T_009eef20>::~list	std::list<CConsoleCommandLine, std::allocator<CConsoleCommandLine>>::~list
+009f0040	name	CConsole::`scalar_deleting_destructor'	CConsole::`scalar deleting dtor'
+009f3220	name	CanMove	CSurface::GetNextValidDimensions
+009f6d50	name	_global::PushBack_CInputEvent_009f6d50	std::vector<CInputEvent, std::allocator<CInputEvent>>::push_back
+009f8920	name	std::list::erase	std::list<CGraphicBankManager::CGraphicDataBankInfo, std::allocator<CGraphicBankManager::CGraphicDataBankInfo>>::erase
+009f9b30	name	CRetailList_009f9b30::Clear	std::_List_base<CProfileManager::CProfileTreeEntry, std::allocator<CProfileManager::CProfileTreeEntry>>::clear
+009f9b80	name	std::list<T_009f9b80>::~list	std::_List_base<CProfileManager::CProfileTreeEntry, std::allocator<CProfileManager::CProfileTreeEntry>>::~_List_base
+009f9c20	name	std::list<T_009f9c20>::~list	std::list<CProfileManager::CProfileTreeEntry, std::allocator<CProfileManager::CProfileTreeEntry>>::~list
+00a0a650	name	std::list::erase	std::list<CMeshBankManager::CMeshDataBankInfo, std::allocator<CMeshBankManager::CMeshDataBankInfo>>::erase
+00a0a8a0	name	CMeshBankManager::`scalar_deleting_destructor'	CMeshBankManager::`scalar deleting dtor'
+00a34df0	name	std::vector<C3DGeneratorObject>::resize	std::vector<C3DGeneratorObject, std::allocator<C3DGeneratorObject>>::resize
+00a35580	name	std::vector<std::pair<unsigned long, C3DMeshVolume> >::resize	std::vector<std::pair<unsigned long, C3DMeshVolume>, std::allocator<std::pair<unsigned long, C3DMeshVolume>>>::resize
+00a66760	name	_global::SetMemberConst_00a66760	CKeyboard::EmptyEventStore
+00bbdcb0	name	CEnginePrimitiveHandleList::resize	std::list<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle>>::resize

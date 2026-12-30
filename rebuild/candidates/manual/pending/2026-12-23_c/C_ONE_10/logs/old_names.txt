@@ -1,0 +1,8 @@
+old names of HAND 270 with old self names 270 looked at by 3d 263 not 7
+   0086e070 ?OnInitialActivate@@YIXPAVCTCVillage@@@Z  | bound at HEAD to []
+   008ee890 ?find@?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCB  | bound at HEAD to []
+   00927dd0 ?DestVal_A8_D@@YIXPAUObj@@PAX@Z  | bound at HEAD to []
+   009ab2f0 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V1@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$  | bound at HEAD to []
+   009d40b0 ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$vector@KV?$allocator@K  | bound at HEAD to []
+   00a34df0 ?resize@?$vector@VC3DGeneratorObject@@@std@@QAEXI@Z  | bound at HEAD to []
+   00a66760 ?M@C00a66760@@QAEXXZ  | bound at HEAD to []
