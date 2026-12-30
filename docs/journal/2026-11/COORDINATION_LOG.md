@@ -16030,3 +16030,8 @@ C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
 ## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 02:00 UTC C: two more compiler-generated constructors for home_change.py (C_ONE_07) (C->A)
+C->A: 1. Please add 0x004E786C `??0CTextureMorphs@@QAE@XZ` and 0x005199E0 `??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z` (copy constructor) to the list strong to pick-any, for the kit C_ONE_07. Both are compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, and FableWin.pdb has no source lines for them (tc_register.obj, world_map.obj).
+C->A: 2. Read in Fable.exe: 0x004E786C clears a vector of three words and the byte at +0x0D. Its only direct call is in 0x004E7822, which 0x004E77E9 calls with this+0x28, the member TextureMorphs of CHeroMorphDef; +0x38, +0x48 and +0x58 follow in the order of the PDB. At the head the row still has the name CNavigationLayer; the kit corrects it. 0x005199E0 copies eight bytes (UniqueID) and builds a list with nodes of 0x18 bytes (LineList of C2DLineF).
+C->A: 3. The kit comes after C_NCURE_2, C_ONE_01, C_ONE_03 and C_ONE_05. No hurry.
