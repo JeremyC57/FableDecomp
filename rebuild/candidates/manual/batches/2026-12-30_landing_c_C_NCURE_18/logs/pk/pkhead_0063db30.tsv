@@ -1,0 +1,10 @@
+# leaf ?FindLastUnblockedThemePositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@@0AAV2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetLength@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??G@YA?AVC3DVector@@ABV0@0@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NEQ	NEQ	0063d4a0	a,b	strong	58	1017	y	y	?FindThemeCollisionPointWithinCell@CWorldMap@@IBE_NPBVC3DVector@@00PAV2@1@Z

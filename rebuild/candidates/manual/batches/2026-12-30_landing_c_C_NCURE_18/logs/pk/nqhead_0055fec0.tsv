@@ -1,0 +1,11 @@
+0041bb30	?ReleaseData@?$CCountedPointer@VCTexture@@@@QAEXXZ
+0041c88f	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0042913a	?ShareData@?$CCountedPointer@VCTexture@@@@QAEXPAVCTexture@@PAVCCPPointerInfo@@@Z
+00429a62	??4?$CCountedPointer@VCTexture@@@@QAEAAV0@ABV0@@Z
+00429b72	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+00429c53	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+00429fbe	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+0042aadc	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+00485dbc	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+00486024	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z

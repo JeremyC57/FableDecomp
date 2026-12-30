@@ -17,6 +17,7 @@
 //   structs: U?$less / U?$pair). The row's own local std model spelled them as classes; now the explicit instantiation of
 //   stlport/fable_map.h's operator[] (FABLE_RETAIL_STLP_MAP, __default_constructed under FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ)
 //   over fable_string.h, with the 0x00A495F0 TU's opt-ins.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC   // 0x004294E2: _M_decrement is size code, this unit is speed code
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP

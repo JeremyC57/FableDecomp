@@ -13,6 +13,7 @@
 //   instantiation of stlport/fable_map.h's insert_unique(const value_type&) (the Codex pass 13 body under FABLE_RETAIL_STLP_MAP) over fable_string.h, with the opt-ins of the landed
 //   0x00A495F0 TU (Codex pass 22 typed chain: map<unsigned long, CCharString> of the lip-sync sample data). The iterator is
 //   _Rb_tree_iterator<V, _Nonconst_traits<V> >, as the queue claim and the PDB-shaped callers spell it.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC   // 0x004294E2: _M_decrement is size code, this unit is speed code
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP

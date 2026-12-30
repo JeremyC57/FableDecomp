@@ -1,0 +1,17 @@
+stand-in 0047fe83 -> 00412970 ?push_back@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@ | home self ?push_back@CRetailVector_00412970@@QAEXABUSInputRecord_00412970@@@Z
+stand-in 0047fe83 -> 00407360 ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z | home self ?CTCInventoryBase_GetCategoryWithIndex@@YIPAUCCategory@@PAUCTCInventor
+stand-in 004a21f0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004a21f0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004b5500 -> 004b8c00 ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuest | home self ?clear@CRetailList_StringRecord@@QAEXXZ
+stand-in 004b5500 -> 004b8c00 ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuest | home self ?clear@CRetailList_StringRecord@@QAEXXZ
+stand-in 00535ab0 -> 00535c10 ??_ECComponent@NUISystem@@UAEPAXI@Z | home self ??_GCComponent@NUISystem@@UAEPAXI@Z
+stand-in 00535ac0 -> 00535c10 ??_ECComponent@NUISystem@@UAEPAXI@Z | home self ??_GCComponent@NUISystem@@UAEPAXI@Z
+stand-in 0058af10 -> 00406880 ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc | home self ?CModeBlock_GetAnimFilter@@YIPAVCAnimFilterBase@@PAUCModeBlock@@@Z
+stand-in 00597df7 -> 00407360 ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z | home self ?CTCInventoryBase_GetCategoryWithIndex@@YIPAUCCategory@@PAUCTCInventor
+stand-in 005c71aa -> 005c30d3 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ | home self ?RefreshActiveWeaponData@CTCInventoryWeapons@@QAEXXZ
+stand-in 00666ef0 -> 006698d0 ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere | home self ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere
+stand-in 0066cf00 -> 0066e5a0 ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$alloc | home self ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$alloc
+stand-in 00785620 -> 006698d0 ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere | home self ??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere
+stand-in 00a8b990 -> 00a8b5f0 ?GetUsedBones@C3DMesh2@@ABEXAAV?$CArray@_N@@@Z | home self ?GetUsedBones@C3DMesh2@@QAEXAAUCBoolArray@@@Z
+stand-in 00ae3920 -> 00ae83d0 ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z | home self ?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@Q
+CALLTARGETS C_NCURE_18: 3746 references, 0 BAD, 0 BAD VALUE, 16 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

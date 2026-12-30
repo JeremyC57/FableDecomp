@@ -83,6 +83,7 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
 #include <string.h>
 #include "fable_string.h"
 #include "engine/C3DVector.h"
@@ -115,10 +116,24 @@
 #include "fable_user_profile.h"
 #include "fable_resource_directories.h"
 #include "engine/CThingPlayerCreature.h"
+#include "stlport/fable_vector_byte_size.h"   // the copies of vector<unsigned char>::resize 0x00486189 and of its callees are their size-built homes
 
 
 template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { CPersistTraits<T> traits; return traits.DefaultVal; }
 template<> inline C3DVector FABLE_FASTCALL CPersistContext::GetDefaultVal<C3DVector>() { return C3DVector(0.0f, 0.0f, 0.0f); }
+// Inline-budget: __declspec(noinline) -- retail calls 0x00485B44; the size-built body would be expanded here (OWN 2995 bytes instead of 2931).
+// The two-argument Transfer<C3DVector> that this body calls is size-built with a frame pointer in retail (0x00485B44, 40 bytes).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+void CPersistContext::Transfer<C3DVector>(const char* name, C3DVector& value) { Transfer(name, value, GetDefaultVal<C3DVector>()); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 bool CWorld::LoadGameStateInternal(const CWideString& pathName, bool b)
 {

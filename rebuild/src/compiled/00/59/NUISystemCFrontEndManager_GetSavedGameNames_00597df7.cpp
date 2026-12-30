@@ -25,7 +25,9 @@
 //   named `count = max + first_slot` drops that piece (1 reference) and folds the add (`mov ebx,eax ; add ebx,[ebp-10h]`). The slot
 //   index is `i - first_slot` (strength-reduced to [ebp-28h], zeroed after the loop entry test; a separate counter is zeroed before
 //   it). The empty-slot sweep at the end is one `for` over two iterators with the `&&` bound (retail tests names' end first).
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26   // 0x00485FF3
+// Inline-budget: FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE (shared header) -- vector<CCharString>::_M_insert_overflow 0x00433530 expands the copy
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CWIDESTRING_TEXT_EQ
@@ -52,6 +54,10 @@
 #include "engine/CFrontEndManager.h"
 #include "engine/CAFile.h"
 #include "engine/CUserProfileManager.h"
+#include "stlport/fable_vector_save_list_size.h"   // 0x004861F7, 0x0048623F: size code
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 namespace NUISystem {
 void CFrontEndManager::GetSavedGameNames(std::vector<CWideString>& names)
@@ -145,3 +151,6 @@ void CFrontEndManager::GetSavedGameNames(std::vector<CWideString>& names)
     }
 }
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)     // the template copies of this unit are SPEED in Fable.exe; VC7.1 gives them the mode at the end of the file
+#endif

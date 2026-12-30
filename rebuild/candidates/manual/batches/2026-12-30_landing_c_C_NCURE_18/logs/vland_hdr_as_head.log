@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00455dff   WARN RELOC_NAME: ??1?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ -> 004518a0 labelled '_global::StdList_Dtor_004518a0'
+00455dff   RELOCATION_MATCH PASS   ~CCombatTypeDef
+004e7683   WARN STANDIN_LEAF ??_GCTCLightningNode@@UAEPAXI@Z (catalog CTCLightningNode::`scalar_deleting_destructor'; names another function)
+004e7683   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005f6a6f   RELOCATION_MATCH PASS   ResetAssignedAbilitiesPC
+00786700   RELOCATION_MATCH PASS   CalculateSkeletalMorph
+
+WINS: 4
+  00455dff RELOCATION_MATCH CCombatTypeDef::??1CCombatTypeDef@@UAE@XZ
+  004e7683 RELOCATION_MATCH CTCLightningNode::??_GCTCLightningNode@@UAEPAXI@Z
+  005f6a6f RELOCATION_MATCH CTCInventoryAbilities::?ResetAssignedAbilitiesPC@CTCInventoryAbilities@@QAEXXZ
+  00786700 RELOCATION_MATCH CTCSkeletalMorph::?CalculateSkeletalMorph@CTCSkeletalMorph@@ABEXXZ
+addr       parity           behav  name
+004ae2a0   RELOCATION_MATCH PASS   CSkeletalMorphResourceManager
+0054df50   RELOCATION_MATCH PASS   GetDataFromDef
+0063db30   RELOCATION_MATCH PASS   FindLastUnblockedThemePositionAndReportCollision
+009cda70   RELOCATION_MATCH PASS   InternalWriteEntryList
+
+WINS: 4
+  004ae2a0 RELOCATION_MATCH CSkeletalMorphResourceManager::??0CSkeletalMorphResourceManager@@QAE@XZ
+  0054df50 RELOCATION_MATCH NUISystem::CFrontEndButton::?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ
+  0063db30 RELOCATION_MATCH CWorldMap::?FindLastUnblockedThemePositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@@0AAV2@@Z
+  009cda70 RELOCATION_MATCH CBankFile::?InternalWriteEntryList@CBankFile@@QAEKAAVCDataOutputStream@@@Z
+addr       parity           behav  name
+004e6d17   RELOCATION_MATCH PASS   CTCLightningNode
+0055fec0   RELOCATION_MATCH PASS   ChooseAClan
+0066cf00   RELOCATION_MATCH PASS   PopulateRegionMinimap
+
+WINS: 3
+  004e6d17 RELOCATION_MATCH CTCLightningNode::??0CTCLightningNode@@QAE@AAVCThing@@@Z
+  0055fec0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ
+  0066cf00 RELOCATION_MATCH CRegionMinimap::?PopulateRegionMinimap@CRegionMinimap@@QAEXABVCWorldMap@@@Z

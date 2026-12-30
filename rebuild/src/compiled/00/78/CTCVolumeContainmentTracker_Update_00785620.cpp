@@ -1,6 +1,16 @@
 // CTCVolumeContainmentTracker::Update -- track containing buildings, propagate lighting and ring a shop door bell
 // Leaf: ?Update@CTCVolumeContainmentTracker@@QAEXXZ
 // Retail: 00785620,1301 code bytes; assigned1312 includes11 alignment bytes.
+#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTROUGH_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+// Inline-budget: FABLE_FORCEINLINE by _OVERLAPPINGSPHERE_FORCEINLINE and _BOUND_SCAN_FILTER_INLINE -- GetPFirstLeafThing<CFilter_Bind2<..>, CThingBuilding>
+//   0x006698D0 expands Bind2 and the sphere filter; without the first the copy is 118 bytes, without the second 104, retail 206.
+#define FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_GFSQR
+#define FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_FORCEINLINE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
 #define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
 #define FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKER_UPDATE
 #define FABLE_RETAIL_CTCBASE

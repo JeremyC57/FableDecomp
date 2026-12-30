@@ -19,7 +19,8 @@
 //   CDateAndTime() 0x009E9AB0; CWideString != 0x0099B150 / = 0x0099B7D0 / ToCharString 0x0099B2C0 / ~ 0x0099B510;
 //   CCharString(const char*, long) 0x0099EBF0 / ~ 0x0099EAE0; _stricmp 0x00BFEBA8 (EqualsCaseInsensitive expanded);
 //   CTCInGameMenu::AddRegionAndTimeInfo 0x0047F58B (landed).
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26      // 0x00485FF3
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26      // 0x00412330 calls the __fastcall copy
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
@@ -34,6 +35,9 @@
 #define FABLE_RETAIL_CDATEANDTIME_CTOR
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVELIST
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // 0x00412B70 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE (shared header) -- the copy of 0x00412B70 has the bytes of its home with it
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "engine/CDateAndTime.h"
@@ -41,44 +45,16 @@
 #include "engine/CTCInGameMenu.h"
 #include "engine/CAFile.h"
 #include "engine/CUserProfileManager.h"
+#include "stlport/fable_vector_save_list_size.h"   // 0x004861F7, 0x0048623F, 0x00485D1A, 0x00485FE8: size code
 
 namespace std {
-template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last)
+// Inline-budget: FABLE_FORCEINLINE (STLport text) -- vector<CCharString>::_M_insert_overflow 0x00433530 expands this copy, 0x00412330 (CWideString) calls its own.
+template<> FABLE_FORCEINLINE CCharString* FABLE_FASTCALL __uninitialized_copy(CCharString* first, CCharString* last, CCharString* result, const __false_type&)
 {
-    for (; first != last; ++first)
-        _Destroy(first);
+    CCharString* cur = result;
+    for (; first != last; ++first, ++cur) _Construct(&*cur, *first);
+    return cur;
 }
-
-template<class RandomAccessIterator, class OutputIterator>
-FABLE_FORCEINLINE OutputIterator copy(RandomAccessIterator first, RandomAccessIterator last, OutputIterator result)
-{
-    for (ptrdiff_t count = last - first; count > 0; --count) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
-
-#pragma optimize("", on)
-// Fidelity: scaffolding, not retail: the copy of 0x0040E350 compiled at /O2 beside these /Os functions; the body is that of stlport/fable_containers.h.
-// Tried and failed: extern template (0x00411B00's copy of this file changes by one byte), an explicit instance (the copy takes this file's /Os state).
-template<> inline __declspec(noinline) CDateAndTime* __fastcall __copy<CDateAndTime*, CDateAndTime*, int>(CDateAndTime* first, CDateAndTime* last, CDateAndTime* result, const random_access_iterator_tag&, int*)
-{
-    for(int n=last-first;n>0;--n) { *result=*first;++first;++result; } return result;
-}
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-#pragma auto_inline(off)
-template<> inline __declspec(noinline) vector<CCharString>::iterator vector<CCharString>::erase(iterator first, iterator last)
-{
-    iterator result = copy(last, this->_M_finish, first);
-    _Destroy(result, this->_M_finish);
-    this->_M_finish = result;
-    return first;
-}
-#pragma auto_inline(on)
-#pragma optimize("", on)
 }
 #pragma optimize("s",on)
 void CTCInGameMenu::GetFileNameList()
@@ -169,3 +145,6 @@ void CTCInGameMenu::GetFileNameList()
         }
     }
 }
+#ifdef _MSC_VER
+#pragma optimize("", on)     // the template copies of this unit are SPEED in Fable.exe; VC7.1 gives them the mode at the end of the file
+#endif

@@ -311685,6 +311685,7 @@ $catalog = @(
         Module = 'std::map'
         Source = '00/5b/STLmap_operator_005bbc4e.cpp'
         TestSource = '00/5b/STLmap_operator_005bbc4e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '005bbc4e_TEST PASS'
     }
     [pscustomobject]@{
@@ -370830,6 +370831,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndButton'
         Source = '00/54/NUISystemCFrontEndButton_GetDataFromDef_0054df50.cpp'
         TestSource = '00/54/NUISystemCFrontEndButton_GetDataFromDef_0054df50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0054df50_TEST PASS'
     }
     [pscustomobject]@{
@@ -397029,6 +397031,7 @@ $catalog = @(
         Module = 'CGraphicDataBank'
         Source = '00/9f/CGraphicDataBank_LoadGraphicFrame_009fed30.cpp'
         TestSource = '00/9f/CGraphicDataBank_LoadGraphicFrame_009fed30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009fed30_TEST PASS'
     }
     [pscustomobject]@{
@@ -402215,6 +402218,7 @@ $catalog = @(
         Module = 'NUISystem::CMorphingSprite'
         Source = '00/55/NUISystemCMorphingSprite_GetDataFromDef_005542f0.cpp'
         TestSource = '00/55/NUISystemCMorphingSprite_GetDataFromDef_005542f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS20'
         PassPattern = '005542f0_TEST PASS'
     }
     [pscustomobject]@{

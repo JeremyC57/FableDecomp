@@ -1,4 +1,5 @@
 // CGraphicDataBank::LoadGraphicFrame(CGraphicFrame& frame, CManagedTexture& managed_texture, CBankFileAsyncData& data, CGraphicInfo* info, bool, unsigned long mipmap_level, ETextureType texture_type, bool) -- upload one loaded graphic into its managed texture: when the texture's top surface already has the frame's (mip-reduced) byte size and the bank's pixel format for the texture type, stream every mip level straight into the locked surfaces (the top level decompressed); otherwise decompress into a buffer, build an image surface, copy it into the texture and regenerate the mipmaps; then initialise the frame (or the flat animation's sections) on the texture
+// Flags: /Gr
 // Leaf: ?LoadGraphicFrame@CGraphicDataBank@@AAE_NAAVCGraphicFrame@@AAVCManagedTexture@@AAVCBankFileAsyncData@@PAVCGraphicInfo@@_NKW4ETextureType@1@4@Z
 // Retail: Fable.exe (TLC, VC7.1 RTM) @ 0x009FED30, 1206 bytes, thiscall `ret 20h`, then int3 padding 0x009FF1E6..0x009FF1EF; the bytes
 //   0x009FF1F0..0x009FF21F are a separate 48-byte function that calls this one (`call 0x009FED30`, `ret 14h`), so 1206 is the true
@@ -48,6 +49,7 @@
 #define FABLE_RETAIL_C2DBOXI_CTORS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
 #include <string.h>
 #include "engine/CGraphicInfo.h"
 #include "engine/CManagedTexture.h"
@@ -60,6 +62,7 @@
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CGraphicFrame.h"
 #include "engine/CArray.h"
+#include "stlport/fable_vector_byte_size.h"   // the copies of vector<unsigned char>::resize 0x00486189 and of its callees are their size-built homes
 
 bool CGraphicDataBank::LoadGraphicFrame(CGraphicFrame& frame, CManagedTexture& managed_texture, CBankFileAsyncData& data,
                                         CGraphicInfo* info, bool, unsigned long mipmap_level, ETextureType texture_type, bool)

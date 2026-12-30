@@ -10,6 +10,7 @@
 //   An out-of-line (strong) definition would collide with those copies at link (LNK2005, R52-1).
 // Was: a row-local unscoped CActionParam / CActionParamString model, self ??0CActionParamString@@QAE@ABVCWideString@@@Z (DEF54: moved onto
 //   engine/NUISystem_CActionParamString.h).
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: the deleting destructor of the base class is size code
 #define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_CTOR
 #define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR   // both PDBs: ~CActionParamString user-declared public virtual; this TU's
                                                    //   ??_GCActionParamString copy is then retail 0x0054DB10's /O2 body

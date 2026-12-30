@@ -1,5 +1,12 @@
 // CThingCreatureBase::AutoPlaceNearBuilding(const CThingBuilding*,float) -- place beside a building.
 // Leaf: ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z
+// Inline-budget: FABLE_FORCEINLINE by _OVERLAPPINGSPHERE_FORCEINLINE and _BOUND_SCAN_FILTER_INLINE -- GetPFirstLeafThing<CFilter_Bind2<..>, CThingBuilding>
+//   0x006698D0 expands Bind2 and the sphere filter; without the first the copy is 118 bytes, without the second 104, retail 206.
+#define FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_GFSQR
+#define FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGSPHERE_FORCEINLINE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
+#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -21,17 +28,15 @@
 #include "engine/CThingFilter_PosInContainmentVolume.h"
 #include "engine/CFilter_Bind2.h"
 #include "engine/CWorld.h"
+#include "engine/GFRandom.h"
 extern const CCharString BUILDING_BOUNDRY;
-long __fastcall GFROR13(unsigned long);
 namespace {
 class RandFunc {
     unsigned long* Seed;
 public:
     RandFunc(unsigned long* seed) : Seed(seed) { }
     long operator()(long range) {
-        *Seed=*Seed*0x24a1UL+0x24dfUL;
-        *Seed=GFROR13(*Seed);
-        return range ? *Seed % range : 0;
+        return GFRandom(range,Seed);
     }
 };
 }

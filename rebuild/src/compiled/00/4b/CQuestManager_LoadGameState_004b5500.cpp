@@ -1,3 +1,7 @@
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_COUNT_FIRST       // CVectorMap<CCharString, CPersistInfo>::LowerBound 0x004B97D0
+// Inline-budget: FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTINFO_RANGE_CALLS (noinline, engine/CQuestManager.h) -- vector<CActivateQuestInfo>::_M_insert_overflow
+//   0x004BB2E0 calls the range helpers 0x004B8190 and 0x004B81D0; without it that copy expands them.
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTINFO_RANGE_CALLS
 #define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUEST
 // Leaf: ?LoadGameState@CQuestManager@@QAEXAAVCStringParser@@@Z
 #define FABLE_RETAIL_STLP_MAP
@@ -57,7 +61,7 @@
 
 #include "engine/CTCDayOrNightOnlySupport.h"
 #include "engine/CCodeSectionManager.h"
-namespace std { template<> inline 
+namespace std { template<> inline
 #ifdef _MSC_VER
 __declspec(noinline)
 #else

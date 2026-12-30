@@ -2,6 +2,7 @@
 // Leaf: ??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0045773E, 28 bytes, thiscall, `ret 4`
 // Identity: slot 0 of vtable 0x01234334 (RTTI .?AVCSpecialAbilitiesEnflameDef@@). Form of the landed 0x00456851.
+#include "stlport/fable_vector_float_copy_size.h"   // 0x00477428
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER
 #define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS

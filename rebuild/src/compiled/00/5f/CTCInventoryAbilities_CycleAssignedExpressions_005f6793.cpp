@@ -40,6 +40,8 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
+// Inline-budget: noinline on fill<long*, long> by the header below -- nothing here calls it; 0x00440990 is a plain speed copy.
+#include "stlport/fable_vector_long_speed.h"   // 0x00440990: speed code
 #include "engine/CTCInventoryAbilities.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CASoundBank.h"
@@ -47,6 +49,9 @@
 #include "engine/CASoundManager.h"
 
 // Real landed body of 0x005EED8C (same class TU).
+#ifdef _MSC_VER
+#pragma optimize("y", on)      // 0x005EED8C has no frame pointer (67 bytes)
+#endif
 void CTCInventoryAbilities::GetPrioritisedExpressionDefs(std::vector<long>& defs) const
 {
     for (unsigned long i = 0; i < ReceivedExpressionOrder.size(); ++i)

@@ -179,6 +179,10 @@ private:
     CCharString GetCachedClanLogosAsString();                       // 0x0055E850
     CCharString GetCachedMemberLogosAsString();                     // 0x0055EA80
 #endif
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CHOOSEACLAN
+    // Opt-in (row 0x0055FEC0): Ego_r.pdb + FableWin.pdb ?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ (private). Declaration only: no layout change.
+    void ChooseAClan();                                             // 0x0055FEC0
+#endif
     void DisplayScoreboardGUI();
 #endif
 };

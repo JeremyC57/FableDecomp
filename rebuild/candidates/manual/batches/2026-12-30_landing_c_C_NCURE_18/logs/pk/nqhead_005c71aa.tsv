@@ -1,0 +1,4 @@
+00440590	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z
+00440990	?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z
+00440f00	?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+004428f0	?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z

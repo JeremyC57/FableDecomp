@@ -2,7 +2,7 @@
 // Leaf: ?GetDataFromDef@CMorphingSprite@NUISystem@@QAEXXZ
 // Grade: RELOCATION_MATCH (727 bytes). The same-TU hinted insert_unique body it calls grades RELOCATION_MATCH at its own address
 //   0x005537F0 from this source; the _M_insert / insert_unique(v) bodies this TU sees are bound by retail to framed size-TU COMDATs
-//   (0x004313E9 / 0x00431363, `push ebp ; mov ebp,esp`) from another object, so this TU's copies are not retail's text there.
+//   (0x004313E9 / 0x00431363, `push ebp ; mov ebp,esp`) from another object; the size switches of stlport/fable_map.h below give this TU's copies those bodies.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005542F0, 727 bytes, thiscall, no frame pointer.
 // Identity: Ego_r.pdb release\ui_morphing_sprite.obj #5 (0x005CD490, 680 bytes) and FableWin.pdb debug\ui_morphing_sprite.obj #11
 //   (0x022A8CB0, 418 bytes) ?GetDataFromDef@CMorphingSprite@NUISystem@@QAEXXZ; FableWin.pdb locals pdefinition, count (block),
@@ -18,6 +18,9 @@
 //   retail TU that includes <map>) let VC7.1 see that insert_unique only reads map_entry: the pair's stores then drop their memory
 //   edges and fall where retail has them (map_entry.second after the argument pushes, .first last before the call; c2 DAG dump +
 //   sim.py, NOTES.md). Without them: 727v727, 3 instructions.
+// Flags: /d2inlS20
+// Inline-budget: /d2inlS20 -- STLport's _Construct inside the visible map<unsigned long, unsigned long>::_M_create_node: retail expands it (0x00431471, the flag of the
+//   _M_create_node home rows); the leaf is the same with and without it.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
@@ -59,6 +62,10 @@
 #define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHIC
 #define FABLE_RETAIL_CGRAPHICDATABANK_PEEKGRAPHICINFOFRAME
 #define FABLE_RETAIL_CTEXTURE
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER    // _M_insert and insert_unique copies as 0x004313E9 / 0x00431363
 #include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/NUISystem_CUIDef.h"

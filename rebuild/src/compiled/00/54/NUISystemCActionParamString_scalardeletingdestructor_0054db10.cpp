@@ -6,6 +6,7 @@
 //   vftable 0x01249520 slot 0 = 0x0054DB10. It stores 0x01249520, runs ~CWideString (0x0099B510) on Value (+8), stores CActionParam's
 //   vftable 0x0122F83C and frees through operator delete 0x00BFE9BC. Both PDBs: ~CActionParamString user-declared `public virtual`.
 // Was: a row-local CActionParam / CActionParamString model (DEF53: moved onto engine/NUISystem_CActionParamString.h, Q50-2 binding).
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: the deleting destructor of the base class is size code
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_CTOR
 #define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR

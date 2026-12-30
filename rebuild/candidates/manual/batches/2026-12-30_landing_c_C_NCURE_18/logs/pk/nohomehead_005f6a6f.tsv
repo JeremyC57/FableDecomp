@@ -1,0 +1,9 @@
+??$Max@J@@YAABJABJ0@Z
+??0?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@PAVCUIMiscThingsDef@NUISystem@@@Z
+??1?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+??A?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEAAW4EHeroAbility@@I@Z
+?Release@CDefBase@@QAEXXZ
+?begin@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEPAW4EHeroAbility@@XZ
+?clear@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXXZ
+?end@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEPAW4EHeroAbility@@XZ
+?size@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QBEIXZ

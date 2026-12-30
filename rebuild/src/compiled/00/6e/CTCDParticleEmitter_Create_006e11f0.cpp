@@ -46,6 +46,7 @@
 #include "engine/CParticleEmitterManager.h"
 
 namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104, file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)
+static const float NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.9f;   // 0x0125FEDC, constant of tcd_particle_emitter.cpp (FableWin.pdb)
 
 CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, float blend, const C3DVector& pos, bool force)
 {
@@ -70,7 +71,7 @@ CThing* FABLE_FASTCALL CTCDParticleEmitter::Create(long start_id, long end_id, f
             ptcd->SetPEmitter(emitter);
         else if (!force) {
             ptcd->WaitingForParticleToLoad = true;
-            ptcd->FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * 0.9f);
+            ptcd->FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE);
             ptcd->PCreationParameters.Reset(new CParticleCreationParameters(start_id, end_id, blend, axes));
         } else {
             pthing->Kill(false);

@@ -20,6 +20,10 @@
 // Shape: x87 pairs need `ParentPosition + Position` / `Position + RelativeParentPosition` / `ConvertVector(Position) + RelativeParentPosition`
 //   (member operator+ loads the reference operand first); `this == PParent` gives `cmp esi,[ecx+0C8h]`; the deletion tests run
 //   0, ALL_INSTANCES, THIS_INSTANCE, PER_PARENT (plain if / else-if chain, RemoveChild(i) in every arm; c2 cross-jumps the identical calls).
+// Inline-budget: __declspec(noinline) (stlport/fable_nuisystem_list_owners.h, _COMPONENT_LIST_DTOR_DEFAULT) on list<CComponent*>::_M_insert_dispatch 0x0042B4C3 -- called at 0x005325F6 and 0x0053268D;
+//   plain inline expands it at the first site (3,722 bytes for 3,642).
+#define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27
+#define FABLE_RETAIL_STLP_NUISYSTEM_COMPONENT_LIST_DTOR_DEFAULT
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_STLP_LIST
@@ -29,6 +33,7 @@
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE_CONVERTXY
 #define FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
+#include "stlport/fable_nuisystem_list_owners.h"
 #include "fable_assert.h"
 #include "engine/C2DVector.h"
 #include "engine/NUISystem_CComponent.h"

@@ -50,7 +50,23 @@ public:
     unsigned char BoneMorphs[12];                                                     // +0x04 CArray<C3DSkeletalBoneMorph>
 #endif
 };
-#ifdef FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_CSHARED
+#ifdef FABLE_RETAIL_C3DSKELETALMORPH_PARAMETER_CALLS
+// Opt-in (row 0x00786700): what CTCSkeletalMorph calls of the two classes. Signatures: Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Members of
+// C3DSkeletalMorphParameter: Ego_r.pdb; 0x14 bytes in Fable.exe too (`push 14h ; call new` in 0x00786700).
+#include "engine/CBaseClassNonCopyable.h"
+class C3DSkeletalMorph;
+class C3DSkeletalMorphParameter : public CBaseClassNonCopyable {
+public:
+    class CShared;
+    C3DSkeletalMorphParameter(const C3DSkeletalMorphTarget& target);                   // 0x00A455A0
+    virtual ~C3DSkeletalMorphParameter();
+    void SetCurrentValue(float value);                                                // 0x00A45370
+private:
+    float CurrentValue;                                                               // +0x04
+    C3DSkeletalMorph* SkeletalMorph;                                                  // +0x08
+    CCountedPointer<CShared> SharedData;                                              // +0x0C
+};
+#elif defined(FABLE_RETAIL_C3DSKELETALMORPHPARAMETER_CSHARED)
 // NE2_LINK_1 opt-in (rows 0x00A46D90 / 0x00A46FA0; needs FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30 for the target's members): Ego_r.pdb C3DSkeletalMorphParameter::CShared
 // {PositiveTarget, NegativeTarget, SignedFlag}, retail 0x24 bytes (the `new` in 0x00A454F0). FableWin.pdb ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ is out of line at
 // 0x00A46D90. Only the nested class is modelled here; C3DSkeletalMorphParameter's own members are not.
@@ -80,5 +96,10 @@ class C3DSkeletalMorph {
 #endif
 public:
     CCountedPointer<const C3DSkeletalMorphTarget> PeekCombinedMorph() const;           // 0x00A45260
+#ifdef FABLE_RETAIL_C3DSKELETALMORPH_PARAMETER_CALLS
+    void Reset();                                                                     // 0x00A45410
+    void AddMorphParameter(const CCountedPointer<C3DSkeletalMorphParameter>& parameter);   // 0x00A45470
+    void NotifyParamUpdate();                                                         // 0x00A45330
+#endif
 };
 #endif

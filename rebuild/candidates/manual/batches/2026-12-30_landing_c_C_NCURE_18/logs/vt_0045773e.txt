@@ -1,0 +1,3 @@
+0045773e.obj ??_7CSpecialAbilitiesEnflameDef@@6B@ retail 01234334 slots 25 OK notes 0
+  0 OK 0045773e ??_ECSpecialAbilitiesEnflameDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

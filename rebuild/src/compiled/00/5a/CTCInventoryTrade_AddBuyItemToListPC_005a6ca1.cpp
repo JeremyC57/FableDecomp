@@ -1,6 +1,8 @@
 // 005a6ca1 CTCInventoryTrade::AddBuyItemToListPC
 // Leaf: ?AddBuyItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJPAVCList@3@PAVCViewport@3@_N@Z
 // Flags:
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: ??_GCActionParam is size code, this unit is speed code
+#define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER   // 0x0047CEBD: ??_GCActionParamSLONG is size code
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST

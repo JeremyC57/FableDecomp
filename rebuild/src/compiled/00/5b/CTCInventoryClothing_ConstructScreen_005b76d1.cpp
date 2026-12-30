@@ -21,7 +21,6 @@
 //   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -56,6 +55,31 @@
 #define FABLE_RETAIL_CHEROSUITDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
 #define FABLE_RETAIL_CACTIONPARAMSTRING_CTOR
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code in Fable.exe
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
+// Inline-budget: FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27 (shared header) -- 0x005947B6 and 0x0059400C expand the pair construction
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+// Inline-budget: FABLE_STLP_OUTOFLINE_UNINIT_COPY (shared header) -- 0x0059400C and the other _M_insert_overflow homes call __uninitialized_copy
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+// Inline-budget: FABLE_STLP_OUTOFLINE_UNINIT_FILL_N (shared header) -- 0x0059400C calls __uninitialized_fill_n 0x00513A80
+#define FABLE_RETAIL_STLP_PAIR_LONG_FILL_N_SPEED_OWNER
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+// Inline-budget: FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE (shared header) -- the map copies (operator[], find, erase) call _M_lower_bound / _M_upper_bound as their homes do; without it they expand the walk
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+// Inline-budget: FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE (shared header) -- ~vector 0x005BC080 and _M_clear 0x005BC0A3 call __destroy_aux directly
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+// Inline-budget: FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL (shared header) -- ~vector 0x005BC080 and _M_clear 0x005BC0A3 call __destroy_aux 0x005BBDCC (first ecx, last edx)
+#define FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#include "rebuild_abi.h"
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below CVectorMap.h: its speed-built LowerBound block ends with optimize("", on)
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryClothing.h"
@@ -79,6 +103,12 @@
 #include "engine/CThingBaseDef.h"
 #include "stlport/fable_vector_cwidestring_dtor.h"   // ~vector<CWideString> 0x00412130 is called, not copied here (kit C_UITABLES_4)
 
+namespace std { template<> void vector<CWideString>::push_back(const CWideString&); }   // 0x004128A0: speed code, called in the retail unit, not written here
+#define FABLE_RETAIL_STLP_SUIT_PART_FILL_N_SIZE_BODY   // expanded by vector<EClothingSuitPart>::_M_insert_overflow 0x005BB4E6
+#include "stlport/fable_vector_counted_component_speed.h"   // vector<CCountedPointer<CComponent> >: 0x00535900, 0x005359D0, 0x00535AD0
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
 
 // Same-TU bodies of the def lookups retail's TU holds (as in the landed ConstructScreenPC 0x005B8743) (out of line in retail: GetDef<CThingBaseDef> 0x0042AF3C, GetDef<CThingObjectDef>

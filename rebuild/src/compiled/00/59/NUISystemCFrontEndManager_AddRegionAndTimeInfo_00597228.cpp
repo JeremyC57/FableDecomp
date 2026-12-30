@@ -31,7 +31,6 @@
 //   allocation around the movsd of the header-size read).
 // Layout: engine/CFrontEndManager.h retail branch (NUISystem::CFrontEndManager on CObserver; FileRegionNames +0x74,
 //   FileRegionMiniMapNames +0x80, FilePlayTimes +0x8C).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CFRONTENDMANAGER
@@ -45,17 +44,21 @@
 #define FABLE_RETAIL_CPERSISTCONTEXT
 #define FABLE_RETAIL_CPERSISTCONTEXTREADSECTION
 #define FABLE_RETAIL_CARRAY
-#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CSTRINGPARSER_DTOR_OUTOFLINE              // 0x004047A0 calls ~_List_base 0x004046B0
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTCONTEXT_GETDEFAULTVAL_BODY       // GetDefaultVal<T>(): 0x0040E1E0 and others
+#define FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW               // 0x00485B18 calls the __fastcall __copy_trivial 0x00405BA0
+#include "stlport/fable_vector_long_speed.h"               // 0x00440990
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // 0x00433040, 0x00433530, 0x0044BFF0
 #include "fable_string.h"
 #include "engine/CFrontEndManager.h"
 #include "engine/CAFile.h"
 #include "engine/CDiskFileWin32.h"
 #include "engine/CFileDataInputStream.h"
-// Speed setting for this header: its default constructor is a speed function in retail (0x00485400).
-#pragma optimize("", on)
 #include "engine/CMemoryDataInputStream.h"
-#pragma optimize("s", on)
 #include "engine/CStringParser.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 #include "engine/CPersistContext.h"
 #include "engine/CPersistContextReadSection.h"
 #include "engine/CArray.h"
@@ -65,7 +68,16 @@
 // The inline two-argument Transfer and GetDefaultVal<T>() (declared in engine/CPersistContext.h; FableWin.pdb
 // ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z / ??$GetDefaultVal@J@CPersistContext@@KIJXZ and the other instances).
 template<class T> inline void CPersistContext::Transfer(const char* name, T& value) { Transfer(name, value, GetDefaultVal<T>()); }
-template<class T> inline T FABLE_FASTCALL CPersistContext::GetDefaultVal() { T value = T(); return value; }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+// Speed code in Fable.exe, called from this size unit: the same text as the templates.
+template<> inline CCharString FABLE_FASTCALL CPersistContext::GetDefaultVal<CCharString>() { CPersistTraits<CCharString> traits; return traits.DefaultVal; }   // 0x0040E1E0
+template<> inline void CPersistContext::Transfer<CCharString>(const char* name, CCharString& value) { Transfer(name, value, GetDefaultVal<CCharString>()); }       // 0x00411010
+template<> inline void CPersistContext::Transfer<CWideString>(const char* name, CWideString& value) { Transfer(name, value, GetDefaultVal<CWideString>()); }       // 0x00411060
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 namespace NUISystem {
 void CFrontEndManager::AddRegionAndTimeInfo(const CWideString& file_name)

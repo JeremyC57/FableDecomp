@@ -1,0 +1,7 @@
+004a21f0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004a21f0.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 OK notes 0
+  0 OK 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+004a21f0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+GATE2 OK

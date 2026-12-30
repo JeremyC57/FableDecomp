@@ -7,9 +7,11 @@
 //   CCountedPointer<NUISystem::CComponent>(T*) 0x00429C15, CCountedPointer<NUISystem::CAction>(T*) 0x0042AA29, operator new 0x00BFEA1A,
 //   CAction 0x0042BE50, malloc 0x00BFEA0E (list<CActionParam*> node), GetCachedImage 0x0055FC90, operator delete 0x00BFE9BC,
 //   vector<NUISystem::CComponent*>::_M_insert_overflow 0x00485DBC.
-// Layout: Ego_r.pdb CTCHeroOnlineScoreboard with retail STLport sizes (as the landed ShowScoreboard 0x00563130): PictureCache +0x10,
-//   MyClans +0x38, ScoreboardState +0x50, PScoreboardScreen +0x58, PConnectingMessage1 +0x64; CClanInfo (0x14) Name / ClanID /
-//   Description; CTCInventory CurrentOpenMenu +0x21C (as the landed OpenPCScoreboard 0x00587B93).
+// Layout: the shared engine/CTCHeroOnlineScoreboard.h and engine/CTCInventory.h (CurrentOpenMenu +0x21C, GetComponents slot 82).
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_COMPONENT_OVERFLOW_ALLOCATE_INLINE_PASS26
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: ??_GCActionParam is size code, this unit is speed code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -37,58 +39,13 @@
 #include "engine/NUISystem_CManager.h"
 #include "engine/CText.h"
 
-class CTexture;
-
-class CTCInventory : public CTCBase { public:                       // TCI_INVENTORY (17)
-    virtual void CUnprovenSlot28(); virtual void CUnprovenSlot29(); virtual void CUnprovenSlot30(); virtual void CUnprovenSlot31();
-    virtual void CUnprovenSlot32(); virtual void CUnprovenSlot33(); virtual void CUnprovenSlot34(); virtual void CUnprovenSlot35();
-    virtual void CUnprovenSlot36(); virtual void CUnprovenSlot37(); virtual void CUnprovenSlot38(); virtual void CUnprovenSlot39();
-    virtual void CUnprovenSlot40(); virtual void CUnprovenSlot41(); virtual void CUnprovenSlot42(); virtual void CUnprovenSlot43();
-    virtual void CUnprovenSlot44(); virtual void CUnprovenSlot45(); virtual void CUnprovenSlot46(); virtual void CUnprovenSlot47();
-    virtual void CUnprovenSlot48(); virtual void CUnprovenSlot49(); virtual void CUnprovenSlot50(); virtual void CUnprovenSlot51();
-    virtual void CUnprovenSlot52(); virtual void CUnprovenSlot53(); virtual void CUnprovenSlot54(); virtual void CUnprovenSlot55();
-    virtual void CUnprovenSlot56(); virtual void CUnprovenSlot57(); virtual void CUnprovenSlot58(); virtual void CUnprovenSlot59();
-    virtual void CUnprovenSlot60(); virtual void CUnprovenSlot61(); virtual void CUnprovenSlot62(); virtual void CUnprovenSlot63();
-    virtual void CUnprovenSlot64(); virtual void CUnprovenSlot65(); virtual void CUnprovenSlot66(); virtual void CUnprovenSlot67();
-    virtual void CUnprovenSlot68(); virtual void CUnprovenSlot69(); virtual void CUnprovenSlot70(); virtual void CUnprovenSlot71();
-    virtual void CUnprovenSlot72(); virtual void CUnprovenSlot73(); virtual void CUnprovenSlot74(); virtual void CUnprovenSlot75();
-    virtual void CUnprovenSlot76(); virtual void CUnprovenSlot77(); virtual void CUnprovenSlot78(); virtual void CUnprovenSlot79();
-    virtual void CUnprovenSlot80(); virtual void CUnprovenSlot81();
-    virtual std::vector<NUISystem::CComponent*>* GetComponents();   // slot 82 (+0x148), as the landed ShowScoreboard 0x00563130
-    unsigned char _pad_0x0c[0x21c - 0x0c];
-    long CurrentOpenMenu;                                            // +0x21C
-};
-
-class CTCHeroOnlineScoreboard : public CTCBase { public:
-    class CClanInfo { public:                                              // CTCHeroOnlineScoreboard::CClanInfo (Ego_r.pdb, 0x14)
-        CWideString Name;                                           // +0x00
-        long        ClanID;                                         // +0x04
-        CWideString Description;                                    // +0x08
-        CCharString HomePageURL;                                    // +0x0C
-        int         NumMembers;                                     // +0x10
-    };
-    void*                                       PHttp;              // +0x0C scoped_ptr<LHNetworkLib::LHHttp2>
-    std::map<long, CCountedPointer<CTexture> >  PictureCache;       // +0x10
-    unsigned char                               LocalScoreboard[0xc];   // +0x1C
-    unsigned char                               ActivityInfo[0xc];  // +0x28
-    CCharString                                 SessionID;          // +0x34
-    std::list<CClanInfo>                        MyClans;            // +0x38
-    CWideString                                 SelectedClan;       // +0x3C
-    unsigned char                               ClanMembers[0x4];   // +0x40
-    unsigned char                               DownloadedClanScoreboard[0xc];   // +0x44
-    long                                        ScoreboardState;    // +0x50
-    long                                        TaskState;          // +0x54
-    NUISystem::CComponent*                      PScoreboardScreen;  // +0x58
-    NUISystem::CComponent*                      PClanMenuEntry;     // +0x5C
-    NUISystem::CComponent*                      PConnectingMessage; // +0x60
-    NUISystem::CComponent*                      PConnectingMessage1;    // +0x64
-private:
-    CCountedPointer<CTexture> GetCachedImage(const CWideString& folder, long id);   // 0x0055FC90
-public:
-    private:
-    void ChooseAClan();
-    public:
-};
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_CTCINVENTORY_OPTIONSMENU
+#include "engine/CTCInventory.h"
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CHOOSEACLAN
+#include "engine/CTCHeroOnlineScoreboard.h"
 
 void CTCHeroOnlineScoreboard::ChooseAClan()
 {
@@ -148,7 +105,7 @@ void CTCHeroOnlineScoreboard::ChooseAClan()
         entry->AddChild(image_ptr);
         frame->AddPositionChild(image);
     }
-    inventory->GetComponents()->push_back(PScoreboardScreen);
+    inventory->GetComponents().push_back(PScoreboardScreen);
     NUISystem::CComponent* child = PScoreboardScreen->FindChild("SCROLL_LIST_UP");
     if (child)
         child->ObserveEvent((NUISystem::EEvent)0x19);

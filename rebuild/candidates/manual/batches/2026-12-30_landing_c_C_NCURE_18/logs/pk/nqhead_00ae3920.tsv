@@ -1,0 +1,8 @@
+00553e60	??A?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEAAKABK@Z
+00ae5d80	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z
+00ae6690	??4?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEAAV01@ABV01@@Z
+00ae7fe0	??4?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEAAV01@ABV01@@Z
+00ae80f0	?reserve@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z
+00ae81f0	?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z
+00ae83d0	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z
+00ae83d0	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z
