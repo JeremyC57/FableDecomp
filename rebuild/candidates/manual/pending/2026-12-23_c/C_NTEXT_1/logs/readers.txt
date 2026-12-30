@@ -1,0 +1,29 @@
+Rows whose source or test sees a changed header, by header; preprocessed text with the head's headers against the kit's (equiv_check.py): 0 rows differ.
+11847 of 58980
+engine/CEnginePrimitiveHandle.h 10530
+engine/CWorld.h 2383
+engine/CTCPhysicsBase.h 1659
+engine/CPersistTraits.h 932
+engine/NUISystem_CManager.h 471
+engine/CSubtitleRenderer.h 439
+engine/CQuestManager.h 339
+engine/NGraphicAppearance_CTCGraphicAppearance.h 322
+engine/CTCHeroStats.h 238
+engine/CUserProfileManager.h 220
+engine/CThingManager.h 197
+engine/CDisplayEngine.h 153
+engine/CCombatManager.h 95
+engine/CNewFrontendGameComponent.h 53
+engine/CTCCarryable.h 42
+engine/CTCInGameMenu.h 42
+engine/CTCInventoryQuests.h 42
+engine/CThingMapManager.h 34
+engine/CTCTavernGameCardBlackjack.h 16
+engine/CFrontendGameComponent.h 15
+engine/NUISystem_CKeyRedefiner.h 14
+engine/CEngineLocalDetailLayerDef.h 11
+engine/NPlayerGui_CDrawNPCName.h 9
+engine/CSoundThemeDef.h 9
+engine/CBlendedParticleEffectSet.h 7
+engine/CChestDef.h 6
+engine/CTCParticleAttachmentTracker.h 3
