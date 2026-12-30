@@ -28,14 +28,27 @@
 #include "engine/CV_HauntedHouseScript.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CIsThingAlive.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
 // The flag at +0x50 is the PDB member CellarDoorOpen (the row-local model called it m_raiseUndead).
-void NScript::CV_HauntedHouseScript::CHHUndead::Main()
+inline void NScript::CV_HauntedHouseScript::CHHUndead::Main()
 {
     {
         NScript::CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game.NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
@@ -47,4 +60,9 @@ void NScript::CV_HauntedHouseScript::CHHUndead::Main()
     do {
         Game.NewScriptFrame();
     } while (!IsActiveThreadTerminating());
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_HauntedHouseScript::CHHUndead& other) { return new NScript::CV_HauntedHouseScript::CHHUndead(other); }
 }

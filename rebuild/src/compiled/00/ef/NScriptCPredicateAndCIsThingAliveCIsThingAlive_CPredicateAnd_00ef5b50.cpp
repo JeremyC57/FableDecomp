@@ -10,28 +10,5 @@
 //   CIsThingAlive : CPredicateBase { CScriptThing Thing +0x04 } (16 bytes); CScriptThing {vptr, PImp_Data, PImp_Info}.
 // Shape: a user-declared virtual destructor (its own vtable store), members destroyed in reverse order (Predicate2 at
 //   +0x14, then Predicate1 at +0x04), then the base's inline user destructor resets the vptr to CPredicateBase's vtable.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-namespace NScript {
-
-
-
-template <class P1, class P2> class CPredicate_And : public CPredicateBase {
-public:
-    P1 Predicate1;                                       // +0x04
-    P2 Predicate2;                                       // +0x04 + sizeof(P1)
-    CPredicate_And(const P1& predicate1, const P2& predicate2) : Predicate1(predicate1), Predicate2(predicate2) { }
-    virtual ~CPredicate_And() { }
-    virtual bool operator()() const { return Predicate1() && Predicate2(); }
-    virtual CPredicateBase* Clone() const { return new CPredicate_And(*this); }
-};
-
-}
-
-template class NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>;
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

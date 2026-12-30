@@ -1,5 +1,7 @@
 // NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Main() -- the Mayor's Invitation gossip villager: unless the secret is already learned (or he has spoken, then he just idles), give the gossip intro whenever talked to until the quest is WhichQuest 3, then read his chain number, offer information and, when talked to, tell the next of the four gossip lines by SecretsLearned (the fourth sets HeroLearnedSecret and objective 04), count it and idle
 // Inline-split: one terminate check wrapped individually (the StartScriptingEntity wait in the first loop); retail's construct is unproven
+// Inline-budget: #pragma inline_depth(0) -- one terminate check (StartScriptingEntity wait of the first loop). Fable.exe calls the implicit ~CScriptGameResourceObjectScriptedThingBase 0x007E74D0 at every exit; the class table
+//   needs the body in sight (??_G 0x007E7520, 87 bytes, has it expanded). Without the pragma Main expands the call there (3044 v 2964 bytes).
 // Leaf: ?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EB8900, 2964 bytes, thiscall, plain `ret`, no EH frame; ends in its `ret` at 0x00EB9493.
 // Identity (proven): Ego_r.pdb / FableWin.pdb name set ?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ; the address
@@ -8,7 +10,7 @@
 //   the PDB members, and the literals are the TEXT_QST_044_GOSSIP* lines and TEXT_QUEST_MAYORS_INVITATION_OBJECTIVE_04.
 // Callees: CEntityScriptBase::SetPredicate 0x00F35B10 / IsActiveThreadTerminating 0x00F35B30, CScriptThing copy 0x004ABE90 (in the inline
 //   CIsThingAlive ctor) / ~CIsThingAlive 0x00E241B0 / ~CScriptThing 0x004AA840, handle IsValid 0x00CD23B9 / Release 0x00CD2770 /
-//   GetScriptThing 0x007E7490 / Speak 0x007E7390 / IsPerformingScriptTask 0x007E7450 / dtor 0x007E74D0 (out of line, the opt-in),
+//   GetScriptThing 0x007E7490 / Speak 0x007E7390 / IsPerformingScriptTask 0x007E7450 / dtor 0x007E74D0 (out of line),
 //   CBaseObject 0x0099A380 / ~ 0x0099A430, movie ~CCountedPointer 0x006E7AB0 / ctor 0x006E7B60 / dtor 0x006E7B80, CCharString 0x0099EBF0 /
 //   ~ 0x0099EAE0, GFCharStringToInt 0x0099E7F0 (__fastcall); CGameScriptInterfaceBase slots 7 NewScriptFrame, 8 StartScriptingEntity,
 //   70 GetHero, 264 GetHealth, 296 SetQuestCardObjective, 360 SetThingHasInformation, 361 ClearThingHasInformation, 370 StartMovieSequence,
@@ -19,12 +21,12 @@
 //   rest under `if (!HeroLearnedSecret)` puts an extra exit block in); the first movie's implicit dtor is expanded at its normal exit only
 //   when the terminate check in the preceding StartScriptingEntity wait is wrapped in `do { } while (0)` (the coordinator's per-site lever;
 //   wrapping all seven waits, the speak loop or the other checks of that loop gives 5-58 differing lines).
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -35,15 +37,38 @@
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GROUP_SELECT_RANDOM_NO_REPEAT=2, GROUP_SELECT_SEQUENTIAL=3, GROUP_SELECT_FIRST_ONLY=4 };
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
+#include "engine/ETextGroupSelectionMethod.h"
 template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
 long FABLE_FASTCALL GFCharStringToInt(const CCharString&);   // 0x0099E7F0
 
-void NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Main()
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the movie handle before this function; here this helper does.
+namespace {
+void UseMovie() { CScriptGameResourceObjectMovieBase movie; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Main()
 {
-    SetPredicate(CIsThingAlive(Me));
+    {
+        CIsThingAlive predicate(Me);
+        SetPredicate(predicate);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating()) return;
     CScriptGameResourceObjectScriptedThingBase seh_me;
@@ -71,7 +96,13 @@ void NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Main()
                 if (seh_me.IsValid()) seh_me.Release();
                 while (!Game->StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
                     Game->NewScriptFrame();
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
                     do { if (IsActiveThreadTerminating()) return; } while (0);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
                 }
                 if (IsActiveThreadTerminating()) return;
                 CScriptGameResourceObjectMovieBase speech_movie;
@@ -205,4 +236,9 @@ void NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::Main()
             if (IsActiveThreadTerminating()) return;
         }
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_MayorsInvitationScript::CMI_InfoKeeper& other) { return new NScript::CV_MayorsInvitationScript::CMI_InfoKeeper(other); }
 }

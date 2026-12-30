@@ -6,24 +6,5 @@
 //   thing; CIsThingAlive's vtable 0x012C32F0).
 // Shape (family L145): the base CPredicateBase vtable store is dead; the left copy is an out-of-line call, the right
 //   CIsThingAlive's implicit copy is inline around the out-of-line CScriptThing copy.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-namespace NScript {
-template <class L, class R> class CPredicate_And : public CPredicateBase {
-public:
-    L Left;                                          // +0x04
-    R Right;
-    CPredicate_And(const L& left, const R& right) : Left(left), Right(right) { }
-    CPredicate_And(const CPredicate_And& other);     // out of line (0x00EF6F40 for the left type)
-    virtual bool operator()() const { return Left() && Right(); }
-    virtual CPredicateBase* Clone() const;
-};
-template CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>::CPredicate_And(const CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>&, const CIsThingAlive&);
-}
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

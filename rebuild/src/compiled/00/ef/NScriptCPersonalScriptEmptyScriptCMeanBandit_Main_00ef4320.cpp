@@ -11,7 +11,11 @@
 //   (+0xcc4), 819 ResetCombatNearbyBreakOffRange (+0xccc), 820 SetStealStealableItems (+0xcd0), 822 ResetStealStealableItems (+0xcd8).
 // Shape: &Me (this+8) lives in edi for the whole function; the wait loops are the script macro `while (cond) { NewScriptFrame();
 //   if (terminating) return; } if (terminating) return;`; the by-value CScriptThing arguments are built straight in their stack slots.
-// ~CIsThingAlive is only declared here (home 0x00E241B0): with its body in sight the compiler expands it in this Main.
+// Inline-budget: the header's Main has inline_depth(0) at the end of the predicate's block (FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED): Fable.exe calls ~CIsThingAlive 0x00E241B0
+//   there. 45 other forms were tried; none has both Main (420 bytes) and the deleting destructor 0x00CDF160 (45 bytes) right.
+// ~CIsThingAlive (home 0x00E241B0) is defined here, so that the class table's deleting destructor is right; the header's Main keeps the call.
+// The `for` macro of the unit: FableWin.exe tests a constant and jumps over the loop at the head of this Main (0x03AF3CA0) and of CLookAtMe1::Main (0x03AEB110).
+#define FABLE_RETAIL_SCRIPT_FOR_MACRO   // the `for` macro of register_scripts.obj, engine/CEntityScriptBase.h
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
@@ -23,6 +27,7 @@
 #define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
 #define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
 #define FABLE_RETAIL_MEANBANDIT_ORIGINAL_BODY
+#define FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -30,15 +35,13 @@
 #include "engine/CIsThingAlive.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/TRetVoid.h"
-inline CScriptThing::~CScriptThing() { }
-// The `for` macro of the unit: FableWin.exe tests a constant and jumps over the loop at the head of this Main (0x03AF3CA0) and of CLookAtMe1::Main (0x03AEB110).
-#if defined(_MSC_VER) && _MSC_VER < 1400
-#define for if(0){}else for
-#endif
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
+inline NScript::CIsThingAlive::~CIsThingAlive() { }   // 0x00E241B0
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const NScript::CIsThingAlive& other) { return new NScript::CIsThingAlive(other); }
+}
 #include "engine/CPersonalScript_EmptyScript.h"
-#if defined(_MSC_VER) && _MSC_VER < 1400
-#undef for
-#endif
 
 // Fidelity: scaffolding, not retail: this helper constructs the class, so that the compiler writes its table and its Main here; the Alloc of each entity stays in its own row.
 namespace {

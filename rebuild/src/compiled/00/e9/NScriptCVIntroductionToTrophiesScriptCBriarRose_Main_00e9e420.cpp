@@ -37,6 +37,13 @@
 //   `==true`, the generated scripts' comparison (landed 0x00ECF7F0, 0x00D58490). Retail-only, not in Ego_d: Ego_d's later revision (141 line
 //   records, statements merged on macro lines) has no terminate-check-sized line with the /Od surplus this read costs (+47 bytes over the 87
 //   of a plain check at VC7.1 /Od). Without it DIFFER(5923v5915), 187 diff lines.
+// The map's tree is only called here: Fable.exe calls _Rb_tree::clear 0x00CD3699 / ~map 0x00CDBFB0, whose _M_erase 0x00CD344A and ~pair 0x00CD27B4 are size-optimized code of another unit.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+// map::operator[] 0x00CD3D2E is size-optimized code of another unit too; Main calls it.
+// Fidelity: scaffolding, not retail (declared only): FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY and _MAP_INDEX_DECL_ONLY leave the cast map's _M_erase and operator[] declared but not
+//   defined, so this file refers to the owner rows 0x00CD344A and 0x00CD3D2E instead of writing its own pick-any copies.
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
@@ -62,8 +69,7 @@
 #include "engine/CTimer.h"
 #include "engine/TRetVoid.h"
 #include "engine/CIsThingAlive.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GROUP_SELECT_RANDOM_NO_REPEAT=2, GROUP_SELECT_SEQUENTIAL=3, GROUP_SELECT_FIRST_ONLY=4 };
+#include "engine/ETextGroupSelectionMethod.h"
 extern "C" int __cdecl rand();
 extern CGameScriptInterfaceBase* pDSTGame;
 extern CDefPointer<const CScriptDef> pGlobalScriptDef;

@@ -1,0 +1,55 @@
+orphan check: 51 symbols to census (--symbols)
+orphan check: 3921 landed candidate objects
+orphan check: preprocessor cache 101 hits, 3968 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3921 hits (148 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Main@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CBeggar@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CCrate1@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CCrate2@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CDF_DoDamage@CV_DemonDoorsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CDF_Dragon@CV_DemonDoorsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CGhostDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?Main@CManInLove@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistBrother@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CMurderTwistLeader@CV_MurderTwistScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSickChild@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSickChildFishingSpot@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?Main@CStopDrawing@CPersonalScript_alextestScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTrappedMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CWhispie@CPersonalScript_EmptyScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ: 3 landed objects define or reference it, 3 not cleared
+  ?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ: 2 landed objects define or reference it, 2 not cleared

@@ -177,6 +177,12 @@ public:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
     private:
         bool ExitThisLoop;
+#ifdef FABLE_RETAIL_CTH_TRIGGER_GUILD_MAZE_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EE0490
+        virtual void OnPredicateFail();   // 0x00EE04A0
+#endif
     };
     class CTH_Trigger_Guild_Rose : public CEntityScriptBase {
     public:
@@ -188,6 +194,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_TRIGGER_GUILD_ROSE_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EE0580
+        virtual void OnPredicateFail();   // 0x00EE0590
+#endif
     };
     class CTH_Trigger_NorthernWastes : public CEntityScriptBase {
     public:
@@ -199,6 +211,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_TRIGGER_NORTHERNWASTES_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EE1BA0
+        virtual void OnPredicateFail();   // 0x00EE1BB0
+#endif
     };
     class CTH_Trigger_Oakvale : public CEntityScriptBase {
     public:
@@ -210,6 +228,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_TRIGGER_OAKVALE_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EE09E0
+        virtual void OnPredicateFail();   // 0x00EE09F0
+#endif
     };
     class CTH_Trigger_Oakvale_Gossip : public CEntityScriptBase {
     public:
@@ -221,6 +245,12 @@ public:
         NScript::CV_TravellingHeroesScript & ParentClass;
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
+#ifdef FABLE_RETAIL_CTH_TRIGGER_OAKVALE_GOSSIP_OVERRIDES
+        // Fable.exe has these overrides in the class table (their own rows); a unit that writes the table declares them.
+    private:
+        virtual void Init();   // 0x00EE0670
+        virtual void OnPredicateFail();   // 0x00EE0680
+#endif
     };
     class CTH_Whisper : public CEntityScriptBase {
     public:

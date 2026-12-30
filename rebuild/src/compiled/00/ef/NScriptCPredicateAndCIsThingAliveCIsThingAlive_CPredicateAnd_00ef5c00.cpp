@@ -7,17 +7,5 @@
 // Layout: vptr, CIsThingAlive First +0x04 (vptr + CScriptThing +0x08), Second +0x14 (0x24 bytes).
 // The deeper instantiations 0x00EF6F40 / 0x00EF6FE0 / 0x00EF7060 nest this one. The class template of engine/CPredicate_And.h declares no copy
 //   constructor, so the compiler writes it.
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
-#include <new>
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-#include "engine/CIsThingAlive.h"
-#include "engine/CPredicate_And.h"
-namespace NScript {
-typedef CPredicate_And<CIsThingAlive, CIsThingAlive> TPredicate;
-}
-namespace {
-// Refers to the copy constructor, so that this object has it
-void* ReferenceCopyConstructor(const NScript::TPredicate& other) { return new NScript::TPredicate(other); }
-}
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

@@ -24,11 +24,13 @@
 // Source-level spawn helper of the landed quest rows (TalentlessBard Main 0x00ED7830, EscortTrader DoMission 0x00E1F0C0), here a file-local
 //   forced-inline function (the shared class has no such member); no symbol: retail allocates the thread first and builds the region-name
 //   temporary after it, while both temporaries live to the end of the statement.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
 #define FABLE_RETAIL_MURDER_GUARD_MOVIE_PIMP_DECL_P50
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // ??1CSpawnedFuncBase calls 0x00CDD4F0 as its home 0x00CDD4C0
 #include "fable_compiler.h"
 #include "fable_string.h"
 void* __cdecl operator new(unsigned int bytes);         // 0x00BFEA1A (MSVCR71)
@@ -56,7 +58,7 @@ void CExpression_FollowScript::Main()
     if (IsActiveThreadTerminating())
         return;
     CScriptGameResourceObjectScriptedThingBase hero;
-    while (!Game->StartScriptingEntity(Game->GetHero(), hero, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Game->GetHero(), hero, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;

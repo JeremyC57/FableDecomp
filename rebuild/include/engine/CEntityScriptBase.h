@@ -64,5 +64,15 @@ protected:
 };
 FABLE_STATIC_ASSERT_AT(51, sizeof(CEntityScriptBase) == 0x14);
 
+#ifdef FABLE_RETAIL_SCRIPT_FOR_MACRO
+// Opt-in: the `for` macro of register_scripts.obj. FableWin.exe tests a constant and jumps over the loop where a script's endless loop
+// begins (0x03AEEE49 in CTriggerCrate::Main), the code of `if (0) {} else for (;; ..)`. It gives VC7.1, whose `for` leaks its variables,
+// the scope rule of the standard, and it counts when VC7.1 decides which destructor calls it expands. Other compilers have that scope
+// already and do not get it. It holds for everything behind this header.
+#if defined(_MSC_VER) && _MSC_VER < 1400 && !defined(FABLE_PORTABLE)
+#define for if(0){}else for
+#endif
+#endif
+
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CENTITYSCRIPTBASE_H

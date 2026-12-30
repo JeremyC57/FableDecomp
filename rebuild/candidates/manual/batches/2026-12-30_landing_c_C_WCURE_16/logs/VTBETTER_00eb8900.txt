@@ -1,0 +1,5 @@
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@6B@ 012f0720
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+  NEW_OK ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00eb8900 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 4, gone 0, stopping 0

@@ -26,6 +26,9 @@ public:
 #ifdef FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_SURPRISEBALVERINE
     class CKGG_SurpriseBalverine;   // opt-in, body at the end of this header
 #endif
+#ifdef FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_VILLAGEROUTSIDE
+    class CKGG_VillagerOutside;     // opt-in, body at the end of this header
+#endif
 };
 }
 #ifdef FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_SURPRISEBALVERINE
@@ -56,4 +59,29 @@ private:
 }
 FABLE_STATIC_ASSERT_AT(51, sizeof(NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine) == 0x1c);
 #endif // FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_SURPRISEBALVERINE
+#ifdef FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_VILLAGEROUTSIDE
+// Opt-in (row 0x00EA0090): the nested entity script CKGG_VillagerOutside. Ego_r.pdb layout, 0x20 bytes; names in Ego_r.pdb and FableWin.pdb;
+// the overrides are those of the class table 0x012EDA38. ParentClass is a reference, as in the sibling above.
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CV_KnotholeGladeGatesScript::CKGG_VillagerOutside : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_KnotholeGladeGatesScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;   // 0x00EA0010
+protected:
+    CV_KnotholeGladeGatesScript& ParentClass;       // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+private:
+    bool Moved;                                     // +0x1c
+    bool Attacked;                                  // +0x1d
+    virtual void Main();                            // 0x00EA0090
+    virtual void Init();                            // 0x00EA0030
+    virtual void OnPersist(CPersistContext&);       // 0x00EA0020
+    virtual void OnPredicateFail();                 // 0x00EA0060
+    virtual void OnInterrupted();                   // 0x00EA0050
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_KnotholeGladeGatesScript::CKGG_VillagerOutside) == 0x20);
+#endif // FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_VILLAGEROUTSIDE
 #endif

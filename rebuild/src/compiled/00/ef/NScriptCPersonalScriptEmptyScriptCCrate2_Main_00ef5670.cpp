@@ -20,56 +20,32 @@
 //   place (operands right to left), its inline dtor stores both vtables; then the rotated distance wait.
 //   CScriptThing's virtual dtor is a plain inline (defined after the shared header; not __forceinline): VC7.1 expands it at the first return
 //   only and calls the out-of-line 0x004AA840 at the later exits and for the CreateExplosion result, as retail does.
-class C3DVector;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-#include "engine/CBaseClass.h"                         // vtable 0x01231710, ~CBaseClass 0x0099A2E0
-#include "engine/CCountedPointer.h"
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"                       // vtable 0x01238C8C (79 slots), copy 0x004ABE90, ~CScriptThing 0x004AA840
-inline CScriptThing::~CScriptThing() { }                // plain inline: expanded at the first exit, 0x004AA840 at the later ones
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-void __fastcall FadeOutAndKillEntity(const CScriptThing& thing, float time, bool kill, bool remove);       // 0x00CBE716
+// Scripts that stand before this one in register_scripts.obj are included, as 0x00EF5FF0 does.
+#include "../src/compiled/00/e1/NScriptCQREscortTraderScriptCAttackingBandit_Alloc_00e1ed50.cpp"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "engine/CEmptyData.h"
 #include "engine/CIsThingAlive.h"                      // vtable 0x012C32F0, ~CIsThingAlive 0x00E241B0
 #include "engine/CPredicate_And.h"                     // <CIsThingAlive, CIsThingAlive> vtable 0x012E1B70, ctor 0x00E24760
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-template <class P1, class P2> inline NScript::CPredicate_And<P1, P2>::~CPredicate_And() { }
-#include "engine/CGameScriptInterfaceBase.h"           // vtable slots: CGameScriptInterface 0x01260F0C
-#include "engine/CEntityScriptBase.h"                  // vtable 0x012C3224; SetPredicate 0x00F35B10, IsActiveThreadTerminating 0x00F35B30
-
-namespace NScript {
-class CEmptyData;
-class CPersonalScript_EmptyScript {
-public:
-    class CCrate2;
-};
-class CPersonalScript_EmptyScript::CCrate2 : public CEntityScriptBase {
-public:
-    CPersonalScript_EmptyScript* ParentClass;           // +0x14
-    CEmptyData*                  PMasterData;           // +0x18
-private:
-    virtual void Main();
-};
-
-void CPersonalScript_EmptyScript::CCrate2::Main()
+#include "engine/CPersonalScript_EmptyScript.h"
+inline void NScript::CPersonalScript_EmptyScript::CCrate2::Main()
 {
-    CScriptThing marker = Game->GetThingWithScriptName("CrateDeathMarker");
+    CScriptThing marker = Game.GetThingWithScriptName("CrateDeathMarker");
     SetPredicate(CIsThingAlive(Me) && CIsThingAlive(marker));
-    Game->NewScriptFrame();
+    Game.NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
     while (!IsDistanceBetweenThingsUnder(Me, marker, 2.0f)) {
-        Game->NewScriptFrame();
+        Game.NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    Game->CreateExplosion("THING_EXPLOSION_BLASTBOX", Me.GetPos(), 0, "");
+    Game.CreateExplosion("THING_EXPLOSION_BLASTBOX", Me.GetPos(), 0, "");
     FadeOutAndKillEntity(Me, 0.5f, true, true);
 }
-}   // namespace NScript
+
+// Fidelity: scaffolding, not retail. Retail's Alloc of the class creates the entity and so reaches its class table.
+namespace {
+void* MakeEntity(const NScript::CPersonalScript_EmptyScript::CCrate2& other) { return new NScript::CPersonalScript_EmptyScript::CCrate2(other); }
+}

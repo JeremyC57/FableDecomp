@@ -14,84 +14,56 @@
 //   PMasterData +0x18, ExitThisLoop +0x1c. CQ_SunnyvaleMasterData: PostSavePosition +4, GuildWarningOccuring +0xc0.
 //   CV_TravellingHeroesScript sits 0x14 below the Ego_r.pdb offsets: MazeCutsceneDone +0x7b.
 // Shape: the landed CTH_Maze::Main 0x00EE1E40 (same TU) model; VC7.1 expands ~CScriptThing inline at one return.
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
+// Model: the predicate, the master data and the script's classes are the shared headers' now; no class of its own.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTH_TRIGGER_GUILD_MAZE_OVERRIDES
+#define FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_THUNDER
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/C3DVector.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them inline or implicit): defined inline after the header.
-inline CScriptThing::~CScriptThing() { }
-#include "engine/CPredicateBase.h"
-namespace NScript {
-
-class CIsThingAlive : public CPredicateBase { public:   // vtable 0x012C32F0
-    CScriptThing Thing;                                // +0x04
-    CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                          // 0x00E241B0
-};
-}
-typedef long EGameflowPosition;
-// CGameScriptInterfaceBase is the retail abstract script interface from the shared headers (FABLE_RETAIL_NSCRIPT
-//   opt-in: CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x0126009C, 917 slots).
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/CIsThingAlive.h"
 #include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CQ_SunnyvaleMasterData.h"
+#include "engine/CV_TravellingHeroesScript.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);    // 0x00CBE3EA
+using NScript::CIsThingAlive;
 
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-namespace NScript {
-class CQ_SunnyvaleMasterData { public:
-    unsigned char _pad0[4];
-    EGameflowPosition PostSavePosition;                // +0x04
-    unsigned char _pad8[0xb8];
-    bool GuildWarningOccuring;                         // +0xc0
-};
-class CV_TravellingHeroesScript { public:
-    unsigned char _pad[0x78];
-    bool ThunderKidsTalking;                           // +0x78
-    bool ThunderSceneStarted;                          // +0x79
-    bool ThunderSceneDone;                             // +0x7a
-    bool MazeCutsceneDone;                             // +0x7b
-    void GossipSetup(CCharString category, CCharString rumour, CCharString village, CCharString faction);   // 0x00EE07E0
-    void PlayCutscene(CCharString name);               // 0x00EE2DB0
-    class CTH_Trigger_Guild_Maze;
-};
-class CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze : public CEntityScriptBase {
-public:
-    CV_TravellingHeroesScript* ParentClass;            // +0x14
-    CQ_SunnyvaleMasterData*    PMasterData;            // +0x18
-    bool                       ExitThisLoop;           // +0x1c
-private:
-    virtual void Main();                                // slot 1 (+0x04)
-};
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
 }
-
-void NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze::Main()
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze::Main()
 {
     {
         CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating()) return;
     Game->SetThingPersistent(Me, true);
-    if (PMasterData->PostSavePosition > 100) {
+    if (PMasterData->PostSavePosition > EGP_TRAINING) {
         if (IsActiveThreadTerminating()) return;
         Game->RemoveRumourCategory("TravHero Maze-Scythe");
         Game->RemoveThing(Me, false, true);
     }
     else {
         if (IsActiveThreadTerminating()) return;
-        ParentClass->GossipSetup("TravHero Maze-Scythe", "TEXT_AI_GOSSIP_MAZE_SCYTHE_GUILD", "VILLAGE_GUILD_COMPLEX_INSIDE", "FACTION_GUILD");
+        ParentClass.GossipSetup("TravHero Maze-Scythe", "TEXT_AI_GOSSIP_MAZE_SCYTHE_GUILD", "VILLAGE_GUILD_COMPLEX_INSIDE", "FACTION_GUILD");
     }
     CScriptThing preMelee = Game->GetThingWithScriptName("PreMeleeMaze");
     Game->SetThingHasInformation(preMelee, false, true, false);
@@ -103,7 +75,7 @@ void NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze::Main()
             if (IsActiveThreadTerminating()) return;
         }
         if (IsActiveThreadTerminating()) return;
-        if (PMasterData->PostSavePosition > 100) {
+        if (PMasterData->PostSavePosition > EGP_TRAINING) {
             if (IsActiveThreadTerminating()) return;
             ExitThisLoop = true;
         }
@@ -124,13 +96,18 @@ void NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze::Main()
         }
         else {
             if (IsActiveThreadTerminating()) return;
-            ParentClass->PlayCutscene("CS_TRAVHERO_MAZEARGUMENT");
+            ParentClass.PlayCutscene("CS_TRAVHERO_MAZEARGUMENT");
             ExitThisLoop = true;
         }
     }
     if (IsActiveThreadTerminating()) return;
     Game->RemoveRumourCategory("TravHero Maze-Scythe");
-    ParentClass->MazeCutsceneDone = true;
+    ParentClass.MazeCutsceneDone = true;
     Game->ClearThingHasInformation(preMelee);
     Game->RemoveThing(Me, false, true);
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze& other) { return new NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze(other); }
 }

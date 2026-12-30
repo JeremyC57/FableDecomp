@@ -15,76 +15,72 @@
 // the forwarding IsBeingCarriedBy needs `__forceinline virtual` (a plain inline virtual is called out of line).
 // Naming wave 35: identity reg 00ef09eb "SwordChest" in 00ef0090; Alloc 00ef21b0; vtable 012f61c0 slot 1; PDB ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CSwordChest::Main (wave3/labels_alloc.tsv); PDB ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was already this symbol, with a bare `// Leaf:` line and the old file name; this source now defines the PDB member (class model unchanged); same bytes.
-#include "fable_compiler.h"
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CCPPointerInfo;
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-// NF326 one-definition respell: the body in the shape of the self row 0x004AAFE0 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
-FABLE_FORCEINLINE bool CScriptThing::IsBeingCarriedBy(const CCharString& name) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->IsBeingCarriedBy(name); }
-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-namespace NScript {
-}
-namespace NScript {
-}
-using NScript::CIsThingAlive;
-namespace NScript {
-class CPersonalScript_EmptyScript {                // the PDB owner script (naming wave 11); only its nested entity class is modelled
-public:
-    class CSwordChest;                        // the entity class below (naming wave 11)
-};
-}
-using NScript::CPersonalScript_EmptyScript;
-struct CEmptyData;
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CEntityScriptBase.h"
-
-namespace NScript {
-class CPersonalScript_EmptyScript::CSwordChest : public CEntityScriptBase {
-public:
-        CPersonalScript_EmptyScript* ParentClass;           // +0x14
-    CEmptyData*                  PMasterData;           // +0x18
-private:
-    virtual void Main();   // PDB ?Main@<entity>@..@@EAEXXZ: every entity override is private (slot 1)
-public:
-};
+#include "engine/CIsThingAlive.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/EScriptAIPriority.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "engine/CEmptyData.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CPersonalScript_EmptyScript.h"
+inline bool CScriptThing::IsAlive() const { return !PImp.IsNull() && PImp->IsAlive(); }   // 0x004AB130
+// Inline-budget: forced, as in the landed row: Fable.exe has the test expanded here (0x00EF23BB); the body is the one of its home 0x004AAFE0.
+FABLE_FORCEINLINE bool CScriptThing::IsBeingCarriedBy(const CCharString& name) const { const CScriptThing* imp = PImp.Data; if (!imp) return false; return imp->IsBeingCarriedBy(name); }
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }   // 0x00E241B0
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts made the predicate before this Main; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
 }
-
-void NScript::CPersonalScript_EmptyScript::CSwordChest::Main()
+inline void NScript::CPersonalScript_EmptyScript::CSwordChest::Main()
 {
+    // Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
     {
-        CIsThingAlive filter(Me);
-        SetPredicate(filter);
+        CIsThingAlive alive(Me);
+        SetPredicate(alive);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
-    Game->NewScriptFrame();
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    Game.NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
     while (!Me.MsgIsUsedBy("SCRIPT_NAME_HERO")) {
-        Game->NewScriptFrame();
+        Game.NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    CScriptThing sword = Game->GetThingWithScriptName("LovelyBigSword");
+    CScriptThing sword = Game.GetThingWithScriptName("LovelyBigSword");
     if (sword.IsAlive() && !sword.IsBeingCarriedBy("SCRIPT_NAME_HERO"))
-        Game->MakeHeroCarryItemInHand(sword, true, false);
+        Game.MakeHeroCarryItemInHand(sword, true, false);
+}
+
+void* __cdecl operator new(unsigned int size);
+inline NScript::CPersonalScript_EmptyScript::CSwordChest::CSwordChest(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+{
+    PMasterData = static_cast<CEmptyData*>(data);
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object with the real constructor, as Alloc 0x00EF21B0 does, so that
+//   the compiler writes the class table and Main. Alloc is only declared: its home is a strong function of its own file.
+namespace {
+void* MakeEntity(NScript::CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me) { return new NScript::CPersonalScript_EmptyScript::CSwordChest(parent, data, me); }
 }

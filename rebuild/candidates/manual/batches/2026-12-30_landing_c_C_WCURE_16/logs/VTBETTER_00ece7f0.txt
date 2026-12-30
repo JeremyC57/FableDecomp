@@ -1,0 +1,4 @@
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+  NEW_OK ??_7CWitch@CV_SickChildScript@NScript@@6B@ 012f1a78
+VTBETTER 00ece7f0 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 3, gone 0, stopping 0

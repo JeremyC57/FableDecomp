@@ -19,6 +19,8 @@
 // Shape: the hit test is `MsgIsHitBy(hero) || (MsgIsHitByAnySpecialAbilityFrom(hero) && !MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, hero))` (`push 0Eh` at 0x00E8070A: a heal spell is no attack; three conditional
 //   CCharString temporaries, flags 8/0x10/0x20 in ebx); the chat delay (`[esp+28h]`, edi in the loop) counts down after the per-frame termination check.
 //   Local names (chatDelay, exitPoint, line, cutscene, movie, PauseMyEntitiesPlease) are descriptive (the last is the landed script rows' spelling).
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_BASE_OBJECT
@@ -30,6 +32,7 @@
 #define FABLE_RETAIL_FISH_ORGANISER_CUTSCENE_PASS33
 #define FABLE_RETAIL_FISH_ORGANISER_MAIN
 #define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // ??1CSpawnedFuncBase calls 0x00CDD4F0 as its home 0x00CDD4C0
 #include "fable_string.h"
 #include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
@@ -39,13 +42,17 @@
 #include "engine/NScript_CV_FishingCompetitionScript.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 class CScriptGameResourceObjectMovieBase;
+#ifdef _MSC_VER
 #pragma auto_inline(off)
+#endif
 template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer()
 {
     if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}
     Data=0;Info=0;
 }
+#ifdef _MSC_VER
 #pragma auto_inline(on)
+#endif
 #include "engine/CScriptGameResourceObjectMovieBase.h"
 #include "engine/CGameScriptInterfaceBase.h"
 #include "engine/CWideScreenMagicPauseEntities.h"
@@ -55,8 +62,6 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 #include "engine/fable_script_fade.h"
 #include "engine/TRetVoid.h"
 #include "engine/EHeroAbility.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum EScriptEntityMoveType { ENTITY_MOVE_WALK=0, ENTITY_MOVE_RUN=1, ENTITY_MOVE_SNEAK=2 };
 extern "C" int __cdecl rand();
 CCharString __fastcall GFIntToCharString(long value);       // 0x0099F830
 inline CScriptThing::~CScriptThing() { }

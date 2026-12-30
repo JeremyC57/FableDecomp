@@ -1,0 +1,98 @@
+addr       parity           behav  name
+00e6ea30   RELOCATION_MATCH PASS   Main
+00ea0090   RELOCATION_MATCH PASS   Main
+00eaed90   RELOCATION_MATCH PASS   CMurderTwistSheriff
+00ec42f0   RELOCATION_MATCH PASS   Main
+00ee0a20   RELOCATION_MATCH PASS   Main
+00ee3fc0   RELOCATION_MATCH PASS   Main
+00ef1690   RELOCATION_MATCH PASS   Main
+00ef25e0   RELOCATION_MATCH PASS   Main
+00ef34a0   RELOCATION_MATCH PASS   Main
+00ef45b0   RELOCATION_MATCH PASS   Main
+00ef5b50   RELOCATION_MATCH PASS   ~CPredicate_And
+00ef6d50   RELOCATION_MATCH PASS   ~CPredicate_And
+00ef6f00   RELOCATION_MATCH PASS   CPredicate_And
+00ef70b0   RELOCATION_MATCH PASS   Clone
+
+WINS: 14
+  00e6ea30 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_ShineLight::?Main@CDF_ShineLight@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00ea0090 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_VillagerOutside::?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+  00eaed90 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ec42f0 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::CM_RTFERockTrollTrigger::?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+  00ee0a20 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_Trigger_Oakvale::?Main@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@EAEXXZ
+  00ee3fc0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_Trigger_NorthernWastes::?Main@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ
+  00ef1690 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CWhispie::?Main@CWhispie@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef25e0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CTriggerCrate::?Main@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef34a0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CUndeadDude::?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef45b0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CGhostDude::?Main@CGhostDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef5b50 RELOCATION_MATCH NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::??1?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@UAE@XZ
+  00ef6d50 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>::??1?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ
+  00ef6f00 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z
+  00ef70b0 RELOCATION_MATCH NScript::CPredicate_And::?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ
+addr       parity           behav  name
+00e7bb30   RELOCATION_MATCH PASS   Main
+00ea0b10   RELOCATION_MATCH PASS   Main
+00ec0ba0   RELOCATION_MATCH PASS   Main
+00ecd530   RELOCATION_MATCH PASS   Main
+00ee3b20   RELOCATION_MATCH PASS   Main
+00eed8b0   RELOCATION_MATCH PASS   Main
+00ef1e10   RELOCATION_MATCH PASS   Main
+00ef2ba0   RELOCATION_MATCH PASS   Main
+00ef3840   RELOCATION_MATCH PASS   Main
+00ef54a0   RELOCATION_MATCH PASS   Main
+00ef5bc0   RELOCATION_MATCH PASS   CPredicate_And
+00ef6d90   RELOCATION_MATCH PASS   ~CPredicate_And
+00ef6fa0   WARN STANDIN_LEAF ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::CPredicate_And; names another function)
+00ef6fa0   RELOCATION_MATCH PASS   CPredicate_And
+00ef7100   WARN STANDIN_LEAF ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::Clone; names another function)
+00ef7100   RELOCATION_MATCH PASS   Clone
+
+WINS: 14
+  00e7bb30 RELOCATION_MATCH NScript::CV_FishermanScript::CFishermanWasp::?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
+  00ea0b10 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+  00ec0ba0 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::CSecretWhisperingFriend::?Main@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+  00ecd530 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChildFishingSpot::?Main@CSickChildFishingSpot@CV_SickChildScript@NScript@@EAEXXZ
+  00ee3b20 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Maze::?Main@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
+  00eed8b0 RELOCATION_MATCH NScript::CPersonalScript_alextestScript::CStopDrawing::?Main@CStopDrawing@CPersonalScript_alextestScript@NScript@@EAEXXZ
+  00ef1e10 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CTrappedMan::?Main@CTrappedMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef2ba0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CScrumpyCrate::?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef3840 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CTestPos::?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef54a0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CCrate1::?Main@CCrate1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef5bc0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@VCIsThingAlive@NScript@@V12@@1@ABVCIsThingAlive@1@@Z
+  00ef6d90 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ
+  00ef6fa0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z
+  00ef7100 RELOCATION_MATCH NScript::CPredicate_And::?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ
+addr       parity           behav  name
+00e998f0   RELOCATION_MATCH PASS   Main
+00eae820   RELOCATION_MATCH PASS   Init
+00ec1ef0   RELOCATION_MATCH PASS   Main
+00ee06b0   RELOCATION_MATCH PASS   Main
+00ee3ee0   RELOCATION_MATCH PASS   Main
+00ef12f0   RELOCATION_MATCH PASS   Main
+00ef2290   RELOCATION_MATCH PASS   Main
+00ef3200   RELOCATION_MATCH PASS   Main
+00ef3aa0   RELOCATION_MATCH PASS   Main
+00ef5670   RELOCATION_MATCH PASS   Main
+00ef5c40   RELOCATION_MATCH PASS   Clone
+00ef6de0   WARN STANDIN_LEAF ??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::~CPredicate_And; names another function)
+00ef6de0   RELOCATION_MATCH PASS   ~CPredicate_And
+00ef7020   WARN STANDIN_LEAF ??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::CPredicate_And; names another function)
+00ef7020   RELOCATION_MATCH PASS   CPredicate_And
+00ef7160   WARN STANDIN_LEAF ?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::Clone; names another function)
+00ef7160   RELOCATION_MATCH PASS   Clone
+
+WINS: 14
+  00e998f0 RELOCATION_MATCH NScript::CV_HeroDuelScript::CSpectator::?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
+  00eae820 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBuriedGem::?Init@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@EAEXXZ
+  00ec1ef0 RELOCATION_MATCH NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ
+  00ee06b0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_Trigger_Oakvale_Gossip::?Main@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@EAEXXZ
+  00ee3ee0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::CTH_Trigger_Guild_Rose::?Main@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@EAEXXZ
+  00ef12f0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CCrateDeathMarker::?Main@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef2290 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CSwordChest::?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef3200 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CBeggar::?Main@CBeggar@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef3aa0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CWalker::?Main@CWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef5670 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CCrate2::?Main@CCrate2@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef5c40 RELOCATION_MATCH NScript::CPredicate_And::?Clone@?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ
+  00ef6de0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>,CIsThingAlive>::??1?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAE@XZ
+  00ef7020 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>, CIsThingAlive>::??0?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@QAE@ABV?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@1@ABVCIsThingAlive@1@@Z
+  00ef7160 RELOCATION_MATCH NScript::CPredicate_And::?Clone@?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UBEPAVCPredicateBase@2@XZ

@@ -1,0 +1,83 @@
+addr       parity           behav  name
+00e6fc40   RELOCATION_MATCH PASS   Main
+00e740c0   RELOCATION_MATCH PASS   Main
+00e95e80   RELOCATION_MATCH PASS   Main
+00ea8f40   RELOCATION_MATCH PASS   Main
+00eac5b0   RELOCATION_MATCH PASS   Main
+00eb7b00   RELOCATION_MATCH PASS   Main
+00ebfd10   RELOCATION_MATCH PASS   Main
+00ec68a0   RELOCATION_MATCH PASS   Main
+00ecb0e0   RELOCATION_MATCH PASS   Main
+00ee8390   RELOCATION_MATCH PASS   OakVale
+00ef4b40   RELOCATION_MATCH PASS   Main
+00ef6ea0   WARN STANDIN_LEAF ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>::`scalar deleting destructor'; names another function)
+00ef6ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  00e6fc40 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_Dragon::?Main@CDF_Dragon@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00e740c0 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_KeyHoarder::?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00e95e80 RELOCATION_MATCH NScript::CV_HauntedHouseScript::CHHUndead::?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ
+  00ea8f40 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistLeader::?Main@CMurderTwistLeader@CV_MurderTwistScript@NScript@@EAEXXZ
+  00eac5b0 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBrotherFriend::?Main@CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+  00eb7b00 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CWiseVillager::?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ
+  00ebfd10 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::?Main@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+  00ec68a0 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChildsSister::?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
+  00ecb0e0 RELOCATION_MATCH NScript::CV_SickChildScript::CIngredientOwner::?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+  00ee8390 RELOCATION_MATCH NScript::CCS_OakValeRevisitedScript::?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ
+  00ef4b40 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CTestPerson::?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef6ea0 RELOCATION_MATCH NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>::??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e70460   RELOCATION_MATCH PASS   Main
+00e801a0   RELOCATION_MATCH PASS   Main
+00e9e420   RELOCATION_MATCH PASS   Main
+00eaafe0   RELOCATION_MATCH PASS   Main
+00eacf00   RELOCATION_MATCH PASS   Main
+00eb8900   RELOCATION_MATCH PASS   Main
+00ec4a00   RELOCATION_MATCH PASS   Main
+00ec8300   RELOCATION_MATCH PASS   Main
+00ecd9e0   RELOCATION_MATCH PASS   Main
+00eea020   RELOCATION_MATCH PASS   Main
+00ef5c00   RELOCATION_MATCH PASS   CPredicate_And
+00ef6ec0   WARN STANDIN_LEAF ??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z (catalog NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>, NScript::CIsThingAlive>::`scalar deleting destructor'; names another function)
+00ef6ec0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  00e70460 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_BeEvil::?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00e801a0 RELOCATION_MATCH NScript::CV_FishingCompetitionScript::CFishCompOrganiser::?Main@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@EAEXXZ
+  00e9e420 RELOCATION_MATCH NScript::CV_IntroductionToTrophiesScript::CBriarRose::?Main@CBriarRose@CV_IntroductionToTrophiesScript@NScript@@EAEXXZ
+  00eaafe0 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBrother::?Main@CMurderTwistBrother@CV_MurderTwistScript@NScript@@EAEXXZ
+  00eacf00 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBrotherOlderFriend::?Main@CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+  00eb8900 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CMI_InfoKeeper::?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ
+  00ec4a00 RELOCATION_MATCH NScript::CV_RockTrollFirstEncounterScript::CRTFE_RockTroll::?Main@CRTFE_RockTroll@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+  00ec8300 RELOCATION_MATCH NScript::CV_SickChildScript::CManInLove::?Main@CManInLove@CV_SickChildScript@NScript@@EAEXXZ
+  00ecd9e0 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChildsMother::?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ
+  00eea020 RELOCATION_MATCH NScript::CExpression_FollowScript::?Main@CExpression_FollowScript@NScript@@UAEXXZ
+  00ef5c00 RELOCATION_MATCH NScript::CPredicate_And<CIsThingAlive,CIsThingAlive>::??0?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@QAE@ABV01@@Z
+  00ef6ec0 RELOCATION_MATCH NScript::CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >::??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00e70bc0   RELOCATION_MATCH PASS   Main
+00e8bef0   RELOCATION_MATCH PASS   Main
+00ea59e0   RELOCATION_MATCH PASS   Main
+00eabb30   RELOCATION_MATCH PASS   Main
+00eadbb0   RELOCATION_MATCH PASS   Main
+00ebe620   RELOCATION_MATCH PASS   Main
+00ec5de0   RELOCATION_MATCH PASS   Main
+00ec9d30   RELOCATION_MATCH PASS   Main
+00ece7f0   RELOCATION_MATCH PASS   Main
+00ef4320   RELOCATION_MATCH PASS   Main
+00ef6e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ef71e0   RELOCATION_MATCH PASS   Main
+
+WINS: 12
+  00e70bc0 RELOCATION_MATCH NScript::CV_DemonDoorsScript::CDF_DoDamage::?Main@CDF_DoDamage@CV_DemonDoorsScript@NScript@@EAEXXZ
+  00e8bef0 RELOCATION_MATCH NScript::CV_GhostGrannyNecklaceScript::CGhostGrannyDaughterInLaw::?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+  00ea59e0 RELOCATION_MATCH NScript::CV_LostTraderScript::CLostTraderBrother::?Main@CLostTraderBrother@CV_LostTraderScript@NScript@@EAEXXZ
+  00eabb30 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBrotherOlder::?Main@CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@EAEXXZ
+  00eadbb0 RELOCATION_MATCH NScript::CV_MurderTwistScript::CMurderTwistBrotherYounger::?Main@CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@EAEXXZ
+  00ebe620 RELOCATION_MATCH NScript::CV_OracleScript::CVO_Woman::?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ
+  00ec5de0 RELOCATION_MATCH NScript::CV_SickChildScript::CSickChild::?Main@CSickChild@CV_SickChildScript@NScript@@EAEXXZ
+  00ec9d30 RELOCATION_MATCH NScript::CV_SickChildScript::CMansLover::?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ
+  00ece7f0 RELOCATION_MATCH NScript::CV_SickChildScript::CWitch::?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+  00ef4320 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CMeanBandit::?Main@CMeanBandit@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+  00ef6e40 RELOCATION_MATCH NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>::??_G?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@UAEPAXI@Z
+  00ef71e0 RELOCATION_MATCH NScript::CPersonalScript_EmptyScript::CArcherMan::?Main@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ

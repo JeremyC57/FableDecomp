@@ -1,0 +1,8 @@
+# leaf ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ  source_a=yes  
+EQ	EQ	004aafe0	b,c	pickany	20	20	n	n	?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z
+NEQ	NEQ	004ab130	b,c	pickany	30	28	n	n	?IsAlive@CScriptThing@@UBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	n	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00cdf160	b	pickany	30	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

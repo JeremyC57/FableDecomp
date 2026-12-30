@@ -22,6 +22,10 @@
 //   test is `GetDistance(Me, Home) < GetDistance(Hero, Home)` (left operand first, `test ah,0x41`; a1 had the operands swapped).
 // SuspendableProcess: declared, not defined, here (rule 4 / R4b): the CSpawnedFunc1<..> vtable this Main stores (retail 0x012EE360) names
 //   slot 4 out of line, home 0x00EA7610, so this unit emits no differing copy of it.
+// The map's tree is only called here: Fable.exe calls _Rb_tree::clear 0x00CD3699 / ~map 0x00CDBFB0, whose _M_erase 0x00CD344A and ~pair 0x00CD27B4 are size-optimized code of another unit.
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_CSPAWNEDFUNC1_CALL_PROCESS_PASS33
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
@@ -44,6 +48,7 @@
 //   (NEQ to retail 0x00CD3D2E: retail's is size-compiled, 118 bytes); the leaf is unchanged and calls the external symbol, which the
 //   owner row 0x00CD3D2E defines under the same four-argument STLport spelling once respelled (NF350; lands with or after that row).
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY   // 0x00CDD4C0 as in Fable.exe
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -60,8 +65,7 @@
 #include "engine/fable_script_cutscene.h"
 #include "engine/fable_script_def_global.h"
 #include "engine/fable_script_distance.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GROUP_SELECT_RANDOM_NO_REPEAT=2, GROUP_SELECT_SEQUENTIAL=3, GROUP_SELECT_FIRST_ONLY=4 };
+#include "engine/ETextGroupSelectionMethod.h"
 inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
 inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
 float FABLE_FASTCALL GetDistanceBetweenThings(const CScriptThing&, const CScriptThing&);   // 0x00CBE512
@@ -110,7 +114,7 @@ void NScript::CV_LostTraderScript::CLostTraderBrother::Main()
         bool StoppedForHero = false;
         long MoveState = 0;
         seh_me.ClearCommands();
-        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, (EScriptEntityMoveType)1, false, true);
+        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, ENTITY_MOVE_RUN, false, true);
         while (!IsDistanceBetweenThingsUnder(Me, HomePos, 2.0f)) {
             Game->NewScriptFrame();
             if (IsActiveThreadTerminating())
@@ -142,7 +146,7 @@ void NScript::CV_LostTraderScript::CLostTraderBrother::Main()
                         if (IsActiveThreadTerminating())
                             return;
                         seh_me.ClearCommands();
-                        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, (EScriptEntityMoveType)0, false, true);
+                        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, ENTITY_MOVE_WALK, false, true);
                         MoveState = 1;
                     }
                 } else {
@@ -152,7 +156,7 @@ void NScript::CV_LostTraderScript::CLostTraderBrother::Main()
                         if (IsActiveThreadTerminating())
                             return;
                         seh_me.ClearCommands();
-                        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, (EScriptEntityMoveType)1, false, true);
+                        seh_me.MoveToPosition(HomePos.GetPos(), 1.0f, ENTITY_MOVE_RUN, false, true);
                         MoveState = 0;
                     }
                 }

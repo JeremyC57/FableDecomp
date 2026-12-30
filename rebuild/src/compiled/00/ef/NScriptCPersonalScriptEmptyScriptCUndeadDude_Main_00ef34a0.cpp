@@ -14,81 +14,55 @@
 //          `while (!IsActiveThreadTerminating())`; the 1.5f speed is pushed as its bit pattern.
 // Naming wave 35: identity reg 00ef039d "UndeadDude" in 00ef0090; Alloc 00ef33c0; vtable 012f6388 slot 1; PDB ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); replaces CM_RestartMarker::Main: current name also held by 00dc21f0; CM_RestartMarker::Main is at 00dc21f0 (its own vtable slot) (wave3/labels_alloc.tsv); PDB ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CM_RestartMarker@@QAEXXZ`; this source now defines the PDB member (class CM_RestartMarker renamed CUndeadDude); same bytes.
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-
+// Model: the script's classes are the shared headers' now; no class of its own.
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CCountedPointer.h"
-#include "engine/CScriptThing.h"
-
-enum EScriptEntityMoveType { SCRIPT_ENTITY_MOVE_TYPE_WALK };
-
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-void operator delete(void* p);                         // 0x00BFE9BC (MSVCR71)
-#include "engine/CScriptGameResourceObjectBase.h"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
-
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
-#include "engine/CPredicateBase.h"
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
-    CScriptThing m_thing;                              // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                                  // 0x00E241B0 (out of line in this module)
-};
-}
+#include "engine/CPersonalScript_EmptyScript.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 using NScript::CIsThingAlive;
 
-class CEntityScriptBase { public:                             // retail 0x14 bytes
-    virtual void v00();
-    CGameScriptInterface* Game;                        // +0x04
-    CScriptThing          Me;                          // +0x08
-    bool IsActiveThreadTerminating() const;            // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-
-namespace NScript {
-class CPersonalScript_EmptyScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CUndeadDude;
-};
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
 }
-using NScript::CPersonalScript_EmptyScript;
-namespace NScript {
-class CPersonalScript_EmptyScript::CUndeadDude : public CEntityScriptBase {
-public:
-private:
-    virtual void Main();                          // PDB ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
-};
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
 }
-
-void NScript::CPersonalScript_EmptyScript::CUndeadDude::Main()
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CPersonalScript_EmptyScript::CUndeadDude::Main()
 {
     {
         CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
     CScriptGameResourceObjectScriptedThingBase scripted;
     if (scripted.IsValid())
         scripted.Release();
-    while (!Game->StartScriptingEntity(Me, scripted, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Me, scripted, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -99,9 +73,14 @@ void NScript::CPersonalScript_EmptyScript::CUndeadDude::Main()
     CScriptThing marker2 = Game->GetThingWithScriptName("Marker2");
     while (!IsActiveThreadTerminating()) {
         Game->EntitySetMaxWalkingSpeed(Me, 1.5f);
-        scripted.MoveToThing(marker1, 0.0f, (EScriptEntityMoveType)0, true, true, false, true);
+        scripted.MoveToThing(marker1, 0.0f, ENTITY_MOVE_WALK, true, true, false, true);
         Game->EntityResetMaxWalkingSpeed(Me);
-        scripted.MoveToThing(marker2, 0.0f, (EScriptEntityMoveType)0, true, true, false, true);
+        scripted.MoveToThing(marker2, 0.0f, ENTITY_MOVE_WALK, true, true, false, true);
         Game->NewScriptFrame();
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CPersonalScript_EmptyScript::CUndeadDude& other) { return new NScript::CPersonalScript_EmptyScript::CUndeadDude(other); }
 }

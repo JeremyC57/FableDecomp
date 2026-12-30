@@ -1,6 +1,7 @@
 // 00ebe620 NScript::CV_OracleScript::CVO_Woman::Main
 // Leaf: ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ
 // Flags:
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_DEMON_DOORS_REGISTRATION_PASS29
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
@@ -35,7 +36,6 @@
 // Inline-budget: shared pause constructor expands at both dialogue sites as in the adjacent DoDamage::Main.
 #define FABLE_RETAIL_BE_EVIL_MORALITY_PASS29
 #define FABLE_RETAIL_MURDER_ASSASSIN_GUARD_PASS26
-#define FABLE_RETAIL_EMPTY_SCRIPT_ALIVE_CTOR_PASS31
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #include "fable_compiler.h"
 #include "engine/CCountedPointer.h"
@@ -67,10 +67,34 @@ extern CDefPointer<const CScriptDef> pGlobalScriptDef;
 #define FABLE_RETAIL_ORACLE_WOMAN_PASS29
 #include "engine/CV_OracleScript.h"
 
-void NScript::CV_OracleScript::CVO_Woman::Main()
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the movie handle before this function; here this helper does.
+namespace {
+void UseMovie() { CScriptGameResourceObjectMovieBase movie; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_OracleScript::CVO_Woman::Main()
 {
     TRetVoid _Fail_Val;
-    SetPredicate(CIsThingAlive(Me));
+    {
+        CIsThingAlive predicate(Me);
+        SetPredicate(predicate);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
 
     Game.NewScriptFrame();
     if (IsActiveThreadTerminating()) { _Fail_Val.Return(); return; }
@@ -143,4 +167,9 @@ void NScript::CV_OracleScript::CVO_Woman::Main()
         }
         Game.NewScriptFrame();
     } while (!IsActiveThreadTerminating());
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_OracleScript::CVO_Woman& other) { return new NScript::CV_OracleScript::CVO_Woman(other); }
 }

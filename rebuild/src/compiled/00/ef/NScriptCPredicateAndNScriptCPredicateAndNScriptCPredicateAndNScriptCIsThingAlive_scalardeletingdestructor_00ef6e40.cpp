@@ -11,18 +11,9 @@
 // Name fix (agentNF24, land1011de): the local NScript::CPredicate<CScriptThing> / CIsThingAlive / CPredicate_And / NScript::CScriptThing
 //   stand-ins replaced by the shared engine/CPredicateBase.h, CIsThingAlive.h, CPredicate_And.h and CScriptThing.h: the base vtable
 //   0x012C2FF4 now binds ??_7CPredicateBase@NScript@@6B@ (slot 2 the landed ??_GCPredicateBase@NScript@@UAEPAXI@Z 0x00CDDB40; was
-//   ??_7?$CPredicate@UCScriptThing@NScript@@@NScript@@6B@); the And destructor is inline (opt-in FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR).
+//   ??_7?$CPredicate@UCScriptThing@NScript@@@NScript@@6B@); the And destructor is inline.
 // Shape: each And declares a destructor (its own vtable store), destroying the right operand, then the left one (whose
 //   inline dtor stores its vtable at +4 / +8 first); the three CPredicate base dtors (user-declared, inline) reset the
 //   vptrs innermost first, and VC7.1 merges them into one `mov eax,0x012C2FF4` and three stores (+8, +4, +0).
-void __cdecl operator delete(void* block);               // 0x00BFE9BC
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
-#include "engine/CScriptThing.h"
-#include "engine/CIsThingAlive.h"
-#include "engine/CPredicate_And.h"
-
-template class NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive, NScript::CIsThingAlive>,
-    NScript::CIsThingAlive>, NScript::CIsThingAlive>;
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"

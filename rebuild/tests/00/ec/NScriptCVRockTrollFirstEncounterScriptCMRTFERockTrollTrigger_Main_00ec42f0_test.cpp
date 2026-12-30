@@ -1,326 +1,299 @@
-// CM_RTFERockTrollTrigger::Main() -- rock-troll trigger marker: alive filter on Me; unless the quest already spawned the troll, wait until the hero comes within the script def's trigger distance, then create the standing rock troll ("RTFE_RockTroll") at the "M_RTFERockTrollSpawnPos" marker, flag it spawned and remove this trigger
-// Leaf: Main
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EC42F0, length 412 bytes (+ int3 padding).
-// Callees: CScriptThing(const CScriptThing&) @ 0x004ABE90 / ~CScriptThing @ 0x004AA840; the CIsThingAlive filter (vtable 0x012C32F0,
-//   destructor 0x00E241B0) registered @ 0x00F35B10; IsDone @ 0x00F35B30; IsDistanceBetweenThingsUnder @ 0x00CBE2FF (`__fastcall`);
-//   CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0 ("M_RTFERockTrollSpawnPos" 0x012F16AC, "RTFE_RockTroll"
-//   0x012F1644, "CREATURE_ROCK_TROLL_START_STANDING" 0x012F1688); CGameScriptInterface slots 7 NewScriptFrame, 70 GetHero,
-//   72 GetThingWithScriptName, 91 CreateCreature, 108 RemoveThing. Script def @ 0x0143E90C (trigger distance +0x72c); zero vector
-//   @ 0x0143E8E0 (the inline CScriptThing::GetPos).
-// Layout: the entity-script base {vptr, Game +4, Me +8} with the quest object at +0x14 (spawned flag +0x4e), as the landed
-//   CUndeadSoldier::Main 0x00D88F90 and CHTG_AmbushPointCond::Main 0x00D73970.
-// Shape: the scoped filter object of the landed entity-script Mains; the creature's two names are implicit conversion temporaries; the in-loop
-//   IsDone exit jumps to one shared `done:` return at the end, which moves the destroy-spawnPos exit block below the inline GetPos
-//   ternary as in retail (a plain in-loop `return` keeps it inline after the post-loop IsDone test).
-//   built before the position argument; the CreateCreature result is a discarded temporary (it reuses the filter's slot).
-#include "fable_compiler.h"
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    CCharString(const CCharString& other);
-    ~CCharString();                                     // 0x0099EAE0
-};
-class C3DVector { public: float x, y, z; };
-extern C3DVector g_ZeroVector;                     // 0x0143E8E0
-class CCPPointerInfo;
-class CScriptThing { public:                              // vtable 0x01238C8C, 12 bytes
-    virtual void v00() const; virtual void v01() const; virtual void v02() const; virtual void v03() const;
-    virtual void v04() const; virtual void v05() const;
-    virtual FABLE_FORCEINLINE const C3DVector& GetPos() const   // slot 6 (+0x18), 0x004AA980
-    {
-        if (!PImp_Data)
-            return g_ZeroVector;
-        return PImp_Data->GetPos();
-    }
-    CScriptThing*   PImp_Data;                     // +0x04
-    CCPPointerInfo* PImp_Info;                     // +0x08
-    CScriptThing(const CScriptThing& other);       // 0x004ABE90
-    virtual ~CScriptThing();                               // 0x004AA840
-};
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
-class CGameScriptInterface { public:
-    virtual void v000() const; virtual void v001() const; virtual void v002() const; virtual void v003() const; virtual void v004() const; virtual void v005() const; virtual void v006() const;
-    virtual void NewScriptFrame() const;   // slot 7 (+0x1c)
-    virtual void v008() const; virtual void v009() const; virtual void v010() const; virtual void v011() const; virtual void v012() const; virtual void v013() const; virtual void v014() const; virtual void v015() const;
-    virtual void v016() const; virtual void v017() const; virtual void v018() const; virtual void v019() const; virtual void v020() const; virtual void v021() const; virtual void v022() const; virtual void v023() const;
-    virtual void v024() const; virtual void v025() const; virtual void v026() const; virtual void v027() const; virtual void v028() const; virtual void v029() const; virtual void v030() const; virtual void v031() const;
-    virtual void v032() const; virtual void v033() const; virtual void v034() const; virtual void v035() const; virtual void v036() const; virtual void v037() const; virtual void v038() const; virtual void v039() const;
-    virtual void v040() const; virtual void v041() const; virtual void v042() const; virtual void v043() const; virtual void v044() const; virtual void v045() const; virtual void v046() const; virtual void v047() const;
-    virtual void v048() const; virtual void v049() const; virtual void v050() const; virtual void v051() const; virtual void v052() const; virtual void v053() const; virtual void v054() const; virtual void v055() const;
-    virtual void v056() const; virtual void v057() const; virtual void v058() const; virtual void v059() const; virtual void v060() const; virtual void v061() const; virtual void v062() const; virtual void v063() const;
-    virtual void v064() const; virtual void v065() const; virtual void v066() const; virtual void v067() const; virtual void v068() const; virtual void v069() const;
-    virtual const CScriptThing& GetHero() const;   // slot 70 (+0x118)
-    virtual void v071() const;
-    virtual CScriptThing GetThingWithScriptName(const CCharString& name) const;   // slot 72 (+0x120)
-    virtual void v073() const; virtual void v074() const; virtual void v075() const; virtual void v076() const; virtual void v077() const; virtual void v078() const; virtual void v079() const; virtual void v080() const;
-    virtual void v081() const; virtual void v082() const; virtual void v083() const; virtual void v084() const; virtual void v085() const; virtual void v086() const; virtual void v087() const; virtual void v088() const;
-    virtual void v089() const; virtual void v090() const;
-    virtual CScriptThing CreateCreature(const CCharString& def, const C3DVector& position, const CCharString& scriptName, bool flag) const;   // slot 91 (+0x16c)
-    virtual void v092() const; virtual void v093() const; virtual void v094() const; virtual void v095() const; virtual void v096() const; virtual void v097() const; virtual void v098() const; virtual void v099() const;
-    virtual void v100() const; virtual void v101() const; virtual void v102() const; virtual void v103() const; virtual void v104() const; virtual void v105() const; virtual void v106() const; virtual void v107() const;
-    virtual void RemoveThing(const CScriptThing& thing, bool a, bool b) const;   // slot 108 (+0x1b0)
-};
-struct CIsThingAlive {                             // vtable 0x012C32F0: a filter holding a script thing
-    virtual void v00();
-    CScriptThing m_thing;                          // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    ~CIsThingAlive();                              // 0x00E241B0 (out of line in this module)
-};
-class CScriptDef { public:
-    unsigned char _pad[0x72c];
-    float         RockTrollTriggerDistance;        // +0x72c (descriptive)
-};
-extern CScriptDef* g_pScriptDef;                   // 0x0143E90C
-struct CQ_RTFEScript {
-    unsigned char _pad[0x4e];
-    bool          RockTrollSpawned;                // +0x4e (descriptive)
-};
-
-class CM_RTFERockTrollTrigger {
-public:
-    void*                 __vftable;               // +0x00
-    CGameScriptInterface* Game;                    // +0x04
-    CScriptThing          Me;                      // +0x08
-    CQ_RTFEScript*        ParentClass;             // +0x14
-    void RegisterFilter(CIsThingAlive& filter);    // 0x00F35B10
-    bool IsDone();                                 // 0x00F35B30
-    void Main();
-};
-
-void CM_RTFERockTrollTrigger::Main()
-{
-    {
-        CIsThingAlive filter(Me);
-        RegisterFilter(filter);
-    }
-    Game->NewScriptFrame();
-    if (IsDone())
-        return;
-    if (ParentClass->RockTrollSpawned)
-        return;
-    if (IsDone())
-        return;
-    CScriptThing spawnPos = Game->GetThingWithScriptName("M_RTFERockTrollSpawnPos");
-    while (!IsDistanceBetweenThingsUnder(Game->GetHero(), Me, g_pScriptDef->RockTrollTriggerDistance)) {
-        Game->NewScriptFrame();
-        if (IsDone())
-            goto done;
-    }
-    if (IsDone())
-        return;
-    Game->CreateCreature("CREATURE_ROCK_TROLL_START_STANDING", spawnPos.GetPos(), "RTFE_RockTroll", false);
-    ParentClass->RockTrollSpawned = true;
-    Game->RemoveThing(Me, false, true);
-    return;
-done:
-    return;
-}
-
-// ---- test harness ----
+// Behaviour test of 0x00EC42F0 NScript::CV_RockTrollFirstEncounterScript::CM_RTFERockTrollTrigger::Main(), linked with the row's own object.
+// Every function outside and every virtual slot the row uses is a stand-in that writes its name and what it was given into a log and gives back the answer
+// of the scenario; anything else ends the test. `F` = one frame passes (NewScriptFrame), `?` = the question whether the thread ends.
+// The logs below were written down from runs of the row itself, whose bytes are those of Fable.exe: they hold the row to what retail does.
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); ++fails; } } while (0)
-void CScriptThing::v00() const {}
-void CScriptThing::v01() const {}
-void CScriptThing::v02() const {}
-void CScriptThing::v03() const {}
-void CScriptThing::v04() const {}
-void CScriptThing::v05() const {}
-void CGameScriptInterface::v000() const {}
-void CGameScriptInterface::v001() const {}
-void CGameScriptInterface::v002() const {}
-void CGameScriptInterface::v003() const {}
-void CGameScriptInterface::v004() const {}
-void CGameScriptInterface::v005() const {}
-void CGameScriptInterface::v006() const {}
-void CGameScriptInterface::v008() const {}
-void CGameScriptInterface::v009() const {}
-void CGameScriptInterface::v010() const {}
-void CGameScriptInterface::v011() const {}
-void CGameScriptInterface::v012() const {}
-void CGameScriptInterface::v013() const {}
-void CGameScriptInterface::v014() const {}
-void CGameScriptInterface::v015() const {}
-void CGameScriptInterface::v016() const {}
-void CGameScriptInterface::v017() const {}
-void CGameScriptInterface::v018() const {}
-void CGameScriptInterface::v019() const {}
-void CGameScriptInterface::v020() const {}
-void CGameScriptInterface::v021() const {}
-void CGameScriptInterface::v022() const {}
-void CGameScriptInterface::v023() const {}
-void CGameScriptInterface::v024() const {}
-void CGameScriptInterface::v025() const {}
-void CGameScriptInterface::v026() const {}
-void CGameScriptInterface::v027() const {}
-void CGameScriptInterface::v028() const {}
-void CGameScriptInterface::v029() const {}
-void CGameScriptInterface::v030() const {}
-void CGameScriptInterface::v031() const {}
-void CGameScriptInterface::v032() const {}
-void CGameScriptInterface::v033() const {}
-void CGameScriptInterface::v034() const {}
-void CGameScriptInterface::v035() const {}
-void CGameScriptInterface::v036() const {}
-void CGameScriptInterface::v037() const {}
-void CGameScriptInterface::v038() const {}
-void CGameScriptInterface::v039() const {}
-void CGameScriptInterface::v040() const {}
-void CGameScriptInterface::v041() const {}
-void CGameScriptInterface::v042() const {}
-void CGameScriptInterface::v043() const {}
-void CGameScriptInterface::v044() const {}
-void CGameScriptInterface::v045() const {}
-void CGameScriptInterface::v046() const {}
-void CGameScriptInterface::v047() const {}
-void CGameScriptInterface::v048() const {}
-void CGameScriptInterface::v049() const {}
-void CGameScriptInterface::v050() const {}
-void CGameScriptInterface::v051() const {}
-void CGameScriptInterface::v052() const {}
-void CGameScriptInterface::v053() const {}
-void CGameScriptInterface::v054() const {}
-void CGameScriptInterface::v055() const {}
-void CGameScriptInterface::v056() const {}
-void CGameScriptInterface::v057() const {}
-void CGameScriptInterface::v058() const {}
-void CGameScriptInterface::v059() const {}
-void CGameScriptInterface::v060() const {}
-void CGameScriptInterface::v061() const {}
-void CGameScriptInterface::v062() const {}
-void CGameScriptInterface::v063() const {}
-void CGameScriptInterface::v064() const {}
-void CGameScriptInterface::v065() const {}
-void CGameScriptInterface::v066() const {}
-void CGameScriptInterface::v067() const {}
-void CGameScriptInterface::v068() const {}
-void CGameScriptInterface::v069() const {}
-void CGameScriptInterface::v071() const {}
-void CGameScriptInterface::v073() const {}
-void CGameScriptInterface::v074() const {}
-void CGameScriptInterface::v075() const {}
-void CGameScriptInterface::v076() const {}
-void CGameScriptInterface::v077() const {}
-void CGameScriptInterface::v078() const {}
-void CGameScriptInterface::v079() const {}
-void CGameScriptInterface::v080() const {}
-void CGameScriptInterface::v081() const {}
-void CGameScriptInterface::v082() const {}
-void CGameScriptInterface::v083() const {}
-void CGameScriptInterface::v084() const {}
-void CGameScriptInterface::v085() const {}
-void CGameScriptInterface::v086() const {}
-void CGameScriptInterface::v087() const {}
-void CGameScriptInterface::v088() const {}
-void CGameScriptInterface::v089() const {}
-void CGameScriptInterface::v090() const {}
-void CGameScriptInterface::v092() const {}
-void CGameScriptInterface::v093() const {}
-void CGameScriptInterface::v094() const {}
-void CGameScriptInterface::v095() const {}
-void CGameScriptInterface::v096() const {}
-void CGameScriptInterface::v097() const {}
-void CGameScriptInterface::v098() const {}
-void CGameScriptInterface::v099() const {}
-void CGameScriptInterface::v100() const {}
-void CGameScriptInterface::v101() const {}
-void CGameScriptInterface::v102() const {}
-void CGameScriptInterface::v103() const {}
-void CGameScriptInterface::v104() const {}
-void CGameScriptInterface::v105() const {}
-void CGameScriptInterface::v106() const {}
-void CGameScriptInterface::v107() const {}
-void CIsThingAlive::v00() {}
-CCharString::CCharString(const char* text, long) : m_pData((void*)text) { }
-CCharString::CCharString(const CCharString& other) : m_pData(other.m_pData) { }
-CCharString::~CCharString() { }
-C3DVector g_ZeroVector = { 0.0f, 0.0f, 0.0f };
-static int g_thingDtors = 0;
-CScriptThing::CScriptThing(const CScriptThing& other) : PImp_Data(other.PImp_Data), PImp_Info(other.PImp_Info) { }
-CScriptThing::~CScriptThing() { ++g_thingDtors; }
-static long g_raw[3];
-static const CScriptThing& Proto() { return *(const CScriptThing*)g_raw; }
-struct TThing : CScriptThing {
-    C3DVector pos;
-    TThing(float x, float y, float z) : CScriptThing(Proto()) { pos.x = x; pos.y = y; pos.z = z; }
-    const C3DVector& GetPos() const { return pos; }
-};
-static TThing g_spawnMarker(5.0f, 6.0f, 7.0f);
-static TThing g_hero(0.0f, 0.0f, 0.0f);
-static int g_distCalls = 0, g_distTrueAt = 0;
-static float g_distArg = 0.0f;
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing&, const CScriptThing&, float distance)
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@TextStart@16")
+#pragma comment(linker, "/alternatename:??0CScriptThing@@QAE@ABV0@@Z=@ThingCopy@12")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@Nothing@8")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@TextEnd@8")
+#pragma comment(linker, "/alternatename:?IsActiveThreadTerminating@CEntityScriptBase@@QBE_NXZ=@Terminating@8")
+#pragma comment(linker, "/alternatename:?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z=@E1@12")
+#pragma comment(linker, "/alternatename:?NullCoord@CScriptThing@@1VC3DVector@@A=_g_nullCoord")
+#pragma comment(linker, "/alternatename:?SetPredicate@CEntityScriptBase@@QAEXABVCPredicateBase@NScript@@@Z=@SetPredicate@12")
+#pragma comment(linker, "/alternatename:?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A=_g_def")
+#pragma comment(linker, "/alternatename:??1CEntityScriptBase@@UAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??RCIsThingAlive@NScript@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCEntityScriptBase@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCIsThingAlive@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCPredicateBase@NScript@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCScriptThing@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Clone@CIsThingAlive@NScript@@UBEPAVCPredicateBase@2@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetParentScript@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@UBEPAVCScriptBase@@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?Init@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnInterrupted@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPersist@CEntityScriptBase@@UAEXAAVCPersistContext@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPersist@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXAAVCPersistContext@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPredicateFail@CEntityScriptBase@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnPredicateFail@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:@Row@8=?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ")
+#pragma comment(linker, "/alternatename:_g_aliveTable=??_7CIsThingAlive@NScript@@6B@")
+#pragma comment(linker, "/alternatename:_g_consciousTable=_g_zero")
+
+extern "C" void __cdecl Unexpected();
+struct Chars { const char* Text; long Length; };                                                 // fable_string.h: the characters and their number stand first in the string data
+struct Str { Chars* Data; };                                                                     // CCharString, 4 bytes; 0 = the empty text
+struct Vec { float X, Y, Z; };                                                                   // engine/C3DVector.h
+struct Block { long Count; void (__fastcall* Delete)(void*); void* Data; };                      // engine/CCountedPointer.h
+struct Impl { void** Table; const char* Name; };                                                 // what a thing or a handle points to
+struct Thing { void** Table; Impl* Data; Block* Info; };                                         // engine/CScriptThing.h, 12 bytes
+struct Handle { void** Table; long References; Impl* Data; Block* Info; };                       // the scripted-thing and movie handles, 16 bytes
+struct Rule { const char* Name; int From, To; long Value; };                                     // the answers number From to To to the question Name
+static char g_log[20000]; static int g_logEnd;
+static void Stop() { exit(2); }
+static void Log(const char* text) { int n = (int)strlen(text); if (g_logEnd + n >= (int)sizeof g_log) Unexpected(); strcpy(g_log + g_logEnd, text); g_logEnd += n; }
+extern "C" void __cdecl Unexpected() { printf("00ec42f0_TEST FAIL unexpected call after: %s\n", g_logEnd > 300 ? g_log + g_logEnd - 300 : g_log); Stop(); }
+static void LogLong(long v) { char b[20]; sprintf(b, "%ld", v); Log(b); }
+static void LogFloat(float v) { char b[40]; sprintf(b, "%.9g", v); Log(b); }
+static Chars g_chars[60]; static int g_charsUsed;
+static void Set(Str* s, const char* text) { int i; if (!*text) { s->Data = 0; return; } for (i = 0; i < g_charsUsed; ++i) if (!strcmp(g_chars[i].Text, text)) { s->Data = &g_chars[i]; return; } if (g_charsUsed == 60) Unexpected(); g_chars[g_charsUsed].Text = strcpy((char*)malloc(strlen(text) + 1), text); g_chars[g_charsUsed].Length = (long)strlen(text); s->Data = &g_chars[g_charsUsed++]; }
+static const char* Text(const Str& s) { return s.Data ? s.Data->Text : ""; }
+static void LogText(const char* t) { Log("'"); Log(t); Log("'"); }
+static void LogBool(int v) { v &= 0xFF; if (v > 1) LogLong(v); else Log(v ? "true" : "false"); }
+static void LogColour(unsigned long v) { char b[20]; sprintf(b, "#%08lx", v); Log(b); }
+static void LogVec(const Vec& v) { LogFloat(v.X); Log("/"); LogFloat(v.Y); Log("/"); LogFloat(v.Z); }
+static void* g_gameTable[918]; static void* g_thingTable[79]; static void* g_handleTable[30];
+extern "C" { void** g_game = g_gameTable; void* g_dstGame = &g_game; bool g_physics; Vec g_nullCoord; Str g_nullText = { 0 }; int g_zero[64]; extern void* g_aliveTable[]; extern void* g_consciousTable[]; }
+static union { unsigned char Raw[0x100]; void* Align; } g_self; static unsigned char g_parent[0x200], g_master[0x100], g_defData[0x1000]; extern "C" { void* g_def[2] = { g_defData, 0 }; }
+static Block g_things, g_handle, g_movie; static Impl g_impl[40]; static int g_impls, g_strings, g_frames, g_checks, g_stopAt; static void* g_places[20]; static int g_placed;
+static const Rule* g_rules; static int g_ruleCount; static struct { const char* Name; int Asked; } g_asked[60]; static int g_askedCount;
+static void __fastcall Die(void*) { Unexpected(); }                                              // the test holds one reference to everything: no release is the last one
+static Impl* Find(const char* name) { int i; for (i = 0; i < g_impls; ++i) if (!strcmp(g_impl[i].Name, name)) return &g_impl[i]; if (g_impls == 40) Unexpected(); g_impl[g_impls].Table = g_thingTable; g_impl[g_impls].Name = name; return &g_impl[g_impls++]; }
+static void Make(Thing* t, const char* name) { t->Table = g_thingTable; t->Data = Find(name); t->Info = &g_things; ++g_things.Count; }
+static void Drop(Thing* t) { if (t->Info) --t->Info->Count; t->Info = 0; t->Data = 0; }          // a thing given by value is ended by the function that takes it
+static Impl g_bound; static Handle g_handlePool[4]; static Thing g_pool[16]; static unsigned char g_heap[4000]; static int g_heapEnd, g_heapLive;                  // a spawned function may hold things: it is counted where it lies
+static long Held(const Block* b) { long n = 0; int i; for (i = 0; i < (int)sizeof g_self.Raw; i += 4) n += *(Block**)(g_self.Raw + i) == b; for (i = 0; i < (int)sizeof g_parent; i += 4) n += *(Block**)(g_parent + i) == b; for (i = 0; i < 16; ++i) n += g_pool[i].Info == b; for (i = 0; i < 4; ++i) n += g_handlePool[i].Info == b; for (i = 0; i < g_heapEnd; i += 4) n += *(Block**)(g_heap + i) == b; return n; }
+static void* Hero() { static Thing hero; Make(&hero, "Hero"); --g_things.Count; return &hero; }
+static void LogThing(const Thing* t) { Log(t->Data ? t->Data->Name : "none"); }
+static void LogPlace(const void* p) { int i; if (!p) { Log("0"); return; } if (p == g_parent || p == g_self.Raw || p == g_master) { Log(p == g_parent ? "parent" : p == g_master ? "master" : "script"); return; } for (i = 0; i < g_placed && g_places[i] != p; ++i) { } if (i == 20) Unexpected(); if (i == g_placed) g_places[g_placed++] = (void*)p; Log("&"); LogLong(i); }
+static long Answer(const char* name, long usual)
 {
-    g_distArg = distance;
-    return ++g_distCalls >= g_distTrueAt;
+    int i, n; for (i = 0; i < g_askedCount && strcmp(g_asked[i].Name, name); ++i) { }
+    if (i == 60) Unexpected(); if (i == g_askedCount) { g_asked[i].Name = name; g_asked[i].Asked = 0; ++g_askedCount; }
+    n = ++g_asked[i].Asked; for (i = 0; i < g_ruleCount; ++i) if (!strcmp(g_rules[i].Name, name) && n >= g_rules[i].From && n <= g_rules[i].To) return g_rules[i].Value;
+    return usual;
 }
-static int g_frames = 0, g_lookups = 0, g_creates = 0, g_removes = 0;
-static const char* g_lookupName = 0; static const char* g_createDef = 0; static const char* g_createName = 0;
-static C3DVector g_createPos; static bool g_createFlag = true; static bool g_removeA = true, g_removeB = false;
-void CGameScriptInterface::NewScriptFrame() const { ++g_frames; }
-const CScriptThing& CGameScriptInterface::GetHero() const { return g_hero; }
-CScriptThing CGameScriptInterface::GetThingWithScriptName(const CCharString& name) const
+static unsigned char g_before[sizeof g_parent + sizeof g_self.Raw + sizeof g_master];
+static void Put(const char* where, long value)
 {
-    ++g_lookups; g_lookupName = (const char*)name.m_pData;
-    CScriptThing t(Proto()); t.PImp_Data = &g_spawnMarker; return t;
+    char* end; long at = strtol(where + 2, &end, 16); int n = *end == 'l' ? 4 : 1; unsigned char* old = g_before + (where[0] == 'P' ? 0 : where[0] == 'S' ? sizeof g_parent : sizeof g_parent + sizeof g_self.Raw);
+    if (*end == 'v') {                                                                            // "P+54v": a vector of value & 15 things with room for value >> 4
+        static const char* const names[] = { "one", "two", "three", "four", "five" }; int k; Thing** v = (Thing**)((where[0] == 'P' ? g_parent : g_self.Raw) + at); for (k = 0; k < (value & 15); ++k) Make(&g_pool[k], names[k]);
+        v[0] = g_pool; v[1] = g_pool + (value & 15); v[2] = g_pool + (value >> 4); memcpy(old + at, v, 12); return;
+    }
+    if (*end == 'q') { unsigned char** v = (unsigned char**)(g_defData + at); v[0] = g_defData + 0xC00; v[1] = v[2] = v[0] + 4 * value; return; }   // "D+744q": a vector of so many texts in the definition
+    if (*end == 't') { Make((Thing*)(g_self.Raw + at), "Exit"); memcpy(old + at, g_self.Raw + at, 12); return; }                      // "S+1ct": the thing Exit
+    if (*end == 'k') { Handle* h = (Handle*)(g_parent + at); g_bound.Table = g_handleTable; h->Table = g_handleTable; h->Data = &g_bound; h->Info = &g_handle; ++g_handle.Count; memcpy(old + at, h, 16); return; }   // "P+58k": a handle that holds something
+    if (*end == 'h') { Handle** v = (Handle**)(g_parent + at); v[0] = g_handlePool; v[1] = v[2] = g_handlePool + value; memcpy(old + at, v, 12); return; }   // "P+7ch": a vector of so many empty handles
+    memcpy((where[0] == 'P' ? g_parent : where[0] == 'S' ? g_self.Raw : where[0] == 'M' ? g_master : g_defData) + at, &value, n); if (where[0] != 'D') memcpy(old + at, &value, n);
 }
-CScriptThing CGameScriptInterface::CreateCreature(const CCharString& def, const C3DVector& position, const CCharString& scriptName, bool flag) const
+static void Later() { int i; for (i = 0; i < g_ruleCount; ++i) if (g_rules[i].Name[1] == '+' && g_rules[i].From == g_frames) Put(g_rules[i].Name, g_rules[i].Value); }   // "P+4b": the byte +0x4b of the parent script is set in frame From ("S" the script itself, "M" the master data, "D" the definition; an l behind it: a long)
+static void Begin(const char* what, const void* on) { if (on) { const Impl* d = (const Impl*)on; if (d >= g_impl && d < g_impl + 40) Log(d->Name); else if (*(void***)on == g_thingTable) LogThing((const Thing*)on); else LogPlace(on); Log("."); } Log(what); Log("("); }
+static void End() { Log(") "); }
+static void Bind(void* handle, Block* block) { Handle* h = (Handle*)handle; if (h->Info) Unexpected(); g_bound.Table = g_handleTable; h->Data = &g_bound; h->Info = block; ++block->Count; }
+// the map of a cut scene's cast: name -> handle; its header block {.., count at +4} is the row's own
+static struct { const char* Name; Handle H; } g_cast[4]; static int g_castSize;
+static void* MapAt(void* map, const char* name) { int i; for (i = 0; i < g_castSize && strcmp(g_cast[i].Name, name); ++i) { } if (i == 4) Unexpected(); if (i == g_castSize) { memset(&g_cast[i], 0, sizeof g_cast[i]); g_cast[i].Name = name; ++g_castSize; ++((long*)map)[1]; } return &g_cast[i].H; }
+static void MapEnd() { int i; for (i = 0; i < g_castSize; ++i) if (g_cast[i].H.Info) --g_cast[i].H.Info->Count; g_castSize = 0; }
+extern "C" {
+void* __fastcall TextStart(Str* s, int, const char* text, long length) { if (length != -1) Unexpected(); Set(s, text); ++g_strings; return s; }
+void* __fastcall TextCopy(Str* s, int, const Str* other) { s->Data = other->Data; ++g_strings; return s; }
+void* __fastcall TextNone(Str* s, int) { s->Data = 0; ++g_strings; return s; }
+void __fastcall TextEnd(Str*, int) { --g_strings; }
+void* __fastcall TextAssign(Str* s, int, const Str* other) { s->Data = other->Data; return s; }
+void* __fastcall TextSet(Str* s, int, const char* text) { Set(s, text); return s; }
+const char* __fastcall TextChars(const Str* s, int) { return Text(*s); }
+void* __fastcall TextPlus(Str* result, const Str* a, const Str* b) { char t[200]; strcpy(t, Text(*a)); strcat(t, Text(*b)); Set(result, t); ++g_strings; return result; }
+void* __fastcall TextPlusChars(Str* result, const char* a, const Str* b) { char t[200]; strcpy(t, a); strcat(t, Text(*b)); Set(result, t); ++g_strings; return result; }
+void* __fastcall TextOfLong(Str* result, long v) { char t[20]; sprintf(t, "%ld", v); Set(result, t); ++g_strings; return result; }
+long __fastcall CompareChars(const char* a, const char* b) { return strcmp(a, b); }
+void* __fastcall DefinitionText(const void* s, int, Str* result) { char t[20]; sprintf(t, "D+%x", (int)((const unsigned char*)s - g_defData)); Set(result, t); ++g_strings; return result; }
+void __fastcall Nothing(void*, int) { }
+void* __fastcall Same(void* p, int) { return p; }
+void* __fastcall SameOf(void* p, int, const void*) { return p; }
+void* __fastcall ThingCopy(Thing* t, int, const Thing* other) { t->Table = g_thingTable; t->Data = other->Data; t->Info = other->Info; if (t->Info) ++t->Info->Count; return t; }
+void* __fastcall ThingAssign(Thing* t, int, const Thing* other) { if (other->Info) ++other->Info->Count; if (t->Info) --t->Info->Count; t->Data = other->Data; t->Info = other->Info; return t; }
+void* __fastcall ThingNone(Thing* t, int) { t->Table = g_thingTable; t->Data = 0; t->Info = 0; return t; }
+void __fastcall ThingEnd(Thing* t, int) { Drop(t); }
+void* __fastcall ThingDelete(Thing* t, int, int flags) { if (flags & 1) Unexpected(); Drop(t); return t; }                // slot 0, as a vector ends its things
+void* __fastcall HandleStart(Handle* h, int) { h->Table = g_handleTable; h->Data = 0; h->Info = 0; return h; }
+void* __fastcall HandleCopy(Handle* h, int, const Handle* other) { h->Table = g_handleTable; h->Data = other->Data; h->Info = other->Info; if (h->Info) ++h->Info->Count; return h; }
+void* __fastcall HandleAssign(Handle* h, int, const Handle* other) { if (other->Info) ++other->Info->Count; if (h->Info) --h->Info->Count; h->Data = other->Data; h->Info = other->Info; return h; }
+void __fastcall HandleEnd(Handle* h, int) { if (h->Info) --h->Info->Count; }
+void __fastcall PointerEnd(Handle* h, int) { if (((Block**)h)[1]) --((Block**)h)[1]->Count; }
+bool __fastcall IsValid(const Handle* h, int) { Begin("IsValid", h); End(); return Answer("IsValid", h->Data != 0) != 0; }
+void __fastcall HandleRelease(Handle* h, int) { Begin("Release", h); End(); if (h->Info) --h->Info->Count; h->Data = 0; h->Info = 0; }
+void* __fastcall GetScriptThing(const Handle* h, int, Thing* result) { Begin("GetScriptThing", h); End(); Make(result, "Scripted"); return result; }
+bool __fastcall Terminating(void* self, int) { if (self != g_self.Raw) Unexpected(); Log("? "); return ++g_checks == g_stopAt; }
+void __fastcall SetPredicate(void* self, int, void** p)                                          // the tables stand in front of the things: And And Alive thing Alive thing ..
 {
-    ++g_creates; g_createDef = (const char*)def.m_pData; g_createName = (const char*)scriptName.m_pData; g_createPos = position; g_createFlag = flag;
-    return CScriptThing(Proto());
+    int tables = 0; if (self != g_self.Raw) Unexpected(); Log("Predicate(");
+    while (p[tables] != (void*)g_thingTable && p[tables] != 0 && tables < 8 && (void**)p[tables] != g_aliveTable && (void**)p[tables] != g_consciousTable) ++tables;
+    for (p += tables; ; p += 4) { Log((void**)p[0] == g_consciousTable ? "conscious " : (void**)p[0] == g_aliveTable ? "alive " : "other "); LogThing((Thing*)(p + 1)); if (!tables--) break; Log(", "); }
+    End();
 }
-void CGameScriptInterface::RemoveThing(const CScriptThing&, bool a, bool b) const { ++g_removes; g_removeA = a; g_removeB = b; }
-CIsThingAlive::~CIsThingAlive() { }
-static CScriptDef g_def;
-CScriptDef* g_pScriptDef = &g_def;
-static int g_registers = 0, g_isDoneCalls = 0, g_doneAt = 1000;
-void CM_RTFERockTrollTrigger::RegisterFilter(CIsThingAlive&) { ++g_registers; }
-bool CM_RTFERockTrollTrigger::IsDone() { return ++g_isDoneCalls >= g_doneAt; }
-static void Reset(int doneAt, int distTrueAt)
+void __fastcall PredicateEnd(void** p, int) { Thing* t = (Thing*)(p + 1); Drop(t); }
+}
+void* operator new(unsigned int size) { unsigned* p = (unsigned*)(g_heap + g_heapEnd); size = (size + 7) & ~7; g_heapEnd += size + 8; if (g_heapEnd > (int)sizeof g_heap) Unexpected(); *p = size; ++g_heapLive; return p + 2; }
+void operator delete(void* p) { if (!p) return; if (p < (void*)g_heap || p >= (void*)(g_heap + g_heapEnd)) Unexpected(); memset(p, 0, ((unsigned*)p)[-2]); --g_heapLive; }
+static void __fastcall G7(void* self, int) { if (self != &g_game) Unexpected(); Log("F "); if (++g_frames > 400) Unexpected(); Later(); }
+static void* __fastcall G70(void* self, int) { if (self != &g_game) Unexpected(); Begin("GetHero", 0); End(); return Hero(); }
+static void* __fastcall G72(void* self, int, void* result, const Str& a0) { if (self != &g_game) Unexpected(); Begin("GetThingWithScriptName", 0); LogText(Text(a0)); End(); Make((Thing*)result, Text(a0)); return result; }
+static void* __fastcall G91(void* self, int, void* result, const Str& a0, const Vec& a1, const Str& a2, int a3) { if (self != &g_game) Unexpected(); Begin("CreateCreature", 0); LogText(Text(a0)); Log(", "); LogVec(a1); Log(", "); LogText(Text(a2)); Log(", "); LogBool(a3); End(); Make((Thing*)result, Text(a0)); return result; }
+static void __fastcall G108(void* self, int, const Thing& a0, int a1, int a2) { if (self != &g_game) Unexpected(); Begin("RemoveThing", 0); LogThing(&a0); Log(", "); LogBool(a1); Log(", "); LogBool(a2); End(); }
+static void __fastcall G459(void* self, int, const Thing& a0, const Thing& a1, int a2) { if (self != &g_game) Unexpected(); Begin("EntitySetAlwaysBlockAttacksFromThing", 0); LogThing(&a0); Log(", "); LogThing(&a1); Log(", "); LogBool(a2); End(); }
+static void* __fastcall T6(void* self, int) { Begin("GetPos", self); End(); static Vec place = { 4, 5, 6 }; return (void*)&place; }
+extern "C" bool __fastcall E1(const Thing& a0, const Thing& a1, float a2) { Begin("IsDistanceBetweenThingsUnder", 0); LogThing(&a0); Log(", "); LogThing(&a1); Log(", "); LogFloat(a2); End(); return Answer("IsDistanceBetweenThingsUnder", 0) != 0; }
+extern "C" void __fastcall Row(void*, int);
+// one run: the thread ends at the question number stopAt
+static void Run(const Rule* rules, int count, int stopAt)
 {
-    g_frames = g_lookups = g_creates = g_removes = g_registers = g_isDoneCalls = g_distCalls = g_thingDtors = 0;
-    g_doneAt = doneAt; g_distTrueAt = distTrueAt; g_createDef = g_createName = g_lookupName = 0;
+    int i;
+    for (i = 0; i < 918; ++i) g_gameTable[i] = (void*)&Unexpected; for (i = 0; i < 79; ++i) g_thingTable[i] = (void*)&Unexpected; for (i = 0; i < 30; ++i) g_handleTable[i] = (void*)&Unexpected;
+    g_thingTable[0] = (void*)&ThingDelete;
+    g_gameTable[7] = (void*)&G7;
+    g_gameTable[70] = (void*)&G70;
+    g_gameTable[72] = (void*)&G72;
+    g_gameTable[91] = (void*)&G91;
+    g_gameTable[108] = (void*)&G108;
+    g_gameTable[459] = (void*)&G459;
+    g_thingTable[6] = (void*)&T6;
+    memset(g_pool, 0, sizeof g_pool); memset(g_handlePool, 0, sizeof g_handlePool); memset(g_heap, 0, sizeof g_heap); g_heapEnd = g_heapLive = g_castSize = 0; g_log[0] = 0; g_logEnd = g_impls = g_strings = g_frames = g_checks = g_placed = g_askedCount = 0; g_rules = rules; g_ruleCount = count; g_stopAt = stopAt;
+    g_things.Count = g_handle.Count = g_movie.Count = 1; g_things.Delete = g_handle.Delete = g_movie.Delete = &Die; memset(g_self.Raw, 0, sizeof g_self.Raw); memset(g_parent, 0, sizeof g_parent); memset(g_master, 0, sizeof g_master); for (i = 0; i < (int)sizeof g_defData / 4; ++i) ((float*)g_defData)[i] = (float)(i * 4);   // a number of the definition is its own offset
+    *(void**)(g_self.Raw + 4) = &g_game; Make((Thing*)(g_self.Raw + 8), "Me"); *(void**)(g_self.Raw + 0x14) = g_parent; *(void**)(g_self.Raw + 0x18) = g_master; *(void**)(g_parent + 0x40) = &g_game; *(void**)(g_parent + 0x44) = g_master;
+    memcpy(g_before, g_parent, sizeof g_parent); memcpy(g_before + sizeof g_parent, g_self.Raw, sizeof g_self.Raw); memcpy(g_before + sizeof g_parent + sizeof g_self.Raw, g_master, sizeof g_master); Later();
+    Row(g_self.Raw, 0);
+    for (i = 0; i < (int)sizeof g_before; ++i) {                                                    // what the script changed in the parent, in itself and in the master data
+        int in = i < (int)sizeof g_parent ? 0 : i < (int)(sizeof g_parent + sizeof g_self.Raw) ? 1 : 2; int at = i - (in ? sizeof g_parent : 0) - (in == 2 ? sizeof g_self.Raw : 0); unsigned char now = (in == 0 ? g_parent : in == 1 ? g_self.Raw : g_master)[at];
+        if (!(i & 3)) {
+            void* p = *(void**)((in == 0 ? g_parent : in == 1 ? g_self.Raw : g_master) + at); char b[40];
+            if (p != *(void**)(g_before + i) && (p == &g_things || p == &g_handle || p == &g_movie)) { sprintf(b, "%c+%x=%s ", "PSM"[in], at, p == &g_things ? "thing" : p == &g_handle ? "handle" : "movie"); Log(b); }
+            if (p >= (void*)g_pool && p <= (void*)(g_pool + 16)) { if (p != *(void**)(g_before + i)) { sprintf(b, "%c+%x=place %d ", "PSM"[in], at, (int)((Thing*)p - g_pool)); Log(b); } i += 3; continue; }
+            if (p == &g_things || p == &g_handle || p == &g_movie || p == &g_bound || p == g_thingTable || p == g_handleTable || (p >= (void*)g_impl && p < (void*)(g_impl + 40))) { i += 3; continue; }
+        }
+        if (now != g_before[i]) { char b[40]; sprintf(b, "%c+%x=%d ", "PSM"[in], at, now); Log(b); }
+    }
+    if (g_pool[0].Table) { Log("vector: "); for (i = 0; i < 16 && g_pool[i].Table; ++i) { LogThing(&g_pool[i]); Log(" "); } }
+    for (i = 0; i < 4; ++i) if (g_handlePool[i].Info) { Log("handle in place "); LogLong(i); Log(" "); }
+    // nothing is left behind: the only references are the test's own and those that stand in the script and its parent, and every text has ended
+    if (g_things.Count != 1 + Held(&g_things) || g_handle.Count != 1 + Held(&g_handle) || g_movie.Count != 1 + Held(&g_movie) || g_strings || g_heapLive || (g_stopAt && g_checks > g_stopAt)) { char b[120]; sprintf(b, "LEFT things %ld handles %ld movies %ld texts %d blocks %d questions %d ", g_things.Count, g_handle.Count, g_movie.Count, g_strings, g_heapLive, g_checks); Log(b); }
+}
+struct Tail { int From, To; const char* Log; };                                                 // what follows when the thread ends at the questions From to To
+// the whole log; then for every earlier end of the thread: the same log up to that question and only its tail behind it
+static int Go(const char* what, const Rule* rules, int count, int stopAt, const char* want, const Tail* tails)
+{
+    static char full[sizeof g_log]; int k, i, t = 0;
+    Run(rules, count, stopAt);
+    if (strcmp(g_log, want)) { for (i = 0; g_log[i] && g_log[i] == want[i]; ++i) { } printf("00ec42f0_TEST FAIL %s at %d\n  ran      %.300s\n  expected %.300s\n", what, i, g_log + (i > 60 ? i - 60 : 0), want + (i > 60 ? i - 60 : 0)); return 1; }
+    strcpy(full, g_log);
+    for (k = 1; k < stopAt; ++k) {
+        int seen = 0; for (i = 0; full[i] && seen < k; ++i) if (full[i] == '?') ++seen;
+        if (seen < k) break;
+        while (tails[t].To < k) ++t;
+        Run(rules, count, k); if (full[i] == ' ') ++i;
+        if (strncmp(g_log, full, i) || g_checks != k || strcmp(g_log + i, tails[t].Log)) { printf("00ec42f0_TEST FAIL %s, thread ends at question %d: %.300s, expected %.300s\n", what, k, g_log + i, tails[t].Log); return 1; }
+    }
+    return 0;
 }
 int main()
 {
-    static CGameScriptInterface game;
-    static CQ_RTFEScript quest;
-    static long sbuf[16];
-    CM_RTFERockTrollTrigger& s = *(CM_RTFERockTrollTrigger*)sbuf;
-    memset(&quest, 0, sizeof(quest));
-    s.Game = &game; s.ParentClass = &quest;
-    s.Me.PImp_Data = 0; s.Me.PImp_Info = 0;
-    g_def.RockTrollTriggerDistance = 12.5f;
-    // 1: troll not spawned, hero arrives after 3 checks
-    Reset(1000, 3);
-    s.Main();
-    CHECK(g_registers == 1);
-    CHECK(g_lookups == 1 && strcmp(g_lookupName, "M_RTFERockTrollSpawnPos") == 0);
-    CHECK(g_distCalls == 3 && g_distArg == 12.5f);
-    CHECK(g_frames == 1 + 2);
-    CHECK(g_creates == 1 && strcmp(g_createDef, "CREATURE_ROCK_TROLL_START_STANDING") == 0 && strcmp(g_createName, "RTFE_RockTroll") == 0);
-    CHECK(g_createPos.x == 5.0f && g_createPos.y == 6.0f && g_createPos.z == 7.0f && g_createFlag == false);
-    CHECK(quest.RockTrollSpawned == true);
-    CHECK(g_removes == 1 && g_removeA == false && g_removeB == true);
-    // 2: already spawned -> nothing
-    Reset(1000, 1);
-    s.Main();
-    CHECK(g_lookups == 0 && g_creates == 0 && g_removes == 0 && g_frames == 1);
-    // 3: done inside the wait loop (4th IsDone call) -> no creature
-    quest.RockTrollSpawned = false;
-    Reset(4, 100);
-    s.Main();
-    CHECK(g_lookups == 1 && g_creates == 0 && g_removes == 0 && quest.RockTrollSpawned == false);
-    CHECK(g_frames == 1 + 2);
-    // 4: done right after the loop
-    Reset(3, 1);
-    s.Main();
-    CHECK(g_lookups == 1 && g_distCalls == 1 && g_creates == 0 && g_removes == 0);
-    // 5: done at the first check
-    Reset(1, 1);
-    s.Main();
-    CHECK(g_lookups == 0 && g_frames == 1);
-    if (fails == 0) printf("00ec42f0_TEST PASS\n");
-    return fails;
+    static const Rule Rules1[] = { { "IsDistanceBetweenThingsUnder", 1, 1, 1 } };
+    static const Tail Tails1[] = { { 1, 3, "" }, { 999, 999, "" } };
+    if (Go("scenario 1", Rules1, 1, 24,
+        "Predicate(alive Me) F ? ? GetThingWithScriptName('M_RTFERockTrollSpawnPos') GetHero() IsDistanceBetweenThingsUnder(Hero, Me, 1836) ? "
+        "M_RTFERockTrollSpawnPos.GetPos() CreateCreature('CREATURE_ROCK_TROLL_START_STANDING', 4/5/6, 'RTFE_RockTroll', false) RemoveThing(Me, false, true) "
+        "P+4e=1 ", Tails1)) return 1;
+    static const Tail Tails2[] = { { 1, 8, "" }, { 999, 999, "" } };
+    if (Go("scenario 2", 0, 0, 9,
+        "Predicate(alive Me) F ? ? GetThingWithScriptName('M_RTFERockTrollSpawnPos') GetHero() IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() "
+        "IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? GetHero() IsDistanceBetweenThingsUnder(Hero, Me, 1836) F ? ", Tails2)) return 1;
+    static const Rule Rules3[] = { { "P+4e", 0, 0, 1 } };
+    static const Tail Tails3[] = { { 1, 1, "" }, { 999, 999, "" } };
+    if (Go("scenario 3", Rules3, 1, 40,
+        "Predicate(alive Me) F ? ", Tails3)) return 1;
+    printf("00ec42f0_TEST PASS\n");
+    return 0;
 }

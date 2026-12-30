@@ -1,0 +1,4 @@
+  NEW_OK ??_7CDF_Dragon@CV_DemonDoorsScript@NScript@@6B@ 012e8db4
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00e6fc40 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 3, gone 0, stopping 0

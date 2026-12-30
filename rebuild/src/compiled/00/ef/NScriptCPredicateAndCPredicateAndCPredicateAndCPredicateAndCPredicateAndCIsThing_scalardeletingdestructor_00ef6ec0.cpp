@@ -6,15 +6,6 @@
 //   instantiation's deleting destructor (FableWin.pdb ??_E (vector form) under the same name).
 // Callees: ~CIsThingAlive 0x00E241B0 (Right), ~CPredicate_And<...> 0x00EF6DE0 (Left), operator delete 0x00BFE9BC.
 // Shape (family K070, representative 0x00E245A0): the implicit member destructors in reverse order, CPredicateBase's inline
-//   destructor storing its vtable 0x012C2FF4; the explicit instantiation emits the vtable and this ??_G.
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#define FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR
-#include "engine/CScriptThing.h"
-#include "engine/CIsThingAlive.h"
-#include "engine/CPredicate_And.h"
-namespace NScript {
-template class CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CPredicate_And<CIsThingAlive, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >, CIsThingAlive >;
-}
+//   destructor storing its vtable 0x012C2FF4; the host file writes the class table and with it this ??_G.
+// TU: thin row of 0x00EF5FF0 (register_scripts.obj); included below with no code of its own.
+#include "../src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCCinemaMan_Main_00ef5ff0.cpp"
