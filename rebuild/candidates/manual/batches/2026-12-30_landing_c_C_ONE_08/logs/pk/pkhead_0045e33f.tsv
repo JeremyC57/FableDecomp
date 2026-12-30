@@ -1,0 +1,11 @@
+# leaf ??$GFSerialiseMapBinaryOut@_NW4EOpinionDeedType@@U?$less@W4EOpinionDeedType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryOut@?$CPersistTraits@W4EOpinionDeedType@@@@QBEXAAVCDataOutputStream@@ABW4EOpinionDeedType@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?TransferBinaryOut@?$CPersistTraits@_N@@QBEXAAVCDataOutputStream@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBEABU?$pair@$$CBW4EOpinionDeedType@@_N@1@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EOpinionDeedType@@_NU?$less@W4EOpinionDeedType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@std@@QBEPBU?$pair@$$CBW4EOpinionDeedType@@_N@1@XZ

@@ -1,6 +1,7 @@
-#include "fable_compiler.h"
-#pragma optimize("s",on)
-struct ListIterator_005f8f50{unsigned long node;FABLE_FORCEINLINE ListIterator_005f8f50(const ListIterator_005f8f50& other):node(other.node){}};class ListWrapper_005f8f50{public:ListIterator_005f8f50 first;void InsertBefore(unsigned long* valueAddress,ListIterator_005f8f50 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_005f8f50(unsigned long value);};
-#pragma optimize("y",off)
-void ListWrapper_005f8f50::ListPushFrontWrapper_005f8f50(unsigned long value){InsertBefore(&value,first,value);}
-#pragma optimize("y",on)
+// std::list<EHeroAbility>::push_back -- inserts before the end
+// Leaf: ?push_back@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXABW4EHeroAbility@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F8F50.
+#pragma optimize("s", on)
+#include "engine/EHeroAbility.h"
+#include "stlport/fable_containers.h"
+template void std::list<EHeroAbility >::push_back(const EHeroAbility&);

@@ -1,5 +1,5 @@
 // std::__copy(pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* result, const random_access_iterator_tag&, int*) -- STLport random-access copy of anim-component map entries; returns the end of the output
-// Leaf: __copy
+// Leaf: ??$__copy@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@PAU12@H@std@@YIPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0D80, 91 bytes (+ padding to 96), `ret 0Ch` (__fastcall /Gr algorithm TU: first in ecx ->
 //   edi, last in edx, then result, the tag reference and the null Distance* on the stack). No direct callees (the
 //   pointee's virtual slot 1 on the last reference).
@@ -10,65 +10,16 @@
 //   pointer's self test / release + zero store / adopt + count bump), result returned in eax on both paths.
 // Label correction: catalogued as `_Copy_backward<CDefPointer<CThingBaseDef const>*,...>` (propagated); the body is a
 //   forward STLport `__copy` over the 8-byte anim-component pair.
-#include "fable_compiler.h"
-enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
-
-class CAnimComponentBase { public:                                // CIVCountedPointeeBase-derived: vptr, reference count at +4
-    virtual void v00();
-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
-    long IVRefCount;                                       // +0x04
-};
-
-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
-    T* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-    FABLE_FORCEINLINE void Release()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            Object = 0;
-        }
-    }
-    ~CIVCountedPointer() { Release(); }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                ++Object->IVRefCount;
-        }
-        return *this;
-    }
-};
-
-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
-    T1 first;
-    T2 second;
-    pair(const pair& other) : first(other.first), second(other.second) { }
-};
-typedef pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
-
-template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
-};
-typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TAnimComponentLess;
-
-struct random_access_iterator_tag { };
-
-SAnimComponentPair* __fastcall __copy(SAnimComponentPair* first, SAnimComponentPair* last, SAnimComponentPair* result,
-                                      const random_access_iterator_tag&, int*)
-{
-    for (int n = last - first; n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_ASSIGN
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAnimComponentBase.h"
+#include "engine/CIVCountedPointer.h"
+#include "engine/CVectorMap.h"
+typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TElem;
+template TElem* std::__copy<TElem*, TElem*, int>(TElem*, TElem*, TElem*, const std::random_access_iterator_tag&, int*);

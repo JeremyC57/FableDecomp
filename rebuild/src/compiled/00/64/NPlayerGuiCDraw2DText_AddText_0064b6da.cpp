@@ -10,7 +10,7 @@
 // Shape: size TU with only `#pragma optimize("s", on)` (biased `lea ebp,[esp-5Ch]` frame); one shadow position local ASSIGNED from
 // `pos + C2DVector(...)` each time (the operator+ temporary is copied through eax); the shadow colour a CRGBColour temporary in the
 // constructor call (homed in the dead `shadow` slot).
-// Leaf: AddText
+// Leaf: ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z
 // Naming (NF491 sr491): self ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z -> ?AddText@CDraw2DText@NPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z (ptr2cref p2; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
 #pragma optimize("s", on)
 class C2DVector { public:
@@ -47,14 +47,14 @@ class CEnginePrimitive2DText { public:                    // 0x2c bytes
                            const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                            EEngineInterpolationSet interpolation);   // 0x00543910 (NF181 q4907: const CFontBank&, Ego_r.pdb 0x005BD060 + FableWin.pdb 0x020FC03E)
 };
-struct CTextList {
-    void push_back(const CEnginePrimitive2DText& text);   // 0x006561C8
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#include "stlport/fable_containers.h"
 
 namespace NPlayerGui {
 class CDraw2DText { public:
     unsigned char _pad00[0x28];
-    CTextList     Texts;                           // +0x28
+    std::list<CEnginePrimitive2DText> Texts;                           // +0x28
     void AddText(const C2DVector& position, const CWideString& text, const CFontBank& font, const CRGBColour& colour,
                  float depth, EEngine2DLayer layer, bool shadow);
 };

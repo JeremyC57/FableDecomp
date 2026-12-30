@@ -1,5 +1,5 @@
 // std::__uninitialized_fill_n(CGameMapCell* first, unsigned int n, const CGameMapCell& x, const __false_type&) -- placement-copy n game-map cells into raw storage, return first + n
-// Leaf: ??$__uninitialized_fill_n@
+// Leaf: ??$__uninitialized_fill_n@PAVCGameMapCell@@IV1@@std@@YIPAVCGameMapCell@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B7C10, 54 bytes, `ret 8`.
 // Callers: one site, 0x006B8006 (vector<CGameMapCell>::_M_insert_overflow, the n > 1 branch of 0x006B7F70).
 // Types (Ego_r.pdb): CGameMapCell = AtmosThemes uchar[3] +0, AtmosBlends uchar[2] +3, SoundTheme schar +5, Music uchar +6
@@ -9,27 +9,12 @@
 //   null test per cell and the implicit 7-byte copy (dword + word + byte) from x.
 // Label correction: the catalog `_Fill_n<unsigned long*,unsigned int,unsigned long>` is propagated; `ret 8` with a tag
 //   and the placement null test name the four-argument STLport helper (its `ret 4` front end is 0x006B7CC0).
-inline void* operator new(unsigned int, void* p) { return p; }
-
-struct __false_type { __false_type() { } };
-
-class CGameMapCell { public:                                   // 7 bytes
-    unsigned char AtmosThemes[3];                       // +0
-    unsigned char AtmosBlends[2];                       // +3
-    signed char   SoundTheme;                           // +5
-    unsigned char Music;                                // +6
-    CGameMapCell() { }
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#include "stlport/fable_containers.h"
+class CGameMapCell { public:
+    unsigned char AtmosThemes[3];                            // +0x0
+    unsigned char AtmosBlends[2];                            // +0x3
+    signed char   SoundTheme;                                // +0x5
+    unsigned char Music;                                     // +0x6
 };
-
-namespace std {
-template <class ForwardIter, class Size, class T>
-ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
-{
-    ForwardIter cur = first;
-    for (; n > 0; --n, ++cur)
-        new (cur) T(x);
-    return cur;
-}
-
-template CGameMapCell* __fastcall __uninitialized_fill_n<CGameMapCell*, unsigned int, CGameMapCell>(CGameMapCell*, unsigned int, const CGameMapCell&, const __false_type&);
-}
+template CGameMapCell* __fastcall std::__uninitialized_fill_n(CGameMapCell*, unsigned int, const CGameMapCell&, const std::__false_type&);

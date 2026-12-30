@@ -19,6 +19,10 @@ namespace NDisplayView { class CViewBase; }
 
 #pragma pack(push, 1)
 class CDisplayViewManager {
+#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_CTOR_ONE
+public:
+    CDisplayViewManager();                                   // opt-in (row 0x00640040): both PDBs, 0x00640040. Declaration only.
+#endif
 public:
 #ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
     // Opt-in (row 0x00640050 and its four callers): Ego_r.pdb 0x006793F0 / FableWin.pdb 0x0220EF40

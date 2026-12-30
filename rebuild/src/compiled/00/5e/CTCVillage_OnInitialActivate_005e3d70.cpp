@@ -1,29 +1,14 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_005e3cd0(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_005e3cd0(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// CVectorMap<unsigned long, CAnimationEntry>::Update() -- sorts the map when it is dirty
+// Leaf: ?Update@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005E3D70.
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAnimationEntry.h"
+template void CVectorMap<unsigned long, CAnimationEntry>::Update();

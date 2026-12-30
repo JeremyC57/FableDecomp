@@ -1,2 +1,13 @@
-struct C_006925a0 { char pad[0x62]; unsigned char f; unsigned char M(); };
-unsigned char C_006925a0::M(){ return this->f; }
+// CCreatureActionBase::HasPerformedAction() const
+// Leaf: ?HasPerformedAction@CCreatureActionBase@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006925A0.
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#include "engine/CCreatureActionBase.h"
+
+bool CCreatureActionBase::HasPerformedAction() const
+{
+    return PerformedAction;
+}

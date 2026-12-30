@@ -44,7 +44,7 @@ struct CCombatantInfo {
     CAttackingCombatantInfo AttackerInfo;  // +0x04
 };
 class CCombatManager { public:
-    CCombatantInfo* GetCombatantInfo(const CThingCreatureBase* thing);   // 0x006E9360
+    const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature) const;   // 0x006E9360
 };
 class CWorld { public:
     unsigned char   _pad00[0x4c];
@@ -67,7 +67,7 @@ void NCreatureMode::CModeBlock::FrameUpdate()
     if (ParentThing.GetTC(TCI_LOOK, &look)) {
         if (PCreature->IsInMeleeAsAttacker()) {
             CCombatManager* combatManager = GetWorld().CombatManager;
-            CCombatantInfo* info = combatManager->GetCombatantInfo(PCreature);
+            const CCombatantInfo* info = &combatManager->GetCombatantInfo(*PCreature);
             if (info->AttackerInfo.Attacked != 0 && !info->AttackerInfo.Attacked->IsDead())
                 look->LookAtPos(info->AttackerInfo.Attacked->GetPos(), 0x21);
         }

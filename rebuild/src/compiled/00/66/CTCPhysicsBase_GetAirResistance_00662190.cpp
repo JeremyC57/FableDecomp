@@ -1,6 +1,15 @@
-struct CTCPhysicsData { char pad_f4[0xf4]; float airResistance; };
-class CTCPhysicsBase { public: char pad_e0[0xe0]; CTCPhysicsData* data; };
-float __fastcall CTCPhysicsBase_GetAirResistance(const CTCPhysicsBase* self)
+// CThingCreatureBase::GetDamageMeleeUnarmed() const -- the damage of the creature definition
+// Leaf: ?GetDamageMeleeUnarmed@CThingCreatureBase@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00662190.
+#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETDAMAGEMELEEUNARMED_ONE
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingCreatureDef.h"
+
+float CThingCreatureBase::GetDamageMeleeUnarmed() const
 {
-    return self->data->airResistance;
+    return PDef->Damage;
 }

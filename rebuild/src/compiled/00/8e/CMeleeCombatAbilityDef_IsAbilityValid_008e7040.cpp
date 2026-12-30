@@ -5,7 +5,7 @@
 // Leaf: ?IsAbilityValid@CMeleeCombatAbilityDef@@QBE_NABVCThing@@@Z
 // Retail: Fable.exe @ 0x008E7040, 588 bytes plus 4 padding bytes, `ret 4`, no frame pointer.
 // Callees: CVectorMap LowerBound const 0x004365B0, the hero TC's combo multiplier 0x006D6570, CHeroAbilityStatPackage
-//   IsMetBy 0x00851B50, CTCCombat 0x00733190 / 0x00733180, CTCCarrying::GetThingInPrimarySlot 0x006A1440,
+//   IsValid 0x00851B50, CTCCombat 0x00733190 / 0x00733180, CTCCarrying::GetThingInPrimarySlot 0x006A1440,
 //   IS_THING_ALIVE<CThing*> 0x0040DCE0, CTCWeapon::GetWeaponClass 0x005DA7F0, std::__find<const EWeaponClass*, EWeaponClass> 0x008E6FB0,
 //   CDefString::GetString 0x00415D70 / operator CCharString 0x00415DD0, ~CCharString 0x0099EAE0, GetCombatManager
 //   0x00661EC0, CCombatManager::GetCombatantInfo 0x006E9360, the attacker iterator ++ 0x006EF790,
@@ -76,36 +76,23 @@ private:    // 0x005DC2E0
 };
 class CCombatManager;
 class CThingCreatureBase : public CThing { public:
-    CCombatManager* GetCombatManager() const;            // 0x00661EC0
+    const CCombatManager& GetCombatManager() const;            // 0x00661EC0
     const CAnimationSet& GetCombatAnimationSet() const;  // 0x00663260
 };
-struct SAttackerNode {                                   // STLport node of map<unsigned __int64, CThingCreatureBase*>
-    long colour; SAttackerNode* parent; SAttackerNode* left; SAttackerNode* right;
-    unsigned __int64 first;                              // +0x10
-    CThingCreatureBase* second;                          // +0x18
-};
-struct CAttackerIterator {
-    SAttackerNode* _M_node;
-    CAttackerIterator(SAttackerNode* node) : _M_node(node) {}
-    bool operator!=(const CAttackerIterator& o) const { return _M_node != o._M_node; }
-    CAttackerIterator& operator++();                     // 0x006EF790
-    SAttackerNode* operator->() const { return _M_node; }
-};
-struct CAttackerMap {
-    SAttackerNode* _M_header;
-    unsigned long  _M_node_count;
-    unsigned long  _M_compare;
-    CAttackerIterator begin() const { return CAttackerIterator(_M_header->left); }
-    CAttackerIterator end() const { return CAttackerIterator(_M_header); }
-};
+#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#define FABLE_RETAIL_STLP_MAP
+#include "stlport/fable_map.h"
+typedef std::map<unsigned __int64, CThingCreatureBase*> CAttackerMap;             // operator++ of its iterator: 0x006EF790
 struct CCombatantInfo {
     unsigned char _pad00[0x34];
     CAttackerMap  Attackers;                             // +0x34
 };
 class CCombatManager { public:
-    CCombatantInfo* GetCombatantInfo(const CThingCreatureBase* thing);   // 0x006E9360
+    const CCombatantInfo& GetCombatantInfo(const CThingCreatureBase& creature) const;   // 0x006E9360
 };
-class CTCHeroStats { public: long GetComboMultiplier() const; };   // 0x006D6570
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_FLAT_GETEXPERIENCEPICKUPMULTIPLIER_ONE
+#include "engine/CTCHeroExperience.h"
 class CTCCarrying { public: CThing* GetThingInPrimarySlot() const; };   // 0x006A1440
 class CTCCombat { public:
     bool IsInMelee() const;                              // 0x00733190
@@ -114,7 +101,7 @@ class CTCCombat { public:
 class CTCWeapon { public: EWeaponClass GetWeaponClass() const; };       // 0x005DA7F0
 class CHeroAbilityStatPackage { public:
     unsigned char _body[0xc];
-    bool IsMetBy(const CTCHeroStats* stats) const;       // 0x00851B50
+    bool IsValid(const CTCHeroExperience& experience) const;       // 0x00851B50
 };
 class CMeleeCombatAbilityDef { public:
     unsigned char           _pad00[0x40];
@@ -133,14 +120,14 @@ class CMeleeCombatAbilityDef { public:
 bool CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const
 {
     const CThingCreatureBase* creature = static_cast<const CThingCreatureBase*>(&thing);
-    CTCHeroStats* stats;
-    if (creature->GetInterface(&stats, 0x68)) {
-        long multiplier = stats->GetComboMultiplier();
+    CTCHeroExperience* experience;
+    if (creature->GetInterface(&experience, 0x68)) {
+        long multiplier = experience->GetExperiencePickUpMultiplier();
         if (ComboMultiplierLowerBound != -1 && multiplier <= ComboMultiplierLowerBound)
             goto fail;
         if (ComboMultiplierUpperBound != -1 && multiplier > ComboMultiplierUpperBound)
             goto fail;
-        if (!StatsNeeded.IsMetBy(stats))
+        if (!StatsNeeded.IsValid(*experience))
             goto fail;
         if (!(creature->Flags6c & 8))
             goto fail;
@@ -166,8 +153,8 @@ bool CMeleeCombatAbilityDef::IsAbilityValid(const CThing& thing) const
         if (std::find(ValidWeaponClasses.begin(), ValidWeaponClasses.end(), weaponClass) == ValidWeaponClasses.end())
             goto fail;
         if (FlourishAnimName.GetString().GetLength() != 0) {
-            CCombatantInfo* info = creature->GetCombatManager()->GetCombatantInfo(creature);
-            for (CAttackerIterator it = info->Attackers.begin(); it != info->Attackers.end(); ++it) {
+            const CCombatantInfo* info = &creature->GetCombatManager().GetCombatantInfo(*creature);
+            for (CAttackerMap::const_iterator it = info->Attackers.begin(); it != info->Attackers.end(); ++it) {
                 CThingCreatureBase* attacker = it->second;
                 if (!((CAnimationSet*)&(attacker->GetCombatAnimationSet()))->AnimExists(FlourishAnimName, CAnimFilterNoGroup()))
                     goto fail;

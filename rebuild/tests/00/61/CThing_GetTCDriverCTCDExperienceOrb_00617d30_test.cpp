@@ -1,13 +1,13 @@
 #include <stdio.h>
 
+class CTCDRegionExit;
 class CThing { public:
+    template <class T> bool PeekTCDriver(T** out) const;  // the row (linked)
     char pad00[0x2c];
     unsigned char f2c;
     char pad2d[0x5c-0x2d];
     void* f5c;
 };
-
-bool __fastcall GetTCDriver_CTCDExperienceOrb(CThing* self, int, void** out);
 
 int main()
 {
@@ -22,19 +22,19 @@ int main()
     // flag clear -> false, out untouched
     t.f2c = 0x00;
     void** pout = (void**)(&out);
-    bool r1 = GetTCDriver_CTCDExperienceOrb(&t, 0, pout);
+    bool r1 = t.PeekTCDriver((const CTCDRegionExit**)pout);
 
     // flag set -> true, out = f5c
     t.f2c = 0x10;
     void* out2 = 0;
     void** pout2 = (void**)(&out2);
-    bool r2 = GetTCDriver_CTCDExperienceOrb(&t, 0, pout2);
+    bool r2 = t.PeekTCDriver((const CTCDRegionExit**)pout2);
 
     // other bits set but not 0x10 -> false
     t.f2c = 0xEF;
     void* out3 = 0;
     void** pout3 = (void**)(&out3);
-    bool r3 = GetTCDriver_CTCDExperienceOrb(&t, 0, pout3);
+    bool r3 = t.PeekTCDriver((const CTCDRegionExit**)pout3);
 
     if (r1 == false && out == (void*)0xDEAD &&
         r2 == true  && out2 == pmarker &&

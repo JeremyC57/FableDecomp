@@ -7,18 +7,20 @@ class CInputProcessJumpingAndRollingLayout { public:
 
 class CProcessedInput { public: int dummy; };
 
-extern "C" char __stdcall JR_Helper(int a, int b);
 // NF335 (NF324 Q2): the row now defines the PDB member CInputProcessJumpingAndRolling::Update
 // (?Update@CInputProcessJumpingAndRolling@@UAEXAAVCProcessedInput@@@Z).
 // The test calls it qualified through a pointer to this declaration-only model, cast from the test's object:
 // no body and never constructed, so the test emits no vftable and no copy of the row's symbol.
+enum EGameAction { };
+enum EInputButtonEventType { };
+class CInputProcessGameBase { protected: bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const; };
 class CInputProcessJumpingAndRolling { public:
     virtual void Update(CProcessedInput&);
 };
 
 static int g_a, g_b, g_calls;
 static char g_ret;
-extern "C" char __stdcall JR_Helper(int a, int b){ g_a=a; g_b=b; g_calls++; return g_ret; }
+bool CInputProcessGameBase::IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const { g_a=action; g_b=type; g_calls++; return g_ret != 0; }
 
 int main(){
     CInputProcessJumpingAndRollingLayout o;

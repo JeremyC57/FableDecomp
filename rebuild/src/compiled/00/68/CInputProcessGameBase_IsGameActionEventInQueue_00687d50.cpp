@@ -1,3 +1,9 @@
+// protected: bool __thiscall CInputProcessGameBase::IsGameActionEventInQueue(EGameAction, EInputButtonEventType) const
+// Leaf: ?IsGameActionEventInQueue@CInputProcessGameBase@@IBE_NW4EGameAction@@W4EInputButtonEventType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00687D50, length 34 bytes (+ int3 padding).
+// Name: as in the PDB name sets; the class is the one of the shared header.
+#define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_COMBAT_INPUT_PASS26
 // CInputProcessGameBase::IsGameActionEventInQueue(long action, long buttonEventType) -- forward to the player interface (+0x24) with this player's number (MyPlayer +0x18) as the third argument
 // Leaf: IsGameActionEventInQueue
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00687D50, length 34 bytes (+ int3 padding).
@@ -23,12 +29,7 @@ public:
     long GetJoystickDeviceNumber() const;   // 0x00487510
 };
 
-struct CInputProcessGameBase_Methods : CInputProcessGameBase {
-    bool IsGameActionEventInQueue(long action, long buttonEventType);
-};
-
-bool CInputProcessGameBase_Methods::IsGameActionEventInQueue(long action, long buttonEventType)
+bool CInputProcessGameBase::IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const
 {
-    return PGamePlayerInterface->IsGameActionEventInQueue(
-        (EGameAction)action, (EInputButtonEventType)buttonEventType, reinterpret_cast<CPlayer*>(MyPlayer)->GetJoystickDeviceNumber());
+    return PGamePlayerInterface->IsGameActionEventInQueue(action, type, MyPlayer->GetJoystickDeviceNumber());
 }

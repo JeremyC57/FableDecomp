@@ -1,0 +1,10 @@
+# leaf ??$GFSerialiseMapBinaryOut@JW4ETableSprites@NUISystem@@U?$less@W4ETableSprites@NUISystem@@@std@@@@YIXAAUCDataOutputStreamWriter@@ABV?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@J@@QBEXAAUCDataOutputStreamWriter@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@W4ETableSprites@NUISystem@@@@QBEXAAUCDataOutputStreamWriter@@ABW4ETableSprites@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?size@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QBEPBU?$pair@$$CBW4ETableSprites@NUISystem@@J@1@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@XZ

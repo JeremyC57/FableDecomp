@@ -1,0 +1,4 @@
+# leaf ??_GCTCOracleMinigame@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CInputList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCOracleMinigameDef@@@@QAE@XZ
+EQ	EQ	007e5f00	b,c	strong	101	101	n	n	??0CTCOracleMinigame@@QAE@AAVCThing@@@Z

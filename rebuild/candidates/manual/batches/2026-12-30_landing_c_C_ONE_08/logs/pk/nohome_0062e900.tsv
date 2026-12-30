@@ -1,0 +1,7 @@
+??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CPtrVector@$$CBVCAnimationEntry@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@2@I@Z

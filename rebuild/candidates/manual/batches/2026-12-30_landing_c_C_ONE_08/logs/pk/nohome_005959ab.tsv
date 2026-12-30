@@ -1,0 +1,15 @@
+??$_Destroy@PAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@@Z
+??$_Destroy@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@@std@@YAXU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@0@Z
+??$__destroy@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YAXU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@0PAPAVCComponent@NUISystem@@@Z
+??$__destroy_aux@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@@std@@YAXU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@0ABU__true_type@0@@Z
+??0?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+??1?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ
+??D?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QBEAAPAVCComponent@NUISystem@@XZ
+?_M_set_node@?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@@Z
+?empty@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE_NXZ
+?empty@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QBE_NXZ
+?pop@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXXZ
+?top@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ

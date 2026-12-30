@@ -1,5 +1,5 @@
 // CThingFindHeightZBelowAt::operator()(CThing* thing) -- intersects the From..To segment with the thing's physics mesh and raises Height to the hit Z (+0.007) when that lies above Height and below From.Z; always continues the search
-// Leaf: ??RCThingFindHeightZBelowAt
+// Leaf: ??RCThingFindHeightZBelowAt@?A0xb765a33d@@QBE_NABVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00668AB0, length 144 bytes.
 // Callees: CTCPhysicsBase virtual slot 93 (+0x174, the physics mesh parameters), CTCPhysicsBase::GetPhysicsMeshObject @ 0x006B0850
@@ -30,16 +30,18 @@ public:
     CPhysicsMeshObject GetPhysicsMeshObject() const;   // 0x006B0850
 };
 #include "engine/CThing.h"
-struct CThingFindHeightZBelowAt {
+namespace {
+class CThingFindHeightZBelowAt { public:
     C3DVector* From;                            // +0x00
     C3DVector* To;                              // +0x04
-    float      Height;                          // +0x08
-    bool operator()(CThing* thing);
+    mutable float Height;                          // +0x08
+    bool operator()(const CThing& thing) const;
 };
+}
 
-bool CThingFindHeightZBelowAt::operator()(CThing* thing)
+bool CThingFindHeightZBelowAt::operator()(const CThing& thing) const
 {
-    CTCPhysicsBase* physics = thing->GetPhysicsTC();
+    CTCPhysicsBase* physics = const_cast<CThing&>(thing).GetPhysicsTC();
     if (physics && physics->GetPhysicsMeshParameters()) {
         CPhysicsMeshObject mesh = physics->GetPhysicsMeshObject();
         CMeshIntersectionData data;

@@ -1,5 +1,5 @@
 // NUISystem::CFrontEndManager::ClearComponents() -- empty the screen stack, delete every registered screen component and clear the screen map
-// Leaf: ClearComponents@CFrontEndManager
+// Leaf: ?ClearComponents@CFrontEndManager@NUISystem@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059525D, 70 bytes, plain `ret` via the tail `jmp` (thiscall, no arguments).
 // Name: FableWin.pdb `?ClearComponents@CFrontEndManager@NUISystem@@QAEXXZ`; no direct callers in the image.
 // Callees: deque<CComponent*>::pop_back() @ 0x0059AEE5 (the inline stack::pop), the STLport tree successor
@@ -26,68 +26,19 @@ public:
 
 enum FRONTEND_SCREEN { FRONTEND_SCREEN_NONE };
 
-namespace std {
-template <class T> struct _Deque_iterator {
-    T*  _M_cur;
-    T*  _M_first;
-    T*  _M_last;
-    T** _M_node;
-};
-template <class T> class deque {
-public:
-    _Deque_iterator<T> _M_start;                     // +0x00
-    _Deque_iterator<T> _M_finish;                    // +0x10
-    T**                _M_map;                       // +0x20
-    size_t             _M_map_size;                  // +0x24
-    bool empty() const { return _M_finish._M_cur == _M_start._M_cur; }
-    void pop_back();                                 // 0x0059AEE5
-};
-template <class T, class C = deque<T> > class stack {
-public:
-    C c;
-    bool empty() const { return c.empty(); }
-    void pop() { c.pop_back(); }
-};
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class _Dummy> struct _Rb_global {
-    static _Rb_tree_node_base* __cdecl _M_increment(_Rb_tree_node_base* x);   // 0x004292C0
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                                // +0x10
-};
-template <class V> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) {}
-    V* operator->() const { return &static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
-    bool operator!=(const _Rb_tree_iterator& y) const { return _M_node != y._M_node; }
-};
-template <class K, class T> class map {
-public:
-    typedef pair<const K, T> value_type;
-    typedef _Rb_tree_iterator<value_type> iterator;
-    _Rb_tree_node_base* _M_header;                   // +0x00
-    size_t              _M_node_count;               // +0x04
-    iterator begin() { return iterator(_M_header->_M_left); }
-    iterator end() { return iterator(_M_header); }
-    void clear();                                    // 0x0059AF2A
-};
-}
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
+#define FABLE_RETAIL_STLP_STACK_TOP_POP
+#define FABLE_RETAIL_STLP_STACK_EMPTY
+#include "stlport/fable_deque.h"
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27
+#include "stlport/fable_map.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
 namespace NUISystem {
 class CFrontEndManager {

@@ -1,5 +1,5 @@
-// CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext* context, CCharString* out, COpinionDeed* const* value) -- text persist write of an opinion deed as "(type,handle,position,frame,FALSE,target,reported,crime,extra)", the frame being the current one while the deed is still happening
-// Leaf: ?TransferOut@?$CPersistTraits@PAVCOpinionDeed@@
+// CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext& context, CCharString& out, COpinionDeed*& value) -- text persist write of an opinion deed as "(type,handle,position,frame,FALSE,target,reported,crime,extra)", the frame being the current one while the deed is still happening
+// Leaf: ?TransferOut@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAPAVCOpinionDeed@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C7960, 416 bytes, `ret 0Ch` (traits `this` unused).
 // Ego_r.pdb COpinionDeed (0x28 bytes) = { EOpinionDeedType DeedType +0, long DeedHandle +4, C3DVector Position +8,
@@ -64,58 +64,58 @@ public:
 
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<long> {
-    FABLE_FORCEINLINE void TransferOut(CPersistContext* context, CCharString* out, const long* value) const
+    FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const long& value) const
     {
-        long copy = *value;
-        CPersistTraitsSLONG::TransferOut(*context, *out, copy);
+        long copy = value;
+        CPersistTraitsSLONG::TransferOut(context, out, copy);
     }
 };
 template <> struct CPersistTraits<bool> {
-    FABLE_FORCEINLINE void TransferOut(CPersistContext* context, CCharString* out, const bool* value) const
+    FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const bool& value) const
     {
-        if (*value)
-            *out += "TRUE";
+        if (value)
+            out += "TRUE";
         else
-            *out += "FALSE";
+            out += "FALSE";
     }
 };
 template <> struct CPersistTraits<C3DVector> {
     C3DVector DefaultVal;
-    void TransferOut(CPersistContext* context, CCharString* out, const C3DVector* value);   // 0x009E7F90
+    void TransferOut(CPersistContext& context, CCharString& out, C3DVector& value);   // 0x009E7F90
 };
 template <> struct CPersistTraits<CIntelligentPointer<CThing> > {
     CIntelligentPointer<CThing> DefaultVal;
     void TransferOut(CPersistContext& context, CCharString& out, CIntelligentPointer<CThing>& value);   // 0x006C7B00 (NF374: Ego_r + FableWin, by reference)
 };
 template <> struct CPersistTraits<COpinionDeed*> {
-    void TransferOut(CPersistContext* context, CCharString* out, COpinionDeed* const* value);
+    void TransferOut(CPersistContext& context, CCharString& out, COpinionDeed*& value);
 };
 
-void CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext* context, CCharString* out, COpinionDeed* const* value)
+void CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext& context, CCharString& out, COpinionDeed*& value)
 {
     CPersistTraits<long> longTraits;
     CPersistTraits<bool> boolTraits;
     CPersistTraits<C3DVector> vectorTraits;
     CPersistTraits<CIntelligentPointer<CThing> > pointerTraits;
-    *out += "(";
-    longTraits.TransferOut(context, out, (const long*)&(*value)->DeedType);
-    *out += ",";
-    longTraits.TransferOut(context, out, &(*value)->DeedHandle);
-    *out += ",";
-    vectorTraits.TransferOut(context, out, &(*value)->Position);
-    *out += ",";
-    long frame = (*value)->IsStillHappening ? CWorld::GetFrame() : (*value)->FrameHappened;
-    longTraits.TransferOut(context, out, &frame);
-    *out += ",";
+    out += "(";
+    longTraits.TransferOut(context, out, (const long&)value->DeedType);
+    out += ",";
+    longTraits.TransferOut(context, out, value->DeedHandle);
+    out += ",";
+    vectorTraits.TransferOut(context, out, value->Position);
+    out += ",";
+    long frame = value->IsStillHappening ? CWorld::GetFrame() : value->FrameHappened;
+    longTraits.TransferOut(context, out, frame);
+    out += ",";
     bool searching = false;
-    boolTraits.TransferOut(context, out, &searching);
-    *out += ",";
-    pointerTraits.TransferOut(*context, *out, *(CIntelligentPointer<CThing>*)&(*value)->PTarget);
-    *out += ",";
-    boolTraits.TransferOut(context, out, &(*value)->IsCrimeReportedToVillage);
-    *out += ",";
-    boolTraits.TransferOut(context, out, &(*value)->IsCrime);
-    *out += ",";
-    longTraits.TransferOut(context, out, &(*value)->ExtraData);
-    *out += ")";
+    boolTraits.TransferOut(context, out, searching);
+    out += ",";
+    pointerTraits.TransferOut(context, out, (CIntelligentPointer<CThing>&)value->PTarget);
+    out += ",";
+    boolTraits.TransferOut(context, out, value->IsCrimeReportedToVillage);
+    out += ",";
+    boolTraits.TransferOut(context, out, value->IsCrime);
+    out += ",";
+    longTraits.TransferOut(context, out, value->ExtraData);
+    out += ")";
 }

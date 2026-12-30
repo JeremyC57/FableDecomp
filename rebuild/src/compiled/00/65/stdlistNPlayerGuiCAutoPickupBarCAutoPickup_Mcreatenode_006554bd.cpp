@@ -1,5 +1,5 @@
 // std::list<NPlayerGui::CAutoPickupBar::CAutoPickup>::_M_create_node(const CAutoPickup& __x) -- allocate a list node and copy the record into it
-// Leaf: ?_M_create_node@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@ABVCAutoPickup@CAutoPickupBar@NPlayerGui@@@Z
+// Leaf: ?_M_create_node@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@IAEPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@ABVCAutoPickup@CAutoPickupBar@NPlayerGui@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006554BD, 29 bytes, thiscall, `ret 4`.
 // Identity (proven): its only caller is the list's insert(iterator, const value_type&) 0x00655BC4, called only by the
 //   push_front 0x00655F62 that NPlayerGui::CAutoPickupBar::AddObject 0x00647511 applies to its Pickups list; Ego_r.pdb NPlayerGui::CAutoPickupBar::Pickups is
@@ -33,12 +33,12 @@ template <class _Tp, class _Alloc = allocator<_Tp> > class list {
 public:
     typedef _List_node<_Tp> _Node;
     _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
-    _Node* _M_create_node(const _Tp& __x)
+    protected: _Node* _M_create_node(const _Tp& __x)
     {
         _Node* __p = _M_node.allocate(1);
         _Construct(&__p->_M_data, __x);
         return __p;
-    }
+    } public:
 };
 }
 template std::list<NPlayerGui::CAutoPickupBar::CAutoPickup>::_Node* std::list<NPlayerGui::CAutoPickupBar::CAutoPickup>::_M_create_node(const NPlayerGui::CAutoPickupBar::CAutoPickup&);

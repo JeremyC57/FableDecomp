@@ -1,5 +1,5 @@
 // std::vector<CIntelligentPointer<CParticleEmitter> >::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, unsigned int fillLength, bool atEnd) -- STLport growth path: allocate size + max(size, n), copy-construct prefix, n copies of x and (unless at the end) the suffix, release the old block
-// Leaf: _M_insert_overflow
+// Leaf: ?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV3@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006566C3, 172 bytes, thiscall `ret 14h` (position, x, the empty tag by reference,
 // fillLength, atEnd). Only caller: the overflow branch of vector<CIntelligentPointer<CParticleEmitter>>::_M_fill_insert
 // @ 0x006568F2 (call at 0x006569D0), so the element is the 8-byte CIntelligentPointer<NParticleEngine::CParticleEmitter>
@@ -74,20 +74,21 @@ public:
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     pointer _M_start;                                                   // +0x00
     pointer _M_finish;                                                  // +0x04
     _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
     unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+protected:
     void _M_clear();                                                    // 0x0065605F
     FABLE_FORCEINLINE void _M_set(pointer __s, pointer __f, pointer __e) { _M_start = __s; _M_finish = __f; _M_end_of_storage._M_data = __e; }
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend);
 };
 
-template <class _Tp>
-void vector<_Tp>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend)
 {
     const unsigned int __old_size = size();
     const unsigned int __len = __old_size + (max)(__old_size, __fill_len);

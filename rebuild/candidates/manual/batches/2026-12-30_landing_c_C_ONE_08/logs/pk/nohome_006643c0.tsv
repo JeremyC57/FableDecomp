@@ -1,0 +1,7 @@
+??0?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CCountedPointer_CCreatureActionBase@@QAE@ABU0@@Z
+??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+??CCCountedPointer_CCreatureActionBase@@QBEPAVCCreatureActionBase@@XZ
+?begin@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@XZ
+?empty@CCreatureActionList@@QBE_NXZ
+?front@CCreatureActionList@@QAEAAUCCountedPointer_CCreatureActionBase@@XZ

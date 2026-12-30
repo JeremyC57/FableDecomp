@@ -1,0 +1,11 @@
+??$_Destroy@PAVCQuake@CGameCameraManager@@@std@@YAXPAVCQuake@CGameCameraManager@@0@Z
+??$_Destroy@VCQuake@CGameCameraManager@@@std@@YAXPAVCQuake@CGameCameraManager@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CQuake@CGameCameraManager@@QAE@ABV01@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCQuake@CGameCameraManager@@@std@@IAEXXZ
+?_M_set@?$vector@VCQuake@CGameCameraManager@@@std@@IAEXPAVCQuake@CGameCameraManager@@00@Z
+?allocate@?$allocator@VCQuake@CGameCameraManager@@@std@@QAEPAVCQuake@CGameCameraManager@@I@Z
+?deallocate@?$allocator@VCQuake@CGameCameraManager@@@std@@QAEXPAVCQuake@CGameCameraManager@@I@Z
+?size@?$vector@VCQuake@CGameCameraManager@@@std@@QBEIXZ

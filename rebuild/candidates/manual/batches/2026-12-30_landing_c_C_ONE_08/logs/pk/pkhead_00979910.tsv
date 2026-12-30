@@ -1,0 +1,7 @@
+# leaf ?IsInMeleeWithCombatWheelAttackers@?A0x6e094a2b@@YI_NABVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CAttackerIterator@@QAE@PAUCAttackerNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CAttackerIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCAttackerIterator@@QBEPAUCAttackerNode@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CAttackerMap@@QBE?AUCAttackerIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CAttackerMap@@QBE?AUCAttackerIterator@@XZ
+NOADDR	NOADDR	-	-	strong	5	-	n	n	?IsInMeleeWithCombatWheelAttackers_Use@@YI_NABVCThingCreatureBase@@@Z

@@ -1,25 +1,21 @@
-#pragma optimize("s",on)
-// CForwarder_00655df6::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x006557FB with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+// std::__copy_ptrs over CIntelligentPointer<NParticleEngine::CParticleEmitter> -- hands the range to the counted loop
+// Leaf: ??$__copy_ptrs@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00655DF6, oracle length 21 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
 // are passed to the __fastcall helper @ 0x006557FB together with a 1-byte empty tag
 // temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
 // result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
 // One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00655df6 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x006557FB
-    void* Forward_CForwarder_00655df6(void* first, void* unused);
-};
-
-void* CForwarder_00655df6::Forward_CForwarder_00655df6(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
-}
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#include "rebuild_abi.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+namespace NParticleEngine { class CParticleEmitter; }
+typedef CIntelligentPointer<NParticleEngine::CParticleEmitter> TElem;
+template TElem* FABLE_FASTCALL std::__copy_ptrs(TElem*, TElem*, TElem*, const std::__false_type&);

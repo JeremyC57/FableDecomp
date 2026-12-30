@@ -1,6 +1,6 @@
 // CInputProcessBlock::Update(CProcessedInput& processed) -- every frame queue a block game event: "keep blocking" (type 0xd) while game action 7 still has a held-button event (kind 2) in the queue, else "stop blocking" (type 0x3d)
 // Grade: DIFFER(111v103) -- /GS lane gap: the lane caches `processed` in esi at entry (`push esi ; mov esi,[esp+34h]`); without /GS the body is the retail one minus the cookie
-// Leaf: Update
+// Leaf: ?Update@CInputProcessBlock@@UAEXAAVCProcessedInput@@@Z
 // Flags: /GS
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0068E330, length 103 bytes.
 // Callees: CInputProcessGameBase::IsGameActionEventInQueue(long, long) @ 0x00687D50, CProcessedInput::AddGameEvent @ 0x00A0D340.
@@ -36,6 +36,8 @@ public:
     long GetCurrentMode() const;                   // 0x00633BE0
 };
 class CWorld; class CGameDefinitionManager; class CMainGameComponent; class CGamePlayerInterface;
+enum EGameAction { };
+enum EInputButtonEventType { };
 class CInputProcessGameBase {                      // engine/CInputProcessGameBase.h layout
 public:
     virtual void v00();
@@ -48,7 +50,8 @@ public:
     bool IsEventButtonPressed(const CInputEvent& event);              // 0x00687A90 (kind 0x13; manifest "IsEventButtonHeld")
     bool IsEventButtonReleased(const CInputEvent& event);                 // 0x00687BD0 (kind 0x15)
     bool IsEventGameAction(long action, const CInputEvent& event);    // 0x00687CF0
-    bool IsGameActionEventInQueue(long action, long buttonEventType); // 0x00687D50
+protected:
+    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const; // 0x00687D50
 };
 class CInputProcessBlock : public CInputProcessGameBase {
 public:
@@ -58,7 +61,7 @@ public:
 
 void CInputProcessBlock::Update(CProcessedInput& processed)
 {
-    if (IsGameActionEventInQueue(7, 2)) {
+    if (IsGameActionEventInQueue((EGameAction)7, (EInputButtonEventType)2)) {
         CGameEvent gameEvent(0xd);
         processed.AddGameEvent(gameEvent);
     } else {

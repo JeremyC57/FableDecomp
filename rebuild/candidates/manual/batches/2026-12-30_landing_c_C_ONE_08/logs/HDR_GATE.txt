@@ -1,0 +1,36 @@
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateMemory_005e3170_test.cpp: new local class Array (no shared header)
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateMemory_005e3170_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateMemory_005e3170_test.cpp: new local class Pair (no shared header)
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateUnusedMemory_005e3920_test.cpp: new local class Array (no shared header)
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateUnusedMemory_005e3920_test.cpp: new local class Counted (no shared header)
+NOTE	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateUnusedMemory_005e3920_test.cpp: new local class Pair (no shared header)
+NOTE	rebuild/tests/00/5e/CGuiVarTransferBool_TransferToGui_005e3d50_test.cpp: gains SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+NOTE	rebuild/tests/00/5e/CGuiVarTransferBool_TransferToGui_005e3d50_test.cpp: gains SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+NOTE	rebuild/tests/00/5e/CGuiVarTransferBool_TransferToGui_005e3d50_test.cpp: new local class CKeyPairCompareLess (no shared header)
+NOTE	rebuild/tests/00/5e/CGuiVarTransferBool_TransferToGui_005e3d50_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/61/CThing_GetTCDriverCTCDExperienceOrb_00617d30_test.cpp: 1 declarations added to the local model of CThing, which has a shared header
+NOTE	rebuild/tests/00/65/std_Umove_0065571a_test.cpp: gains SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+NOTE	rebuild/tests/00/65/std_Umove_0065571a_test.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/66/CRegionMinimap_CreateRegionMinimapTGAFile_0066dc50.cpp: 1 declarations added to the local model of CRegionMinimap, which has a shared header
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: gains SHARED_HEADER_AVAILABLE CRandomAppearanceMorph (engine/CRandomAppearanceMorph.h)
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: gains SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: new local class CKeyPairCompareLess (no shared header)
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: new local class CTextureMorph (no shared header)
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/67/ConsvalstdallocatorstdpairCCharStringconstboolstdpairCCharStringconstboolstd_pairclassCCharStringconstbool_00674a80_test.cpp: new local class vector (no shared header)
+NOTE	rebuild/src/compiled/00/67/CRandomAppearanceMorph_operator_00675b60.cpp: 3 declarations added to the local model of CRandomAppearanceMorph, which has a shared header
+NOTE	rebuild/tests/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80_test.cpp: gains SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+NOTE	rebuild/tests/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80_test.cpp: gains SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+NOTE	rebuild/tests/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80_test.cpp: new local class CKeyPairCompareLess (no shared header)
+NOTE	rebuild/tests/00/6a/CGuiVarTransferBool_TransferToGui_006a3f80_test.cpp: new local class pair (no shared header)
+NOTE	rebuild/tests/00/6a/CInputProcessJumpingAndRolling_Update_006a40b0_test.cpp: gains SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+NOTE	rebuild/tests/00/6a/CTCPhysicsBase_IsPhysicsMeshTypeMesh_006afd30_test.cpp: new local class Physics (no shared header)
+NOTE	rebuild/tests/00/6a/CTCPhysicsBase_IsPhysicsMeshTypeMesh_006afd30_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/6b/CTCPhysicsBase_IsPhysicsMeshTypeCylinder_006b0170_test.cpp: new local class Physics (no shared header)
+NOTE	rebuild/tests/00/6b/CTCPhysicsBase_IsPhysicsMeshTypeCylinder_006b0170_test.cpp: new local class Thing (no shared header)
+NOTE	rebuild/tests/00/6b/CTCBuyableHouse_HasMultipleDressLevels_006bf7f0_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+NOTE	rebuild/src/compiled/00/6c/CTCCreatureNavigation_SetAsAbleToMoveThroughSolidObjects_006cb9d0.cpp: 1 declarations added to the local model of CTCCreatureNavigation, which has a shared header
+NOTE	rebuild/src/compiled/00/6e/CScriptConversationManager_MakeNewConversation_006e61a0.cpp: 1 declarations added to the local model of CScriptConversation, which has a shared header
+NOTE	rebuild/src/compiled/00/83/CThingGameObject_GetMeleeHitParameters_00838bc0.cpp: 2 declarations added to the local model of CTCBerserk, which has a shared header
+NOTE	rebuild/src/compiled/00/84/CCreatureActionOpenChest_FinishAction_00842b60.cpp: 1 declarations added to the local model of CCreatureActionBase, which has a shared header
+NOTE	rebuild/src/compiled/00/8e/NCreatureModeCModeDragonFireBeam_FrameUpdate_008e0780.cpp: 1 declarations added to the local model of CCreatureActionBase, which has a shared header

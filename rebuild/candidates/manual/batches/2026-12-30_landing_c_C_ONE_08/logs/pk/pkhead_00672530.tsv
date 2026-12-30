@@ -1,0 +1,7 @@
+# leaf ??$GFSerialiseVectorBinaryIn@W4ENavigatorType@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@W4ENavigatorType@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CPersistTraits@W4ENavigatorType@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@?$vector@W4ENavigatorType@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4ENavigatorType@@@std@@QAEPAW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4ENavigatorType@@@std@@QAEAAW4ENavigatorType@@I@Z

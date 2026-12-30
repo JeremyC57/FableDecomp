@@ -1,5 +1,5 @@
 // CCombatActionBase::~CCombatActionBase() -- member-by-member destruction of the combat action (last-weapon pointer, animation vector, strike-event list, melee ability def, camera point, target), then ~CCreatureActionBase
-// Leaf: ??1CCombatActionBase
+// Leaf: ??1CCombatActionBase@@UAE@XZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0062E900, length 123 bytes (tail `jmp` into the base dtor). Catalog label
@@ -38,17 +38,6 @@ template<class T> class CDefPointer { public:
         }
     }
 };
-struct SStrikeEventNode;
-struct CStrikeEventList {                                   // STLport list<CCountedPointer<CStrikeEvent>>: sentinel pointer only
-    SStrikeEventNode* Node;
-    void clear();                                           // 0x0062E2B0
-    ~CStrikeEventList()
-    {
-        clear();
-        if (Node)
-            free(Node);
-    }
-};
 class CAnimationEntry;
 template<class T> struct CPtrVector {                       // STLport vector<T*> (12 bytes, malloc allocator)
     T** _M_start;
@@ -56,6 +45,11 @@ template<class T> struct CPtrVector {                       // STLport vector<T*
     T** _M_end_of_storage;
     ~CPtrVector() { if (_M_start) free(_M_start); }
 };
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+
 #include "engine/C3DVector.h"
 class CMeleeCombatAbilityDef;
 class CCreatureActionBase { public:                                // retail sizeof 0xA8
@@ -66,7 +60,8 @@ struct __declspec(novtable) CCombatActionBase : CCreatureActionBase {
     CIntelligentPointer<CThing>      PTarget;                  // +0xa8
     CIntelligentPointer<const CThing> PCameraPoint;             // +0xb0
     CDefPointer<const CMeleeCombatAbilityDef> PMeleeAbilityDef;   // +0xb8
-    CStrikeEventList StrikeEvents;                          // +0xbc
+    class CStrikeEvent;
+    std::list<CCountedPointer<CStrikeEvent> > StrikeEvents;                          // +0xbc
     long  LastStrikeEventEndTime;                           // +0xc0
     float StrikeEventInterruptTime;                         // +0xc4
     float StrikeEventResetComboTime;                        // +0xc8

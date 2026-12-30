@@ -27,7 +27,9 @@ struct CManualScriptVTable {void* ScalarDeletingDestructor;void* InheritedSlot1;
 struct CManualScriptModule {CManualScriptVTable* VTable;bool AllowsManualControl(){return VTable->AllowsManualControl(this);}};
 class CCameraManagerDef;
 struct CCameraManagerDefPointer {CCameraManagerDef* Object;operator CCameraManagerDef*()const{return Object;}};
-void __fastcall PlayCameraSoundThroughObservedThing(CThing*,CCameraManagerDef*,const CCharString&); //00698A30
+namespace {
+void __fastcall PlayCameraSoundThroughObservedThing(const CThing*,const CCameraManagerDef&,const CCharString&);   // 0x00698A30, of the same file in retail
+} //00698A30
 class CGameCameraManager { public:
  void* VTable;unsigned char CameraAndControlState[0xd0];
  CManualScriptModule* PCurrentScriptModule;void* CurrentScriptInfo;CManualScriptModule* PPendingScriptModule;void* PendingScriptInfo;
@@ -45,12 +47,12 @@ void CGameCameraManager::PushDownManualCameraList(){
    if(!PCurrentScriptModule||PCurrentScriptModule->AllowsManualControl()) {
     if(CameraListIndex+1==CameraListLast) {
      CCharString sound("CAMERA_LIST_PUSH_ERROR",-1);
-     PlayCameraSoundThroughObservedThing(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem()),PDef,sound);
+     PlayCameraSoundThroughObservedThing((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem(),*PDef,sound);
     }else {
      ++CameraListIndex;
      PreparePendingMode(*CameraListIndex);
      CCharString sound("CAMERA_LIST_PUSH_DOWN",-1);
-     PlayCameraSoundThroughObservedThing(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem()),PDef,sound);
+     PlayCameraSoundThroughObservedThing((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem(),*PDef,sound);
     }
    }
   }

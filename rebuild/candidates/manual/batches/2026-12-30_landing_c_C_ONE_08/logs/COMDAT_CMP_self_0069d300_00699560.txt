@@ -1,0 +1,12 @@
+selection	2	2	same
+size	208	208	same
+value	0	0	same
+bytes	c2d7dc998b2b82df2528f0d3585c85f37774080b	c2d7dc998b2b82df2528f0d3585c85f37774080b	same
+relocs	6	6	same
+  reloc	+41	type 20	_malloc
+  reloc	+5b	type 20	??$__uninitialized_copy@PAVCQuake@CGameCameraManager@@PAV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@00ABU__false_type@0@@Z
+  reloc	+71	type 20	??$_Construct@VCQuake@CGameCameraManager@@V12@@std@@YIXPAVCQuake@CGameCameraManager@@ABV12@@Z
+  reloc	+87	type 20	??$__uninitialized_fill_n@PAVCQuake@CGameCameraManager@@IV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+a3	type 20	??$__uninitialized_copy@PAVCQuake@CGameCameraManager@@PAV12@@std@@YIPAVCQuake@CGameCameraManager@@PAV12@00ABU__false_type@0@@Z
+  reloc	+b1	type 20	_free
+IDENTICAL

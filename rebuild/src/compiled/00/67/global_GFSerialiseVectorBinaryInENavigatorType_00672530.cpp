@@ -1,5 +1,5 @@
 // GFSerialiseVectorBinaryIn<ENavigatorType>(CMemoryDataInputStream& stream, vector<ENavigatorType>& out) -- read the element count, resize the vector to it (new elements zero), then read every navigator type in place through CPersistTraits<ENavigatorType>
-// Leaf: ??$GFSerialiseVectorBinaryIn@W4ENavigatorType@@
+// Leaf: ??$GFSerialiseVectorBinaryIn@W4ENavigatorType@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z
 //
 // Retail 0x00672530, 148 bytes (+ padding to 160), __fastcall (stream in ecx, out in edx), plain `ret`; speed TU (no frame pointer, `sub esp, 8`).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the count read's slow path),
@@ -12,7 +12,7 @@
 // Shape: the landed 0x00466BEB template without its y-off/size pragmas: traits.DefaultVal zeroed first, the inline 4-byte
 //   Read (the count lands in ebx on the fast path, through the frame slot on the slow one), STLport's one-argument
 //   resize forwarding `resize(n, T())` (the zero temporary reuses the count slot), then
-//   traits.TransferBinaryIn(&stream, &out[i]) with `out._M_start` re-read every pass.
+//   traits.TransferBinaryIn(stream, out[i]) with `out._M_start` re-read every pass.
 #include "fable_compiler.h"
 #include "engine/CMemoryDataInputStream.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
@@ -41,7 +41,8 @@ struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
 enum ENavigatorType { NAVIGATOR_TYPE_NONE = -1, NAVIGATOR_TYPE_0 = 0 };
 
 namespace std {
-template <class _Tp> class vector {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef unsigned int size_type;
     _Tp* _M_start;
@@ -58,7 +59,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<ENavigatorType> {
     ENavigatorType DefaultVal;
     CPersistTraits() : DefaultVal(ENavigatorType()) {}
-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, ENavigatorType* value);  // 0x006725D0
+    void TransferBinaryIn(CMemoryDataInputStream& stream, ENavigatorType& value);  // 0x006725D0
 };
 
 FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
@@ -69,14 +70,14 @@ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out
 }
 
 template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
+void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
 {
     CPersistTraits<T> traits;
     long count;
-    ReadCount(stream, &count);
+    ReadCount(static_cast<CMemoryDataInputStreamReader&>(stream), &count);
     out.resize(count);
     for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(&stream, &out[i]);
+        traits.TransferBinaryIn(stream, out[i]);
 }
 
-template void __fastcall GFSerialiseVectorBinaryIn<ENavigatorType>(CMemoryDataInputStreamReader& stream, std::vector<ENavigatorType>& out);
+template void __fastcall GFSerialiseVectorBinaryIn<ENavigatorType>(CMemoryDataInputStream& stream, std::vector<ENavigatorType>& out);

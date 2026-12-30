@@ -44,14 +44,14 @@ class CAnimateThing { public:                                 // CurrentAnim.Mai
     float          LastPercentageComplete;             // +0x20
     unsigned char  _pad24[0x50 - 0x24];
     unsigned char  Type;                               // +0x50
-    CMeshDataBank* GetMeshBank();                      // 0x0070C0D0
+    const CMeshDataBank& GetMeshBank() const;                      // 0x0070C0D0
 };
 class CTCAnimationComplex { public:                           // interface 0x5A
     CAnimateThing& GetAnimation();                     // 0x0070B460
     float GetAnimDuration(long index) const;                 // 0x0070B4A0
 };
 class CAnimationEntry { public:
-    void GetTurnBetween(float from, float to, float* turn) const;   // 0x005DC000 (name descriptive)
+    void GetRotationInAnimationBetweenTimes(float start, float end, float& rotation) const;   // 0x005DC000 (name descriptive)
 };
 class CTCPhysicsBase { public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -116,7 +116,7 @@ void CTCLook::SetBodyMovingViaAnimation()
     CTCAnimationComplex* component = ParentThing->GetTC<CTCAnimationComplex>(0x5a);
     CAnimateThing& animation = component->GetAnimation();
     if (animation.Type == 7 &&
-        component->GetAnimation().GetMeshBank()->PeekAnimation(animation.Anims[0])->IsLoaded()) {
+        component->GetAnimation().GetMeshBank().PeekAnimation(animation.Anims[0])->IsLoaded()) {
         long anim = animation.Anims[0];
         float duration = component->GetAnimDuration(anim);
         float currentTime = duration * animation.CurrentPercentageComplete;
@@ -126,7 +126,7 @@ void CTCLook::SetBodyMovingViaAnimation()
         C3DVector forward = current.Forward;
         C3DVector up = current.Up;
         float turn;
-        PCurrentTurningAnim->GetTurnBetween(lastTime, currentTime, &turn);
+        PCurrentTurningAnim->GetRotationInAnimationBetweenTimes(lastTime, currentTime, turn);
         float angle = turn * FractionOfTurningToAcceptEachFrame;
         forward.Z = 0.0f;
         up = C3DVector(0.0f, 0.0f, 1.0f);

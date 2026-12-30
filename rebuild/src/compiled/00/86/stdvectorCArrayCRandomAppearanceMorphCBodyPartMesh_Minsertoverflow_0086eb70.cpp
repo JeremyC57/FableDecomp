@@ -101,11 +101,5 @@ class CRandomAppearanceMorph {
 public:
     class CBodyPartMesh;
 };
-template <class T> class CArray {                           // retail CArray<T> = 12-byte STLport vector
-public:
-    T* m_first;
-    T* m_last;
-    T* m_end;
-    CArray(const CArray& other);                          // 0x00675230 for CBodyPartMesh
-};
+template <class T> class CArray : public std::vector<T> { };                         // retail CArray<T>: an STLport vector; its copy constructor is the vector's, 0x00675230
 template void std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >::_M_insert_overflow(CArray<CRandomAppearanceMorph::CBodyPartMesh>*, const CArray<CRandomAppearanceMorph::CBodyPartMesh>&, const std::__false_type&, unsigned int, bool);

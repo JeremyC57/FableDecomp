@@ -94,6 +94,7 @@ public:
     typedef const _Tp* const_pointer;
     typedef __false_type _TrivialAss;
     typedef __false_type _IsPODType;
+    vector(const vector& __x);                                                       // 0x00675230
     size_type size() const { return size_type(this->_M_finish - this->_M_start); }
     size_type capacity() const { return size_type(this->_M_end_of_storage._M_data - this->_M_start); }
     protected:
@@ -139,7 +140,6 @@ template <> vector<CRandomAppearanceMorph::CBodyPartMesh>& vector<CRandomAppeara
 
 template <class T> class CArray : public std::vector<T> {                           // retail CArray<T>: an STLport vector, without members of its own; its assignment is the vector's
 public:
-    CArray(const CArray& other);
     ~CArray() { if (this->_M_start) free(this->_M_start); }
 };
 

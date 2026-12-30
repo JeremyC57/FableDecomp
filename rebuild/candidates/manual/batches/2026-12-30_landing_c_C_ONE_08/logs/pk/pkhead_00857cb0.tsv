@@ -1,0 +1,4 @@
+# leaf ?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@W4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetBerserkInterface@CThingCreatureBase_Retail@@QAEPAUCTCBerserk_Calls@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Retail@@@@QBEPAVCThingCreatureBase_Retail@@XZ

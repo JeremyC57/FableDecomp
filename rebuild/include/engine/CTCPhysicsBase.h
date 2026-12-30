@@ -283,6 +283,10 @@ bool IsMoving()const{return Moving;}
 protected:
     float CalculateRadius() const;                                   // 0x006AFE20
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_ISPHYSICSMESHTYPEMESH_ONE
+    // Opt-in (row 0x006AFD30): Ego_r.pdb / FableWin.pdb ?IsPhysicsMeshTypeMesh@CTCPhysicsBase@@QBE_NXZ. Declaration only.
+    bool IsPhysicsMeshTypeMesh() const;                                  // 0x006AFD30
+#endif
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_IMPULSE
     // Retail opt-in (chunk 2004, row 0x00725500 CTCPhysicsControlled::PerformImpulseBasedMovement): Ego_r.pdb / FableWin.pdb
     // ?IsPhysicsMeshTypeCylinder@CTCPhysicsBase@@QBE_NXZ (0x006B0170, landed) and ?UpdateCollisionGroundIneractions@CTCPhysicsBase@@QAEXABVC3DVector@@@Z

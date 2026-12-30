@@ -1,5 +1,5 @@
 // CVectorMap::SortAndTrim() -- CVectorMap<unsigned long, CAnimationEntry>: re-sort the pairs when Dirty, clear Dirty, then give back the unused capacity
-// Leaf: ?SortAndTrim@?$CVectorMap
+// Leaf: ?SortAndTrim@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005DEDC0, 38 bytes. Callers: CAppearanceDef::Transfer (0x00473588, on
 // the CAnimationSet `Animation` member at +0x34) and CAnimatingObjectDef::Transfer (0x004ED469) -- the post-load fixup
 // of the CAnimationSet::Anims map.
@@ -18,10 +18,8 @@ class CAnimationEntry { public:
     long m_words[4];
 };
 
-template <class K, class V> struct SPair {
-    K first;
-    V second;
-};
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#include "stlport/fable_containers.h"
 
 template <class K, class V> class CKeyPairCompareLess { public:
 };
@@ -35,10 +33,9 @@ template <class T> class CArray { public:                  // retail 12 bytes
     void DeallocateUnusedMemory();                  // 0x005E3920
 };
 
-template <class T, class C> void __fastcall sort(T* first, T* last, C comp);   // 0x005E3CD0
 
 template <class K, class V, class C> class CVectorMap { public:
-    CArray< SPair<K, V> > Data;                     // +0x00
+    CArray< std::pair<K, V> > Data;                     // +0x00
     C Compare;                                      // +0x0C
     bool Dirty;                                     // +0x0D
     void SortAndTrim();
@@ -47,7 +44,7 @@ template <class K, class V, class C> class CVectorMap { public:
 template <class K, class V, class C> void CVectorMap<K, V, C>::SortAndTrim()
 {
     if (Dirty) {
-        sort(Data.begin(), Data.end(), Compare);
+        std::sort(Data.begin(), Data.end(), Compare);
         Dirty = false;
     }
     Data.DeallocateUnusedMemory();

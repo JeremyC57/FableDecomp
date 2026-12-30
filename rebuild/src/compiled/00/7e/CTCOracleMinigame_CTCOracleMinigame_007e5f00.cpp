@@ -78,7 +78,7 @@ public:
     CThingDefHolder* ParentThing;               // +0x04
     bool ToBeRemoved;                           // +0x08
     bool IsInGlobalUpdateTCs;                   // +0x09
-    CTCBase(CThing* thing);                     // 0x00686800
+    CTCBase(CThing& thing);                     // 0x00686800
 };
 class CTCOracleMinigame : public CTCBase {   // vtable 0x012707B4
 // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
@@ -109,7 +109,7 @@ public:
 };
 
 CTCOracleMinigame::CTCOracleMinigame(CThing& thing)
-    : CTCBase(&thing)
+    : CTCBase(thing)
     , Level(1)
     , Stage(0)
     , Success(false)

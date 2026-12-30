@@ -1,25 +1,13 @@
-// _Cons_val for allocator<pair<CCharString const,bool>>
-// dest pair* in ecx, src pair* in edx.
-// pair layout: CCharString first at +0, bool second at +0xd.
-
+// std::_Construct over the map of texture morphs -- copy-constructs it in place
+// Leaf: ??$_Construct@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V1@@std@@YIXPAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@ABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00674A80.
 #include <new>
-
-namespace N_00673e10 { struct CCharString {
-    char pad[13];
-    CCharString(const CCharString& o);  // copy-ctor at 0x673e10
-}; } using N_00673e10::CCharString;
-
-struct MyPair {
-    CCharString first;   // +0 .. +0xc
-    bool second;         // +0xd
-};
-
-// self(ecx)=_Ptr(dest), edx=_Val(src)
-void __fastcall _Cons_val(MyPair* _Ptr, MyPair* _Val)
-{
-    if (_Ptr)
-    {
-        ::new (static_cast<void*>(&_Ptr->first)) CCharString(_Val->first);
-        _Ptr->second = _Val->second;
-    }
-}
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "engine/CRandomAppearanceMorph.h"
+typedef CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph> TElem;
+template void __fastcall std::_Construct(TElem*, const TElem&);

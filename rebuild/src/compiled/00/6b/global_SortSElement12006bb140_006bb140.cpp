@@ -1,4 +1,5 @@
-// SGI sort<SElement12*, Compare>(12-byte elements) -- introsort loop @ 0x006BB040 to depth 2*lg(n), then the final insertion sort @ 0x006BAF40
+// std::sort over the factions by number -- introsort to the depth limit, then the final insertion sort
+// Leaf: ??$sort@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BB140, oracle length 82 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,31 +11,13 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
-}
-
-void __fastcall IntrosortLoop_006bb040(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x006BB040
-
-
-void __fastcall FinalInsertionSort_006baf40(SElement12* first, SElement12* last, SCompare comp);   // 0x006BAF40
-
-void __fastcall Sort_SElement12_006bb140(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_006bb040(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_006baf40(first, last, comp);
-    }
-}
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+class CFaction;
+typedef std::pair<unsigned long, CCountedPointer<CFaction> > TElem;
+template void __fastcall std::sort(TElem*, TElem*, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >);

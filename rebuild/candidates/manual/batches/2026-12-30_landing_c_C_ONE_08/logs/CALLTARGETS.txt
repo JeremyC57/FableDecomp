@@ -1,0 +1,8 @@
+stand-in 00655a52 -> 0043f750 ??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z | home self ??_GCRecordWithWideStringAt10@@QAEPAXI@Z
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 00698840 -> 0084d270 ?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager | home self ?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPoint
+stand-in 00753930 -> 0070c0d0 ?GetMeshBank@CAnimateThing@@QBEABVCMeshDataBank@@XZ | home self ?GetMeshBank_2@CAnimateThing@@QAEPAVCMeshDataBank@@XZ
+stand-in 0086eb70 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 008e7040 -> 005da7f0 ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ | home self ?GetWeaponClass@@YIHPAUCCategory@@@Z
+CALLTARGETS C_ONE_08: 735 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

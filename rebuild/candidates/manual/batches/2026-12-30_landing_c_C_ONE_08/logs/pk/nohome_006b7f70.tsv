@@ -1,0 +1,12 @@
+??$_Construct@VCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@ABV1@@Z
+??$_Destroy@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0@Z
+??$_Destroy@VCGameMapCell@@@std@@YAXPAVCGameMapCell@@@Z
+??$__destroy@PAVCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@00@Z
+??$__destroy_aux@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@IAEXPAVCGameMapCell@@00@Z
+?allocate@?$allocator@VCGameMapCell@@@std@@QAEPAVCGameMapCell@@IPBX@Z
+?deallocate@?$allocator@VCGameMapCell@@@std@@QAEXPAVCGameMapCell@@I@Z
+?size@?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QBEIXZ

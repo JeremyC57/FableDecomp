@@ -1,0 +1,8 @@
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+??C?$CCountedPointer@VCBaseInit@NCameraModes@@@@QBEPAVCBaseInit@NCameraModes@@XZ
+??C?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+??CCModeMapIterator@@QBEPAUSModeMapNode@@XZ
+?Get@?$CDefPointer@$$CBVCCameraModeDef@@@@QBEPBVCCameraModeDef@@XZ
+?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	21	21	same
+value	0	0	same
+bytes	478a5ff9fe21770f804e301c1d529df3f542e022	478a5ff9fe21770f804e301c1d529df3f542e022	same
+relocs	1	1	same
+  reloc	+d	type 20	??$__copy_backward@PAVC2DCoordI@@PAV1@H@std@@YIPAVC2DCoordI@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+IDENTICAL

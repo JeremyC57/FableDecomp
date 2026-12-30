@@ -345,6 +345,10 @@ struct CTCInventoryBase;
 #pragma pack(push, 1)
 class CTCInventoryItem {
 public:
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_FLAT_RETURNTOINVENTORY_ONE
+    // Opt-in (row 0x007ED560) for the flattened view: both PDBs. Declaration only.
+    void ReturnToInventory();                                            // 0x005D8E50
+#endif
     void*             __vftable;                             // +0x00 vptr, or first dword of a flattened base subobject
     long              slot;                                  // +0x04 retail-only long (previous header)
     long              field8;                                // +0x08 retail-only long (previous header)

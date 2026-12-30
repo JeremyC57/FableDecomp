@@ -1,0 +1,7 @@
+??0?$pair@JV?$CIntelligentPointer@VCThing@@@@@@QAE@ABU0@@Z
+??0random_access_iterator_tag@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$pair@JV?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??4?$pair@JV?$CIntelligentPointer@VCThing@@@@@@QAEAAU0@ABU0@@Z
+??RCKeyPairCompareLess@@QBE_NABU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@0@Z
+?copy_backward@std@@YAPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@@PAU2@00@Z

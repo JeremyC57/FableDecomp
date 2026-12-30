@@ -1,6 +1,6 @@
 // NCreatureMode::CModeForcePushed::AnimUpdate(CAnimateThing&) -- unless the force-pushed animation (type 0x1d) is playing and unfinished, start "ST_IDLE" as the main animation (type 0x1d, looping, priority 100) with the entry's blend-in time
 // Retry 10: RELOCATION_MATCH -- the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into a callee-saved register and hoists the load).
-// Leaf: AnimUpdate
+// Leaf: ?AnimUpdate@CModeForcePushed@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
 //   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
 //   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z.
@@ -68,8 +68,8 @@ class CAnimateThing { public:                     // starts with CCompleteAnimat
 };
 
 class CThingCreatureBase { public:
-    CAnimationEntry* GetAnimFromName(const CCharString& name, long flags);                    // 0x00662A00
-    CAnimationEntry* GetAnimFromName(const CCharString& name, const CAnimFilterBase* filter); // 0x00662B10
+    const CAnimationEntry& GetAnimFromName(const CCharString& name, long flags) const;        // 0x00662A00
+    const CAnimationEntry& GetAnimFromName(const CCharString& name, const CAnimFilterBase& filter, long flags) const; // 0x00662B10
 };
 
 struct CModeBase {
@@ -87,10 +87,10 @@ void CModeForcePushed::AnimUpdate(CAnimateThing& anim)
 {
     if (anim.m_animsFirst == anim.m_animsLast || anim.Finished || anim.Type != 0x1d) {
         CThingCreatureBase* parent = ParentThing;
-        CAnimationEntry* entry;
+        const CAnimationEntry* entry;
         {
             CCharString name("ST_IDLE");
-            entry = parent->GetAnimFromName(name, 0L);
+            entry = &parent->GetAnimFromName(name, 0L);
         }
         CThing* thing = (CThing*)ParentThing;
         anim.SetMainAnim(CAnimInit(0x1d, 0, entry->BankIndex, 1, true, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);

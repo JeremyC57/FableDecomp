@@ -15,12 +15,12 @@ class CCreatureActionBase;
 
 class CCreatureActionBase { public:               // retail sizeof 0xa8
     virtual void v00();
+    bool HasPerformedAction() const;       // 0x006925A0
     unsigned char _body[0xa4];
 };
 class CCombatActionBase : public CCreatureActionBase { public:   // retail sizeof 0x114
     unsigned char _combat[0x6c];
-    virtual ~CCombatActionBase();                  // 0x0062E900
-    bool HasPerformedAction() const;       // 0x006925A0
+        virtual ~CCombatActionBase();
 };
 class CThingCreatureBase { public:
     unsigned char _pad00[0x10];

@@ -77,13 +77,15 @@ class CTCMultiStrike { public:                       // interface 0x87
     bool IsLastHit() const;                          // 0x007CCA60
     float GetPerHitDamageMultiplier() const;         // 0x007CCA80
 };
-struct CTCCharge {                                   // interface 0x84 (descriptive)
-    float GetDamageMultiplier() const;               // 0x0078BE50
-    bool IsDecapitating() const;                     // 0x0078BFC0
-};
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x005DA810 ?GetDamageType@CTCWeapon@@QBE?AW4EDamageAttribute@@XZ (was ?GetDamageAttribute@CTCWeapon@@QBEJXZ)
+class C3DVector;
+class CTCBerserk { public:
+    float GetBerserkDamageToEnemyMultiplier() const;             // 0x0078BE50
+    bool ShouldAttackDecapitate() const;                         // 0x0078BFC0
+    void PlayHitEffectAtPos(const C3DVector& position) const;
+};
 class CTCWeapon { public:                                   // interface 0x48 (descriptive)
     bool IsMeleeWeapon() const;                          // 0x005DAA00; NF296: PDB name, was HasDamage
     float GetDamage() const;                         // 0x005DAAA0
@@ -124,7 +126,6 @@ class CThing { public:
     unsigned char Dead : 1;                          // +0x91 bit 0
     unsigned char _pad92[0x100 - 0x92];
     CCreatureActionBase* CurrentAction;              // +0x100 (creatures only)
-    float GetBaseMeleeDamage();                      // 0x00662190
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted)
     {
         if (m_presentBits[wanted >> 5] & (1UL << (wanted & 31))) {
@@ -175,18 +176,19 @@ class CHitParameters { public:
     bool PlayHitResponseOverrideSet;                 // +0x21
     bool MoveBack;                                   // +0x22
     void SetThingHitting(CThing& thing);             // 0x008685F0
-    void SetHitLocation(NHitLocations::CHitLocation* location);   // 0x00868590
+    void SetHitLocation(NHitLocations::CHitLocation& location);   // 0x00868590
     void SetWeapon(CThing& weapon);                  // 0x00868CE0 ?SetWeapon@CHitParameters@@QAEXAAVCThing@@@Z (Ego_r.pdb / FableWin.pdb; NF28: reference, was CThing*)
     void AddDamageWithAttribute(EDamageAttribute attribute, float damage);    // 0x00868CA0 (Ego_r.pdb / FableWin.pdb: the enum; NF70 q10800)
 };
 #pragma pack(pop)
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FLAT_GETDAMAGEMELEEUNARMED_ONE
+#include "engine/CThingCreatureBase.h"
 class CThingGameObject : public CThing { public:
     void GetMeleeHitParameters(NHitLocations::CHitLocation* location, CThing& hitter, CThing* weapon,
                                const C3DVector& position, const C3DVector& direction, CHitParameters& params) const;
 };
 // R&D I-3 sweep: a same-TU auto_inline(off) GetDamageMultiplierDef (fills only *out) lets the 0x87/0x68 interface keys and the
 // damage-multiplier def share the params argument slot, as in retail.
-class CTCBerserk { public: void PlayHitEffectAtPos(C3DVector const&) const; };
 void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* location, CThing& hitter, CThing* weapon,
                                              const C3DVector& position, const C3DVector& direction,
                                              CHitParameters& params) const
@@ -195,7 +197,7 @@ void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* locati
     if (weapon && !weapon->Dead)
         params.SetWeapon(*weapon);
     if (location)
-        params.SetHitLocation(location);
+        params.SetHitLocation(*location);
     params.Position = position;
     params.Localised = true;
     params.Direction = direction;
@@ -236,12 +238,12 @@ void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* locati
     CDefPointer<const CCreatureStatsDef> damageDef;
     if (baseDef->GetSubDef(&damageDef))
         multiplier *= damageDef->StrengthDamageMultiplier;
-    const CTCCharge* charge;
-    if (hitter.GetConstInterface(&charge, 0x84)) {
-        multiplier = charge->GetDamageMultiplier() * multiplier;
-        reinterpret_cast<const CTCBerserk*>(charge)->PlayHitEffectAtPos(params.Position);
+    const CTCBerserk* berserk;
+    if (hitter.GetConstInterface(&berserk, 0x84)) {
+        multiplier = berserk->GetBerserkDamageToEnemyMultiplier() * multiplier;
+        berserk->PlayHitEffectAtPos(params.Position);
         params.KnockDown = true;
-        params.Decapitate = charge->IsDecapitating();
+        params.Decapitate = berserk->ShouldAttackDecapitate();
     }
     if (HasTC(0x84)) {
         params.PlayHitResponseOverrideSet = true;
@@ -255,7 +257,7 @@ void CThingGameObject::GetMeleeHitParameters(NHitLocations::CHitLocation* locati
         attribute = (EDamageAttribute)reinterpret_cast<const CTCWeapon*>(tc)->GetDamageType();
     } else {
         attribute = DAMAGE_MELEE_UNARMED;
-        damage = hitter.GetBaseMeleeDamage();
+        damage = ((const CThingCreatureBase&)hitter).GetDamageMeleeUnarmed();
     }
     params.AddDamageWithAttribute(attribute, damage * weaponMultiplier * multiplier);
 }

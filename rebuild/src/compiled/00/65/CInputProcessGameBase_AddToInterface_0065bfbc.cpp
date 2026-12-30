@@ -1,4 +1,17 @@
-struct IF { char pad[0x98]; int f98; };
-// Naming (NF481 gen): 0x0065A852 ?SetEnemyToHeroStatus@CTCVillage@@AAEXXZ (was ?h_0065bfbc@@YIXPAUIF@@@Z, MEMBER)
-class CTCVillage { friend void __fastcall fn_0065bfbc(IF* self, int _edx, int arg); private: void SetEnemyToHeroStatus(void); };  /* NF481: PDB declaration (bodiless, r3) */
-void __fastcall fn_0065bfbc(IF* self, int _edx, int arg){ self->f98 = arg; reinterpret_cast<CTCVillage*>(self)->SetEnemyToHeroStatus(); }
+// CTCVillage::SetStanceToHero(EVillageStanceToHero) -- keeps the stance and lets the enemy status follow
+// Leaf: ?SetStanceToHero@CTCVillage@@QAEXW4EVillageStanceToHero@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065BFBC.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_SETENEMYTOHEROSTATUS
+#define FABLE_RETAIL_CTCVILLAGE_SETSTANCETOHERO_ONE
+#include "engine/CTCVillage.h"
+
+void CTCVillage::SetStanceToHero(EVillageStanceToHero stance)
+{
+    StanceToHero = stance;
+    SetEnemyToHeroStatus();
+}

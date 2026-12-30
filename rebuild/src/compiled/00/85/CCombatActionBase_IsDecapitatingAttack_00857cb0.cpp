@@ -33,16 +33,15 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
 };
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CTCBerserk_Calls {              // engine/CTCBerserk.h exists but is not used: only its ShouldAttackDecapitate call is used
-    bool ShouldAttackDecapitate();              // 0x0078BFC0
-};
+#define FABLE_RETAIL_CTCBERSERK_FLAT_SHOULDATTACKDECAPITATE_ONE
+#include "engine/CTCBerserk.h"
 
 class CThingCreatureBase_Retail { public:              // engine/CThingCreatureBase.h exists but is not used: the flags dword at +0x30 and the interface map at +0x44 are retail offsets
     unsigned char _pad[0x30];
     unsigned long Flags30;                      // +0x30 (bit 0x10: berserk)
     unsigned char _pad34[0x44 - 0x34];          // +0x34
     CInterfaceMap Interfaces;                   // +0x44
-    FABLE_FORCEINLINE CTCBerserk_Calls* GetBerserkInterface() { return reinterpret_cast<CTCBerserk_Calls*>(Interfaces.Find(TC_INTERFACE_BERSERK)->second); }
+    FABLE_FORCEINLINE CTCBerserk* GetBerserkInterface() { return reinterpret_cast<CTCBerserk*>(Interfaces.Find(TC_INTERFACE_BERSERK)->second); }
 };
 
 class CMeleeCombatAbilityDef { public:

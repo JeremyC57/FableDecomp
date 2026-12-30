@@ -1,0 +1,6 @@
+# leaf ??4CEnvironmentGameTickState@CEnvironment@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@J@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@M@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4CIDrawEnvironmentTextureSet@@QAEAAU0@ABU0@@Z
+EQ	EQ	006b5df0	a,b,c	pickany	222	222	y	y	??4CBlendedEnvironmentTheme@NEnvironmentInternal@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?AssignEnvironmentState@@YAXAAVCEnvironmentGameTickState@CEnvironment@@ABV12@@Z

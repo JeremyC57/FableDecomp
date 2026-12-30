@@ -1,0 +1,10 @@
+# leaf ?ClearComponents@CFrontEndManager@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?pop@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBEPAU?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$deque@PAVCComponent@NUISystem@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@2@XZ

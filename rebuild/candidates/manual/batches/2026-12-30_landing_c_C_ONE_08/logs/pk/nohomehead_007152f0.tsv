@@ -1,0 +1,7 @@
+??0CCreatureActionListConstIterator@@QAE@ABUCCreatureActionListIterator@@@Z
+??0CCreatureActionListIterator@@QAE@PAUSCreatureActionNode@@@Z
+?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ
+?begin@CCreatureActionList@@QAE?AUCCreatureActionListIterator@@XZ
+?empty@CCreatureActionList@@QBE_NXZ
+?front@CCreatureActionList@@QAEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+?pop_front@CCreatureActionList@@QAEXXZ

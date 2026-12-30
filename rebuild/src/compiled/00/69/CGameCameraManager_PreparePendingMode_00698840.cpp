@@ -15,9 +15,10 @@ class CGameCameraManager;
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_COUNTREF        // the by-value argument's release: the count through a reference (add eax,4)
 #include "engine/CDefPointer.h"
+namespace NCameraModes { enum EMode; }
 class CCameraModeDef : public CDefPointeeBase { public:
     unsigned char _pad1c[0x20];
-    long          Mode;                    // +0x3c NCameraModes::EMode
+    NCameraModes::EMode Mode;                    // +0x3c NCameraModes::EMode
 };
 
 #include "engine/NCameraModes_CBase.h"       // complete: DeleteData 0x0056C0F0 calls its virtual destructor
@@ -31,21 +32,13 @@ class CBaseInit { public:
 struct SCountBlock;
 #include "engine/CCountedPointer.h"
 
-struct SModeMapNode {                      // map<EMode, CCountedPointer<CBaseInit> > tree node
-    SModeMapNode* m_links[3];              // +0x00
-    unsigned char m_color[4];              // +0x0c
-    long          first;                   // +0x10
-    CCountedPointer<NCameraModes::CBaseInit> second;   // +0x14
-};
-struct CModeMapIterator {
-    SModeMapNode* m_node;
-    CModeMapIterator() { }
-    SModeMapNode* operator->() const { return m_node; }
-};
-struct CModeMap {
-    unsigned char _body[0x0c];
-    CModeMapIterator find(const long& key);   // 0x0069CF90
-};
+namespace NCameraModes { enum EMode; }
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE_DECL
+#include "stlport/fable_map.h"
+typedef std::pair<const NCameraModes::EMode, CCountedPointer<NCameraModes::CBaseInit> > CModeMapEntry;
+typedef std::_Rb_tree<NCameraModes::EMode, CModeMapEntry, std::_Select1st<CModeMapEntry>, std::less<NCameraModes::EMode>, std::allocator<CModeMapEntry> > CModeMap;
+typedef std::_Rb_tree_iterator<CModeMapEntry, std::_Nonconst_traits<CModeMapEntry> > CModeMapIterator;
 
 class CGameCameraManager { public:
     void*         __vftable;                                  // +0x00
@@ -59,7 +52,7 @@ private:
 
 void CGameCameraManager::PreparePendingMode(CDefPointer<const CCameraModeDef> def)
 {
-    long mode = def->Mode;
+    NCameraModes::EMode mode = def->Mode;
     CModeMapIterator it = RegisteredModes.find(mode);
     PendingMode.Reset(it->second->AllocMain(*this, def));
 }

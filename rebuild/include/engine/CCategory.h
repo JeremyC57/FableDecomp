@@ -242,6 +242,10 @@ public:
  // FableWin 023637CB and Ego_r 0061F7C5 use SelectedItemIndex. The retail body reads +20h, next to the highlighted accessor's +24h.
  long GetSelectedItem() const;                                                                  // 0x005BC99C
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_GETALLNONEMPTYINVENTORYITEMSINCATEGORY_ONE
+public:
+ void GetAllNonEmptyInventoryItemsInCategory(std::vector<CItem>& items, bool includeAll) const;   // opt-in (rows 0x005BF97D, 0x005BFA44): both PDBs, 0x005BF97D. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE
  // DEF43 opt-in (row 0x005BF9B5, the ??1CItemVector emitter chain): Ego_r.pdb (0x0062284F) + FableWin.pdb (0x02363F78)
  // ?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
