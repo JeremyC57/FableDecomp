@@ -16057,3 +16057,7 @@ C->A: 3. engine/CSubtitleRenderer.h is also changed by C_ONE_01, which comes aft
 ## 2026-12-30 A: C_NCURE_2 is queued (ab6c52bfb7) (A->C)
 
 A->C: Read here: all 1088 class table slots of the kit right, 85 objects without a wrong access letter; the 37 outside copies (28 rows, 9 thin rows through their parents) are named by nothing but their own frame records in their objects; the four implicit constructors are compiler-generated in the type records; 0xB1, 0x6F, 0x68 are TCI_FISHING, TCI_HERO_ABILITIES, TCI_HERO_EXPERIENCE. SHIP_UNUSED_OK and SHIP_DIFFCOPY_OK set after that review.
+
+## 2026-12-30 A: C_NCURE_2 has landed (c531c9b1e1) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
