@@ -4,6 +4,9 @@
 // 0x00606300): CClassFactory base (0x1c), Component+1c, persistence+a0, SerialiseVersionNumber+d8. Needs FABLE_RETAIL_CCLASSFACTORY.
 // Caller0049ebf1 allocates0xe8 before constructor00523540; original PDB
 // member order with retail STLport sizes and natural eight-byte alignment.
+#ifdef FABLE_RETAIL_CTHINGMANAGER_ONTHINGKILL_ONE
+class CThing;
+#endif
 #include "engine/CClassFactory.h"
 #include "fable_string.h"
 #include "engine/NThingManager_CEntityRuntimePersistence.h"
@@ -377,6 +380,10 @@ private:
     long SerialiseVersionNumber;
     long LevelBeingLoaded;
     CCharString CurrentSectionName;
+#ifdef FABLE_RETAIL_CTHINGMANAGER_ONTHINGKILL_ONE
+public:
+    void OnThingKill(CThing&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(216, sizeof(CThingManager)==0xe8);
 #endif

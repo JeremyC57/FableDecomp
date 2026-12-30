@@ -1,0 +1,5 @@
+# leaf ??0CStringParser@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCBase@@UAEPAXI@Z
+NEQ	NEQ	004047d0	c	pickany	28	56	n	y	??_GCStringParser@@UAEPAXI@Z
+NEQ	NEQ	004047a0	b	pickany	27	35	n	y	??1CStringParser@@UAE@XZ

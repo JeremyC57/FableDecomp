@@ -21,18 +21,6 @@ public:
     class CBodyPartMesh;
 };
 
-template <class T> class CArray {                                                    // retail CArray<T>: an STLport vector
-public:
-    T* m_first;
-    T* m_last;
-    T* m_end;
-    CArray(const CArray& other);
-    CArray& operator=(const CArray& other);
-    ~CArray() { if (m_first) free(m_first); }
-};
-
-typedef CArray<CRandomAppearanceMorph::CBodyPartMesh> CBodyPartMeshArray;
-
 namespace std {
 struct __false_type { __false_type() { } };
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
@@ -146,5 +134,17 @@ vector<_Tp, _Alloc>& vector<_Tp, _Alloc>::operator=(const vector<_Tp, _Alloc>& _
     return *this;
 }
 
+template <> vector<CRandomAppearanceMorph::CBodyPartMesh>& vector<CRandomAppearanceMorph::CBodyPartMesh>::operator=(const vector<CRandomAppearanceMorph::CBodyPartMesh>&);   // out of line
+}
+
+template <class T> class CArray : public std::vector<T> {                           // retail CArray<T>: an STLport vector, without members of its own; its assignment is the vector's
+public:
+    CArray(const CArray& other);
+    ~CArray() { if (this->_M_start) free(this->_M_start); }
+};
+
+typedef CArray<CRandomAppearanceMorph::CBodyPartMesh> CBodyPartMeshArray;
+
+namespace std {
 template vector<CBodyPartMeshArray>& vector<CBodyPartMeshArray>::operator=(const vector<CBodyPartMeshArray>&);
 }

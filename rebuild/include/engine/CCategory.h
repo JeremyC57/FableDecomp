@@ -249,6 +249,10 @@ public:
 public:
  void GetAllInventoryItemsOfTypeInCategory(long itemType, std::vector<CItem>& items) const;   // 0x005BF9B5
 #endif
+#ifdef FABLE_RETAIL_NINVENTORY_CCATEGORY_UPDATENONQUESTPERSISTENTREFCOUNTFORITEMS_ONE
+public:
+    void UpdateNonQuestPersistentRefCountForItems(bool);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(67, sizeof(CCategory)==44);
 }

@@ -9,6 +9,11 @@
 // comes from an inline accessor returning it BY VALUE (a direct member reference would pass
 // &thing.UniqueID without a copy).
 #pragma pack(push, 4)                              // the __int64 after the vptr must not realign the class
+namespace std { template <class T0, class T1, class T2, class T3, class T4> class _Rb_tree; }
+namespace std { template <class T0> class allocator; }
+namespace std { template <class T0> struct less; }
+namespace std { template <class T0> struct _Select1st; }
+namespace std { template <class T0, class T1> struct pair; }
 class CThing { public:
     virtual void v00();
     unsigned char    _pad04[0x14];
@@ -16,10 +21,14 @@ class CThing { public:
     unsigned __int64 GetUniqueID() const { return UniqueID; }
 };
 #pragma pack(pop)
-struct CUIDToThingMap {
+// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
+namespace std {
+template <> class _Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing*>, std::_Select1st<std::pair<unsigned __int64 const, CThing*> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing*> > > { public:
     unsigned char _body[0x10];
-    unsigned long erase(const unsigned __int64& key);   // 0x0052AFB0
+    unsigned int erase(unsigned __int64 const&);   // 0x0052AFB0
 };
+}
+typedef std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing*>, std::_Select1st<std::pair<unsigned __int64 const, CThing*> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing*> > > CUIDToThingMap;
 class CClass;
 class CThingManager { public:
     virtual void v00();

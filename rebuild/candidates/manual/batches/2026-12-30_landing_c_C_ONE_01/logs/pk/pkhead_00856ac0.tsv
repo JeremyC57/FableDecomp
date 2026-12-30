@@ -1,0 +1,3 @@
+# leaf ?SetupCombatAnimation@CCombatActionBase@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBEABQBVCAnimationEntry@@I@Z

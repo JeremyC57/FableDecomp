@@ -447,6 +447,10 @@ private:
     long GetGraphicFromEmbeddedTag(const CWideString& tag) const;        // 0x00490BE0
 public:
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_ISTHIRDBUTTONACTIVE_ONE
+public:
+    bool IsThirdButtonActive() const;
+#endif
 };
 #pragma pack(pop)
 

@@ -1,0 +1,7 @@
+# leaf ??0CStringParser@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOHOME_EQ	NOHOME_EQ	00404710	nohome	pickany	5	-	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$ReferenceDestructor@VCStringParser@@@?A0x19a8c83c@@YAXAAVCStringParser@@@Z
+EQ	EQ	004047d0	c	pickany	56	56	n	y	??_GCStringParser@@UAEPAXI@Z

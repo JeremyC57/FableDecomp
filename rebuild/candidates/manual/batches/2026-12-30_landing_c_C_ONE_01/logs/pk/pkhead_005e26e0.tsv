@@ -1,0 +1,10 @@
+# leaf ?InsertSortedEntry_005e26e0@@YIXPAUSPriorityEntry@@0U1@VCContextSensitivePriorityCompare@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CDefPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CDefPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4CDefPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??RCContextSensitivePriorityCompare@@QBE_NABUSPriorityEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SCopyTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1SPriorityEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??4SPriorityEntry@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0SPriorityEntry@@QAE@ABU0@@Z

@@ -21,7 +21,8 @@ class CLandscapeBackgroundPatch { public:
 
 // scalar destructor operating on the subobject located at self+4.
 // __fastcall => arg1 in ecx. Single pointer param = ecx.
-extern "C" void __fastcall InnerDtor_0048ca60(void* subAtPlus4);
+class C3DVector;
+#include "stlport/fable_list_base_decl.h"   // ~_List_base<C3DVector> 0x0048CA60
 
 // operator delete (cdecl)
 
@@ -31,7 +32,7 @@ extern "C" void* __fastcall ScalarDeletingDestructor_00850240(CLandscapeBackgrou
 {
     (void)edxDummy;
     // scalar dtor on the subobject at self+4
-    InnerDtor_0048ca60((char*)self + 4);
+    ((std::_List_base<C3DVector, std::allocator<C3DVector> >*)((char*)self + 4))->std::_List_base<C3DVector, std::allocator<C3DVector> >::~_List_base();
     if (flags & 1)
         operator delete(self);
     return self;

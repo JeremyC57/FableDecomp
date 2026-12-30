@@ -1,3 +1,4 @@
+// Leaf: ??$sort@PAU?$pair@MW4EConversationAttitude@@@std@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@0V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
 // SGI sort<SElement8*, Compare>(8-byte elements) -- introsort loop @ 0x004D2160 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D2470, oracle length 115 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,14 +11,25 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+enum EConversationAttitude { };
+template <class K, class V> class CKeyPairCompareLess;
+namespace std {
+template <class _T1, class _T2> struct pair;
+template <class _It, class _Tp, class _Size, class _Cmp> void __fastcall __introsort_loop(_It, _It, _Tp*, _Size, _Cmp);
+template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
+template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
+template <class _It, class _Cmp> void __fastcall sort(_It, _It, _Cmp);
+}
 #include "fable_compiler.h"
-struct SElement8 {
+namespace std { template <> struct pair<float, EConversationAttitude > {
     unsigned char _body[0x8];
-};
+}; }
+typedef std::pair<float, EConversationAttitude > SElement8;
 
-struct SCompare {                        // 4-byte comparison functor passed by value
+template <> class CKeyPairCompareLess<float, EConversationAttitude > { public:                        // 4-byte comparison functor passed by value
     void* m_context;
 };
+typedef CKeyPairCompareLess<float, EConversationAttitude > SCompare;
 
 template<class Size> inline Size Lg(Size n)
 {
@@ -27,22 +39,21 @@ template<class Size> inline Size Lg(Size n)
     return k;
 }
 
-void __fastcall IntrosortLoop_004d2160(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x004D2160
-void __fastcall InsertionSort_004d14a0(SElement8* first, SElement8* last, SCompare comp);   // 0x004D14A0
-void __fastcall UnguardedInsertionSortAux_004d03c0(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x004D03C0
 FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
 {
     if (last - first > 16) {
-        InsertionSort_004d14a0(first, first + 16, comp);
-        UnguardedInsertionSortAux_004d03c0(first + 16, last, (SElement8*)0, comp);
+        std::__insertion_sort(first, first + 16, comp);
+        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement8*)0, comp);
     }
     else
-        InsertionSort_004d14a0(first, last, comp);
+        std::__insertion_sort(first, last, comp);
 }
-void __fastcall Sort_SElement8_004d2470(SElement8* first, SElement8* last, SCompare comp)
+namespace std {
+template <> void __fastcall sort(SElement8* first, SElement8* last, SCompare comp)
 {
     if (first != last) {
-        IntrosortLoop_004d2160(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+        std::__introsort_loop(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
         FinalInsertionSort(first, last, comp);
     }
+}
 }

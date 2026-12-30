@@ -1,3 +1,4 @@
+// Leaf: ?GetEnemy@CAIStateGroup_EnemyCreatureBase@@IBEPAVCThingCreatureBase@@XZ
 // CAIStateGroup_EnemyCreatureBase::GetEnemy() -- the creature's current combat enemy when it is usable: not incapacitated, and either the targeting component's own target passing the group's lock test or a thing the creature may engage
 // Grade: RELOCATION_MATCH (advisor) -- real noinline LowerBound body, single-exit `result`, and BOTH lookups spelled on
 // `PBrain->PCreature` (no named creature local): the pure same-TU LowerBound lets VC7.1 CSE the creature load across the
@@ -21,6 +22,7 @@ class CTCBase;
 class CThing;
 class CWorld;
 class CThingAICreature;
+class CThingCreatureBase;
 
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
@@ -96,7 +98,7 @@ public:
     virtual long GetTimeToInitiate();           // slot 14 (+0x38)
     virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20();
-    virtual bool UsesTargetLock();              // slot 21 (+0x54)
+    virtual bool UsesTargetLock() const;        // slot 21 (+0x54)
     CAIBrain* PBrain;                           // +0x04
     long ScriptAIPriority;                      // +0x08
     void* Name_PStringData;                     // +0x0c
@@ -175,7 +177,7 @@ struct CTCCombatTarget {                        // interface type 8
 // opt-ins): GetPerceivedThing() const 0x007446A0, CanSeeOrSmellPerceivedThing() const 0x00661600 (+0x2d || +0x31) and IsAwareOfThing()
 // const 0x00643B3B (AwarenessTimer +0x18 != 0), replacing the CTCTargeting stand-in (GetPTarget / IsLockedFast / IsLockedSlow).
 #define FABLE_RETAIL_CTCPERCEIVETHING_FLAT_GETPERCEIVEDTHING
-#define FABLE_RETAIL_CTCPERCEIVETHING_FLAT_CANSEEORSMELL
+#define FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
 #define FABLE_RETAIL_CTCPERCEIVETHING_FLAT_ISAWAREOFTHING
 #include "engine/CTCPerceiveThing.h"
 
@@ -185,10 +187,11 @@ namespace NCreatureMode { bool __fastcall IsIncapacitated(CThing const& thing); 
 namespace NCreatureAI { bool __fastcall IsAwareOfThing(const CThingAICreature* creature, const CThing* thing, bool flag); }
 
 struct CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase {
-    CThing* GetEnemy();
+protected:
+    CThingCreatureBase* GetEnemy() const;
 };
 
-CThing* CAIStateGroup_EnemyCreatureBase::GetEnemy()
+CThingCreatureBase* CAIStateGroup_EnemyCreatureBase::GetEnemy() const
 {
     CThing* result = 0;
     CTCCombatTarget* combat;
@@ -198,12 +201,12 @@ CThing* CAIStateGroup_EnemyCreatureBase::GetEnemy()
             CThing* enemy = combat->GetEnemy();
             if (enemy && !NCreatureMode::IsIncapacitated(*enemy)) {
                 if (enemy == perceive->GetPerceivedThing()) {
-                    if (UsesTargetLock() ? perceive->CanSeeOrSmellPerceivedThing() : perceive->IsAwareOfThing())
+                    if (UsesTargetLock() ? perceive->IsThingPerceived() : perceive->IsAwareOfThing())
                         result = enemy;
                 } else if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)PBrain->PCreature, enemy, false))
                     result = enemy;
             }
         }
     }
-    return result;
+    return (CThingCreatureBase*)result;
 }

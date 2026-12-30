@@ -1,5 +1,5 @@
-// std::__copy_aux<_List_iterator<CHeroMarriageInfo>, back_insert_iterator>(first, last, result, const __false_type&) -- copy a marriage list into a vector through a back_insert_iterator
-// Leaf: __copy_aux
+// Leaf: ??$__copy_aux@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@0@0V10@ABU__false_type@0@@Z
+// std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>> std::__copy_aux<std::_List_iterator<CHeroMarriageInfo, std::_Nonconst_traits<CHeroMarriageInfo>>, std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>>>(std::_List_iter
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0058123A, 44 bytes, `ret 0Ch`.
 // Callee: std::__copy(first, last, result, const input_iterator_tag&, ptrdiff_t*) @ 0x005810AE (the list walk that
 // calls vector<CHeroMarriageInfo>::push_back 0x00580500 per node). Only caller 0x00581394, in the CTCHeroStats TU.
@@ -13,6 +13,7 @@
 // `__copy_aux` for `const CHeroMarriageInfo*` (first passed through in edx).
 // Model: CHeroMarriageInfo modelled locally (24 bytes, PDB members; its copy ctor is out of line).
 // Shape: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 #include <stddef.h>
@@ -32,13 +33,14 @@ struct input_iterator_tag { input_iterator_tag() { } };
 
 struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
 
-template <class _Tp> struct _List_iterator {
+template <class _Tp> struct _Nonconst_traits;
+template <class _Tp, class _Traits> struct _List_iterator {
     _List_node_base* _M_node;
-    _List_iterator(_List_node_base* __x) : _M_node(__x) {}
     _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) {}
 };
 
-template <class _Tp> class vector {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     _Tp* _M_start;
     _Tp* _M_finish;
@@ -53,12 +55,11 @@ public:
     explicit back_insert_iterator(_Container& __x) : container(&__x) {}
 };
 
-typedef _List_iterator<CHeroMarriageInfo>                 CMarriageListIter;
+typedef _List_iterator<CHeroMarriageInfo, _Nonconst_traits<CHeroMarriageInfo> >                 CMarriageListIter;
 typedef back_insert_iterator<vector<CHeroMarriageInfo> >  CMarriageVectorInserter;
 
-CMarriageVectorInserter __fastcall __copy(CMarriageListIter __first, CMarriageListIter __last,
-                                          CMarriageVectorInserter __result, const input_iterator_tag&,
-                                          ptrdiff_t*);                                              // 0x005810AE
+template <class _InputIter, class _OutputIter, class _Distance>
+_OutputIter __fastcall __copy(_InputIter __first, _InputIter __last, _OutputIter __result, const input_iterator_tag&, _Distance*);                                              // 0x005810AE
 
 template <class _InputIter, class _OutputIter>
 _OutputIter __fastcall __copy_aux(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)

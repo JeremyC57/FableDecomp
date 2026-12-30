@@ -1,0 +1,7 @@
+# leaf ?_M_clear@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCBrainBehaviour@@@std@@QAEXPAVCBrainBehaviour@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCBrainBehaviour@@V1@@std@@YAXPAVCBrainBehaviour@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0@Z

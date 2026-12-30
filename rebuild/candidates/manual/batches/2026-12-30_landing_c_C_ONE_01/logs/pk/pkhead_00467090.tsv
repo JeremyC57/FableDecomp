@@ -1,0 +1,6 @@
+# leaf ??$GFSerialiseVectorBinaryOut@VCBrainBehaviour@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@VCBrainBehaviour@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@CDefString@@QBEXAAUCDataOutputStreamWriter@@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCBrainBehaviour@@@@QBEXAAUCDataOutputStreamWriter@@PBVCBrainBehaviour@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCBrainBehaviour@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCBrainBehaviour@@@std@@QAEPAVCBrainBehaviour@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCBrainBehaviour@@@std@@QAEAAVCBrainBehaviour@@I@Z

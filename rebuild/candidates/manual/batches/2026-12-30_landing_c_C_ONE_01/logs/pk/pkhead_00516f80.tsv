@@ -1,0 +1,9 @@
+# leaf ?_M_copy@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@0@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?allocate@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0?$pair@$$CBVCCharString@@VC2DVector@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YAXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_create_node@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@ABU?$pair@$$CBVCCharString@@VC2DVector@@@std@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	?_M_clone_node@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z

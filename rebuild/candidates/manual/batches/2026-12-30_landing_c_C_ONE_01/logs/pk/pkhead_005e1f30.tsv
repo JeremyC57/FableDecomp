@@ -1,0 +1,9 @@
+# leaf ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_left@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_right@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@I@Z
+EQ	EQ	005dfaa0	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ
+EQ	EQ	005e0110	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??_G?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$_Destroy@U?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@YAXPAU?$pair@$$CBVCCharString@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z

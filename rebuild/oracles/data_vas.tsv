@@ -5817,7 +5817,7 @@ va	section	kind	evidence
 0x013D27D0	.data	bound	?ADDITIONAL_HEIGHT_TO_CHECK_Z_FROM@?A0x6f9f172e@@3VC3DVector@@A (witness 00a1e110)
 0x013D27DC	.data	bound	?g_UnprovenScaledFloat_013D27DC@@3MA (witness 012242b0)
 0x013D27E0	.data	bound	?output_world@?1??CalculateNavigableWidthOfLine@CNavigatorAStar@@QAEXABVCNavWayPoint@@0AAM1_N@Z@4_NA (witness 00a1d6e0)
-0x013D27E4	.data	bound	?g_AutoTinyThunkObject_013d27e4@@3UAutoTinyThunkTarget@@A (witness 0122aa60)
+0x013D27E4	.data	bound	_GNullName (witness 012242d0)
 0x013D27E8	.data	bound	?CurrentFilename@CCRCSymbolMap@@1VCWideString@@A (witness 012242f0)
 0x013D27EC	.data	bound	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A (witness 00a3ab00)
 0x013D2824	.data	bound	?InflateInitialised@CCompressorZlib@@0_NA (witness 00a3ab00)

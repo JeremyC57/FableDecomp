@@ -1,3 +1,19 @@
-#pragma optimize("s",on)
-#include <stdlib.h>
-struct CircularNode_00655be9{CircularNode_00655be9* next;CircularNode_00655be9* previous;};void** __fastcall std_list_allocate_sentinel_0x14_3(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_00655be9* node=(CircularNode_00655be9*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
+// Leaf: ??0?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00655BE9.
+// Form: as row 0x0057FDA2 (the same template function), the types as in row 0x006554BD, shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CRGBColour.h"
+#include "engine/CPlayerGui.h"
+#include "engine/NPlayerGui_CAutoPickupBar.h"
+#pragma optimize("s", on)
+template std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup > >::_List_base(std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup > const &);

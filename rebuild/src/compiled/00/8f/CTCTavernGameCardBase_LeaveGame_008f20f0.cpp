@@ -28,6 +28,7 @@ inline void* CopyTrivial(const void* first, const void* last, void* result)
 
 class CBaseObject;
 #include "engine/CThing.h"
+class CThingObject;
 
 struct CBaseIntelligentPointer {                // 8 bytes: vtable + item pointer
     virtual ~CBaseIntelligentPointer();         // slot 0 (the vector's _Destroy calls it virtually)
@@ -120,7 +121,7 @@ protected:
 class CTCTavernGame : public CTCBase { public:
     unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
     virtual void LeaveGame();                   // 0x005EC650 (slot 30, virtual in both PDBs; called qualified)
-    void KillThing(CThing* thing);              // 0x005E9A60
+    void DestroyGamePiece(CThingObject* thing);              // 0x005E9A60
 };
 struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
     unsigned char _pad_0xf0[0x38];
@@ -147,7 +148,7 @@ void CTCTavernGameCardBase::LeaveGame()
     while (Pack.size() > 0) {
         CCard* card = Pack.back();
         Pack.pop_back();
-        KillThing(card->Thing);
+        DestroyGamePiece(reinterpret_cast<CThingObject *>(card->Thing));
         delete card;
     }
     SelectedCard = 0;

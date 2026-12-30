@@ -1,0 +1,3 @@
+# leaf ?OnRegionChange@CThingPlayerCreature@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Zero@C3DVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CAccelerationComponentMap@@QAEXXZ

@@ -1,0 +1,5 @@
+??A?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEAAVCBrainBehaviour@@I@Z
+?TransferBinaryOut@?$CPersistTraits@VCBrainBehaviour@@@@QBEXAAVCDataOutputStream@@PBVCBrainBehaviour@@@Z
+?TransferBinaryOut@CDefString@@QBEXAAVCDataOutputStream@@@Z
+?begin@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QAEPAVCBrainBehaviour@@XZ
+?size@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QBEIXZ

@@ -1,0 +1,14 @@
+??$_Construct@VCBrainBehaviour@@V1@@std@@YAXPAVCBrainBehaviour@@ABV1@@Z
+??$_Destroy@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0@Z
+??$_Destroy@VCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@@Z
+??$__copy@PBVCBrainBehaviour@@PAV1@H@std@@YAPAVCBrainBehaviour@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCBrainBehaviour@@PAV1@@std@@YAPAVCBrainBehaviour@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVCBrainBehaviour@@V1@@std@@YAXPAVCBrainBehaviour@@00@Z
+??$__destroy_aux@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCBrainBehaviour@@PAV1@@std@@YAPAVCBrainBehaviour@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QBEIXZ
+?size@?$vector@VCBrainBehaviour@@V?$allocator@VCBrainBehaviour@@@std@@@std@@QBEIXZ

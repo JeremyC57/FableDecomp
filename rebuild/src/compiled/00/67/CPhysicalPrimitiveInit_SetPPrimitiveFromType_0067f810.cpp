@@ -1,5 +1,5 @@
 // CPhysicalPrimitiveInit::SetPPrimitiveFromType(long) -- finds the registered prototype primitive whose type matches, stores a clone of it in PPrimitive and returns true (false when none matches)
-// Leaf: ?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NJ@Z
+// Leaf: ?SetPPrimitiveFromType@CPhysicalPrimitiveInit@@QAE_NW4EPhysicalPrimitiveType@NHitLocations@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067F810, 90 bytes (+6 int3 padding).
 // Callees: prototype vtable slot 3 (`call [eax+0Ch]`, the type) and slot 1 (`call [edx+4]`, a
@@ -20,15 +20,16 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
 #include "stlport/fable_containers.h"
 #include "engine/CCountedPointer.h"
+namespace NHitLocations { enum EPhysicalPrimitiveType; }
 using NHitLocations::CPhysicalPrimitiveBase;
 
 class CPhysicalPrimitiveInit { public:
     static std::vector<CCountedPointer<CPhysicalPrimitiveBase> > RegisteredPrimitives;   // 0x013BA888
     CCountedPointer<CPhysicalPrimitiveBase> PPrimitive;   // +0x0
-    bool SetPPrimitiveFromType(long type);
+    bool SetPPrimitiveFromType(NHitLocations::EPhysicalPrimitiveType type);
 };
 
-bool CPhysicalPrimitiveInit::SetPPrimitiveFromType(long type)
+bool CPhysicalPrimitiveInit::SetPPrimitiveFromType(NHitLocations::EPhysicalPrimitiveType type)
 {
     for (std::vector<CCountedPointer<CPhysicalPrimitiveBase> >::iterator it = RegisteredPrimitives.begin();
          it != RegisteredPrimitives.end(); ++it) {

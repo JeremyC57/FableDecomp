@@ -1,4 +1,5 @@
 #pragma optimize("s",on)
+// Leaf: ?Alloc@CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
 // NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::Alloc(CThing&) -- factory: new CTCGraphicAppearanceAnimatedMesh(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D43F8, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -11,12 +12,16 @@
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
 
-struct CTCGraphicAppearanceAnimatedMesh {
+class CTCBase;
+namespace NGraphicAppearance {
+class CTCGraphicAppearanceAnimatedMesh { public:
     unsigned char _body[0x14];       // sizeof(CTCGraphicAppearanceAnimatedMesh) = 0x14
-    CTCGraphicAppearanceAnimatedMesh(CThing* owner);                   // 0x0077B250
+    CTCGraphicAppearanceAnimatedMesh(CThing& owner);                   // 0x0077B250
+    static CTCBase* __fastcall Alloc(CThing& thing);
 };
 
-CTCGraphicAppearanceAnimatedMesh* __fastcall CTCGraphicAppearanceAnimatedMesh_Alloc(CThing* owner)
+}
+CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::Alloc(CThing& thing)
 {
-    return new CTCGraphicAppearanceAnimatedMesh(owner);
+    return (CTCBase*)new CTCGraphicAppearanceAnimatedMesh(thing);
 }

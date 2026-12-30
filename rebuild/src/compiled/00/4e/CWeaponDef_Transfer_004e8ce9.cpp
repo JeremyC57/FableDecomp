@@ -17,7 +17,9 @@
 // Layout: Ego_r.pdb CWeaponDef names/types; retail offsets equal the PDB up to +0x50, then CObjectAugmentationParticleSet
 //   is 0x2C bytes in retail (PDB 0x34) and the STLport maps are 12 bytes (PDB 16): FlourishSpecialWeaponTrail +0x7C,
 //   WeaponTrails +0x84, UseAnalogueLoading +0x90 ... SheatheFromNormalAnim +0xE0 (read off the lea offsets).
-//   Local model: no engine/ header exists for CWeaponDef.
+//   Local model: engine/CWeaponDef.h (retail model, 10 Nov 2026) came after this row and has several of these members as opaque bytes.
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
 
 enum EWeaponType { WEAPON_TYPE_NONE };
@@ -31,8 +33,7 @@ class CCharString { public:
 };
 class CObjectAugmentationParticleSet { public: unsigned char _body[0x2c]; };
 class CWeaponTrailGraphicSet { public: long Graphic; long Trail; };
-struct CWeaponTrailMap { void* _M_header[3]; };           // map<EObjectAugmentationType,CWeaponTrailGraphicSet>
-struct CArrowTrailMap { void* _M_header[3]; };            // map<EObjectAugmentationType,long>
+#include "engine/EObjectAugmentationType.h"
 class CFloatRange { public: float Min; float Max; };
 
 class CPersistContext { public:
@@ -44,8 +45,7 @@ class CPersistContext { public:
     // TRANSFERHELPER_PARTICLESET / _WEAPONTRAILGRAPHICSET opt-ins declare them (no PDB names a one-argument transfer of these types).
     void TransferHelper(CObjectAugmentationParticleSet* value); // 0x004E9550
     void TransferHelper(CWeaponTrailGraphicSet* value);       // 0x004E8FCD
-    void Transfer(CWeaponTrailMap& value);              // 0x004E90DA
-    void Transfer(CArrowTrailMap& value);               // 0x004E9321
+    template <class V, class K> void TransferMap(std::map<K, V>& value);   // 0x004E90DA, 0x004E9321
     // the default value is only checked in debug builds
     void Transfer(CCharString& value, const CCharString& defaultValue) { Transfer(value); }
 };
@@ -65,7 +65,7 @@ class CWeaponDef { public:
     long Explosion;                                     // +0x4c
     CObjectAugmentationParticleSet FlourishParticles;   // +0x50
     CWeaponTrailGraphicSet FlourishSpecialWeaponTrail;  // +0x7c
-    CWeaponTrailMap WeaponTrails;                       // +0x84
+    std::map<EObjectAugmentationType, CWeaponTrailGraphicSet> WeaponTrails;                       // +0x84
     bool UseAnalogueLoading;                            // +0x90
     long MissileLoadCarrySlot;                          // +0x94
     CCharString ProjectileWeaponHelperNameTip;          // +0x98
@@ -74,7 +74,7 @@ class CWeaponDef { public:
     long Ammo;                                          // +0xa4
     long TargetingRange;                                // +0xa8
     float TargetingFOV;                                 // +0xac
-    CArrowTrailMap ArrowTrails;                         // +0xb0
+    std::map<EObjectAugmentationType, long> ArrowTrails;                         // +0xb0
     CFloatRange ReloadSpeedRange;                       // +0xbc
     bool ProjectileWeaponAutoReload;                    // +0xc4
     bool ProjectileWeaponStartLoaded;                   // +0xc5
@@ -102,7 +102,7 @@ void CWeaponDef::Transfer(CPersistContext& context)
     context.Transfer(Explosion);
     context.TransferHelper(&FlourishParticles);
     context.TransferHelper(&FlourishSpecialWeaponTrail);
-    context.Transfer(WeaponTrails);
+    context.TransferMap(WeaponTrails);
     context.Transfer(UseAnalogueLoading);
     context.Transfer(MissileLoadCarrySlot);
     context.Transfer(ProjectileWeaponHelperNameTip, "weapon_pos_a");
@@ -111,7 +111,7 @@ void CWeaponDef::Transfer(CPersistContext& context)
     context.Transfer(Ammo);
     context.Transfer(TargetingRange);
     context.Transfer(TargetingFOV);
-    context.Transfer(ArrowTrails);
+    context.TransferMap(ArrowTrails);
     context.Transfer(ReloadSpeedRange);
     context.Transfer(ProjectileWeaponAutoReload);
     context.Transfer(ProjectileWeaponStartLoaded);

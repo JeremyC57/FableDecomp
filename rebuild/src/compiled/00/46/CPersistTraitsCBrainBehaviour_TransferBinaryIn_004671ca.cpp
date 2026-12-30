@@ -1,5 +1,5 @@
 // CPersistTraits<CBrainBehaviour>::TransferBinaryIn(CMemoryDataInputStream* stream, CBrainBehaviour* value) -- binary read of one brain behaviour: the Name def string through its own reader, then Priority and ScriptAIPriority through the inlined 4-byte stream read
-// Leaf: TransferBinaryIn
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainBehaviour@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004671CA, 195 bytes, `ret 8`.
 // Ego_r.pdb: ?TransferBinaryIn@?$CPersistTraits@VCBrainBehaviour@@@@QAEXAAVCMemoryDataInputStream@@AAVCBrainBehaviour@@@Z;
 // CBrainBehaviour (12 bytes) = { CDefString Name +0, long Priority +4, long ScriptAIPriority +8 }.
@@ -64,13 +64,13 @@ template <> struct CPersistTraits<long> {
 };
 template <> struct CPersistTraits<CBrainBehaviour> {
     CBrainBehaviour DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStream* stream, CBrainBehaviour* value);
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CBrainBehaviour& value);
 };
 
-void CPersistTraits<CBrainBehaviour>::TransferBinaryIn(CMemoryDataInputStream* stream, CBrainBehaviour* value)
+void CPersistTraits<CBrainBehaviour>::TransferBinaryIn(CMemoryDataInputStream& stream, CBrainBehaviour& value)
 {
-    value->Name.TransferBinaryIn(*(CDataInputStream*)stream);
+    value.Name.TransferBinaryIn(*(CDataInputStream*)&stream);
     CPersistTraits<long> longTraits;
-    longTraits.TransferBinaryIn(stream, &value->Priority);
-    longTraits.TransferBinaryIn(stream, &value->ScriptAIPriority);
+    longTraits.TransferBinaryIn(&stream, &value.Priority);
+    longTraits.TransferBinaryIn(&stream, &value.ScriptAIPriority);
 }

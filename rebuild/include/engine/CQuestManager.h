@@ -9,6 +9,12 @@
 // the inline accessor ?GetActiveQuestCards@CQuestManager@@QBEABV?$list@V?$CIntelligentPointer@VCThing@@@@...@std@@XZ
 // (Ego_r.pdb + FableWin.pdb; CreateMapMarkers copies the list it returns: `mov esi,[0x013B89FC]; add esi,5Ch`, then the
 // list copy constructor's _M_insert_dispatch 0x00618100). Other members stay opaque storage.
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE_ONE
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_ONE
+class CCharString;
+#endif
+class CCharString;
+#endif
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
@@ -146,7 +152,9 @@ private:
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE
 public:
     // Per-TU opt-in (row 0x004B1670), declaration only: ?AddAvailableQuestCardType@CQuestManager@@QAEXABVCCharString@@0_N@Z.
+#ifndef FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE_ONE
     void AddAvailableQuestCardType(const CCharString& def_name, const CCharString& script_name, bool replayable);   // 0x004B1670
+#endif
 #endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_AVAILABLEQUESTCARDTYPES
 public:
@@ -839,6 +847,14 @@ public:
 public:
     bool IsQuestFailed(const CCharString& quest_name) const;             // 0x004AF280
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE_ONE
+public:
+    void AddAvailableQuestCardType(CCharString const&, CCharString const&, bool);
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_ONE
+public:
+    void AddFeatCard(long, CCharString const&, CCharString const&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(527, sizeof(CQuestManager) == 0xb4);
 #ifdef FABLE_RETAIL_CARD_ACTIVATION_PASS33
@@ -932,6 +948,14 @@ public:
     // ?RemoveAllAvailableQuestCards@CQuestManager@@QAEXXZ.
     class CQuestCard;
     void RemoveAllAvailableQuestCards();                     // 0x004AFDB0
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE_ONE
+public:
+    void AddAvailableQuestCardType(CCharString const&, CCharString const&, bool);
+#endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ADDFEATCARD_ONE
+public:
+    void AddFeatCard(long, CCharString const&, CCharString const&);
 #endif
 };
 #pragma pack(pop)

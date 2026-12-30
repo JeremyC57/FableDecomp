@@ -1,5 +1,7 @@
+// void __fastcall std::__unguarded_insertion_sort_aux<struct std::pair<enum EReactionSpeechType, long> *, struct std::pair<enum EReactionSpeechType, long>, class CKeyPairCompareLess<enum EReactionSpeechType, long>>(struct std::pair<enum EReactionSpeechType, long> *, struct std::pair<enum EReactionSpeechType, long> *, struct std::pair<enum EReactionSpeechType, long> *, class CKeyPairCompareLess<enum EReactionSpeechType, long>)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00680700.
 // std::__unguarded_insertion_sort_aux(pair<EReactionSpeechType, long>* first, pair<EReactionSpeechType, long>* last, pair<EReactionSpeechType, long>*, CKeyPairCompareLess<EReactionSpeechType, long> comp) -- STLport unguarded insertion pass over CSimVoice's voice entries, ordered by speech type, the linear insert inline
-// Leaf: ??$__unguarded_insertion_sort_aux@PAV?$pair@W4EReactionSpeechType@@J@std@@
+// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@00V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z
 //
 // Retail 0x00680700, 73 bytes (+ int3 padding to 80), `ret 8` (/Gr: first in ecx, last in edx; the _Tp* tag and the
 //   empty comparator on the stack); the value's two words ride in edi/ebx.
@@ -16,8 +18,7 @@
 enum EReactionSpeechType { REACTION_SPEECH_TYPE_NONE = -1, REACTION_SPEECH_TYPE_0 = 0 };
 
 namespace std {
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
     pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}

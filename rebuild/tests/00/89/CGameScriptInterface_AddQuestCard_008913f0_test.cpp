@@ -18,11 +18,6 @@ public:
         const CCharString& questDescription,
         bool addToFront,
         bool suppressNotification) const;
-
-    void AddQuestCardEntry(
-        const CCharString& questName,
-        const CCharString& questDescription,
-        bool addToFront);
 };
 
 class CGSIAddQuestCard_Hooks
@@ -60,7 +55,7 @@ struct CGSIAddQuestCard_TestVTable
 long CGSIAddQuestCard_CurrentValue;
 // Test model of the retail singleton slot 0x013B89FC: the private static CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass
 // (same mangled name as the row binds); TestPClass() is a test-only accessor.
-class CQuestManager;
+class CQuestManager { public: void AddAvailableQuestCardType(const CCharString& questName, const CCharString& questDescription, bool addToFront); };
 template<class T> class CCountedPointer { public: T* Data; void* Info; };
 template<class T> class CTBaseSingletonNoDefaultAlloc { static CCountedPointer<T> PClass; public: static CCountedPointer<T>& TestPClass() { return PClass; } };
 template<class T> CCountedPointer<T> CTBaseSingletonNoDefaultAlloc<T>::PClass;
@@ -130,12 +125,12 @@ void CGSIAddQuestCard_Hooks::Notify(
     ++g_NotifyCallCount;
 }
 
-void CGameScriptInterface::AddQuestCardEntry(
+void CQuestManager::AddAvailableQuestCardType(
     const CCharString& questName,
     const CCharString& questDescription,
     bool addToFront)
 {
-    g_ObservedManager = this;
+    g_ObservedManager = (CGameScriptInterface*)this;
     g_ObservedQuestName = &questName;
     g_ObservedQuestDescription = &questDescription;
     g_ObservedAddToFront = addToFront;

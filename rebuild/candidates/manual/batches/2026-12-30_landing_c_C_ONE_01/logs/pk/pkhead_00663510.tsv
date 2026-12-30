@@ -1,0 +1,6 @@
+# leaf ?InitialiseMovementSpeed@CThingCreatureBase@@QAEXAAMABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?Magnitude@@YAMMMM@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?Length@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ

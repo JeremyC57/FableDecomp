@@ -1,0 +1,6 @@
+??$_Destroy@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0@Z
+??$_Destroy@VCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@@Z
+??$__destroy@PAVCBrainBehaviour@@V1@@std@@YAXPAVCBrainBehaviour@@00@Z
+??$__destroy_aux@PAVCBrainBehaviour@@@std@@YAXPAVCBrainBehaviour@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?deallocate@?$allocator@VCBrainBehaviour@@@std@@QAEXPAVCBrainBehaviour@@I@Z

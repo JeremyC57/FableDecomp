@@ -1,0 +1,9 @@
+# leaf ?Shutdown@CMainGameComponent@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?reset@?$scoped_ptr@VCPolymorphic@@@boost@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?reset@?$scoped_ptr@VCWorld@@@boost@@QAEXXZ
+EQ	EQ	00418f47	a,b,c	pickany	3	3	y	y	?get@?$scoped_ptr@VCWorld@@@boost@@QBEPAVCWorld@@XZ
+EQ	EQ	004195af	b	pickany	59	59	n	n	?Reset@?$CCountedPointer@VCPlayerGui@@@@QAEXPAVCPlayerGui@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??B?$scoped_ptr@VCWorld@@@boost@@QBEP801@BEPAVCWorld@@XZXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Set@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIXPAVCPlayerGui@@@Z

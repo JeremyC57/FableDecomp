@@ -1,3 +1,4 @@
+// Leaf: ?ProcessButtonXReleased@CTCInventory@@UAEXXZ
 // CTCInventory::ProcessButtonXReleased() -- toggle the +0x1cd flag (clear it if set, else set it unless +0x1cc blocks it), then the empty hook 0x005BC68F
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581AE1, length 32 bytes (no padding: slot 61 follows at 0x00581B01).
 // Vtable 0x01250DE4 (CTCInventory, rtti-vtables.tsv) slot 60 (ProcessButtonXReleased, named from the landed slot 58/61

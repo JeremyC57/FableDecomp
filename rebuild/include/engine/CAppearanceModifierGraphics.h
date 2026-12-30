@@ -1,6 +1,9 @@
 #ifndef FABLE_ENGINE_CAPPEARANCEMODIFIERGRAPHICS_H
 #define FABLE_ENGINE_CAPPEARANCEMODIFIERGRAPHICS_H
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#ifdef FABLE_RETAIL_CAPPEARANCEMODIFIERGRAPHICS_TRANSFERBINARYOUT_ONE
+class CDataOutputStream;
+#endif
 #include "engine/CArray.h"
 #include "engine/EEngineGraphicType.h"
 #include "engine/EHeroMorphType.h"
@@ -33,6 +36,10 @@ public:
 #endif
 protected:
     CArray<CEntry> Graphics;
+#ifdef FABLE_RETAIL_CAPPEARANCEMODIFIERGRAPHICS_TRANSFERBINARYOUT_ONE
+public:
+    void TransferBinaryOut(CDataOutputStream&) const;
+#endif
 };
 #endif
 #endif

@@ -1,5 +1,5 @@
 // CTCInventoryBase::SelectNextCategory() -- with more than one category and no selection in progress, deselects the current category, advances (wrapping) and starts the category slide
-// Leaf: SelectNextCategory
+// Leaf: ?SelectNextCategory@CTCInventoryBase@NInventory@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BDB94, 116 bytes; size TU without a frame pointer here.
 // Shape: `size()` is the STLport unsigned `size_type(finish - start)` (signed `idiv` by 0x2C, unsigned compares);
 // the current category's Selected flag is cleared only when set; the index wraps with `>= size()` to `0`

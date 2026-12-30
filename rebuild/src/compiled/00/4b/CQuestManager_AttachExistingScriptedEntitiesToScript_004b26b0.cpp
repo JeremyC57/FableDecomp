@@ -1,3 +1,4 @@
+// Leaf: ?AttachExistingScriptedEntitiesToScript@CQuestManager@@QAEXAAVCScriptBase@@@Z
 // CQuestManager::AttachExistingScriptedEntitiesToScript(CScriptBase&) -- collect every thing that has a script name and hand each one the script binds to it as an activated entity (UID, CScriptThing)
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming (naming wave 23): the search templates call the filter on a reference (`filter(*p)`); CFilter_Bind2/3 hold their filters by pointer (Ego_r.pdb F1/F2/F3) and forward the reference; each CThingFilter_X::operator() takes its PDB `const T&` (DECISIONS_W22_RESOLVED item 2).
@@ -7,7 +8,7 @@
 // (landed 0x004AFA60) they would have had if the script had been running when they appeared.
 // Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the STLport list<CThing*> sentinel and nodes),
 // CThingSearchTools::GetAllThings<CThing, list<CThing*>, CThingFilter_HasAnyScriptName> 0x004BAA50 (filter
-// operator() 0x006A74F0; the manifest names a vector/HasTCOfLeafType twin), the script's name-binding test 0x00CB7D60
+// operator() 0x006A74F0), the script's name-binding test 0x00CB7D60
 // (PDB IsEntityScriptBound), CThing::GetScriptThing 0x004C7E50 (hidden-pointer result), the script's entity
 // activation 0x00CB8960 (PDB OnScriptedEntityActivated), operator delete 0x00BFE9BC (the counted block), CBaseClass::
 // ~CBaseClass 0x0099A2E0. The callee names follow the landed OnActivateEntity.
@@ -16,126 +17,47 @@
 // inline dtor); the filter is an empty temporary passed by const reference (its byte sits in the frame word below the
 // list); CScriptThing is a named local of the hit block whose inline dtor stores the vtable, releases the counted PImp
 // and calls the out-of-line ~CBaseClass.
-// Layout (supersedes any local-model note above): engine/CQuestManager.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
-#define CQuestManager CQuestManagerDonor
-#include "engine/CQuestManager.h"
-#undef CQuestManager
-extern "C" void* __cdecl malloc(unsigned int size);      // 0x00BFEA0E (MSVCR71)
-extern "C" void __cdecl free(void* p);                   // 0x00BFEA14 (MSVCR71)
-void operator delete(void* p);                           // 0x00BFE9BC (MSVCR71)
-
-class CCharString { public: void* PStringData; };
-
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_GETSCRIPTNAME
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+// Inline-budget: noinline CThingSearchTools::GetAllThings (part of the shared body the two switches below select) -- Fable.exe calls 0x004BAA50;
+// declared only the row differs at 3 (261 bytes for 232). The noinline itself does not change this row (measured).
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY    // 0x004BAA50: the body in view, so that the caller knows the walk only appends nodes
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ATTACHENTITIES
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them inline or implicit): defined inline after the header.
-inline CScriptThing::~CScriptThing() { }
-
-class CThing { public:
-    unsigned char    _pad00[0x18];
-    unsigned __int64 UID;                                // +0x18
-    unsigned char    _pad20[0x74 - 0x20];
-    CCharString      ScriptName;                         // +0x74
-    unsigned char    _pad78[0x91 - 0x78];
-    unsigned char    Dead : 1;                           // +0x91 bit 0
-    unsigned char    CreatedByOwnerThingCreation : 1;
-    unsigned char    IncludeInThingScans : 1;            // bit 2
-    unsigned char    Activated : 1;                      // bit 3
-    unsigned char    GloballyLoaded : 1;
-    unsigned char    InLimbo : 1;                        // bit 5
-    unsigned char    KillLocked : 1;
-    unsigned char    CreatedBySerialisation : 1;
-    CScriptThing GetScriptThing() const;                       // 0x004C7E50
-};
-
-struct SThingNode {                                      // STLport _List_node<CThing*>
-    SThingNode* _M_next;
-    SThingNode* _M_prev;
-    CThing*     _M_data;
-};
-struct CThingList {                                      // STLport list<CThing*>: one sentinel pointer
-    SThingNode* _M_node;
-    CThingList()
-    {
-        SThingNode* head = (SThingNode*)malloc(sizeof(SThingNode));
-        head->_M_next = head;
-        head->_M_prev = head;
-        _M_node = head;
-    }
-    ~CThingList()
-    {
-        SThingNode* cur = _M_node->_M_next;
-        while (cur != _M_node) {
-            SThingNode* tmp = cur;
-            cur = cur->_M_next;
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-        free(_M_node);
-    }
-    void push_back(CThing* thing)                        // STLport insert(end(), thing)
-    {
-        SThingNode* pos = _M_node;
-        SThingNode* node = (SThingNode*)malloc(sizeof(SThingNode));
-        node->_M_data = thing;
-        node->_M_next = pos;
-        node->_M_prev = pos->_M_prev;
-        pos->_M_prev->_M_next = node;
-        pos->_M_prev = node;
-    }
-};
-
-class CThingFilter_HasAnyScriptName { public:                   // empty predicate
-    CThingFilter_HasAnyScriptName() {}
-    bool operator()(const CThing& thing) const;          // 0x006A74F0
-};
-class CThingSearchTools { public:
-    unsigned char _pad00[0x0c];
-    CThingList& GetThingList_0049c770();                 // 0x0049C770 (`return &[this+8]->+0x18`)
-    void GetAllThings(const CThingFilter_HasAnyScriptName& filter, CThingList& things);   // 0x004BAA50
-};
-
-// The GetAllThings instantiation lives in this translation unit (0x004BAA50, compiled before the caller): with its
-// body in view VC7.1 knows the walk only appends nodes, so the caller keeps the list sentinel in a register across it.
-#pragma auto_inline(off)
-void CThingSearchTools::GetAllThings(const CThingFilter_HasAnyScriptName& filter, CThingList& things)
-{
-    CThingList& all = GetThingList_0049c770();
-    for (SThingNode* node = all._M_node->_M_next; node != all._M_node; node = node->_M_next) {
-        CThing* thing = node->_M_data;
-        if (thing->IncludeInThingScans && thing->Activated && !thing->Dead && !thing->InLimbo && filter(*thing))
-            things.push_back(thing);
-    }
-}
-#pragma auto_inline(on)
-class CWorld { public:
-    unsigned char      _pad00[0x20];
-    CThingSearchTools* PThingSearchTools;                // +0x20 scoped_ptr<CThingSearchTools>
-};
-class CScriptBase { public:
-    bool IsEntityScriptBound(const CCharString& name) const;                              // 0x00CB7D60; NF296: PDB name, was BindsEntityScript
-    void OnScriptedEntityActivated(unsigned __int64 uid, CScriptThing& thing);         // 0x00CB8960
-};
-
-class CQuestManager : public CQuestManagerDonor {
- public:
-    void AttachExistingScriptedEntitiesToScript(CScriptBase& script);
-};
+#include "engine/CScriptBase.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasAnyScriptName.h"
+#include "engine/CWorld.h"
+#include "engine/CQuestManager.h"
 
 void CQuestManager::AttachExistingScriptedEntitiesToScript(CScriptBase& script)
 {
-    CThingList things;
-    World->PThingSearchTools->GetAllThings(CThingFilter_HasAnyScriptName(), things);
-    for (SThingNode* node = things._M_node->_M_next; node != things._M_node; node = node->_M_next) {
-        CThing* thing = node->_M_data;
-        if (script.IsEntityScriptBound(thing->ScriptName)) {
-            CScriptThing scriptThing = thing->GetScriptThing();
-            script.OnScriptedEntityActivated(thing->UID, scriptThing);
+    std::list<CThing*> things;
+    World->PeekThingSearchTools().GetAllThings<CThing, std::list<CThing*>, CThingFilter_HasAnyScriptName>(CThingFilter_HasAnyScriptName(), things);
+    for (std::list<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
+        CThing* thing = *it;
+        if (script.IsEntityScriptBound(thing->GetScriptName())) {
+            CScriptThing script_thing = thing->GetScriptThing();
+            script.OnScriptedEntityActivated(thing->GetUniqueID(), script_thing);
         }
     }
 }

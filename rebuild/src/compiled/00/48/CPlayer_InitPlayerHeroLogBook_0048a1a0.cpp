@@ -12,6 +12,7 @@
 // result takes its own `xor esi,esi` arm (VC duplicates the Reset call).
 #define FABLE_RETAIL_CPLAYER_SELFROWS_HP_DEV2P2_1
 #include "engine/CPlayer.h"
+
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 
 template <class T>
@@ -102,13 +103,10 @@ struct CHeroLogBookRetail {                                 // CHeroLogBook, 0x1
     CHeroLogBookRetail() : QuestBeingViewed(0) { }
 };
 
-struct CHeroLogBookPointer {                                // CCountedPointer<CHeroLogBook> at +0xF8
-    CHeroLogBookRetail* Data;
-    void*               Info;
-    void Reset(CHeroLogBookRetail* book);                   // 0x0048D8B0
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CCountedPointer.h"
 
 void CPlayer::InitPlayerHeroLogBook()
 {
-    reinterpret_cast<CHeroLogBookPointer*>(&this->PHeroLogBook_Data)->Reset(new CHeroLogBookRetail);
+    reinterpret_cast<CCountedPointer<CHeroLogBook>*>(&this->PHeroLogBook_Data)->Reset((CHeroLogBook*)new CHeroLogBookRetail);
 }

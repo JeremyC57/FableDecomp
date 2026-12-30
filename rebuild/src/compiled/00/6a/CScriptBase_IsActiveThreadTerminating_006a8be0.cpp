@@ -1,4 +1,5 @@
 struct SubThread {
+// Leaf: ??RCThingFilter_IsRegionEntranceActive@@QBE_NABVCThing@@@Z
     char pad[0xc];
     bool terminating; // +0xc
 };
@@ -10,8 +11,15 @@ class CScriptBase { public:
     SubThread* activeThread;    // +0x5c
 };
 
-bool __stdcall IsActiveThreadTerminating(CScriptBase* self)
+class CThing;
+class CThingFilter_IsRegionEntranceActive {
+public:
+    bool operator()(const CThing& thing) const;
+};
+
+bool CThingFilter_IsRegionEntranceActive::operator()(const CThing& thing) const
 {
+    const CScriptBase* self = (const CScriptBase*)&thing;
     if (self->flags & 8)
         return self->activeThread->terminating;
     return false;

@@ -1,0 +1,4 @@
+# leaf ?CopyBackward_PairAnimComponent_005e0a00@@YIPAUPairAnimComponent@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CAnimComponentBase@@QAEXXZ
+EQ	EQ	006ca680	c	pickany	54	54	n	n	??4CIVCountedPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??4PairAnimComponent@@QAEAAU0@ABU0@@Z

@@ -1,3 +1,4 @@
+// Leaf: _atexit
 #pragma optimize("s",on)
 // atexit(_PVFV func) -- CRT: register a function to run at process exit, returning 0 on success
 // Library: msvcrt.lib(build\intel\dll_obj\atonexit.obj) _atexit
@@ -13,7 +14,7 @@ typedef void (__cdecl *_PVFV)(void);
 // The registrar; returns `func` on success, 0 on failure.
 extern "C" _PVFV __cdecl _onexit(_PVFV func);        // 0x00401296 (atonexit.obj __onexit)
 
-extern "C" int __cdecl atexit_impl(_PVFV func)
+extern "C" int __cdecl atexit(_PVFV func)
 {
     // Success is a non-null echo of the pointer; anything else is a failure (-1).
     return (_onexit(func) == 0) ? -1 : 0;

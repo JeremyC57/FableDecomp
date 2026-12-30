@@ -1,5 +1,5 @@
 // CWorld::ClearRegisteredQuests() -- empty the world's registered-quest, initial-active-quest and active-test-quest lists (STLport clear() = erase(begin(), end()) on each)
-// Leaf: ClearRegisteredQuests
+// Leaf: ?ClearRegisteredQuests@CWorld@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004A08D0, 112 bytes, plain `ret` (__fastcall, this -> esi; the `push ecx`
 //   frame word holds the two empty tag temporaries in its top byte). PDB name ?ClearRegisteredQuests@CWorld@@QAEXXZ.
 // Callees: 0x0043336A vector<CCharString>::erase(iterator, iterator) (out of line, __fastcall; twice), 0x004AA580
@@ -24,28 +24,37 @@
 // over the header's __copy, kept out of line as the __fastcall COMDAT 0x004AA580 (FABLE_RETAIL_STLP_COPY_NOINLINE), and the
 // declaration-only __fastcall __destroy_aux 0x004ABD90 (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL); the local namespace-std
 // tag / __copy / __destroy_aux declarations are gone.
+#include "rebuild_abi.h"
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_STLP_COPY_NOINLINE
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
 #include "stlport/fable_containers.h"
 #include "engine/CArray.h"
-class CCharString { public:
-    void* PStringData;
-};
+#include "engine/CTestQuest.h"
 
+// vector<CCharString>::clear 0x00485FE8 is a size copy in Fable.exe.
+namespace std {
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void vector<CCharString>::clear() { erase(begin(), end()); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+}
 using std::random_access_iterator_tag;
 using std::__false_type;
-
-class CTestQuest { public:
-    CCharString QuestName;                          // +0x00
-    CCharString HSPName;                            // +0x04
-    long        ColourIndex;                        // +0x08
-    CCharString DisplayName;                        // +0x0C
-    CCharString IniFile;                            // +0x10
-    CCharString OutiFile;                           // +0x14
-    CCharString QuestCardDefName;                   // +0x18
-};
-
 
 struct CTestQuestVector {
     CTestQuest* _M_start;
@@ -61,17 +70,16 @@ struct CTestQuestVector {
     void clear() { erase(_M_start, _M_finish); }
 };
 
-struct CWorld_RetailLayout {
-    unsigned char           _pad_0x00[0xAC];
-    CArray<CCharString>     InitialActiveQuests;    // +0xAC
-    std::vector<CCharString> RegisteredQuests;      // +0xB8
-    CTestQuestVector        ActiveTestQuests;       // +0xC4
-    void ClearRegisteredQuests();
-};
+#include "engine/CWorld.h"
+#include "engine/CQuestManager.h"
+#include "engine/CAFile.h"
+#include "engine/CStringParser.h"
+#include "fable_string.h"
+#include <string.h>
 
-void CWorld_RetailLayout::ClearRegisteredQuests()
+void CWorld::ClearRegisteredQuests()
 {
     RegisteredQuests.clear();
     InitialActiveQuests.clear();
-    ActiveTestQuests.clear();
+    ((CTestQuestVector&)ActiveTestQuests).clear();
 }

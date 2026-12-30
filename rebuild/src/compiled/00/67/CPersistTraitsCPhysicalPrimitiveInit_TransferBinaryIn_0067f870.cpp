@@ -1,4 +1,5 @@
 // CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryIn(CDataInputStream*, CPhysicalPrimitiveInit*) -- read the primitive type, create the matching primitive and let it read itself
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@VCPhysicalPrimitiveInit@@@@QAEXAAVCMemoryDataInputStream@@AAVCPhysicalPrimitiveInit@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0067F870, 117 bytes, `ret 8` (__fastcall, the empty traits `this` is unused).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (inline Read's slow path),
@@ -33,9 +34,8 @@ struct CDataInputStreamReader : CDataInputStream {
     }
 };
 
-enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_NONE = 0 };
-
 namespace NHitLocations {
+enum EPhysicalPrimitiveType { PHYSICAL_PRIMITIVE_NONE = 0 };
 class CPhysicalPrimitiveBase { public:
     virtual void v00();
     virtual void v01();
@@ -50,18 +50,19 @@ class CPhysicalPrimitiveBase { public:
 
 class CPhysicalPrimitiveInit { public:
     CCountedPointer<NHitLocations::CPhysicalPrimitiveBase> PPrimitive;   // +0x00
-    bool SetPPrimitiveFromType(EPhysicalPrimitiveType type);            // 0x0067F810
+    bool SetPPrimitiveFromType(NHitLocations::EPhysicalPrimitiveType type);            // 0x0067F810
 };
 
+class CMemoryDataInputStream;
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CPhysicalPrimitiveInit> {
-    void TransferBinaryIn(CDataInputStream* stream, CPhysicalPrimitiveInit* value);
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CPhysicalPrimitiveInit& value);
 };
 
-void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryIn(CDataInputStream* stream, CPhysicalPrimitiveInit* value)
+void CPersistTraits<CPhysicalPrimitiveInit>::TransferBinaryIn(CMemoryDataInputStream& stream, CPhysicalPrimitiveInit& value)
 {
     long type;
-    ((CDataInputStreamReader*)stream)->Read(&type, sizeof(type));
-    if (value->SetPPrimitiveFromType((EPhysicalPrimitiveType)type))
-        value->PPrimitive->TransferBinaryIn(stream);
+    ((CDataInputStreamReader*)&stream)->Read(&type, sizeof(type));
+    if (value.SetPPrimitiveFromType((NHitLocations::EPhysicalPrimitiveType)type))
+        value.PPrimitive->TransferBinaryIn((CDataInputStream*)&stream);
 }

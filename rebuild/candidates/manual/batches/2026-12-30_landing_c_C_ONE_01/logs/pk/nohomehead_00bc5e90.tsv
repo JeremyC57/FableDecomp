@@ -1,0 +1,8 @@
+??0CBaseClass@@QAE@ABV0@@Z
+??0CIVCountedPointer@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_allocate_and_copy@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEPAVCEnginePrimitiveHandle@@IPBV3@0@Z
+?_M_set@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@IAEXPAVCEnginePrimitiveHandle@@00@Z
+?allocate@?$allocator@VCEnginePrimitiveHandle@@@std@@QAEPAVCEnginePrimitiveHandle@@IPBX@Z
+?capacity@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ
+?size@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEIXZ

@@ -1,5 +1,5 @@
-// CInputProcessYesNoQuestion::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- answer the on-screen yes/no question: on PC keyboard input keys 4 (yes) / 10 (no), otherwise the yes / no / cancel game actions 0x16 / 0x17 / 0x18 (cancel only while the gui allows it) queue game event 0x1D carrying (answer, previous player mode) and mark the input handled
 // Leaf: ?ProcessInput@CInputProcessYesNoQuestion@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+// CInputProcessYesNoQuestion::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- answer the on-screen yes/no question: on PC keyboard input keys 4 (yes) / 10 (no), otherwise the yes / no / cancel game actions 0x16 / 0x17 / 0x18 (cancel only while the gui allows it) queue game event 0x1D carrying (answer, previous player mode) and mark the input handled
 // NF478 (r467b, NAME_FIXES_QUEUE nf477, 2026-11-26): was the non-virtual ?ProcessInput@CInputProcessYesNoQuestion@@QAE... on a local class
 //   model; respelt onto engine/CInputProcessYesNoQuestion.h FABLE_RETAIL_INPUTPROCESS_VTABLE (Ego_r.pdb / FableWin.pdb public virtual, retail
 //   vftable slot 4), so the family vftables 0x00488D10 emits name this row. The base queries come from the retail view of
@@ -42,9 +42,9 @@ public:
 //   spellings): 0x00A03B40 GetKey_00a03b40 -> GetType; GetDeviceType 0x00A03B50 unchanged.
 #define FABLE_RETAIL_CINPUTEVENT_DEVICETYPE
 #include "engine/CInputEvent.h"
-struct CPlayerGuiQuestion {
-    bool CanCancel();                              // 0x0048DB98
-};
+#define FABLE_RETAIL_CSUBTITLERENDERER_ISTHIRDBUTTONACTIVE_ONE
+#include "engine/CSubtitleRenderer.h"
+struct CPlayerGuiQuestion { };
 #include "engine/CCountedPointer.h"
 template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
     static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
@@ -91,7 +91,7 @@ void CInputProcessYesNoQuestion::ProcessInput(const CInputEvent& event, CProcess
         gameEvent.AddLong(PreviousMode);
         processed.SetAsPerformedEvent();
         processed.AddGameEvent(gameEvent);
-    } else if (IsEventGameAction(GAME_ACTION_ANSWER_QUESTION_THIRD, event) && CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Question.CanCancel()) {
+    } else if (IsEventGameAction(GAME_ACTION_ANSWER_QUESTION_THIRD, event) && ((const CSubtitleRenderer&)CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().Question).IsThirdButtonActive()) {
         CGameEvent gameEvent(0x1d);
         gameEvent.AddLong(2);
         gameEvent.AddLong(PreviousMode);

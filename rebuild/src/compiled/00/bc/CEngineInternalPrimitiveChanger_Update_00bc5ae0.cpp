@@ -1,3 +1,4 @@
+// Leaf: ?Update@CEngineInternalPrimitiveChanger@@UAEXABVCEnginePrimitive@@K@Z
 // CEngineInternalPrimitiveChanger::Update(const CEnginePrimitive& primitive, unsigned long flags) -- applies a changer descriptor: reserves the child slots, shares its mesh effect, takes the active index / preload flag / update flags, then refreshes the render-layer mask
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BC5AE0, length 137 bytes (`ret 8`).
 // Callees: vector<CEnginePrimitiveHandle>::reserve @ 0x00BC5E90 (manifest "std_vector_reserve_with_copy", on the vector at +0x48 with
@@ -9,6 +10,7 @@
 // pointee; the vector address stays in ebx from the reserve call, so the inline mask helper reads `[ebx]`/`[ebx+4]`; the flags
 // argument is still in edx for the `__fastcall` UpdatePosition (no reload of +0x60).
 #include "fable_compiler.h"
+namespace std { template <class> class allocator; }
 class CEnginePrimitiveHandle;
 
 class CEnginePersistentPrimitiveBase {
@@ -74,13 +76,13 @@ public:
     }
 };
 
-struct CRetailHandleVector {                       // STLport vector<CEnginePrimitiveHandle>: first, last, end
+namespace std { template <class, class> class vector; template <> class vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > { public:                       // STLport vector<CEnginePrimitiveHandle>: first, last, end
     CEnginePrimitiveHandle* m_pFirst;
     CEnginePrimitiveHandle* m_pLast;
     CEnginePrimitiveHandle* m_pEnd;
     unsigned long GetCount() const { return m_pLast - m_pFirst; }
-    void reserve_00bc5e90(unsigned long count);             // 0x00BC5E90
-};
+    void reserve(unsigned int count);             // 0x00BC5E90
+}; } typedef std::vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > CRetailHandleVector;
 
 class CEnginePrimitive {                           // 12 bytes: Type, InterpolationSet, ThemeChannelDesc
 public:
@@ -120,6 +122,7 @@ public:
         }
         return mask;
     }
+private:
     void UpdateRenderLayerMask()
     {
         unsigned long mask = ComputeRenderLayerMask();
@@ -128,6 +131,7 @@ public:
             CEngineScene::UpdatePosition(*(this), m_flags);
         }
     }
+public:
     virtual void ClearChildPrimitive(unsigned long index);
     virtual void Update(const CEnginePrimitive& primitive, unsigned long flags);
 };
@@ -135,7 +139,7 @@ public:
 void CEngineInternalPrimitiveChanger::Update(const CEnginePrimitive& primitive, unsigned long flags)
 {
     const CEnginePrimitiveChanger& desc = static_cast<const CEnginePrimitiveChanger&>(primitive);
-    Primitives.reserve_00bc5e90(desc.InitialSize);
+    Primitives.reserve((unsigned int)(desc.InitialSize));
     MeshEffect = desc.MeshEffect;
     m_currentIndex = desc.ActiveIndex;
     PreloadAll = desc.PreloadAll;

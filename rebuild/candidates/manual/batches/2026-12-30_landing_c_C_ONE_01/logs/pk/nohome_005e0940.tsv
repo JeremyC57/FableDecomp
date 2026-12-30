@@ -1,0 +1,7 @@
+??1?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@QAE@XZ
+??4?$CIVCountedPointer@VCAnimComponentBase@@@@QAEAAV0@ABV0@@Z
+??4?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@QAEAAU01@ABU01@@Z
+??R?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBE_NABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@0@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?InternalGetObject@?$CIVCountedPointer@VCAnimComponentBase@@@@QBEPAVCIVCountedPointeeBase@@XZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

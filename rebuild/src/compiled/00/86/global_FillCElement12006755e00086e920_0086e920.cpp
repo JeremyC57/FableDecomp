@@ -1,19 +1,18 @@
-// fill<CElement12_006755e0*> -- assign value to every element of [first, last) through CElement12_006755e0::operator= @ 0x006755E0
+// void std::fill<CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh>>(CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> const &)
+// Leaf: ??$fill@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@V1@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0086E920, oracle length 37 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; push ebx ; mov ebx,[value] ; L: push ebx ; mov ecx,esi ; call CElement12_006755e0::operator= ; add esi,0xc ; cmp esi,edi ; jne L ; pop ebx ; E: pop edi ; pop esi ; ret 4
-// `fill(first, last, value)` (`__fastcall`: first in ecx, last in edx, the value reference on
-// the stack) for 12-byte elements with an out-of-line copy-assignment @ 0x006755E0.
-// One of 12 bodies of this shape.
-struct CElement12_006755e0 {
-    unsigned char _body[0xc];
-    CElement12_006755e0& operator=(const CElement12_006755e0& other);   // 0x006755E0
-};
-
-void __fastcall Fill_CElement12_006755e0_0086e920(CElement12_006755e0* first, CElement12_006755e0* last, const CElement12_006755e0& value)
-{
-    for (; first != last; ++first)
-        *first = value;
-}
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+#define FABLE_RETAIL_STLP_FILL_FASTCALL
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "stlport/fable_map.h"
+#include "engine/CRandomAppearanceMorph.h"
+template <> std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> > > & std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> > >::operator=(std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> > > const &);  // 0x006741E0
+template <> std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> > >::vector(std::vector<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph>, std::allocator<std::pair<unsigned long, CRandomAppearanceMorph::CTextureMorph> > > const &);  // 0x00673E10
+template <> std::vector<CRandomAppearanceMorph::CBodyPartMesh, std::allocator<CRandomAppearanceMorph::CBodyPartMesh> > & std::vector<CRandomAppearanceMorph::CBodyPartMesh, std::allocator<CRandomAppearanceMorph::CBodyPartMesh> >::operator=(std::vector<CRandomAppearanceMorph::CBodyPartMesh, std::allocator<CRandomAppearanceMorph::CBodyPartMesh> > const &);  // 0x006755E0
+template void __fastcall std::fill<CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> >(CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> *, CArray<CRandomAppearanceMorph::CBodyPartMesh> const &);

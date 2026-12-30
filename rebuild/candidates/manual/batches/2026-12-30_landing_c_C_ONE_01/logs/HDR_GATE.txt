@@ -1,0 +1,15 @@
+NOTE	rebuild/src/compiled/00/45/CVillagePeopleDef_Alloc_00453ae0.cpp: 1 declarations added to the local model of CVillagePeopleDef, which has a shared header
+NOTE	rebuild/src/compiled/00/4b/CManager_RemoveThingActionParam_004b14f0.cpp: new local class SFind (no shared header)
+NOTE	rebuild/src/compiled/00/5e/STL_insertionsort_005e2e00.cpp: new local class CCountedPointee (no shared header)
+NOTE	rebuild/src/compiled/00/62/CRetailVectorCCountedPointer0062edd0_CRetailVectorCCountedPointer0062edd0_0062edd0.cpp: new local class CCountedPointer_Row (no shared header)
+NOTE	rebuild/src/compiled/00/63/std_vectorinsertrange8byte_006393d0.cpp: new local class CThingMapInfoAccess (no shared header)
+NOTE	rebuild/src/compiled/00/69/CGameCameraManager_ResetCamera_0069a990.cpp: 1 declarations added to the local model of CGameCameraManager, which has a shared header
+NOTE	rebuild/src/compiled/00/6a/CScriptBase_IsActiveThreadTerminating_006a8be0.cpp: new local class CThingFilter_IsRegionEntranceActive (no shared header)
+NOTE	rebuild/src/compiled/00/6a/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006a7a40.cpp: new local class CThingFilter_IsAnAlly (no shared header)
+NOTE	rebuild/src/compiled/00/83/CThingAICreature_InitialiseMovementSpeeds_00830dd0.cpp: 1 declarations added to the local model of CThingCreatureBase, which has a shared header
+NOTE	rebuild/src/compiled/00/bc/CEngineInternalPrimitiveChanger_Update_00bc5ae0.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/bc/CEngineInternalPrimitiveGroup_Update_00bc64d0.cpp: new local class std (no shared header)
+NOTE	rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c840_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c840_test.cpp: new local class CBoast (no shared header)
+NOTE	rebuild/tests/00/6a/CScriptBase_IsActiveThreadTerminating_006a8be0_test.cpp: new local class CThingFilter_IsRegionEntranceActive (no shared header)
+NOTE	rebuild/tests/00/89/CGameScriptInterface_AddQuestCard_008913f0_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)

@@ -1,0 +1,14 @@
+??$_Construct@URegionMinimapCellData@CRegionMinimap@@U12@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@ABU12@@Z
+??$_Destroy@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0@Z
+??$_Destroy@URegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@@Z
+??$__destroy@PAURegionMinimapCellData@CRegionMinimap@@U12@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@00@Z
+??$__destroy_aux@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PAURegionMinimapCellData@CRegionMinimap@@PAU12@@std@@YAPAURegionMinimapCellData@CRegionMinimap@@PAU12@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAURegionMinimapCellData@CRegionMinimap@@IU12@@std@@YAPAURegionMinimapCellData@CRegionMinimap@@PAU12@IABU12@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@IAEXPAURegionMinimapCellData@CRegionMinimap@@00@Z
+?allocate@?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAEPAURegionMinimapCellData@CRegionMinimap@@IPBX@Z
+?deallocate@?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAEXPAURegionMinimapCellData@CRegionMinimap@@I@Z
+?size@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QBEIXZ

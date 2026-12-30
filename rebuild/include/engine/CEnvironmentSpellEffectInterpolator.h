@@ -19,6 +19,9 @@ class CRGBFloatColour;
 #endif
 class CEnvironmentSpellEffectInterpolator {
 public:
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_DISPLACEMENTMONOCHROMEEFFECTCOLOURFADETO_ONE
+    void* DisplacementMonochromeEffectColourFadeTo(float, NScreenEffect::ScreenEffectPriority, class CRGBFloatColour const&);   // 0x006B8370
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_BULLETTIME_PASS23
  // Both original PDBs; native006b8310 and006b8350 (const hidden-value return).
  void RadialBlurSetCenterWorldPos(void*,const C3DVector&);

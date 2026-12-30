@@ -1,3 +1,4 @@
+// Leaf: ?InitialiseMovementSpeeds@CThingPlayerCreature@@QAEXXZ
 // CThingPlayerCreature::InitialiseMovementSpeeds() -- copy the slow-walk/walk/jog/run/fly maximum speeds from the creature def (sprint starts at 0), then re-initialise each through its "ST_*" speed table name
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A9A00, length 353 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CThingCreatureBase::InitialiseMovementSpeed
@@ -32,7 +33,8 @@ template <class T> class CDefPointer { public:
 class CThingCreatureBase { public:
     unsigned char                   _pad00[0xe0];
     CDefPointer<CThingCreatureDef>  PDef;                // +0xe0
-    void InitialiseMovementSpeed(float* speed, const CCharString& name);   // 0x00663510
+protected:
+    void InitialiseMovementSpeed(float& speed, const CCharString& name) const;   // 0x00663510
 };
 
 class CThingPlayerCreature : public CThingCreatureBase { public:
@@ -54,10 +56,10 @@ void CThingPlayerCreature::InitialiseMovementSpeeds()
     MaxRunningSpeed = PDef->MaxRunningSpeed;
     MaxSprintingSpeed = 0;
     MaxFlyingSpeed = PDef->MaxFlyingSpeed;
-    InitialiseMovementSpeed(&MaxSlowWalkingSpeed, "ST_SLOW_WALK");
-    InitialiseMovementSpeed(&MaxWalkingSpeed, "ST_WALK");
-    InitialiseMovementSpeed(&MaxJoggingSpeed, "ST_JOG");
-    InitialiseMovementSpeed(&MaxRunningSpeed, "ST_RUN");
-    InitialiseMovementSpeed(&MaxSprintingSpeed, "ST_SPRINT");
-    InitialiseMovementSpeed(&MaxFlyingSpeed, "STANDARD_FLY");
+    InitialiseMovementSpeed(MaxSlowWalkingSpeed, "ST_SLOW_WALK");
+    InitialiseMovementSpeed(MaxWalkingSpeed, "ST_WALK");
+    InitialiseMovementSpeed(MaxJoggingSpeed, "ST_JOG");
+    InitialiseMovementSpeed(MaxRunningSpeed, "ST_RUN");
+    InitialiseMovementSpeed(MaxSprintingSpeed, "ST_SPRINT");
+    InitialiseMovementSpeed(MaxFlyingSpeed, "STANDARD_FLY");
 }

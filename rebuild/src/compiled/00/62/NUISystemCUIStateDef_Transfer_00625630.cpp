@@ -14,7 +14,8 @@
 // transfers after UpdateTime (retail order 0x3c, 0x48..0x68, 0x44, 0x78, 0x40, 0x6c).
 class C2DVector { public: float X; float Y; };
 class CRGBFloatColour { public: float R; float G; float B; float A; };
-struct CULongVector { unsigned long* _M_start; unsigned long* _M_finish; unsigned long* _M_end_of_storage; };
+#include "stlport/fable_containers.h"
+
 
 namespace NUISystem {
 enum EStateChangeType { STATE_CHANGE_TYPE_NONE };
@@ -22,7 +23,7 @@ enum EStateChangeType { STATE_CHANGE_TYPE_NONE };
 
 class CPersistContext { public:
     template <class T> void Transfer(T& value);                  // 0x00431020
-    void Transfer(CULongVector& value);                   // 0x00464841
+    template <class T> void TransferVector(std::vector<T>& value);                   // 0x00464841
 };
 
 class CDefClassBase { public:
@@ -40,7 +41,7 @@ class CUIStateDef : public CDefClassBase { public:
     C2DVector        Zoom;                          // +0x50
     CRGBFloatColour  Colour;                        // +0x58
     float            UpdateTime;                    // +0x68
-    CULongVector     ChildrenNotAffected;           // +0x6c
+    std::vector<unsigned long> ChildrenNotAffected;           // +0x6c
     bool             LinearChange;                  // +0x78
     virtual void Transfer(CPersistContext& context);
 };
@@ -60,7 +61,7 @@ void CUIStateDef::Transfer(CPersistContext& context)
     context.Transfer(StateChangeType);
     context.Transfer(LinearChange);
     context.Transfer(StateChangeFlag);
-    context.Transfer(ChildrenNotAffected);
+    context.TransferVector(ChildrenNotAffected);
 }
 
 }

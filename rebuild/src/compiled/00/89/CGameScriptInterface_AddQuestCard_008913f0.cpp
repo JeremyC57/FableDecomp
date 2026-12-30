@@ -1,3 +1,4 @@
+// Leaf: ?AddQuestCard@CGameScriptInterface@@UBEXABVCCharString@@0_N1@Z
 class CCharString
 // Name fix (agentNF7 2026-11-10): 0x013B89FC bound as the PDB's CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass through the shared engine/CTBaseSingletonNoDefaultAlloc.h (was a private stand-in global).
 {
@@ -42,7 +43,8 @@ struct CGSIAddQuestCard_VTable
 
 extern long CGSIAddQuestCard_CurrentValue;
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
-class CQuestManager;
+#define FABLE_RETAIL_CQUESTMANAGER_ADDAVAILABLEQUESTCARDTYPE_ONE
+#include "engine/CQuestManager.h"
 // 0x013B89FC = CTBaseSingletonNoDefaultAlloc<CQuestManager>::PClass (private static; reached through the public inline Get())
 
 void CGameScriptInterface::AddQuestCard(
@@ -81,7 +83,7 @@ void CGameScriptInterface::AddQuestCard(
                     this))->m_GetValue)();
     }
 
-    reinterpret_cast<CGameScriptInterface*>(&CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get())->AddQuestCardEntry(
+    CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().AddAvailableQuestCardType(
         questName,
         questDescription,
         addToFront);

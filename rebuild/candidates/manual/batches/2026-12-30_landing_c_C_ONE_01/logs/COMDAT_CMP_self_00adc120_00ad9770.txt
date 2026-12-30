@@ -1,0 +1,8 @@
+selection	2	2	same
+size	79	79	same
+value	0	0	same
+bytes	8ef9c33df163733689247013dc774477dcd9e6dd	8ef9c33df163733689247013dc774477dcd9e6dd	same
+relocs	2	2	same
+  reloc	+26	type 20	??4?$vector@KV?$allocator@K@std@@@std@@QAEAAV01@ABV01@@Z
+  reloc	+32	type 20	??4?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

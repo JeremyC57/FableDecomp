@@ -77,6 +77,7 @@ public:
     typedef unsigned int size_type;
     typedef _Tp* pointer;
     ~vector() { }
+    vector& operator=(const vector& __x);
 protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_type __fill_len,
                             bool __atend = false);                                             // 0x0086EB70
@@ -119,6 +120,5 @@ namespace std { template <> vector<CRandomAppearanceMorph::CBodyPartMesh>::~vect
 template <class T> class CArray : public std::vector<T> {  // retail CArray<T> = 12-byte STLport vector
 public:
     CArray(const CArray& other);                          // 0x00675230 for CBodyPartMesh
-    CArray& operator=(const CArray& other);
 };
 template void std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >::_M_fill_insert(CArray<CRandomAppearanceMorph::CBodyPartMesh>*, unsigned int, const CArray<CRandomAppearanceMorph::CBodyPartMesh>&);

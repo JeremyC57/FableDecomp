@@ -1,0 +1,16 @@
+??$?0VCCharString@@K@?$pair@$$CBVCCharString@@K@std@@QAE@ABU?$pair@VCCharString@@K@1@@Z
+??$_Construct@U?$pair@KK@std@@U12@@std@@YAXPAU?$pair@KK@0@ABU10@@Z
+??$__uninitialized_fill_n@PAU?$pair@KK@std@@IU12@@std@@YIPAU?$pair@KK@0@PAU10@IABU10@ABU__false_type@0@@Z
+??$make_pair@VCCharString@@K@std@@YA?AU?$pair@VCCharString@@K@0@ABVCCharString@@ABK@Z
+??0?$pair@KK@std@@QAE@ABK0@Z
+??0?$pair@KK@std@@QAE@ABU01@@Z
+??0?$pair@VCCharString@@K@std@@QAE@ABVCCharString@@ABK@Z
+??0__false_type@std@@QAE@XZ
+??1?$pair@$$CBVCCharString@@K@std@@QAE@XZ
+??1?$pair@VCCharString@@K@std@@QAE@XZ
+?GetData@CCharString@@QBEPBDXZ
+?GetLength@CCharString@@QBEKXZ
+?IsEmpty@CCharString@@QBE_NXZ
+?insert@?$multimap@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@@2@ABU?$pair@$$CBVCCharString@@K@2@@Z
+?push_back@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXABU?$pair@KK@2@@Z
+?size@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QBEIXZ

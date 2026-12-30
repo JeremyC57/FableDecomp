@@ -188,7 +188,9 @@ private:
  unsigned char ActiveRegionQuestPositions[12];
  std::vector<C2DCoordI> ActiveRegionTeleportPositions;
  unsigned char ActiveRegionHousePositions[12];
+#ifndef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION_ONE
  void FindTeleportsForActiveRegion();                                 // 0x005FD1D0
+#endif
 #else
 #ifdef FABLE_RETAIL_VT_CTCINVENTORYMAP
  std::vector<C2DCoordI> ActiveRegionQuestPositions;
@@ -440,6 +442,18 @@ public:
     // sets +0x234, stores GetWorldMap's loaded region to +0x238). Declaration only.
     void ResetWorldMapDisplay();                                         // 0x005FAA30
 #endif // FABLE_RETAIL_CTCINVENTORYMAP_RESETWORLDMAPDISPLAY
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDQUESTSFORACTIVEREGION_ONE
+private:
+    void FindQuestsForActiveRegion();
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDFORACTIVEREGION_CALLER_ONE
+private:
+    void FindMarkerPositionsForActiveRegion();                // 0x005FE830
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_FINDTELEPORTSFORACTIVEREGION_ONE
+private:
+    void FindTeleportsForActiveRegion();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(253, sizeof(CTCInventoryMap)==0x258);
 FABLE_STATIC_ASSERT_AT(254, sizeof(CTCInventoryMap::CUIMiniMapMarker)==28);

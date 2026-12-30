@@ -5,8 +5,8 @@
 //   `#pragma optimize("y", off)` + `#pragma optimize("s", on)` as the landed CTCVillage siblings.
 // Callees: CTCVillage::RemoveThingFromAllTasks(CThing*) 0x00659EA9 (landed); the STLport std::find instantiations
 //   0x0065F4E2 / 0x0065F50A / 0x0065F532 / 0x0065F55A / 0x0065F582 / 0x0065F5AA (`__fastcall`: hidden result in ecx, the
-//   value's address in edx, both iterators by value on the stack; landed as "CVector range constructors" -- the same
-//   bytes forward to __find with the input-iterator tag); list<>::erase(iterator) 0x0065DE1D / 0x004B7CA0 (the shared
+//   value's address in edx, both iterators by value on the stack; they forward to __find with the
+//   input-iterator tag 0x0065E6B8 / 0x0065E6ED / 0x0065E722 / 0x0065E757 / 0x0065E78C / 0x0065E7C1); list<>::erase(iterator) 0x0065DE1D / 0x004B7CA0 (the shared
 //   list<CIntelligentPointer<CThing> > copy) / 0x0065DDB0 / 0x0065DEE4 / 0x0065DF69 / 0x0065E073 (manifest
 //   "DoublyLinkedList_RemoveNode" / "ListNode_RemoveWithCallback" are descriptive; the returned iterator is discarded).
 // Layout: retail CTCVillage lists are bare STLport head-node pointers (4 bytes; landed ~CTCVillage 0x0065B598):
@@ -21,9 +21,6 @@
 // Shape: one scoped find/compare/erase per list in the order people, torches, buildings, crops, patrols, markers; each
 //   hit erases and returns. The same-TU noinline find body (STLport find instantiations follow this function in retail)
 //   lets VC7.1 sink the key store to just before each call, as retail.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-class CThing;
 class CThingAICreature;
 class CThingBuilding;
 class CThingObject;
@@ -31,52 +28,32 @@ class CThingTrackNode;
 class CThingMarker;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_RAW
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FIND_INPUT_NOINLINE_FORWARDER
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL              // list<T>::erase(iterator) is called out of line: 0x0065DE1D, 0x004B7CA0, 0x0065DDB0, 0x0065DEE4, 0x0065DF69, 0x0065E073
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-
-template <class T> struct SListNode {           // STLport _List_node
-    SListNode* _M_next;
-    SListNode* _M_prev;
-    T          _M_data;
-};
-
-template <class T> struct SListIterator {       // STLport _List_iterator (user copy constructor: hidden-pointer return)
-    SListNode<T>* _M_node;
-    SListIterator(SListNode<T>* node) : _M_node(node) {}
-    SListIterator(const SListIterator& other) : _M_node(other._M_node) {}
-    bool operator!=(const SListIterator& other) const { return _M_node != other._M_node; }
-};
-
-template <class T> struct SList {               // STLport list<T>: bare head-node pointer
-    SListNode<T>* _M_node;
-    SListIterator<T> begin() { return SListIterator<T>(_M_node->_M_next); }
-    SListIterator<T> end() { return SListIterator<T>(_M_node); }
-    SListIterator<T> erase(SListIterator<T> position);
-};
-
-const CThing* __fastcall ListItem_s8(const void* pointer);   // stand-in: CIntelligentPointer<>::GetPItem on the node's value
-#pragma auto_inline(off)
-template <class It, class T> __declspec(noinline) It __fastcall find(It first, It last, const T& value)
-{
-    while (first != last && ListItem_s8(&first._M_node->_M_data) != value)
-        first._M_node = first._M_node->_M_next;
-    return first;
-}
-#pragma auto_inline(on)
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
 class CTCVillage { public:
     void*                                 __vftable;          // +0x00
     unsigned char                         _pad_0x04[0x24];
-    SList<CIntelligentPointer<CThingBuilding> >   VillageBuildings;   // +0x28
-    SList<CIntelligentPointer<CThingAICreature> > VillagePeople;      // +0x2c
-    SList<CIntelligentPointer<CThing> >           VillageTorches;     // +0x30
-    SList<CIntelligentPointer<CThing> >           VillageHorns;       // +0x34
-    SList<CIntelligentPointer<CThing> >           VillageGates;       // +0x38
-    SList<CIntelligentPointer<CThingObject> >     VillageCrops;       // +0x3c
-    SList<CIntelligentPointer<CThing> >           VillageCages;       // +0x40
-    SList<CIntelligentPointer<CThing> >           VillageCampfires;   // +0x44
-    SList<CIntelligentPointer<CThingTrackNode> >  VillagePatrols;     // +0x48
+    std::list<CIntelligentPointer<CThingBuilding> >   VillageBuildings;   // +0x28
+    std::list<CIntelligentPointer<CThingAICreature> > VillagePeople;      // +0x2c
+    std::list<CIntelligentPointer<CThing> >           VillageTorches;     // +0x30
+    std::list<CIntelligentPointer<CThing> >           VillageHorns;       // +0x34
+    std::list<CIntelligentPointer<CThing> >           VillageGates;       // +0x38
+    std::list<CIntelligentPointer<CThingObject> >     VillageCrops;       // +0x3c
+    std::list<CIntelligentPointer<CThing> >           VillageCages;       // +0x40
+    std::list<CIntelligentPointer<CThing> >           VillageCampfires;   // +0x44
+    std::list<CIntelligentPointer<CThingTrackNode> >  VillagePatrols;     // +0x48
     unsigned char                         _pad_0x4c[0x24];
-    SList<CIntelligentPointer<CThingMarker> >     VillageMarkers;     // +0x70
+    std::list<CIntelligentPointer<CThingMarker> >     VillageMarkers;     // +0x70
     private: void RemoveThingFromAllTasks(const CThing& thing); public:              // 0x00659EA9
     void RemoveVillageMember(const CThing& thing);
 };
@@ -85,44 +62,47 @@ void CTCVillage::RemoveVillageMember(const CThing& thing)
 {
     RemoveThingFromAllTasks(thing);
     {
-        SListIterator<CIntelligentPointer<CThingAICreature> > it = find(VillagePeople.begin(), VillagePeople.end(), &thing);
+        std::list<CIntelligentPointer<CThingAICreature> >::iterator it = std::find(VillagePeople.begin(), VillagePeople.end(), &thing);
         if (it != VillagePeople.end()) {
             VillagePeople.erase(it);
             return;
         }
     }
     {
-        SListIterator<CIntelligentPointer<CThing> > it = find(VillageTorches.begin(), VillageTorches.end(), &thing);
+        std::list<CIntelligentPointer<CThing> >::iterator it = std::find(VillageTorches.begin(), VillageTorches.end(), &thing);
         if (it != VillageTorches.end()) {
             VillageTorches.erase(it);
             return;
         }
     }
     {
-        SListIterator<CIntelligentPointer<CThingBuilding> > it = find(VillageBuildings.begin(), VillageBuildings.end(), &thing);
+        std::list<CIntelligentPointer<CThingBuilding> >::iterator it = std::find(VillageBuildings.begin(), VillageBuildings.end(), &thing);
         if (it != VillageBuildings.end()) {
             VillageBuildings.erase(it);
             return;
         }
     }
     {
-        SListIterator<CIntelligentPointer<CThingObject> > it = find(VillageCrops.begin(), VillageCrops.end(), &thing);
+        std::list<CIntelligentPointer<CThingObject> >::iterator it = std::find(VillageCrops.begin(), VillageCrops.end(), &thing);
         if (it != VillageCrops.end()) {
             VillageCrops.erase(it);
             return;
         }
     }
     {
-        SListIterator<CIntelligentPointer<CThingTrackNode> > it = find(VillagePatrols.begin(), VillagePatrols.end(), &thing);
+        std::list<CIntelligentPointer<CThingTrackNode> >::iterator it = std::find(VillagePatrols.begin(), VillagePatrols.end(), &thing);
         if (it != VillagePatrols.end()) {
             VillagePatrols.erase(it);
             return;
         }
     }
     {
-        SListIterator<CIntelligentPointer<CThingMarker> > it = find(VillageMarkers.begin(), VillageMarkers.end(), &thing);
+        std::list<CIntelligentPointer<CThingMarker> >::iterator it = std::find(VillageMarkers.begin(), VillageMarkers.end(), &thing);
         if (it != VillageMarkers.end()) {
             VillageMarkers.erase(it);
         }
     }
 }
+#ifdef _MSC_VER
+#pragma optimize("y", on)                                // copies of inline helpers without a frame, as Fable.exe has them
+#endif

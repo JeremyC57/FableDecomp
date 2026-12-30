@@ -7,6 +7,7 @@ struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
 class CWorld;
 struct CThingPhysics_Retail;
+class CThing;
 struct CThing_Retail {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
@@ -71,10 +72,9 @@ struct CRegion_Retail {
     unsigned char _pad[0x18];
     unsigned char m_name[4];                       // +0x18 (a CCharString)
 };
-struct CThingManager_Retail {
-    CThing_Retail* GetThingWithUID(__int64 uid);   // 0x0051ED80 (the label "CStopWatch::GetTicks" is propagated)
-    void OnThingKill(CThing_Retail* thing);        // 0x00520C80
-};
+#define FABLE_RETAIL_CTHINGMANAGER_ONTHINGKILL_ONE
+#define FABLE_RETAIL_CCLASSFACTORY
+#include "engine/CThingManager.h"
 struct CWorldMap_Retail {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009();
@@ -96,15 +96,15 @@ struct CEnvironment_Retail {
 };
 enum EOpinionAttitudeType { OPINION_ATTITUDE_NONE = 0 };
 struct COpinionReactionManager_Retail {
-    EOpinionAttitudeType GetOpinionAttitudeToPlayer(CThing_Retail* thing);   // 0x00701840
+    EOpinionAttitudeType GetOpinionAttitudeToPlayer(CThing* thing);   // 0x00701840
 };
 struct CScriptConversationManager_Retail {
-    long MakeNewConversation(CThing_Retail* thing, bool a, bool b);   // 0x006E61A0
-    void AddPersonToConversation(long conversation, CThing_Retail* thing);   // 0x006E5800
+    long MakeNewConversation(CThing* thing, bool a, bool b);   // 0x006E61A0
+    void AddPersonToConversation(long conversation, CThing* thing);   // 0x006E5800
 };
 class CWorld { public:
     virtual void v000(); virtual void v001(); virtual void v002();
-    virtual CThingManager_Retail* GetThingManager();   // slot 3 (+0x0c)
+    virtual CThingManager* GetThingManager();   // slot 3 (+0x0c)
         virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
     virtual CWorldMap_Retail* GetWorldMapForEdit();  // slot 12 (+0x30)
     virtual CWorldMap_Retail* GetWorldMap();         // slot 13 (+0x34)
@@ -119,12 +119,11 @@ class CWorld { public:
 };
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 
 void CGameScriptInterface::SetCreatureNotReload(const CScriptThing& thing) const
 {
     CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
     if (t && !t->m_dead)
-        World->GetThingManager()->OnThingKill(t);
+        World->GetThingManager()->OnThingKill((CThing&)*t);
 }

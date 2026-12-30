@@ -1,0 +1,12 @@
+# leaf ?AddQuestCardEntry@CManager@@QAEXABVCCharString@@0_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SEntryIterator@@QAE@PAUSEntryNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0SEntryIterator@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CEntryNameIs@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??RCEntryNameIs@@QBE_NABUSEntry@@@Z
+NEQ	NEQ	004b99e0	a	strong	82	87	y	y	?insert@CEntryList@@QAE?AUSEntryIterator@@U2@ABUSEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0SEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1SEntry@@QAE@XZ
+NEQ	NEQ	004b91f0	a	pickany	75	91	y	y	??$__find_if@USEntryIterator@@UCEntryNameIs@@@std@@YI?AUSEntryIterator@@U1@0UCEntryNameIs@@ABUinput_iterator_tag@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?push_back@CEntryList@@QAEXABUSEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Contains@CEntryList@@QAE_NABVCCharString@@@Z
