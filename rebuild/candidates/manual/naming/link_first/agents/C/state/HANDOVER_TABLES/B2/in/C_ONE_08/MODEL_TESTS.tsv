@@ -9,7 +9,7 @@ address	test	why
 005bc7a6	rebuild/tests/00/5b/CCategory_SetQuestPersistentFlagForItems_005bc7a6_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
 005bc988	rebuild/tests/00/5b/CCategory_GetHighlightedItem_005bc988_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
 005bcae3	rebuild/tests/00/5b/CTCInventoryBase_GetHighlightedItem_005bcae3_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
-005bf414	rebuild/tests/00/5b/NInventoryCTCInventoryBase_UpdateItemStatsForThing_005bf414_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
+005bf414	rebuild/tests/00/5b/NInventoryCTCInventoryBase_UpdateItemStatsForThing_005bf414_test.cpp	own function unchanged, classes replaced; 6 copies without a home, none called by the row
 005bf4ed	rebuild/tests/00/5b/NInventoryCTCInventoryBase_OnItemReturnedToInventory_005bf4ed_test.cpp	names only: the object is HEAD's byte for byte, only symbol names differ; the test holds its own copy of the function
 005bf97d	rebuild/tests/00/5b/CCategory_GetAllNonEmptyInventoryItemsInCategory_005bf97d_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
 005bfa44	rebuild/tests/00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
@@ -22,8 +22,6 @@ address	test	why
 005e1310	rebuild/tests/00/5e/std_Pushheap_005e1310_test.cpp	own function unchanged, classes replaced; 7 copies without a home, none called by the row
 005e19d0	rebuild/tests/00/5e/STL_unguardedpartition_005e19d0_test.cpp	own function unchanged, classes replaced; 4 copies without a home, none called by the row
 005e1e60	rebuild/tests/00/5e/CRetailVectorpairDefPointer_erase_005e1e60_test.cpp	own function unchanged, classes replaced; 13 copies without a home, none called by the row
-005e3170	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateMemory_005e3170_test.cpp	own function unchanged, classes replaced; 15 copies without a home, none called by the row
-005e3920	rebuild/tests/00/5e/CArraystdpairunsignedlongCAnimationEntry_DeallocateUnusedMemory_005e3920_test.cpp	own function unchanged, classes replaced; 22 copies without a home, none called by the row
 005e3d70	rebuild/tests/00/5e/CTCVillage_OnInitialActivate_005e3d70_test.cpp	own function unchanged, classes replaced; 2 copies without a home, none called by the row
 005f823b	rebuild/tests/00/5f/unattributed_ForwardCForwarder005f823b_005f823b_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row
 005f8250	rebuild/tests/00/5f/unattributed_ForwardCForwarder005f8250_005f8250_test.cpp	own function unchanged, classes replaced; 3 copies without a home, none called by the row

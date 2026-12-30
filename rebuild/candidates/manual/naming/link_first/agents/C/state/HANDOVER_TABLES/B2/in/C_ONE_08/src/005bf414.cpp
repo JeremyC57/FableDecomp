@@ -4,8 +4,8 @@
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- HasTC + the ternary GetTC model into a zero-initialised local: both arms load the component straight into ecx
 // Names (NF95, 2026-11-19, queue q11241): the 0x005D91F0 callee respelled from the made-up GetCategoryIdentifier to the PDB
-//   ?GetInventoryCategory@CTCInventoryItem@@QBEJXZ (the landed self row's leaf). A header port (work/005bf414_headerport_differ103v110.cpp)
-//   gets every relocation right but differs in register choice (this spilled to [ebp-4] in retail); the row keeps its local models.
+//   ?GetInventoryCategory@CTCInventoryItem@@QBEJXZ (the landed self row's leaf). The class is the shared header's. find_if and __find_if need their
+//   bodies in sight: with find_if declared only, the compiler keeps `this` in another register (retail spills it to [ebp-4]).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF414, length 110 bytes. Frame-pointer size TU: optimize("s", on).
 // Ego_r.pdb: ?UpdateItemStatsForThing@CTCInventoryBase@NInventory@@IAEXABVCThing@@@Z (catalog label "CTCInventoryStats::
 // BuildRenownString" is propagated; the body reads CTCInventoryBase's Categories at +0x20).
@@ -28,11 +28,12 @@
 #define FABLE_RETAIL_CCATEGORY_ITEMQUERIES
 #define FABLE_RETAIL_CCATEGORY_UPDATEITEMSTATSFORTHING
 #define FABLE_RETAIL_STLP_FIND_IF_INPUT
-#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
+#define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS_BODY
 #include "engine/CVectorMap.h"
 class CThing;
 #include "engine/CCategory.h"                                // CCategory, CIsInventoryCategory
-#include "stlport/fable_algorithm.h"                         // std::find_if 0x005C08D3, declared only
+#include "stlport/fable_algorithm.h"                         // std::find_if 0x005C08D3, which calls __find_if 0x005C06C3; both with their bodies
 class CTCBase;
 #include "engine/ETCInterfaceType.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
@@ -65,6 +66,5 @@ void NInventory::CTCInventoryBase::UpdateItemStatsForThing(const CThing& thing)
     if (const_cast<CThing&>(thing).HasTC(0x1A))
         item = const_cast<CThing&>(thing).GetTC<CTCInventoryItem>(0x1A);
     long ident = item->GetInventoryCategory();
-    // begin and end of Categories, read in place: with the begin() / end() calls the compiler keeps `this` in another register
-    std::find_if(reinterpret_cast<NInventory::CCategory**>(&Categories)[0], reinterpret_cast<NInventory::CCategory**>(&Categories)[1], NInventory::CIsInventoryCategory(ident))->UpdateItemStatsForThing(thing);
+    std::find_if(Categories.begin(), Categories.end(), NInventory::CIsInventoryCategory(ident))->UpdateItemStatsForThing(thing);
 }
