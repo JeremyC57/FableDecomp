@@ -1,0 +1,7 @@
+# leaf ?HasBankSegments@@YA_NPAVCSegmentFile@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L321
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L323
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?HasBankSegments@@YA_NPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	strong	121	-	n	n	?ReadBankStandIn@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L343
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?ReadBankStandIn@@YAJPAVCSegmentFile@@@Z

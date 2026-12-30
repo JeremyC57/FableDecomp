@@ -1,0 +1,7 @@
+# leaf ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CAudioFormat@@QAE@XZ
+EQ	EQ	00c135e0	b,c	pickany	30	30	n	n	??_GCStreamBuffer@@QAEPAXI@Z
+EQ	EQ	00c13600	b,c	pickany	30	30	n	n	??_GCPooledResource@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3390
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3391
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z

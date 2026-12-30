@@ -1,0 +1,6 @@
+Copies that nothing in their row's object refers to and that stand there at HEAD with the same bytes (owner's decision of 2026-12-23, "Allow unused copies"). One line per row; the home has 39 bytes. Open work of HEAD, not of this kit.
+- home 0x0057F5E1 ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ: 0x00682810, 47 bytes
+- home 0x0057F5E1 ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ: 0x00685BC0, 47 bytes
+- home 0x0057F5E1 ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ: 0x006860C0, 47 bytes
+- home 0x0057F5E1 ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ: 0x00985A60, 47 bytes
+- home 0x0057F5E1 ?clear@?$_List_base@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@QAEXXZ: 0x00986510, 47 bytes

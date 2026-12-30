@@ -79,6 +79,9 @@ public:
     CString& __fastcall operator<<(long value);              // 0x00C0DF00 ??6CString@@QAIAAV0@J@Z
     CString& __fastcall operator<<(double value);            // 0x00C0DED0 ??6CString@@QAIAAV0@N@Z
 #endif
+#ifdef FABLE_RETAIL_CSTRING_APPEND_UNSIGNED                  // opt-in, declaration only (row 0x00C1A510)
+    CString& __fastcall operator<<(unsigned int value);      // 0x00C0DEF0 ??6CString@@QAIAAV0@I@Z
+#endif
 #ifdef FABLE_RETAIL_CSTRING_ASSIGN_SETAT
     // Opt-in (row 0x00C2E8D0 and its unit; use with FABLE_RETAIL_CSTRING_BUILDERS): MFC strcore.cpp's copy assignment and SetAt, and the checked
     // length. Declarations only: no layout change. FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23 and FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23 declare the length too.

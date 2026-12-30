@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L582 in HEAD, $L857 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z -> ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+LEAFEQ_EH map line used: ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z -> ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+LEAFEQ_EH map line used: ?ov_comment@@YIPAUvorbis_comment@@PAUOggVorbis_File@@H@Z -> @ov_comment@8
+LEAFEQ_EH map line used: ?ov_info@@YIPAUvorbis_info@@PAUOggVorbis_File@@H@Z -> @ov_info@8
+LEAFEQ_EH map line used: ?ov_open@@YIHPAXPAUOggVorbis_File@@PADJ@Z -> @ov_open_callbacks@16
+LEAFEQ_EH map line used: ?ov_seekable@@YIJPAUOggVorbis_File@@@Z -> @ov_seekable@4
+LEAFEQ_EH map line used: __ehhandler$??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z -> __ehhandler$??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 237 bytes, 2 tied and 0 named sections, 73 bytes, 18 relocations, 7 map lines used)

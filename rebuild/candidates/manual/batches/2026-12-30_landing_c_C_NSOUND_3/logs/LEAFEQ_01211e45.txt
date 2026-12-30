@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L3644 in HEAD, $L3666 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CBankDataOwner@@QAE@XZ -> ??1?$PKCAutoDelete@UCBankData@@@@QAE@XZ
+LEAFEQ_EH map line used: ?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ -> ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+LEAFEQ_EH map line used: ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z -> ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+LEAFEQ_EH map line used: __ehhandler$?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z -> __ehhandler$?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 24 in HEAD, 25 in new
+LEAFEQ PASS (--eh: leaf 155 bytes, 2 tied and 0 named sections, 54 bytes, 18 relocations, 4 map lines used)

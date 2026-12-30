@@ -1,0 +1,20 @@
+# leaf ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0SBankRequest@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@PAVCStreamSoundBank@@@Z
+EQ	EQ	00c098f0	a,b,c	pickany	24	24	y	y	??1?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c09920	b,c	pickany	186	186	y	y	?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4743
+EQ	EQ	01210c48	a2	static	10	-	n	y	__ehhandler$?GetChecked@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+EQ	EQ	00c099f0	b,c	pickany	192	192	y	y	?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L4766
+EQ	EQ	01210c68	a2	static	10	-	n	y	__ehhandler$?Release@?$PKCAutoDelete@VCStreamSoundBank@@@@QAEPAVCStreamSoundBank@@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4797
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L4798
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4799
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4800
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L4801
+NOADDR	NOADDR	-	-	static	34	-	n	n	$L4803
+NOADDR	NOADDR	-	-	static	34	-	n	n	$L4805
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z

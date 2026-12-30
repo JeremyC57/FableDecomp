@@ -1,0 +1,139 @@
+// OpenBankFile(owner, path, bank, settings): loads a bank file and shows the log; false when there was an error.
+// Leaf: ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+// Flags: /EHsc /GS
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C17640, 203 bytes.
+// Identity: libpk has no PDB or RTTI, the name is descriptive. Called by CSoundSystem::LoadBank 0x00C08D40.
+// Unit: the whole load chain, one source file in Fable.exe too: 0x00C16CE0, 0x00C16D90, 0x00C16F00, 0x00C17400, 0x00C174A0 and this function. The five are file-local, and the compiler
+//   gives them private conventions that depend on their callers and callees; their rows include this file.
+// Naming (kit C_BANK_CLASS_1, 2026-12-23): the function was OpenBankFile, and its mangled name held the bank's older descriptive class name.
+#define FABLE_RETAIL_CSTRING_APPEND_POINTER
+#define FABLE_RETAIL_BANK_CLASS
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_LIBPK_WORD_MEMBERS
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#include "libpk/CBankProcessor.h"
+#include "libpk/PKCAutoFile.h"
+#include "libpk/PKCAutoDelete.h"
+#include "libpk/CStreamSoundBank.h"
+#if defined(_MSC_VER)
+// RTM selects scalar allocation for POD arrays unless array operators are declared.
+// Native PE imports prove array new[]/delete[]; GNU uses its standard declarations.
+void* __cdecl operator new[](size_t size);
+void __cdecl operator delete[](void* pointer) throw();
+#endif
+static long HasBankSegments(CSegmentFile* file);
+static void __stdcall ReadDeferredBank(CLoadLog* log, void* file, CStreamSoundBank* host, const SBankRequest* request)
+{
+    CSegmentFile reader(file, request->Chunk);
+    if (reader.ErrorCount) {
+        log->AddError() << "There were problems decoding the file segment structure";
+        return;
+    }
+    long version = ReadBankInfoCount(&reader);
+    if (version < 0) {
+        log->AddError() << "Could not extract the version number";
+        return;
+    }
+    if (!HasBankSegments(&reader)) {
+        log->AddError() << "This bank is not a normal LUG!";
+        return;
+    }
+    if (version != 4) {
+        log->AddError() << "Expecting deferred bank version number " << 4L << "... got " << version;
+        return;
+    }
+    if (reader.OpenSegment(CString("LHAudioBankCompData")) < 0) {
+        log->AddError() << "Could not open the composite data segment";
+        return;
+    }
+    fable_u32 compData = reader.GetPosition();
+    if (reader.OpenSegment(CString("LHAudioBankLookupTable")) < 0) {
+        log->AddError() << "Could not open the lookup table";
+        return;
+    }
+    fable_i32 highestPriority;
+    if (reader.Read(&highestPriority, 4) < 4) {
+        log->AddError() << "Could not read the highest priority";
+        return;
+    }
+    fable_u32 count;
+    if (reader.Read(&count, 4) < 4) {
+        log->AddError() << "Could not read the number of samples";
+        return;
+    }
+    if (count == 0)
+        return;
+    SLookupEntry* table = new SLookupEntry[count];
+    if (reader.Read(table, count * sizeof(SLookupEntry)) < (int)(count * sizeof(SLookupEntry))) {
+        delete[] table;
+        log->AddError() << "Could not read in the lookup table";
+        return;
+    }
+    for (unsigned long i = 0; i < count; ++i)
+        host->AddDeferredTrigger(table[i].Key, table[i].Offset + compData, table[i].Length);
+    host->m_highestPriority = highestPriority;
+    host->m_bDeferred = 1;
+    delete[] table;
+}
+
+static long HasBankSegments(CSegmentFile* file)
+{
+    bool missing = file->OpenSegment(CString("LHAudioBankLookupTable")) < 0
+                || file->OpenSegment(CString("LHAudioBankCompData")) < 0;
+    return !missing;
+}
+
+void __fastcall WideToMultiByte(const unsigned short*,char*,int);
+void __fastcall ReadBankData(void*,CBankData*,unsigned long,CLoadLog*);
+// 0x00C17940: the retail trace string "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKSerialiseLoad.h" (0x012B2D0C) names the header template;
+// the landed self row binds ??$PKSerialiseLoad@UCBankData@@@@YIPAUCBankData@@PAUIRemoteSource@@@Z (IRemoteSource has no shared header).
+struct IRemoteSource;
+template <class T> T* __fastcall PKSerialiseLoad(IRemoteSource* source);   // 0x00C17940 (T = CBankData)
+static void __stdcall RunBankProcessor(CStreamSoundBank* bank,CBankData* data,CLoadLog* log,const SBankRequest* settings)
+{
+ CBankProcessor processor(data,bank,log);
+ processor.m_pCriteriaTriggers=reinterpret_cast<CNamedSet*>(settings->CriteriaTriggers);
+ processor.m_pNumberTriggers=settings->NumberTriggers;
+ processor.m_bSampleNameTriggers=settings->SampleNameTriggers;
+ processor.m_bNamedTriggers=settings->NamedTriggers;
+ processor.m_option76=settings->Option76;
+ processor.m_option74=settings->Option74;
+ processor.m_option75=settings->Option75;
+ if(settings->EnableBothExtra){processor.m_option77=true;processor.m_option78=true;}
+ processor.Load();
+}
+static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,CLoadLog* log,CStreamSoundBank* bank)
+{
+ CBankData data;
+ ReadBankData(file,&data,settings->Chunk,log);
+ if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
+}
+static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CStreamSoundBank* bank,const SBankRequest* settings)
+{
+ PKCAutoDelete<CBankData> data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
+ if(data.IsNull()){log->AddError()<<"Could not load from file";return;}
+ CBankData* checked=data.GetChecked();   // named: retail calls GetChecked before it pushes the log (0x00C17400)
+ RunBankProcessor(bank,checked,log,settings);
+}
+static void __stdcall LoadBankByFormat(PKCFileManager* owner,CLoadLog* log,CStreamSoundBank* bank,const unsigned short* path,const SBankRequest* settings)
+{
+ PKCAutoFile file(owner->Open(path));
+ if(!file.m_pFile){log->AddError()<<"Could not open "<<path;return;}        // retail's own slip: the operator for pointers takes the path, the message shows an address
+ char name[256];WideToMultiByte(path,name,256);
+ CString filename(name);CString extension=filename.Right(4);
+ if(extension.CompareNoCase(".lug")==0)ProcessBankEntry(settings,file.GetChecked(),log,bank);
+ else if(extension.CompareNoCase(".lut")==0)ReadDeferredBank(log,file.GetChecked(),bank,settings);
+ else if(extension.CompareNoCase(".met")==0)ReadMetadataBank(log,file.GetChecked(),bank,settings);
+ else log->AddError()<<"This bank is not a recognised format (.lug, .lut, .met)";
+}
+bool __fastcall OpenBankFile(PKCFileManager* owner,const unsigned short* path,CStreamSoundBank* bank,const SBankRequest* settings)
+{
+ CLoadLog log;
+ LoadBankByFormat(owner,&log,bank,path,settings);
+ char name[256];WideToMultiByte(path,name,256);
+ log.SetSourceName(name);
+ if(!log.IsOk())return false;
+ return true;
+}

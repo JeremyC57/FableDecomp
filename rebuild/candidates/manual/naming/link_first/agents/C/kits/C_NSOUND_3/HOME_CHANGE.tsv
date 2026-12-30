@@ -1,0 +1,2 @@
+address	from	to	rule
+00c17740	NODUPLICATES	ANY	member of the class template PKCAutoDelete: its trace text names libpk\PKCAutoDelete.h line 32; its callers 0x00C17400 and 0x00C17940 call it as a member of the template; libpk has no PDB

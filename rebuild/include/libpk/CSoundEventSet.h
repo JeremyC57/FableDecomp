@@ -359,6 +359,11 @@ struct CSoundEventSet:public PKCTRList<CPooledResource> {
 #endif // FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
  PKCHandleBasedMemoryPool Pool;
  long AllocateHandle(CSoundEventManager*,long,long);
+#ifdef FABLE_RETAIL_CSOUNDEVENTSET_PLAYER_POOL
+ // Opt-in, declarations only (row 0x00C10C90 CSoundEventManager::GetPhysicalPlayer): a free physical player from the pool at +0x1F8, and the busy one below a priority from the list at +0x228.
+ void* GetFreeSlot();                                                // 0x00C21E50
+ struct CSoundEventEntry* FindEntry(unsigned long key);              // 0x00C21EB0
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTSET_FINDWITHFIELD
  // NF63 (round 7, rows 0x00C12460 / 0x00C12520): the keyed finds the manager's StopEventsWithField10 / StopEventsWithField24 repeat
  // until null (each builds a key visitor, vtable 0x012B3848 at 0x00C21FA0, and runs it through slot 10 ForEach); descriptive names

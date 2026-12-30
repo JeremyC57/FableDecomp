@@ -1,0 +1,6 @@
+# leaf ??_GCOggVorbisStream@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c73e60	b,c	pickany	7	7	n	n	??1IAudioStream@@UAE@XZ
+EQ	EQ	00c73e70	b,c	pickany	31	31	n	n	??_GIAudioStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IAudioStream@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?Create_COggVorbisStream@@YAPAVCOggVorbisStream@@PAXABUSStreamSegment@@@Z

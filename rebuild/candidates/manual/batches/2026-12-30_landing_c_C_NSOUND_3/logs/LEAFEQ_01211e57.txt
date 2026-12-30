@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L3696 in HEAD, $L3721 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z -> ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+LEAFEQ_EH map line used: __ehhandler$?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z -> __ehhandler$?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 22 in HEAD, 23 in new
+LEAFEQ PASS (--eh: leaf 406 bytes, 2 tied and 0 named sections, 95 bytes, 41 relocations, 2 map lines used)

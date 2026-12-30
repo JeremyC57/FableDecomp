@@ -1,0 +1,12 @@
+00c0a6b0	??0?$PKCTRList@VCStreamSoundBank@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c0a6b0	??0?$PKCTRUnkeyedList@VCStreamSoundBank@@@@QAE@PAVPKCContainer_00c17b70@@@Z	listed: unbooked, unreached
+00c0a6b0	??0CSystem@LHA@@QAE@XZ	listed: unbooked, unreached
+00c0a6b0	??0CTypedListBase@@QAE@XZ	listed: unbooked, unreached
+00c0a6b0	??1CTypedListBase@@UAE@XZ	listed: unbooked, unreached
+00c12300,012116c5	?GetAllocatedSize@PKCHandleBasedMemoryPool@@QBEJXZ	listed: unbooked, unreached
+00c12300,00c12880,012116c5,0121175d	?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z	listed: unbooked, unreached
+00c12300,00c12880,012116c5,0121175d	?GetNumEvents@CSoundEventManager@@QAEKXZ	listed: unbooked, unreached
+00c16ce0,00c16d90,00c16f00,00c17400,00c174a0,00c17640,01211dac,01211dc1,01211de8,01211df3,01211dfe,01211e45,01211e57,01211e62,01211e6d,01211e82	??0?$PKCAutoDelete@UCBankData@@@@QAE@PAUCBankData@@@Z	listed: unbooked, unreached
+00c16ce0,00c16d90,00c16f00,00c17400,00c174a0,00c17640,01211dac,01211dc1,01211de8,01211df3,01211dfe,01211e45,01211e57,01211e62,01211e6d,01211e82	?IsNull@?$PKCAutoDelete@UCBankData@@@@QBE_NXZ	listed: unbooked, unreached
+00c17740,00c1a510,00c1ac40,00c1b720,00c312c0,01211ea0,01212313,0121231b,01212323,0121232b,01212333,0121238e,01212396,012123a1,012123a9,012123b4,012123bf,01214090,0121409b	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c267e0,01213280,01213288	??0CAudioFormat@@QAE@XZ	listed: unbooked, unreached

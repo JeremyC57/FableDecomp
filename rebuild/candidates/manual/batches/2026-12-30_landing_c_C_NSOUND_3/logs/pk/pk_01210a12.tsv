@@ -1,0 +1,3 @@
+# leaf ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L5214
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z

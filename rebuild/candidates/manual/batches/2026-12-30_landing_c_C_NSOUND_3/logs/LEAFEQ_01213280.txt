@@ -1,0 +1,14 @@
+LEAFEQ_EH funclet: label $L549 in HEAD, $L3390 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z -> ?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z
+LEAFEQ_EH map line used: ?CreateDriver@CStreamSoundBank@@QAEPAVCSoundDriver@@PAVCSoundSample@@PBVCSoundPlayParameters@@@Z -> ?CreateDriver@CStreamSoundBank@@QAEPAUCDriver@@PAUCSample@@ABUCSoundPlayParameters@@@Z
+LEAFEQ_EH map line used: ?CreateSample@CStreamSoundBank@@QAEPAVCSoundSample@@PAUSSampleFormat@@JJJ@Z -> ?CreateBufferedSample@CStreamSoundBank@@QAEPAUCSample@@PBUCAudioFormat@@KJJ@Z
+LEAFEQ_EH map line used: ?FillPlayParameters@CSampleHeader@@QAEJPAVCSoundPlayParameters@@@Z -> ?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z
+LEAFEQ_EH map line used: ?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z -> ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
+LEAFEQ_EH map line used: ?GetFormat@CSampleHeader@@QAEJPAUSSampleFormat@@K@Z -> ?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z
+LEAFEQ_EH map line used: ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z -> ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+LEAFEQ_EH map line used: ?Release@CPooledResource@@QAEXPAVCPooledResourceManager@@@Z -> ?Release@CPooledResource@@QAEXPAUCSoundEventManager@@@Z
+LEAFEQ_EH map line used: ?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z -> ?Release@CStreamBuffer@@QAEXPAUCSoundEventManager@@@Z
+LEAFEQ_EH map line used: ?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z -> ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@PAUCDriver@@JPBUCPKVoiceParams@@PAJ@Z
+LEAFEQ_EH map line used: __ehhandler$?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z -> __ehhandler$?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 577 bytes, 2 tied and 0 named sections, 73 bytes, 35 relocations, 11 map lines used)

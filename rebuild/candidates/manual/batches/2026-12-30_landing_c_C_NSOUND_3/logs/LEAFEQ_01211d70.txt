@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L322 in HEAD, $L866 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?HasBankSegments@@YA_NPAVCSegmentFile@@@Z -> ?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+LEAFEQ_EH map line used: __ehhandler$?HasBankSegments@@YA_NPAVCSegmentFile@@@Z -> __ehhandler$?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 203 bytes, 2 tied and 0 named sections, 104 bytes, 19 relocations, 2 map lines used)

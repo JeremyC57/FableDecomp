@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+static char g_dirt; static void Fill() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; }   // the stack below the call is filled with 0x5A: a start value that the function does not store is noticed
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #define FABLE_RETAIL_PKCBINARYDATAWRITERSTREAM
 #include "libpk/CSoundSystem.h"
@@ -141,9 +143,9 @@ int main()
         made=0;
         result=(i%3==1);
         fileName[0]=(unsigned short)(i+1);
-        owner.Loader=reinterpret_cast<CProcessor_00c09110*>(&owner);
+        owner.Loader=reinterpret_cast<PKCFileManager*>(&owner);
         owner.Capacity=i*1664525u+1013904223u;
-        assert(api->ExtractMetaData(fileName,output)==result && made==2);
+        assert((Fill(), api)->ExtractMetaData(fileName,output)==result && made==2);
         assert(!entered);
     }
     puts("00c09110_TEST PASS 4096");

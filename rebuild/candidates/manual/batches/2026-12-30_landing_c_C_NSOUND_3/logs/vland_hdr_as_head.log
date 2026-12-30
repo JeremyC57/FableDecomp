@@ -1,0 +1,179 @@
+addr       parity           behav  name
+00c08ae0   RELOCATION_MATCH PASS   WaitForMusic
+00c10c90   RELOCATION_MATCH PASS   GetPhysicalPlayer
+00c12880   WARN RELOC_NAME: ?UpdateReverb@CSoundEventManager@@QAEXXZ -> 00c12040 labelled 'CV_BordelloScript::HeroWorksInBrothel'
+00c12880   RELOCATION_MATCH PASS   Update
+00c15ea0   RELOCATION_MATCH PASS   SetRotationAngle_00c15ea0
+00c1a510   RELOCATION_MATCH PASS   OpenFile
+00c20950   RELOCATION_MATCH PASS   WaitForPhysicalPlayer
+00c20b00   RELOCATION_MATCH PASS   PlayVirtual
+00c21780   RELOCATION_MATCH PASS   Play
+00c26410   RELOCATION_MATCH PASS   AddUsers
+00c271f0   WARN RELOC_NAME: _CODA_3DSourceCreate@4 -> 00c33dc0 labelled '_global::AudioSystem_SetModeFlags'
+00c271f0   WARN RELOC_NAME: _CODA_2DSourceCreate@4 -> 00c35ec0 labelled '_global::AudioSystem_SetOutputFlags'
+00c271f0   WARN RELOC_NAME: ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z -> 00c21e90 labelled 'NScript::CIsThingAlive::operator()'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourceRangeCallback@12 -> 00c33f20 labelled '_global::SetRangeOnAcceptingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePropertyFCUnlessAccepted@8 -> 00c35f20 labelled '_global::Enable2DSceneRenderingOnRejectingObject'
+00c271f0   WARN RELOC_NAME: _CODA_SetSourcePitch@8 -> 00c35b10 labelled '_global::New_c35b10'
+00c271f0   WARN RELOC_NAME: _CODA_SourceSetBuffer@8 -> 00c35990 labelled '_global::AudioObject_SetSource'
+00c271f0   RELOCATION_MATCH PASS   Play
+00c2d910   MATCH            PASS   GetLoopEnd
+00c4b300   RELOCATION_MATCH PASS   PKCBufferedReader
+00c88870   RELOCATION_MATCH PASS   `scalar deleting destructor'
+01210b48   RELOCATION_MATCH PASS   Unwind@01210b48
+01211c18   RELOCATION_MATCH PASS   Unwind@01211c18
+01211d70   RELOCATION_MATCH PASS   Unwind@01211d70
+01212313   RELOCATION_MATCH PASS   Unwind@01212313
+0121232b   RELOCATION_MATCH PASS   Unwind@0121232b
+01212396   RELOCATION_MATCH PASS   Unwind@01212396
+012123b4   RELOCATION_MATCH PASS   Unwind@012123b4
+01213280   RELOCATION_MATCH PASS   Unwind@01213280
+01214090   RELOCATION_MATCH PASS   Unwind@01214090
+01215dbb   RELOCATION_MATCH PASS   Unwind@01215dbb
+01215de3   RELOCATION_MATCH PASS   Unwind@01215de3
+01215dfe   RELOCATION_MATCH PASS   Unwind@01215dfe
+01216848   RELOCATION_MATCH PASS   Unwind@01216848
+
+WINS: 26
+  00c08ae0 RELOCATION_MATCH CSoundSystem::?WaitForMusic@CSoundSystem@@QAEXXZ
+  00c10c90 RELOCATION_MATCH CSoundEventManager::?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z
+  00c12880 RELOCATION_MATCH CSoundEventManager::?Update@CSoundEventManager@@QAEXXZ
+  00c15ea0 RELOCATION_MATCH _unattributed::?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+  00c1a510 RELOCATION_MATCH PKCDefaultFileManager::?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+  00c20950 RELOCATION_MATCH CSoundEvent::?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+  00c20b00 RELOCATION_MATCH CSoundEvent::?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+  00c21780 RELOCATION_MATCH CSoundEvent::?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+  00c26410 RELOCATION_MATCH CStreamBuffer::?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z
+  00c271f0 RELOCATION_MATCH CPhysicalPlayer::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z
+  00c2d910 MATCH CAudioFormat::?GetLoopEnd@CAudioFormat@@QBEKXZ
+  00c4b300 RELOCATION_MATCH PKCBufferedReader::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  00c88870 RELOCATION_MATCH COggVorbisStream::??_GCOggVorbisStream@@UAEPAXI@Z
+  01210b48 RELOCATION_MATCH _global::?Update@CSoundSystem@@QAEXXZ
+  01211c18 RELOCATION_MATCH _global::Unwind@01211c18
+  01211d70 RELOCATION_MATCH _global::?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+  01212313 RELOCATION_MATCH _global::Unwind@01212313
+  0121232b RELOCATION_MATCH _global::Unwind@0121232b
+  01212396 RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  012123b4 RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  01213280 RELOCATION_MATCH _global::Unwind@01213280
+  01214090 RELOCATION_MATCH _global::?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+  01215dbb RELOCATION_MATCH _global::??1PKCBufferedReader@@QAE@XZ
+  01215de3 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01215dfe RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01216848 RELOCATION_MATCH _global::??1COggVorbisStream@@UAE@XZ
+addr       parity           behav  name
+00c091f0   WARN RELOC_NAME: ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ -> 00c091a0 labelled '_unattributed::OnActivate_00c091a0'
+00c091f0   RELOCATION_MATCH PASS   Update
+00c11cb0   RELOCATION_MATCH PASS   UpdateItems
+00c15c70   WARN SHARED_HEADER_AVAILABLE CInstanceManager (libpk/CInstanceManager.h)
+00c15c70   RELOCATION_MATCH PASS   Update_00c15c70
+00c16c10   RELOCATION_MATCH PASS   HasBankSegments
+00c1ac40   RELOCATION_MATCH PASS   PKCDefaultFileManager
+00c209c0   RELOCATION_MATCH PASS   StopWaitingForPhysicalPlayer
+00c20b50   WARN RELOC_NAME: ?Detach@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z -> 00c27a60 labelled '_global::CTCInventory_ProcessItemAddHelper'
+00c20b50   RELOCATION_MATCH PASS   StopPhysical
+00c22080   WARN RELOC_NAME: ?Covers@CStreamBuffer@@QAE_NJ@Z -> 00c26280 labelled 'CWorld::DrawGetEnvironment'
+00c22080   RELOCATION_MATCH PASS   HandleFailedAllocation
+00c26480   RELOCATION_MATCH PASS   RemoveUsers
+00c2d7b0   MATCH            PASS   CheckPlayable
+00c312c0   RELOCATION_MATCH PASS   CreateEntry
+00c885c0   RELOCATION_MATCH PASS   ~COggVorbisStream
+00c1b720   RELOCATION_MATCH PASS   Insert
+01211731   RELOCATION_MATCH PASS   Unwind@01211731
+01211c3c   RELOCATION_MATCH PASS   Unwind@01211c3c
+01211d89   RELOCATION_MATCH PASS   Unwind@01211d89
+0121231b   RELOCATION_MATCH PASS   Unwind@0121231b
+01212333   RELOCATION_MATCH PASS   Unwind@01212333
+012123a1   RELOCATION_MATCH PASS   Unwind@012123a1
+012123bf   RELOCATION_MATCH PASS   Unwind@012123bf
+01213288   RELOCATION_MATCH PASS   Unwind@01213288
+0121409b   RELOCATION_MATCH PASS   Unwind@0121409b
+01215dc6   RELOCATION_MATCH PASS   Unwind@01215dc6
+01215dee   RELOCATION_MATCH PASS   Unwind@01215dee
+01215e06   RELOCATION_MATCH PASS   Unwind@01215e06
+0121685d   RELOCATION_MATCH PASS   Unwind@0121685d
+
+WINS: 26
+  00c091f0 RELOCATION_MATCH CSoundSystem::?Update@CSoundSystem@@QAEXXZ
+  00c11cb0 RELOCATION_MATCH CSoundEventManager::?UpdateItems@CSoundEventManager@@QAEXXZ
+  00c15c70 RELOCATION_MATCH _unattributed::?Update@CSoundPlayer@@QAEXXZ
+  00c16c10 RELOCATION_MATCH _global::?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+  00c1ac40 RELOCATION_MATCH PKCDefaultFileManager::??0PKCDefaultFileManager@@QAE@K@Z
+  00c209c0 RELOCATION_MATCH CSoundEvent::?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+  00c20b50 RELOCATION_MATCH CSoundEvent::?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+  00c22080 RELOCATION_MATCH CPanelFailedAllocationHandler::?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+  00c26480 RELOCATION_MATCH CStreamBuffer::?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z
+  00c2d7b0 MATCH CAudioFormat::?CheckPlayable@CAudioFormat@@QAEJXZ
+  00c312c0 RELOCATION_MATCH CWaveEntryMap::?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+  00c885c0 RELOCATION_MATCH COggVorbisStream::??1COggVorbisStream@@UAE@XZ
+  00c1b720 RELOCATION_MATCH PKCTRRedblackMap::?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z
+  01211731 RELOCATION_MATCH _global::Unwind@01211731
+  01211c3c RELOCATION_MATCH _global::?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+  01211d89 RELOCATION_MATCH _global::?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+  0121231b RELOCATION_MATCH _global::Unwind@0121231b
+  01212333 RELOCATION_MATCH _global::Unwind@01212333
+  012123a1 RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  012123bf RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  01213288 RELOCATION_MATCH _global::Unwind@01213288
+  0121409b RELOCATION_MATCH _global::?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+  01215dc6 RELOCATION_MATCH _global::??1PKCBufferedReader@@QAE@XZ
+  01215dee RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01215e06 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  0121685d RELOCATION_MATCH _global::??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+addr       parity           behav  name
+00c0a6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c12720   RELOCATION_MATCH PASS   TraceEvents
+00c15d50   WARN STANDIN_LEAF ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z (catalog _global::Combat_CalculateHitRatio; names another function)
+00c15d50   RELOCATION_MATCH PASS   Combat_CalculateHitRatio
+00c17740   RELOCATION_MATCH PASS   GetChecked
+00c20880   RELOCATION_MATCH PASS   WaitForMemory
+00c20a20   RELOCATION_MATCH PASS   PlayPhysical
+00c20ce0   RELOCATION_MATCH PASS   SetPriority
+00c26090   WARN RELOC_NAME: ?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z -> 00c347b0 labelled '_global::Fastcall_WADSegmentDecompress'
+00c26090   RELOCATION_MATCH PASS   FinishLoading
+00c267e0   RELOCATION_MATCH PASS   Process
+00c2d8e0   MATCH            PASS   HasLoop
+00c4b270   RELOCATION_MATCH PASS   ~PKCBufferedReader
+00c88780   RELOCATION_MATCH PASS   COggVorbisStream
+01210a48   RELOCATION_MATCH PASS   Unwind@01210a48
+0121175d   RELOCATION_MATCH PASS   Unwind@0121175d
+01211c60   RELOCATION_MATCH PASS   Unwind@01211c60
+01211ea0   RELOCATION_MATCH PASS   Unwind@01211ea0
+01212323   RELOCATION_MATCH PASS   Unwind@01212323
+0121238e   RELOCATION_MATCH PASS   Unwind@0121238e
+012123a9   RELOCATION_MATCH PASS   Unwind@012123a9
+01212a43   RELOCATION_MATCH PASS   Unwind@01212a43
+012133c0   RELOCATION_MATCH PASS   Unwind@012133c0
+01215db0   RELOCATION_MATCH PASS   Unwind@01215db0
+01215dd8   RELOCATION_MATCH PASS   Unwind@01215dd8
+01215df6   RELOCATION_MATCH PASS   Unwind@01215df6
+01216840   RELOCATION_MATCH PASS   Unwind@01216840
+01216865   RELOCATION_MATCH PASS   Unwind@01216865
+
+WINS: 26
+  00c0a6b0 RELOCATION_MATCH CSoundSystem::??_GCSoundSystem@@UAEPAXI@Z
+  00c12720 RELOCATION_MATCH CSoundEventManager::?TraceEvents@CSoundEventManager@@QAEXXZ
+  00c15d50 RELOCATION_MATCH _unattributed::?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+  00c17740 RELOCATION_MATCH PKCAutoDelete<CBankData>::?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+  00c20880 RELOCATION_MATCH CSoundEvent::?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+  00c20a20 RELOCATION_MATCH CSoundEvent::?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhysicalPlayer@@@Z
+  00c20ce0 RELOCATION_MATCH CSoundEvent::?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z
+  00c26090 RELOCATION_MATCH CStreamBuffer::?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
+  00c267e0 RELOCATION_MATCH CStreamLoadHandler::?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+  00c2d8e0 MATCH CAudioFormat::?HasLoop@CAudioFormat@@QAEJXZ
+  00c4b270 RELOCATION_MATCH PKCBufferedReader::??1PKCBufferedReader@@QAE@XZ
+  00c88780 RELOCATION_MATCH COggVorbisStream::??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01210a48 RELOCATION_MATCH _global::?WaitForMusic@CSoundSystem@@QAEXXZ
+  0121175d RELOCATION_MATCH _global::?Update@CSoundEventManager@@QAEXXZ
+  01211c60 RELOCATION_MATCH _global::?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+  01211ea0 RELOCATION_MATCH _global::?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+  01212323 RELOCATION_MATCH _global::Unwind@01212323
+  0121238e RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  012123a9 RELOCATION_MATCH _global::??0PKCDefaultFileManager@@QAE@K@Z
+  01212a43 RELOCATION_MATCH _global::Unwind@01212a43
+  012133c0 RELOCATION_MATCH _global::?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z
+  01215db0 RELOCATION_MATCH _global::??1PKCBufferedReader@@QAE@XZ
+  01215dd8 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01215df6 RELOCATION_MATCH _global::??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+  01216840 RELOCATION_MATCH _global::??1COggVorbisStream@@UAE@XZ
+  01216865 RELOCATION_MATCH _global::??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z

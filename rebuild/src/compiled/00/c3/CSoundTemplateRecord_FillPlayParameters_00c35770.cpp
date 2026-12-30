@@ -1,4 +1,4 @@
-// CSoundTemplateRecord::FillPlayParameters(CSoundPlayParameters& params) const -- convert a packed sound record (byte volume/pitch/pan, flag bits, frequency) into a play-parameter block through its setters; returns S_OK
+// CSampleHeader::FillPlayParameters(CSoundPlayParameters& params) const -- convert a packed sound record (byte volume/pitch/pan, flag bits, frequency) into a play-parameter block through its setters; returns S_OK
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C35770, 309 bytes (`ret 4`, HRESULT 0). Audio library code: the manifest label
 // "C3DAnimationSequence::InitializeFromChunk" is propagated and wrong (its only caller 0x00C269AF builds the parameter
 // block on the stack with 0x00C1BD10 and tests the result with `jl`); class and setter names here are descriptive.
@@ -16,7 +16,7 @@
 //
 // Body ported onto the shared headers from the Codex pass 33 unit respell/00c35770 (naming pass, 2026-12-14). The comments above are the landed
 // row's; where they speak of local models, stand-ins or helper declarations they describe the pre-port body (the shared headers below supply those now).
-// Leaf: ?FillPlayParameters@CSoundTemplateRecord@@QBEJAAUCSoundPlayParameters@@@Z
+// Leaf: ?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z
 // Flags: /O2 /Oy /W3
 // Descriptive: audio fields follow the existing libpk names and native widths.
 #define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
@@ -25,7 +25,7 @@
 #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
 #include "libpk/CSoundPlayParameterOverride.h"
 
-struct CSoundTemplateRecord {
+struct CSampleHeader {
     unsigned char  _00[8];
     unsigned short Group;                       // +0x08
     unsigned short PitchSendFaders;                          // +0x0a
@@ -47,7 +47,7 @@ struct CSoundTemplateRecord {
     long FillPlayParameters(CSoundPlayParameters& params) const;
 };
 
-long CSoundTemplateRecord::FillPlayParameters(CSoundPlayParameters& params) const
+long CSampleHeader::FillPlayParameters(CSoundPlayParameters& params) const
 {
     params.SetGain((float)Gain * (1.0f / 127.0f));
     params.SetPitch((float)Pitch * 0.01f);

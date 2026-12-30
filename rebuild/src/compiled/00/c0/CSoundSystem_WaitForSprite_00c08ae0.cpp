@@ -1,39 +1,26 @@
-// CSoundSystem::WaitForSprite() -- poll the owner's optional sprite object (+0x60) under the library lock until it reports finished, sleeping 100 ms after every poll
+// CSoundSystem::WaitForMusic() -- asks the music player at +0x60 under the library's lock until it has finished, and sleeps 100 ms after every question
+// Leaf: ?WaitForMusic@CSoundSystem@@QAEXXZ
 // Flags: /EHsc
-// Leaf: ?WaitForSprite@CSoundSystem@@QAEXXZ
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Naming (naming wave 21, DECISIONS_W20_RESOLVED): CAudioOwner -> CSoundSystem, the one class name for vtable 0x012B1E24 (the libpk sound system CreateSoundSystem_00c096e0 0x00C096E0 returns and the landed CSoundManagerLH ctor 0x00A3EF00 drives; descriptive, libpk has no PDB).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C08AE0, 133 bytes (`ret`). Built under /EHsc. Descriptive names (no PDB covers
-//   this library): the manifest's "EventQueue_ProcessBlockParrySuccessesWithTimeout" is propagated. The only caller is
-//   the owner's destructor 0x00C09380 (landed as CCreatureActionHeroJump_00c09380; "Finish"), right after its Stop
-//   (0x00C08A80); the +0x60 object is the sprite the landed SetSlot 0x00C0B380 and Update 0x00C0AF20 refresh.
-// Callees: PKCProtectionInstance::PKCProtectionInstance @ 0x00C0FFC0 / ~PKCProtectionInstance @ 0x00C0FFE0 over the global lock @ 0x0143BB14,
-//   CSprite::IsFinished @ 0x00C15B00, Sleep (IAT 0x0143FE1C, held in edi across the loop).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C08AE0, 133 bytes (`ret`), EH frame (the lock).
+// Name: descriptive (libpk is in no PDB name set and has no RTTI). The only caller, ~CSoundSystem 0x00C09380, comes here right after StopMusic 0x00C08A80.
+//   The object at +0x60 is the music player of table 0x012B2A74.
+// Callees: PKCProtectionInstance 0x00C0FFC0 / 0x00C0FFE0 over the lock 0x0143BB14, CSoundPlayer::IsFinished 0x00C15B00, Sleep (IAT 0x0143FE1C, held in edi).
 // Shape: the lock lives in an inner scope (state 0 while it is alive, -1 before Sleep); the done flag is bl.
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);   // IAT 0x0143FE1C
 
-#include "libpk/PKCProtectionInstance.h"
-extern PKCCriticalSection g_soundSystemLock;       // 0x0143BB14
+#define FABLE_RETAIL_CSOUNDPLAYER_CLASS
+#define FABLE_RETAIL_CSOUNDPLAYER_STOP_ALL
+#include "libpk/CSoundSystemOwner.h"
+extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
-
-struct CSprite {
-    bool IsFinished();                          // 0x00C15B00
-};
-
-struct CSoundSystem {
-    unsigned char _pad00[0x60];
-    CSprite* m_pSprite;                         // +0x60
-    void WaitForSprite();
-};
-
-void CSoundSystem::WaitForSprite()
+void CSoundSystem::WaitForMusic()
 {
     bool done;
     do {
         done = true;
         {
             PKCProtectionInstance lock(&g_soundSystemLock);
-            if (m_pSprite && !m_pSprite->IsFinished())
+            if (Player && !Player->IsFinished())
                 done = false;
         }
         Sleep(100);

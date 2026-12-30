@@ -1,45 +1,30 @@
-// Behaviour test for 00c1c030: CAudioDevice::GetDefaultRate -- under the audio lock, read the library default settings block and return its rate word (+0x60)
-#include <cstdio>
-
-static int g_lockDepth = 0, g_maxDepth = 0, g_settingsCalls = 0;
-struct CScopedLock {
-    CScopedLock(void*) { ++g_lockDepth; if (g_lockDepth > g_maxDepth) g_maxDepth = g_lockDepth; }
-    ~CScopedLock() { --g_lockDepth; }
-};
-static int g_audioLock;
-
-struct CDefaultSettings {
-    unsigned int Words[0x18];
-    unsigned int Rate;
-    unsigned int More[0x0F];
-};
-
-static void GetDefaultSettings(CDefaultSettings* out)
-{
-    ++g_settingsCalls;
-    if (g_lockDepth != 1) return;              // must be called under the lock
-    for (int i = 0; i < 0x18; ++i) out->Words[i] = 0xAAAAAAAAu;
-    out->Rate = 44100;
-    for (int i = 0; i < 0x0F; ++i) out->More[i] = 0x55555555u;
-}
-
-struct CAudioDevice {
-    unsigned int GetDefaultRate()
-    {
-        CScopedLock lock(&g_audioLock);
-        CDefaultSettings settings;
-        GetDefaultSettings(&settings);
-        return settings.Rate;
-    }
-};
-
+// Behaviour test of 0x00C1C030, run on the object of the row: the word at +0x60 of the 0xA0 bytes that CODA_GetCaps fills, asked under the lock
+#define ROW "00c1c030"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
+static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } static void (*Fill)() = FillStack; template <class P> static P Dirty(P p) { Fill(); return p; }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+class PKCCriticalSection { public: PKCCriticalSection(); ~PKCCriticalSection(); long m_words[6]; }; PKCCriticalSection::PKCCriticalSection() { } PKCCriticalSection::~PKCCriticalSection() { }
+class PKCProtectionInstance { public: PKCProtectionInstance(PKCCriticalSection* lock); ~PKCProtectionInstance(); long m_words[2]; };
+PKCCriticalSection g_soundLock; static int g_depth;
+PKCProtectionInstance::PKCProtectionInstance(PKCCriticalSection* lock) { CHECK(lock == &g_soundLock); ++g_depth; m_words[0] = 0x4c4f434b; Step("L"); } PKCProtectionInstance::~PKCProtectionInstance() { CHECK(m_words[0] == 0x4c4f434b); --g_depth; Step("U"); }
+#define UNW(call, order) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(order); } while (0)   // an exception on the way: what lives is destroyed
+class CAudioDevice { public: unsigned long GetDefaultRate(); float GetDefaultRateRatio(); }; static unsigned long g_w[0xa0 / 4]; extern "C" void __stdcall CODA_GetCaps(void* caps) { CHECK(g_depth == 1); Step("c"); memcpy(caps, g_w, sizeof g_w); }
 int main()
 {
-    if (sizeof(CDefaultSettings) != 0xA0) { std::printf("00c1c030_TEST FAIL\n"); return 1; }
-    CAudioDevice d;
-    if (d.GetDefaultRate() != 44100 || g_settingsCalls != 1 || g_lockDepth != 0 || g_maxDepth != 1) {
-        std::printf("00c1c030_TEST FAIL\n"); return 1;
-    }
-    std::printf("00c1c030_TEST PASS\n");
+    for (int i = 0; i < 0xa0 / 4; ++i) g_w[i] = 1000 + i; CHECK(Dirty((CAudioDevice*)0x1234)->GetDefaultRate() == 1024); ORDER("LcU");
+    { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
+    if (g_bad) { printf("00c1c030_TEST FAIL\n"); return 1; }
+    printf("00c1c030_TEST PASS\n");
     return 0;
 }

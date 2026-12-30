@@ -8963,7 +8963,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00c4b270	00c3aac0	??1PKCBufferedReader@@QAE@XZ	not decided	False
 00c74f60	00c754a0	??0CFloatAllpassSection@@QAE@XZ	not decided	False
 00c75410	00c754a0	??0CFloatDiffuser@@QAE@XZ	not decided	False
-00c88780	00c88870	??0COggVorbisStream@@QAE@PAXABUSStreamSegment@@@Z	not decided	False
 00cd3699	00e3e720	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	not decided	False
 00cd3699	00e80d60	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ	not decided	False
 00e7dde0	00e7e020	?Clone@CIsVariableFalse@NScript@@UBEPAVCPredicateBase@2@XZ	not decided	True

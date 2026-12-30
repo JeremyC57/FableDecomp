@@ -1,29 +1,20 @@
-// Leaf: ?FrameUpdate@CCreatureActionHeroJump_00c08a80@@QAEXXZ
+// CSoundSystem::StopMusic() -- under the library's lock, tells the music player at +0x60, when there is one, to stop at once.
+// Leaf: ?StopMusic@CSoundSystem@@QAEXXZ
 // Flags: /O2 /Oy /W3 /EHsc
-// CCreatureActionHeroJump_00c08a80::FrameUpdate() -- EH-framed: under a scoped lock over the global @ 0x0143BB14, the object at +0x60 is updated out of line (@ 0x00C15AA0) when present
-// Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C08A80, oracle length 93 bytes. Built under /EHsc.
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+0x60] ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; pop esi ; je skip ; call CTarget::Update ; skip: lea ecx,[esp] ; mov dword ptr [esp+10h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+8] ; mov fs:[0],ecx ; add esp,14h ; ret
-// The scoped-lock shape of `2026-10-14_linux_i1117` with a null-checked call on the member
-// pointer (esi is popped before the branch since `this` is no longer needed). The manifest label
-// is propagated; the class is named by address.
-#include "libpk/PKCProtectionInstance.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C08A80, 93 bytes, EH frame (the lock).
+// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push offset g_lock ; lea ecx,[esp+8] ; call PKCProtectionInstance::PKCProtectionInstance ; mov ecx,[esi+0x60] ; test ecx,ecx ; mov dword ptr [esp+14h],0 ; pop esi ; je skip ; call CSoundPlayer::StopAll ; skip: lea ecx,[esp] ; mov dword ptr [esp+10h],-1 ; call ~PKCProtectionInstance ; mov ecx,[esp+8] ; mov fs:[0],ecx ; add esp,14h ; ret
+// Name: descriptive (libpk is in no PDB name set and has no RTTI). The object at +0x60 is what GetMusicSystem answers; its function 0x00C15AA0 fades both
+//   streams out in no time and lets the idle ones run to their end. The only caller, ~CSoundSystem 0x00C09380, calls this first and then waits for the end in
+//   0x00C08AE0.
+// Shape: esi is popped before the branch, `this` is not needed any more.
+#define FABLE_RETAIL_CSOUNDPLAYER_CLASS
+#define FABLE_RETAIL_CSOUNDPLAYER_STOP_ALL
+#include "libpk/CSoundSystemOwner.h"
 extern PKCCriticalSection g_soundSystemLock;        // 0x0143BB14
 
-
-struct CTarget_00c08a80 {
-    void Update();                         // 0x00C15AA0
-};
-
-struct CCreatureActionHeroJump_00c08a80 {
-    unsigned char _pad[0x60];
-    CTarget_00c08a80* m_pTarget;                // +0x60
-    void FrameUpdate();
-};
-
-void CCreatureActionHeroJump_00c08a80::FrameUpdate()
+void CSoundSystem::StopMusic()
 {
     PKCProtectionInstance lock(&g_soundSystemLock);
-    if (m_pTarget)
-        m_pTarget->Update();
+    if (Player)
+        Player->StopAll();
 }

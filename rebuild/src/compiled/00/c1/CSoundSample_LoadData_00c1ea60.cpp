@@ -1,24 +1,21 @@
-// CSoundSample::LoadData(CSoundEventManager* manager, CStreamBuffer* buffer) -- hand the stream buffer's pool data to the sample's
-//   virtual slot 2 and return its status
-// Leaf: ?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+// CSample::LoadData(CSoundEventManager* manager, CStreamBuffer* buffer) -- copies the sample's data into the pool memory of the stream buffer and answers the result
+// Leaf: ?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C1EA60, 31 bytes, thiscall, `ret 8`.
-// Identity (NF53): the catalog label CSoundSample::LoadData (chunk 750: vtable/caller/string evidence) and the landed caller
-//   CSoundEvent::Play 0x00C21780, which binds ?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z with the
-//   manager first and the buffer second (retail: [esp+4] is pushed as GetPoolData's argument, [esp+8] is its `this`). The earlier
-//   source spelled it CTCCreatureNavigation::IsPosNavLineOfSightTo(C3DVector*, Thing*) (catalog residue). Descriptive libpk names
-//   (no PDB covers this library): CSoundSample and its slot-2 ReadPoolData are descriptive.
-// Callees: CStreamBuffer::GetPoolData 0x00C26260 (libpk/CStreamBuffer.h), the sample's virtual slot 2 (+0x08).
-#define FABLE_RETAIL_LIBPK_STREAM_BUFFER_PASS22
+// Identity: the only caller is CSoundEvent::Play 0x00C21780, on the sample of the event. The names are descriptive (libpk is in no PDB name set and has no RTTI);
+//   the class is that of libpk/CCustomDriver.h.
+// Callees: CStreamBuffer::GetPoolData 0x00C26260, the virtual slot 2 of the sample, CopyData.
+#define FABLE_RETAIL_SAMPLE_PLAYBACK_PASS33
+#define FABLE_RETAIL_HOST_DRIVER_LIST_PASS33
+#define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+#define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+struct CStreamBuffer;
+struct CSoundEventManager;
+#include "libpk/CCustomDriver.h"
 #include "libpk/CStreamBuffer.h"
 
-struct CSoundSample {                            // no shared header: the libpk sample (vtable at +0)
-    virtual void v00();
-    virtual long StartStreaming(CSoundEventManager* manager, CStreamBuffer* buffer);   // slot 1 (+0x04), as CSoundEvent::Play 0x00C21780
-    virtual long ReadPoolData(void* data);       // slot 2 (+0x08), descriptive
-    long LoadData(CSoundEventManager* manager, CStreamBuffer* buffer);
-};
-
-long CSoundSample::LoadData(CSoundEventManager* manager, CStreamBuffer* buffer)
+long CSample::LoadData(CSoundEventManager* manager, CStreamBuffer* buffer)
 {
-    return ReadPoolData(buffer->GetPoolData(manager));
+    return CopyData(buffer->GetPoolData(manager));
 }

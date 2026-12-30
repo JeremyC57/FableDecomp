@@ -1,0 +1,26 @@
+address	field	old	new
+00c08a80	Module	_unattributed	CSoundSystem
+00c12270	Module	_unattributed	CSoundEventManager
+00c12300	Module	CPanel	CSoundEventManager
+00c14dd0	Module	_unattributed	PKCDeferredBank
+00c15aa0	Module	_unattributed	CSoundPlayer
+00c15b00	Module	_unattributed	CSoundPlayer
+00c17740	Module	CAutoDeletePointer	PKCAutoDelete<CBankData>
+00c1b200	Module	PKCTRRedblackMap_00c1b200	PKCTRRedblackMap
+00c1b250	Module	PKCTRRedblackMap_00c1b250	PKCTRRedblackMap
+00c1b470	Module	PKCTRRedblackMap_00c1b470	PKCTRRedblackMap
+00c1b720	Module	PKCTRRedblackMap_00c1b720	PKCTRRedblackMap
+00c1ea60	Module	CSoundSample	CSample
+00c2d2d0	Module	_global	CInstanceManager
+00c2d7b0	Module	_global	CAudioFormat
+00c2d8e0	Module	CTCTavernGame	CAudioFormat
+00c2d900	Module	_global	CAudioFormat
+00c312c0	Module	_unattributed	CWaveEntryMap
+00c351b0	Module	CWeaponDrawState	CVirtualPlayer
+00c35770	Module	CSoundTemplateRecord	CSampleHeader
+00c0a6b0	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1b720	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c88870	CompilerFlags	-	/O2 /Oy /W3 /EHsc
+00c1ea60	PassPattern	LOS_PARITY_OK	00c1ea60_TEST PASS
+00c2d7b0	PassPattern	CTCINVENTORY_CHECKSLOTTYPENEGATIVE_TEST PASS	00c2d7b0_TEST PASS
+00c2d900	PassPattern	AUTO_TINY_00c2d900_TEST PASS	00c2d900_TEST PASS

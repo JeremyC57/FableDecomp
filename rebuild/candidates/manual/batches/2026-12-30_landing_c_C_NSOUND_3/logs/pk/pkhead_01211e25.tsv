@@ -1,0 +1,7 @@
+# leaf ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	138	-	y	y	?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3340
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$?LoadBank@@YGXPAVCLoadLog@@PAXPAVPKSerialiseCWriter@@@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3359
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3360
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z

@@ -1,0 +1,98 @@
+// NGraphicAppearance::CTCGraphicAppearance::HasHelperPoint(const CCharString& name) const -- true when any of the appearance's meshes (with mesh info in the bank) carries the named helper point
+// Leaf: ?HasHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z
+// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+//
+// Retail 0x004BE170, 336 bytes (`ret 4`). Ego_r.pdb `?HasHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z`.
+// Callees: vector<CMeshInfo>::reserve @ 0x004C46C0 and each component's GetAllMeshes (slot 2, +0x08) -- the landed GetAllMeshes
+// 0x004BD420 inlined; Calc @ 0x004014A0 (`__fastcall(0, chars, length)` CRC of the name, "" @ 0x0129AAF4 for a null string), the mesh
+// bank's GetMeshInfo @ 0x00A24270 on g_pMeshDataBank @ 0x013B8A04, C3DMeshInfo::GetMeshStats() const @ 0x00A25530 (counted pointer
+// by hidden pointer), C3DMeshStats::HasHelperPoint(unsigned long) const @ 0x00A2EA20, operator delete @ 0x00BFE9BC (the count
+// block), free @ 0x00BFEA14 (the vector buffer).
+// Shape: the landed sibling HasDummyObject 0x004BE2C0 model, except that this body null-tests the mesh info: the `&&` makes the
+// GetMeshStats temporary conditional, so VC keeps a construction flag word (bit 0, zeroed at entry) and releases the counted
+// temporary only when the flag is set; the bool lands in bl.
+#define FABLE_RETAIL_STLP_VECTOR   // vector<CMeshInfo>::reserve 0x004C46C0 declared only
+#include "stlport/fable_containers.h"
+void __cdecl operator delete(void* p);                      // 0x00BFE9BC
+
+class CCharStringData { public:
+    char*         m_pData;                                  // +0
+    unsigned long m_length;                                 // +4
+};
+class CCharString { public:
+    CCharStringData* m_pStringData;
+    unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
+    const char* GetPString() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pData; }
+protected:
+    static const char NullChar;                             // 0x0129AAF4
+};
+class CCRC {
+public:
+    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
+};   // 0x004014A0: CRC
+
+#include "engine/CCountedPointer.h"
+
+
+class C3DMeshStats { public:
+    bool HasHelperPoint(unsigned long key) const;           // 0x00A2EA20
+};
+class C3DMeshInfo { public:
+    CCountedPointer<const C3DMeshStats> GetMeshStats() const;   // 0x00A25530
+};
+class CMeshDataBank { public:
+    const C3DMeshInfo* PeekMesh(unsigned long index) const;             // 0x00A24270 NF35: Ego_r + FableWin ?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z (was GetMeshInfo)
+};
+
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+
+typedef std::vector<NGraphicAppearance::CMeshInfo> CMeshVector;
+
+namespace NGraphicAppearance {
+
+class CAGraphicAppearanceComponent { public:
+    virtual void v00(); virtual void v01();
+    virtual void GetAllMeshes(CMeshVector& meshes) const;   // slot 2 (+0x08)
+};
+
+}
+
+struct CComponentListNode {
+    CComponentListNode*                               m_next;   // +0x00
+    CComponentListNode*                               m_prev;   // +0x04
+    NGraphicAppearance::CAGraphicAppearanceComponent* m_value;  // +0x08
+};
+struct CComponentList {                                     // STLport list<CAGraphicAppearanceComponent*>: header-node pointer
+    CComponentListNode* m_head;
+};
+
+namespace NGraphicAppearance {
+
+class CTCGraphicAppearance { protected: static CMeshDataBank* PMeshBank;   /* 0x013B8A04 */ public:
+    void*          __vftable;                               // +0x00 (CTCBase)
+    void*          ParentThing;                             // +0x04
+    unsigned char  _pad08[0x3c - 0x08];
+    CComponentList Components;                              // +0x3c
+    void GetAllMeshes(CMeshVector& meshes) const            // 0x004BD420 (landed), inlined here
+    {
+        meshes.reserve(4);
+        for (CComponentListNode* node = Components.m_head->m_next; node != Components.m_head; node = node->m_next)
+            node->m_value->GetAllMeshes(meshes);
+    }
+    bool HasHelperPoint(const CCharString& name) const;
+};
+
+bool CTCGraphicAppearance::HasHelperPoint(const CCharString& name) const
+{
+    CMeshVector meshes;
+    GetAllMeshes(meshes);
+    unsigned long key = CCRC::Calc(0, name.GetPString(), name.GetLength());
+    for (CMeshInfo* mesh = meshes.begin(); mesh != meshes.end(); ++mesh) {
+        const C3DMeshInfo* meshInfo = PMeshBank->PeekMesh(mesh->Index);
+        if (meshInfo && meshInfo->GetMeshStats()->HasHelperPoint(key))
+            return true;
+    }
+    return false;
+}
+
+}

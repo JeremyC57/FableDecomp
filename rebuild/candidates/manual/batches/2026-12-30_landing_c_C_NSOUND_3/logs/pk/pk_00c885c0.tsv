@@ -1,0 +1,7 @@
+# leaf ??1COggVorbisStream@@UAE@XZ  source_a=yes  
+EQ	EQ	00c73e60	b,c	pickany	7	7	n	n	??1IAudioStream@@UAE@XZ
+EQ	EQ	00c73e70	b,c	pickany	31	31	n	y	??_GIAudioStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L826
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L827
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1COggVorbisStream@@UAE@XZ
+EQ	EQ	00c88870	c	pickany	30	30	n	y	??_GCOggVorbisStream@@UAEPAXI@Z

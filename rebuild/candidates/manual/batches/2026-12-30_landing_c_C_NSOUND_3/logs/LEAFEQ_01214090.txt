@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L372 in HEAD, $L438 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CEntry_00c312c0@@QAE@PAX@Z -> ??0SWaveEntry@@QAE@PAX@Z
+LEAFEQ_EH map line used: ?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z -> ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+LEAFEQ_EH map line used: __ehhandler$?CreateEntry@CAutoMapOwner_00c312c0@@QAEPAUCEntry_00c312c0@@PBQAX@Z -> __ehhandler$?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 249 bytes, 2 tied and 0 named sections, 73 bytes, 28 relocations, 3 map lines used)

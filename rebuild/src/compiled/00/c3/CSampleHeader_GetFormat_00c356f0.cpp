@@ -1,40 +1,33 @@
-// CSampleHeader::GetFormat(SAudioFormatDesc* out, void* data) -- fills an audio format descriptor from a sample header: data pointer, two cleared words, the format kind mapped from the header's +0xE byte (0/1/2, anything else fails with -1), channels (+4) and sample rate (+6, widened); returns 0
-// Leaf: GetFormat
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C356F0, 123 bytes, __fastcall `ret 8`. Descriptive name (no PDB covers
-//   libpk): the catalog's `CInventoryItem_CopyProperties` is propagated. Caller: 0x00C268DF, which pre-fills a frame
-//   descriptor with kind 0, one channel and 44100 Hz (0xAC44) and tests the result with `jl`.
-// Shape: the three header kinds map one-to-one onto the descriptor's kinds through a switch (`sub edx,0 ; je ;
-//   dec ; je ; dec ; je`); VC7.1 duplicates the shared channel/rate tail into each case.
-struct SAudioFormatDesc {
-    void*          m_pData;                 // +0x00
-    long           m_reserved4;             // +0x04
-    long           m_reserved8;             // +0x08
-    unsigned short m_channels;              // +0x0C
-    unsigned short m_kind;                  // +0x0E
-    unsigned long  m_sampleRate;            // +0x10
-};
+// CSampleHeader::GetFormat(CAudioFormat* format, unsigned long length) const -- describes the sample behind this header: the length, no loop, the codec from the byte at +0x0E (0, 1 or 2; anything else fails with -1), the channels from +4 and the sample rate from +6; returns 0
+// Leaf: ?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C356F0, 123 bytes, thiscall, `ret 8`.
+// Name: descriptive (libpk is in no PDB name set and has no RTTI). The only caller, CStreamLoadHandler::Process 0x00C267E0 (at 0x00C268DF), passes a
+//   CAudioFormat and the size of the sample; the second argument goes into the first word of the format, its length (0x00C356F4, 0x00C356F8).
+// Shape: the three codecs map one-to-one through a switch (`sub edx,0 ; je ; dec ; je ; dec ; je`); VC7.1 repeats the shared tail in each case.
+#include "libpk/CAudioFormat.h"
 
-struct CSampleHeader {
+class CSampleHeader { public:                   // the 0x24-byte header at the front of a pooled sample block
     unsigned char  _pad00[4];
-    unsigned short m_channels;              // +0x04
-    unsigned short m_sampleRate;            // +0x06
+    unsigned short m_channels;                  // +0x04
+    unsigned short m_sampleRate;                // +0x06
     unsigned char  _pad08[6];
-    unsigned char  m_kind;                  // +0x0E
-    long GetFormat(SAudioFormatDesc* out, void* data) const;
+    unsigned char  m_codec;                     // +0x0E
+    unsigned char  _pad0f[0x24 - 0x0F];
+    long GetFormat(CAudioFormat* format, unsigned long length) const;
 };
 
-long CSampleHeader::GetFormat(SAudioFormatDesc* out, void* data) const
+long CSampleHeader::GetFormat(CAudioFormat* format, unsigned long length) const
 {
-    out->m_pData = data;
-    out->m_reserved4 = 0;
-    out->m_reserved8 = 0;
-    switch (m_kind) {
-    case 0: out->m_kind = 0; break;
-    case 1: out->m_kind = 1; break;
-    case 2: out->m_kind = 2; break;
+    format->m_length = length;
+    format->m_loopStart = 0;
+    format->m_loopEnd = 0;
+    switch (m_codec) {
+    case 0: format->m_codec = 0; break;
+    case 1: format->m_codec = 1; break;
+    case 2: format->m_codec = 2; break;
     default: return -1;
     }
-    out->m_channels = m_channels;
-    out->m_sampleRate = m_sampleRate;
+    format->m_channels = m_channels;
+    format->m_sampleRate = m_sampleRate;
     return 0;
 }

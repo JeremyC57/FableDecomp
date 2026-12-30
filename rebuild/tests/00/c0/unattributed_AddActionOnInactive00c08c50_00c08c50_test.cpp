@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+static char g_dirt; static void Fill() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; }   // the stack below the call is filled with 0x5A: a start value that the function does not store is noticed
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
 
@@ -129,11 +131,11 @@ int main()
         made=0;
         owner.Player=0;
         config.OutputPCMBufferCount=i;
-        api->EnableMusicSystem(config);
+        (Fill(), api)->EnableMusicSystem(config);
         CSoundPlayer* created=owner.Player;
         assert(created && made==1 && !entered);
         ++config.OutputPCMBufferCount;
-        api->EnableMusicSystem(config);
+        (Fill(), api)->EnableMusicSystem(config);
         assert(created==owner.Player && made==1);
         delete created;
         assert(!entered);

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L386 in HEAD, $L827 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1COggVorbisStream@@UAE@XZ -> ??1COggVorbisStream@@UAE@XZ
+LEAFEQ_EH map line used: ?ov_clear@@YIHPAUOggVorbis_File@@@Z -> @ov_clear@4
+LEAFEQ_EH map line used: __ehhandler$??1COggVorbisStream@@UAE@XZ -> __ehhandler$??1COggVorbisStream@@UAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 3 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 96 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 3 map lines used)

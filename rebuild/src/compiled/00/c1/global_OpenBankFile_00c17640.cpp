@@ -15,6 +15,7 @@
 #define FABLE_RETAIL_CSTRING_ALLOCCOPY
 #include "libpk/CBankProcessor.h"
 #include "libpk/PKCAutoFile.h"
+#include "libpk/PKCAutoDelete.h"
 #include "libpk/CStreamSoundBank.h"
 #if defined(_MSC_VER)
 // RTM selects scalar allocation for POD arrays unless array operators are declared.
@@ -109,26 +110,10 @@ static void __stdcall ProcessBankEntry(const SBankRequest* settings,void* file,C
  ReadBankData(file,&data,settings->Chunk,log);
  if(log->IsOk())RunBankProcessor(bank,&data,log,settings);
 }
-CBankDataOwner::~CBankDataOwner(){if(Pointer){delete Pointer;Pointer=0;}}
-// PKCAutoDelete.h's checked accessor 0x00C17740 (the landed self row's body, on engine/CString.h): defined in this TU like retail's
-// object, so VC7.1 sees it does not touch Pointer and keeps the owned pointer in edi across the call (0x00C17400 `mov ecx,edi`).
-__declspec(noinline) CBankData* CBankDataOwner::GetChecked()
-{
-    if (Pointer == 0) {
-        {
-            CString s;
-            s << "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoDelete.h" << "(" << 32L << ") : " << "Should have checked first..." << "\n";
-            if (g_pfnAssertHook)
-                g_pfnAssertHook(s.m_pchData);
-        }
-        CDebugBreak();
-    }
-    return Pointer;
-}
 static void __stdcall ReadMetadataBank(CLoadLog* log,void* file,CStreamSoundBank* bank,const SBankRequest* settings)
 {
- CBankDataOwner data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
- if(!data.Pointer){log->AddError()<<"Could not load from file";return;}
+ PKCAutoDelete<CBankData> data(PKSerialiseLoad<CBankData>(static_cast<IRemoteSource*>(file)));
+ if(data.IsNull()){log->AddError()<<"Could not load from file";return;}
  CBankData* checked=data.GetChecked();   // named: retail calls GetChecked before it pushes the log (0x00C17400)
  RunBankProcessor(bank,checked,log,settings);
 }

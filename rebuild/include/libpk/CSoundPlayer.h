@@ -26,6 +26,10 @@ public:
     float GetGain();                                                                       // 0x00C15A70
     void UpdateGain();                                                                     // 0x00C15B90
     void UpdatePitch();                                                                    // 0x00C15C00
+#ifdef FABLE_RETAIL_CSOUNDPLAYER_STOP_ALL        // opt-in, declarations only: what the sound system calls when it ends
+    void StopAll();                                                                        // 0x00C15AA0
+    bool IsFinished();                                                                     // 0x00C15B00
+#endif
     CSoundSystem*     System;                                                              // +0x04
     CInstanceManager* Instances;                                                           // +0x08
     unsigned short    GainSendFaders;                                                      // +0x0C

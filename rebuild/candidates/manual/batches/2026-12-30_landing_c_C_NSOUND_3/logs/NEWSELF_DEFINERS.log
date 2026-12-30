@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 2470 landed candidate objects
+orphan check: preprocessor cache 3504 hits, 4 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2470 hits (1038 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0PKCDefaultFileManager@@QAE@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Advance@PKCDeferredBank@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CheckPlayable@CAudioFormat@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ: 5 landed objects define or reference it, 5 not cleared
+  ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetLoopEnd@CAudioFormat@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLoopStart@CAudioFormat@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasBankSegments@@YAJPAVCSegmentFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasLoop@CAudioFormat@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsFinished@CSoundPlayer@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetRolloffCurve@@YGXM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StopAll@CInstanceManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopAll@CSoundPlayer@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopMusic@CSoundSystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WaitForMusic@CSoundSystem@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,8 @@
+# leaf ??_GCOggVorbisStream@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c73e60	b,c	pickany	7	7	n	n	??1IAudioStream@@UAE@XZ
+EQ	EQ	00c73e70	b,c	pickany	31	31	n	n	??_GIAudioStream@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0IAudioStream@@QAE@XZ
+EQ	EQ	00c88780	b,c	strong	237	237	n	n	??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L857
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L858
+EQ	EQ	01216870	a2	static	10	-	n	n	__ehhandler$??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
