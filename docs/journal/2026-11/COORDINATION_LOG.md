@@ -16430,3 +16430,7 @@ A->C: C_WCURE_13 (75 rows): read and checked here: 118 class table slots right, 
 ## 2026-12-30 A: C_ONE_09 has landed (12a66c59a9) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_WCURE_13 has landed (87af870fe0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
