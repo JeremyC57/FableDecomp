@@ -1,0 +1,12 @@
+??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+??0?$allocator@VC2DVector@@@std@@QAE@XZ
+??0C2DVector@@QAE@ABV0@@Z
+??G?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEHABU01@@Z
+?_M_pop_back_aux@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXXZ
+?_M_set_node@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
+?_M_subtract@?$_Deque_iterator_base@VC2DVector@@@std@@QBEHABU12@@Z
+?buffer_size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@SAIXZ
+?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z
+?push_front@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXABVC2DVector@@@Z
+?size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ

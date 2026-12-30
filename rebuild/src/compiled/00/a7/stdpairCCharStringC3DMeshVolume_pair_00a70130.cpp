@@ -1,5 +1,6 @@
-// std::pair<CCharString,C3DMeshVolume>::~pair() -- destroy a named mesh volume entry: release the volume's counted convex volume, destroy its name, then the key string
-// Leaf: ??1?$pair@VCCharString
+// std::_Destroy<pair<CCharString, C3DMeshVolume> >(pair<CCharString, C3DMeshVolume>* __pointer) -- the inlined implicit ~pair: destroy a named mesh volume entry: release the volume's counted convex volume, destroy its name, then the key string
+// Leaf: ??$_Destroy@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@@Z
+// Name: descriptive (no PDB name set lists this instance): it stands among the sort functions of the same pair; 0x00A6F390 with the same bytes is the destructor itself.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A70130, length 72 bytes, `jmp` tail. 0x00A6F390 is called from the
 // introsort partition 0x00A71910 (a sort temporary of a vector<pair<CCharString,C3DMeshVolume>>); 0x00A70130 is the same
@@ -35,7 +36,8 @@ template<class T1, class T2> struct pair {
 
 typedef std::pair<CCharString, C3DMeshVolume> TNamedMeshVolume;
 
-void DestroyNamedMeshVolume(TNamedMeshVolume* entry)         // emits the implicit destructor; not part of the retail body
-{
-    entry->TNamedMeshVolume::~TNamedMeshVolume();
+namespace std {
+// STLport 4.6 stl/_construct.h
+template <class _Tp> inline void __fastcall _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+template void __fastcall _Destroy<TNamedMeshVolume>(TNamedMeshVolume*);
 }

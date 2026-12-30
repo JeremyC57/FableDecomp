@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CClanInfo@CTCHeroOnlineScoreboard@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAU?$_List_node@VCClanInfo@CTCHeroOnlineScoreboard@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??_GCClanInfo@CTCHeroOnlineScoreboard@@QAEPAXI@Z

@@ -1,5 +1,5 @@
 // CInputManager::IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent* event, long device) -- find the first stored event of this type from this device (for the button kinds 0x13..0x15 also with this joystick button) and copy it out; false when there is none
-// Leaf: IsJoystickEventInQueue
+// Leaf: ?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F4C60, length 133 bytes.
 // Callees: CInputEvent::GetType @ 0x00A03B40, GetDeviceNumber @ 0x00A03B60, GetJoystickButton @ 0x00A03B90 (manifest labels
 // "CWorld::DrawGetEnvironment" propagated onto these one-line getters).
@@ -25,8 +25,8 @@ public:
 };
 template <class T> struct CRetailVector {          // STLport vector: first / last / end
     T* m_first; T* m_last; T* m_end;
-    T* begin() { return m_first; }
-    T& operator[](long n) { return *(begin() + n); }
+    const T* begin() const { return m_first; }
+    const T& operator[](long n) const { return *(begin() + n); }
 };
 class CInputManager {
 public:
@@ -34,15 +34,15 @@ public:
     CRetailVector<CInputEvent> ProcessedEvents;    // +0x04
     CRetailVector<CInputEvent> EventStore;         // +0x10
     long                       NoStoredEvents;     // +0x1c
-    bool IsJoystickEventInQueue(long type, long button, CInputEvent* event, long device);
+    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;
 };
 
-bool CInputManager::IsJoystickEventInQueue(long type, long button, CInputEvent* event, long device)
+bool CInputManager::IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const
 {
     for (long i = 0; i < NoStoredEvents; ++i) {
         if (EventStore[i].GetType() == type && EventStore[i].GetDeviceNumber() == device) {
             if ((type != 0x13 && type != 0x14 && type != 0x15) || EventStore[i].GetJoystickButton() == button) {
-                *event = EventStore[i];
+                event = EventStore[i];
                 return true;
             }
         }

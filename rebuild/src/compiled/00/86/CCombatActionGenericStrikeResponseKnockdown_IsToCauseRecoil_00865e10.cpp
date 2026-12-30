@@ -6,14 +6,15 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISINVULNERABLEDURINGGENERICRESPONSE_ONE
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCombatAction_GenericStrikeResponseKnockdown.h"
 class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-extern bool __fastcall r_h2(void*);
+
 bool CCombatAction_GenericStrikeResponseKnockdown::IsToCauseRecoil() const
 {
-    void* action = (void*)this; return r_h2(((void*)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(action)+8))->GetPItem()))); }
+    void* action = (void*)this; return ((CThingCreatureBase*)(((void*)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(action)+8))->GetPItem()))))->IsInvulnerableDuringGenericResponse(); }
 // Flatten route (flatten_pilot v4, NF324): CCombatAction_GenericStrikeResponseKnockdown_IsToCauseRecoil -> CCombatAction_GenericStrikeResponseKnockdown::IsToCauseRecoil, the RTTI-placed PDB member; class model: engine/CCombatAction_GenericStrikeResponseKnockdown.h opt-in FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN, FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_RTTI_DECLS (preamble of CThingCreatureBase_ReactToGenericStrike_00667450.cpp).

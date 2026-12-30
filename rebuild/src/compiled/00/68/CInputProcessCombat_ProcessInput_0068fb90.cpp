@@ -1,5 +1,5 @@
 // CInputProcessCombat::ProcessInput(const CInputEvent& event, CProcessedInput& processed) -- once per frame, pull this player's pending joystick event of kind 0x11 out of the input manager's queue into the combat input's own event queue; then run the combat input processing for this event
-// Leaf: ProcessInput
+// Leaf: ?ProcessInput@CInputProcessCombat@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0068FB90, length 112 bytes.
 // Callees: CWorld::GetFrame @ 0x0049D870 (static, twice), CInputEvent::CInputEvent() @ 0x00A04410 / ~CInputEvent @ 0x00A03B30
 // (a scratch event, as the landed CInputProcessTargetLockCycleTargets::Update), CPlayer::GetPlayerNumber @ 0x00487510
@@ -15,18 +15,18 @@ public:
 };
 class CProcessedInput;
 class CWorld { public: static long __fastcall GetFrame(); };                  // 0x0049D870
+enum EInputEventType { };
 class CInputManager {
 public:
-    bool IsJoystickEventInQueue(long type, long device, CInputEvent* event, long player);   // 0x009F4C60
+    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;   // 0x009F4C60
 };
 extern CInputManager* GPInputManager;                   // 0x013B8388 ?GPInputManager@@3PAVCInputManager@@A
 class CPlayer {
 public:
     long GetJoystickDeviceNumber() const;                  // 0x00487510 Ego_r/FableWin ?GetJoystickDeviceNumber@CPlayer@@QBEJXZ (agentNF16: was GetPlayerNumber)
 };
-struct CInputEventQueue {
-    void Push(const CInputEvent& event);           // 0x00A0DFC0
-};
+#define FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_FRAMEUPDATE_ONE
+#include "engine/CJoystickPositionTracker.h"   // FrameUpdate 0x00A0DFC0
 class CWorld; class CGameDefinitionManager; class CMainGameComponent; class CGamePlayerInterface;
 class CInputProcessGameBase {                      // engine/CInputProcessGameBase.h layout
 public:
@@ -40,8 +40,7 @@ public:
 };
 class CInputProcessCombat : public CInputProcessGameBase {
 public:
-    CInputEventQueue m_joystickEvents;             // +0x28
-    unsigned char    _pad2c[0x24];
+    CJoystickPositionTracker PositionTracker;      // +0x28
     long             m_lastJoystickFrame;          // +0x50
     virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
     private: void ProcessCombatInput(const CInputEvent& event, CProcessedInput& processed); public:   // 0x0068F470
@@ -52,8 +51,8 @@ void CInputProcessCombat::ProcessInput(const CInputEvent& event, CProcessedInput
     if (m_lastJoystickFrame != CWorld::GetFrame()) {
         m_lastJoystickFrame = CWorld::GetFrame();
         CInputEvent joystickEvent;
-        if (GPInputManager->IsJoystickEventInQueue(0x11, 0, &joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
-            m_joystickEvents.Push(joystickEvent);
+        if (GPInputManager->IsJoystickEventInQueue((EInputEventType)0x11, 0, joystickEvent, MyPlayer->GetJoystickDeviceNumber()))
+            PositionTracker.FrameUpdate(joystickEvent);
     }
     ProcessCombatInput(event, processed);
 }

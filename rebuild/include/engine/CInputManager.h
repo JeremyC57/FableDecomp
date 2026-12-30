@@ -29,6 +29,9 @@ class CInputEvent; class CInputEventScanInfo;
 #ifdef FABLE_RETAIL_CINPUTMANAGER_UPDATECHECKSUM
 class CChecksum;                                                         // NF280 opt-in below
 #endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_ISJOYSTICKEVENTINQUEUE_ONE
+#include "engine/CInputEvent.h"
+#endif
 #ifdef FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE
 #include "engine/CInputEvent.h"
 #endif
@@ -50,6 +53,9 @@ public:
 #ifdef FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE
     // Retail opt-in (bwf1 / agentC2, row 0x00651B04): Ego_r.pdb ?IsJoystickEventInQueue@CInputManager@@QAE_NW4EInputEventType@@JPAVCInputEvent@@J@Z (0x009F4C60).
     bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent* event, long device);   // 0x009F4C60
+#endif
+#ifdef FABLE_RETAIL_CINPUTMANAGER_ISJOYSTICKEVENTINQUEUE_ONE
+    bool IsJoystickEventInQueue(EInputEventType type, long button, CInputEvent& event, long device) const;   // 0x009F4C60
 #endif
 #ifdef FABLE_RETAIL_CINPUTMANAGER_EVENTSCANEND
     // Retail opt-in (chunk 791, row 0x004963A0 CFrontendGameComponent::Input): Ego_r.pdb / FableWin.pdb
@@ -158,6 +164,9 @@ public:
 #endif
 };
 FABLE_STATIC_ASSERT_AT(60, sizeof(CInputManager) == 0x80);
+#ifdef FABLE_RETAIL_CINPUTMANAGER_ISJOYSTICKEVENTINQUEUE_ONE
+extern CInputManager* GPInputManager;                                   // 0x013B8388
+#endif
 #ifdef FABLE_RETAIL_CINPUTMANAGER_JOYSTICKQUEUE
 extern CInputManager* PInputManager;                                    // 0x013B8388 ?PInputManager@@3PAVCInputManager@@A
 #endif

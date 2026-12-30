@@ -1,3 +1,4 @@
+// Leaf: ?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z
 // CEnginePrimitiveManagerOcclusionBase::DrawVisibilityTestBox(void* box, void* colour) -- bracket an untextured render of the occlusion data's test mesh (+0x94 of the object at +0x14) between the global renderer's begin and end calls
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B906C0, length 54 bytes.
 // Callees: the renderer's BeginUntextured @ 0x00B8D090 and EndUntextured(colour) @ 0x00B8D0A0 (both empty in retail; on the global @ 0x01436E5C), RenderUntexturedStaticMeshPrimitive
@@ -17,13 +18,13 @@ struct COcclusionData_00b906c0 {
 struct CEnginePrimitiveManagerOcclusionBase {
     unsigned char           _pad[0x14];
     COcclusionData_00b906c0* m_pOcclusionData;     // +0x14
-    void RenderUntexturedStaticMeshPrimitive(void* mesh, void* box);   // 0x00B903D0
-    void DrawVisibilityTestBox(void* box, void* colour);
+    private: void RenderUntexturedStaticMeshPrimitive(class C3DPrimitive2 * mesh, class CMatrix3x4 const & box); public:   // 0x00B903D0
+    private: void DrawVisibilityTestBox(class CMatrix3x4 const & box, unsigned long colour); public:
 };
 
-void CEnginePrimitiveManagerOcclusionBase::DrawVisibilityTestBox(void* box, void* colour)
-{
+void CEnginePrimitiveManagerOcclusionBase::DrawVisibilityTestBox(class CMatrix3x4 const & box_, unsigned long colour)
+{ void * box = (void *)&box_;
     NEngineInternal::GPOcclusionManager->StartOcclusionTest();
-    RenderUntexturedStaticMeshPrimitive(m_pOcclusionData->m_pTestMesh, box);
+    RenderUntexturedStaticMeshPrimitive((class C3DPrimitive2 *)(m_pOcclusionData->m_pTestMesh), *(class CMatrix3x4 const*)(box));
     NEngineInternal::GPOcclusionManager->EndOcclusionTest((unsigned long)colour);
 }

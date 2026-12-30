@@ -1,33 +1,15 @@
-// CRetailTree_erase009d7430::~CRetailTree_erase009d7430() -- std::map/set destructor: erase all nodes through 0x009D7430, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009D7E50, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x009D7430 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// std::set<CBankFileAsyncData*>::~set() -- STLport 4.6 container destructor: the member tree's ~_Rb_tree inline (clear(): _M_erase 0x009D7430 on the root when
+//   the tree holds nodes, header reset, count zeroed; then the header node freed, free 0x00BFEA14)
+// Leaf: ??1?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D7E50, 66 bytes.
+// Name: FableWin.pdb (one PDB name set); the next function 0x009D7F40 is erase of the same set.
+// Form: STLport's set has no user-declared destructor; the header's opt-in declares it and this row supplies the same empty body, explicitly
+//   instantiated so VC7.1 emits the out-of-line copy retail keeps (as the landed 0x00825F20).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_SPEECH_SET_DTOR26
+#include "stlport/fable_map.h"
+class CBankFileAsyncData;
 
-struct CRetailTree_erase009d7430 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x009D7430
-    ~CRetailTree_erase009d7430();
-};
-
-CRetailTree_erase009d7430::~CRetailTree_erase009d7430()
-{
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
-}
+template std::set<CBankFileAsyncData*>::~set();

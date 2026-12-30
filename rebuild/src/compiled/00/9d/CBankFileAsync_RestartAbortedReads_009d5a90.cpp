@@ -58,17 +58,25 @@ struct CPointerSetIterator {
     }
     void operator++() { m_pNode = Increment(m_pNode); }
 };
+struct CPointerSet;
+// The callee with its own name, declared without a layout; the call below goes to it through a cast.
+namespace std { template <class T> class allocator; template <class T> struct less; template <class T> struct _Identity;
+template <class V> struct _Rb_tree_node; template <class K, class V, class S, class C, class A> class _Rb_tree;
+template <> class _Rb_tree<CBankFileAsyncData*, CBankFileAsyncData*, _Identity<CBankFileAsyncData*>, less<CBankFileAsyncData*>, allocator<CBankFileAsyncData*> > {
+    friend struct ::CPointerSet;
+    void _M_erase(_Rb_tree_node<CBankFileAsyncData*>* x);   // 0x009D7430
+}; }
+typedef std::_Rb_tree<CBankFileAsyncData*, CBankFileAsyncData*, std::_Identity<CBankFileAsyncData*>, std::less<CBankFileAsyncData*>, std::allocator<CBankFileAsyncData*> > CAsyncDataTree;
 struct CPointerSet {                               // set<CBankFileAsyncData*> (STLport, 12 bytes)
     SRbTreeNode*  m_pHeader;
     unsigned long m_nodeCount;
     unsigned char m_compare;
     CPointerSetIterator begin() { return CPointerSetIterator(m_pHeader->m_pLeft); }
     CPointerSetIterator end() { return CPointerSetIterator(m_pHeader); }
-    void _M_erase(SRbTreeNode* node);              // 0x009D7430
     void clear()
     {
         if (m_nodeCount != 0) {
-            _M_erase(m_pHeader->m_pParent);
+            ((CAsyncDataTree*)this)->_M_erase((std::_Rb_tree_node<CBankFileAsyncData*>*)m_pHeader->m_pParent);
             m_pHeader->m_pLeft = m_pHeader;
             m_pHeader->m_pParent = 0;
             m_pHeader->m_pRight = m_pHeader;

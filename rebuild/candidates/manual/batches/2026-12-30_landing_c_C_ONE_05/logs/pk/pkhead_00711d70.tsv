@@ -1,0 +1,17 @@
+# leaf ??0?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAEPAU?$_List_node@VCAnimSet@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCAnimSet@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE?AU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AV?$allocator@VCAnimSet@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCAnimSet@@@std@@U12@V?$allocator@U?$_List_node@VCAnimSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCAnimSet@@@std@@@1@PAU?$_List_node@VCAnimSet@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??$insert@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@1@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@1@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV?$allocator@VCAnimSet@@@1@@Z

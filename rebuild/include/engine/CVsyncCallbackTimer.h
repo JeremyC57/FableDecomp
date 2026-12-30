@@ -87,5 +87,9 @@ private:
     // +0x0C, FinishedFrame +0x10. Enough to allocate and delete the object; not for member access.
     unsigned char _lists_and_frames[0x10];                               // +0x04
 #endif
+#ifdef FABLE_RETAIL_CVSYNCCALLBACKTIMER_CPENDINGQUERY_ONE
+public:
+    struct CPendingQuery;
+#endif
 };
 #endif

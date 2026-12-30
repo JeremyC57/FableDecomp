@@ -1,0 +1,41 @@
+orphan check: 37 symbols to census (--symbols)
+orphan check: 49260 landed candidate objects
+orphan check: preprocessor cache 53855 hits, 208 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 49115 hits (4803 of them thin rows read from their unit), 145 compiled ($S/orphan_cache)
+  ??$GFSizeof@$$CBVCMeshDataBankInfo@CMeshBankManager@@@@YIKABVCMeshDataBankInfo@CMeshBankManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Destroy@U?$pair@VCCharString@@VC3DMeshVolume@@@std@@@std@@YIXPAU?$pair@VCCharString@@VC3DMeshVolume@@@0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$_Destroy@UCSubTitle@@@std@@YIXPAUCSubTitle@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$iter_swap@PAU?$pair@_K_N@std@@PAU12@@std@@YIXPAU?$pair@_K_N@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$iter_swap@PAVC3DVector@@PAV1@@std@@YIXPAVC3DVector@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ: 10 landed objects define or reference it, 10 not cleared
+  ??0CDelayedAnimation@CAnimateThing@@QAE@ABV01@@Z: 16 landed objects define or reference it, 16 not cleared
+  ??0CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??1CGraphicFrame@@QAE@XZ: 57 landed objects define or reference it, 57 not cleared
+  ??1CScopedMemoryHandle@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??1CVsyncCallbackTimer@@QAE@XZ: 4 landed objects define or reference it, 4 not cleared
+  ??_GCTCHeroOnlineScoreboard@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Clear@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@IAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Clear@CScopedMemoryHandle@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?DeleteOcclusionGroup@CEngineSceneGridCell@@AAEXW4EEngineOcclusionLayer@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?DrawDebugVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawVisibilityTestBox@CEnginePrimitiveManagerOcclusionBase@@AAEXABVCMatrix3x4@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsInvulnerableDuringGenericResponse@CThingCreatureBase@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsJoystickEventInQueue@CInputManager@@QBE_NW4EInputEventType@@JAAVCInputEvent@@J@Z: 5 landed objects define or reference it, 5 not cleared
+  ?RenderBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXAAVCEngineInternalPrimitiveOcclusionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RestartAbortedReads@CBankFileAsync@@AAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?StopAllScansAndRemoveAllInputProcesses@CInputProcessManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ: 78 landed objects define or reference it, 78 not cleared
+  ?_M_erase@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$_List_base@VCClanInfo@CTCHeroOnlineScoreboard@@V?$allocator@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?clear@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?clear@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?clear@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -1,0 +1,15 @@
+??$insert@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAEXU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@1@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@1@1@Z
+??0?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE@ABV?$allocator@VCAnimSet@@@1@@Z
+??0?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCAnimSet@@@std@@U12@V?$allocator@U?$_List_node@VCAnimSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCAnimSet@@@std@@@1@PAU?$_List_node@VCAnimSet@@@1@@Z
+??0?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAE@XZ
+??0?$allocator@VCAnimSet@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@VCAnimSet@@@std@@@std@@QAEPAU?$_List_node@VCAnimSet@@@2@I@Z
+?begin@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QAE?AU?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@2@XZ
+?begin@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@2@XZ
+?end@?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@2@XZ
+?get_allocator@?$_List_base@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@QBE?AV?$allocator@VCAnimSet@@@2@XZ

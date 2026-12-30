@@ -1,5 +1,5 @@
-// CRetailTree_erase00569a80::Erase(node* x) -- STLport _Rb_tree::_M_erase for the scoreboard map<long, vector<pair<long, CWideString> > >: free a subtree (recurse right, destroy the entry vector, free the node, continue left)
-// Leaf: ?Erase@CRetailTree_erase00569a80@@QAEXPAUnode@1@@Z
+// Leaf: ?_M_erase@?$_Rb_tree@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@@Z
+// private: void __thiscall std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00569A80, 102 bytes, thiscall `ret 4`, self-recursive (this spilled to the
 //   `push ecx` word and reloaded for the recursion). Identity: the landed tree destructors 0x0056A320 / 0x0056A5C0
 //   bind this address as CRetailTree_erase00569a80::Erase(node*) (the catalog convention for these erase
@@ -13,68 +13,14 @@
 // Shape: `while (x) { _M_erase(right(x)); y = left(x); destroy_node(x); x = y; }` with the STLport vector
 //   destructor inline: `_Destroy(_M_start, _M_finish)` element loop (finish cached in ebx), then the
 //   _Vector_base `if (_M_start) deallocate` (start re-read), then the node's free.
-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
-
-class CWideStringData;
-class CWideString { public:
-    CWideStringData* PStringData;
-    ~CWideString();                                     // 0x0099B510
-};
-
-namespace std {
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-};
-
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-
-template <class _ForwardIterator>
-inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last)
-{
-    for (; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
-
-template <class _Tp> class _Vector_base {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    ~_Vector_base() { if (_M_start) free(_M_start); }
-};
-
-template <class _Tp> class vector : public _Vector_base<_Tp> {
-public:
-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
-};
-
-}
-
-typedef std::pair<const long, std::vector<std::pair<long, CWideString> > > SScoreboardMapValue;
-
-struct CRetailTree_erase00569a80 {
-    struct node {
-        unsigned char       colour;
-        unsigned char       _pad[3];
-        node*               parent;                     // +0x04
-        node*               left;                       // +0x08
-        node*               right;                      // +0x0C
-        SScoreboardMapValue value;                      // +0x10
-    };
-    node*         head;
-    unsigned long size;
-    void Erase(node* root);
-};
-
-void CRetailTree_erase00569a80::Erase(node* x)
-{
-    while (x != 0) {
-        Erase(x->right);
-        node* y = x->left;
-        x->value.~SScoreboardMapValue();
-        free(x);
-        x = y;
-    }
-}
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_MEMBERS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+template void std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > >, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > > >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > > > >::_M_erase(std::_Rb_tree_node<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString> > > > > *);

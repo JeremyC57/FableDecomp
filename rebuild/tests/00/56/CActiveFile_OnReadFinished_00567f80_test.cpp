@@ -5,7 +5,10 @@ struct CActiveFile { void* m0; };
 static int g_frame_called = 0;
 static void* g_freed = (void*)0;
 
-extern void __fastcall CActiveFile_FrameUpdate_566dc0(CActiveFile* self) { g_frame_called++; (void)self; }
+class CTCHeroOnlineScoreboard { public: class CClanInfo; };
+namespace std { template <class T> class allocator; template <class T, class A> class _List_base;
+template <> class _List_base<CTCHeroOnlineScoreboard::CClanInfo, allocator<CTCHeroOnlineScoreboard::CClanInfo> > { public: void clear(); }; }
+void std::_List_base<CTCHeroOnlineScoreboard::CClanInfo, std::allocator<CTCHeroOnlineScoreboard::CClanInfo> >::clear() { g_frame_called++; }   // 0x00566DC0
 static int g_free_hook = 0;   // the CRT frees its own blocks before main: count only the frees under test
 extern "C" void __cdecl free(void* p)
 {

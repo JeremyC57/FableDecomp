@@ -1,0 +1,16 @@
+??$_Destroy@PAU?$pair@MVCWideString@@@std@@@std@@YAXPAU?$pair@MVCWideString@@@0@0@Z
+??$_Destroy@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@std@@YAXPAU?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@0@@Z
+??$_Destroy@U?$pair@MVCWideString@@@std@@@std@@YAXPAU?$pair@MVCWideString@@@0@@Z
+??$__destroy@PAU?$pair@MVCWideString@@@std@@U12@@std@@YAXPAU?$pair@MVCWideString@@@0@00@Z
+??$__destroy_aux@PAU?$pair@MVCWideString@@@std@@@std@@YAXPAU?$pair@MVCWideString@@@0@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$pair@MVCWideString@@@std@@U12@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@MVCWideString@@@std@@@std@@QAE@XZ
+??1?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@QAE@XZ
+??1?$pair@MVCWideString@@@std@@QAE@XZ
+??1?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@XZ
+??_G?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@QAEPAXI@Z
+??_G?$pair@MVCWideString@@@std@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@2@I@Z
+?deallocate@?$allocator@U?$pair@MVCWideString@@@std@@@std@@QAEXPAU?$pair@MVCWideString@@@2@I@Z

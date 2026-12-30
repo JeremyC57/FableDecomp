@@ -1,0 +1,10 @@
+# leaf ?RestartAbortedReads@CBankFileAsync@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CPointerSetIterator@@QAE@PAUSRbTreeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DCPointerSetIterator@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CPointerSetIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Increment@CPointerSetIterator@@SAPAUSRbTreeNode@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??ECPointerSetIterator@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CPointerSet@@QAE?AUCPointerSetIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CPointerSet@@QAE?AUCPointerSetIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CPointerSet@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ

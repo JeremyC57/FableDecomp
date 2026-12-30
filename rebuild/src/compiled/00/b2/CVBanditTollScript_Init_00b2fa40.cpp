@@ -1,7 +1,8 @@
-// CV_BanditTollScript::Init(SOcclusionRecord*) -- reset a record: zero its count, clear its byte vector (STLport erase(begin(), end())), stamp it with the current frame word (+0x4010 of the global @ 0x01436E5C)
+// CEnginePrimitiveOcclusionManager::SetAsVisible(CEnginePrimitiveOcclusionInfo&) const -- mark a record as seen: zero its count, clear its byte vector (STLport erase(begin(), end())), stamp it with the current frame word (+0x4010 of the global @ 0x01436E5C)
 // Retail: Fable.exe @ 0x00B2FA40, 66 bytes (+ int3 padding), `ret 4`, `this` unused.
 // Callees: memmove @ 0x00BFEAE6 (on the never-taken branch of the inlined trivial copy).
-// Label note: "CV_BanditTollScript::Init" is a propagated manifest label; the body is an engine-module member called
+// Leaf: ?SetAsVisible@CEnginePrimitiveOcclusionManager@@QBEXAAVCEnginePrimitiveOcclusionInfo@@@Z
+// Label note: the manifest label CV_BanditTollScript::Init was a propagated one; the body is an engine-module member called
 // with ecx = the manager global @ 0x01436E58 (from 0x00B911CE in CEnginePrimitiveManagerOcclusionBase::RenderBoundingBox
 // and 0x00B924E9); the record and the globals are modelled descriptively.
 // Shape: STLport `vector<unsigned char>::erase(begin(), end())` inlines `copy(last, _M_finish, first)` as
@@ -45,12 +46,12 @@ struct SOcclusionRecord {
     long m_frame;                                        // +0x1c
 };
 
-struct CV_BanditTollScript {
-    void Init(SOcclusionRecord* record);
-};
+#define FABLE_RETAIL_CENGINEPRIMITIVEOCCLUSIONMANAGER_SETASVISIBLE_ONE
+#include "engine/CEnginePrimitiveOcclusionManager.h"
 
-void CV_BanditTollScript::Init(SOcclusionRecord* record)
+void CEnginePrimitiveOcclusionManager::SetAsVisible(CEnginePrimitiveOcclusionInfo& info) const
 {
+    SOcclusionRecord* record = (SOcclusionRecord*)&info;
     record->m_count = 0;
     record->m_bytes.clear();
     record->m_frame = NEngineInternal::GPOcclusionManager->CurrentFrame;

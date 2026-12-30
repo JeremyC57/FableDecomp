@@ -1,0 +1,5 @@
+# leaf ?UpdateDirectionOverride@CTCBattleCharge@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+EQ	EQ	00c46e90	b	pickany	22	22	n	n	?GetLength@C2DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	142	-	n	n	?Normalise@C3DVector@@QAEXXZ

@@ -1,4 +1,4 @@
-// Behaviour test for 0x006C4CE0 CIntelligentPointer<CThing>::CIntelligentPointer(), linked with the row's object: the base constructor runs once, the pointer gets the table of its own class and holds nothing.
+// Behaviour test for 0x006C4CE0 CPersistTraits<CIntelligentPointer<CThing> >::CPersistTraits(), linked with the row's object: the base constructor runs once, the pointer gets the table of its own class and holds nothing.
 #include <stdio.h>
 #include <string.h>
 
@@ -29,9 +29,10 @@ public:
     CIntelligentPointer(T* item);
     CIntelligentPointer(const CIntelligentPointer& other);
 };
+template <class T> class CPersistTraits { public: T DefaultVal; CPersistTraits(); };
 static CThing g_thing;
 static unsigned char g_room[24];
-typedef CIntelligentPointer<CThing> TPointer;
+typedef CPersistTraits<CIntelligentPointer<CThing> > TPointer;
 inline void* operator new(size_t, void* at) { return at; }
 static bool Around() { for (int i = 0; i < 24; ++i) if ((i < 8 || i >= 16) && g_room[i] != 0x5a) return false; return true; }
 static void* BaseTable() { static CBaseIntelligentPointer plain; return *(void**)&plain; }
@@ -42,7 +43,7 @@ int main()
     memset(g_room, 0x5a, sizeof g_room); g_log[0] = 0;
     TPointer* p = new (g_room + 8) TPointer;
     CHECK((void*)p == g_room + 8 && strcmp(g_log, "C") == 0);
-    CHECK(p->Item == 0 && *(void**)p != base && *(void**)p != 0 && Around());
+    CHECK(p->DefaultVal.Item == 0 && *(void**)p != base && *(void**)p != 0 && Around());
     puts("006c4ce0_TEST PASS");
     return 0;
 }

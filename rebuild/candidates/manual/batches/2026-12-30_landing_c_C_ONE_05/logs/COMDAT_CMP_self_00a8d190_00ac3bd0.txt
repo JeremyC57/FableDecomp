@@ -1,0 +1,7 @@
+selection	2	2	same
+size	33	18	DIFF
+value	0	0	same
+bytes	3f831699ed974c471a59ce28f9f1fcfca621e237	f427e144b5a0b94b88bd016dc4be86c44decb7cf	DIFF
+relocs	1	1	DIFF
+  reloc	+e	type 20	?Free@CHandleBasedMemoryPool@@QAEXJ@Z
+DIFFERENT

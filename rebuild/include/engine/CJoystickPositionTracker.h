@@ -5,6 +5,9 @@
 // next member sits at +0x50). The constructor is out of line: retail 0x00A0E0A0 (`lea ecx,[edi+28h] ; call 0x00A0E0A0` in
 // InitInterfaces), Ego_r.pdb ??0CJoystickPositionTracker@@QAE@XZ (0x00B78760) and FableWin.pdb; ??1 is FableWin-only (inline in Ego_r).
 // The deque is not modelled (no STLport deque in stlport/fable_containers.h yet): opaque bytes carry its size.
+#ifdef FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_FRAMEUPDATE_ONE
+class CInputEvent;
+#endif
 #include "rebuild_abi.h"
 #ifdef FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_DEQUE_MEMBER
 #include "stlport/fable_deque.h"
@@ -19,6 +22,10 @@ public:
 #else
     unsigned char RecentPositions[0x28];                                 // +0x00 deque<C2DVector> (STLport 4.6)
 #endif
+#ifdef FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_FRAMEUPDATE_ONE
+public:
+    void FrameUpdate(CInputEvent const&);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CJoystickPositionTracker) == 0x28);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CJoystickPositionTracker) == 0x28);
 #endif // FABLE_ENGINE_CJOYSTICKPOSITIONTRACKER_H

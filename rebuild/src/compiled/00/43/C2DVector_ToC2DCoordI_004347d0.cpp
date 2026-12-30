@@ -1,24 +1,7 @@
-// C2DVector::ToC2DCoordI() const -- float point to integer point by value
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004347D0, length 37 bytes.
-// Callee: __ftol2 @ 0x00BFEA70 (the CRT float->long conversion, called once per component).
-// The manifest label "C2DCoordI::operator+=" is rejected: `this` (ecx) holds two floats and the
-// stores go through the hidden result pointer at [esp+4], which is returned -- a by-value
-// C2DCoordI return (the user constructor forces the hidden-pointer return). Constructor
-// arguments are evaluated right to left (Y converted first, kept in edi, then X), and the
-// Y store precedes the X store.
-class C2DCoordI { public:
-    long X;     // +0x00
-    long Y;     // +0x04
-    C2DCoordI(long x, long y) : X(x), Y(y) {}
-};
-
-class C2DVector { public:
-    float X;    // +0x00
-    float Y;    // +0x04
-    C2DCoordI ToC2DCoordI() const;
-};
-
-C2DCoordI C2DVector::ToC2DCoordI() const
-{
-    return C2DCoordI((long)X, (long)Y);
-}
+// C3DVector::ToC2DCoordI() const, compiled where the unit uses it, with the bytes of Fable.exe
+// Leaf: ?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x007AA880; it has no code of its own.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004347D0, 37 bytes; the callees are named by the unit.
+// Name: FableWin.pdb (one PDB name set) has ToC2DCoordI of C2DVector and of C3DVector only; X and Y stand at the same place in both classes.
+//   Open point: 0x00C46ED0 is a third copy; which of the bodies belongs to C3DVector follows from the neighbours.
+#include "../src/compiled/00/7a/CTCAssassinRush_IsValidTeleportPos_007aa880.cpp"

@@ -1,4 +1,4 @@
-// CJoystickPositionTracker::Push(const CInputEvent& event) -- record the event's normalised stick direction at the front of RecentPositions and trim the history to its 30 newest entries
+// CJoystickPositionTracker::FrameUpdate(const CInputEvent& event) -- record the event's normalised stick direction at the front of RecentPositions and trim the history to its 30 newest entries
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0DFC0, length 215 bytes (thiscall `ret 4`, + int3 padding). Caller:
 // CInputProcessCombat::ProcessInput 0x0068FB90 (landed; it calls this "Push"). Method name descriptive (Ego_r.pdb names only the
 // tracker's constructor, destructor, HasPerformed360ClockwiseMove and HadPerformedMaximumDamageMove).
@@ -8,7 +8,7 @@
 // Shape: `C2DVector position = event.GetJoystickPosition(); position.Normalise(); RecentPositions.push_front(position);
 // while (RecentPositions.size() > 30) RecentPositions.pop_back();` with push_front, size and pop_back (and its
 // _M_pop_back_aux) inlined; the loop rotated with the size test at the bottom (`ja`).
-// Leaf: ?Push@CJoystickPositionTracker
+// Leaf: ?FrameUpdate@CJoystickPositionTracker@@QAEXABVCInputEvent@@@Z
 // Model: STLport 4.6 as TLC links it -- deque<C2DVector> (Ego_r.pdb: CJoystickPositionTracker::RecentPositions) with
 // 8-byte elements in 0x80-byte node buffers (16 per node); the deque is {_M_start, _M_finish, _M_map, _M_map_size} =
 // +0x00/+0x10/+0x20/+0x24, an iterator {_M_cur, _M_first, _M_last, _M_node}; the allocator is malloc 0x00BFEA0E / free
@@ -192,10 +192,10 @@ public:
 class CJoystickPositionTracker {
 public:
     std::deque<C2DVector> RecentPositions;                 // +0x00
-    void Push(const CInputEvent& event);
+    void FrameUpdate(const CInputEvent& event);
 };
 
-void CJoystickPositionTracker::Push(const CInputEvent& event)
+void CJoystickPositionTracker::FrameUpdate(const CInputEvent& event)
 {
     C2DVector position = event.GetJoystickPosition();
     position.Normalise();

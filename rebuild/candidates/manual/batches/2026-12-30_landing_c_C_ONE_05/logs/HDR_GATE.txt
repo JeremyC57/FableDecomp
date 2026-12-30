@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_OnPlayerSelectedClan_005625f0.cpp: 1 declarations added to the local model of CTCHeroOnlineScoreboard, which has a shared header
+NOTE	rebuild/src/compiled/00/56/CTCHeroOnlineScoreboard_CTCHeroOnlineScoreboard_00562ff0.cpp: 3 declarations added to the local model of CTCHeroOnlineScoreboard, which has a shared header
+NOTE	rebuild/tests/00/56/CActiveFile_OnReadFinished_00567f80_test.cpp: gains SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+NOTE	rebuild/tests/00/6c/CIntelligentPointer_CThing_CIntelligentPointer_006c4ce0_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+NOTE	rebuild/src/compiled/00/9f/CVsyncCallbackTimer_CVsyncCallbackTimer_009f7330.cpp: 1 declarations added to the local model of CVsyncCallbackTimer, which has a shared header
+NOTE	rebuild/tests/00/9f/CVsyncCallbackTimer_CVsyncCallbackTimer_009f7330_test.cpp: 1 declarations added to the local model of CVsyncCallbackTimer, which has a shared header
+NOTE	rebuild/src/compiled/00/b9/CEngineSceneGridCell_DeleteOcclusionGroup_00b92450.cpp: 1 declarations added to the local model of CEnginePrimitiveOcclusionManager, which has a shared header

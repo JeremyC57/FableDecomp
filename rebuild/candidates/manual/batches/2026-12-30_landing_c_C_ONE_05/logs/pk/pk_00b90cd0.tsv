@@ -1,0 +1,16 @@
+# leaf ?DrawAlphaBoundingBox@CEnginePrimitiveManagerOcclusionBase@@IAEXABVCMatrix3x4@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CRenderStateScopedCaptureBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetPixelShadersEnabled@CShaderRenderManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	102	-	n	n	?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+NOADDR	NOADDR	-	-	pickany	113	-	n	n	?SetAlphaBlendEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetSourceAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	114	-	n	n	?SetDestAlphaBlendMode@CRenderStateManager@@QAEXW4ALPHA_BLEND_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureAlphaOperation@CRenderStateManager@@QAEXJW4TEXTURE_OP_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	123	-	n	n	?SetTextureAlphaArgument1@CRenderStateManager@@QAEXJW4TEXTURE_ARG_MODE@@@Z
+NOADDR	NOADDR	-	-	pickany	111	-	n	n	?SetColourWriteEnable@CRenderStateManager@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	?SetTextureFactor@CRenderStateManager@@QAEXK@Z

@@ -1,0 +1,4 @@
+# leaf ??1?$pair@VCCharString@@VC3DMeshVolume@@@std@@QAE@XZ  source_a=yes  
+EQ	EQ	00824480	c	pickany	53	53	n	n	??1?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+EQ	EQ	00a32690	c	pickany	60	60	n	n	??1C3DMeshVolume@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	74	-	n	n	?DestroyNamedMeshVolume@@YAXPAU?$pair@VCCharString@@VC3DMeshVolume@@@std@@@Z
