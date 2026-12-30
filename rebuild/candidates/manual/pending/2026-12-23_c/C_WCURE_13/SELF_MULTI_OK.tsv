@@ -1,0 +1,5 @@
+symbol	address	reason
+?WaitForSlot@PKCBufferedReader@@QAE_NK@Z	00c4aeb0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4AEB0.
+?WaitForSlot@PKCBufferedReader@@QAE_NK@Z	01215d7a	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C4AEB0.
+??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z	00c61610	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C61610.
+??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z	01216410	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C61610.
