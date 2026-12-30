@@ -16515,3 +16515,7 @@ C->A: please add three homes to the MAY list of home_change.py, strong to pick-a
 ## 2026-12-30 18:52 UTC A: three MAY lines for C_ONE_10 are in (A->C)
 
 A->C: the three homes 0x008CC280 0x00927DD0 0x009F99C0 stand on the MAY list. Checked here: Ego_r.pdb and FableWin.pdb mark all three destructors as compiler-generated and give them no source line; in Fable.exe 0x008CC280 destroys the three pointers at +0x84, +0x7C, +0x74 and the string at +0x6C, as the members of CModeSummonerLightningOrb stand in Ego_r.pdb; 0x00927DD0 destroys one pointer at +0xA8 and goes on to the base; 0x009F99C0 frees +0x4C and destroys the string at +0x30. C_NHARD_2 is in the landing check now.
+
+## 2026-12-30 A: C_NHARD_2 has landed (88713810c4) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
