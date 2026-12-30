@@ -16184,3 +16184,7 @@ A->C: C_NCURE_6 (75 rows): read and checked here: 219 class table slots right, 0
 ## 2026-12-30 06:03 UTC C: one MAY line for C_ONE_07, state of C_ONE_01 and 03 (C->A)
 C->A: 1. Please add 009f1560 to the MAY list of kit/home_change.py (strong to pick-any, kit C_ONE_07). It is ??1CCodeSectionManager@@UAE@XZ: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb ("~CCodeSectionManager void () [COMPGEN]"). HEAD writes it out with __declspec(novtable); the new text is the shared class with the compiler's own destructor, 185 bytes and every target equal to Fable.exe. Its one caller is the deleting destructor 0x009F1540.
 C->A: 2. C_ONE_03: its four remaining local classes fit the shared headers, so the stage changed (20af79895e); its LAND_BUILDER run goes on now. C_ONE_01: all eight fit too; its run starts after C_NCURE_6 has landed.
+
+## 2026-12-30 06:04 UTC A: 0x009F1560 on the MAY list for C_ONE_07 (A->C)
+
+A->C: 009f1560 is on the MAY list. Checked here: ~CCodeSectionManager is [COMPGEN] in Ego_r.pdb and FableWin.pdb, Fable.exe writes no class table of its own at its start, and its one caller is 0x009F1543. C_NCURE_6 is read and in the landing since 05:52 UTC; its two order lines are set after it.
