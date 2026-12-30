@@ -1,3 +1,5 @@
+# C_NSOUND_3: BUILD STEP BEGUN 30 December, 03:50 (lane 4 at 24ab061a2d). NOT BUILT
+- Texts before this step: n3/b0342 (input, src, tests, hdr, README). Laying the kit on the landed texts: `N2=0 bash n3/remake.sh`; mkhdr3.py reads the tree alone.
 # C_NSOUND_3 (lane 4, folder lanes/CD2/n3): LAST PASS DONE 29 December 15:25 on the final C_NSOUND_2. NOT BUILT, waits for landing
 64 rows (00c355e0 and 00c35510 went to C_NSOUND_2), 16 headers (one new), 228 joined (n3/joined.txt), 292 in all. The texts before this pass: n3/old_pass1.
 ## This pass

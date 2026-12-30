@@ -5,3 +5,4 @@ Read first: swarm/RULES.md (whole, the end counts most), swarm/yes/C_NSOUND_3.tx
 3. BEFORE the first build: pre-check on the input without a build (lanes/CD2/n2/simrun.sh as model), landed tests of ALL rows that run along (jt.py), gate step 6 with the kit's own table lines (st6t.sh), official 6b on real files 0 CLASH, pk5 0 NEQ-CHANGED, unwind rows whose parents get a new name take the form of C_NSOUND_2 (Leaf, Flags), stubcheck 0, newcommits 0, claimkit.py.
 4. Trials, build, closing checks, README points, ticket back, BUILT.tsv, hand back with the sha and every difference to the accepted texts. No check left out, no gate tool changed, commit and push nothing. You do not wait for other kits.
 ADDED 30 Dec 03:22: swarm/drypass.sh before the build, all questions in ONE hand-back (RULES.md, end).
+ADDED 30 Dec 03:46: a switch above FABLE_STATIC_ASSERT lines: pin them with lane_merge/pin_asserts.py; prove headers with equiv_check.py on the TEXT (RULES.md, end).

@@ -46,3 +46,5 @@ ORDER: C_ONE_01 goes first now, directly after C_NCURE_2. C_NCURE_6 then takes t
 Lead for the cure later (LATER_ROWS.tsv): Fable.exe has ONE text of CThingFilter_OverlappingCircle::operator(): a text is to be found that squares dx first out of line and dy first where the rows expand it.
 
 main, 30 Dec 02:36: lane 3 stands on 20dbe638ed (C_NCURE_2 landed; no file of this kit in it), census filled. The new build goes on this head.
+
+30 Dec 03:45 (real clock) COORDINATOR: YES to f90e7bb8c9 (76 rows). When C_ONE_01 has landed: compare the head text of engine/CTCInventoryAbilities.h with swarm/cv/nc6/one01/C_ONE_01.h (sha1 37a36187f5), put JOINT.h (same folder; = that + our 4 lines, checked by main) into the stage with that base (swarm/joint.py), one README sentence, new sha to C. If ONLY this header differs from f90e7bb8 the yes holds: start the gate at once.
