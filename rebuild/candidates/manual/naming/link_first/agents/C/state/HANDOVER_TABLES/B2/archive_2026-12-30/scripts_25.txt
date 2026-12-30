@@ -1,0 +1,1160 @@
+@@FILE	swarm/state/C_GETSUBDEF_2.work/gen_b26.py	12375	30583236f7c4ea49a74ab70a50e98cd9cd57a9b3
+import re
+S='SCRATCH'; L=S+'/lanes/CB3/'
+src=open(L+'in/C_GETSUBDEF_2/src/00b26360.cpp').read(); dis=open(S+'/swarm/state/C_GETSUBDEF_2.work/dis_b26.txt').read().split('\n')
+size={}; last=None; cand=None
+for i,l in enumerate(dis):
+    if '??2@YAPAXI' in l: cand=[x for x in dis[i-3:i] if ' push ' in x][-1].split()[2]
+    m=re.search(r'\?\?0(CEngine\w+)@@',l)
+    if m: size[m[1]]=int(cand,16)
+comps=re.findall(r'^    +AddEngineComponent\(new (\w+)\((.*)\), ([\w:]+), (\d)\);',src,re.M)
+ctor={}
+for l in dis:
+    m=re.search(r'(\?\?0(CEngine\w+)@@QAE@\S+)',l)
+    if m: ctor[m[2]]=m[1]
+out=[]; ids={}
+out.append('// the parts of the engine: number, class, constructor, the pointer to it, the bytes asked for and the flag it is added with')
+for k,(c,arg,slot,flag) in enumerate(comps):
+    ids[slot]=k; p={'':'()','init':'(const CEngineInit& init)','init, memory_init':'(const CEngineInit& init, const CEngineMemoryInit& memory)','memory_init':'(const CEngineMemoryInit& memory)','true':'(bool on)','(init.InitFlags & 4) != 0':'(bool on)'}[arg]
+    chk={'':'','init':'CHECK(&init == g_init);','init, memory_init':'CHECK(&init == g_init && &memory == g_memory);','memory_init':'CHECK(&memory == g_memory);','true':'CHECK(on);','(init.InitFlags & 4) != 0':'CHECK(on == ((g_flags & 4) != 0));'}[arg]
+    ns,_,n=slot.rpartition('::'); out.append('PART(%d, %s, %s, %s, 0x%X, %s)%s'%(k,c,p,chk or ';',size[c],flag,'' ))
+    out.append(('namespace %s { %s* %s; }'%(ns,c,n)) if ns else '%s* %s;'%(c,n))
+open('/dev/null','w'); lay=[]
+for m in re.finditer(r'AddRenderLayer\(new CEngineLayerRenderer\(static_cast<EEngineRenderLayer>\((\w+)\), static_cast<ERenderRenderLayerFlags>\((\d)\), (\d)\)\)(.*);',src):
+    cs=[ids[x.strip()] for x in m[4].split('<<') if x.strip()]; lay.append('{ %s, %s, %s, "%s" }'%(m[1].upper().replace('0X','0x'),m[2],m[3],' '.join(map(str,cs))))
+C='\n'.join(out); I='\n'.join('template void CEngine::AddEngineComponent(%s*, %s*&, unsigned char);'%(c,c) for c,_,_,_ in comps)
+T='static const struct { const char* Name; const void* Slot; int Size, Flag; } g_parts[%d] = {\n    '%len(comps)+',\n    '.join('{ "%s", &%s, 0x%X, %s }'%(c,s,size[c],f) for c,_,s,f in comps)+'\n};'
+LY='static const struct { unsigned Layer; int Flags, Filter; const char* Parts; } g_layers[%d] = {\n    '%len(lay)+',\n    '.join(lay)+'\n};'
+first9=[i for i,(c,_,_,_) in enumerate(comps) if c=='CEngineWorldMap'][0]
+BODY=r'''
+extern "C" void __fastcall Function_(void);
+extern "C" bool __fastcall Function(void* self, void*, const void* init);
+class CEngineInit; class CEngineMemoryInit; class CCharString; class CEngineDef; class CEngineVideoOptionsDef; class CEnvironmentDef; template<class T> class CDefPointer;
+static char g_self[0x160], g_manager[8], g_display[8], g_input[8], g_system[0x64], g_initData[0x64]; static void* g_selfTable[90]; static const CEngineInit* g_init; static const void* g_memory; static int g_flags;
+static bool g_noMemory; static void* g_new; static size_t g_size; static int g_made, g_added, g_layer; static char g_noLayer[4]; static char* g_heap; static const void* g_drawn[40][5]; static int g_count[40];
+void* __cdecl operator new(size_t size) { g_size = size; g_made = -1; g_new = g_noMemory ? 0 : g_heap + 0x1000 * (g_added + g_layer + 1); return g_new; }
+static void Made(int k, const void* part) { CHECK(part == g_new && k == g_added); g_made = k; }
+#define PART(k, C, PARAMS, CHECKS) class C { public: C PARAMS; }; C::C PARAMS { Made(k, this); CHECKS }
+@C@
+@T@
+@LY@
+class CEngine { private: template<class T> void AddEngineComponent(T* part, T*& slot, unsigned char flag); };
+template<class T> void CEngine::AddEngineComponent(T* part, T*& slot, unsigned char flag)
+{
+    int k = g_added++; CHECK((char*)this == g_self && k < 27); if (k >= 27) return; CHECK(&slot == g_parts[k].Slot && flag == g_parts[k].Flag && (int)g_size == g_parts[k].Size && part == g_new && g_made == (g_noMemory ? -1 : k)); slot = part;
+}
+@I@
+class CDefaultEngineMemoryInit { public: CDefaultEngineMemoryInit(); void ApplyCustomSettings(const CEngineMemoryInit& custom); };
+CDefaultEngineMemoryInit::CDefaultEngineMemoryInit() { g_memory = this; Log("memory"); }
+void CDefaultEngineMemoryInit::ApplyCustomSettings(const CEngineMemoryInit& custom) { CHECK(this == g_memory && (char*)&custom == g_initData + 0x34); Log("custom"); }
+extern "C" { void *g_definitionManager, *g_renderManager, *g_shaderManager, *g_displayManager, *g_inputManager, *g_engine, *g_engineDef, *g_environmentDef; char g_shader[4]; }
+extern "C" void* __fastcall MakeBase(void* layer) { CHECK(layer == g_new && g_size == 0x1C); return layer; }
+extern "C" void* __fastcall AddLayer(void* self, void*, void* layer)
+{
+    int k = g_layer++; CHECK(self == g_self && layer == g_new && k < 34); if (!layer || k >= 34) return g_noLayer;
+    CHECK(At<unsigned>(layer, 4) == g_layers[k].Layer && At<int>(layer, 8) == g_layers[k].Flags && At<int>(layer, 12) == g_layers[k].Filter && At<int>(layer, 16) == 0 && At<int>(layer, 20) == 0 && At<int>(layer, 24) == 0); return layer;
+}
+extern "C" void __fastcall AddPart(void* layer, void*, void* part) { int k = g_layer - 1; CHECK(layer == (g_noMemory ? g_noLayer : g_new) && g_count[k] < 5); if (g_count[k] < 5) g_drawn[k][g_count[k]++] = part; }
+static const void* Component(int k) { char* part = *(char**)g_parts[k].Slot; return part ? part + (k == 11 ? 0x268 : 0) : 0; }   // the CEngineComponent in a part; only CEnginePrimitiveRenderer has another base before it
+extern "C" void* __fastcall GetSystem() { return g_system; }
+extern "C" void __fastcall AddCallback(void* display, void*, void* callback) { CHECK(display == g_display && callback == g_self + 12 && g_engine == g_self); Log("callback"); }
+extern "C" double __fastcall GetTime() { return 1234.5; }
+static void __fastcall Uninitialise(void* self) { CHECK(self == g_self); Log("uninitialise"); }
+static bool g_unknown; static char g_scene[8];                              // another definition of the surroundings, held before
+static void __fastcall DeleteAny(void* d) { if (d == g_scene) Log("scene"); else DeleteDefinition(d); }
+extern "C" void** __fastcall FindDefinition(void* manager, void*, void** result, Text** name, long index)
+{
+    CHECK(manager == g_manager && index == 1); LogF("find-%s", (*name)->Chars); int k = strcmp((*name)->Chars, "ENGINE") ? 1 : 0; CHECK(!k || !strcmp((*name)->Chars, "ENVIRONMENT")); *result = 0; if (!g_unknown) { *result = g_defs[k]; ++At<long>(g_defs[k], 4); } return result;
+}
+class CDefinitionManager { public: template<class T> bool GetDef(const CCharString& name, CDefPointer<const T>* out) const; template<class T> bool GetDef(const CCharString& name, long index, CDefPointer<const T>* out) const; };
+template<> bool CDefinitionManager::GetDef(const CCharString& name, CDefPointer<const CEngineVideoOptionsDef>* out) const { CHECK((char*)this == g_manager); LogF("%s-%x", (*(Text**)&name)->Chars, (char*)out - g_self); return true; }
+OWN ??0CEngine
+OWN ??$AddEngineComponent@
+OWN ??$GetDef@
+OWN ??0CDefaultEngineMemoryInit@@
+OWN ?ApplyCustomSettings@
+ALTD ?GPDefinitionManager@ = g_definitionManager
+ALTD ?GPRenderManager@ = g_renderManager
+ALTD ?GPShaderRenderManager@ = g_shaderManager
+ALTD ?GPDisplayManager@ = g_displayManager
+ALTD ?g_pEngineInputManager_01436e10@@ = g_inputManager
+ALTD ?GPEngine@NEngineInternal@@ = g_engine
+ALTD ?g_pEngineDef_01436e20@@ = g_engineDef
+ALTD ?GPEnvironmentDef@ = g_environmentDef
+ALTD ?SingletonInstance@CShaderRenderManager@@ = g_shader
+ALT ??0CBaseClassNonCopyable@@ = MakeBase/4
+ALT ?AddRenderLayer@ = AddLayer/12
+ALT ?AddComponent@CEngineLayerRenderer@@ = AddPart/12
+ALT ?GFGetSystemManager@@ = GetSystem/0
+ALT ?AddDeviceResetCallback@ = AddCallback/12
+ALT ?GFGetTime@@ = GetTime/0
+ALT ?GetPDefFromClassIndex@ = FindDefinition/20
+OWN ?GP
+OWN ?g_p
+#define IS(type, offset, value) CHECK(At<type>(g_self, offset) == (value))
+template<class T> static void Lookup(int k, const char* text)               // the row's own copy of GetDef<T>(name, index, out)
+{
+    for (int i = 0; i < 24; ++i) {
+        SetDefinitions(i & 1); g_unknown = (i & 2) != 0; int kind = (i >> 2) % 3, index = i < 12 ? 1 : 0; void* before = kind == 2 ? g_defs[2] : kind ? g_defs[k] : 0; if (kind) ++At<long>(before, 4); void* out = before; Text* name; NewText(&name, text); char want[40];
+        bool done = index && !g_unknown; CHECK(((CDefinitionManager*)g_manager)->GetDef(*(const CCharString*)&name, index, (CDefPointer<const T>*)&out) == done); CHECK(out == (done ? g_defs[k] : before)); sprintf(want, index ? "find-%s %s" : "", text, done && kind == 2 && !g_others ? "gone2 " : ""); EXPECT(want);
+        if (out) --At<long>(out, 4); CHECK(DefinitionsFree()); FreeString(&name);
+    }
+}
+int main()
+{
+    int i, j, k; for (i = 0; i < 90; ++i) g_selfTable[i] = (void*)Wrong; g_selfTable[85] = (void*)Uninitialise; g_heap = (char*)malloc(0x1000 * 64); g_init = (CEngineInit*)g_initData; At<void*>(g_system, 0x58) = g_input; At<void*>(g_system, 0x60) = g_display;
+    Lookup<CEngineDef>(0, "ENGINE"); Lookup<CEnvironmentDef>(1, "ENVIRONMENT");
+    for (k = 0; k < 256; ++k) {
+        bool manager = (k & 1) != 0, held = (k & 16) != 0; g_flags = (manager && k & 2 ? 1 : 0) | (k & 4 ? 4 : 0) | 0xF0; g_noMemory = (k & 8) != 0; g_unknown = (k & 32) != 0; bool world = (g_flags & 1) != 0, scene = (k & 128) != 0; SetDefinitions(k >> 6 & 1);
+        memset(g_self, 0x55, sizeof g_self); At<void*>(g_self, 0) = g_selfTable; At<void*>(g_self, 0x11C) = held ? g_defs[2] : 0; if (held) ++At<long>(g_defs[2], 4); At<void*>(g_self, 0x118) = scene ? g_scene : 0; if (scene) { At<void*>(g_scene, 0) = g_defTable; At<long>(g_scene, 4) = 1; }
+        At<void*>(g_initData, 0) = manager ? g_manager : 0; At<void*>(g_initData, 8) = g_shader + 1; At<int>(g_initData, 0x60) = g_flags; memset(g_heap, 0x77, 0x1000 * 64); memset(g_count, 0, sizeof g_count);
+        for (i = 0; i < 27; ++i) *(void**)g_parts[i].Slot = 0; g_added = g_layer = 0; g_engineDef = g_environmentDef = 0;
+        char want[400]; sprintf(want, "uninitialise %s%s%scallback memory custom %s", manager ? "find-ENGINE " : "", manager && held && !g_unknown && !g_others ? "gone2 " : "", manager ? "ENGINE_VIDEO_OPTIONS_LOW-120 ENGINE_VIDEO_OPTIONS_NORMAL-124 ENGINE_VIDEO_OPTIONS_HIGH-128 ENGINE_VIDEO_OPTIONS_HIGHEST-12c " : "", world ? scene && !g_unknown ? "find-ENVIRONMENT scene " : "find-ENVIRONMENT " : "");
+        g_defTable[1] = (void*)DeleteAny; CHECK(Function(g_self, 0, g_initData)); EXPECT(want); CHECK(g_added == (world ? 27 : 18) && g_layer == 34 && g_strings == 0);
+        for (i = 0; i < 34; ++i) { const char* p = g_layers[i].Parts; for (j = 0; *p; ) { int part = strtol(p, (char**)&p, 10); CHECK(j < g_count[i] && g_drawn[i][j] == Component(part)); ++j; } CHECK(g_count[i] == j); }
+        void* def = manager && !g_unknown ? g_defs[0] : held ? g_defs[2] : 0; CHECK(At<void*>(g_self, 0x11C) == def && g_engineDef == (manager ? def : 0)); void* environment = world && !g_unknown ? g_defs[1] : scene ? g_scene : 0; CHECK(At<void*>(g_self, 0x118) == environment && g_environmentDef == (world ? environment : 0) && (!scene || At<long>(g_scene, 4) == (environment == g_scene)));
+        if (def) --At<long>(def, 4); if (environment && environment != g_scene) --At<long>(environment, 4); CHECK(DefinitionsFree());
+        CHECK(g_definitionManager == At<void*>(g_initData, 0) && g_renderManager == g_shader + 1 && g_shaderManager == g_shader && g_displayManager == g_display && g_inputManager == g_input && g_engine == g_self);
+        IS(double, 0x98, 0); IS(double, 0xA0, 0); IS(char, 0xBC, 0); IS(char, 0x10, 0); IS(char, 0x11, 1); IS(char, 0x13, 1); IS(char, 0xBD, 1); IS(char, 0x84, 1); IS(int, 0x88, 0); IS(int, 0x8C, 0); IS(int, 0x90, 0); IS(int, 0xB0, 15); IS(char, 0xB4, 0); IS(int, 0x158, 2); IS(char, 0x18, 1);
+        IS(float, 0x20, 20.0f); IS(int, 0x1C, 0); IS(char, 0x24, 0); IS(float, 0x28, 2.5f); IS(float, 0x2C, 1.0f / 15.0f); IS(float, 0x30, 0.1f); IS(float, 0x34, 7.0f); IS(char, 0x38, 0); IS(char, 0x39, 0); IS(int, 0xB8, 3); IS(char, 0xF8, 0); IS(char, 0xF9, 1); IS(int, 0xFC, 0); IS(float, 0x100, 10.0f); IS(float, 0x104, 3.0f); IS(float, 0x108, 10.0f); IS(double, 0x110, 1234.5);
+        if (g_fails > 20) break;
+    }
+}
+'''.replace('extern "C" void __fastcall Function_(void);\n','').replace('@C@',C).replace('@T@',T).replace('@LY@',LY).replace('@I@',I)
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/inc.py	1335	127df14bce573c43e09176c3bbac643c823d96e9
+# the test of 00859ef0 as the gate runs it: alone, the source beside it (python3 inc.py [control])
+import sys,os,re,subprocess
+from pathlib import Path
+S='SCRATCH'; H=S+'/wt_cb3_t'; W=Path(S+'/swarm/state/C_GETSUBDEF_2.work'); os.chdir(H); sys.path.insert(0,H+'/tools/decomp_pipeline'); C=sys.argv[1:]; sys.argv=['x']; import verify_and_land as V; e=V.env(); D=W/'inc'; D.mkdir(exist_ok=True)
+src=V.vc71(Path(S+'/lanes/CB3/in/C_GETSUBDEF_2/src/00859ef0.cpp').read_text()); test=(W/'tests/00859ef0.cpp').read_text(); a='00859ef0'
+def go(s):
+    (D/(a+'.cpp')).write_text(s); return V.behaviour_of(test,a,a+'_TEST PASS',D,e,None)
+r=go(src); print('plain',r,flush=True)
+if r=='TCC_FAIL': c=V.cl(['/nologo','/c','/Od','/W3','/Fo'+str(D/'z.obj'),str(D/(a+'.test.cpp'))],e); print('\n'.join(l for l in c.stdout.split('\n') if 'error' in l)[:1800])
+if r=='LINK_FAIL': print(V.run_tool(V.VC/'bin'/'link.exe',['/nologo','/out:'+str(D/'z.exe'),str(D/(a+'.t.obj'))],V.toolset_env(e)).stdout[:2500])
+if C:
+    n=k=0
+    for l in (W/'inc_ctl.txt').read_text().split('\n'):
+        if not l.strip(): continue
+        x,_,y=l.partition(' ~~ '); assert src.count(x)==1,(src.count(x),x); v=go(src.replace(x,y)); n+=1; k+=v=='FAIL'; print('noticed' if v=='FAIL' else 'NOT NOTICED '+v,'|',x[:90],'->',y[:60],flush=True)
+    print('errors',n,'noticed',k)
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/inc.sh	156	88ab2f826b0cb00fc264de0fcaf6ca106aea2ae1
+source SCRATCH/wine/env.sh >/dev/null 2>&1; exec flock -s SCRATCH/lanes/head3.lock nice -n 19 python3 -B SCRATCH/swarm/state/C_GETSUBDEF_2.work/inc.py "$@"
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/last.sh	637	2fac97cf0c3de64076dbb0fe59a7a6e60a8f2f62
+source SCRATCH/wine/env.sh >/dev/null 2>&1
+python3 -B SCRATCH/lanes/CB3/hn/headpairs.py run C_GETSUBDEF_2 > SCRATCH/swarm/state/C_GETSUBDEF_2.work/headpairs.log 2>&1; echo "rc $?" >> SCRATCH/swarm/state/C_GETSUBDEF_2.work/headpairs.log
+bash SCRATCH/lanes/CB3/d1/pt2.sh C_GETSUBDEF_2 > SCRATCH/lanes/CB3/d1/pt_C_GETSUBDEF_2.log 2>&1
+TO=12 TT=SCRATCH/swarm/state/C_GETSUBDEF_2.work/tt_c python3 -B SCRATCH/swarm/state/C_GETSUBDEF_2.work/rt.py C_GETSUBDEF_2 SCRATCH/lanes/CB3/nv/vtp/C_GETSUBDEF_2/n 0064bfba 00b26360 > SCRATCH/swarm/state/C_GETSUBDEF_2.work/ctl_64b.log 2>&1
+echo LASTDONE > SCRATCH/swarm/state/C_GETSUBDEF_2.work/last.done
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/mkt.py	3843	c393303b733874befc324b8f95528391aba55fcc
+# mkt.py KIT: writes in/KIT/tests/ROW.cpp. In a body, `ALT key = Name/N` is a stand-in __fastcall Name with N bytes of parameters, `ALTS` the same as __stdcall, `ALTD key = name` data. Every other outside name of the object goes to Unused.
+import sys,re,struct
+sys.dont_write_bytecode=True; S='SCRATCH'; L=S+'/lanes/CB3/'; sys.path.insert(0,L+'in/C_NEWROWS_1/control'); import fill_bytes as F
+K=sys.argv[1]; T={}; NOSHIP={'00667d30'} if K=='C_GETSUBDEF_1' else set()   # its object calls a function of an anonymous namespace, whose name changes with the path of the source: the test links in one tree only
+exec(open('SCRATCH/swarm/state/C_GETSUBDEF_2.work/bodies.py').read())
+CRT={'_sprintf','_floor','__stricmp','??_7type_info@@6B@','__CxxThrowException@8','__fltused','__ftol2','__aulldiv','_malloc','_free','_abort','_puts','_memmove','__purecall','_rand','??2@YAPAXI@Z','??3@YAXPAX@Z','_strlen'}
+PAT={a:p for a,p in re.findall(r"Address = '(\w{8})'.*?PassPattern = '([^']*)'",open(S+'/wt_cb3_t/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(),re.S)}   # what the catalog asks the test to print
+for r,(what,n,body) in T.items():
+    lf=re.search(r'^// Leaf: *(\S+)',open(L+f'in/{K}/src/{r}.cpp').read(),re.M)[1]; o=L+f'nv/vtp/{K}/n/{r}.obj' if r!='00859ef0' else 'SCRATCH/swarm/state/C_GETSUBDEF_2.work/tt/p.obj'; d,sec,sy=F.read(o); ps=struct.unpack_from('<I',d,8)[0]
+    un=[x[0] for i,x in sorted(sy.items()) if x[2]==0 and d[ps+18*i+16]==2]; used=set(); out=[]
+    for l in body.strip('\n').split('\n'):
+        if l.startswith('OWN '): used|={u for u in un if u.startswith(l[4:])}; continue
+        m=re.match(r'\s*ALT([SD]?) (\S+) = (\w+)(?:/(\d+))?$',l)
+        if not m: out.append(l); continue
+        c=[u for u in un if u==m[2]] or [u for u in un if m[2] in u]; assert len(c)==1,(r,m[2],c); used.add(c[0])
+        out.append('#pragma comment(linker, "/alternatename:%s=%s")'%(c[0],{'':'@%s@%s','S':'_%s@%s','D':'_%s%.0s'}[m[1]]%(m[3],m[4] or '')))
+    rest=sorted(u for u in un if u not in used and u not in CRT and not (u.startswith('??$GetSubDef') and 'template<> bool CDefClassBase' in body) and not (u.startswith('__imp__') and 'static void Import(' in body))
+    b='\n'.join(out); head=['// Behaviour test for 0x%s: %s'%(r.upper(),what[0]),'// '+what[1],'#include <stdio.h>','#include <stdlib.h>','#include <string.h>']
+    if '#include' in b: head+=re.findall(r'^#include.*$',b,re.M); b=re.sub(r'^#include.*\n','',b,flags=re.M)
+    head+=['static int g_fails;','#define CHECK(c) do { if (!(c)) { if (++g_fails < 20) printf("line %d: %s\\n", __LINE__, #c); } } while (0)']
+    if 'EXPECT(' in b or 'Log(' in b: head+=['static char g_log[8192]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }','#define EXPECT(s) do { if (strcmp(g_log, s)) { if (++g_fails < 20) printf("line %d: ran      %s\\n   expected %s\\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)']
+    if 'At<' in b: head+=['template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }']
+    fn='#pragma comment(linker, "/alternatename:@Function@%d=%s")'%(n,lf) if 'CFunction(' not in b else '#pragma comment(linker, "/alternatename:_CFunction=%s")'%lf; i=b.index('Function('); j=b.index('\n',i); b=b[:j+1]+fn+'\n'+b[j+1:]
+    if rest: head+=['extern "C" void __cdecl Unused() { printf("unexpected call\\n"); exit(1); }                                  // what only other functions of the file use']+['#pragma comment(linker, "/alternatename:%s=_Unused")'%u for u in rest]
+    b=re.sub(r'\nint main\(\)\n\{\n','\nint main()\n{\n',b); k=b.rindex('}'); b=b[:k]+'    printf(g_fails ? "%s_TEST FAIL\\n" : "%s\\n");\n    return g_fails ? 1 : 0;\n}\n'%(r,PAT[r])
+    open('SCRATCH/swarm/state/C_GETSUBDEF_2.work/tests/'+r+'.cpp','w').write('\n'.join(head)+'\n'+b)
+print(len(T),'tests')
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/r2.sh	287	608a13e337dfeed78d97a67df72fc33416b2d73e
+export S=SCRATCH; L=SCRATCH/lanes/CB3; K=C_GETSUBDEF_2
+( source $L/ht.sh; cd $W; D=$L/d1/run_$K; nice -n 19 python3 $D/slots.py $L/nv/vtp/$K/n > SCRATCH/swarm/state/C_GETSUBDEF_2.work/slots.out 2>&1; nice -n 19 python3 $D/leaf.py > SCRATCH/swarm/state/C_GETSUBDEF_2.work/leaf.out 2>&1 )
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/rt.py	4212	66d4322b7660557a1d8167a5792f046cb36895e6
+"""rt.py KIT OBJDIR [ROW...]: tests of in/KIT on the objects: plain, operator delete filling the block with 0xDD is not needed where the test has its own; without the object; each conditional jump of the own function turned round"""
+import sys,os,subprocess,shutil,re
+from pathlib import Path
+S='SCRATCH'; L=S+'/lanes/CB3/'; H=S+'/wt_cb3_t'; os.environ.update(S=S,W=H,FABLE_ROOT=H,FABLE_REPO=H); os.chdir(H); K,OD=sys.argv[1:3]; OD=os.path.abspath(OD); only=sys.argv[3:]; I=L+'in/'+K+'/'
+sys.path[:0]=[H+'/tools/decomp_pipeline',L+'in/C_NEWROWS_1/control']; sys.argv=['x']; sys.dont_write_bytecode=True
+from capstone import *
+import verify_and_land as V, fill_bytes as F; e=V.env(); T=Path(os.environ.get('TT','SCRATCH/swarm/state/C_GETSUBDEF_2.work/tt')); T.mkdir(exist_ok=True); bad=0
+PAT={a:p for a,p in re.findall(r"Address = '(\w{8})'.*?PassPattern = '([^']*)'",open(H+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(),re.S)}
+def run(objs):
+    x=T/'x.exe'; x.unlink(missing_ok=True); lk=subprocess.run([V.WINE,str(V.VC/'bin'/'link.exe')]+V.tool_args(['/nologo',f'/out:{x}']+[str(o) for o in objs]),capture_output=True,text=True,errors='replace',env=V.toolset_env(e),stdin=subprocess.DEVNULL)
+    if not x.exists(): return 'NO EXE',lk.stdout
+    try: q=subprocess.run([V.WINE,str(x)],capture_output=True,text=True,errors='replace',env=e,timeout=int(os.environ.get('TO','30')),stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired: return 'TIMEOUT',''
+    return ('PASS' if q.returncode==0 and re.search(PAT[r],q.stdout) else 'FAIL exit %d'%(q.returncode&0xffffffff)),q.stdout+q.stderr
+for f in sorted(x for x in os.listdir('SCRATCH/swarm/state/C_GETSUBDEF_2.work/tests') if x[:8]!='00859ef0'):
+    r=f[:8]
+    if only and r not in only: continue
+    p=T/(r+'.t.cpp'); p.write_text(open('SCRATCH/swarm/state/C_GETSUBDEF_2.work/tests/'+f).read()); t=T/(r+'.t.obj'); t.unlink(missing_ok=True); c=V.cl(['/nologo','/c','/Od','/W3',f'/Fo{t}',str(p)],e)
+    if not t.exists(): print(r,'DOES NOT COMPILE',[x for x in c.stdout.split('\n') if 'error' in x][:4]); bad+=1; continue
+    o=OD+'/'+r+'.obj'; a,x=run([o,t]); b,_=run([t]); print(r,a,'| without the object',b,flush=True)
+    if a!='PASS': print('   ',x[-2600:]); bad+=1; continue
+    if os.environ.get('NOCTL'): continue
+    own=re.search(r'^// Leaf: *(\S+)',open(I+'src/'+f).read(),re.M)[1]; d,sec,sy=F.read(o); ks0=None; md=Cs(CS_ARCH_X86,CS_MODE_32); md.detail=True
+    COPY={'004085f0':['??$GetDef@VCControlsDef'],'00408820':['??$GetDef@VCControlsDef'],'00417a58':['??$GetDef@VCSoundDef'],'0051fd80':['??$GetDef@VCThingBaseDef'],'0064bfba':['??$GetSubDef@VCDoorDef'],'00b26360':['??$GetDef@VCEngineDef','??$GetDef@VCEnvironmentDef'],'00cbfb7d':['??$GetDef@VCCutsceneDef']}
+    WIN={'00cbfb7d':[(0,0xc00),(0x11cf4,0x20000)]}
+    for k,lf in enumerate([own]+COPY.get(r,[])):
+        x=[x for x in sy.values() if (x[0]==lf if k==0 else x[0].startswith(lf)) and x[2]>0][0]; h=sec[x[2]-1]; c=d[h[4]:h[4]+h[3]]; J=[]; ks={__import__('struct').unpack_from('<I',d,h[5]+10*q)[0] for q in range(h[7])}
+        for i in md.disasm(c,0):
+            if k==0 and r in WIN and not any(a<=i.address<b for a,b in WIN[r]): continue
+            if i.mnemonic[0]=='j' and i.mnemonic!='jmp': J.append(('jump',i,h[4]+i.address+(1 if c[i.address]==0x0f else 0),1))
+            elif i.mnemonic=='mov' and i.bytes[0] in(0x89,0x88) and i.bytes[1]>>6==1 and '[esp' not in i.op_str and '[ebp' not in i.op_str: J.append(('store',i,h[4]+i.address+2,4))
+            elif i.disp_offset and '[esp' not in i.op_str and '[ebp' not in i.op_str and i.address+i.disp_offset not in ks: J.append(('field',i,h[4]+i.address+i.disp_offset,4))
+            elif i.imm_offset and i.mnemonic in('push','cmp','mov','shr','imul','and') and 'esp' not in i.op_str and i.address+i.imm_offset not in ks: J.append(('number',i,h[4]+i.address+i.imm_offset,4))
+        n=0; miss=[]
+        for w,i,at,m in J:
+            q=bytearray(d); q[at]^=m; z=T/'m.obj'; z.write_bytes(q); v,_=run([z,t]); n+=1
+            if v=='PASS': miss.append('%s at +%x %s %s'%(w,i.address,i.mnemonic,i.op_str))
+        print('   ',lf[:34],'errors',n,'noticed',n-len(miss),miss or '',flush=True)
+print('bad',bad)
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/rt.sh	253	41e9b50ce74243916e533073453cda9d6184ce9d
+source SCRATCH/wine/env.sh >/dev/null 2>&1; cd SCRATCH/swarm/state/C_GETSUBDEF_2.work; exec flock -s SCRATCH/lanes/head3.lock nice -n 19 python3 -B SCRATCH/swarm/state/C_GETSUBDEF_2.work/rt.py C_GETSUBDEF_2 SCRATCH/lanes/CB3/nv/vtp/C_GETSUBDEF_2/n "$@"
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/runx.sh	558	89d42ea8df5b5d33af914329b4770a5263b18639
+source SCRATCH/wine/env.sh >/dev/null 2>&1; cd SCRATCH/swarm/state/C_GETSUBDEF_2.work/inc; python3 - "$1" <<'P'
+import os,sys,subprocess
+S='SCRATCH'; H=S+'/wt_cb3_t'; os.chdir(H); sys.path.insert(0,H+'/tools/decomp_pipeline'); x=sys.argv[1]; sys.argv=['x']; import verify_and_land as V; e=V.env()
+try: r=subprocess.run([V.WINE,x],capture_output=True,text=True,errors='replace',env=e,timeout=20); print(r.returncode,r.stdout[:2500],r.stderr[-1500:])
+except subprocess.TimeoutExpired as t: print('TIMEOUT',(t.stdout or b'')[:1500],(t.stderr or b'')[-1500:])
+P
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/ut_h.sh	500	2bb549d6ac0ac4f842b3618d8e3d6b83091782ea
+S=SCRATCH; L=$S/lanes/CB3; source $S/wine/env.sh >/dev/null 2>&1
+cd $S/wt_cb3_t; export S K=x W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t LEAFHOMES=$S/research/gs/leafhomes.tsv PYTHONDONTWRITEBYTECODE=1; ALL=$L/in/C_GETSUBDEF_2/rows.txt; X=$L; export L=$S/research/gs
+nice -n 19 python3 $S/research/gs/uc_count.py --all $X/nv/vtp/C_GETSUBDEF_2/h $ALL > SCRATCH/swarm/state/C_GETSUBDEF_2.work/ut_h.out 2> SCRATCH/swarm/state/C_GETSUBDEF_2.work/ut_h.err
+
+@@FILE	swarm/state/C_GETSUBDEF_2.work/ut_n.sh	500	7f15d979f5873e002cb4cde723ae3f6783a9bc13
+S=SCRATCH; L=$S/lanes/CB3; source $S/wine/env.sh >/dev/null 2>&1
+cd $S/wt_cb3_t; export S K=x W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t LEAFHOMES=$S/research/gs/leafhomes.tsv PYTHONDONTWRITEBYTECODE=1; ALL=$L/in/C_GETSUBDEF_2/rows.txt; X=$L; export L=$S/research/gs
+nice -n 19 python3 $S/research/gs/uc_count.py --all $X/nv/vtp/C_GETSUBDEF_2/n $ALL > SCRATCH/swarm/state/C_GETSUBDEF_2.work/ut_n.out 2> SCRATCH/swarm/state/C_GETSUBDEF_2.work/ut_n.err
+
+@@FILE	swarm/state/C_GETSUBDEF_3.fin/again.sh	1240	a1371cfe18d7baf9edf31751808e0b171c62d023
+# again.sh: takes ticket lane3 after main's move, then all checks of the kit on the new head
+S=SCRATCH; L=$S/lanes/CB3; K=C_GETSUBDEF_3; W=$S/swarm/state/$K.fin; T=$S/wt_cb3_t; O=$L/sh2/g3j
+until grep -q '^lane 3: at ' $S/swarm/move.log && mkdir $S/swarm/tickets/lane3 2>/dev/null; do sleep 5; done; echo $K > $S/swarm/tickets/lane3/KIT; echo "ticket $(date +%T)"; tail -2 $S/swarm/move.log
+echo "PIN $(cat $L/sh2/PIN) ht $(git -C $T rev-parse HEAD) cb3 $(git -C $S/wt_cb3 rev-parse HEAD)"; python3 -B $L/sh2/basesame.py $T $L/in/$K || { echo STOPBASE; exit 1; }
+flock -s $S/lanes/head3.lock bash $L/sh2/chkkit.sh $K sh2/g3j; echo "chkkit $(date +%T)"
+for x in h n; do sed "s#nv/vtp/C_GETSUBDEF_3/n#nv/vtp/C_GETSUBDEF_3/$x#;s#sh2/ut3_n#sh2/g3j/ut3_$x#g" $L/sh2/ut3_n.sh > $W/ut3_$x.sh; flock -s $S/lanes/head3.lock bash $W/ut3_$x.sh; done
+bash $S/swarm/trial.sh python3 $S/swarm/copiesonly.py $L/in/$K/rows.txt $T $L/in/$K/src $L/nv/vtp/$K/n $L/nv/vtp/$K/n - - --hand $L/in/$K/HAND.tsv --retail > $O/retail.tsv 2> $O/retail.err; echo "retail rc $?"
+flock -s $S/lanes/head3.lock bash $S/swarm/trial.sh python3 -B $L/hn/headpairs.py run $K > $O/headpairs.out 2>&1; echo "headpairs rc $?" | tee -a $O/headpairs.out
+echo "AGAINEND $(date +%T)"
+
+@@FILE	swarm/state/C_GETSUBDEF_3.fin/trk.sh	1579	37138d5148a2eff93d0cd491ce884ea27fc4414a
+# trk.sh: tracker before and after the kit's binding edits, on the trial tree nv/vtp/KIT/t (sources of the kit), as step 8 of land_check.sh compares them
+S=SCRATCH; L=$S/lanes/CB3; K=C_GETSUBDEF_3; W=$S/swarm/state/$K.fin; T=$L/nv/vtp/$K/t; H=$S/wt_cb3_t; mkdir -p $W/trk; source $S/wine/env.sh >/dev/null 2>&1
+python3 - $H $T $L/in/$K/HAND.tsv <<'P'
+import sys,os
+H,T,F=sys.argv[1:]; p='/rebuild/oracles/reloc_bindings.tsv'; t=open(H+p).read().split('\n'); n=0
+for l in open(F).read().split('\n')[1:]:
+    if not l: continue
+    o,a,b,x=l.split('\t'); k=[i for i,q in enumerate(t) if q.split('\t')[:3]==[a,x,o]]; print(o,x,'old lines',len(k),'new line there',any(q.split('\t')[:2]==[b,x] for q in t))
+    for i in reversed(k): del t[i]
+    if not any(q.split('\t')[:2]==[b,x] for q in t): t.append('\t'.join([b,x,o]))
+os.path.islink(T+p) and os.remove(T+p); open(T+p,'w').write('\n'.join([q for q in t if q])+'\n')
+P
+python3 -B $H/tools/decomp_pipeline/naming_status.py --out $W/trk/o0 --dump-rec $W/trk/base.json > $W/trk/0.log 2>&1; echo rc $?
+python3 -B $T/tools/decomp_pipeline/naming_status.py --out $W/trk/o1 --dump-rec $W/trk/after.json > $W/trk/1.log 2>&1; echo rc $?
+python3 - $W/trk <<'P'
+import json,sys
+b,a=(json.load(open(sys.argv[1]+'/'+f)) for f in('base.json','after.json')); st=lambda r:(r or {}).get('status','-')
+for x in sorted(set(a)|set(b)):
+    if st(a.get(x))!=st(b.get(x)): print('\t'.join((x,st(b.get(x)),st(a.get(x)))))
+    elif (a[x].get('n_spellings') or 0)>(b[x].get('n_spellings') or 0): print('GAIN',x)
+P
+rm -rf $W/trk/o0 $W/trk/o1 $W/trk/*.json
+
+@@FILE	swarm/state/C_GETSUBDEF_3.fin/ut3_h.sh	446	0461becda72fe386cc6558a75a2262f68c5ee610
+S=SCRATCH; L=$S/lanes/CB3; source $S/wine/env.sh >/dev/null 2>&1
+cd $S/wt_cb3_t; export S K=x W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t LEAFHOMES=$S/research/gs/leafhomes.tsv PYTHONDONTWRITEBYTECODE=1; ALL=$L/in/C_GETSUBDEF_3/rows.txt; X=$L; export L=$S/research/gs
+nice -n 19 python3 $S/research/gs/uc_count.py --all $X/nv/vtp/C_GETSUBDEF_3/h $ALL > $X/sh2/g3j/ut3_h.out 2> $X/sh2/g3j/ut3_h.err
+
+@@FILE	swarm/state/C_GETSUBDEF_3.fin/ut3_n.sh	446	1e22e127bf704381d9bad0d29bd36b49edbfe72a
+S=SCRATCH; L=$S/lanes/CB3; source $S/wine/env.sh >/dev/null 2>&1
+cd $S/wt_cb3_t; export S K=x W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t LEAFHOMES=$S/research/gs/leafhomes.tsv PYTHONDONTWRITEBYTECODE=1; ALL=$L/in/C_GETSUBDEF_3/rows.txt; X=$L; export L=$S/research/gs
+nice -n 19 python3 $S/research/gs/uc_count.py --all $X/nv/vtp/C_GETSUBDEF_3/n $ALL > $X/sh2/g3j/ut3_n.out 2> $X/sh2/g3j/ut3_n.err
+
+@@FILE	swarm/state/C_NMIX_1.chk/cat.py	347	f1c78e64d66d4ade01b270fb49d6b612fd9f0d7f
+import re
+t=open('SCRATCH/wt_cb3_t/rebuild/build_candidates.ps1',encoding='utf-8-sig').read()
+for r in open('SCRATCH/lanes/CB3/in/C_NMIX_1/rows.txt').read().split():
+    m=re.search(r"Address = '%s'.*?\n    \}"%r,t,re.S|re.I); b=m[0] if m else ''
+    f=re.search(r"CompilerFlags = '([^']*)'|CompilerFlags = (.*)",b); print(r,f and (f[1] or f[2]))
+
+@@FILE	swarm/state/C_NMIX_1.chk/go.sh	449	4d90ff89c094396b393b7a3f2304af8c02663551
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1
+for r in 00c70120 00c70b00 00c701d0 00c55270 00c54f30 00c70480 00c708a0 00c6cc60 00c5b0f0 00c72e00 00c6fe10; do f=$(grep ^$r SCRATCH/swarm/state/C_NMIX_1.chk/flags.txt | tr ' ' '\n' | grep -E '^/(Ob1|EHsc|GS|GR|Oy-|arch|G7|Op)' | tr '\n' ' '); echo "== $r $f"; timeout 90 python3 -B SCRATCH/swarm/state/C_NMIX_1.chk/mv.py SCRATCH/lanes/CB3/in/C_NMIX_1/src/$r.cpp $r $f 2>&1 | tail -4; done; echo GOEND
+
+@@FILE	swarm/state/C_NMIX_1.chk/go2.sh	476	a899ae0d77db17b0d7ab3e736208449c1540d53e
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1
+for r in 00c6e410 00c6f990 00c6eef0 00c6fe10 00c70b00 00c70bb0 00c70c10 00c70cb0 00c70d60 00c70e50 00c70f80 00c71120 00c71210 00c71270; do f=$(grep ^$r SCRATCH/swarm/state/C_NMIX_1.chk/flags.txt | tr ' ' '\n' | grep -E '^/(Ob1|EHsc|GS|GR|Oy-|arch|G7|Op)' | tr '\n' ' '); echo "== $r $f"; timeout 90 python3 -B SCRATCH/swarm/state/C_NMIX_1.chk/mv.py SCRATCH/lanes/CB3/in/C_NMIX_1/src/$r.cpp $r $f 2>&1 | tail -4; done; echo GOEND
+
+@@FILE	swarm/state/C_NMIX_1.chk/go3.sh	458	dc55091938f1dddbbe346b1a977539ade6872e26
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1
+for r in 00c55070 00c55090 00c550b0 00c550d0 00c550f0 00c55110 00c70120 00c701d0 00c70b00 00c70bb0 00c70a30 00c71400; do f=$(grep ^$r SCRATCH/swarm/state/C_NMIX_1.chk/flags.txt | tr ' ' '\n' | grep -E '^/(Ob1|EHsc|GS|GR|Oy-|arch|G7|Op)' | tr '\n' ' '); echo "== $r $f"; timeout 90 python3 -B SCRATCH/swarm/state/C_NMIX_1.chk/mv.py SCRATCH/lanes/CB3/in/C_NMIX_1/src/$r.cpp $r $f 2>&1 | tail -4; done; echo GOEND
+
+@@FILE	swarm/state/C_NMIX_1.chk/kinds.py	1686	7038274a27bade5d050564ca930ee53f0b37ab39
+import sys,re,os,struct
+S='SCRATCH';L=S+'/lanes/CB3/';I=L+'in/C_NMIX_1/'
+sys.path[:0]=[L+'in/C_NEWROWS_1/control']; sys.dont_write_bytecode=True
+import fill_bytes as F
+from capstone import *
+from collections import Counter
+A=[];B=[];tot=Counter()
+for f in sorted(os.listdir(I+'src')):
+    r=f[:8]
+    if r.startswith('0121'): continue
+    lf=re.search(r'^// Leaf: *(\S+)',open(I+'src/'+f).read(),re.M)[1]; d,sec,sy=F.read(L+'nm1/robj/'+r+'.obj'); h=sec[[x[2] for x in sy.values() if x[0]==lf and x[2]>0][0]-1]; c=d[h[4]:h[4]+h[3]]; J=[]
+    for i in Cs(CS_ARCH_X86,CS_MODE_32).disasm(c,0):
+        if i.mnemonic[0]=='j' and i.mnemonic!='jmp': J.append('jump')
+        elif i.mnemonic=='mov' and i.bytes[0] in(0x89,0x88) and i.bytes[1]>>6==1 and '[esp' not in i.op_str and '[ebp' not in i.op_str: J.append('store')
+    wide=not 'store' in J or len(J)<3
+    if wide:
+        md=Cs(CS_ARCH_X86,CS_MODE_32); md.detail=True; ks={struct.unpack_from('<I',d,h[5]+10*k)[0] for k in range(h[7])}
+        for i in md.disasm(c,0):
+            if i.disp_offset and '[esp' not in i.op_str and i.address+i.disp_offset not in ks: J.append('field')
+            elif i.imm_offset and i.mnemonic in('add','push','cmp','mov','shr','imul') and i.address+i.imm_offset not in ks: J.append('number')
+    c=Counter(J); print(r,'wide' if wide else 'narrow',len(J),dict(c)); tot[wide]+=1
+    if r not in('00c55070','00c55090','00c550b0','00c550d0','00c550f0','00c55110','00c701d0','00c70bb0'):
+        tot.update(c); (A if wide else B).append(r); tot['w' if wide else 'n']+=len(J)
+print(tot,sum(v for k,v in tot.items() if k in('jump','store','field','number'))); print('wide',len(A),A); print('narrow',len(B),B)
+
+@@FILE	swarm/state/C_NMIX_1.chk/kt.sh	165	e415c27d84eb19032d37378458a89d9f153792b1
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1; cd $W; python3 $LT/link_first/coordinator/kit_tests.py C_NMIX_1 > $KITS/C_NMIX_1/logs/kit_tests.log 2>&1; echo KTEND
+
+@@FILE	swarm/state/C_NMIX_1.chk/mv.py	4382	26172e042cdddc2d1f826ba1421c11521ea9259a
+"""mv.py FILE.cpp ROW [FLAG...] [vol=3-12] [show]: compiles a trial, own function against Fable.exe: size, equal or first difference, the calls that differ in order; copies by pk_all with 'pk'"""
+import sys,os,struct,re,subprocess,difflib
+sys.dont_write_bytecode=True; S='SCRATCH'; L=S+'/lanes/CB3/'; H=S+'/wt_cb3_t'; f=os.path.abspath(sys.argv[1]); row=sys.argv[2]; A=sys.argv[3:]
+fl=[a for a in A if a[0]=='/']; vol=next((a[4:] for a in A if a.startswith('vol=')),''); vs=[None] if not vol else range(int(vol.split('-')[0]),int(vol.split('-')[-1])+1)
+os.environ.update(S=S,W=H,FABLE_ROOT=H,FABLE_REPO=H); os.chdir(H); sys.path[:0]=[H+'/tools/decomp_pipeline',L+'in/C_NEWROWS_1/control']; sys.argv=['x']
+import verify_and_land as V, fill_bytes as F; from capstone import *
+exe=S+'/dl/game/Fable The Lost Chapters/Fable.exe'; md=Cs(CS_ARCH_X86,CS_MODE_32); src=open(f).read(); lf=re.search(r'^// Leaf: *(\S+)',src,re.M)[1]
+NM={}
+for l in open(H+'/rebuild/oracles/self_symbols.tsv',encoding='latin1'):
+    q=l.split('\t'); NM[q[1]]=q[0].lower()
+NM.update({l.split('\t')[0]:l.split('\t')[1].lower() for l in open(H+'/rebuild/oracles/reloc_bindings.tsv',encoding='latin1') if l.count('\t')>1 and l.split('\t')[0] not in NM})
+size=None
+ps=open(H+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(); m=re.search(r"Address = '%s'.*?\n    \}"%row,ps,re.S|re.I)
+def rfun():
+    n=0; b=F.retail(exe,row,8000); # up to the padding after a ret
+    end=0; far=0
+    for i in md.disasm(b,int(row,16)):
+        if i.mnemonic[0]=='j' and i.op_str.startswith('0x'): t=int(i.op_str,16); far=max(far,t) if t<int(row,16)+8000 else far
+        if i.mnemonic in('ret','jmp') and i.address>=far: return b[:i.address+i.size-int(row,16)]
+R=rfun(); base=int(row,16)
+rc=[('%08x'%int(i.op_str,16) if i.op_str.startswith('0x') else 'v '+i.op_str,i.address) for i in md.disasm(R,base) if i.mnemonic=='call']
+def go(v):
+    o='SCRATCH/swarm/state/C_NMIX_1.chk/o/'+os.path.basename(f)[:-4]+('.%s'%v if v is not None else '')+'.obj'; os.path.exists(o) and os.remove(o); e=V.env(); e['INCLUDE']=V.wpath(L+'nm1/inc')+';'+e['INCLUDE']; g=fl+(['/d2vol%d'%v] if v is not None else [])
+    c=V.cl(['/nologo','/c']+V.BASE_FLAGS+g+V.row_defines(V.BASE_FLAGS+g)+['/Fo'+o,f],e)
+    if not os.path.exists(o): print("\n".join([l for l in c.stdout.split("\n") if "error" in l][:4])); return None
+    d,sec,sy=F.read(o); s=[x for x in sy.values() if x[0]==lf and x[2]>0]
+    if not s: print('no',lf,[x[0] for x in sy.values() if x[2]>0 and 'Deal' in x[0]]); return None
+    h=sec[s[0][2]-1]; b=d[h[4]:h[4]+h[3]]; m=set(); rel={}
+    for k in range(h[7]): q,y=struct.unpack_from('<II',d,h[5]+10*k); m|=set(range(q,q+4)); rel[q]=sy[y][0]
+    n=min(len(b),len(R)); df=[i for i in range(n) if i not in m and b[i]!=R[i]]
+    oc=[]
+    for i in md.disasm(b,0):
+        if i.mnemonic=='call': k=next((rel[x] for x in range(i.address,i.address+i.size) if x in rel),None); oc.append((NM.get(k,k) if k else 'v '+i.op_str,i.address,k))
+    print('vol',v,'size',len(b),'of',len(R),'EQUAL' if len(b)==len(R) and not df else 'first diff %s of %d'%(hex(df[0]) if df else '-',len(df)),flush=True)
+    if len(b)!=len(R) or df:
+        a=[x[0] for x in rc]; z=[x[0] for x in oc]
+        for t,i1,i2,j1,j2 in difflib.SequenceMatcher(None,a,z,False).get_opcodes():
+            if t!='equal': print('    ',t,'Fable.exe',['%s@%x'%(x[0],x[1]) for x in rc[i1:i2]],'| ours',['%s@%x'%((x[2] or x[0])[:46],x[1]) for x in oc[j1:j2]])
+    if 'show' in A: 
+        ra=['%s %s'%(i.mnemonic,i.op_str if not i.op_str.startswith('0x') else '@') for i in md.disasm(R,base)]; oa=['%s %s'%(i.mnemonic,i.op_str if not i.op_str.startswith('0x') else '@') for i in md.disasm(b,0)]
+        nz=lambda l:[re.sub(r'0x[0-9a-f]{6,}|(?<=ptr \[)0\b|, 0$|^push 0$','#',x) for x in l]
+        for l in list(difflib.unified_diff(nz(ra),nz(oa),'Fable','ours',lineterm='',n=2))[:120]: print('   ',l)
+    if 'pk' in A:
+        for l in subprocess.run(['python3','-I','-B',H+'/tools/decomp_pipeline/linux_lane/lane_tools/pk_all/pk_all.py',o,row,'--leaf='+lf,'--tsv'],capture_output=True,text=True).stdout.split('\n'):
+            if l.strip(): print('   ',l[:150])
+        p=subprocess.run(['python3','-B',H+'/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py',o],capture_output=True,text=True); print('   ',p.stdout[-700:])
+    return o
+for v in vs: go(v)
+
+@@FILE	swarm/state/C_NMIX_1.chk/rt2.py	3471	36c6cce0d069875ed36c1843dd2cf37d102c11eb
+"""rt.py KIT OBJDIR [ROW...]: tests of in/KIT on the objects: plain, operator delete filling the block with 0xDD is not needed where the test has its own; without the object; each conditional jump of the own function turned round"""
+import sys,os,subprocess,shutil,re
+from pathlib import Path
+S='SCRATCH'; L=S+'/lanes/CB3/'; H=S+'/wt_cb3_t'; os.environ.update(S=S,W=H,FABLE_ROOT=H,FABLE_REPO=H); os.chdir(H); K,OD=sys.argv[1:3]; OD=os.path.abspath(OD); only=sys.argv[3:]; I=L+'in/'+K+'/'
+sys.path[:0]=[H+'/tools/decomp_pipeline',L+'in/C_NEWROWS_1/control']; sys.argv=['x']; sys.dont_write_bytecode=True
+from capstone import *
+import verify_and_land as V, fill_bytes as F; e=V.env(); T=Path('SCRATCH/swarm/state/C_NMIX_1.chk/tt'); shutil.rmtree(T,ignore_errors=True); T.mkdir(); bad=0
+PAT={a:p for a,p in re.findall(r"Address = '(\w{8})'.*?PassPattern = '([^']*)'",open(H+'/rebuild/build_candidates.ps1',encoding='utf-8-sig').read(),re.S)}
+def run(objs):
+    x=T/'x.exe'; x.unlink(missing_ok=True); lk=subprocess.run([V.WINE,str(V.VC/'bin'/'link.exe')]+V.tool_args(['/nologo',f'/out:{x}']+[str(o) for o in objs]),capture_output=True,text=True,errors='replace',env=V.toolset_env(e),stdin=subprocess.DEVNULL)
+    if not x.exists(): return 'NO EXE',lk.stdout
+    try: q=subprocess.run([V.WINE,str(x)],capture_output=True,text=True,errors='replace',env=e,timeout=30,stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired: return 'TIMEOUT',''
+    return ('PASS' if q.returncode==0 and re.search(PAT[r],q.stdout) else 'FAIL exit %d'%(q.returncode&0xffffffff)),q.stdout+q.stderr
+for f in sorted(os.listdir(I+'tests')):
+    r=f[:8]
+    if only and r not in only: continue
+    p=T/(r+'.t.cpp'); p.write_text(open(I+'tests/'+f).read()); t=T/(r+'.t.obj'); c=V.cl(['/nologo','/c','/Od','/W3',f'/Fo{t}',str(p)],e)
+    if not t.exists(): print(r,'DOES NOT COMPILE',[x for x in c.stdout.split('\n') if 'error' in x][:4]); bad+=1; continue
+    o=OD+'/'+r+'.obj'; a,x=run([o,t]); b,_=run([t]); print(r,a,'| without the object',b,flush=True)
+    if a!='PASS': print('   ',x[:900]); bad+=1; continue
+    lf=re.search(r'^// Leaf: *(\S+)',open(I+'src/'+f).read(),re.M)[1]; d,sec,sy=F.read(o); h=sec[[x[2] for x in sy.values() if x[0]==lf and x[2]>0][0]-1]; c=d[h[4]:h[4]+h[3]]; J=[]
+    for i in Cs(CS_ARCH_X86,CS_MODE_32).disasm(c,0):
+        if i.mnemonic[0]=='j' and i.mnemonic!='jmp': J.append(('jump',i,h[4]+i.address+(1 if c[i.address]==0x0f else 0),1))
+        elif i.mnemonic=='mov' and i.bytes[0] in(0x89,0x88) and i.bytes[1]>>6==1 and '[esp' not in i.op_str and '[ebp' not in i.op_str: J.append(('store',i,h[4]+i.address+2,4))
+    if not any(x[0]=='store' for x in J) or len(J)<3:
+        md=Cs(CS_ARCH_X86,CS_MODE_32); md.detail=True; ks={__import__('struct').unpack_from('<I',d,h[5]+10*k)[0] for k in range(h[7])}
+        for i in md.disasm(c,0):
+            if i.disp_offset and '[esp' not in i.op_str and i.address+i.disp_offset not in ks: J.append(('field',i,h[4]+i.address+i.disp_offset,4))
+            elif i.imm_offset and i.mnemonic in('add','push','cmp','mov','shr','imul') and i.address+i.imm_offset not in ks: J.append(('number',i,h[4]+i.address+i.imm_offset,4))
+    n=0; miss=[]
+    for w,i,at,m in J:
+        q=bytearray(d); q[at]^=m; z=T/'m.obj'; z.write_bytes(q); v,_=run([z,t]); n+=1
+        if v=='PASS': miss.append('%s at +%x %s %s'%(w,i.address,i.mnemonic,i.op_str))
+    print('    errors',n,'noticed',n-len(miss),miss or '',flush=True)
+print('bad',bad)
+
+@@FILE	swarm/state/C_NMIX_1.chk/sdkdis.py	1382	7a7c215b5753491ecaa526cf2053f069e95c15f3
+import sys,struct
+S='SCRATCH'
+sys.path.insert(0,S+'/lanes/CB3/in/C_NEWROWS_1/control'); sys.dont_write_bytecode=True
+from capstone import *
+b=open(S+'/sdk/gamecoda/tree/CODA/lib/Win32/CODAApi.lib','rb').read(); p=8; N=b''
+while p+60<=len(b):
+    h=b[p:p+60]; nm=h[:16].decode('latin-1').strip(); sz=int(h[48:58]); d=b[p+60:p+60+sz]; p+=60+sz+(sz&1)
+    if nm=='//': N=d; continue
+    if nm[1:].isdigit(): nm=N[int(nm[1:]):].split(b'\0')[0].split(b'\n')[0].decode()
+    if not any(w in nm for w in sys.argv[1:]) or len(d)<20: continue
+    m,ns,ts,ps,n,so,ch=struct.unpack_from('<HHIIIHH',d,0); st=ps+18*n; i=0; sy=[];R={}
+    while i<n:
+        e=ps+18*i; raw=d[e:e+8]; s=raw.rstrip(b'\0') if raw[:4]!=b'\0'*4 else d[st+struct.unpack('<I',raw[4:])[0]:].split(b'\0')[0]
+        v,sec,ty,cl,ax=struct.unpack_from('<IhHBB',d,e+8); R[i]=s.decode('latin-1')
+        if ty==0x20 and sec>0: sy.append((sec,v,s.decode('latin-1')))
+        i+=1+ax
+    print('==',nm)
+    for sec,v,s in sorted(sy):
+        h=20+so+40*(sec-1); sz,pt,pr=struct.unpack_from('<III',d,h+16); nr=struct.unpack_from('<H',d,h+32)[0]
+        print(' ',sec,s,sz,[R[struct.unpack_from('<I',d,pr+10*k+4)[0]] for k in range(nr)][:6])
+        if 'mixfade@' in s.lower() and sz<60 or 'MixFadeIn' in s:
+            for i in Cs(CS_ARCH_X86,CS_MODE_32).disasm(d[pt:pt+sz],0): print('      ',hex(i.address),i.mnemonic,i.op_str)
+
+@@FILE	swarm/state/C_NMIX_1.chk/sum.py	532	5ec80d4d44f9460bf1dda8ab76fc92b5e637f05e
+import re,glob,os
+N='SCRATCH/lanes/CB3/nm1/';R={}
+fs=sorted([f for f in glob.glob(N+'rt_*.log') if 'all' not in f],key=os.path.getmtime)
+print([os.path.basename(f) for f in fs])
+for f in fs:
+    r=None
+    for l in open(f):
+        m=re.match(r'([0-9a-f]{8}) (\w+)',l)
+        if m:r=m[1]
+        m=re.search(r'errors (\d+) noticed (\d+)',l)
+        if m:R[r]=(int(m[1]),int(m[2]))
+print(len(R),sum(1 for a in R.values() if a[0]),sum(a[0] for a in R.values()),sum(a[1] for a in R.values()),{k:v for k,v in R.items() if v[0]!=v[1]})
+
+@@FILE	swarm/state/C_NMIX_1.chk/syms.py	799	99715a52d145baf5926ba4edfe9d42fc88071b88
+import sys,struct
+b=open(sys.argv[1],'rb').read(); want=sys.argv[2:]; p=8; names=b''
+while p+60<=len(b):
+    h=b[p:p+60]; nm=h[:16].decode('latin-1').strip(); sz=int(h[48:58]); d=b[p+60:p+60+sz]; p+=60+sz+(sz&1)
+    if nm=='//': names=d; continue
+    if nm.startswith('/') and nm[1:].isdigit(): i=int(nm[1:]); nm=names[i:].split(b'\0')[0].split(b'\n')[0].decode()
+    if not any(w in nm for w in want) or len(d)<20: continue
+    m,ns,ts,ps,n,so,ch=struct.unpack_from('<HHIIIHH',d,0); st=ps+18*n; i=0; print('==',nm)
+    while i<n:
+        e=ps+18*i; raw=d[e:e+8]; s=raw.rstrip(b'\0') if raw[:4]!=b'\0'*4 else d[st+struct.unpack('<I',raw[4:])[0]:].split(b'\0')[0]
+        v,sec,ty,cl,ax=struct.unpack_from('<IhHBB',d,e+8)
+        if (ty==0x20): print('  ',sec,cl,s.decode('latin-1'))
+        i+=1+ax
+
+@@FILE	swarm/state/C_NMIX_1.chk/t.sh	294	06937d7f0069f9d2896e44227543b42cde460ce3
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1; export FABLE_HDR_OVERLAY=SCRATCH/lanes/CB3/nm1/inc
+timeout 560 python3 -u -B SCRATCH/swarm/state/C_NMIX_1.chk/rt2.py C_NMIX_1 SCRATCH/lanes/CB3/nv/vtp/C_NMIX_1/n 00c54f30 00c701d0 00c6cf40 00c6de60 00c55270 00c71120 00c70bc0 00c708a0; echo RTEND
+
+@@FILE	swarm/state/C_NMIX_1.chk/t2.sh	240	852a119013dc21b20f886143960ca0fd97153126
+source SCRATCH/lanes/CB3/ht.sh >/dev/null 2>&1; export FABLE_HDR_OVERLAY=SCRATCH/lanes/CB3/nm1/inc
+timeout 560 python3 -u -B SCRATCH/swarm/state/C_NMIX_1.chk/rt2.py C_NMIX_1 SCRATCH/lanes/CB3/sh2/bo_C_NMIX_1/n 00c54f30 00c5c360; echo RTEND
+
+@@FILE	swarm/state/dis_gs3.py	525	26cd950e70d5944b2eca861a9421c08f8d295ec5
+import sys,struct
+from capstone import *
+S='SCRATCH'
+E=open(S+'/dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',E,0x3c)[0]; n=struct.unpack_from('<H',E,pe+6)[0]; so=pe+24+struct.unpack_from('<H',E,pe+20)[0]
+a=int(sys.argv[1],16); k=int(sys.argv[2])
+for i in range(n):
+    vs,v,rs,rp=struct.unpack_from('<IIII',E,so+40*i+8)
+    if v+0x400000<=a<v+0x400000+rs:
+        for x in Cs(CS_ARCH_X86,CS_MODE_32).disasm(E[rp+a-0x400000-v:][:k],0): print('+%x %s %s'%(x.address,x.mnemonic,x.op_str))
+
+@@FILE	swarm/state/odis.py	1281	89bdec7dd35d1a51ca41e2321f1ed305562abb33
+import sys,struct
+sys.dont_write_bytecode=True
+L='SCRATCH/lanes/CB3/'; sys.path.insert(0,L+'in/C_NEWROWS_1/control'); import fill_bytes as F
+from capstone import *
+d,sec,sy=F.read(L+'nv/vtp/C_GETSUBDEF_3/n/0041e6d3.obj')
+def go(leaf,a=0,b=None):
+    x=[x for x in sy.values() if leaf in x[0] and x[2]>0][0]; h=sec[x[2]-1]; c=d[h[4]:h[4]+h[3]]; rel={}
+    for j in range(h[7]):
+        o,q,t=struct.unpack_from('<IIH',d,h[5]+10*j); rel[o]=(sy[q][0],sy[q][2])
+    print('##',x[0],len(c))
+    for i in Cs(CS_ARCH_X86,CS_MODE_32).disasm(c[a:b],a):
+        r=[rel[x] for x in range(i.address,i.address+i.size) if x in rel]
+        print('+%x %s %s %s'%(i.address,i.mnemonic,i.op_str,' '.join('<<%s %s>>'%(x[0][:130],'ext' if x[1]==0 else 'own') for x in r)))
+A='?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction'
+go(A,0x4e06,0x4e60); go(A,0x499c,0x49b0); go(A,0x7b32,0x7b48); go(A,0x282f,0x2860)
+for n in ('?Reset@?$CCountedPointer@VCComponent','?DeleteData@?$CCountedPointer@VCComponent','??$GetDef@VCDefClassBase@','??1?$CCountedPointer@VCComponent','?ReleaseData@?$CCountedPointer@VCComponent','?ShareData@?$CCountedPointer@VCComponent','??0CDeletion@NUISystem@@QAE@XZ','?size@?$list@J','??$GetSubDef@VCWeaponDef'): 
+    try: go(n)
+    except IndexError: print('none',n)
+
+@@FILE	swarm/state/patch_tests7.py	7272	b7509f09b9c5ab655c271475ad7dc45f0a391224
+p='SCRATCH/lanes/CB3/hn/tests7.py'; t=open(p).read()
+def R(row,*pairs):
+    global t
+    i=t.index("T['%s']="%row); j=t.find("\nT['",i+5); j=len(t) if j<0 else j; d=t.find('\ndef ',i); j=d if 0<d<j else j; b=t[i:j]
+    for a,c in pairs:
+        assert b.count(a)==1,(row,b.count(a),a); b=b.replace(a,c)
+    t=t[:i]+b+t[j:]
+R('006ea5f0',
+('11 directions each, a target','11 directions each in three planes, a hair to each side of the 60 degrees, a target'),
+('other holders of the definition or none.','other holders of the definitions or none.'),
+('g_component[4]; static float','g_component[4], g_other[4]; static float'),
+('Part parts[2] = { { 0x46, g_component }, { 0x90, 0 } }; static const float arcs[2] = { 20.0f, 100.0f };\n    for (int k = 0; k < 64; ++k) for (int d','''static const float arcs[2] = { 20.0f, 100.0f }; static const float planes[3][2][3] = { { { 1, 0, 0 }, { 0, 1, 0 } }, { { 0, 0, 1 }, { 0.6f, 0.8f, 0 } }, { { 0.48f, 0.64f, 0.6f }, { -0.8f, 0.6f, 0 } } };
+    for (int k = 0; k < 64; ++k) for (int p = 0; p < 3; ++p) for (int d'''),
+('memset(g_creature, 0, sizeof g_creature); memset(g_carried','Part parts[3] = { { 0x44, g_other } }; int n = 1; if (carries) { parts[n].Type = 0x46; parts[n++].Object = g_component; } parts[n].Type = 0x90; parts[n++].Object = 0;\n        memset(g_creature, 0, sizeof g_creature); memset(g_carried'),
+('SetParts(g_creature, parts + !carries, 2 - !carries);','SetParts(g_creature, parts, n);'),
+('if (d < 11) { g_pos[1][0] += (float)(8 * cos(angle)); g_pos[1][1] += (float)(8 * sin(angle)); }','if (d < 11) for (int i = 0; i < 3; ++i) g_pos[1][i] += (float)(8 * (cos(angle) * planes[p][0][i] + sin(angle) * planes[p][1][i]));'),
+('static const float facing[3] = { 1, 0, 0 }; int which','int which'),
+('g_target, facing) == (d < 11','g_target, planes[p][0]) == (d < 11'),
+('CHECK(At<long>(g_def[1], 4) == count);\n    }\n','''CHECK(At<long>(g_def[1], 4) == count);
+    }
+    memset(g_creature, 0, sizeof g_creature); At<void*>(g_creature, 0x70) = g_base[0];
+    for (int side = 0; side < 2; ++side) { SetLookup(false, 1); memset(g_pos, 0, sizeof g_pos); g_pos[1][0] = side ? 0.5000001f : 0.4999999f; g_pos[1][1] = 0.8660254f; CHECK(Function(g_self, 0, g_creature, g_target, planes[0][0]) == !side); }            // cos 60 = 0.5
+    SetLookup(true, 1); At<long>(g_base[0], 4) = 0; CHECK(!Function(g_self, 0, g_creature, g_creature + 0, planes[0][0])); EXPECT("");            // the same place: nothing is looked up
+    SetLookup(true, 1); At<long>(g_base[0], 4) = 0; CHECK(Function(g_self, 0, g_creature, g_target, planes[0][1]) == true); EXPECT("base-gone "); CHECK(At<long>(g_base[0], 4) == 0);            // nobody else holds the creature's definition
+'''))
+t=t.replace("SetLookup(true, 1); At<long>(g_base[0], 4) = 0; CHECK(!Function(g_self, 0, g_creature, g_creature + 0, planes[0][0])); EXPECT(\"\");            // the same place: nothing is looked up\n    ","")
+R('008954a0',
+('void* thing, bool allowed) { CHECK(self == g_self && thing == g_script[0] && allowed);','void* thing, unsigned char allowed) { CHECK(self == g_self && thing == g_script[0] && allowed == 1);'),
+('g_component[4]; static bool g_alive','g_component[4], g_other[4]; static bool g_alive'),
+('CHECK(events == g_component && ','CHECK(events == g_component && e == g_new && g_newSize == 0x20 && '),
+('extern "C" void __fastcall Function(','static void* g_new; static unsigned int g_newSize;            // the last block, and its size\nvoid* operator new(unsigned int size) { g_newSize = size; return g_new = malloc(size); }\nvoid operator delete(void* block) { free(block); }\nextern "C" void __fastcall Function('),
+('Part parts[2] = { { 0x42, g_component }, { 0x90, 0 } };','Part parts[3] = { { 0x40, g_other } }; int n = 1; if (has) { parts[n].Type = 0x42; parts[n++].Object = g_component; } parts[n].Type = 0x90; parts[n++].Object = 0;'),
+('SetParts(g_thing[0], parts + !has, 2 - !has);','SetParts(g_thing[0], parts, n);'))
+R('008c4fd0',
+('Part parts[2] = { { 0x46, 0 }, { 0xAD, g_boss } };','Part parts[3] = { { 0x46, 0 }, { 0xAB, g_tools }, { 0xAD, g_boss } };'),
+('SetParts(g_king, parts, 2);','SetParts(g_king, parts, 3);'),
+('CHECK(player == 4 && ','CHECK(player == 4 && init[0] == 0 && init[1] == 0 && !memcmp(init + 4, "\\\\0\\\\1\\\\1\\\\0\\\\0\\\\0\\\\0\\\\0\\\\0\\\\0\\\\0", 12) && '),
+('float* p = (float*)malloc(12 * g_positions);','float* p = (float*)malloc(12 * g_positions); g_storage = p;'),
+('extern "C" void __fastcall Function(','static void* g_storage; static int g_freed; extern "C" void __cdecl free(void* block) { if (block && block == g_storage) ++g_freed; }            // the storage of the positions is given back by the row\nextern "C" void __fastcall Function('),
+('g_made = 0; memset','g_made = 0; g_storage = 0; g_freed = 0; memset'),
+('&& g_seed == seed);','&& g_seed == seed && g_freed == (g_positions != 0));'))
+R('006b1f30',
+("T['006b1f30']=(","T['006b1f30']=("),
+('Every fourth frame and others,','Every fourth frame and others, below zero too,'),
+("'''"+'\nextern "C" void __fastcall Function(',"'''.replace('free((void*)(*self)->Chars); delete *self; ','')+'''"+'\nstatic int g_freed; extern "C" void __cdecl free(void* block) { if (block) ++g_freed; }            // the test gives nothing back itself: these are the storages of the row\'s list of buildings\nextern "C" void __fastcall Function('),
+('g_frame = k % 5 == 0 ? k * 4 : k * 4 + 1 + k % 3;','g_frame = k % 5 == 0 ? k * 4 : k * 4 + 1 + k % 3; if (k % 7 < 3) g_frame = -g_frame; g_freed = 0;'),
+('&& g_search == 6);','&& g_search == 6); CHECK(g_freed == (checked && first != 3 ? 2 : 0));            // two buildings: the storage for one, then that for two'))
+R('006b1d30',
+('other holders of the themes or none.','other holders of the themes or none; the name of a theme gives the theme or another definition.'),
+('static float g_fade; static bool g_was;','static float g_fade; static bool g_was, g_apart; static void* g_namedTable[16]; static void* g_named[2];\nstatic void __fastcall DeleteNamed(void* d) { CHECK(d == g_named); Log("named-gone"); }'),
+('*result = g_theme[i]; ++At<long>(g_theme[i], 4); return result; }\nstatic','if (g_apart) { *result = g_named; ++At<long>(g_named, 4); return result; } *result = g_theme[i]; ++At<long>(g_theme[i], 4); return result; }\nstatic'),
+('k < 64;','k < 128;'),('long count = k >> 4;','long count = k >> 4 & 3; g_apart = k >= 64; g_named[0] = g_namedTable; g_named[1] = 0;'),
+('g_soundTable[40] = (void*)SetGain;','g_soundTable[40] = (void*)SetGain; for (i = 0; i < 16; ++i) g_namedTable[i] = (void*)Wrong; g_namedTable[1] = (void*)DeleteNamed;'),
+('"%sT%d:DAY=0 T%d:NIGHT=0 ", _strdup(want), i, i)','"%sT%d:DAY=0 %sT%d:NIGHT=0 %s", _strdup(want), i, g_apart ? "named-gone " : "", i, g_apart ? "named-gone " : "")'),
+('CHECK(ThemesFree());','CHECK(ThemesFree() && g_named[1] == 0);'))
+R('005c3180',
+('extern "C" float __fastcall Function(','static char g_seen; static void FillStack() { char stack[600]; memset(stack, 0x11, sizeof stack); g_seen = stack[300]; }            // what the row does not set itself is then no zero\nextern "C" float __fastcall Function('),
+('        CHECK(Function(g_self) == (g_alive','        FillStack(); CHECK(Function(g_self) == (g_alive'))
+open(p,'w').write(t)
+
+@@FILE	swarm/state/rt2_C_GETSUBDEF_3.sh	293	4ab53b3b61aa61536cfa7bc0e376539c75de056b
+# rt2 for this kit: rt2_C_GETSUBDEF_3.sh OUT [rows]
+S=SCRATCH; L=$S/lanes/CB3; source $S/wine/env.sh; source $L/ht.sh; S=SCRATCH; L=$S/lanes/CB3; out=$1; shift
+flock -s $S/lanes/head3.lock bash $S/swarm/trial.sh python3 -B $L/hn/rt2.py C_GETSUBDEF_3 $L/nv/vtp/C_GETSUBDEF_3/n "$@" > $out 2>&1
+
+@@FILE	swarm/times/fit.py	5950	9ed982d83c2c5b364b6a9eca87c8d243c9989726
+import json,statistics as st,time
+import numpy as np
+R=json.load(open('SCRATCH/swarm/times/d.json'))
+def fit(nm,Y,X,names,D):
+    y=np.array([Y(r) for r in D],float);A=np.array([[1]+[x(r) for x in X] for r in D],float)
+    c,*_=np.linalg.lstsq(A,y,rcond=None);p=A@c;ss=1-((y-p)**2).sum()/((y-y.mean())**2).sum()
+    loo=[]
+    for i in range(len(y)):
+        k=np.arange(len(y))!=i;c2,*_=np.linalg.lstsq(A[k],y[k],rcond=None);loo.append(abs(A[i]@c2-y[i]))
+    print(nm,'n',len(y),'R2 %.2f'%ss,'LOO med|err| %.0f max %.0f'%(st.median(loo),max(loo)),' '.join(f'{n}={v:.4g}' for n,v in zip(['const']+names,c)));return c,p
+rows=lambda r:r['rows'];files=lambda r:r['files'];inc=lambda r:r['incl'];bi=lambda r:r.get('bincl')or 0;prep=lambda r:r['prep']
+B=[r for r in R if 'build' in r]
+fit('build',lambda r:r['build'],[rows,bi],['rows','bincl'],B);fit('build',lambda r:r['build'],[files,bi],['files','bincl'],B)
+fit('chain(step6,post,pk5,sd)',lambda r:r['chain_'],[rows],['rows'],B);fit('chain no ACTPTR1',lambda r:r['chain_'],[rows],['rows'],[r for r in B if r['k']!='C_ACTPTR_1'])
+P=[r for r in B if r['pgap']<20 and r['k'] not in('C_HOMENAME_1',)]
+fit('preb',lambda r:r['preb_'],[rows,inc,prep],['rows','incl','prep'],P)
+Q=[r for r in B if 0<r['close']<900];fit('close',lambda r:r['close'],[rows],['rows'],Q)
+fit('gate rows,incl',lambda r:r['gate'],[rows,inc],['rows','incl'],R)
+fit('gate rows,incl,prep',lambda r:r['gate'],[rows,inc,prep],['rows','incl','prep'],R)
+N=[r for r in R if r['k'] not in('C_ACTPTR_1','C_ACTIONDTOR_1')]
+fit('gate rows,incl,prep no2',lambda r:r['gate'],[rows,inc,prep],['rows','incl','prep'],N)
+fit('gate files,incl,prep no2',lambda r:r['gate'],[files,inc,prep],['files','incl','prep'],N)
+fit('gate mech all',lambda r:r['gate'],[rows,inc,prep,lambda r:r['pk'],lambda r:r['selfh'],lambda r:r['ncomp'],lambda r:r['cand']/1000],['rows','incl','prep','pk','selfh','ncomp','kcand'],R)
+for s in ['0','0b','1','4','5','6','7d','8','6b','4b','3d']:
+    v=sorted(r['s'][s] for r in R);print('step',s,'min',v[0],'med',st.median(v),'max',v[-1],end=' ');fit('',lambda r:r['s'][s],[rows],['rows'],N)
+fit('4b',lambda r:r['s']['4b'],[inc],['incl'],R);fit('3d',lambda r:r['s']['3d'],[lambda r:r['cand']/1000,prep],['kcand','prep'],R);fit('6b',lambda r:r['s']['6b'],[rows,lambda r:r['selfh'],lambda r:r['ncomp']],['rows','selfh','ncomp'],R)
+# overlap of gates with builds
+for r in R:
+    r['ov']=sum(max(0,min(r['gend'],b['T']['sha'])-max(r['gstart'],b['T']['start'])) for b in B if b['k']!=r['k'] and b['T']['sha']-b['T']['start']<3600)/r['gate']
+c,p=fit('gate+ov',lambda r:r['gate'],[rows,inc,prep],['rows','incl','prep'],N)
+print('ratio actual/pred no overlap',st.median([r['gate']/x for r,x in zip(N,p) if r['ov']<.1]),sum(r['ov']<.1 for r in N),'overlap>.8',st.median([r['gate']/x for r,x in zip(N,p) if r['ov']>.8]),sum(r['ov']>.8 for r in N))
+E=[(r['build']+r['chain_']+(r['preb_'] if r in P else np.nan)+(r['close'] if r in Q else np.nan),r) for r in B]
+E=[(a,r) for a,r in E if a==a];fit('machine line start..sha',lambda r:dict((x['k'],a) for a,x in E)[r['k']],[rows,bi,prep],['rows','bincl','prep'],[r for a,r in E])
+E2=[r for a,r in E if r['k']!='C_ACTPTR_1'];d=dict((x['k'],a) for a,x in E);fit('line no ACTPTR1',lambda r:d[r['k']],[rows,bi],['rows','bincl'],E2)
+fit('line+gate no ACTPTR1/ACTIOND',lambda r:d[r['k']]+r['gate'],[rows,bi,prep],['rows','bincl','prep'],[r for r in E2 if r['k']!='C_ACTIONDTOR_1'])
+def q(n,v):
+    v=sorted(x/60 for x in v if x is not None and x>=0);print(n,'n',len(v),'med %.1f q25 %.1f q75 %.1f min %.1f max %.0f'%(st.median(v),v[len(v)//4],v[3*len(v)//4],v[0],v[-1]))
+g=lambda a,b:(b-a) if a and b else None
+q('sha>read',[g(r['T']['sha'],r['read']) for r in B]);q('read>gate',[g(r['read'],r['gstart']) for r in R]);q('sha>gate',[g(r['T']['sha'],r['gstart']) for r in B]);q('gate>stored',[g(r['gend'],r['stored']) for r in R]);q('stored>queued',[g(r['stored'],r['queued']) for r in R]);q('queued>land',[g(r['queued'],r['land']) for r in R]);q('gate>land',[g(r['gend'],r['land']) for r in R]);q('land>docs',[g(r['land'],r['docs']) for r in R]);q('start>land',[g(r['T']['start'],r['land']) for r in B]);q('sha>land',[g(r['T']['sha'],r['land']) for r in B])
+print('rows total',sum(map(rows,R)),'gate total min',sum(r['gate'] for r in R)/60,'sum line min',sum(a for a,r in E)/60,len(E))
+for lane in('CB3','CD2'):
+    L=sorted((r for r in B if r['lane']==lane),key=lambda r:r['T']['start']);print(lane)
+    for a,b in zip(L,L[1:]):print(b['k'][2:],b['rows'],'cycle sha-to-sha %.0f'%((b['T']['sha']-a['T']['sha'])/60),end='; ')
+    print()
+print('----');
+fit('queued>land by rows',lambda r:r['land']-r['queued'],[rows,inc],['rows','incl'],[r for r in R if r['land'] and r['queued']])
+fit('read>gate by rows',lambda r:r['gstart']-r['read'],[rows],['rows'],[r for r in R if r['read'] and r['gstart']-r['read']<3600])
+T='SCRATCH/cr/tmp1/ord/'
+def line(n,i):return 294+14.0*n+.011*i
+def gate(n,i,p=0):return 93+3.47*n+.019*i+.0131*p
+for (n,i) in((5,0),(20,0),(50,0),(80,0),(100,0),(150,0),(200,0),(50,5000),(100,12000)):print(n,i,'line %.0f gate %.0f sum %.0f min'%(line(n,i)/60,gate(n,i)/60,(line(n,i)+gate(n,i))/60))
+for k in('C_BANKFILE_1','C_SHARED_1','C_SPAWNEDHDR_3','C_MOVIE_5','C_SUMMONER_1','C_CTCTAB_4','C_GRAPHBANK_1','C_HOMENAME_2'):
+    r=[x for x in R if x['k']==k][0];print(k,'pred line',round(line(r['rows'],r['bincl'])/60,1),'real',round((r['T']['sha']-r['T']['start'])/60,1),'pred gate',round(gate(r['rows'],r['incl'],r['prep'])),r['gate'])
+tot=[0,0,0]
+done={'C_LASTTABLES_1','C_LASTTABLES_2','C_ACTIONDTOR_1','C_SHARED_3','C_GETSUBDEF_1'}
+for l_ in(3,4):
+    L=[l.split('\t') for l in open(T+f'LANE{l_}.tsv').read().split('\n')[1:] if l];L=[l for l in L if l[2] not in done]
+    a=sum(line(int(l[7]),0) for l in L)/3600;b=sum(gate(int(l[7]),0) for l in L)/3600;print('lane',l_,len(L),'rows',sum(int(l[7]) for l in L),'line h %.1f gate h %.1f'%(a,b))
+# sha->land for small kits; quiet nights
+
+@@FILE	swarm/times/more.py	3398	80dd602e7d357ee2df152ccb61c5b0d280352561
+import json,re,os,time,statistics as st,subprocess
+import numpy as np
+S='SCRATCH/';R=json.load(open(S+'swarm/times/d.json'))
+A={}
+for f in open(S+'swarm/times/logs.txt'):
+    f=f.strip()
+    if '/batches/' not in f:continue
+    t=open('/home/user/FableDecomp/'+f,errors='replace').read();z=re.findall(r'KIT_(\w+)_GATES_PASS',t)
+    if z:
+        x=re.findall(r'total=(\d+)',t);t0=re.findall(r'\[step 0\] (\d+):(\d+):(\d+)',t);A[z[-1]]=(int(x[-1]),int(t0[0][0])*3600+int(t0[0][1])*60+int(t0[0][2]))
+def lsq(y,X):
+    M=np.array([[1]+x for x in X],float);c,*_=np.linalg.lstsq(M,np.array(y,float),rcond=None);p=M@c;y=np.array(y);return c,1-((y-p)**2).sum()/((y-y.mean())**2).sum()
+D=[]
+for r in R:
+    if r['k'] in A and r['land'] and r['queued'] and r['k']!='C_SUMMONER_1':
+        g,s=A[r['k']];s0=r['queued']-r['queued']%86400+s
+        if s0<r['queued']-60:s0+=86400
+        r['ga'],r['adel'],r['atail']=g,s0-r['queued'],r['land']-s0-g;D.append(r)
+print('A',len(D),'delay med',st.median(r['adel'] for r in D),'tail med',st.median(r['atail'] for r in D),'max tail',max(r['atail'] for r in D),'gateA med',st.median(r['ga'] for r in D),'sum gateA min',sum(r['ga'] for r in D)/60,'sum gateB',sum(r['gate'] for r in D)/60)
+print('A gate',lsq([r['ga'] for r in D],[[r['rows'],r['incl']] for r in D]),'tail',lsq([r['atail'] for r in D],[[r['rows']] for r in D]))
+print('delay>120:',sum(r['adel']>120 for r in D))
+for r in R:
+    if 'T' in r:
+        w=float(subprocess.check_output(['stat','-c','%W',S+f"lanes/{r['lane']}/{r['k']}.build.log"]));r['re']=(r['T']['start']-w)>90
+B=[r for r in R if 'T' in r]
+print('restarted',[(r['k'],r['rows'],round((r['T']['start']-float(subprocess.check_output(['stat','-c','%W',S+f"lanes/{r['lane']}/{r['k']}.build.log"])))/60)) for r in B if r['re']])
+for lo,hi in((0,10),(10,40),(40,200)):
+    q=[r for r in B if lo<=r['rows']<hi];print('rows',lo,hi,len(q),'restarted',sum(r['re'] for r in q))
+E=[r for r in B if r['land'] and r['land']-r['T']['start']<5400]
+print('start>land <90min',len(E),lsq([r['land']-r['T']['start'] for r in E],[[r['rows']] for r in E]))
+E=[r for r in B if r['T']['sha'] and r['land'] and r['land']-r['T']['sha']<3600]
+print('sha>land <60',len(E),lsq([r['land']-r['T']['sha'] for r in E],[[r['rows']] for r in E]))
+C=[]
+for lane in('CB3','CD2'):
+    L=sorted((r for r in B if r['lane']==lane),key=lambda r:r['T']['sha'])
+    for a,b in zip(L,L[1:]):
+        d=(b['T']['sha']-a['T']['sha'])/60
+        if d<=150:C.append((d,b['rows']))
+print('cycle',len(C),st.median(d for d,_ in C),lsq([d for d,_ in C],[[n] for _,n in C]))
+L=sorted(r['land'] for r in R if r['land'])
+print('span',time.strftime('%d-%H:%M',time.gmtime(L[0])),time.strftime('%d-%H:%M',time.gmtime(L[-1])))
+for d in ('25','27','28'):
+    q=[r for r in R if time.strftime('%d',time.gmtime(r['gstart']))==d];print(d,len(q),'rows',sum(r['rows'] for r in q),'gate min',round(sum(r['gate'] for r in q)/60))
+# gate wait for a slot?
+G=sorted(R,key=lambda r:r['gstart']);w=0
+for a,b in zip(G,G[1:]):
+    if b['gstart']-a['gend']<150 and b['read'] and b['read']<a['gend']:w+=1
+print('gates begun within 150 s after previous one with reading already asked',w)
+o=[]
+for r in R:
+    s=r['s'];t=s['total'];o.append((sum(s[x] for x in('0','0b','0e','1','1e','1b','2','2b','3','8','9','10')),t))
+print('admin steps med',st.median(a for a,_ in o))
+json.dump(R,open(S+'swarm/times/d2.json','w'))
+
+@@FILE	swarm/times/t.py	3665	a8274f89d6b3a85f164bdc6d0a35049709cde1f5
+import os,re,glob,json,statistics as st
+S='SCRATCH/';G=S+'lanes/GATE/'
+m=lambda p:os.path.getmtime(p) if os.path.exists(p) else None
+GL=[l.rstrip('\n').split('|',2) for l in open(S+'swarm/times/gitlog.txt')]
+R=[]
+for f in glob.glob(G+'*.land_check.log'):
+    k=os.path.basename(f)[:-15];t=open(f,errors='replace').read();r={'k':k}
+    sx=re.findall(r'steps \(s\): (.*)',t)[-1]
+    steps={a:int(b) for a,b in re.findall(r'(\w+)=(\d+)',sx)};r['s']=steps;r['gate']=steps['total'];r['gend']=m(f);r['gstart']=r['gend']-steps['total']
+    g=lambda p,d=0:int((re.findall(p,t) or [d])[-1])
+    r['staged']=g(r'placeholder_gate: (\d+) staged');r['owners']=g(r'owners: (\d+)');r['regr']=g(r'regrade (\d+) /')
+    x=re.findall(r'header includers to check (\d+) via (\d+)',t);r['incl'],r['hvia']=map(int,x[-1]) if x else (0,0)
+    r['cand']=g(r'orphan check: (\d+) landed candidate');r['prep']=g(r'hits, (\d+) preprocessed');r['scomp']=g(r'from their unit\), (\d+) compiled')
+    r['selfh']=g(r'(\d+) self hits compiled');r['ncomp']=g(r'candidate objects read \((\d+) landed compiled');r['nread']=g(r'(\d+) candidate objects read')
+    r['pk']=sum(map(int,(re.findall(r'pk_all EQ (\d+) NOADDR (\d+)',t) or [(0,0)])[-1]))
+    d=[x for x in('CB3','CD2') if os.path.exists(S+f'lanes/{x}/{k}.build.log')]
+    K=S+f'codex_review/kits/{k}/';F=open(K+'FILES.tsv').read().split('\n')[1:];F=[l.split('\t')[0] for l in F if l]
+    r['files']=len(F);r['src']=sum('/src/' in x for x in F);r['test']=sum('/tests/' in x for x in F);r['hdr']=sum('/include/' in x for x in F)
+    r['rows']=len(open(K+'rows.txt').read().split()) if os.path.exists(K+'rows.txt') else 0
+    if d:
+        L=S+f'lanes/{d[0]}/';b=open(L+k+'.build.log').read();z=re.findall(r'build: (\d+) rows proven',b);r['rows']=int(z[0]) if z else r['rows']
+        z=re.findall(r'--headers: (\d+) includers of (\d+) headers, (\d+) differ',b);r['bincl'],r['bh'],r['bdiff']=map(int,z[0]) if z else (0,0,0)
+        A=[m(K+'LEFT.tsv'),m(L+f'b/{k}/LEFT.tsv')];s=min(x for x in A if x)-27
+        T=dict(start=s,built=m(L+k+'.build.log'),step6=m(L+k+'.step6.txt'),chain=m(L+k+'.sd.txt'),ch=m(L+k+'.chain.log'),preb=m(L+k+'.pb.log'),sha=m(L+k+'.shas.txt'));r['T']=T
+        r['build']=T['built']-s;r['chain_']=T['ch']-T['built'];r['preb_']=T['preb']-T['ch'];r['close']=T['sha']-T['preb'];r['lane']=d[0]
+        # precheck run again later?
+        px=re.findall(r'\[step end\] (\S+) \+(\d+)s',open(L+k+'.preb.txt').read()) if os.path.exists(L+k+'.preb.txt') else []
+        pt=re.findall(r'\[step 0\] (\S+)',open(L+k+'.preb.txt').read())
+        if pt:
+            h,mi,se=map(int,pt[0].split(':'));q=h*3600+mi*60+se;c=T['ch']%86400;r['pgap']=(q-c)%86400
+    C=[(int(a),s_) for a,h,s_ in GL if re.search(r'\b'+k+r'\b',s_) and not s_.startswith('Merge')]
+    def last(p,lo=0,hi=9e12,fst=False):
+        q=sorted(a for a,s_ in C if re.search(p,s_) and lo<=a<=hi);return (q[0] if fst else q[-1]) if q else None
+    r['read']=last(r'for reading|for C to read|ready for reading|C.s reading|for the reading of the main|READING|gate',0,r['gstart']+30) if any(re.search('reading|to read',s_) for a,s_ in C) else None
+    r['read']=last(r'(built.*reading|for C to read|is ready for reading|for C.s reading|for reading|for the reading of the main)',0,r['gstart']+30)
+    r['passed']=last('passed its full gate',r['gend']-5,fst=True);r['stored']=last('stored for the queue:',r['gend'],fst=True);r['queued']=last('^land: queue',r['gend'],fst=True)
+    r['land']=last(r'LF kit '+k,r['gend'],fst=True);r['docs']=last('landed',r['land'] or 9e12,fst=True)
+    R.append(r)
+R.sort(key=lambda r:r['gstart']);json.dump(R,open(S+'swarm/times/d.json','w'))
+
+@@FILE	swarm/times/write.py	9612	b5c3b5ab5c61a1f588f4b13b0317656ee0d51e3e
+import json,time
+S='SCRATCH/';R=json.load(open(S+'swarm/times/d2.json'))
+f=lambda a:'%.1f'%(a/60);w=lambda a,b:'%.0f'%((b-a)/60) if a and b and b>=a else '-'
+o=[]
+p=o.append
+p('''# Real minutes per step, kits of machine 2 (lanes CB3, CD2, gate lane GATE), 25 to 28 December 2026
+
+Taken 28 December, 21:06 UTC. 63 full gates that passed, 61 of them with build logs. Scripts and raw data: swarm/times/ (t.py, fit.py, more.py, d2.json).
+
+## Short answer
+- For a kit of n rows on this machine, fitted (seconds):
+  - build line, start to stage sha: **294 + 14.0 n + 0.011 h** (h = readers of the changed headers)
+  - full gate: **93 + 3.5 n + 0.019 h + 0.013 p** (p = files the orphan step must preprocess again after other landings)
+  - together **about 6.5 min + 0.29 min per row + 0.5 min per 1,000 readers**. The build line is the large part, not the gate.
+- The other account runs the same full gate again when it lands the kit: 97 + 3.6 n + 0.017 h s, plus 94 s around it (medians).
+- Fixed cost per kit: 6.5 min here and 3.2 min at landing, 9.6 min in all. Joining two kits saves that once, three kits twice. Rows cost the same either way.
+- Elapsed, start of build to landing: median 41 min. Fit over the 54 kits under 90 min: 30 min + 0.4 min per row (R2 0.48). About 20 of the 30 fixed minutes are hand-overs, not machine time.
+- Size: up to 114 rows are proven in one gate here. No limit was found in the scripts. Up to 521 rows passed elsewhere. Suggested: 100 rows, up to 200 when only names change (last section).
+
+## Kits
+Build = LEFT.tsv of the kit less 27 s, to build.log. Chain = to end of chain.log (step 6, post, pk5, 4c, 4d, 6b). Pre-check = to pb.log. Closing = to shas.txt; it can hold hand time. `*` = the pre-check was run again later, the number holds waiting. Readers = "includers" in build.log / in step 4b of the gate. Waits in minutes: a = sha to the "for reading" commit, b = that commit to gate start (reading by C's main session), c = gate end to "stored", d = stored to "queue", e = queue to landing commit (holds the second gate).
+
+| kit | rows | files | headers changed | readers build / gate | build | chain | pre-check | closing | gate min | second gate min | a | b | c | d | e |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|''')
+for r in R:
+    T=r.get('T');k=r['k'];x=[f(r[a]) if T else '-' for a in('build','chain_','preb_','close')]
+    if T and r['pgap']>20:x[2]+='*'
+    if T and r['close']<0:x[3]='-'
+    p(f"| {k} | {r['rows']} | {r['files']} | {r['hdr']} | {r['bincl'] if T else '-'} / {r['incl']} | "+' | '.join(x)+f" | {f(r['gate'])} | {f(r['ga']) if 'ga' in r else '-'} | {w(T and T['sha'],r['read'])} | {w(r['read'],r['gstart'])} | {w(r['gend'],r['stored'])} | {w(r['stored'],r['queued'])} | {w(r['queued'],r['land'])} |")
+p('''
+C_GETSUBDEF_1 (53 rows, 101 files, 5,365 readers) is built and not gated: build 7.9, chain 7.0, pre-check 6.4, closing 3.8 min (20:04 to 20:29). The gate queue refused it at 21:00 because engine/CTCBed.h had changed since (gates.C_GETSUBDEF_1.log: STALE); its build line was started again (buildg1.out, 21:02, still empty). C_SUMMONER_1 landed as C_HEROSOULS_1. C_HEROSOULS_1 and C_NEWROWS_1 have no build log.
+
+## Gate by step (seconds, "steps (s)" line of land_check.log)
+Admin = steps 0 0b 0e 1 1e 1b 2 2b 3 8 9 10.
+
+| kit | rows | admin | 3d orphans | 3b | 4 regrade | 4b readers | 5 pick-any copies | 6 tables | 6b strong copies | 7* | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|''')
+for r in R:
+    s=r['s'];a=sum(s[x] for x in('0','0b','0e','1','1e','1b','2','2b','3','8','9','10'))
+    p(f"| {r['k']} | {r['rows']} | {a} | {s['3d']} | {s['3b']} | {s['4']} | {s['4b']} | {s['5']} | {s['6']} | {s['6b']} | {sum(s.get(x,0) for x in('7','7b','7c','7d'))} | {s['total']} |")
+p('''
+## What costs what
+| part | fixed | grows with | rate | fit |
+|---|---|---|---|---|
+| build | 94 s | rows; readers | 4.1 s a row; 15 s per 1,000 readers | R2 0.84, 61 kits |
+| chain | 52 s | rows | 4.3 s a row | R2 0.93, 60 kits (without C_ACTPTR_1) |
+| pre-check | 79 s | rows; readers | 1.9 s a row; 5 s per 1,000 readers | R2 0.51, 48 kits |
+| closing | 65 s | rows | 4.6 s a row | R2 0.62, 59 kits |
+| **whole line** | 294 s | rows; readers | 14.0 s a row; 11 s per 1,000 | R2 0.84, 47 kits |
+| **gate** | 93 s | rows; readers; preprocessing | 3.5 s a row; 19 s per 1,000; 13 ms a file | R2 0.87, 61 kits |
+
+- Fixed inside the gate: step 0 (median 11 s) and step 8 (12 s) do not move with rows.
+- With rows: step 5 (1.3 s a row), 6 (0.9), 4 (0.5), 7d (0.3). They follow the size of the functions more than their number: C_ACTPTR_1, 83 rows, took 17 min.
+- With readers: step 4b alone, 18 ms a reader (R2 0.92). C_HOMENAME_2: 11,210 readers, 194 s. Header kits of the other machines with about 32,000 readers: 594 and 1,505 s (C_WHDR_STL, two runs).
+- With neither: step 3d after headers have landed (8.5 ms a file; 249 s in C_SHARED_3 for 25,130 files, 248 s in C_APPEAR_1), and step 6b when copies outside the kit must be compiled (266 s in C_ACTIONDTOR_1, 14 rows).
+- Left out of the pre-check and line fits: C_HOMENAME_1 (pre-check 19.6 min in one run, formula 2.4; 16.6 min of it in the orphan check, orphan.txt 02:20:29), kits whose pre-check was run again, and C_ACTPTR_1 (line).
+- Left out of the gate fit: C_ACTPTR_1 (1,011 s, formula 390) and C_ACTIONDTOR_1 (519 s, formula 142). A single kit can be 2 to 4 times slower than the formula.
+- Load: 18 gates that ran beside a build took 1.01 of the formula, 39 without a build 0.89: about 13 % slower.
+
+Formula in minutes (estimate): 
+| rows | line | gate | with 5,000 readers |
+|---|---|---|---|
+| 5 | 6 | 2 | +2.5 |
+| 20 | 10 | 3 | +2.5 |
+| 50 | 17 | 4 | +2.5 |
+| 100 | 28 | 7 | +2.5 |
+| 150 | 40 | 10 | +2.5 |
+| 200 | 52 | 13 | +2.5 |
+More than 114 rows is extrapolated.
+
+## Before the build
+- Trial checks of a kit (chkkit.sh, hand.out to done3): 51 to 53 rows 15 to 16 min (C_GETSUBDEF_1, g1b, g1c); g3a and g3b (C_GETSUBDEF_3, 20 row sources in the order) 13 and 10 min; small kits 1 to 2 min.
+- C_NSOUND_1 (201 rows, names): stage folder 19:43, build line started 20:54, so 71 min of staging, hand work and checks. One case only; builders worked on more than one kit.
+- Between two finished kits of one builder (sha to sha, 51 gaps under 150 min): median 39 min. Rows explain little of it (R2 0.14). Hand work sets the pace.
+- In 37 of 61 kits build.log is older than the last build start by more than 90 s, so the line was started more than once (0 to 9 rows 12 of 23, 10 to 39 rows 17 of 24, 40 and more 8 of 14). Reasons were not looked up.
+
+## Waiting
+| step | kits | median | middle half | longest |
+|---|---|---|---|---|
+| sha to "for reading" commit | 57 | 1.7 | 1.1 to 2.8 | 8 |
+| that commit to gate start | 61 | 7.2 | 4.7 to 12.1 | 477 (pause) |
+| gate end to "stored" | 62 | 2.1 | 1.7 to 3.4 | 8 |
+| stored to queue | 61 | 2.8 | 2.1 to 4.1 | 10 |
+| queue to landing commit | 61 | 5.9 | 3.7 to 7.9 | 19 |
+| **gate end to landing** | 61 | 11.6 | 10.1 to 15.0 | 26 |
+| **sha to landing** | 59 | 26.2 | 20.8 to 34.6 | 503 (pause) |
+
+- Queue to landing: 50 s to the start of the second gate, the gate (median 162 s), 44 s to the commit. In 15 of 61 kits the start took over 2 min.
+- The second gate repeats the first: 209 min in all against 227 min here for the same 61 kits.
+
+## Joining kits (estimate from the formulas)
+| | this machine | landing account | together |
+|---|---|---|---|
+| two kits into one | 6.5 min | 3.2 min | 9.6 min |
+| three kits into one | 13 min | 6.4 min | 19 min |
+- Up to 20 min of hand-over a kit goes too, but only when nothing else runs in that time.
+- Header readers: the joined kit pays once for readers the headers share, and avoids the refresh of step 3d after the first landing (up to 4 min).
+- Lanes 3 and 4 without the five kits built or landed: 59 kits, 3,661 row sources. Formula: line 19.0 h, gate 5.1 h, with one job at a time and no header readers. The fixed share is 6.3 h. Joining all in pairs would save about 3.2 h here and 1.6 h at the landing account.
+- Most of those kits hold 50 to 100 rows already. Gain is in the small ones: C_NENGINE_3, C_NHARD_*, C_GETSUBDEF_2 and _3, C_NSTL_1.
+- Against joining: one fault or one changed header sends the whole kit back through the line (C_GETSUBDEF_1: 25 min).
+
+## Largest size for one gate
+- No row limit found in land_check.sh. Its time limits: 9,000 and 6,000 s in step 4, 5,400 s in step 4b.
+- Here: 114 rows (C_MASTEROBJ_1, 5.7 min), 101 rows (C_SPAWNEDHDR_2, _3, _4, 6.9 to 9.2 min), 177 files (C_CTCTAB_6, 7.0 min).
+- Kits gated elsewhere (first gate / second gate): 201 rows 29 / 17 min (C_SCRIPTTAB_03), 239 rows 42 / 26 (C_PKTABLES_2), 281 rows 27 / 16 (C_BANK_CLASS_1), 521 rows 44 / 22 (C_BANK_CLASS_2). The formula gives 13 min for 201 rows, so expect up to twice the formula above 114.
+- Suggested (judgement): 100 rows as normal size, about 30 min line and 7 to 9 min gate. Up to 200 rows for kits where only names change. Headers with many readers together in one kit.
+
+## Not checked
+- Whether a wait was reading, a busy gate or a pause. Waits come from commit times, so work before the commit counts to the step before.
+- The fits do not separate the size of functions, tests or the load of the other builder.
+- Joined kits were not tried; savings are arithmetic. Reading time per row could not be measured (R2 0.01 against rows).
+- C_NSOUND_1 and the second build of C_GETSUBDEF_1 were running.
+- Why lines were started again; the machines and load behind gates done elsewhere.''')
+open(S+'swarm/TIMES.md','w').write('\n'.join(o)+'\n')
+
+@@FILE	swarm/tk.py	1302	d07a06b4c8147d77d6d93d51eb18cda14f407e27
+from pairs import *
+kw=set('if for while switch return sizeof defined catch CHECK'.split())
+def kind(t):
+    """'own' = includes a row source; 'link?' = no body in the test for a function it calls or declares without body from the row's class; else 'model'"""
+    if re.search(r'#\s*include\s+"[^"]*(?:src/compiled/[^"]*|[0-9a-f]{8})\.cpp"',t):return 'own'
+    c=re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"','',t,flags=re.S)
+    decl=set(m[1] for m in re.finditer(r'\b(\w+)\s*\([^(){};]*(?:\([^()]*\)[^(){};]*)*\)\s*(?:const)?\s*;',c))
+    body=set(m[1] for m in re.finditer(r'~?\b(\w+)\s*\([^{};]*\)\s*(?:const)?\s*(?::[^{};]*)?\{',c))|kw
+    ext=set(m[1] for m in re.finditer(r'\bextern\b[^;{}]*?\b(\w+)\s*\([^;{}]*\)\s*;',c))-body
+    dm=set(m[1] for m in re.finditer(r'(?m)^\s*(?:virtual\s+|static\s+)?(?:[\w:<>,*& ]+\s+[*&]?)(?:__\w+\s+)?(\w+)\s*\([^;{}=]*\)\s*(?:const)?\s*;',c))-body
+    return 'link?' if ext|dm else 'model'
+if __name__=='__main__':
+    T={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open(S+'lanes/CD2/n1/TEST_KINDS.tsv')}
+    c=C.Counter()
+    for a,q in T.items():
+        t=text('C_NSOUND_1',TX[a]) if a in TX else None
+        if t:c[q[1],kind(t)]+=1
+    print(c)
+    c=C.Counter(kind(rd(H+f)) for f in list(TX.values())[::40]);print('sample of HEAD tests',c)
+
+@@FILE	swarm/tmp/cut/f.py	621	358db01e35eb7f8eea065baf99d7db8b701fbfee
+import glob,sys,os,collections
+sys.path.insert(0,'/home/user/FableDecomp/tools/decomp_pipeline/linux_lane/lane_tools/coordinator'); import objeq_rename as OQ
+seen=0
+for p in glob.glob('SCRATCH/lanes/C*/b/*/_work/obj/*.obj')+glob.glob('SCRATCH/lanes/CD2/*/own/*.obj')+glob.glob('SCRATCH/swarm/names1c/t/*/obj/*.obj'):
+    try: Y=OQ.coff(p)[1].values()
+    except Exception: continue
+    seen+=1; c=collections.Counter(y['name'][:140] for y in Y if len(y['name'])>140 and y['name'][0]=='?' and y['sec']>0) if seen>0 else {}
+    if any(v>1 for v in c.values()): print(p[len('SCRATCH/'):],max(c.values()))
+print('read',seen)
+
+@@FILE	swarm/tohand.sh	957	dd767a674560674f320855b0ca54246e34e47c19
+#!/bin/bash
+# tohand.sh KIT SHA: copies a finished kit to B2/in for the coordinator (without _work, paths made neutral), commits and pushes
+S=SCRATCH; K=${1:?}; cd /home/user/FableDecomp || exit 1; B=rebuild/candidates/manual/naming/link_first/agents/C/state/HANDOVER_TABLES/B2
+[ "$(KITS=$S/codex_review/kits bash $S/lanes/CB1/t/stagesha.sh $K)" = "$2" ] || { echo "STOP sha"; exit 1; }
+rm -rf $B/in/$K; cp -r $S/codex_review/kits/$K $B/in/; rm -rf $B/in/$K/_work; [ -f $S/swarm/state/$K.readaid.txt ] && cp $S/swarm/state/$K.readaid.txt $B/in/$K.readaid.txt
+grep -rlE '/tmp/claud[e]' $B/in/$K* | xargs -r sed -i -E 's#/tmp/claude-0/s/[0-9]{9,}/scratchpad#SCRATCH#g'; grep -rlE '/tmp/claud[e]|/s/[0-9]{9,}|rubi[k]s|session[_]0|drive[.]google' $B/in/$K* && { echo "STOP private text"; exit 1; }
+[ "$(KITS=$PWD/$B/in bash $S/lanes/CB1/t/stagesha.sh $K)" = "$2" ] || { echo "STOP sha of the copy"; exit 1; }
+bash $S/swarm/save.sh "docs: $K built, for reading"
+
+@@FILE	swarm/tool/exe.py	7624	0cf3fbeef0083cab7730862c65d54ca372751117
+"""exe.py KIT SRC OBJ ROWS|FILE [NAMES.tsv ..] : owner, 2026-12-28: "ensure we are comparing our code to retail, not code we wrote". The function of every row in OBJ/ROW.obj against the bytes of Fable.exe, and the
+target of every relocation. SRC: folder with ROW.cpp, or a kit's stage. NAMES.tsv: address name (the kit's SELF_SYMBOLS.tsv), its TABLE_CHANGES.tsv, or lines `symbol address` for a datum the kit names anew (with the PDB as reason in the README). Made from lanes/CB2/tools/thincheck.py. Any row that is not EQUAL (bytes or a target) = exit code 1."""
+import struct,sys,re,subprocess,collections
+S='SCRATCH/'; K,SRC,OBJ=sys.argv[1:4]; rows=open(sys.argv[4]).read().split() if __import__('os').path.exists(sys.argv[4]) else sys.argv[4].split(','); O=S+'wt_census/rebuild/oracles/'
+import glob
+def src(a):
+    g=glob.glob(SRC+'/%s.cpp'%a) or glob.glob(SRC+'/rebuild/src/**/*_%s.cpp'%a,recursive=True) or glob.glob(S+'wt_census/rebuild/src/compiled/%s/%s/*_%s.cpp'%(a[:2],a[2:4],a))
+    return open(g[0],encoding='latin-1').read()
+b=open(S+'dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',b,60)[0]; so=pe+24+struct.unpack_from('<H',b,pe+20)[0]
+SEC=[struct.unpack_from('<IIII',b,so+40*i+8) for i in range(struct.unpack_from('<H',b,pe+6)[0])]
+def rd(a,n):
+    for vs,va,rs,rp in SEC:
+        if va+0x400000<=a<va+0x400000+rs: return b[rp+a-0x400000-va:rp+a-0x400000-va+n]
+A=collections.defaultdict(set); own={}
+for l in open(O+'self_symbols.tsv',errors='replace'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1: A[q[1]].add(q[0]); own[q[0]]=q[1]
+for l in open(O+'reloc_bindings.tsv',errors='replace'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1: A[q[0]].add(q[1])
+for l in open(S+'research/gs/leafhomes.tsv',errors='replace'):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1: A[q[1]].add(q[0])
+H={}
+for f in sys.argv[5:]:
+    for l in open(f,errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>1 and re.match('[0-9a-f]{8}$',q[0]): H[q[0]]=q[1]
+        elif len(q)>2 and q[0] in('add','replace') and re.match('(0x)?[0-9a-fA-F]{8}$',q[2]): A[q[1]].add(q[2].lower().replace('0x',''))   # TABLE_CHANGES.tsv: action symbol address
+        elif len(q)>1 and re.match('[0-9a-f]{8}$',q[1]): A[q[0]].add(q[1]); own.setdefault(q[1],q[0])   # symbol address (a datum, SELF_MULTI_OK.tsv)
+for a,n in H.items(): A[n].add(a)
+import os
+_x=S+'lanes/CB2/extra/%s/SELF_MULTI_OK.tsv'%K     # 2026-12-28: the compiler's names _$E1, _$E2 of an initializer stand in no table of the head, only in the kit's own list
+for l in (open(_x) if os.path.exists(_x) else ()):
+    q=l.rstrip('\n').split('\t')
+    if len(q)>1 and q[0]!='symbol': A[q[0]].add(q[1]); own.setdefault(q[1],q[0])
+def fn(p,name):
+    b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}
+    while i<ny:
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<I',b,o+8)[0],struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+    for q,v,s in N.values():
+        if q==name and s>0:
+            h=20+40*(s-1); sz,ptr,rp=struct.unpack_from('<III',b,h+16); nr=struct.unpack_from('<H',b,h+32)[0]; in_s=sorted(x[1] for x in N.values() if x[2]==s and x[1]>v and not x[0].startswith('$')); e=in_s[0] if in_s else sz
+            return b[ptr+v:ptr+e],[(struct.unpack_from('<I',b,rp+10*j)[0]-v,N[struct.unpack_from('<I',b,rp+10*j+4)[0]],struct.unpack_from('<H',b,rp+10*j+8)[0]) for j in range(nr) if v<=struct.unpack_from('<I',b,rp+10*j)[0]<e],v
+UNW=set()
+for l in open(O+'self_symbols.tsv',errors='replace'):
+    if '\tUnwind@' in l: UNW.add(l[:8])
+for f in sys.argv[5:]:   # 2026-12-29: the marks the kit itself brings (column 4 = Unwind@ADDRESS); a mark only says HOW the row is compared
+    for l in open(f,errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>3 and q[3]=='Unwind@'+q[0]: UNW.add(q[0])
+def unwind(p,a):   # 2026-12-29: an unwind row (cleanup code of a function): the block in the object ends at `__ehhandler$name`; in Fable.exe the block ends at the same helper, the first one behind the row. Compared: from the row's address to the helper, bytes and targets.
+    b=open(p,'rb').read(); sp,ny=struct.unpack_from('<II',b,8); st=sp+18*ny; i=0; N={}; A0=int(a,16); w=rd(A0,0x600) or b''
+    e=next((j for j in range(len(w)-10) if w[j]==0xb8 and w[j+5]==0xe9 and (A0+j+10+struct.unpack_from('<i',w,j+6)[0])&0xffffffff==0xbfeb34),None)
+    if e is None: return None
+    while i<ny:
+        o=sp+18*i; q=b[o:o+8]; q=b[st+struct.unpack('<I',q[4:])[0]:].split(b'\0',1)[0] if q[:4]==b'\0\0\0\0' else q.rstrip(b'\0'); N[i]=(q.decode('latin-1'),struct.unpack_from('<I',b,o+8)[0],struct.unpack_from('<h',b,o+12)[0]); i+=1+b[o+17]
+    par=set(x[0] for x in (l.split('\t')[1:2] for l in open(O+'self_symbols.tsv',errors='replace') if l.startswith(a)))|({H[a]} if a in H else set())|{m[1] for m in re.finditer(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))}
+    for q,v,s in N.values():
+        if q.startswith('__ehhandler$') and q[12:] in par and s>0 and v-e>=0:
+            h=20+40*(s-1); ptr,rp=struct.unpack_from('<II',b,h+20); nr=struct.unpack_from('<H',b,h+32)[0]; v0=v-e
+            return b[ptr+v0:ptr+v],[(struct.unpack_from('<I',b,rp+10*j)[0]-v0,N[struct.unpack_from('<I',b,rp+10*j+4)[0]],struct.unpack_from('<H',b,rp+10*j+8)[0]) for j in range(nr) if v0<=struct.unpack_from('<I',b,rp+10*j)[0]<v],v0
+for a in rows:   # the kit's own names, from the // Leaf: line of its texts
+    m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+)',src(a))
+    if m: A[m[1]].add(a)
+ok=bad=nam=0
+for a in rows:
+    t=src(a); m=re.search(r'(?m)^// Leaf:\s*(\?\S+@@\S+|_\$E\d+)',t); n=H.get(a) or own.get(a) or (m and m[1]); thin='thin' if re.search(r'(?m)^#include "\.\./src/compiled/',t) else 'own '
+    f=unwind(OBJ+'/%s.obj'%a,a) if a in UNW else fn(OBJ+'/%s.obj'%a,n) if n else None
+    if a in UNW: m=None
+    if not f and m: n=m[1]; f=fn(OBJ+'/%s.obj'%a,n)
+    if not f: print('BAD',a,thin,'NOT IN THE OBJECT',str(n)[:110]); bad+=1; continue
+    x,rel,v=f; y=bytearray(rd(int(a,16),len(x))); x0=bytearray(x); note=[]
+    for o,(q,sv,ss),ty in rel:
+        val=struct.unpack_from('<I',y,o)[0]; ad=struct.unpack_from('<I',x0,o)[0]; x0[o:o+4]=y[o:o+4]
+        if q.startswith('$L') or not q: 
+            if val!=(int(a,16)+sv-v+ad)&0xffffffff: note.append('%x label'%o)
+            continue
+        tgt=(int(a,16)+o+4+val-ad if ty==0x14 else val-ad)&0xffffffff
+        if q.startswith('__ehhandler$') and '%08x'%tgt not in A.get(q,()):   # 2026-12-29: the function's own exception helper: `mov eax, its table; jmp __CxxFrameHandler 00bfeb34`; the table's content is compared by retail.sh
+            h=rd(tgt,10) or b''; mg=struct.unpack_from('<I',h,1)[0] if len(h)==10 else 0; m0=rd(mg,4) or b''
+            if q[12:]==n and len(h)==10 and h[0]==0xb8 and h[5]==0xe9 and (tgt+10+struct.unpack_from('<i',h,6)[0])&0xffffffff==0xbfeb34 and m0==b'\x20\x05\x93\x19': continue
+        if '%08x'%tgt not in A.get(q,()) and not q.startswith(('__real@','??_C@')): note.append('%x %s is %08x here'%(o,q[:60],tgt))
+    df=[i for i in range(len(x0)) if x0[i]!=y[i]]
+    if df or note: print('BAD' if df else 'NAME',a,thin,len(x),'bytes, differing',len(df),[hex(i) for i in df[:4]],' | '.join(note)[:300])
+    else: print('EQUAL',a,thin,len(x),'bytes',len(rel),'relocations',n[:80])
+    bad+=bool(df); nam+=bool(note and not df); ok+=not df and not note
+print('EXE',K,'rows',len(rows),'equal to Fable.exe',ok,'other bytes',bad,'other target',nam); sys.exit(ok!=len(rows))
+
+@@FILE	swarm/tool/exekit.before_1615.sh	1181	bc2b3cd2b595ad35a77c21864e71dd1b97db6dea
+#!/bin/bash
+# exekit.sh KIT LV : owner, 2026-12-28 ("ensure we are comparing our code to retail, not code we wrote"). The BUILT kit's objects (LV = the gate's working folder lv/<xx>/<xx>/<addr>/<addr>.obj, or a flat folder)
+# against Fable.exe: all bytes and every relocation's target (swarm/tool/exe.py). Writes research/rd_KIT/exe.out with the stage sha; store.sh reads it.
+S=SCRATCH; N=${1:?}; V=${2:?}; K=$S/codex_review/kits/$N; F=$S/cr/tmp1/exeflat_$N; rm -rf "${F:?}"; mkdir -p $F $S/research/rd_$N
+for a in $(cat $K/rows.txt); do o=$V/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || o=$V/$a.obj; [ -f $o ] && ln -s $o $F/$a.obj || echo "NO OBJECT $a"; done
+sha=$(KITS=$S/codex_review/kits bash $S/lanes/CB1/t/stagesha.sh $N | head -1)
+{ python3 $S/swarm/tool/exe.py $N $K/stage $F $K/rows.txt $K/SELF_SYMBOLS.tsv $K/TABLE_CHANGES.tsv $(ls $K/SELF_MULTI_OK.tsv 2>/dev/null); r=$?; bash $S/swarm/tool/retail.sh $N $K/stage $F $K/rows.txt $K/SELF_SYMBOLS.tsv $K/TABLE_CHANGES.tsv $(ls $K/SELF_MULTI_OK.tsv 2>/dev/null); r2=$?; [ $r = 0 ] && [ $r2 = 0 ]; echo "rc $? stage $sha"; } > $S/research/rd_$N/exe.out 2>&1
+grep -vP '^EQUAL|\tEQUAL\t' $S/research/rd_$N/exe.out | cut -c1-300
+
+@@FILE	swarm/tool/exekit.sh	2161	8da7aba29800cf5005dc6c57a188c460cc01f774
+#!/bin/bash
+# exekit.sh KIT LV : owner, 2026-12-28 ("ensure we are comparing our code to retail, not code we wrote"). The BUILT kit's objects (LV = the gate's working folder lv/<xx>/<xx>/<addr>/<addr>.obj, or a flat folder)
+# against Fable.exe: all bytes and every relocation's target (swarm/tool/exe.py). Writes research/rd_KIT/exe.out with the stage sha; store.sh reads it.
+S=SCRATCH; N=${1:?}; V=${2:?}; K=$S/codex_review/kits/$N; F=$S/cr/tmp1/exeflat_$N; [ "$(realpath -m $V)" != "$(realpath -m $F)" ] || { echo "exekit: LV must not be exeflat_$N"; exit 2; }; rm -rf "${F:?}"; mkdir -p $F $S/research/rd_$N
+# main, 2026-12-29 (C_NR3P3_2): rows whose own text the kit leaves as it is are not in the stage (thin rows with a changed parent); their text comes from HEAD, laid under the stage
+X=$S/cr/tmp1/exetext_$N; rm -rf "${X:?}"; mkdir -p $X; cp -r $K/stage/. $X/; for a in $(cat $K/rows.txt); do [ -n "$(ls $X/rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp 2>/dev/null)" ] || { f=$(git -C /home/user/FableDecomp ls-files "rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp"); [ -n "$f" ] || { echo "NO TEXT $a"; continue; }; mkdir -p $X/${f%/*}; git -C /home/user/FableDecomp show HEAD:$f > $X/$f; }; done
+for a in $(cat $K/rows.txt); do o=$V/${a:0:2}/${a:2:2}/$a/$a.obj; [ -f $o ] || o=$V/$a.obj; [ -f $o ] && ln -s $o $F/$a.obj || echo "NO OBJECT $a"; done
+sha=$(KITS=$S/codex_review/kits bash $S/lanes/CB1/t/stagesha.sh $N | head -1)
+# names_here.tsv (main only): symbol<TAB>address of a datum in an unnamed namespace, whose ?A0x hash depends on the folder
+{ [ -f $S/research/rd_$N/names_here.tsv ] && sed "s/^/NAMES_HERE /" $S/research/rd_$N/names_here.tsv; python3 $S/swarm/tool/exe.py $N $X $F $K/rows.txt $K/SELF_SYMBOLS.tsv $K/TABLE_CHANGES.tsv $(ls $K/SELF_MULTI_OK.tsv $S/research/rd_$N/names_here.tsv 2>/dev/null); r=$?; bash $S/swarm/tool/retail.sh $N $X $F $K/rows.txt $K/SELF_SYMBOLS.tsv $K/TABLE_CHANGES.tsv $(ls $K/SELF_MULTI_OK.tsv $S/research/rd_$N/names_here.tsv 2>/dev/null); r2=$?; [ $r = 0 ] && [ $r2 = 0 ]; echo "rc $? stage $sha"; } > $S/research/rd_$N/exe.out 2>&1
+grep -vP '^EQUAL|\tEQUAL\t' $S/research/rd_$N/exe.out | cut -c1-300
+
+@@FILE	swarm/tool/inlctl.py	2168	59221f033616a75f9f84380939c7ec1e28641eb3
+"""inlctl.py KIT : inline controls that a row source or header of the kit's stage has and HEAD's file has not (or has fewer times), and whether the part of the README
+above "## 1" names the row together with the device. Asked for by account A, 2026-12-29. rc 1: a line NOT NAMED. HEAD is that of wt_coord."""
+import sys,os,re,subprocess
+S='SCRATCH/'; K=S+'codex_review/kits/'+sys.argv[1]; W='/home/user/FableDecomp'
+PAT=[('noinline',r'__declspec\s*\(\s*noinline\s*\)|FABLE_NOINLINE'),('forceinline',r'__forceinline|FABLE_FORCEINLINE'),('inline_depth',r'#\s*pragma\s+inline_depth\s*\(\s*\d'),('auto_inline',r'#\s*pragma\s+auto_inline\s*\(\s*off'),('inline_recursion',r'#\s*pragma\s+inline_recursion'),('optimize',r'#\s*pragma\s+optimize\s*\(\s*"[a-z]+"')]
+code=lambda t: re.sub(r'//[^\n]*|/\*.*?\*/','',t,flags=re.S)
+top=open(K+'/README.md',errors='replace').read(); top=re.split(r'^## 1',top,flags=re.M)[0].lower()
+paras=[p for p in top.split('\n') if p.strip()]; bad=n=0
+for d,_,fs in os.walk(K+'/stage'):
+    for f in sorted(fs):
+        p=os.path.join(d,f); r=os.path.relpath(p,K+'/stage')
+        if not re.search(r'\.(cpp|h|inl)$',f) or '/tests/' in r: continue
+        new=code(open(p,errors='replace').read()); a=(re.findall(r'([0-9a-f]{8})\.cpp$',f) or [''])[0]
+        q=subprocess.run(['git','-C',W,'show','HEAD:'+r],capture_output=True); old=code(q.stdout.decode(errors='replace')) if q.returncode==0 else ''
+        if not old and a:   # the row's file has another name at HEAD
+            l=subprocess.run(['git','-C',W,'ls-files','rebuild/src/*%s.cpp'%a],capture_output=True,text=True).stdout.split()
+            if l: old=code(subprocess.run(['git','-C',W,'show','HEAD:'+l[0]],capture_output=True).stdout.decode(errors='replace'))
+        for name,pat in PAT:
+            x,y=len(re.findall(pat,new)),len(re.findall(pat,old))
+            if x<=y: continue
+            n+=1; key=a or f.lower(); ok=any(key in t and name in t for t in paras); bad+=not ok
+            print('%s %s %s %d -> %d'%('named    ' if ok else 'NOT NAMED',key,name,y,x))
+print('INLCTL %s: %d new inline controls, %d not named on top'%(sys.argv[1],n,bad)); sys.exit(1 if bad else 0)
+
+@@FILE	swarm/tool/inlpre.py	1766	558a3d23b6f7400901912a455cf61bbc2c0f6605
+"""inlpre.py KIT INPUT README: inlctl.py's rule on a PREPARED kit (sources of INPUT/src and headers of INPUT/hdr or swarm/hdr diffs), HEAD of the checkout"""
+import sys,os,re,subprocess,glob
+W='/home/user/FableDecomp'; k,I,R=sys.argv[1:4]
+src=open('SCRATCH/swarm/tool/inlctl.py').read(); PAT=eval(re.search(r'^PAT=(\[.*\])$',src,re.M).group(1))
+code=lambda t: re.sub(r'//[^\n]*|/\*.*?\*/','',t,flags=re.S)
+top=re.split(r'^## 1',open(R,errors='replace').read(),flags=re.M)[0].lower(); paras=[p for p in top.split('\n') if p.strip()]
+F=globals().setdefault('F',{}); 
+for l in subprocess.run(['git','-C',W,'ls-files','rebuild/src/compiled'],capture_output=True,text=True).stdout.split('\n'):
+    m=re.search(r'([0-9a-f]{8})\.cpp$',l)
+    if m: F[m.group(1)]=l
+show=lambda p: code(subprocess.run(['git','-C',W,'show','HEAD:'+p],capture_output=True).stdout.decode(errors='replace')) if p else ''
+n=bad=0
+def rep(key,new,old):
+    global n,bad
+    for name,pat in PAT:
+        x,y=len(re.findall(pat,new)),len(re.findall(pat,old))
+        if x>y:
+            n+=1; ok=any(key in t and name in t for t in paras); bad+=not ok
+            if not ok: print('NOT NAMED',key,name,y,'->',x)
+for p in sorted(glob.glob(I+'/src/*.cpp')):
+    a=os.path.basename(p)[:8]; rep(a,code(open(p,errors='replace').read()),show(F.get(a)))
+for p in sorted(glob.glob('SCRATCH/swarm/hdr/'+k+'/*.diff')):
+    t=open(p,errors='replace').read(); plus='\n'.join(l[1:] for l in t.split('\n') if l.startswith('+') and not l.startswith('+++')); minus='\n'.join(l[1:] for l in t.split('\n') if l.startswith('-') and not l.startswith('---'))
+    rep(re.sub(r'(\.h)?\.diff$','',os.path.basename(p)).lower(),code(plus),code(minus))
+print('INLPRE %s: %d new inline controls, %d not named on top'%(k,n,bad))
+
+@@FILE	swarm/tool/msvcguard.py	1327	309f61a4ceccba74faa87926e4062733b06d5f6c
+# msvcguard.py KIT|STAGE_REBUILD_DIR : new control pragmas (more than HEAD's file has) that stand outside an _MSC_VER block. Prints one line per file, last line a sum.
+import sys,os,re,collections
+S='SCRATCH/'; a=sys.argv[1]
+st=a if os.path.isdir(a) else S+'codex_review/kits/'+a+'/stage/rebuild'
+P=re.compile(r'^\s*#\s*pragma\s+(optimize|inline_depth|auto_inline|inline_recursion)\b')
+def bare(t):
+    c=collections.Counter(); st=[]
+    for l in t.splitlines():
+        s=l.strip()
+        if re.match(r'#\s*if',s): st.append('_MSC_VER' in s and not re.match(r'#\s*ifndef',s))
+        elif re.match(r'#\s*el',s) and st: st[-1]=('_MSC_VER' in s) if 'elif' in s else (not st[-1] and False)
+        elif re.match(r'#\s*endif',s) and st: st.pop()
+        elif P.match(l) and not any(st): c[P.match(l)[1]]+=1
+    return c
+n=f=0
+for p,_,fs in os.walk(st):
+    for x in fs:
+        if not x.endswith(('.cpp','.h')) or x.endswith('_test.cpp'): continue
+        q=os.path.join(p,x); h='/home/user/FableDecomp/rebuild/'+os.path.relpath(q,st); f+=1
+        new=bare(open(q,errors='replace').read())-(bare(open(h,errors='replace').read()) if os.path.exists(h) else collections.Counter())
+        if new: n+=1; print('UNGUARDED',os.path.relpath(q,st),dict(new))
+print('MSVCGUARD',a,'files',f,'with new unguarded pragmas',n); sys.exit(n>0)
+
+@@FILE	swarm/tool/msvcpre.py	986	94238cb8f5d3bad6877811b8f805b107e3bc437d
+"""msvcpre.py KIT INPUT : msvcguard.py's rule on a PREPARED kit (INPUT/src, INPUT/hdr), HEAD of the checkout"""
+import sys,os,re,glob,subprocess,collections
+T='SCRATCH/swarm/tool/'; t=open(T+'msvcguard.py').read(); ns={'re':re,'collections':collections}; exec(t[t.index('P=re.compile'):t.index('n=f=0')],ns); bare=ns['bare']; W='/home/user/FableDecomp/'
+k,I=sys.argv[1:3]; F={}
+for l in subprocess.run(['git','-C',W,'ls-files','rebuild/src/compiled','rebuild/include'],capture_output=True,text=True).stdout.split('\n'):
+    m=re.search(r'([0-9a-f]{8})\.cpp$',l); F[m.group(1) if m else os.path.basename(l)]=l
+n=0
+for p in sorted(glob.glob(I+'/src/*.cpp')+glob.glob(I+'/hdr/**/*.h',recursive=True)):
+    b=os.path.basename(p); h=F.get(b[:8] if b.endswith('.cpp') else b); d=bare(open(p,errors='replace').read())-(bare(open(W+h,errors='replace').read()) if h else collections.Counter())
+    if d: n+=1; print('UNGUARDED',b,dict(d))
+print('MSVCPRE',k,'files with new unguarded pragmas',n)
+
+@@FILE	swarm/tool/retail.sh	1685	b4ef76a4c2d2a792fb7f36da09a9401d74e2cd74
+#!/bin/bash
+# retail.sh KIT SRC OBJ ROWS [NAMES.tsv ..] : every row's own function against Fable.exe alone: all bytes, every target, exception tables, strings, unwind blocks (B2's copiesonly.py --retail). NAMES: as for exe.py. Exit 1 unless every row is EQUAL.
+S=SCRATCH; N=$1; T=$(mktemp -d $S/cr/tmp1/retail_XXXX); mkdir $T/src
+python3 - "$2" "$4" $T "${@:5}" <<'P'
+import sys,re,glob,shutil,subprocess
+src,rows,T=sys.argv[1:4]; W='SCRATCH/wt_census/'; R=open(rows).read().split(); N=set()
+G=subprocess.run(['git','-C',W,'ls-files','rebuild/src/*.cpp'],capture_output=True,text=True).stdout.split('\n'); H={g[-12:-4]:g for g in G}
+for a in R:
+    g=glob.glob(src+'/%s.cpp'%a) or glob.glob(src+'/rebuild/src/compiled/*/*/*_%s.cpp'%a); shutil.copy(g[0] if g else W+H[a],T+'/src/%s.cpp'%a)
+for f in sys.argv[4:]:
+    for l in open(f,errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>1 and re.fullmatch('[0-9a-f]{8}',q[0]): N.add((q[1],q[0]))
+        elif len(q)>2 and q[0] in('add','replace') and re.fullmatch('(0x)?[0-9a-fA-F]{8}',q[2]): N.add((q[1],q[2].lower().replace('0x','')))
+        elif len(q)>1 and re.fullmatch('[0-9a-f]{8}',q[1]): N.add((q[0],q[1]))
+open(T+'/SELF.tsv','w').write(''.join(l.rstrip('\n')+'\n' for f in sys.argv[4:] for l in open(f,errors='replace') if (lambda q:len(q)>3 and q[3]=='Unwind@'+q[0])(l.rstrip('\n').split('\t'))))
+open(T+'/HAND.tsv','w').write('owner\told\tnew\ttarget\n'+''.join('%s\t-\t%s\t%s\n'%(a,n,x) for a in R for n,x in sorted(N)))
+P
+python3 ${CO:-$S/swarm/copiesonly.py} "$4" $S/wt_census $T/src "$3" "$3" - - --tables $S/wt_census --hand $T/HAND.tsv --self $T/SELF.tsv --retail; rc=$?; rm -rf "${T:?}"; exit $rc
+
+@@FILE	swarm/topre.sh	1183	0eec714b2b8935f1cd4550125439de1f80ebc8f5
+#!/bin/bash
+# topre.sh KIT INFOLDER README.md [more files..]: final texts of a PREPARED kit (sources, tests, header diffs, tables, README) to B2/in/KIT for the coordinator; not built, no sha
+S=SCRATCH; K=${1:?}; I=${2:?}; M=${3:?}; shift 3; B=/home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/C/state/HANDOVER_TABLES/B2
+[ -d $I/src ] && [ -f $M ] || { echo "STOP no src or README"; exit 1; }; D=$B/in/$K; [ -d $D/stage ] && { echo "STOP $K is built"; exit 1; }
+rm -rf $D; mkdir -p $D/logs; cp -rL $I/src $I/tests $D/ 2>/dev/null; cp $I/*.tsv $I/rows.txt $D/ 2>/dev/null; cp $M $D/README.md; [ -d $S/swarm/hdr/$K ] && mkdir $D/hdr && cp $S/swarm/hdr/$K/*.diff $D/hdr/ 2>/dev/null; for f in "$@"; do cp $f $D/logs/; done
+echo "PREPARED, NOT BUILT. Open tokens in the README are filled by the build." > $D/STATE.txt; find $D -name '*.obj' -delete; find $D -empty -delete
+grep -rlE '/tmp/claud[e]|/s/[0-9]{9,}/' $D | xargs -r sed -i -E 's#/tmp/claude-0/s/[0-9]{9,}/scratchpad#SCRATCH#g; s#/s/[0-9]{9,}/#/s/NNN/#g'
+cp $S/swarm/NEW_UNUSED_COPIES.tsv $B/in/; bash $S/swarm/save.sh "docs: $K prepared, texts for reading"; find $D -type f | wc -l; du -sk $D | cut -f1
+
+@@FILE	swarm/trial.sh	317	7ca5829f605a66f33a63a5d2a3bd8ad6cabbbd3b
+#!/bin/bash
+# trial.sh COMMAND ARGS..: runs a lane 3 trial in one of two places (trial.lock, trial3b.lock), nice 19; waits for the first free one
+S=SCRATCH/lanes
+exec 8>$S/trial3b.lock 9>$S/trial.lock
+while :; do flock -n 8 && { exec 9>&-; break; }; flock -n 9 && { exec 8>&-; break; }; sleep 1; done
+nice -n 19 "$@"
+
+@@FILE	swarm/unl.sh	747	3e2f3cfbeb273361185cfd5e1184116945b4d534
+S=SCRATCH; cd $S
+nice -n 10 python3 swarm/unlinkpending.py wt_cd2_t
+for w in wt_cd2_t wt_census; do echo "$w linked left $(find $w/rebuild/candidates/manual/pending -type f -links +1 | wc -l)"; git -C $w update-index -q --really-refresh; echo "$w status $(git -C $w status --porcelain -uno | wc -l)"
+( cd $w; git ls-files -s rebuild/candidates/manual/pending | sed 's/^[0-9]* \([0-9a-f]*\) [0-9]\t/\1\t/' > ../swarm/idx_$w; cut -f2 ../swarm/idx_$w | git hash-object --no-filters --stdin-paths > ../swarm/hsh_$w; cut -f1 ../swarm/idx_$w | paste - ../swarm/hsh_$w ../swarm/idx_$w | awk -F'\t' '$1!=$2{n++; if(n<4)print} END{print "content differs from the index:",n+0,"of",NR}' ); rm swarm/idx_$w swarm/hsh_$w; done; df -m / | tail -1; echo UNLDONE
+
+@@FILE	swarm/unlinkpending.py	537	83c69dc90413db1e23ee5dff45dfc07ebc2b2f53
+# unlinkpending.py TREE..: undoes linkpending.py: every file under rebuild/candidates/manual/pending with more than one name gets a copy of its own (new file, then rename over it)
+import os,sys,shutil
+S='SCRATCH/'
+for w in sys.argv[1:]:
+    n=0
+    for d,_,fs in os.walk(S+w+'/rebuild/candidates/manual/pending'):
+        for f in fs:
+            a=d+'/'+f
+            if not os.path.islink(a) and os.lstat(a).st_nlink>1: shutil.copy2(a,a+'.cp~'); os.replace(a+'.cp~',a); n+=1
+    print(w,n,'files have their own copy again',flush=True)
+

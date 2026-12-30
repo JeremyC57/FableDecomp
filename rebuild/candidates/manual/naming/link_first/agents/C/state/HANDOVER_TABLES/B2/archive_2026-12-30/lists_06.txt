@@ -1,0 +1,267 @@
+@@FILE	swarm/state/C_GETSUBDEF_3.copiesonly.txt	20915	906ab5156565712c4b26911e9dd08394f910f995
+0041e6d3	TEST_NEEDED	pass	2: 2 lines differ, first: "template <> bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const" -> "template <> inline bool CDefClassBase::GetSubDef<CObjectAugmentationsDef>(CDefPointer<const CObjectAugmentationsDef>* out) const"
+0042b1a6	TEST_NEEDED	pass	2: 5 lines differ, first: "template <>" -> "template <> inline" || 4: new strong symbol ?AddressOfGetSubDefCWeaponDef@?A0x@@YAP8CDefClassBase@@BE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@ZXZ || 4: mech.ev: new strong function ?AddressOfGetSubDefCWeaponDef@?A0x@@YAP8CDefClassBase@@BE_NPAV?$CDefPointer@$$CBVCWeaponDef@@@@@ZXZ
+005c3180	TEST_NEEDED	pass	2: 110 lines differ, first: "struct CRefCounted {" -> "template <class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T& thing);" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?Release@CIVCountedPointeeBase@@QBEJXZ (new) has no home || 4: copy ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCThingShotDef@@@@QAEXXZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ (new) has no home || 4: copy ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ has no home || 4: copy ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ (new) has no home || 4: copy ??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCThingShotDef@@@@QAE@XZ (new) has no home || 4: copy ??C?$CDefPointer@$$CBVCThingShotDef@@@@QBEPBVCThingShotDef@@XZ (new) has no home || 4: copy ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ??$?0$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingShotDef@@@@QAE@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ (new) has no home
+005c770c	TEST_NEEDED	pass	2: 2 lines differ, first: "template<> bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const" -> "template<> inline bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* out) const"
+006b1a20	TEST_NEEDED	pass	4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home
+006b1d30	COPIES_ONLY	pass	own function and 1 changed copies equal Fable.exe, 2 copies gone; flags: as in the catalog
+006b1f30	TEST_NEEDED	pass	2: 99 lines differ, first: "template <class T> class CDefPointer { public:" -> "class CTCMapwho;" || 4: linker directives (.drectve) differ || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ??0__true_type@std@@QAE@XZ (new) has no home || 4: copy ?__copy_trivial@std@@YAPAXPBX0PAX@Z (new) has no home || 4: copy ?GetTypeFlags@CThing@@QBEKXZ (new) has no home || 4: copy ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ (new) has no home || 4: copy ?GetSearchID@CTCMapwho@@QBEKXZ (new) has no home || 4: copy ?SetSearchID@CTCMapwho@@QAEXK@Z (new) has no home || 4: copy ?StatGetTypeFlags@CThingBuilding@@SIKXZ (new) has no home || 4: copy ??RCThingFilter_None@@QBE_NABVCThing@@@Z (new) has no home || 4: copy ??0?$allocator@PBVCThingBuilding@@@std@@QAE@XZ (new) has no home || 4: copy ??1?$allocator@PBVCThingBuilding@@@std@@QAE@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCSoundThemeDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ??1?$_STLP_alloc_proxy@PAPBVCThingBuilding@@PBV1@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ (new) has no home || 4: copy ??0?$allocator@PBVCThingBuilding@@@std@@QAE@ABV01@@Z (new) has no home || 4: copy ?begin@?$vector@VCMapwhoLevelInfo@NThingMap@@V?$allocator@VCMapwhoLevelInfo@NThingMap@@@std@@@std@@QBEPBVCMapwhoLevelInfo@NThingMap@@XZ (new) has no home || 4: copy ?begin@?$vector@V?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@V?$allocator@V?$vector@VCThingMapCell@NThing... (new) has no home || 4: copy ?begin@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ (new) has no home || 4: copy ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QBEPBQAVCThingMap@NThingMap@@XZ (new) has no home || 4: copy ?begin@?$vector@VCThingMapCell@NThingMap@@V?$allocator@VCThingMapCell@NThingMap@@@std@@@std@@QBEPBVCThingMapCell@NThingMap@@XZ (new) has no home || 4: copy ?IsNull@?$CDefPointer@$$CBVCDefClassBase@@@@QBE_NXZ (new) has no home || 4: copy ?end@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEPAPAVCThingMap@NThingMap@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ??$_Construct@PBVCThingBuilding@@PBV1@@std@@YAXPAPBVCThingBuilding@@ABQBV1@@Z (new) has no home || 4: copy ??$__copy_ptrs@PAPAVCThingMap@NThingMap@@PAPAV12@@std@@YAPAPAVCThingMap@NThingMap@@PAPAV12@00ABU__true_type@0@@Z (new) has no home || 4: copy ?size@?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QBEIXZ (new) has no home || 4: copy ?_M_set@?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@IAEXPAPBVCThingBuilding@@00@Z (new) has no home || 4: copy ?allocate@?$allocator@PBVCThingBuilding@@@std@@QAEPAPBVCThingBuilding@@IPBX@Z (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ??$max@I@std@@YAABIABI0@Z (new) has no home || 4: copy ??$fill_n@PAPBVCThingBuilding@@IPBV1@@std@@YAPAPBVCThingBuilding@@PAPBV1@IABQBV1@@Z (new) has no home || 4: copy ??$__destroy_aux@PAPBVCThingBuilding@@@std@@YAXPAPBVCThingBuilding@@0ABU__true_type@0@@Z (new) has no home || 4: copy ??$__destroy_aux@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0ABU__true_type@0@@Z (new) has no home || 4: copy ??0?$_STLP_alloc_proxy@PAPBVCThingBuilding@@PBV1@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PBVCThingBuilding@@@1@PAPBVCThingBu... (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ??$__destroy@PAPBVCThingBuilding@@PBV1@@std@@YAXPAPBVCThingBuilding@@00@Z (new) has no home || 4: copy ??$__destroy@PAPAVCThingMap@NThingMap@@PAV12@@std@@YAXPAPAVCThingMap@NThingMap@@00@Z (new) has no home || 4: copy ??0?$_Vector_base@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PBVCThingBuilding@@@1@@Z (new) has no home || 4: copy ??$_Destroy@PAPBVCThingBuilding@@@std@@YAXPAPBVCThingBuilding@@0@Z (new) has no home || 4: copy ??$_Destroy@PAPAVCThingMap@NThingMap@@@std@@YAXPAPAVCThingMap@NThingMap@@0@Z (new) has no home || 4: copy ?_M_clear@?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@IAEXXZ (new) has no home || 4: copy ??0?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@ABV?$allocator@PBVCThingBuilding@@@1@@Z (new) has no home || 4: copy ?clear@?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@QAEXXZ (new) has no home || 4: copy ?push_back@?$vector@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAEXABQBVCThingBuilding@@@Z (new) has no home
+006ea5f0	TEST_NEEDED	pass	2: 49 lines differ, first: "class CDefPointeeBase { public:" -> "class CTCBase;" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?Release@CIVCountedPointeeBase@@QBEJXZ (new) has no home || 4: copy ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ has no home || 4: copy ??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ (new) has no home || 4: copy ??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home
+007f53b0	TEST_NEEDED	pass	4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCSoundThemeDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home
+007f98e0	TEST_NEEDED	pass	2: 50 lines differ, first: "class CThing;" -> "void CTCTargetingSpirit::OnInitialActivate()" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?StatGetTypeName@CTargetingDef@@SI?AVCCharString@@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCTargetingDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCTargetingDef@@@@QBEPBVCTargetingDef@@XZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ??C?$CDefPointer@$$CBVCTargetingDef@@@@QBEPBVCTargetingDef@@XZ (new) has no home || 4: copy ??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ (new) has no home || 4: copy ?GetTargetingRange@CTargetingDef@@QBEMW4ETargetingType@@@Z (new) has no home || 4: strong symbol of HEAD gone: .text ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@@@@Z
+008954a0	TEST_NEEDED	pass	2: 39 lines differ, first: "class CThingCreatureBase : public CThing {};" -> "class CScriptThing { public:" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?Release@CIVCountedPointeeBase@@QBEJXZ (new) has no home || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z has no home || 4: copy ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ (new) has no home || 4: copy ??0CEventBase@NEntityEvents@@QAE@XZ (new) has no home || 4: copy ??1CEventBase@NEntityEvents@@UAE@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCExpressionDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCExpressionDef@@@@QAE@ABV0@@Z (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ (new) has no home || 4: copy ?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCExpressionDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: strong symbol of HEAD gone: .text ?GetDef@CGameDefinitionManager@@QAE_NABVCCharString@@PAUCDefPointerExpressionDef@@@Z || 4: strong symbol of HEAD gone: .text ??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABUCDefPointerExpressionDef@@JJ@Z
+008c0900	TEST_NEEDED	pass	2: 10 lines differ, first: "template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* def) const" -> "void CCreatureAction_BriarRoseShotFarOutof::PerformAction()"
+008c4fd0	TEST_NEEDED	pass	2: 11 lines differ, first: "template<> __declspec(noinline) bool CDefinitionManager::GetDef<CCreatureGenerationFamilyDef>(long index, CDefPointer<const CCreatureGenerationFami..." -> "void CCreatureAction_ScorpionSummon::CreateBabies()" || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCCreatureGenerationFamilyDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z has no home
+008c89d0	TEST_NEEDED	pass	2: 174 lines differ, first: "class CTCBase;" -> "void CCreatureAction_BanditKingThrowWeapons::PerformAction()" || 4: copy ?__stl_throw_out_of_range@std@@YAXPBD@Z (new) has no home || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?IsDead@CThing@@QBE_NXZ (new) has no home || 4: copy ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ (new) has no home || 4: copy ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (new) has no home || 4: copy ?StatGetInterfaceType@CTCBoss@@SI?AW4ETCInterfaceType@@XZ (new) has no home || 4: copy ?SetNextWeapon@CTCBoss@@QAEXJ@Z (new) has no home || 4: copy ?StatGetInterfaceType@CTCCarrying@@SI?AW4ETCInterfaceType@@XZ (new) has no home || 4: copy ?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ (new) has no home || 4: copy ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ (new) has no home || 4: copy ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ (new) has no home || 4: copy ?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z (new) has no home || 4: copy ?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?Assign@?$CDefPointer@$$CBVCWeaponDef@@@@AAEXPAVCDefPointeeBase@@@Z (new) has no home || 4: copy ??$?9VCThingCreatureBase@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@H@Z (new) has no home || 4: copy ?HasBaseDef@CThing@@QBE_NXZ (new) has no home || 4: copy ??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ has no home || 4: copy ??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ (new) has no home || 4: copy ?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z (new) has no home || 4: copy ?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z (new) has no home || 4: copy ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ (new) has no home || 4: copy ?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z (new) has no home || 4: copy ??$GetTC@VCTCShotDefinitionBase@NThingShot@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCShotDefinitionBase@NThingShot@@@Z (new) has no home || 4: copy ??$GetTC@VCTCCarrying@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCarrying@@@Z (new) has no home || 4: copy ??$GetTC@VCTCBoss@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBoss@@@Z (new) has no home || 4: copy ??$GetTC@VCTCCarrying@@@CThing@@QAE_NPAPAVCTCCarrying@@@Z (new) has no home || 4: copy ??$GetTC@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@@Z (new) has no home
+008f3020	TEST_NEEDED	pass	2: 85 lines differ, first: "class CThing;" -> "void CCreatureAction_DragonFlight::PerformAction()" || 4: copy ?AddRef@CIVCountedPointeeBase@@QBEXXZ (new) has no home || 4: copy ?StatGetTypeName@CWeaponDef@@SI?AVCCharString@@XZ (new) has no home || 4: copy ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ (new) has no home || 4: copy ?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ (new) has no home || 4: copy ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCWeaponDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ??0?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@W4ENullDef@@@Z (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ (new) has no home || 4: copy ?Get@?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXXZ (new) has no home || 4: copy ?Release@?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAEXXZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ (new) has no home || 4: copy ?Assign@?$CDefPointer@$$CBVCWeaponDef@@@@AAEXPAVCDefPointeeBase@@@Z (new) has no home || 4: copy ??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCWeaponDef@@@@QAE@XZ has no home || 4: copy ??C?$CDefPointer@$$CBVCWeaponDef@@@@QBEPBVCWeaponDef@@XZ (new) has no home || 4: copy ??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ (new) has no home || 4: copy ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z (new) has no home || 4: copy ??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCWeaponDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z (new) has no home || 4: copy ?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ (new) has no home
+008f3100	TEST_NEEDED	pass	2: 10 lines differ, first: "template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CWeaponDef>(CDefPointer<const CWeaponDef>* def) const" -> "void CCreatureAction_DragonLandFireball::PerformAction()"
+COPIESONLY rows 16 {'TEST_NEEDED': 15, 'COPIES_ONLY': 1}
+
+@@FILE	swarm/state/C_GETSUBDEF_3.pt.tsv	248	4509d1040e743bf1d8b37952d71448371d64a61a
+0041e6d3 PASS
+0042b1a6 PASS
+005c3180 PASS
+005c770c PASS
+006b1a20 PASS
+006b1d30 PASS
+006b1f30 PASS
+006ea5f0 PASS
+007f53b0 PASS
+007f98e0 PASS
+008954a0 PASS
+008c0900 PASS
+008c4fd0 PASS
+008c89d0 PASS
+008f3020 PASS
+008f3100 PASS
+KIT_TESTS C_GETSUBDEF_3
+
+@@FILE	swarm/state/C_NMIX_1.chk/files.txt	7574	a9159e835b2219403fd01024a4a06f7ea2d0e89b
+rebuild/src/compiled/00/c5/CAudioSource_MixBlock_00c54f30.cpp
+rebuild/tests/00/c5/CAudioSource_MixBlock_00c54f30_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55070.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55070_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55090.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55090_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550b0.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550b0_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550d0.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550d0_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550f0.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c550f0_test.cpp
+rebuild/src/compiled/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55110.cpp
+rebuild/tests/00/c5/C3DAnimationUtil_C3DAnimationUtil_00c55110_test.cpp
+rebuild/src/compiled/00/c5/CAudioSource_CreateProcessor_00c55270.cpp
+rebuild/tests/00/c5/CAudioSource_CreateProcessor_00c55270_test.cpp
+rebuild/src/compiled/00/c5/CSoftwareVoice_RenderBlock_00c5b0f0.cpp
+rebuild/tests/00/c5/CSoftwareVoice_RenderBlock_00c5b0f0_test.cpp
+rebuild/src/compiled/00/c5/CSoftwareStreamVoice_MixRingBlock_00c5c360.cpp
+rebuild/tests/00/c5/CSoftwareStreamVoice_MixRingBlock_00c5c360_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed7c_Process_00c6cc60.cpp
+rebuild/tests/00/c6/CVtable012bed7c_Process_00c6cc60_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed7c_ComputeTapGain_00c6cef0.cpp
+rebuild/tests/00/c6/CVtable012bed7c_ComputeTapGain_00c6cef0_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed7c_RebuildGain_00c6cf40.cpp
+rebuild/tests/00/c6/CVtable012bed7c_RebuildGain_00c6cf40_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed7c_Update_00c6d150.cpp
+rebuild/tests/00/c6/CVtable012bed7c_Update_00c6d150_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8a64_Process_00c6d630.cpp
+rebuild/tests/00/c6/CVtable012b8a64_Process_00c6d630_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60.cpp
+rebuild/tests/00/c6/CVtable012bed90_ComputeGainRamp_00c6de60_test.cpp
+rebuild/src/compiled/00/c6/CVtable012bed90_RebuildGain_00c6dea0.cpp
+rebuild/tests/00/c6/CVtable012bed90_RebuildGain_00c6dea0_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8a78_Process_00c6e410.cpp
+rebuild/tests/00/c6/CVtable012b8a78_Process_00c6e410_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8a8c_Process_00c6eef0.cpp
+rebuild/tests/00/c6/CVtable012b8a8c_Process_00c6eef0_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8aa0_Process_00c6f3e0.cpp
+rebuild/tests/00/c6/CVtable012b8aa0_Process_00c6f3e0_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8ab4_Process_00c6f990.cpp
+rebuild/tests/00/c6/CVtable012b8ab4_Process_00c6f990_test.cpp
+rebuild/src/compiled/00/c6/CVtable012b8ac8_Process_00c6fe10.cpp
+rebuild/tests/00/c6/CVtable012b8ac8_Process_00c6fe10_test.cpp
+rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70040.cpp
+rebuild/tests/00/c7/CPreTransposedBoneMatrix_Set_00c70040_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_CVtable012bedcc_00c70120.cpp
+rebuild/tests/00/c7/CVtable012bedcc_CVtable012bedcc_00c70120_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_CVtable012bedcc_00c701d0.cpp
+rebuild/tests/00/c7/CVtable012bedcc_CVtable012bedcc_00c701d0_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_ClearScratch_00c701e0.cpp
+rebuild/tests/00/c7/CVtable012bedcc_ClearScratch_00c701e0_test.cpp
+rebuild/src/compiled/00/c7/global_MixVoiceFadeIn_00c70240.cpp
+rebuild/tests/00/c7/global_MixVoiceFadeIn_00c70240_test.cpp
+rebuild/src/compiled/00/c7/global_MixVoiceFadeOut_00c702e0.cpp
+rebuild/tests/00/c7/global_MixVoiceFadeOut_00c702e0_test.cpp
+rebuild/src/compiled/00/c7/global_MixVoice_00c70390.cpp
+rebuild/tests/00/c7/global_MixVoice_00c70390_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_Process_00c70480.cpp
+rebuild/tests/00/c7/CVtable012bedcc_Process_00c70480_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_SetupVoice_00c705b0.cpp
+rebuild/tests/00/c7/CVtable012bedcc_SetupVoice_00c705b0_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_UpdateVoices_00c70750.cpp
+rebuild/tests/00/c7/CVtable012bedcc_UpdateVoices_00c70750_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_SetParameters_00c70840.cpp
+rebuild/tests/00/c7/CVtable012bedcc_SetParameters_00c70840_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_Update_00c708a0.cpp
+rebuild/tests/00/c7/CVtable012bedcc_Update_00c708a0_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bedcc_scalardeletingdestructor_00c70a30.cpp
+rebuild/tests/00/c7/CVtable012bedcc_scalardeletingdestructor_00c70a30_test.cpp
+rebuild/src/compiled/00/c7/CPreTransposedBoneMatrix_Set_00c70a60.cpp
+rebuild/tests/00/c7/CPreTransposedBoneMatrix_Set_00c70a60_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_CVtable012bede0_00c70b00.cpp
+rebuild/tests/00/c7/CVtable012bede0_CVtable012bede0_00c70b00_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_CVtable012bede0_00c70bb0.cpp
+rebuild/tests/00/c7/CVtable012bede0_CVtable012bede0_00c70bb0_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_ClearScratch_00c70bc0.cpp
+rebuild/tests/00/c7/CVtable012bede0_ClearScratch_00c70bc0_test.cpp
+rebuild/src/compiled/00/c7/global_MixFilteredVoiceFadeIn_00c70c10.cpp
+rebuild/tests/00/c7/global_MixFilteredVoiceFadeIn_00c70c10_test.cpp
+rebuild/src/compiled/00/c7/global_MixFilteredVoiceFadeOut_00c70cb0.cpp
+rebuild/tests/00/c7/global_MixFilteredVoiceFadeOut_00c70cb0_test.cpp
+rebuild/src/compiled/00/c7/global_MixFilteredVoice_00c70d60.cpp
+rebuild/tests/00/c7/global_MixFilteredVoice_00c70d60_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_Process_00c70e50.cpp
+rebuild/tests/00/c7/CVtable012bede0_Process_00c70e50_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_SetupVoice_00c70f80.cpp
+rebuild/tests/00/c7/CVtable012bede0_SetupVoice_00c70f80_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_UpdateVoices_00c71120.cpp
+rebuild/tests/00/c7/CVtable012bede0_UpdateVoices_00c71120_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_SetParameters_00c71210.cpp
+rebuild/tests/00/c7/CVtable012bede0_SetParameters_00c71210_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_Update_00c71270.cpp
+rebuild/tests/00/c7/CVtable012bede0_Update_00c71270_test.cpp
+rebuild/src/compiled/00/c7/CVtable012bede0_scalardeletingdestructor_00c71400.cpp
+rebuild/tests/00/c7/CVtable012bede0_scalardeletingdestructor_00c71400_test.cpp
+rebuild/src/compiled/00/c7/CAudioSource_ApplySound_00c72e00.cpp
+rebuild/tests/00/c7/CAudioSource_ApplySound_00c72e00_test.cpp
+rebuild/src/compiled/01/21/global_Unwind01216180_01216180.cpp
+rebuild/tests/01/21/global_Unwind01216180_01216180_test.cpp
+rebuild/src/compiled/01/21/global_Unwind0121618b_0121618b.cpp
+rebuild/tests/01/21/global_Unwind0121618b_0121618b_test.cpp
+rebuild/src/compiled/01/21/global_Unwind01216196_01216196.cpp
+rebuild/tests/01/21/global_Unwind01216196_01216196_test.cpp
+rebuild/src/compiled/01/21/global_Unwind012161a1_012161a1.cpp
+rebuild/tests/01/21/global_Unwind012161a1_012161a1_test.cpp
+rebuild/src/compiled/01/21/global_Unwind012161ac_012161ac.cpp
+rebuild/tests/01/21/global_Unwind012161ac_012161ac_test.cpp
+rebuild/src/compiled/01/21/global_Unwind012161b7_012161b7.cpp
+rebuild/tests/01/21/global_Unwind012161b7_012161b7_test.cpp
+rebuild/src/compiled/01/21/global_Unwind012161c2_012161c2.cpp
+rebuild/tests/01/21/global_Unwind012161c2_012161c2_test.cpp
+rebuild/src/compiled/01/21/global_Unwind012161cd_012161cd.cpp
+rebuild/tests/01/21/global_Unwind012161cd_012161cd_test.cpp
+
+@@FILE	swarm/state/C_NMIX_1.chk/flags.txt	1153	4bea7db712b7649106bea6b0523b5b777fdc9de3
+00c54f30 /O2 /Oy /W3 /GS
+00c55070 /O2 /Oy /W3 /EHsc
+00c55090 /O2 /Oy /W3 /EHsc
+00c550b0 /O2 /Oy /W3 /EHsc
+00c550d0 /O2 /Oy /W3 /EHsc
+00c550f0 /O2 /Oy /W3 /EHsc
+00c55110 /O2 /Oy /W3 /EHsc
+00c55270 /O2 /Oy /W3 /EHsc
+00c5b0f0 None
+00c5c360 /O2 /Oy /W3 /GS
+00c6cc60 None
+00c6cef0 None
+00c6cf40 None
+00c6d150 None
+00c6d630 /O2 /Oy /W3 /GS
+00c6de60 None
+00c6dea0 None
+00c6e410 /O2 /Oy /W3 /GS
+00c6eef0 /O2 /Oy /W3 /GS
+00c6f3e0 /O2 /Oy /W3 /GS
+00c6f990 /O2 /Oy /W3 /GS
+00c6fe10 /O2 /Oy /W3 /GS
+00c70040 None
+00c70120 /O2 /Oy /W3 /Ob1
+00c701d0 /O2 /Oy /W3 /Ob1
+00c701e0 None
+00c70240 None
+00c702e0 None
+00c70390 None
+00c70480 None
+00c705b0 None
+00c70750 None
+00c70840 None
+00c708a0 None
+00c70a30 /O2 /Oy /W3 /Ob1
+00c70a60 None
+00c70b00 /O2 /Oy /W3 /Ob1
+00c70bb0 /O2 /Oy /W3 /Ob1
+00c70bc0 None
+00c70c10 None
+00c70cb0 None
+00c70d60 None
+00c70e50 None
+00c70f80 None
+00c71120 None
+00c71210 None
+00c71270 None
+00c71400 /O2 /Oy /W3 /Ob1
+00c72e00 None
+01216180 /O2 /Oy /W3 /EHsc
+0121618b /O2 /Oy /W3 /EHsc
+01216196 /O2 /Oy /W3 /EHsc
+012161a1 /O2 /Oy /W3 /EHsc
+012161ac /O2 /Oy /W3 /EHsc
+012161b7 /O2 /Oy /W3 /EHsc
+012161c2 /O2 /Oy /W3 /EHsc
+012161cd /O2 /Oy /W3 /EHsc
+
+@@FILE	swarm/state/C_NMIX_11.localdefs.tsv	55	cb1bcd70956d6948b76611ce5d9b715ca4cc3cef
+0080d0b0	CTCDExplosion	136	engine/CTCDExplosion.h:29	-
+
+@@FILE	swarm/state/C_NMIX_17.localdefs.tsv	33	a735dbc771f9c19671c0349cbb7a0a8f39623f6c
+00c52e40	CCpuInfo	-	no header:	-
+
+@@FILE	swarm/state/C_NTEXT_8.prep.json	972	56cbf0f4c67d7b0daefc51c45436fdfe7bc5964c
+{
+ "kit": "C_NTEXT_8",
+ "state": "ready_to_build",
+ "rows": 116,
+ "folder": "SCRATCH/lanes/CD2/t8 (input SCRATCH/lanes/CD2/in/C_NTEXT_8, README draft SCRATCH/lanes/CD2/readme_ntext8_v.md, state file SCRATCH/swarm/state/C_NTEXT_8.md)",
+ "done": "Prepared, checked and cured on head 4c8d6bf941; waits for the build order. 116 of 116 EQUAL to Fable.exe, 6b PASS 0 clashes, class tables PASS, no new unused differing copy, 97 own and 19 model tests.",
+ "header_diffs": [
+  "SCRATCH/swarm/hdr/C_NTEXT_8/CDisplayEngine.h.diff",
+  "SCRATCH/swarm/hdr/C_NTEXT_8/CFrameRateSmoother.h.diff",
+  "SCRATCH/swarm/hdr/C_NTEXT_8/CPlayer.h.diff",
+  "SCRATCH/swarm/hdr/C_NTEXT_8/CPlayerManager.h.diff",
+  "SCRATCH/swarm/hdr/C_NTEXT_8/CUserProfileManager.h.diff",
+  "SCRATCH/swarm/hdr/C_NTEXT_8/NUISystem_CKeyRedefiner.h.diff"
+ ],
+ "questions": [],
+ "new_unused_copies": [],
+ "rows_left_out": [
+  "005bb4e6",
+  "0052bd10",
+  "0052c630",
+  "005ede7f"
+ ],
+ "not_run": "build, pre-check, gate"
+}
+@@FILE	swarm/state/C_WSCRIPT_1.prep.json	3013	6092648df58e070c95532e5f7a23775b4e675060
+{
+ "kit": "C_WSCRIPT_1",
+ "state": "ready_to_build",
+ "rows": 93,
+ "folder": "SCRATCH/lanes/CD2/ws1 (input SCRATCH/lanes/CD2/in/C_WSCRIPT_1, README draft SCRATCH/lanes/CD2/readme_wscript1.md, state file SCRATCH/swarm/state/C_WSCRIPT_1.md)",
+ "done": "Prepared on head 4c8d6bf941; the build waits for the order of main (NO BUILDS rule), no other kit has to land first. Trial objects: 93 of 93 own functions EQUAL to Fable.exe (copiesonly --retail). Used copies that differ 130 -> 0; unused ones 83 -> 2, both as at HEAD (00485468 in 0054e980, 004118c0 in 005c47d5). 6b trial PASS with 0 clashes and 10 debts of HEAD. Class tables PASS in the 23 rows that have them. No shared header, compiler flag, name or table line changes. One access letter is wrong as at HEAD (ResetPositions in 00541120).\nTests: 82 pass on the row's own object and none links without it (81 new; 00864ff0 keeps its landed test with two more checks). The other 11 rows keep a landed test that does not link their object, under the accepted copies-only rule (MODEL_TESTS.tsv, README on top). Error control: 510 of 525 deliberate errors noticed, the 15 others explained in the README.\nShared headers: 23 rows lost local classes for them. Local classes stay in 9 rows, each tried, with the result in the README table.\nLoop form: no row is a script Main or has an endless loop, and no row has an inline_depth region, so no row took the form.\nCaution: remake.sh stops if HEAD's text of one of the 25 rows in new/ changes. After a head move run all2.sh again (about 40 minutes).",
+ "header_diffs": [],
+ "questions": [
+  "00541120: may it take the text on engine/NUISystem_CDynamicList.h (ws1/alt/00541120.cpp)? Own bytes equal (268), no casts, right access letter, but one new unused differing copy (vector<CComponent*>::erase 00485468, 40 bytes for 35, as 0054e980 has it at HEAD). An extern template line changes the own function. Proposal: take it; until answered the kit keeps the local class.",
+  "00794d90: may it take the text on the shared CTCUnholyPower and CIntelligentPointer headers (ws1/alt/00794d90.cpp)? Own bytes equal (203), but one new unused differing copy (_Rb_tree_iterator::operator++, 17 bytes, unlike home 00793a00). The out-of-line switch and an extern template line both change the own function. Proposal: take it; until answered the kit keeps the local classes."
+ ],
+ "new_unused_copies": [],
+ "rows_left_out": [
+  "004940ac (goes with C_NTEXT_8, same text, order of main 01:05)"
+ ],
+ "not_run": [
+  "Build line build1.sh (chain, respell_batch, step 6, pre-check, ct2): not started, no builds until main's order",
+  "expect.py, pre2.sh, fin.sh, exekit.sh: they need the built kit",
+  "Full test run and landed tests were not repeated after the last remake (head 4c8d6bf941, last text change in 00584b86); the error control ran each of the 82 tests once without an error during and after that remake and all passed",
+  "Casts that HEAD has in rows whose text did not change were not tried away (README section 4)"
+ ]
+}
