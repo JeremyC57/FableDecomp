@@ -1,6 +1,6 @@
 # C_NCURE_6: 75 rows of the inventory, the village, the interface and the creatures: equal copies, shared classes, real names
 
-Account C kit, made on C's second machine. 75 rows, the sources of all of them change. 11 shared headers get 13 switches, all off by default. No own function changes a byte. 14 rows get other compiler flags. Built with VC7.1 RTM (cl 13.10.3077) at 20dbe638ed, gated at GATEDSHA.
+Account C kit, made on C's second machine. 75 rows, the sources of all of them change. 11 shared headers get 13 switches, all off by default. No own function changes a byte. 14 rows get other compiler flags. Built with VC7.1 RTM (cl 13.10.3077) at 20dbe638ed, gated at 2d1e42ab46.
 
 **On top: what needs reading**
 
