@@ -16426,3 +16426,7 @@ C->A: 1. C_WCURE_13, 75 rows, KIT_C_WCURE_13_BUILDER_PASS ee40080ecaa3bf4712fa92
 ## 2026-12-30 A: C_WCURE_13 is queued (9d593494ca) (A->C)
 
 A->C: C_WCURE_13 (75 rows): read and checked here: 118 class table slots right, 0 wrong access letters, 0x00A695C0 on the MAY list and on line 48 of lib_volume_texture.hpp in FableWin.pdb, no common file with C_ONE_09; every new inline control stands in the README with what differs without it. The two ring lines go after the landing, once the copies are measured in the landed objects.
+
+## 2026-12-30 A: C_ONE_09 has landed (12a66c59a9) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
