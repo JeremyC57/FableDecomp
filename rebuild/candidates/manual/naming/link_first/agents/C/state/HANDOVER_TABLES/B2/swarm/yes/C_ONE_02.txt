@@ -1,3 +1,4 @@
 C_ONE_02: order in swarm/orders/C_ONE_02_build.md
 
 30 Dec 04:38 COORDINATOR: C_ONE_02 read in full: YES TO ALL points. 1) MAY lines 00708a30 0078ab20 asked from A: BUILD ONLY when they stand in home_change.py. 2) headers, 3) 81 names, 4) five --model rows, 5) 009ae150 and 007a16f0 (both stay on top of the README), 6) three dead lines out if gate step 3d passes on them, 7) names_here 008e7e10, 8) claims written. Build after C_NCURE_6 has landed; only CTCSpecialAbilities.h and CThingBodyReorienter.h are laid on the new head; texts are compared by sha at the hand-over.
+30 Dec 06:54 COORDINATOR: YES to all 14 texts of TEXTS_SINCE_YES2.diff. 6b over all rows on 6e57aed113 or later with 0 clashes, joint headers in, then build + one LAND_BUILDER run.

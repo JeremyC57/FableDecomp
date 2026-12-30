@@ -15,3 +15,5 @@
 - 06:39 read swarm/for_agents.txt (one real try per new local class incl. 'also in' and full specialisations; 6b one at a time under swarm/sixb.lock)
 - 06:43 00cb72a0 (vector, pair) and 00d87cb0 (CQ_HeroSoulsNostroScript.h, new switch .._ENTITIES_ONE) on shared headers too; left: CClock 00c2d0f0, CRegistryKey 00c73820 (no header). now steps.sh, eqdry, two4, then ahead/6bs.sh (takes swarm/sixb.lock)
 - 06:44 wt_census moved to c2554414ac (C_NCURE_6 landed, C_ONE_03 handed over): no common row, test or header; base moved, all steps run again
+- 06:55 C: no newly made unused copy that differs from its home (compare with HEAD's object); C_ONE_01 and C_ONE_03 land first: check common rows/headers/old names (kit folders agents/C/kits/..)
+- 06:58 wt_census moved again (6e57aed113); move.sh lays the kit on the present head and repeats all steps (w/move.log)
