@@ -1,0 +1,5 @@
+??0C4DVector@@QAE@MMMM@Z
+??A?$CArray@VC4DVector@@@@QAEAAVC4DVector@@I@Z
+?begin@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+?end@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@XZ
+?size@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QBEIXZ

@@ -1,0 +1,2 @@
+HOME_CHANGE 00708a30 NODUPLICATES -> ANY, as measured (~CEnginePrimitiveAnimatingMesh: compiler-generated in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb (no source lines in FableWin.pdb), not virtual, no class table; Fable.exe expands it in 0x00709B10)
+HOME_CHANGE 0078ab20 NODUPLICATES -> ANY, as measured (~CCreatureAction_HeroLoadRangedWeapon: compiler-generated in the type records of Ego_r.pdb, Ego_d.pdb and FableWin.pdb (no source lines in FableWin.pdb), no class table of its own stored)

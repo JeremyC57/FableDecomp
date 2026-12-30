@@ -1,0 +1,7 @@
+# leaf ??$sort_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?__pop_heap_aux@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@00V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?pop_heap@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z

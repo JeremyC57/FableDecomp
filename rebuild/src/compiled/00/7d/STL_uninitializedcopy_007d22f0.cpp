@@ -1,5 +1,5 @@
 // std::__uninitialized_copy(const CShoveHaPennyRegionDef* first, const CShoveHaPennyRegionDef* last, CShoveHaPennyRegionDef* result, const __false_type&) -- STLport copy-construct a range of shove-ha'penny region defs into raw storage (base def copy, vptr, Start, Score); returns the end of the copies
-// Leaf: ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Leaf: ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007D22F0, 64 bytes, /Gr __fastcall (first in ecx, last in edx, result and the
 //   tag reference on the stack, `ret 8`).
 // Identity: the 48-byte element's copy writes vtable 0x0124383C, which rtti-vtables.tsv gives to
@@ -40,6 +40,6 @@ _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __la
     return __cur;
 }
 
-template CShoveHaPennyRegionDef* __fastcall __uninitialized_copy<const CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*>(
-    const CShoveHaPennyRegionDef*, const CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*, const __false_type&);
+template CShoveHaPennyRegionDef* __fastcall __uninitialized_copy<CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*>(
+    CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*, CShoveHaPennyRegionDef*, const __false_type&);
 }

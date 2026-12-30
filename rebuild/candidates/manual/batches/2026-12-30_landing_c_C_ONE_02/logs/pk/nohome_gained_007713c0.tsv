@@ -1,0 +1,10 @@
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCFactionDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCOpinionSourceDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+??0?$CDefPointer@$$CBVCOpinionSourceDef@@@@QAE@W4ENullDef@@@Z
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPBVCDefClassBase@@XZ
+?Get@?$CDefPointer@$$CBVCOpinionSourceDef@@@@QBEPBVCOpinionSourceDef@@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+?Release@?$CDefPointer@$$CBVCFactionDef@@@@QAEXXZ

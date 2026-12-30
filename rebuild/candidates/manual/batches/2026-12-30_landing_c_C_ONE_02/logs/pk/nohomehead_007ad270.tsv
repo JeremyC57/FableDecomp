@@ -1,0 +1,11 @@
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??0?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??9?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@std@@QBE_NABU01@@Z
+??C?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@std@@QBEPBV?$pair@$$CBVCCharString@@_N@1@XZ
+??E?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@std@@QAEAAU01@XZ
+?TransferBinaryOut@?$CPersistTraits@VCCharString@@@@QBEXAAVCDataOutputStream@@ABVCCharString@@@Z
+?TransferBinaryOut@?$CPersistTraits@_N@@QBEXAAVCDataOutputStream@@AB_N@Z
+?begin@?$map@VCCharString@@_NV?$less@VCCharString@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@2@XZ
+?end@?$map@VCCharString@@_NV?$less@VCCharString@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@V?$pair@$$CBVCCharString@@_N@std@@@2@XZ
+?size@?$map@VCCharString@@_NV?$less@VCCharString@@@std@@@std@@QBEKXZ

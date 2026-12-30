@@ -1,0 +1,7 @@
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSoundPlayer@@@Z
+?Get@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@QBEPAVCParticleEmitter@NParticleEngine@@XZ
+?GetBulletTimeManager@CWorld@@QAEAAVCBulletTimeManager@@XZ
+?GetEnvironment@CWorld@@QAEAAVCEnvironment@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetSpellEffectInterpolator@CEnvironment@@QAEAAVCEnvironmentSpellEffectInterpolator@@XZ
+?SetPointer@?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@AAEXPBVCParticleEmitter@NParticleEngine@@@Z

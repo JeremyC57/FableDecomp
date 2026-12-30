@@ -1,0 +1,8 @@
+# leaf ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@QBE_NABU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@0@Z
+EQ	EQ	00510bf0	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCRegionConnectionNode@@@@QAEXPAVCRegionConnectionNode@@PAVCCPPointerInfo@@@Z
+EQ	EQ	005120c0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCRegionConnectionNode@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCRegionConnectionNode@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAE@XZ
+EQ	EQ	00827f80	b,c	pickany	78	78	n	n	??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z

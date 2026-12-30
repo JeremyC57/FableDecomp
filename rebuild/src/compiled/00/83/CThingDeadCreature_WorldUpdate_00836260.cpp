@@ -24,7 +24,7 @@
 //   CThingCreatureDef NumSecondsToPersistOnDeath +0x88, DeadBodyDecayEffect +0x144; CTCFadeOutAndIn fading flags
 //   +0xc / +0xd.
 // Shape: the first def read is an inline PeekDefinition (the CDefPointer temporary released before the float load);
-//   GetDef and GetTCDriver get same-TU noinline stand-ins that only write their out slot.
+//   GetTCDriver is declared only (0x004ACB50 is called).
 // B_GETDEF_1 (2026-12-22): the row-local manager, def pointer and stand-in body of GetDef<CThingCreatureDef>(long) (0x00513160) are gone; the shared headers give the same copy as the home. Leaf unchanged.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
@@ -65,7 +65,7 @@ private: public:
 class CThingBodyReorienter { public:
     bool IsUpdateNeeded() const;                              // 0x00863250
     void UpdateBodyReorienation();                      // 0x00863E10
-    void SetFlag_00863260(bool value);                  // 0x00863260
+    void SetStillCheckingForReorientationAngle(bool value);                  // 0x00863260
 };
 template<class T> struct scoped_ptr {
     T* px;
@@ -121,17 +121,6 @@ public:
         return (it == end || type < it->first ? end : it)->second;
     }
  public: CGameDefinitionManager const& PeekDefinitionManager() const; };
-void* Find_CThing_GetTCDriver_6260(CThing* thing);
-#pragma auto_inline(off)
-template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDParticleEmitter>(CTCDParticleEmitter** out)
-{
-    void* driver = Find_CThing_GetTCDriver_6260(this);
-    if (!driver)
-        return false;
-    *out = (CTCDParticleEmitter*)driver;
-    return true;
-}
-#pragma auto_inline(on)
 
 
 class CThingGameObject : public CThing {
@@ -162,7 +151,7 @@ bool CThingDeadCreature::WorldUpdate()
     CThingGameObject::WorldUpdate();
     if (BodyReorienter->IsUpdateNeeded()) {
         BodyReorienter->UpdateBodyReorienation();
-        BodyReorienter->SetFlag_00863260(false);
+        BodyReorienter->SetStillCheckingForReorientationAngle(false);
     }
     if (HasTC(0x83))
         SetAsRenderedThisFrame(2);

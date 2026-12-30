@@ -15,27 +15,10 @@
 // (-0x0CCCCCCC = LONG_MIN / 10 for the two "long ago" frames, -0x40000000 = LONG_MIN / 2 for the bribe frame).
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY   // the constructor does not call it; its home is another object
+#include "stlport/fable_deque.h"
+#include "engine/CCrimeWaitingForBribe.h"
 class CCharString; class CPersistContext; enum ETCInterfaceType;
-class CCrimeWaitingForBribe { public: long Crime; long Frame; };
-template <class T> struct CDequeIterator {      // STLport _Deque_iterator
-    T*  _M_cur;
-    T*  _M_first;
-    T*  _M_last;
-    T** _M_node;
-    CDequeIterator() : _M_cur(0), _M_first(0), _M_last(0), _M_node(0) {}
-};
-template <class T> struct CMapAllocProxy {      // STLport _STLP_alloc_proxy<T**, T*, allocator<T*> >
-    T** _M_data;
-    CMapAllocProxy(T** p) : _M_data(p) {}
-};
-template <class T> struct CRetailDeque {        // STLport deque (_Deque_base, 0x28 bytes)
-    CDequeIterator<T> _M_start;
-    CDequeIterator<T> _M_finish;
-    CMapAllocProxy<T> _M_map;
-    unsigned int      _M_map_size;
-    CRetailDeque() : _M_map(0), _M_map_size(0) { _M_initialize_map(0); }
-    void _M_initialize_map(unsigned int numElements);   // 0x007B4420
-};
 class CThing;
 class CDefPointeeBase;
 template <class T> class CDefPointer { public:
@@ -58,7 +41,7 @@ public:
 public:
     CDefPointer<const CGuardDef>        PDef;                       // +0x0c
     long                                BribePool;                  // +0x10
-    CRetailDeque<CCrimeWaitingForBribe> PendingCrimes;              // +0x14
+    std::deque<CCrimeWaitingForBribe>   PendingCrimes;              // +0x14
     long                                FramePendingCrimesAdded;    // +0x3c
     long                                FrameLastBribeAdded;        // +0x40
     long                                LastCrimeSeenSeverity;      // +0x44

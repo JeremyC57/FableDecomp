@@ -1,0 +1,23 @@
+# leaf ?GetAllMorphsOfType@CSkeletalMorphs@@QBE_NKAAV?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEntry@CSkeletalMorphs@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEPAVCEntry@CSkeletalMorphs@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEPAVCEntry@CSkeletalMorphs@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$allocator@U?$pair@KVCEntry@CSkeletalMorphs@@@std@@@2@@std@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAVCEntry@CSkeletalMorphs@@PAV12@H@std@@YIPAVCEntry@CSkeletalMorphs@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEAAVCEntry@CSkeletalMorphs@@I@Z
+EQ	EQ	00819f70	a,b	pickany	82	82	y	y	?LowerBound@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@ABK@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCEntry@CSkeletalMorphs@@PAV12@@std@@YAPAVCEntry@CSkeletalMorphs@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCEntry@CSkeletalMorphs@@V12@@std@@YAXPAVCEntry@CSkeletalMorphs@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCEntry@CSkeletalMorphs@@@std@@YAXPAVCEntry@CSkeletalMorphs@@0@Z
+EQ	EQ	0081c080	a2,b,c	pickany	59	59	n	y	?erase@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEPAVCEntry@CSkeletalMorphs@@PAV34@0@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEXIABVCEntry@CSkeletalMorphs@@@Z
+EQ	EQ	0081df50	a,b	pickany	83	83	y	y	?resize@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEXI@Z

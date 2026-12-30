@@ -1,18 +1,21 @@
-// CAIStateGroup_MinionMotherConsoleChild::IsRunnable() -- runnable while the creature's mode manager holds
+// Leaf: ?IsRunnable@CAIStateGroup_MinionMotherConsoleChild@@UAE_NXZ
+// CAIStateGroup_MinionMotherConsoleChild::IsRunnable() -- runnable while the creature has a
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-// mode 0x18 (the child-needs-consoling stance).
+// CHILD_HURT_GO_TO_MOTHER event.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0091E700, length 76 bytes (+ int3 padding).
 // Callees: CVectorMap::LowerBound @ 0x004365B0 (the inlined interface lookup, type 0x42 = bit 2 of the bitset
-// dword at +0x28), then the mode manager's HasMode(ulong) @ 0x00811340 (manifest "CPlayer::HasMode" is a
-// propagated label; the component at interface 0x42 is a mode holder) whose bool is tested.
-// Shape: `if (GetInterface(&p, 0x42)) { if (p->HasMode(0x18)) return true; } return false;` -- one shared
+// dword at +0x28), then CTCEntityEvents::HasEventOfType @ 0x00811340 whose bool is tested.
+// Shape: nested ifs -- one shared
 // `xor al,al` false tail, `mov al,1` on the hit. Base layout modelled locally (PDB names).
-class CTCBase;
 
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound -- the same shape the landed
 // GetInterface_0x.. bodies use, here inlined into the caller through GetTC<T>().
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#define FABLE_RETAIL_CCHARSTRING
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+#include "engine/CTCEntityEvents.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -53,19 +56,15 @@ class CAIStateGroupBase { public:
     unsigned char _pad_0x13;
 };
 
-struct CTCModeHolder {                          // interface type 0x42 component
-    bool HasMode(unsigned long mode);           // 0x00811340
-};
-
 struct CAIStateGroup_MinionMotherConsoleChild : CAIStateGroupBase {
     virtual bool IsRunnable();
 };
 
 bool CAIStateGroup_MinionMotherConsoleChild::IsRunnable()
 {
-    CTCModeHolder* pModes;
-    if (PBrain->Creature->GetInterface(&pModes, 0x42)) {
-        if (pModes->HasMode(0x18))
+    CTCEntityEvents* events;
+    if (PBrain->Creature->GetInterface(&events, TCI_ENTITY_EVENTS)) {
+        if (events->HasEventOfType(NEntityEvents::EVENT_CHILD_HURT_GO_TO_MOTHER))
             return true;
     }
     return false;

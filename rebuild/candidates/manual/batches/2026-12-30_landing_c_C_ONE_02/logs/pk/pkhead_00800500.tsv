@@ -1,0 +1,5 @@
+# leaf ?HasRoute@CTCPreCalculatedNavigationRoute@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@CRetailVector_RouteNode@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_DEAD@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

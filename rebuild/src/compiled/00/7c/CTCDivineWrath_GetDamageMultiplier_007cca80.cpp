@@ -1,3 +1,24 @@
-struct A { char pad[0x84]; float* arr; };
-struct S { char pad[0xc]; A* f0c; int idx; };
-float __fastcall GetDamageMultiplier(S* self){ A* a = self->f0c; return a->arr[self->idx]; }
+// CTCMultiStrike::GetPerHitDamageMultiplier() const -- the def's multiplier for the spell level
+// Leaf: ?GetPerHitDamageMultiplier@CTCMultiStrike@@QBEMXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007CCA80.
+#define FABLE_RETAIL_CTCMULTISTRIKE_ORIGINAL_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCMULTISTRIKE_MEMBERS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTCMultiStrike.h"
+#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
+
+float CTCMultiStrike::GetPerHitDamageMultiplier() const
+{
+    return PDef->PerHitDamagerMultiplier[SpellLevel];
+}

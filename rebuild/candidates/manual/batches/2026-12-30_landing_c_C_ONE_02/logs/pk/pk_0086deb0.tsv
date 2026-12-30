@@ -1,0 +1,9 @@
+# leaf ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@YIXAAVCMemoryDataInputStream@@AAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CMemoryDataInputStreamReader@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	?ReadBool@CMemoryDataInputStreamReader@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTextureMorph@CRandomAppearanceMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetData@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEPAXXZ

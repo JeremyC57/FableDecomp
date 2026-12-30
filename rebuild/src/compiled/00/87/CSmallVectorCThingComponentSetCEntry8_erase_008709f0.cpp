@@ -1,20 +1,35 @@
-// 008709f0 SmallVector<Entry9>::Erase
+// CSmallVector<CThingComponentSet::CEntry, 8>::erase(CThingComponentSet::CEntry* position) -- move the other entries into an array one shorter; returns the place after the removed entry
+// Leaf: ?erase@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEPAVCEntry@CThingComponentSet@@PAV23@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008709F0.
+// Callees: operator new[] (import thunk 0x00BFEB22), operator delete[] (0x00BFEB1C).
+// Layout: pointer +0, signed-byte size +4; an entry is 9 bytes, packed.
 // Flags: /O2 /Oy /Gr
 #include <new>
-void* __cdecl operator new[](unsigned int size);   // MSVCR71 ??_U, import thunk 0x00BFEB22
-void __cdecl operator delete[](void* p);            // MSVCR71 ??_V, import thunk 0x00BFEB1C
-// Leaf: Erase
-// Layout: retail small vector pointer+0 and signed-byte size+4. Entry_008709f0 packed9: signed key+0, object pointer+4, byte+8.
-#pragma pack(push,1)
-struct Entry_008709f0{int key;void* object;char flag;Entry_008709f0():key(-1),object(0),flag(0){}};
-#pragma pack(pop)
-template<class T> struct SmallVector{T* data;signed char count;void Resize(int,const T&);T* Erase(T*);};
-template<class T> inline const T& Min(const T&a,const T&b){return a<b?a:b;}
-template<class T> T* SmallVector<T>::Erase(T* position){
- T* next=new T[count-1];int index=position-data;
- for(int i=0;i<index;++i)next[i]=data[i];
- for(int j=index+1;j<count;++j)next[j-1]=data[j];
- int oldCount=count;delete[] data;data=next;count=(signed char)(oldCount-1);
- if(index>count)return next+count;return next+index;
+void* __cdecl operator new[](unsigned int size);
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#define FABLE_RETAIL_CSMALLVECTOR_ERASE_ONE
+#include "fable_string.h"
+#include "engine/CThingComponentSet.h"
+
+inline CThingComponentSet::CEntry::CEntry() : DriverType(0), Override(false) { }
+
+template <class T, long N> T* CSmallVector<T, N>::erase(T* position)
+{
+    T* next = new T[Size - 1];
+    int index = position - Start;
+    for (int i = 0; i < index; ++i)
+        next[i] = Start[i];
+    for (int j = index + 1; j < Size; ++j)
+        next[j - 1] = Start[j];
+    int old_size = Size;
+    delete [] Start;
+    Start = next;
+    Size = (signed char)(old_size - 1);
+    if (index > Size)
+        return next + Size;
+    return next + index;
 }
-template Entry_008709f0* SmallVector<Entry_008709f0>::Erase(Entry_008709f0*);
+
+template CThingComponentSet::CEntry* CSmallVector<CThingComponentSet::CEntry, 8>::erase(CThingComponentSet::CEntry*);

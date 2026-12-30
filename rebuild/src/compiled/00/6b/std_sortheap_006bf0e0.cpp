@@ -1,5 +1,5 @@
-// std::sort_heap(SMusicEntryPair* first, SMusicEntryPair* last, CKeyPairCompareLess comp) -- SGI sort_heap over the music manager's (long, CRegisteredMusicEntry) table: pop the root to the back until one element remains
-// Leaf: sort_heap
+// std::sort_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>* first, .. last, CKeyPairCompareLess<..> comp) -- SGI sort_heap over the music manager's (long, CRegisteredMusicEntry) table: pop the root to the back until one element remains
+// Leaf: ??$sort_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF0E0, length 162 bytes, `ret 4`.
 // Identity: the catalog label `_Sort_heap<pair<unsigned long,CSmallVector<NAnimationEvents::CEvent,32>>*,...>` is
 // propagated over the byte-identical skeleton. Stride 0x18 (0x2AAAAAAB / sar 2); the callee 0x006BEDC0 (manifest
@@ -12,6 +12,8 @@
 // __pop_heap_aux inline. The value copy in the argument area is the implicit pair copy: the key, then the entry's
 // implicit copy off its own address (`lea edi,[eax+4]`: two wide-string copies, Gain/Offset as dword moves, the
 // CacheToHD byte).
+template <class T0, class T1> class CKeyPairCompareLess;
+#include "stlport/fable_containers.h"
 class CWideString {
 public:
     void* PStringData;
@@ -28,27 +30,26 @@ class CMusicManager { public:
         bool        CacheToHD;                          // +0x10
     };
 };
-struct SMusicEntryPair {                                // std::pair<long, CMusicManager::CRegisteredMusicEntry> (0x18 bytes)
-    long                                 first;         // +0x00
-    CMusicManager::CRegisteredMusicEntry second;        // +0x04
-};
-struct CKeyPairCompareLess { };                         // empty, passed by value
+template <> class CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> { public: };                         // empty, passed by value
 
-void __fastcall __pop_heap(SMusicEntryPair* first, SMusicEntryPair* last, SMusicEntryPair* result, SMusicEntryPair value,
-                           CKeyPairCompareLess comp, int*);   // 0x006BEDC0
+   // 0x006BEDC0
 
-inline void __pop_heap_aux(SMusicEntryPair* first, SMusicEntryPair* last, SMusicEntryPair*, CKeyPairCompareLess comp)
+template <class T0, class T1> class CKeyPairCompareLess;
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <class T0, class T1, class T2, class T3> void __fastcall __pop_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>, int*); }
+inline void __pop_heap_aux(std::pair<long, CMusicManager::CRegisteredMusicEntry>* first, std::pair<long, CMusicManager::CRegisteredMusicEntry>* last, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> comp)
 {
-    __pop_heap(first, last - 1, last - 1, SMusicEntryPair(*(last - 1)), comp, (int*)0);
+    std::__pop_heap<std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>, int>(first, last - 1, last - 1, std::pair<long, CMusicManager::CRegisteredMusicEntry>(*(last - 1)), comp, (int*)0);
 }
 
-inline void pop_heap(SMusicEntryPair* first, SMusicEntryPair* last, CKeyPairCompareLess comp)
+inline void pop_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>* first, std::pair<long, CMusicManager::CRegisteredMusicEntry>* last, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> comp)
 {
-    __pop_heap_aux(first, last, (SMusicEntryPair*)0, comp);
+    __pop_heap_aux(first, last, (std::pair<long, CMusicManager::CRegisteredMusicEntry>*)0, comp);
 }
 
-void __fastcall sort_heap(SMusicEntryPair* first, SMusicEntryPair* last, CKeyPairCompareLess comp)
+namespace std { template <class T0, class T1> void __fastcall sort_heap(std::pair<long, CMusicManager::CRegisteredMusicEntry>* first, std::pair<long, CMusicManager::CRegisteredMusicEntry>* last, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> comp)
 {
     while (last - first > 1)
         pop_heap(first, last--, comp);
-}
+} }
+template void __fastcall std::sort_heap<std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry> >(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);

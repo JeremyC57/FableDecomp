@@ -1,0 +1,6 @@
+# leaf ??$sort_heap@PAUCTargetPoint@NPlayerTargeting@N0080b9f0@@UCThingCompare_BestForTargeting2@3@@N0080b9f0@@YIXPAUCTargetPoint@NPlayerTargeting@0@0UCThingCompare_BestForTargeting2@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@N0080b9f0@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??0CVectorCompare_BestForTargeting@N0080b9f0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__value_type@UCTargetPoint@NPlayerTargeting@N0080b9f0@@@N0080b9f0@@YIPAUCTargetPoint@NPlayerTargeting@0@PBU120@@Z
+NOADDR	NOADDR	-	-	pickany	85	-	n	n	??0CThingCompare_BestForTargeting2@N0080b9f0@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	111	-	n	n	??$pop_heap@PAUCTargetPoint@NPlayerTargeting@N0080b9f0@@UCThingCompare_BestForTargeting2@3@@N0080b9f0@@YIXPAUCTargetPoint@NPlayerTargeting@0@0UCThingCompare_BestForTargeting2@0@@Z

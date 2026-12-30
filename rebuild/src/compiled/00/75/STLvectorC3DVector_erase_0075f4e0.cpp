@@ -1,6 +1,6 @@
 // std::vector<C3DVector>::erase(C3DVector* position) -- erase one shape point: shift the tail down one slot and drop the last
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0075F4E0, 42 bytes, `ret 4`.
-// Leaf: ?erase@?$vector@VC3DVector
+// Leaf: ?erase@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@PAV3@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Label: the catalog's "MedianCut::GetNewTreeNode" is propagated and wrong. The only caller, NShape::CShape::UpdateDeletePoint
 //        0x00762010, erases from CShape::Points (vector<C3DVector> at +0x08, Ego_r.pdb) the point named by the last
@@ -18,7 +18,7 @@ struct random_access_iterator_tag {
 template <class _RandomAccessIter, class _OutputIter, class _Distance>
 _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
                               const random_access_iterator_tag&, _Distance*);   // 0x0074CA20 <C3DVector*, C3DVector*, int>
-template <class T> struct allocator { };
+template <class T> class allocator { };
 template <class T, class A = allocator<T> > struct vector {
     T* _M_start;
     T* _M_finish;
@@ -27,7 +27,7 @@ template <class T, class A = allocator<T> > struct vector {
     T* erase(T* position);
 };
 template <class T> inline void _Destroy(T*) { }
-template <> C3DVector* vector<C3DVector>::erase(C3DVector* position)
+template <class T, class A> T* vector<T, A>::erase(T* position)
 {
     if (position + 1 != end())
         __copy(position + 1, _M_finish, position, random_access_iterator_tag(), (int*)0);
@@ -35,4 +35,5 @@ template <> C3DVector* vector<C3DVector>::erase(C3DVector* position)
     _Destroy(_M_finish);
     return position;
 }
+template C3DVector* vector<C3DVector>::erase(C3DVector* position);
 }

@@ -1,0 +1,6 @@
+# leaf ?ReadDateAndTime@CDataInputStreamReader@@QAE?AVCDateAndTime@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	98	-	n	n	??$ReadValue@J@CDataInputStreamReader@@QAEJPAJ@Z
+NOADDR	NOADDR	-	-	pickany	94	-	n	n	??$ReadValue@E@CDataInputStreamReader@@QAEEPAE@Z
+NOADDR	NOADDR	-	-	pickany	101	-	n	n	??$ReadValue@G@CDataInputStreamReader@@QAEGPAG@Z

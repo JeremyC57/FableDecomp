@@ -1,0 +1,24 @@
+# leaf ??0CTCGuard@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCGuardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@IVCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator_base@VCCrimeWaitingForBribe@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator_base@VCCrimeWaitingForBribe@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAEPAPAVCCrimeWaitingForBribe@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCCrimeWaitingForBribe@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEPAVCCrimeWaitingForBribe@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPAVCCrimeWaitingForBribe@@PAV1@V?$allocator@PAVCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator@VCCrimeWaitingForBribe@@U?$_Nonconst_traits@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVCCrimeWaitingForBribe@@PAV1@V?$allocator@PAVCCrimeWaitingForBribe@@@std@@@std@@QAE@ABV?$allocator@PAVCCrimeWaitingForBribe@@@1@PAPAVCCrimeWaitingForBribe@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@IVCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@ABV?$allocator@VCCrimeWaitingForBribe@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?_M_create_nodes@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXPAPAVCCrimeWaitingForBribe@@0@Z
+EQ	EQ	007b4420	a,b,c	pickany	187	187	y	y	?_M_initialize_map@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@ABV?$allocator@VCCrimeWaitingForBribe@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAE@XZ
+EQ	EQ	007b5110	t	pickany	30	30	n	y	??_GCTCGuard@@UAEPAXI@Z

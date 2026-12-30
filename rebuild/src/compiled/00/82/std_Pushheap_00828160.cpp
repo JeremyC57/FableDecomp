@@ -1,16 +1,19 @@
-// 00828160 std::_Push_heap
+// std::__push_heap over std::pair<long, CCountedPointer<CRegionConnectionNode> >
 // Flags: /Gr
-// Leaf: _Push_heap
+// Leaf: ??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Spellings unified: own ??$_Push_heap@U?$pair@HU?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@FableHeap_00828160@@UCKeyPairCompareLess@2@@FableHeap_00828160@@YIXPAU?$pair@HU?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@0@HHU10@UCKeyPairCompareLess@0@@Z -> ??$_Push_heap@U?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@FableHeap_00828160@@UCKeyPairCompareLess@2@@FableHeap_00828160@@YIXPAU?$pair@HV?$CCountedPointer@UCFaction@FableHeap_00828160@@@FableHeap_00828160@@@0@HHU10@UCKeyPairCompareLess@0@@Z
 // Layout: 12-byte keyed counted pointer; count+0, callback+4, Data+8; oracle signed key comparison.
-namespace FableHeap_00828160 {
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA             // Data cleared before Info, as in Fable.exe (0x00510BF0)
 #include "engine/CCountedPointer.h"
-struct CFaction;
+class CRegionConnectionNode;
+namespace std {
 template<class K,class V> struct pair { K first;V second;pair(){}pair(const pair& p):first(p.first),second(p.second){} };
-typedef pair<int,CCountedPointer<CFaction> > CKeyedCountedPointer;
-struct CKeyPairCompareLess {int state;bool operator()(const CKeyedCountedPointer&a,const CKeyedCountedPointer&b)const{return a.first<b.first;} };
+}
+typedef std::pair<long,CCountedPointer<CRegionConnectionNode> > CKeyedCountedPointer;
+template<class K,class V> class CKeyPairCompareLess { public: int state;bool operator()(const CKeyedCountedPointer&a,const CKeyedCountedPointer&b)const{return a.first<b.first;} };
 
-template<class T,class C> void _Push_heap(T* first,int hole,int top,T value,C comp) {
+namespace std {
+template<class It,class D,class T,class C> void __fastcall __push_heap(It first,D hole,D top,T value,C comp) {
  int parent=(hole-1)/2;
  while(hole>top && comp(first[parent],value)) {
   first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
@@ -24,7 +27,7 @@ template<class T,class C> void _Adjust_heap(T* first,int hole,int length,T value
   first[hole]=first[second];hole=second;second=2*(second+1);
  }
  if(second==length){first[hole]=first[second-1];hole=second-1;}
- _Push_heap(first,hole,top,value,comp);
+ __push_heap(first,hole,top,value,comp);
 }
 template<class T,class C> inline void _Pop_heap(T* first,T* last,T* dest,T value,C comp) {
  *dest=*first;_Adjust_heap(first,0,int(last-first),value,comp);
@@ -32,5 +35,5 @@ template<class T,class C> inline void _Pop_heap(T* first,T* last,T* dest,T value
 template<class T,class C> void sort_heap(T* first,T* last,C comp) {
  for(;last-first>1;--last)_Pop_heap(first,last-1,last-1,*(last-1),comp);
 }
-template void _Push_heap<CKeyedCountedPointer,CKeyPairCompareLess>(CKeyedCountedPointer*,int,int,CKeyedCountedPointer,CKeyPairCompareLess);
+template void __fastcall __push_heap(CKeyedCountedPointer*,int,int,CKeyedCountedPointer,CKeyPairCompareLess<long,CCountedPointer<CRegionConnectionNode> >);
 }

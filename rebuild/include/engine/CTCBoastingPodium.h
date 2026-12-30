@@ -31,6 +31,9 @@ public:
  virtual void OnCreate();
 #endif
  virtual void FrameUpdate();
+#ifdef FABLE_RETAIL_CTCBOASTINGPODIUM_ONHEROBOAST_ONE
+ void OnHeroBoast(long,class CThingCreatureBase&);   // opt-in (row 0x00813C50): both PDBs, 0x00813C50. Declaration only.
+#endif
 private:
  long GetNumberOfActiveBoastingPositions()const;
  CVectorMap<long,CIntelligentPointer<CThing>,CKeyPairCompareLess<long,CIntelligentPointer<CThing> > > BoastingPositions;

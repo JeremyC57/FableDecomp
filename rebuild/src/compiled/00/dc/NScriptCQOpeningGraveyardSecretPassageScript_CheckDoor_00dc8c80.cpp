@@ -61,15 +61,15 @@ class CScriptThing : public CBaseClass { public:                      // 12 byte
     ~CScriptThing() {}
 };
 class CScriptGameResourceObjectScriptedThingBase { public:    // vtable 0x0127094C, 0x10 bytes
-    void* _body[4];
+    void* _body[3];
     CScriptGameResourceObjectScriptedThingBase();      // 0x007E72A0 (out-of-line ctor; Ego_r/FableWin ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ)
-    void Destroy();                                    // 0x007E74D0 (out-of-line dtor)
+    virtual ~CScriptGameResourceObjectScriptedThingBase();                                    // 0x007E74D0 (out-of-line dtor)
     CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other);   // 0x008ABD10
 };
 class CScriptGameResourceObjectMovieBase { public:            // vtable 0x01260EF4, 0x10 bytes
-    void* _body[4];
+    void* _body[3];
     CScriptGameResourceObjectMovieBase();              // 0x006E7B60 (out-of-line ctor; Ego_r/FableWin ??0CScriptGameResourceObjectMovieBase@@QAE@XZ)
-    void Destroy();                                    // 0x006E7B80
+    virtual ~CScriptGameResourceObjectMovieBase();                                    // 0x006E7B80
 };
 // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
 //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
@@ -174,9 +174,8 @@ void NScript::CQ_OpeningGraveyardSecretPassageScript::CheckDoor()
     game->PauseAllNonScriptedEntities(true);
     RunCutsceneMacro("CS_OPENGRAVE_PATHDOOR", cast, 0, 0, false, true);
     game->PauseAllNonScriptedEntities(false);
-    movie.Destroy();
     }
-    hero.Destroy();
+    // ~hero at the end of the block
     }
     Game->SetQuestCardObjective(Game->GetActiveQuestName(), "TEXT_QUEST_GRAVEYARD_SECRET_PASSAGE_OBJECTIVE_04B", "", "Graveyard");
     FadeOutAndKillEntity(gate, 0.2f, false, true);

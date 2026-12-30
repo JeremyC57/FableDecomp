@@ -44,6 +44,9 @@ long GetWeaponTrailKnockDown() const;                                    // 0x00
 public:
 bool CanBerserkBlock() const;                                            // 0x0078BEF0
 #endif
+#ifdef FABLE_RETAIL_CTCBERSERK_GETSUPERRUMBLE_ONE
+public: void GetSuperRumble(float& level, float& smoothness, float& attack, float& decay) const;   // opt-in (row 0x0078BE70): both PDBs, 0x0078BE70. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CTCBERSERK_INITABILITY_PASS29
 public: void InitAbility();
 #endif

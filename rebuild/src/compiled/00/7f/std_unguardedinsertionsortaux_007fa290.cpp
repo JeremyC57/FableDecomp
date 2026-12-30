@@ -1,6 +1,6 @@
 // std::__unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CThingCompare_BestForTargeting2 comp) -- unguarded insertion sort of targeting candidates under the 52-byte best-for-targeting comparator
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FA290, length 130 bytes (padded to 144).
-// Leaf: __unguarded_insertion_sort_aux
+// Leaf: ??$__unguarded_insertion_sort_aux@PAPAVCThing@@PAV1@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The body is SGI/STLport
 // `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)` calling `__unguarded_linear_insert(i, *i, comp)` @ 0x007FA0E0
@@ -30,10 +30,11 @@ class CThingCompare_BestForTargeting2 { public:        // Ego_r.pdb, 52 bytes
     float EnemyPreferenceFactor;                // +0x30
 };
 namespace std {
-void __fastcall __unguarded_linear_insert(CThing** last, CThing* val, CThingCompare_BestForTargeting2 comp);   // 0x007FA0E0
-void __fastcall __unguarded_insertion_sort_aux(CThing** first, CThing** last, CThing**, CThingCompare_BestForTargeting2 comp)
+template <class Iter, class Tp, class Compare> void __fastcall __unguarded_linear_insert(Iter last, Tp val, Compare comp);   // 0x007FA0E0
+template <class Iter, class Tp, class Compare> void __fastcall __unguarded_insertion_sort_aux(Iter first, Iter last, Tp*, Compare comp)
 {
-    for (CThing** i = first; i != last; ++i)
-        __unguarded_linear_insert(i, *i, comp);
+    for (Iter i = first; i != last; ++i)
+        __unguarded_linear_insert(i, Tp(*i), comp);
 }
+template void __fastcall __unguarded_insertion_sort_aux<CThing**, CThing*, CThingCompare_BestForTargeting2>(CThing**, CThing**, CThing**, CThingCompare_BestForTargeting2);
 }

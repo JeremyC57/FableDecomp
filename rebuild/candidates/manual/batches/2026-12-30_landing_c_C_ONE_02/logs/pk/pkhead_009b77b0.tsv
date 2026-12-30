@@ -1,0 +1,17 @@
+# leaf ??$_Push_heap@PAU?$pair@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@N009b77b0@@HU12@U?$CKeyPairCompareLess@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@2@@N009b77b0@@YIXPAU?$pair@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@0@HHU10@U?$CKeyPairCompareLess@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@K@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$CKeyPairCompareLess@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@N009b77b0@@QBE_NABU?$pair@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@1@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAK@std@@YIXPAK0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??4CDefClassInfo@CDefinitionManager@N009b77b0@@QAEAAU012@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy@PAKK@std@@YIXPAK00@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??4?$pair@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@N009b77b0@@QAEAAU01@ABU01@@Z
+EQ	EQ	0045151c	b,c	pickany	14	14	n	n	??1?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAK@std@@YIXPAK0@Z
+EQ	EQ	0045019a	c	pickany	14	14	n	n	??1?$vector@KV?$allocator@K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefClassInfo@CDefinitionManager@N009b77b0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1?$pair@KUCDefClassInfo@CDefinitionManager@N009b77b0@@@N009b77b0@@QAE@XZ

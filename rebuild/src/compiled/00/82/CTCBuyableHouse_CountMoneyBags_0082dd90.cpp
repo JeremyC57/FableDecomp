@@ -1,86 +1,31 @@
-// CTCBuyableHouse::CountMoneyBags() -- catalog label; `this` is the thing: true when its interface-0x21 component's thing list holds at least one live thing that carries interface 0x26
-// Leaf: CountMoneyBags
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-//
-// Retail 0x0082DD90, 132 bytes (plain `ret`). Callees: CVectorMap<ETCInterfaceType, CTCBase*>::
-// LowerBound @ 0x004365B0, CBaseIntelligentPointer::GetPItem() const @ 0x00A01B50 (three times per
-// element: the null test, the dead bit +0x91 & 1, the interface-0x26 bit word 1 & 0x40).
-// Shape: `this` is a CThing (the bitset test `test byte [ecx+24h],2` = interface 0x21 sits on ecx
-// itself), so the catalog's CTCBuyableHouse label is propagated; the body is kept under the
-// catalog leaf name on a local CThing model. The component (in ebp) owns a
-// list<CIntelligentPointer<CThing>> whose header node pointer is at +0x0c (end re-read every pass,
-// begin read once). The count lives in ebx and the result is `count > 0` (`setg`); a clear
-// interface bit takes the separate `xor al,al` exit.
+// CThingBuilding::IsLockable() const -- the building owns at least one live thing that has a door component
+// Leaf: ?IsLockable@CThingBuilding@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0082DD90.
+// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0 (const, inside the expanded PeekTC), CBaseIntelligentPointer::GetPItem @ 0x00A01B50.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCTHINGOWNER
+#define FABLE_RETAIL_MINION_CRIMINAL_UPDATE_PASS24
+#include "fable_string.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CTCThingOwner.h"
 
-class CTCBase;
-class CBaseObject;
-
-struct CBaseIntelligentPointer
+bool CThingBuilding::IsLockable() const
 {
-    virtual void v00();
-    CBaseObject* m_pItem;                           // +0x04
-    CBaseObject* GetPItem() const;                  // 0x00A01B50
-};
-
-class CThing;
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer
-{ public:
-    T* Get() const { return (T*)GetPItem(); }
-};
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-struct SThingNode {                                 // list<CIntelligentPointer<CThing>> node
-    SThingNode* next;
-    SThingNode* prev;
-    CIntelligentPointer<CThing> thing;              // +0x08
-};
-
-struct CTCThingList_0x21 {                          // the interface-0x21 component
-    unsigned char _pad_0x00[0xc];
-    SThingNode*   m_head;                           // +0x0c list header node
-};
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 interface-present bitset
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad_0x54[0x3d];
-    unsigned char m_stateFlags;                     // +0x91 (bit 0 = dead)
-
-    unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    bool CountMoneyBags();
-};
-
-inline bool IsThingAlive(const CIntelligentPointer<CThing>& p)
-{
-    return p.Get() && !(p.Get()->m_stateFlags & 1);
-}
-
-bool CThing::CountMoneyBags()
-{
-    CTCThingList_0x21* list;
-    if (GetInterface(&list, 0x21)) {
+    const CTCThingOwner* owner;
+    if (PeekTC(TCI_THING_OWNER, &owner)) {
         long count = 0;
-        for (SThingNode* node = list->m_head->next; node != list->m_head; node = node->next)
-            if (IsThingAlive(node->thing) && node->thing.Get()->HasInterface(0x26))
+        const std::list<CIntelligentPointer<CThing> >& things = owner->GetObjectList();
+        for (std::list<CIntelligentPointer<CThing> >::const_iterator it = things.begin(); it != things.end(); ++it)
+            if ((*it).Get() && !(*it).Get()->IsDead() && (*it).Get()->HasTC(TCI_DOOR))
                 ++count;
         return count > 0;
     }

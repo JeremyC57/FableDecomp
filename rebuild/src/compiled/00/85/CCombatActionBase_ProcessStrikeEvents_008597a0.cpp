@@ -39,7 +39,7 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 
 class CTCObjectAugmentations { public:                        // interface 0xbf
     void FireCombatAugEffect();                        // 0x00766A60
-    void EndStrikeAction();                            // 0x00765D40 (`mov byte [ecx+64h],0`: InStrikeAction = false)
+    void StopCombatAugEffect();                            // 0x00765D40 (`mov byte [ecx+64h],0`: InStrikeAction = false)
 };
 class CTCCombat { public:                                     // interface 0x30
     void ResetComboChainPos();                         // 0x00733210
@@ -156,7 +156,7 @@ void CCombatActionBase::ProcessStrikeEvents()
             if (IS_THING_ALIVE(LastWeaponUsedInStrike)) {
                 CTCObjectAugmentations* augmentations;
                 if (((CThing*)LastWeaponUsedInStrike.GetPItem())->GetTC(TCI_OBJECT_AUGMENTATIONS, &augmentations))
-                    augmentations->EndStrikeAction();
+                    augmentations->StopCombatAugEffect();
             }
             ActiveStrikeEventIndex = -1;
         }
@@ -164,7 +164,7 @@ void CCombatActionBase::ProcessStrikeEvents()
         if (((CThing*)LastWeaponUsedInStrike.GetPItem()) && !((CThing*)LastWeaponUsedInStrike.GetPItem())->IsDead()) {
             CTCObjectAugmentations* augmentations;
             if (((CThing*)LastWeaponUsedInStrike.GetPItem())->GetTC(TCI_OBJECT_AUGMENTATIONS, &augmentations))
-                augmentations->EndStrikeAction();
+                augmentations->StopCombatAugEffect();
         }
         ActiveStrikeEventIndex = -1;
     }

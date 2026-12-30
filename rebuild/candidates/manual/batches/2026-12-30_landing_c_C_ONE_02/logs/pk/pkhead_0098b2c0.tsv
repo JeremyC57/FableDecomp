@@ -1,0 +1,4 @@
+# leaf ?SetLightGlobal@CShaderRenderManager@@QAEXKABVC4DVector@@@Z  source_a=yes  
+NEQ	NEQ	00987670	b,c	pickany	20	3	n	n	??0C4DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CLightGlobalArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?Resize@CLightGlobalArray@@QAEXKABVC4DVector@@@Z

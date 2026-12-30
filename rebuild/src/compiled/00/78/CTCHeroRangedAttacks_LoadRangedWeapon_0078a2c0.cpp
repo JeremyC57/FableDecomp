@@ -76,7 +76,8 @@ public:
 };
 
 class CCreatureActionBase { public:                         // retail 0xA8 bytes
-    unsigned char _data[0xA8];
+    virtual ~CCreatureActionBase();
+    unsigned char _data[0xA4];
 };
 class CThingCreatureBase { public:
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
@@ -85,7 +86,7 @@ class CThingCreatureBase { public:
 class CCreatureAction_HeroLoadRangedWeapon : public CCreatureActionBase { public:   // 0xB8 bytes in retail
     unsigned char _data_0xa8[0x10];
     CCreatureAction_HeroLoadRangedWeapon(CThingCreatureBase& creature, CThing& weapon);   // 0x0078AE30
-    ~CCreatureAction_HeroLoadRangedWeapon();         // 0x0078AB20
+    virtual ~CCreatureAction_HeroLoadRangedWeapon();         // 0x0078AB20
 };
 
 class CTCHeroRangedAttacks { public:

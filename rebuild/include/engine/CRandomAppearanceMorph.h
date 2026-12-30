@@ -18,6 +18,9 @@ public:
  CRandomAppearanceMorph(); // Original ctor, native0086C4D0; initializes real arrays and resizes two to3.
  void TransferBinaryOut(CDataOutputStream&) const; // Original0086B6D0
 #endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CTOR_ONE
+    CRandomAppearanceMorph();   // opt-in (row 0x00675BE0): both PDBs, 0x0086C4D0. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL
  // NFB7 opt-in (row 0x00675B10): Ego_r.pdb 0x006A7B10 / FableWin.pdb 0x01FBFB20 ??1CRandomAppearanceMorph@@QAE@XZ, out of line in retail (callers:
  // the ??_G and CCountedPointer<CRandomAppearanceMorph>::DeleteData 0x00676720). Declaration only; not with ..._FULL_TYPES_PASS22.
@@ -36,6 +39,9 @@ public:
   // Opt-in (chunk Q7, row 0x0086BFB0 TransferBinaryIn): Ego_r.pdb ??0CBodyPartMesh@CRandomAppearanceMorph@@QAE@XZ, inline in retail
   // (the resize default temporary zeroes MeshIndex and Priority, 0x0086C086 / 0x0086C08A, before the map's three words and Dirty).
   CBodyPartMesh():MeshIndex(0),Priority(0){}
+#endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CBODYPARTMESH_CTOR_ONE
+  CBodyPartMesh(long mesh_index,long priority):MeshIndex(mesh_index),Priority(priority){}   // opt-in (row 0x0086BDE0): FableWin.pdb and Ego_d.pdb, expanded there
 #endif
   long MeshIndex; long Priority; TTextureMorphMap TextureMorphs; };
  class CSkeletalMorph { public:

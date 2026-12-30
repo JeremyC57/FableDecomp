@@ -1,0 +1,21 @@
+NOTE	rebuild/src/compiled/00/5d/CAnimComponentCombatFlourishTargetOffset_TransferBinaryIn_005dbda0.cpp: 1 declarations added to the local model of CDataInputStream, which has a shared header
+NOTE	rebuild/src/compiled/00/73/CTCCreatureModeManager_RemoveMode_0073aba0.cpp: 1 declarations added to the local model of CTCCreatureModeManager, which has a shared header
+NOTE	rebuild/src/compiled/00/78/CTCHeroRangedAttacks_LoadRangedWeapon_0078a2c0.cpp: 1 declarations added to the local model of CCreatureActionBase, which has a shared header
+NOTE	rebuild/tests/00/7e/CTCTargeted_GetNumTargetPoints_007ea2d0_test.cpp: gains SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+NOTE	rebuild/tests/00/7e/CTCTargeted_GetNumTargetPoints_007ea2d0_test.cpp: gains SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+NOTE	rebuild/tests/00/7e/CTCTargeted_GetNumTargetPoints_007ea2d0_test.cpp: gains SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+NOTE	rebuild/tests/00/7e/CTCTargeted_GetNumTargetPoints_007ea2d0_test.cpp: 1 declarations added to the local model of CTCTargeted, which has a shared header
+NOTE	rebuild/src/compiled/00/7e/CTCSmashableBarrier_Smash_007eeb20.cpp: 1 declarations added to the local model of CTCSmashableBase, which has a shared header
+NOTE	rebuild/src/compiled/00/7f/CTCSmashableWindow_Smash_007f4e10.cpp: 1 declarations added to the local model of CTCSmashableBase, which has a shared header
+NOTE	rebuild/src/compiled/00/7f/CTCActivationReceptorBase_Activate_007f76e0.cpp: 1 declarations added to the local model of CTCActivationReceptorBase, which has a shared header
+NOTE	rebuild/src/compiled/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0.cpp: 1 declarations added to the local model of CTCTargetingPlayer, which has a shared header
+NOTE	rebuild/tests/00/80/CTCTargetingPlayer_SetAsPickUpNewLockTarget_008023a0_test.cpp: 1 declarations added to the local model of CTCTargetingPlayer, which has a shared header
+NOTE	rebuild/src/compiled/00/81/CFileFormatBrush_ConvertFromOld_0081e4f0.cpp: new local class COldFileFormatBrush (no shared header)
+NOTE	rebuild/src/compiled/00/82/CMiniMapDisplay_UpdateMarkersNow_0082b750.cpp: new local class CIsMarkerAutoMarker (no shared header)
+NOTE	rebuild/src/compiled/00/82/CMiniMapDisplay_UpdateMarkersNow_0082b750.cpp: 2 declarations added to the local model of CMiniMapDisplay, which has a shared header
+NOTE	rebuild/src/compiled/00/87/CThingComponentSet_HasDriver_00870980.cpp: new local class CPred_EntryIsDriver (no shared header)
+NOTE	rebuild/src/compiled/00/87/CThingComponentSet_HasDriver_00870980.cpp: 1 declarations added to the local model of CThingComponentSet, which has a shared header
+NOTE	rebuild/src/compiled/00/93/CAIStateGroupMinionGuardReactToPlayerWithWeapon_CheckForOtherGuardsNewWarning_00939d70.cpp: new local class CMessageEventFilter_MessageIDGreaterThan (no shared header)
+NOTE	rebuild/src/compiled/00/98/CShaderRenderManager_SetViewTransform_00988350.cpp: 1 declarations added to the local model of CShaderRenderManager, which has a shared header
+NOTE	rebuild/tests/00/98/CShaderRenderManager_RegisterVertexShaderConstantLayout_0098b230_test.cpp: gains SHARED_HEADER_AVAILABLE CShaderRenderManager (engine/CShaderRenderManager.h)
+NOTE	rebuild/tests/00/98/CShaderRenderManager_RegisterVertexShaderConstantLayout_0098b230_test.cpp: new local class vector (no shared header)

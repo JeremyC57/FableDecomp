@@ -1,0 +1,3 @@
+# leaf ?GetBuildupTime@CEventHitBase@NEntityEvents@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetShotBuildupTime@CHitParameters@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ

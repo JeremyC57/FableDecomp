@@ -9,12 +9,13 @@
 //          ~CPersistContext, 0x009BC120 calls CheckUnknownSymbols explicitly, and no retail unwind path calls 0x009BBBF0).
 // Layout: retail CDefinitionManager (vectors 12 bytes): PSymbolMap +0x58, InstantiatedDefs +0xa4, ErrorCallback +0xb0
 //   (PDB +0x60/+0xbc/+0xcc); retail CStringParser 0x28 bytes (STLport list 4 bytes; PDB 0x30).
-// Shape: two counted-pointer flavours. InstantiateSubDef's by-value result (address escapes) releases through the
-//   ref-count base's DecRef/GetRefCount pair (`add eax,4` + forwarded count) and nulls itself; the named parent /
+// Shape: two counted-pointer flavours. InstantiateSubDef's by-value result (its address escapes) is released through a forwarded count
+//   (`add eax,4`) and nulls itself; the named parent /
 //   old-parent / sub-def pointers come from an inline GetPDefFromGlobalIndex returning the parent-def pointer whose
 //   dtor is the short `dec [r+4] ; jne` Release and whose raw-pointer ctor addrefs through AddRef() (that keeps the
 //   return copy's `inc [ecx+4]` apart from the assignment's increment). The "" file name is passed as const char*
 //   so its CCharString temporary is built before the first push.
+
 class CCharString { public:
     void* PStringData;
     CCharString(const char* text, long length = -1);         // 0x0099EBF0
@@ -51,8 +52,6 @@ class CPersistContext { public:
 struct CRefCounted {                                         // second base: the count sits at +4 behind the vptr
     long IVRefCount;
     void AddRef() { ++IVRefCount; }
-    void DecRef() { --IVRefCount; }
-    long GetRefCount() const { return IVRefCount; }
 };
 struct CDefVirtual {
     virtual void v00();
@@ -71,19 +70,19 @@ class CDefClassBase : public CDefVirtual, public CRefCounted { public:
     unsigned char _pad08[0x24 - 8];
     unsigned char Flags;                                     // +0x24
     void Release() { if (--IVRefCount == 0) Destroy(); }
-    void ReleaseTemporary() { DecRef(); if (GetRefCount() == 0) Destroy(); }
 };
 struct CSubDefInfo {
     long GlobalIndex;                                        // +0
     long ParentIndex;                                        // +4
 };
-struct CDefPointer {
+template <class T> class CDefPointer;
+template <> class CDefPointer<CDefClassBase> { public:
     CDefClassBase* Object;
     CDefPointer() : Object(0) { }
     CDefPointer(CDefClassBase* p) : Object(p) { if (Object) ++Object->IVRefCount; }
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->IVRefCount; }
-    ~CDefPointer() { if (Object) { Object->ReleaseTemporary(); Object = 0; } }
-    CDefPointer& operator=(const CDefPointer& o)
+    CDefPointer(const CDefPointer<CDefClassBase>& o) : Object(o.Object) { if (Object) ++Object->IVRefCount; }
+    ~CDefPointer();
+    CDefPointer& operator=(const CDefPointer<CDefClassBase>& o)
     {
         if (Object != o.Object) {
             if (Object) { Object->Release(); Object = 0; }
@@ -94,12 +93,21 @@ struct CDefPointer {
     }
     CDefClassBase* operator->() const { return Object; }
 };
+// Fidelity: scaffolding, not retail: size mode for this one body, as FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY of engine/CDefPointer.h has it.
+// The destructor is expanded below; the pick-any copy that VC7.1 writes out beside it is then the 24 bytes of its home 0x0048550C.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+inline CDefPointer<CDefClassBase>::~CDefPointer() { if (Object) { Object->Release(); Object = 0; } }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 struct CParentDefPointer {                                   // CDefPointer<CParentDefClassBase>
     CDefClassBase* Object;
     CParentDefPointer() : Object(0) { }
     CParentDefPointer(CDefClassBase* p) : Object(p) { if (Object) Object->AddRef(); }
     ~CParentDefPointer() { if (Object) Object->Release(); }
-    CParentDefPointer& operator=(const CDefPointer& o)
+    CParentDefPointer& operator=(const CDefPointer<CDefClassBase>& o)
     {
         if (Object != o.Object) {
             if (Object) { Object->Release(); Object = 0; }
@@ -123,7 +131,7 @@ struct CInstantiatedDefInfo {
     long          ClassName;                                 // +0x00
     long          InstantiationName;                         // +0x04
     unsigned long ClassIndex;                                // +0x08
-    CDefPointer   PDef;                                      // +0x0c
+    CDefPointer<CDefClassBase>   PDef;                                      // +0x0c
 };
 
 class CDefinitionManager { public:
@@ -133,11 +141,11 @@ class CDefinitionManager { public:
     CInstantiatedDefInfo** InstantiatedDefs;                 // +0xa4
     unsigned char          _pada8[0xb0 - 0xa8];
     TErrorCallback         ErrorCallback;                    // +0xb0
-    protected:
+protected:
     void LoadDef(unsigned long globalIndex) const;   // 0x009AD6E0 ?LoadDef@CDefinitionManager@@IBEXK@Z (Ego_r.pdb + FableWin.pdb, protected const; name-fix 2026-11-12)
-public:                 // 0x009AD6E0
-    CDefPointer InstantiateSubDef(const CCharString& name, unsigned long parentIndex);   // 0x009ADAE0
-    CDefPointer GetPDefFromGlobalIndex(long globalIndex)
+    CDefPointer<CDefClassBase> InstantiateSubDef(const CCharString& name, unsigned long parentIndex);   // 0x009ADAE0
+public:
+    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long globalIndex)
     {
         LoadDef(globalIndex);
         return InstantiatedDefs[globalIndex]->PDef;

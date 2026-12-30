@@ -1,5 +1,5 @@
 // CShaderRenderManager::SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix* matrix, unsigned long rows) -- transpose the 3x4 matrix (four rows of three: C3DMatrix layout, 12 dwords) into a frame block and upload its first `rows` float4 rows as vertex-shader constants
-// Leaf: SetVSMatrixConstantTransposed
+// Leaf: ?SetVSMatrixConstantTransposed@CShaderRenderManager@@AAEXJABVCMatrix3x4@@K@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009887B0, length 144 (127 + int3 padding) bytes.
 // Callees: IDirect3DDevice9::SetVertexShaderConstantF (COM slot 94, +0x178, `__stdcall` with the device pushed).
 // Shape: the transposed copy is an element-by-element store into a 12-dword local array (one scratch
@@ -110,11 +110,11 @@ struct IDirect3DDevice9 {
 class CShaderRenderManager { public:
     unsigned char     _pad000[0x1d4];
     IDirect3DDevice9* D3DDevice;                 // +0x1d4
-    void SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix* matrix, unsigned long rows);
+    private: void SetVSMatrixConstantTransposed(long startRegister, class CMatrix3x4 const & matrix, unsigned long rows); public:
 };
 
-void CShaderRenderManager::SetVSMatrixConstantTransposed(unsigned long startRegister, const CMatrix* matrix, unsigned long rows)
-{
+void CShaderRenderManager::SetVSMatrixConstantTransposed(long startRegister, class CMatrix3x4 const & matrix_, unsigned long rows)
+{ struct CMatrix const * matrix = (struct CMatrix const *)&matrix_;
     unsigned int transposed[12];
     transposed[0] = matrix->m[0];
     transposed[1] = matrix->m[3];

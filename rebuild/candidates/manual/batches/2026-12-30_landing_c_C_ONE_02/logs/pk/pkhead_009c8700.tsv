@@ -1,0 +1,8 @@
+# leaf ?BuildGroup@CDataBankGroupEntry@NGameText@@ABEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMemoryDataInputStream@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCurrentFrame@CResourceList@@QBEKXZ
+EQ	EQ	0041b9c0	c	pickany	54	54	n	n	?TouchResource@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDataSize@CBankFileAsyncData@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Clear@?$CCountedPointer@VCBankFileAsyncData@@@@QAEXXZ

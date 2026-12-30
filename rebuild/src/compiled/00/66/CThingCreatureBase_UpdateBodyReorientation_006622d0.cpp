@@ -35,7 +35,7 @@ class CTCPhysicsBase { public:
 class CThingBodyReorienter { public:
     bool IsUpdateNeeded() const;                              // 0x00863250
     void UpdateBodyReorienation();                      // 0x00863E10
-    void SetFlag_00863260(bool value);                  // 0x00863260 (`[this+8] = value`)
+    void SetStillCheckingForReorientationAngle(bool value);                  // 0x00863260 (`[this+8] = value`)
 };
 
 template<class T> struct scoped_ptr {
@@ -100,7 +100,7 @@ void CThingCreatureBase::UpdateBodyReorientation()
         HadFacingAngleYZSetByBodyOrientation = false;
         BodyReorienter->UpdateBodyReorienation();
         if (!IsPerformingAnyAction())
-            BodyReorienter->SetFlag_00863260(false);
+            BodyReorienter->SetStillCheckingForReorientationAngle(false);
     }
     if (IsAlive() && HadFacingAngleYZSetByBodyOrientation) {
         if (fabs(PhysicsTC->GetFacingAngleYZ()) > DELTA_NOTIONAL_ZERO) {

@@ -49,15 +49,15 @@ template<class A, class B, class C> class CFilter_Bind3 { public:
 template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
 template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
 
-class CMessageEventFilter_CanBeSeenOrHeard { public:      // "newer than the recorded id" per the bytes
+class CMessageEventFilter_MessageIDGreaterThan { public:      // "newer than the recorded id" per the bytes
     long m_sinceId;
-    CMessageEventFilter_CanBeSeenOrHeard(long sinceId) : m_sinceId(sinceId) { }
+    CMessageEventFilter_MessageIDGreaterThan(long sinceId) : m_sinceId(sinceId) { }
 };
 
-typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_CanBeSeenOrHeard> CWarningFilter;
+typedef CFilter_Bind2<CMessageEventFilter_IsOfType, CMessageEventFilter_MessageIDGreaterThan> CWarningFilter;
 
 class CMessageEventManager { public:
-    CMessageEvent* FindMostRecentMessage_00939cb0(const CWarningFilter& filter);   // 0x00939CB0
+    template<class TFilter> const CMessageEvent* FindMostRecentMessage(const TFilter& filter) const;   // 0x00939CB0
 };
 
 class CWorld { public:
@@ -85,8 +85,8 @@ struct CAIStateGroup_MinionGuardReactToPlayerWithWeapon : CAIStateGroupBase {
 
 bool CAIStateGroup_MinionGuardReactToPlayerWithWeapon::CheckForOtherGuardsNewWarning()
 {
-    CMessageEvent* event = PeekWorld().GetPMessageManager()->FindMostRecentMessage_00939cb0(
-        CMessageEventFilter_IsOfType(0x1b) && CMessageEventFilter_CanBeSeenOrHeard(m_lastWarningId));
+    const CMessageEvent* event = PeekWorld().GetPMessageManager()->FindMostRecentMessage(
+        CMessageEventFilter_IsOfType(0x1b) && CMessageEventFilter_MessageIDGreaterThan(m_lastWarningId));
     if (event) {
         m_lastWarningId = event->m_id;
         m_pWarningSource = event->m_pSource;

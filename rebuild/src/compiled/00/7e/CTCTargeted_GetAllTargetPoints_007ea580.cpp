@@ -4,6 +4,7 @@
 // Same-TU bodies above the row, in retail order (texts equal to the landed rows): CTCTargeted::GetNumTargetPoints 0x007EA2D0
 //   (expanded), NTargeting::GetTargetingPositionOnThing 0x007EA2F0 (called; visible body = the returned position is not captured),
 //   CTCTargeted::GetTargetPoint 0x007EA490 (called in the loop, expanded for the default point).
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N       // __uninitialized_fill_n 0x007EA8C0 is __fastcall, called by the copy of _M_insert_overflow (0x007EAA40)
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE

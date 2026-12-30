@@ -87,6 +87,10 @@ public:
   // AAV?$vector@U?$pair@VC3DVector@@_N@std@@..@std@@M@Z, out of line in retail (landed). Declaration only: no layout change.
   void DebugGetAllProngVectors(std::vector<std::pair<C3DVector,bool> >& prong_vectors, float scale) const;   // 0x006EB8A0
 #endif
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_CCOMBATRING_GETATTACKERPRONG_ONE
+  // Opt-in (row 0x006E8790): the non-const getter, 0x006E8790 ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z. Declaration only.
+  CProng* GetAttackerProng(const CThingCreatureBase& attacker);
+#endif
   float RotationAngle;float DeltaRotation;long Index;float RingThickness;std::vector<CProng> Prongs;};
  class CCombatWheel {public:
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT

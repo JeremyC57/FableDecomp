@@ -1,9 +1,13 @@
-// The subobject at self+0x90 whose member (0x881820) is called with two stack args.
-struct Sub {
-    void M_00881860(void* a, void* b);  // __fastcall: this in ecx, a & b on stack, ret 8
-};
+// CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeOut(float time, void* handle) -- let the displacement entry of the screen-effect stack fade out
+// Leaf: ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B8390.
+// Callees: NScreenEffect::CScreenEffectPriorityStack::DeleteDisplacementEntry(void*, float) @ 0x00881860 on the stack at +0x90.
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_DELETE_ENTRIES
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_SCRIPTFORWARDS
+#include "engine/CEnvironmentSpellEffectInterpolator.h"
 
-void __fastcall _Cons_val_pair_ulong_CAnimationEntry(void* self, int /*edx*/, void* a, void* b)
+void CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeOut(float time, void* handle)
 {
-    ((Sub*)((char*)self + 0x90))->M_00881860(b, a);
+    ScreenEffectPriorityStack.DeleteDisplacementEntry(handle, time);
 }

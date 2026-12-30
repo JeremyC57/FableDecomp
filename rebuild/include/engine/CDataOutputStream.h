@@ -48,6 +48,9 @@ public:
     void WriteCompressed(const void* data, long size);       // 0x00996610
 #endif
     void WriteFloat(float value);                            // 0x00993EE0 ?WriteFloat@CDataOutputStream@@QAEXM@Z
+#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITEPIXELFORMAT_ONE
+    void WritePixelFormat(const class CPixelFormat& format); // opt-in (rows 0x00993F60, 0x009FD1E0): both PDBs, 0x00993F60. Declaration only.
+#endif
     void WriteNullTerminatedWString(const CWideString& text); // 0x00993F00 ?WriteNullTerminatedWString@CDataOutputStream@@QAEXABVCWideString@@@Z
     void WriteColour(const CRGBColour& colour);              // 0x00993F30 ?WriteColour@CDataOutputStream@@QAEXABVCRGBColour@@@Z
     void Write2DVector(const C2DVector& vector);             // 0x00993F90 ?Write2DVector@CDataOutputStream@@QAEXABVC2DVector@@@Z

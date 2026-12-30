@@ -1,0 +1,8 @@
+??0?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@QAE@XZ
+??0CTextureMorph@CRandomAppearanceMorph@@QAE@XZ
+?GetData@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEPAXXZ
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadBool@CMemoryDataInputStreamReader@@QAE_NXZ
+?ReadLong@CMemoryDataInputStreamReader@@QAEJXZ
+?size@?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QBEIXZ
+?size@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@V?$allocator@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@2@@std@@QBEIXZ
