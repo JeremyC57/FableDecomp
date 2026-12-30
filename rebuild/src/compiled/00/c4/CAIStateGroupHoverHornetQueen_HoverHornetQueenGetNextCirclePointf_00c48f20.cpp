@@ -1,18 +1,9 @@
-struct CAIStateGroup_HoverHornetQueen
-{
-    void* vfptr;
-    long m_wrapAmount;
-    long ScriptAIPriority;
-    long m_current;
-    long m_total;
+// PKCStaticQueue<SDecoderMessage>::OldestIndex() -- the write index minus the number of used slots, wrapped at the capacity.
+// Leaf: ?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ
+// Naming (R1, 2026-12-24): the self was ?GetNextCirclePoint@CAIStateGroup_HoverHornetQueen@@QAIJPAX@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C48F20.
+#define FABLE_RETAIL_PKCSTATICQUEUE_BODIES
+#include "libpk/PKCStaticQueue.h"
+struct SDecoderMessage;
 
-    long __fastcall GetNextCirclePoint(void*);
-};
-
-long __fastcall CAIStateGroup_HoverHornetQueen::GetNextCirclePoint(void*)
-{
-    long result = m_total - m_current;
-    if (result < 0)
-        result += m_wrapAmount;
-    return result;
-}
+template int PKCStaticQueue<SDecoderMessage>::OldestIndex();

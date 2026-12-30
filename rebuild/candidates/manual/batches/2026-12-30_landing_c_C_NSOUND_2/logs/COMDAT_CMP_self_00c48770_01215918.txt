@@ -1,0 +1,7 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	0ba6a6730120eba7d25250b84a286c47843397ac	0ba6a6730120eba7d25250b84a286c47843397ac	same
+relocs	1	1	same
+  reloc	+2a	type 20	??0PKCWideString@@QAE@ABV0@@Z
+IDENTICAL

@@ -1,5 +1,6 @@
-// Behaviour test for 0x00C47F10: CASyncDecoder::Run()
+// Behaviour test for 0x00C47F10: CASyncDecoderWorker::Run()
 // The loop answers every message type in the order that is sent, keeps one stream and ends with the exit message. A decoder and a constructor that throw run the four unwind functions.
+#define FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS
 #include "libpk/CASyncDecoder.h"
 #include "libpk/CPKDecompressedStream.h"
 #include <stdio.h>
@@ -76,23 +77,23 @@ static void AfterMessage()
     default: CHECK(!"asked again after the exit message"); break;
     }
 }
-SDecoderMessage CDecoderRequestMailbox::Take()
+template<> SDecoderMessage PKCMailbox<SDecoderMessage>::Receive()
 {
     CHECK((long*)this == g_decoder + 6); if (g_throw == 3) throw 7; if (!g_throw) AfterMessage(); long type = g_step < 16 ? g_types[g_step] : 5; ++g_step;
-    SDecoderMessage message(type); message.m_open.m_opener = (PKCFileManager*)31; message.m_open.m_segment.m_0 = 32; message.m_open.m_segment.m_4 = 33; message.m_open.m_segment.m_8 = 34; message.m_open.m_reply = (CDecoderOpenReplyMailbox*)(g_box + 3);
+    SDecoderMessage message(type); message.m_open.m_opener = (PKCFileManager*)31; message.m_open.m_segment = PKCBufferedReaderParams(32, 33, 34); message.m_open.m_reply = (CDecoderOpenReplyMailbox*)(g_box + 3);
     message.m_closeReply = (CDecoderCloseReplyMailbox*)g_box; message.m_seek.m_mode = 41; message.m_seek.m_amount = 4.5f; message.m_seek.m_userData = 43; message.m_seek.m_reply = (CDecoderSeekReplyMailbox*)(g_box + 1);
     message.m_read.m_frame = &g_frame; message.m_read.m_reply = (CDecoderReadReplyMailbox*)(g_box + 2); message.m_exitReply = (CDecoderExitReplyMailbox*)(g_box + 4); return message;
 }
 static int Run(const long* types, int what)
 {
     int caught = 0; g_types = types; g_throw = what; g_step = 0; g_names = 0; g_log[0] = 0; FillStack();
-    try { ((CASyncDecoder*)g_decoder)->CASyncDecoder::Run(); } catch (int value) { caught = value; }
+    try { ((CASyncDecoderWorker*)g_decoder)->CASyncDecoderWorker::Run(); } catch (int value) { caught = value; }
     CHECK(g_names == 0);                                                                                                                      // every name is released, also when something throws
     return caught;
 }
 int main()
 {
-    static const long all[16] = { 3, 1, 3, 3, 4, 4, 4, 2, 1, 1, 1, 1, 2, 2, 9, 5 }, open[3] = { 1, 4, 5 };
+    static const long all[16] = { 3, 1, 3, 3, 4, 4, 4, 2, 1, 1, 1, 1, 2, 2, 6, 5 }, open[3] = { 1, 4, 5 };
     CHECK(Run(all, 0) == 0 && g_step == 16); EXPECT("exited ");
     CHECK(Run(open, 1) == 5 && g_step == 1); EXPECT("make free ");                                 // the constructor throws: the block is freed (0x0121592B), the copied arguments (0x01215920) and the request (0x01215910) end
     g_position = 1; g_channels = 2; CHECK(Run(open, 2) == 6 && g_step == 2); EXPECT("make opened decode ~cursor ");   // the decoder throws: the cursor ends (0x01215918), then the request

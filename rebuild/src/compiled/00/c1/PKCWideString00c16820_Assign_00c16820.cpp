@@ -1,5 +1,6 @@
-// PKCWideString_00c16820::Assign(const unsigned short* text) -- copies a wide string into the PKCAutoDeleteArray character buffer: resizes it to length+1 when the size differs, block-copies the characters and writes the terminator (a null text becomes the empty string)
-// Leaf: Assign
+// Leaf: ?Assign@PKCWideString@@QAEXPBG@Z
+// PKCWideString::Assign(const unsigned short* text) -- copies a wide string into the PKCAutoDeleteArray character buffer: resizes it to length+1 when the size differs, block-copies the characters and writes the terminator (a null text becomes the empty string)
+// Naming (kit R1_LIBRARY_NAMES, 2026-12-24): the self was ?Assign@PKCWideString_00c16820@@QAEXPBG@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C16820, 108 bytes (+ int3 padding), __fastcall `ret 4`.
 // Identity: a libpk wide string over a PKCAutoDeleteArray<wchar_t> at +0 (data +0, count +4; Resize @ 0x00C169D0, the
 //   bounds-checked operator[] @ 0x00C16B10 logs "PKCAutoDeleteArray.h(77)" on overflow). Callers: the wide-string
@@ -14,24 +15,16 @@ extern "C" void* __cdecl memcpy(void* dest, const void* source, unsigned int cou
 #pragma function(wcslen)
 #pragma intrinsic(memcpy)
 
-struct PKCAutoDeleteArray_00c16820 {       // PKCAutoDeleteArray<wchar_t>
-    unsigned short* m_pData;               // +0x00
-    unsigned long m_count;                 // +0x04
-    void Resize(unsigned long count);      // 0x00C169D0
-    unsigned short& operator[](unsigned long index);   // 0x00C16B10
-};
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ELEMENTS
+#define FABLE_RETAIL_PKCWIDESTRING_LIFETIME
+#include "libpk/PKCWideString.h"
 
-struct PKCWideString_00c16820 {
-    PKCAutoDeleteArray_00c16820 m_chars;   // +0x00
-    void Assign(const unsigned short* text);
-};
-
-void PKCWideString_00c16820::Assign(const unsigned short* text)
+void PKCWideString::Assign(const unsigned short* text)
 {
     unsigned long length = text ? wcslen(text) : 0;
-    if (length + 1 != m_chars.m_count)
-        m_chars.Resize(length + 1);
+    if (length + 1 != Count)
+        Resize(length + 1);
     if (length)
-        memcpy(&m_chars[0], text, length * sizeof(unsigned short));
-    m_chars[length] = 0;
+        memcpy(&(*this)[0], text, length * sizeof(unsigned short));
+    (*this)[length] = 0;
 }

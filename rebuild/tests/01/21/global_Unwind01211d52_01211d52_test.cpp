@@ -4,7 +4,6 @@
 #define FABLE_RETAIL_PKCWIDESTRING_BUFFER
 #define FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS
 #include "libpk/PKCWideString.h"
-#include "libpk/PKCWideString_00c16820.h"
 #define ROW "01211d52"
 #include <stdio.h>
 #include <string.h>
@@ -17,8 +16,8 @@ static void FillStack() { unsigned char block[0x400]; memset(block, 0x5A, sizeof
 static void (*g_fill)() = FillStack;
 #include <new>
 static const void* g_from; static const void* g_to; static const unsigned short* g_got; static unsigned short g_t[2]; static const void* g_ended;
-struct RG; int __fastcall fn_00c16800(RG* string) { g_from = string; Step("t"); Throw(1); return (int)g_t; }
-void PKCWideString_00c16820::Assign(const unsigned short* text) { g_to = this; g_got = text; Step("a"); Throw(2); }
+const unsigned short* PKCWideString::GetText() const { g_from = this; Step("t"); Throw(1); return g_t; }
+void PKCWideString::Assign(const unsigned short* text) { g_to = this; g_got = text; Step("a"); Throw(2); }
 template<> PKCAutoDeleteArray<unsigned short>::~PKCAutoDeleteArray() { g_ended = this; Step("x"); }
 int main()
 {

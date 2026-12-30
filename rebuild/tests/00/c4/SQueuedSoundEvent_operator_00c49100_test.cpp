@@ -1,34 +1,27 @@
-// Behaviour test for SQueuedSoundEvent::operator= @ 0x00C49100.
-#include <cstdio>
-static int g_ptrAssigns = 0;
-struct CIntelligentPointer {
-    void* m_pItem;
-    virtual ~CIntelligentPointer() { }
-    CIntelligentPointer& operator=(const CIntelligentPointer& o) { m_pItem = o.m_pItem; ++g_ptrAssigns; return *this; }
-};
-class C3DVector { public: float X, Y, Z; };
-struct SFourWords { unsigned int m_words[4]; };
-struct SQueuedSoundEvent {
-    unsigned int m_id, m_kind; C3DVector m_position; CIntelligentPointer m_creature; unsigned int m_param1C, m_param20;
-    SFourWords m_block; unsigned int m_param34, m_param38, m_param3C;
-    SQueuedSoundEvent& operator=(const SQueuedSoundEvent& o)
-    {
-        m_id = o.m_id; m_kind = o.m_kind; m_position = o.m_position; m_creature = o.m_creature; m_param1C = o.m_param1C;
-        m_param20 = o.m_param20; m_block = o.m_block; m_param34 = o.m_param34; m_param38 = o.m_param38; m_param3C = o.m_param3C;
-        return *this;
-    }
-};
+// Behaviour test of 0x00C49100, run on the object of the row: every word of the message is copied, the name by its assignment, the message itself comes back
+#define FABLE_RETAIL_SDECODERMESSAGE_CTOR_DECL
+#define FABLE_RETAIL_SDECODERMESSAGE_DTOR_DECL
+#define FABLE_RETAIL_SDECODERMESSAGE_ASSIGN_DECL
+#include "libpk/CASyncDecoder.h"
+#define ROW "00c49100"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+static const void* g_from; static const void* g_to; PKCWideString& PKCWideString::operator=(const PKCWideString& other) { g_from = &other; g_to = this; Step("n"); return *this; }
 int main()
 {
-    SQueuedSoundEvent a, b; int creature = 0;
-    a.m_id = 1; a.m_kind = 2; a.m_position.X = 3; a.m_position.Y = 4; a.m_position.Z = 5; a.m_creature.m_pItem = &creature;
-    a.m_param1C = 6; a.m_param20 = 7; for (int i = 0; i < 4; ++i) a.m_block.m_words[i] = 10 + i; a.m_param34 = 8; a.m_param38 = 9; a.m_param3C = 11;
-    b.m_creature.m_pItem = 0;
-    SQueuedSoundEvent& r = (b = a);
-    int ok = &r == &b && b.m_id == 1 && b.m_kind == 2 && b.m_position.X == 3 && b.m_position.Z == 5 && b.m_creature.m_pItem == &creature
-          && g_ptrAssigns == 1 && b.m_param1C == 6 && b.m_param20 == 7 && b.m_block.m_words[0] == 10 && b.m_block.m_words[3] == 13
-          && b.m_param34 == 8 && b.m_param38 == 9 && b.m_param3C == 11;
-    if (!ok) { std::printf("00c49100_TEST FAIL\n"); return 1; }
-    std::printf("00c49100_TEST PASS\n");
+    long raw[16], other[16]; for (int i = 0; i < 16; ++i) { raw[i] = 0; other[i] = 100 + i; } SDecoderMessage& r = (*(SDecoderMessage*)raw = *(const SDecoderMessage*)other); CHECK((void*)&r == raw); ORDER("n"); CHECK(g_from == other + 5 && g_to == raw + 5);
+    for (int k = 0; k < 16; ++k) CHECK(raw[k] == (k == 5 || k == 6 ? 0 : 100 + k));
+    if (g_bad) { printf("00c49100_TEST FAIL\n"); return 1; }
+    printf("00c49100_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,7 @@
+# leaf ??1CScriptDefinitionManager_00c48220@@QAE@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1SPair_00c48220@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L352
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1SPair_00c48220@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L368
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L371
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CScriptDefinitionManager_00c48220@@QAE@XZ

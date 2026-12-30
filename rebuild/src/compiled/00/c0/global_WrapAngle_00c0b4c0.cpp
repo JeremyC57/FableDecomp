@@ -6,14 +6,12 @@
 //   `mov ecx,[esp+74h] ; push ecx ; call` -- no `this`), so it is a static/free callee-pops routine.
 // Constants: pi @ 0x0128F604, 2*pi @ 0x0128F608, -pi @ 0x012B1EB8.
 // Shape: each early return reloads the argument (`fcomp` ; `fld [esp+4]`).
-static const float kPi = 3.14159265f;           // 0x0128F604
-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
 
 float __stdcall WrapAngle(float angle)
 {
-    if (angle >= kPi)
+    if (angle >= 3.14159265f)
         return angle - 6.28318531f;
-    if (angle < kMinusPi)
+    if (angle < -3.14159265f)
         return angle + 6.28318531f;
     return angle;
 }

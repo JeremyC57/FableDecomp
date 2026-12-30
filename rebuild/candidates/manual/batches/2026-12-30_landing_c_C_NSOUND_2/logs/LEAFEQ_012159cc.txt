@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L324 in HEAD, $L615 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CFirst_00c485e0@@QAE@J@Z -> ??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+LEAFEQ_EH map line used: ??0CScriptDefinitionManager_00c485e0@@QAE@XZ -> ??0CASyncDecoderWorker@@QAE@XZ
+LEAFEQ_EH map line used: ??0CSecond_00c485e0@@QAE@PAUCFirst_00c485e0@@J@Z -> ??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z
+LEAFEQ_EH map line used: ??1CFirst_00c485e0@@QAE@XZ -> ??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CScriptDefinitionManager_00c485e0@@6B@ -> ??_7CASyncDecoderWorker@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CScriptDefinitionManager_00c485e0@@QAE@XZ -> __ehhandler$??0CASyncDecoderWorker@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 86 bytes, 2 tied and 0 named sections, 57 bytes, 12 relocations, 6 map lines used)

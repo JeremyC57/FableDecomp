@@ -8,7 +8,12 @@
 #ifndef FABLE_LIBPK_PKCSTATICQUEUE_H
 #define FABLE_LIBPK_PKCSTATICQUEUE_H
 
+#if defined(FABLE_RETAIL_PKCQUEUE_NOVTABLE) && defined(_MSC_VER)
+// Opt-in (row 0x00C4BE80): Fable.exe holds no class table of this interface (four pure virtual functions); VC7.1 leaves it out under __declspec(novtable). No layout change.
+template<class T> class __declspec(novtable) PKCQueue {
+#else
 template<class T> class PKCQueue {              // the interface PKCMailbox drives
+#endif
 public:
     virtual T Pop() = 0;                        // slot 0
     virtual long Push(const T* item) = 0;       // slot 1
@@ -55,6 +60,23 @@ template<class T> FABLE_PKCSTATICQUEUE_NOINLINE int PKCStaticQueue<T>::OldestInd
     if (index < 0)
         index += m_capacity;
     return index;
+}
+#endif
+
+#ifdef FABLE_RETAIL_PKCSTATICQUEUE_CTOR_DTOR
+// Opt-in: the constructor (0x00C48F80 SDecoderMessage, 0x00C4BE80 unsigned long) and the destructor (0x00C48DB0, 0x00C4BB00). Apart from the others, because they need
+// the complete item type and the unit's declarations of operator new and delete, which decide between the array and the scalar form.
+template<class T> PKCStaticQueue<T>::PKCStaticQueue(long capacity)
+    : m_capacity(capacity),
+      m_pSlots(new T[capacity]),
+      m_used(0),
+      m_writeIndex(0)
+{
+}
+
+template<class T> PKCStaticQueue<T>::~PKCStaticQueue()
+{
+    delete[] m_pSlots;
 }
 #endif
 

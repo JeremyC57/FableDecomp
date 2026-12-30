@@ -23,9 +23,9 @@
 CInstance::CInstance()
     : m_state(0), m_138(0.0f, 0.0f)
 {
+    m_length = -1;
     m_position = -1;
-    m_param1 = -1;
-    m_param2 = -1;
+    m_loopCount = -1;
     m_pFrameStreamer = 0;
     m_scale = 1.0f;
 }

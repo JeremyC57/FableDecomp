@@ -1,0 +1,5 @@
+# leaf ??1CInstanceManager@@QAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00c162a0	a,b,c	pickany	8	8	y	y	??1SThemeRequest@@QAE@XZ
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1363
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1364
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CInstanceManager@@QAE@XZ

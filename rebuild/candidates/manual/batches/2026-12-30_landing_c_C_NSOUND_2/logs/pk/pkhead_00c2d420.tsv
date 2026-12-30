@@ -1,0 +1,2 @@
+# leaf ?GetCurrentInfo@CInstanceManager@@QAEHPAJ00@Z  source_a=yes  
+EQ	EQ	00c2d2b0	a,b	strong	30	30	y	y	?GetCurrentInstance@CInstanceManager@@QAEPAVCInstance@@XZ

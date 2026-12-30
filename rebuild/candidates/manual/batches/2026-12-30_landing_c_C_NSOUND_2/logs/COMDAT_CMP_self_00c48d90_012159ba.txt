@@ -1,0 +1,7 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	5f12a47357432f8c78235939769c5e23787e7e85	5f12a47357432f8c78235939769c5e23787e7e85	same
+relocs	1	1	same
+  reloc	+12	type 20	??0?$PKCAutoDeleteArray@G@@QAE@XZ
+IDENTICAL

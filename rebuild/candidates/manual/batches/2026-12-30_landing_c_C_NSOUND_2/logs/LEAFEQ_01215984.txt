@@ -1,0 +1,10 @@
+LEAFEQ_EH funclet: label $L356 in HEAD, $L654 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CBaseIntelligentPointer_00c483a0@@QAE@XZ -> ??0?$PKCAutoDeleteArray@G@@QAE@XZ
+LEAFEQ_EH map line used: ??1CBaseIntelligentPointer_00c483a0@@QAE@XZ -> ??1PKCWideString@@QAE@XZ
+LEAFEQ_EH map line used: ??1SActionRequest_00c483a0@@QAE@XZ -> ??1SDecoderMessage@@QAE@XZ
+LEAFEQ_EH map line used: ?Issue@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXPAUSActionRequest_00c483a0@@@Z -> ?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z
+LEAFEQ_EH map line used: ?Pair34@SActionRequest_00c483a0@@QAEAAUSPair_00c483a0@@XZ -> ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+LEAFEQ_EH map line used: ?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z -> ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z -> __ehhandler$?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 133 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 7 map lines used)

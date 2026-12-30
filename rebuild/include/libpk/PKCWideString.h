@@ -13,6 +13,9 @@ public:
     PKCWideString() { }                            // the array constructor 0x00C167B0
     PKCWideString(const PKCWideString& other);     // 0x00C16900
     ~PKCWideString();                              // 0x00C167C0
+#ifdef FABLE_RETAIL_PKCWIDESTRING_TEXT_CTOR
+    PKCWideString(const unsigned short* text);     // 0x00C168B0
+#endif
 #else
 class PKCWideString {
 public:
@@ -23,5 +26,12 @@ public:
     const unsigned short* GetText() const;                  // 0x00C16800
     PKCWideString& operator=(const PKCWideString& other);   // 0x00C16950
     PKCWideString& operator=(const unsigned short* text);   // 0x00C16970
+#ifdef FABLE_RETAIL_PKCWIDESTRING_BUFFER                    // descriptive, after MFC's CString: the characters to write to
+    unsigned short* GetBuffer();                            // 0x00C167E0
+#endif
+#ifdef FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS            // each is a jump to its accessor
+    operator const unsigned short*() const;                 // 0x00C16890
+    operator unsigned short*();                             // 0x00C168A0
+#endif
 };
 #endif

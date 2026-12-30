@@ -1,5 +1,6 @@
-// Behaviour test for 0x01215920: the unwind function 0x01215920 of CASyncDecoder::Run 0x00C47F10, run through its parent
+// Behaviour test for 0x01215920: the unwind function 0x01215920 of CASyncDecoderWorker::Run 0x00C47F10, run through its parent
 // The loop answers every message type in the order that is sent, keeps one stream and ends with the exit message. A decoder and a constructor that throw run the four unwind functions.
+#define FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS
 #include "libpk/CASyncDecoder.h"
 #include "libpk/CPKDecompressedStream.h"
 #include <stdio.h>
@@ -76,17 +77,17 @@ static void AfterMessage()
     default: CHECK(!"asked again after the exit message"); break;
     }
 }
-SDecoderMessage CDecoderRequestMailbox::Take()
+template<> SDecoderMessage PKCMailbox<SDecoderMessage>::Receive()
 {
     CHECK((long*)this == g_decoder + 6); if (g_throw == 3) throw 7; if (!g_throw) AfterMessage(); long type = g_step < 16 ? g_types[g_step] : 5; ++g_step;
-    SDecoderMessage message(type); message.m_open.m_opener = (PKCFileManager*)31; message.m_open.m_segment.m_0 = 32; message.m_open.m_segment.m_4 = 33; message.m_open.m_segment.m_8 = 34; message.m_open.m_reply = (CDecoderOpenReplyMailbox*)(g_box + 3);
+    SDecoderMessage message(type); message.m_open.m_opener = (PKCFileManager*)31; message.m_open.m_segment = PKCBufferedReaderParams(32, 33, 34); message.m_open.m_reply = (CDecoderOpenReplyMailbox*)(g_box + 3);
     message.m_closeReply = (CDecoderCloseReplyMailbox*)g_box; message.m_seek.m_mode = 41; message.m_seek.m_amount = 4.5f; message.m_seek.m_userData = 43; message.m_seek.m_reply = (CDecoderSeekReplyMailbox*)(g_box + 1);
     message.m_read.m_frame = &g_frame; message.m_read.m_reply = (CDecoderReadReplyMailbox*)(g_box + 2); message.m_exitReply = (CDecoderExitReplyMailbox*)(g_box + 4); return message;
 }
 static int Run(const long* types, int what)
 {
     int caught = 0; g_types = types; g_throw = what; g_step = 0; g_names = 0; g_log[0] = 0; FillStack();
-    try { ((CASyncDecoder*)g_decoder)->CASyncDecoder::Run(); } catch (int value) { caught = value; }
+    try { ((CASyncDecoderWorker*)g_decoder)->CASyncDecoderWorker::Run(); } catch (int value) { caught = value; }
     CHECK(g_names == 0);                                                                                                                      // every name is released, also when something throws
     return caught;
 }

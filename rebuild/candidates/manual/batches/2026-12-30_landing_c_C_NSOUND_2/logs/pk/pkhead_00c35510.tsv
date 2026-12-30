@@ -1,0 +1,4 @@
+# leaf ?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L379
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z

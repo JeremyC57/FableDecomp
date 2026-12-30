@@ -5,4 +5,5 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121594E, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+// Flags: /O2 /Oy /W3 /EHsc
 #include "../src/compiled/00/c4/unattributed_CScriptDefinitionManager00c48220dtor_00c48220.cpp"

@@ -1,14 +1,29 @@
-#include <cstdio>
-#include <new>
-static int g_ip = 0; struct Ip { unsigned char b[8]; Ip() { ++g_ip; } ~Ip() { --g_ip; } }; struct Pr { void* a; void* b; };
-struct Rq { long t; long m4; long m8, mc, m10; Ip th; long m1c; void* t20; void* m24; long m28, m2c, m30; Pr p34; void* t3c; Rq(long T) : t(T), m8(0), mc(0), m10(0), th() {} void*& T20() { return t20; } Pr& P34() { return p34; } void*& T3c() { return t3c; } };
-static Rq* g_issued = 0; static long g_type = 0; static void* g_v = 0; static Pr g_p;
-struct X { void Issue(Rq* r) { g_issued = r; g_type = r->t; g_p = r->p34; } void Update(Pr pr) { Rq r(4); r.P34() = pr; Issue(&r); } };
-static bool Check() { X x; int a, b; Pr pr; pr.a = &a; pr.b = &b; x.Update(pr); return g_type == 4 && g_p.a == &a && g_p.b == &b && g_ip == 0; }
-
+// Behaviour test of 0x00C483A0, run on the object of the row: a message of type 4 with frame and reply is posted, then its name is destroyed
+#include "libpk/CASyncDecoder.h"
+#define ROW "00c483a0"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+static SDecoderMessage* g_msg; static long g_copy[16]; static char g_who[0x3c]; SOpenArgs& SDecoderMessage::OpenArgs() { return m_open; } CDecoderCloseReplyMailbox*& SDecoderMessage::CloseReply() { return m_closeReply; } SSeekArgs& SDecoderMessage::SeekArgs() { return m_seek; }
+SReadArgs& SDecoderMessage::ReadArgs() { return m_read; } CDecoderExitReplyMailbox*& SDecoderMessage::ExitReply() { return m_exitReply; }
+void CASyncDecoder::PostRequest(SDecoderMessage* message) { CHECK((char*)this == g_who); g_msg = message; memcpy(g_copy, message, 0x40); Step("p"); }
+template<> PKCAutoDeleteArray<unsigned short>::PKCAutoDeleteArray() { Throw(); Data = 0; Count = 0; Step("c"); } template<> PKCAutoDeleteArray<unsigned short>::~PKCAutoDeleteArray() { } static const void* g_dead; PKCWideString::~PKCWideString() { g_dead = this; Step("x"); }
+PKCWideString& PKCWideString::operator=(const unsigned short* text) { Data = (unsigned short*)text; Count = 0x222; Step("n"); return *this; }
 int main()
 {
-    if (!Check()) { std::printf("00c483a0_TEST FAIL\n"); return 1; }
-    std::printf("00c483a0_TEST PASS\n");
+    CASyncDecoder* d = (CASyncDecoder*)g_who; d->RequestRead((CCodaFrame*)11, (CDecoderReadReplyMailbox*)12);
+    ORDER("cpx"); CHECK((char*)g_dead == (char*)g_msg + 0x14); CHECK(g_copy[0] == 4 && g_copy[13] == 11 && g_copy[14] == 12);
+    THROWS(d->RequestRead((CCodaFrame*)11, (CDecoderReadReplyMailbox*)12));
+    if (g_bad) { printf("00c483a0_TEST FAIL\n"); return 1; }
+    printf("00c483a0_TEST PASS\n");
     return 0;
 }

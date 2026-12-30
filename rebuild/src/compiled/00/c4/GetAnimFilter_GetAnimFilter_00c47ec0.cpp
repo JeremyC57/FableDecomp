@@ -1,2 +1,9 @@
-struct C_00c47ec0 { char pad[0x20]; char sub; void* M(); };
-void* C_00c47ec0::M(){ return &this->sub; }
+// SDecoderMessage::CloseReply: the arguments of one kind of message. Descriptive.
+// Leaf: ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47EC0.
+#include "libpk/CASyncDecoder.h"
+
+CDecoderCloseReplyMailbox*& SDecoderMessage::CloseReply()
+{
+    return m_closeReply;
+}

@@ -4,7 +4,6 @@
 #define FABLE_RETAIL_PKCWIDESTRING_BUFFER
 #define FABLE_RETAIL_PKCWIDESTRING_TEXT_OPERATORS
 #include "libpk/PKCWideString.h"
-#include "libpk/PKCWideString_00c16820.h"
 #define ROW "00c16900"
 #include <stdio.h>
 #include <string.h>
@@ -20,8 +19,8 @@ static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; }
 #define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
 #include <new>
 static const void* g_from; static const void* g_to; static const unsigned short* g_got; static unsigned short g_t[2];
-struct RG; int __fastcall fn_00c16800(RG* string) { g_from = string; Step("t"); return (int)g_t; }
-void PKCWideString_00c16820::Assign(const unsigned short* text) { g_to = this; g_got = text; Step("a"); }
+const unsigned short* PKCWideString::GetText() const { g_from = this; Step("t"); return g_t; }
+void PKCWideString::Assign(const unsigned short* text) { g_to = this; g_got = text; Step("a"); }
 template<> PKCAutoDeleteArray<unsigned short>::~PKCAutoDeleteArray() { Step("x"); }
 int main()
 {

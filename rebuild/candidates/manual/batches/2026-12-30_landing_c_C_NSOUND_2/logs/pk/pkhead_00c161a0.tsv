@@ -1,0 +1,5 @@
+# leaf ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z  source_a=yes  
+EQ	EQ	00c162a0	b,c	pickany	8	8	n	n	??1SThemeRequest@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1279
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1280
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z

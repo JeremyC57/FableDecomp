@@ -1,0 +1,6 @@
+LEAFEQ_EH HOME_CHANGE 00c16b10 NODUPLICATES -> ANY (member of the class template PKCAutoDeleteArray: its trace text names libpk\PKCAutoDeleteArray.h line 77; the unsigned long instance is 0x00C2EBC0; libpk has no PDB)
+LEAFEQ_EH funclet: label $L346 in HEAD, $L433 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z -> ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z
+LEAFEQ_EH map line used: __ehhandler$?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z -> __ehhandler$??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 241 bytes, 2 tied and 0 named sections, 54 bytes, 30 relocations, 2 map lines used)

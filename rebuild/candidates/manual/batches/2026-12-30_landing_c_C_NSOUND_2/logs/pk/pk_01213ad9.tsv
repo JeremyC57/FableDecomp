@@ -1,0 +1,5 @@
+# leaf ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c162a0	a,b,c	pickany	8	8	y	y	??1SThemeRequest@@QAE@XZ
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L1375
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1376
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z

@@ -1,20 +1,10 @@
-// CIntelligentPointer<CThingCreatureBase>::operator=  @ 0x00c16950
-class CThingCreatureBase;
+// PKCWideString::operator=(const PKCWideString& other) -- libpk wide string: assign the other string's text, return *this
+// Leaf: ??4PKCWideString@@QAEAAV0@ABV0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C16950, thiscall `ret 4`. Callees: GetText 0x00C16800, Assign 0x00C16820. Descriptive (libpk, no PDB).
+#include "libpk/PKCWideString.h"
 
-class CIntelligentPointer
+PKCWideString& PKCWideString::operator=(const PKCWideString& other)
 {
-public:
-    void* m_ptr;
-    // 0x00c16800 : thiscall on the source pointer, returns a CThingCreatureBase* in eax
-    CThingCreatureBase* GetTarget_00c16800();
-    // 0x00c16820 : thiscall on the destination pointer, takes the resolved target
-    void SetTarget(CThingCreatureBase*);
-
-    CIntelligentPointer* operator=(CIntelligentPointer& rhs);
-};
-
-CIntelligentPointer* CIntelligentPointer::operator=(CIntelligentPointer& rhs)
-{
-    this->SetTarget(rhs.GetTarget_00c16800());
-    return this;
+    Assign(other.GetText());
+    return *this;
 }

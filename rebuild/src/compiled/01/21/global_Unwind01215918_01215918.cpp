@@ -4,7 +4,7 @@
 // block and is produced by the parent's translation unit, included below (no code of its own).
 // Parent evidence: retail FuncInfo 0x0136FC80 lists 0x01215918 in its unwind map; its __ehhandler thunk
 // 0x01215939 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C47F10.
-// Leaf: ?Run@CASyncDecoder@@UAEXXZ
+// Leaf: ?Run@CASyncDecoderWorker@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215918, oracle length 8 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x8) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).

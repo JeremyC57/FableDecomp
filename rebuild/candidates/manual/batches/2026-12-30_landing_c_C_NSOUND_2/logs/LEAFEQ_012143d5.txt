@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L380 in HEAD, $L452 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z -> ?PKCThreadProc@@YGKPAX@Z
+LEAFEQ_EH map line used: __ehhandler$?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z -> __ehhandler$?PKCThreadProc@@YGKPAX@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 197 bytes, 2 tied and 0 named sections, 54 bytes, 25 relocations, 2 map lines used)

@@ -1,2 +1,9 @@
-struct C_00c47ee0 { char pad[0x34]; char sub; void* M(); };
-void* C_00c47ee0::M(){ return &this->sub; }
+// SDecoderMessage::ReadArgs: the arguments of one kind of message. Descriptive.
+// Leaf: ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47EE0.
+#include "libpk/CASyncDecoder.h"
+
+SReadArgs& SDecoderMessage::ReadArgs()
+{
+    return m_read;
+}

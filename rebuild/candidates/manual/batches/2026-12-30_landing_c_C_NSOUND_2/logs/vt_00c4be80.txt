@@ -1,0 +1,5 @@
+00c4be80.obj ??_7?$PKCStaticQueue@K@@6B@ retail 012b8364 slots 4 OK notes 0
+  BINDING_BY_KIT 012b8364: HEAD binds no such name; HEAD's names of this address: ??_7?$PKCStaticQueue@USReadRequest@@@@6B@
+  BOUND 012b8364 from the landed bindings; stored by the instruction at 00c4bb04, 00c4be8e
+  END next table 012b8374 starts here, stored by the instruction at 00c4be72
+GATE2 OK

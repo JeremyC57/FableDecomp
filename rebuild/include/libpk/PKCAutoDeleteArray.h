@@ -27,9 +27,10 @@ public:
         }
     }
 #endif
-#ifdef FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
-    void Resize(unsigned long count);              // 0x00C31810 for unsigned long
-    T& operator[](unsigned long index);            // 0x00C2EBC0 for unsigned long: checks the range
+#if defined(FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG) || defined(FABLE_RETAIL_PKCAUTODELETEARRAY_ELEMENTS)
+    // FABLE_RETAIL_PKCAUTODELETEARRAY_ELEMENTS: these two declarations alone, for the unsigned short instance (libpk/PKCWideString.h).
+    void Resize(unsigned long count);              // 0x00C31810 for unsigned long, 0x00C169D0 for unsigned short
+    T& operator[](unsigned long index);            // 0x00C2EBC0 for unsigned long, 0x00C16B10 for unsigned short: checks the range
 #endif
     T* Data;                                       // +0x00
     unsigned long Count;                           // +0x04

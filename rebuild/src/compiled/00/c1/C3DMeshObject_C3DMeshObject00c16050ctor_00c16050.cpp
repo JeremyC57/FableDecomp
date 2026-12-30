@@ -14,10 +14,10 @@
 CSoundPlayer::CSoundPlayer(CSoundSystem* system, const LHA::CInitialiseMusicOptions& options, long flags)
     : System(system), Instances(0), GainSendFaders(options.GainSendFaders), PitchSendFaders(options.PitchSendFaders), Gain(1.0f), Pitch(1.0f)
 {
-    SBufferedReaderSegment segment;                // the two disk buffer counts are swapped on the way in
-    segment.m_0 = options.DiskByteGranularity;
-    segment.m_4 = options.DiskBackBufferCount;
-    segment.m_8 = options.DiskFrontBufferCount;
+    PKCBufferedReaderParams segment;               // the two disk buffer counts are swapped on the way in
+    segment.Granularity = options.DiskByteGranularity;
+    segment.ExtraBuffers = options.DiskBackBufferCount;
+    segment.BaseBuffers = options.DiskFrontBufferCount;
     float gain = GetGain();
     Instances = new CInstanceManager(reinterpret_cast<PKCFileManager*>(System->Loader), segment, options.OutputPCMBufferCount,
                                      options.OutputPCMBufferSampleSize, options.OutputPCMPreloadBufferCount, gain);

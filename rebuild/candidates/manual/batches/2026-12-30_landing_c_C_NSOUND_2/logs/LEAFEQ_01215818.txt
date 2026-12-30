@@ -1,0 +1,7 @@
+LEAFEQ_EH HOME_CHANGE 00c48860 NODUPLICATES -> ANY (member of the class template PKCMailbox: its trace text names libpk\PKCMailbox.h line 63; another instance is 0x00C49FF0; libpk has no PDB)
+LEAFEQ_EH funclet: label $L419 in HEAD, $L746 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??1CMessage_00c48860@@QAE@XZ -> ??1SDecoderMessage@@QAE@XZ
+LEAFEQ_EH map line used: ?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ -> ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+LEAFEQ_EH map line used: __ehhandler$?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ -> __ehhandler$?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 254 bytes, 2 tied and 0 named sections, 103 bytes, 31 relocations, 3 map lines used)
