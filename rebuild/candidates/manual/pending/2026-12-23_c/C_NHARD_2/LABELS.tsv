@@ -1,0 +1,39 @@
+address	name	evidence
+005da540	CTCWeapon::GetUnsheatheAnim	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetUnsheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+005da5a0	CTCWeapon::GetSheatheAnim	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetSheatheAnim@CTCWeapon@@QBEABVCCharString@@XZ
+005da7f0	CTCWeapon::GetWeaponClass	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ
+005da850	CTCWeapon::GetAnimationSpeedValue	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetAnimationSpeedValue@CTCWeapon@@QBEMXZ
+005dad60	CTCWeapon::IsCapableOfStealthAttackBy	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?IsCapableOfStealthAttackBy@CTCWeapon@@QBE_NABVCThing@@@Z
+006a98d0	CThingPlayerCreature::GetHeroCombatDef	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetHeroCombatDef@CThingPlayerCreature@@QBEABVCHeroCombatDef@@XZ
+006d6530	CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplierLimitLow	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetMeleeStrikeAnimationSpeedMultiplierLimitLow@CTCHeroExperience@@QBEMXZ
+006d6540	CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplierLimitHigh	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetMeleeStrikeAnimationSpeedMultiplierLimitHigh@CTCHeroExperience@@QBEMXZ
+006e7c40	std::_Rb_tree::find	STLport 4.6 std::_Rb_tree::find for map<long, long> (const); its caller CGameScriptInterface::GetTimer 0x006E7710, in this kit, has a PDB name and calls the container by it; in none of the three PDB files (raw search)
+006eab60	CCombatManager::RegisterSequence	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?RegisterSequence@CCombatManager@@AAEXP6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZVCCharString@@@Z
+006eba60	GetClosestAttackersToPos	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetClosestAttackersToPos@?A0x23d54357@@YIXABV?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@ABVC3DVector@@AAV?$list@PBVCThingCreatureBase@@V?$allocator@PBVCThingCreatureBase@@@std@@@3@2@Z
+006ec7d0	CDefendingCombatantInfo::CCombatWheel::AddRing	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?AddRing@CCombatWheel@CDefendingCombatantInfo@@QAEAAVCCombatRing@2@ABVCCombatTypeDef@@@Z
+006efc30	std::_Rb_tree::_M_erase	STLport 4.6 std::_Rb_tree::_M_erase for map<unsigned long, CombatDialogueManager::TSpeechGroupInfo>; the destructor of the map 0x006F2350 (FableWin.pdb, Ego_d.pdb), in this kit, ends in it; in none of the three PDB files (raw search)
+006f0a20	std::_Rb_tree::clear	STLport 4.6 std::_Rb_tree::clear for map<unsigned long, CombatDialogueManager::TSpeechGroupInfo>; the only tree with _M_erase 0x006EFC30; in none of the three PDB files (raw search)
+006f1410	std::__copy	STLport 4.6 std::__copy for CCountedPointer<CCombatSequenceBase>*; CCombatManager::DeregisterAttackingCombatant 0x006ED510, in this kit, uses the same copy for the sequences of an attacker; in none of the three PDB files (raw search)
+006f19a0	std::_Rb_tree::~_Rb_tree	STLport 4.6 std::_Rb_tree::~_Rb_tree for map<unsigned long, CombatDialogueManager::TSpeechGroupInfo>; the only tree with _M_erase 0x006EFC30; in none of the three PDB files (raw search)
+006f2350	std::map::~map	FableWin.pdb and Ego_d.pdb have ??1?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QAE@XZ
+0070d390	CAnimateThing::UpdateCombinationAnimList	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?UpdateCombinationAnimList@CAnimateThing@@AAEXAAV?$list@VCAnimSet@@V?$allocator@VCAnimSet@@@std@@@std@@ABVCAnimateThingUpdate@@@Z
+0071fac0	std::_Rb_tree::_M_find	STLport 4.6 std::_Rb_tree::_M_find for map<CCharString, pair<long, CDateAndTime> >; insert_unique 0x007204B0 of the same tree, in this kit; in none of the three PDB files (raw search)
+007203a0	std::_Rb_tree::_M_insert	STLport 4.6 std::_Rb_tree::_M_insert for map<CCharString, pair<long, CDateAndTime> >; insert_unique 0x007204B0, in this kit, calls it; in none of the three PDB files (raw search)
+00733690	CTCCombat::GetBlockingAnimationEntry	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetBlockingAnimationEntry@CTCCombat@@QBEABVCAnimationEntry@@XZ
+00733910	CTCCombat::GetComboMaxStage	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetComboMaxStage@CTCCombat@@ABEJXZ
+00733950	CTCCombat::HasAppropriateFollowingCombo	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?HasAppropriateFollowingCombo@CTCCombat@@QBE_NABVCAnimationEntry@@@Z
+00734570	CTCCombat::SetNextComboChainPos	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?SetNextComboChainPos@CTCCombat@@QAEXABVCCombatActionBase@@@Z
+00738d10	std::_Rb_tree::lower_bound	STLport 4.6 std::_Rb_tree::lower_bound for the combat abilities of CTCCombat; the tree of CTCCombat::TCombatAbilityList; in none of the three PDB files (raw search)
+00751b70	CTCLook::GetAnimationTurningSpeedMultiplier	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?GetAnimationTurningSpeedMultiplier@CTCLook@@QBEMXZ
+0098f0e0	CThreadedFile::SetObjectPriority	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z
+0098f370	CThreadedFile::WaitForObjectToFinish	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z
+0098fe70	std::_Rb_tree::_M_find	STLport 4.6 std::_Rb_tree::_M_find for the waiting objects of CThreadedFileManager; CThreadedFileManager::RemoveObjectFromPendingMap 0x0098E770, in this kit, calls it; a member template (the order); in none of the three PDB files (raw search)
+009902d0	std::_Rb_tree::find	STLport 4.6 std::_Rb_tree::find for map<unsigned long, CThreadedFileManager::CFileObject*>; CThreadedFileManager::WaitForObjectToFinish 0x0098F1E0, in this kit, calls it; a member template (the order); in none of the three PDB files (raw search)
+009cae40	NGameText::CGroupEntry::`scalar_deleting_destructor'	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ??_GCGroupEntry@NGameText@@UAEPAXI@Z
+009d5630	CBankFileAsyncData::ChangeLoadingPriority	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?ChangeLoadingPriority@CBankFileAsyncData@@QAEXW4EThreadedFilePriority@@@Z
+009e6270	std::__uninitialized_copy	STLport 4.6 std::__uninitialized_copy for pair<CCharString, CSymbolMap::CSymbolInfo>*; vector::reserve 0x009E72C0 (three PDBs), in this kit, calls it; in none of the three PDB files (raw search)
+009e72c0	std::vector::reserve	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?reserve@?$vector@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@V?$allocator@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@2@@std@@QAEXI@Z
+009e7c70	CArray::DeallocateUnusedMemory	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?DeallocateUnusedMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ
+00cfee30	NScript::CQ_AwakeningTheOracleScript::COracleTablet::RemoveCursedTablets	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?RemoveCursedTablets@COracleTablet@CQ_AwakeningTheOracleScript@NScript@@AAEXXZ
+00d3a9b0	NScript::CQ_FireHeartScript::CFH_Prisoner::MakeRoundStartComment	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
+00d3ace0	NScript::CQ_FireHeartScript::CFH_Prisoner::MakeComment	Ego_r.pdb and FableWin.pdb and Ego_d.pdb have ?MakeComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ
