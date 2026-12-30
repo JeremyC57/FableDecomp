@@ -1,0 +1,86 @@
+addr       parity           behav  name
+0057713f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057713f   RELOCATION_MATCH PASS   OnCreate
+005cd33f   RELOCATION_MATCH PASS   OnCreate
+00602e30   RELOCATION_MATCH PASS   OnCreate
+0072dc70   RELOCATION_MATCH PASS   OnCreate
+00923510   RELOCATION_MATCH PASS   MakeFood
+00967250   RELOCATION_MATCH PASS   IsServingPointValid
+00b18390   RELOCATION_MATCH PASS   ReadBinary
+00b21dd0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b21dd0   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b21dd0   RELOCATION_MATCH PASS   CSplineRandomOffsetData
+00b22b40   RELOCATION_MATCH PASS   ReadBinary
+00bc7f70   RELOCATION_MATCH PASS   Update
+00b20b60   RELOCATION_MATCH PASS   Copy
+
+WINS: 11
+  0057713f RELOCATION_MATCH CTCInventoryExperience::?OnCreate@CTCInventoryExperience@@UAEXXZ
+  005cd33f RELOCATION_MATCH CTCInventoryStats::?OnCreate@CTCInventoryStats@@UAEXXZ
+  00602e30 RELOCATION_MATCH CTCInventoryMap::?OnCreate@CTCInventoryMap@@UAEXXZ
+  0072dc70 RELOCATION_MATCH CTCInventoryMagic::?OnCreate@CTCInventoryMagic@@UAEXXZ
+  00923510 RELOCATION_MATCH CAIStateGroup_ServeFood::?MakeFood@CAIStateGroup_ServeFood@@IAEPAVCThingObject@@ABVC3DVector@@PAVCThing@@@Z
+  00967250 RELOCATION_MATCH CAIStateGroup_TavernServer::?IsServingPointValid@CAIStateGroup_TavernServer@@QAE_NXZ
+  00b18390 RELOCATION_MATCH NParticleEngine::CPSCAttractor::?ReadBinary@CPSCAttractor@NParticleEngine@@UAEXAAVCDataInputStream@@@Z
+  00b21dd0 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
+  00b22b40 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z
+  00bc7f70 RELOCATION_MATCH CEngineInternalPrimitiveLine::?Update@CEngineInternalPrimitiveLine@@UAEXABVCEnginePrimitive@@K@Z
+  00b20b60 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z
+addr       parity           behav  name
+0059c8f2   RELOCATION_MATCH PASS   OnCreate
+005f4a86   RELOCATION_MATCH PASS   OnCreate
+00640df0   RELOCATION_MATCH PASS   SetOverridden
+007b85f0   RELOCATION_MATCH PASS   SetFood
+009236c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ServeFood (engine/CAIStateGroup_ServeFood.h)
+009236c0   RELOCATION_MATCH PASS   Update
+0096cfc0   RELOCATION_MATCH PASS   OnReplace
+00b21630   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00b21630   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b21630   WARN RELOC_NAME: ?WriteBinary@CSplinePosParamData@NParticleEngine@@QAEXAAVCDataOutputStream@@@Z -> 00b20b10 labelled 'CSplinePosParamData::WriteToFile'
+00b21630   RELOCATION_MATCH PASS   WriteBinary
+00b22310   RELOCATION_MATCH PASS   InterpolateTo
+00b9d8e0   RELOCATION_MATCH PASS   Update
+00bcbc00   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveSpriteTrail (engine/CEngineInternalPrimitiveSpriteTrail.h)
+00bcbc00   RELOCATION_MATCH PASS   Update
+
+WINS: 10
+  0059c8f2 RELOCATION_MATCH CTCInventoryTrade::?OnCreate@CTCInventoryTrade@@UAEXXZ
+  005f4a86 RELOCATION_MATCH CTCInventoryAbilities::?OnCreate@CTCInventoryAbilities@@UAEXXZ
+  00640df0 RELOCATION_MATCH CTCLight::?SetOverridden@CTCLight@@QAEX_N@Z
+  007b85f0 RELOCATION_MATCH CTCTavernTable::?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z
+  009236c0 RELOCATION_MATCH CAIStateGroup_ServeFood::?Update@CAIStateGroup_ServeFood@@MAEXXZ
+  0096cfc0 RELOCATION_MATCH CAIStateGroup_EatAtTable::?OnReplace@CAIStateGroup_EatAtTable@@MAEXXZ
+  00b21630 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?WriteBinary@CPSCSplineBase@NParticleEngine@@UBEXAAVCDataOutputStream@@@Z
+  00b22310 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?InterpolateTo@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@M@Z
+  00b9d8e0 RELOCATION_MATCH CEngineInternalPrimitiveStaticMesh::?Update@CEngineInternalPrimitiveStaticMesh@@UAEXABVCEnginePrimitive@@K@Z
+  00bcbc00 RELOCATION_MATCH CEngineInternalPrimitiveSpriteTrail::?Update@CEngineInternalPrimitiveSpriteTrail@@UAEXABVCEnginePrimitive@@K@Z
+addr       parity           behav  name
+005c3057   RELOCATION_MATCH PASS   OnCreate
+005f66d9   RELOCATION_MATCH PASS   SetExpressionToButton
+00640e60   RELOCATION_MATCH PASS   SetLightDef
+008d5480   RELOCATION_MATCH PASS   FinishAction
+009239c0   RELOCATION_MATCH PASS   OnReplace
+00b18110   RELOCATION_MATCH PASS   DatabaseSerialise
+00b21a00   RELOCATION_MATCH PASS   CSplinePosParamData
+00b22530   RELOCATION_MATCH PASS   DatabaseCopy
+00bad670   RELOCATION_MATCH PASS   Update
+00bd8b30   RELOCATION_MATCH PASS   _M_copy
+
+WINS: 10
+  005c3057 RELOCATION_MATCH CTCInventoryWeapons::?OnCreate@CTCInventoryWeapons@@UAEXXZ
+  005f66d9 RELOCATION_MATCH CTCInventoryAbilities::?SetExpressionToButton@CTCInventoryAbilities@@QAEXJJ@Z
+  00640e60 RELOCATION_MATCH CTCLight::?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z
+  008d5480 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::?FinishAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ
+  009239c0 RELOCATION_MATCH CAIStateGroup_ServeFood::?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ
+  00b18110 RELOCATION_MATCH NParticleEngine::CPSCAttractor::?DatabaseSerialise@CPSCAttractor@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b21a00 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
+  00b22530 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?DatabaseCopy@CPSCSplineBase@NParticleEngine@@UAEXABVCPSCBase@2@@Z
+  00bad670 RELOCATION_MATCH CEngineInternalPrimitiveSprite::?Update@CEngineInternalPrimitiveSprite@@UAEXABVCEnginePrimitive@@K@Z
+  00bd8b30 RELOCATION_MATCH std::_Rb_tree::?_M_copy@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@PAU32@0@Z

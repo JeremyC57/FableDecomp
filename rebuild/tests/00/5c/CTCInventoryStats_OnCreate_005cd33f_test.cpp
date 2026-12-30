@@ -33,9 +33,9 @@ static void SetParts(char* thing, Part* parts, int n)
 {
     static Part copies[64][24]; static int calls; static unsigned long turn; int i, k = 0, left; turn = turn * 1103515245u + 12345u; left = !n || (turn >> 24) % 2 ? -1 : (int)((turn >> 16 & 0xFF) % n); ++calls; memset(thing + 0x20, 0, 36);
     if (left >= 0) {                                    // one component has its bit, but no entry in the map: Fable.exe reads the entry behind the last one then
-        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
+        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; copy[k + 1].Type = copy[k + 2].Type = 0x7FFFFFFF; copy[k + 1].Object = copy[k + 2].Object = thing; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
     }
-    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n;
+    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n + 2;
 }
 
 extern "C" void __fastcall Function(void* self);
@@ -49,7 +49,7 @@ extern "C" void __fastcall BaseOnCreate(void* self) { CHECK(self == g_inventory)
 #pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_class")
 #pragma comment(linker, "/alternatename:?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ=@GetScreens@4")
 #pragma comment(linker, "/alternatename:?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z=@RegisterScreen@12")
-#pragma comment(linker, "/alternatename:?SetPDef@CTCInventoryBase_Stats@@QAEXJ@Z=@SetPDef@12")
+#pragma comment(linker, "/alternatename:?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z=@SetPDef@12")
 #pragma comment(linker, "/alternatename:?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ=@BaseOnCreate@4")
 
 extern "C" bool __fastcall TestBit(const unsigned long* bits, void*, unsigned int bit) { return (bits[bit >> 5] >> (bit & 31)) & 1; }
@@ -58,7 +58,7 @@ extern "C" bool __fastcall TestBit(const unsigned long* bits, void*, unsigned in
 int main()
 {
     char stats[4], experience[4], other[4]; g_class[0] = g_gui;
-    for (int k = 0; k < 64; ++k) {
+    for (int round = 0; round < 32; ++round) for (int k = 0; k < 64; ++k) {
         int count = k >> 4 & 1; SetLookup(true, count); for (int i = 0; i < 0x118; i += 4) At<long>(g_def[0], 8 + i) = 1000 + i; g_wantDef = At<long>(g_def[0], 0x90); memset(g_inventory, 0x5A, sizeof g_inventory); At<void*>(g_inventory, 4) = g_thing; At<void*>(g_thing, 0x70) = g_base[0];
         Part p[5]; int n = 0; if (k & 32) { p[n].Type = 3; p[n++].Object = other; } if (k & 1) { p[n].Type = 4; p[n++].Object = stats; } if (k & 2) { p[n].Type = 5; p[n++].Object = other; } if (k & 4) { p[n].Type = 0x68; p[n++].Object = experience; } if (k & 8) { p[n].Type = 0x69; p[n++].Object = other; } SetParts(g_thing, p, n);
         char want[sizeof g_inventory]; memcpy(want, g_inventory, sizeof want); if (k & 4) At<void*>(want, 0x14C) = experience; if (k & 1) At<void*>(want, 0x150) = stats;

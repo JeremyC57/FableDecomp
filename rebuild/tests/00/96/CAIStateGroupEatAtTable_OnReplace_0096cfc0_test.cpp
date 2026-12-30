@@ -1,247 +1,78 @@
-// Behaviour test for 0096cfc0: src/0096cfc0.cpp copied verbatim, the declared callees stubbed below so calls and arguments
-// are observable. CAIStateGroup_EatAtTable::OnReplace
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CAIStateGroup_EatAtTable::OnReplace() -- drop modes 0x28, free the table seat (getting up when seated), drop/replace the carried tankard, then drop the sitting mode unless the get-up took it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0096CFC0, length 463 bytes.
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (interfaces 0x31 / 0xb8 / 0x46 / 0xba), CTCCreatureModeManager::RemoveMode
-//          @ 0x0073ABA0, GetPItem @ 0x00A01B50, seat-table IsSeatTaken @ 0x007B8570 (manifest "CTCInventoryBase::
-//          GetSelectedCategory" is propagated: a byte-vector at +0x34), FreeSeat @ 0x007B8AA0, SetOccupant @ 0x007B85F0
-//          (manifest "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated), CCharString @ 0x0099EBF0 / ~ @ 0x0099EAE0,
-//          GetUpFromSitting @ 0x0085FF10 (__fastcall), CTCCarrying::GetThingInPrimarySlot @ 0x006A1440 /
-//          RemoveThingFromPrimarySlot @ 0x006A1E00, CTCTavernTankard::ReplaceTankard @ 0x00947C30, CThing::Kill @ 0x004C9B80.
-// Layout: PDB CAIStateGroup_EatAtTable: Table +0x14 (CIntelligentPointer<CThing>), SeatIndex +0x1c, SeatActionPointIndex +0x20;
-//          no engine header, modelled locally.
-// Shape (LowerBound): the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation is defined in this TU (noinline),
-//   as retail compiled it in the caller's TU; with its body visible VC7.1 packs the lookup keys and temporaries as retail.
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);       // 0x0040F020
-};
-#pragma auto_inline(off)
-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation (a template member, compiled in the
-// caller's TU): binary search for the first entry whose type is not below the key read through the pointer.
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+// Behaviour test for 0x0096CFC0: CAIStateGroup_EatAtTable::OnReplace() -- the eating mode ends, the creature gets up, the seat is given back and what it holds goes: a tankard to its place, food for good
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+// Leaves a value where the next call has its first local: Fable.exe reads it before it has written it.
+static void __stdcall PrimeFirst(void*, void*) { } static void (__stdcall *g_prime)(void*, void*) = PrimeFirst;
+struct Part { long Type; void* Object; };
+static void SetParts(char* thing, Part* parts, int n)
 {
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
+    static Part copies[64][24]; static int calls; static unsigned long turn; int i, k = 0, left; turn = turn * 1103515245u + 12345u; left = !n || (turn >> 24) % 2 ? -1 : (int)((turn >> 16 & 0xFF) % n); ++calls; memset(thing + 0x20, 0, 36);
+    if (left >= 0) {                                    // one component has its bit, but no entry in the map: Fable.exe reads the entry behind the last one then
+        Part* copy = copies[calls % 64]; for (i = 0; i < n; ++i) if (i != left) copy[k++] = parts[i]; copy[k].Type = 0x7FFFFFFF; copy[k].Object = parts[left].Object; copy[k + 1].Type = copy[k + 2].Type = 0x7FFFFFFF; copy[k + 1].Object = copy[k + 2].Object = thing; for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); parts = copy; n = k;
     }
-    return it;
-}
-#pragma auto_inline(on)
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x45];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    void Kill(bool b);                          // 0x004C9B80
-    unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        if (it == map->last || interfaceType < it->type)
-            it = map->last;
-        return (T*)it->component;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-bool __fastcall GetUpFromSitting(CThing* creature, long movement, const CCharString* anim, CAIBrain* brain);   // 0x0085FF10
-class CTCCreatureModeManager { public:                 // interface 0x31
-    void RemoveMode(unsigned long mode);        // 0x0073ABA0
-};
-class CTCCarrying { public:                            // interface 0x46
-    CThing* GetThingInPrimarySlot();            // 0x006A1440
-    void RemoveThingFromPrimarySlot(bool b);    // 0x006A1E00
-};
-class CTCTavernTankard { public:                       // interface 0xba
-    void ReplaceTankard();                      // 0x00947C30
-};
-struct CTCSeatTable {                           // interface 0xb8
-    unsigned char _pad[0x10];
-    CThing** SeatUsers;                         // +0x10
-    bool IsSeatTaken(long seat);                // 0x007B8570
-    void FreeSeat(long seat, long actionPoint); // 0x007B8AA0
-    void SetOccupant(long seat, CThing* occupant);   // 0x007B85F0
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad[0x0c];
-    CThing* GetCreature() const { return PBrain->PCreature; }
-};
-struct CAIStateGroup_EatAtTable : CAIStateGroupBase {
-    CBaseIntelligentPointer Table;              // +0x14
-    long SeatIndex;                             // +0x1c
-    long SeatActionPointIndex;                  // +0x20
-    virtual void OnReplace();
-};
-
-void CAIStateGroup_EatAtTable::OnReplace()
-{
-    CTCCreatureModeManager* modes;
-    GetCreature()->GetInterface(&modes, 0x31);
-    modes->RemoveMode(0x28);
-    bool removeSitMode = true;
-    if (Table.GetPItem()) {
-        CTCSeatTable* table;
-        if (!Table.GetPItem()->GetInterface(&table, 0xb8))
-            return;
-        if (table->IsSeatTaken(SeatIndex)) {
-            bool gotUp;
-            {
-                CCharString anim("SIT_AT_TABLE_OUTOF");
-                gotUp = GetUpFromSitting(GetCreature(), 11, &anim, PBrain);
-            }
-            if (gotUp)
-                removeSitMode = false;
-        }
-        table->FreeSeat(SeatIndex, SeatActionPointIndex);
-        table->SeatUsers[SeatIndex] = 0;
-        CTCCarrying* carrying;
-        GetCreature()->GetInterface(&carrying, 0x46);
-        CThing* item = carrying->GetThingInPrimarySlot();
-        if (item && !(item->m_flags91 & 1)) {
-            carrying->RemoveThingFromPrimarySlot(false);
-            if (item->HasTC(0xba))
-                item->GetTC<CTCTavernTankard>(0xba)->ReplaceTankard();
-            else {
-                item->Kill(true);
-                table->SetOccupant(SeatIndex, 0);
-            }
-        }
-    }
-    if (removeSitMode)
-        modes->RemoveMode(11);
+    for (i = 0; i < n; ++i) At<unsigned long>(thing, 0x20 + (parts[i].Type >> 5) * 4) |= 1UL << (parts[i].Type & 31); At<Part*>(thing, 0x44) = parts; At<Part*>(thing, 0x48) = parts + n; At<Part*>(thing, 0x4C) = parts + n + 2;
 }
 
-// ---- stubs ----
-void CBaseIntelligentPointer::v00() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-CAIStateGroupBase::~CAIStateGroupBase() {}
-static int g_kills; static CThing* g_killed; static bool g_killFlag;
-void CThing::Kill(bool b) { ++g_kills; g_killed = this; g_killFlag = b; }
-static int g_strs; static const char* g_strText;
-CCharString::CCharString(const char* text, long length) { m_pData = (void*)text; ++g_strs; g_strText = text; }
-CCharString::~CCharString() { --g_strs; }
-static int g_getUp; static CThing* g_getUpWho; static long g_getUpMove; static const char* g_getUpAnim; static CAIBrain* g_getUpBrain; static bool g_getUpRet;
-static int g_getUpLive;
-bool __fastcall GetUpFromSitting(CThing* creature, long movement, const CCharString* anim, CAIBrain* brain)
-{ ++g_getUp; g_getUpWho = creature; g_getUpMove = movement; g_getUpAnim = (const char*)anim->m_pData; g_getUpBrain = brain; g_getUpLive = g_strs; return g_getUpRet; }
-static unsigned long g_removed[8]; static int g_nRemoved; static CTCCreatureModeManager* g_modesThis;
-void CTCCreatureModeManager::RemoveMode(unsigned long mode) { g_removed[g_nRemoved++ & 7] = mode; g_modesThis = this; }
-static CThing* g_primary; static int g_removePrimary; static bool g_removePrimaryFlag;
-CThing* CTCCarrying::GetThingInPrimarySlot() { return g_primary; }
-void CTCCarrying::RemoveThingFromPrimarySlot(bool b) { ++g_removePrimary; g_removePrimaryFlag = b; }
-static int g_replaced; static CTCTavernTankard* g_replacedThis;
-void CTCTavernTankard::ReplaceTankard() { ++g_replaced; g_replacedThis = this; }
-static bool g_taken; static long g_takenSeat;
-bool CTCSeatTable::IsSeatTaken(long seat) { g_takenSeat = seat; return g_taken; }
-static int g_freed; static long g_freeSeat, g_freeAp; static int g_freeLive;
-void CTCSeatTable::FreeSeat(long seat, long actionPoint) { ++g_freed; g_freeSeat = seat; g_freeAp = actionPoint; g_freeLive = g_strs; }
-static int g_occ; static long g_occSeat; static CThing* g_occWho;
-void CTCSeatTable::SetOccupant(long seat, CThing* occupant) { ++g_occ; g_occSeat = seat; g_occWho = occupant; }
-static void Reset()
-{
-    g_kills = 0; g_killed = 0; g_killFlag = false; g_strs = 0; g_strText = 0; g_getUp = 0; g_getUpWho = 0; g_getUpMove = 0; g_getUpAnim = 0;
-    g_getUpBrain = 0; g_getUpLive = 0; memset(g_removed, 0, sizeof g_removed); g_nRemoved = 0; g_modesThis = 0; g_removePrimary = 0;
-    g_removePrimaryFlag = true; g_replaced = 0; g_replacedThis = 0; g_takenSeat = -1; g_freed = 0; g_freeSeat = g_freeAp = -1; g_freeLive = -1;
-    g_occ = 0; g_occSeat = -1; g_occWho = (CThing*)1;
-}
-static void SetInterfaces(CThing* t, CInterfaceMap::SEntry* e, int n)
-{
-    memset(t->m_presentBits, 0, sizeof t->m_presentBits);
-    for (int i = 0; i < n; ++i) t->m_presentBits[e[i].type >> 5] |= 1UL << (e[i].type & 31);
-    t->m_interfaces.first = e; t->m_interfaces.last = e + n;
-}
+// The intelligent pointer: { table, object }. The number of living pointers is counted.
+struct Pointer { void* Table; void* Item; }; static int g_pointers;
+extern "C" void* __fastcall MakePointer(Pointer* self) { self->Table = 0; self->Item = 0; ++g_pointers; return self; }
+extern "C" void __fastcall FreePointer(Pointer* self) { CHECK(self->Table != 0); self->Item = (void*)1; --g_pointers; }
+extern "C" void __fastcall SetItem(Pointer* self, void*, void* item) { self->Item = item; }
+extern "C" void* __fastcall GetItem(Pointer* self) { return self->Item; }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@FreePointer@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+struct Text { const char* Chars; }; static int g_strings; static Text* g_text;      // one text lives at a time
+extern "C" void* __fastcall MakeString(Text* self, void*, const char* text, long length) { CHECK(length == -1); self->Chars = text; g_text = self; ++g_strings; return self; }
+extern "C" void __fastcall FreeString(Text* self) { CHECK(self == g_text); g_text = 0; --g_strings; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeString@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeString@4")
+static int Add(Part* parts, int n, long type, void* object) { parts[n].Type = type; parts[n].Object = object; return n + 1; }
+static char g_table[0x20], g_group[0x40], g_brain[0x40], g_creature[0x100], g_tableThing[0x100], g_other[4], g_modes[4], g_tankard[4]; static bool g_up; static long g_occupants[8];
+static char g_carrying[4], g_food[0x100]; static void* g_carried; static char* g_hand;
+extern "C" void* __fastcall GetPrimary(void* self) { CHECK(self == g_hand); Log("primary"); return g_carried; }
+extern "C" void* __fastcall RemovePrimary(void* self, void*, bool drop) { CHECK(self == g_hand && !drop); Log("take"); return g_carried; }
+extern "C" void __fastcall Kill(void* self, void*, long now) { CHECK(self == g_food && now == 1); Log("kill"); }
+#pragma comment(linker, "/alternatename:?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ=@GetPrimary@4")
+#pragma comment(linker, "/alternatename:?RemoveThingFromPrimarySlot@CTCCarrying@@QAEPAVCThing@@_N@Z=@RemovePrimary@12")
+#pragma comment(linker, "/alternatename:?Kill@CThing@@QAEX_N@Z=@Kill@12")
+extern "C" void __fastcall SetFood(void* self, void*, long seat, void* food) { CHECK(self == g_table && seat == 5 && food == 0); Log("nofood"); }
+#pragma comment(linker, "/alternatename:?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z=@SetFood@16")
+static bool g_state; extern "C" bool __fastcall GetSeatState(void* self, void*, long seat) { CHECK(self == g_table && seat == 5); Log("state"); return g_state; }
+#pragma comment(linker, "/alternatename:?GetSeatState@CTCTavernTable@@QAE_NJ@Z=@GetSeatState@12")
+extern "C" void __fastcall RemoveMode(void* self, void*, unsigned long mode) { CHECK(self == g_modes); char s[20]; sprintf(s, "mode%u", mode); Log(s); }
+extern "C" bool __fastcall GetUp(void* creature, long mode, Text* name, void* brain) { CHECK(creature == g_creature && mode == 11 && !strcmp(name->Chars, "SIT_AT_TABLE_OUTOF") && brain == g_brain); Log("up"); return g_up; }
+extern "C" void __fastcall FreeSeat(void* self, void*, long seat, long point) { CHECK(self == g_table && seat == 5 && point == 3 && g_occupants[5] == 105 && g_strings == 0); Log("free"); }
+extern "C" void __fastcall ReplaceTankard(void* self) { CHECK(self == g_tankard); Log("tankard"); }
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=?OnReplace@CAIStateGroup_EatAtTable@@MAEXXZ")
+#pragma comment(linker, "/alternatename:?RemoveMode@CTCCreatureModeManager@@QAEXK@Z=@RemoveMode@12")
+#pragma comment(linker, "/alternatename:?GetUpFromSitting@NCreatureMode@@YI_NAAVCThingCreatureBase@@JABVCCharString@@PAVCAIBrain@@@Z=@GetUp@16")
+#pragma comment(linker, "/alternatename:?FreeSeat@CTCTavernTable@@QAEXJJ@Z=@FreeSeat@16")
+#pragma comment(linker, "/alternatename:?ReplaceTankard@CTCTavernTankard@@QAEXXZ=@ReplaceTankard@4")
+
 int main()
 {
-    static CThing creature, tableThing, item; static CTCCreatureModeManager modes; static CTCCarrying carrying; static CTCSeatTable table;
-    static CTCTavernTankard tankard; static CThing* seatUsers[4];
-    CInterfaceMap::SEntry ce[] = { { 3, 0 }, { 0x31, (CTCBase*)&modes }, { 0x46, (CTCBase*)&carrying } }; SetInterfaces(&creature, ce, 3);
-    CInterfaceMap::SEntry te[] = { { 0xb8, (CTCBase*)&table } }; SetInterfaces(&tableThing, te, 1);
-    CInterfaceMap::SEntry ie[] = { { 0x10, 0 }, { 0xba, (CTCBase*)&tankard } }; SetInterfaces(&item, ie, 2);
-    table.SeatUsers = seatUsers;
-    CAIBrain brain; brain.PCreature = &creature;
-    CAIStateGroup_EatAtTable g; g.PBrain = &brain; g.Table.m_pItem = &tableThing; g.SeatIndex = 2; g.SeatActionPointIndex = 5;
-    // seated, gets up (the get-up takes the sitting mode); carried tankard replaced
-    Reset(); seatUsers[2] = &creature; g_taken = true; g_getUpRet = true; g_primary = &item;
-    g.OnReplace();
-    CHECK(g_nRemoved == 1 && g_removed[0] == 0x28 && g_modesThis == &modes);
-    CHECK(g_takenSeat == 2 && g_getUp == 1 && g_getUpWho == &creature && g_getUpMove == 11 && g_getUpBrain == &brain);
-    CHECK(g_getUpAnim && !strcmp(g_getUpAnim, "SIT_AT_TABLE_OUTOF") && g_getUpLive == 1 && g_freeLive == 0 && g_strs == 0);
-    CHECK(g_freed == 1 && g_freeSeat == 2 && g_freeAp == 5 && seatUsers[2] == 0);
-    CHECK(g_removePrimary == 1 && !g_removePrimaryFlag && g_replaced == 1 && g_replacedThis == &tankard && g_kills == 0 && g_occ == 0);
-    // seated but the get-up fails: sitting mode removed here; carried non-tankard killed and the seat occupant cleared
-    SetInterfaces(&item, ie, 1);
-    Reset(); g_getUpRet = false;
-    g.OnReplace();
-    CHECK(g_nRemoved == 2 && g_removed[0] == 0x28 && g_removed[1] == 11);
-    CHECK(g_kills == 1 && g_killed == &item && g_killFlag && g_occ == 1 && g_occSeat == 2 && g_occWho == 0 && g_replaced == 0);
-    // not seated: no get-up, sitting mode removed; dead item left alone
-    item.m_flags91 = 1;
-    Reset(); g_taken = false;
-    g.OnReplace();
-    CHECK(g_getUp == 0 && g_freed == 1 && g_nRemoved == 2 && g_removed[1] == 11 && g_removePrimary == 0 && g_kills == 0);
-    // nothing carried
-    item.m_flags91 = 0; Reset(); g_primary = 0;
-    g.OnReplace();
-    CHECK(g_removePrimary == 0 && g_nRemoved == 2);
-    // table without the seat interface: return right after the 0x28 removal
-    SetInterfaces(&tableThing, te, 0);
-    Reset();
-    g.OnReplace();
-    CHECK(g_nRemoved == 1 && g_removed[0] == 0x28 && g_freed == 0 && g_takenSeat == -1);
-    // no table: only the two mode removals
-    g.Table.m_pItem = 0; Reset();
-    g.OnReplace();
-    CHECK(g_nRemoved == 2 && g_removed[0] == 0x28 && g_removed[1] == 11 && g_freed == 0);
-    if (fails == 0) printf("0096cfc0_TEST PASS\n"); else printf("0096cfc0_TEST FAIL\n");
-    return fails;
+    At<void*>(g_brain, 0x18) = g_creature;
+    for (int k = 0; k < 3 * 4 * 4 * 4 * 32; ++k) {
+        int table = k % 3, hand = k / 3 % 4, near = k / 48 & 3, gone = k / 192 & 3, i; g_state = k / 12 & 1; g_up = (k / 24 & 1) != 0;      // table: none, a thing that is no table, a table; hand: empty, dead food, food, tankard
+        memset(g_creature, 0, sizeof g_creature); memset(g_tableThing, 0, sizeof g_tableThing); memset(g_food, 0, sizeof g_food); g_food[0x91] = hand == 1 ? 3 : 6; g_carried = hand ? g_food : 0;
+        Part a[10], b[4], c[4]; int n = 0; if (!(near & 2)) n = Add(a, n, 0x22, g_other); if (near & 1) n = Add(a, n, 0x30, g_other); if (gone != 1) n = Add(a, n, 0x31, g_modes); if (near & 2) n = Add(a, n, 0x34, g_other); n = Add(a, n, 0x42, g_other); if (near & 1) n = Add(a, n, 0x45, g_other); if (gone != 2) n = Add(a, n, 0x46, g_carrying); if (near & 2) n = Add(a, n, 0x47, g_other); SetParts(g_creature, a, n);
+        n = 0; if (near & 1) n = Add(b, n, 0xA2, g_other); if (table == 2) n = Add(b, n, 0xB8, g_table); if (near & 2) n = Add(b, n, 0xBA, g_other); SetParts(g_tableThing, b, n);
+        n = 0; if (near & 1) n = Add(c, n, 0xA2, g_other); if (hand == 3) n = Add(c, n, 0xBA, g_tankard); if (near & 2) n = Add(c, n, 0xBC, g_other); SetParts(g_food, c, n);
+        for (i = 0; i < 8; ++i) g_occupants[i] = 100 + i; memset(g_table, 0x5A, sizeof g_table); At<void*>(g_table, 0x10) = g_occupants;
+        memset(g_group, 0x5A, sizeof g_group); At<void*>(g_group, 4) = g_brain; At<void*>(g_group, 0x18) = table ? g_tableThing : 0; At<long>(g_group, 0x1C) = 5; At<long>(g_group, 0x20) = 3; char before[sizeof g_group]; memcpy(before, g_group, sizeof before);
+        char want[200] = "mode40 "; if (table == 0) strcat(want, "mode11 "); if (table == 2) { strcat(want, g_state ? "state up free primary " : "state free primary "); if (hand >= 2) strcat(want, hand == 3 ? "take tankard " : "take kill nofood "); if (!g_state || !g_up) strcat(want, "mode11 "); }
+        g_hand = gone == 2 ? g_modes : g_carrying; g_prime(gone == 1 ? g_modes : g_other, gone == 1 ? g_modes : g_other); Function(g_group);        // gone: a component that is not there leaves its pointer as it was; both pointers have the same place
+ EXPECT(want); CHECK(!memcmp(before, g_group, sizeof before) && g_strings == 0); for (i = 0; i < 8; ++i) CHECK(g_occupants[i] == (table == 2 && i == 5 ? 0 : 100 + i));
+    }
+    printf(g_fails ? "0096cfc0_TEST FAIL\n" : "0096cfc0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

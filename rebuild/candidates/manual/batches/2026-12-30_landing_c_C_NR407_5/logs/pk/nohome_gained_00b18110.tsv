@@ -1,0 +1,13 @@
+??$Transfer@K@CPersistContext@@QAEXPBDAAK@Z
+??0?$CPersistTraits@J@@QAE@XZ
+??0?$CPersistTraits@K@@QAE@XZ
+??0?$CPersistTraits@M@@QAE@XZ
+??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+??0?$CPersistTraits@_N@@QAE@XZ
+??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+??A?$CArray@VC3DVector@@@@QAEAAVC3DVector@@I@Z
+?GetLength@?$CBasicString@D@@QBEKXZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXI@Z
+?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ

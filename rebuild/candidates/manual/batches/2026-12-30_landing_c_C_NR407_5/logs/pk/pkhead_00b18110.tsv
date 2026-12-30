@@ -1,0 +1,8 @@
+# leaf ?DatabaseSerialise@CPSCAttractor@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	static	32	-	n	n	?EmptyCCharString@@YA?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?GetCRC@@YAKABVCCharString@@@Z
+EQ	EQ	004aef50	b,c	pickany	22	22	n	n	?IsSaving@CPersistContext@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CVector3D@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACVector3D@@QAEAAVC3DVector@@K@Z

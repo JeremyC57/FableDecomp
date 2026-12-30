@@ -1,0 +1,28 @@
+moves 25 expected 25
+
+MOVE	00593139	split_unknown	->	agree_std	1	?erase@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAU?$pair@JJ@2@PAU32@@Z
+MOVE	005947b6	split_fixable	->	agree_pdb	1	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z
+MOVE	005bdb4d	split_fixable	->	agree_pdb	1	?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z
+MOVE	005f7fdf	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEPAU?$pair@JJ@std@@ABJ@Z
+MOVE	005f9eea	standin	->	agree_pdb	1	?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z
+MOVE	00641eb0	split_fixable	->	agree_pdb	1	?Reset@?$CCountedPointer@VCLightInfo@CTCLight@@@@QAEXPAVCLightInfo@CTCLight@@@Z
+MOVE	006f0810	split_pdb_multi	->	split_fixable	2	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+MOVE	0075b8d0	split_pdb_multi	->	agree_pdb	1	??4?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAV01@ABV01@@Z
+MOVE	0075c040	split_unknown	->	agree_std	1	?resize@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXIABVC3DVector@@@Z
+MOVE	0075f6a0	-	->	agree_pdb	1	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z
+MOVE	00764e90	standin	->	agree_descriptive	1	??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+MOVE	007b8570	split_unknown	->	agree_pdb	1	?GetSeatState@CTCTavernTable@@QAE_NJ@Z
+MOVE	007b85f0	split_unknown	->	agree_pdb	1	?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z
+MOVE	00923510	split_unknown	->	agree_pdb	1	?MakeFood@CAIStateGroup_ServeFood@@IAEPAVCThingObject@@ABVC3DVector@@PAVCThing@@@Z
+MOVE	00967250	split_fixable	->	agree_pdb	1	?IsServingPointValid@CAIStateGroup_TavernServer@@QAE_NXZ
+MOVE	00b15bb0	-	->	agree_pdb	1	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z
+MOVE	00b20b60	split_unknown	->	agree_pdb	1	?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z
+MOVE	00b21a00	split_unknown	->	agree_pdb	1	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
+MOVE	00b21dd0	split_fixable	->	agree_pdb	1	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
+MOVE	00b8fd40	split_fixable	->	agree_pdb	1	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveBase@@IAEXM@Z
+MOVE	00bcbf20	split_unknown	->	agree_std	1	?erase@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEPAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@PAV34@0@Z
+MOVE	00bcc080	split_unknown	->	agree_std	1	?_M_fill_insert@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEXPAVCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@IABV34@@Z
+MOVE	00bcc3b0	split_fixable	->	agree_pdb	1	?resize@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEXI@Z
+MOVE	00bcd8f0	split_unknown	->	agree_descriptive	1	??$fill@PAV?$CArray@VC3DVector@@@@V1@@std@@YIXPAV?$CArray@VC3DVector@@@@0ABV1@@Z
+MOVE	0125a858	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

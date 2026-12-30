@@ -1,250 +1,98 @@
-// Behaviour test for 00b22b40: final.cpp copied verbatim (CRT names wrapped and 32-bit `long` under g++; build with
-// `g++ -fpermissive`), every declared callee stubbed below so the stream reads, allocations and the rebuilt spline are
-// observable. NParticleEngine::CPSCSplineBase::ReadBinary(CDataInputStream&)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static void* CopyBytes(void* d, const void* s, unsigned int n) { return std::memcpy(d, s, n); }
-#ifndef _MSC_VER
-#include <stdint.h>
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
-#define __int64 int64_t
-extern "C" void* fable_memcpy(void* d, const void* s, unsigned int n) { return CopyBytes(d, s, n); }
-#define memcpy fable_memcpy
-#define long int
-#endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NParticleEngine::CPSCSplineBase::ReadBinary(CDataInputStream& in) -- load a spline component: the control-point count and points into the cardinal spline, then the optional random-offset data and the optional position-parameter data (each re-created bound to the spline and read by itself, or left released)
-// Leaf: ReadBinary
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B22B40, 594 bytes, `ret 4` (virtual).
-// Callees: CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0 (slow path of the inlined Read) / Read3DVector 0x009950F0,
-//   CArray<C3DVector>(unsigned long) 0x007C2AB0 / operator= 0x0075B8D0, operator new 0x00BFEA1A, free 0x00BFEA14,
-//   operator delete 0x00BFE9BC, CSplineRandomOffsetData(CCardinalSpline*) 0x00B21DD0 / ReadBinary 0x00B22100,
-//   CSplinePosParamData::ReadBinary 0x00B21C90 (its constructor is inline here), CArray<unsigned long>::resize 0x00464931,
-//   CCountedPointer<..>::Reset(T*) 0x00B23240 / 0x00B23170.
-// Layout: the landed CPSCSplineBase::DatabaseCopy 0x00B22530 / WriteBinary 0x00B21630 models: Spline +0x10,
-//   SplineRandomOffsetData +0x24, SplinePosParamData +0x2c; CDataInputStream is the landed 0x00B16F60 model.
-// Shape: the inverse of WriteBinary; the CSplinePosParamData constructor is the landed 0x00B21A00 body, inline in this TU.
-// Prologue (what puts `this` in edi at the entry with the spill to [esp+10h], as retail): the point loop counts DOWN
-//   (`for (unsigned long i = count; i != 0; --i, ++point)`); the up-counting loop compiles to the same `dec ebp` loop
-//   but spills `this` straight from ecx and pushes edi later (592 vs 594).
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
-void* __cdecl operator new(unsigned int size);         // 0x00BFEA1A
-void __cdecl operator delete(void* p);                 // 0x00BFE9BC
+// Behaviour test for 0x00B22B40: CPSCSplineBase::ReadBinary(stream) -- count and points of the spline, then the offsets and the parameters behind a flag each
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <setjmp.h>
+#include <malloc.h>
+// The blocks of the heap that are in use, and a heap that is not clean where new blocks come from.
+static int Used() { _HEAPINFO at; at._pentry = 0; int n = 0; while (_heapwalk(&at) == _HEAPOK) n += at._useflag == _USEDENTRY; return n; }
+static void Soil() { void* place[24]; int i; for (i = 0; i < 24; ++i) place[i] = memset(malloc(12 + i * 12), 0x5A, 12 + i * 12); for (i = 0; i < 24; ++i) free(place[i]); }
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Point { float X, Y, Z; }; struct Points { Point* First; Point* Last; Point* End; };
+struct Spline { Points Control; float Tension; bool Connected; char Rest[3]; };
+static void Make(Points& points, int count, int room, float value) { points.First = count + room ? (Point*)malloc((count + room) * sizeof(Point)) : 0; points.Last = points.First + count; points.End = points.Last + room; for (int i = 0; i < count; ++i) { points.First[i].X = value + i; points.First[i].Y = value + i + 0.25f; points.First[i].Z = value + i + 0.5f; } }
+static bool Holds(const Points& points, int count, float value) { if (points.Last - points.First != count) return false; for (int i = 0; i < count; ++i) if (points.First[i].X != value + i || points.First[i].Y != value + i + 0.25f || points.First[i].Z != value + i + 0.5f) return false; return true; }
+// The object: spline at +0x10, counted pointers to the random offsets (+0x24) and to the position parameters (+0x2C).
+#include <new>
+static void* g_new[4]; static int g_news; void* __cdecl operator new(size_t size) { CHECK(size == 0x48 || size == 0x18 || size == 0xC); Log(size == 0x48 ? "new48" : size == 0x18 ? "new18" : "new12"); return g_new[g_news++] = memset(malloc(size), 0x5A, size); }
+struct Block { long Count; void* Delete; void* Data; }; static Block g_block[2]; static char g_mine[0x34], g_other[0x34]; static char g_data[2][0x48], g_from[2][0x48];
+void __cdecl operator delete(void* block) { CHECK(block == &g_block[0] || block == &g_block[1]); Log(block == &g_block[0] ? "delete0" : "delete1"); }
+static void __fastcall DeleteData(void* data) { CHECK(data == g_data[0] || data == g_data[1]); Log(data == g_data[0] ? "gone0" : "gone1"); }
+// vector<C3DVector>(count): count points with 0 in them.
+extern "C" Points* __fastcall MakePoints(Points* self, void*, unsigned int count) { self->First = count ? (Point*)malloc(count * sizeof(Point)) : 0; self->Last = self->End = self->First + count; if (count) memset(self->First, 0, count * sizeof(Point)); return self; }
+#pragma comment(linker, "/alternatename:??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@I@Z=@MakePoints@12")
+// A new count block: one holder and the object.
+static bool Counted(int offset, bool there) { Block* block = At<Block*>(g_mine, offset + 4); return there ? block && block->Count == 1 && block->Delete && block->Data == At<void*>(g_mine, offset) : block == 0; }
+static void Hold(int which, long holders) { g_block[which].Count = holders; g_block[which].Delete = (void*)DeleteData; g_block[which].Data = g_data[which]; At<void*>(g_mine, 0x24 + which * 8) = holders ? g_data[which] : 0; At<void*>(g_mine, 0x28 + which * 8) = holders ? &g_block[which] : 0; }
+extern "C" void* __fastcall MakeOffsets(void* self, void*, void* spline) { CHECK(self == g_new[g_news - 1] && spline == g_mine + 0x10); Log("make0"); return self; }
+#pragma comment(linker, "/alternatename:??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z=@MakeOffsets@12")
+// The stream: position +4, current source +0xC, bytes left in the chunk +0x14. What does not fit into the chunk goes through the other reader.
+static unsigned char g_bytes[256]; static char g_stream[0x18]; static int g_over; static int g_vectors; static long g_start; static jmp_buf g_stop; static bool g_stops;
+extern "C" void __fastcall ReadOver(void* self, void*, unsigned char* to, long size) { CHECK(self == g_stream && At<long>(g_stream, 0x14) < size); memcpy(to, g_bytes + (At<long>(g_stream, 4) - g_start), size); At<long>(g_stream, 4) += size; At<unsigned char*>(g_stream, 0xC) = g_bytes + (At<long>(g_stream, 4) - g_start); At<long>(g_stream, 0x14) = g_over; }
+extern "C" Point* __fastcall Read3D(void* self, void*, Point* out) { if (g_stops) longjmp(g_stop, 1); CHECK(self == g_stream); out->X = 30.0f + g_vectors; out->Y = 30.25f + g_vectors; out->Z = 30.5f + g_vectors; ++g_vectors; return out; }
+static void Open(int left, int next, long start = 0) { At<long>(g_stream, 4) = g_start = start; At<long>(g_stream, 8) = 0x100; At<unsigned char*>(g_stream, 0xC) = g_bytes; At<long>(g_stream, 0x14) = left; g_over = next; g_vectors = 0; }
+#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@ReadOver@16")
+#pragma comment(linker, "/alternatename:?Read3DVector@CDataInputStream@@QAE?AVC3DVector@@XZ=@Read3D@12")
+struct Words { unsigned long* First; unsigned long* Last; unsigned long* End; };
+extern "C" void __fastcall ResizeWords(Words* self, void*, unsigned int count, const unsigned long* value) { CHECK(self->First == 0 && self->Last == 0 && self->End == 0 && *value == 0); static unsigned long store[24]; self->First = store; self->Last = self->End = store + count; Log("words"); }
+#pragma comment(linker, "/alternatename:?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z=@ResizeWords@16")
+extern "C" void __fastcall ReadOffsets(void* self, void*, void* in) { CHECK(self == g_new[0] && self == At<void*>(g_mine, 0x24) && in == g_stream); Log("read0"); }
+extern "C" void __fastcall ReadParams(void* self, void*, void* in) { CHECK(self == g_new[g_news - 2] && self == At<void*>(g_mine, 0x2C) && in == g_stream && At<void*>(self, 4) == g_mine + 0x10 && At<Words>(self, 0xC).Last - At<Words>(self, 0xC).First == At<Points>(g_mine, 0x10).Last - At<Points>(g_mine, 0x10).First); Log("read1"); }
+#pragma comment(linker, "/alternatename:?ReadBinary@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z=@ReadOffsets@12")
+#pragma comment(linker, "/alternatename:?ReadBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z=@ReadParams@12")
+extern "C" void __fastcall Function(void* self, void*, void* in);
+#pragma comment(linker, "/alternatename:@Function@12=?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z")
+
 class C3DVector { public: float X, Y, Z; };
-template <class T> class CArray { public:                     // STLport vector<T> (12 bytes in retail)
-    T* m_begin; T* m_end; T* m_capacity;
-    CArray() : m_begin(0), m_end(0), m_capacity(0) {}
-    explicit CArray(unsigned long n);                  // 0x007C2AB0 (T = C3DVector)
-    ~CArray() { if (m_begin) free(m_begin); }
-    long Size() const { return (long)(m_end - m_begin); }
-    T& operator[](unsigned long i) { return m_begin[i]; }
-    CArray& operator=(const CArray& other);            // 0x0075B8D0 (T = C3DVector)
-    void resize(unsigned long newSize, const T& value);   // 0x00464931 (T = unsigned long)
-};
-class CDataInputStream { public:
-    virtual void v0();
-    unsigned long StreamPos;                                           // +0x04
-    long StreamSize;                                                   // +0x08
-    const unsigned char* CurrentSourcePtr;                             // +0x0c
-    unsigned long SourceChunkStreamPos;                                // +0x10
-    long SourceChunkBytesRemaining;                                    // +0x14
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
-    C3DVector Read3DVector();                                          // 0x009950F0
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 p) { return p >= 0 && p <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* dst, long size)
-    {
-        __int64 np = (__int64)(StreamPos + size);
-        if (!IsValidPosition(np))
-            return;
-        if (SourceChunkBytesRemaining >= size) {
-            memcpy(dst, CurrentSourcePtr, size);
-            CurrentSourcePtr += size;
-            SourceChunkBytesRemaining -= size;
-            StreamPos += size;
-        } else
-            ReadWithSrcChunkOverflow((unsigned char*)dst, size);
-    }
-    FABLE_FORCEINLINE unsigned char ReadUByte() { unsigned char value; Read(&value, 1); return value; }
-    FABLE_FORCEINLINE unsigned long ReadULong() { unsigned long value; Read(&value, 4); return value; }
-};
-class CCardinalSpline { public:
-    CArray<C3DVector> ControlPoints;                   // +0x00
-    float             Tension;                         // +0x0c
-    bool              EndPointsConnected;              // +0x10
-};
-struct SCountBlock {
-    long  m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-template <class T> class CCountedPointer { public:
-    T*           Data;
-    SCountBlock* Info;
-    void Reset(T* object);                             // 0x00B23240 / 0x00B23170
-    T* operator->() const { return Data; }
-    void Clear()
-    {
-        if (Info) {
-            --Info->m_references;
-            if (Info->m_references == 0) {
-                Info->m_pfnDestroy(Info->m_pObject);
-                operator delete(Info);
-            }
-        }
-        Info = 0;
-        Data = 0;
-    }
-};
-namespace NParticleEngine {
-class CParticleSystem;
-class CPSCBase { public:
-    virtual void v00();
-    CParticleSystem* ParticleSystem;                   // +0x04
-    bool UpdateStarted : 1;                            // +0x08
-    bool Initialised : 1;
-};
-class CPSCSplineBase : public CPSCBase { public:
-    class CSplineRandomOffsetData { public:                   // 0x48 bytes
-        unsigned char _body[0x48];
-        CSplineRandomOffsetData(CCardinalSpline* initialSpline);   // 0x00B21DD0
-        void ReadBinary(CDataInputStream& in);                     // 0x00B22100
-    };
-    class CSplinePosParamData { public:                       // 0x18 bytes
-        CParticleSystem*      PParentParticleSystem;   // +0x00
-        CCardinalSpline*      Spline;                  // +0x04
-        bool                  MaintainSplineShape;     // +0x08
-        CArray<unsigned long> SplinePosParam;          // +0x0c
-        CSplinePosParamData(CCardinalSpline* spline)   // the landed 0x00B21A00 body
-            : Spline(spline)
-        {
-            unsigned long count = Spline->ControlPoints.Size();
-            SplinePosParam.resize(count, 0);
-        }
-        void ReadBinary(CDataInputStream& in);         // 0x00B21C90
-    };
-    float                                    SplineAnimSpeed;          // +0x0c
-    CCardinalSpline                          Spline;                   // +0x10
-    CCountedPointer<CSplineRandomOffsetData> SplineRandomOffsetData;   // +0x24
-    CCountedPointer<CSplinePosParamData>     SplinePosParamData;       // +0x2c
-    void ReadBinary(CDataInputStream& in);
-};
-
-void CPSCSplineBase::ReadBinary(CDataInputStream& in)
-{
-    unsigned long count = in.ReadULong();
-    CArray<C3DVector> points(count);
-    if (count > 0) {
-        C3DVector* point = points.m_begin;
-        for (unsigned long i = count; i != 0; --i, ++point)
-            *point = in.Read3DVector();
-    }
-    Spline.ControlPoints = points;
-
-    SplineRandomOffsetData.Clear();
-    unsigned char hasRandomOffset = in.ReadUByte();
-    if (hasRandomOffset) {
-        SplineRandomOffsetData.Reset(new CSplineRandomOffsetData(&Spline));
-        SplineRandomOffsetData->ReadBinary(in);
-    }
-
-    SplinePosParamData.Clear();
-    unsigned char hasPosParam = in.ReadUByte();
-    if (hasPosParam) {
-        SplinePosParamData.Reset(new CSplinePosParamData(&Spline));
-        SplinePosParamData->ReadBinary(in);
-    }
-}
-}
-
-// ---- stubs ----
-using namespace NParticleEngine;
-static int g_news, g_deletes, g_overflowReads, g_randomCtor, g_randomRead, g_posRead, g_destroys;
-static CCardinalSpline* g_randomSpline; static CDataInputStream* g_randomReadStream; static CDataInputStream* g_posReadStream;
-void* __cdecl operator new(unsigned int size) { ++g_news; return std::malloc(size); }
-void __cdecl operator delete(void* p) { ++g_deletes; std::free(p); }
-void CDataInputStream::v0() { }
-struct CTestStream : CDataInputStream { const unsigned char* Source; };
-void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* buffer, long size)
-{
-    ++g_overflowReads; const unsigned char* src = ((CTestStream*)this)->Source + StreamPos;
-    CopyBytes(buffer, src, size); StreamPos += size; CurrentSourcePtr = src + size; SourceChunkBytesRemaining = StreamSize - (long)StreamPos;
-}
-C3DVector CDataInputStream::Read3DVector() { C3DVector v; Read(&v, 12); return v; }
-template <class T> CArray<T>::CArray(unsigned long n) { m_begin = n ? (T*)std::malloc(n * sizeof(T)) : 0; m_end = m_begin + n; m_capacity = m_end; }
-template <class T> CArray<T>& CArray<T>::operator=(const CArray<T>& other)
-{
-    unsigned long n = (unsigned long)other.Size(); if (m_begin) std::free(m_begin);
-    m_begin = n ? (T*)std::malloc(n * sizeof(T)) : 0; for (unsigned long i = 0; i < n; ++i) m_begin[i] = other.m_begin[i]; m_end = m_begin + n; m_capacity = m_end; return *this;
-}
-template <class T> void CArray<T>::resize(unsigned long newSize, const T& value)
-{
-    T* block = newSize ? (T*)std::malloc(newSize * sizeof(T)) : 0; for (unsigned long i = 0; i < newSize; ++i) block[i] = value;
-    if (m_begin) std::free(m_begin); m_begin = block; m_end = block + newSize; m_capacity = m_end;
-}
-template <class T> static void __fastcall DestroyCounted(void* p) { ++g_destroys; delete (T*)p; }
-template <class T> void CCountedPointer<T>::Reset(T* object)
-{
-    Clear(); Info = (SCountBlock*)operator new(sizeof(SCountBlock)); Info->m_references = 1; Info->m_pfnDestroy = &DestroyCounted<T>; Info->m_pObject = object; Data = object;
-}
-CPSCSplineBase::CSplineRandomOffsetData::CSplineRandomOffsetData(CCardinalSpline* initialSpline) { ++g_randomCtor; g_randomSpline = initialSpline; std::memset(_body, 0, sizeof(_body)); }
-void CPSCSplineBase::CSplineRandomOffsetData::ReadBinary(CDataInputStream& in) { ++g_randomRead; g_randomReadStream = &in; unsigned long v; in.Read(&v, 4); _body[0] = (unsigned char)v; }
-void CPSCSplineBase::CSplinePosParamData::ReadBinary(CDataInputStream& in) { ++g_posRead; g_posReadStream = &in; unsigned long v; in.Read(&v, 4); if (SplinePosParam.Size() > 0) SplinePosParam[0] = v; }
-void CPSCBase::v00() { }
-static void PutLong(unsigned char* p, unsigned long v) { CopyBytes(p, &v, 4); }
-static void PutFloat(unsigned char* p, float v) { CopyBytes(p, &v, 4); }
-struct Fixture {
-    CPSCSplineBase spline; CTestStream stream; unsigned char data[128]; long length;
-    Fixture()
-    {
-        std::memset(&spline, 0, sizeof(spline)); std::memset(&stream, 0, sizeof(stream)); std::memset(data, 0, sizeof(data)); length = 0;
-        g_news = g_deletes = g_overflowReads = g_randomCtor = g_randomRead = g_posRead = g_destroys = 0; g_randomSpline = 0; g_randomReadStream = g_posReadStream = 0;
-    }
-    void Begin(long chunkBytes) { stream.Source = data; stream.StreamPos = 0; stream.StreamSize = length; stream.CurrentSourcePtr = data; stream.SourceChunkStreamPos = 0; stream.SourceChunkBytesRemaining = chunkBytes < 0 ? length : chunkBytes; }
-    void Add(unsigned long v) { PutLong(data + length, v); length += 4; }
-    void AddByte(unsigned char v) { data[length++] = v; }
-    void AddPoint(float x, float y, float z) { PutFloat(data + length, x); PutFloat(data + length + 4, y); PutFloat(data + length + 8, z); length += 12; }
-    ~Fixture() { spline.SplineRandomOffsetData.Clear(); spline.SplinePosParamData.Clear(); if (spline.Spline.ControlPoints.m_begin) std::free(spline.Spline.ControlPoints.m_begin); spline.Spline.ControlPoints.m_begin = 0; }
-};
+namespace std { template<class T> class allocator; template<class T, class A> class vector { protected: template<class I> T* _M_allocate_and_copy(unsigned int count, I first, I last); };
+template<> template<> C3DVector* vector<C3DVector, allocator<C3DVector> >::_M_allocate_and_copy<const C3DVector*>(unsigned int count, const C3DVector* first, const C3DVector* last) { C3DVector* place = count ? (C3DVector*)malloc(count * sizeof(C3DVector)) : 0; if (first != last) memcpy(place, first, (char*)last - (char*)first); return place; } }
+extern "C" void Unexpected() { printf("unexpected call\n"); exit(1); }
+#pragma comment(linker, "/alternatename:?TransferObjectLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferObjectSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableComponentGenericType@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?DatabaseSerialise@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?DatabaseSerialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@VC3DVector@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferOut@?$CPersistContext_TransferableComponent@VC3DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?CheckCRC@CPersistContext@@IAEXPBD@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?NullChar@CCharString@@1DB=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferOut@?$CPersistContext_TransferableComponent@M@@EAEXAAVCPersistContext@@AAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferOut@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferIn@?$CPersistContext_TransferableComponent@_N@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?TransferOut@?$CPersistContext_TransferableComponent@J@@EAEXAAVCPersistContext@@AAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?WriteEBOOL@CDataOutputStream@@QAEX_N@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?WriteFloat@CDataOutputStream@@QAEXM@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?WriteSLONG@CDataOutputStream@@QAEXJ@Z=_Unexpected")
+namespace std { template<class I, class S, class T> I __fastcall uninitialized_fill_n(I first, S count, const T& value); template<> C3DVector* __fastcall uninitialized_fill_n<C3DVector*, unsigned int, C3DVector>(C3DVector*, unsigned int, const C3DVector&) { Unexpected(); return 0; } }
 int main()
 {
-    {   // two points, both optional blocks present, whole stream in one chunk
-        Fixture f; f.Add(2); f.AddPoint(1.0f, 2.0f, 3.0f); f.AddPoint(-4.0f, 5.5f, 6.25f); f.AddByte(1); f.Add(0x11223344); f.AddByte(1); f.Add(0x55667788); f.Begin(-1);
-        f.spline.ReadBinary(f.stream);
-        CHECK(f.spline.Spline.ControlPoints.Size() == 2 && f.spline.Spline.ControlPoints[0].X == 1.0f && f.spline.Spline.ControlPoints[0].Z == 3.0f && f.spline.Spline.ControlPoints[1].X == -4.0f && f.spline.Spline.ControlPoints[1].Y == 5.5f);
-        CHECK(g_randomCtor == 1 && g_randomSpline == &f.spline.Spline && g_randomRead == 1 && g_randomReadStream == &f.stream);
-        CHECK(f.spline.SplineRandomOffsetData.Data != 0 && f.spline.SplineRandomOffsetData.Info != 0 && f.spline.SplineRandomOffsetData.Info->m_references == 1 && f.spline.SplineRandomOffsetData.Data->_body[0] == 0x44);
-        CHECK(g_posRead == 1 && g_posReadStream == &f.stream && f.spline.SplinePosParamData.Data != 0);
-        CPSCSplineBase::CSplinePosParamData* pos = f.spline.SplinePosParamData.Data;
-        CHECK(pos->Spline == &f.spline.Spline && pos->SplinePosParam.Size() == 2 && pos->SplinePosParam[0] == 0x55667788 && pos->SplinePosParam[1] == 0);
-        CHECK(f.stream.StreamPos == (unsigned long)f.length && g_overflowReads == 0 && g_destroys == 0);
+    int used[4]; for (int turn = 0; turn < 4; used[turn++] = Used()) for (int k = 0; k < 3 * 3 * 4 * 3 * 8; ++k) {        // the turns are alike, so a block that is lost in each shows in the count
+        int has0 = k % 3, has1 = k / 3 % 3, count = k / 36 % 3 * 5, left = k / 108; bool flag0 = (k / 9 & 1) != 0, flag1 = (k / 18 & 1) != 0; g_news = 0; Open(left, k & 1 ? 0 : 9);      // has: nothing, the last holder, one of two
+        memset(g_bytes, 0xEE, sizeof g_bytes); *(long*)g_bytes = count; g_bytes[4] = flag0 ? 3 : 0; g_bytes[5] = flag1; memset(g_mine, 0x5A, sizeof g_mine); Hold(0, has0); Hold(1, has1); Make(At<Points>(g_mine, 0x10), 1, 0, 10);
+        char want[300] = ""; if (has0 == 1) strcat(want, "gone0 delete0 "); if (flag0) strcat(want, "new48 make0 new12 read0 "); if (has1 == 1) strcat(want, "gone1 delete1 "); if (flag1) strcat(want, "new18 words new12 read1 ");
+        Function(g_mine, 0, g_stream); EXPECT(want); CHECK(g_vectors == count && Holds(At<Points>(g_mine, 0x10), count, 30) && At<long>(g_stream, 4) == 6 && At<unsigned char*>(g_stream, 0xC) == g_bytes + 6); CHECK(At<long>(g_mine, 0xC) == 0x5A5A5A5A && At<long>(g_mine, 0x1C) == 0x5A5A5A5A && At<long>(g_mine, 0x20) == 0x5A5A5A5A);
+        CHECK((At<void*>(g_mine, 0x24) != 0) == flag0 && Counted(0x24, flag0) && g_block[0].Count == (has0 ? has0 - 1 : 0) && (At<void*>(g_mine, 0x2C) != 0) == flag1 && Counted(0x2C, flag1) && g_block[1].Count == (has1 ? has1 - 1 : 0));
+        if (left == 7) CHECK(At<long>(g_stream, 0x14) == 1); free(At<void*>(g_mine, 0x10)); while (g_news) free(g_new[--g_news]);
+    } CHECK(used[3] <= used[1] + 1);
+    {
     }
-    {   // existing data is released first; no points and no optional blocks leave everything empty
-        Fixture f; f.Add(0); f.AddByte(0); f.AddByte(0); f.Begin(-1);
-        f.spline.SplineRandomOffsetData.Reset(new CPSCSplineBase::CSplineRandomOffsetData(&f.spline.Spline));
-        f.spline.SplinePosParamData.Reset(new CPSCSplineBase::CSplinePosParamData(&f.spline.Spline));
-        g_destroys = 0; g_deletes = 0; g_randomCtor = 0;
-        f.spline.ReadBinary(f.stream);
-        CHECK(f.spline.Spline.ControlPoints.Size() == 0 && g_destroys == 2 && g_deletes >= 2);
-        CHECK(f.spline.SplineRandomOffsetData.Data == 0 && f.spline.SplineRandomOffsetData.Info == 0 && f.spline.SplinePosParamData.Data == 0 && f.spline.SplinePosParamData.Info == 0);
-        CHECK(g_randomCtor == 0 && g_randomRead == 0 && g_posRead == 0 && f.stream.StreamPos == 6);
+    // A position above 0x7FFFFFFF is not read: the count, the first flag, the second flag. What is not read keeps what was there, so the flags are 0.
+    static const int sizes[4] = { 4, 1, 1, 1 };        // the last one: all three fit, up to the last position
+    g_stops = true;
+    for (int part = 0, before = 0; part < 4; before += sizes[part++]) for (int spare = 0; spare < sizes[part]; ++spare) {
+        memset(g_bytes, 0, sizeof g_bytes); memset(g_mine, 0, sizeof g_mine); long start = 0x7FFFFFFF - before - spare; Open(0, 0, start); if (!setjmp(g_stop)) Function(g_mine, 0, g_stream);
+        CHECK(At<long>(g_stream, 4) == start + before && At<unsigned char*>(g_stream, 0xC) == g_bytes + before); g_log[0] = 0;
     }
-    {   // one point, only the position-parameter block, chunked so the inlined reads take the overflow path
-        Fixture f; f.Add(1); f.AddPoint(7.0f, 8.0f, 9.0f); f.AddByte(0); f.AddByte(1); f.Add(3); f.Begin(2);
-        f.spline.ReadBinary(f.stream);
-        CHECK(f.spline.Spline.ControlPoints.Size() == 1 && f.spline.Spline.ControlPoints[0].Y == 8.0f);
-        CHECK(g_overflowReads >= 1 && g_randomCtor == 0 && f.spline.SplineRandomOffsetData.Data == 0);
-        CHECK(g_posRead == 1 && f.spline.SplinePosParamData.Data != 0 && f.spline.SplinePosParamData.Data->SplinePosParam.Size() == 1 && f.spline.SplinePosParamData.Data->SplinePosParam[0] == 3);
-    }
-    if (fails) { printf("00b22b40_TEST FAIL (%d)\n", fails); return 1; }
-    printf("00b22b40_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "00b22b40_TEST FAIL\n" : "00b22b40_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

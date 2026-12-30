@@ -1,0 +1,5 @@
+# leaf ?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@UCLightInfo@@@@QBEPAUCLightInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@UCLightInfo@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCLightDef@@@@QBEPBVCLightDef@@XZ
+EQ	EQ	00640df0	b,c	pickany	99	99	n	n	?SetOverridden@CTCLight@@QAEX_N@Z

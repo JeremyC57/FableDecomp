@@ -38,6 +38,10 @@ template<class T>class CIVCountedPointer;
 class CEngineInternalPrimitiveBase : public CEnginePersistentPrimitiveBase {
 public:
  CEngineInternalPrimitiveBase(long,unsigned long);
+#ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETOVERRIDEFADEDISTANCE
+ // Opt-in (row 0x00B9D8E0): FableWin.pdb ?SetOverrideFadeDistance@CEngineInternalPrimitiveBase@@QAEX_N@Z (one PDB), expanded in the row. No layout change.
+ void SetOverrideFadeDistance(bool override_fade_distance) { OverrideFadeDistance = override_fade_distance; }
+#endif
 #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_SETPOSTRENDERENABLE
  // Opt-in (row 0x00BE21F0): FableWin.pdb ?SetPostRenderEnable@CEngineInternalPrimitiveBase@@QAEX_N@Z, expanded in the row.
  void SetPostRenderEnable(bool enable) { PostRenderEnable = enable; }

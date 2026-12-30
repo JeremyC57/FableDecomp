@@ -1,0 +1,4 @@
+SELECTION_CHANGE 005f9eea NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z
+SELECTION_CHANGE 00764e90 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00bcd8f0 NODUPLICATES -> ANY NOT STATED (template) ??$fill@PAV?$CArray@VC3DVector@@@@V1@@std@@YIXPAV?$CArray@VC3DVector@@@@0ABV1@@Z
+SELECTION_CHANGE summary: 37 rows measured, 34 unchanged, 3 changed, 0 not measured

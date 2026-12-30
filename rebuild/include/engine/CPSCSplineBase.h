@@ -22,6 +22,12 @@ public:
   void OffsetSplinePositions();
   bool Initialise() { OffsetSplinePositions(); return true; }
 #endif
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_NESTED_COPY
+  // Opt-in (rows 0x00B22310, 0x00B22530): names of Ego_r.pdb and FableWin.pdb. Declarations here; the same switch gives CSplinePosParamData::Copy
+  // below its body: both rows expand it, and Fable.exe also has it out of line at 0x00B217B0 (25 bytes, no row yet). No layout change.
+  void Copy(const CSplineRandomOffsetData& other);                    // 0x00B20B60
+  void InterpolateTo(const CSplineRandomOffsetData& other,float t);   // 0x00B211B0
+#endif
  private:
   const CCardinalSpline& InitialSpline;
   CCardinalSpline ThisSpline, PreviousSpline;
@@ -34,11 +40,23 @@ public:
  class CSplinePosParamData {
  public:
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_POSPARAM_CTOR_DECL
+  // Opt-in (rows 0x00B22310, 0x00B22530, 0x00B22670): declaration only; the unit 0x00B22670 defines the constructor as an ordinary member (0x00B21A00). No layout change.
+  CSplinePosParamData(const CCardinalSpline&);
+#else
   CSplinePosParamData(const CCardinalSpline& spline):Spline(spline) { SplinePosParam.resize(Spline.GetControlPointCount()); }
+#endif
   void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
   bool IsParamListValid() { return SplinePosParam.size()>0; }
 #else
   CSplinePosParamData(const CCardinalSpline&);
+#endif
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_NESTED_COPY
+  void Copy(const CSplinePosParamData& other) { MaintainSplineShape=other.MaintainSplineShape; SplinePosParam=other.SplinePosParam; }
+#endif
+#ifdef FABLE_RETAIL_CPSCSPLINEBASE_POSPARAM_READBINARY
+  // Opt-in (row 0x00B22B40): name of Ego_r.pdb and FableWin.pdb. Declaration only, no layout change.
+  void ReadBinary(CDataInputStream&);   // 0x00B21C90
 #endif
 #ifdef FABLE_RETAIL_CPSCSPLINEBASE_UPDATE_PASS26
   // Both original PDBs, donor02f5e230, native00b20ba0.

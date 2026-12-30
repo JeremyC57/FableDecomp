@@ -1,10 +1,9 @@
 // CTCInventoryAbilities::OnCreate() -- registers the abilities screen, points the inventory at its def, runs the base OnCreate and initialises abilities and expressions once (not while a hero state is about to load)
 // Leaf: ?OnCreate@CTCInventoryAbilities@@UAEXXZ
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F4A86, 170 bytes; frame-pointer size TU
-// (`#pragma optimize("y", off)` + `optimize("s", on)`). The twin of the landed CTCInventoryWeapons::OnCreate
+// (`#pragma optimize("s", on)`). The twin of the landed CTCInventoryWeapons::OnCreate
 // (0x005C3057) with the abilities def and the one-time initialisation.
 // Callees: CPlayerGui::GetPHeroInfoScreensManager() const @ 0x00437CD0 (through (&CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get()) @ 0x013B8790),
 //          NHeroInformationScreens::CManager::RegisterScreen(const CBase*) @ 0x0066EB11, CDefClassBase::GetSubDef<T>
@@ -12,103 +11,63 @@
 //          OnCreate() @ 0x005C0121, CTCBase::PeekWorld() const @ 0x00686A80, InitialiseAbilities() @ 0x005EEDE2,
 //          InitialiseExpressions() @ 0x005F3E3E; the defs' slot 1 on release.
 // Shape: the screen argument is the null-safe conversion to the NHeroInformationScreens::CBase secondary base at
-// +0x130 (`neg ; sbb ; and`); a copy of the owner's def handle stands around GetSubDef (both null-tested,
-// the out pointer zeroed between the load and the test); the abilities sub-def is read once into edi, used for
-// SetPDef (+0x84) and released at the end without a null test. The one-time init tests Initialised and the
+// +0x130 (`neg ; sbb ; and`); the owner's def is held by a CDefPointer temporary
+// around GetSubDef and the abilities sub-def by a CDefPointer local, whose HeroAbilitiesScreenInventory (+0x84) goes to SetPDef.
+// The one-time init tests Initialised and the
 // world's SerialisingAboutToLoadHeroState (+0x101) as two nested ifs.
 // Layout: retail CTCInventoryBase 0x130 bytes, ParentThing +0x04; CTCInventoryAbilities::Initialised +0x141 (PDB
 // +0x159); CThing PDef +0x70; retail CWorld SerialisingAboutToLoadHeroState +0x101 (PDB +0x10D).
-// Layout (supersedes any local-model note above): engine/CWorld.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
+// The class, CWorld and the def come from the shared headers (engine/CTCInventoryAbilities.h, engine/CWorld.h, engine/CCreatureDef.h).
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CRESOURCELIST
-#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
-#define FABLE_RETAIL_CCREATUREDEF_RESPAWN_PASS24
-#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
-#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCREATUREDEF_DIALOGUEVOICES
+#define FABLE_RETAIL_CCREATUREDEF_SCREENINVENTORIES
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_REGISTER
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER_REGISTER_REFERENCE   // the PDB reference form (0x0066EB11)
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ONCREATE
+#define FABLE_RETAIL_CTCINVENTORYBASE_GLOBALUPDATE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_INITIALISE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS
+#define FABLE_RETAIL_CWORLD
 #include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "stlport/fable_map.h"
-#include "engine/CCreatureDef.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefString.h"
 #include "engine/CDefinitionManager.h"
-#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CCREATUREDEF_SIZE_BODY
-#include "engine/CDefClassBase_GetSubDef.h"
-#define CWorld CWorldDonor
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CCreatureDef.h"
 #include "engine/CWorld.h"
-#undef CWorld
-#pragma optimize("y", off)
-#pragma optimize("s", on)
-
-class CThing { public:
-    unsigned char _pad00[0x70];
-    CDefPointer<CDefClassBase> PDef;                 // +0x70
-    CDefPointer<CDefClassBase> GetPBaseDef() const { return PDef; }
-};
-namespace NHeroInformationScreens {
-class CBase { public:                                       // vtable 0x0123A3E0
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-};
-class CManager { public:
-    void RegisterScreen(const CBase& screen);        // 0x0066EB11
-};
-}
-#include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
-public:
-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
-};
-class CPlayerGui { public:
-    NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
-};
-
-class CWorld : public CWorldDonor {
- public:
-};
-
-class CTCBase
-{
-public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void OnCreate();                         // slot 4
-protected:
-    const CWorld& PeekWorld() const;   // 0x00686A80
-};
-
-// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Abilities@@UAEXXZ, MEMBER)
-namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
-struct CTCInventoryBase_Abilities : public CTCBase {
-    virtual void OnCreate();
-                  // retail 0x130 bytes
-    CThing* ParentThing;                             // +0x04
-    unsigned char _pad08[0x130 - 0x08];
-    void SetPDef(long globalDefIndex);               // 0x005BDB4D
-};
-
-class CTCInventoryAbilities : public CTCInventoryBase_Abilities, public NHeroInformationScreens::CBase {
-public:
-    unsigned char _pad_0x134[0x0D];
-    bool          Initialised;                       // +0x141
-    void InitialiseAbilities();                      // 0x005EEDE2
-    void InitialiseExpressions();                    // 0x005F3E3E
-    virtual void OnCreate();
-};
+#include "engine/CTCInventoryAbilities.h"
+#include "engine/NHeroInformationScreens_CManager.h"
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+#include "engine/CPlayerGui.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
 
 void CTCInventoryAbilities::OnCreate()
 {
-    CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().GetPHeroInfoScreensManager()->RegisterScreen(*this);
-    CDefPointer<const CCreatureDef> def;
-    ParentThing->GetPBaseDef()->GetSubDef(&def);
-    SetPDef(def->HeroAbilitiesScreenInventory);
-    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
+    CPlayerGui::Get().GetPHeroInfoScreensManager()->RegisterScreen(*this);
+    CDefPointer<const CCreatureDef> creature_def;
+    GetParentThing().GetPBaseDef()->GetSubDef(&creature_def);
+    SetPDef(creature_def->HeroAbilitiesScreenInventory);
+    NInventory::CTCInventoryBase::OnCreate();
     if (!Initialised) {
         if (!PeekWorld().SerialisingAboutToLoadHeroState) {
             InitialiseAbilities();

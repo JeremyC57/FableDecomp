@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00640e60.obj : error LNK2005: "public: void __thiscall CTCLight::SetOverridden(bool)" (?SetOverridden@CTCLight@@QAEX_N@Z) already defined in 00640df0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NR407_5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

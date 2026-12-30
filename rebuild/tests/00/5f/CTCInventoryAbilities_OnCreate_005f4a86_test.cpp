@@ -39,7 +39,7 @@ extern "C" void __fastcall BaseOnCreate(void* self) { CHECK(self == g_inventory)
 #pragma comment(linker, "/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_g_class")
 #pragma comment(linker, "/alternatename:?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ=@GetScreens@4")
 #pragma comment(linker, "/alternatename:?RegisterScreen@CManager@NHeroInformationScreens@@QAEXABVCBase@2@@Z=@RegisterScreen@12")
-#pragma comment(linker, "/alternatename:?SetPDef@CTCInventoryBase_Abilities@@QAEXJ@Z=@SetPDef@12")
+#pragma comment(linker, "/alternatename:?SetPDef@CTCInventoryBase@NInventory@@IAEXJ@Z=@SetPDef@12")
 #pragma comment(linker, "/alternatename:?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ=@BaseOnCreate@4")
 
 extern "C" void* __fastcall PeekWorld(void* self) { CHECK(self == g_inventory); Log("world"); return g_world; }

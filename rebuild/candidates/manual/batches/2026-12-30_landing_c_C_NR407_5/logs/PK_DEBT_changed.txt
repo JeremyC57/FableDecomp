@@ -1,0 +1,3 @@
+005f4a86 no-home debt copy changed: ??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+00b18390 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+00b22b40 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z

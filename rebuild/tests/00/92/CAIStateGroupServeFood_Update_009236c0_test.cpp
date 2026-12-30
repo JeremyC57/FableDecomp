@@ -8,7 +8,7 @@ class CTCTavernTable { public:
     int notified;
     CThing* notifiedFood;
     CThing* GetFood(long) { return food; }
-    void NotifyFoodServed(long, CThing* f) { ++notified; notifiedFood = f; }
+    void SetFood(long, CThing* f) { ++notified; notifiedFood = f; }
 };
 class CTCCarrying { public:
     CThing* carried;
@@ -41,7 +41,7 @@ void CAIStateGroup_ServeFood::Update()
             carrying->PutThingInCarrySlot(food, 3, true);
             if (PerformActionAndWait() != 2)
                 break;
-            table->NotifyFoodServed(0, food);
+            table->SetFood(0, food);
         }
         break;
     case 2:
@@ -54,7 +54,7 @@ void CAIStateGroup_ServeFood::Update()
                 if (IsAlive(food))
                     food->killed = true;
             }
-            table->NotifyFoodServed(0, 0);
+            table->SetFood(0, 0);
         }
         break;
     }

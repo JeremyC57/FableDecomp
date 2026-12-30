@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@XZ
+??ACVector3D@@QAEAAVC3DVector@@K@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadBool@CDataInputStream@@QAE_NXZ
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadLong@CDataInputStream@@QAEJXZ
+?ReadULong@CDataInputStream@@QAEKXZ
+?begin@CVector3D@@QAEPAVC3DVector@@XZ

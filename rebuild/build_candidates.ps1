@@ -62470,7 +62470,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b8570'
-        Module = 'CTCInventoryBase'
+        Module = 'CTCTavernTable'
         Source = '00/7b/CTCInventoryBase_GetSelectedCategory_007b8570.cpp'
         TestSource = '00/7b/CTCInventoryBase_GetSelectedCategory_007b8570_test.cpp'
         PassPattern = 'BEHAVIOR_OK'
@@ -172444,9 +172444,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bcd8f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0.cpp'
         TestSource = '00/bc/global_FillCElement120075b8d000bcd8f0_00bcd8f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00bcd8f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -173532,7 +173533,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00764e90'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/global_CopyCElement120075b8d000764e90_00764e90.cpp'
         TestSource = '00/76/global_CopyCElement120075b8d000764e90_00764e90_test.cpp'
         PassPattern = '00764e90_TEST PASS'
@@ -211071,7 +211072,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b20b60'
-        Module = 'CSplineData_00b20b60'
+        Module = 'NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData'
         Source = '00/b2/CSplineData00b20b60_CopyFrom_00b20b60.cpp'
         TestSource = '00/b2/CSplineData00b20b60_CopyFrom_00b20b60_test.cpp'
         PassPattern = '00b20b60_TEST PASS'
@@ -221397,7 +221398,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007b85f0'
-        Module = 'CSeatTable_007b85f0'
+        Module = 'CTCTavernTable'
         Source = '00/7b/CSeatTable007b85f0_SetOccupant_007b85f0.cpp'
         TestSource = '00/7b/CSeatTable007b85f0_SetOccupant_007b85f0_test.cpp'
         PassPattern = '007b85f0_TEST PASS'
@@ -278878,7 +278879,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f9eea'
-        Module = 'CVectorMap<long,long>'
+        Module = 'CVectorMap'
         Source = '00/5f/CVectorMaplonglong_Add_005f9eea.cpp'
         TestSource = '00/5f/CVectorMaplonglong_Add_005f9eea_test.cpp'
         PassPattern = '005f9eea_TEST PASS'
@@ -418074,6 +418075,21 @@ $catalog = @(
         Source = '00/af/stdvectorCParticleEmitterInfo_clear_00af1fd0.cpp'
         TestSource = '00/af/stdvectorCParticleEmitterInfo_clear_00af1fd0_test.cpp'
         PassPattern = '00af1fd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0075f6a0'
+        Module = 'CArray<C3DVector>'
+        Source = '00/75/CArray_CArray_0075f6a0.cpp'
+        TestSource = '00/75/CArray_CArray_0075f6a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0075f6a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b15bb0'
+        Module = 'CArray<C3DVector>'
+        Source = '00/b1/CArray_operator_00b15bb0.cpp'
+        TestSource = '00/b1/CArray_operator_00b15bb0_test.cpp'
+        PassPattern = '00b15bb0_TEST PASS'
     }
 )
 

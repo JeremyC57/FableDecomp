@@ -1,0 +1,31 @@
+addr       parity           behav  name
+0075f6a0   RELOCATION_MATCH PASS   CArray
+00764e90   RELOCATION_MATCH PASS   __copy
+00b20b60   RELOCATION_MATCH PASS   Copy
+00b21a00   RELOCATION_MATCH PASS   CSplinePosParamData
+
+WINS: 4
+  0075f6a0 RELOCATION_MATCH CArray<C3DVector>::??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z
+  00764e90 RELOCATION_MATCH std::??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00b20b60 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z
+  00b21a00 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z
+addr       parity           behav  name
+00b15bb0   RELOCATION_MATCH PASS   operator=
+007b8570   MATCH            PASS   GetSeatState
+00b22670   RELOCATION_MATCH PASS   DatabaseSerialise
+00b22b40   RELOCATION_MATCH PASS   ReadBinary
+
+WINS: 4
+  00b15bb0 RELOCATION_MATCH CArray<C3DVector>::??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z
+  007b8570 MATCH CTCTavernTable::?GetSeatState@CTCTavernTable@@QAE_NJ@Z
+  00b22670 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?DatabaseSerialise@CPSCSplineBase@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b22b40 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::?ReadBinary@CPSCSplineBase@NParticleEngine@@UAEXAAVCDataInputStream@@@Z
+addr       parity           behav  name
+005f9eea   RELOCATION_MATCH PASS   Insert
+007b8cc0   RELOCATION_MATCH PASS   GetServingPoint
+00bcd8f0   RELOCATION_MATCH PASS   fill
+
+WINS: 3
+  005f9eea RELOCATION_MATCH CVectorMap::?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z
+  007b8cc0 RELOCATION_MATCH CTCTavernTable::?GetServingPoint@CTCTavernTable@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3PAPAVCThingObject@@W4ServingMode@1@_N@Z
+  00bcd8f0 RELOCATION_MATCH std::??$fill@PAV?$CArray@VC3DVector@@@@V1@@std@@YIXPAV?$CArray@VC3DVector@@@@0ABV1@@Z
