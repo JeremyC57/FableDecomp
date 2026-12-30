@@ -588,3 +588,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - 30 Dec 02:45: C_NSOUND_2 ACCEPTED at 20b68465b98e7bd2f6024e3489dcdbc05f7dd363, GATE RUNS (gates.C_NSOUND_2.log); then publish.sh, message to C. C_NSOUND_3 after its landing, lane 4.
 - 30 Dec 02:59: C_NSOUND_2 GATE PASSED at 61bc456914, in kits/ (bda769b07a), C told. After its landing C_NSOUND_3 (lane 4) when an agent is free.
 - 30 Dec 03:04: C_NSOUND_2 stored by C (eea1e178ce), at A. New fixed step before each handover: swarm/claimkit.py KIT (rows without a claim line of C go to C with the sha). List for C_NENGINE_1, C_NTEXT_1, C_NMIX_24 sent to C.
+- 30 Dec 03:07: C_NSOUND_2 queued by A (173bce16a0). Order for C_NSOUND_3 written (orders/C_NSOUND_3_build.md, with the class table of 00c48f80): starts after the landing with the next free agent.
