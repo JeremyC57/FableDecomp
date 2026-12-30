@@ -1,41 +1,46 @@
-// behaviour test for 0x009B7AB0 CVectorMap::Insert [CVectorMap<unsigned long, unsigned long, CKeyPairCompareLess<unsigned long, unsigned long> >]: the pair is appended in place while capacity remains, through the grow path otherwise, and Dirty is set either way
+// Links the row's object: CVectorMap<unsigned long, unsigned long>::Insert(key, value). The pair goes behind the last one (a full vector grows to twice its size and frees the old block), the others stay, the map is marked as changed;
+// a place at address 0 takes no pair.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-struct Pair { int first; int second; };
-static int gGrow = 0;
-struct VecMap {
-    Pair* start; Pair* finish; Pair* eos; bool Compare; bool Dirty;
-    void Overflow(Pair* pos, const Pair& x)                  // stand-in for _M_insert_overflow (fill_len 1, atend)
-    {
-        ++gGrow;
-        unsigned int n = (unsigned int)(finish - start), cap = n ? 2 * n : 1;
-        Pair* s = (Pair*)std::malloc(cap * sizeof(Pair));
-        for (unsigned int i = 0; i < n; ++i) s[i] = start[i];
-        s[pos - start] = x;
-        std::free(start); start = s; finish = s + n + 1; eos = s + cap;
-    }
-    void Insert(const int& key, const int& value)            // the function under test
-    {
-        Pair p; p.first = key; p.second = value;
-        if (finish != eos) { if (finish != 0) *finish = p; ++finish; }
-        else Overflow(finish, p);
-        Dirty = true;
-    }
-};
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Pair { unsigned long Key, Value[1]; };
+struct Map { Pair *first, *last, *end; unsigned char Sorted, Changed, Rest[2]; long After; };
+extern "C" void __fastcall Row(Map* self, int, const unsigned long* key, const unsigned long* value);
+#pragma comment(linker, "/alternatename:@Row@16=?Insert@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXABK0@Z")
 int main()
 {
-    int fail = 0;
-    VecMap m; m.start = m.finish = m.eos = 0; m.Dirty = false;
-    m.Insert(7, 70);
-    if (gGrow != 1 || m.finish - m.start != 1 || m.start[0].first != 7 || m.start[0].second != 70 || !m.Dirty) fail |= 1;
-    m.Dirty = false; m.Insert(3, 30);
-    if (gGrow != 2 || m.finish - m.start != 2 || m.start[1].first != 3 || !m.Dirty) fail |= 2;
-    m.Dirty = false; m.Insert(5, 50);                        // full again: grows to 4
-    if (gGrow != 3 || m.finish - m.start != 3) fail |= 4;
-    m.Dirty = false; m.Insert(9, 90);
-    if (gGrow != 3 || m.finish - m.start != 4 || m.start[3].first != 9 || m.start[3].second != 90 || !m.Dirty) fail |= 8;
-    std::free(m.start);
-    if (fail) { std::printf("009b7ab0_TEST FAIL %d\n", fail); return 1; }
+    int n, room, i, k;
+    for (n = 0; n < 7; ++n) for (room = 0; room < 3; ++room) {
+        NewHeap(); Map m; std::memset(&m, 0x5A, sizeof(m)); unsigned long key = 0x80000000 + n, value[2] = { 0x1234, 0xFFFFFFF0 };
+        m.first = n + room ? (Pair*)malloc((n + room) * sizeof(Pair)) : 0; m.last = m.first + n; m.end = m.last + room; Pair* was = m.first;
+        for (i = 0; i < n; ++i) { m.first[i].Key = i * 5; for (k = 0; k < 1; ++k) m.first[i].Value[k] = 100 * i + k; }
+        Row(&m, 0, &key, value); CHECK(m.last == m.first + n + 1 && m.Changed == 1 && m.Sorted == 0x5A && m.Rest[0] == 0x5A && m.After == 0x5A5A5A5A);
+        CHECK(m.first[n].Key == key); for (k = 0; k < 1; ++k) CHECK(m.first[n].Value[k] == value[k]); for (i = 0; i < n; ++i) { CHECK(m.first[i].Key == (unsigned)i * 5); for (k = 0; k < 1; ++k) CHECK(m.first[i].Value[k] == (unsigned)(100 * i + k)); }
+        if (room) CHECK(m.first == was && m.end == was + n + room); else CHECK(m.end == m.first + (n ? 2 * n : 1) && SizeOf(m.first) == (size_t)((char*)m.end - (char*)m.first) && SizeOf(was) == 0);
+        CHECK(Live() == 1 && g_wrong == 0);
+    }
+    { Map m; unsigned long key = 1, value[2] = { 2, 3 }; m.first = m.last = 0; m.end = (Pair*)960; m.Changed = 0; Row(&m, 0, &key, value); CHECK(m.last == (Pair*)sizeof(Pair) && m.Changed == 1); }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("009b7ab0_TEST PASS\n");
     return 0;
 }

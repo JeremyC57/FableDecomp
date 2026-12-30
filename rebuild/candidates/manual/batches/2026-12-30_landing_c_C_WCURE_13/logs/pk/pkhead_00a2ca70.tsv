@@ -1,0 +1,8 @@
+# leaf ?erase@?$vector@VCPhysicsMeshInfo@@V?$allocator@VCPhysicsMeshInfo@@@std@@@std@@QAEPAVCPhysicsMeshInfo@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	00a2bc00	a,b	pickany	53	97	y	y	??$__copy@PAVCPhysicsMeshInfo@@PAV1@H@std@@YIPAVCPhysicsMeshInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VCPhysicsMeshInfo@@@std@@YAPAVCPhysicsMeshInfo@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@VCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@0@Z

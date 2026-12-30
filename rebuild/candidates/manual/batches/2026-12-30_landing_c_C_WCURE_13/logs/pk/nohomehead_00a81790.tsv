@@ -1,0 +1,10 @@
+??$_Construct@VC2DBoxF@@V1@@std@@YAXPAVC2DBoxF@@ABV1@@Z
+??$_Destroy@PAVC2DBoxF@@@std@@YAXPAVC2DBoxF@@0@Z
+??$_Destroy@VC2DBoxF@@@std@@YAXPAVC2DBoxF@@@Z
+??$_M_allocate_and_copy@PBVC2DBoxF@@@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@IAEPAVC2DBoxF@@IPBV2@0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@IAEXXZ
+?allocate@?$allocator@VC2DBoxF@@@std@@QAEPAVC2DBoxF@@I@Z
+?capacity@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VC2DBoxF@@@std@@QAEXPAVC2DBoxF@@I@Z
+?size@?$vector@VC2DBoxF@@V?$allocator@VC2DBoxF@@@std@@@std@@QBEIXZ

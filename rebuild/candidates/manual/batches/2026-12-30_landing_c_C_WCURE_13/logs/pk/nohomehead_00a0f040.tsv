@@ -1,0 +1,15 @@
+??$?8VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@U12@@std@@YI_NABU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@0@Z
+??0?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??D?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEAAVC2DVector@@XZ
+??E?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@XZ
+??F?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@XZ
+??G?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBEHABU01@@Z
+??Y?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@H@Z
+??Z?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAEAAU01@H@Z
+?_M_decrement@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXXZ
+?_M_increment@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXXZ
+?_M_set_node@?$_Deque_iterator_base@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
+?_M_subtract@?$_Deque_iterator_base@VC2DVector@@@std@@QBEHABU12@@Z
+?size@?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ

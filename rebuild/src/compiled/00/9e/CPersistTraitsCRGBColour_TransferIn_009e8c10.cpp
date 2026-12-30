@@ -49,13 +49,22 @@ template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a,con
 template<class T> inline bool CBasicString<T>::operator==(const T* text) const
 { return Compare(PData,text)==0; }
 
-template<> class CPersistTraits<CRGBColour> {
-public:
-    CRGBColour DefaultVal;
-    void TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value);
-};
+// CPersistTraits<unsigned long>::TransferIn 0x005D8167: Fable.exe has the copy of the size-optimised persist TU, so this object's copy (the generic
+// statements of engine/CPersistTraits.h) is compiled for size too; the unsigned char copy 0x009E9080 is the speed one.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void CPersistTraits<unsigned long>::TransferIn(CPersistContext& context, CStringParser& parser, unsigned long& value)
+{
+    long read;
+    CPersistTraitsSLONG::TransferIn(context, parser, read);
+    value = (unsigned long)read;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
-void CPersistTraits<CRGBColour>::TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value)
+template<> void CPersistTraits<CRGBColour>::TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value)
 {
     if (parser.PeekNextItemType() == PARSED_ITEM_SYMBOL) {
         if (!(parser.ReadAsSymbol() == "."))

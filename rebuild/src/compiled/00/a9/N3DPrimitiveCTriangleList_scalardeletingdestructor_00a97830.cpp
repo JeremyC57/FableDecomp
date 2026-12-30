@@ -9,4 +9,5 @@
 // Pick-any: ?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A71550 differs (EXTRA_RULES, pick-any debt)
 // Pick-any: ?_M_fill_insert@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QAEXPAVC3DTriangle2@@IABV3@@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A96F00 differs (EXTRA_RULES, pick-any debt)
 // Pick-any: ?_M_insert_overflow@?$vector@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@V?$allocator@V?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@std@@@std@@IAEXPAV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z -- unreferenced (only its own .debug$F), the copy of the unit 0x00A90900, comdat_cmp IDENTICAL to it; home 0x00A97BE0 differs (EXTRA_RULES, pick-any debt)
+// Flags: /Gr /GS
 #include "../src/compiled/00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp"

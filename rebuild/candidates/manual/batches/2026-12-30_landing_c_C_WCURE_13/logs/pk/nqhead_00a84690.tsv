@@ -1,0 +1,3 @@
+00a826d0	??$__uninitialized_fill_n@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@IV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+00a831d0	??$__uninitialized_copy@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+00a83230	??$__copy_backward_ptrs@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@PAV12@@std@@YIPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@PAV10@00ABU__false_type@0@@Z

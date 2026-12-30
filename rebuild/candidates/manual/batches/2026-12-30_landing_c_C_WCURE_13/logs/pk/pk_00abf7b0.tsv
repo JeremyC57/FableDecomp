@@ -1,0 +1,6 @@
+# leaf ??0C3DMeshMaterial@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCFilenames@C3DMeshMaterial@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCFilenames@C3DMeshMaterial@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCFilenames@C3DMeshMaterial@@@@QAE@XZ
+EQ	EQ	00abfaa0	b,c	pickany	70	70	n	y	??_GC3DMeshMaterial@@UAEPAXI@Z

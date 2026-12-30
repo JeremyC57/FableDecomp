@@ -1,161 +1,48 @@
-// Self-contained shared-header behavior test; actual parent body pasted unchanged.
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __stdcall
-#else
-// Fixture resolves the external debugger API locally, without invoking Wine's debugger.
-// Only the import decoration is omitted; the parent and helper bodies are unchanged.
-#define __declspec(x)
-#endif
-// 00c4aeb0 PKCBufferedReader::WaitForSlot
-// Flags: /EHsc
-// Leaf: ?WaitForSlot@PKCBufferedReader@@QAE_NK@Z
-#define FABLE_RETAIL_PKCBUFFEREDREADER_RETURN_CONTEXT_PASS23
-#define FABLE_RETAIL_PKCBUFFEREDREADER_WAIT_PASS23
-#define FABLE_RETAIL_PKCBUFFEREDREADER_POLL_PASS23
-#define FABLE_RETAIL_CSTRING_BUILDERS
-#define FABLE_RETAIL_CSTRING_ALLOCCOPY
-#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
-#include "libpk/PKCBufferedReader.h"
-#include "engine/CString.h"
-// Inline-budget: native00c4af85 calls the actual13-byte CDebugBreak constructor.
-// Its real imported DebugBreak body stays visible but is not expanded here.
-#if defined(_MSC_VER)
-extern "C" __declspec(dllimport) void __stdcall DebugBreak();
-#pragma auto_inline(off)
-#else
-extern "C" void DebugBreak();
-#endif
-CDebugBreak::CDebugBreak(){DebugBreak();}
-#if defined(_MSC_VER)
-#pragma auto_inline(on)
-#endif
-
-// Complete genuine native C4AC70 context: assertion traces, optional ready out-flag,
-// blocking mailbox result, modulo slot-owner clearing and outstanding decrement.
-// This existing helper is context only; it is not an additional reserved row.
-void PKCBufferedReader::ReturnBuffer(bool* more)
+// Links the row's object: the unwind code of PKCBufferedReader::WaitForSlot(slot), which ends the message's string when an exception leaves the function, and the function round it. A slot out of range makes a message for the hook and a stop in the
+// debugger; then answers are taken until the slot is free; true: every answer needed was already there. The mailbox, the string and the stop are bound here.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Mailbox { long Word[8]; }; struct Reader { unsigned long A; unsigned char* Owners; unsigned long B[3]; unsigned long Slots; unsigned long C[12]; Mailbox Box; long Outstanding; unsigned long After; };
+static Reader g_reader; static unsigned char g_owners[24]; static int g_answers[24], g_n = 0, g_at = 0, g_counts = 0, g_strings = 0, g_breaks = 0, g_hooks = 0; static char g_text[256]; static bool g_late = false; static int g_late_at = 0; static bool g_throw = false;
+extern "C" const char* PchNil; const char* PchNil = "nil"; extern "C" void (__fastcall* AssertHook)(const char*);
+static void __fastcall Hook(const char* text) { CHECK(std::strcmp(text, "nil") == 0 && g_strings == 1); ++g_hooks; if (g_throw) throw 5; }
+void (__fastcall* AssertHook)(const char*) = Hook;
+extern "C" const char** __fastcall PutText(const char** string, const char* text) { CHECK(*string == PchNil); if (!g_strings) g_strings = 1; std::strcat(g_text, text); return string; }
+extern "C" const char** __fastcall PutLong(const char** string, long value) { CHECK(*string == PchNil && g_strings == 1); std::sprintf(g_text + std::strlen(g_text), "%ld", value); return string; }
+extern "C" const char** __fastcall PutUlong(const char** string, unsigned long value) { CHECK(*string == PchNil && g_strings == 1); std::sprintf(g_text + std::strlen(g_text), "%lu", value); return string; }
+extern "C" void __fastcall StringGone(const char** string, int) { CHECK(*string == PchNil && g_strings == 1); g_strings = 0; }
+extern "C" void* __fastcall DebugBreak(void* self, int) { CHECK(g_strings == 0); ++g_breaks; return self; }
+extern "C" long __fastcall GetCount(void* self, int) { CHECK(self == &g_reader.Box); ++g_counts; return g_late && g_at == g_late_at ? 0 : g_n - g_at; }
+extern "C" unsigned long __fastcall GetResult(void* self, int) { CHECK(self == &g_reader.Box && (g_at < g_n || g_late)); return g_answers[g_at++]; }
+extern "C" int __fastcall Row(Reader* self, int, unsigned long slot);
+#pragma comment(linker, "/alternatename:@Row@12=?WaitForSlot@PKCBufferedReader@@QAE_NK@Z")
+#pragma comment(linker, "/alternatename:?_afxPchNil@@3PADA=_PchNil")
+#pragma comment(linker, "/alternatename:?g_pfnAssertHook@@3P6IXPBD@ZA=_AssertHook")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@PBD@Z=@PutText@8")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@J@Z=@PutLong@8")
+#pragma comment(linker, "/alternatename:??6CString@@QAIAAV0@K@Z=@PutUlong@8")
+#pragma comment(linker, "/alternatename:??1CString@@QAE@XZ=@StringGone@8")
+#pragma comment(linker, "/alternatename:??0CDebugBreak@@QAE@XZ=@DebugBreak@8")
+#pragma comment(linker, "/alternatename:?GetCount@PKCMailbox@@QAEJXZ=@GetCount@8")
+#pragma comment(linker, "/alternatename:?GetResult@PKCMailbox@@QAEKXZ=@GetResult@8")
+static void Setup(unsigned long slots, int outstanding, int answers) { std::memset(&g_reader, 0x5A, sizeof(g_reader)); std::memset(g_owners, 0xFF, sizeof(g_owners)); g_reader.Owners = g_owners; g_reader.Slots = slots; g_reader.Outstanding = outstanding; g_n = answers; g_at = g_counts = g_strings = g_breaks = g_hooks = 0; g_text[0] = 0; }
+static void Give(unsigned char* owners, unsigned long slots, unsigned long request) { unsigned long i; for (i = 0; i < slots; ++i) { unsigned long s = (i + request) % slots; if (owners[s] != request) break; owners[s] = 0xFF; } }      // the slots of the request, from its own on, up to the first one of another
+int main()
 {
- if(m_outstanding==0){
-  {CString line;line << ".\\PKCBufferedReader.cpp" << "(" << (long)56 << ") : " << "Error: There are no requests pending!" << "\n";
-   if(g_pfnAssertHook)g_pfnAssertHook(line.m_pchData);}
-  CDebugBreak();
- }
- if(more)*more=m_mailbox.GetCount()!=0;
- unsigned long request=m_mailbox.GetResult();
- if(request>=m_slotCount){
-  {CString line;line << ".\\PKCBufferedReader.cpp" << "(" << (long)62 << ") : " << "Error: returned buffer out of scope" << "\n";
-   if(g_pfnAssertHook)g_pfnAssertHook(line.m_pchData);}
-  CDebugBreak();
- }
- if(m_slotOwners[request]!=request){
-  {CString line;line << ".\\PKCBufferedReader.cpp" << "(" << (long)63 << ") : " << "Error: Request ID out of sync" << "\n";
-   if(g_pfnAssertHook)g_pfnAssertHook(line.m_pchData);}
-  CDebugBreak();
- }
- for(unsigned long i=0;i<m_slotCount;++i){
-  unsigned char& owner=m_slotOwners[(i+request)%m_slotCount];
-  if(owner==request)owner=0xff;else i=m_slotCount;
- }
- --m_outstanding;
-}
-
-// Naming: descriptive libpk method/locals; actual layout and ABI are documented.
-bool PKCBufferedReader::WaitForSlot(unsigned long slot)
-{
- const unsigned long slotCount=m_slotCount;
- bool immediate=true;
- if(slot>=slotCount) {
-  {
-   CString line;
-   line << ".\\PKCBufferedReader.cpp" << "(" << (long)84 << ") : " << "Error: Request number (" << slot << ") out of scope (" << slotCount << ")" << "\n";
-   if(g_pfnAssertHook)g_pfnAssertHook(line.m_pchData);
-  }
-  CDebugBreak();
- }
- {
- bool more;
- while(m_slotOwners[slot]!=0xff) {
-  ReturnBuffer(&more);
-  if(!more)immediate=false;
- }
- }
- return immediate;
-}
-
-static void check(bool ok){if(!ok){fputs("WaitForSlot assertion failed\n",stderr);exit(1);}}
-static char empty_text[]="";char* _afxPchNil=empty_text;PFNASSERTHOOK g_pfnAssertHook=0;
-static char text_buffer[256],expected_text[256];
-static int appended,destroyed,logged,broken,throw_at,remaining,calls,mask,swap_arrays,queued[16],queue_at,getcounts,repair;
-static unsigned long active_slot;static unsigned char* alternate;static PKCBufferedReader* active;
-PKCCriticalSection::PKCCriticalSection(){memset(m_section,0,sizeof(m_section));}PKCCriticalSection::~PKCCriticalSection(){}
-PKCSemaphore::PKCSemaphore(long initial,long maximum):m_hSemaphore(0){check(initial==0&&maximum==0);}PKCSemaphore::~PKCSemaphore(){}
-static void next_append(){++appended;
-#ifndef _MSC_VER
- if(throw_at==appended)throw 23;
-#endif
-}
-CString& __fastcall CString::operator<<(const char* text){if(m_pchData==empty_text){text_buffer[0]=0;m_pchData=text_buffer;}next_append();strcat(text_buffer,text);return *this;}
-CString& __fastcall CString::operator<<(long value){next_append();char digits[32];sprintf(digits,"%ld",value);strcat(text_buffer,digits);return *this;}
-CString& __fastcall CString::operator<<(unsigned long value){next_append();char digits[32];sprintf(digits,"%lu",value);strcat(text_buffer,digits);return *this;}
-CString::~CString(){++destroyed;}
-static void __fastcall report(const char* text){check(destroyed==0&&strcmp(text,expected_text)==0);++logged;
-#ifndef _MSC_VER
- if(throw_at==11)throw 23;
-#endif
-}
-extern "C" void __stdcall DebugBreak(){check(destroyed==1);++broken;if(repair==1)active->m_outstanding=1;else if(repair==2)active->m_slotCount=2;else if(repair==3)active->m_slotOwners[queued[0]]=(unsigned char)queued[0];
-#ifndef _MSC_VER
- if(throw_at==12)throw 23;
-#endif
-}
-
-long PKCMailbox::GetCount(){check(this==&active->m_mailbox&&queue_at<remaining);++getcounts;return(mask&(1<<queue_at))?1:0;}
-unsigned long PKCMailbox::GetResult(){check(this==&active->m_mailbox&&queue_at<remaining);if(swap_arrays){active->m_slotOwners=alternate;swap_arrays=0;}++calls;return queued[queue_at++];}
-static void reset(){appended=destroyed=logged=broken=calls=queue_at=getcounts=0;text_buffer[0]=0;}
-int main(){unsigned cases=0;const int masks[]={0,1,85,255};
- for(unsigned long count=1;count<=8;++count)for(unsigned long target=0;target<count;++target)for(unsigned long rotation=0;rotation<count;++rotation)for(int mi=0;mi<4;++mi)for(int sw=0;sw<2;++sw)for(int hook=0;hook<2;++hook){
-  unsigned char owners[8],other[8];memset(owners,0xff,8);memset(other,0xff,8);for(unsigned long k=0;k<count;++k)owners[k]=other[k]=(unsigned char)k;
-  PKCBufferedReader p={{0},owners,{0},count,{0},{PKCCriticalSection(),0,PKCSemaphore(0,0)},(long)count};
-  active=&p;active_slot=target;alternate=other;remaining=(int)count;mask=masks[mi];swap_arrays=sw;throw_at=0;g_pfnAssertHook=hook?report:0;reset();
-  int expected_calls=0;bool expected=true;
-  for(unsigned long k=0;k<count;++k){queued[k]=(int)((rotation+k)%count);if((unsigned long)queued[k]==target)expected_calls=(int)k+1;}
-  for(int k=0;k<expected_calls;++k)if(!(mask&(1<<k)))expected=false;
-  bool result=p.WaitForSlot(target);
-  check(result==expected&&calls==expected_calls&&getcounts==expected_calls&&queue_at==expected_calls&&p.m_slotOwners[target]==0xff&&p.m_outstanding==(long)count-expected_calls&&p.m_slotCount==count);
-  for(unsigned long k=0;k<count;++k){bool freed=false;for(int j=0;j<expected_calls;++j)if((unsigned long)queued[j]==k)freed=true;check(p.m_slotOwners[k]==(freed?0xff:k));}
-  check(appended==0&&destroyed==0&&logged==0&&broken==0);++cases;
- }
- check(cases==3264);
- // Empty slots: normal fast path and out-of-range trace without calling ReturnBuffer.
- for(unsigned long index=0;index<5;++index)for(unsigned long limit=0;limit<5;++limit)for(int hook=0;hook<2;++hook){
-  unsigned char owners[8];memset(owners,0xff,8);PKCBufferedReader p={{0},owners,{0},limit,{0},{PKCCriticalSection(),0,PKCSemaphore(0,0)},17};active=&p;remaining=0;throw_at=0;g_pfnAssertHook=hook?report:0;reset();
-  sprintf(expected_text,".\\PKCBufferedReader.cpp(84) : Error: Request number (%lu) out of scope (%lu)\n",index,limit);
-  check(p.WaitForSlot(index)&&calls==0&&p.m_outstanding==17);int err=index>=limit?1:0;check(appended==10*err&&destroyed==err&&broken==err&&logged==(hook?err:0));++cases;
- }
- // Complete ReturnBuffer context: contiguous runs crossing the ring end; optional out flag.
- for(unsigned long count=1;count<=8;++count)for(unsigned long first=0;first<count;++first)for(unsigned long width=1;width<=count;++width)for(int out=0;out<2;++out)for(int ready=0;ready<2;++ready){
-  unsigned char owners[8];memset(owners,0xff,8);for(unsigned long k=0;k<width;++k)owners[(first+k)%count]=(unsigned char)first;
-  PKCBufferedReader p={{0},owners,{0},count,{0},{PKCCriticalSection(),0,PKCSemaphore(0,0)},1};active=&p;remaining=1;queued[0]=(int)first;mask=ready;swap_arrays=0;throw_at=0;g_pfnAssertHook=0;reset();bool more=!ready;p.ReturnBuffer(out?&more:0);
-  check(calls==1&&getcounts==out&&p.m_outstanding==0&&(!out||more==(ready!=0)));for(int k=0;k<8;++k)check(owners[k]==0xff);check(appended==0&&destroyed==0&&broken==0);++cases;
- }
-
- check(cases==4130);
- // Each genuine assertion branch with a returning debugger hook that repairs the diagnosed state.
- for(int fault=1;fault<=3;++fault)for(int hook=0;hook<2;++hook)for(int out=0;out<2;++out){
-  unsigned char owners[8];memset(owners,0xff,8);owners[1]=fault==3?0:1;
-  PKCBufferedReader p={{0},owners,{0},fault==2?1UL:2UL,{0},{PKCCriticalSection(),0,PKCSemaphore(0,0)},fault==1?0:1};active=&p;remaining=1;queued[0]=1;mask=1;swap_arrays=0;throw_at=0;repair=fault;g_pfnAssertHook=hook?report:0;reset();
-  const char* message=fault==1?"Error: There are no requests pending!":fault==2?"Error: returned buffer out of scope":"Error: Request ID out of sync";
-  sprintf(expected_text,".\\PKCBufferedReader.cpp(%d) : %s\n",fault==1?56:fault==2?62:63,message);bool more=false;p.ReturnBuffer(out?&more:0);
-  check(calls==1&&getcounts==out&&p.m_outstanding==0&&owners[1]==0xff&&appended==6&&destroyed==1&&broken==1&&logged==hook&&(!out||more));++cases;repair=0;
- }
- check(cases==4142);
-
-#ifndef _MSC_VER
- for(throw_at=1;throw_at<=12;++throw_at){unsigned char owners[8];memset(owners,0xff,sizeof(owners));PKCBufferedReader p={{0},owners,{0},0,{0},{PKCCriticalSection(),0,PKCSemaphore(0,0)},17};active=&p;remaining=0;g_pfnAssertHook=report;reset();strcpy(expected_text,".\\PKCBufferedReader.cpp(84) : Error: Request number (0) out of scope (0)\n");bool caught=false;try{p.WaitForSlot(0);}catch(int e){caught=e==23;}check(caught&&destroyed==1&&calls==0&&broken==(throw_at==12?1:0));}
-#endif
- puts("01215d7a_TEST PASS");return 0;
+    int slot, free, ready, i; unsigned char want[24];
+    for (slot = 0; slot < 8; ++slot) for (free = 0; free < 2; ++free) for (ready = 0; ready < 6; ++ready) {      // six requests; ready: answers there when the function asks, the others come later
+        Setup(8, 6, 6); for (i = 0; i < 8; ++i) g_owners[i] = (unsigned char)(i == 1 ? 0 : i == 6 ? 5 : i); if (free) g_owners[slot] = 0xFF; static const int order[6] = { 3, 0, 7, 5, 2, 4 }; for (i = 0; i < 6; ++i) g_answers[i] = order[i]; std::memcpy(want, g_owners, 24); int taken = 0;
+        while (want[slot] != 0xFF && taken < 6) Give(want, 8, order[taken++]); if (want[slot] != 0xFF) { continue; } g_n = ready > taken ? ready : taken; CHECK((Row(&g_reader, 0, slot) & 255) == 1); CHECK(g_at == taken && g_counts == taken && g_reader.Outstanding == 6 - taken && std::memcmp(want, g_owners, 24) == 0 && g_text[0] == 0 && g_breaks == 0);
+    }
+    { Setup(8, 2, 0); g_n = 0; g_owners[4] = 4; g_answers[0] = 4; g_late = true; CHECK((Row(&g_reader, 0, 4) & 255) == 0 && g_owners[4] == 0xFF && g_counts == 1 && g_reader.Outstanding == 1); g_late = false; }      // the answer is not there yet when the function asks
+    { Setup(8, 2, 2); g_owners[4] = 4; g_owners[2] = 2; g_answers[0] = 2; g_answers[1] = 4; g_late_at = 0; g_late = true; CHECK((Row(&g_reader, 0, 4) & 255) == 0 && g_counts == 2 && g_reader.Outstanding == 0); g_late = false; }
+    for (i = 0; i < 2; ++i) { AssertHook = i ? Hook : 0; Setup(8, 1, 0); CHECK((Row(&g_reader, 0, 8 + i * 5) & 255) == 1); CHECK(std::strcmp(g_text, i ? ".\\PKCBufferedReader.cpp(84) : Error: Request number (13) out of scope (8)\n" : ".\\PKCBufferedReader.cpp(84) : Error: Request number (8) out of scope (8)\n") == 0 && g_breaks == 1 && g_hooks == i && g_strings == 0 && g_counts == 0); }
+    AssertHook = Hook; g_throw = true; { Setup(8, 1, 0); int caught = 0; try { Row(&g_reader, 0, 9); } catch (int x) { caught = x; } CHECK(caught == 5 && g_hooks == 1 && g_strings == 0 && g_breaks == 0); }      // the row: the string ends on the way out
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("01215d7a_TEST PASS\n");
+    return 0;
 }

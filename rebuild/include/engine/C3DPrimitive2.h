@@ -47,6 +47,11 @@ public:
 #else
     void AddTriangleList(const C3DMeshFileTrianglesChunk& chunk);        // 0x00A90900 (private in Ego_r)
 #endif
+#ifdef FABLE_RETAIL_CDEVICEINDEPENDENT_ADDTRIANGLELIST_POINTER
+    // Opt-in (row 0x00A90900): FableWin.pdb ?AddTriangleList@CDeviceIndependent@N3DPrimitive@@QAEXABV?$CIVCountedPointer@VCTriangleList@N3DPrimitive@@@@@Z,
+    // inline in retail (expanded at the end of the other overload). The unit that uses it needs CTriangleList in full.
+    void AddTriangleList(const CIVCountedPointer<CTriangleList>& triangle_list) { TriangleLists.push_back(triangle_list); }
+#endif
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_CONVERTSTATICBUMP
     // Overlay opt-in (hand4d, row 0x00A8F1B0 ConvertToVBFormatStaticBump): FableWin.pdb ?GetVertexCount@CDeviceIndependent@N3DPrimitive@@QBEKXZ
     // (0x032F8CB0 debug; inline in retail: the row reads the Vertices words in place).

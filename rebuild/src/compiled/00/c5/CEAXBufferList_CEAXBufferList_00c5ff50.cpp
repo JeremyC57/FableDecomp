@@ -4,6 +4,7 @@
 // Name (owner decision 2026-11-03 D3): GameCODA's CEAXBufferList (Codex pass 12 CEAXListener.h: lpNext +4, lpEAXBuffer +8; pass 11
 //   CEaxSourceNode); CEAXListener::AddSource 0x00C609A0 allocates the 0xc-byte node and calls this constructor. Earlier label:
 //   CVtable_012b9338 (tiny-body shape).
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR   // the inline root destructor: ??_GCCodaObjectBase 0x00C3C840 expands it
 #include "engine/CEAXListener.h"
 
 CEAXBufferList::CEAXBufferList()

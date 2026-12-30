@@ -1,29 +1,22 @@
-// 00cdd0a0 CPersistContext_TransferableVector<bool>::Resize
+// CPersistContext_TransferableVector<bool>::Resize(long) -- resizes the transferred vector of bool to the given count, filling with bool()
 // Flags:
-#ifndef _MSC_VER
-#define __declspec(x)
-#endif
 // Leaf: ?Resize@?$CPersistContext_TransferableVector@_N@@EAEXJ@Z
-namespace std{
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;};
-template<class T,class A>class _Vector_base{protected:T*_M_start;T*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;};
-// Layout: actual467686/ CDD040 helpers operate on byte element pointers.
-// This models the retail byte-bool instantiation, not donor bit-vector storage.
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:
- T*erase(T*,T*);
- void _M_fill_insert(T*,unsigned int,const T&);
- __declspec(noinline) void resize(unsigned int n,const T&value){
-  if(n<(unsigned int)(this->_M_finish-this->_M_start))erase(this->_M_start+n,this->_M_finish);
-  else _M_fill_insert(this->_M_finish,n-(unsigned int)(this->_M_finish-this->_M_start),value);
- }
-};
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CDD0A0, 27 bytes, thiscall, `ret 4`.
+// Model: engine/CPersistContext_TransferableVector.h (slot 1 of the interface; member TransVector +0x04) and engine/CPersistTraits.h
+//   (DefaultVal, value-initialised by the default constructor). Was a private model of both and of std::vector in this file.
+// Callee: std::vector<bool>::resize 0x00467686 (called: FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), a size body:
+//   FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26 gives it (and its erase 0x004676BB) the mode of its home; _M_fill_insert
+//   is only declared. Retail's vector<bool> is a plain byte vector.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
+#define FABLE_RETAIL_CPERSISTTRAITS
+#include "fable_compiler.h"
+#include "engine/CPersistContext_TransferableVector.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
+template<class T> void CPersistContext_TransferableVector<T>::Resize(long size)
+{
+    CPersistTraits<T> traits;
+    TransVector->resize(size, traits.DefaultVal);
 }
-template<class T>class CPersistTraits{public:T DefaultVal;CPersistTraits():DefaultVal(T()) {}};
-class CPersistContext_TransferableVectorGenericType{public:virtual void Resize(long)=0;};
-// Layout: original generic vector interface at0; TransVector pointer at4.
-template<class T>class CPersistContext_TransferableVector:public CPersistContext_TransferableVectorGenericType{
- std::vector<T>*TransVector;
- virtual void Resize(long n){CPersistTraits<T>traits;TransVector->resize(n,traits.DefaultVal);}
-};
-template class CPersistContext_TransferableVector<bool>;
+template void CPersistContext_TransferableVector<bool>::Resize(long);

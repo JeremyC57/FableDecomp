@@ -1,0 +1,9 @@
+# leaf ?_M_fill_insert@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXPAVCGraphicInfo@@IABV3@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??1CGraphicInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NEQ	NEQ	00a00460	a,b	pickany	68	62	y	y	??$__copy_backward_ptrs@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	009fff90	a,b,c	pickany	40	40	y	y	??$fill@PAVCGraphicInfo@@V1@@std@@YIXPAVCGraphicInfo@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$_Construct@VCGraphicInfo@@V1@@std@@YAXPAVCGraphicInfo@@ABV1@@Z
+EQ	EQ	009ffeb0	a,b	pickany	47	47	y	y	??$__uninitialized_copy@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	009fffc0	a,b,c	pickany	43	43	y	y	??$uninitialized_fill_n@PAVCGraphicInfo@@IV1@@std@@YIPAVCGraphicInfo@@PAV1@IABV1@@Z

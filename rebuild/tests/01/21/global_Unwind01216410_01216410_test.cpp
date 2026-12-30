@@ -1,189 +1,54 @@
-// 01216410 CEAXBuffer constructor and generated base cleanup standalone test
-#include <assert.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <new>
-#include <stddef.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __int64 long long
-#define __declspec(x)
-#define FABLE_PORTABLE
-#endif
-#define FABLE_RETAIL_CCODA_HOST_ALLOCATION_PASS23
-#define FABLE_RETAIL_PASS23_HOST_TEST_ABI
-#define private public
-#define protected public
-// 01216410 CEAXBuffer constructor parent00c61610 and generated cleanup
-// Leaf: ??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
-// Flags: /EHsc
-#define FABLE_RETAIL_CEAXBUFFER_CTOR_PASS23
-#include "engine/CEAXBuffer.h"
-
-CEAXBuffer::CEAXBuffer(CEAXListener* lpEAXListener,long BufferID,long Volume,EAXVERSION eaxVersion,_CHANGES** lplpChanges)
+// Links the row's object: the unwind code of CEAXBuffer's constructor, which puts the base's table back when an exception leaves the constructor, and the constructor round it: the start values of the source and of its slots, the copies of
+// them, the old changes given up, the buffer added to the listener, the listener's changes handed out. DeleteChangesList, AddBuffer and the ids are bound here.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Id { unsigned long W[4]; }; union Word { unsigned long L; float F; };
+enum { WORDS = 0x3C0 / 4 + 8 }; static Word g_buffer[WORDS], g_want[WORDS]; static Word* const g_self = g_buffer + 4; static unsigned long g_listener[0x400 / 4]; static int g_dropped = 0, g_added = 0, g_throw = 0;
+extern "C" void* const OwnTable[]; extern "C" void* const BaseTable[];
+extern "C" { extern const Id NullId, PrimaryId, Slot0, Slot1, Slot2, Slot3; const Id NullId = { 1, 2, 3, 4 }, PrimaryId = { 11, 12, 13, 14 }, Slot0 = { 21, 22, 23, 24 }, Slot1 = { 31, 32, 33, 34 }, Slot2 = { 41, 42, 43, 44 }, Slot3 = { 51, 52, 53, 54 }; }
+extern "C" void __fastcall Drop(void* self, int) { ++g_dropped; CHECK(self == g_listener && g_added == 0 && g_self->L == (unsigned long)OwnTable); if (g_throw == 1) throw 7; }
+extern "C" int __fastcall Add(void* self, int, void* buffer) { ++g_added; CHECK(self == g_listener && buffer == g_self && g_dropped == 1 && g_self->L == (unsigned long)OwnTable); if (g_throw == 2) throw 8; g_listener[0x3C4 / 4] = 0x7777; return 1; }
+extern "C" void* __fastcall Row(void* self, int, void* listener, long id, long volume, int version, unsigned long* changes);
+#pragma comment(linker, "/alternatename:@Row@28=??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z")
+#pragma comment(linker, "/alternatename:_OwnTable=??_7CEAXBuffer@@6B@")
+#pragma comment(linker, "/alternatename:_BaseTable=??_7CCodaObjectBase@@6B@")
+#pragma comment(linker, "/alternatename:?DeleteChangesList@CEAXListener@@QAEXXZ=@Drop@8")
+#pragma comment(linker, "/alternatename:?AddBuffer@CEAXListener@@QAEHPAVCEAXBuffer@@@Z=@Add@12")
+#pragma comment(linker, "/alternatename:_EAX_NULL_GUID=_NullId")
+#pragma comment(linker, "/alternatename:_EAX_PrimaryFXSlotID=_PrimaryId")
+#pragma comment(linker, "/alternatename:_EAXPROPERTYID_EAX40_FXSlot0=_Slot0")
+#pragma comment(linker, "/alternatename:_EAXPROPERTYID_EAX40_FXSlot1=_Slot1")
+#pragma comment(linker, "/alternatename:_EAXPROPERTYID_EAX40_FXSlot2=_Slot2")
+#pragma comment(linker, "/alternatename:_EAXPROPERTYID_EAX40_FXSlot3=_Slot3")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_GCCodaObjectBase@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:_CodaFree=_Never")
+#pragma comment(linker, "/alternatename:??_GCEAXBuffer@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??1CEAXBuffer@@UAE@XZ=_Never")
+static void L(int offset, unsigned long value) { g_want[4 + offset / 4].L = value; } static void F(int offset, float value) { g_want[4 + offset / 4].F = value; } static void I(int offset, const Id& id) { std::memcpy(&g_want[4 + offset / 4], &id, 16); }
+static void Source(int o, float doppler, float absorption) { int i; for (i = 0; i < 17; ++i) L(o + 4 * i, 0); F(o + 0x1C, 0.25f); F(o + 0x20, 1.5f); F(o + 0x24, 1); F(o + 0x2C, 1); F(o + 0x34, doppler); F(o + 0x40, absorption); L(o + 0x44, 7); }
+static void Buffer(int o) { int i; for (i = 20; i < 35; ++i) L(o + 4 * i, 0); L(o + 0x68, 360); L(o + 0x6C, 360); F(o + 0x78, 1); F(o + 0x80, 1); F(o + 0x84, 1.0e9f); }
+int main()
 {
- m_EAXVersion=eaxVersion;
- m_dwFlags=0x754;
- m_dwFlags_Defer=0;
- m_lDirect=0;
- m_flDirectdB=0.0f;
- m_dwEAX3Changes=m_dwEAX3Changes_Defer=0;
- m_bEAX4Active=true;
- m_lpEAXListener=lpEAXListener;
- m_BufferID=BufferID;
- m_lpEAXListener->DeleteChangesList();
- m_lVolume=Volume;
- m_Buffer.dwInsideConeAngle=360;
- m_Buffer.dwOutsideConeAngle=360;
- m_Buffer.vPosition.x=0.0f;
- m_Buffer.vPosition.y=0.0f;
- m_Buffer.vPosition.z=0.0f;
- m_Buffer.vVelocity.x=0.0f;
- m_Buffer.vVelocity.y=0.0f;
- m_Buffer.vVelocity.z=0.0f;
- m_Buffer.vConeOrientation.x=0.0f;
- m_Buffer.vConeOrientation.y=0.0f;
- m_Buffer.vConeOrientation.z=1.0f;
- m_Buffer.lConeOutsideVolume=0;
- m_Buffer.flMinDistance=1.0f;
- m_Buffer.flMaxDistance=1.0e9f;
- m_Buffer.dwMode=0;
- m_Buffer_Defer=m_Buffer;
- m_Source.eax3BP.lDirect=0;
- m_Source.eax3BP.lDirectHF=0;
- m_Source.eax3BP.lRoom=0;
- m_Source.eax3BP.lRoomHF=0;
- m_Source.eax3BP.lObstruction=0;
- m_Source.eax3BP.flObstructionLFRatio=0.0f;
- m_Source.eax3BP.lOcclusion=0;
- m_Source.eax3BP.flOcclusionLFRatio=0.25f;
- m_Source.eax3BP.flOcclusionRoomRatio=1.5f;
- m_Source.eax3BP.flOcclusionDirectRatio=1.0f;
- m_Source.eax3BP.lExclusion=0;
- m_Source.eax3BP.flExclusionLFRatio=1.0f;
- m_Source.eax3BP.lOutsideVolumeHF=0;
- m_Source.eax3BP.flDopplerFactor=0.0f;
- m_Source.eax3BP.flRolloffFactor=0.0f;
- m_Source.eax3BP.flRoomRolloffFactor=0.0f;
- m_Source.eax3BP.flAirAbsorptionFactor=1.0f;
- m_Source.eax3BP.ulFlags=7;
- m_Dest.eax3BP=m_Source.eax3BP;
- m_Source.eax4BP.lDirect=0;
- m_Source.eax4BP.lDirectHF=0;
- m_Source.eax4BP.lRoom=0;
- m_Source.eax4BP.lRoomHF=0;
- m_Source.eax4BP.lObstruction=0;
- m_Source.eax4BP.flObstructionLFRatio=0.0f;
- m_Source.eax4BP.lOcclusion=0;
- m_Source.eax4BP.flOcclusionLFRatio=0.25f;
- m_Source.eax4BP.flOcclusionRoomRatio=1.5f;
- m_Source.eax4BP.flOcclusionDirectRatio=1.0f;
- m_Source.eax4BP.lExclusion=0;
- m_Source.eax4BP.flExclusionLFRatio=1.0f;
- m_Source.eax4BP.lOutsideVolumeHF=0;
- m_Source.eax4BP.flDopplerFactor=1.0f;
- m_Source.eax4BP.flRolloffFactor=0.0f;
- m_Source.eax4BP.flRoomRolloffFactor=0.0f;
- m_Source.eax4BP.flAirAbsorptionFactor=0.0f;
- m_Source.eax4BP.ulFlags=7;
- m_Source.eax4BPActiveFXSlotID[0]=EAX_NULL_GUID;
- m_Source.eax4BPActiveFXSlotID[1]=EAX_PrimaryFXSlotID;
- m_Source.eax4BPSend[0].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot0;
- m_Source.eax4BPSend[0].lSend=0;
- m_Source.eax4BPSend[0].lSendHF=0;
- m_Source.eax4BPSend[1].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot1;
- m_Source.eax4BPSend[1].lSend=0;
- m_Source.eax4BPSend[1].lSendHF=0;
- m_Source.eax4BPSend[2].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot2;
- m_Source.eax4BPSend[2].lSend=0;
- m_Source.eax4BPSend[2].lSendHF=0;
- m_Source.eax4BPSend[3].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot3;
- m_Source.eax4BPSend[3].lSend=0;
- m_Source.eax4BPSend[3].lSendHF=0;
- m_Source.eax4BPOcclusionSend[0].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot0;
- m_Source.eax4BPOcclusionSend[0].lOcclusion=0;
- m_Source.eax4BPOcclusionSend[0].flOcclusionLFRatio=0.25f;
- m_Source.eax4BPOcclusionSend[0].flOcclusionRoomRatio=1.5f;
- m_Source.eax4BPOcclusionSend[0].flOcclusionDirectRatio=1.0f;
- m_Source.eax4BPOcclusionSend[1]=m_Source.eax4BPOcclusionSend[0];
- m_Source.eax4BPOcclusionSend[1].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot1;
- m_Source.eax4BPOcclusionSend[2]=m_Source.eax4BPOcclusionSend[0];
- m_Source.eax4BPOcclusionSend[2].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot2;
- m_Source.eax4BPOcclusionSend[3]=m_Source.eax4BPOcclusionSend[0];
- m_Source.eax4BPOcclusionSend[3].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot3;
- m_Source.eax4BPExclusionSend[0].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot0;
- m_Source.eax4BPExclusionSend[0].lExclusion=0;
- m_Source.eax4BPExclusionSend[0].flExclusionLFRatio=1.0f;
- m_Source.eax4BPExclusionSend[1]=m_Source.eax4BPExclusionSend[0];
- m_Source.eax4BPExclusionSend[1].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot1;
- m_Source.eax4BPExclusionSend[2]=m_Source.eax4BPExclusionSend[0];
- m_Source.eax4BPExclusionSend[2].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot2;
- m_Source.eax4BPExclusionSend[3]=m_Source.eax4BPExclusionSend[0];
- m_Source.eax4BPExclusionSend[3].guidReceivingFXSlotID=EAXPROPERTYID_EAX40_FXSlot3;
- m_lpEAXListener->AddBuffer(this);
- *lplpChanges=m_lpEAXListener->lpChanges;
-}
-
-#undef private
-#undef protected
-extern "C" const GUID EAX_NULL_GUID={0x0UL,0x0,0x0,{0x0,0x0,0x0,0x0,0x0,0x0,0x0,0x0}};
-extern "C" const GUID EAX_PrimaryFXSlotID={0xf317866dUL,0x924c,0x450c,{0x86,0x1b,0xe6,0xda,0xa2,0x5e,0x7c,0x20}};
-extern "C" const GUID EAXPROPERTYID_EAX40_FXSlot0={0xc4d79f1eUL,0xf1ac,0x436b,{0xa8,0x1d,0xa7,0x38,0xe7,0x4,0x54,0x69}};
-extern "C" const GUID EAXPROPERTYID_EAX40_FXSlot1={0x8c00e96UL,0x74be,0x4491,{0x93,0xaa,0xe8,0xad,0x35,0xa4,0x91,0x17}};
-extern "C" const GUID EAXPROPERTYID_EAX40_FXSlot2={0x1d433b88UL,0xf0f6,0x4637,{0x91,0x9f,0x60,0xe7,0xe0,0x6b,0x5e,0xdd}};
-extern "C" const GUID EAXPROPERTYID_EAX40_FXSlot3={0xefff08eaUL,0xc7d8,0x44ab,{0x93,0xad,0x6d,0xbd,0x5f,0x91,0x0,0x64}};
-static CEAXBuffer* ExpectedBuffer;static CEAXListener* ExpectedListener;static CEAXBufferList* ExpectedNode;static _CHANGES* Queued;
-static long ExpectedID,ExpectedVolume;static EAXVERSION ExpectedVersion;static int AddResult,Stage,ThrowPoint;
-static unsigned Clears,Adds,BufferDtors,BaseDtors;static bool Active;
-static void CheckGUID(const GUID&a,const GUID&b){assert(a.Data1==b.Data1&&a.Data2==b.Data2&&a.Data3==b.Data3);for(unsigned i=0;i<8;++i)assert(a.Data4[i]==b.Data4[i]);}
-template<class P> static void CheckSource(const P&p,float doppler,float absorption){assert(p.lDirect==0&&p.lDirectHF==0&&p.lRoom==0&&p.lRoomHF==0&&p.lObstruction==0&&p.flObstructionLFRatio==0&&p.lOcclusion==0&&p.flOcclusionLFRatio==.25f&&p.flOcclusionRoomRatio==1.5f&&p.flOcclusionDirectRatio==1&&p.lExclusion==0&&p.flExclusionLFRatio==1&&p.lOutsideVolumeHF==0&&p.flDopplerFactor==doppler&&p.flRolloffFactor==0&&p.flRoomRolloffFactor==0&&p.flAirAbsorptionFactor==absorption&&p.ulFlags==7);}
-static void CheckComplete(const CEAXBuffer&b){
- assert(b.m_dwEAX3Changes==0&&b.m_dwEAX3Changes_Defer==0&&b.m_bEAX4Active&&b.m_EAXVersion==ExpectedVersion&&b.m_lpEAXListener==ExpectedListener&&b.m_dwFlags==0x754&&b.m_dwFlags_Defer==0&&b.m_BufferID==ExpectedID&&b.m_lVolume==ExpectedVolume&&b.m_lDirect==0&&b.m_flDirectdB==0);
- CheckSource(b.m_Source.eax4BP,1,0);CheckSource(b.m_Source.eax3BP,0,1);CheckSource(b.m_Dest.eax3BP,0,1);CheckGUID(b.m_Source.eax4BPActiveFXSlotID[0],EAX_NULL_GUID);CheckGUID(b.m_Source.eax4BPActiveFXSlotID[1],EAX_PrimaryFXSlotID);
- const GUID*guids[4]={&EAXPROPERTYID_EAX40_FXSlot0,&EAXPROPERTYID_EAX40_FXSlot1,&EAXPROPERTYID_EAX40_FXSlot2,&EAXPROPERTYID_EAX40_FXSlot3};
- for(unsigned i=0;i<4;++i){const EAXSOURCESENDPROPERTIES&s=b.m_Source.eax4BPSend[i];const EAXSOURCEOCCLUSIONSENDPROPERTIES&o=b.m_Source.eax4BPOcclusionSend[i];const EAXSOURCEEXCLUSIONSENDPROPERTIES&e=b.m_Source.eax4BPExclusionSend[i];CheckGUID(s.guidReceivingFXSlotID,*guids[i]);assert(s.lSend==0&&s.lSendHF==0);CheckGUID(o.guidReceivingFXSlotID,*guids[i]);assert(o.lOcclusion==0&&o.flOcclusionLFRatio==.25f&&o.flOcclusionRoomRatio==1.5f&&o.flOcclusionDirectRatio==1);CheckGUID(e.guidReceivingFXSlotID,*guids[i]);assert(e.lExclusion==0&&e.flExclusionLFRatio==1);}
- const BUFFER&p=b.m_Buffer;assert(p.dwInsideConeAngle==360&&p.dwOutsideConeAngle==360&&p.vPosition.x==0&&p.vPosition.y==0&&p.vPosition.z==0&&p.vVelocity.x==0&&p.vVelocity.y==0&&p.vVelocity.z==0&&p.vConeOrientation.x==0&&p.vConeOrientation.y==0&&p.vConeOrientation.z==1&&p.lConeOutsideVolume==0&&p.flMinDistance==1&&p.flMaxDistance==1.0e9f&&p.dwMode==0);assert(memcmp(&b.m_Buffer,&b.m_Buffer_Defer,sizeof(BUFFER))==0);
-}
-CCodaObjectBase::~CCodaObjectBase(){if((const void*)this==(const void*)ExpectedBuffer)++BaseDtors;}
-CEAXListener::~CEAXListener(){assert(!m_lpBufferList);}
-CEAXBufferList::CEAXBufferList():lpNext(0),lpEAXBuffer(0){}CEAXBufferList::~CEAXBufferList(){assert(!lpNext&&!lpEAXBuffer);}
-CEAXBuffer::~CEAXBuffer(){assert(Active&&this==ExpectedBuffer&&Stage==2&&ExpectedNode->lpEAXBuffer==this&&ExpectedListener->m_lpBufferList==ExpectedNode);++BufferDtors;ExpectedNode->lpEAXBuffer=0;ExpectedListener->m_lpBufferList=0;}
-void CodaFree(void*){abort();}void* CodaMalloc(unsigned int){abort();return 0;}
-void CEAXListener::DeleteChangesList(){assert(Active&&this==ExpectedListener&&Stage==0);++Clears;Stage=1;assert(ExpectedBuffer->m_lpEAXListener==this&&ExpectedBuffer->m_EAXVersion==ExpectedVersion&&ExpectedBuffer->m_BufferID==ExpectedID&&ExpectedBuffer->m_dwFlags==0x754&&ExpectedBuffer->m_dwFlags_Defer==0&&ExpectedBuffer->m_dwEAX3Changes==0&&ExpectedBuffer->m_dwEAX3Changes_Defer==0&&ExpectedBuffer->m_bEAX4Active);lpChanges=0;
-#ifndef _MSC_VER
- if(ThrowPoint==1)throw 17;
-#endif
-}
-int CEAXListener::AddBuffer(CEAXBuffer*p){assert(Active&&this==ExpectedListener&&p==ExpectedBuffer&&Stage==1&&lpChanges==0&&!m_lpBufferList);CheckComplete(*p);++Adds;Stage=2;
-#ifndef _MSC_VER
- if(ThrowPoint==2)throw 17;
-#endif
- ExpectedNode->lpEAXBuffer=p;m_lpBufferList=ExpectedNode;lpChanges=Queued;return AddResult;}
-static void Allow(unsigned char*allowed,const void*object,const void*field,unsigned n){unsigned off=(unsigned)((const unsigned char*)field-(const unsigned char*)object);memset(allowed+off,1,n);}
-int main(){
- unsigned cases=0,bufferOffset=0,deferOffset=0;const long ids[]={-1,0,1,2147483647L,-2147483647L};const long volumes[]={-10000,-1,0,1000,2147483647L,-2147483647L};const int results[]={0,-5,7};
- {
- CEAXListener listener;CEAXBufferList node;_CHANGES e0,e1;ExpectedListener=&listener;ExpectedNode=&node;listener.m_lpBufferList=0;listener.lpChanges=0;ThrowPoint=0;
- for(unsigned id=0;id<5;++id)for(unsigned volume=0;volume<6;++volume)for(unsigned version=0;version<6;++version)for(unsigned result=0;result<3;++result)for(unsigned queue=0;queue<3;++queue)for(unsigned seed=0;seed<3;++seed){
-  union Storage{double alignment;unsigned char bytes[sizeof(CEAXBuffer)];}storage;unsigned char before[sizeof(CEAXBuffer)],allowed[sizeof(CEAXBuffer)];memset(storage.bytes,(int)(0xa0+seed),sizeof(storage.bytes));if(cases){memset(storage.bytes+bufferOffset,(int)(0x40+seed),sizeof(BUFFER));memset(storage.bytes+deferOffset,(int)(0x70+seed),sizeof(BUFFER));}memcpy(before,storage.bytes,sizeof(before));memset(allowed,0,sizeof(allowed));ExpectedID=ids[id];ExpectedVolume=volumes[volume];ExpectedVersion=(EAXVERSION)version;AddResult=results[result];Queued=queue==0?0:queue==1?&e0:&e1;listener.lpChanges=queue==0?&e1:&e0;_CHANGES*out=&e1;ExpectedBuffer=(CEAXBuffer*)(void*)storage.bytes;Stage=0;Clears=Adds=BufferDtors=BaseDtors=0;Active=true;
-  CEAXBuffer*p=::new((void*)storage.bytes)CEAXBuffer(&listener,ExpectedID,ExpectedVolume,ExpectedVersion,&out);assert(p==ExpectedBuffer&&Stage==2&&Clears==1&&Adds==1&&BufferDtors==0&&BaseDtors==0&&out==Queued&&listener.lpChanges==Queued&&node.lpEAXBuffer==p);CheckComplete(*p);if(!cases){bufferOffset=(unsigned)((unsigned char*)&p->m_Buffer-(unsigned char*)p);deferOffset=(unsigned)((unsigned char*)&p->m_Buffer_Defer-(unsigned char*)p);
-#ifdef _MSC_VER
- assert(sizeof(CEAXBuffer)==0x3c0&&bufferOffset==0x250&&deferOffset==0x2dc);assert((unsigned char*)&p->m_Source-(unsigned char*)p==0x18&&(unsigned char*)&p->m_Dest-(unsigned char*)p==0x208);
-#endif
- }
-  // Permit exactly the original constructor's initialized fields; preserve all other bytes, including source-slot/tail and buffer conversion cache.
-  Allow(allowed,p,p,sizeof(void*));
-#define FIELD(n) Allow(allowed,p,&p->n,sizeof(p->n))
-  FIELD(m_EAXVersion);FIELD(m_dwFlags);FIELD(m_dwFlags_Defer);FIELD(m_lDirect);FIELD(m_flDirectdB);FIELD(m_dwEAX3Changes);FIELD(m_dwEAX3Changes_Defer);FIELD(m_bEAX4Active);FIELD(m_lpEAXListener);FIELD(m_BufferID);FIELD(m_lVolume);FIELD(m_Source);FIELD(m_Dest);FIELD(m_Buffer.vPosition);FIELD(m_Buffer.vVelocity);FIELD(m_Buffer.dwInsideConeAngle);FIELD(m_Buffer.dwOutsideConeAngle);FIELD(m_Buffer.vConeOrientation);FIELD(m_Buffer.lConeOutsideVolume);FIELD(m_Buffer.flMinDistance);FIELD(m_Buffer.flMaxDistance);FIELD(m_Buffer.dwMode);FIELD(m_Buffer_Defer);
-#undef FIELD
-  for(unsigned n=0;n<sizeof(CEAXBuffer);++n)if(!allowed[n])assert(storage.bytes[n]==before[n]);p->~CEAXBuffer();assert(BufferDtors==1&&BaseDtors==1&&!node.lpEAXBuffer&&!listener.m_lpBufferList);Active=false;ExpectedBuffer=0;++cases;
- }
- assert(cases==4860);
-#ifndef _MSC_VER
- for(int failure=1;failure<=2;++failure){union Storage{double alignment;unsigned char bytes[sizeof(CEAXBuffer)];}storage;memset(storage.bytes,0,sizeof(storage.bytes));ExpectedBuffer=(CEAXBuffer*)(void*)storage.bytes;ExpectedID=1;ExpectedVolume=-100;ExpectedVersion=EAX4;listener.lpChanges=&e0;listener.m_lpBufferList=0;node.lpEAXBuffer=0;Queued=&e1;AddResult=0;ThrowPoint=failure;Stage=0;Clears=Adds=BufferDtors=BaseDtors=0;_CHANGES*out=&e0;Active=true;bool caught=false;try{::new((void*)storage.bytes)CEAXBuffer(&listener,ExpectedID,ExpectedVolume,ExpectedVersion,&out);}catch(int x){assert(x==17);caught=true;}assert(caught&&Clears==1&&Adds==(failure==2?1U:0U)&&BufferDtors==0&&BaseDtors==1&&out==&e0&&!listener.m_lpBufferList&&!node.lpEAXBuffer);Active=false;ExpectedBuffer=0;}
-#endif
- }puts("01216410_TEST PASS");return 0;
+    int version, i; const Id* const slots[4] = { &Slot0, &Slot1, &Slot2, &Slot3 };
+    for (version = 0; version < 4; ++version) {
+        std::memset(g_buffer, 0x5A, sizeof(g_buffer)); std::memset(g_want, 0x5A, sizeof(g_want)); std::memset(g_listener, 0, sizeof(g_listener)); g_dropped = g_added = 0; unsigned long changes = 0;
+        CHECK(Row(g_self, 0, g_listener, 100 + version, 200 + version, version, &changes) == g_self && changes == 0x7777 && g_dropped == 1 && g_added == 1);
+        L(0, (unsigned long)OwnTable); L(4, 0); L(8, 0); L(12, 0x5A5A5A01); L(0x10, version); L(0x14, (unsigned long)g_listener); Source(0x18, 1, 0); Source(0x1C0, 0, 1); Source(0x208, 0, 1); Buffer(0x250); Buffer(0x2DC); I(0x1A0, NullId); I(0x1B0, PrimaryId);
+        for (i = 0; i < 4; ++i) { I(0x60 + 0x18 * i, *slots[i]); L(0x70 + 0x18 * i, 0); L(0x74 + 0x18 * i, 0); I(0xC0 + 0x20 * i, *slots[i]); L(0xD0 + 0x20 * i, 0); F(0xD4 + 0x20 * i, 0.25f); F(0xD8 + 0x20 * i, 1.5f); F(0xDC + 0x20 * i, 1); I(0x140 + 0x18 * i, *slots[i]); L(0x150 + 0x18 * i, 0); F(0x154 + 0x18 * i, 1); }
+        L(0x368, 0x754); L(0x36C, 0); L(0x370, 100 + version); L(0x378, 200 + version); L(0x37C, 0); L(0x380, 0);
+        for (i = 0; i < WORDS; ++i) if (g_buffer[i].L != g_want[i].L) { ++g_bad; std::printf("version %d offset %x: %lx, wanted %lx\n", version, 4 * (i - 4), g_buffer[i].L, g_want[i].L); }
+    }
+    for (g_throw = 1; g_throw < 3; ++g_throw) {                                            // the row: the base's table stands again after an exception
+        std::memset(g_buffer, 0x5A, sizeof(g_buffer)); g_dropped = g_added = 0; unsigned long changes = 5; int caught = 0; try { Row(g_self, 0, g_listener, 1, 2, 3, &changes); } catch (int x) { caught = x; }
+        CHECK(caught == 6 + g_throw && g_dropped == 1 && g_added == g_throw - 1 && g_self->L == (unsigned long)BaseTable && changes == 5 && OwnTable != BaseTable);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("01216410_TEST PASS\n");
+    return 0;
 }

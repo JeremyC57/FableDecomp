@@ -9,23 +9,18 @@
 //   CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (protected virtual, ??1CBaseClassNonCopyable@@MAE@XZ).
 // Shape: an empty user destructor (the vtable store comes first); the ParticleProgram member destructor is the inline
 //   CCountedPointer<T>::~CCountedPointer of engine/CCountedPointer.h (dec, Info reload, DeleteFunc, delete Info, Data/Info zeroed).
-// Layout: local C3DClothPrimitive (no engine header exists) over engine/CBaseClassNonCopyable.h.
-void __cdecl operator delete(void* block);              // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClassNonCopyable.h"
+// Layout: engine/C3DClothPrimitive.h.
+#define FABLE_RETAIL_C3DPRIMITIVE2_LOADBINARY_PASS27     // the base CBaseClassNonCopyable
+#define FABLE_RETAIL_C3DCLOTHPRIMITIVE_VIRTUAL_DTOR
+#include "engine/C3DClothPrimitive.h"
 
-class CParticleProgram;
-class C3DMeshFileClothChunk;
-
-class C3DClothPrimitive : public CBaseClassNonCopyable {     // vtable 0x0129DF74, 0x14 bytes
-public:
-    C3DClothPrimitive(const C3DMeshFileClothChunk& chunk);
-    virtual ~C3DClothPrimitive();
-    CCountedPointer<CParticleProgram> ParticleProgram;      // +0x04
-    unsigned long PrimitiveIndex;                            // +0x0C
-    unsigned long MaterialIndex;                             // +0x10
-};
-
+// Inline-budget: auto_inline(off) -- the deleting destructor 0x00A96000 calls this destructor (0x00A96003).
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
 C3DClothPrimitive::~C3DClothPrimitive()
 {
 }
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif

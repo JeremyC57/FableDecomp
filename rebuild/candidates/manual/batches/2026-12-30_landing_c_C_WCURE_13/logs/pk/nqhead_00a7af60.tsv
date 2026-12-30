@@ -1,0 +1,5 @@
+004294e2	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+00514e20	??0?$CArray@E@@QAE@I@Z
+00516180	??$ReadVar@H@CAFile@@QAEXAAHPAVCASuspendableProcess@@@Z
+00a81890	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z
+00a85cc0	?_M_fill_insert@?$vector@VCNavigationLayer@CNavQuadTree@@V?$allocator@VCNavigationLayer@CNavQuadTree@@@std@@@std@@QAEXPAVCNavigationLayer@CNavQuadTree@@IABV34@@Z

@@ -1,6 +1,7 @@
 // CDisplayManager::CDisplayManager(CSystemManager&) -- initialise device resources and supported surface formats.
 // Leaf: ??0CDisplayManager@@QAE@AAVCSystemManager@@@Z
 #define FABLE_RETAIL_CSURFACE
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY   // the inline ~CSurface that ??_GCSurface 0x0041C9C0 expands
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_CPIXELFORMAT
 #include "stlport/fable_containers.h"

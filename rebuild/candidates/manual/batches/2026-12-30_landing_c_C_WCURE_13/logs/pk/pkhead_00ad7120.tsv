@@ -1,0 +1,5 @@
+# leaf ??$__copy_backward@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4CIndexList@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
+NEQ	NEQ	00ad7050	a,b,c	pickany	200	196	y	y	??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z

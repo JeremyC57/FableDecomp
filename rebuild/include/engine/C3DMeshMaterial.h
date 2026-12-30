@@ -2,8 +2,22 @@
 #define FABLE_ENGINE_C3DMESHMATERIAL_H
 #include "fable_string.h"
 // PDB complete48-byte object. The unnamed first word and IV-counted filenames handle retain their storage.
+#ifdef FABLE_RETAIL_C3DMESHMATERIAL_CTOR
+// Opt-in (row 0x00ABF7B0): the base of the RTTI of vtable 0x0129EDC0, the counted Filenames pointer in its own type and the constructor. Same layout.
+// The destructor is expanded in the deleting destructor 0x00ABFAA0, the release of Filenames in place.
+#include "fable_compiler.h"
+#include "engine/CBaseClass.h"
+#include "engine/CIVCountedPointer.h"
+class C3DMeshMaterial : public CBaseClass {
+public:
+    C3DMeshMaterial();                                                   // 0x00ABF7B0
+    // Inline-budget: FABLE_FORCEINLINE -- without it the deleting destructor is 30 bytes with a call of ??1C3DMeshMaterial.
+    FABLE_FORCEINLINE virtual ~C3DMeshMaterial() { }
+    class CFilenames;
+#else
 class C3DMeshMaterial {
 public:
+#endif
 #ifdef FABLE_RETAIL_C3DMESHMATERIAL_GETDECALID
     // Scout 4010 (row 0x00BD3070): FableWin.pdb ?GetDecalID@C3DMeshMaterial@@QBEJXZ (17b/9i, FableWin 0x02E8E830); +0x0C.
     long GetDecalID() const{return DecalID;}
@@ -58,10 +72,18 @@ public:
     // copy; DecalID +0x0C read in place at 0x00BEC02A).
     long GetDecalID() const{return DecalID;}
 #endif
+#ifdef FABLE_RETAIL_C3DMESHMATERIAL_CTOR
+    long MaterialIndex;CCharString Name;long DecalID;
+#else
     unsigned char UnmodelledBase[4];long MaterialIndex;CCharString Name;long DecalID;
+#endif
     unsigned long DiffuseMapBankIndex,BumpMapBankIndex,ReflectionMapBankIndex,IlluminationMapBankIndex,MapFlags,SelfIllumination;
     bool TwoSided,Transparent,BooleanAlpha,DegenerateTriangles;
+#ifdef FABLE_RETAIL_C3DMESHMATERIAL_CTOR
+    CIVCountedPointer<CFilenames> Filenames;
+#else
     unsigned char Filenames[4]; // CIVCountedPointer<CFilenames>, one word.
+#endif
 };
 FABLE_STATIC_ASSERT_AT(38, sizeof(C3DMeshMaterial)==0x30);
 #endif

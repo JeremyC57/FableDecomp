@@ -1,0 +1,12 @@
+??1?$_List_base@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAE@XZ
+??1?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAE@XZ
+??1CNavRegion@@QAE@XZ
+??_G?$CCountedPointer@VCNavRegionConnection@@@@QAEPAXI@Z
+?clear@?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCNavRegionConnection@@@@@2@I@Z
+??$_Destroy@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@std@@YAXPAU?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@0@@Z
+??$_Destroy@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YAXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@@Z
+??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+??1?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@QAE@XZ

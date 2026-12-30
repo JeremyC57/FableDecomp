@@ -18,6 +18,13 @@ public:
     unsigned long GetBlockCount() const { return Blocks.size(); }
     const CVertexGroupBlock& operator[](unsigned long i) const { return Blocks[i]; }
 #endif
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKLIST_SUBSETS
+public:
+    // Opt-in (rows 0x00AD9770 / 0x00AD9980): FableWin.pdb / Ego_r.pdb ?AddBlock@CVertexGroupBlockList@@QAEXABVCVertexGroupBlock@@@Z (inline in retail)
+    // and ?RemoveAllSubsets@CVertexGroupBlockList@@QAEXXZ.
+    void AddBlock(const CVertexGroupBlock& block) { Blocks.push_back(block); }
+    void RemoveAllSubsets();                                             // 0x00AD9770
+#endif
 };
 
 class CVertexGroupBlockOptimiser {
@@ -55,6 +62,12 @@ private:
 public:
     // FableWin 0x034F9F10, shared public entry for the optimiser.
     void Process(CVertexGroupBlockList& blocks, bool greedy);
+private:
+#endif
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCKLIST_SUBSETS
+public:
+    // Same opt-in: Ego_r.pdb / FableWin.pdb ?ReorderInput@CVertexGroupBlockOptimiser@@QAEXABVCVertexGroupBlockList@@@Z.
+    void ReorderInput(const CVertexGroupBlockList& solution);            // 0x00AD9980
 private:
 #endif
     void CalcCurrentBlockSegments();

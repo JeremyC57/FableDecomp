@@ -1,121 +1,71 @@
-// Behaviour test for 00a85560: std::__uninitialized_fill_n of CNavQuadTree::CNavigationLayer (three member vectors deep-copied per element).
+// Links the row's object: std::__uninitialized_fill_n(first, n, value, tag) for CNavQuadTree::CNavigationLayer: n copies in raw storage with blocks of their own (three vectors, the lines of every list), the end comes
+// back; behind it nothing is written. A place at address 0 takes no copy.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-#include <new>
-static int g_live = 0;                                     // live element count (copy/dtor balance)
-struct E {                                                 // non-POD element (the __false_type path)
-    int v;
-    explicit E(int a) : v(a) { ++g_live; }
-    E(const E& o) : v(o.v) { ++g_live; }
-    ~E() { --g_live; }
-    E& operator=(const E& o) { v = o.v; return *this; }
-};
-template <class T> struct Vec {                            // STLport 4.6 vector model (start / finish / end_of_storage)
-    T* s; T* f; T* e;
-    Vec() : s(0), f(0), e(0) { }
-    ~Vec() { clear(); }
-    unsigned size() const { return (unsigned)(f - s); }
-    unsigned cap() const { return (unsigned)(e - s); }
-    static T* alloc(unsigned n) { return n ? (T*)std::malloc(n * sizeof(T)) : 0; }
-    static T* ucopy(const T* a, const T* b, T* r) { for (; a != b; ++a, ++r) new (r) T(*a); return r; }
-    static T* ufill(T* r, unsigned n, const T& x) { for (; n > 0; --n, ++r) new (r) T(x); return r; }
-    static void destroy(T* a, T* b) { for (; a != b; ++a) a->~T(); }
-    void clear() { destroy(s, f); std::free(s); s = f = e = 0; }
-    void insert_overflow(T* pos, const T& x, unsigned fill_len, bool atend) {
-        unsigned old = size(); unsigned len = old + (old < fill_len ? fill_len : old);
-        T* ns = alloc(len); T* nf = ucopy(s, pos, ns);
-        if (fill_len == 1) { new (nf) T(x); ++nf; } else nf = ufill(nf, fill_len, x);
-        if (!atend) nf = ucopy(pos, f, nf);
-        destroy(s, f); std::free(s); s = ns; f = nf; e = ns + len;
-    }
-    void push_back(const T& x) { if (f != e) { new (f) T(x); ++f; } else insert_overflow(f, x, 1, true); }
-    void fill_insert(T* pos, unsigned n, const T& x) {
-        if (n == 0) return;
-        if ((unsigned)(e - f) >= n) {
-            T xc = x; unsigned after = (unsigned)(f - pos); T* of = f;
-            if (after > n) {
-                ucopy(f - n, f, f); f += n;
-                for (T* a = of - n, *r = of; a != pos; ) *--r = *--a;
-                for (T* p = pos; p != pos + n; ++p) *p = xc;
-            } else {
-                ufill(f, n - after, xc); f += n - after;
-                ucopy(pos, of, f); f += after;
-                for (T* p = pos; p != of; ++p) *p = xc;
-            }
-        } else insert_overflow(pos, x, n, false);
-    }
-    void range_insert(T* pos, const T* first, const T* last) {
-        if (first == last) return;
-        unsigned n = (unsigned)(last - first);
-        if ((unsigned)(e - f) >= n) {
-            unsigned after = (unsigned)(f - pos); T* of = f;
-            if (after > n) {
-                ucopy(f - n, f, f); f += n;
-                for (T* a = of - n, *r = of; a != pos; ) *--r = *--a;
-                for (T* p = pos; first != last; ++first, ++p) *p = *first;
-            } else {
-                const T* mid = first + after;
-                ucopy(mid, last, f); f += n - after;
-                ucopy(pos, of, f); f += after;
-                for (T* p = pos; first != mid; ++first, ++p) *p = *first;
-            }
-        } else {
-            unsigned old = size(); unsigned len = old + (old < n ? n : old);
-            T* ns = alloc(len); T* nf = ucopy(s, pos, ns); nf = ucopy(first, last, nf); nf = ucopy(pos, f, nf);
-            destroy(s, f); std::free(s); s = ns; f = nf; e = ns + len;
-        }
-    }
-    Vec& assign(const Vec& x) {
-        if (&x != this) {
-            unsigned xlen = x.size();
-            if (xlen > cap()) {
-                T* t = alloc(xlen); ucopy(x.s, x.f, t);
-                destroy(s, f); std::free(s); s = t; e = s + xlen;
-            } else if (size() >= xlen) {
-                T* i = s; for (const T* a = x.s; a != x.f; ++a, ++i) *i = *a;
-                destroy(i, f);
-            } else {
-                T* i = s; const T* a = x.s; for (; a != x.s + size(); ++a, ++i) *i = *a;
-                ucopy(a, x.f, f);
-            }
-            f = s + xlen;
-        }
-        return *this;
-    }
-    void reserve_raw(unsigned n) { if (n > cap()) { T* ns = alloc(n); T* nf = ucopy(s, f, ns); destroy(s, f); std::free(s); s = ns; f = nf; e = ns + n; } }
-};
-static int g_fail = 0;
-static void check(bool ok, const char* what) { if (!ok) { std::printf("check failed: %s\n", what); g_fail = 1; } }
-template <class T> static bool same(const Vec<T>& v, const int* want, unsigned n) {
-    if (v.size() != n) return false;
-    for (unsigned i = 0; i < n; ++i) if (v.s[i].v != want[i]) return false;
-    return true;
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-static void fill(Vec<E>& v, int n, int base) { for (int i = 0; i < n; ++i) v.push_back(E(base + i)); }
-struct Layer {                                             // CNavigationLayer: Nodes, LineLists, SwitchableLineLists + Dirty
-    Vec<E> Nodes; Vec<E> LineLists; Vec<E> Switchable; bool Dirty;
-    Layer() : Dirty(false) { }
-    Layer(const Layer& o) : Dirty(o.Dirty) { Nodes.assign(o.Nodes); LineLists.assign(o.LineLists); Switchable.assign(o.Switchable); }
-};
-static Layer* fill_n(Layer* first, unsigned n, const Layer& x) { Layer* cur = first; for (; n > 0; --n, ++cur) new (cur) Layer(x); return cur; }
-int main() {
-    {
-        Layer x; fill(x.Nodes, 3, 1); fill(x.LineLists, 2, 10); fill(x.Switchable, 4, 20); x.Dirty = true;
-        Layer* raw = (Layer*)std::malloc(5 * sizeof(Layer));
-        check(fill_n(raw, 0, x) == raw, "n == 0 returns first");
-        Layer* end = fill_n(raw, 5, x);
-        check(end == raw + 5, "returns first + n");
-        for (int i = 0; i < 5; ++i) {
-            check(raw[i].Nodes.size() == 3 && raw[i].Nodes.s[2].v == 3 && raw[i].Nodes.s != x.Nodes.s, "Nodes deep copy");
-            check(raw[i].LineLists.size() == 2 && raw[i].LineLists.s[1].v == 11, "LineLists copy");
-            check(raw[i].Switchable.size() == 4 && raw[i].Switchable.s[3].v == 23 && raw[i].Dirty, "map copy + Dirty");
-        }
-        for (int i = 0; i < 5; ++i) raw[i].~Layer();
-        std::free(raw);
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Line { float X0, Y0, X1, Y1; };
+static Line LineOf(int seed, int i) { Line l = { (float)seed, (float)i, seed + 0.5f, -1.0f - i }; return l; }
+static bool SameLine(const Line& a, const Line& b) { return std::memcmp(&a, &b, 16) == 0; }
+static int Len(int seed) { return (seed * 7 + 3) % 5; }                             // lengths of the inner containers, 0 too
+struct Node { Node *Next, *Prev; Line Value; };
+struct List { Node* Head; };                                                         // std::list<C2DLineF>: the ring's own node, 0x18 bytes, then one node per line
+static List MakeList(int seed) { List l; int i; l.Head = (Node*)malloc(0x18); l.Head->Next = l.Head->Prev = l.Head; for (i = 0; i < Len(seed); ++i) { Node* n = (Node*)malloc(0x18); n->Value = LineOf(seed, i); n->Next = l.Head; n->Prev = l.Head->Prev; n->Prev->Next = n; l.Head->Prev = n; } return l; }
+static bool IsList(const List& l, int seed)
+{
+    int i = 0; if (SizeOf(l.Head) != 0x18) return false;
+    for (Node *n = l.Head->Next, *p = l.Head; ; p = n, n = n->Next, ++i) { if (n->Prev != p) return false; if (n == l.Head) return i == Len(seed); if (i == Len(seed) || SizeOf(n) != 0x18 || !SameLine(n->Value, LineOf(seed, i))) return false; }
+}
+static int NodesOf(const List& l) { int k = 1; for (Node* n = l.Head->Next; n != l.Head; n = n->Next) ++k; return k; }
+static void EndList(List& l) { Node* n = l.Head->Next; while (n != l.Head) { Node* x = n->Next; free(n); n = x; } free(l.Head); }
+struct Pair { unsigned long Low, High; List Lines; long Pad; };
+struct T { void **Nodes, **NodesLast, **NodesEnd; List *Lists, *ListsLast, *ListsEnd; Pair *Pairs, *PairsLast, *PairsEnd; unsigned char Compare, Dirty, Rest[2]; };   // CNavQuadTree::CNavigationLayer
+static T Make(int seed)
+{
+    T e; int i, a = Len(seed + 1), b = Len(seed + 2), c = Len(seed + 4); e.Nodes = a ? (void**)malloc(a * 4) : 0; e.NodesLast = e.NodesEnd = e.Nodes + a; for (i = 0; i < a; ++i) e.Nodes[i] = (void*)(seed * 100 + i);
+    e.Lists = b ? (List*)malloc(b * 4) : 0; e.ListsLast = e.ListsEnd = e.Lists + b; for (i = 0; i < b; ++i) e.Lists[i] = MakeList(seed + i);
+    e.Pairs = c ? (Pair*)malloc(c * 16) : 0; e.PairsLast = e.PairsEnd = e.Pairs + c; for (i = 0; i < c; ++i) { e.Pairs[i].Low = 0x90000000 + seed + i; e.Pairs[i].High = seed * 2 + i; e.Pairs[i].Lines = MakeList(seed + i + 1); e.Pairs[i].Pad = 0; }
+    e.Compare = 0; e.Dirty = (unsigned char)(0x21 + seed); e.Rest[0] = e.Rest[1] = 0; return e;
+}
+static bool Is(const T& e, int seed)
+{
+    int i, a = Len(seed + 1), b = Len(seed + 2), c = Len(seed + 4); if (e.NodesLast - e.Nodes != a || e.ListsLast - e.Lists != b || e.PairsLast - e.Pairs != c || e.Dirty != 0x21 + seed) return false;
+    if ((a && SizeOf(e.Nodes) != a * 4u) || (b && SizeOf(e.Lists) != b * 4u) || (c && SizeOf(e.Pairs) != c * 16u) || e.NodesEnd != e.NodesLast || e.ListsEnd != e.ListsLast || e.PairsEnd != e.PairsLast) return false;
+    for (i = 0; i < a; ++i) if (e.Nodes[i] != (void*)(seed * 100 + i)) return false; for (i = 0; i < b; ++i) if (!IsList(e.Lists[i], seed + i)) return false;
+    for (i = 0; i < c; ++i) if (e.Pairs[i].Low != 0x90000000u + seed + i || e.Pairs[i].High != (unsigned)(seed * 2 + i) || !IsList(e.Pairs[i].Lines, seed + i + 1)) return false; return true;
+}
+static int Owned(const T& e) { int k = (e.Nodes != 0) + (e.Lists != 0) + (e.Pairs != 0); for (List* l = e.Lists; l != e.ListsLast; ++l) k += NodesOf(*l); for (Pair* p = e.Pairs; p != e.PairsLast; ++p) k += NodesOf(p->Lines); return k; }
+extern "C" T* __fastcall Row(T* first, unsigned int n, const T* value, const void* tag);
+#pragma comment(linker, "/alternatename:@Row@16=??$__uninitialized_fill_n@PAVCNavigationLayer@CNavQuadTree@@IV12@@std@@YIPAVCNavigationLayer@CNavQuadTree@@PAV12@IABV12@ABU__false_type@0@@Z")
+int main()
+{
+    int n, seed, i; char tag = 0; static T mem[7];
+    for (n = 0; n <= 5; ++n) for (seed = 0; seed < 8; ++seed) {
+        NewHeap(); std::memset(mem, 0x5A, sizeof(mem)); T x = Make(seed); int one = Owned(x); CHECK(Row(mem + 1, n, &x, &tag) == mem + 1 + n);
+        for (i = 0; i < n; ++i) CHECK(Is(mem[1 + i], seed) && Owned(mem[1 + i]) == one); CHECK(Is(x, seed) && g_wrong == 0 && Live() == one * (n + 1));
+        for (i = 0; i < (int)sizeof(T); ++i) CHECK(((unsigned char*)mem)[i] == 0x5A && ((unsigned char*)(mem + 1 + n))[i] == 0x5A);
     }
-    check(g_live == 0, "live elements balance");
-    if (g_fail) { std::printf("00a85560_TEST FAIL\n"); return 1; }
+    NewHeap(); { T x = Make(3); int one = Live(); CHECK(Row(0, 1, &x, &tag) == (T*)sizeof(T)); CHECK(Live() == one); }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a85560_TEST PASS\n");
     return 0;
 }

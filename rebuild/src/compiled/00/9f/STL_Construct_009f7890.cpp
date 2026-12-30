@@ -14,10 +14,10 @@
 //   is null-tested, the implicit copy constructor is the dword-by-dword block copy, and the new-expression's value is
 //   stored to a dead temporary. `#pragma optimize("", off)` alone still expands the inline placement new (the pragma
 //   does not reach /Ob); the TU flag /Od keeps STLport's inline placement new a call, as retail's out-of-line 0x00405C10
-//   shows some TU did. The /Gr calling convention is spelled `__fastcall`. (Pragma-only alternative that also matches:
-//   keep `#pragma optimize("", off)` and declare the placement new without a body.)
+//   shows some TU did. The /Gr calling convention is spelled `__fastcall`. The placement new is declared without a body: 0x00405C10 is
+//   optimised code (`mov eax,[esp+8] ; ret`), a body here would leave an unoptimised pick-any copy in this object.
 
-inline void* __cdecl operator new(unsigned int, void* where) { return where; }   // 0x00405C10 (STLport <new>)
+void* __cdecl operator new(unsigned int, void* where);   // 0x00405C10 (STLport <new>), called; its optimised body belongs to another unit
 
 #define FABLE_RETAIL_CVSYNCCALLBACKTIMER_PENDINGQUERY
 #include "engine/CVsyncCallbackTimer.h"   // CVsyncCallbackTimer::CPendingQuery (Ego_r.pdb, 0x10 bytes; RP1 header re-port)

@@ -7,70 +7,12 @@
 //   code; retail has no identical-code folding, so each address is one (function, element) pair).
 // Callees: __destroy_aux<QuadricOptimiserInternals::COptimisedSubMesh*> 0x00AD7DC0 (`__fastcall`, `ret 4`: first ecx, last edx, the __false_type tag by address),
 //   free 0x00BFEA14 (allocator::deallocate behind its null test).
-// Body: STLport 4.6 -- `_Destroy(_M_start, _M_finish)` then the block freed when non-null. __destroy_aux is a same-TU noinline
-//   stand-in under auto_inline(off) (retail calls it out of line); the empty tag temporary lives in the `push ecx` slot.
-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+// Body: STLport 4.6 -- `_Destroy(_M_start, _M_finish)` then the block freed when non-null. __destroy_aux is only declared here (its row is
+//   0x00AD7DC0), so the call stays, as in Fable.exe. The empty tag lives in the `push ecx` slot.
+#include "rebuild_abi.h"
+#define FABLE_RETAIL_COPTIMISEDSUBMESH_PASS22
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#include "stlport/fable_containers.h"
+#include "engine/COptimisedSubMesh.h"
 
-
-namespace std {
-struct __true_type { };
-struct __false_type { };
-template <class _Tp> struct __type_traits { typedef __false_type has_trivial_destructor; };
-
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-#pragma auto_inline(off)
-template <class _ForwardIterator>
-__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
-{
-    for ( ; __first != __last; ++__first)
-        _Destroy(&*__first);
-}
-#pragma auto_inline(on)
-template <class _ForwardIterator>
-inline void __destroy_aux(_ForwardIterator, _ForwardIterator, const __true_type&) { }
-template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last)
-{
-    typedef typename __type_traits<_Tp>::has_trivial_destructor _Trivial_destructor;
-    __destroy_aux(__first, __last, _Trivial_destructor());
-}
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base() : _M_start(0), _M_finish(0) { _M_end_of_storage._M_data = 0; }
-    ~_Vector_base()
-    {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-    }
-    _Tp* _M_start;                                              // +0x00
-    _Tp* _M_finish;                                             // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
-protected:
-    void _M_clear()
-    {
-        _Destroy(this->_M_start, this->_M_finish);
-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-    }
-};
-}
-namespace QuadricOptimiserInternals {
-class COptimisedSubMesh {                           // 0x18 bytes in retail (Ego_r.pdb)
-public:
-    unsigned char Members[0x18];                      // Primitives +0x00, Bones +0x0C: two STLport vectors
-    ~COptimisedSubMesh();                             // implicit in retail (inline in __destroy_aux)
-};
-}
-
-template std::vector<QuadricOptimiserInternals::COptimisedSubMesh, std::allocator<QuadricOptimiserInternals::COptimisedSubMesh > >::~vector();
+template std::vector<QuadricOptimiserInternals::COptimisedSubMesh>::~vector();

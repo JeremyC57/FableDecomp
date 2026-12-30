@@ -6,7 +6,7 @@
 //   propagated label.
 // Callees: CNavQuadTree::ClearNodes 0x00A792E0, _Destroy_range for the connector-node pairs 0x00A80E40 and for the
 //   navigation layers 0x00A85930 (both `__fastcall` first, last, plus an empty STLport `__false_type` tag by reference),
-//   CRetailList_ListOfCountedPointer::clear 0x00A84110 (the region list's clear, landed under that name), free 0x00BFEA14,
+//   _List_base<CNavRegion>::clear 0x00A84110 (the region list's clear), free 0x00BFEA14,
 //   CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300.
 // Shape: the AI navigation library's containers allocate with malloc/free (retail STLport-style 12-byte vectors, a
 //   4-byte list holding its head node, CVectorMap = vector + 4-byte comparator). Retail layout (the PDB/header layout
@@ -19,14 +19,13 @@
 //   class with its STLport members; NF61 opt-in FABLE_RETAIL_CNAVQUADTREE_CLEARNODES declares the private ClearNodes) on
 //   stlport/fable_containers.h: FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL (STLport's inline __destroy_aux in the /Gr convention: VC7.1
 //   drops the trivial members' loops and calls the two non-trivial ranges 0x00A85930 / 0x00A80E40 as the COMDATs the landed
-//   0x00A85EC0 / 0x00A838F0 bind) and FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE (the region
-//   list's _List_base<CNavRegion>::clear 0x00A84110). The local CNavQuadTree / vector / list / CVectorMap models are gone; the member
+//   0x00A85EC0 / 0x00A838F0 bind) and _List_base<CNavRegion>::clear
+//   0x00A84110 (the region list), which VC7.1 calls here by itself with its body in sight. The local CNavQuadTree / vector / list / CVectorMap models are gone; the member
 //   destructors are the implicit ones.
 #define FABLE_RETAIL_CNAVQUADTREE
 #define FABLE_RETAIL_CNAVQUADTREE_CLEARNODES
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "engine/CNavQuadTree.h"
 
 CNavQuadTree::~CNavQuadTree()

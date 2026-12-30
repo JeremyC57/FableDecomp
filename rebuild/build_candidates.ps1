@@ -54149,6 +54149,7 @@ $catalog = @(
         Module = 'N3DPrimitive::CTriangleList'
         Source = '00/a9/N3DPrimitiveCTriangleList_scalardeletingdestructor_00a97830.cpp'
         TestSource = '00/a9/N3DPrimitiveCTriangleList_scalardeletingdestructor_00a97830_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = 'CLandscapeBackgroundPatch_00a97830_TEST PASS'
     }
     [pscustomobject]@{
@@ -81417,6 +81418,7 @@ $catalog = @(
         Module = 'C3DMeshFileLoader'
         Source = '00/a9/C3DMeshFileLoader_scalardeletingdestructor_00a9d2c0.cpp'
         TestSource = '00/a9/C3DMeshFileLoader_scalardeletingdestructor_00a9d2c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_00a9d2c0'
     }
     [pscustomobject]@{
@@ -306630,6 +306632,7 @@ $catalog = @(
         Module = 'CArray'
         Source = '00/a7/CArray_DeallocateUnusedMemory_00a725d0.cpp'
         TestSource = '00/a7/CArray_DeallocateUnusedMemory_00a725d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a725d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -326779,6 +326782,7 @@ $catalog = @(
         Module = 'std::vector<CGraphicInfo>'
         Source = '00/a0/stdvectorCGraphicInfo_Mfillinsert_00a01290.cpp'
         TestSource = '00/a0/stdvectorCGraphicInfo_Mfillinsert_00a01290_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a01290_TEST PASS'
     }
     [pscustomobject]@{
@@ -326793,6 +326797,7 @@ $catalog = @(
         Module = 'std::deque<C2DVector>'
         Source = '00/a0/stddequeC2DVector_erase_00a0f040.cpp'
         TestSource = '00/a0/stddequeC2DVector_erase_00a0f040_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a0f040_TEST PASS'
     }
     [pscustomobject]@{
@@ -329861,6 +329866,7 @@ $catalog = @(
         Module = 'CVectorMap'
         Source = '00/a1/CVectorMap_Insert_00a13af0.cpp'
         TestSource = '00/a1/CVectorMap_Insert_00a13af0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a13af0_TEST PASS'
     }
     [pscustomobject]@{
@@ -330071,6 +330077,7 @@ $catalog = @(
         Module = 'CVectorMap'
         Source = '00/a8/CVectorMap_Insert_00a84500.cpp'
         TestSource = '00/a8/CVectorMap_Insert_00a84500_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a84500_TEST PASS'
     }
     [pscustomobject]@{
@@ -338258,6 +338265,7 @@ $catalog = @(
         Module = 'std::vector<CArray<C2DLineF>>'
         Source = '00/a7/stdvectorCArrayC2DLineF_resize_00a752a0.cpp'
         TestSource = '00/a7/stdvectorCArrayC2DLineF_resize_00a752a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a752a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -341814,6 +341822,7 @@ $catalog = @(
         Module = 'std::vector<CArray<C2DLineF>>'
         Source = '00/a7/stdvectorCArrayC2DLineF_Minsertoverflow_00a75010.cpp'
         TestSource = '00/a7/stdvectorCArrayC2DLineF_Minsertoverflow_00a75010_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a75010_TEST PASS'
     }
     [pscustomobject]@{
@@ -341870,6 +341879,7 @@ $catalog = @(
         Module = 'std::vector<C2DBoxF>'
         Source = '00/a8/stdvectorC2DBoxF_operator_00a81790.cpp'
         TestSource = '00/a8/stdvectorC2DBoxF_operator_00a81790_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a81790_TEST PASS'
     }
     [pscustomobject]@{
@@ -353602,6 +353612,7 @@ $catalog = @(
         Module = 'std::vector<CFileInstaller::CBufferChunk>'
         Source = '00/9c/stdvectorCFileInstallerCBufferChunk_Mfillinsert_009c75a0.cpp'
         TestSource = '00/9c/stdvectorCFileInstallerCBufferChunk_Mfillinsert_009c75a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009c75a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -353687,6 +353698,7 @@ $catalog = @(
         Module = 'std::vector<std::pair<long, C3DMeshVolume> >'
         Source = '00/a7/stdvectorstdpairlongC3DMeshVolume_Minsertoverflow_00a72cc0.cpp'
         TestSource = '00/a7/stdvectorstdpairlongC3DMeshVolume_Minsertoverflow_00a72cc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a72cc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -353715,6 +353727,7 @@ $catalog = @(
         Module = 'std::vector<CArray<C2DLineF>>'
         Source = '00/a7/stdvectorCArrayC2DLineF_Mfillinsert_00a750e0.cpp'
         TestSource = '00/a7/stdvectorCArrayC2DLineF_Mfillinsert_00a750e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a750e0_TEST PASS'
     }
     [pscustomobject]@{
@@ -353729,6 +353742,7 @@ $catalog = @(
         Module = 'std::vector<std::list<C2DLineF>>'
         Source = '00/a8/stdvectorstdlistC2DLineF_operator_00a83d70.cpp'
         TestSource = '00/a8/stdvectorstdlistC2DLineF_operator_00a83d70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a83d70_TEST PASS'
     }
     [pscustomobject]@{
@@ -353736,6 +353750,7 @@ $catalog = @(
         Module = 'std::vector<std::list<C2DLineF>>'
         Source = '00/a8/stdvectorstdlistC2DLineF_Minsertoverflow_00a84270.cpp'
         TestSource = '00/a8/stdvectorstdlistC2DLineF_Minsertoverflow_00a84270_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a84270_TEST PASS'
     }
     [pscustomobject]@{
@@ -353743,6 +353758,7 @@ $catalog = @(
         Module = 'std::vector<std::list<C2DLineF>>'
         Source = '00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690.cpp'
         TestSource = '00/a8/stdvectorstdlistC2DLineF_Mfillinsert_00a84690_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a84690_TEST PASS'
     }
     [pscustomobject]@{
@@ -353750,6 +353766,7 @@ $catalog = @(
         Module = 'std::vector<std::pair<unsigned __int64, std::list<C2DLineF>>>'
         Source = '00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940.cpp'
         TestSource = '00/a8/stdvectorstdpairunsignedint64stdlistC2DLineF_operator_00a84940_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a84940_TEST PASS'
     }
     [pscustomobject]@{
@@ -353764,6 +353781,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/a8/std_uninitializedfilln_00a85560.cpp'
         TestSource = '00/a8/std_uninitializedfilln_00a85560_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a85560_TEST PASS'
     }
     [pscustomobject]@{
@@ -353771,6 +353789,7 @@ $catalog = @(
         Module = 'std::vector<CNavQuadTree::CNavigationLayer>'
         Source = '00/a8/stdvectorCNavQuadTreeCNavigationLayer_Minsertoverflow_00a85b90.cpp'
         TestSource = '00/a8/stdvectorCNavQuadTreeCNavigationLayer_Minsertoverflow_00a85b90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a85b90_TEST PASS'
     }
     [pscustomobject]@{
@@ -387152,6 +387171,7 @@ $catalog = @(
         Module = 'CVectorMap'
         Source = '00/a8/CVectorMap_Insert_00a852b0.cpp'
         TestSource = '00/a8/CVectorMap_Insert_00a852b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a852b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -396043,6 +396063,7 @@ $catalog = @(
         Module = 'N3DPrimitive::CDeviceIndependent'
         Source = '00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900.cpp'
         TestSource = '00/a9/N3DPrimitiveCDeviceIndependent_AddTriangleList_00a90900_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00a90900_TEST PASS'
     }
     [pscustomobject]@{
@@ -401603,6 +401624,7 @@ $catalog = @(
         Module = 'CParticleProgram'
         Source = '00/ae/CParticleProgram_ReadFromFile_00ae3c30.cpp'
         TestSource = '00/ae/CParticleProgram_ReadFromFile_00ae3c30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS'
         PassPattern = '00ae3c30_TEST PASS'
     }
     [pscustomobject]@{
@@ -402744,6 +402766,7 @@ $catalog = @(
         Module = 'CLipSyncSampleData'
         Source = '00/a4/CLipSyncSampleData_GetFrameInterpolate_00a48f10.cpp'
         TestSource = '00/a4/CLipSyncSampleData_GetFrameInterpolate_00a48f10_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a48f10_TEST PASS'
     }
     [pscustomobject]@{
@@ -403237,6 +403260,7 @@ $catalog = @(
         Module = 'CNavQuadTree'
         Source = '00/a7/CNavQuadTree_ConnectHorizantalMapEdge_00a793d0.cpp'
         TestSource = '00/a7/CNavQuadTree_ConnectHorizantalMapEdge_00a793d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a793d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -403244,6 +403268,7 @@ $catalog = @(
         Module = 'CNavQuadTree'
         Source = '00/a7/CNavQuadTree_ConnectVerticalMapEdge_00a79680.cpp'
         TestSource = '00/a7/CNavQuadTree_ConnectVerticalMapEdge_00a79680_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a79680_TEST PASS'
     }
     [pscustomobject]@{
@@ -403474,6 +403499,7 @@ $catalog = @(
         Module = 'CVertexGroupBlockOptimiser'
         Source = '00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980.cpp'
         TestSource = '00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ad9980_TEST PASS'
     }
     [pscustomobject]@{

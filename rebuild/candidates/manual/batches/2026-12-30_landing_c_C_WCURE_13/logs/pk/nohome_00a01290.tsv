@@ -1,0 +1,7 @@
+??$_Construct@VCGraphicInfo@@V1@@std@@YIXPAVCGraphicInfo@@ABV1@@Z
+??$__copy_backward@PAVCGraphicInfo@@PAV1@H@std@@YIPAVCGraphicInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__uninitialized_fill_n@PAVCGraphicInfo@@IV1@@std@@YIPAVCGraphicInfo@@PAV1@IABV1@ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

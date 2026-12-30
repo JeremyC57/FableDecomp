@@ -1,0 +1,4 @@
+??$_Destroy@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@0@Z
+??$_Destroy@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@YAXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@@Z
+??1?$_Vector_base@VCOptimisedSubMesh@QuadricOptimiserInternals@@V?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@@std@@QAE@XZ
+?deallocate@?$allocator@VCOptimisedSubMesh@QuadricOptimiserInternals@@@std@@QAEXPAVCOptimisedSubMesh@QuadricOptimiserInternals@@I@Z

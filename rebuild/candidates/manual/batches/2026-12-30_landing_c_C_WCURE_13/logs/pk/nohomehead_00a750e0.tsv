@@ -1,0 +1,10 @@
+??$_Construct@V?$CArray@VC2DLineF@@@@V1@@std@@YAXPAV?$CArray@VC2DLineF@@@@ABV1@@Z
+??$copy_backward@PAV?$CArray@VC2DLineF@@@@PAV1@@std@@YAPAV?$CArray@VC2DLineF@@@@PAV1@00@Z
+??0?$CArray@VC2DLineF@@@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$CArray@VC2DLineF@@@@QAE@XZ
+??1?$_Vector_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+??1?$vector@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ
+??4?$CArray@VC2DLineF@@@@QAEAAV0@ABV0@@Z
+?deallocate@?$allocator@VC2DLineF@@@std@@QAEXPAVC2DLineF@@I@Z

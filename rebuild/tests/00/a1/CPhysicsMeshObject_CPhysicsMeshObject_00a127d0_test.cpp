@@ -1,76 +1,32 @@
-// self-contained copy of the CPhysicsMeshObject model
+// Links the row's object: CPhysicsMeshObject::~CPhysicsMeshObject. The mesh at +0x4 loses a user, the last user deletes it (table entry 1), the pointer is cleared; then the base destructor, bound here.
 #include <cstdio>
 #include <cstring>
-class C3DVector { public: float X, Y, Z; };
-class CRightHandedSet { public: C3DVector Up, Forward; };
-class CCharString { public: const char* m_pData; };
-struct C3DVectorVector { C3DVector* first; C3DVector* last; C3DVector* end_of_storage; };
-static int g_meshDestroyed = 0;
-class CPhysicsMesh { public:
-    long m_refCount; bool m_navInfo; const char* m_volume; C3DVector m_points[2];
-    virtual void v00() { }
-    virtual void DeleteThis() { ++g_meshDestroyed; }
-    bool HasContainmentVolume(const CCharString& name) const { return std::strcmp(name.m_pData, m_volume) == 0; }
-    bool HasNavigationLineListInfo() const { return m_navInfo; }
-    void GetRigidBodyBoundingPoints(C3DVectorVector& points) const { points.first[0] = m_points[0]; points.first[1] = m_points[1]; points.last = points.first + 2; }
-};
-template <class T> class CIVCountedPointer { public:
-    T* m_pObject;
-    CIVCountedPointer() : m_pObject(0) { }
-    CIVCountedPointer(const CIVCountedPointer& other) : m_pObject(other.m_pObject) { if (m_pObject) ++m_pObject->m_refCount; }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (m_pObject != other.m_pObject) {
-            T* object = m_pObject;
-            if (object) { if (--object->m_refCount == 0) object->DeleteThis(); m_pObject = 0; }
-            m_pObject = other.m_pObject;
-            if (m_pObject) ++m_pObject->m_refCount;
-        }
-        return *this;
-    }
-    ~CIVCountedPointer() { T* object = m_pObject; if (object) { if (--object->m_refCount == 0) object->DeleteThis(); m_pObject = 0; } }
-    T* operator->() const { return m_pObject; }
-};
-struct CScaleElements {
-    float m_scale;
-    CScaleElements(float scale) : m_scale(scale) { }
-};
-static CScaleElements ForEach_ScaleElements(C3DVector* first, C3DVector* last, CScaleElements f)
-{ for (; first != last; ++first) { first->X *= f.m_scale; first->Y *= f.m_scale; first->Z *= f.m_scale; } return f; }
-static int g_baseDestroyed = 0;
-class CBaseClass { public: virtual void v00() { } CBaseClass() { } ~CBaseClass() { ++g_baseDestroyed; } };
-class CPhysicsMeshObject : public CBaseClass { public:
-    CIVCountedPointer<CPhysicsMesh> Mesh;
-    C3DVector m_position; CRightHandedSet m_orientation;
-    float Scale; float OO_Scale;
-    CPhysicsMeshObject(const CIVCountedPointer<CPhysicsMesh>& mesh, const C3DVector& position, const CRightHandedSet& orientation, float scale)
-    { Mesh = mesh; SetPositionMatrix(position, orientation, scale); }
-    void SetPositionMatrix(const C3DVector& position, const CRightHandedSet& orientation, float scale)
-    { m_position = position; m_orientation = orientation; Scale = scale; OO_Scale = 1.0f / scale; }
-    ~CPhysicsMeshObject() { }
-    void GetRigidBodyBoundingPoints(C3DVectorVector& points) const
-    {
-        { CIVCountedPointer<CPhysicsMesh> mesh(Mesh); mesh->GetRigidBodyBoundingPoints(points); }
-        ForEach_ScaleElements(points.first, points.last, CScaleElements(Scale));
-    }
-    bool HasContainmentVolume(const CCharString& name) const { CIVCountedPointer<CPhysicsMesh> mesh(Mesh); return mesh->HasContainmentVolume(name); }
-    bool HasNavigationLineListInfo() const { CIVCountedPointer<CPhysicsMesh> mesh(Mesh); return mesh->HasNavigationLineListInfo(); }
-};
-static CPhysicsMesh* NewMesh() { CPhysicsMesh* m = new CPhysicsMesh; m->m_refCount = 0; m->m_navInfo = true; m->m_volume = "inside";
-    m->m_points[0].X = 1.0f; m->m_points[0].Y = 2.0f; m->m_points[0].Z = 3.0f; m->m_points[1].X = -1.0f; m->m_points[1].Y = 0.0f; m->m_points[1].Z = 4.0f; return m; }
-static C3DVector V(float x, float y, float z) { C3DVector v; v.X = x; v.Y = y; v.Z = z; return v; }
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+extern "C" void* const OwnTable[];                                                     // the class's own table, in the row's object
+struct Item { void* const* Table; long Refs; };                                        // CIVCountedPointeeBase: table, users
+static int g_deleted = 0; static Item* g_what = 0; static void __fastcall Wrong(Item*, int) { CHECK(!"table entry"); }
+static void __fastcall Delete(Item* self, int) { CHECK(self->Refs == 0); ++g_deleted; g_what = self; }
+static void* const g_items[4] = { (void*)Wrong, (void*)Delete, (void*)Wrong, (void*)Wrong };
+static int g_bases = 0; extern "C" void __fastcall BaseGone(void* self, int) { ++g_bases; CHECK(((void**)self)[0] == (void*)OwnTable && ((void**)self)[1] == 0); }
+extern "C" void __fastcall Row(void* self, int);
+#pragma comment(linker, "/alternatename:@Row@8=??1CPhysicsMeshObject@@UAE@XZ")
+#pragma comment(linker, "/alternatename:_OwnTable=??_7CPhysicsMeshObject@@6B@")
+#pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=@BaseGone@8")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_GCPhysicsMeshObject@@UAEPAXI@Z=_Never")
 int main()
 {
-    CPhysicsMesh* mesh = NewMesh();
-    CIVCountedPointer<CPhysicsMesh> holder; holder.m_pObject = mesh; mesh->m_refCount = 1;
-    CRightHandedSet rh; rh.Up = V(0, 0, 1); rh.Forward = V(0, 1, 0);
-    {
-        CPhysicsMeshObject* o = new CPhysicsMeshObject(holder, V(1, 2, 3), rh, 2.0f);
-        holder.~CIVCountedPointer<CPhysicsMesh>(); holder.m_pObject = 0;
-        if (mesh->m_refCount != 1 || g_meshDestroyed != 0) { std::printf("00a127d0_TEST FAIL\n"); return 1; }
-        delete o;
-        if (g_meshDestroyed != 1 || g_baseDestroyed != 1) { std::printf("00a127d0_TEST FAIL\n"); return 1; }
+    int refs;
+    for (refs = 0; refs < 4; ++refs) {                                                 // 0: no mesh
+        unsigned long mem[6], want[6]; int i; for (i = 0; i < 6; ++i) mem[i] = want[i] = 0x5A5A5A5A; Item item = { g_items, refs }; g_deleted = g_bases = 0;
+        mem[2] = refs ? (unsigned long)&item : 0; want[1] = (unsigned long)OwnTable; want[2] = 0; Row(mem + 1, 0);
+        CHECK(std::memcmp(mem, want, sizeof(mem)) == 0 && g_bases == 1 && g_deleted == (refs == 1) && item.Refs == (refs ? refs - 1 : 0)); if (refs == 1) CHECK(g_what == &item);
     }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a127d0_TEST PASS\n");
     return 0;
 }

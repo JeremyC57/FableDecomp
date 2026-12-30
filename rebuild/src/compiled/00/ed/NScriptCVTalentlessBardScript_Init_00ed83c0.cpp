@@ -20,7 +20,8 @@
 //   CTimer::operator= through the global interface; the clear loop re-reads begin / end each pass (`SongThingAvailable[i] = false`
 //   with `i < size()`), the termination test first; the trailing `if (IsActiveThreadTerminating()) return;` keeps only the call.
 class CCharStringData;
-#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26   // size bodies as in Fable.exe: resize 0x00467686, erase 0x004676BB
+#include "fable_compiler.h"
 #include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
 // agentNF60: std::vector is the shared STLport 4.6 vector (stlport/fable_containers.h; was a local namespace-std stand-in).
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
@@ -46,30 +47,10 @@ inline CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, tim
 // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
 #include "engine/CLevelScriptBase.h"
+#define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT
+#define FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_MEMBERS
+#include "engine/CV_TalentlessBardScript.h"
 namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_TalentlessBardScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class QuestData {                                   // Ego_r.pdb QuestData@CV_TalentlessBardScript@NScript@@, 8 bytes
-    public:
-        CCharString name;
-        CCharString tag;
-    };
-    bool bHurtBard;                                     // +0x48
-    bool bBard_finished;                                // +0x49
-    unsigned long lNumber_of_things_sung_about;         // +0x4c
-    bool bRewardGiven;                                  // +0x50
-    CScriptThing stBard;                                // +0x54
-    bool BardIntroComplete;                             // +0x60
-    bool AttackedByHero;                                // +0x61
-    bool BardFollowing;                                 // +0x62
-    CTimer BardWanderTime;                              // +0x64
-    std::vector<CCharString> SongItems;                 // +0x68
-    QuestData QuestInfo[12];                            // +0x74
-    std::vector<bool> SongThingAvailable;               // +0xd4
-    CTimer RandomSpeechTimer;                           // +0xe0
-    virtual void Init();                                // slot 3
-};
 
 void CV_TalentlessBardScript::Init()
 {

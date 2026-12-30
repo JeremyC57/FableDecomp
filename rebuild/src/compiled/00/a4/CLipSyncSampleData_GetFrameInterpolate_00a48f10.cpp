@@ -1,6 +1,6 @@
 // CLipSyncSampleData::GetFrameInterpolate(CLipSyncFrameData& dest, float t) const -- build the phoneme set at a time between two sample frames: phonemes in both frames interpolate their weight, a phoneme only in the first fades out, one only in the second fades in
 // Leaf: ?GetFrameInterpolate@CLipSyncSampleData@@QBEXAAVCLipSyncFrameData@@M@Z
-// Flags: none
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A48F10, 811 bytes, `ret 8`, ebp frame 0x2C (the floor helper's asm block forces the frame).
 // Retail-asm: 0x00A48F36 `fsub dword ptr [ebp-8]` + 0x00A48F39 `fistp dword ptr [ebp+0Ch]` -- the engine's inline-assembly floor helper
 //   GFFloatToLongFloor (shared engine/GFFloatToLongFloor.h, FABLE_PORTABLE twin there; its half / one constants in the frame at

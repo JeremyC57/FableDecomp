@@ -5,6 +5,9 @@
 #ifdef FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
 #include "rebuild_abi.h"                     // FABLE_FASTCALL (NF84 opt-in below)
 #endif
+#if defined(FABLE_RETAIL_STLP_DEQUE_COPY_BACKWARD_BODIES) || defined(FABLE_RETAIL_STLP_DEQUE_UNINIT_FILL_BODY)
+#include "rebuild_abi.h"                     // FABLE_FASTCALL (opt-ins below)
+#endif
 namespace std {
 template<class T>struct _Deque_iterator_base {
  enum _Constants {_blocksize=128,__buffer_size=sizeof(T)<_blocksize?_blocksize/sizeof(T):1};
@@ -33,6 +36,10 @@ template<class T>struct _Deque_iterator_base {
  // _M_subtract declaration; its body is below the class.
  ptrdiff_t _M_subtract(const _Deque_iterator_base& x)const;
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_ERASE_BODY
+ // Opt-in (row 0x00A0F040 deque<C2DVector>::erase(iterator, iterator)): STLport 4.6 _deque.h, declaration only (retail 0x00A0E2A0).
+ void _M_advance(ptrdiff_t n);
+#endif
 };
 #ifdef FABLE_RETAIL_STLP_DEQUE_MSUBTRACT_BODY
 // NF83 per-TU opt-in (round 7, row 0x0059A8F3): STLport 4.6 _deque.h _Deque_iterator_base::_M_subtract (the iterator difference:
@@ -40,6 +47,11 @@ template<class T>struct _Deque_iterator_base {
 template<class T> ptrdiff_t _Deque_iterator_base<T>::_M_subtract(const _Deque_iterator_base<T>& x)const{
  return ptrdiff_t(__buffer_size)*(_M_node-x._M_node-1)+(_M_cur-_M_first)+(x._M_last-x._M_cur);
 }
+#endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_MDECREMENT_BODY_ONE
+// Opt-in (row 0x005959AB): the STLport 4.6 body of the _M_decrement that FABLE_RETAIL_STLP_DEQUE_BACK_POP_BODIES declares;
+// retail calls the deque<NUISystem::CComponent*> instance out of line (0x0059AC41).
+template<class T> void _Deque_iterator_base<T>::_M_decrement(){if(_M_cur==_M_first){_M_set_node(_M_node-1);_M_cur=_M_last;}--_M_cur;}
 #endif
 template<class T,class Traits>struct _Deque_iterator:public _Deque_iterator_base<T> {
  typedef T value_type;typedef random_access_iterator_tag iterator_category;typedef ptrdiff_t difference_type;
@@ -61,6 +73,14 @@ template<class T,class Traits>struct _Deque_iterator:public _Deque_iterator_base
 #if defined(FABLE_RETAIL_STLP_STACK_SIZE_PUSH) && defined(FABLE_RETAIL_STLP_STACK_TOP_POP)
  difference_type operator-(const _Deque_iterator& x)const{return this->_M_subtract(x);}
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_ERASE_BODY
+ // Same opt-in: the random-access members of STLport 4.6 _deque.h (retail 0x00A0E980 operator+, 0x00A0EA30 operator-).
+ _Deque_iterator& operator+=(difference_type n){this->_M_advance(n);return *this;}
+ _Deque_iterator operator+(difference_type n)const{_Deque_iterator tmp=*this;return tmp+=n;}
+ _Deque_iterator& operator-=(difference_type n){return *this+=-n;}
+ _Deque_iterator operator-(difference_type n)const{_Deque_iterator tmp=*this;return tmp-=n;}
+ bool operator==(const _Deque_iterator& other)const{return this->_M_cur==other._M_cur;}
+#endif
 };
 template<class T,class Traits>struct iterator_traits<_Deque_iterator<T,Traits> > {
  typedef T value_type;typedef random_access_iterator_tag iterator_category;typedef ptrdiff_t difference_type;
@@ -78,6 +98,25 @@ template<class I,class O> O FABLE_FASTCALL __uninitialized_copy(I first,I last,O
 // TU that defines the deque<NUISystem::CComponent*> instance (retail 0x0059B49B, which calls __copy_aux 0x0059B2CC out of line). Body only.
 template<class I,class O> O FABLE_FASTCALL __uninitialized_copy(I first,I last,O result,const __true_type&) {
     return __copy_aux(first,last,result,_BothPtrType<I,O>::_Ret());
+}
+#endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_UNINIT_FILL_BODY
+// Opt-in (rows 0x00A0EBC0 / 0x00A0EC80, deque<C2DVector>): STLport 4.6 _uninitialized.h __uninitialized_fill(_ForwardIter, _ForwardIter, const _Tp&,
+// const __false_type&), a __fastcall COMDAT in retail (0x00A0E740).
+template<class _ForwardIter,class _Tp> void FABLE_FASTCALL __uninitialized_fill(_ForwardIter first,_ForwardIter last,const _Tp& x,const __false_type&) {
+    _ForwardIter cur=first;
+    for(;cur!=last;++cur) _Construct(&*cur,x);
+}
+#endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_COPY_BACKWARD_BODIES
+// Opt-in (rows 0x00A0EF90 copy_backward / 0x00A0F040 erase, deque<C2DVector>; with FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD and
+// FABLE_RETAIL_STLP_PASS22_COPY_BACKWARD_FASTCALL for __copy_backward 0x00A0E850): STLport 4.6 _algobase.h __copy_backward_aux (0x00A0ED80) and
+// copy_backward (0x00A0EF90) for iterators that are no pointers, __fastcall COMDATs in retail.
+template<class _BI1,class _BI2> inline _BI2 FABLE_FASTCALL __copy_backward_aux(_BI1 first,_BI1 last,_BI2 result,const __false_type&) {
+    return __copy_backward(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
+}
+template<class _BI1,class _BI2> inline _BI2 FABLE_FASTCALL copy_backward(_BI1 first,_BI1 last,_BI2 result) {
+    return __copy_backward_aux(first,last,result,__false_type());
 }
 #endif
 template<class T,class A>class _Deque_base {
@@ -197,6 +236,10 @@ public:
  size_type size()const{return this->_M_finish-this->_M_start;}
 #endif
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_COPY_CTOR_DECL_ONLY_ONE
+ // Opt-in (row 0x005959AB): the copy constructor declared only; retail calls the deque<NUISystem::CComponent*> instance out of line (0x0059B4FE).
+ deque(const deque& x);
+#endif
 #ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
  ~deque();
 #else
@@ -234,7 +277,19 @@ public:
  void clear();
 #endif
 #endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_ERASE_BODY
+ // Opt-in (row 0x00A0F040; needs FABLE_STLPORT_DEQUE_PUSH_BACK, FABLE_RETAIL_STLP_DEQUE_CLEAR and FABLE_RETAIL_STLP_DEQUE_MSUBTRACT_BODY with
+ // FABLE_RETAIL_STLP_STACK_SIZE_PUSH and FABLE_RETAIL_STLP_STACK_TOP_POP): STLport 4.6 _deque.h size() and the range erase; its _deque.c body follows
+ // the class and calls copy_backward (FABLE_RETAIL_STLP_DEQUE_COPY_BACKWARD_BODIES) and copy (given by the row) over deque iterators.
+ size_type size()const{return this->_M_finish-this->_M_start;}
+ iterator erase(iterator first,iterator last);
+#endif
 };
+#ifdef FABLE_RETAIL_STLP_DEQUE_DTOR_EXPANDED_ONE
+// Opt-in (row 0x005959AB), with FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY: the STLport 4.6 body of ~deque, expanded; ~_Deque_base stays declared
+// only (retail calls it out of line, 0x0059AC77).
+template<class T,class A> inline deque<T,A>::~deque(){std::_Destroy(this->_M_start,this->_M_finish);}
+#endif
 #if defined(FABLE_RETAIL_STLP_DEQUE_POP_BACK_AUX_BODY) && defined(FABLE_RETAIL_STLP_DEQUE_BACK_POP_BODIES) && !defined(FABLE_STLPORT_DEQUE_PUSH_BACK)
 // NF83 per-TU opt-in (round 7, row 0x0059AD35, the out-of-line deque<NUISystem::CComponent*> COMDAT itself): STLport 4.6 _deque.c
 // _M_pop_back_aux: free the finish buffer, step the finish iterator to the previous node, point it at that buffer's last element
@@ -244,6 +299,33 @@ template<class T,class A> void deque<T,A>::_M_pop_back_aux(){
  this->_M_finish._M_set_node(this->_M_finish._M_node-1);
  this->_M_finish._M_cur=this->_M_finish._M_last-1;
  _Destroy(this->_M_finish._M_cur);
+}
+#endif
+#ifdef FABLE_RETAIL_STLP_DEQUE_ERASE_BODY
+// Opt-in (row 0x00A0F040): STLport 4.6 _deque.c erase(iterator, iterator): the whole deque is a clear(); otherwise the shorter side is moved
+// over the gap, then the vacated elements and node buffers go.
+template<class T,class A> typename _Deque_base<T,A>::iterator deque<T,A>::erase(iterator first,iterator last){
+ if(first==this->_M_start&&last==this->_M_finish){
+  clear();
+  return this->_M_finish;
+ }else{
+  ptrdiff_t n=last-first;
+  ptrdiff_t elems_before=first-this->_M_start;
+  if(elems_before<ptrdiff_t(this->size()-n)/2){
+   copy_backward(this->_M_start,first,last);
+   iterator new_start=this->_M_start+n;
+   std::_Destroy(this->_M_start,new_start);
+   this->_M_destroy_nodes(this->_M_start._M_node,new_start._M_node);
+   this->_M_start=new_start;
+  }else{
+   copy(last,this->_M_finish,first);
+   iterator new_finish=this->_M_finish-n;
+   std::_Destroy(new_finish,this->_M_finish);
+   this->_M_destroy_nodes(new_finish._M_node+1,this->_M_finish._M_node+1);
+   this->_M_finish=new_finish;
+  }
+  return this->_M_start+elems_before;
+ }
 }
 #endif
 #if defined(FABLE_STLPORT_DEQUE_PUSH_BACK) && defined(FABLE_STLPORT_DEQUE_PUSH_BACK_AUX_NOINLINE)

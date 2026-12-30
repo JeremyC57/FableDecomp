@@ -122,6 +122,10 @@ class COptimisedVertex {public:
  COptimisedVertex(const COptimisedVertex& other);
  ~COptimisedVertex();                                                                               // 0x00AD7400
  void AddGroup(unsigned long group,float weight){Groups[group]=weight;}
+#ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_REMAPGROUPS
+ // Opt-in (row 0x00AC97D0): Ego_r.pdb ?RemapGroups@COptimisedVertex@QuadricOptimiserInternals@@QAEXABV?$map@KK..@std@@@Z. Declaration only.
+ void RemapGroups(const std::map<unsigned long,unsigned long>& remap);                            // 0x00AC97D0
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_COPY_TO_PASS30
  void LimitGroupCount(unsigned long maximum); // 00ACA5F0.
 #endif

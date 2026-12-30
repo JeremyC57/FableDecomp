@@ -1,129 +1,48 @@
-// behaviour test for 0x009E8C10 CPersistTraits<CRGBColour>::TransferIn (body copied from the row source)
-// CPersistTraits<CRGBColour>::TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value) -- text load of a colour
-#define FABLE_RETAIL_CPARSEDITEM
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
-#define FABLE_RETAIL_CSTRINGPARSER
-#define FABLE_RETAIL_CPERSISTCONTEXT
-#define FABLE_RETAIL_CDATAOUTPUTSTREAM
-#include <string.h>
-#include "engine/CStringParser.h"
-#include "engine/CPersistContext.h"
-#include "engine/CDataOutputStream.h"
-#include "engine/CPersistTraits.h"
-#include "engine/CRGBColour.h"
-
-// Row-local template bodies (fable_string.h declares CBasicString<T>::Compare 0x00411570 and operator==(const T*) 0x004115A0;
-// this TU holds their bodies, as the landed 0x009BB110 does).
-template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a,const T* b)
+// Links the row's object: CPersistTraits<CRGBColour>::TransferIn(context, parser, colour). Two forms: `.R number` (one channel, also G, B and A) and `CRGBColour(number, number, number, number)`; reading stops at the first sign that does not fit, an
+// unknown channel or command is reported. The parser is a list of items here: its members, CCharString's, the reading of a number and PersistError are bound here.
+#include <cstdio>
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef const char* const* String;                                                     // CCharString: one word, the address of the text's address, 0 for a string without characters
+struct Item { int Symbol; const char* Text; long Number; };                              // Text 0: a string without characters when it is read as text
+static const Item* g_items = 0; static int g_n = 0, g_at = 0, g_strings = 0, g_errors = 0; static char g_error[64]; static char g_context, g_parser;
+static const Item& Take() { static const Item end = { 0, "", 0 }; CHECK(g_at < g_n); return g_at < g_n ? g_items[g_at++] : end; }
+extern "C" int __fastcall Peek(void* self, int) { CHECK(self == &g_parser); return g_at < g_n && g_items[g_at].Symbol ? 1 : 2; }
+extern "C" String* __fastcall ReadSymbol(void* self, int, String* result) { CHECK(self == &g_parser); ++g_strings; const Item& i = Take(); *result = i.Text ? &i.Text : 0; return result; }
+extern "C" String* __fastcall ReadString(void* self, int, String* result) { CHECK(self == &g_parser); ++g_strings; const Item& i = Take(); *result = i.Text ? &i.Text : 0; return result; }
+extern "C" void __fastcall ReadLong(void* context, void* parser, long* value) { CHECK(context == &g_context && parser == &g_parser); const Item& i = Take(); CHECK(i.Text != 0 && i.Text[0] == '#'); *value = i.Number; }
+extern "C" String* __fastcall StringMake(String* self, int, const char* text, long size) { static const char* made; CHECK(size == -1); ++g_strings; made = text; *self = &made; return self; }
+extern "C" void __fastcall StringGone(String* self, int) { static const char* const gone = "gone"; --g_strings; *self = &gone; }
+extern "C" void __fastcall PersistError(void* self, int, const void* parser, const String* text) { CHECK(self == &g_context && parser == &g_parser); ++g_errors; std::strcpy(g_error, **text); }
+extern "C" void __fastcall Row(const void* self, int, void* context, void* parser, unsigned char* colour);
+#pragma comment(linker, "/alternatename:@Row@20=?TransferIn@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCRGBColour@@@Z")
+#pragma comment(linker, "/alternatename:?PeekNextItemType@CStringParser@@QAE?AW4EParsedItemType@@XZ=@Peek@8")
+#pragma comment(linker, "/alternatename:?ReadAsSymbol@CStringParser@@QAE?AVCCharString@@XZ=@ReadSymbol@12")
+#pragma comment(linker, "/alternatename:?ReadAsString@CStringParser@@QAE?AVCCharString@@XZ=@ReadString@12")
+#pragma comment(linker, "/alternatename:?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z=@ReadLong@12")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@StringMake@16")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
+#pragma comment(linker, "/alternatename:?PersistError@CPersistContext@@QBEXABVCStringParser@@ABVCCharString@@@Z=@PersistError@16")
+static void Try(const Item* items, int n, int used, const char* colour, const char* error)    // colour: the four bytes B, G, R, A after the call, 'z' where nothing was read
 {
-    while(*a || *b) {
-        if(*a<*b)return -1;
-        if(*a>*b)return 1;
-        ++a; ++b;
-    }
-    return 0;
+    unsigned char mem[8]; int i; std::memset(mem, 'z', sizeof(mem)); g_items = items; g_n = n; g_at = g_strings = g_errors = 0; g_error[0] = 0; char traits; Row(&traits, 0, &g_context, &g_parser, mem + 2);
+    CHECK(g_at == used && g_strings == 0); CHECK(std::memcmp(mem + 2, colour, 4) == 0); for (i = 0; i < 2; ++i) CHECK(mem[i] == 'z' && mem[6 + i] == 'z'); CHECK(g_errors == (error != 0) && (error == 0 || std::strcmp(error, g_error) == 0));
 }
-template<class T> inline bool CBasicString<T>::operator==(const T* text) const
-{ return Compare(PData,text)==0; }
-
-template<> class CPersistTraits<CRGBColour> {
-public:
-    CRGBColour DefaultVal;
-    void TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value);
-};
-
-void CPersistTraits<CRGBColour>::TransferIn(CPersistContext& context, CStringParser& parser, CRGBColour& value)
-{
-    if (parser.PeekNextItemType() == PARSED_ITEM_SYMBOL) {
-        if (!(parser.ReadAsSymbol() == "."))
-            return;
-        CCharString name = parser.ReadAsString();
-            if (name == "R") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
-                value.R = (unsigned char)channel;
-            } else if (name == "G") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
-                value.G = (unsigned char)channel;
-            } else if (name == "B") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
-                value.B = (unsigned char)channel;
-            } else if (name == "A") {
-                long channel;
-                CPersistTraits<long>().TransferIn(context, parser, channel);
-                value.A = (unsigned char)channel;
-            } else {
-                context.PersistError(parser, "Unknown entry in CRGBColour");
-            }
-    } else if (parser.ReadAsString() == "CRGBColour") {
-        if (parser.ReadAsSymbol() == "(") {
-            CPersistTraits<unsigned char>().TransferIn(context, parser, value.R);
-            if (parser.ReadAsSymbol() == ",") {
-                CPersistTraits<unsigned char>().TransferIn(context, parser, value.G);
-                if (parser.ReadAsSymbol() == ",") {
-                    CPersistTraits<unsigned char>().TransferIn(context, parser, value.B);
-                    if (parser.ReadAsSymbol() == ",") {
-                        CPersistTraits<unsigned char>().TransferIn(context, parser, value.A);
-                        if (parser.ReadAsSymbol() == ")") return;
-                    }
-                }
-            }
-        }
-    } else {
-        context.PersistError(parser, "Unknown command for CRGBColour");
-    }
-}
-
-// ---- test stubs: a scripted token stream ----
-#include <stdio.h>
-#include <stdlib.h>
-struct FakeStringData { char* PData; unsigned long StringLength; unsigned long DataLength : 31; bool UseFastExtend : 1; long NoRefs; };
-static const char* g_tokens[32]; static int g_pos; static int g_errors; static char g_lastError[64];
-static void Script(const char* a, const char* b = 0, const char* c = 0, const char* d = 0, const char* e = 0,
-                   const char* f = 0, const char* g = 0, const char* h = 0, const char* i = 0, const char* j = 0)
-{
-    const char* t[10] = { a, b, c, d, e, f, g, h, i, j };
-    for (int k = 0; k < 10; ++k) g_tokens[k] = t[k];
-    g_tokens[10] = 0; g_pos = 0;
-}
-CCharString::CCharString(const char* text, long)
-{
-    FakeStringData* d = new FakeStringData;
-    d->StringLength = (unsigned long)strlen(text); d->PData = new char[d->StringLength + 1]; strcpy(d->PData, text);
-    d->DataLength = d->StringLength; d->UseFastExtend = false; d->NoRefs = 1;
-    PStringData = (CCharStringData*)d;
-}
-CCharString::~CCharString() { }
-static CCharString Next() { const char* t = g_tokens[g_pos]; if (t) ++g_pos; return CCharString(t ? t : ""); }
-CCharString CStringParser::ReadAsSymbol() { return Next(); }
-CCharString CStringParser::ReadAsString() { return Next(); }
-EParsedItemType CStringParser::PeekNextItemType()
-{ const char* t = g_tokens[g_pos]; return (t && strcmp(t, ".") == 0) ? PARSED_ITEM_SYMBOL : PARSED_ITEM_STRING; }
-void CPersistContext::PersistError(const CStringParser&, const CCharString& message) const
-{ ++g_errors; strncpy(g_lastError, (*(FakeStringData* const*)&message)->PData, 63); }
-void __fastcall CPersistTraitsSLONG::TransferIn(CPersistContext&, CStringParser&, long& value)
-{ const char* t = g_tokens[g_pos]; if (t) ++g_pos; value = t ? atol(t) : 0; }
 int main()
 {
-    CPersistTraits<CRGBColour> traits;
-    CPersistContext* context = (CPersistContext*)malloc(0x400); CStringParser* parser = (CStringParser*)malloc(0x100);
-    CRGBColour c; c.R = c.G = c.B = c.A = 0;
-    bool ok = true;
-    Script("CRGBColour", "(", "10", ",", "20", ",", "30", ",", "40", ")");
-    traits.TransferIn(*context, *parser, c);
-    ok = ok && c.R == 10 && c.G == 20 && c.B == 30 && c.A == 40 && g_pos == 10 && g_errors == 0;
-    Script(".", "G", "77"); traits.TransferIn(*context, *parser, c); ok = ok && c.G == 77 && c.R == 10;
-    Script(".", "A", "300"); traits.TransferIn(*context, *parser, c); ok = ok && c.A == (unsigned char)300;
-    Script(".", "B", "5"); traits.TransferIn(*context, *parser, c); ok = ok && c.B == 5;
-    Script(".", "Q", "5"); traits.TransferIn(*context, *parser, c);
-    ok = ok && g_errors == 1 && strcmp(g_lastError, "Unknown entry in CRGBColour") == 0 && g_pos == 2;
-    Script("Vector", "(", "1"); traits.TransferIn(*context, *parser, c);
-    ok = ok && g_errors == 2 && strcmp(g_lastError, "Unknown command for CRGBColour") == 0;
-    Script("CRGBColour", "(", "1", ";", "9"); traits.TransferIn(*context, *parser, c);
-    ok = ok && c.R == 1 && c.G == 77 && g_pos == 4;     // stops at the missing comma
-    printf(ok ? "009e8c10_TEST PASS\n" : "009e8c10_TEST FAIL\n");
-    return ok ? 0 : 1;
+    static const char* const names[8] = { "R", "G", "B", "A", "r", "RG", "", 0 }; static const char* const one[8] = { "zzaz", "zazz", "azzz", "zzza", "zzzz", "zzzz", "zzzz", "zzzz" }; static const char* const bad[7] = { "", ";", "((", ",,", "(,", ".", 0 }; int i, k, b;
+    for (i = 0; i < 8; ++i) { Item t[3] = { { 1, ".", 0 }, { 0, names[i], 0 }, { 0, "#", 0x7700 + 'a' } }; Try(t, 3, i < 4 ? 3 : 2, one[i], i < 4 ? 0 : "Unknown entry in CRGBColour"); }
+    for (i = 0; i < 7; ++i) if (i != 5) { Item t[3] = { { 1, bad[i], 0 }, { 0, "R", 0 }, { 0, "#", 'a' } }; Try(t, 3, 1, "zzzz", 0); }
+    { Item t[1] = { { 0, "CRGBColou", 0 } }; Try(t, 1, 1, "zzzz", "Unknown command for CRGBColour"); } { Item t[1] = { { 0, "CRGBColour2", 0 } }; Try(t, 1, 1, "zzzz", "Unknown command for CRGBColour"); } { Item t[1] = { { 0, 0, 0 } }; Try(t, 1, 1, "zzzz", "Unknown command for CRGBColour"); }
+    static const char* const steps[6] = { "zzzz", "zzaz", "zbaz", "cbaz", "cbad", "cbad" }; static const char* const signs[5] = { "(", ",", ",", ",", ")" };
+    for (k = 0; k < 6; ++k) for (b = 0; b < 7; ++b) {                                   // the k-th sign is a wrong one, 5: none
+        Item t[10] = { { 0, "CRGBColour", 0 }, { 1, 0, 0 }, { 0, "#", 0x100 + 'a' }, { 1, 0, 0 }, { 0, "#", 'b' }, { 1, 0, 0 }, { 0, "#", 'c' }, { 1, 0, 0 }, { 0, "#", 'd' }, { 1, 0, 0 } };
+        for (i = 0; i < 5; ++i) t[1 + 2 * i].Text = i == k ? bad[b] : signs[i]; Try(t, 10, k == 5 ? 10 : 2 + 2 * k, steps[k], 0);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("009e8c10_TEST PASS\n");
+    return 0;
 }

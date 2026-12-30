@@ -1,0 +1,16 @@
+??$_Destroy@PAK@std@@YIXPAK0@Z
+??$_Destroy@PAVCVertexGroupBlock@@@std@@YIXPAVCVertexGroupBlock@@0@Z
+??$_Destroy@PA_N@std@@YIXPA_N0@Z
+??$__copy_ptrs@PBVCVertexGroupBlock@@PAV1@@std@@YIPAVCVertexGroupBlock@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAKK@std@@YIXPAK00@Z
+??$__destroy@PAVCVertexGroupBlock@@V1@@std@@YIXPAVCVertexGroupBlock@@00@Z
+??$__destroy@PA_N_N@std@@YIXPA_N00@Z
+??$__destroy_aux@PAK@std@@YIXPAK0ABU__true_type@0@@Z
+??$__destroy_aux@PA_N@std@@YIXPA_N0ABU__true_type@0@@Z
+??$__uninitialized_copy@K@std@@YIPAKPBK0PAKABU__true_type@0@@Z
+??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+??$max@I@std@@YIABIABI0@Z
+??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+??$_M_allocate_and_copy@PBVCVertexGroupBlock@@@?$vector@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEPAVCVertexGroupBlock@@IPBV2@0@Z
+?allocate@?$allocator@_N@std@@QAEPA_NIPBX@Z
