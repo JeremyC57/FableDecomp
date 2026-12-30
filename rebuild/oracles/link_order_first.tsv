@@ -5165,9 +5165,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00461cf3	00465dbc	?_M_create_node@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@IAEPAU?$_Rb_tree_node@W4EWeaponClass@@@2@ABW4EWeaponClass@@@Z	same	True
 00464931	005e9820	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	009ce5e0	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
-00464931	00b21a00	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
+00464931	00b22670	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	00b21a50	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
-00464931	00b22b40	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 00464931	00f3a890	?resize@?$vector@KV?$allocator@K@std@@@std@@QAEXIABK@Z	same	True
 0046496f	004ff150	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	005e9820	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
@@ -5177,9 +5176,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0046496f	009ceae0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	009d1260	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00abc980	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
-0046496f	00b21a00	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
+0046496f	00b22670	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b21a50	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
-0046496f	00b22b40	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b2f8b0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b2f9f0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	00b905a0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
