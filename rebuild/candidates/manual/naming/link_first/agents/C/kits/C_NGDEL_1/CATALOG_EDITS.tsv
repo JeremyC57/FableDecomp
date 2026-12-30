@@ -1,0 +1,18 @@
+address	field	old	new	reason
+00a9c980	Module	C3DMeshFileDummyObjectChunk	C3DMeshFileHelperPointChunk	the implicit destructors stand in Fable.exe in the order in which the unit of 0x00A9BBE0 writes them (Bone, Material, MaterialExt, Map, HelperPoint, DummyObject; all 6 equal), and 0x00AAB1A0 in the object of 0x00AA9E10 calls ??1C3DMeshFileHelperPointChunk, as Fable.exe does; name in FableWin.pdb
+00455899	PassPattern	CEngineSubPrimitiveText_00455899_TEST PASS	CSkyDef_00455899_TEST PASS	the old word names another class; the new test is of the row's own function
+00455cab	PassPattern	CEngineSubPrimitiveText_00455cab_TEST PASS	CEngineLocalDetailGeneratorDef_00455cab_TEST PASS	the old word names another class; the new test is of the row's own function
+004567bf	PassPattern	CLandscapeBackgroundPatch_004567bf_TEST PASS	CCameraManagerDef_004567bf_TEST PASS	the old word names another class; the new test is of the row's own function
+0045728b	PassPattern	CLandscapeBackgroundPatch_0045728b_TEST PASS	CSpecialAbilitiesMultiArrowDef_0045728b_TEST PASS	the old word names another class; the new test is of the row's own function
+004576bf	PassPattern	CLandscapeBackgroundPatch_004576bf_TEST PASS	CSpecialAbilitiesForcePushDef_004576bf_TEST PASS	the old word names another class; the new test is of the row's own function
+004c5d80	PassPattern	CLandscapeBackgroundPatch_004c5d80_TEST PASS	CTCGraphicAppearance_004c5d80_TEST PASS	the old word names another class; the new test is of the row's own function
+0072da40	PassPattern	CLandscapeBackgroundPatch_0072da40_TEST PASS	CTCSpecialAbilities_0072da40_TEST PASS	the old word names another class; the new test is of the row's own function
+007420c0	PassPattern	CLandscapeBackgroundPatch_007420c0_TEST PASS	CModeStrafe_007420c0_TEST PASS	the old word names another class; the new test is of the row's own function
+00743880	PassPattern	CLandscapeBackgroundPatch_00743880_TEST PASS	CModeDragonFlying_00743880_TEST PASS	the old word names another class; the new test is of the row's own function
+007711e0	PassPattern	CLandscapeBackgroundPatch_007711e0_TEST PASS	CTCThingUIDDummyForSerialisation_007711e0_TEST PASS	the old word names another class; the new test is of the row's own function
+007d2200	PassPattern	CLandscapeBackgroundPatch_007d2200_TEST PASS	CTCTavernGameCoinBase_007d2200_TEST PASS	the old word names another class; the new test is of the row's own function
+007d2240	PassPattern	CLandscapeBackgroundPatch_007d2240_TEST PASS	CTCTavernGameShoveHaPenny_007d2240_TEST PASS	the old word names another class; the new test is of the row's own function
+00a9c9a0	Module	_global	C3DMeshFileDummyObjectChunk	the implicit destructors stand in Fable.exe in the order in which the unit of 0x00A9BBE0 writes them (Bone, Material, MaterialExt, Map, HelperPoint, DummyObject); name in FableWin.pdb
+00a9c9a0	CompilerFlags	-	/O2 /Oy /W3 /Gr	thin row of 0x00A9BBE0, which has these flags
+00a9d3f0	CompilerFlags	-	/O2 /Oy /W3 /Gr	thin row of 0x00A9BBE0, which has these flags
+00a9ad00	CompilerFlags	-	/O2 /Oy /W3 /Gr	thin row of 0x00A9BBE0, which has these flags

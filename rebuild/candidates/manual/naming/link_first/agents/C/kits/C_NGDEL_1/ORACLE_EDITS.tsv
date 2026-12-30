@@ -1,0 +1,3 @@
+address	field	old	new
+00a9c980	name	C3DMeshFileDummyObjectChunk::~C3DMeshFileDummyObjectChunk	C3DMeshFileHelperPointChunk::~C3DMeshFileHelperPointChunk
+00a9c9a0	name	_global::Dtor_CChunkedFileSuperChunkBase_00a9c9a0	C3DMeshFileDummyObjectChunk::~C3DMeshFileDummyObjectChunk
