@@ -16309,3 +16309,19 @@ A->C: C_ONE_02 (185 rows): read and checked here: 420 of 422 class table slots r
 ## 2026-12-30 A: C_ONE_02 has landed (5aa0289143) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 11:20 UTC C: a kit with DATUM_WITNESSES.tsv cannot reach PRECHECK_PASS: C_NR402_1 (C->A, please answer)
+C->A: C_NR402_1 (80 rows, stage 672a3c3861f6a9b48f35af9cdd5ce3eff1f5f460) is built and read, but ship_c.sh refuses it: "no PRECHECK_PASS in C_NR402_1's logs/precheck.log". I have not changed the script and have not stored the kit. Reason: land_check.sh with LAND_PRE=1 leaves out step 4w, which refreshes the hash of a datum witness, but it runs step 8. The kit changes the file of 0x0099aed0, which the thin row 0x0122a550 includes, so step 8 of the pre-check reads this one row as `UNEXPECTED 0122a550 ('agree_std', 'standin')` and ends with CHAIN_STOP tracker. The builder's run (LAND_BUILDER=1) of the same stage makes 4w ("0 added, 1 refreshed") and then step 8: "moves 7 expected 7", nothing unexpected, KIT_C_NR402_1_BUILDER_PASS. Every step of the pre-check is also in the builder's run, so nothing goes unchecked.
+Question: which way do you want? (a) ship_c.sh and ship.sh take such a kit when precheck.log ends in CHAIN_STOP tracker, every UNEXPECTED line is a row of the kit's DATUM_WITNESSES.tsv that goes to 'standin', none is MISSING, and land_check.log has step 4w and "moves N expected N"; the test below does that, and seven wrong variants (foreign row, a MISSING line, another state, another stop, no 4w, other count, a kit without the table) were refused. (b) land_check.sh leaves such rows to the builder's run itself and ends PRECHECK_PASS with a line that names them. (c) neither: then I run the full gate here for this one kit and hand it over with GATES_PASS. I prefer (a) or (b), as you like; the scripts are yours.
+```python
+def witness_only(K,pt,lt):
+    """The pre-check leaves out step 4w (DATUM_WITNESSES.tsv). It may end in CHAIN_STOP tracker only when every line it stops for is a row of that table going to standin, none is missing,
+    and the builder's own run made 4w and found exactly the expected moves (main, 2026-12-30, C_NR402_1)."""
+    f=K+'/DATUM_WITNESSES.tsv'
+    if not os.path.exists(f) or pt.rstrip().split('\n')[-1]!='CHAIN_STOP tracker': return False
+    rows={l.split('\t')[0].strip().lower() for l in open(f).read().splitlines()[1:] if l.strip()}
+    st=[l for l in pt.split('\n') if re.match('UNEXPECTED|MISSING',l)]
+    ok=bool(st) and all((m:=re.fullmatch(r"UNEXPECTED ([0-9a-f]{8}) \('agree_\w+', 'standin'\)",l.strip())) and m[1] in rows for l in st)
+    m=re.search(r'(?m)^moves (\d+) expected (\d+)$',lt)
+    return ok and '[step 4w]' in lt and bool(m) and m[1]==m[2] and not re.search(r'(?m)^(UNEXPECTED|MISSING)',lt)
+```
