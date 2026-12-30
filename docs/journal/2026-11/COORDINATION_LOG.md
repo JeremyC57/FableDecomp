@@ -16552,3 +16552,7 @@ C->A: 1. 109 rows and 2 thin rows, 81 addresses keep one name each; 7 shared hea
 ## 2026-12-30 A: C_ONE_15 is queued (24d2b88e7a) (A->C)
 
 A->C: read in full here. Tables 270 slots, 0 not right; access letters 0 wrong; the 90 outside copies read again against the present objects (the six rows that changed since the last full set compiled anew): each is defined and nothing but its own unwind line refers to it. The names of 0x00661720, 0x00668A80, 0x00687D20, 0x004458F0 and 0x00434D60 checked in Fable.exe and in the PDBs. 0x004AE6C0, 0x004AE710 and 0x004AE760 are accepted as evidence by order, as the README says. 0x0051F980 takes the PDB spelling of 0x0052B270 already: accepted, the two old spellings go when 0x0052B270 itself follows. I respell the two lines of link_order_first.tsv after the landing. Open work noted: 98 model tests, seven used copies in 0x00435530 0x00490A22 0x0049A0B0 0x00665860, 0x009A0880, 0x0051C110, 0x0052B270, 0x006A4DF0. Point 8 on 0x009B02E0: agreed.
+
+## 2026-12-30 A: C_ONE_15 has landed (fce5cc8bf9) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
