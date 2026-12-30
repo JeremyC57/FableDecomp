@@ -1,16 +1,5 @@
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-class CCharString { public:
-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
-};
-void* __fastcall CTCRotate_CompositeScalarDeletingDestructor(void* rotate, int, unsigned int flags)
-{
-    ((CCharString*)(static_cast<unsigned char*>(rotate) + 44))->~CCharString();
-    ((CTCBase*)(rotate))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(rotate);
-    return rotate;
-}
+// CTCRotate::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCRotate@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D7AAD.
+// Unit: thin row of 0x004D2B2A: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCRotate_CTCRotate_004d2b2a.cpp"

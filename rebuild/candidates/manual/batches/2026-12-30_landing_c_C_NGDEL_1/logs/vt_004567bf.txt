@@ -1,0 +1,3 @@
+004567bf.obj ??_7CCameraManagerDef@@6B@ retail 01233be4 slots 25 OK notes 0
+  0 OK 004567bf ??_ECCameraManagerDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

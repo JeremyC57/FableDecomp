@@ -1,0 +1,181 @@
+addr       parity           behav  name
+004567bf   WARN STANDIN_LEAF ??_GCCameraManagerDef@@UAEPAXI@Z (catalog CCameraManagerDef::`scalar_deleting_destructor'; names another function)
+004567bf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7b06   WARN STANDIN_LEAF ??_GCTCUndeadSoul@@UAEPAXI@Z (catalog CTCUndeadSoul::`scalar_deleting_destructor'; names another function)
+004d7b06   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7dbc   WARN STANDIN_LEAF ??_GCTCExclusiveUse@@UAEPAXI@Z (catalog CTCExclusiveUse::`scalar_deleting_destructor'; names another function)
+004d7dbc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8036   WARN STANDIN_LEAF ??_GCTCGeneratedCreature@@UAEPAXI@Z (catalog CTCGeneratedCreature::`scalar_deleting_destructor'; names another function)
+004d8036   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8655   WARN STANDIN_LEAF ??_GCTCActivationTrigger@@UAEPAXI@Z (catalog CTCActivationTrigger::`scalar_deleting_destructor'; names another function)
+004d8655   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d895f   WARN STANDIN_LEAF ??_GCTCCombatLeader@@UAEPAXI@Z (catalog CTCCombatLeader::`scalar_deleting_destructor'; names another function)
+004d895f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8c6b   WARN STANDIN_LEAF ??_GCTCGossip@@UAEPAXI@Z (catalog CTCGossip::`scalar_deleting_destructor'; names another function)
+004d8c6b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9021   WARN STANDIN_LEAF ??_GCTCGamePlayer@@UAEPAXI@Z (catalog CTCGamePlayer::`scalar_deleting_destructor'; names another function)
+004d9021   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9384   WARN STANDIN_LEAF ??_GCTCSleep@@UAEPAXI@Z (catalog CTCSleep::`scalar_deleting_destructor'; names another function)
+004d9384   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9564   WARN STANDIN_LEAF ??_GCTCDestroyThingOnSpecialAbilityFinish@@UAEPAXI@Z (catalog CTCDestroyThingOnSpecialAbilityFinish::`scalar_deleting_destructor'; names another function)
+004d9564   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dbf3a   WARN STANDIN_LEAF ??_GCTCTargeted@@UAEPAXI@Z (catalog CTCTargeted::`scalar_deleting_destructor'; names another function)
+004dbf3a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcbb2   WARN STANDIN_LEAF ??_GCTCDecapitation@@UAEPAXI@Z (catalog CTCDecapitation::`scalar_deleting_destructor'; names another function)
+004dcbb2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcf32   WARN STANDIN_LEAF ??_GCTCHasName@@UAEPAXI@Z (catalog CTCHasName::`scalar_deleting_destructor'; names another function)
+004dcf32   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e28d5   WARN STANDIN_LEAF ??_GCTCGatherPointBase@@UAEPAXI@Z (catalog CTCGatherPointBase::`scalar_deleting_destructor'; names another function)
+004e28d5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e7e63   WARN STANDIN_LEAF ??_GCTCHitLocations@@UAEPAXI@Z (catalog CTCHitLocations::`scalar_deleting_destructor'; names another function)
+004e7e63   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0072da40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00750a60   WARN STANDIN_LEAF ??_GCTCDiscovery@@UAEPAXI@Z (catalog CTCDiscovery::`scalar_deleting_destructor'; names another function)
+00750a60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d2200   WARN STANDIN_LEAF ??_GCTCTavernGameCoinBase@@UAEPAXI@Z (catalog CTCTavernGameCoinBase::`scalar_deleting_destructor'; names another function)
+007d2200   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d4d90   WARN STANDIN_LEAF ??_GCTCTavernGameCoinGolf@@UAEPAXI@Z (catalog CTCTavernGameCoinGolf::`scalar_deleting_destructor'; names another function)
+007d4d90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a9c9a0   RELOCATION_MATCH PASS   ~C3DMeshFileDummyObjectChunk
+
+WINS: 20
+  004567bf RELOCATION_MATCH CCameraManagerDef::??_GCCameraManagerDef@@UAEPAXI@Z
+  004d7b06 RELOCATION_MATCH CTCUndeadSoul::??_GCTCUndeadSoul@@UAEPAXI@Z
+  004d7dbc RELOCATION_MATCH CTCExclusiveUse::??_GCTCExclusiveUse@@UAEPAXI@Z
+  004d8036 RELOCATION_MATCH CTCGeneratedCreature::??_GCTCGeneratedCreature@@UAEPAXI@Z
+  004d8655 RELOCATION_MATCH CTCActivationTrigger::??_GCTCActivationTrigger@@UAEPAXI@Z
+  004d895f RELOCATION_MATCH CTCCombatLeader::??_GCTCCombatLeader@@UAEPAXI@Z
+  004d8c6b RELOCATION_MATCH CTCGossip::??_GCTCGossip@@UAEPAXI@Z
+  004d9021 RELOCATION_MATCH CTCGamePlayer::??_GCTCGamePlayer@@UAEPAXI@Z
+  004d9384 RELOCATION_MATCH CTCSleep::??_GCTCSleep@@UAEPAXI@Z
+  004d9564 RELOCATION_MATCH CTCDestroyThingOnSpecialAbilityFinish::??_GCTCDestroyThingOnSpecialAbilityFinish@@UAEPAXI@Z
+  004dbf3a RELOCATION_MATCH CTCTargeted::??_GCTCTargeted@@UAEPAXI@Z
+  004dcbb2 RELOCATION_MATCH CTCDecapitation::??_GCTCDecapitation@@UAEPAXI@Z
+  004dcf32 RELOCATION_MATCH CTCHasName::??_GCTCHasName@@UAEPAXI@Z
+  004e28d5 RELOCATION_MATCH CTCGatherPointBase::??_GCTCGatherPointBase@@UAEPAXI@Z
+  004e7e63 RELOCATION_MATCH CTCHitLocations::??_GCTCHitLocations@@UAEPAXI@Z
+  0072da40 RELOCATION_MATCH CTCSpecialAbilities::??_GCTCSpecialAbilities@@UAEPAXI@Z
+  00750a60 RELOCATION_MATCH CTCDiscovery::??_GCTCDiscovery@@UAEPAXI@Z
+  007d2200 RELOCATION_MATCH CTCTavernGameCoinBase::??_GCTCTavernGameCoinBase@@UAEPAXI@Z
+  007d4d90 RELOCATION_MATCH CTCTavernGameCoinGolf::??_GCTCTavernGameCoinGolf@@UAEPAXI@Z
+  00a9c9a0 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::??1C3DMeshFileDummyObjectChunk@@UAE@XZ
+addr       parity           behav  name
+004576bf   WARN STANDIN_LEAF ??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z (catalog CSpecialAbilitiesForcePushDef::`scalar_deleting_destructor'; names another function)
+004576bf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7b3f   WARN STANDIN_LEAF ??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z (catalog CTCMeshAutomaticEntityCreator::`scalar_deleting_destructor'; names another function)
+004d7b3f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7e20   WARN STANDIN_LEAF ??_GCTCCreatedEntity@@UAEPAXI@Z (catalog CTCCreatedEntity::`scalar_deleting_destructor'; names another function)
+004d7e20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8466   WARN STANDIN_LEAF ??_GCTCBlacksmiths@@UAEPAXI@Z (catalog CTCBlacksmiths::`scalar_deleting_destructor'; names another function)
+004d8466   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d86d4   WARN STANDIN_LEAF ??_GCTCCreatureHive@@UAEPAXI@Z (catalog CTCCreatureHive::`scalar_deleting_destructor'; names another function)
+004d86d4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8b82   WARN STANDIN_LEAF ??_GCTCTavernTankard@@UAEPAXI@Z (catalog CTCTavernTankard::`scalar_deleting_destructor'; names another function)
+004d8b82   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8cf4   WARN STANDIN_LEAF ??_GCTCOnHeroPush@@UAEPAXI@Z (catalog CTCOnHeroPush::`scalar_deleting_destructor'; names another function)
+004d8cf4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d90aa   WARN STANDIN_LEAF ??_GCTCTavernGameMaster@@UAEPAXI@Z (catalog CTCTavernGameMaster::`scalar_deleting_destructor'; names another function)
+004d90aa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9449   WARN STANDIN_LEAF ??_GCTCWobble@@UAEPAXI@Z (catalog CTCWobble::`scalar_deleting_destructor'; names another function)
+004d9449   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9740   WARN STANDIN_LEAF ??_GCTCFireRangedWeaponOnLeavingStateGroup@@UAEPAXI@Z (catalog CTCFireRangedWeaponOnLeavingStateGroup::`scalar_deleting_destructor'; names another function)
+004d9740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc7ac   WARN STANDIN_LEAF ??_GCTCExpression@@UAEPAXI@Z (catalog CTCExpression::`scalar_deleting_destructor'; names another function)
+004dc7ac   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcde1   WARN STANDIN_LEAF ??_GCTCDRumble@@UAEPAXI@Z (catalog CTCDRumble::`scalar_deleting_destructor'; names another function)
+004dcde1   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004de431   WARN STANDIN_LEAF ??_GCTCStockItem@@UAEPAXI@Z (catalog CTCStockItem::`scalar_deleting_destructor'; names another function)
+004de431   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e2bab   WARN STANDIN_LEAF ??_GCTCPreCalculatedNavigationRoute@@UAEPAXI@Z (catalog CTCPreCalculatedNavigationRoute::`scalar_deleting_destructor'; names another function)
+004e2bab   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00550030   WARN STANDIN_LEAF ??_GCText@NUISystem@@UAEPAXI@Z (catalog NUISystem::CText::`scalar_deleting_destructor'; names another function)
+00550030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0072dd30   WARN STANDIN_LEAF ??_GCTCInventoryMagic@@UAEPAXI@Z (catalog CTCInventoryMagic::`scalar_deleting_destructor'; names another function)
+0072dd30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007711e0   WARN STANDIN_LEAF ??_GCTCThingUIDDummyForSerialisation@@UAEPAXI@Z (catalog CTCThingUIDDummyForSerialisation::`scalar_deleting_destructor'; names another function)
+007711e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d2240   WARN STANDIN_LEAF ??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z (catalog CTCTavernGameShoveHaPenny::`scalar_deleting_destructor'; names another function)
+007d2240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a9ad00   RELOCATION_MATCH PASS   AddChunkType
+00a9d3f0   RELOCATION_MATCH PASS   ~C3DMeshFileConvexVolumeChunk
+
+WINS: 20
+  004576bf RELOCATION_MATCH CSpecialAbilitiesForcePushDef::??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z
+  004d7b3f RELOCATION_MATCH CTCMeshAutomaticEntityCreator::??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z
+  004d7e20 RELOCATION_MATCH CTCCreatedEntity::??_GCTCCreatedEntity@@UAEPAXI@Z
+  004d8466 RELOCATION_MATCH CTCBlacksmiths::??_GCTCBlacksmiths@@UAEPAXI@Z
+  004d86d4 RELOCATION_MATCH CTCCreatureHive::??_GCTCCreatureHive@@UAEPAXI@Z
+  004d8b82 RELOCATION_MATCH CTCTavernTankard::??_GCTCTavernTankard@@UAEPAXI@Z
+  004d8cf4 RELOCATION_MATCH CTCOnHeroPush::??_GCTCOnHeroPush@@UAEPAXI@Z
+  004d90aa RELOCATION_MATCH CTCTavernGameMaster::??_GCTCTavernGameMaster@@UAEPAXI@Z
+  004d9449 RELOCATION_MATCH CTCWobble::??_GCTCWobble@@UAEPAXI@Z
+  004d9740 RELOCATION_MATCH CTCFireRangedWeaponOnLeavingStateGroup::??_GCTCFireRangedWeaponOnLeavingStateGroup@@UAEPAXI@Z
+  004dc7ac RELOCATION_MATCH CTCExpression::??_GCTCExpression@@UAEPAXI@Z
+  004dcde1 RELOCATION_MATCH CTCDRumble::??_GCTCDRumble@@UAEPAXI@Z
+  004de431 RELOCATION_MATCH CTCStockItem::??_GCTCStockItem@@UAEPAXI@Z
+  004e2bab RELOCATION_MATCH CTCPreCalculatedNavigationRoute::??_GCTCPreCalculatedNavigationRoute@@UAEPAXI@Z
+  00550030 RELOCATION_MATCH NUISystem::CText::??_GCText@NUISystem@@UAEPAXI@Z
+  0072dd30 RELOCATION_MATCH CTCInventoryMagic::??_GCTCInventoryMagic@@UAEPAXI@Z
+  007711e0 RELOCATION_MATCH CTCThingUIDDummyForSerialisation::??_GCTCThingUIDDummyForSerialisation@@UAEPAXI@Z
+  007d2240 RELOCATION_MATCH CTCTavernGameShoveHaPenny::??_GCTCTavernGameShoveHaPenny@@UAEPAXI@Z
+  00a9ad00 RELOCATION_MATCH C3DMeshFileLoader::?AddChunkType@C3DMeshFileLoader@@AAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChunk@@PAVCChunkedFileSuperChunk@@@Z
+  00a9d3f0 RELOCATION_MATCH C3DMeshFileConvexVolumeChunk::??1C3DMeshFileConvexVolumeChunk@@UAE@XZ
+addr       parity           behav  name
+004d7aad   WARN STANDIN_LEAF ??_GCTCRotate@@UAEPAXI@Z (catalog CTCRotate::`scalar_deleting_destructor'; names another function)
+004d7aad   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7d62   WARN STANDIN_LEAF ??_GCTCWeatherVane@@UAEPAXI@Z (catalog CTCWeatherVane::`scalar_deleting_destructor'; names another function)
+004d7d62   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d7f5f   WARN STANDIN_LEAF ??_GCTCCupboard@@UAEPAXI@Z (catalog CTCCupboard::`scalar_deleting_destructor'; names another function)
+004d7f5f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d852b   WARN STANDIN_LEAF ??_GCTCGift@@UAEPAXI@Z (catalog CTCGift::`scalar_deleting_destructor'; names another function)
+004d852b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d88d6   WARN STANDIN_LEAF ??_GCTCSinglePersonOccupiable@@UAEPAXI@Z (catalog CTCSinglePersonOccupiable::`scalar_deleting_destructor'; names another function)
+004d88d6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8bc5   WARN STANDIN_LEAF ??_GCTCTavernJug@@UAEPAXI@Z (catalog CTCTavernJug::`scalar_deleting_destructor'; names another function)
+004d8bc5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d8ea9   WARN STANDIN_LEAF ??_GCTCGeneratesExperienceOnKilling@@UAEPAXI@Z (catalog CTCGeneratesExperienceOnKilling::`scalar_deleting_destructor'; names another function)
+004d8ea9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d9305   WARN STANDIN_LEAF ??_GCTCAmbientBird@@UAEPAXI@Z (catalog CTCAmbientBird::`scalar_deleting_destructor'; names another function)
+004d9305   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d952b   WARN STANDIN_LEAF ??_GCTCDestroyThingOnActionFinish@@UAEPAXI@Z (catalog CTCDestroyThingOnActionFinish::`scalar_deleting_destructor'; names another function)
+004d952b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004d992b   WARN STANDIN_LEAF ??_GCTCAbsorbHits@@UAEPAXI@Z (catalog CTCAbsorbHits::`scalar_deleting_destructor'; names another function)
+004d992b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc8fa   WARN STANDIN_LEAF ??_GCTCInterestingToVillagers@@UAEPAXI@Z (catalog CTCInterestingToVillagers::`scalar_deleting_destructor'; names another function)
+004dc8fa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcec1   WARN STANDIN_LEAF ??_GCTCLightningOrb@@UAEPAXI@Z (catalog CTCLightningOrb::`scalar_deleting_destructor'; names another function)
+004dcec1   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e09a1   WARN STANDIN_LEAF ??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z (catalog CTCCreatureItemLevitationNymph::`scalar_deleting_destructor'; names another function)
+004e09a1   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e755c   WARN STANDIN_LEAF ??_GCTCBoastingPodium@@UAEPAXI@Z (catalog CTCBoastingPodium::`scalar_deleting_destructor'; names another function)
+004e755c   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0072c6e0   RELOCATION_MATCH PASS   CTCSpecialAbilities
+00739d20   WARN STANDIN_LEAF ??_GCTCCombat@@UAEPAXI@Z (catalog CTCCombat::`scalar_deleting_destructor'; names another function)
+00739d20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d09c0   RELOCATION_MATCH PASS   CTCTavernGameShoveHaPenny
+007d49e0   RELOCATION_MATCH PASS   CTCTavernGameCoinGolf
+00a9c980   RELOCATION_MATCH PASS   ~C3DMeshFileHelperPointChunk
+00aab1a0   WARN STANDIN_LEAF ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z (catalog C3DMeshFileDummyObjectChunk::`scalar_deleting_destructor'; names another function)
+00aab1a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  004d7aad RELOCATION_MATCH CTCRotate::??_GCTCRotate@@UAEPAXI@Z
+  004d7d62 RELOCATION_MATCH CTCWeatherVane::??_GCTCWeatherVane@@UAEPAXI@Z
+  004d7f5f RELOCATION_MATCH CTCCupboard::??_GCTCCupboard@@UAEPAXI@Z
+  004d852b RELOCATION_MATCH CTCGift::??_GCTCGift@@UAEPAXI@Z
+  004d88d6 RELOCATION_MATCH CTCSinglePersonOccupiable::??_GCTCSinglePersonOccupiable@@UAEPAXI@Z
+  004d8bc5 RELOCATION_MATCH CTCTavernJug::??_GCTCTavernJug@@UAEPAXI@Z
+  004d8ea9 RELOCATION_MATCH CTCGeneratesExperienceOnKilling::??_GCTCGeneratesExperienceOnKilling@@UAEPAXI@Z
+  004d9305 RELOCATION_MATCH CTCAmbientBird::??_GCTCAmbientBird@@UAEPAXI@Z
+  004d952b RELOCATION_MATCH CTCDestroyThingOnActionFinish::??_GCTCDestroyThingOnActionFinish@@UAEPAXI@Z
+  004d992b RELOCATION_MATCH CTCAbsorbHits::??_GCTCAbsorbHits@@UAEPAXI@Z
+  004dc8fa RELOCATION_MATCH CTCInterestingToVillagers::??_GCTCInterestingToVillagers@@UAEPAXI@Z
+  004dcec1 RELOCATION_MATCH CTCLightningOrb::??_GCTCLightningOrb@@UAEPAXI@Z
+  004e09a1 RELOCATION_MATCH CTCCreatureItemLevitationNymph::??_GCTCCreatureItemLevitationNymph@@UAEPAXI@Z
+  004e755c RELOCATION_MATCH CTCBoastingPodium::??_GCTCBoastingPodium@@UAEPAXI@Z
+  0072c6e0 RELOCATION_MATCH CTCSpecialAbilities::??0CTCSpecialAbilities@@QAE@AAVCThing@@@Z
+  00739d20 RELOCATION_MATCH CTCCombat::??_GCTCCombat@@UAEPAXI@Z
+  007d09c0 RELOCATION_MATCH CTCTavernGameShoveHaPenny::??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z
+  007d49e0 RELOCATION_MATCH CTCTavernGameCoinGolf::??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z
+  00a9c980 RELOCATION_MATCH C3DMeshFileHelperPointChunk::??1C3DMeshFileHelperPointChunk@@UAE@XZ
+  00aab1a0 RELOCATION_MATCH C3DMeshFileDummyObjectChunk::??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z

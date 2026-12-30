@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CTCTavernGameCoinGolf { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CTCTavernGameCoinGolf::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CTCTavernGameCoinGolf::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCTavernGameCoinGolf@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007D4D90.
+// Unit: thin row of 0x007D49E0: that file writes the class table and with it this function.
+#include "../src/compiled/00/7d/CTCTavernGameCoinGolf_CTCTavernGameCoinGolf_007d49e0.cpp"

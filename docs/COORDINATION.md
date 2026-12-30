@@ -12,7 +12,8 @@ of the same account. **The repo is the channel.** Everything in this file is how
 > **Account B stopped (owner, 2026-12-09):** "the B account is no longer working so it's rows are no longer locked or reserved". From this
 > date B's rows (UNMATCHED_ROWS.tsv addresses, the pools under `pending/*_b_authoring/`, rows B landed) and B's open claims are not reserved;
 > account A may work them under the normal gates. B's headers are treated as ordinary shared headers (changes still proven by ppid). The rules
-> below describe the two-account period and stay as history. A still merges `origin/FullDecomp-B` after each piece of work in case it moves.
+> below describe the two-account period and stay as history. (2026-12-30: A no longer merges `origin/FullDecomp-B`: it is the working branch of
+> account C's second machine, and what is meant for `FullDecomp` comes through `FullDecomp-C` and its kits. C asked for this after the empty merge e4d11c752e.)
 
 > **Account B restarted for link-blocking naming (owner, 2026-12-20):** "Hand to B but make sure you find a way to merge conflicts correctly"
 > and "basically the merge should end up still matching retail to confirm it was done right". B works the link-first groups 1-3 addresses in

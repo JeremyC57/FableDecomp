@@ -1,0 +1,8 @@
+0072dd30.obj ??_7CTCInventoryMagic@@6BCBase@NHeroInformationScreens@@@ retail 012668d8 slots 4 OK notes 0
+  BOUND 012668d8 from the landed bindings; stored by the instruction at 0072dbb3, 0072dbeb
+  BASE CBase@NHeroInformationScreens@@ at offset 304 by the type descriptor
+0072dd30.obj ??_7CTCInventoryMagic@@6BCTCInventoryBase@NInventory@@@ retail 012668ec slots 86 OK notes 0
+  BOUND 012668ec from the landed bindings; stored by the instruction at 0072dbad, 0072dbe5
+  BASE CTCInventoryBase@NInventory@@ at offset 0 by the type descriptor
+  0 OK 0072dd30 ??_ECTCInventoryMagic@@UAEPAXI@Z ??_G by name
+GATE2 OK

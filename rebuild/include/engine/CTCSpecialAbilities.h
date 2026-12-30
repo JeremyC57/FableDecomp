@@ -151,6 +151,17 @@ private:
 private:class CUndeadFollower;bool AbilityMutexLock,UsingBed;EHeroAbility CurrentAbility;
 #endif
  std::list<CUndeadFollower> UndeadFollowers;CThingCreatureBase& Creature;std::vector<bool> AbilityAvailability;
+#ifdef FABLE_RETAIL_CTCSPECIALABILITIES_VSLOTS_REST
+    // Opt-in (row 0x0072C6E0, which writes the class table 0x0126683C): the other overrides, so that the table has all of them together with
+    // _VSLOTS and FABLE_RETAIL_UNDEAD_FOLLOWER_LIMBO_PASS30 (FableWin.pdb class record). Declarations only, no layout change.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual void OnSerialise(CPersistContext& context, bool);   // 0x0072AB40
+private:
+    virtual void OnKill();
+#endif
 #ifdef FABLE_RETAIL_CTCSPECIALABILITIES_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

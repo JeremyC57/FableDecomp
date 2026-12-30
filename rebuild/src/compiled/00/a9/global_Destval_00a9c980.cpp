@@ -1,25 +1,7 @@
-#include "rebuild_abi.h"
-#define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"
-// Leaf: @FableDestVal_00a9c980@4
-
-// _Dest_val<std::allocator<...>,...> @ 0x00a9c980
-// Destructor forwarder: destroys the embedded member at +0x40, then
-// tail-jumps to the base/next destructor with this in ecx. Shape:
-//   push esi; mov esi,ecx; lea ecx,[esi+0x40]; call member_dtor;
-//   mov ecx,esi; pop esi; jmp base_dtor.
-class CChunkedFileSuperChunk {
-public:
-    virtual ~CChunkedFileSuperChunk();   // 0x00AA8490
-};
-struct FableDestHost_00a9c980 {
-    char pad[0x40];
-    CCharString m_40;   // +0x40
-};
-
-
-extern "C" void FABLE_FASTCALL FableDestVal_00a9c980(FableDestHost_00a9c980* self)
-{
-    self->m_40.~CCharString();
-    ((CChunkedFileSuperChunk*)(self))->CChunkedFileSuperChunk::~CChunkedFileSuperChunk();
-}
+// C3DMeshFileHelperPointChunk::~C3DMeshFileHelperPointChunk() -- the implicit destructor: Name at +0x40, then the base class
+// Leaf: ??1C3DMeshFileHelperPointChunk@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A9C980.
+// Unit: thin row of 0x00AA9E10: the deleting destructor 0x00AAB1A0 of the derived class calls this function, so the file writes it.
+// Name: the unit of C3DMeshFileLoader::C3DMeshFileLoader() 0x00A9BBE0 writes the implicit destructors of its chunk classes in the order Material, MaterialExt, Map,
+//   HelperPoint, DummyObject. Fable.exe holds them in the same order at 0x00A9C930, 0x00A9C950, 0x00A9C960, 0x00A9C980 and 0x00A9C9A0. FableWin.pdb and Ego_d.pdb have the name.
+#include "../src/compiled/00/aa/C3DMeshFileDummyObjectChunk_C3DMeshFileDummyObjectChunk_00aa9e10.cpp"

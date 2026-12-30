@@ -1,0 +1,2 @@
+symbol	shape	source	note
+?clear@?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEXXZ	addr:00cd3a11	C_ONE_04	unused copy in the landed row 0x00CBFB7D and in 0x00CFF9A0 of the kit, identical in both objects: 5 bytes, a jump to _Rb_tree::clear 0x00CD3699; the same function stands in Fable.exe at 0x00CD3A11, where nothing calls it and which no row and no table has

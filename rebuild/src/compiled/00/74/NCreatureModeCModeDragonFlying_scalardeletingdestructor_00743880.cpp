@@ -1,14 +1,5 @@
-struct CModeDragonFlying {
-    void* vftable;
-};
-
-void __fastcall CModeDragonFlying_dtor(CModeDragonFlying* mode);
-void operator delete(void*);
-
-void* __fastcall CModeDragonFlying_scalar_deleting_destructor(CModeDragonFlying* mode, int edx_unused, unsigned int flags)
-{
-    CModeDragonFlying_dtor(mode);
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeDragonFlying::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00743880.
+// Unit: thin row of 0x007437C0: that file writes the class table and with it this function.
+#include "../src/compiled/00/74/NCreatureModeCModeDragonFlying_CModeDragonFlying_007437c0.cpp"

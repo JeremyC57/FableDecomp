@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004E7E7F now binds its PDB spelling ??1CTCHitLocations@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCHitLocations_Destruct@@YIXPAX@Z.
-class CTCHitLocations { public: virtual ~CTCHitLocations(); };
-void* __fastcall CTCHitLocations_ScalarDeletingDestructor(void* locations, int, unsigned int flags)
-{
-    reinterpret_cast<CTCHitLocations*>(locations)->CTCHitLocations::~CTCHitLocations();
-    if (flags & 1)
-        operator delete(locations);
-    return locations;
-}
+// CTCHitLocations::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCHitLocations@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E7E63.
+// Unit: thin row of 0x004E75D9: that file writes the class table and with it this function.
+#include "../src/compiled/00/4e/CTCHitLocations_CTCHitLocations_004e75d9.cpp"

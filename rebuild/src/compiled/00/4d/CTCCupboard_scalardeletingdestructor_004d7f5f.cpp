@@ -1,12 +1,5 @@
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-void* __fastcall CTCCupboard_ScalarDeletingDestructor(void* cupboard, int, unsigned int flags)
-{
-    ((CTCBase*)(cupboard))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(cupboard);
-    return cupboard;
-}
+// CTCCupboard::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCCupboard@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D7F5F.
+// Unit: thin row of 0x004D369B: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCCupboard_CTCCupboard_004d369b.cpp"

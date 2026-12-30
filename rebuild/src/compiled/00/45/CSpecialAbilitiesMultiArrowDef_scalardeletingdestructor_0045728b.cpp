@@ -1,13 +1,5 @@
-#pragma optimize("s",on)
-class CSpecialAbilitiesMultiArrowDef { public: int f0; };
-
-extern void __fastcall CSpecialAbilitiesMultiArrowDef_dtor(CSpecialAbilitiesMultiArrowDef* def);
-
-void* __fastcall CSpecialAbilitiesMultiArrowDef_scalar_deleting_destructor(CSpecialAbilitiesMultiArrowDef* def, void* edx, unsigned int flags)
-{
-    (void)edx;
-    CSpecialAbilitiesMultiArrowDef_dtor(def);
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CSpecialAbilitiesMultiArrowDef::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCSpecialAbilitiesMultiArrowDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045728B.
+// Unit: thin row of 0x0045725B: that file writes the class table and with it this function.
+#include "../src/compiled/00/45/CSpecialAbilitiesMultiArrowDef_CSpecialAbilitiesMultiArrowDef_0045725b.cpp"

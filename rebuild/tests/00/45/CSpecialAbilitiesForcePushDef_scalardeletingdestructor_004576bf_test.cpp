@@ -1,43 +1,73 @@
+// Behaviour test for 0x004576BF: the deleting destructor of CSpecialAbilitiesForcePushDef ends the object's parts in the order listed below, each at its place, frees the object only when bit 0 of the
+// flags is set, and returns the object. The test links the object of the row; the row's unit also writes the constructor and the class table, so the other functions
+// they refer to share one stub, which must stay uncalled.
 #include <cstdio>
+#include <cstring>
+static char g_object[0x400];
+struct Event { const char* What; const void* Where; };
+static Event g_events[32];
+static int g_count = 0, g_other = 0;
+static void Note(const char* what, const void* where) { if (g_count < 32) { g_events[g_count].What = what; g_events[g_count].Where = where; } ++g_count; }
+extern "C" void __fastcall Destroy0(void* object) { Note("~CSpecialAbilitiesForcePushDef", object); }
+#pragma comment(linker, "/alternatename:??1CSpecialAbilitiesForcePushDef@@UAE@XZ=@Destroy0@4")
+extern "C" void __cdecl Unused() { ++g_other; }
+#pragma comment(linker, "/alternatename:?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CDefClassBase@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InternalLoadBinary@CParentDefClassBase@@UAEXAAVCDataInputStream@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?InternalSaveBinary@CParentDefClassBase@@UAEXAAVCDataOutputStream@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetSizeofClass@CSpecialAbilitiesForcePushDef@@UAEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CSpecialAbilitiesForcePushDef@@UAEXPBVCDefClassBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Transfer@CSpecialAbilitiesForcePushDef@@UAEXAAVCPersistContext@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?PostTransfer@CDefClassBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsParentDef@CParentDefClassBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UAEPAVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetPSubDefInfo@CParentDefClassBase@@UBEPBVCSubDefInfo@CDefClassBase@@ABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RemoveSubDef@CParentDefClassBase@@UAEXABVCCharString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?AddSubDef@CParentDefClassBase@@UAEXABVCCharString@@JJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?GetInstantiationName@CParentDefClassBase@@UBE?AVCDefString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?ResetDebugMemoryInUse@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetDebugMemoryInUse@CResource@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnResourceLoadAborted@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?CanAbortResourceLoad@CResource@@UBE_NJ@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnResourceLoaded@CResource@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsResourceLoaded@CResource@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetUnloadableMemory@CResource@@UBEKXZ=_Unused")
+#pragma comment(linker, "/alternatename:?UnloadResource@CDefClassBase@@UAE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:??0CParentDefClassBase@@QAE@XZ=_Unused")
+void __cdecl operator delete(void* object) { Note("operator delete", object); }
+void* __cdecl operator new(unsigned int) { ++g_other; return g_object; }
+extern "C" void* __fastcall DeletingDestructor(void* object, int, unsigned int flags);   // __thiscall with one argument: the same registers and stack
+#pragma comment(linker, "/alternatename:@DeletingDestructor@12=??_GCSpecialAbilitiesForcePushDef@@UAEPAXI@Z")
 
-class CSpecialAbilitiesForcePushDef { public:
-    int f0;
+static const Event kExpected[] = {
+    { "~CSpecialAbilitiesForcePushDef", g_object },
 };
 
-static int g_dtor_calls = 0;
-static int g_delete_calls = 0;
-
-void __fastcall CSpecialAbilitiesForcePushDef_dtor(CSpecialAbilitiesForcePushDef* def) { (void)def; ++g_dtor_calls; }
-void __cdecl op_delete(void* p) { (void)p; ++g_delete_calls; }
-
-void* __fastcall CSpecialAbilitiesForcePushDef_scalar_deleting_destructor(CSpecialAbilitiesForcePushDef* def, int edx, unsigned int flags)
+static void Prepare()
 {
-    (void)edx;
-    CSpecialAbilitiesForcePushDef_dtor(def);
-    if (flags & 1)
-        op_delete(def);
-    return def;
+    std::memset(g_object, 0, sizeof g_object);
+    g_count = 0;
+}
+
+static bool Same(const Event* expected, int count, bool deleted)
+{
+    if (g_count != count + (deleted ? 1 : 0) || g_other != 0) return false;
+    for (int i = 0; i < count; ++i)
+        if (std::strcmp(g_events[i].What, expected[i].What) != 0 || (expected[i].Where != 0 && g_events[i].Where != expected[i].Where)) return false;
+    return !deleted || (std::strcmp(g_events[count].What, "operator delete") == 0 && g_events[count].Where == g_object);
 }
 
 int main()
 {
-    CSpecialAbilitiesForcePushDef obj;
-    obj.f0 = 42;
-
-    g_dtor_calls = 0; g_delete_calls = 0;
-    void* r1 = CSpecialAbilitiesForcePushDef_scalar_deleting_destructor(&obj, 0, 0);
-    if (r1 != &obj || g_dtor_calls != 1 || g_delete_calls != 0) {
-        std::printf("FAIL flags=0 dtor=%d del=%d ret=%p\n", g_dtor_calls, g_delete_calls, r1);
-        return 1;
-    }
-
-    g_dtor_calls = 0; g_delete_calls = 0;
-    void* r2 = CSpecialAbilitiesForcePushDef_scalar_deleting_destructor(&obj, 0, 1);
-    if (r2 != &obj || g_dtor_calls != 1 || g_delete_calls != 1) {
-        std::printf("FAIL flags=1 dtor=%d del=%d ret=%p\n", g_dtor_calls, g_delete_calls, r2);
-        return 1;
-    }
-
-    std::printf("CLandscapeBackgroundPatch_004576bf_TEST PASS\n");
+    const int count = sizeof kExpected / sizeof kExpected[0];
+    Prepare();
+    if (DeletingDestructor(g_object, 0, 0) != g_object || !Same(kExpected, count, false)) { std::printf("004576bf_TEST FAIL without the flag\n"); return 1; }
+    Prepare();
+    if (DeletingDestructor(g_object, 0, 2) != g_object || !Same(kExpected, count, false)) { std::printf("004576bf_TEST FAIL with another flag\n"); return 1; }
+    Prepare();
+    if (DeletingDestructor(g_object, 0, 1) != g_object || !Same(kExpected, count, true)) { std::printf("004576bf_TEST FAIL with the flag\n"); return 1; }
+    std::printf("CSpecialAbilitiesForcePushDef_004576bf_TEST PASS\n");
     return 0;
 }

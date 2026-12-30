@@ -1,12 +1,5 @@
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-void* __fastcall CTCMeshAutomaticEntityCreator_ScalarDeletingDestructor(void* creator, int, unsigned int flags)
-{
-    ((CTCBase*)(creator))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(creator);
-    return creator;
-}
+// CTCMeshAutomaticEntityCreator::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCMeshAutomaticEntityCreator@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D7B3F.
+// Unit: thin row of 0x004D3161: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCMeshAutomaticEntityCreator_CTCMeshAutomaticEntityCreator_004d3161.cpp"

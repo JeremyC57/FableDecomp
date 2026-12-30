@@ -1,15 +1,5 @@
-#pragma optimize("s",on)
-
-class CCameraManagerDef { public:
-    int f0;
-    void __fastcall scalar_dtor();
-    void* scalar_deleting_destructor(unsigned int flags);
-};
-
-void* CCameraManagerDef::scalar_deleting_destructor(unsigned int flags)
-{
-    this->scalar_dtor();
-    if (flags & 1)
-        operator delete(this);
-    return this;
-}
+// CCameraManagerDef::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCCameraManagerDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004567BF.
+// Unit: thin row of 0x00456795: that file writes the class table and with it this function.
+#include "../src/compiled/00/45/CCameraManagerDef_CCameraManagerDef_00456795.cpp"

@@ -1,0 +1,25 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004af5b0	CB2	self	self	hand_port	?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z	004af5b0	
+004afd80	CB2	self	self	hand_port	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z	004afd80	
+004afdd0	CB2	self	self	hand_port	?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z	004afdd0	
+004b01b0	CB2	self	self	hand_port	?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z	004b01b0	
+00760020	CB2	self	self	hand_port	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00760020	
+00760190	CB2	self	self	hand_port	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	00760190	
+00761b90	CB2	self	self	hand_port	??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	00761b90	
+00761bd0	CB2	self	self	hand_port	??1CSubdivisionTriangle@NShape@@UAE@XZ	00761bd0	
+00763060	CB2	self	self	hand_port	?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z	00763060	
+007634e0	CB2	self	self	hand_port	?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ	007634e0	
+00765370	CB2	self	self	hand_port	??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z	00765370	
+00aa7590	CB2	self	self	hand_port	??0CChunkedFileChunk@@IAE@PBD@Z	00aa7590	
+00aa75c0	CB2	self	self	hand_port	??1CChunkedFileChunk@@UAE@XZ	00aa75c0	
+00aa76d0	CB2	self	self	hand_port	??0CChunkedFileRawDataChunk@@QAE@PBD@Z	00aa76d0	
+00aa7710	CB2	self	self	hand_port	??1CChunkedFileRawDataChunk@@UAE@XZ	00aa7710	
+00aa7850	CB2	self	self	hand_port	?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa7850	
+00aa8360	CB2	self	self	hand_port	??0CChunkedFileSuperChunk@@IAE@PBD@Z	00aa8360	
+00aa83b0	CB2	self	self	hand_port	??0CChunkedFileSuperChunk@@AAE@ABV0@@Z	00aa83b0	
+00aa8490	CB2	self	self	hand_port	??1CChunkedFileSuperChunk@@UAE@XZ	00aa8490	
+00aa84f0	CB2	self	self	hand_port	?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z	00aa84f0	
+00aa8830	CB2	self	self	hand_port	?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa8830	
+00aa8d50	CB2	self	self	hand_port	??_GCChunkedFileChunk@@UAEPAXI@Z	00aa8d50	
+00aa8d80	CB2	self	self	hand_port	??_GCChunkedFileRawDataChunk@@UAEPAXI@Z	00aa8d80	
+00aa9600	CB2	self	self	hand_port	??_GCChunkedFileSuperChunk@@UAEPAXI@Z	00aa9600	
