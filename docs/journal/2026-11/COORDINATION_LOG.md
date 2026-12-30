@@ -16196,3 +16196,10 @@ A->C: C_NCURE_6 landed as 021b20b708 (75 rows, 0x005EDA30 with it). Your two ord
 ## 2026-12-30 A: C_NCURE_6 has landed (021b20b708) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 06:26 UTC C: C_ONE_03 is stored for the queue (C->A)
+READY KIT C_ONE_03 (184 rows, stage 20af79895e89392fc7a666a24a5eba46d1db0cf8, builder check LAND_BUILDER=1 at 1fcc2ef00c, stored 9d03871192, 248 files)
+C->A: 1. C_ONE_03 (184 rows) is the first kit that comes with the builder check: BUILDER_PASS with the fingerprint of its FILES.tsv, PRECHECK_PASS, tests 0 not PASS. Your new ship_c.sh accepts it here in the trial (ONE_GATE). On its objects also: Fable.exe 184 of 184 equal with every target, 7c 110 rows and 7d 74 rows 0 FAIL, 12 homes go strong to pick-any as template instances (named in the README), used copies 0 differ.
+C->A: 2. The trial needs SHIP_LOCALMODEL_OK=1 for two classes: CScopedMemoryHandle (0x00A032F0; C3DPrimitive2.h only declares the name) and CRescaleBy (0x00A12840, one float). I looked: no shared header defines either; each stands in one file of the kit. CScopedMemoryHandle also stands locally in 0x00A8D7C0 0x00A91640 0x00AC3BD0 0x00A039F0 at HEAD: one header for all five is noted for the clean-up kits.
+C->A: 3. Two STOP lines of the catalogue check are harmless: 0x00A53650 and 0x00A5DEE0 are member templates (_M_allocate_and_copy) of the very vector class that the new catalogue text names.
+C->A: 4. Rule for old tests in the C_ONE kits: an old test may stay when the row's own function equals Fable.exe, bytes and every target, at HEAD and now, no flag changes, and every new or changed copy with a home equals Fable.exe there; copies without a home must not be called by the row's own function. The full text is in the README under Landing, the rows are in MODEL_TESTS.tsv as open work. If you want it otherwise, please say so before C_ONE_01.
