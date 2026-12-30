@@ -1,0 +1,16 @@
+004eb219 no-home debt copy changed: ??0CExplosionRing@@QAE@XZ
+004eb2b8 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004eb2b8 no-home debt copy changed: ?ReadFloat@CDataInputStream@@QAEMXZ
+004ec4b0 no-home debt copy changed: ??$_Construct@VCDefString@@V1@@std@@YAXPAVCDefString@@ABV1@@Z
+004ec4b0 no-home debt copy changed: ??$__uninitialized_copy@PBVCDefString@@PAV1@@std@@YAPAVCDefString@@PBV1@0PAV1@ABU__false_type@0@@Z
+005179c0 no-home debt copy changed: ??$_Construct@VCRGBColour@@V1@@std@@YAXPAVCRGBColour@@ABV1@@Z
+005179c0 no-home debt copy changed: ??0CRGBColour@@QAE@ABV0@@Z
+0057b3e2 no-home debt copy changed: ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCInventoryAbilities@@@Z
+0057cb4b no-home debt copy changed: ??0C3DVector@@QAE@ABV0@@Z
+005e4430 no-home debt copy changed: ??1?$CDefPointer@$$CBVCThingObjectDef@@@@QAE@XZ
+005e4430 no-home debt copy changed: ??1?$CDefPointer@VCQuestCardDef@@@@QAE@XZ
+005e90b0 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z
+0064b5c1 no-home debt copy changed: ??$GetInterfaceUnchecked@VCTCInventory@@@CThing@@QBEPAVCTCInventory@@J@Z
+009cd850 no-home debt copy changed: ?DeallocateMemory@?$CArray@UCRuntimeData@@@@QAEXXZ
+00b94bf0 no-home debt copy changed: ??0?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@QAE@ABJABV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@1@@Z
+00b94bf0 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCEngineSceneGrid@@@@@@QAE@XZ

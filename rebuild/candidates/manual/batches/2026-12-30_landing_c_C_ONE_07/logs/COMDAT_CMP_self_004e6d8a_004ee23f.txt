@@ -1,0 +1,10 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	98d13b7f1ad4576017193c5b166485387f7320e1	98d13b7f1ad4576017193c5b166485387f7320e1	same
+relocs	4	4	same
+  reloc	+13	type 20	??0?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@ABVCCharString@@ABVCRegisteredTCInfo@CTCBase@@@Z
+  reloc	+1b	type 20	?push_back@?$vector@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@2@@Z
+  reloc	+23	type 20	??1CCharString@@QAE@XZ
+  reloc	+2b	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

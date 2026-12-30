@@ -1,0 +1,6 @@
+??$_Construct@VCDefString@@V1@@std@@YAXPAVCDefString@@ABV1@@Z
+??$__uninitialized_copy@PBVCDefString@@PAV1@@std@@YAPAVCDefString@@PBV1@0PAV1@ABU__false_type@0@@Z
+??0?$allocator@VCDefString@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?get_allocator@?$vector@VCDefString@@@std@@QBE?AU?$allocator@VCDefString@@@2@XZ
+?size@?$vector@VCDefString@@@std@@QBEIXZ

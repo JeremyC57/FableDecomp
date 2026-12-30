@@ -26,6 +26,8 @@
 class CTCBase;
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
 #include "engine/CVectorMap.h"
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -49,10 +51,7 @@ class CHeroMarriageInfo { public:
     CHeroMarriageInfo(unsigned __int64 wife, unsigned __int64 home, EMarriageState state, bool gay);  // 0x0057A376
 };
 
-struct CHeroMarriageList {                           // std::list<CHeroMarriageInfo> (retail: the head pointer only)
-    void* _M_node;
-    void push_back(const CHeroMarriageInfo& info);   // 0x0058056F
-};
+typedef std::list<CHeroMarriageInfo> CHeroMarriageList;   // retail: the head pointer only; push_back 0x0058056F
 
 class CTCHeroOnlineScoreboard { public:
     enum EOnlineScoreboardActivity { };   /* NF35: nested enum, Ego_r + FableWin ?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z */

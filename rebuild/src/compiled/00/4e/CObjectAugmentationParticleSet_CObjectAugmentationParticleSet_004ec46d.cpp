@@ -7,17 +7,13 @@
 // 12 bytes in retail: the PDB's 16-byte arrays put EndPoint at +0x24). Shape: a size-optimised module (#pragma
 // optimize("s", on)): every scalar member goes through eax in declaration order (the speed build rotates eax/ecx/edx);
 // the last array's source address is formed with `add edi,20h` (the argument register is dead afterwards).
-// Leaf: ??0CObjectAugmentationParticleSet
-#pragma optimize("s", on)
+// Leaf: ??0CObjectAugmentationParticleSet@@QAE@ABV0@@Z
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // vector<CDefString>(const vector&)
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "stlport/fable_containers.h"
 class CDefString;
-
-namespace N_004ec4b0 { class CArrayDefString {                            // CArray<CDefString>, 12 bytes in retail
-public:
-    CDefString*   m_pData;
-    unsigned long m_size;
-    unsigned long m_capacity;
-    CArrayDefString(const CArrayDefString& other); // 0x004EC4B0
-}; } using N_004ec4b0::CArrayDefString;
+#pragma optimize("s", on)
+typedef std::vector<CDefString, std::allocator<CDefString> > CDefStringVector;
 
 class CObjectAugmentationParticleSet {
 public:
@@ -26,8 +22,8 @@ public:
     long            ParticleEffectToBlendTo;       // +0x08
     long            AttackParticleEffect;          // +0x0C
     long            AttackParticleEffectToBlendTo; // +0x10
-    CArrayDefString StartPoint;                    // +0x14
-    CArrayDefString EndPoint;                      // +0x20
+    CDefStringVector StartPoint;                   // +0x14
+    CDefStringVector EndPoint;                     // +0x20
 
     CObjectAugmentationParticleSet(const CObjectAugmentationParticleSet& other);
 };

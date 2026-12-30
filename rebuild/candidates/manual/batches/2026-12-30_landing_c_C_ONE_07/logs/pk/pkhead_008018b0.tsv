@@ -1,0 +1,3 @@
+# leaf ?Clear@CTCIdleScheduler@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CIdleStateMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CIdleWeightMap@@QAEXXZ

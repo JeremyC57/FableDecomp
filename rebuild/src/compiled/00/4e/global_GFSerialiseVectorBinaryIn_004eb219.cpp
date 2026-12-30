@@ -1,5 +1,5 @@
 // _global::GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, vector<CExplosionRing>& out) -- read the element count, resize the explosion ring vector to it (new rings default), then read every ring in place through its own TransferBinaryIn
-// Leaf: GFSerialiseVectorBinaryIn
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCExplosionRing@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EB219, 159 bytes, `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the load arm of the CPersistContext vector transfer at 0x004EB19F, whose save arm calls
 //   GFSerialiseVectorBinaryOut<CExplosionRing> @ 0x004EB1A8 (this chunk); the element reader 0x004EB2B8 is the manifest's
@@ -17,75 +17,25 @@
 //   pointer: `optimize("y", off)` + `("s", on)`.
 // Model: engine/CMemoryDataInputStream.h + a methods-only reader adapter; CExplosionRing is the PDB's 16-byte record (no
 //   engine header); the vector is STLport's three words.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
+#define FABLE_RETAIL_CEXPLOSIONRING_BINARY_ONE
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x004EB41F
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30                // vector::resize(n) expanded
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CExplosionRing.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistTraits.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-#include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (newPosition < 0 || newPosition > 0x7fffffff)
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-class CExplosionRing {
-public:
-    float RingRadius;                                       // +0x00
-    long  NumExplosions;                                    // +0x04
-    float AngleOffset;                                      // +0x08
-    float SecondsBeforeSpawnNewRing;                        // +0x0c
-    CExplosionRing() : RingRadius(1.0f), NumExplosions(1), AngleOffset(0.0f), SecondsBeforeSpawnNewRing(1.0f) { }
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream);   // 0x004EB2B8
-};
-namespace std {
-template <class _Tp> class vector {
-public:
-    typedef unsigned int size_type;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void resize(size_type __new_size, const _Tp& __x);      // 0x004EB41F
-    FABLE_FORCEINLINE void resize(size_type __new_size) { resize(__new_size, _Tp()); }
-    _Tp* begin() { return _M_start; }
-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
-};
-}
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CExplosionRing> {
-    FABLE_FORCEINLINE void TransferBinaryIn(CMemoryDataInputStreamReader& stream, CExplosionRing* value) const
-    {
-        value->TransferBinaryIn(stream);
-    }
-};
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
+template <> FABLE_FORCEINLINE void CPersistTraits<CExplosionRing>::TransferBinaryIn(CMemoryDataInputStream& stream, CExplosionRing& value)
 {
-    long value;
-    stream.Read(&value, sizeof(value));
-    *out = value;
+    value.TransferBinaryIn(stream);
 }
-template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
-{
-    CPersistTraits<T> traits;
-    long count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
-}
-template void __fastcall GFSerialiseVectorBinaryIn<CExplosionRing>(CMemoryDataInputStreamReader& stream, std::vector<CExplosionRing>& out);
+template void __fastcall GFSerialiseVectorBinaryIn<CExplosionRing>(CMemoryDataInputStream&, std::vector<CExplosionRing, std::allocator<CExplosionRing> >&);

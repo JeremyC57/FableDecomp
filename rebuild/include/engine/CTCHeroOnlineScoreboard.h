@@ -96,6 +96,10 @@ public:
         CCharString   UnitOfMeasurement;                            // +0x08
         unsigned char NumDecPlacesToShow;                           // +0x0C
         bool          LowerIsBetter;                                // +0x0D
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CACTIVITY_CTOR_ONE
+        // Opt-in (row 0x0056A230): FableWin.pdb ??0CActivity@CTCHeroOnlineScoreboard@@QAE@XZ, expanded in place in Fable.exe.
+        CActivity() : NumDecPlacesToShow(0), LowerIsBetter(false) {}
+#endif
         CWideString GetScoreAsString(float score);                  // 0x0055E6B0
     };
     class CClanInfo { public:                                       // CTCHeroOnlineScoreboard::CClanInfo (Ego_r.pdb, 0x14)
@@ -151,6 +155,9 @@ public:
     void AbortWithMessage(const CCharString& textSymbol);           // 0x00563410
 #endif
 private:
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_INITIALISEACTIVITYINFO_ONE
+    void InitialiseActivityInfo();                                                                    // 0x00562710 (Ego_r.pdb, private)
+#endif
 #ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_NETWORK
     ENetworkSuccess ResetAndOpenHTTPAndPrepareRequest(const std::string&,const CCharString&,bool);
     ENetworkSuccess UpdateTransaction();

@@ -1,14 +1,10 @@
-struct CRotateAround {
-    void* vftable;
-};
+// Leaf: ??_GCRotateAround@NCameraModes@@UAEPAXI@Z
 
-void __fastcall CRotateAround_dtor(CRotateAround* around);
-void operator delete(void*);
-
-void* __fastcall CRotateAround_scalar_deleting_destructor(CRotateAround* around, int edx_unused, unsigned int flags)
-{
-    CRotateAround_dtor(around);
-    if (flags & 1)
-        operator delete(around);
-    return around;
-}
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#include "engine/NCameraModes_CBase.h"
+#include "engine/NCameraModes_CRotateAround.h"
+// The copy constructor stores the class table, so this file makes the table and its scalar deleting destructor. Not a row.
+namespace { NCameraModes::CBase* CopyCRotateAround(const NCameraModes::CRotateAround& other) { return new NCameraModes::CRotateAround(other); } }

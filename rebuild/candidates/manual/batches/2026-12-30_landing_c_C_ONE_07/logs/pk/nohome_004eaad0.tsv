@@ -1,0 +1,6 @@
+??$_Destroy@PAVCPrizeScoreDef@@@std@@YAXPAVCPrizeScoreDef@@0@Z
+??$_Destroy@VCPrizeScoreDef@@@std@@YAXPAVCPrizeScoreDef@@@Z
+??$__destroy@PAVCPrizeScoreDef@@V1@@std@@YAXPAVCPrizeScoreDef@@00@Z
+??$__uninitialized_copy@PBVCPrizeScoreDef@@PAV1@@std@@YAPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+?capacity@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QBEIXZ
+?size@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QBEIXZ

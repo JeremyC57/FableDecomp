@@ -1,0 +1,5 @@
+# leaf ??1CCodeSectionManager@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CNameToHandleMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CSectionDescriptorMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTBaseSingleton@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??_GCTBaseSingleton@@UAEPAXI@Z

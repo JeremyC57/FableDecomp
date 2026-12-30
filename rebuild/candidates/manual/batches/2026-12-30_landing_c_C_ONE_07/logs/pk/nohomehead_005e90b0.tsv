@@ -1,0 +1,8 @@
+??$_Destroy@VCBoast@CQuestManager@@@std@@YAXPAVCBoast@CQuestManager@@@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@AAV12@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@AAV12@@std@@QAE@PAU_List_node_base@1@@Z
+??1CBoast@CQuestManager@@QAE@XZ
+??E?$_List_iterator@VCBoast@CQuestManager@@AAV12@@std@@QAE?AU01@H@Z
+??_GCBoast@CQuestManager@@QAEPAXI@Z
+?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z
+?erase@?$list@VCBoast@CQuestManager@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@AAV12@@2@U32@@Z

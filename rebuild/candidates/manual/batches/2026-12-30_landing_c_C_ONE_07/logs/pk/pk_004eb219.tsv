@@ -1,0 +1,10 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCExplosionRing@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CExplosionRing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCExplosionRing@@@@QAEXAAVCMemoryDataInputStream@@AAVCExplosionRing@@@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCExplosionRing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?resize@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEPAVCExplosionRing@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEAAVCExplosionRing@@I@Z

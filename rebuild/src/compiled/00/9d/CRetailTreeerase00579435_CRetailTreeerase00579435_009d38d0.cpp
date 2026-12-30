@@ -1,3 +1,4 @@
+// Leaf: ??1CRetailTree_erase00579435@@QAE@XZ
 // CRetailTree_erase00579435::~CRetailTree_erase00579435() -- std::map/set destructor: erase all nodes through 0x00579435, reset the head, free it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D38D0, oracle length 66 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,25 +10,26 @@
 // head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
 // the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
 // distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_ULONG_CLEAR_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
+// Fable.exe's own ~_Rb_tree of this map (0x0057988C) is size code; its body is STLport's.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template <> inline std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > >::~_Rb_tree() { clear(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 struct CRetailTree_erase00579435 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x00579435
+    std::map<CCharString, unsigned long> Tree;      // {head, size}; its destructor calls _M_erase 0x00579435
     ~CRetailTree_erase00579435();
 };
 
 CRetailTree_erase00579435::~CRetailTree_erase00579435()
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
 }

@@ -1,0 +1,5 @@
+HOME_CHANGE 004ae3e0 NODUPLICATES -> ANY, as measured (destructor of CMusicManager: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (attr 0x103))
+HOME_CHANGE 004e786c NODUPLICATES -> ANY, as measured (constructor of CTextureMorphs: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 005199e0 NODUPLICATES -> ANY, as measured (copy constructor of CNavigationAreaUpdate::CSwitchableBlockage: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb)
+HOME_CHANGE 0051d530 NODUPLICATES -> ANY, as measured (destructor of CNavigationAreaUpdate: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (attr 0x103))
+HOME_CHANGE 009f1560 NODUPLICATES -> ANY, as measured (destructor of CCodeSectionManager: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb)

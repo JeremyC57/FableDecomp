@@ -1,5 +1,5 @@
 // CQuestManager::ActivateQuestCard(CThing* card, bool loadResources) -- clear the objectives; if the living card thing's quest card is activatable, has a def, no quest is between its start and finish screens in the card's region and its script quest activates, make the card active (in limbo, persisted), reset the guild-seal recall point, drop the card's type from the available cards and refresh the player GUI
-// Leaf: ActivateQuestCard
+// Leaf: ?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -20,7 +20,10 @@ class CDefString { public:                             // Codex pass 12 respell 
 
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // list<CIntelligentPointer<CThing> >::push_back 0x004BA4E0
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE   // std::_List_base::clear is called, not expanded
+#include "stlport/fable_containers.h"
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 typedef std::pair<ETCInterfaceType, CTCBase*> CTCEntry;
@@ -96,14 +99,8 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { 
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
-struct CThingPointerList {
-    void* _M_node;
-    void push_back(const CIntelligentPointer<CThing>& value);   // 0x004BA4E0
-};
-struct CObjectiveList {
-    void* _M_node;
-    void clear();                                        // 0x004B8C50
-};
+typedef std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing> > > CThingPointerList;
+
 class CWorld { public:
     unsigned char _pad00[0x154];
     C3DVector     GuildSealRecallPos;                    // +0x154 (PDB +0x164)
@@ -120,10 +117,11 @@ class CPlayerGui { public:
 };
 
 class CQuestManager { public:
+    class CObjective;
     unsigned char     _pad00[0x5c];
     CThingPointerList ActiveQuestCards;                  // +0x5c (PDB +0x88)
     unsigned char     _pad60[0x74 - 0x60];
-    CObjectiveList    Objectives;                        // +0x74 (PDB +0xc8)
+    std::_List_base<CObjective, std::allocator<CObjective> > Objectives;                        // +0x74 (PDB +0xc8)
     void*             ScriptInfoManager;                 // +0x78
     CWorld*           World;                             // +0x7c
     bool IsActiveQuestBetweenQuestStartAndFinishScreensInRegion(const CCharString& region);   // 0x004B1340

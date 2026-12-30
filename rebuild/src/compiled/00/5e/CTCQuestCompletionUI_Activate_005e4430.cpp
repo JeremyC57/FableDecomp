@@ -14,64 +14,48 @@
 //   PBlack +0xbc and QuestCardDef +0xc4 (PDB -0x14 after the three maps).
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void*);
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
-    const CCharString& operator=(const char* text);              // 0x0099EFE0
-    bool operator!=(const CCharString& other) const;       // 0x0099E900
-};
-class CWideString { public:
-    void* m_pData;
-    ~CWideString();                                        // 0x0099B510
-    const CWideString& operator=(const CWideString& other);      // 0x0099B7D0
-};
-struct CDef { virtual void v00(); virtual void DeleteThis(); long RefCount;
-    FABLE_FORCEINLINE void Release() { if (--RefCount == 0) DeleteThis(); } };
-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
-template <class T> struct CDefNonConst { typedef T Type; };
-template <class T> struct CDefNonConst<const T> { typedef T Type; };
-template <class T> class CDefPointer { public:
-    typename CDefNonConst<T>::Type* P;
-    FABLE_FORCEINLINE CDefPointer() : P(0) { }
-    FABLE_FORCEINLINE T* operator->() const { return P; }
-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& o) : P(o.P) { if (P) ++P->RefCount; }
-    FABLE_FORCEINLINE ~CDefPointer() { if (P) P->Release(); }
-    FABLE_FORCEINLINE CDefPointer& operator=(const CDefPointer& o)
-    {
-        if (P != o.P) {
-            if (P) { P->Release(); P = 0; }
-            P = o.P;
-            if (P) ++P->RefCount;
-        }
-        return *this;
-    }
-};
-template <class T> struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    const T& operator[](unsigned long i) const { return *(begin() + i); }
-    const T* begin() const { return _M_start; } };
-class CQuestCardDef : public CDef { public:
-    unsigned char _pad08[0x4c - 0x08];
-    vector<long> RewardObjects;                            // +0x4c
-};
-class CThingObjectDef : public CDef { public:
-    unsigned char _pad08[0x7d - 0x08];
-    unsigned char Type;                                    // +0x7d
-};
-class CDefinitionManager { public:
-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
-};
-class CGameDefinitionManager : public CDefinitionManager { public: static CGameDefinitionManager& __fastcall Get(); };   // 0x0044C6B0
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
+#define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CDEFPOINTER_RESET
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE       // 0x004B8C00
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_BODY
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
+#define FABLE_RETAIL_CQUESTMANAGER_COMPLETIONUI
+#include "fable_string.h"
+#include "engine/CQuestManager.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingObjectDef.h"
+#include "engine/CQuestCardDef.h"
+#include "engine/CGameDefinitionManager.h"
+// As at HEAD: a visible body that stands in for GetDef<CThingObjectDef> 0x0042B040. A declaration alone, or the real body of the home, does not serve here:
+//   with the declaration VC7.1 keeps `def` in other registers (the own function changes), and with the home's body this file would hold one more copy beside the
+//   strong ones of eight landed rows (0x00646DBD 0x00706B50 0x00846100 0x00846410 0x008946E0 0x00894820 0x00894950 0x008DA0F0).
+#ifdef _MSC_VER
 #pragma auto_inline(off)
+#endif
 template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
 {
-    out->P = (CThingObjectDef*)index;
+    *(long*)out = index;
     return true;
 }
+#ifdef _MSC_VER
 #pragma auto_inline(on)
+#endif
 // Name fix (agentNF54, e193): the free IsAugmentation_005d9930 stand-in is gone: 0x005D9930 is the static
 //   ?IsTrophy@CTCInventoryItem@@SI_NJ@Z (Ego_r.pdb 0x0055A8E0 + FableWin.pdb 0x01E031A0; the landed self row 0x005D9930), declared by
 //   engine/CTCInventoryItem.h (FABLE_RETAIL_CTCINVENTORYITEM_ISTROPHY).
@@ -93,20 +77,8 @@ class CTCQuestCard { public:
     CWideString GetSuccessSummary() const;                       // 0x00702630
     CWideString GetQuestObjective() const;                 // 0x00702470 (NF306: Ego_r + FableWin ?GetQuestObjective@CTCQuestCard@@QBE?AVCWideString@@XZ; donor Activate calls it; was GetQuestName(), whose PDB address is 0x00702310)
 };
-struct CBoast { long a, b, c; CCharString ScriptName; CWideString Text0; CWideString Text1; };
-struct CBoastNode { CBoastNode* next; CBoastNode* prev; CBoast data; };
-struct CBoastList {
-    CBoastNode* node;
-    CBoastList& operator=(const CBoastList& o);            // 0x005E9630
-    void clear();                                          // 0x004B8C00
-};
-#include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
-    static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
-public:
-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ (inline)
-};
-class CQuestManager { public: unsigned char _pad00[0x6c]; CBoastList Boasts; };
+typedef std::list<CQuestManager::CBoast> CBoastList;
+extern template CBoastList& CBoastList::operator=(const CBoastList&);   // 0x005E9630
 struct CComponent { virtual void v00(); };
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -184,26 +156,19 @@ void CTCQuestCompletionUI::Activate(CompletionType type, CTCQuestCard* card, boo
         QuestCardDef = card->Owner->DefIndex;
         GoldReward = card->GoldReward;
         RenownReward = card->RenownReward;
-        Boasts = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().Boasts;
-        CBoastNode* it = Boasts.node->next;
-        while (it != Boasts.node) {
-            if (ScriptName != it->data.ScriptName) {
-                CBoastNode* next = it->next;
-                CBoastNode* prev = it->prev;
-                prev->next = next;
-                next->prev = prev;
-                it->data.~CBoast();
-                free(it);
-                it = next;
-            } else {
-                it = it->next;
-            }
+        Boasts = CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().GetQuestBoasts();
+        CBoastList::iterator it = Boasts.begin();
+        while (it != Boasts.end()) {
+            if (ScriptName != (*it).GetScriptName())
+                it = Boasts.erase(it);
+            else
+                ++it;
         }
         CDefPointer<const CThingObjectDef> def;
         CGameDefinitionManager::Get().GetDef(card->GetOwner()->DefIndex, &def);
-        if (def.P->Type == 5) {
+        if (def->Graphic.Type == 5) {
             RenderedObjectDef = card->Owner->DefIndex;
-            if (PCardDef.P && Completion == COMPLETION_1) {
+            if (!PCardDef.IsNull() && Completion == COMPLETION_1) {
                 bool found = false;
                 for (unsigned long i = 0; i < PCardDef->RewardObjects.size() && !found; ++i) {
                     if (CTCInventoryItem::IsTrophy(PCardDef->RewardObjects[i])) {
@@ -220,12 +185,9 @@ void CTCQuestCompletionUI::Activate(CompletionType type, CTCQuestCard* card, boo
         QuestSummary = card->GetQuestSummary();
         SuccessSummary = card->GetSuccessSummary();
         QuestObjective = card->GetQuestObjective();
-        def.P->Release();
-        def.P = 0;
     } else {
         ScriptName = "";
-        if (PCardDef.P) { PCardDef.P->Release(); PCardDef.P = 0; }
-        PCardDef.P = 0;
+        PCardDef.Reset(0);
         Boasts.clear();
         RenderedObjectDef = 0;
         QuestCardDef = 0;

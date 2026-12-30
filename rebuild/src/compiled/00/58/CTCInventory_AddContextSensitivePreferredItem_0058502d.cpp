@@ -1,5 +1,5 @@
 // CTCInventory::AddContextSensitivePreferredItem(const CCharString&, long, long) -- registers a thing def (by name) the hero carries as a context-sensitive preferred item, once
-// Leaf: AddContextSensitivePreferredItem
+// Leaf: ?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0058502D, 114 bytes; frame-pointer size TU
 // (`#pragma optimize("y", off)` + `optimize("s", on)`), `ret 0Ch`.
 // Callees: CTCBase::GetDefinitionManager() @ 0x006869D0, CDefinitionManager::GetDefGlobalIndexFromName(const
@@ -11,73 +11,61 @@
 // existing positive entry for the same def returns false; the new record is a named local built in the frame
 // (ThingDefIndex [ebp-0Ch], ButtonIndex, Priority).
 // Layout: PDB CTCInventory::CContextSensitiveItem {ThingDefIndex, ButtonIndex, Priority} (12 bytes).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
-
-class CCharStringData;
-
-class CCharString { public:
-    CCharStringData* PStringData;
-};
-
-class CDefinitionManager { public:
-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
-};
-class CGameDefinitionManager : public CDefinitionManager
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+#define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_DECLS
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CRGBColour.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CContextSensitiveItemDef.h"
+#include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CTCInventory.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+inline CTCInventory::CContextSensitiveItem::CContextSensitiveItem(long thing_def_index, long button_index, long priority)
+    : ThingDefIndex(thing_def_index), ButtonIndex(button_index), Priority(priority)
 {
-};
-
-struct CContextSensitiveItem {
-    long ThingDefIndex;                              // +0x00
-    long ButtonIndex;                                // +0x04
-    long Priority;                                   // +0x08
-};
-
-struct CContextSensitiveItemVector {                 // std::vector<CContextSensitiveItem>
-    CContextSensitiveItem* _M_start;
-    CContextSensitiveItem* _M_finish;
-    CContextSensitiveItem* _M_end_of_storage;
-    CContextSensitiveItem* begin() { return _M_start; }
-    CContextSensitiveItem* end() { return _M_finish; }
-    void push_back(const CContextSensitiveItem& item);   // 0x00594782
-};
-
-class CTCBase
-{
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-};
-namespace NInventory {
-class CTCInventoryBase : public CTCBase
-{
-public:
-    long GetNumberOfItemsOfTypeInInventory(long defIndex) const;   // 0x005BDF08 Ego_r.pdb ?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
-};
 }
-
-class CTCInventory : public NInventory::CTCInventoryBase { public:
-    void*         __vftable;                         // +0x00
-    void*         ParentThing;                       // +0x04 CTCBase
-
-    static CContextSensitiveItemVector ContextSensitivePreferredItems;   // 0x013B8B40
-
-    bool AddContextSensitivePreferredItem(const CCharString& defName, long button, long priority);
-};
-
 bool CTCInventory::AddContextSensitivePreferredItem(const CCharString& defName, long button, long priority)
 {
     long defIndex = GetDefinitionManager().GetDefGlobalIndexFromName(defName);
     if (defIndex > 0 && GetNumberOfItemsOfTypeInInventory(defIndex) > 0) {
-        for (CContextSensitiveItem* it = ContextSensitivePreferredItems.begin();
-             it != ContextSensitivePreferredItems.end(); ++it) {
+        for (std::vector<CContextSensitiveItem>::iterator it = ContextSensitivePreferredItems.begin(); it != ContextSensitivePreferredItems.end(); ++it) {
             if (it->ThingDefIndex > 0 && it->ThingDefIndex == defIndex)
                 return false;
         }
-        CContextSensitiveItem item;
-        item.ThingDefIndex = defIndex;
-        item.ButtonIndex = button;
-        item.Priority = priority;
-        ContextSensitivePreferredItems.push_back(item);
+        ContextSensitivePreferredItems.push_back(CContextSensitiveItem(defIndex, button, priority));
         return true;
     }
     return false;

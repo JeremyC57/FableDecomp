@@ -1,0 +1,6 @@
+??0?$CAllocProxy@U?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@@QAE@PAU?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@Z
+??0?$CVector@U?$CKeyValuePair@VCCharString@@VCSymbolInfo@CSymbolMap@@@@@@QAE@XZ
+??0?$CVectorMap@VCCharString@@VCSymbolInfo@CSymbolMap@@V?$CCompareString@VCSymbolInfo@CSymbolMap@@@@@@QAE@XZ
+??0?$_Rb_tree@VCCharString@@V1@U?$less@VCCharString@@@std@@@std@@QAE@XZ
+??0?$_Rb_tree_base@VCCharString@@@std@@QAE@XZ
+??0?$set@VCCharString@@U?$less@VCCharString@@@std@@U?$allocator@VCCharString@@@3@@std@@QAE@XZ

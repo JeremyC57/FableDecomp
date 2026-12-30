@@ -1,0 +1,18 @@
+# leaf ??1CCodeSectionManager@@UAE@XZ  source_a=yes  
+EQ	EQ	005795c3	a2,b,c	pickany	41	41	n	n	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@I@Z
+EQ	EQ	009f0f30	b,c	pickany	51	51	n	n	?clear@?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$CTBaseSingleton@VCCodeSectionManager@@@@UAE@XZ
+EQ	EQ	009f0710	b,c	pickany	31	31	n	y	??_G?$CTBaseSingleton@VCCodeSectionManager@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@K@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	0057988c	b,c	pickany	23	23	n	n	??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+EQ	EQ	009f1130	b,c	pickany	66	66	n	n	??1?$_Rb_tree@KU?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@U?$_Select1st@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	009f1400	b,c	pickany	66	66	n	n	??1?$map@KUCSectionDesc@CCodeSectionManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKUCSectionDesc@CCodeSectionManager@@@std@@@4@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitCCodeSectionManagerDestructor@?A0xa2b57324@@YAXPAVCCodeSectionManager@@@Z

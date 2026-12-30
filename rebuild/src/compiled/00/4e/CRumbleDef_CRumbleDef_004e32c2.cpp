@@ -5,45 +5,25 @@
 //   (RTTI .?AVCRumbleDef@@ : CSubDefClassBase, CDefClassBase, CDefPointeeBase, CResource, CIVCountedPointeeBase); FableWin.pdb names ??1CRumbleDef@@UAE@XZ; members per Ego_r.pdb CRumbleDef (Ego_r.pdb +0x28 / +0x38, retail +0x28 / +0x34 with 12-byte STLport maps).
 // Label: the manifest's "~CAIStateGroup_HoverHornetQueen" is propagated across byte-identical bodies (no CAIStateGroup_HoverHornetQueen is involved
 //   except at 0x00903383).
-// Callees: map<EQuakeLength, float>::~map @ 0x004DD5EE, map<EQuakeStrength, float>::~map @ 0x004DD5AD, CResource::~CResource @ 0x009FC550 (tail jmp).
+// Callees: the _Rb_tree destructors of map<EQuakeLength, float> @ 0x004DD5EE and map<EQuakeStrength, float> @ 0x004DD5AD (~map is expanded), CResource::~CResource @ 0x009FC550 (tail jmp).
 // Shape: no vptr store of CRumbleDef's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
 //   the members' destructors run in reverse order, then CDefPointeeBase's inline user-written destructor stores vtable 0x01230BA0
 //   (RTTI .?AVCDefPointeeBase@@) and the call to CResource::~CResource() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
 //   16-byte alignment): `#pragma optimize("s", on)`. The class is destroyed once (DestroyOne) so
 //   that the destructor is emitted.
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRUMBLEDEF_MAPS
+#define FABLE_RETAIL_CRUMBLEDEF_VIRTUALS
+#include "stlport/fable_map.h"
 #include "engine/CSubDefClassBase.h"
+#include "engine/NCreatureActionEvents.h"   // EQuakeStrength, EQuakeLength
+#include "engine/CRumbleDef.h"
 #pragma optimize("s", on)
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-template <class _Tp> struct less { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport: 12 bytes
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    vector();
-    ~vector();
-};
-template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
-class map {                                              // STLport: the 12-byte _Rb_tree (header proxy, node count, compare)
-public:
-    void*        _M_header;
-    unsigned int _M_node_count;
-    _Compare     _M_key_compare;
-    map();
-    ~map();
-};
-}
-enum EQuakeStrength { QUAKE_STRENGTH_NONE = 0 };
-enum EQuakeLength { QUAKE_LENGTH_NONE = 0 };
-class CRumbleDef : public CSubDefClassBase {
-public:
-    std::map<EQuakeStrength, float> QuakeIntensities;   // +0x28 (~map 0x004DD5AD)
-    std::map<EQuakeLength, float> QuakeDurations;       // +0x34 (~map 0x004DD5EE)
-};
+extern template std::_Rb_tree<EQuakeStrength, std::pair<const EQuakeStrength, float>, std::_Select1st<std::pair<const EQuakeStrength, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<const EQuakeStrength, float> > >::~_Rb_tree();   // 0x004DD5AD
+extern template std::_Rb_tree<EQuakeLength, std::pair<const EQuakeLength, float>, std::_Select1st<std::pair<const EQuakeLength, float> >, std::less<EQuakeLength>, std::allocator<std::pair<const EQuakeLength, float> > >::~_Rb_tree();                 // 0x004DD5EE
 namespace {
-// Scaffolding, not retail: the qualified call makes VC7.1 write the implicit destructor. It needs no constructor, so this unit holds no class table and no constructor of the bases.
 void DestroyOne(CRumbleDef* object) { object->CRumbleDef::~CRumbleDef(); }
 }

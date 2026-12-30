@@ -38,7 +38,10 @@ class CThing { public:
 };
 template <class T> __declspec(noinline) bool __fastcall IS_THING_ALIVE(const T& thing)   // 0x0043DBF0
 {
-    return thing != 0 && !(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1);   // CThing dead bit +0x91
+    if (thing != 0) {
+        if (!(reinterpret_cast<const unsigned char*>(thing)[0x91] & 1)) return true;   // CThing dead bit +0x91
+    }
+    return false;
 }
 class CThingCreatureBase : public CThing { public:
     bool IsChild() const;                                // 0x00661F70
@@ -51,36 +54,26 @@ class CPlayer { public:
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                        // slot 1
-};
-class CInventoryItemDef : public CDefVirtual, public CRefCounted { public:
-    unsigned char _def[0x40];                      // +0x08
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CDefPointer.h"
+class CInventoryItemDef;
+// the two bodies of engine/CDefPointer.h, given here so that their copies get this function's options (homes 0x004D69BC and 0x004D998F)
+template <> inline void CDefPointer<const CInventoryItemDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template <> inline CDefPointer<const CInventoryItemDef>::~CDefPointer() { Release(); }
+class CInventoryItemDef : public CDefPointeeBase { public:
+    unsigned char _pad1c[0x48 - 0x1c];
     float ActivationTime;                          // +0x48
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-struct CDefPointer {
-    CInventoryItemDef* m_p;
-    ~CDefPointer()
-    {
-        if (m_p)
-            m_p->ReleaseTemporary();
-    }
-    CInventoryItemDef* operator->() const { return m_p; }
 };
 class CTCInventory { public:
-    CDefPointer GetQuickAccessItemDef(long slot);  // 0x00581DDB
+    CDefPointer<const CInventoryItemDef> GetQuickAccessItemDef(long slot) const;   // 0x00581DDB
 };
 FABLE_FORCEINLINE CTCInventory* GetInventory(const CThing* thing)
 {
@@ -105,8 +98,8 @@ float CDrawQuickAccessIcons::GetActivationTimeForButton(long button)
     if (IS_THING_ALIVE(hero)) {
         if (button == -2)
             return 2.0f;
-        CDefPointer def = GetInventory(hero)->GetQuickAccessItemDef(button);
-        if (def.m_p) {
+        CDefPointer<const CInventoryItemDef> def = GetInventory(hero)->GetQuickAccessItemDef(button);
+        if (!def.IsNull()) {
             float time = def->ActivationTime;
             return time;
         }
@@ -114,3 +107,8 @@ float CDrawQuickAccessIcons::GetActivationTimeForButton(long button)
     return 0.0f;
 }
 }
+// Template instances are compiled with the optimize mode at the end of the source. Their homes in Fable.exe (0x004365B0, 0x0043DBF0) are /O2 /Oy bodies,
+// so the command-line mode is restored here.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

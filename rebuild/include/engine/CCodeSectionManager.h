@@ -7,7 +7,9 @@
 class CCodeSectionManager : public CTBaseSingleton<CCodeSectionManager> {
 public:
     CCodeSectionManager();
+#ifndef FABLE_RETAIL_CCODESECTIONMANAGER_IMPLICIT_DTOR   // opt-in (row 0x009F1560): the compiler's own destructor, as the type records of Ego_r.pdb and FableWin.pdb say
     virtual ~CCodeSectionManager();
+#endif
     bool IsSectionRegisteredLongName(CCharString name);
     unsigned long GetHandleFromLongName(CCharString name);
     void LoadSection(unsigned long handle);

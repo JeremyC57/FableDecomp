@@ -1,0 +1,19 @@
+# leaf ?ShowPassabilityOverlay@CWorldMap@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DCoordI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DBoxI@@QAE@JJJJ@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEPAVCRGBColour@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAEAAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCRGBColour@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCRGBColour@@@std@@QAEXPAVCRGBColour@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCRGBColour@@@std@@YAXPAVCRGBColour@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCRGBColour@@V1@V?$allocator@VCRGBColour@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCRGBColour@@V1@@std@@YAXPAVCRGBColour@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCRGBColour@@@std@@YAXPAVCRGBColour@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@XZ

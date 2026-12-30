@@ -1,0 +1,7 @@
+??0CExplosionRing@@QAE@XZ
+??A?$vector@VCExplosionRing@@@std@@QAEAAVCExplosionRing@@I@Z
+?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+?TransferBinaryIn@?$CPersistTraits@VCExplosionRing@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCExplosionRing@@@Z
+?begin@?$vector@VCExplosionRing@@@std@@QAEPAVCExplosionRing@@XZ
+?resize@?$vector@VCExplosionRing@@@std@@QAEXI@Z

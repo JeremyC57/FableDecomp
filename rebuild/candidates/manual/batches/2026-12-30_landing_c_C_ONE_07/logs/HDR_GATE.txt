@@ -1,0 +1,9 @@
+NOTE	rebuild/src/compiled/00/4a/CQuestManager_RemoveAllBoasts_004aff80.cpp: 1 declarations added to the local model of CQuestManager, which has a shared header
+NOTE	rebuild/src/compiled/00/4b/CQuestManager_ActivateQuestCard_004b4aa0.cpp: 1 declarations added to the local model of CQuestManager, which has a shared header
+NOTE	rebuild/src/compiled/00/4b/CQuestManager_OnWorldDestruction_004b49e0.cpp: 1 declarations added to the local model of CQuestManager, which has a shared header
+NOTE	rebuild/src/compiled/00/51/CThingManager_CheckAndFixUID_0051f340.cpp: 1 declarations added to the local model of CThingManager, which has a shared header
+NOTE	rebuild/src/compiled/00/9c/CBankFile_InternalClose_009cd850.cpp: 4 declarations added to the local model of CBankFile, which has a shared header
+NOTE	rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba590_test.cpp: gains SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+NOTE	rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba590_test.cpp: new local class CListMemory (no shared header)
+NOTE	rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba590_test.cpp: new local class _List_base (no shared header)
+NOTE	rebuild/tests/00/4b/CActiveFile_OnReadFinished_004ba590_test.cpp: new local class list (no shared header)

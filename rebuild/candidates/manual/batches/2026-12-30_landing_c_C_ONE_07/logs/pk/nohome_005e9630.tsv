@@ -1,0 +1,15 @@
+??$insert@U?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@1@U?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@1@1@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0__false_type@std@@QAE@XZ
+??4CBoast@CQuestManager@@QAEAAV01@ABV01@@Z
+??8_List_iterator_base@std@@QBE_NABU01@@Z
+??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QBEABVCBoast@CQuestManager@@XZ
+??D?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QBEAAVCBoast@CQuestManager@@XZ
+??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@QAE?AU01@H@Z
+??E?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@std@@QAE?AU01@H@Z
+?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+?begin@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@XZ
+?end@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@2@XZ

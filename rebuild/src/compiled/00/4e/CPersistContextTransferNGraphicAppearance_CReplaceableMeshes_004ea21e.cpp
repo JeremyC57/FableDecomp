@@ -9,7 +9,7 @@
 //   @ 0x004EA2C9 and ::TransferBinaryOut @ 0x004EA26B (both landed, thiscall on the traits, out of line here).
 // Label correction: the catalog's "CReplaceableMeshes_Transfer" is descriptive; this is the CPersistContext::Transfer<T>
 //   template body of the landed CSpecialEffectsStringMap instance 0x0045C8D3, with T = NGraphicAppearance::CReplaceableMeshes.
-// Shape: `CheckCRC(""); CPersistTraits<T> traits; switch (Mode) { case 2: traits.TransferBinaryIn(PLoadStream, &value);
+// Shape: `CheckCRC(""); CPersistTraits<T> traits; switch (Mode) { case 2: traits.TransferBinaryIn(*PLoadStream, value);
 //   return; case 3: traits.TransferBinaryOut(PSaveStream, &value); return; }` -- the mode decoded `dec ; dec ; je ; dec ; jne`,
 //   `lea ecx,[ebp-0Ch]` hoisted above the switch for the default path's destructor call.
 // Layout: CPersistContext Mode +0x18, PLoadStream +0x24, PSaveStream +0x28 (local model as in 0x0045C8D3; no engine header);
@@ -42,7 +42,7 @@ template <> struct CPersistTraits<NGraphicAppearance::CReplaceableMeshes> {
     CPersistTraits();                                                                                   // 0x004EA2AE
     ~CPersistTraits();                                                                                  // 0x004EA2BB
     void TransferBinaryOut(CDataOutputStream& stream, const NGraphicAppearance::CReplaceableMeshes& value);   // 0x004EA26B
-    void TransferBinaryIn(CMemoryDataInputStream* stream, NGraphicAppearance::CReplaceableMeshes* value);     // 0x004EA2C9
+    void TransferBinaryIn(CMemoryDataInputStream& stream, NGraphicAppearance::CReplaceableMeshes& value);     // 0x004EA2C9
 };
 
 class CPersistContext { public:
@@ -62,7 +62,7 @@ void CPersistContext::Transfer(T& value)
     CPersistTraits<T> traits;
     switch (Mode) {
     case 2:
-        traits.TransferBinaryIn(PLoadStream, &value);
+        traits.TransferBinaryIn(*PLoadStream, value);
         return;
     case 3:
         traits.TransferBinaryOut(*PSaveStream, value);

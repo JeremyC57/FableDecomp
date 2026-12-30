@@ -57,6 +57,11 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CEXPLOSIONDEF_ALLOC_ONE
+public:
+    CExplosionDef();                                             // 0x004E1341, called by Alloc
+    static CDefClassBase* __fastcall Alloc();                    // 0x004E3096 ?Alloc@CExplosionDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb / FableWin.pdb)
+#endif
 #ifdef FABLE_RETAIL_CEXPLOSIONDEF_VIRTUAL_DECLS
     // Opt-in (wfh5 F-WN3A-1; unit 0x004E1341 the implicit constructor + 0x004E30AC the scalar deleting destructor): declarations only, no
     // layout change. The overrides retail's vftable 0x012425F4 holds in slots 18 / 19 (rebuild/manifest/rtti-vtables-full.tsv:

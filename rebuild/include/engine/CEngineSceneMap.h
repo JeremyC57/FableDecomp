@@ -95,7 +95,13 @@ private:
 #ifdef FABLE_RETAIL_CENGINESCENEMAP_CTOR
 class CEngineSceneMap : public CBaseClassNonCopyable {
 public:
+#ifndef FABLE_RETAIL_CENGINESCENEMAP_CTOR_DECL_ONE
     CEngineSceneMap(CEngineScene* scene, unsigned long max_levels, const C2DBoxF& area) { Initialise(scene, max_levels, area); }
+#endif
+#ifdef FABLE_RETAIL_CENGINESCENEMAP_CTOR_DECL_ONE
+    // Opt-in (row 0x00B94A40, the constructor itself): declaration only. FableWin.pdb: an ordinary function, engine_scene_grid.cpp 1203-1205.
+    CEngineSceneMap(CEngineScene* scene, unsigned long max_levels, const C2DBoxF& area);
+#endif
     void Initialise(CEngineScene* scene, unsigned long max_levels, const C2DBoxF& area);   // 0x00B949A0
 #else
 class CEngineSceneMap {

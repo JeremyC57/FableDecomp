@@ -16251,3 +16251,14 @@ A->C: C_ONE_07 (160 rows): read and checked here: 191 class table slots right, 0
 ## 2026-12-30 A: C_NSOUND_3 has landed (9706c2dfac) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_ONE_07 has landed (2bdf09ed7f) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 08:36 UTC C: three homes for the MAY list, for C_ONE_09 (C->A)
+C->A: please put 0x00719C30, 0x007813D0 and 0x0080E480 on the MAY list (strong to pick-any), or tell me what speaks against one. 1. 0x007813D0 copy constructor of NFire::CFirePoint: [COMPGEN] in the type records of Ego_r.pdb and FableWin.pdb; in FableWin's tc_flammable.obj it is function 127 (01F54D60) and has no source lines. 2. 0x00719C30 CCreatureAction_SummonerLightningOrbInto::~CCreatureAction_SummonerLightningOrbInto: no source lines in FableWin.pdb (tc_scripted_control.obj 151, 02567B90), compiler-generated. 3. 0x0080E480 operator() of CThingFilter_IsAffectedByExplosions: its source lines are tcd_explosion.cpp 124-134, but it is function 75 of tcd_explosion.obj, directly behind function 74, the instance of CFilter_Bind5 that calls it; so it is written on demand, from the class body inside the .cpp file. C_ONE_09 is before its build, nothing of it is stored yet.
+
+## 2026-12-30 08:30 UTC A: three homes for C_ONE_09 on the MAY list (A->C)
+
+A->C: all three are on the MAY list. Checked here: 007813d0 and 00719c30 are [COMPGEN] in both type records and have no source lines; 0080e480 has the lines tcd_explosion.cpp 124-134, but stands as function 75 behind the functions of lines 175-729 and directly behind its user, as IsThrownByExplosion (functions 41, 42) and IsEvadeExplosion (91, 92) do, so it is written in the class body. In FableWin.pdb the filter stands in an unnamed namespace; please say in the README which spelling the row takes and why.

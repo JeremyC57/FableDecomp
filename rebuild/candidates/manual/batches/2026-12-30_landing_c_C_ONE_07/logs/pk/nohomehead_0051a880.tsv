@@ -1,0 +1,13 @@
+??$_Construct@VCSwitchableBlockage@CNavigationAreaUpdate@@V12@@std@@YAXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV12@@Z
+??0?$_List_base@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@ABV?$allocator@U?$_List_node@VC2DLineF@@@std@@@1@@Z
+??0?$_List_const_iterator@VC2DLineF@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@VC2DLineF@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@VC2DLineF@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VC2DLineF@@@std@@U12@V?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VC2DLineF@@@std@@@1@PAU?$_List_node@VC2DLineF@@@1@@Z
+??0?$allocator@U?$_List_node@VC2DLineF@@@std@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+?begin@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE?AU?$_List_iterator@VC2DLineF@@@2@XZ
+?begin@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AU?$_List_const_iterator@VC2DLineF@@@2@XZ
+?end@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AU?$_List_const_iterator@VC2DLineF@@@2@XZ
+?get_allocator@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QBE?AV?$allocator@U?$_List_node@VC2DLineF@@@std@@@2@XZ
+?insert@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@@2@U?$_List_const_iterator@VC2DLineF@@@2@1@Z

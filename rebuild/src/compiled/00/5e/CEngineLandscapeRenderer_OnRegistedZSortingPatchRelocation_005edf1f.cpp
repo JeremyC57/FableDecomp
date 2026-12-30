@@ -1,17 +1,20 @@
 // CEngineLandscapeRenderer::OnRegistedZSortingPatchRelocation
-// Leaf: ?CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation@@YIXPAVCEngineLandscapeRenderer@@PAXHH@Z
+// Leaf: ?SetExperienceSpentOnAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
 // 0x005edf1f
 // mov eax,[ecx+0x148]; mov ecx,[esp+8]; mov edx,[esp+4]; mov [eax+edx*4],ecx; ret 8
 //
 // __fastcall (this=ecx), two stack args: (index, value).
 // this->m_zSortingPatchArray[index] = value;
-
-class CEngineLandscapeRenderer { public:
-    char pad[0x148];
-    int* m_zSortingPatchArray; // +0x148
-};
-
-void __fastcall CEngineLandscapeRenderer_OnRegistedZSortingPatchRelocation(CEngineLandscapeRenderer* self, void* /*edx_unused*/, int index, int value)
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_SETEXPERIENCESPENTONABILITY_ONE
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInventoryAbilities.h"
+void CTCInventoryAbilities::SetExperienceSpentOnAbility(EHeroAbility ability, long amount)
 {
-    self->m_zSortingPatchArray[index] = value;
+    ExperienceSpentOnAbilities[ability] = amount;
 }

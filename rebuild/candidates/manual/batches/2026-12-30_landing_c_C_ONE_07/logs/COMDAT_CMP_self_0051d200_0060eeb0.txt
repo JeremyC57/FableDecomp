@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	ca7f28962d6177a423cb3421246aa8bfa16c5f1b	ca7f28962d6177a423cb3421246aa8bfa16c5f1b	same
+relocs	2	2	same
+  reloc	+15	type 20	??0CRegion@@QAE@ABV0@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -14,65 +14,21 @@
 // Shape: both scalar zeroes first (one shared zero register), then STLport `clear()` inlined per map:
 //   `if (_M_node_count != 0) { _M_erase(_M_root()); _M_leftmost() = header; _M_root() = 0; _M_rightmost() = header;
 //   _M_node_count = 0; }`, the header pointer re-read for every store.
-struct SIdleNode {                               // STLport _Rb_tree_node_base + value
-    long       _M_color;
-    SIdleNode* _M_parent;                        // +0x04 (root, in the header)
-    SIdleNode* _M_left;                          // +0x08 (leftmost)
-    SIdleNode* _M_right;                         // +0x0c (rightmost)
-};
-
-struct CIdleStateMap {                           // STLport map<EIdleStateGroup, CAIStateGroupBase*> (12 bytes)
-    SIdleNode*    _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_key_compare;
-    void _M_erase(SIdleNode* x);                 // 0x004DA468
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-};
-
-struct CIdleWeightMap {                          // STLport map<EIdleStateGroup, long> (12 bytes)
-    SIdleNode*    _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_key_compare;
-    void _M_erase(SIdleNode* x);                 // 0x004DA43B
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-};
-
-enum EIdleStateGroup { IDLE_STATE_GROUP_NONE };
-
-class CTCIdleScheduler {
-public:
-    void*           __vftable;                   // +0x00
-    void*           ParentThing;                 // +0x04 (CTCBase)
-    unsigned char   _pad08[4];                   // +0x08 CTCBase flags
-    CIdleStateMap   IdleStates;                  // +0x0c
-    CIdleWeightMap  IdleStatesWeight;            // +0x18
-    EIdleStateGroup Preferred;                   // +0x24
-    long            FrameLastChecked;            // +0x28
-    void Clear();
-};
-
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // 0x004DA43B, 0x004DA468
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_MAP
+#include "fable_string.h"
+#include "engine/CTCIdleScheduler.h"
+// STLport's one-line body, given here so that the two functions get this file's options and not the ones set at its end
+template <> inline void std::map<EIdleStateGroup, CAIStateGroupBase*>::clear() { _M_t.clear(); }
+template <> inline void std::map<EIdleStateGroup, long>::clear() { _M_t.clear(); }
 void CTCIdleScheduler::Clear()
 {
     FrameLastChecked = 0;
-    Preferred = IDLE_STATE_GROUP_NONE;
+    Preferred = (EIdleStateGroup)0;
     IdleStates.clear();
     IdleStatesWeight.clear();
 }
+#ifdef _MSC_VER
+#pragma optimize("s", on)                          // the unused copies of the two clear functions are the ones of 0x004DBBED and 0x004DBC3A
+#endif

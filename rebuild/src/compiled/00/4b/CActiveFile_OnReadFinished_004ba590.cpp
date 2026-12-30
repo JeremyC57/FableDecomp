@@ -1,25 +1,14 @@
-// CActiveFile::OnReadFinished @ 004ba590
-// Leaf: ?dtor_004ba590@@YIXPAUCActiveFile@@@Z
-// Name: dtor_004ba590 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-//   Neighbour (not a witness, B batch 3 / Q2): 004ba550 agree_pdb list<class CQuestManager::CBoast, class std::allocator<class CQuest.
-struct CActiveFile;
-
-// base-class read-complete handler (thiscall, this in ecx), base 0x4b8c00
-void __fastcall BaseReadDone(CActiveFile* self);
-// free cdecl helper, free 0xbfea14
-extern "C" void __cdecl free(void* p);                 // 0x00BFEA14 MSVCR71 free (import thunk)
-
-struct CActiveFile {
-    void* firstMember;
-};
-
-void __fastcall dtor_004ba590(CActiveFile* self)
-{
-    BaseReadDone(self);
-    void* p = self->firstMember;
-    if (p != 0)
-        free(p);
-}
+// std::list<CQuestManager::CBoast>::~list() -- STLport 4.6 _list.h: clears the list, then frees the sentinel node (the base destructor, expanded)
+// Leaf: ??1?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004BA590
+// Identity: it calls clear 0x004B8C00, the member of _List_base<CQuestManager::CBoast>; Fable.exe has the two base destructors (0x004B9AF0, 0x004B9B60)
+//   before the two list destructors (0x004BA590, 0x004BA620), in the order CBoast, CObjective of the two clear functions.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
+#include "engine/CQuestManager.h"
+extern template void std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::clear();   // 0x004B8C00
+template std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::~list();

@@ -1,0 +1,13 @@
+# leaf ?GetActivationTimeForButton@CDrawQuickAccessIcons@NPlayerGui@@AAEMJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasInterface@CThing@@QBE_NJ@Z
+EQ	EQ	004d69bc	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCInventoryItemDef@@@@QAEXXZ
+EQ	EQ	004d998f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCInventoryItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCInventoryItemDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+EQ	EQ	0043dbf0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCInventoryItemDef@@@@QBEPBVCInventoryItemDef@@XZ
+EQ	EQ	004365b0	a,b,c	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$GetInterfaceUnchecked@VCTCInventory@@@CThing@@QBEPAVCTCInventory@@J@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?GetInventory@@YAPAVCTCInventory@@PBVCThing@@@Z

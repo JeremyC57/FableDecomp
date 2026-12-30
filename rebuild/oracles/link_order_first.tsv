@@ -5170,7 +5170,7 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0046496f	004ff150	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	005e9820	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	009b4a90	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	not decided	True
-0046496f	009cd3c0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
+0046496f	009cd850	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	009ce5e0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	009ceae0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True
 0046496f	009d1260	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	same	True

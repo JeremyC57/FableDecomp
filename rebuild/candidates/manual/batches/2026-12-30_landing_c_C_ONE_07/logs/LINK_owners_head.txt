@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+004b49e0.obj : error LNK2005: "public: void __thiscall CQuestManager::RemoveAllBoasts(void)" (?RemoveAllBoasts@CQuestManager@@QAEXXZ) already defined in 004aff80.obj
+004c5190.obj : error LNK2005: "struct CMeshInfo * __fastcall __copy_backward(struct CMeshInfo *,struct CMeshInfo *,struct CMeshInfo *,struct random_access_iterator_tag const &,int *)" (?__copy_backward@@YIPAUCMeshInfo@@PAU1@00ABUrandom_access_iterator_tag@@PAH@Z) already defined in 004c5100.obj
+0051a880.obj : error LNK2005: "public: __thiscall CNavigationAreaUpdate::CSwitchableBlockage::CSwitchableBlockage(class CNavigationAreaUpdate::CSwitchableBlockage const &)" (??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z) already defined in 005199e0.obj
+00b94bf0.obj : error LNK2005: "public: __thiscall CEngineSceneMap::CEngineSceneMap(class CEngineScene *,unsigned long,class C2DBoxF const &)" (??0CEngineSceneMap@@QAE@PAVCEngineScene@@KABVC2DBoxF@@@Z) already defined in 00b94a40.obj
+004ead02.obj : error LNK2005: "public: class CTavernGameShoveHaPennyDef & __thiscall CTavernGameShoveHaPennyDef::operator=(class CTavernGameShoveHaPennyDef const &)" (??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z) already defined in 004ead07.obj
+004ead02.obj : error LNK2005: "public: virtual void __thiscall CTavernGameShoveHaPennyDef::Copy(class CDefClassBase const *)" (?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z) already defined in 004ead07.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_07\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

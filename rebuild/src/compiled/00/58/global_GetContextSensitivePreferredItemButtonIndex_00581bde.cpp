@@ -1,17 +1,32 @@
-#pragma optimize("s",on)
-// Leaf: GetContextSensitivePreferredItemButtonIndex
-struct Entry { int key; int pad; int value; };
-extern Entry* g_itemButtonTable_first;
-extern Entry* g_itemButtonTable_last;
+// Leaf: ?GetContextSensitivePreferredItemPriority@CTCInventory@@SIJJ@Z
 
-int __fastcall GetContextSensitivePreferredItemButtonIndex(int key)
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_CONTEXTSENSITIVEITEM
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CTCInventory.h"
+#pragma optimize("s", on)
+long __fastcall CTCInventory::GetContextSensitivePreferredItemPriority(long thingDefIndex)
 {
-    Entry* p = g_itemButtonTable_first;
-    Entry* e = g_itemButtonTable_last;
-    for (; p != e; ++p)
-    {
-        if (p->key == key)
-            return p->value;
+    std::vector<CContextSensitiveItem>::const_iterator item = ContextSensitivePreferredItems.begin();
+    const std::vector<CContextSensitiveItem>::const_iterator end = ContextSensitivePreferredItems.end();
+    for (; item != end; ++item) {
+        if (item->ThingDefIndex == thingDefIndex)
+            return item->Priority;
     }
     return -1;
 }

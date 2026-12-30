@@ -1,0 +1,1 @@
+004b49e0.obj : error LNK2005: "public: void __thiscall CQuestManager::RemoveAllBoasts(void)" (?RemoveAllBoasts@CQuestManager@@QAEXXZ) already defined in 004aff80.obj

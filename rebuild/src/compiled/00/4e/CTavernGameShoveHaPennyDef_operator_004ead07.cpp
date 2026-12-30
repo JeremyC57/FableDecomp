@@ -16,6 +16,9 @@
 // Shape: the implicit memberwise assignment written out; floats move through eax like dwords. The generated engine
 //   header flattens the bases, so the classes are modelled locally.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
+class CShoveHaPennyRegionDef;
 
 class CDefClassBase;
 class CTavernGameDef { public:
@@ -23,13 +26,9 @@ class CTavernGameDef { public:
     unsigned char _body[0x1a0];                  // CDefClassBase head after the vptr + the tavern-game text ids
     CTavernGameDef& operator=(const CTavernGameDef& other);   // 0x004EA6DD
 };
-struct CShoveHaPennyRegionDefVector {            // retail std::vector<CShoveHaPennyRegionDef> (12 bytes)
-    unsigned long m_words[3];
-    CShoveHaPennyRegionDefVector& operator=(const CShoveHaPennyRegionDefVector& other);   // 0x004EAE1E
-};
 
 class CTavernGameShoveHaPennyDef : public CTavernGameDef { public:
-    CShoveHaPennyRegionDefVector Regions;        // +0x1a4
+    std::vector<CShoveHaPennyRegionDef> Regions;        // +0x1a4
     long  BoardDefIndex;                         // +0x1b0
     long  ArrowDefIndex;                         // +0x1b4
     float PositionCoinSpeedXbox;                 // +0x1b8

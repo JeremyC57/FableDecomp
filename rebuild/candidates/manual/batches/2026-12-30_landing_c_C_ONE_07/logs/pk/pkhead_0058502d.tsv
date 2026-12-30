@@ -1,0 +1,3 @@
+# leaf ?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CContextSensitiveItemVector@@QAEPAUCContextSensitiveItem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CContextSensitiveItemVector@@QAEPAUCContextSensitiveItem@@XZ

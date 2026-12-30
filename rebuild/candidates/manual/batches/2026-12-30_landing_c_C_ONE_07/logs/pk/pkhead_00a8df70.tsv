@@ -1,0 +1,3 @@
+# leaf ??0C3DMeshStripifier@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0SStripifierBuffers@@QAE@XZ
+NEQ	NEQ	00a8e040	b,c	pickany	30	48	n	y	??_GC3DMeshStripifier@@UAEPAXI@Z

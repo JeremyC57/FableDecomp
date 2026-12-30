@@ -1,4 +1,5 @@
 // SGI sort<SElement12*, Compare>(12-byte elements) -- introsort loop @ 0x004C5AA0 to depth 2*lg(n), then the final insertion sort @ 0x004C5770
+// Leaf: ??$sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesLast@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesLast@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5CE0, oracle length 82 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,13 +11,11 @@
 // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
 // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
 // propagated; the body is SGI's `sort`. One of 15 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
+// The two callees with their own names.
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+namespace std { template <class T0, class T1, class T2, class T3> void __fastcall __introsort_loop(NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo*, int, CSortPrimaryMeshesLast); }
+namespace std { template <class T0, class T1> void __fastcall __final_insertion_sort(NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesLast); }
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
 
 template<class Size> inline Size Lg(Size n)
 {
@@ -26,15 +25,16 @@ template<class Size> inline Size Lg(Size n)
     return k;
 }
 
-void __fastcall IntrosortLoop_004c5aa0(SElement12* first, SElement12* last, SElement12* valueType, long depthLimit, SCompare comp);   // 0x004C5AA0
+   // 0x004C5AA0
 
 
-void __fastcall FinalInsertionSort_004c5770(SElement12* first, SElement12* last, SCompare comp);   // 0x004C5770
+   // 0x004C5770
 
-void __fastcall Sort_SElement12_004c5ce0(SElement12* first, SElement12* last, SCompare comp)
+namespace std { template <class T0, class T1> void __fastcall sort(NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesLast); }
+template <> void __fastcall std::sort<NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesLast>(NGraphicAppearance::CMeshInfo* first, NGraphicAppearance::CMeshInfo* last, CSortPrimaryMeshesLast comp)
 {
     if (first != last) {
-        IntrosortLoop_004c5aa0(first, last, (SElement12*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort_004c5770(first, last, comp);
+        std::__introsort_loop<NGraphicAppearance::CMeshInfo*, NGraphicAppearance::CMeshInfo, int, CSortPrimaryMeshesLast>(first, last, (NGraphicAppearance::CMeshInfo*)0, (int)(Lg(last - first) * 2), comp);
+        std::__final_insertion_sort<NGraphicAppearance::CMeshInfo*, CSortPrimaryMeshesLast>(first, last, comp);
     }
 }

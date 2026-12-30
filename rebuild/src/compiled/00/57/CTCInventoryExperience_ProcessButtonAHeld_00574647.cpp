@@ -65,7 +65,7 @@ class CTCInventoryExperience : public CTCInventoryBase { public:
     unsigned char _pad_06c[0x15C];
     ExperienceSpendEvent ExperienceSpendAdd;       // +0x1C8
     ExperienceSpendEvent ExperienceSpendRemove;    // +0x1D0
-    void AddExperienceSpend();                     // 0x0057462C
+    void ProcessExperienceActionAdd();                     // 0x0057462C
     virtual void ProcessButtonAHeld();
 };
 
@@ -74,7 +74,7 @@ void CTCInventoryExperience::ProcessButtonAHeld()
     reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::ProcessButtonAHeld();
     if (InventorySelectionState == 1) {
         if (ExperienceSpendAdd.enable) {
-            AddExperienceSpend();
+            ProcessExperienceActionAdd();
         } else if (!ExperienceSpendAdd.initiate) {
             ExperienceSpendAdd.initiate = true;
             long scale = CMainGameComponent::GetConstantFPS();

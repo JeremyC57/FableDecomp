@@ -1,0 +1,5 @@
+# leaf ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?IsNull@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBEPBVCContextSensitiveItemDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QBEPBVCContextSensitiveItemDef@@XZ
+NOADDR	NOADDR	-	-	static	18	-	n	n	?GetItemPriority@@YAJABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@Z

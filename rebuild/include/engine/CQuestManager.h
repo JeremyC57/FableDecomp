@@ -228,6 +228,10 @@ public:
     // ?SetQuestCardObjective@CQuestManager@@QAE_NABVCCharString@@000@Z, out of line at 0x004B0D30. Declaration only.
     bool SetQuestCardObjective(const CCharString& quest_name, const CCharString& objective, const CCharString& region_1, const CCharString& region_2);   // 0x004B0D30
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVEEXCLUSIVEQUESTNAME_ONE
+    // Ego_r.pdb / FableWin.pdb ?GetActiveExclusiveQuestName@CQuestManager@@QBEABVCCharString@@XZ (row 0x004B0540). Declaration only.
+    const CCharString& GetActiveExclusiveQuestName() const;
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_CARDFROMSCRIPTNAME
     // Opt-in (account C, the same row; not together with _FAILUREBOOKKEEP or _BOASTUI, which declare it too): both PDBs, 0x004B0C80.
     CThing* GetActiveQuestCardFromScriptName(const CCharString& script_name) const;   // 0x004B0C80

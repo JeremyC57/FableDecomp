@@ -1,3 +1,4 @@
+// Leaf: ??4?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAEAAV01@ABV01@@Z
 // CRetailTree_009d2d00::operator=(const CRetailTree_009d2d00&) -- inlined clear (Erase @ 0x00579435, head reset, size zeroed), Copy @ 0x009D2D00 under the head, leftmost/rightmost walks, size copied
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D3420, oracle length 178 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,54 +11,11 @@
 // either the head is reset for an empty source or the source's root is cloned under the head
 // (Copy @ 0x009D2D00, with a named head local across the call), the leftmost/rightmost links
 // re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
-struct CRetailTree_009d2d00 {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-    };
-    node* head;                            // +0
-    unsigned long size;                    // +4
-    void Erase(node* root);                // 0x00579435
-    node* Copy(node* src, node* parent);   // 0x009D2D00
-    void Clear()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-    }
-    CRetailTree_009d2d00& operator=(const CRetailTree_009d2d00& other);
-};
-
-CRetailTree_009d2d00& CRetailTree_009d2d00::operator=(const CRetailTree_009d2d00& other)
-{
-    if (this != &other) {
-        Clear();
-        size = 0;
-        if (other.head->parent == 0) {
-            head->parent = 0;
-            head->left = head;
-            head->right = head;
-        }
-        else {
-            node* h = head;                // named: retail keeps the head in edi across the Copy call
-            h->parent = Copy(other.head->parent, h);
-            node* n = head->parent;
-            while (n->left)
-                n = n->left;
-            head->left = n;
-            n = head->parent;
-            while (n->right)
-                n = n->right;
-            head->right = n;
-            size = other.size;
-        }
-    }
-    return *this;
-}
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_ULONG_CLEAR_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY   // 0x00579435
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY        // _M_copy 0x009D2D00 is declared only
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+typedef std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > > CSymbolIndexTree;
+template CSymbolIndexTree& CSymbolIndexTree::operator=(const CSymbolIndexTree&);

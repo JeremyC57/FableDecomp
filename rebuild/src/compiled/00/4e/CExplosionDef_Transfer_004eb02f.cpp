@@ -65,7 +65,7 @@ class CSubDefClassBase : public CDefClassBase {         // vtable 0x01231D54, Eg
 #pragma pack(pop)
 class CPersistContext {
 public:
-    void Transfer(std::vector<CExplosionRing >& value);          // 0x004EB17A
+    template <class T> void TransferVector(std::vector<T>& value);   // 0x004EB17A
     template <class T> void Transfer(T& value);              // enum instances: EQuakeStrength 0x004EB102, EQuakeLength 0x004EB13E
 };
 class CExplosionDef : public CSubDefClassBase {    // vtable 0x012425F4
@@ -105,7 +105,7 @@ void CExplosionDef::Transfer(CPersistContext& context)
     context.Transfer(SecondsBeforeEffectReplacement);
     context.Transfer(ExplosionRadiusSmall);
     context.Transfer(ExplosionRadiusLarge);
-    context.Transfer(ExplosionRings);
+    context.TransferVector(ExplosionRings);
     context.Transfer(ExplosionShouldKnockdown);
     context.Transfer(CauseFireEffectOnHitCreatures);
     context.Transfer(CausesRumble);

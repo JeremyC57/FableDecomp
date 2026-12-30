@@ -20,96 +20,40 @@
 // direct insert alike.
 // Model: MirroredCriminalStatus has the Ego_r.pdb layout (0x44 bytes, as the landed ctor 0x0057A5DD models it).
 // Shape: frame-pointer size TU: `optimize("y", off)` + `optimize("s", on)`.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_LESS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroStats.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
-
-template <class C> class CBasicString {
-public:
-    bool operator<(const CBasicString& other) const;     // 0x00429950
-};
-
-class CCharString
+typedef std::pair<const CCharString, CTCHeroStats::MirroredCriminalStatus> TValue;
+typedef std::map<CCharString, CTCHeroStats::MirroredCriminalStatus> TMap;
+typedef std::_Rb_tree<CCharString, TValue, std::_Select1st<TValue>, std::less<CCharString>, std::allocator<TValue> > TTree;
+extern template std::pair<const CCharString, CTCHeroStats::MirroredCriminalStatus>::pair(const CCharString&, const CTCHeroStats::MirroredCriminalStatus&);   // 0x0057ED6C
+extern template std::_Rb_tree_node<TValue>* TTree::_M_lower_bound(const CCharString&) const;   // 0x0057FE4A
+extern template TMap::iterator TMap::insert(TMap::iterator, const TValue&);                     // 0x0058117E
+// STLport's operator[] with the default value as a named local: Fable.exe reuses the argument slot for the iterator that insert returns
+// (`lea eax,[ebp+8]`), which the header's text (an unnamed temporary) does not give.
+template <> inline CTCHeroStats::MirroredCriminalStatus& TMap::operator[](const CCharString& key)
 {
-public:
-    CBasicString<char>* PData;                           // +0x00
-    CCharString(const CCharString& other);               // 0x0099EC30
-    ~CCharString();                                      // 0x0099EAE0
-    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
-    {
-        if (other.PData == PData)
-            return false;
-        if (PData == 0)
-            return true;
-        if (other.PData == 0)
-            return false;
-        return *PData < *other.PData;
+    iterator i = lower_bound(key);
+    if (i == end() || key_comp()(key, (*i).first)) {
+        CTCHeroStats::MirroredCriminalStatus status;
+        i = insert(i, value_type(key, status));
     }
-};
-
-class CTCHeroStats { public:
-    struct MirroredCriminalStatus {                      // 0x44 bytes (Ego_r.pdb)
-        long  Crimes[10];                                // +0x00
-        long  LastTimeSeenByGuard;                       // +0x28
-        long  LastTimeExited;                            // +0x2c
-        bool  ExitedUsingTeleporter;                     // +0x30
-        float EntrancePosX;                              // +0x34
-        float EntrancePosY;                              // +0x38
-        float EntrancePosZ;                              // +0x3c
-        float EntranceAngle;                             // +0x40
-        MirroredCriminalStatus();                        // 0x0057A5DD
-    };
-};
-
-namespace std {
-template <class T> struct less {
-    __declspec(noinline) bool operator()(const T& x, const T& y) const { return x < y; }   // 0x0042AAB3 for CCharString
-};
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b);                      // 0x0057ED6C
-};
-struct _Rb_tree_node_base {
-    bool                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                                    // +0x10
-};
-struct _Rb_tree_base_iterator {
-    _Rb_tree_node_base* _M_node;
-    bool operator==(const _Rb_tree_base_iterator& y) const { return _M_node == y._M_node; }
-};
-template <class V> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    _Rb_tree_iterator(const _Rb_tree_iterator& it) { _M_node = it._M_node; }
-    V& operator*() const { return static_cast<_Rb_tree_node<V>*>(_M_node)->_M_value_field; }
-};
-template <class T> class allocator;
-template <class K, class T, class C = less<K>, class A = allocator<pair<const K, T> > > class map {
-public:
-    typedef pair<const K, T> value_type;
-    typedef _Rb_tree_iterator<value_type> iterator;
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    C                   _M_key_compare;
-    _Rb_tree_node_base* _M_lower_bound(const K& k) const;              // 0x0057FE4A
-    iterator insert(iterator position, const value_type& v);          // 0x0058117E
-    iterator lower_bound(const K& k) { return iterator(_M_lower_bound(k)); }
-    iterator end() { return iterator(_M_header); }
-    C key_comp() const { return _M_key_compare; }
-    T& operator[](const K& k)
-    {
-        iterator i = lower_bound(k);
-        if (i == end() || key_comp()(k, (*i).first)) {
-            T def;
-            i = insert(i, value_type(k, def));
-        }
-        return (*i).second;
-    }
-};
-template CTCHeroStats::MirroredCriminalStatus& map<CCharString, CTCHeroStats::MirroredCriminalStatus>::operator[](const CCharString&);
+    return (*i).second;
 }
+namespace { CTCHeroStats::MirroredCriminalStatus& IndexOutstandingCrimes(TMap& crimes, const CCharString& region) { return crimes[region]; } }   // makes this file hold the function; not a row

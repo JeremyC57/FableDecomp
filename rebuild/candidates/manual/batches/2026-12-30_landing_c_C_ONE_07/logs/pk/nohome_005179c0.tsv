@@ -1,0 +1,14 @@
+??$_Construct@VCRGBColour@@V1@@std@@YAXPAVCRGBColour@@ABV1@@Z
+??$uninitialized_fill_n@PAVCRGBColour@@IV1@@std@@YAPAVCRGBColour@@PAV1@IABV1@@Z
+??0?$_STLP_alloc_proxy@PAVCRGBColour@@V1@V?$allocator@VCRGBColour@@@std@@@std@@QAE@ABV?$allocator@VCRGBColour@@@1@PAVCRGBColour@@@Z
+??0?$_Vector_base@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@IABV?$allocator@VCRGBColour@@@1@@Z
+??0?$allocator@VCRGBColour@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCRGBColour@@@std@@QAE@XZ
+??0CRGBColour@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCRGBColour@@V1@V?$allocator@VCRGBColour@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@XZ
+??1?$allocator@VCRGBColour@@@std@@QAE@XZ
+?Initialise@CRGBColour@@QAEXEEEE@Z
+?allocate@?$allocator@VCRGBColour@@@std@@QAEPAVCRGBColour@@IPBX@Z
+?deallocate@?$allocator@VCRGBColour@@@std@@QAEXPAVCRGBColour@@I@Z

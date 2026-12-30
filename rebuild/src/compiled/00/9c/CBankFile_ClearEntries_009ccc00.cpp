@@ -1,8 +1,17 @@
+// Leaf: ?ClearEntries@CBankFileClearEntriesView@@QAEXXZ
+// public: void __thiscall CBankFileClearEntriesView::ClearEntries(void)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CCC00.
 // CBankFile::ClearEntries() -- invalidate entry state, snapshot symbol indices and clear current lookup tables
 // Retail009CCC00,205 bytes to ret009CCCCC, followed by3 int3 bytes. Propagated CloseShaders
 // label contradicts bank+2c UpdateData and the PDB ClearEntries workflow. Shared CBankFile
 // donor layout has16-byte containers; use the established retail12-byte container layout.
 // Tree assignment009D3420 and recursive tree Erase00579435.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CCHARSTRING_ULONG_CLEAR_SIZE_BODY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 #include "engine/CBankFile.h"
 struct CBankUpdateEntryView {
     unsigned long StateBlockCRC, InfoSize;
@@ -15,18 +24,8 @@ template<class T> struct CBankArray {
     unsigned long size() const { return Finish-Start; }
     T& operator[](unsigned long i) { return *(Start+i); }
 };
-struct CBankSymbolTree {
-    struct Node { unsigned char Color; unsigned char Pad[3]; Node* Parent; Node* Left; Node* Right; };
-    Node* Head; unsigned long Count; unsigned char Comparator;
-    CBankSymbolTree& operator=(const CBankSymbolTree&); // 009D3420
-    void Erase(Node*); //00579435
-    void Clear() {
-        if (Count) {
-            Erase(Head->Parent);
-            Head->Left=Head; Head->Parent=0; Head->Right=Head; Count=0;
-        }
-    }
-};
+typedef std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > > TSymbolTree;
+extern template TSymbolTree& TSymbolTree::operator=(const TSymbolTree&);   // 0x009D3420
 struct CBankSymbolPair { unsigned long Key, Value; };
 struct CBankSymbolVector : CBankArray<CBankSymbolPair> {
     unsigned char Comparator; bool Dirty;
@@ -67,9 +66,9 @@ struct CBankFileClearEntriesView {
     unsigned long           HeaderSize;                // +0xA0                    (PDB +0xB0)
     unsigned long           FileInformationSize;       // +0xA4                    (PDB +0xB4)
     unsigned long           FileSize;                  // +0xA8                    (PDB +0xB8)
-    CBankSymbolTree SymbolIndices;       // +0xAC map<CCharString,ulong>      (retail 12 bytes)
-    CBankSymbolTree OldSymbolIndices;    // +0xB8 map<CCharString,ulong>      (retail 12 bytes)
-    CBankSymbolTree FilenameIndices;     // +0xC4 multimap<CCharString,ulong> (retail 12 bytes)
+    TSymbolTree SymbolIndices;       // +0xAC map<CCharString,ulong>      (retail 12 bytes)
+    TSymbolTree OldSymbolIndices;    // +0xB8 map<CCharString,ulong>      (retail 12 bytes)
+    TSymbolTree FilenameIndices;     // +0xC4 multimap<CCharString,ulong> (retail 12 bytes)
     CBankSymbolVector SymbolCRCIndices;    // +0xD0 CVectorMap<ulong,ulong>     (retail 16 bytes)
     unsigned char           BlockOrder[0x0C];          // +0xE0 CArray<unsigned long>       (retail 12 bytes)
     CProgressCallbackCalls* ProgressCallback;          // +0xEC                    (PDB +0x110)
@@ -84,7 +83,7 @@ void CBankFileClearEntriesView::ClearEntries() {
         if (entry) { entry->Exists=false; entry->RequiresUpdate=false; }
     }
     OldSymbolIndices=SymbolIndices;
-    SymbolIndices.Clear();
+    SymbolIndices.clear();
     SymbolCRCIndices.Clear();
-    FilenameIndices.Clear();
+    FilenameIndices.clear();
 }

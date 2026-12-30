@@ -470,7 +470,12 @@ protected:
     // child stores in place) and calls _M_copy from the tree's operator= and copy constructor. Inline-budget (EXTRA_RULES 2026-11-08,
     // preference 3): retail expands _M_clone_node at both sites; VC7.1 /Os calls it out of line, also under /d2inlS20 (0x00432AA8:
     // 115 v 144 bytes both ways), so it is forced here (the landed 0x0045D871 _M_copy needed the same).
+#ifdef FABLE_RETAIL_STLP_TREE_CLONE_NODE_PLAIN
+    // Opt-in (row 0x00529230): the plain inline member. Fable.exe calls the clone of the top node (0x00528930) and expands the one in the loop.
+    _Link_type _M_clone_node(_Link_type x){_Link_type tmp=_M_create_node(x->_M_value_field);tmp->_M_color=x->_M_color;tmp->_M_left=0;tmp->_M_right=0;return tmp;}
+#else
     FABLE_FORCEINLINE _Link_type _M_clone_node(_Link_type x){_Link_type tmp=_M_create_node(x->_M_value_field);tmp->_M_color=x->_M_color;tmp->_M_left=0;tmp->_M_right=0;return tmp;}
+#endif
 private:
     _Link_type _M_copy(_Link_type x,_Link_type p);
 #endif
@@ -2129,6 +2134,26 @@ _Rb_tree<int, pair<const int, CCharString>, _Select1st<pair<const int, CCharStri
 typedef char FableStlpTreeEraseKeyGuard[FABLE_RETAIL_STLP_TREE_ERASE_KEY_needs_TREE_POSTINC_or_ERASE_KEY_UNUSED];
 #else
 #error FABLE_RETAIL_STLP_TREE_ERASE_KEY needs FABLE_RETAIL_STLP_TREE_POSTINC or FABLE_RETAIL_STLP_TREE_ERASE_KEY_UNUSED
+#endif
+#endif
+#ifdef FABLE_RETAIL_STLP_MAP_CCHARSTRING_ULONG_CLEAR_SIZE_BODY
+// Per-type opt-in, off by default (rows 0x009CCC00 0x009CD850 0x009D3420 0x009F1560, speed units): the tree of map<CCharString, unsigned long> has its clear() 0x005795C3
+// as size code in Fable.exe. STLport's body, given here with that mode; the including file must have fable_string.h before this header.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template <> inline void std::_Rb_tree<CCharString, std::pair<const CCharString, unsigned long>, std::_Select1st<std::pair<const CCharString, unsigned long> >, std::less<CCharString>, std::allocator<std::pair<const CCharString, unsigned long> > >::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<_Link_type>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
+    }
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
 #endif
 #endif
 #endif // full STLport map declarations

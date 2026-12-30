@@ -1,5 +1,5 @@
 // CTCHeroStats::GetNumberOfAvailableAbilities() const -- how many of the abilities 1..19 the hero's abilities inventory has at some level
-// Leaf: ?GetNumberOfAvailableAbilities@CTCHeroStats_Retail@@QBEJXZ
+// Leaf: ?GetNumberOfAvailableAbilities@CTCHeroStats@@QBEJXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed; map pointer made const (the row grades the const LowerBound).
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057B3E2, 93 bytes.
@@ -17,6 +17,19 @@
 // Layout: CTCBase::ParentThing +0x04; retail CThing: UsingComponents bitset +0x20, Components map {first, last} +0x44
 // (PDB +0x48).
 #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_PERSONALITY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -33,14 +46,13 @@ class CTCInventoryAbilities { public:
 #include "engine/CThing.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-struct CTCHeroStats_Retail {
-    void*   __vftable;                         // +0x00
-    CThing* ParentThing;                       // +0x04 CTCBase
+#include "engine/CTCHeroStats.h"
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 
-    long GetNumberOfAvailableAbilities() const;
-};
-
-long CTCHeroStats_Retail::GetNumberOfAvailableAbilities() const
+long CTCHeroStats::GetNumberOfAvailableAbilities() const
 {
     const CTCInventoryAbilities* abilities = 0;
     ParentThing->PeekTC(TCI_HERO_ABILITIES, &abilities);
@@ -51,3 +63,7 @@ long CTCHeroStats_Retail::GetNumberOfAvailableAbilities() const
     }
     return available;
 }
+
+#ifdef _MSC_VER
+#pragma optimize("", on)   // mode at the end of the file = mode of the template copies: speed
+#endif

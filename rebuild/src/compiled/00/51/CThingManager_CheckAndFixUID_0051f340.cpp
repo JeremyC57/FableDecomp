@@ -1,3 +1,4 @@
+// Leaf: ?CheckAndFixUID@CThingManager@@QAEXAA_K@Z
 // CThingManager::CheckAndFixUID(unsigned __int64& uid) -- keep the UID counters ahead of a loaded UID, and re-allocate the UID when another thing already owns it
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051F340, length 306 bytes (+ int3 padding), `ret 4`.
 // Callees: CWorldMap::GetMapNumberFromMapUID(unsigned long) const @ 0x004FB920 (landed), the CWorldMap virtuals
@@ -11,6 +12,8 @@
 // anything else names a map. Both 64-bit pieces are computed before the zero test; the map tag stays 64-bit, so its
 // later `== 0xFFFFFD` folds the high compare into `xor ecx,ecx`; the map number and the bool are named locals
 // (map number fetched first, the bool lands in the dead uid argument slot).
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#include "stlport/fable_map.h"
 #pragma pack(push, 4)
 class CMap {
 public:
@@ -30,18 +33,7 @@ public:
 };
 
 class CThing;
-struct CUIDToThingNode {
-    unsigned char    _links[0x10];                             // colour, parent, left, right
-    unsigned __int64 first;                                    // +0x10
-    CThing*          second;                                   // +0x18
-};
-struct CUIDToThingMap {                                        // STLport map<unsigned __int64, CThing*>
-    CUIDToThingNode* _M_header;                                // +0x00 (end())
-    unsigned long    _M_node_count;
-    unsigned char    _pad08[0x10 - 0x08];
-    CUIDToThingNode* find(const unsigned __int64& key);        // 0x00527D80
-    CUIDToThingNode* end() { return _M_header; }
-};
+typedef std::map<unsigned __int64, CThing*> CUIDToThingMap;   // _M_find 0x00527D80
 
 class CThingManager {
 public:
@@ -50,6 +42,7 @@ public:
     CWorldMap*       WorldMap;                                 // +0x28
     unsigned char    _pad2c[0x58 - 0x2c];
     CUIDToThingMap   UIDToThingMap;                            // +0x58
+    unsigned char    _pad64[4];
     unsigned __int64 CurrentUniqueID;                          // +0x68
     unsigned __int64 CurrentLocalThingUniqueID;                // +0x70
     unsigned __int64 AllocateNewThingUID(long mapNumber, bool global, bool levelLess);   // 0x0051E100
@@ -79,7 +72,7 @@ void CThingManager::CheckAndFixUID(unsigned __int64& uid)
     }
     if (uid != 0) {
         unsigned __int64 key = uid;
-        CUIDToThingNode* it = UIDToThingMap.find(key);
+        CUIDToThingMap::iterator it = UIDToThingMap.find(key);
         if (it != UIDToThingMap.end() && it->second) {
             long mapNumber = WorldMap->GetMapNumberFromMapUID((unsigned long)tag);
             bool global = tag == 0xFFFFFD;

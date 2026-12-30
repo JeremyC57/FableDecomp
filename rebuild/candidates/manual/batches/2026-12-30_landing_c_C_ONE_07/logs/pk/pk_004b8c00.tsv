@@ -1,0 +1,4 @@
+# leaf ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??1CBoast@CQuestManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@VCBoast@CQuestManager@@@std@@@std@@QAEXPAU?$_List_node@VCBoast@CQuestManager@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??_GCBoast@CQuestManager@@QAEPAXI@Z

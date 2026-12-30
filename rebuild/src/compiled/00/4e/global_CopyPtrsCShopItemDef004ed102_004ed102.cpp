@@ -1,5 +1,5 @@
 // _global::CopyPtrs_CShopItemDef_004ed102(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&) -- STLport __copy_ptrs<CShopItemDef*> (non-POD): counted forward assignment of 72-byte shop item defs, returns the advanced result
-// Leaf: CopyPtrs_CShopItemDef_004ed102
+// Leaf: ??$__copy_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004ED102, length 95 bytes, `ret 8`; size-optimised TU.
 // Callees: CDefClassBase::operator=(const CDefClassBase&) @ 0x00431F10 (landed; catalog "CThingBuildingDef::operator=").
 // Caller: vector<CShopItemDef>::erase(first, last) @ 0x004ED0C6 (its _M_fill_insert @ 0x004ED161 stores the CShopItemDef
@@ -62,7 +62,12 @@ FABLE_FORCEINLINE CShopItemDef* __fastcall __copy(const CShopItemDef* first, con
     return result;
 }
 
-CShopItemDef* __fastcall CopyPtrs_CShopItemDef_004ed102(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&)
+class CShopItemDef;
+namespace std { struct __false_type; }
+namespace std { template <class T0, class T1> CShopItemDef* __fastcall __copy_ptrs(CShopItemDef*, CShopItemDef*, CShopItemDef*, std::__false_type const&); }
+template <> CShopItemDef* __fastcall std::__copy_ptrs<CShopItemDef*, CShopItemDef*>(CShopItemDef* first_, CShopItemDef* last_, CShopItemDef* result, std::__false_type const&)
 {
+    const CShopItemDef* first = (const CShopItemDef*)first_;
+    const CShopItemDef* last = (const CShopItemDef*)last_;
     return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
 }

@@ -1,19 +1,14 @@
-// std::list<T_004b9af0>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004B8C00) then free the sentinel node
-// Leaf: ??1list_T_004b9af0@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4b/CActiveFile_OnReadFinished_004b9af0.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004B8C00) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B9AF0, 25 bytes.
-
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_004b9af0 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x004B8C00 (_List_base::clear, out of line)
-    ~list_T_004b9af0();
-};
-}
-std::list_T_004b9af0::~list_T_004b9af0()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+// std::_List_base<CQuestManager::CBoast>::~_List_base() -- STLport 4.6 _list.h: clears the list, then frees the sentinel node
+// Leaf: ??1?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004B9AF0
+// Identity: it calls clear 0x004B8C00, the member of _List_base<CQuestManager::CBoast>; Fable.exe has the two base destructors (0x004B9AF0, 0x004B9B60)
+//   before the two list destructors (0x004BA590, 0x004BA620), in the order CBoast, CObjective of the two clear functions.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_OBJECTIVE
+#include "engine/CQuestManager.h"
+extern template void std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::clear();   // 0x004B8C00
+template std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::~_List_base();

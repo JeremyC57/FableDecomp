@@ -1,0 +1,322 @@
+addr       parity           behav  name
+004ae3e0   RELOCATION_MATCH PASS   ~CMusicManager
+004aff80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004aff80   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004aff80   RELOCATION_MATCH PASS   RemoveAllBoasts
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b4aa0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b4aa0   RELOCATION_MATCH PASS   ActivateQuestCard
+004bdd70   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bdd70   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bdd70   RELOCATION_MATCH PASS   GetDummyObjectNamesStartingWith
+004be170   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+004be170   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+004be170   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+004be170   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004be170   RELOCATION_MATCH PASS   HasHelperPoint
+004c42b0   RELOCATION_MATCH PASS   pop_heap
+004e32c2   RELOCATION_MATCH PASS   ~CRumbleDef
+004e9cba   RELOCATION_MATCH PASS   TransferVector
+004ea6dd   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004ea6dd   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ea6dd   RELOCATION_MATCH PASS   operator=
+004eacbb   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004eaf33   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004eaf33   WARN SHARED_HEADER_AVAILABLE CShoveHaPennyRegionDef (engine/CShoveHaPennyRegionDef.h)
+004eaf33   RELOCATION_MATCH PASS   __copy_ptrs
+004eb17a   RELOCATION_MATCH PASS   TransferVector
+004eb2b8   RELOCATION_MATCH PASS   TransferBinaryIn
+004ec85a   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+004eddf9   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+004eddf9   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YIPAVCPrizeScoreDef@@PAV1@IABV1@@Z (catalog _global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+004eddf9   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+005199e0   RELOCATION_MATCH PASS   CSwitchableBlockage
+0051cd80   RELOCATION_MATCH PASS   __destroy_aux
+0051ed80   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051ed80   RELOCATION_MATCH PASS   GetPThingWithUID
+00574647   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+00574647   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00574647   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00574647   RELOCATION_MATCH PASS   ProcessButtonAHeld
+0057b3e2   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+0057b3e2   RELOCATION_MATCH PASS   GetNumberOfAvailableAbilities
+005814e5   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005814e5   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005814e5   RELOCATION_MATCH PASS   ~CTCHeroStats
+0058502d   RELOCATION_MATCH PASS   AddContextSensitivePreferredItem
+00593d76   RELOCATION_MATCH PASS   insert_unique
+005e9280   RELOCATION_MATCH PASS   _M_insert_dispatch
+0064b5c1   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CInventoryItemDef (engine/CInventoryItemDef.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0064b5c1   WARN SHARED_HEADER_AVAILABLE CDrawQuickAccessIcons (engine/NPlayerGui_CDrawQuickAccessIcons.h)
+0064b5c1   RELOCATION_MATCH PASS   GetActivationTimeForButton
+007ea0e0   RELOCATION_MATCH PASS   GetAllThings
+009cd3c0   RELOCATION_MATCH PASS   DeleteEntry
+009e5200   RELOCATION_MATCH PASS   CSymbolMap
+00a8df70   RELOCATION_MATCH PASS   C3DMeshStripifier
+004ead02   MATCH            PASS   Copy
+
+WINS: 30
+  004ae3e0 RELOCATION_MATCH CMusicManager::??1CMusicManager@@QAE@XZ
+  004aff80 RELOCATION_MATCH CQuestManager::?RemoveAllBoasts@CQuestManager@@QAEXXZ
+  004b4aa0 RELOCATION_MATCH CQuestManager::?ActivateQuestCard@CQuestManager@@QAE_NPAVCThing@@_N@Z
+  004bdd70 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetDummyObjectNamesStartingWith@CTCGraphicAppearance@NGraphicAppearance@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@ABVCCharString@@@Z
+  004be170 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?HasHelperPoint@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z
+  004c42b0 RELOCATION_MATCH std::??$pop_heap@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesFirst@@@Z
+  004e32c2 RELOCATION_MATCH CRumbleDef::??1CRumbleDef@@UAE@XZ
+  004e9cba RELOCATION_MATCH CPersistContext::??$TransferVector@VCParticleAttachmentInfo@NParticleAttachment@@@CPersistContext@@QAEXAAV?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@@Z
+  004ea6dd RELOCATION_MATCH CTavernGameDef::??4CTavernGameDef@@QAEAAV0@ABV0@@Z
+  004eacbb RELOCATION_MATCH std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>::??$_M_allocate_and_copy@PBVCPrizeScoreDef@@@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@IAEPAVCPrizeScoreDef@@IPBV2@0@Z
+  004eaf33 RELOCATION_MATCH std::??$__copy_ptrs@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  004eb17a RELOCATION_MATCH CPersistContext::??$TransferVector@VCExplosionRing@@@CPersistContext@@QAEXAAV?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@@Z
+  004eb2b8 RELOCATION_MATCH CExplosionRing::?TransferBinaryIn@CExplosionRing@@QAEXAAVCMemoryDataInputStream@@@Z
+  004ec85a RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@VCObjectAugmentationParticleSet@@W4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@U?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@4@@std@@@Z
+  004eddf9 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YIPAVCPrizeScoreDef@@PAV1@IABV1@@Z
+  005199e0 RELOCATION_MATCH CNavigationAreaUpdate::CSwitchableBlockage::??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z
+  0051cd80 RELOCATION_MATCH std::??$__destroy_aux@PAVCNavigationLayerUpdate@CNavigationAreaUpdate@@@std@@YIXPAVCNavigationLayerUpdate@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+  0051ed80 RELOCATION_MATCH CWorld::?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z
+  00574647 RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonAHeld@CTCInventoryExperience@@UAEXXZ
+  0057b3e2 RELOCATION_MATCH CTCHeroStats::?GetNumberOfAvailableAbilities@CTCHeroStats@@QBEJXZ
+  005814e5 RELOCATION_MATCH CTCHeroStats::??1CTCHeroStats@@UAE@XZ
+  0058502d RELOCATION_MATCH CTCInventory::?AddContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@JJ@Z
+  00593d76 RELOCATION_MATCH std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>::?insert_unique@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCDateAndTime@@VCWideString@@@2@@Z
+  005e9280 RELOCATION_MATCH std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>::??$_M_insert_dispatch@U?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@std@@@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@1@U?$_List_iterator@VCBoast@CQuestManager@@U?$_Const_traits@VCBoast@CQuestManager@@@std@@@1@1ABU__false_type@1@@Z
+  0064b5c1 RELOCATION_MATCH NPlayerGui::CDrawQuickAccessIcons::?GetActivationTimeForButton@CDrawQuickAccessIcons@NPlayerGui@@AAEMJ@Z
+  007ea0e0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z
+  009cd3c0 RELOCATION_MATCH CBankFile::?DeleteEntry@CBankFile@@AAEXK@Z
+  009e5200 RELOCATION_MATCH CSymbolMap::??0CSymbolMap@@QAE@XZ
+  00a8df70 RELOCATION_MATCH C3DMeshStripifier::??0C3DMeshStripifier@@QAE@XZ
+  004ead02 MATCH CTavernGameShoveHaPennyDef::?Copy@CTavernGameShoveHaPennyDef@@UAEXPBVCDefClassBase@@@Z
+addr       parity           behav  name
+004ae450   RELOCATION_MATCH PASS   `scalar deleting dtor'
+004b1590   RELOCATION_MATCH PASS   ActivateFeatCard
+004b4c50   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CQuestCardDef (engine/CQuestCardDef.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+004b4c50   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b4c50   RELOCATION_MATCH PASS   ActivateTestQuestCard
+004bde90   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004bde90   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004bde90   RELOCATION_MATCH PASS   GetNoHelperPoints
+004be2c0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+004be2c0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+004be2c0   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+004be2c0   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+004be2c0   RELOCATION_MATCH PASS   HasDummyObject
+004d2060   RELOCATION_MATCH PASS   Insert
+004e8987   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e8987   WARN SHARED_HEADER_AVAILABLE CContainerRewardHeroDef (engine/CContainerRewardHeroDef.h)
+004e8987   RELOCATION_MATCH PASS   Transfer
+004ea21e   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004ea21e   RELOCATION_MATCH PASS   CReplaceableMeshes>
+004eaad0   RELOCATION_MATCH PASS   operator=
+004ead07   WARN SHARED_HEADER_AVAILABLE CTavernGameDef (engine/CTavernGameDef.h)
+004ead07   WARN SHARED_HEADER_AVAILABLE CTavernGameShoveHaPennyDef (engine/CTavernGameShoveHaPennyDef.h)
+004ead07   RELOCATION_MATCH PASS   operator=
+004eafe8   RELOCATION_MATCH PASS   _M_allocate_and_copy
+004eb1a8   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryOut
+004ec46d   WARN SHARED_HEADER_AVAILABLE CObjectAugmentationParticleSet (engine/CObjectAugmentationParticleSet.h)
+004ec46d   RELOCATION_MATCH PASS   CObjectAugmentationParticleSet
+004ed102   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004ed102   WARN SHARED_HEADER_AVAILABLE CShopItem (engine/CShopItem.h)
+004ed102   WARN SHARED_HEADER_AVAILABLE CShopItemDef (engine/CShopItemDef.h)
+004ed102   RELOCATION_MATCH PASS   __copy_ptrs
+004ff570   WARN SHARED_HEADER_AVAILABLE C2DCoordI (engine/C2DCoordI.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+004ff570   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004ff570   RELOCATION_MATCH PASS   ShowPassabilityOverlay
+0051a880   RELOCATION_MATCH PASS   CSwitchableBlockage>
+0051d200   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0051d200   RELOCATION_MATCH PASS   push_back
+0051f340   WARN SHARED_HEADER_AVAILABLE CMap (engine/CMap.h)
+0051f340   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0051f340   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051f340   RELOCATION_MATCH PASS   CheckAndFixUID
+0057469f   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+0057469f   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0057469f   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057469f   RELOCATION_MATCH PASS   ProcessButtonXHeld
+0057bb8d   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0057bb8d   WARN SHARED_HEADER_AVAILABLE CHeroMarriageInfo (engine/CHeroMarriageInfo.h)
+0057bb8d   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0057bb8d   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057bb8d   WARN RELOC_NAME: ?push_back@?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAEXABVCHeroMarriageInfo@@@Z -> 0058056f labelled 'Lua_CreateCClosure'
+0057bb8d   RELOCATION_MATCH PASS   AddNewMarriage
+00581ddb   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581ddb   RELOCATION_MATCH PASS   GetQuickAccessItemDef
+005928a8   RELOCATION_MATCH PASS   operator()
+005e4430   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005e4430   WARN SHARED_HEADER_AVAILABLE CTCQuestCard (engine/CTCQuestCard.h)
+005e4430   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005e4430   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005e4430   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+005e4430   RELOCATION_MATCH PASS   Activate
+005e9630   RELOCATION_MATCH PASS   operator=
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE HasBuildingAsHomeOrWork (engine/HasBuildingAsHomeOrWork.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+006c0fd0   WARN RELOC_NAME: ??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@V?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@2@VHasBuildingAsHomeOrWork@@@std@@YI?AV?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0V10@VHasBuildingAsHomeOrWork@@@Z -> 006c1ed0 labelled 'std::copy_if<std::_List_iterator<CIntelligentPointer<CThingAICreature>,std::_Const_traits<CIntelligentPointer<CThingAICreature> > >,std::back_insert_iterator<std::list<CIntelligentPointer<CThingAICreature> > >,HasBuildingAsHomeOrWork>'
+006c0fd0   RELOCATION_MATCH PASS   Evict
+008018b0   RELOCATION_MATCH PASS   Clear
+009cd850   WARN SHARED_HEADER_AVAILABLE CPackedUIntArray (engine/CPackedUIntArray.h)
+009cd850   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+009cd850   WARN RELOC_NAME: ?Clear@CPackedUIntArray@@QAEXXZ -> 00a629d0 labelled 'CPackedUIntArray::~CPackedUIntArray'
+009cd850   RELOCATION_MATCH PASS   CloseEntries
+009f1560   RELOCATION_MATCH PASS   ~CCodeSectionManager
+00a8e040   RELOCATION_MATCH PASS   `scalar deleting dtor'
+009e7bd0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+
+WINS: 30
+  004ae450 RELOCATION_MATCH CMusicManager::??_GCMusicManager@@QAEPAXI@Z
+  004b1590 RELOCATION_MATCH CQuestManager::?ActivateFeatCard@CQuestManager@@QAE_NPAVCThing@@@Z
+  004b4c50 RELOCATION_MATCH CQuestManager::?ActivateTestQuestCard@CQuestManager@@QAE_NABVCCharString@@0@Z
+  004bde90 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetNoHelperPoints@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z
+  004be2c0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?HasDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@@Z
+  004d2060 RELOCATION_MATCH CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString>>::?Insert@?$CVectorMap@MVCCharString@@V?$CKeyPairCompareLess@MVCCharString@@@@@@QAEXABMABVCCharString@@@Z
+  004e8987 RELOCATION_MATCH CContainerRewardHeroDef::?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z
+  004ea21e RELOCATION_MATCH CPersistContext::Transfer<NGraphicAppearance::??$Transfer@VCReplaceableMeshes@NGraphicAppearance@@@CPersistContext@@QAEXAAVCReplaceableMeshes@NGraphicAppearance@@@Z
+  004eaad0 RELOCATION_MATCH std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>::??4?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004ead07 RELOCATION_MATCH CTavernGameShoveHaPennyDef::??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z
+  004eafe8 RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>::??$_M_allocate_and_copy@PBVCShoveHaPennyRegionDef@@@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEPAVCShoveHaPennyRegionDef@@IPBV2@0@Z
+  004eb1a8 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@VCExplosionRing@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@@Z
+  004ec46d RELOCATION_MATCH CObjectAugmentationParticleSet::??0CObjectAugmentationParticleSet@@QAE@ABV0@@Z
+  004ed102 RELOCATION_MATCH std::??$__copy_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z
+  004ff570 RELOCATION_MATCH CWorldMap::?ShowPassabilityOverlay@CWorldMap@@QAEX_N@Z
+  0051a880 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCSwitchableBlockage@CNavigationAreaUpdate@@IV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+  0051d200 RELOCATION_MATCH std::vector<CRegion, std::allocator<CRegion>>::?push_back@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXABVCRegion@@@Z
+  0051f340 RELOCATION_MATCH CThingManager::?CheckAndFixUID@CThingManager@@QAEXAA_K@Z
+  0057469f RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonXHeld@CTCInventoryExperience@@UAEXXZ
+  0057bb8d RELOCATION_MATCH CTCHeroStats::?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCThingBuilding@@W4EMarriageState@@@Z
+  00581ddb RELOCATION_MATCH CTCInventory::?GetQuickAccessItemDef@CTCInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@J@Z
+  005928a8 RELOCATION_MATCH CContextSensitivePriorityCompare::??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@0@Z
+  005e4430 RELOCATION_MATCH CTCQuestCompletionUI::?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@PAVCTCQuestCard@@_N@Z
+  005e9630 RELOCATION_MATCH std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>::??4?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEAAV01@ABV01@@Z
+  006c0fd0 RELOCATION_MATCH CTCBuyableHouse::?Evict@CTCBuyableHouse@@AAEXXZ
+  008018b0 RELOCATION_MATCH CTCIdleScheduler::?Clear@CTCIdleScheduler@@QAEXXZ
+  009cd850 RELOCATION_MATCH CBankFile::?CloseEntries@CBankFile@@AAEXXZ
+  009f1560 RELOCATION_MATCH CCodeSectionManager::??1CCodeSectionManager@@UAE@XZ
+  00a8e040 RELOCATION_MATCH C3DMeshStripifier::??_GC3DMeshStripifier@@UAEPAXI@Z
+  009e7bd0 RELOCATION_MATCH CSymbolMap::??_GCSymbolMap@@UAEPAXI@Z
+addr       parity           behav  name
+004ae510   WARN SHARED_HEADER_AVAILABLE CSoundDef (engine/CSoundDef.h)
+004ae510   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+004ae510   WARN SHARED_HEADER_AVAILABLE CMusicManager (engine/CMusicManager.h)
+004ae510   RELOCATION_MATCH PASS   DeleteData
+004b49e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004b49e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b49e0   RELOCATION_MATCH PASS   OnWorldDestruction
+004ba590   RELOCATION_MATCH PASS   ~list
+004be000   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+004be000   WARN SHARED_HEADER_AVAILABLE C3DMeshObject (engine/C3DMeshObject.h)
+004be000   RELOCATION_MATCH PASS   GetNoDummyObjects
+004bfae0   RELOCATION_MATCH PASS   RemoveTintColour
+004e3096   RELOCATION_MATCH PASS   Alloc
+004e9caa   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004e9caa   WARN SHARED_HEADER_AVAILABLE CParticleAttacherDef (engine/CParticleAttacherDef.h)
+004e9caa   RELOCATION_MATCH PASS   Transfer
+004ea2c9   RELOCATION_MATCH PASS   TransferBinaryIn
+004eabe5   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004eabe5   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004eabe5   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+004eabe5   RELOCATION_MATCH PASS   __copy_ptrs
+004eae1e   RELOCATION_MATCH PASS   operator=
+004eb02f   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eb02f   WARN SHARED_HEADER_AVAILABLE CExplosionDef (engine/CExplosionDef.h)
+004eb02f   RELOCATION_MATCH PASS   Transfer
+004eb219   WARN RELOC_NAME: ?resize@?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@QAEXIABVCExplosionRing@@@Z -> 004eb41f labelled 'CArray<std::pair<long::push_back'
+004eb219   RELOCATION_MATCH PASS   GFSerialiseVectorBinaryIn
+004ec4b0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+004ec4b0   RELOCATION_MATCH PASS   vector
+004edab7   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+004edab7   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+004edab7   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+004edab7   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004edab7   WARN SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+004edab7   WARN RELOC_NAME: ??$__copy_ptrs@PAVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScoreDef@@PAV1@00ABU__false_type@0@@Z -> 004edaf3 labelled '_global::Vector_InsertCopyRange_0x30'
+004edab7   RELOCATION_MATCH PASS   erase
+005179c0   RELOCATION_MATCH PASS   vector
+0051c1f0   RELOCATION_MATCH PASS   _M_insert_overflow
+0051ed60   RELOCATION_MATCH PASS   PeekPThingWithUID
+00562710   RELOCATION_MATCH PASS   InitialiseActivityInfo
+0057ae53   RELOCATION_MATCH PASS   GetWivesInMarriageState
+005812df   RELOCATION_MATCH PASS   operator[]
+005829cd   RELOCATION_MATCH PASS   RemoveContextSensitivePreferredItem
+00593ce4   RELOCATION_MATCH PASS   _M_insert
+005e90b0   RELOCATION_MATCH PASS   erase
+005edf1f   MATCH            PASS   SetExperienceSpentOnAbility
+007e92d0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+007e92d0   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@@CThingSearchTools@@QBEXABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InRegion@@@@AAV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z -> 007ea040 labelled 'CThingSearchTools::GetAllThings<class_CThing,_class_std::list<class_CIntelligentPointer<class_CThing>,_class_std::allocator<class_CIntelligentPointer<class_CThing>>>,_class_CFilter_Bind2<class_CThingFilter_HasTC,_class_CThingFilter_InRegion>>'
+007e92d0   RELOCATION_MATCH PASS   UpdateMarkers
+009cc6c0   RELOCATION_MATCH PASS   ~CBankFileEntryUpdateData
+009d3100   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+009d3100   RELOCATION_MATCH PASS   CLandscapeBackgroundPatch_ClearTextures
+00a399e0   RELOCATION_MATCH PASS   `scalar deleting dtor'
+00b94a40   RELOCATION_MATCH PASS   CEngineSceneMap
+
+WINS: 29
+  004ae510 RELOCATION_MATCH CCountedPointer<CMusicManager>::?DeleteData@?$CCountedPointer@VCMusicManager@@@@SIXPAX@Z
+  004b49e0 RELOCATION_MATCH CQuestManager::?OnWorldDestruction@CQuestManager@@QAEXXZ
+  004ba590 RELOCATION_MATCH std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>::??1?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE@XZ
+  004be000 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?GetNoDummyObjects@CTCGraphicAppearance@NGraphicAppearance@@QBEJABVCCharString@@M@Z
+  004bfae0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::?RemoveTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z
+  004e3096 RELOCATION_MATCH CExplosionDef::?Alloc@CExplosionDef@@SIPAVCDefClassBase@@XZ
+  004e9caa RELOCATION_MATCH CParticleAttacherDef::?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z
+  004ea2c9 RELOCATION_MATCH CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::?TransferBinaryIn@?$CPersistTraits@VCReplaceableMeshes@NGraphicAppearance@@@@QAEXAAVCMemoryDataInputStream@@AAVCReplaceableMeshes@NGraphicAppearance@@@Z
+  004eabe5 RELOCATION_MATCH std::??$__copy_ptrs@PBVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScoreDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  004eae1e RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>::??4?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004eb02f RELOCATION_MATCH CExplosionDef::?Transfer@CExplosionDef@@UAEXAAVCPersistContext@@@Z
+  004eb219 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryIn@VCExplosionRing@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCExplosionRing@@V?$allocator@VCExplosionRing@@@std@@@std@@@Z
+  004ec4b0 RELOCATION_MATCH std::vector<CDefString, std::allocator<CDefString>>::??0?$vector@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@ABV01@@Z
+  004edab7 RELOCATION_MATCH std::vector::?erase@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEPAVCPrizeScoreDef@@PAV3@0@Z
+  005179c0 RELOCATION_MATCH std::vector<CRGBColour, std::allocator<CRGBColour>>::??0?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@QAE@I@Z
+  0051c1f0 RELOCATION_MATCH std::vector<CNavigationAreaUpdate::CSwitchableBlockage>::?_M_insert_overflow@?$vector@VCSwitchableBlockage@CNavigationAreaUpdate@@V?$allocator@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@@std@@IAEXPAVCSwitchableBlockage@CNavigationAreaUpdate@@ABV34@ABU__false_type@2@I_N@Z
+  0051ed60 RELOCATION_MATCH CThingManager::?PeekPThingWithUID@CThingManager@@QBEPBVCThing@@_K@Z
+  00562710 RELOCATION_MATCH CTCHeroOnlineScoreboard::?InitialiseActivityInfo@CTCHeroOnlineScoreboard@@AAEXXZ
+  0057ae53 RELOCATION_MATCH CTCHeroStats::?GetWivesInMarriageState@CTCHeroStats@@QBEXAAV?$list@PBVCThingAICreature@@V?$allocator@PBVCThingAICreature@@@std@@@std@@W4EMarriageState@@@Z
+  005812df RELOCATION_MATCH std::map<CCharString, CTCHeroStats::MirroredCriminalStatus>::??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z
+  005829cd RELOCATION_MATCH CTCInventory::?RemoveContextSensitivePreferredItem@CTCInventory@@QAE_NABVCCharString@@@Z
+  00593ce4 RELOCATION_MATCH std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>::?_M_insert@?$_Rb_tree@VCDateAndTime@@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Select1st@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@U?$less@VCDateAndTime@@@3@V?$allocator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCDateAndTime@@VCWideString@@@2@0@Z
+  005e90b0 RELOCATION_MATCH std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>::?erase@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAE?AU?$_List_iterator@VCBoast@CQuestManager@@U?$_Nonconst_traits@VCBoast@CQuestManager@@@std@@@2@U32@0@Z
+  005edf1f MATCH CTCInventoryAbilities::?SetExperienceSpentOnAbility@CTCInventoryAbilities@@QAEXW4EHeroAbility@@J@Z
+  007e92d0 RELOCATION_MATCH CTCAvoidRegionExit::?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ
+  009cc6c0 RELOCATION_MATCH CBankFileEntryUpdateData::??1CBankFileEntryUpdateData@@AAE@XZ
+  009d3100 RELOCATION_MATCH _global::?CLandscapeBackgroundPatch_ClearTextures@CLandscapeBackgroundPatch@@QAEPAXH@Z
+  00a399e0 RELOCATION_MATCH CCRCSymbolMap::??_GCCRCSymbolMap@@UAEPAXI@Z
+  00b94a40 RELOCATION_MATCH CEngineSceneMap::??0CEngineSceneMap@@QAE@PAVCEngineScene@@KABVC2DBoxF@@@Z

@@ -1,5 +1,5 @@
 // CWorldMap::ShowPassabilityOverlay(bool show) -- for every loaded map (from 1), switch the 3D engine's overlay for that map on or off; when on, build a width x height colour grid (green-ish where CMap::IsPassableAt, red elsewhere) and hand it to the engine
-// Leaf: ShowPassabilityOverlay
+// Leaf: ?ShowPassabilityOverlay@CWorldMap@@QAEX_N@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004FF570, 475 bytes (+ int3 padding), `ret 4`, 8-aligned frame (`and esp,-8`).
@@ -15,7 +15,9 @@
 // Layout: local models at retail offsets: CWorldMap Maps (vector<CMapInfo>, 0x48-byte elements) +0x20; CMap WorldSizeX
 //   +0x1D0C / WorldSizeY +0x1D10 (as the landed CMap::CreateScriptedMapBrush 0x00820F80); CRGBColour B,G,R,A bytes
 //   (as the landed CPSCLight 0x00B1A640). engine/ headers carry the PDB's 16-byte containers.
-extern "C" void free(void* block);                               // 0x00BFEA14
+class CRGBColour;
+#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
+#include "stlport/fable_containers.h"
 
 class C2DCoordI { public:
     long X, Y;
@@ -28,16 +30,6 @@ class C2DBoxI { public:
 class CRGBColour { public:                                              // B,G,R,A bytes
     unsigned char B, G, R, A;
     CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-struct CColourVector {                                           // vector<CRGBColour> (STLport, 12 bytes)
-    CRGBColour* _M_start;
-    CRGBColour* _M_finish;
-    CRGBColour* _M_end_of_storage;
-    explicit CColourVector(unsigned long count);                 // 0x005179C0
-    ~CColourVector() { if (_M_start != 0) free(_M_start); }
-    unsigned long size() const { return _M_finish - _M_start; }
-    CRGBColour& operator[](unsigned long n) { return *(_M_start + n); }
-    CRGBColour* GetData() { return size() > 0 ? _M_start : (CRGBColour*)this; }
 };
 class CMapInfo { public: unsigned char _body[0x48]; };
 struct CMapInfoVector {
@@ -109,7 +101,7 @@ void CWorldMap::ShowPassabilityOverlay(bool show)
         long width = map.WorldSizeX;
         long height = map.WorldSizeY;
         C2DBoxI area(0, 0, width, height);
-        CColourVector colours(width * height);
+        std::vector<CRGBColour> colours(width * height);   // 0x005179C0
         for (long y = 0; y < height; ++y)
             for (long x = 0; x < width; ++x) {
                 if (map.IsPassableAt(C2DCoordI(x, y)))
@@ -117,6 +109,6 @@ void CWorldMap::ShowPassabilityOverlay(bool show)
                 else
                     colours[y * width + x] = blocked;
             }
-        engine->SetMapOverlay(map.GetWorldMapNumber(), colours.GetData(), area);
+        engine->SetMapOverlay(map.GetWorldMapNumber(), colours.size() > 0 ? colours.begin() : (CRGBColour*)&colours, area);
     }
 }

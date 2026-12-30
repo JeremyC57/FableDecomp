@@ -15,15 +15,24 @@
 //   it builds the area from the floor results, stores the Y key right before the call, and does not reload map_coords (without it,
 //   DIFFER 311v311 in the frame slots).
 // Headers: CEngineScene.h + FABLE_RETAIL_CENGINESCENE_GETMAPAT (typed MapList, GetMapAt); CEngineSceneMap.h +
-//   FABLE_RETAIL_CENGINESCENEMAP_CTOR (CBaseClassNonCopyable base per RTTI, the inline ctor, Initialise). No layout change.
+//   FABLE_RETAIL_CENGINESCENEMAP_CTOR (CBaseClassNonCopyable base per RTTI, the ctor, Initialise). No layout change.
 //   The earlier park (IMPROVED 297v311) used a local model.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (CEngineSceneMap 0x00B959F0)
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE   // 0x00B97DE0
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_TREE_ITERATOR_TRAITS
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_C2DBOXF_EXTENTS
 #define FABLE_RETAIL_CENGINESCENE_GETMAPAT
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_CENGINESCENEMAP_CTOR
+#define FABLE_RETAIL_CENGINESCENEMAP_CTOR_DECL_ONE
+#define FABLE_RETAIL_CENGINESCENEMAP_IMPLICIT_DTOR
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "engine/GFFloatToLongFloor.h"
@@ -34,6 +43,13 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CEngineSceneMap.h"
 #include "engine/CEngineScene.h"
+
+// 0x00B94A40. An ordinary function of the same source file (FableWin.pdb: engine_scene_grid.cpp 1203-1205); VC7.1 expands it in GetMapAt.
+// The compiler writes the deleting destructor (row 0x00B98560) with the class table, here.
+CEngineSceneMap::CEngineSceneMap(CEngineScene* scene, unsigned long max_levels, const C2DBoxF& area)
+{
+    Initialise(scene, max_levels, area);
+}
 
 CEngineSceneMap& CEngineScene::GetMapAt(const C2DVector& world_pos)
 {

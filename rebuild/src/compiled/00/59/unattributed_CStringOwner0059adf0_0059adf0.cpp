@@ -1,3 +1,4 @@
+// Leaf: ??E?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAEAAU01@XZ
 // CStringOwner_0059adf0::CStringOwner_0059adf0() -- constructs one CMember_0059aaf9 member at +0x0; the owning class is not identifiable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0059ADF0, oracle length 12 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -9,16 +10,8 @@
 // string-instance counter). No vtable store and no other initialisation, so the owning class
 // cannot be named from the body; it is landed under a descriptive placeholder. One of
 // 20 bodies of this shape.
-struct CMember_0059aaf9Member {
-    CMember_0059aaf9Member();                        // 0x0059AAF9
-};
-
-struct CStringOwner_0059adf0 {
-    CMember_0059aaf9Member m_string;                 // +0x0
-    CStringOwner_0059adf0();
-};
-
-CStringOwner_0059adf0::CStringOwner_0059adf0()
-    : m_string()
-{
-}
+#define FABLE_RETAIL_STLP_DEQUE
+#include "stlport/fable_deque.h"
+namespace NUISystem { class CComponent; }
+extern template void std::_Deque_iterator_base<NUISystem::CComponent*>::_M_increment();   // 0x0059AAF9
+template std::_Deque_iterator<NUISystem::CComponent*, std::_Nonconst_traits<NUISystem::CComponent*> >& std::_Deque_iterator<NUISystem::CComponent*, std::_Nonconst_traits<NUISystem::CComponent*> >::operator++();

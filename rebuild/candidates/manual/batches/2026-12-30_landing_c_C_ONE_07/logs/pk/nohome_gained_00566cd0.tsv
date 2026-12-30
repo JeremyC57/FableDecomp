@@ -1,0 +1,5 @@
+??1?$_STLP_alloc_proxy@PAU?$pair@MVCWideString@@@std@@U12@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$pair@MVCWideString@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$pair@MVCWideString@@@std@@@std@@QAEPAU?$pair@MVCWideString@@@2@IPBX@Z
+?deallocate@?$allocator@U?$pair@MVCWideString@@@std@@@std@@QAEXPAU?$pair@MVCWideString@@@2@I@Z

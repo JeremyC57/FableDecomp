@@ -1,0 +1,8 @@
+selection	2	2	same
+size	109	109	same
+value	0	0	same
+bytes	fb6b04323885791f78f8a1bdc9dcd1650aa487f2	fb6b04323885791f78f8a1bdc9dcd1650aa487f2	same
+relocs	2	2	same
+  reloc	+2d	type 20	_malloc
+  reloc	+51	type 20	??$_M_insert_dispatch@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@std@@@?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAEXU?$_List_iterator@VC2DLineF@@U?$_Nonconst_traits@VC2DLineF@@@std@@@1@U?$_List_iterator@VC2DLineF@@U?$_Const_traits@VC2DLineF@@@std@@@1@1ABU__false_type@1@@Z
+IDENTICAL

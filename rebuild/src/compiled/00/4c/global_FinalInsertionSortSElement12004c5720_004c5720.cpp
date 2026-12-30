@@ -1,3 +1,4 @@
+// Leaf: ??$__final_insertion_sort@PAVCMeshInfo@NGraphicAppearance@@VCSortPrimaryMeshesFirst@@@std@@YIXPAVCMeshInfo@NGraphicAppearance@@0VCSortPrimaryMeshesFirst@@@Z
 // SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C5720, oracle length 80 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -10,23 +11,9 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_004c5100(SElement12* first, SElement12* last, SCompare comp);   // 0x004C5100
-void __fastcall UnguardedInsertionSortAux_004c2b90(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x004C2B90
-
-void __fastcall FinalInsertionSort_SElement12_004c5720(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_004c5100(first, first + 16, comp);
-        UnguardedInsertionSortAux_004c2b90(first + 16, last, (SElement12*)0, comp);
-    }
-    else
-        InsertionSort_004c5100(first, last, comp);
+#define FABLE_RETAIL_CMESHINFO_FINAL_INSERTION_SORT_BODY
+#include "engine/NGraphicAppearance_CMeshInfo.h"
+using NGraphicAppearance::CMeshInfo;
+namespace std {
+template void __fastcall __final_insertion_sort<CMeshInfo*, CSortPrimaryMeshesFirst>(CMeshInfo*, CMeshInfo*, CSortPrimaryMeshesFirst);
 }

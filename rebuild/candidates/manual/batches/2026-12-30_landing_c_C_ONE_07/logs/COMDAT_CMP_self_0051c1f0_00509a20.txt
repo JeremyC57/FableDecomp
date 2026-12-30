@@ -1,0 +1,13 @@
+selection	2	2	same
+size	208	208	same
+value	0	0	same
+bytes	56ef4623001b6728e1ec4793bcb407d61aafda6e	56ef4623001b6728e1ec4793bcb407d61aafda6e	same
+relocs	7	7	same
+  reloc	+30	type 20	_malloc
+  reloc	+4a	type 20	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+  reloc	+65	type 20	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z
+  reloc	+7b	type 20	??$__uninitialized_fill_n@PAVCSwitchableBlockage@CNavigationAreaUpdate@@IV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@IABV12@ABU__false_type@0@@Z
+  reloc	+97	type 20	??$__uninitialized_copy@PAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@@std@@YIPAVCSwitchableBlockage@CNavigationAreaUpdate@@PAV12@00ABU__false_type@0@@Z
+  reloc	+a8	type 20	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z
+  reloc	+b4	type 20	_free
+IDENTICAL

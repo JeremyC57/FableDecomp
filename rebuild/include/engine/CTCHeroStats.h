@@ -431,7 +431,15 @@ public:
     bool             HadScriptedSex;                                     // +0x158
     bool             HadScriptedGaySex;                                  // +0x159
     float            BiggestFish;                                        // +0x15c
+#ifdef FABLE_RETAIL_CTCHEROSTATS_HOUSEPOSITIONS_ONE
+    // Opt-in (row 0x0057CB4B), no layout change: the vector typed, and Ego_r.pdb / FableWin.pdb
+    // ?AddHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z (public).
+    std::vector<std::pair<const class CRegion*, class C3DVector> > HousePositions;   // +0x160
+    void AddHousePosition(const class CRegion& region, const class C3DVector& position);   // 0x0057CB4B
+#endif
+#ifndef FABLE_RETAIL_CTCHEROSTATS_HOUSEPOSITIONS_ONE
     unsigned char    HousePositions[0xc];                                // +0x160 vector<pair<const CRegion*,C3DVector> >
+#endif
     bool             InfiniteStamina;                                    // +0x16c
     CCharString      DeathRecoveryMarkerName;                            // +0x170
     bool             FailQuestOnDeath;                                   // +0x174
