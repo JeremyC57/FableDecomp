@@ -24,7 +24,7 @@ def main(kit,rows,stage,out):
         if not g[0]: bad.append((a,g[1]))
         if r['v'] in('NAME_ONLY','SAME'): model.append(a)
         hs=selfname(a,h,[P.get(a+'#self','')]) or ''; me=r['self'] or ''; f1,f2=func(h,hs),func(n,me)
-        if hs!=me: hand.append((a,hs,me,a)); selfs.append((a,me)); now[a].add(me)
+        if nn(hs)!=nn(me): hand.append((a,hs,me,a)); selfs.append((a,me)); now[a].add(me)
         if not f1 or not f2: bad.append((a,'own function not read')); continue
         o1={q[0]:q for q in retail(a,f1)[1]}; o2={q[0]:q for q in retail(a,f2)[1]}
         if set(o1)!=set(o2): bad.append((a,'places differ')); continue
