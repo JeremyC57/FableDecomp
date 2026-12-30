@@ -14,3 +14,4 @@ P = /home/user/FableDecomp/rebuild/candidates/manual/naming/link_first/agents/C/
 5. The accepted texts: main reads the kit and C reads it BEFORE the build (new headers, new names, lists that need a yes: all in one hand-back, state "waits_for_main"). You do not wait: write swarm/state/KIT.md and hand back.
 No check left out, no gate tool changed, no commit, no push. Disk: builds stop below 2048 MB free.
 ADDED 30 Dec 02:33 (coordinator, found in C_ONE_03): the header tool put its `#ifdef .._ONE` block before EVERY closing brace, so declarations also stood in classes defined outside their owner (`class X::Y { .. }`). Look at every such block in your headers and keep only those in the right class; show it in the hand-back (class, block, header). Before the gate main compares the base sha of every file in FILES.tsv with the head.
+ADDED 30 Dec 03:22: swarm/drypass.sh before the build, all questions in ONE hand-back (RULES.md, end).
