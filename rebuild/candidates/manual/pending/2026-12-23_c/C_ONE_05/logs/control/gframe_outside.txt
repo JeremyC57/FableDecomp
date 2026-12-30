@@ -1,0 +1,7 @@
+UnInitialise 0x0041C150 and 0x00A00B90 have the instructions and call targets of the home 0x0041C700, all 94 bytes
+0041c700 0041ac20 84 bae117a3cb977cb2cf93ae70b3735717f622212e same 64 runs, destroyed object other in 48 runs, mistakes 22 not found []
+0041c700 009fe380 5 1c6805f0905b4f0651666bbd7d1c393e82239b4c same 64 runs, destroyed object other in 0 runs, mistakes 1 not found []
+0041c700 009fe780 5 1c6805f0905b4f0651666bbd7d1c393e82239b4c same 64 runs, destroyed object other in 0 runs, mistakes 1 not found []
+0041c700 009ff220 84 bae117a3cb977cb2cf93ae70b3735717f622212e same 64 runs, destroyed object other in 48 runs, mistakes 22 not found []
+0041c700 00a69f70 5 1c6805f0905b4f0651666bbd7d1c393e82239b4c same 64 runs, destroyed object other in 0 runs, mistakes 1 not found []
+0041c700 00b2d330 5 1c6805f0905b4f0651666bbd7d1c393e82239b4c same 64 runs, destroyed object other in 0 runs, mistakes 1 not found []

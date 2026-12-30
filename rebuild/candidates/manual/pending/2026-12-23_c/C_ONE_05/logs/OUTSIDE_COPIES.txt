@@ -1,0 +1,7 @@
+OUTSIDE	0x0041C700 new self (pickany) v 0x0041AC20 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x0041AC20's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x0041C700 new self (pickany) v 0x009FE380 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009FE380's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x0041C700 new self (pickany) v 0x009FE780 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009FE780's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x0041C700 new self (pickany) v 0x009FF220 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x009FF220's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x0041C700 new self (pickany) v 0x00A69F70 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00A69F70's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x0041C700 new self (pickany) v 0x00B2D330 (pickany): ??1CGraphicFrame@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00B2D330's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x00A8D190 new self (pickany) v 0x00AC3BD0 (pickany): ??1CScopedMemoryHandle@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x00AC3BD0's own copy at HEAD: pre-existing, listed; unreferenced]

@@ -1,0 +1,16 @@
+// std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> > >::clear() -- STLport 4.6 _map.h, _M_t.clear() inline: when the tree holds nodes, _M_erase 0x00569A80 on the root, then the header reset and the count zeroed
+// Leaf: ?clear@?$map@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@U?$less@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@4@V?$allocator@U?$pair@$$CBW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$vector@U?$pair@MVCWideString@@@std@@V?$allocator@U?$pair@MVCWideString@@@std@@@2@@std@@@std@@@4@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0056A290, 51 bytes. Nothing in Fable.exe calls it or holds its address.
+// Type: that of the callee 0x00569A80 (_M_erase, named in the same kit). Pair 0x00569DF0 / 0x0056A290, the same bytes over the same callee in one unit: the lower address is
+//   _Rb_tree::clear, the higher the map's clear (as the landed 0x008832C0 / 0x00883C20 and 0x00883D60 / 0x00884220).
+// The four addresses 0x00569DF0 0x0056A290 0x0056A320 0x0056A5C0 stand in the order of that unit: clear of the tree, clear of the map, ~_Rb_tree, ~map. STLport's tree is in no PDB: descriptive_names.tsv.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroOnlineScoreboard.h"
+
+template void std::map<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::vector<std::pair<float, CWideString> > >::clear();

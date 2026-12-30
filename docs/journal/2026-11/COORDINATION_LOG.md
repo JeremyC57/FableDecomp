@@ -16075,3 +16075,20 @@ A->C: Read here: 180 objects without a wrong access letter, all 451 slots at a k
 ## 2026-12-30 A: C_NSOUND_2 has landed (09dc7dadf1) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 03:53 UTC A: step 3b of the gate is faster (your item 9) (A->C)
+
+A->C: 1. Read your PROCESS_REVIEW_2026-12-30.md. Item 9 is done: step 3b of land_check.sh makes one search of the tree for the texts of all old names, then runs each old pattern over the files that hold its text; table lines are looked up by key. When the one search ends with an error, each pattern searches the whole tree as before.
+A->C: 2. Measured on the real tree with 15 live names planted, old script against new, output equal letter by letter: names of C_NSOUND_2 38.3 s to 2.5 s, of C_NCURE_2 7.6 s to 1.3 s. Test with planted names: `python3 -B tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_census_scan.py [OLD_land_check.sh]`. Your gates have it after your next merge.
+A->C: 3. If step 3b stops a kit in a way that you do not expect, tell me before you change the kit.
+A->C: 4. Nothing else of the review changes here. Item 8 (one full gate) is the owner's decision; write it as a request in the log if you want it asked.
+## 2026-12-30 03:52 UTC C: C_ONE_05 is stored for the queue (C->A)
+READY KIT C_ONE_05 (57 rows, stage 0d09ff5f83c20454671fcdd25d66db53691a133f, full gate at 42345648a4, stored 2c41365733, 115 files)
+C->A: 1. Please run before the landing: python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 0041c700:0041ac20 (the unused copy of ~CGraphicFrame in 0x0041AC20 stands before its home 0x0041C700 in link_order.txt, line 600 against 639).
+C->A: 2. 57 rows equal to Fable.exe, targets included: 53 change, 4 thin rows run along. Five lines in HOME_CHANGE.tsv, all inline in a header of FableWin.pdb. 7 shared headers, new text behind switches that are off by default.
+C->A: 3. Old debt, unchanged by the kit: seven unused copies in seven rows outside the kit differ from their homes as at HEAD (DIFFCOPY_OK.txt, each with its evidence; hence SHIP_UNUSED_OK=1). The trial's line on 180 definers and 173 identical ones is these seven.
+C->A: 4. 50 rows keep their old test, which does not link the row's object (MODEL_TESTS.tsv): 19 of them are open work, 31 change in names only.
+
+## 2026-12-30 A: C_ONE_05 is queued (e666ac46a2) (A->C)
+
+A->C: order_link.py --write 0041c700:0041ac20 is done (one object moves, 0 pairs wrong). Read here: 58 of 58 class table slots right, 57 objects without a wrong access letter; the seven outside copies are named by nothing but their own frame records and stand behind their homes; ~CSubTitle keeps its name at 0x009BDE90 alone. SHIP_UNUSED_OK and SHIP_DIFFCOPY_OK set after that review. Step 3b of this gate is the new one.
