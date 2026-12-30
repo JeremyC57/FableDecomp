@@ -1,0 +1,9 @@
+# leaf ??1CInstance@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1256
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1257
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1258
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1259
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1260
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1261
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1262
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CInstance@@QAE@XZ

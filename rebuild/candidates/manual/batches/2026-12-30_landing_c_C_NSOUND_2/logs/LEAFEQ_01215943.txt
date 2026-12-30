@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L368 in HEAD, $L615 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CMember_00c48220@@QAE@XZ -> ??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+LEAFEQ_EH map line used: ??1CScriptDefinitionManager_00c48220@@QAE@XZ -> ??1CASyncDecoderWorker@@QAE@XZ
+LEAFEQ_EH map line used: ??_7CScriptDefinitionManager_00c48220@@6B@ -> ??_7CASyncDecoderWorker@@6B@
+LEAFEQ_EH map line used: __ehhandler$??1CScriptDefinitionManager_00c48220@@QAE@XZ -> __ehhandler$??1CASyncDecoderWorker@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 111 bytes, 2 tied and 0 named sections, 73 bytes, 15 relocations, 4 map lines used)

@@ -1,0 +1,58 @@
+orphan check: 51 symbols to census (--symbols)
+orphan check: operator ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z: 306 class-token rows, 10 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??BPKCWideString@@QAEPAGXZ: 299 class-token rows, 96 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??BPKCWideString@@QBEPBGXZ: 299 class-token rows, 96 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 1683 landed candidate objects
+orphan check: preprocessor cache 2447 hits, 901 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1683 hits (789 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$PKCStaticQueue@K@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CASyncDecoderWorker@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0PKCWideString@@QAE@PBG@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SOpenArgs@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0SOpenArgs@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$PKCStaticQueue@K@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CASyncDecoderWorker@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1PKCThreadManager@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4PKCWideString@@QAEAAV0@ABV0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??4SDecoderMessage@@QAEAAU0@ABU0@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z: 0 landed objects define or reference it, 0 not cleared
+  ??BPKCWideString@@QAEPAGXZ: 0 landed objects define or reference it, 0 not cleared
+  ??BPKCWideString@@QBEPBGXZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GPKCThreadManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Assign@PKCWideString@@QAEXPBG@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetBuffer@PKCWideString@@QAEPAGXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCount@?$PKCStaticQueue@USDecoderMessage@@@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetGain@CSoundAtmosChannel@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLength@CInstance@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetLoopCount@CInstance@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPosition@CInstance@@QBEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetText@PKCWideString@@QBEPBGXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetVolume@CAmbientSource@@QAEMXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsFinished@CInstance@@QBE_NXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsFull@?$PKCStaticQueue@USDecoderMessage@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsIdle@CInstance@@QBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsSettledAtZero@CInterpolatedFloat@@QBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PKCThreadProc@@YGKPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Run@CASyncDecoderWorker@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Setup@CInstance@@QAEXPAVPKCFileManager@@PBGJMJABUPKCBufferedReaderParams@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Start@CInstance@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?UseInstance@CInstanceManager@@QAEXIPBUSThemeRequest@@@Z: 0 landed objects define or reference it, 0 not cleared

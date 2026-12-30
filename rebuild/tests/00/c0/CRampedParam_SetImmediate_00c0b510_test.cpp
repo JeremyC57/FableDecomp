@@ -1,77 +1,27 @@
-// behaviour test for 0x00C0B510 CRampedParam::SetImmediate: jump to a value (wrapped when the param is an angle), stop the ramp
-#include <cstdio>
-
-struct CRampedParam {
-    float m_value;
-    float m_target;
-    float m_targetRate;
-    float m_rate;
-    float m_10;
-    float m_time;
-    float m_duration;
-    float m_coef[5];
-    bool  m_bAngle;
-    void SetImmediate(float value);
-};
-
-static const float kPi = 3.14159265f;
-static const float kTwoPi = 6.28318531f;
-static const float kMinusPi = -3.14159265f;
-
-void CRampedParam::SetImmediate(float value)
-{
-    if (m_bAngle) {
-        if (value >= kPi)
-            value -= kTwoPi;
-        else if (value < kMinusPi)
-            value += kTwoPi;
-    }
-    m_target = value;
-    m_value = value;
-    m_coef[0] = value;
-    m_duration = 0.0f;
-    m_time = 0.0f;
-    m_coef[4] = 0.0f;
-    m_coef[3] = 0.0f;
-    m_10 = 0.0f;
-    m_coef[2] = 0.0f;
-    m_rate = 0.0f;
-    m_coef[1] = 0.0f;
-    m_targetRate = 0.0f;
-}
-
-static bool Near(float a, float b) { float d = a - b; return d < 1e-4f && d > -1e-4f; }
-
-static void Fill(CRampedParam& p, bool angle)
-{
-    p.m_value = p.m_target = p.m_targetRate = p.m_rate = p.m_10 = p.m_time = p.m_duration = 7.0f;
-    for (int i = 0; i < 5; ++i) p.m_coef[i] = 7.0f;
-    p.m_bAngle = angle;
-}
-
-static bool Stopped(const CRampedParam& p, float v)
-{
-    if (!Near(p.m_value, v) || !Near(p.m_target, v) || !Near(p.m_coef[0], v)) return false;
-    if (p.m_targetRate != 0.0f || p.m_rate != 0.0f || p.m_10 != 0.0f || p.m_time != 0.0f || p.m_duration != 0.0f) return false;
-    for (int i = 1; i < 5; ++i) if (p.m_coef[i] != 0.0f) return false;
-    return true;
-}
-
+// Behaviour test of 0x00C0B510, run on the object of the row: value, target and first coefficient take the value, an angle is wrapped first, the ramp is cleared, nothing behind it is touched
+#define ROW "00c0b510"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+struct CRampedParam { void SetImmediate(float value); };
 int main()
 {
-    CRampedParam p;
-    Fill(p, false);
-    p.SetImmediate(5.0f);
-    if (!Stopped(p, 5.0f)) { std::printf("00c0b510_TEST FAIL\n"); return 1; }
-    Fill(p, true);
-    p.SetImmediate(5.0f);
-    if (!Stopped(p, 5.0f - kTwoPi)) { std::printf("00c0b510_TEST FAIL\n"); return 1; }
-    Fill(p, true);
-    p.SetImmediate(-3.5f);
-    if (!Stopped(p, -3.5f + kTwoPi)) { std::printf("00c0b510_TEST FAIL\n"); return 1; }
-    Fill(p, true);
-    p.SetImmediate(1.0f);
-    if (!Stopped(p, 1.0f)) { std::printf("00c0b510_TEST FAIL\n"); return 1; }
-    std::printf("00c0b510_TEST PASS\n");
+    for (int angle = 0; angle < 2; ++angle) for (int k = 0; k < 3; ++k) {
+        static const float in[3] = { 2.0f, 4.0f, -4.0f }; float want = !angle || !k ? in[k] : in[k] + (k == 1 ? -6.28318531f : 6.28318531f);
+        unsigned char raw[0x38]; memset(raw, 0x55, sizeof raw); raw[0x30] = (unsigned char)angle; ((CRampedParam*)raw)->SetImmediate(in[k]);
+        for (unsigned o = 0; o < 0x30; o += 4) { float v = o == 0 || o == 4 || o == 0x1c ? want : 0.0f; if (F(raw, o) != v) { CHECK(!"a word of the ramp"); printf("+%x %f\n", o, F(raw, o)); } }
+        CHECK(raw[0x30] == angle && raw[0x31] == 0x55 && W(raw, 0x34) == 0x55555555);
+    }
+    if (g_bad) { printf("00c0b510_TEST FAIL\n"); return 1; }
+    printf("00c0b510_TEST PASS\n");
     return 0;
 }

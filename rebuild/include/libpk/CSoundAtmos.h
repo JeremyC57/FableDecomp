@@ -62,6 +62,9 @@ public:
     virtual LHA::CMixerConfiguration* GetMixerConfiguration();          // slot 2: 0x00C38400
     virtual ~CSoundAtmosChannel();                                      // 0x00C38470; slot 3: 0x00C38680
     void Update();                                                      // 0x00C38550
+#ifdef FABLE_RETAIL_CSOUNDATMOSCHANNEL_GETGAIN
+    float GetGain() const;                                              // 0x00C38510, the value of m_gain
+#endif
     LHA::CBank* const& GetBank() const;                                 // the key of CSoundAtmosBankChannelList: the bank of its driver group; inline in the four comparators
     CSoundAtmos* m_pAtmos;                                              // +0x04
     CDriverGroup* m_pGroup;                                             // +0x08 the drivers it plays

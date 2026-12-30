@@ -1,72 +1,56 @@
-// Behaviour test for CInstance::Update 0x00C38D60: the state machine runs until a port has no message; 1 -> 2 creates the
-// streamer and primes `prime` silenced frames (refused start -> 0, stop request -> detach and 4); 2 -> 3 attaches the ready
-// streamer; 3 loops back to 2 while the frame is flagged and the ramp is not settled, else detaches and goes to 4, always
-// advancing the ramp and handing the frame back; 4 -> 0 deletes the streamer and clears the ids; 5 -> 6; 0 / 6 / other exit.
-#include <cstdio>
-#include <cstring>
-
-struct Item { long a, b, flag; };
-struct Streamer { int taken, silenced, gets; unsigned long frames, samples; float scale; long playing, position; Item item; };
-struct Inst {
-    bool ports[5];                     // 0c, 40, 74, ac, d8
-    long state; Streamer* s; long ids[3]; float scale;
-    bool queryOk, stopFlag; long ready; bool settled; int detaches, attaches, stops, finals, asserts, deletes; long advancedBy;
-    void Update(unsigned long frames, unsigned long samples, unsigned long prime)
-    {
-        static Streamer store;
-        bool done = false;
-        while (!done) {
-            switch (state) {
-            case 0: done = true; break;
-            case 1:
-                if (!ports[3] || !ports[1]) return;
-                if (!queryOk) { if (stopFlag) { state = 4; ++detaches; } else state = 0; return; }
-                std::memset(&store, 0, sizeof store); store.frames = frames; store.samples = samples; store.scale = scale; s = &store;
-                if (prime > frames) ++asserts;
-                for (unsigned long i = 0; i < prime; ++i) { ++s->gets; ++s->silenced; ++s->taken; }
-                state = 2; break;
-            case 2: if (!ready) return; ++attaches; state = 3; break;
-            case 3:
-                if (!ports[2]) return;
-                if (s->item.flag && !settled) state = 2; else { state = 4; ++detaches; }
-                advancedBy = s->position; ++s->taken;
-                if (state == 2) ports[2] = false;   // the next frame is not back yet
-                break;
-            case 4:
-                if (!ports[4]) return;
-                if (s && s->playing) return;
-                ++stops; if (s) { ++deletes; s = 0; }
-                state = 0; ids[1] = ids[2] = ids[0] = -1; return;
-            case 5: if (!ports[0]) return; ++finals; state = 6; return;
-            case 6: done = true; break;
-            default: done = true; break;
-            }
-        }
-    }
-};
+// Behaviour test of 0x00C38D60, run on the object of the row: each state goes on only when its box has a message: start, prime, read, frame, last frame, end
+#define ROW "00c38d60"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+class CCodaFrame { public: unsigned long channels, capacity, samples; long rest[2]; void Silence(); }; struct SStreamFormat { unsigned long channels; long rate; };
+struct CInstanceFinalMailbox { long GetCount(); }; struct CInstanceFormatMailbox { long GetCount(); }; struct CInstanceFrameMailbox { long GetCount(); }; struct CInstanceStartMailbox { long GetCount(); }; struct CInstanceStopMailbox { long GetCount(); };
+struct CDecoderCloseReplyMailbox; struct CDecoderReadReplyMailbox; class CASyncDecoder { public: void RequestClose(CDecoderCloseReplyMailbox*); void RequestRead(CCodaFrame*, CDecoderReadReplyMailbox*); };
+struct CInterpolatedFloat { bool IsSettledAtZero() const; void ApplyGainToFrame(CCodaFrame& frame, unsigned long rate); };
+class CCodaFrameStreamer { public: CCodaFrameStreamer(unsigned long channels, long rate, unsigned long frames, unsigned long samples, float volume); virtual void SubmitFrame(CCodaFrame*); virtual long GetFreeFrameCount(); virtual long GetQueuedFrameCount(); virtual CCodaFrame* GetFrame(); virtual long GetSampleRate(); virtual void SetSourceVolume(float); virtual ~CCodaFrameStreamer(); };
+class CInstance { public: void Update(unsigned long, unsigned long, unsigned long); void Final(); void Stop(); CCodaFrame* Current(); bool Query(bool*, SStreamFormat*); long CheckFrameStreamer(); };
+static char g_empty[1]; char* _afxPchNil = g_empty; static char g_line[400]; static int g_hooks, g_breaks, g_freed;
+class CString { public: char* m_pchData; CString() : m_pchData(_afxPchNil) { } ~CString(); CString& __fastcall operator<<(const char* text); CString& __fastcall operator<<(long value); CString& __fastcall operator<<(unsigned long value); };
+static void Add(CString* s, const char* t) { if (s->m_pchData == _afxPchNil) { g_line[0] = 0; s->m_pchData = g_line; } strcat(g_line, t); }
+CString::~CString() { ++g_freed; }
+CString& __fastcall CString::operator<<(const char* text) { Add(this, text); return *this; }
+CString& __fastcall CString::operator<<(long value) { char b[16]; sprintf(b, "%ld", value); Add(this, b); return *this; }
+CString& __fastcall CString::operator<<(unsigned long value) { char b[16]; sprintf(b, "%lu", value); Add(this, b); return *this; }
+struct CDebugBreak { CDebugBreak(); }; CDebugBreak::CDebugBreak() { ++g_breaks; }
+static void __fastcall Hook(const char* text) { ++g_hooks; CHECK(text == g_line); CHECK(!g_breaks); }
+void (__fastcall* g_pfnAssertHook)(const char* text) = Hook;
+static long g_i[0x180 / 4]; static bool g_has[5], g_okay = true, g_stop; static long g_ready, g_queued; static bool g_settled; static CCodaFrame g_frame; static long g_new[5]; static float g_vol; static long g_mem[64]; static int g_none; static unsigned long g_rate;
+static bool At(const void* p, unsigned o) { return (const char*)p == (const char*)g_i + o; }
+long CInstanceFinalMailbox::GetCount() { CHECK(At(this, 0x0c)); return g_has[0]; } long CInstanceFormatMailbox::GetCount() { CHECK(At(this, 0x40)); return g_has[1]; } long CInstanceFrameMailbox::GetCount() { CHECK(At(this, 0x74)); return g_has[2]; } long CInstanceStartMailbox::GetCount() { Throw(); CHECK(At(this, 0xac)); return g_has[3]; } long CInstanceStopMailbox::GetCount() { CHECK(At(this, 0xd8)); return g_has[4]; }
+void CASyncDecoder::RequestClose(CDecoderCloseReplyMailbox* r) { CHECK(At(this, 0xfc) && At(r, 0xd8)); Step("C"); } void CASyncDecoder::RequestRead(CCodaFrame* f, CDecoderReadReplyMailbox* r) { CHECK(At(this, 0xfc) && At(r, 0x74) && f == &g_frame); Step("R"); g_ready = 0; }
+bool CInterpolatedFloat::IsSettledAtZero() const { CHECK(At(this, 0x138)); return g_settled; } void CInterpolatedFloat::ApplyGainToFrame(CCodaFrame& f, unsigned long rate) { CHECK(At(this, 0x138) && &f == &g_frame); g_rate = rate; Step("g"); }
+CCodaFrameStreamer::CCodaFrameStreamer(unsigned long a, long b, unsigned long c, unsigned long d, float v) { long w[4] = { a, b, c, d }; memcpy(g_new, w, 16); g_vol = v; Step("+"); } void CCodaFrameStreamer::SubmitFrame(CCodaFrame* f) { CHECK(f == &g_frame); Step("s"); } long CCodaFrameStreamer::GetFreeFrameCount() { Step("?"); return 0; } long CCodaFrameStreamer::GetQueuedFrameCount() { return g_queued; }
+CCodaFrame* CCodaFrameStreamer::GetFrame() { Step("f"); return &g_frame; } long CCodaFrameStreamer::GetSampleRate() { return 22050; } void CCodaFrameStreamer::SetSourceVolume(float) { Step("?"); } CCodaFrameStreamer::~CCodaFrameStreamer() { Step("-"); } void CCodaFrame::Silence() { Step("0"); }
+void CInstance::Final() { Step("F"); } void CInstance::Stop() { Step("T"); } CCodaFrame* CInstance::Current() { return &g_frame; } bool CInstance::Query(bool* stop, SStreamFormat* f) { *stop = g_stop; f->channels = 2; f->rate = 44100; Step("q"); return g_okay; } long CInstance::CheckFrameStreamer() { return g_ready; }
+void* __cdecl operator new(unsigned int) { return g_none ? 0 : g_mem; } void __cdecl operator delete(void* p) { if (p) Step("d"); }
+static long& State() { return g_i[0xf8 / 4]; } static void Go(long state) { State() = state; ((CInstance*)g_i)->Update(4, 512, 2); }
 int main()
 {
-    bool ok = true;
-    Inst in; std::memset(&in, 0, sizeof in); in.scale = 0.5f;
-    in.state = 1; in.Update(4, 256, 2);                                   // ports empty: stays
-    ok = ok && in.state == 1 && in.s == 0;
-    in.ports[3] = in.ports[1] = true; in.queryOk = false; in.stopFlag = false;
-    in.Update(4, 256, 2); ok = ok && in.state == 0;                        // refused
-    in.state = 1; in.stopFlag = true; in.Update(4, 256, 2); ok = ok && in.state == 4 && in.detaches == 1;
-    in.state = 1; in.queryOk = true; in.ready = 0; in.Update(4, 256, 3);   // created, primed, waits in 2
-    ok = ok && in.state == 2 && in.s && in.s->silenced == 3 && in.s->taken == 3 && in.s->frames == 4 && in.s->scale == 0.5f && in.asserts == 0;
-    in.ready = 1; in.ports[2] = true; in.s->item.flag = 1; in.settled = false; in.s->position = 77;
-    in.Update(4, 256, 0);                                                  // 2 -> 3 -> 2 (flagged), then 3 waits
-    ok = ok && in.state == 3 && in.attaches == 2 && in.advancedBy == 77 && in.s->taken == 4;
-    in.ports[2] = true; in.settled = true; in.ports[4] = true; in.s->playing = 1;
-    in.Update(4, 256, 0);                                                  // 3 -> 4, streamer busy: waits
-    ok = ok && in.state == 4 && in.detaches == 2 && in.s != 0;
-    in.s->playing = 0; in.Update(4, 256, 0);
-    ok = ok && in.state == 0 && in.s == 0 && in.deletes == 1 && in.ids[0] == -1 && in.ids[2] == -1 && in.stops == 1;
-    in.state = 1; in.Update(2, 256, 5); ok = ok && in.asserts == 1;       // priming more than the frame count asserts
-    in.state = 5; in.ports[0] = true; in.Update(0, 0, 0); ok = ok && in.state == 6 && in.finals == 1;
-    in.Update(0, 0, 0); ok = ok && in.state == 6;
-    in.state = 9; in.Update(0, 0, 0); ok = ok && in.state == 9;
-    if (ok) std::printf("00c38d60_TEST PASS\n"); else std::printf("00c38d60_TEST FAIL\n");
-    return ok ? 0 : 1;
+    long& streamer = g_i[0x16c / 4]; *(float*)&g_i[0x17c / 4] = 0.75f; Go(0); CHECK(State() == 0); Go(6); CHECK(State() == 6); Go(9); CHECK(State() == 9); ORDER("");
+    Go(1); CHECK(State() == 1); g_has[3] = true; Go(1); CHECK(State() == 1); ORDER(""); g_has[3] = false; g_has[1] = true; Go(1); ORDER(""); g_has[3] = true;
+    g_okay = false; Go(1); ORDER("q"); CHECK(State() == 0); g_stop = true; Go(1); ORDER("qC"); CHECK(State() == 4); g_okay = true;
+    Go(1); ORDER("q+f0sf0s"); CHECK(State() == 2 && streamer == (long)g_mem); CHECK(g_new[0] == 2 && g_new[1] == 44100 && g_new[2] == 4 && g_new[3] == 512 && g_vol == 0.75f && !g_hooks);
+    Go(2); CHECK(State() == 2); ORDER(""); g_ready = (long)&g_frame; Go(2); ORDER("R"); CHECK(State() == 3);
+    Go(3); CHECK(State() == 3); ORDER(""); g_has[2] = true; g_frame.samples = 5; Go(3); ORDER("gs"); CHECK(State() == 2 && g_rate == 22050); g_settled = true; Go(3); ORDER("Cgs"); CHECK(State() == 4); g_settled = false; g_frame.samples = 0; Go(3); ORDER("Cgs"); CHECK(State() == 4);
+    g_i[0x170 / 4] = g_i[0x174 / 4] = g_i[0x178 / 4] = 5; Go(4); ORDER(""); g_has[4] = true; g_queued = 1; Go(4); ORDER(""); CHECK(State() == 4 && g_i[0x170 / 4] == 5); g_queued = 0; Go(4); ORDER("T-d"); CHECK(State() == 0 && !streamer && g_i[0x170 / 4] == -1 && g_i[0x174 / 4] == -1 && g_i[0x178 / 4] == -1); Go(4); ORDER("T");
+    Go(5); CHECK(State() == 5); ORDER(""); g_has[0] = true; Go(5); ORDER("F"); CHECK(State() == 6);
+    State() = 1; ((CInstance*)g_i)->Update(1, 512, 2); CHECK(g_hooks == 1 && g_breaks == 1 && !strcmp(g_line, ".\\CInstance.cpp(203) : Cannot prime more than the streaming buffer count - it will block!\n")); g_breaks = 0; g_none = 1; State() = 1; g_ready = 0; ((CInstance*)g_i)->Update(4, 512, 0); CHECK(g_hooks == 2 && g_breaks == 1 && !strcmp(g_line, ".\\CInstance.cpp(202) : EMEM\n") && !streamer);
+    THROWS(Go(1)); CHECK(State() == 1);
+    if (g_bad) { printf("00c38d60_TEST FAIL\n"); return 1; }
+    printf("00c38d60_TEST PASS\n");
+    return 0;
 }

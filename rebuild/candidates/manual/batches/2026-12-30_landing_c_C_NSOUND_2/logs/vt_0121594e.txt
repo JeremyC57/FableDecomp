@@ -1,0 +1,4 @@
+0121594e.obj ??_7CASyncDecoderWorker@@6B@ retail 012b8034 slots 1 OK notes 0
+  BINDING_BY_KIT 012b8034: HEAD binds no such name; HEAD's names of this address: ??_7CScriptDefinitionManager_00c48220@@6B@, ??_7CScriptDefinitionManager_00c485e0@@6B@
+  BOUND 012b8034 from the landed bindings; stored by the instruction at 00c48240, 00c48605
+GATE2 OK

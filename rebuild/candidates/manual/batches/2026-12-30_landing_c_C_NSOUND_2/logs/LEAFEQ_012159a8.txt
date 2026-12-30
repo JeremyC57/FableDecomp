@@ -1,0 +1,11 @@
+LEAFEQ_EH funclet: label $L391 in HEAD, $L656 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CBaseIntelligentPointer_00c484b0@@QAE@XZ -> ??0?$PKCAutoDeleteArray@G@@QAE@XZ
+LEAFEQ_EH map line used: ??1CBaseIntelligentPointer_00c484b0@@QAE@XZ -> ??1PKCWideString@@QAE@XZ
+LEAFEQ_EH map line used: ??1SActionRequest_00c484b0@@QAE@XZ -> ??1SDecoderMessage@@QAE@XZ
+LEAFEQ_EH map line used: ?Food@SActionRequest_00c484b0@@QAEAAUSFoodTarget_00c484b0@@XZ -> ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+LEAFEQ_EH map line used: ?Issue@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAUSActionRequest_00c484b0@@@Z -> ?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z
+LEAFEQ_EH map line used: ?Set@CBaseIntelligentPointer_00c484b0@@QAEXPAX@Z -> ??4PKCWideString@@QAEAAV0@PBG@Z
+LEAFEQ_EH map line used: ?Update@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAX0PBUC3DVector_00c484b0@@0@Z -> ?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Update@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAX0PBUC3DVector_00c484b0@@0@Z -> __ehhandler$?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 6 in new
+LEAFEQ PASS (--eh: leaf 171 bytes, 2 tied and 0 named sections, 54 bytes, 14 relocations, 8 map lines used)

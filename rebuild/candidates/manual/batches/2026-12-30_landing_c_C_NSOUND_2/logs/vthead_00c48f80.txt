@@ -1,0 +1,6 @@
+??_7?$PKCQueue@USDecoderMessage@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c48f80.obj ??_7?$PKCStaticQueue@USDecoderMessage@@@@6B@ retail 012b8024 slots 4 BAD notes 0
+  BOUND 012b8024 from the landed bindings; stored by the instruction at 00c48db5, 00c48fa7
+  0 BAD 00c48e00 ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAEXPAUSDecoderMessage@@@Z want ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+  END next table 012b8034 starts here, stored by the instruction at 00c48240
+GATE2 BAD

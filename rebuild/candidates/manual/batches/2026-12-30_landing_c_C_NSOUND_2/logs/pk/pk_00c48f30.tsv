@@ -1,0 +1,5 @@
+# leaf ??0SDecoderMessage@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0PKCBufferedReaderParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0PKCWideString@@QAE@XZ
+EQ	EQ	00c48d90	b,c	pickany	26	26	n	n	??0SOpenArgs@@QAE@XZ
+EQ	EQ	00c47ea0	c	pickany	8	8	n	n	??1SOpenArgs@@QAE@XZ

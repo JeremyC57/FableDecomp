@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L330 in HEAD, $L650 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??1CASyncDecoder@@QAE@XZ -> ??1CASyncDecoder@@QAE@XZ
+LEAFEQ_EH map line used: ??1CInputBase_00c48290@@QAE@XZ -> ??1CASyncDecoderWorker@@QAE@XZ
+LEAFEQ_EH map line used: ??1CInputObject_00c48290@@QAE@XZ -> ??1PKCThreadManager@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1CASyncDecoder@@QAE@XZ -> __ehhandler$??1CASyncDecoder@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 100 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 4 map lines used)

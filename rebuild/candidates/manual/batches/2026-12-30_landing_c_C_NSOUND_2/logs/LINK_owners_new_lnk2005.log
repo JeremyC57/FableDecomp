@@ -1,0 +1,2 @@
+00c3a7d0.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj
+00c45940.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj

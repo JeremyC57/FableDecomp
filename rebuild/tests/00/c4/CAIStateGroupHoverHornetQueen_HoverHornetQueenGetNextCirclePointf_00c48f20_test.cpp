@@ -1,44 +1,26 @@
-struct CAIStateGroup_HoverHornetQueen
-{
-    void* vfptr;
-    long m_wrapAmount;
-    long ScriptAIPriority;
-    long m_current;
-    long m_total;
-
-    long __fastcall GetNextCirclePoint(void*);
-};
-
-long __fastcall CAIStateGroup_HoverHornetQueen::GetNextCirclePoint(void*)
-{
-    long result = m_total - m_current;
-    if (result < 0)
-        result += m_wrapAmount;
-    return result;
-}
-
-#include <cstdio>
-
+// Behaviour test of 0x00C48F20, run on the object of the row: write index minus number, one capacity up when that is below 0
+#define FABLE_RETAIL_SDECODERMESSAGE_CTOR_DECL
+#define FABLE_RETAIL_SDECODERMESSAGE_DTOR_DECL
+#define FABLE_RETAIL_SDECODERMESSAGE_ASSIGN_DECL
+#include "libpk/CASyncDecoder.h"
+#define ROW "00c48f20"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+static unsigned char g_raw[0x14]; static PKCStaticQueue<SDecoderMessage>* Q(long cap, void* slots, long used, long write) { long* w = (long*)g_raw; w[0] = 0; w[1] = cap; w[2] = (long)slots; w[3] = used; w[4] = write; return (PKCStaticQueue<SDecoderMessage>*)w; }
 int main()
 {
-    CAIStateGroup_HoverHornetQueen a;
-    a.vfptr = 0;
-    a.m_wrapAmount = 100;
-    a.ScriptAIPriority = 0;
-    a.m_current = 30;
-    a.m_total = 50;
-    long r1 = a.GetNextCirclePoint(0);
-    if (r1 != 20) { printf("FAIL1 %ld\n", r1); return 1; }
-
-    CAIStateGroup_HoverHornetQueen b;
-    b.vfptr = 0;
-    b.m_wrapAmount = 100;
-    b.ScriptAIPriority = 0;
-    b.m_current = 90;
-    b.m_total = 50;
-    long r2 = b.GetNextCirclePoint(0);
-    if (r2 != 60) { printf("FAIL2 %ld\n", r2); return 1; }
-
+    CHECK(Q(8, 0, 2, 5)->OldestIndex() == 3); CHECK(Q(8, 0, 5, 5)->OldestIndex() == 0); CHECK(Q(8, 0, 6, 5)->OldestIndex() == 7); CHECK(Q(10, 0, 6, 1)->OldestIndex() == 5);
+    if (g_bad) { printf("00c48f20_TEST FAIL\n"); return 1; }
     printf("HOVERHORNET_OK\n");
     return 0;
 }

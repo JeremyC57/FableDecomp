@@ -1,0 +1,6 @@
+# leaf ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??4SThemeRequest@@QAEAAU0@ABU0@@Z
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1511
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z

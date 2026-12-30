@@ -4,6 +4,8 @@
 // block and is produced by the parent's translation unit, included below (no code of its own).
 // Parent evidence: retail FuncInfo 0x013702A4 lists 0x01215DBB in its unwind map; its __ehhandler thunk
 // 0x01215DCE (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C4B270.
+// Leaf: ??1PKCBufferedReader@@QAE@XZ
+// Flags: /O2 /Oy /W3 /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215DBB, oracle length 11 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0xb) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).

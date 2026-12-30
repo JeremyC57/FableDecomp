@@ -2102,7 +2102,7 @@ va	section	kind	evidence
 0x0128EE8C	.rdata	vftable	RTTI .?AVCCreatureAction_MidAttackFacing@@
 0x0128EFD4	.rdata	vftable	RTTI .?AVCCreatureAction_MidAttack360@@
 0x0128F590	.rdata	vftable	RTTI .?AVCModeSitChairStudious@NCreatureMode@@
-0x0128F604	.rdata	bound	_kPi (witness 00c0b4c0)
+0x0128F604	.rdata	bound	__real@40490fdb (witness 00c0b4c0)
 0x0128F608	.rdata	bound	?g_TwoPi@@3MB (witness 00b314e0)
 0x0128F624	.rdata	vftable	RTTI .?AVCCreatureAction_DeclarePlayerACriminal@@
 0x0128F74C	.rdata	vftable	RTTI .?AVCCreatureAction_OrderSecuritySweep@@
@@ -2865,7 +2865,7 @@ va	section	kind	evidence
 0x012B1D44	.rdata	bound	??_7?$PKCTRItemAdapter@VCStreamSoundBank@@@@6B@ (witness 00c0a3b0)
 0x012B1E24	.rdata	bound	??_7CSoundSystem@@6B@ (witness 00c09380)
 0x012B1E84	.rdata	bound	??_7CAudioParamBlock@@6B@ (witness 00c0a9a0)
-0x012B1EB8	.rdata	bound	_kMinusPi (witness 00c0b4c0)
+0x012B1EB8	.rdata	bound	__real@c0490fdb (witness 00c0b4c0)
 0x012B221C	.rdata	bound	??_7CBank@LHA@@6B@ (witness 00c0e580)
 0x012B2238	.rdata	bound	??_7CDriverVisitor@@6B@ (witness 00c0f000)
 0x012B2240	.rdata	bound	??_7CFindDriverByIndex@@6B@ (witness 00c0ea70)
@@ -3122,11 +3122,11 @@ va	section	kind	evidence
 0x012B7F88	.rdata	bound	??_7CAmbientTriggerList@@6B@ (witness 00c47340)
 0x012B7FD0	.rdata	bound	??_7CAmbientChannelList@@6B@ (witness 00c47db0)
 0x012B8024	.rdata	bound	??_7?$PKCStaticQueue@USDecoderMessage@@@@6B@ (witness 00c48f80)
-0x012B8034	.rdata	bound	??_7CScriptDefinitionManager_00c48220@@6B@ (witness 00c48220)
+0x012B8034	.rdata	bound	??_7CASyncDecoderWorker@@6B@ (witness 00c485e0)
 0x012B80AC	.rdata	bound	??_7CFrameStreamer@@6B@ (witness 00c493e0)
 0x012B80C8	.rdata	bound	??_7?$PKCStaticQueue@PAVCCodaFrame@@@@6B@ (witness 00c49af0)
 0x012B8138	.rdata	bound	??_7CCodaFrameStreamer@@6B@ (witness 00c49650)
-0x012B8364	.rdata	bound	??_7?$PKCStaticQueue@USReadRequest@@@@6B@ (witness 00c4bb00)
+0x012B8364	.rdata	bound	??_7?$PKCStaticQueue@K@@6B@ (witness 00c4be80)
 0x012B8458	.rdata	bound	??_7PKCBufferedReader@@6B@ (witness 00c4b300)
 0x012B8778	.rdata	bound	??_7CCodaObject@@6B@ (witness 00c4cf40)
 0x012B87F4	.rdata	bound	??_7CCodaEAX@@6B@ (witness 00c4e2a0)

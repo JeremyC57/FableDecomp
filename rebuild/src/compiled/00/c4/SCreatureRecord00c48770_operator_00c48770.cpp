@@ -1,29 +1,14 @@
-// SCreatureRecord_00c48770::operator=(const SCreatureRecord_00c48770&) -- member-wise copy of a 0x1c-byte record: a long, a 12-byte triple at +4 (its implicit assignment inlined), an intelligent pointer at +0x10 (out of line), a trailing long
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C48770, length 57 bytes.
-// Callees: CIntelligentPointer<CThingCreatureBase>::operator= @ 0x00C16900 (on +0x10, the other's +0x10 by reference). Shape: the other stays in edi, `this` in
-// esi; the triple is copied with `lea ecx,[edi+4]` / `lea edx,[esi+4]` (the member's implicit operator= with `this` in edx), then the pointer member out of line,
-// the trailing long, and `this` is returned. The chunk label "CEnginePrimitive2DText::operator=" is propagated; the record is named by address.
-struct CIntelligentPointer_00c48770 {
-    void* m_pItem;
-    void* m_pLink;
-    CIntelligentPointer_00c48770& operator=(const CIntelligentPointer_00c48770& other);   // 0x00C16900
-};
-
-struct STriple_00c48770 { long m_x, m_y, m_z; };
-
-struct SCreatureRecord_00c48770 {
-    long                         m_a;              // +0x00
-    STriple_00c48770             m_position;       // +0x04
-    CIntelligentPointer_00c48770 m_creature;       // +0x10
-    long                         m_b;              // +0x18
-    SCreatureRecord_00c48770& operator=(const SCreatureRecord_00c48770& other);
-};
-
-SCreatureRecord_00c48770& SCreatureRecord_00c48770::operator=(const SCreatureRecord_00c48770& other)
+// Leaf: ??0SOpenArgs@@QAE@ABU0@@Z
+// SOpenArgs::SOpenArgs(const SOpenArgs&) -- written by the compiler: four words copied, the name by PKCWideString's copy constructor 0x00C16900 (call at 0x00C48799).
+//   A copy constructor and not operator=: 0x00C16900 writes 0 to both words of its object before it reads anything, under an exception frame, so its object is raw storage; the
+//   assignment of the name is 0x00C16950, which SDecoderMessage::operator= 0x00C49100 calls. The only call, 0x00C48ED2 in Pop, passes the hidden return slot + 4.
+// Naming (R1, 2026-12-24): the self was ??4SCreatureRecord_00c48770@@QAEAAU0@ABU0@@Z.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C48770, length 59 bytes.
+#include "libpk/CASyncDecoder.h"
+#include <new>
+namespace {
+void CopyArgs(void* where, const SOpenArgs& other)   // Fidelity: scaffolding, not retail; its use makes the compiler write the implicit copy constructor
 {
-    m_a = other.m_a;
-    m_position = other.m_position;
-    m_creature = other.m_creature;
-    m_b = other.m_b;
-    return *this;
+    new (where) SOpenArgs(other);
+}
 }

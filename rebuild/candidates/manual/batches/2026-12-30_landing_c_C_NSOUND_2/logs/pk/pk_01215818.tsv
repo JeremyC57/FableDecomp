@@ -1,0 +1,9 @@
+# leaf ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c47ea0	c	pickany	8	8	n	n	??1SOpenArgs@@QAE@XZ
+EQ	EQ	00c48740	b	pickany	8	8	n	n	??1SDecoderMessage@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L745
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L746
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L747
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ

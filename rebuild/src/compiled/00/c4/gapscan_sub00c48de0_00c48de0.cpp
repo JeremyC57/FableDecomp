@@ -1,16 +1,8 @@
-// Leaf: ?GetIntMember_00c48de0@T@@QAEHXZ
-// Name: GetIntMember_00c48de0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// Member getter at this+0xc. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0xc];
-    int field;
-    int GetIntMember_00c48de0();
-};
-#pragma pack(pop)
-int T::GetIntMember_00c48de0() { return this->field; }
+// PKCStaticQueue<SDecoderMessage>::GetCount() -- slot 2: the number of queued items.
+// Leaf: ?GetCount@?$PKCStaticQueue@USDecoderMessage@@@@UAEKXZ
+// Class: PKCStaticQueue<SDecoderMessage> of libpk/PKCStaticQueue.h, table 0x012B8024; descriptive (no PDB covers libpk).
+#define FABLE_RETAIL_PKCSTATICQUEUE_BODIES
+#include "libpk/PKCStaticQueue.h"
+struct SDecoderMessage;
+
+template unsigned long PKCStaticQueue<SDecoderMessage>::GetCount();

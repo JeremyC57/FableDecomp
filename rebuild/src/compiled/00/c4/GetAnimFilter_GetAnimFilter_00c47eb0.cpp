@@ -1,3 +1,9 @@
-struct S00c47eb0;
-struct C00c47eb0 { char pad[0x4]; char sub; void* M(); };
-void* C00c47eb0::M(){ return &this->sub; }
+// SDecoderMessage::OpenArgs: the arguments of one kind of message. Descriptive.
+// Leaf: ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47EB0.
+#include "libpk/CASyncDecoder.h"
+
+SOpenArgs& SDecoderMessage::OpenArgs()
+{
+    return m_open;
+}

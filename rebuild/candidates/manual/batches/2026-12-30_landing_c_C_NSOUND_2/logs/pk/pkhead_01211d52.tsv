@@ -1,0 +1,4 @@
+# leaf ??0PKCWideString@@QAE@ABV0@@Z  source_a=yes  EH funclet slice
+EQ	EQ	00c167b0	b	pickany	16	16	n	n	??0?$PKCAutoDeleteArray@G@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L343
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCWideString@@QAE@ABV0@@Z

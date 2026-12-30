@@ -1,0 +1,5 @@
+# leaf ??0SOpenArgs@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0PKCBufferedReaderParams@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0PKCWideString@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	28	-	n	n	?MakeArgs@?A0x4ee2d91b@@YAXPAX@Z

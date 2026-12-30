@@ -3,9 +3,9 @@
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C38D60, 972 bytes (padded to 976), thiscall `ret 0Ch`, EH frame (state 0 around the
 //   streamer's constructor, 1 / 2 around the two assert strings), 7-entry jump table 0x00C39110 (0 and 6 share the exit).
-// Identity: libpk .\CInstance.cpp (assert file string 0x012B542C, lines 0xCA / 0xCB). The only caller 0x00C2D490 binds
-//   ?Update@CInstance@@QAEXJJJ@Z; the counts are unsigned (`prime > frames` is `cmp ; jbe`, the prime loop counts down with
-//   `dec ; jne`, frames / samples go to the ctor's unsigned slots: NAME_FIXES). The class and its channels are the shared
+// Identity: libpk .\CInstance.cpp (assert file string 0x012B542C, lines 0xCA / 0xCB). The only caller is
+//   CInstanceManager::Update 0x00C2D490; the counts are unsigned (`prime > frames` is `cmp ; jbe`, the prime loop counts down with
+//   `dec ; jne`, frames / samples go to the ctor's unsigned parameters). The class and its channels are the shared
 //   ones of libpk/CInstance.h, as in the destructor 0x00C38B20. The manifest label "CTCActivationReceptorBase_HandleStateTransition"
 //   is propagated and wrong.
 // Callees: the message counts of the five mailboxes, 0x00C393F0 (final, +0xC), 0x00C395B0 (format, +0x40), 0x00C39770 (frame, +0x74), 0x00C39930
@@ -114,9 +114,9 @@ void CInstance::Update(unsigned long frames, unsigned long samples, unsigned lon
                 m_pFrameStreamer = 0;
             }
             m_state = 0;
-            m_param1 = -1;
-            m_param2 = -1;
             m_position = -1;
+            m_loopCount = -1;
+            m_length = -1;
             return;
         case 5:
             if (!m_entry.GetCount())

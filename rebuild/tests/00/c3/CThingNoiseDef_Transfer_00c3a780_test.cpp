@@ -42,6 +42,9 @@ CInstanceStartMailbox::CInstanceStartMailbox(CMessageQueue* queue, long maximum)
 CInstanceStartChannel::~CInstanceStartChannel() { }
 CASyncDecoder::CASyncDecoder() { }
 CASyncDecoder::~CASyncDecoder() { }
+extern "C" void __cdecl Unused() { ++g_fails; }                 // the thread's work, a member of the decoder: neither runs in this test
+#pragma comment(linker, "/alternatename:??0CASyncDecoderWorker@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1CASyncDecoderWorker@@QAE@XZ=_Unused")
 CInterpolatedFloat::CInterpolatedFloat(float, float) { }
 CInterpolatedFloat::~CInterpolatedFloat() { }
 

@@ -1,0 +1,10 @@
+# leaf ?Run@CASyncDecoder@@UAEXXZ  source_a=yes  EH funclet slice
+EQ	EQ	00c47ea0	c	pickany	8	8	n	n	??1SOpenArgs@@QAE@XZ
+EQ	EQ	00c48740	a,b	pickany	8	8	y	y	??1SDecoderMessage@@QAE@XZ
+EQ	EQ	00c48750	b,c	pickany	30	30	n	n	??_GCPKDecompressedStream@@QAEPAXI@Z
+EQ	EQ	00c48770	b,c	pickany	59	59	n	n	??0SOpenArgs@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1265
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1266
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1267
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L1268
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Run@CASyncDecoder@@UAEXXZ

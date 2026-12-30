@@ -1,0 +1,6 @@
+# leaf ??0CASyncDecoderWorker@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	??1?$PKCMailbox@USDecoderMessage@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L598
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1?$PKCMailbox@USDecoderMessage@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L614
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CASyncDecoderWorker@@QAE@XZ

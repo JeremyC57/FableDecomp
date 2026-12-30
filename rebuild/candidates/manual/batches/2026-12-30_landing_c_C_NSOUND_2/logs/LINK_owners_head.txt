@@ -1,0 +1,84 @@
+rc=145 LNK2005/LNK1169 lines=83
+00c162c0.obj : error LNK2005: "public: virtual __thiscall CSoundPlayer::~CSoundPlayer(void)" (??1CSoundPlayer@@UAE@XZ) already defined in 00c16130.obj
+00c3a700.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+00c3a720.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+00c3a740.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+00c3a760.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+00c3a780.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+00c3a7d0.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj
+00c45940.obj : error LNK2005: "float __stdcall WrapAngle(float)" (?WrapAngle@@YGMM@Z) already defined in 00c0b4c0.obj
+0121162e.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+01211639.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+01211647.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+01211652.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+0121165d.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+01211668.obj : error LNK2005: "public: __thiscall CSoundEventManager::CSoundEventManager(struct CSoundSystem *,long,long,long,float,float,struct CSteeringWorldEntry *)" (??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z) already defined in 00c11d00.obj
+01211bf4.obj : error LNK2005: "public: void __thiscall CSoundPlayer::UpdateGain(void)" (?UpdateGain@CSoundPlayer@@QAEXXZ) already defined in 00c15b90.obj
+01211c2a.obj : error LNK2005: "public: virtual void __thiscall CSoundPlayer::Stop(unsigned int)" (?Stop@CSoundPlayer@@UAEXI@Z) already defined in 00c15cd0.obj
+01211c72.obj : error LNK2005: "public: __thiscall CSoundPlayer::CSoundPlayer(struct CSoundSystem *,class LHA::CInitialiseMusicOptions const &,long)" (??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z) already defined in 00c16050.obj
+01211c7a.obj : error LNK2005: "public: __thiscall CSoundPlayer::CSoundPlayer(struct CSoundSystem *,class LHA::CInitialiseMusicOptions const &,long)" (??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z) already defined in 00c16050.obj
+01211c8f.obj : error LNK2005: "public: virtual __thiscall CSoundPlayer::~CSoundPlayer(void)" (??1CSoundPlayer@@UAE@XZ) already defined in 00c16130.obj
+01211ca1.obj : error LNK2005: "public: virtual void __thiscall CSoundPlayer::Play(unsigned short const *,class LHA::CMusicPlayOptions const &)" (?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z) already defined in 00c161a0.obj
+01211ca9.obj : error LNK2005: "public: virtual void __thiscall CSoundPlayer::Play(unsigned short const *,class LHA::CMusicPlayOptions const &)" (?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z) already defined in 00c161a0.obj
+01211d00.obj : error LNK2005: "public: void __thiscall CAutoDeleteArray_00c169d0::Resize(unsigned long)" (?Resize@CAutoDeleteArray_00c169d0@@QAEXK@Z) already defined in 00c169d0.obj
+01211d20.obj : error LNK2005: "public: unsigned short * __thiscall CAutoDeleteArray_00c16b10::At(unsigned long)" (?At@CAutoDeleteArray_00c16b10@@QAEPAGK@Z) already defined in 00c16b10.obj
+01211d40.obj : error LNK2005: "public: __thiscall CIntelligentPointer_00c168b0::CIntelligentPointer_00c168b0(class CThing *)" (??0CIntelligentPointer_00c168b0@@QAE@PAVCThing@@@Z) already defined in 00c168b0.obj
+01211d52.obj : error LNK2005: "public: __thiscall PKCWideString::PKCWideString(class PKCWideString const &)" (??0PKCWideString@@QAE@ABV0@@Z) already defined in 00c16900.obj
+01213262.obj : error LNK2005: "public: __thiscall CTimerHost::CTimerHost(float,long,struct PKCTimerTarget *,struct SThreadParams_00c355e0 const *)" (??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUSThreadParams_00c355e0@@@Z) already defined in 00c25b10.obj
+0121326d.obj : error LNK2005: "public: __thiscall CTimerHost::CTimerHost(float,long,struct PKCTimerTarget *,struct SThreadParams_00c355e0 const *)" (??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUSThreadParams_00c355e0@@@Z) already defined in 00c25b10.obj
+01213ac0.obj : error LNK2005: "public: __thiscall CInstanceManager::CInstanceManager(class PKCFileManager *,struct SBufferedReaderSegment const &,unsigned long,unsigned long,unsigned long,float)" (??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z) already defined in 00c2d2f0.obj
+01213ad9.obj : error LNK2005: "public: __thiscall CInstanceManager::CInstanceManager(class PKCFileManager *,struct SBufferedReaderSegment const &,unsigned long,unsigned long,unsigned long,float)" (??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z) already defined in 00c2d2f0.obj
+01213af1.obj : error LNK2005: "public: __thiscall CInstanceManager::~CInstanceManager(void)" (??1CInstanceManager@@QAE@XZ) already defined in 00c2d3b0.obj
+01213b0a.obj : error LNK2005: "public: __thiscall CInstanceManager::~CInstanceManager(void)" (??1CInstanceManager@@QAE@XZ) already defined in 00c2d3b0.obj
+01213b22.obj : error LNK2005: "public: void __thiscall CInstanceManager::Assign(float,struct SThemeRequest const *)" (?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z) already defined in 00c2d5e0.obj
+012143c0.obj : error LNK2005: "public: __thiscall CInputObject_00c48290::~CInputObject_00c48290(void)" (??1CInputObject_00c48290@@QAE@XZ) already defined in 00c354a0.obj
+012143d5.obj : error LNK2005: "public: long __thiscall CThreadHost_00c35510::ProcessThreadManager(struct CThreadManager_00c35510 *)" (?ProcessThreadManager@CThreadHost_00c35510@@QAEJPAUCThreadManager_00c35510@@@Z) already defined in 00c35510.obj
+012143e7.obj : error LNK2005: "public: __thiscall CWorkerThread_00c355e0::CWorkerThread_00c355e0(void *,struct SThreadParams_00c355e0 const *)" (??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z) already defined in 00c355e0.obj
+012143f2.obj : error LNK2005: "public: __thiscall CWorkerThread_00c355e0::CWorkerThread_00c355e0(void *,struct SThreadParams_00c355e0 const *)" (??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z) already defined in 00c355e0.obj
+01214a4a.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a52.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a5d.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a68.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a76.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a84.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214a92.obj : error LNK2005: "public: __thiscall CInstance::~CInstance(void)" (??1CInstance@@QAE@XZ) already defined in 00c38b20.obj
+01214aaa.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214ab5.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214abd.obj : error LNK2005: "public: void __thiscall CInstance::Update(unsigned long,unsigned long,unsigned long)" (?Update@CInstance@@QAEXKKK@Z) already defined in 00c38d60.obj
+01214acf.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+01214ad7.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+01214ae2.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+01214aed.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+01214afb.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+01214b09.obj : error LNK2005: "public: __thiscall CInstance::CInstance(void)" (??0CInstance@@QAE@XZ) already defined in 00c39130.obj
+012157f0.obj : error LNK2005: "public: __thiscall CScriptEntry_00c48800::CScriptEntry_00c48800(void *,void *)" (??0CScriptEntry_00c48800@@QAE@PAX0@Z) already defined in 00c48800.obj
+01215810.obj : error LNK2005: "public: struct CMessage_00c48860 __thiscall CMailbox_00c48860::Take(void)" (?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ) already defined in 00c48860.obj
+01215818.obj : error LNK2005: "public: struct CMessage_00c48860 __thiscall CMailbox_00c48860::Take(void)" (?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ) already defined in 00c48860.obj
+01215820.obj : error LNK2005: "public: struct CMessage_00c48860 __thiscall CMailbox_00c48860::Take(void)" (?Take@CMailbox_00c48860@@QAE?AUCMessage_00c48860@@XZ) already defined in 00c48860.obj
+01215850.obj : error LNK2005: "public: long __thiscall CDecoderRequestMailbox::ProcessMessage(void *)" (?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z) already defined in 00c48960.obj
+01215910.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01215918.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01215920.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+0121592b.obj : error LNK2005: "public: virtual void __thiscall CASyncDecoder::Run(void)" (?Run@CASyncDecoder@@UAEXXZ) already defined in 00c47f10.obj
+01215943.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager_00c48220::~CScriptDefinitionManager_00c48220(void)" (??1CScriptDefinitionManager_00c48220@@QAE@XZ) already defined in 00c48220.obj
+0121594e.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager_00c48220::~CScriptDefinitionManager_00c48220(void)" (??1CScriptDefinitionManager_00c48220@@QAE@XZ) already defined in 00c48220.obj
+01215960.obj : error LNK2005: "public: __thiscall CASyncDecoder::~CASyncDecoder(void)" (??1CASyncDecoder@@QAE@XZ) already defined in 00c48290.obj
+01215972.obj : error LNK2005: "public: void __thiscall CAIStateGroup_BirdFlyToFood_00c48300::Update(struct SQuad_00c48300)" (?Update@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXUSQuad_00c48300@@@Z) already defined in 00c48300.obj
+01215984.obj : error LNK2005: "public: void __thiscall CAIStateGroup_BirdFlyToFood_00c483a0::Update(struct SPair_00c483a0)" (?Update@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXUSPair_00c483a0@@@Z) already defined in 00c483a0.obj
+01215996.obj : error LNK2005: "public: void __thiscall CAIStateGroup_BirdFlyToFood_00c48430::Update(void *)" (?Update@CAIStateGroup_BirdFlyToFood_00c48430@@QAEXPAX@Z) already defined in 00c48430.obj
+012159a8.obj : error LNK2005: "public: void __thiscall CAIStateGroup_BirdFlyToFood_00c484b0::Update(void *,void *,struct C3DVector_00c484b0 const *,void *)" (?Update@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAX0PBUC3DVector_00c484b0@@0@Z) already defined in 00c484b0.obj
+012159ba.obj : error LNK2005: "public: void __thiscall CAIStateGroup_BirdFlyToFood_00c48560::Update(void *)" (?Update@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAX@Z) already defined in 00c48560.obj
+012159cc.obj : error LNK2005: "public: __thiscall CScriptDefinitionManager_00c485e0::CScriptDefinitionManager_00c485e0(void)" (??0CScriptDefinitionManager_00c485e0@@QAE@XZ) already defined in 00c485e0.obj
+012159e1.obj : error LNK2005: "public: __thiscall CASyncDecoder::CASyncDecoder(void)" (??0CASyncDecoder@@QAE@XZ) already defined in 00c48640.obj
+012159e9.obj : error LNK2005: "public: __thiscall CASyncDecoder::CASyncDecoder(void)" (??0CASyncDecoder@@QAE@XZ) already defined in 00c48640.obj
+012159f4.obj : error LNK2005: "public: __thiscall CASyncDecoder::CASyncDecoder(void)" (??0CASyncDecoder@@QAE@XZ) already defined in 00c48640.obj
+01215db0.obj : error LNK2005: "public: __thiscall PKCBufferedReader::~PKCBufferedReader(void)" (??1PKCBufferedReader@@QAE@XZ) already defined in 00c4b270.obj
+01215dbb.obj : error LNK2005: "public: __thiscall PKCBufferedReader::~PKCBufferedReader(void)" (??1PKCBufferedReader@@QAE@XZ) already defined in 00c4b270.obj
+01215dc6.obj : error LNK2005: "public: __thiscall PKCBufferedReader::~PKCBufferedReader(void)" (??1PKCBufferedReader@@QAE@XZ) already defined in 00c4b270.obj
+01215dd8.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215de3.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215dee.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215df6.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215dfe.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+01215e06.obj : error LNK2005: "public: __thiscall PKCBufferedReader::PKCBufferedReader(void *,struct SStreamSegment const &)" (??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z) already defined in 00c4b300.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NSOUND_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

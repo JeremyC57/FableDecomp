@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L465 in HEAD, $L459 in new, at section 1 (.text$x) +0x16
+LEAFEQ_EH map line used: ??1?$PKCStaticQueue@USReadRequest@@@@QAE@XZ -> ??1?$PKCStaticQueue@K@@QAE@XZ
+LEAFEQ_EH map line used: ??1PKCBufferedReader@@QAE@XZ -> ??1PKCBufferedReader@@QAE@XZ
+LEAFEQ_EH map line used: __ehhandler$??1PKCBufferedReader@@QAE@XZ -> __ehhandler$??1PKCBufferedReader@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 137 bytes, 2 tied and 0 named sections, 92 bytes, 20 relocations, 3 map lines used)

@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L482 in HEAD, $L762 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CUnprovenDecoderRecord_00C48770@@QAE@ABU0@@Z -> ??0SOpenArgs@@QAE@ABU0@@Z
+LEAFEQ_EH map line used: ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ -> ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+LEAFEQ_EH map line used: __ehhandler$?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ -> __ehhandler$?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 5 in new
+LEAFEQ PASS (--eh: leaf 288 bytes, 2 tied and 0 named sections, 54 bytes, 26 relocations, 3 map lines used)

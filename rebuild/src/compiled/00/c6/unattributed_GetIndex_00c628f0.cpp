@@ -1,7 +1,7 @@
 // CPKDecompressedStream::GetChannels() -- the channel count that the decoder gives (its slot 5), -1 without a decoder
 // Leaf: ?GetChannels@CPKDecompressedStream@@QAEJXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C628F0, 19 bytes.
-// Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoder::Run 0x00C47F10 uses.
+// Name: descriptive (libpk has no PDB or RTTI), the one its caller CASyncDecoderWorker::Run 0x00C47F10 uses.
 #include "libpk/CPKDecompressedStream.h"
 
 long CPKDecompressedStream::GetChannels()

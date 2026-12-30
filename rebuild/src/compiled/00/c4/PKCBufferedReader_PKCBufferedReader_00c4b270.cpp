@@ -7,7 +7,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4B270, 137 bytes, thiscall, plain `ret`.
 // Identity (sweep1, 2026-10-25; FINDINGS chunk 445 "0xC4B270 CTeleportDataOwner dtor = ~CStreamReader"):
 //   - the constructor 0x00C4B300 stores the same vtable 0x012B8458 and builds the same members (the request queue
-//     PKCStaticQueue<SReadRequest>(count) 0x00C4BE80 at +0x34, the read signal 0x00C4BC20(&queue, count) at +0x48, zeroes +4,
+//     PKCStaticQueue<unsigned long>(count) 0x00C4BE80 at +0x34, the read signal 0x00C4BC20(&queue, count) at +0x48, zeroes +4,
 //     +0x1c and +0x68); its "buffer count" error message names the source file `.\PKCBufferedReader.cpp` (0x012B8200), as
 //     the landed seek 0x00C4AA40 does; agent445 called the class CStreamReader, the file string gives libpk's name;
 //   - the callers are COggVorbisStream's destructor 0x00C885C0 (the reader member at +4, renamed this pass) and the
@@ -25,15 +25,13 @@
 
 #include "libpk/PKCStaticQueue.h"                      // the read request queue, 0x14 bytes, vtable 0x012B8364
 
-struct SReadRequest { unsigned long m_id; };            // one word: the request id (the landed 0x00C4BB00)
-
 struct SStreamSegment;
 
 class PKCBufferedReader {                               // vtable 0x012B8458, 0x70 bytes
 public:
     PKCBufferedReader(void* source, const SStreamSegment& segment);   // 0x00C4B300
     ~PKCBufferedReader();
-    virtual void v00();                                 // slot 0: 0x00C4AB90
+    virtual void OnReadComplete(bool success, unsigned char* pRequestId);   // slot 0: 0x00C4AB90
     void ReturnBuffer(long which);                      // 0x00C4AC70
     void ReturnAllBuffers();                            // 0x00C4B010
     unsigned char*      m_pBufferMemory;                // +0x04
@@ -48,7 +46,7 @@ public:
     unsigned long       m_28;                           // +0x28
     unsigned long       m_blockCount;                   // +0x2c
     unsigned long       m_position;                     // +0x30
-    PKCStaticQueue<SReadRequest> m_requests;            // +0x34; constructor 0x00C4BE80, destructor 0x00C4BB00
+    PKCStaticQueue<unsigned long> m_requests;           // +0x34: the request ids; constructor 0x00C4BE80, destructor 0x00C4BB00
     PKCMailbox       m_signal;                       // +0x48
     unsigned long       m_outstanding;                  // +0x68 buffers handed out
     unsigned long       m_6c;                           // +0x6c

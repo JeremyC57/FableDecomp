@@ -1,12 +1,13 @@
-int __fastcall GetIntMember_00c38880(const unsigned char* self)
-// Leaf: ?GetIntMember_00c38880@@YIHPBE@Z
-// Name: GetIntMember_00c38880 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?DrawGetEnvironment@@YIHPBE@Z was a shared catalog label, also
-//   defined at 0x00C2D900, 0x00C38870, 0x00C38890, 0x00C42AC0, 0x00C4C010, 0x00C4C020. Callers resolve through the alias table: they keep their spelling (?GetInfo174@CInstance@@QBEJXZ), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+// CInstance::GetPosition() const -- the word at +0x174: the position in the stream, in frames.
+// Leaf: ?GetPosition@CInstance@@QBEJXZ
+// Name: descriptive (libpk has no PDB or RTTI; GameCODA 2.10 SDK searched: no name). The word comes with every answer to a seek or a read request (0x00C38A85, 0x00C38ADF); Run
+//   0x00C47F10 fills it from the position of the stream, 0x00C62780. CSoundPlayer::GetEngineStatus 0x00C15D50 divides it by the length and gives the quotient out as `position`,
+//   the name of LHA::CMusicSystem::GetEngineStatus in FableWin.pdb and Ego_r.pdb. Caller: CInstanceManager::GetCurrentInfo 0x00C2D420.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C38880, 7 bytes.
+#define FABLE_RETAIL_CINSTANCE_PLAYBACK
+#include "libpk/CInstance.h"
+
+long CInstance::GetPosition() const
 {
-    return *reinterpret_cast<const int*>(self + 372);
+    return m_position;
 }

@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L407 in HEAD, $L1512 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??4CName@@QAEAAU0@ABU0@@Z -> ??4PKCWideString@@QAEAAV0@ABV0@@Z
+LEAFEQ_EH map line used: ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z -> ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+LEAFEQ_EH map line used: ?FindQuietestInstance@CInstanceManager@@QAEPAUCInstance@@XZ -> ?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+LEAFEQ_EH map line used: ?IsIdle@CInstance@@QAE_NXZ -> ?IsIdle@CInstance@@QBE_NXZ
+LEAFEQ_EH map line used: ?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z -> ?UseInstance@CInstanceManager@@QAEXIPBUSThemeRequest@@@Z
+LEAFEQ_EH map line used: __ehhandler$?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z -> __ehhandler$?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 365 bytes, 2 tied and 0 named sections, 54 bytes, 31 relocations, 6 map lines used)

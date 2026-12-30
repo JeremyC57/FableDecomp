@@ -1,27 +1,23 @@
+// Behaviour test of 0x00C38A20, run on the object of the row: the decoder at +0xFC is asked to end with the reply box at +0x0C, then the state is 5
+#define ROW "00c38a20"
 #include <stdio.h>
-
-struct SubObjA { int v; };
-struct Recorder { SubObjA* lastArg; int addCalls; };
-struct SubListF2 { Recorder* rec; void Add(SubObjA* a) { rec->lastArg = a; rec->addCalls++; } };
-struct Base {
-    char      pad00[0x0c];
-    SubObjA   subA;
-    char      padA[0xf8 - 0x10];
-    int       stateF8;
-    SubListF2 listFc;
-};
-static void AddTrigger_model(Base* self) { self->listFc.Add(&self->subA); self->stateF8 = 5; }
-int main() {
-    Base b; b.subA.v = 0x1234; b.stateF8 = 0;
-    Recorder r; r.lastArg = 0; r.addCalls = 0; b.listFc.rec = &r;
-    AddTrigger_model(&b);
-    bool ok = (r.addCalls == 1) && (r.lastArg == &b.subA) && (b.stateF8 == 5);
-    Base probe;
-    unsigned long offA  = (unsigned long)((char*)&probe.subA    - (char*)&probe);
-    unsigned long offF8 = (unsigned long)((char*)&probe.stateF8 - (char*)&probe);
-    unsigned long offFc = (unsigned long)((char*)&probe.listFc  - (char*)&probe);
-    ok = ok && offA == 0x0c && offF8 == 0xf8 && offFc == 0xfc;
-    if (ok) printf("AddTrigger_PASS\n");
-    else    printf("AddTrigger_FAIL a=%d s=%d oA=%lu oF8=%lu oFc=%lu\n", r.addCalls, b.stateF8, offA, offF8, offFc);
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+struct CDecoderExitReplyMailbox; class CASyncDecoder { public: void RequestExit(CDecoderExitReplyMailbox* reply); }; class CInstance { public: void Start(); };
+static long g_raw[0x60]; static void* g_reply; void CASyncDecoder::RequestExit(CDecoderExitReplyMailbox* reply) { CHECK((char*)this == (char*)g_raw + 0xfc); CHECK(g_raw[0xf8 / 4] == 3); g_reply = reply; Step("e"); }
+int main()
+{
+    g_raw[0xf8 / 4] = 3; ((CInstance*)g_raw)->Start(); ORDER("e"); CHECK(g_reply == (char*)g_raw + 0x0c && g_raw[0xf8 / 4] == 5); g_raw[0xf8 / 4] = 0; for (int i = 0; i < 0x60; ++i) CHECK(!g_raw[i]);
+    if (g_bad) { printf("00c38a20_TEST FAIL\n"); return 1; }
+    printf("00c38a20_TEST PASS\n");
     return 0;
 }
