@@ -1,12 +1,8 @@
-// behaviour test for 0x005686C0 std::vector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>::_M_fill_insert: in-place insert with a long tail (elems_after > n), with a short tail (fill past the end, then move the tail), n == 0 no-op, and the growth path through _M_insert_overflow
+// behaviour test for 0x005686C0 std::vector<int>::_M_fill_insert: in-place insert with a long tail (elems_after > n), with a short tail (fill past the end, then move the tail), n == 0 no-op, and the growth path through _M_insert_overflow
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <stddef.h>
-class CTCHeroOnlineScoreboard {
-public:
-    enum EOnlineScoreboardActivity { ONLINE_SCOREBOARD_ACTIVITY_0 };
-};
 namespace stlp_test {
 struct __true_type { };
 static int gOverflows = 0;
@@ -76,7 +72,7 @@ public:
     }
 };
 }
-typedef CTCHeroOnlineScoreboard::EOnlineScoreboardActivity T;
+typedef int T;
 static T mk(unsigned int v) { return (T)(size_t)v; }
 static int Same(const stlp_test::vector<T>& v, const unsigned int* want, unsigned int n)
 {

@@ -1,130 +1,66 @@
-// Behaviour test for NGraphicAppearance::CTCGraphicAppearance::ClearMeshEffect (retail 0x004BFE20): model copy + stubs.
-#include <cstdio>
-#include <cstdlib>
+// Behaviour test for 0x004BFE20 NGraphicAppearance::CTCGraphicAppearance::ClearMeshEffect, linked with the row's object: the effect of the owner is erased, before that also from what the thing carries (weapons only when the effect says so); in every case the thing goes on the render list and reason 4 is set.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
 
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* p = first; while (p != last && p->type < *type) ++p; return p; }
-};
-class CThing {
-public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    int renderListAdds;
-    void AddToRenderList() { ++renderListAdds; }
-    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
-    template<class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-template <class T> struct CRetailVector {
-    T* _M_start; T* _M_finish; T* _M_end;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end(0) {}
-    ~CRetailVector() { if (_M_start) std::free(_M_start); }
-    T* begin() const { return _M_start; }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    T& operator[](unsigned int n) const { return *(begin() + n); }
-    void push_back(T v) { if (!_M_start) { _M_start = _M_finish = (T*)std::malloc(sizeof(T) * 8); _M_end = _M_start + 8; } *_M_finish++ = v; }
-};
-class CTCCarrying { public:
-    CThing* things[4]; int count;
-    void GetAllCarriedThings(CRetailVector<CThing*>& out) const { for (int i = 0; i < count; ++i) out.push_back(things[i]); }
-};
-
-namespace NGraphicAppearance {
-class CTCGraphicAppearance { public:
-    struct CMeshEffectPriorityEntry { bool EffectsCarriedItems; bool EffectsWeapons; };
-    struct SNode { void* first; CMeshEffectPriorityEntry second; bool erased; };
-    struct CMeshEffectMap {
-        SNode* _M_header;          // sentinel
-        SNode* nodes; int count;
-        struct iterator {
-            SNode* _M_node;
-            iterator(SNode* node) : _M_node(node) { }
-            iterator(const iterator& other) : _M_node(other._M_node) { }
-            SNode* operator->() const { return _M_node; }
-            bool operator!=(const iterator& other) const { return _M_node != other._M_node; }
-        };
-        iterator end() { return iterator(_M_header); }
-        iterator find(void* const& key)
-        {
-            for (int i = 0; i < count; ++i) if (!nodes[i].erased && nodes[i].first == key) return iterator(&nodes[i]);
-            return iterator(_M_header);
-        }
-        void erase(iterator position) { position._M_node->erased = true; }
-    };
-    CThing*        ParentThing;
-    CMeshEffectMap MeshEffects;
-    unsigned char  UpdatePrimitiveReasons;
-    void ClearMeshEffect(void* owner);
-};
-
-void CTCGraphicAppearance::ClearMeshEffect(void* owner)
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+struct SNode { long Colour; SNode* Parent; SNode* Left; SNode* Right; void* Key; struct SEffect* Effect; long Priority; char EffectsCarriedItems, EffectsWeapons, Pad[2]; };      // 0x20 bytes
+struct SEffect { void** Table; long Count; };
+struct STree { SNode* Header; unsigned int Count; };
+struct SRow { long Type; void* TC; };
+struct SThing { char Head[0x20]; unsigned long Bits[5]; char Middle[0x10]; SRow* First; SRow* Last; SRow* End; SRow Row[2]; };      // the bits of the TCs +0x20, their table +0x44
+struct SAppearance { void* Table; SThing* ParentThing; long A; STree Effects; char Middle[0x44]; unsigned char Reasons; };          // +0x04, +0x0c, +0x58
+struct SThings { SThing** Start; SThing** Finish; SThing** End; };
+static int g_carrying, g_carried; static SThing g_thing[6]; static SThing* g_things[6]; static SAppearance g_look[6]; static SNode g_header[6], g_node[6];
+static void Set(SThing& t, SAppearance& a, SNode& header, SNode& node, void* key)
 {
-    CMeshEffectMap::iterator it = MeshEffects.find(owner);
-    if (it != MeshEffects.end()) {
-        CTCCarrying* carrying;
-        if (it->second.EffectsCarriedItems && ParentThing->GetInterface(&carrying, 0x46)) {
-            CRetailVector<CThing*> carried;
-            carrying->GetAllCarriedThings(carried);
-            for (unsigned int i = 0; i < carried.size(); ++i) {
-                CThing* thing = carried[i];
-                CTCGraphicAppearance* appearance;
-                if ((it->second.EffectsWeapons || !thing->HasTC(0x48)) && thing->GetInterface(&appearance, 0x5b))
-                    appearance->ClearMeshEffect(owner);
-            }
-        }
-        MeshEffects.erase(it);
-    }
-    ParentThing->AddToRenderList();
-    UpdatePrimitiveReasons |= 4;
+    memset(&t, 0, sizeof t); memset(&a, 0, sizeof a); memset(&header, 0, sizeof header); memset(&node, 0, sizeof node);
+    t.Bits[2] = 1u << (0x5b - 64); t.Row[1].Type = 0x5b; t.Row[1].TC = &a; t.Row[0].Type = 1; t.First = t.Row; t.Last = t.End = t.Row + 2;
+    a.ParentThing = &t; a.Effects.Header = &header; a.Effects.Count = 1; a.Reasons = 0x11; header.Parent = header.Left = header.Right = &node; node.Parent = &header; node.Key = key;
 }
-}
-
-static void Init(CThing& t) { for (int i = 0; i < 9; ++i) t.m_presentBits[i] = 0; t.m_interfaces.first = t.m_interfaces.last = 0; t.renderListAdds = 0; }
+extern "C" void __cdecl free(void* p) { if (p) LOG('F', p, 0, 0); }       // records only: nothing is given back, nothing freed is read
+extern "C" void __fastcall GetAllCarried(void* self, void*, SThings* to) { LOG('G', self, to->Start, to->Finish); if (g_carried) { to->Start = g_things; to->Finish = to->End = g_things + g_carried; } }
+#pragma NAME("?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z", "@GetAllCarried@12")
+extern "C" void __fastcall Erase(STree* self, void*, SNode* place) { LOG('E', self, place, 0); }
+#pragma NAME("?erase@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Nonconst_traits@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@2@@Z", "@Erase@12")
+extern "C" void __fastcall AddToRenderList(SThing* self) { LOG('A', self, 0, 0); }
+#pragma NAME("?AddToRenderList@CThing@@QAEXXZ", "@AddToRenderList@4")
+extern "C" void __fastcall ClearMeshEffect(SAppearance* self, void*, void* owner);
+#pragma NAME("@ClearMeshEffect@12", "?ClearMeshEffect@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAX@Z")
 
 int main()
 {
-    int fail = 0;
-    typedef NGraphicAppearance::CTCGraphicAppearance GA;
-    int keyA = 0, keyB = 0;
-    CThing hero, sword, hat;
-    Init(hero); Init(sword); Init(hat);
-    GA::SNode sentinel = { 0, { false, false }, false };
-    GA::SNode heroNodes[2] = { { &keyA, { true, false }, false }, { &keyB, { false, false }, false } };
-    GA::SNode swordNodes[1] = { { &keyA, { false, false }, false } };
-    GA::SNode hatNodes[1] = { { &keyA, { false, false }, false } };
-    GA gHero, gSword, gHat;
-    gHero.ParentThing = &hero; gHero.MeshEffects._M_header = &sentinel; gHero.MeshEffects.nodes = heroNodes; gHero.MeshEffects.count = 2; gHero.UpdatePrimitiveReasons = 0;
-    gSword.ParentThing = &sword; gSword.MeshEffects._M_header = &sentinel; gSword.MeshEffects.nodes = swordNodes; gSword.MeshEffects.count = 1; gSword.UpdatePrimitiveReasons = 0;
-    gHat.ParentThing = &hat; gHat.MeshEffects._M_header = &sentinel; gHat.MeshEffects.nodes = hatNodes; gHat.MeshEffects.count = 1; gHat.UpdatePrimitiveReasons = 0;
-    CTCCarrying carrying = { { &sword, &hat, 0, 0 }, 2 };
-    CInterfaceMap::SEntry heroE[1] = { { 0x46, (CTCBase*)&carrying } };
-    hero.m_presentBits[2] = 1UL << 6; hero.m_interfaces.first = heroE; hero.m_interfaces.last = heroE + 1;
-    CInterfaceMap::SEntry swordE[2] = { { 0x48, 0 }, { 0x5b, (CTCBase*)&gSword } };
-    sword.m_presentBits[2] = (1UL << 8) | (1UL << 27); sword.m_interfaces.first = swordE; sword.m_interfaces.last = swordE + 2;
-    CInterfaceMap::SEntry hatE[1] = { { 0x5b, (CTCBase*)&gHat } };
-    hat.m_presentBits[2] = 1UL << 27; hat.m_interfaces.first = hatE; hat.m_interfaces.last = hatE + 1;
-
-    gHero.ClearMeshEffect(&keyA);        // carried items affected, weapons not
-    if (!heroNodes[0].erased || heroNodes[1].erased || !hatNodes[0].erased || swordNodes[0].erased) fail = 1;
-    if (hero.renderListAdds != 1 || hat.renderListAdds != 1 || sword.renderListAdds != 0 || !(gHero.UpdatePrimitiveReasons & 4)) fail = 2;
-    gHero.ClearMeshEffect(&keyB);        // not spread to carried things
-    if (!heroNodes[1].erased || hero.renderListAdds != 2 || hat.renderListAdds != 1) fail = 3;
-    gHero.ClearMeshEffect(&keyB);        // already gone: only the re-render
-    if (hero.renderListAdds != 3) fail = 4;
-    if (fail) { std::printf("004bfe20_TEST FAIL\n"); return 1; }
-    std::printf("004bfe20_TEST PASS\n");
+    int owner, stranger;
+    for (int mode = 0; mode < 48; ++mode) {
+        g_case = mode; g_calls = 0; int i, k = 0; bool present = (mode & 1) != 0, items = (mode & 2) != 0, weapons = (mode & 4) != 0, carrier = (mode & 8) != 0; g_carried = mode / 16 * 2;
+        SThing me; SAppearance mine; SNode header, node; Set(me, mine, header, node, present ? (void*)&owner : &stranger); node.EffectsCarriedItems = items; node.EffectsWeapons = weapons;
+        if (carrier) { me.Bits[2] |= 1 << (0x46 - 64); me.Row[0].Type = 0x46; me.Row[0].TC = &g_carrying; }
+        for (i = 0; i < 6; ++i) {                                       // carried things: with and without looks, every second pair a weapon
+            Set(g_thing[i], g_look[i], g_header[i], g_node[i], &owner); g_things[i] = g_thing + i;
+            if (i % 3 == 2) g_thing[i].Bits[2] &= ~(1u << (0x5b - 64)); if (i % 2) g_thing[i].Bits[2] |= 1 << (0x48 - 64);
+        }
+        ClearMeshEffect(&mine, 0, &owner);
+        if (present && items && carrier) {
+            CHECK(IS(k, 'G', &g_carrying, 0, 0)); ++k;
+            for (i = 0; i < g_carried; ++i) {
+                bool goes = (weapons || i % 2 == 0) && i % 3 != 2;
+                if (goes) { CHECK(IS(k, 'E', &g_look[i].Effects, &g_node[i], 0)); ++k; CHECK(IS(k, 'A', g_thing + i, 0, 0)); ++k; }
+                CHECK(g_look[i].Reasons == (goes ? 0x15 : 0x11));
+            }
+            if (g_carried) { CHECK(IS(k, 'F', g_things, 0, 0)); ++k; }
+        }
+        if (present) { CHECK(IS(k, 'E', &mine.Effects, &node, 0)); ++k; }
+        CHECK(IS(k, 'A', &me, 0, 0) && g_calls == k + 1 && mine.Reasons == 0x15);
+    }
+    puts("004bfe20_TEST PASS");
     return 0;
 }

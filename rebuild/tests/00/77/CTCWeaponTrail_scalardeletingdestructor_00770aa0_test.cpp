@@ -13,7 +13,7 @@ void operator delete(void* memory) { CHECK(memory == g_object); strcat(g_log, "d
 extern "C" void __cdecl Unused() { CHECK(false); }                                  // what only other functions of the file use
 #pragma comment(linker, "/alternatename:??0CBaseClass@@QAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:??0CTCBase@@QAE@AAVCThing@@@Z=_Unused")
-#pragma comment(linker, "/alternatename:??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ=_Unused")
+#pragma comment(linker, "/alternatename:??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:??1CBaseClass@@UAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=_Unused")
 #pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unused")

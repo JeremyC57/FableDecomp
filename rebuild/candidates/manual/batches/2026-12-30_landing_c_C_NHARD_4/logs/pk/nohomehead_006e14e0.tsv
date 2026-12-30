@@ -1,0 +1,6 @@
+??CCCreationParametersPointer@@QBEPAUCParticleCreationParameters@@XZ
+?Clear@CCreationParametersPointer@@QAEXXZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetAlwaysUpdate@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+?Sleep@CParticleEmitter@NParticleEngine@@QAEXXZ

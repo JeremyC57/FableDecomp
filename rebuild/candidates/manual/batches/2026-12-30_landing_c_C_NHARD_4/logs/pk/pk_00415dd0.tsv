@@ -1,0 +1,6 @@
+# leaf ??BCDefString@@QBE?AVCCharString@@XZ  source_a=yes  
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+EQ	EQ	00415d90	b,c	pickany	50	50	n	n	?ToWideString@CDefString@@QBE?AVCWideString@@XZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceToWideString@?A0x2aa252a4@@YAP8CDefString@@BE?AVCWideString@@XZXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceGetString@?A0x2aa252a4@@YAP8CDefString@@BE?AVCCharString@@XZXZ
+NOADDR	NOADDR	-	-	strong	6	-	n	n	?ReferenceConversion@?A0x2aa252a4@@YAP8CDefString@@BE?AVCCharString@@XZXZ

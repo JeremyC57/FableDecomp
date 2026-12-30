@@ -1,0 +1,12 @@
+# leaf ?RegisterMusic@CMusicManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CMusicEntryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACMusicEntryVector@@QBEABVCMusicEntry@@K@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CRegisteredMusicEntry@@QAE@ABVCWideString@@0M_N@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRegisteredMusicEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@CRegisteredMusicMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1CRegisteredMusicPair@@QAE@XZ
+NOADDR	NOADDR	-	-	static	39	-	n	n	?GetWideText@@YA?AVCWideString@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSoundDef@@@@QBEPBVCSoundDef@@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0CRegisteredMusicPair@@QAE@ABJABUCRegisteredMusicEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	107	-	n	n	?Add@CRegisteredMusicMap@@QAEXABJABUCRegisteredMusicEntry@@@Z

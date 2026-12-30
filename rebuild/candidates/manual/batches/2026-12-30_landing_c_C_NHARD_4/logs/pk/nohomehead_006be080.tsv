@@ -1,0 +1,10 @@
+??0CRegisteredMusicEntry@@QAE@ABU0@@Z
+??0CRegisteredMusicEntry@@QAE@ABVCWideString@@0M_N@Z
+??0CRegisteredMusicPair@@QAE@ABJABUCRegisteredMusicEntry@@@Z
+??1CRegisteredMusicEntry@@QAE@XZ
+??1CRegisteredMusicPair@@QAE@XZ
+??ACMusicEntryVector@@QBEABVCMusicEntry@@K@Z
+??C?$CDefPointer@$$CBVCSoundDef@@@@QBEPBVCSoundDef@@XZ
+?Add@CRegisteredMusicMap@@QAEXABJABUCRegisteredMusicEntry@@@Z
+?Sort@CRegisteredMusicMap@@QAEXXZ
+?size@CMusicEntryVector@@QBEKXZ

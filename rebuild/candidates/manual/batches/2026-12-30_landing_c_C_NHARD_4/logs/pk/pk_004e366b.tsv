@@ -1,0 +1,5 @@
+# leaf ??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CFlash@NCreatureHitNotification@@QAE@XZ
+EQ	EQ	004dfd8a	b,c	pickany	28	28	n	n	??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCFlash@NCreatureHitNotification@@@std@@YAXPAVCFlash@NCreatureHitNotification@@@Z

@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@H@@YIXAAVCDataOutputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@H@@QAEXAAVCDataOutputStream@@H@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@HV?$allocator@H@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@HV?$allocator@H@std@@@std@@QAEPAHXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@HV?$allocator@H@std@@@std@@QAEAAHI@Z

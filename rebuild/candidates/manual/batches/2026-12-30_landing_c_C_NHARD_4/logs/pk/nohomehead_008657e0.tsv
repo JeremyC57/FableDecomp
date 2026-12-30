@@ -1,0 +1,10 @@
+??$_Construct@VCFlash@NCreatureHitNotification@@V12@@std@@YAXPAVCFlash@NCreatureHitNotification@@ABV12@@Z
+??$_Destroy@PAVCFlash@NCreatureHitNotification@@@std@@YAXPAVCFlash@NCreatureHitNotification@@0@Z
+??$__destroy@PAVCFlash@NCreatureHitNotification@@V12@@std@@YAXPAVCFlash@NCreatureHitNotification@@00@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@IAEXPAVCFlash@NCreatureHitNotification@@00@Z
+?allocate@?$allocator@VCFlash@NCreatureHitNotification@@@std@@QAEPAVCFlash@NCreatureHitNotification@@IPBX@Z
+?deallocate@?$allocator@VCFlash@NCreatureHitNotification@@@std@@QAEXPAVCFlash@NCreatureHitNotification@@I@Z
+?size@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QBEIXZ

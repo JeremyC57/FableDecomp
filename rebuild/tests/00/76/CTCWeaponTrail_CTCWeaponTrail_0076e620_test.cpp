@@ -13,7 +13,6 @@
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
@@ -79,7 +78,6 @@ CBaseClassNonCopyable::CBaseClassNonCopyable() { }
 CCharString::CCharString(const CCharString&) { *(void**)this = 0; }
 CTCBase::CTCBase(CThing& thing) : ParentThing(&thing), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { CHECK((char*)&thing == g_thing); Log("base+", this); }
 template<> std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >() { Log("std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >", this); }
-template<> std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >() { Log("std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry, std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >", this); }
 CBaseClass::~CBaseClass() { }
 CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
 CCharString::~CCharString() { Log("CCharString::~CCharString", this); }

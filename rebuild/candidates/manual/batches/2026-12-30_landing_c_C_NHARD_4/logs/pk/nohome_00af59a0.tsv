@@ -1,0 +1,14 @@
+??4?$CArray@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@@QAEAAV0@ABV0@@Z
+??4?$CArray@U?$pair@KVC3DVector@@@std@@@@QAEAAV0@ABV0@@Z
+??4?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEAAV0@ABV0@@Z
+??4?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEPAVCPSCBase@NParticleEngine@@XZ
+?GetUpdateStarted@CPSCBase@NParticleEngine@@QBE_NXZ
+?SetUpdateStarted@CPSCBase@NParticleEngine@@QAEX_N@Z
+?begin@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+?begin@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ
+?begin@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ
+?end@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+?end@?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEPAU?$pair@KVC3DVector@@@2@XZ
+?end@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@XZ

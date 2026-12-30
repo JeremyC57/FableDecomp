@@ -1,64 +1,65 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#define __assume(x)
-#endif
-static char g_log[512];
-static void LOG(const char* s) { std::strcat(g_log, s); std::strcat(g_log, ";"); }
-struct Elem { long v[3]; };
-class CDataOutputStream { public: int id; };
-class CMemoryDataInputStream { public: int id; };
-template <class T> struct vector {
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    void clear() { LOG("clear"); _M_finish = _M_start; }
-};
-static vector<Elem>* g_seen;
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream* s, vector<Elem>& v) { LOG(s->id == 1 ? "binin" : "binin?"); g_seen = &v; }
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream* s, vector<Elem>& v) { LOG(s->id == 2 ? "binout" : "binout?"); g_seen = &v; }
-class CPersistContext_TransferableVectorGenericType { public: virtual long GetCount() { return -1; } virtual ~CPersistContext_TransferableVectorGenericType() {} };
-template <class T> struct CPersistContext_TransferableVector : CPersistContext_TransferableVectorGenericType {
-    vector<T>* TransVector;
-    CPersistContext_TransferableVector(vector<T>& v) : TransVector(&v) {}
-    virtual long GetCount() { return (long)(TransVector->_M_finish - TransVector->_M_start); }
-};
-class CPersistContext { public:
-    long Mode;
-    CMemoryDataInputStream* PLoadStream;
-    CDataOutputStream* PSaveStream;
-    void CheckCRC(const char* name) { LOG(std::strcmp(name, "Key") == 0 ? "crc" : "crc?"); }
-    void TransferVectorSaveText(const char* name, CPersistContext_TransferableVectorGenericType& item) { LOG(item.GetCount() == 2 && name[0] == 'K' ? "save" : "save?"); }
-    void TransferVectorLoadText(const char* name, CPersistContext_TransferableVectorGenericType& item) { LOG(item.GetCount() == 2 && name[0] == 'K' ? "load" : "load?"); }
-    template <class T> void Transfer(const char* name, vector<T>& value);
-};
-template <class T>
-void CPersistContext::Transfer(const char* name, vector<T>& value)
+// Behaviour test for 0x00569F20 CPersistContext::TransferVector<int>, linked with the row's object: the name is checked first, then the mode decides: clear, the binary writer or reader on the save or load stream, or the two text functions with a wrapper that holds the vector.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
+
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+typedef int E;
+struct SVector { E* Start; E* Finish; E* End; };                        // the three words of STLport's vector
+static unsigned char g_context[0x40];                                     // Mode +0x18, load stream +0x24, save stream +0x28
+struct SWrapper { void** Table; SVector* TransVector; };
+extern "C" void __fastcall CheckCRC(void* self, void*, const char* name) { LOG('N', self, name, 0); }
+extern "C" void __fastcall Clear(SVector* self) { LOG('C', self, 0, 0); }
+extern "C" void __fastcall BinaryOut(void* stream, SVector* v) { LOG('O', stream, v, 0); }
+extern "C" void __fastcall BinaryIn(void* stream, SVector* v) { LOG('I', stream, v, 0); }
+extern "C" void Size() { } extern "C" void Resize() { } extern "C" void TransferOut() { } extern "C" void TransferIn() { }           // only their places in the table are asked for
+static bool Table(void** t)
 {
-    CheckCRC(name);
-    switch (Mode) {
-    case 4: value.clear(); break;
-    case 3: GFSerialiseVectorBinaryOut(PSaveStream, value); break;
-    case 2: GFSerialiseVectorBinaryIn(PLoadStream, value); break;
-    case 1: { CPersistContext_TransferableVector<T> item(value); TransferVectorSaveText(name, item); break; }
-    case 0: { CPersistContext_TransferableVector<T> item(value); TransferVectorLoadText(name, item); break; }
-    default: __assume(0);
-    }
+    void* f[4] = { (void*)Size, (void*)Resize, (void*)TransferOut, (void*)TransferIn }; for (int i = 0; i < 4; ++i) { bool in = false; for (int k = 0; k < 4; ++k) if (t[k] == f[i]) in = true; if (!in) return false; } return true;
 }
+extern "C" void __fastcall SaveText(void* self, void*, const char* name, SWrapper* w) { LOG('S', name, w->TransVector, self == g_context && Table(w->Table)); }
+extern "C" void __fastcall LoadText(void* self, void*, const char* name, SWrapper* w) { LOG('L', name, w->TransVector, self == g_context && Table(w->Table)); }
+#pragma NAME("?CheckCRC@CPersistContext@@IAEXPBD@Z", "@CheckCRC@12")
+#pragma NAME("?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ", "@Clear@4")
+#pragma NAME("??$GFSerialiseVectorBinaryOut@H@@YIXAAVCDataOutputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z", "@BinaryOut@8")
+#pragma NAME("?GFSerialiseVectorBinaryOut@@YIXAAVCDataOutputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z", "@BinaryOut@8")
+#pragma NAME("??$GFSerialiseVectorBinaryIn@H@@YIXAAVCMemoryDataInputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z", "@BinaryIn@8")
+#pragma NAME("?GFSerialiseVectorBinaryIn@@YIXAAVCMemoryDataInputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z", "@BinaryIn@8")
+#pragma NAME("?TransferVectorSaveText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z", "@SaveText@16")
+#pragma NAME("?TransferVectorLoadText@CPersistContext@@IAEXPBDAAVCPersistContext_TransferableVectorGenericType@@@Z", "@LoadText@16")
+#pragma NAME("?Size@?$CPersistContext_TransferableVector@H@@EAEJXZ", "_Size")
+#pragma NAME("?Resize@?$CPersistContext_TransferableVector@H@@EAEXJ@Z", "_Resize")
+#pragma NAME("?TransferOut@?$CPersistContext_TransferableVector@H@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z", "_TransferOut")
+#pragma NAME("?TransferIn@?$CPersistContext_TransferableVector@H@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z", "_TransferIn")
+extern "C" void __fastcall TransferVector(void* self, void*, const char* name, SVector* v);
+#pragma NAME("@TransferVector@16", "??$TransferVector@H@CPersistContext@@QAEXPBDAAV?$vector@HV?$allocator@H@std@@@std@@@Z")
+
 int main()
 {
-    static const char* expect[5] = { "crc;load;", "crc;save;", "crc;binin;", "crc;binout;", "crc;clear;" };
-    CMemoryDataInputStream in = { 1 }; CDataOutputStream out = { 2 };
-    for (long m = 0; m < 5; ++m) {
-        Elem e[2]; std::memset(e, 0, sizeof(e));
-        vector<Elem> v; v._M_start = e; v._M_finish = e + 2; v._M_end_of_storage = e + 2;
-        CPersistContext c; c.Mode = m; c.PLoadStream = &in; c.PSaveStream = &out;
-        g_log[0] = 0; g_seen = 0;
-        c.Transfer("Key", v);
-        if (std::strcmp(g_log, expect[m]) != 0) { std::printf("00569f20_TEST FAIL\n"); return 1; }
-        if ((m == 2 || m == 3) && g_seen != &v) { std::printf("00569f20_TEST FAIL\n"); return 1; }
-        if (m == 4 && v._M_finish != v._M_start) { std::printf("00569f20_TEST FAIL\n"); return 1; }
-        if (m != 4 && v._M_finish != e + 2) { std::printf("00569f20_TEST FAIL\n"); return 1; }
+    SVector v = { 0, 0, 0 }; int save, load; const char* name = "Items"; static const int what[5] = { 'L', 'S', 'I', 'O', 'C' };
+    for (int mode = 0; mode < 5; ++mode) {
+        g_case = mode; g_calls = 0; memset(g_context, 0x5a, sizeof g_context); unsigned char before[0x40];
+        *(long*)(g_context + 0x18) = mode; *(void**)(g_context + 0x24) = &load; *(void**)(g_context + 0x28) = &save; memcpy(before, g_context, 0x40);
+        TransferVector(g_context, 0, name, &v);
+        CHECK(g_calls == 2 && IS(0, 'N', g_context, name, 0));
+        switch (what[mode]) {
+        case 'C': CHECK(IS(1, 'C', &v, 0, 0)); break;
+        case 'O': CHECK(IS(1, 'O', &save, &v, 0)); break;
+        case 'I': CHECK(IS(1, 'I', &load, &v, 0)); break;
+        case 'S': CHECK(IS(1, 'S', name, &v, 1)); break;                // 1: the class table of the wrapper holds the four functions
+        case 'L': CHECK(IS(1, 'L', name, &v, 1)); break;
+        }
+        CHECK(memcmp(before, g_context, 0x40) == 0 && v.Start == 0 && v.Finish == 0 && v.End == 0);
     }
-    std::printf("00569f20_TEST PASS\n");
+    puts("00569f20_TEST PASS");
     return 0;
 }

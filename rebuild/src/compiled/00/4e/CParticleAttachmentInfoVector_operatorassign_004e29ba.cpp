@@ -1,50 +1,19 @@
-// CParticleAttachmentInfoVector::operator= -- assign the particle-attachment definition vector.
-// Retail004e29ba length241. Caller004e299b CParticleAttacherDef::Copy accesses
-// ParticlesToAttach+28; propagated CParticleMorphs identity rejected. Actual owner
-// header included; native vector12 vs donor16. PDB element16 fields0/4/8/c.
-// Callees004e2aab AllocateAndCopy and004e2aec deallocate/clear existing vector.
-#pragma optimize("y",off)
-#pragma optimize("s",on)
-#include "engine/_quarantine/CParticleAttacherDef.h"
-#include <new>
-#ifdef _MSC_VER
-typedef long S32;
-#define INLINE __forceinline
-#else
-typedef int S32;
-#define INLINE inline
-#endif
-struct ParticleAttachmentInfo { S32 ParticleIndex; S32 AttachmentObjectName; float GenerationCutoffDistance; bool DummyObject; };
-static INLINE ParticleAttachmentInfo* CopyRange(const ParticleAttachmentInfo* first,const ParticleAttachmentInfo* last,ParticleAttachmentInfo* out) {
-    for(int n=int(last-first);n>0;--n,++first,++out) *out=*first;
-    return out;
-}
-static INLINE ParticleAttachmentInfo* UninitializedCopy(const ParticleAttachmentInfo* first,const ParticleAttachmentInfo* last,ParticleAttachmentInfo* out) {
-    ParticleAttachmentInfo* current=out;
-    for(;first!=last;++first,++current) new(current) ParticleAttachmentInfo(*first);
-    return current;
-}
-struct CParticleAttachmentInfoVector {
-    ParticleAttachmentInfo *Start,*Finish,*End;
-    unsigned int size() const {return Finish-Start;}
-    unsigned int capacity() const {return End-Start;}
-    ParticleAttachmentInfo* AllocateAndCopy(unsigned int,const ParticleAttachmentInfo*,const ParticleAttachmentInfo*); //004e2aab
-    void Clear(); //004e2aec
-    CParticleAttachmentInfoVector& operator=(const CParticleAttachmentInfoVector&);
-};
-CParticleAttachmentInfoVector& CParticleAttachmentInfoVector::operator=(const CParticleAttachmentInfoVector& other) {
-    if(&other!=this) {
-        unsigned int n=other.size();
-        if(n>capacity()) {
-            ParticleAttachmentInfo* fresh=AllocateAndCopy(n,other.Start,other.Finish);
-            Clear(); Start=fresh;End=Start+n;
-        } else if(size()>=n) {
-            CopyRange(other.Start,other.Finish,Start);
-        } else {
-            CopyRange(other.Start,other.Start+size(),Start);
-            UninitializedCopy(other.Start+size(),other.Finish,Finish);
-        }
-        Finish=Start+n;
-    }
-    return *this;
-}
+// std::vector<NParticleAttachment::CParticleAttachmentInfo>::operator=(const vector&) -- STLport 4.6 _vector.c: a new block when the source outgrows the capacity, else assignment over the live elements and construction of the rest
+// Leaf: ??4?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E29BA, 241 bytes, thiscall, `ret 4`, compiled for size with a frame pointer.
+// Identity (proven): its caller is CParticleAttacherDef::Copy 0x004E299B, for ParticlesToAttach (+0x28). The element has 16 bytes (Ego_r.pdb). It had a local vector class.
+// Callees: _M_allocate_and_copy 0x004E2AAB, _M_clear 0x004E2AEC.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_SIZE_FORCEINLINE
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "engine/CParticleAttacherDef.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+template std::vector<NParticleAttachment::CParticleAttachmentInfo>& std::vector<NParticleAttachment::CParticleAttachmentInfo>::operator=(const std::vector<NParticleAttachment::CParticleAttachmentInfo>&);

@@ -1,0 +1,16 @@
+# leaf ?RegisterMusic@CMusicManager@@IAEXXZ  source_a=yes  
+EQ	EQ	00415d90	b,c	pickany	50	50	n	n	?ToWideString@CDefString@@QBE?AVCWideString@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABVCWideString@@0M_N@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QBEPBVCMusicEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSoundDef@@@@QBEPBVCSoundDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCMusicEntry@@V?$allocator@VCMusicEntry@@@std@@@std@@QBEABVCMusicEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSoundDef@@@@QBEPBVCSoundDef@@XZ
+EQ	EQ	006bf720	b,c	pickany	32	32	n	n	?Update@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@ABJABVCRegisteredMusicEntry@CMusicManager@@@Z
+EQ	EQ	006bf500	b,c	pickany	107	107	n	n	?Insert@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXABJABVCRegisteredMusicEntry@CMusicManager@@@Z

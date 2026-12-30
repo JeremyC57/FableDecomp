@@ -1,0 +1,4 @@
+HOME_CHANGE 00415d90 NODUPLICATES -> ANY, as measured (inline member in lib_definition_string.hpp line 67 (FableWin.pdb, display_engine.obj); the row takes the shared body of engine/CDefString.h)
+HOME_CHANGE 006614f0 NODUPLICATES -> ANY, as measured (inline function in lib_world_coord_tools.hpp lines 24 to 29 (FableWin.pdb, thing_ai_creature.obj))
+HOME_CHANGE 006dfda0 NODUPLICATES -> ANY, as measured (inline member in particle_emitter.hpp line 154 (FableWin.pdb, tcd_particle_emitter.obj))
+HOME_CHANGE 006e1b10 NODUPLICATES -> ANY, as measured (inline member in particle_emitter.hpp line 43 (FableWin.pdb, tcd_particle_emitter.obj))

@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@V?$allocator@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@std@@@std@@QAEXPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IABW434@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@@std@@YAPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@@std@@YAPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@00ABU__true_type@0@@Z
+EQ	EQ	00565a70	a	pickany	31	31	y	y	??$fill@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@W412@@std@@YIXPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@0ABW412@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IW412@@std@@YAPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@IABW412@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$__uninitialized_fill_n@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IW412@@std@@YAPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@IABW412@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$uninitialized_fill_n@PAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@IW412@@std@@YAPAW4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@PAW412@IABW412@@Z

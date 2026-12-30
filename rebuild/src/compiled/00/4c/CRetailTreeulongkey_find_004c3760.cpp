@@ -1,35 +1,16 @@
-// CRetailTree_ulongkey::find(const unsigned long&) -- lower-bound walk, then end() unless the key matches
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004C3760, oracle length 71 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jb R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jae F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
-// std::map/set::find on the retail tree with an unsigned 32-bit key at +0x10: lower_bound descends
-// from head->parent (right when node->key < key, else remember the node and go left), then the
-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 12 bodies.
-struct CRetailTree_ulongkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; unsigned long key; };
-    struct iterator { node* current; iterator(node* n) : current(n) { } };
-    node* head;
-    unsigned long size;
-    iterator find(const unsigned long& key);
-};
-
-CRetailTree_ulongkey::iterator CRetailTree_ulongkey::find(const unsigned long& key)
-{
-    node* result = head;
-    node* n = head->parent;
-    while (n) {
-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
-            result = n;
-            n = n->left;
-        }
-        else
-            n = n->right;
-    }
-    node* found = result;
-    if (found == head || key < found->key)
-        found = head;                      // end(): a single return through one pointer keeps retail's block order
-    return iterator(found);
-}
+// std::map<void*, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry> tree -- STLport 4.6 _tree.h template find<void*>(void* const&): the lower-bound walk, then end() unless the found key is not greater; the iterator is returned through the hidden pointer
+// Leaf: ??$find@PAX@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Nonconst_traits@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@1@ABQAX@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004C3760, 71 bytes, `ret 8` (hidden result, key reference).
+// Identity: NGraphicAppearance::CTCGraphicAppearance::ClearMeshEffect 0x004BFE20 calls it (at 0x004BFE3C) on the member MeshEffects +0x0C, a
+//   map<void*, CMeshEffectPriorityEntry> in Ego_r.pdb. The only other call, at 0x004C3DFB, stands in 0x004C3DF0, which passes its arguments on. STLport spelling (_STLP_MEMBER_TEMPLATES), in no PDB name set (the PDB builds use another STL).
+// Shape: _M_find inlined; end() is the header node.
+// Model: the shared stlport/fable_map.h and engine/NGraphicAppearance_CTCGraphicAppearance.h; the explicit instantiation emits the member as its own COMDAT.
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PASS23
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_EFFECT_ENTRY_PUBLIC
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+typedef std::pair<void* const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry> TValue;
+typedef std::_Rb_tree<void*, TValue, std::_Select1st<TValue>, std::less<void*>, std::allocator<TValue> > TTree;
+template TTree::iterator TTree::find<void*>(void* const&);

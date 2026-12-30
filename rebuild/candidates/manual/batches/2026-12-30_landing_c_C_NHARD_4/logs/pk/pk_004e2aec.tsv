@@ -1,0 +1,6 @@
+# leaf ?_M_clear@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAEXPAVCParticleAttachmentInfo@NParticleAttachment@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z

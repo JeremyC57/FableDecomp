@@ -1,132 +1,45 @@
-// Behaviour test for 0x00569B30 GFSerialiseVectorBinaryIn<CQuestActivityRecord>: count, resize, per-element reads,
-// both the in-chunk fast path and the chunk-overflow slow path of the count read.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
+// Behaviour test for 0x00569B30 GFSerialiseVectorBinaryIn<int>, linked with the row's object: the count, resize to it with 0, then every element from the stream; what is not in the read chunk comes from ReadWithSrcChunkOverflow.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
 
-#ifdef _MSC_VER
-typedef __int64 s64;
-#else
-typedef long long s64;
-#endif
-
-struct CMemoryDataInputStreamReader {
-    int position;
-    const unsigned char* chunkBase;
-    int chunkLength;
-    const unsigned char* overflowData;          // what the slow path reads from (stand-in for the next chunk)
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, int size)
-    {
-        std::memcpy(buffer, overflowData, size);
-        overflowData += size;
-        position += size;
-        chunkBase = overflowData;
-        chunkLength = 1000;
-    }
-    static bool IsValidPosition(s64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    void Read(void* buffer, int size)
-    {
-        s64 newPosition = (s64)(unsigned int)(position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            std::memcpy(buffer, chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-struct CQuestActivityRecord {
-    int Value;
-    CQuestActivityRecord() : Value(0) { }
-};
-
-namespace stl {
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    void resize(unsigned int newSize, const T& x)       // stand-in for 0x005697C0
-    {
-        unsigned int old = (unsigned int)(_M_finish - _M_start);
-        if (newSize > old) {
-            T* p = (T*)std::malloc(sizeof(T) * newSize);
-            for (unsigned int i = 0; i < old; ++i) p[i] = _M_start[i];
-            for (unsigned int i = old; i < newSize; ++i) p[i] = x;
-            std::free(_M_start);
-            _M_start = p; _M_end_of_storage = p + newSize;
-        }
-        _M_finish = _M_start + newSize;
-    }
-    void resize(unsigned int newSize) { resize(newSize, T()); }
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
-
-template <class T> struct CPersistTraits {
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const
-    {
-        int value;
-        stream.Read(&value, sizeof(value));
-        out->Value = value;
-    }
-};
-inline void ReadCount(CMemoryDataInputStreamReader& stream, int* out)
-{
-    int value;
-    stream.Read(&value, sizeof(value));
-    *out = value;
-}
-template <class T>
-void GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, stl::vector<T>& out)
-{
-    CPersistTraits<T> traits;
-    int count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (int i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
-}
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+typedef int E;
+struct SVector { E* Start; E* Finish; E* End; };                        // the three words of STLport's vector
+struct SStream { long Before; long Position; long Middle; char* Chunk; long Middle2; long Left; long Source; };       // Position +0x04, place in the chunk +0x0c, bytes left +0x14
+static long* g_from;                                                    // the whole of the stream
+extern "C" void __fastcall ReadOverflow(SStream* self, void*, void* to, long size) { LOG('O', self, size, 0); memcpy(to, (char*)g_from + (self->Position - 100), size); self->Position += size; }
+#pragma NAME("?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z", "@ReadOverflow@16")
+extern "C" void __fastcall Resize(SVector* self, void*, unsigned int n, const int& value) { LOG('Z', self, n, value); self->Finish = self->Start + n; }
+#pragma NAME("?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z", "@Resize@16")
+extern "C" void __fastcall SerialiseIn(SStream* stream, SVector* v);
+#pragma NAME("@SerialiseIn@8", "??$GFSerialiseVectorBinaryIn@H@@YIXAAVCMemoryDataInputStream@@AAV?$vector@HV?$allocator@H@std@@@std@@@Z")
 
 int main()
 {
-    int words[4] = { 3, 10, -20, 30 };
-    unsigned char buf[16];
-    std::memcpy(buf, words, sizeof(buf));
-    int ok = 1;
-    {   // whole payload in the current chunk
-        CMemoryDataInputStreamReader s;
-        s.position = 0; s.chunkBase = buf; s.chunkLength = 16; s.overflowData = 0;
-        stl::vector<CQuestActivityRecord> v;
-        GFSerialiseVectorBinaryIn(s, v);
-        if (v._M_finish - v._M_start != 3 || v[0].Value != 10 || v[1].Value != -20 || v[2].Value != 30 || s.position != 16) ok = 0;
-        std::free(v._M_start);
+    static long data[12]; static int room[16]; SStream s; SVector v;
+    for (int n = 0; n <= 6; ++n) for (int part = 0; part <= n + 1; ++part) {        // `part` values stand in the chunk, the others come one by one
+        g_case = n * 10 + part; g_calls = 0; int i;
+        data[0] = n; for (i = 0; i < 11; ++i) data[1 + i] = 500 + i;
+        for (i = 0; i < 16; ++i) room[i] = 9;
+        memset(&s, 0x5a, sizeof s); s.Position = 100; s.Chunk = (char*)data; s.Left = part * 4; g_from = data;
+        v.Start = v.Finish = room; v.End = room + 16;
+        SerialiseIn(&s, &v);
+        CHECK(g_calls == 1 + (n + 1 - part) && v.Start == room && v.Finish == room + n);
+        CHECK(IS(part ? 0 : 1, 'Z', &v, n, 0));                         // resized once, right behind the count, with 0
+        for (i = 0; i < n; ++i) CHECK(room[i] == 500 + i);
+        for (; i < 16; ++i) CHECK(room[i] == 9);
+        CHECK(s.Position == 100 + (n + 1) * 4 && s.Chunk == (char*)(data + part) && s.Left == 0 && s.Before == 0x5a5a5a5a && s.Middle == 0x5a5a5a5a && s.Source == 0x5a5a5a5a);
     }
-    {   // the count straddles a chunk boundary
-        CMemoryDataInputStreamReader s;
-        s.position = 0; s.chunkBase = buf; s.chunkLength = 2; s.overflowData = buf;
-        stl::vector<CQuestActivityRecord> v;
-        GFSerialiseVectorBinaryIn(s, v);
-        if (v._M_finish - v._M_start != 3 || v[2].Value != 30) ok = 0;
-        std::free(v._M_start);
-    }
-    {   // a position past 0x7FFFFFFF rejects the read: count stays garbage-free only via the stream, so use 0 elements
-        int zero[1] = { 0 };
-        CMemoryDataInputStreamReader s;
-        s.position = 0; s.chunkBase = (const unsigned char*)zero; s.chunkLength = 4; s.overflowData = 0;
-        stl::vector<CQuestActivityRecord> v;
-        GFSerialiseVectorBinaryIn(s, v);
-        if (v._M_finish != v._M_start) ok = 0;
-        std::free(v._M_start);
-    }
-    if (!ok) { std::printf("00569b30_TEST FAIL\n"); return 1; }
-    std::printf("00569b30_TEST PASS\n");
+    puts("00569b30_TEST PASS");
     return 0;
 }

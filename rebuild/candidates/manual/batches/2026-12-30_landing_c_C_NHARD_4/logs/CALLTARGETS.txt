@@ -1,0 +1,2 @@
+stand-in 00aed2f0 -> 00af3fb0 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NPAV | home self ?GetBoundingSphereWorldSpace@CParticleSystem@@QAE_NPAVC3DBoundingSpher
+CALLTARGETS C_NHARD_4: 440 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

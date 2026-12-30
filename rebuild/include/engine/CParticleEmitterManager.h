@@ -87,6 +87,10 @@ public:
  // QAEPAVCParticleEmitter@2@JABVC2DVector@@W4EEngine2DLayer@@_NABVCRightHandedSet@@@Z. Declaration only.
  CParticleEmitter* Create2DEmitter(long handle,const C2DVector& position,EEngine2DLayer layer,bool start,const CRightHandedSet& orientation);
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERMANAGER_DUMPINFO
+ // Opt-in (row 0x00AEAC90): public in Ego_r.pdb and FableWin.pdb. Declaration only.
+ void DumpInfo(const CWideString& fileName);                           // 0x00AEAC90
+#endif
 protected:
  CParticleEmitterList ActiveEmitters;NFractal::CPerlinNoise PerlinNoise;
  long MaxVisibleEmitters,VisibleEmitterCount;bool Cleared:1,EnableDecals:1;CIEngine* PEngine;

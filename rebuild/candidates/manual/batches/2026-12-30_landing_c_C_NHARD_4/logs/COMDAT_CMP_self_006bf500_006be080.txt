@@ -1,0 +1,11 @@
+selection	2	2	same
+size	107	107	same
+value	0	0	same
+bytes	fa7529b1847b7ec152665a42b3473d1718db0c45	fa7529b1847b7ec152665a42b3473d1718db0c45	same
+relocs	5	5	same
+  reloc	+1b	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+28	type 20	??0CWideString@@QAE@ABV0@@Z
+  reloc	+49	type 20	?push_back@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEXABU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@@Z
+  reloc	+52	type 20	??1CWideString@@QAE@XZ
+  reloc	+5b	type 20	??1CWideString@@QAE@XZ
+IDENTICAL

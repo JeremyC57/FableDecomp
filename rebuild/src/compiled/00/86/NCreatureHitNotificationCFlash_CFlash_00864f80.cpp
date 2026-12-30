@@ -1,7 +1,7 @@
 // Leaf: ??0CFlash@NCreatureHitNotification@@QAE@ABV01@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // The original flash range copy constructs each destination flash and its geometry.
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CTCBASE

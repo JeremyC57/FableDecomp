@@ -1,0 +1,6 @@
+# leaf ??4CParticleAttachmentInfoVector@@QAEAAU0@ABU0@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	static	43	-	n	n	?CopyRange@@YAPAUParticleAttachmentInfo@@PBU1@0PAU1@@Z
+NOADDR	NOADDR	-	-	static	37	-	n	n	?UninitializedCopy@@YAPAUParticleAttachmentInfo@@PBU1@0PAU1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CParticleAttachmentInfoVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@CParticleAttachmentInfoVector@@QBEIXZ

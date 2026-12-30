@@ -1,0 +1,5 @@
+??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
+??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+?deallocate@?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@QAEXPAVCParticleAttachmentInfo@NParticleAttachment@@I@Z

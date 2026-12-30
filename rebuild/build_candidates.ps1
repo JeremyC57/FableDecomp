@@ -44924,7 +44924,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bf700'
-        Module = '_global'
+        Module = 'CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>'
         Source = '00/6b/CGuiVarTransferBool_TransferToGui_006bf700.cpp'
         TestSource = '00/6b/CGuiVarTransferBool_TransferToGui_006bf700_test.cpp'
         PassPattern = '006bf700_TEST PASS'
@@ -84486,7 +84486,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e2aec'
-        Module = '_unattributed'
+        Module = 'std::vector<NParticleAttachment::CParticleAttachmentInfo>'
         Source = '00/4e/_unattributed_ReleaseFirstMember_004e2aec_004e2aec.cpp'
         TestSource = '00/4e/_unattributed_ReleaseFirstMember_004e2aec_004e2aec_test.cpp'
         PassPattern = '004e2aec_TEST PASS'
@@ -84585,7 +84585,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db5bb'
-        Module = 'std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>'
+        Module = 'std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>'
         Source = '00/4d/stdlist_list_004db5bb.cpp'
         TestSource = '00/4d/stdlist_list_004db5bb_test.cpp'
         PassPattern = '004db5bb_TEST PASS'
@@ -90029,7 +90029,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bf720'
-        Module = '_global'
+        Module = 'CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>'
         Source = '00/6b/CTCVillage_OnInitialActivate_006bf720.cpp'
         TestSource = '00/6b/CTCVillage_OnInitialActivate_006bf720_test.cpp'
         PassPattern = 'PASS_006bf720'
@@ -172455,7 +172455,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c3760'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std::_Rb_tree<void *, std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>, std::_Select1st<std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>>, std::less<void *>>'
         Source = '00/4c/CRetailTreeulongkey_find_004c3760.cpp'
         TestSource = '00/4c/CRetailTreeulongkey_find_004c3760_test.cpp'
         PassPattern = '004c3760_TEST PASS'
@@ -195940,7 +195940,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00567ac0'
-        Module = 'CByteVector_00567ac0'
+        Module = 'std::vector<int>'
         Source = '00/56/CByteVector00567ac0_Clear_00567ac0.cpp'
         TestSource = '00/56/CByteVector00567ac0_Clear_00567ac0_test.cpp'
         PassPattern = '00567ac0_TEST PASS'
@@ -233693,7 +233693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bf500'
-        Module = 'CLongKeyedWideRecordMap006bf500'
+        Module = 'CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>'
         Source = '00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500.cpp'
         TestSource = '00/6b/CLongKeyedWideRecordMap006bf500_Add_006bf500_test.cpp'
         PassPattern = '006bf500_TEST PASS'
@@ -237872,7 +237872,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e29ba'
-        Module = 'CParticleAttachmentInfoVector'
+        Module = 'std::vector<NParticleAttachment::CParticleAttachmentInfo>'
         Source = '00/4e/CParticleAttachmentInfoVector_operatorassign_004e29ba.cpp'
         TestSource = '00/4e/CParticleAttachmentInfoVector_operatorassign_004e29ba_test.cpp'
         PassPattern = '004e29ba_TEST PASS'
@@ -293811,7 +293811,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bf410'
-        Module = 'CArray<pair<long,CRegisteredMusicEntry>>'
+        Module = 'std::vector<std::pair<long, CMusicManager::CRegisteredMusicEntry>>'
         Source = '00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410.cpp'
         TestSource = '00/6b/CArraypairlongCRegisteredMusicEntry_pushback_006bf410_test.cpp'
         PassPattern = '006bf410_TEST PASS'
@@ -336299,7 +336299,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00566330'
-        Module = 'CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>'
+        Module = 'CPersistContext_TransferableVector<int>'
         Source = '00/56/CPersistContextTransferableVectorCTCHeroOnlineScoreboardEOnlineScoreboardActivit_TransferIn_00566330.cpp'
         TestSource = '00/56/CPersistContextTransferableVectorCTCHeroOnlineScoreboardEOnlineScoreboardActivit_TransferIn_00566330_test.cpp'
         PassPattern = '00566330_TEST PASS'

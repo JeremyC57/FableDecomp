@@ -1,72 +1,59 @@
-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
-#define FABLE_RETAIL_STLP_VECTOR_C
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
-#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_WEAPON_TRAIL_DRAW_PASS29
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_VECTOR
-#include "engine/EEnginePrimitiveType.h"
-#include "engine/EEngineInterpolationSet.h"
-#include "engine/CTCCreatureHitNotification.h"
+// Behaviour test for 0x008657E0 std::vector<CFlash>::_M_insert_overflow, linked with the row's object: new room for size + max(size, fill): copies of the lists before the place, fill copies of the value, copies of the lists behind it (not with atEnd); then the old range is destroyed and its room freed.
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
-typedef CEnginePrimitiveWeaponTrail::CWeaponTrailEntry Entry;
-typedef std::list<Entry> Geometry;
-static Entry makeEntry(float x) {
-    return Entry(C3DVector(x,x+1,x+2),C3DVector(x+3,x+4,x+5),x+6);
-}
-static bool check(const Geometry& points,int count,float start) {
-    int n=0;
-    for(Geometry::const_iterator it=points.begin();it!=points.end();++it,++n) {
-        const Entry& e=*it;
-        float x=start+n;
-        if(e.Top.X!=x || e.Top.Y!=x+1 || e.Top.Z!=x+2 || e.Bottom.X!=x+3 || e.Bottom.Y!=x+4 || e.Bottom.Z!=x+5 || e.CreationTime!=x+6) return false;
-    }
-    return n==count;
-}
-typedef Geometry::iterator Iter;
-typedef Geometry::const_iterator Const;
-typedef NCreatureHitNotification::CFlash Flash;
-static bool checkFlash(const Flash& flash,int n,float start,long frame) {
-    return flash.CreationFrame==frame && check(flash.FlashGeometry,n,start);
-}
-namespace std {
-template<> void vector<Flash>::_M_insert_overflow(Flash*,const Flash&,const __false_type&,unsigned int,bool);
-}
-class GrowFlashes : public std::vector<Flash> {
-public:
-    void grow(unsigned int pos, const Flash& value, unsigned int count) {
-        Flash* destination = pos ? begin()+pos : begin();
-        _M_insert_overflow(destination, value, std::__false_type(), count, pos==size());
-    }
-};
-static Flash makeFlash(int v) {
-    Flash flash;
-    flash.CreationFrame=v;
-    for(int j=0;j<v%4;++j)flash.FlashGeometry.push_back(makeEntry((float)(v+j)));
-    return flash;
-}
-int main() {
-    for(unsigned int size=0;size<=6;++size) for(unsigned int where=0;where<=size;++where) {
-        for(unsigned int count=1;count<=4;++count) {
-            GrowFlashes flashes;
-            for(unsigned int j=0;j<size;++j){Flash item=makeFlash(10+j);flashes.grow(j,item,1);}
-            Flash value=makeFlash(31);flashes.grow(where,value,count);
-            if(flashes.size()!=size+count) return 1;
-            for(unsigned int i=0;i<flashes.size();++i) {
-                int tag=i<where?10+i:i<where+count?31:10+i-count;
-                if(!checkFlash(flashes[i],tag%4,(float)tag,tag))return 2;
-            }
-            flashes[where].FlashGeometry.push_back(makeEntry(90));
-            if(!checkFlash(value,3,31,31))return 3;
-        }
-    }
-    puts("008657e0_TEST PASS");return 0;
-}
-template std::list<Entry>::~list();
+#include <malloc.h>
 
-// Supply the range helper to this separately linked, single-unit fixture.
-template void FABLE_FASTCALL std::__destroy_aux<Flash*>(Flash*,Flash*,const std::__false_type&);
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+struct SNode { SNode* Next; SNode* Prev; float Data[7]; };                // 0x24 bytes: a trail entry between its two links
+struct SList { SNode* Node; };
+static SNode* NewNode() { SNode* n = (SNode*)malloc(sizeof(SNode)); n->Next = n->Prev = n; return n; }
+static void Add(SNode* head, float x) { SNode* n = NewNode(); for (int i = 0; i < 7; ++i) n->Data[i] = x + i; n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; }
+static SNode* Make(int tag) { SNode* head = NewNode(); for (int i = 0; i < tag % 4; ++i) Add(head, tag * 10.0f + i); return head; }                 // the list of a tag: 0 to 3 entries
+static bool Holds(const SNode* head, int tag)
+{
+    const SNode* n = head->Next; const SNode* before = head;
+    for (int i = 0; i < tag % 4; ++i) { if (n == head || n->Prev != before) return false; for (int k = 0; k < 7; ++k) if (n->Data[k] != tag * 10.0f + i + k) return false; before = n; n = n->Next; }
+    return n == head && head->Prev == before;
+}
+struct SFlash { SNode* Node; long Frame; };                             // NCreatureHitNotification::CFlash
+typedef SFlash E;
+extern "C" void __fastcall DestroyList(SList* self) { LOG('~', self, self->Node, 0); }
+#pragma NAME("??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ", "@DestroyList@4")
+struct SVector { E* Start; E* Finish; E* End; };
+extern "C" void __cdecl free(void* p) { if (p) LOG('F', p, 0, 0); }       // records only: nothing is given back, nothing freed is read
+extern "C" void __fastcall DestroyRange(E* first, E* last, const char&) { LOG('R', first, last, 0); }
+#pragma NAME("??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z", "@DestroyRange@12")
+#pragma NAME("?__destroy_aux@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@1@@Z", "@DestroyRange@12")
+extern "C" void __fastcall InsertOverflow(SVector* self, void*, E* place, const E& value, const char*, unsigned int fill, int atEnd);
+#pragma NAME("@InsertOverflow@28", "?_M_insert_overflow@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@IAEXPAVCFlash@NCreatureHitNotification@@ABV34@ABU__false_type@2@I_N@Z")
+
+int main()
+{
+    static E old[8]; E value; SVector v; value.Node = Make(7); value.Frame = 700;
+    for (int n = 0; n <= 5; ++n) for (int at = 0; at <= n; ++at) for (int fill = 1; fill <= 7; ++fill) for (int end = 0; end < 2; ++end) {
+        g_case = n * 1000 + at * 100 + fill * 10 + end; g_calls = 0; int i;
+        for (i = 0; i < 8; ++i) { old[i].Node = Make(10 + i); old[i].Frame = 1000 + 100 * i; }
+        v.Start = old; v.Finish = old + n; v.End = old + n;
+        InsertOverflow(&v, 0, old + at, value, 0, fill, end);
+        int size = at + fill + (end ? 0 : n - at), room = n + (n > fill ? n : fill);
+        CHECK(v.Start != old && v.Finish == v.Start + size && v.End == v.Start + room && _msize(v.Start) == room * sizeof(E));
+        CHECK(g_calls == 2 && IS(0, 'R', old, old + n, 0) && IS(1, 'F', old, 0, 0));      // the old range is destroyed, then its room freed
+        for (i = 0; i < size; ++i) {
+            int from = i < at ? 10 + i : i < at + fill ? 7 : 10 + i - fill; const SNode* source = from == 7 ? value.Node : old[from - 10].Node;
+            CHECK(Holds(v.Start[i].Node, from) && v.Start[i].Node != source && (from % 4 == 0 || v.Start[i].Node->Next != source->Next) && v.Start[i].Frame == from * 100);      // a list of its own
+            for (int j = 0; j < i; ++j) CHECK(v.Start[i].Node != v.Start[j].Node);
+        }
+        for (i = 0; i < 8; ++i) CHECK(Holds(old[i].Node, 10 + i)); CHECK(Holds(value.Node, 7));
+    }
+    puts("008657e0_TEST PASS");
+    return 0;
+}

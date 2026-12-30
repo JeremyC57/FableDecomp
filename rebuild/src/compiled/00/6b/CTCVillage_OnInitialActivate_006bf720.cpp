@@ -1,29 +1,13 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
+// CVectorMap<long, CMusicManager::CRegisteredMusicEntry>::Update() -- when the map is dirty, sorts the pairs by key and clears the flag
+// Leaf: ?Update@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006BF720. Callee: std::sort of the pair range 0x006BF6A0 (landed), which fixes the element type.
+// Name: FableWin.pdb lists this instance. The older text called it CTCVillage::OnInitialActivate, a propagated label.
+// Layout: the {long, CRegisteredMusicEntry} pairs are 24 bytes; vector +0x00, Compare +0x0C, Dirty +0x0D.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "engine/CMusicManager.h"
 
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_006bf6a0(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_006bf6a0(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+template void CVectorMap<long, CMusicManager::CRegisteredMusicEntry>::Update();

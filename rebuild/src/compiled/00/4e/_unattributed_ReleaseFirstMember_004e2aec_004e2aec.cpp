@@ -1,15 +1,12 @@
-// _unattributed::ReleaseFirstMember_004e2aec() -- call 0x00BFEA14 on the first member when it is set (a release/free helper; owner unknown)
-// Leaf: ?ReleaseFirstMember_004e2aec@CFirstMemberOwner_004e2aec@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4e/CActiveFile_OnReadFinished_004e2aec.cpp: 14-byte `if (first member) call 0x00BFEA14(member)` (size-optimised: pop ecx); neither the owner nor the callee's class is recoverable from the bytes; the propagated OnReadFinished label is wrong (no vtable, no CFileInstaller caller); descriptive placeholder
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004E2AEC, 14 bytes.
+// std::vector<NParticleAttachment::CParticleAttachmentInfo>::_M_clear() -- STLport 4.6: destroy the elements (none has a destructor) and free the block
+// Leaf: ?_M_clear@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E2AEC, 14 bytes, thiscall, compiled for size.
+// Identity (proven): its only caller is the vector's operator= 0x004E29BA (CParticleAttacherDef::ParticlesToAttach). It had a local owner class.
+// Callee: free 0x00BFEA14.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#include "engine/CParticleAttacherDef.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-struct CFirstMemberOwner_004e2aec {
-    void* m_pFirst;                                  // +0x00
-    void ReleaseFirstMember_004e2aec();
-};
-void CFirstMemberOwner_004e2aec::ReleaseFirstMember_004e2aec()
-{
-    if (m_pFirst)
-        free(m_pFirst);
-}
+template void std::vector<NParticleAttachment::CParticleAttachmentInfo>::_M_clear();

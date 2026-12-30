@@ -1,112 +1,74 @@
-// Behaviour test for 0x0076AA30 STLport __unguarded_partition over (key, particle-update descriptor) pairs.
-#include <cstdio>
+// Behaviour test for 0x0076AA30 std::__unguarded_partition, linked with the row's object: values below the pivot stand before the returned place, values above it behind; equal ones change places too.
+#include <stdio.h>
+#include <string.h>
 
-static int gDestroyed = 0;
-struct CBase {
-    virtual void v00() { }
-    ~CBase() { ++gDestroyed; }
+static int g_line;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d)\n", __LINE__, #c, g_line); return 1; } } while (0)
+static int g_destroyed;                                                 // destructor calls of the descriptor's base
+class CBaseClass { public: virtual ~CBaseClass(); };
+CBaseClass::~CBaseClass() { ++g_destroyed; }
+namespace NParticleEngine {
+template <class K, class V> class CParticleUpdateParamCallback;
+template <class K, class V> class CParticleUpdateParamDesc : public CBaseClass { public: CParticleUpdateParamCallback<K, V>* Callback; V Index; };
+}
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+struct random_access_iterator_tag { };
+struct __false_type { };
+}
+typedef std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> > E;
+namespace NParticleEngine {
+template <class K, class V> class CParticleUpdateParameters {
+public:
+    template <class T> class CParticleUpdateCCompareParamDesc { public: bool operator()(const E& a, const E& b) const { return a.first < b.first; } };
 };
-struct Desc : CBase {
-    void* Callback;
-    unsigned int Index;
-};
-struct Elem {
-    unsigned int first;
-    Desc second;
-    Elem() : first(0) { second.Callback = 0; second.Index = 0; }
-    Elem(unsigned int k) : first(k) { second.Callback = (void*)0; second.Index = k * 7u; }
-    Elem(const Elem& o) : first(o.first), second(o.second) { }
-};
-static bool Consistent(const Elem& e) { return e.second.Index == e.first * 7u; }
-struct Less { bool operator()(const Elem& a, const Elem& b) const { return a.first < b.first; } };
+}
+typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareParamDesc<unsigned long> C;
+typedef NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>* TCallback;
+typedef unsigned long TKey;
+static void Put(E& e, TKey key, unsigned long tag) { e.first = key; e.second.Callback = (TCallback)(tag * 16 + 8); e.second.Index = tag; }
+static unsigned long Tag(const E& e) { return e.second.Callback == (TCallback)(e.second.Index * 16 + 8) ? e.second.Index : 0xffffffffUL; }
+static bool Balanced() { return true; }
+static TKey NextKey(unsigned long r) { return (r >> 9) % 50 + ((r >> 5) & 1 ? 0x80000000UL : 0); }   // half of the keys are above 0x7fffffff
 
-template <class I, class T, class C>
-void unguarded_linear_insert(I last, T val, C comp)
+enum { MAX = 70 };
+static E g_room[MAX + 2], g_model[MAX + 2];                             // one element more on each side
+static E* const g_a = g_room + 1;
+static E* const g_m = g_model + 1;
+static unsigned long g_seed = 12345;
+static unsigned long Random() { g_seed = g_seed * 1103515245UL + 12345UL; return g_seed; }
+static void Fill(int n)                                                 // the same n elements in both arrays, all others a mark
 {
-    I next = last; --next;
-    while (comp(val, *next)) { *last = *next; last = next; --next; }
-    *last = val;
+    for (int i = 0; i < MAX + 2; ++i) { Put(g_room[i], (TKey)7777, 900 + i); Put(g_model[i], (TKey)7777, 900 + i); }
+    for (int k = 0; k < n; ++k) { TKey key = NextKey(Random()); Put(g_a[k], key, k + 1); Put(g_m[k], key, k + 1); }
 }
-template <class I, class T, class C>
-void unguarded_insertion_sort_aux(I first, I last, T*, C comp)
+static bool Same() { for (int i = 0; i < MAX + 2; ++i) if (g_room[i].first != g_model[i].first || Tag(g_room[i]) != Tag(g_model[i]) || Tag(g_room[i]) == 0xffffffffUL) return false; return true; }
+static bool Sorted(int from, int to) { for (int i = from + 1; i < to; ++i) if (g_a[i].first < g_a[i - 1].first) return false; return true; }
+struct SCall { int What, First, Last, N; unsigned long Tag; };          // a call of the row, in its order
+static SCall g_call[400]; static int g_calls;
+static void Log(int what, const E* first, const E* last, int n, unsigned long tag) { SCall& c = g_call[g_calls++ % 400]; c.What = what; c.First = (int)(first - g_a); c.Last = (int)(last - g_a); c.N = n; c.Tag = tag; }
+static bool Call(int i, int what, int first, int last, int n, unsigned long tag) { const SCall& c = g_call[i]; return i < g_calls && c.What == what && c.First == first && c.Last == last && c.N == n && c.Tag == tag; }
+static bool Less(const E& a, const E& b) { return a.first < b.first; }
+static void Insert(E* first, E* last) { E v = *last; while (last != first && Less(v, last[-1])) { *last = last[-1]; --last; } *last = v; }      // last into the sorted range before it
+static void SortAll(E* first, E* last) { for (E* i = first; i != last; ++i) Insert(first, i); }
+namespace std {
+template <class I, class T, class P> I __fastcall __unguarded_partition(I first, I last, T pivot, P comp);
+static E* Partition(E* first, E* last, E pivot)
 {
-    for (I i = first; i != last; ++i) unguarded_linear_insert(i, T(*i), comp);
+    for (;;) { while (Less(*first, pivot)) ++first; --last; while (Less(pivot, *last)) --last; if (!(first < last)) return first; E t = *first; *first = *last; *last = t; ++first; }
 }
-template <class I, class T, class C>
-I unguarded_partition(I first, I last, T pivot, C comp)
-{
-    for (;;) {
-        while (comp(*first, pivot)) ++first;
-        --last;
-        while (comp(pivot, *last)) --last;
-        if (!(first < last)) return first;
-        T tmp = *first; *first = *last; *last = tmp;
-        ++first;
-    }
 }
-template <class I, class D, class T, class C>
-void push_heap_(I first, D hole, D top, T val, C comp)
-{
-    D parent = (hole - 1) / 2;
-    while (hole > top && comp(*(first + parent), val)) { *(first + hole) = *(first + parent); hole = parent; parent = (hole - 1) / 2; }
-    *(first + hole) = val;
-}
-template <class I, class D, class T, class C>
-void adjust_heap(I first, D hole, D len, T val, C comp)
-{
-    D top = hole, child = 2 * hole + 2;
-    while (child < len) {
-        if (comp(*(first + child), *(first + (child - 1)))) child--;
-        *(first + hole) = *(first + child); hole = child; child = 2 * (child + 1);
-    }
-    if (child == len) { *(first + hole) = *(first + (child - 1)); hole = child - 1; }
-    push_heap_(first, hole, top, val, comp);
-}
-template <class I, class C, class T, class D>
-void make_heap_(I first, I last, C comp, T*, D*)
-{
-    if (last - first < 2) return;
-    D len = (D)(last - first);
-    D parent = (len - 2) / 2;
-    for (;;) {
-        adjust_heap(first, parent, len, T(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
-template <class I, class C>
-void sort_heap_(I first, I last, C comp)
-{
-    while (last - first > 1) { --last; Elem v(*last); *last = *first; adjust_heap(first, 0, (int)(last - first), v, comp); }
-}
-template <class I, class T, class C>
-void partial_sort_(I first, I middle, I last, T*, C comp)
-{
-    make_heap_(first, middle, comp, (T*)0, (int*)0);
-    for (I i = middle; i < last; ++i)
-        if (comp(*i, *first)) { T v(*i); *i = *first; adjust_heap(first, 0, (int)(middle - first), v, comp); }
-    sort_heap_(first, middle, comp);
-}
-template <class I>
-I copy_backward_(I first, I last, I result) { for (int n = (int)(last - first); n > 0; --n) *--result = *--last; return result; }
-template <class I, class T, class C>
-void linear_insert(I first, I last, T val, C comp)
-{
-    if (comp(val, *first)) { copy_backward_(first, last, last + 1); *first = val; }
-    else unguarded_linear_insert(last, val, comp);
-}
-static const unsigned int kKeys[10] = { 5u, 9u, 1u, 7u, 3u, 8u, 2u, 6u, 4u, 0u };
+
 int main()
 {
-    Elem v[10];
-    for (int i = 0; i < 10; ++i) v[i] = Elem(kKeys[i]);
-    Elem* cut = unguarded_partition(v, v + 10, Elem(5u), Less());
-    int ok = (cut > v && cut < v + 10);
-    for (Elem* p = v; p < cut; ++p) if (p->first > 5u || !Consistent(*p)) ok = 0;
-    for (Elem* p = cut; p < v + 10; ++p) if (p->first < 5u || !Consistent(*p)) ok = 0;
-    unsigned int sum = 0; for (int i = 0; i < 10; ++i) sum += v[i].first;
-    if (sum != 45u) ok = 0;
-    if (!ok) { std::printf("0076aa30_TEST FAIL\n"); return 1; }
-    std::printf("0076aa30_TEST PASS\n");
+    for (g_line = 2; g_line < 60; ++g_line) {
+        int n = g_line; Fill(n); E pivot = g_m[Random() / 512 % n];
+        g_destroyed = 0; E* model = std::Partition(g_m, g_m + n, pivot); int gone = g_destroyed;
+        g_destroyed = 0; E* cut = std::__unguarded_partition(g_a, g_a + n, pivot, C());
+        CHECK(cut - g_a == model - g_m && g_destroyed == gone && Same());
+        for (E* p = g_a; p != cut; ++p) CHECK(!Less(pivot, *p));
+        for (E* q = cut; q != g_a + n; ++q) CHECK(!Less(*q, pivot));
+    }
+    puts("0076aa30_TEST PASS");
     return 0;
 }
