@@ -4,7 +4,7 @@ S='SCRATCH/'; sys.path.insert(0,'/home/user/FableDecomp/tools/decomp_pipeline/li
 I,D=sys.argv[1:3]; X=open(S+'dl/game/Fable The Lost Chapters/Fable.exe','rb').read(); pe=struct.unpack_from('<I',X,60)[0]; so=pe+24+struct.unpack_from('<H',X,pe+20)[0]; vs,va,rs,rp=struct.unpack_from('<IIII',X,so+8)
 rd=lambda a,n:X[rp+a-0x400000-va:rp+a-0x400000-va+n]
 B=[]
-for l in open(I+'/NOHOME_BOOK.tsv',encoding='latin1').read().split('\n')[1:]:
+for l in (open(I+'/NOHOME_BOOK.tsv',encoding='latin1').read().split('\n')[1:] if os.path.exists(I+'/NOHOME_BOOK.tsv') else []):
     q=l.split('\t')
     if len(q)>1 and q[1][:5]=='addr:': B.append((q[0],int(q[1][5:13],16)))
 B+=[(x.rsplit('=',1)[0],int(x.rsplit('=',1)[1],16)) for x in sys.argv[3:]]

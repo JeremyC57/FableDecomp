@@ -1,0 +1,9 @@
+# dft.py: C_DTORDECL_1, trial for 00def6a0: CScriptThing's reference is the real CCountedPointer of the shared header, the destructor stays implicit
+import os,sys,re,subprocess; L=os.environ['L']; src=open(L+'/tools/prhome.py').read().split("R9,RB=ref(")[0]; sys.argv=['x','C_DTORDECL_1']; exec(src); os.chdir(os.environ['W']); T=os.environ['KITS']+'/C_DTORDECL_1/stage/rebuild/src/compiled/'
+a='00def6a0'; s=ent[a]['Source']; t=open(T+s,encoding='latin-1',newline='').read().replace('\r','')
+i=t.index('// The two words of a CScriptThing are zeroed'); j=t.index('class CScriptThing : public CBaseClass'); t=t[:i]+'#include "engine/CCountedPointer.h"\nstruct CScriptThingImpl;\n\n'+t[j:]
+for x,y in(('    virtual ~CScriptThing();               // 0x004AA840\n','    virtual ~CScriptThing() { }            // 0x004AA840\n'),('    CScriptThingRef m_ref;                 // +0x04','    CCountedPointer<CScriptThingImpl> PImp;   // +0x04; zeroed after the vtable store')): assert t.count(x)==1; t=t.replace(x,y)
+q=f'{L}/nv/{a}.m.cpp'; open(q,'w',encoding='latin-1').write(t); o=q[:-3]+'obj'; r=subprocess.run(['python3','-I',os.environ['LT']+'/c32x/fx/cc.py',q,o]+(ent[a].get('CompilerFlags') or '').split(),capture_output=True,text=True)
+if not os.path.exists(o): sys.exit((r.stdout+r.stderr)[-400:])
+AD['??1CBaseClass@@UAE@XZ']=0x99a2e0; b,n=g(f'{L}/b/C_DTORDECL_1/_work/obj/{a}.new.obj'),g(o); m='??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z'; m=m if m in b else max((k for k in b if not k.startswith('??_7')),key=lambda k:len(b[k][0]))
+print(m[:60],b[m]==n.get(m)); [print(k[:80],k in b and b[k]==n[k], exe(n[k],0x4ab170)[:200] if k.startswith('??_GCScriptThing@') else exe(n[k],0x4aa840)[:200] if k.startswith('??1CScriptThing@') else '') for k in n]; print('gone',set(b)-set(n))

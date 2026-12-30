@@ -1,0 +1,2513 @@
+@@FILE	lanes/CD2/sb/tr/ac/00622a00.new.cpp	32327	9779f412c618d6f7aff463b1a17458c93f72c48d
+#define FABLE_RETAIL_CACTION_ORIGINAL_DTOR_DECL_PASS26
+// CTCInventoryQuests::OpenInventory() -- opens the quest screen: hands the main player's creature to the UI manager, forgets the previous hero-info screen; when not already the inventory screen fades the music / sound / ambient groups, hands over the hero, turns 3D scene rendering off, counts the menu open and remembers the current hero-info screen (else selects this screen's type); records the guild validity, rebuilds the quest card list and clamps the selected index, opens the base inventory, and outside the inventory screen builds the quest selection menu from the building's hero-centre quest cards (live ones only)
+// Leaf: ?OpenInventory@CTCInventoryQuests@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00622A00, 877 bytes, thiscall `ret`; speed TU (no frame pointer, `sub esp,24h`). Identity: Ego_r.pdb /
+//   FableWin.pdb ?OpenInventory@CTCInventoryQuests@@UAEXXZ, CTCInventoryQuests vtable 0x012585B4 slot 30.
+// Callees: NUISystem::CManager::GetInstance 0x0041E5F2 / SetPlayerThing (slot 26) / SetQuestInventory (slot 17) / CreateComponent 0x0041DB1D /
+//   OnOpenMenus 0x0041D122; CMainGameComponent::Get (PMainGameComponent 0x013B86A0) -> GetPlayerManager (inline, +0x1C) ->
+//   CPlayerManager::GetMainPlayer 0x00449970 -> CPlayer::GetPControlledCreature 0x00487DC0; GetDisplayEngine / Get3DEngine (inline) ->
+//   CIEngine::Enable3DSceneRendering (slot 76); PSoundManager 0x013B8394 CASoundManager::SetGainFader (slot 46); NHeroInformationScreens::CBase
+//   GetScreenType (slot 2) / IsInventoryScreen (slot 3) through the +0x130 base; CPlayerGui::Get (PClass 0x013B8790) ->
+//   GetPHeroInfoScreensManager 0x00437CD0 -> NHeroInformationScreens::CManager::GetCurrentScreen 0x0066E7BD / SelectScreenOfType 0x0066E799;
+//   CTCInventoryBase GetInventoryGuildValidity (slot 49), GetSelectedCategoryIndex 0x005BC4B2 / SetSelectedCategoryIndex 0x005BC4B6,
+//   GetBuildingThing 0x005BC4C4, OpenInventory 0x005BD4EA (qualified); CTCInventoryQuests::InitialiseQuestCardList 0x00621A20 /
+//   ConstructQuestList 0x0061B610; CThing::GetTC<CTCHeroCentre> (expanded: LowerBound 0x0040F020); CTCHeroCentre::GetQuestCards 0x0077DBC0;
+//   CBaseIntelligentPointer::GetPItem 0x00A01B50; vector<CThing*> _M_insert_overflow 0x00436AC0, vector<CComponent*> 0x00485DBC;
+//   _Rb_tree<CThing*,..>::_M_erase 0x00623560 (AvailableQuests.clear() inline); vector<CIntelligentPointer<CThing> >::erase 0x004AC0F0
+//   (DisplayQuests.clear()); free 0x00BFEA14.
+// Layout: Ego_r.pdb members at the retail offsets: IsGuildValid +0x14C, QuestCardCount +0x150, ActiveTestQuestMode +0x157,
+//   PreviousScreenType +0x168, AvailableQuests +0x16C, DisplayQuests +0x178 (overlay FABLE_RETAIL_CTCINVENTORYQUESTS_OPENINVENTORY).
+// Shape: the menu is held as a CList* (ConstructQuestList's parameter type): the push_back into Components then copies it into a
+//   temporary (`mov [esp+18h],ebx`), where a CComponent* local is itself address-taken and spilled. The four GetPItem calls per card are
+//   retail's (the third result unused).
+// Headers: overlay FABLE_RETAIL_CTCINVENTORYQUESTS_OPENINVENTORY, FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDCATEGORYINDEX,
+//   FABLE_RETAIL_CTCHEROCENTRE_GETQUESTCARDS (hdr/README.md). Locals manager, list, quests, building, centre, cards are descriptive.
+// Same-TU callee: retail defines ConstructQuestList 0x0061B610 earlier in this TU, and c2 sees from that body that it keeps no reference to
+//   the vector: the local quest list's _M_finish then stays in ebp across the card loop (retail 0x00622C49 `cmp ebp,[esp+30h]` ...
+//   `add ebp,4`); with a declaration only the vector escapes at the call and every push_back reloads it. The body below is the landed
+//   row's text, unchanged (rebuild/src/compiled/00/61/CTCInventoryQuests_ConstructQuestList_0061b610.cpp, byte-proven; this file also
+//   grades RELOCATION_MATCH against 0x0061B610), with that row's own opt-ins and includes.
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYBASE_BUILDINGTHING
+#define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDCATEGORYINDEX
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_OPENINVENTORY
+#define FABLE_RETAIL_CTCHEROCENTRE_GETQUESTCARDS
+#define FABLE_RETAIL_CMANAGER_MENUCOUNT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE_GET3DENGINE
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
+#define FABLE_RETAIL_CTCINVENTORYQUESTS_QUESTLIST
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
+#define FABLE_RETAIL_CDATABANK
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ADDANDCOPYTC
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTCINVENTORYMAP_STATGETINTERFACETYPE
+#define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_CTEXT
+#define FABLE_RETAIL_CSPRITE
+#define FABLE_RETAIL_CCOMPONENTCONTAINER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CTOR4_INITIALISE
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_INLINE
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR
+#define FABLE_RETAIL_CUISCREENUNITCONVERTER_VECTOR_INLINE
+#define FABLE_RETAIL_CACTION_INLINE_CTOR
+#define FABLE_RETAIL_CUISTATEDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_GETRENOWNLEVEL
+#define FABLE_RETAIL_CCHARSTRING_GETASUPPERCASE
+#define FABLE_RETAIL_CTCQUESTCARD
+#define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_COMPLETIONUI
+#define FABLE_RETAIL_CQUESTMANAGER_REGIONSTARTED
+#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
+#define FABLE_RETAIL_CTCINVENTORYMAP_QUESTMARKERS
+#define FABLE_RETAIL_CZOOMINGCOMPONENT_ZOOM
+#define FABLE_RETAIL_CBANKFILE_FINDINDEX
+#define FABLE_RETAIL_CGRAPHICDATABANK_BANKFILE
+#define FABLE_RETAIL_STLP_LIST_CONSTRUCT_HELPER
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+// Pick-any (NF361): CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) takes the engine/CDefinitionManager.h body
+//   (GETDEF_GLOBAL_BODY with the retail re-reading SetDynamicCast) in place of the former same-TU template, and the NF349 size-body
+//   opt-in gives the out-of-line GetDef<NUISystem::CUIMiscThingsDef> copy owner 0x0042B312's optimize("y", off) / ("s", on) body
+//   (Fidelity: scaffolding, not retail).
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CUIMISCTHINGSDEF_SIZE_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+#include "fable_game_text_bank.h"
+#include "engine/C2DVector.h"
+#include "engine/CRGBColour.h"
+#include "engine/CRegion.h"
+#include "engine/CWorldMap.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CDefPointer.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CBankFile.h"
+#include "engine/CGraphicDataBank.h"
+#include "engine/NUISystem_CUIMiscThingsDef.h"
+#include "engine/NUISystem_CUIScreenUnitConverter.h"
+#include "engine/NUISystem_CComponent.h"
+#include "engine/NUISystem_CAction.h"
+#include "engine/NUISystem_CDeletion.h"
+#include "engine/NUISystem_CUIStateDef.h"
+#include "engine/NUISystem_CUIState.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/NUISystem_CList.h"
+#include "engine/NUISystem_CViewport.h"
+#include "engine/NUISystem_CZoomingComponent.h"
+#include "engine/NUISystem_CComponentContainer.h"
+#include "engine/NUISystem_CSprite.h"
+#include "engine/CText.h"
+#include "engine/CTCHeroStats.h"
+#include "engine/CQuestCardDef.h"
+#include "engine/CTCQuestCard.h"
+#include "engine/CQuestManager.h"
+#include "engine/CTCInventoryMap.h"
+#include "engine/CTCInventoryQuests.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroCentre.h"
+#include "engine/CASoundManager.h"
+#include "engine/CDisplayEngine.h"
+#include "engine/CIEngine.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerGui.h"
+#include "engine/NHeroInformationScreens_CManager.h"
+
+using namespace NUISystem;
+
+#pragma auto_inline(off)
+// (NF361) CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*): engine/CDefinitionManager.h GETDEF_GLOBAL_BODY (see the defines above).
+#pragma auto_inline(on)
+// Same-TU body of the protected static CBasicString<char>::Compare (out of line at 0x00411570, landed as global 0x00411570): retail
+// expands it inside the inlined CCharString::operator== of the boast loop (0x0061FB4A..0x0061FB7A).
+template<class T> long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
+{
+    while (*a != 0 || *b != 0) {
+        if (*a < *b)
+            return -1;
+        if (*a > *b)
+            return 1;
+        ++a;
+        ++b;
+    }
+    return 0;
+}
+
+// FableWin.pdb ?GFIntToWideString@@YI?AVCWideString@@J@Z (Ego_r.pdb 0x00404F90): inline in retail (the landed
+// CTCQuickAccessMenu::ConstructItemCategoryList 0x00626E40 spells the same local body).
+inline CWideString __fastcall GFIntToWideString(long value)
+{
+    CWideString text;
+    text.Sprintf(L"%d", value);
+    return text;
+}
+// Ego_r.pdb / FableWin.pdb ?IsQuestCardAvailable@CTCInventoryQuests@@QBE_NABVCTCQuestCard@@@Z (retail out-of-line copy 0x0061A260):
+// inline in retail, expanded here at 0x0061D389..0x0061D3E2 (the started flag rides in bl across the string and def releases).
+inline bool CTCInventoryQuests::IsQuestCardAvailable(const CTCQuestCard& quest_card) const
+{
+    if (CQuestManager::Get().IsActiveQuestStartedInRegion(quest_card.GetPDef()->RegionName.GetString()))
+        return false;
+    return true;
+}
+void CTCInventoryQuests::ConstructQuestList(const std::vector<CThing*>& quests, CList* list, QuestScreenType type, CList* parent)
+{
+    std::vector<CThing*> sorted_quests[3];
+    CManager* manager = CManager::GetInstance();
+    CCountedPointer<CComponent> back_for_list(manager->CreateComponent("UI_BACK_FOR_LIST", false));
+    CCountedPointer<CComponent> select_for_list(manager->CreateComponent("UI_SELECT_FOR_LIST", false));
+    unsigned long i = 0;
+    if (quests.size() != 0) {
+        for (; i != quests.size(); ++i) {
+            const CTCQuestCard* quest_card;
+            if (!quests[i]->PeekTC(&quest_card))
+                continue;
+            if (type == QUEST_SCREEN_TYPE_AVAILABLE) {
+                if (quest_card->IsCore())
+                    sorted_quests[0].push_back(quests[i]);
+                else if (quest_card->IsOptional() && !quest_card->GetPDef()->IsVignette)
+                    sorted_quests[1].push_back(quests[i]);
+                else if (quest_card->GetPDef()->IsVignette)
+                    sorted_quests[2].push_back(quests[i]);
+                else
+                    sorted_quests[0].push_back(quests[i]);
+            } else {
+                sorted_quests[0].push_back(quests[i]);
+            }
+        }
+    }
+
+    CDefPointer<const CUIMiscThingsDef> misc_def;
+    long index = CGameDefinitionManager::Get().GetGlobalIndexFromClassIndex("UI_MISC_THINGS_DEF", 1);
+    CGameDefinitionManager::Get().CDefinitionManager::GetDef(index, &misc_def);
+    const NGameText::CDataBank& text_bank = CMainGameComponent::Get()->GetTextBank();
+    CTCHeroStats* hero_stats = 0;
+    GetParentThing().GetTC(TCI_HERO_STATS, &hero_stats);
+
+    CList* frame_parent = parent ? parent : list;
+    CCountedPointer<CComponent> world_map(manager->CreateComponent("UI_WORLD_MAP", false));
+
+    CZoomingComponent* zooming_map = static_cast<CZoomingComponent*>(world_map.Get());
+    C2DVector zoom_center = misc_def->RingCenter;
+    C2DVector min_zoom(0.1f, 0.1f);
+    C2DVector max_zoom(2.0f, 2.0f);
+    zooming_map->SetMaxZoom(max_zoom);
+    zooming_map->SetMinZoom(min_zoom);
+    zooming_map->SetZoomCenter(zoom_center);
+
+    CComponent* description_viewport = frame_parent->FindChild("UI_SCROLLING_VIEWPORT_TEXT_AREA");
+    list->InitialiseOffsets(quests.size());
+    CCountedPointer<CComponent> mini_map_viewport(manager->CreateComponent("UI_MINI_MAP_VIEWPORT_FOR_MAP_SCREEN", false));
+    list->AddNonScrollingChild(mini_map_viewport);
+
+    unsigned long state_index = 0;
+    for (long category = 0; category != 3; ++category) {
+        unsigned long j = 0;
+        std::vector<CThing*>& category_quests = sorted_quests[category];
+        std::vector<CThing*>::iterator first = category_quests.begin();
+        unsigned long count = category_quests.size();
+        if (count != 0)
+        for (; j != count; ++j) {
+            CThing* thing = first[j];
+            CTCQuestCard* quest_card = 0;
+            thing->GetTC(&quest_card);
+            CWideString title = L"   " + quest_card->GetQuestName();
+            CCountedPointer<CComponent> entry(manager->CreateMenuEntryComponent(title, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_BRANCH_TEMPLATE_NEW",
+                                                                                0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+            if (type == QUEST_SCREEN_TYPE_AVAILABLE) {
+                CCountedPointer<CAction> close_action(new CAction);
+                close_action->ActionType = UI_ACTION_TYPE_CLOSE_MENU;
+                entry->AddActionOnBack(close_action);
+            }
+
+            CWorldMap& world_map_data = CMainGameComponent::Get()->GetWorld().GetWorldMap();
+            CCharString region_name = quest_card->GetRegionName();
+            long region_number = world_map_data.GetRegionNumberFromName(region_name);
+            if (region_number == 0)
+                region_number = world_map_data.GetLoadedRegion();
+            CRegion* region = &world_map_data.GetRegion(region_number);
+            CCharString mini_map_name = "MINIMAP_" + region_name.GetAsUpperCase();
+            CCountedPointer<CComponent> mini_map(manager->CreateComponent("UI_QUEST_MENU_MINI_MAP_TEMPLATE", false));
+            CViewport* viewport = static_cast<CViewport*>(mini_map_viewport.Get());
+            CCountedPointer<CComponent> mini_map_sprite(manager->CreateComponent("UI_MAP_MENU_MINI_MAP_TEMPLATE_SPRITE", false));
+            if (mini_map_sprite->GetType() == UI_TYPE_SPRITE)
+                static_cast<CSprite*>(mini_map_sprite.Get())->SetGraphicIndex(GetMiniMapGraphic(*region));
+            mini_map->AddChild(mini_map_sprite);
+            viewport->AddFakeChild(mini_map.Get());
+            CTCInventoryMap* inventory_map = 0;
+            GetParentThing().GetTC(&inventory_map);
+            inventory_map->CreateMiniMapMarkers(mini_map.Get(), *region);
+            AvailableQuests.insert(std::map<CThing*, CComponent*>::value_type(thing, entry.Get()));
+            DisplayQuests.push_back(CIntelligentPointer<CThing>(thing));
+
+            CCountedPointer<CComponent> icon;
+            unsigned long icon_index = manager->GetGraphicsBank()->FindIndexBySymbol("HUD_ORB_QUEST_CORE");
+            if (quest_card->IsCore()) {
+                icon.Reset(manager->CreateComponent("UI_QUEST_SPRITE_CORE", false));
+                icon_index = manager->GetGraphicsBank()->FindIndexBySymbol("HUD_ORB_QUEST_CORE");
+            } else if (quest_card->GetPDef()->IsVignette) {
+                icon.Reset(manager->CreateComponent("UI_QUEST_SPRITE_VIGNETTE", false));
+                icon_index = manager->GetGraphicsBank()->FindIndexBySymbol("HUD_ORB_QUEST_VIGNETTE");
+            } else {
+                icon.Reset(manager->CreateComponent("UI_QUEST_SPRITE_OPTIONAL", false));
+                icon_index = manager->GetGraphicsBank()->FindIndexBySymbol("HUD_ORB_QUEST_OPTIONAL");
+            }
+            entry->AddChild(icon);
+            list->AddScrollingChildAndSetOffsets(entry);
+            list->AddNonScrollingChild(back_for_list);
+            list->AddNonScrollingChild(select_for_list);
+
+            CCountedPointer<CComponent> title_text(manager->CreateComponent("UI_TITLE_QUEST_TEXT", false));
+            CCountedPointer<CText> title_as_text;
+            title_as_text.SetStaticCast(title_text);
+            title_as_text->SetValue(title, true, true);
+            entry->AddChild(title_text);
+            CCountedPointer<CComponent> quest_icon(manager->CreateComponent("UI_TITLE_QUEST_SPRITE", false));
+            static_cast<CSprite*>(quest_icon.Get())->SetGraphicIndex(icon_index);
+            entry->AddChild(quest_icon);
+            CCountedPointer<CComponent> description(manager->CreateComponent("UI_COMPONENT_CONTAINER_DESCRIPTION_TEMPLATE", false));
+            CComponentContainer* container = static_cast<CComponentContainer*>(description.Get());
+
+            CWideString text;
+            if (quest_card->GetPDef()->Prerequisites.size() != 0) {
+                long renown_needed = 0;
+                std::map<EQuestCardPrerequisite, long>::const_iterator it = quest_card->GetPDef()->Prerequisites.find(QUEST_PREREQUISITE_RENOWN);
+                if (it != quest_card->GetPDef()->Prerequisites.end())
+                    renown_needed = it->second;
+                if (hero_stats->GetRenownLevel() < renown_needed) {
+                    text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_NOT_RENOWNED_ENOUGH") + CWideString(L"\n");
+                    container->AddTextLine(text, CRGBColour(0xc8, 0x14, 0x14, 0xff), "", 0);
+                }
+            }
+            text = CMainGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_QUEST_SUMMARY");
+            container->AddTextLine(text, CRGBColour(0xc8, 0xc8, 0x14, 0xff), "", 0);
+            text = quest_card->GetQuestSummary() + L"\n";
+            container->AddTextLine(text, CRGBColour(0xff, 0xff, 0xff, 0xff), "", 0);
+            if (type == QUEST_SCREEN_TYPE_CURRENT) {
+                if (quest_card->GetQuestObjective().GetLength() != 0) {
+                    text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_CURRENT_OBJECTIVE");
+                    container->AddTextLine(text, CRGBColour(0xc8, 0xc8, 0x14, 0xff), "", 0);
+                    text = quest_card->GetQuestObjective() + L"\n";
+                    container->AddTextLine(text, CRGBColour(0xff, 0xff, 0xff, 0xff), "", 0);
+                }
+                std::list<CQuestManager::CBoast>& boasts = CQuestManager::Get().GetQuestBoasts();
+                CCharString script_name = quest_card->GetScriptQuestName();
+                CWideString boast_text;
+                bool any_boast = false;
+                std::list<CQuestManager::CBoast>::iterator boast = boasts.begin();
+                while (boast != boasts.end()) {
+                    if (boast->ScriptName == script_name) {
+                        boast_text += CWideString(L" - ");
+                        boast_text += boast->Text;
+                        boast_text += CWideString(L" (");
+                        boast_text += text_bank.GetTextBySymbol("TEXT_GUI_MENU_WAGER");
+                        boast_text += CWideString(L": ");
+                        boast_text += GFIntToWideString(boast->Cost);
+                        boast_text += CWideString(L", ");
+                        boast_text += text_bank.GetTextBySymbol("TEXT_GUI_MENU_REWARD");
+                        boast_text += CWideString(L": ");
+                        boast_text += GFIntToWideString(boast->Reward);
+                        boast_text += CWideString(L")");
+                        any_boast = true;
+                        if (boast->Failed) {
+                            boast_text += CWideString(L" ");
+                            boast_text += text_bank.GetTextBySymbol("TEXT_GUI_MENU_FAILED");
+                        }
+                        boast_text += CWideString(L"\n");
+                    }
+                    ++boast;
+                }
+                if (any_boast) {
+                    text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_BOASTS");
+                    container->AddTextLine(text, CRGBColour(0xc8, 0xc8, 0x14, 0xff), "", 0);
+                    container->AddTextLine(boast_text, CRGBColour(0xff, 0xff, 0xff, 0xff), "", 0);
+                }
+            }
+            text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_MONEY_REWARD") + CWideString(L": ") + GFIntToWideString(quest_card->GetGoldReward());
+            container->AddTextLine(text, CRGBColour(0xff, 0xff, 0xff, 0xff), "HUD_ICON_MONEY_BAG", 0);
+            text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_RENOWN_REWARD") + CWideString(L": ") + GFIntToWideString(quest_card->GetRenownReward());
+            container->AddTextLine(text, CRGBColour(0xff, 0xff, 0xff, 0xff), "HUD_ORB_QUEST_CORE", 0);
+            if (type == QUEST_SCREEN_TYPE_AVAILABLE) {
+                text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_NUM_BOASTS") + CWideString(L": ") + GFIntToWideString(quest_card->GetPDef()->NumBoasts);
+                container->AddTextLine(text, CRGBColour(0xff, 0xff, 0xff, 0xff), "", 0);
+            }
+            entry->AddChild(description);
+            static_cast<CViewport*>(description_viewport)->AddFakeChild(description.Get());
+
+            CCountedPointer<CComponent> sub_list(manager->CreateComponent("UI_SUB_LIST", false));
+            CCountedPointer<CList> sub_list_as_list;
+            sub_list_as_list.SetStaticCast(sub_list);
+            entry->AddChild(sub_list);
+            sub_list_as_list->AddNonScrollingChild(mini_map);
+            sub_list_as_list->AddNonScrollingChild(back_for_list);
+            if (type == QUEST_SCREEN_TYPE_AVAILABLE) {
+                sub_list_as_list->AddNonScrollingChild(select_for_list);
+                long renown_needed = 0;
+                std::map<EQuestCardPrerequisite, long>::const_iterator it = quest_card->GetPDef()->Prerequisites.find(QUEST_PREREQUISITE_RENOWN);
+                if (it != quest_card->GetPDef()->Prerequisites.end())
+                    renown_needed = it->second;
+                if (hero_stats->GetRenownLevel() < renown_needed || !IsQuestCardAvailable(*quest_card)) {
+                        entry->MakeUnavailable();
+                        entry->RemoveChild(entry->GetChildren().size() - 1);
+                        CComponent* arrow = entry->FindChild("UI_SELECTION_ARROW_RIGHT");
+                        if (arrow) {
+                            CDeletion deletion;
+                            deletion.Method = CDeletion::UI_DELETE_THIS_INSTANCE;
+                            arrow->SetDeletion(deletion);
+                        }
+                } else {
+                    CWideString take_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_TAKE_QUEST");
+                    CCountedPointer<CComponent> take_entry(manager->CreateMenuEntryComponent(take_text, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_ACTION_TEMPLATE_NEW",
+                                                                                         0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+                    CCountedPointer<CAction> take_action(new CAction);
+                    take_action->ActionType = UI_ACTION_TYPE_TAKE_QUEST;
+                    take_action->ThingActionParams.push_back(thing->GetDefGlobalIndex());
+                    take_entry->AddAction(take_action);
+                    CCountedPointer<CAction> take_boast_action(new CAction);
+                    take_boast_action->ActionType = UI_ACTION_TYPE_TAKE_QUEST_FOR_BOAST;
+                    take_boast_action->ThingActionParams.push_back(thing->GetDefGlobalIndex());
+                    CCountedPointer<CAction> pop_action(new CAction);
+                    pop_action->ActionType = UI_ACTION_TYPE_POP_MAP_STATE;
+                    pop_action->UIActionParams.push_back(world_map.Get());
+                    take_entry->AddAction(pop_action);
+                    pop_action->ThingActionParams.push_back(thing->GetDefGlobalIndex());
+                    long num_boasts = quest_card->GetPDef()->NumBoasts;
+                    long num_entries = (num_boasts != 0) + 1;
+                    sub_list_as_list->InitialiseOffsets(num_entries);
+                    sub_list_as_list->AddScrollingChildAndSetOffsets(take_entry);
+                    CCountedPointer<CAction> delete_action(new CAction);
+                    delete_action->ActionType = UI_ACTION_TYPE_DELETE;
+                    delete_action->UIActionParams.push_back(entry.Get());
+                    take_entry->AddAction(delete_action);
+                    if (quest_card->GetPDef()->NumBoasts != 0) {
+                        CWideString take_boast_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_TAKE_QUEST_BOAST");
+                        CCountedPointer<CComponent> take_boast_entry(manager->CreateMenuEntryComponent(take_boast_text, 0.0f, 1.0f,
+                                                                     "UI_WEAPON_MENU_ENTRY_ACTION_TEMPLATE_NEW", 0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+                        sub_list_as_list->AddScrollingChildAndSetOffsets(take_boast_entry);
+                        take_boast_entry->AddAction(take_boast_action);
+                        CCountedPointer<CAction> teleport_action(new CAction);
+                        teleport_action->ActionType = UI_ACTION_TYPE_TELEPORT_TO_BOAST;
+                        take_boast_entry->AddAction(teleport_action);
+                    }
+                }
+            } else if (type == QUEST_SCREEN_TYPE_CURRENT) {
+                CWideString zoom_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_ZOOMED_REGION");
+                CCountedPointer<CComponent> zoom_entry(manager->CreateMenuEntryComponent(zoom_text, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_TEMPLATE_NEW",
+                                                                                     0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+                sub_list_as_list->AddScrollingChild(zoom_entry);
+            } else if (type == QUEST_SCREEN_TYPE_OTHER) {
+                CWideString zoom_text = text_bank.GetTextBySymbol("TEXT_GUI_MENU_ZOOMED_REGION");
+                CCountedPointer<CComponent> zoom_entry(manager->CreateMenuEntryComponent(zoom_text, 0.0f, 1.0f, "UI_WEAPON_MENU_ENTRY_TEMPLATE_NEW",
+                                                                                     0.0f, "", 0.0f, "PC_BUTTON_BASTARD"));
+                sub_list_as_list->AddScrollingChild(zoom_entry);
+            }
+
+            C2DVector region_offset(0.0f, 0.0f);
+            CCharString state_region_name = quest_card->GetRegionName();
+            if (region_number > 0)
+                region_offset = region->GetWorldMapOffset();
+            CUIStateDef state_def;
+            state_def.Position.X = 444.0f - region_offset.X;
+            state_def.Position.Y = 186.0f - region_offset.Y;
+            state_def.UpdateTime = 0.2f;
+            std::pair<const unsigned long, CUIStateDef> state(state_index + 8, state_def);
+            world_map->GetStates().insert(world_map->GetStates().begin(), state);
+            ++state_index;
+        }
+    }
+
+    if (type == QUEST_SCREEN_TYPE_AVAILABLE)
+        list->SetDefaultChild(0L);
+    else
+        list->SetDefaultChild(quests.size() - 1);
+    CTCInventoryMap* inventory_map;
+    if (GetParentThing().GetTC(&inventory_map) && inventory_map) {
+        std::set<long> regions;
+        std::vector<CRegion> display_regions;
+        inventory_map->GetRegionsToDisplay(regions);
+        for (i = 0; i < quests.size(); ++i) {
+            CTCQuestCard* quest_card = 0;
+            quests[i]->GetTC(&quest_card);
+            long region_number = PeekWorld().PeekWorldMap().GetRegionNumberFromName(quest_card->GetRegionName());
+            if (region_number > 0)
+                regions.insert(region_number);
+        }
+        for (std::set<long>::iterator it = regions.begin(); it != regions.end(); ++it) {
+            if (PeekWorld().PeekWorldMap().GetRegion(*it).IsOnWorldMap())
+                display_regions.push_back(PeekWorld().PeekWorldMap().GetRegion(*it));
+        }
+        inventory_map->CreateMapMarkers(world_map.Get(), display_regions);
+    }
+    CCountedPointer<CComponent> map_viewport(manager->CreateComponent("UI_MAP_VIEWPORT", false));
+    map_viewport->AddChild(world_map);
+    list->AddNonScrollingChild(map_viewport);
+}
+
+void CTCInventoryQuests::OpenInventory()
+{
+    NUISystem::CManager::GetInstance()->SetPlayerThing(CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+    PreviousScreenType = NHeroInformationScreens::NULL_SCREEN_TYPE;
+    if (!IsInventoryScreen()) {
+        if (PSoundManager) {
+            PSoundManager->SetGainFader(0x10, 0.0f, 500.0f);
+            PSoundManager->SetGainFader(0x40, 0.0f, 500.0f);
+            PSoundManager->SetGainFader(0x80, 0.0f, 500.0f);
+        }
+        NUISystem::CManager::GetInstance()->SetPlayerThing(ParentThing);
+        CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().Enable3DSceneRendering(false);
+        NUISystem::CManager::OnOpenMenus();
+        PreviousScreenType = CPlayerGui::Get().GetPHeroInfoScreensManager()->GetCurrentScreen()->GetScreenType();
+        ActiveTestQuestMode = false;
+    } else {
+        CPlayerGui& gui = CPlayerGui::Get();
+        gui.GetPHeroInfoScreensManager()->SelectScreenOfType(GetScreenType());
+        ActiveTestQuestMode = true;
+    }
+    IsGuildValid = GetInventoryGuildValidity();
+    InitialiseQuestCardList();
+    if (QuestCardCount > 0) {
+        long last = QuestCardCount - 1;
+        if (GetSelectedCategoryIndex() > last)
+            SetSelectedCategoryIndex(last);
+    }
+    NInventory::CTCInventoryBase::OpenInventory();
+    if (IsInventoryScreen())
+        return;
+    NUISystem::CManager::GetInstance()->SetQuestInventory(this);
+    NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
+    NUISystem::CList* list = static_cast<NUISystem::CList*>(manager->CreateComponent("UI_QUESTS_SELECTION_MENU", false));
+    std::vector<CThing*> quests;
+    CThing* building = GetBuildingThing();
+    if (building && !building->IsDead()) {
+        CTCHeroCentre* centre = 0;
+        building->GetTC(TCI_HERO_CENTRE, &centre);
+        std::vector<CIntelligentPointer<CThing> > cards;
+        centre->GetQuestCards(cards);
+        for (std::vector<CIntelligentPointer<CThing> >::iterator it = cards.begin(); it != cards.end(); ++it) {
+            if (it->Get() && !it->Get()->IsDead()) {
+                it->Get();
+                quests.push_back(it->Get());
+            }
+        }
+    }
+    AvailableQuests.clear();
+    DisplayQuests.clear();
+    ConstructQuestList(quests, list, (QuestScreenType)0, 0);
+    list->Initialise();
+    list->ChangeState(5);
+    Components.push_back(list);
+}
+@@FILE	lanes/CB3/hn/tt2_C_NMIX_17/0065b598.t.cpp	9731	d28861b255fb54949bb736fb17161bbfae86e92b
+// Behaviour test for 0x0065B598: CTCVillage::~CTCVillage() -- takes the village from every living villager, then ends the members in reverse order
+// Villagers absent, dead and alive; the definition absent, shared and held last; every list, the order and the freed heads.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:??_GCTCVillage@@UAEPAXI@Z=_Unused")
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCVillage@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnKill@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unused")
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
+
+// a village with a list of people; the node of a list is {next, previous, intelligent pointer}
+struct Node { Node* Next; Node* Prev; char Pointer[8]; };
+static Node* NewList(int count) { Node* head = (Node*)malloc(sizeof(Node)); head->Next = head->Prev = head; for (int i = 0; i < count; ++i) { Node* n = (Node*)calloc(1, sizeof(Node)); n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; } return head; }
+static Node* Nth(Node* head, int k) { Node* n = head->Next; while (k--) n = n->Next; return n; }
+static char g_self[0x100], g_things[8][0x200]; static void* g_components[8][6];
+static void SetComponent(int k, int type, void* component) { char* t = g_things[k]; memset(t + 0x20, 0, 0x34); At<unsigned long>(t, 0x20 + (type >> 5) * 4) |= 1UL << (type & 31); g_components[k][0] = (void*)(type - 1); g_components[k][1] = g_self; g_components[k][2] = (void*)type; g_components[k][3] = component; g_components[k][4] = (void*)(type + 1); g_components[k][5] = g_self; At<void*>(t, 0x44) = g_components[k]; At<void*>(t, 0x48) = g_components[k] + 6; }
+
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??1CTCVillage@@UAE@XZ")
+static int g_state[3]; static Node* g_head; static char g_members[3]; static long g_def[2]; static void* g_defTable[2];
+extern "C" void* __fastcall GetItem(const char* pointer) { int k = 0; for (Node* n = g_head->Next; n != g_head; n = n->Next, ++k) if (pointer == n->Pointer) return g_state[k] ? g_things[k] : 0; CHECK(!"pointer"); return 0; }
+extern "C" void __fastcall SetVillage(void* member, void*, void* village) { CHECK(village == 0); LogF("leave%d", (char*)member - g_members); }
+extern "C" void __fastcall Clear(void* list) { int at = (char*)list - g_self; LogF("%x", at); CHECK(at >= 0x28 && at <= 0x74); }
+extern "C" void __fastcall EndTree(void* tree) { LogF("tree%x", (char*)tree - g_self); }
+extern "C" void __fastcall EndPointer(void* pointer) { LogF("pointer%x", (char*)pointer - g_self); }
+extern "C" void __fastcall EndBase(void* self) { CHECK(self == g_self); Log("base"); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z=@SetVillage@12")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ=@EndTree@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@4")
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=@EndBase@4")
+static void __fastcall Wrong(void*) { CHECK(!"slot"); }
+static void __fastcall DefGone(void* def) { CHECK(def == g_def); Log("def"); }
+int main()
+{
+    g_defTable[0] = (void*)Wrong; g_defTable[1] = (void*)DefGone;
+    for (int c = 0; c < 81; ++c) {
+        g_state[0] = c % 3; g_state[1] = c / 3 % 3; g_state[2] = c / 9 % 3; int def = c / 27, k; memset(g_self, 0, sizeof g_self); for (k = 0x28; k <= 0x74; k += 4) if (k < 0x64 || k > 0x6C) At<Node*>(g_self, k) = NewList(k == 0x2C ? 3 : 0); g_head = At<Node*>(g_self, 0x2C);
+        for (k = 0; k < 3; ++k) { memset(g_things[k], 0, 0x200); g_things[k][0x91] = g_state[k] == 1; SetComponent(k, 35, g_members + k); }
+        g_def[0] = (long)g_defTable; g_def[1] = def; At<void*>(g_self, 0x94) = def ? g_def : 0;
+        Function(g_self); char want[300]; want[0] = 0; for (k = 0; k < 3; ++k) if (g_state[k] == 2) sprintf(want + strlen(want), "leave%d ", k); strcat(want, "pointerdc pointerbd "); if (def == 1) strcat(want, "def ");
+        strcat(want, "74 70 tree64 60 5c 58 54 50 4c 48 44 40 3c 38 34 30 2c 28 base "); EXPECT(want); CHECK(g_def[1] == (def ? def - 1 : 0) && At<void*>(g_self, 0x94) == 0);
+    }
+    printf(g_fails ? "0065b598_TEST FAIL\n" : "0065b598_TEST PASS\n");
+    return g_fails ? 1 : 0;
+}
+
+@@FILE	lanes/CB3/n17/cure/before/src/0065b598.cpp	5373	65a21babb1389f1f528eaa4c025c5ed8090d6caf
+// CTCVillage::~CTCVillage() -- detach every live villager from this village (village-member interface 35, SetPVillage(0)), then destroy the members in reverse order and chain to the CTCBase destructor
+// Leaf: ??1CTCVillage@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065B598, length 325 bytes; size TU (unaligned entry): `optimize("s",on)`.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50; IS_THING_ALIVE<CThing*> (__fastcall) 0x0040DCE0;
+//   std::bitset<>::test(size_t) const 0x00410DE0 (the thing's interface bitset at +0x20); CVectorMap<ETCInterfaceType,
+//   CTCBase*>::LowerBound 0x0040F020 (inlined GetTC, key homed in the IS_THING_ALIVE temporary's slot);
+//   CTCVillageMember::SetPVillage(CTCVillage*) 0x007EE270; ~CBaseIntelligentPointer 0x00A01C10; the member containers'
+//   destructors (catalog labels "CActiveFile::OnReadFinished" are propagated): list<CIntelligentPointer<CThing>> 0x004B8940,
+//   list<CIntelligentPointer<CThingMarker>> 0x0065F300, the set<long> tree destructor 0x004AC140, the six task lists 0x006605FA .. 0x0066066D,
+//   list<CIntelligentPointer<CThingTrackNode>> 0x0065F22C, list<CIntelligentPointer<CThingObject>> 0x0065F1FA,
+//   list<CIntelligentPointer<CThingAICreature>> 0x00512890, list<CIntelligentPointer<CThingBuilding>> 0x0065F1C8;
+//   CTCBase::~CTCBase 0x00686830 (manifest "~CChunkedFileChunk" is propagated).
+// Layout: Ego_r.pdb has 12-byte lists; the retail STLport lists are the bare 4-byte head
+//   pointer (as in the landed AddTorchToVillage 0x006592E2: VillageTorches +0x30) and the set is 12 bytes, so retail is
+//   VillageBuildings +0x28 .. VillageDummies +0x74 and PDB-0x8c from Initialised (PDef +0x94, GuardFollowingPlayer +0xBD,
+//   GuardWarningHero +0xDC; the landed OnKill 0x0065B0B4 uses the same -0x8c shift).
+// Classes: all from the shared headers.
+// Shape: the villager walk re-reads the list head for the end test; the member pointer is uninitialised when the
+//   interface is absent (retail calls SetPVillage on the stale [ebp-8]); the CDefPointer release is inline
+//   (`dec [ecx+4] ; jne ; call [eax+4]` then `and [edi],0`).
+// Run erase (2026-12-08): PlayersCrimes (Ego_r set<long,std::less<long>,std::allocator<long> >, retail +0x64) is the shared STLport
+//   std::set<long> of stlport/fable_map.h: the implicit ~set calls the tree destructor, so the
+//   call at 0x0065B654 binds ??1?$_Rb_tree<long,...> 0x004AC140 by its STLport spelling.
+//   FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY keeps the tree destructor declared only, so this /Os TU references the /O2 COMDAT 0x004AC140
+//   instead of emitting its own /Os copies of ~_Rb_tree / _M_erase (pick-any NEQ at 0x004AC140 / 0x004A9CB0 otherwise).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
+#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_SECURITY_SWEEP_LIFETIMES_PASS23
+#define FABLE_RETAIL_CTCVILLAGE_VSLOTS
+#define FABLE_RETAIL_CTCVILLAGE_VSLOTS3
+#define FABLE_RETAIL_CTCVILLAGE_MIRROREDCRIMES
+#define FABLE_RETAIL_CTCVILLAGE_DTOR_CLASS
+#define FABLE_RETAIL_GUARD_CRIMINAL_UPDATE_PASS29
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+class CTCBase;
+class CBaseObject;
+class CTCVillage;
+
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE            // clear 0x004B8050 stays a call in the copies
+#define FABLE_RETAIL_STLP_LIST_CTHING_POINTER_DTORS_SPEED_BODY   // speed-mode copies of ~list and ~_List_base, as in their homes (0x004B96F0, 0x004B8940)
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 is speed code
+#include "engine/ETCInterfaceType.h"
+#include "engine/CVectorMap.h"
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCVillageMember.h"
+#include "engine/ThingAlive.h"
+#include "engine/CCountedPointer.h"
+// Fidelity: scaffolding, not retail. The two bodies are the shared ~_List_base and ~list for this element, token for token; as explicit specialisations they are compiled in
+// speed mode here, like their homes 0x00512890 and 0x005142E0 (the rest of the file is size mode). ~list is forced inline so that the row still expands it.
+class CThingAICreature;
+namespace std {
+template<> inline _List_base<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
+template<> FABLE_FORCEINLINE list<CIntelligentPointer<CThingAICreature>, allocator<CIntelligentPointer<CThingAICreature> > >::~list() { }
+}
+#pragma optimize("s", on)   // the opt-in above ends in the command-line mode; this row and its end-of-TU copies are size-mode
+#include "engine/CTCVillage.h"
+
+CTCVillage::~CTCVillage()
+{
+    for (std::list<CIntelligentPointer<CThingAICreature> >::iterator it = VillagePeople.begin(); it != VillagePeople.end(); ++it) {
+        CThing* person = (*it).Get();
+        if (IS_THING_ALIVE(person)) {
+            CTCVillageMember* member;
+            person->GetTC(&member);
+            member->SetPVillage(0);
+        }
+    }
+}
+
+@@FILE	lanes/CB3/n17/cure/before/tests/0065b598.cpp	9655	e851aa72e5852c3a2a2fc771b251ad16567beda4
+// Behaviour test for 0x0065B598: CTCVillage::~CTCVillage() -- takes the village from every living villager, then ends the members in reverse order
+// Villagers absent, dead and alive; the definition absent, shared and held last; every list, the order and the freed heads.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdarg.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+extern "C" void __cdecl Unused() { printf("unexpected call\n"); exit(1); }                                  // what only other functions of the file use
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCVillage@@UBE?AVCCharString@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCVillage@@UBE?AW4ETCInterfaceType@@XZ=_Unused")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_Unused")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCVillage@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnDie@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnKill@CTCVillage@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_Unused")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_Unused")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_Unused")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_Unused")
+static void LogF(const char* format, ...) { char line[200]; va_list v; va_start(v, format); vsprintf(line, format, v); va_end(v); Log(line); }
+
+// a village with a list of people; the node of a list is {next, previous, intelligent pointer}
+struct Node { Node* Next; Node* Prev; char Pointer[8]; };
+static Node* NewList(int count) { Node* head = (Node*)malloc(sizeof(Node)); head->Next = head->Prev = head; for (int i = 0; i < count; ++i) { Node* n = (Node*)calloc(1, sizeof(Node)); n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n; } return head; }
+static Node* Nth(Node* head, int k) { Node* n = head->Next; while (k--) n = n->Next; return n; }
+static char g_self[0x100], g_things[8][0x200]; static void* g_components[8][6];
+static void SetComponent(int k, int type, void* component) { char* t = g_things[k]; memset(t + 0x20, 0, 0x34); At<unsigned long>(t, 0x20 + (type >> 5) * 4) |= 1UL << (type & 31); g_components[k][0] = (void*)(type - 1); g_components[k][1] = g_self; g_components[k][2] = (void*)type; g_components[k][3] = component; g_components[k][4] = (void*)(type + 1); g_components[k][5] = g_self; At<void*>(t, 0x44) = g_components[k]; At<void*>(t, 0x48) = g_components[k] + 6; }
+
+extern "C" void __fastcall Function(void* self);
+#pragma comment(linker, "/alternatename:@Function@4=??1CTCVillage@@UAE@XZ")
+static int g_state[3]; static Node* g_head; static char g_members[3]; static long g_def[2]; static void* g_defTable[2];
+extern "C" void* __fastcall GetItem(const char* pointer) { int k = 0; for (Node* n = g_head->Next; n != g_head; n = n->Next, ++k) if (pointer == n->Pointer) return g_state[k] ? g_things[k] : 0; CHECK(!"pointer"); return 0; }
+extern "C" void __fastcall SetVillage(void* member, void*, void* village) { CHECK(village == 0); LogF("leave%d", (char*)member - g_members); }
+extern "C" void __fastcall Clear(void* list) { int at = (char*)list - g_self; LogF("%x", at); CHECK(at >= 0x28 && at <= 0x74); }
+extern "C" void __fastcall EndTree(void* tree) { LogF("tree%x", (char*)tree - g_self); }
+extern "C" void __fastcall EndPointer(void* pointer) { LogF("pointer%x", (char*)pointer - g_self); }
+extern "C" void __fastcall EndBase(void* self) { CHECK(self == g_self); Log("base"); }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@GetItem@4")
+#pragma comment(linker, "/alternatename:?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z=@SetVillage@12")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ=@EndTree@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@4")
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=@EndBase@4")
+static void __fastcall Wrong(void*) { CHECK(!"slot"); }
+static void __fastcall DefGone(void* def) { CHECK(def == g_def); Log("def"); }
+int main()
+{
+    g_defTable[0] = (void*)Wrong; g_defTable[1] = (void*)DefGone;
+    for (int c = 0; c < 81; ++c) {
+        g_state[0] = c % 3; g_state[1] = c / 3 % 3; g_state[2] = c / 9 % 3; int def = c / 27, k; memset(g_self, 0, sizeof g_self); for (k = 0x28; k <= 0x74; k += 4) if (k < 0x64 || k > 0x6C) At<Node*>(g_self, k) = NewList(k == 0x2C ? 3 : 0); g_head = At<Node*>(g_self, 0x2C);
+        for (k = 0; k < 3; ++k) { memset(g_things[k], 0, 0x200); g_things[k][0x91] = g_state[k] == 1; SetComponent(k, 35, g_members + k); }
+        g_def[0] = (long)g_defTable; g_def[1] = def; At<void*>(g_self, 0x94) = def ? g_def : 0;
+        Function(g_self); char want[300]; want[0] = 0; for (k = 0; k < 3; ++k) if (g_state[k] == 2) sprintf(want + strlen(want), "leave%d ", k); strcat(want, "pointerdc pointerbd "); if (def == 1) strcat(want, "def ");
+        strcat(want, "74 70 tree64 60 5c 58 54 50 4c 48 44 40 3c 38 34 30 2c 28 base "); EXPECT(want); CHECK(g_def[1] == (def ? def - 1 : 0) && At<void*>(g_self, 0x94) == 0);
+    }
+    printf(g_fails ? "0065b598_TEST FAIL\n" : "0065b598_TEST PASS\n");
+    return g_fails ? 1 : 0;
+}
+
+@@FILE	lanes/CB3/ord/C_NENGINE_2/rebuild/src/compiled/00/65/CTCVillage_AddThingToVillage_0065b854.cpp	18337	4c33c9a69fa08558f151d37c5b9bb41424cad289
+// CTCVillage::AddThingToVillage(CThing&) -- register a thing with its village: attach its CTCVillageMember to this village, then
+// sort it by type: villagers (counting guards, LaggyLimbo villagers put in persistent limbo), buildings (physics mesh info, LaggyLimbo
+// door locking, the house lights of the building's owned objects switched on by tavern/day or the def's HouseLightsOn/OffTime),
+// objects (torches lit by night, crops with a pick-crops task when the def lists task type 2, horns, gates, cages, campfires),
+// patrol track starts on the def's PatrolTrackName (a patrol task when the def lists task type 1), markers, and dummy villagers.
+// Leaf: ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+// Caller edit (LF6_CPCALL_1, ruling R4b): FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR declares the counted-pointer (T*) constructor only, so this
+//   TU calls the home row 0x0065E198 / 0x0065E1DB (as retail does) and no longer emits its own pick-any copy of it (65 bytes: this frame-pointer
+//   TU's `optimize("y", off)` gave the copy a push ebp / mov ebp,esp frame; retail's home is the 62-byte FPO body). The leaf is unchanged.
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065B854, 1502 bytes, `ret 4`. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// Callees (retail): std::bitset<274>::test 0x00410DE0 (inline CThing::HasTC), CVectorMap<..>::LowerBound 0x0040F020 (inline
+//   CVectorMap::Find), CTCVillageMember::GetPVillage 0x007EE540 / SetPVillage 0x007EE270, CThing::SetInLimbo 0x004C8CF0, the STLport
+//   list<..>::push_back COMDATs 0x004BA4E0 / 0x006604D1 / 0x006604EB / 0x00660505 / 0x00660553 / 0x0066056D / 0x006605BB / 0x00660FC9,
+//   CThingCreatureBase::GetProperty 0x00662010, CThing::HasScriptThing 0x004C7E70, CThingBuilding::LockAllDoors 0x0082DB00,
+//   IS_THING_ALIVE<CIntelligentPointer<CThing> > 0x004CC340, CGameTimeManager::IsDay 0x006BB2C0 / IsTimeBetween 0x006BB390,
+//   CTCLight::SetActive 0x006412B0, std::find<const EVillageTaskType*,EVillageTaskType> 0x0065E5A4, CDefString::GetString 0x00415DD0,
+//   CBasicString<char>::operator== 0x004A93C0, CVillageTaskPickCrops ctor 0x0065EEFF, CVillageTaskPatrol ctor 0x0065EE66,
+//   CCountedPointer ctors 0x0065E198 / 0x0065E1DB, CIntelligentPointer<T>(T*) ctors 0x004A96F0 / 0x0050F380 / 0x0050F3F0 /
+//   0x0065E133 / 0x0065E15D / 0x0065E21E, CBaseIntelligentPointer::GetPItem 0x00A01B50 / dtor 0x00A01C10, CCharString dtor 0x0099EAE0,
+//   CCountedPointer dtors 0x0065D507 / 0x0065D533, CTCBase::PeekWorld 0x00686A80, operator new 0x00BFEA1A.
+// Levers: implicit-conversion CIntelligentPointer temporaries in each push_back (`VillageDummies.push_back(&thing)`: each gets its own
+//   slot and is re-read with lea, a named local makes sibling arms share slots); CTCVillage::GetPDef() __forceinline (keeps the two
+//   CDefPointer copies in registers, frame 0x7C); `(bool)((props >> n) & 1)` for the property bits (retail `shr eax,n; test al,1`);
+//   the object case as an if/break chain (retail's tail-merge placement); the patrol track name compared through CDefString's
+//   implicit operator CCharString() over the out-of-line GetString (retail re-reads the [ebp-4] temporary).
+// Header debt: CThingObject is a TU-local model whose virtuals 4..47 are positional placeholders (VtableSlotNN) so that
+//   GetProperties() lands at vtable slot 48; CVillageDef / CThingTrackNode / CGameTimeManager / CTCLight have no engine header yet.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR   // R4b: the (T*) constructor is its own row 0x0065E198/0x0065E1DB (retail calls it); no copy here
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCTHINGOWNER
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CVILLAGETASKPATROL
+#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
+#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE   // 0x004BA4E0 as in Fable.exe
+// Inline-budget: FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE (shared header) -- the copy of 0x004BA4E0 has the bytes of its home with it
+#define FABLE_RETAIL_BASE_OBJECT   // 0x004BA4E0 as in Fable.exe
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY   // 0x004BA4E0 as in Fable.exe
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN   // 0x004BA4E0 as in Fable.exe
+#define FABLE_RETAIL_STLP_LIST   // 0x004BA4E0 as in Fable.exe
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26   // 0x004BA4E0 as in Fable.exe
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL   // 0x00410DE0 as in Fable.exe
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER   // 0x0040F020 as in Fable.exe
+#include "fable_string.h"
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
+#include "engine/CCountedPointer.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CSubDefClassBase.h"
+#include "engine/CDefString.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingMarker.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCThingOwner.h"
+#include "engine/CTCVillageMember.h"
+#include "engine/CTCVillage.h"
+#include "engine/CWorld.h"
+// ---- TU-local models (no engine header / no retail branch for these classes) ----
+class CGameTimeManager {                                 // Ego_r.pdb CGameTimeManager (methods only)
+public:
+    bool IsDay() const;                                  // 0x006BB2C0 ?IsDay@CGameTimeManager@@QBE_NXZ
+    bool IsTimeBetween(long start, long end) const;      // 0x006BB390 ?IsTimeBetween@CGameTimeManager@@QBE_NJJ@Z (Ego_r / FableWin; reads Time +0x8)
+};
+class CTCLight : public CTCBase {                        // RTTI .?AVCTCLight@@ : CTCBase (interface TCI_LIGHT)
+public:
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_LIGHT; }   // FableWin ?StatGetInterfaceType@CTCLight@@SI..
+    void SetActive(bool active);                         // 0x006412B0 ?SetActive@CTCLight@@QAEX_N@Z
+};
+#include "engine/CVillageTaskBase.h"                  // EVillageTaskType (Ego_r.pdb CVillageDef::Tasks element type; enumerators from the Codex pass 16 donors)
+class CVillageDef : public CSubDefClassBase {            // Ego_r.pdb CVillageDef (retail STLport offsets; HouseLights +0xCC/+0xD0)
+public:
+    std::vector<EVillageTaskType> Tasks;                 // +0x28
+    CDefString     PatrolTrackName;                      // +0x34
+    long           DefaultStanceToHero;                  // +0x38 EVillageStanceToHero
+    long           SecondsSecuritySweepLasts;            // +0x3c
+    long           WarehouseCrateDef;                    // +0x40
+    std::vector<long> StoryStartTimes;                   // +0x44
+    long           StoryDuration;                        // +0x50
+    std::vector<long> SchoolStartTimes;                  // +0x54
+    long           SchoolDuration;                       // +0x60
+    std::vector<long> WorkStartTimes;                    // +0x64
+    long           WorkDuration;                         // +0x70
+    std::vector<long> CookStartTimes;                    // +0x74
+    long           CookDuration;                         // +0x80
+    std::vector<long> EatStartTimes;                     // +0x84
+    long           EatDuration;                          // +0x90
+    std::vector<long> TavernStartTimes;                  // +0x94
+    long           TavernDuration;                       // +0xa0
+    std::vector<long> GamingStartTimes;                  // +0xa4
+    long           GamingDuration;                       // +0xb0
+    long           SleepAdultStartTime;                  // +0xb4
+    long           SleepAdultEndTime;                    // +0xb8
+    long           SleepChildStartTime;                  // +0xbc
+    long           SleepChildEndTime;                    // +0xc0
+    long           SleepElderlyStartTime;                // +0xc4
+    long           SleepElderlyEndTime;                  // +0xc8
+    long           HouseLightsOnTime;                    // +0xcc
+    long           HouseLightsOffTime;                   // +0xd0
+};
+// CThingObject: GetProperties is CThing-hierarchy virtual slot 48 (retail `call [eax+0C0h]`; FableWin ?GetProperties@CThingObject@@UBEKXZ).
+// Header debt: no engine header models the CThing vtable (slots 3..47 of the retail chain), so the slots in between are
+// positional placeholders here (CThingGameObject's retail branch already puts OnHit at slot 3).
+class CThingObject : public CThingGameObject {
+public:
+    virtual void VtableSlot04();
+    virtual void VtableSlot05();
+    virtual void VtableSlot06();
+    virtual void VtableSlot07();
+    virtual void VtableSlot08();
+    virtual void VtableSlot09();
+    virtual void VtableSlot10();
+    virtual void VtableSlot11();
+    virtual void VtableSlot12();
+    virtual void VtableSlot13();
+    virtual void VtableSlot14();
+    virtual void VtableSlot15();
+    virtual void VtableSlot16();
+    virtual void VtableSlot17();
+    virtual void VtableSlot18();
+    virtual void VtableSlot19();
+    virtual void VtableSlot20();
+    virtual void VtableSlot21();
+    virtual void VtableSlot22();
+    virtual void VtableSlot23();
+    virtual void VtableSlot24();
+    virtual void VtableSlot25();
+    virtual void VtableSlot26();
+    virtual void VtableSlot27();
+    virtual void VtableSlot28();
+    virtual void VtableSlot29();
+    virtual void VtableSlot30();
+    virtual void VtableSlot31();
+    virtual void VtableSlot32();
+    virtual void VtableSlot33();
+    virtual void VtableSlot34();
+    virtual void VtableSlot35();
+    virtual void VtableSlot36();
+    virtual void VtableSlot37();
+    virtual void VtableSlot38();
+    virtual void VtableSlot39();
+    virtual void VtableSlot40();
+    virtual void VtableSlot41();
+    virtual void VtableSlot42();
+    virtual void VtableSlot43();
+    virtual void VtableSlot44();
+    virtual void VtableSlot45();
+    virtual void VtableSlot46();
+    virtual void VtableSlot47();
+    virtual unsigned long GetProperties() const;          // slot 48
+};
+class CThingTrackNode : public CThingGameObject {        // Ego_r.pdb CThingTrackNode (retail CThingGameObject 0xD0 -> members from +0xD0)
+public:
+    unsigned char    NodeLinks[0x8];                     // +0xd0 Ego_r unions CThingTrackNode_u_232 / _u_236 (unmodelled)
+    unsigned __int64 NextNodeUID;                        // +0xd8
+    unsigned __int64 PreviousNodeUID;                    // +0xe0
+    CCharString      TrackName;                          // +0xe8
+    bool             IsStart;                            // +0xec
+    bool             IsEnd;                              // +0xed
+};
+#include "engine/CVillageTaskPatrol.h"
+#include "engine/CVillageTaskPickCrops.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: header switches end with optimize("", on)
+#endif
+// IS_THING_ALIVE<CIntelligentPointer<CThing> > is called out of line (home 0x004CC340, the landed explicit instantiation of
+// engine/ThingAlive.h): declaration only. LF7 (link-first, rule 1 declaration edit): this TU defined a strong explicit
+// specialisation of it (37 bytes, not equal to retail 0x004CC340), a group-1 collision (LNK2005 v 0x0064BFBA); the leaf does not
+// need the body (leafeq HEAD v new PASS).
+// The TU's own out-of-line template body (retail COMDAT): std::find<const EVillageTaskType*, EVillageTaskType> 0x0065E5A4 ->
+// std::__find 0x0065D9EE (STLport 4.6 _algobase.c).
+template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);
+#pragma auto_inline(off)
+namespace std {
+template <class _RandomAccessIter, class _Tp>
+__declspec(noinline) _RandomAccessIter __fastcall __find(_RandomAccessIter __first, _RandomAccessIter __last, const _Tp& __val,
+                                                         const random_access_iterator_tag&)
+{
+    int __trip_count = (__last - __first) >> 2;
+    for (; __trip_count > 0; --__trip_count) {
+        if (*__first == __val) return __first;
+        ++__first;
+        if (*__first == __val) return __first;
+        ++__first;
+        if (*__first == __val) return __first;
+        ++__first;
+        if (*__first == __val) return __first;
+        ++__first;
+    }
+    switch (__last - __first) {
+    case 3:
+        if (*__first == __val) return __first;
+        ++__first;
+    case 2:
+        if (*__first == __val) return __first;
+        ++__first;
+    case 1:
+        if (*__first == __val) return __first;
+    case 0:
+    default:
+        return __last;
+    }
+}
+template <class _InputIter, class _Tp>
+__declspec(noinline) _InputIter __fastcall find(_InputIter __first, _InputIter __last, const _Tp& __val)
+{
+    return __find(__first, __last, __val, random_access_iterator_tag());
+}
+}
+#pragma auto_inline(on)
+void CTCVillage::AddThingToVillage(CThing& thing)
+{
+    CTCVillageMember* villageMember;
+    thing.GetTC(&villageMember);
+    if (villageMember->GetPVillage() == this)
+        return;
+    villageMember->SetPVillage(this);
+    switch (thing.GetType()) {
+    case 1: {                                            // AI creature
+        CThingAICreature& creature = static_cast<CThingAICreature&>(thing);
+        VillagePeople.push_back(&creature);
+        if (creature.GetProperty() == 3)
+            ++NumGuards;
+        if (LaggyLimbo) {
+            if (!thing.HasScriptThing() || !thing.HasTC(TCI_SCRIPTED_CONTROL)) {
+                thing.SetInLimbo(true);
+                thing.SetPersistOnUnloadWhenInLimbo(true);
+            }
+        }
+        break;
+    }
+    case 3: {                                            // building
+        CThingBuilding& building = static_cast<CThingBuilding&>(thing);
+        VillageBuildings.push_back(&building);
+        building.GetPhysicsTC()->GetPhysicsMeshInfo();
+        if (LaggyLimbo) {
+            building.SetOverrideAutomaticLocking(true);
+            building.LockAllDoors(true, false);
+        }
+        CTCThingOwner* owner;
+        if (thing.GetTC(&owner)) {
+            for (std::list<CIntelligentPointer<CThing> >::iterator it = owner->GetObjectList().begin();
+                 it != owner->GetObjectList().end(); ++it) {
+                if (IS_THING_ALIVE(*it) && (*it)->GetType() == 5) {
+                    CThingObject* object = static_cast<CThingObject*>(it->Get());
+                    CTCLight* light;
+                    if (object->GetTC(&light)) {
+                        if ((bool)((object->GetProperties() >> 8) & 1) || (bool)((object->GetProperties() >> 9) & 1)) {
+                            bool active;
+                            if (thing.HasTC(TCI_TAVERN))
+                                active = !PeekWorld().PeekGameTimeManager().IsDay();
+                            else
+                                active = PeekWorld().PeekGameTimeManager().IsTimeBetween(GetPDef()->HouseLightsOnTime,
+                                                                                             GetPDef()->HouseLightsOffTime);
+                            light->SetActive(active);
+                        }
+                    }
+                }
+            }
+        }
+        break;
+    }
+    case 5: {                                            // object
+        CThingObject& object = static_cast<CThingObject&>(thing);
+        if ((bool)((object.GetProperties() >> 9) & 1) || (bool)((object.GetProperties() >> 8) & 1)) {
+            VillageTorches.push_back(&thing);
+            if (!thing.IsDead()) {
+                CTCLight* light;
+                if (thing.GetTC(&light)) {
+                    if (PeekWorld().PeekGameTimeManager().IsDay())
+                        light->SetActive(false);
+                    else
+                        light->SetActive(true);
+                }
+            }
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 1) & 1)) {
+            VillageCrops.push_back(&object);
+            if (std::find(PDef->Tasks.begin(), PDef->Tasks.end(), (EVillageTaskType)2) != PDef->Tasks.end())
+                CropTasks.push_back(CCountedPointer<CVillageTaskPickCrops>(new CVillageTaskPickCrops(object)));
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 24) & 1)) {
+            VillageHorns.push_back(&thing);
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 28) & 1)) {
+            VillageGates.push_back(&thing);
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 3) & 1)) {
+            VillageCages.push_back(&thing);
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 14) & 1)) {
+            VillageCampfires.push_back(&thing);
+            break;
+        }
+        if ((bool)((object.GetProperties() >> 2) & 1)) {
+        }
+        break;
+    }
+    case 10: {                                           // track node
+        CThingTrackNode& node = static_cast<CThingTrackNode&>(thing);
+        if (node.IsStart && node.TrackName == PDef->PatrolTrackName) {
+            if (std::find(PDef->Tasks.begin(), PDef->Tasks.end(), (EVillageTaskType)1) != PDef->Tasks.end()) {
+                VillagePatrols.push_back(&node);
+                PatrolTasks.push_back(CCountedPointer<CVillageTaskPatrol>(new CVillageTaskPatrol(node)));
+            }
+        }
+        break;
+    }
+    case 11:                                             // marker
+        VillageMarkers.push_back(&static_cast<CThingMarker&>(thing));
+        break;
+    case 13:
+        break;
+    default:
+        if (thing.HasTC(TCI_DUMMY_VILLAGER))
+            VillageDummies.push_back(&thing);
+        break;
+    }
+}
+@@FILE	swarm/names1d/w/C_ONE_10.script/rebuild/src/compiled/00/86/CCreatureInteraction_RemoveCreature_008631b0.cpp	2004	5689597d059abefbf08b38a392b3dac1c673b1a1
+// CCreatureInteraction::RemoveCreature(CThingCreatureBase*) -- drops a creature from the interaction's participant list
+// Leaf: ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008631B0, length 21 bytes (the 32-byte catalog row ends in int3 padding).
+// Callees: std::list<CThing*>::remove(CThing* const&) @ 0x00863130 (the list sits at +0 of `this`).
+// Callers: CThingCreatureBase::RemoveFromCreatureInteraction @ 0x006629B0 (`mov ecx,[esi+12Ch] ; push esi ;
+//          call`): the interaction object the creature is registered with removes the creature.
+// Label: the manifest's "CTCInventoryAbilities::AddLearnedExpression" is propagated over the landed 0x006404B0
+//        shape (that one adds 4 to ecx); the caller names the owner, so the class name is descriptive.
+// Shape: the argument is converted to the list's value type (derived-to-base pointer, offset 0), so VC builds
+//        the conversion temporary in the argument's own slot (`mov eax,[esp+4] ; ... ; mov [esp+8],eax`) and
+//        passes its address.
+
+#include "engine/CThing.h"
+class CThing;
+namespace std { template <class T0> class allocator; }
+namespace std { template <class T0, class T1> class list; }
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <> class list<CThing*, std::allocator<CThing*> > { public: void remove(CThing*const&); }; }
+
+class CThingCreatureBase : public CThing { public:
+};
+
+struct CThingPointerList {                        // std::list<CThing*> (STLport, one node pointer)
+    void* m_pNode;
+                // 0x00863130
+};
+
+class CCreatureInteraction { public:
+    CThingPointerList Participants;               // +0x00
+    void RemoveParticipant(CThingCreatureBase& creature);
+};
+
+void CCreatureInteraction::RemoveParticipant(CThingCreatureBase& creature)
+{
+    ((std::list<CThing*, std::allocator<CThing*> >*)(&Participants))->remove(&creature);
+}
+@@FILE	swarm/names1/texts/rebuild/src/compiled/00/8a/CDefinitionManager_GetDef008aee60_008aee60.cpp	2232	9f6a0d0518fe782fe3fdd8a45db2a392a0b59f88
+// CDefinitionManager::GetDef<T>(const CCharString&, CDefPointer&) -- GetPDefFromInstantiationName @ 0x009ADA40 returns the def pointer through the hidden pointer homed in the dead key slot; on a hit the out pointer is reassigned (old def released, new one addref'd) and the temporary released; true, else false
+// Leaf: ??$GetDef@VCCombatDialogueDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCCombatDialogueDef@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008AEE60, oracle length 104 bytes.
+// Retail bytes:  mov eax,[name] ; push eax ; lea edx,[esp+8] ; push edx ; call GetPDefFromInstantiationName ; mov eax,[esp+4] ; test eax,eax ; je F ; push esi ; mov esi,[out] ; mov ecx,[esi] ; cmp ecx,eax ; je K ; test ecx,ecx ; je A ; dec dword ptr [ecx+4] ; jne Z ; mov eax,[ecx] ; call [eax+4] ; Z: mov eax,[def] ; mov dword ptr [esi],0 ; A: test eax,eax ; mov [esi],eax ; je R ; inc dword ptr [eax+4] ; mov eax,[def] ; K: mov esi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec esi ; mov edx,esi ; test edx,edx ; mov [eax],esi ; jne R ; mov edx,[ecx] ; call [edx+4] ; R: mov al,1 ; pop esi ; ret 8 ; F: xor al,al ; ret 8
+// Name fix (agentNF6 2026-11-10): CDefinitionManager::GetPDefFromInstantiationName 0x009ADA40 is ?GetPDefFromInstantiationName@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@ABVCCharString@@@Z (Ego_r.pdb / FableWin.pdb; const, returns the class template CDefPointer<const CDefClassBase>). The row's own GetDef<T> identity (one of the 42 PDB GetDef-by-name instantiations) is still unresolved.
+// Form: as row 0x00528760 (the same template function, other types), shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_INLINE
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCOMBATDIALOGUEDEF
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CCombatDialogueDef.h"
+#include "engine/CDefinitionManager.h"
+template bool CDefinitionManager::GetDef<CCombatDialogueDef>(const CCharString&, CDefPointer<const CCombatDialogueDef>*) const;
+
+@@FILE	swarm/names1d/t_auto/try/rebuild/src/compiled/00/8f/CHeightMap_CHeightMap_008f63c0.cpp	5645	87fa614b8da66ee2ec2994c67e2a32d6830207fb
+// CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size) -- a landscape height map for one map: world, map and world-seed pointers, the cell counts (one extra row and column of cells), and when (SizeX+1)*(SizeY+1) fits a long, the cell array sized to it, no pending update areas and a cleared map
+// Copy constructor: the C2DBoxI model DECLARES its memberwise copy constructor (retail's header class has one); with the
+// implicit copy VC7.1 schedules the copies differently (found by the retry-10 copy-constructor sweep).
+// Leaf: ??0CHeightMap
+// Naming (naming wave 24): ~CBaseClassNonCopyable 0x0099A300 is protected virtual (Ego_r.pdb / FableWin.pdb ??1CBaseClassNonCopyable@@MAE@XZ, engine/CBaseClassNonCopyable.h).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008F63C0, 229 bytes, `ret 0Ch`; built by 0x0081ED90 (`push 214h`) from the owning
+//   CMap's size words (+0x1d14/+0x1d18) and its world-seed pointer (+0x24), passed by address.
+// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0, _allmul @ 0x00BFEB50 (the 64-bit cell count),
+//   vector<CHeightMapCell>::resize(n, const T&) @ 0x008F6E30 (label "vector<CBrainBehaviour>::resize" is propagated),
+//   CHeightMap::Clear @ 0x008F6050.
+// Layout (Ego_r.pdb CHeightMap; retail 0x214 = PDB - 4 for the 12-byte STLport vector): World +4, Map +8, WorldSeed +0xc,
+//   Cells +0x10, MapUpdateAreas (C2DBoxI[30], no ctor) +0x1c, NoMapUpdateAreas +0x1fc, Changed +0x200, SizeX +0x204,
+//   SizeY +0x208, SizeXIncludingExtraCells +0x20c, SizeYIncludingExtraCells +0x210. Vtable 0x01288BEC (CHeightMap).
+// Shape: the count guard is the inline 64-bit `0 <= n <= 0x7FFFFFFF` predicate over `((__int64)SizeY + 1) *
+//   ((__int64)x + 1)` with x a named local (homed in the dead `size` argument slot); the resize takes a frame
+//   CHeightMapCell() whose user constructor is empty; NoMapUpdateAreas and Clear() run only inside the guard.
+// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
+class CWorld;
+class CMap;
+
+struct CBaseClassNonCopyable {
+    protected:
+    virtual ~CBaseClassNonCopyable();
+    public:
+    protected: CBaseClassNonCopyable(); public:                       // 0x0099A2F0
+};
+
+struct SHeightMapSize {                            // the map's cell counts and its world seed
+    long           SizeX;
+    long           SizeY;
+    unsigned long* WorldSeed;
+};
+
+class CHeightMapCell { public:                            // 12 bytes
+    float         Height;
+    unsigned char EngineThemePaletteIndex[3];
+    unsigned char EngineBlend[2];
+    unsigned char Changed : 1;
+    unsigned char Passable : 1;
+    unsigned char ShorePoint : 1;
+    unsigned char CameraPassable : 1;
+    unsigned char NavPreferred : 1;
+    CHeightMapCell() { }
+};
+
+template <class T> struct allocator { allocator() { } };
+template <class T, class A> struct _STLP_alloc_proxy : A {
+    T _M_data;
+    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
+};
+template <class T> struct _Vector_base {
+    T* _M_start;
+    T* _M_finish;
+    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
+    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
+};
+struct CHeightMapCellVector : _Vector_base<CHeightMapCell> {   // STLport vector<CHeightMapCell> (12 bytes in retail)
+    CHeightMapCellVector() : _Vector_base<CHeightMapCell>(allocator<CHeightMapCell>()) { }
+       // 0x008F6E30
+};
+
+class C2DBoxI { public: long MinX, MinY, MaxX, MaxY;
+    C2DBoxI() { } C2DBoxI(const C2DBoxI& o) : MinX(o.MinX), MinY(o.MinY), MaxX(o.MaxX), MaxY(o.MaxY) { }
+};
+
+static inline bool IsSafeCount(__int64 count)
+{
+    return count >= 0 && count <= 0x7FFFFFFF;
+}
+
+class CHeightMap : public CBaseClassNonCopyable { public:        // vtable 0x01288BEC
+    CWorld*              World;                    // +0x004
+    CMap*                Map;                      // +0x008
+    unsigned long*       WorldSeed;                // +0x00c
+    CHeightMapCellVector Cells;                    // +0x010
+    C2DBoxI              MapUpdateAreas[30];       // +0x01c
+    long                 NoMapUpdateAreas;         // +0x1fc
+    bool                 Changed;                  // +0x200
+    long                 SizeX;                    // +0x204
+    long                 SizeY;                    // +0x208
+    long                 SizeXIncludingExtraCells; // +0x20c
+    long                 SizeYIncludingExtraCells; // +0x210
+    CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size);
+private: void Clear();                             // 0x008F6050
+};
+
+class CHeightMapCell;
+namespace std { template <class T0, class T1> class vector; }
+// The callee with its own name, declared without a layout; the calls below go to it through casts.
+namespace std { template <> class vector<CHeightMapCell, std::allocator<CHeightMapCell> > { public: void resize(unsigned int, CHeightMapCell const&); }; }
+CHeightMap::CHeightMap(CWorld* world, CMap* map, const SHeightMapSize& size)
+    : World(world)
+    , Map(map)
+    , WorldSeed(size.WorldSeed)
+    , SizeX(size.SizeX)
+    , SizeY(size.SizeY)
+    , SizeXIncludingExtraCells(size.SizeX + 1)
+    , SizeYIncludingExtraCells(size.SizeY + 1)
+{
+    long x = size.SizeX;
+    if (IsSafeCount(((__int64)size.SizeY + 1) * ((__int64)x + 1))) {
+        ((std::vector<CHeightMapCell, std::allocator<CHeightMapCell> >*)(&Cells))->resize((size.SizeY + 1) * (x + 1), CHeightMapCell());
+        NoMapUpdateAreas = 0;
+        Clear();
+    }
+}
+@@FILE	swarm/names1d/t_auto/try/rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp	19534	3061b80d3449575f6bf5a16157b588d803100320
+// CSystemManager::Initialise(const CSystemManagerInit& init) -- bring the system layer up: copy the init settings, then (once) create the fibre, COM and critical section, the window, scratch buffer, display, input, drive, sound, font, graphic-bank and mesh-bank managers; always create the profile manager, maths tables, system colours and application name
+// Leaf: ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009A6610, 998 bytes, `ret 4`. Real C++ reconstruction of a row previously held only as an oracle.
+// Callees: CWideString::operator= 0x0099B7D0 / dtor 0x0099B510, CInitBaseClass::Initialise 0x0099A350 (manifest label CXMVPlaybackInfo ctor
+//   is propagated), ConvertThreadToFiber [0x0143FD68], CoInitialize [0x01440644], InitializeCriticalSection [0x0143FEE4], GetCurrentProcess
+//   [0x0143FD6C] (result unused), InitGUIDFromName 0x009A52F0, InitWindow 0x009A64B0, Uninitialise 0x009A60D0, CScratchBuffer::Initialise
+//   0x009F4910 (global 0x013CB498), CDisplayManagerInit copy 0x009A6A00, operator new 0x00BFEA1A, the manager ctors (display 0x009C0880,
+//   input 0x00A60050, sound 0x00A3EF00, font 0x009E2E30, graphic bank 0x009F8690, mesh bank 0x00A0A110, profile 0x009F9160), the
+//   counted-pointer Reset COMDATs 0x009A6FD0/7180/73D0/72D0/7340/71F0/7260/7510, CDisplayManager::Init 0x009C0E50 /
+//   AddDeviceResetCallback 0x009C0190, CDriveManager::Initialise 0x009E4AD0 (global 0x013CAA28, vtable 0x0129AFF4), default error
+//   func 0x009A5260, GFInitMaths 0x00A0DB60, NVectorMath::GFInitVectorMath 0x00A5B850, InitSystemColours 0x009A5490,
+//   InitApplicationName 0x009A5340, init count 0x013CA608.
+// Layout: retail CSystemManager = Ego_r.pdb + 8 from WindowInitialised on (one extra counted pointer at +0x84, as the landed
+//   Uninitialise 0x009A60D0 / InitSystemColours 0x009A5490 of this chunk), plus IMEMessageFunc/MessageFilter at +0x178/+0x17c;
+//   retail CSystemManagerInit = PDB up to +0x35, then 0x20 more bytes before InputManagerInit (+0x58) / DisplayManagerInit (+0x5c),
+//   IsErrorFailureFunc +0x9c, Identifier +0xa0, ScratchBufferSize +0xb4, TempPath +0xbc, +0xc0/+0xc4 the two retail-only callbacks.
+//   The manager class sizes are the operator new sizes; manager names past the PDB are descriptive.
+// Shape: the base Initialise() == true guard wraps the once-only setup; the profile manager onward always runs.
+class CASoundManager;
+class CWideString { public:
+    void* PStringData;
+    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+    ~CWideString();                                      // 0x0099B510
+};
+struct CStringDataC { long RefCount; long Length; };
+class CCharString { public:
+    CStringDataC* PStringData;
+    bool IsEmpty() const { return !PStringData || PStringData->Length == 0; }
+};
+class CInputManagerInit { public: unsigned char _body[4]; };
+class CDisplayManagerInit { public:                       // retail 0x3c bytes
+    long Width;                                    // +0x00
+    long Height;                                   // +0x04
+    unsigned char _pad08[0x14 - 0x08];
+    void* WindowHandle;                            // +0x14
+    unsigned char _pad18[0x30 - 0x18];
+    bool SkipConfigDetection;                      // +0x30
+    unsigned char _pad31[0x38 - 0x31];
+    CWideString ShaderResourcePath;                // +0x38
+    CDisplayManagerInit(const CDisplayManagerInit& other);   // 0x009A6A00
+};
+typedef bool (__cdecl* TErrorFunc)(long code);
+class CSystemManagerInit { public:                        // retail layout
+    void* InstanceHandle;                          // +0x00
+    char* CommandLine;                             // +0x04
+    int WindowsShow;                               // +0x08
+    CWideString AppName;                           // +0x0c
+    bool ExclusiveMode;                            // +0x10
+    bool PreferPrimaryDisplayDevice;               // +0x11
+    unsigned long Flags;                           // +0x14
+    bool PreventHardwareAcceleration;              // +0x18
+    bool AttachToExternalWindow;                   // +0x19
+    void* ApplicationWindowHandle;                 // +0x1c
+    bool PreventExclusiveModeChanges;              // +0x20
+    bool UseAccurateTimer;                         // +0x21
+    void* AppReinitFunc;                           // +0x24
+    void* AppReinitContext;                        // +0x28
+    CCharString FontBankHandle;                    // +0x2c
+    CCharString StreamingFontBankHandle;           // +0x30
+    bool WaitWhileInactive;                        // +0x34
+    bool SkipConfigDetection;                      // +0x35
+    unsigned char _pad36[0x38 - 0x36];
+    unsigned char SoundManagerInit[0x58 - 0x38];   // +0x38
+    CInputManagerInit InputManagerInit;            // +0x58
+    CDisplayManagerInit DisplayManagerInit;        // +0x5c
+    unsigned char _pad98[0x9c - 0x98];
+    TErrorFunc IsErrorFailureFunc;                 // +0x9c
+    char Identifier[0x14];                         // +0xa0
+    long ScratchBufferSize;                        // +0xb4
+    CWideString LogfileName;                       // +0xb8
+    CWideString TempPath;                          // +0xbc
+    void* IMEMessageFunc;                          // +0xc0
+    void* MessageFilter;                           // +0xc4
+};
+struct SCountBlock { long RefCount; void (__fastcall* Destroy)(void* object); void* Object; };
+class CDeviceResetCallback { public: virtual void OnDeviceReset(); };
+class CSystemManager;
+// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+//   0x009C0E50 ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z (was ?Init@CDisplayManager@@QAE_NABVCDisplayManagerInit@@_N@Z)
+class CDisplayManager { public:                       // 0x2c8 bytes
+    unsigned char _body[0x2c8];
+    CDisplayManager(CSystemManager& owner);        // 0x009C0880 (Ego_r + FableWin AAV)
+    void AddDeviceResetCallback(CDeviceResetCallback* callback);   // 0x009C0190
+    void Init(CDisplayManagerInit const&, bool);    // 0x009C0E50
+};
+// Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the counted pointers are the shared CCountedPointer<T> (Ego_r.pdb CSystemManager:
+//   LibDebugManager CCountedPointer<CDebugManager>, PInputManager <CInputManager>, PDisplayManager <CDisplayManager>, PGraphicBankManager
+//   <CGraphicBankManager>, PMeshBankManager <CMeshBankManager>, PFontManager <CFontManager>) and the drive manager is the singleton
+//   CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass at 0x013CAA28 (Ego_r / FableWin `dynamic initializer for
+//   'CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass''; FableWin ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z
+//   inline = its Reset, FABLE_RETAIL_SINGLETON_SET). Their out-of-line Resets are the FableWin.pdb
+//   ?Reset@?$CCountedPointer@V<T>@@@@QAEXPAV<T>@@@Z COMDATs 0x009A6FD0 (CDisplayManager), 0x009A7180 (CInputManager: the new CInputManagerDX
+//   passes up-cast), 0x009A73D0 (CDriveManager), 0x009A7340 (CFontManager), 0x009A71F0 (CGraphicBankManager), 0x009A7260 (CMeshBankManager),
+//   each storing its DeleteData (FAM10), declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL); were the stand-in wrappers
+//   CPDisplay / CPInput / CPDrive / CPFont / CPGraphic / CPMesh and the global g_DriveManager. The sound and profile pointers keep
+//   their stand-in wrappers (CPSound 0x009A72D0, CPProfile 0x009A7510: T not proven, not in the FAM10 list).
+// NFB7 (2026-12-08): the profile pointer is the shared CCountedPointer<CProfileManager> too (Ego_r.pdb CSystemManager::ProfileManager): 0x009A7510
+//   stores DeleteData 0x009A73B0, whose callee 0x009F9020 is ??1CProfileManager@@QAE@XZ (Ego_r 0x00B4C2B0 + FableWin 0x030C0370; it destroys
+//   ProfileTree / both maps / ProfileList at the STLport offsets of Ego_r's member order), so 0x009A7510 is Ego_r 0x00AF4C90 + FableWin 0x02F8DEE0
+//   ?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z (declared only, as the FAM10 six); the CPProfile wrapper is gone.
+// HP37 (F567-2, carries F559-5; unit 009a6610): the row-local CDriveManager (stand-in slot ?v00@CDriveManager@@UAEXXZ, callee
+//   ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z) dropped for engine/CDriveManager.h's PATH class (Ego_r complete type: the
+//   CTBaseSingletonNoDefaultAlloc<CDriveManager> base, SystemManager +4, virtual ~CDriveManager; 8 bytes asserted) with HP37's
+//   FABLE_RETAIL_CDRIVEMANAGER_INITIALISE declaration in that branch: the call binds Ego_r + FableWin
+//   ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z (0x009E4AD0's landed self). `new CDriveManager` now emits the
+//   class's vftable and ??_GCDriveManager (0x009A6E80, respelled in this unit) and, with FABLE_RETAIL_SINGLETON_INLINE_DTOR (the
+//   landed 0x009A6B70 form), the base template's ??_G (EQ at 0x009A6B70); ??1CDriveManager is 0x009E4D90 (respelled in this unit).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_SINGLETON_SET
+#define FABLE_RETAIL_SINGLETON_INLINE_DTOR
+#define FABLE_RETAIL_CDRIVEMANAGER_PATH
+#define FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
+#include "engine/CCountedPointer.h"
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+#include "engine/CDriveManager.h"
+#include "engine/CInputManager.h"
+class CDebugManager;
+class CInputManagerDX : public CInputManager { public: unsigned char _own[0x84 - 0x80]; CInputManagerDX(const CInputManagerInit& init, bool exclusive); };   // 0x00A60050
+struct CSoundManagerLH { unsigned char _body[0x80]; CSoundManagerLH(const void* init, bool exclusive); };                  // 0x00A3EF00
+class CFontManager { public: unsigned char _body[0x3c]; CFontManager(const CCharString& bank, const CCharString& streamingBank); };   // 0x009E2E30
+class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(); };   // 0x009F8690
+class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
+class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
+struct CPSound : CCountedPointer<CSoundManagerLH> {  };           // 0x009A72D0
+class CInitBaseClass { public:
+    virtual void v00();
+    bool Valid;                                    // +0x04
+    protected:
+    bool Initialise();
+    public:
+                             // 0x0099A350
+};
+class CScratchBuffer : public CInitBaseClass { public: bool Initialise(long size); };   // 0x009F4910
+struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+extern "C" __declspec(dllimport) void* __stdcall ConvertThreadToFiber(void* parameter);              // [0x0143FD68]
+extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);                        // [0x01440644]
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* cs); // [0x0143FEE4]
+extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();                                // [0x0143FD6C]
+extern CScratchBuffer GScratchBuffer;             // 0x013CB498
+extern unsigned char g_SystemInitialiseCount;      // 0x013CA608
+          // 0x009A5260
+void __fastcall GFInitMaths();                     // 0x00A0DB60 (NF334: Ego_r + FableWin ?GFInitMaths@@YIXXZ)
+namespace NVectorMath { void __cdecl GFInitVectorMath(); }   // 0x00A5B850 (NF334: Ego_r + FableWin)
+
+class CSystemManager : public CInitBaseClass { public:
+    bool WindowsQuit;                                   // +0x08
+    bool ApplicationActive;                             // +0x09
+    bool ApplicationHasInputFocus;                      // +0x0a
+    unsigned char _pad0b[0x30 - 0x0b];
+    bool PreferPrimaryDevice;                           // +0x30
+    _RTL_CRITICAL_SECTION CriticalSection;              // +0x34
+    void* MainFibre;                                    // +0x4c
+    CCountedPointer<CDebugManager> LibDebugManager;     // +0x50
+    CCountedPointer<CInputManager> PInputManager;       // +0x58
+    CCountedPointer<CDisplayManager> PDisplayManager;   // +0x60
+    void* DebugManager;                                 // +0x68
+    CCountedPointer<CGraphicBankManager> PGraphicBankManager;   // +0x6c
+    CCountedPointer<CMeshBankManager> PMeshBankManager; // +0x74
+    CPSound PSoundManager;                              // +0x7c
+    CCountedPointer<CFontManager> PFontManager;         // +0x84
+    bool WindowInitialised;                             // +0x8c
+    bool DDrawInitialised;                              // +0x8d
+    bool ExclusiveMode;                                 // +0x8e
+    void* WinInstanceHandle;                            // +0x90
+    void* ApplicationWinHandle;                         // +0x94
+    int WinShow;                                        // +0x98
+    char* WinCommandLine;                               // +0x9c
+    CWideString WinAppName;                             // +0xa0
+    unsigned char _padA4[0xd8 - 0xa4];
+    unsigned long InitFlags;                            // +0xd8
+    bool EverBeenActive;                                // +0xdc
+    unsigned char _padDD[0xe4 - 0xdd];
+    long MouseZMove;                                    // +0xe4
+    bool WindowValid;                                   // +0xe8
+    bool RestoreExclusive;                              // +0xe9
+    bool Restore;                                       // +0xea
+    bool WaitWhileInactive;                             // +0xeb
+    bool AttachedToExternalWindow;                      // +0xec
+    bool PreventExclusiveModeChanges;                   // +0xed
+    bool UsingAccurateTimer;                            // +0xee
+    void* AppReinitFunc;                                // +0xf0
+    void* AppReinitContext;                             // +0xf4
+    CCountedPointer<CProfileManager> ProfileManager;    // +0xf8 (Reset 0x009A7510)
+    unsigned char SystemColours[0x164 - 0x100];         // +0x100
+    CWideString TempPath;                               // +0x164
+    unsigned char _pad168[0x16c - 0x168];
+    bool ForceMusicPlay;                                // +0x16c
+    float ForceMusicPlayOffset;                         // +0x170
+    TErrorFunc ErrorFunc;                               // +0x174
+    void* IMEMessageFunc;                               // +0x178
+    void* MessageFilter;                                // +0x17c
+    private:
+    void InitGUIDFromName(const char* name);
+    public:
+            // 0x009A52F0
+    private:
+    bool InitWindow(long width, long height);
+    public:
+           // 0x009A64B0
+    void Uninitialise();                                // 0x009A60D0
+    private:
+    void InitSystemColours();
+    public:
+                           // 0x009A5490
+    private:
+    void InitApplicationName();
+    public:
+                         // 0x009A5340
+    ESystemCode Initialise(CSystemManagerInit const*);
+public: private: static bool __cdecl DefaultErrorFunc(ESystemCode code); public: };
+
+class CSystemManagerInit;
+ESystemCode CSystemManager::Initialise(CSystemManagerInit const* init_)
+{
+    const CSystemManagerInit& init = (const CSystemManagerInit&)*(const CSystemManagerInit*)init_;
+    WindowInitialised = false;
+    DDrawInitialised = false;
+    WindowValid = false;
+    RestoreExclusive = false;
+    Restore = false;
+    EverBeenActive = false;
+    WaitWhileInactive = init.WaitWhileInactive;
+    MouseZMove = 0;
+    ForceMusicPlay = false;
+    ForceMusicPlayOffset = 0.0f;
+    AttachedToExternalWindow = init.AttachToExternalWindow;
+    PreventExclusiveModeChanges = init.PreventExclusiveModeChanges;
+    ExclusiveMode = init.ExclusiveMode;
+    TempPath = init.TempPath;
+    IMEMessageFunc = init.IMEMessageFunc;
+    MessageFilter = init.MessageFilter;
+    if (CInitBaseClass::Initialise() == true) {
+        MainFibre = ConvertThreadToFiber(this);
+        CoInitialize(0);
+        InitializeCriticalSection(&CriticalSection);
+        PreferPrimaryDevice = init.PreferPrimaryDisplayDevice;
+        WinInstanceHandle = init.InstanceHandle;
+        WinCommandLine = init.CommandLine;
+        WinShow = init.WindowsShow;
+        WinAppName = init.AppName;
+        InitGUIDFromName(init.Identifier);
+        if (init.IsErrorFailureFunc == 0)
+            ErrorFunc = DefaultErrorFunc;
+        else
+            ErrorFunc = init.IsErrorFailureFunc;
+        ApplicationActive = false;
+        InitFlags = init.Flags;
+        AppReinitFunc = init.AppReinitFunc;
+        AppReinitContext = init.AppReinitContext;
+        UsingAccurateTimer = init.UseAccurateTimer;
+        if (init.Flags & 4) {
+            if (!AttachedToExternalWindow) {
+                if (!InitWindow(init.DisplayManagerInit.Width, init.DisplayManagerInit.Height)) {
+                    Uninitialise();
+                    return (ESystemCode)(4);
+                }
+            } else {
+                ApplicationWinHandle = init.ApplicationWindowHandle;
+            }
+            WindowInitialised = true;
+        }
+        GetCurrentProcess();
+        if (init.ScratchBufferSize > 0)
+            GScratchBuffer.Initialise(init.ScratchBufferSize);
+        if (init.Flags & 4) {
+            CDisplayManagerInit displayInit(init.DisplayManagerInit);
+            displayInit.WindowHandle = ApplicationWinHandle;
+            displayInit.SkipConfigDetection = init.SkipConfigDetection;
+            ((CCountedPointer<CASoundManager>*)(&PDisplayManager))->Reset((CASoundManager*)(new CDisplayManager(*this)));
+            PDisplayManager.Data->Init(displayInit, ExclusiveMode);
+        }
+        if (init.Flags & 1)
+            ((CCountedPointer<CASoundManager>*)(&PInputManager))->Reset((CASoundManager*)(new CInputManagerDX(init.InputManagerInit, ExclusiveMode)));
+        CTBaseSingletonNoDefaultAlloc<CDriveManager>::Set(new CDriveManager);
+        long result = CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().Initialise(this);
+        if (result != 1) {
+            Uninitialise();
+            return (ESystemCode)(result);
+        }
+        if (init.Flags & 0x10)
+            ((CCountedPointer<CASoundManager>*)(&PSoundManager))->Reset((CASoundManager*)(new CSoundManagerLH(init.SoundManagerInit, ExclusiveMode)));
+        if (!init.FontBankHandle.IsEmpty() || !init.StreamingFontBankHandle.IsEmpty())
+            ((CCountedPointer<CASoundManager>*)(&PFontManager))->Reset((CASoundManager*)(new CFontManager(init.FontBankHandle, init.StreamingFontBankHandle)));
+        ((CCountedPointer<CASoundManager>*)(&PGraphicBankManager))->Reset((CASoundManager*)(new CGraphicBankManager));
+        ((CCountedPointer<CASoundManager>*)(&PMeshBankManager))->Reset((CASoundManager*)(new CMeshBankManager));
+        if (PDisplayManager.Data)
+            PDisplayManager.Data->AddDeviceResetCallback(PMeshBankManager.Data ? &PMeshBankManager.Data->ResetCallback : 0);
+    }
+    ((CCountedPointer<CASoundManager>*)(&ProfileManager))->Reset((CASoundManager*)(new CProfileManager));
+    GFInitMaths();
+    NVectorMath::GFInitVectorMath();
+    InitSystemColours();
+    ++g_SystemInitialiseCount;
+    InitApplicationName();
+    if (!ApplicationActive && EverBeenActive == true)
+        Restore = true;
+    ApplicationActive = true;
+    EverBeenActive = true;
+    return (ESystemCode)(1);
+}
+@@FILE	swarm/names1d/w/C_ONE_10.script/not_right/rebuild/src/compiled/00/9a/CSystemManager_Initialise_009a6610.cpp	19519	26bc6e6c4a6ea5109ee250d98d7d8ddce7020e3f
+// CSystemManager::Initialise(const CSystemManagerInit& init) -- bring the system layer up: copy the init settings, then (once) create the fibre, COM and critical section, the window, scratch buffer, display, input, drive, sound, font, graphic-bank and mesh-bank managers; always create the profile manager, maths tables, system colours and application name
+// Leaf: ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009A6610, 998 bytes, `ret 4`. Real C++ reconstruction of a row previously held only as an oracle.
+// Callees: CWideString::operator= 0x0099B7D0 / dtor 0x0099B510, CInitBaseClass::Initialise 0x0099A350 (manifest label CXMVPlaybackInfo ctor
+//   is propagated), ConvertThreadToFiber [0x0143FD68], CoInitialize [0x01440644], InitializeCriticalSection [0x0143FEE4], GetCurrentProcess
+//   [0x0143FD6C] (result unused), InitGUIDFromName 0x009A52F0, InitWindow 0x009A64B0, Uninitialise 0x009A60D0, CScratchBuffer::Initialise
+//   0x009F4910 (global 0x013CB498), CDisplayManagerInit copy 0x009A6A00, operator new 0x00BFEA1A, the manager ctors (display 0x009C0880,
+//   input 0x00A60050, sound 0x00A3EF00, font 0x009E2E30, graphic bank 0x009F8690, mesh bank 0x00A0A110, profile 0x009F9160), the
+//   counted-pointer Reset COMDATs 0x009A6FD0/7180/73D0/72D0/7340/71F0/7260/7510, CDisplayManager::Init 0x009C0E50 /
+//   AddDeviceResetCallback 0x009C0190, CDriveManager::Initialise 0x009E4AD0 (global 0x013CAA28, vtable 0x0129AFF4), default error
+//   func 0x009A5260, GFInitMaths 0x00A0DB60, NVectorMath::GFInitVectorMath 0x00A5B850, InitSystemColours 0x009A5490,
+//   InitApplicationName 0x009A5340, init count 0x013CA608.
+// Layout: retail CSystemManager = Ego_r.pdb + 8 from WindowInitialised on (one extra counted pointer at +0x84, as the landed
+//   Uninitialise 0x009A60D0 / InitSystemColours 0x009A5490 of this chunk), plus IMEMessageFunc/MessageFilter at +0x178/+0x17c;
+//   retail CSystemManagerInit = PDB up to +0x35, then 0x20 more bytes before InputManagerInit (+0x58) / DisplayManagerInit (+0x5c),
+//   IsErrorFailureFunc +0x9c, Identifier +0xa0, ScratchBufferSize +0xb4, TempPath +0xbc, +0xc0/+0xc4 the two retail-only callbacks.
+//   The manager class sizes are the operator new sizes; manager names past the PDB are descriptive.
+// Shape: the base Initialise() == true guard wraps the once-only setup; the profile manager onward always runs.
+class CASoundManager;
+class CWideString { public:
+    void* PStringData;
+    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+    ~CWideString();                                      // 0x0099B510
+};
+struct CStringDataC { long RefCount; long Length; };
+class CCharString { public:
+    CStringDataC* PStringData;
+    bool IsEmpty() const { return !PStringData || PStringData->Length == 0; }
+};
+class CInputManagerInit { public: unsigned char _body[4]; };
+class CDisplayManagerInit { public:                       // retail 0x3c bytes
+    long Width;                                    // +0x00
+    long Height;                                   // +0x04
+    unsigned char _pad08[0x14 - 0x08];
+    void* WindowHandle;                            // +0x14
+    unsigned char _pad18[0x30 - 0x18];
+    bool SkipConfigDetection;                      // +0x30
+    unsigned char _pad31[0x38 - 0x31];
+    CWideString ShaderResourcePath;                // +0x38
+    CDisplayManagerInit(const CDisplayManagerInit& other);   // 0x009A6A00
+};
+typedef bool (__cdecl* TErrorFunc)(long code);
+class CSystemManagerInit { public:                        // retail layout
+    void* InstanceHandle;                          // +0x00
+    char* CommandLine;                             // +0x04
+    int WindowsShow;                               // +0x08
+    CWideString AppName;                           // +0x0c
+    bool ExclusiveMode;                            // +0x10
+    bool PreferPrimaryDisplayDevice;               // +0x11
+    unsigned long Flags;                           // +0x14
+    bool PreventHardwareAcceleration;              // +0x18
+    bool AttachToExternalWindow;                   // +0x19
+    void* ApplicationWindowHandle;                 // +0x1c
+    bool PreventExclusiveModeChanges;              // +0x20
+    bool UseAccurateTimer;                         // +0x21
+    void* AppReinitFunc;                           // +0x24
+    void* AppReinitContext;                        // +0x28
+    CCharString FontBankHandle;                    // +0x2c
+    CCharString StreamingFontBankHandle;           // +0x30
+    bool WaitWhileInactive;                        // +0x34
+    bool SkipConfigDetection;                      // +0x35
+    unsigned char _pad36[0x38 - 0x36];
+    unsigned char SoundManagerInit[0x58 - 0x38];   // +0x38
+    CInputManagerInit InputManagerInit;            // +0x58
+    CDisplayManagerInit DisplayManagerInit;        // +0x5c
+    unsigned char _pad98[0x9c - 0x98];
+    TErrorFunc IsErrorFailureFunc;                 // +0x9c
+    char Identifier[0x14];                         // +0xa0
+    long ScratchBufferSize;                        // +0xb4
+    CWideString LogfileName;                       // +0xb8
+    CWideString TempPath;                          // +0xbc
+    void* IMEMessageFunc;                          // +0xc0
+    void* MessageFilter;                           // +0xc4
+};
+struct SCountBlock { long RefCount; void (__fastcall* Destroy)(void* object); void* Object; };
+class CDeviceResetCallback { public: virtual void OnDeviceReset(); };
+class CSystemManager;
+// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+//   0x009C0E50 ?Init@CDisplayManager@@QAEXABVCDisplayManagerInit@@_N@Z (was ?Init@CDisplayManager@@QAE_NABVCDisplayManagerInit@@_N@Z)
+class CDisplayManager { public:                       // 0x2c8 bytes
+    unsigned char _body[0x2c8];
+    CDisplayManager(CSystemManager& owner);        // 0x009C0880 (Ego_r + FableWin AAV)
+    void AddDeviceResetCallback(CDeviceResetCallback* callback);   // 0x009C0190
+    void Init(CDisplayManagerInit const&, bool);    // 0x009C0E50
+};
+// Name fix (agentNF27, 2026-11-12, FAM10 NAME_FIXES): the counted pointers are the shared CCountedPointer<T> (Ego_r.pdb CSystemManager:
+//   LibDebugManager CCountedPointer<CDebugManager>, PInputManager <CInputManager>, PDisplayManager <CDisplayManager>, PGraphicBankManager
+//   <CGraphicBankManager>, PMeshBankManager <CMeshBankManager>, PFontManager <CFontManager>) and the drive manager is the singleton
+//   CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass at 0x013CAA28 (Ego_r / FableWin `dynamic initializer for
+//   'CTBaseSingletonNoDefaultAlloc<CDriveManager>::PClass''; FableWin ?Set@?$CTBaseSingletonNoDefaultAlloc@VCDriveManager@@@@SIXPAVCDriveManager@@@Z
+//   inline = its Reset, FABLE_RETAIL_SINGLETON_SET). Their out-of-line Resets are the FableWin.pdb
+//   ?Reset@?$CCountedPointer@V<T>@@@@QAEXPAV<T>@@@Z COMDATs 0x009A6FD0 (CDisplayManager), 0x009A7180 (CInputManager: the new CInputManagerDX
+//   passes up-cast), 0x009A73D0 (CDriveManager), 0x009A7340 (CFontManager), 0x009A71F0 (CGraphicBankManager), 0x009A7260 (CMeshBankManager),
+//   each storing its DeleteData (FAM10), declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL); were the stand-in wrappers
+//   CPDisplay / CPInput / CPDrive / CPFont / CPGraphic / CPMesh and the global g_DriveManager. The sound and profile pointers keep
+//   their stand-in wrappers (CPSound 0x009A72D0, CPProfile 0x009A7510: T not proven, not in the FAM10 list).
+// NFB7 (2026-12-08): the profile pointer is the shared CCountedPointer<CProfileManager> too (Ego_r.pdb CSystemManager::ProfileManager): 0x009A7510
+//   stores DeleteData 0x009A73B0, whose callee 0x009F9020 is ??1CProfileManager@@QAE@XZ (Ego_r 0x00B4C2B0 + FableWin 0x030C0370; it destroys
+//   ProfileTree / both maps / ProfileList at the STLport offsets of Ego_r's member order), so 0x009A7510 is Ego_r 0x00AF4C90 + FableWin 0x02F8DEE0
+//   ?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z (declared only, as the FAM10 six); the CPProfile wrapper is gone.
+// HP37 (F567-2, carries F559-5; unit 009a6610): the row-local CDriveManager (stand-in slot ?v00@CDriveManager@@UAEXXZ, callee
+//   ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z) dropped for engine/CDriveManager.h's PATH class (Ego_r complete type: the
+//   CTBaseSingletonNoDefaultAlloc<CDriveManager> base, SystemManager +4, virtual ~CDriveManager; 8 bytes asserted) with HP37's
+//   FABLE_RETAIL_CDRIVEMANAGER_INITIALISE declaration in that branch: the call binds Ego_r + FableWin
+//   ?Initialise@CDriveManager@@QAE?AW4ESystemCode@@PAVCSystemManager@@@Z (0x009E4AD0's landed self). `new CDriveManager` now emits the
+//   class's vftable and ??_GCDriveManager (0x009A6E80, respelled in this unit) and, with FABLE_RETAIL_SINGLETON_INLINE_DTOR (the
+//   landed 0x009A6B70 form), the base template's ??_G (EQ at 0x009A6B70); ??1CDriveManager is 0x009E4D90 (respelled in this unit).
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#define FABLE_RETAIL_SINGLETON_SET
+#define FABLE_RETAIL_SINGLETON_INLINE_DTOR
+#define FABLE_RETAIL_CDRIVEMANAGER_PATH
+#define FABLE_RETAIL_CDRIVEMANAGER_INITIALISE
+#include "engine/CCountedPointer.h"
+#include "engine/CTBaseSingletonNoDefaultAlloc.h"
+#include "engine/CDriveManager.h"
+#include "engine/CInputManager.h"
+class CDebugManager;
+class CInputManagerDX : public CInputManager { public: unsigned char _own[0x84 - 0x80]; CInputManagerDX(const CInputManagerInit& init, bool exclusive); };   // 0x00A60050
+struct CSoundManager { unsigned char _body[0x80]; CSoundManager(const void* init, bool exclusive); };                  // 0x00A3EF00
+class CFontManager { public: unsigned char _body[0x3c]; CFontManager(const CCharString& bank, const CCharString& streamingBank); };   // 0x009E2E30
+class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(); };   // 0x009F8690
+class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
+class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
+struct CPSound : CCountedPointer<CSoundManager> {  };           // 0x009A72D0
+class CInitBaseClass { public:
+    virtual void v00();
+    bool Valid;                                    // +0x04
+    protected:
+    bool Initialise();
+    public:
+                             // 0x0099A350
+};
+class CScratchBuffer : public CInitBaseClass { public: bool Initialise(long size); };   // 0x009F4910
+struct _RTL_CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+extern "C" __declspec(dllimport) void* __stdcall ConvertThreadToFiber(void* parameter);              // [0x0143FD68]
+extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);                        // [0x01440644]
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* cs); // [0x0143FEE4]
+extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();                                // [0x0143FD6C]
+extern CScratchBuffer GScratchBuffer;             // 0x013CB498
+extern unsigned char g_SystemInitialiseCount;      // 0x013CA608
+          // 0x009A5260
+void __fastcall GFInitMaths();                     // 0x00A0DB60 (NF334: Ego_r + FableWin ?GFInitMaths@@YIXXZ)
+namespace NVectorMath { void __cdecl GFInitVectorMath(); }   // 0x00A5B850 (NF334: Ego_r + FableWin)
+
+class CSystemManager : public CInitBaseClass { public:
+    bool WindowsQuit;                                   // +0x08
+    bool ApplicationActive;                             // +0x09
+    bool ApplicationHasInputFocus;                      // +0x0a
+    unsigned char _pad0b[0x30 - 0x0b];
+    bool PreferPrimaryDevice;                           // +0x30
+    _RTL_CRITICAL_SECTION CriticalSection;              // +0x34
+    void* MainFibre;                                    // +0x4c
+    CCountedPointer<CDebugManager> LibDebugManager;     // +0x50
+    CCountedPointer<CInputManager> PInputManager;       // +0x58
+    CCountedPointer<CDisplayManager> PDisplayManager;   // +0x60
+    void* DebugManager;                                 // +0x68
+    CCountedPointer<CGraphicBankManager> PGraphicBankManager;   // +0x6c
+    CCountedPointer<CMeshBankManager> PMeshBankManager; // +0x74
+    CPSound PSoundManager;                              // +0x7c
+    CCountedPointer<CFontManager> PFontManager;         // +0x84
+    bool WindowInitialised;                             // +0x8c
+    bool DDrawInitialised;                              // +0x8d
+    bool ExclusiveMode;                                 // +0x8e
+    void* WinInstanceHandle;                            // +0x90
+    void* ApplicationWinHandle;                         // +0x94
+    int WinShow;                                        // +0x98
+    char* WinCommandLine;                               // +0x9c
+    CWideString WinAppName;                             // +0xa0
+    unsigned char _padA4[0xd8 - 0xa4];
+    unsigned long InitFlags;                            // +0xd8
+    bool EverBeenActive;                                // +0xdc
+    unsigned char _padDD[0xe4 - 0xdd];
+    long MouseZMove;                                    // +0xe4
+    bool WindowValid;                                   // +0xe8
+    bool RestoreExclusive;                              // +0xe9
+    bool Restore;                                       // +0xea
+    bool WaitWhileInactive;                             // +0xeb
+    bool AttachedToExternalWindow;                      // +0xec
+    bool PreventExclusiveModeChanges;                   // +0xed
+    bool UsingAccurateTimer;                            // +0xee
+    void* AppReinitFunc;                                // +0xf0
+    void* AppReinitContext;                             // +0xf4
+    CCountedPointer<CProfileManager> ProfileManager;    // +0xf8 (Reset 0x009A7510)
+    unsigned char SystemColours[0x164 - 0x100];         // +0x100
+    CWideString TempPath;                               // +0x164
+    unsigned char _pad168[0x16c - 0x168];
+    bool ForceMusicPlay;                                // +0x16c
+    float ForceMusicPlayOffset;                         // +0x170
+    TErrorFunc ErrorFunc;                               // +0x174
+    void* IMEMessageFunc;                               // +0x178
+    void* MessageFilter;                                // +0x17c
+    private:
+    void InitGUIDFromName(const char* name);
+    public:
+            // 0x009A52F0
+    private:
+    bool InitWindow(long width, long height);
+    public:
+           // 0x009A64B0
+    void Uninitialise();                                // 0x009A60D0
+    private:
+    void InitSystemColours();
+    public:
+                           // 0x009A5490
+    private:
+    void InitApplicationName();
+    public:
+                         // 0x009A5340
+    ESystemCode Initialise(CSystemManagerInit const*);
+public: private: static bool __cdecl DefaultErrorFunc(long code); public: };
+
+class CSystemManagerInit;
+ESystemCode CSystemManager::Initialise(CSystemManagerInit const* init_)
+{
+    const CSystemManagerInit& init = (const CSystemManagerInit&)*(const CSystemManagerInit*)init_;
+    WindowInitialised = false;
+    DDrawInitialised = false;
+    WindowValid = false;
+    RestoreExclusive = false;
+    Restore = false;
+    EverBeenActive = false;
+    WaitWhileInactive = init.WaitWhileInactive;
+    MouseZMove = 0;
+    ForceMusicPlay = false;
+    ForceMusicPlayOffset = 0.0f;
+    AttachedToExternalWindow = init.AttachToExternalWindow;
+    PreventExclusiveModeChanges = init.PreventExclusiveModeChanges;
+    ExclusiveMode = init.ExclusiveMode;
+    TempPath = init.TempPath;
+    IMEMessageFunc = init.IMEMessageFunc;
+    MessageFilter = init.MessageFilter;
+    if (CInitBaseClass::Initialise() == true) {
+        MainFibre = ConvertThreadToFiber(this);
+        CoInitialize(0);
+        InitializeCriticalSection(&CriticalSection);
+        PreferPrimaryDevice = init.PreferPrimaryDisplayDevice;
+        WinInstanceHandle = init.InstanceHandle;
+        WinCommandLine = init.CommandLine;
+        WinShow = init.WindowsShow;
+        WinAppName = init.AppName;
+        InitGUIDFromName(init.Identifier);
+        if (init.IsErrorFailureFunc == 0)
+            ErrorFunc = DefaultErrorFunc;
+        else
+            ErrorFunc = init.IsErrorFailureFunc;
+        ApplicationActive = false;
+        InitFlags = init.Flags;
+        AppReinitFunc = init.AppReinitFunc;
+        AppReinitContext = init.AppReinitContext;
+        UsingAccurateTimer = init.UseAccurateTimer;
+        if (init.Flags & 4) {
+            if (!AttachedToExternalWindow) {
+                if (!InitWindow(init.DisplayManagerInit.Width, init.DisplayManagerInit.Height)) {
+                    Uninitialise();
+                    return (ESystemCode)(4);
+                }
+            } else {
+                ApplicationWinHandle = init.ApplicationWindowHandle;
+            }
+            WindowInitialised = true;
+        }
+        GetCurrentProcess();
+        if (init.ScratchBufferSize > 0)
+            GScratchBuffer.Initialise(init.ScratchBufferSize);
+        if (init.Flags & 4) {
+            CDisplayManagerInit displayInit(init.DisplayManagerInit);
+            displayInit.WindowHandle = ApplicationWinHandle;
+            displayInit.SkipConfigDetection = init.SkipConfigDetection;
+            ((CCountedPointer<CASoundManager>*)(&PDisplayManager))->Reset((CASoundManager*)(new CDisplayManager(*this)));
+            PDisplayManager.Data->Init(displayInit, ExclusiveMode);
+        }
+        if (init.Flags & 1)
+            ((CCountedPointer<CASoundManager>*)(&PInputManager))->Reset((CASoundManager*)(new CInputManagerDX(init.InputManagerInit, ExclusiveMode)));
+        CTBaseSingletonNoDefaultAlloc<CDriveManager>::Set(new CDriveManager);
+        long result = CTBaseSingletonNoDefaultAlloc<CDriveManager>::Get().Initialise(this);
+        if (result != 1) {
+            Uninitialise();
+            return (ESystemCode)(result);
+        }
+        if (init.Flags & 0x10)
+            ((CCountedPointer<CASoundManager>*)(&PSoundManager))->Reset((CASoundManager*)(new CSoundManager(init.SoundManagerInit, ExclusiveMode)));
+        if (!init.FontBankHandle.IsEmpty() || !init.StreamingFontBankHandle.IsEmpty())
+            ((CCountedPointer<CASoundManager>*)(&PFontManager))->Reset((CASoundManager*)(new CFontManager(init.FontBankHandle, init.StreamingFontBankHandle)));
+        ((CCountedPointer<CASoundManager>*)(&PGraphicBankManager))->Reset((CASoundManager*)(new CGraphicBankManager));
+        ((CCountedPointer<CASoundManager>*)(&PMeshBankManager))->Reset((CASoundManager*)(new CMeshBankManager));
+        if (PDisplayManager.Data)
+            PDisplayManager.Data->AddDeviceResetCallback(PMeshBankManager.Data ? &PMeshBankManager.Data->ResetCallback : 0);
+    }
+    ((CCountedPointer<CASoundManager>*)(&ProfileManager))->Reset((CASoundManager*)(new CProfileManager));
+    GFInitMaths();
+    NVectorMath::GFInitVectorMath();
+    InitSystemColours();
+    ++g_SystemInitialiseCount;
+    InitApplicationName();
+    if (!ApplicationActive && EverBeenActive == true)
+        Restore = true;
+    ApplicationActive = true;
+    EverBeenActive = true;
+    return (ESystemCode)(1);
+}
+@@FILE	lanes/CD2/bk/mut/009d6490.cpp	2568	5cd0496a7cd597e9e158d5902ef9c68a5e167734
+// CBankFileAsync::~CBankFileAsync() -- under the lock of the bank stops every read that still runs, leaves the failure handler, then the members and the bank file go
+// Leaf: ??1CBankFileAsync@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009D6490, 524 bytes; stores the class table 0x0129B8D4.
+// Name: Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
+// Callees: CCriticalSectionLock 0x00A62920, Release 0x00A62960, Lock 0x00A62980 and its destructor 0x00A629A0, CBankFileAsyncData::Abort 0x009D6350, the tree's _Rebalance_for_erase
+//   0x0042A34E and _M_erase 0x009D7430, the list's clear 0x009D7DB0, CLoadingMemoryFailureHandler::UnregisterBank 0x009D5A30, free 0x00BFEA14, operator delete 0x00BFE9BC, ~CBankFile 0x009CE180,
+//   Sleep, DeleteCriticalSection.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_CTOR_DECL
+#define FABLE_RETAIL_WORLD_LEVEL_WAD_PASS33
+#define FABLE_RETAIL_CBANKFILEASYNC_DATA
+#define FABLE_RETAIL_CBANK_DISCARD_PASS33
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CCRITICALSECTIONLOCK
+#define FABLE_RETAIL_CRITICAL_SECTION_LOCK_METHODS_PASS32
+#define FABLE_RETAIL_CBANKFILEASYNCDATA_ABORT
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_UI_SET_ERASE_POSITION_PASS30
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/CBankFileAsyncData.h"
+#include "engine/CBankFileAsync.h"
+#include "engine/CCriticalSectionLock.h"
+
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* section);
+class CLoadingMemoryFailureHandler {
+public:
+    void UnregisterBank(CBankFileAsync* bank);   // 0x009D5A30
+};
+
+CBankFileAsync::~CBankFileAsync()
+{
+    CCriticalSectionLock lock(CriticalSection, false);
+    while (AsyncDataInstances.size() != 0) {
+        std::set<CBankFileAsyncData*>::iterator first = AsyncDataInstances.begin();
+        if ((*first)->Abort()) {
+            AsyncDataInstances.erase(first);
+        } else {
+            lock.Release();
+            Sleep(10);
+            ;
+        }
+    }
+    lock.Release();
+    if (MemoryFailureHandler.Data)
+        MemoryFailureHandler->UnregisterBank(this);
+    DeleteCriticalSection(&CriticalSection);
+}
+
+@@FILE	swarm/names1d/t_var/var/009fe8e0_0.cpp	4502	8e087288e584eb56244c1946186fecce70d0e2e6
+// CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+// Leaf: ?UnloadFrame@CGraphicInfo@@QAEXK@Z
+#include "fable_compiler.h"
+#include "engine/CIVCountedPointeeBase.h"
+#define FABLE_RETAIL_CRESOURCE_FLAT_GETUNUSEDFRAMES_ONE
+#include "engine/CResource.h"
+#include "engine/CPixelFormat.h"
+#define CGraphicDataBank CGraphicDataBankDonor
+#include "engine/_quarantine/CGraphicDataBank.h"
+#undef CGraphicDataBank
+// Genuine hierarchy from native RTTI: FrameData -> ManagedTextureOwner -> Resource -> CIVCountedPointeeBase.
+struct CountedNative {CountedNative();virtual ~CountedNative();virtual void Delete()const;mutable unsigned long IVRefCount;long Release()const{return --IVRefCount;}}; // ctor PDB019F60F0, Delete const01934D60
+struct ResourceNative:CountedNative {ResourceNative();virtual ~ResourceNative();virtual bool UnloadResource();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual bool CanAbortResourceLoad(long)const;virtual void OnResourceLoadAborted();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();void*ResourceList;ResourceNative*Prev,*Next;unsigned long ResourceSize,LastUsedFrame;}; //009FBF70/PDB00B6BE20
+struct ManagedTextureOwner:ResourceNative {ManagedTextureOwner();virtual ~ManagedTextureOwner();virtual void ReleaseTexture()=0;}; // genuine ctor02D878F0; native baseVT129C848 slot10 is purecall
+struct GraphicInfoFrame;
+struct FrameData:ManagedTextureOwner {FrameData(const GraphicInfoFrame*);virtual ~FrameData();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();virtual void ReleaseTexture();unsigned char NativeTail[40];}; //009FDC20/PDB00B58150 bool nonconst;009FE460/PDB00B58A80 bool(bool); ctor00B589A0
+// Native FrameData VT0129C89C: A010A0,42D930,42D940,9FD830,9FD7F0,9FF860,42D970,42D980,9FDCB0,9FD4D0,9FEA00. Full11 real slots, no padding virtuals.
+struct FramePointer {FrameData*P;void Reset(){if(P){FrameData*old=P;if(old->Release()==0)old->Delete();P=0;}P=0;}};
+class CGraphicInfo;
+struct GraphicInfoFrame {void*VTable;unsigned short FrameNum;signed char SmallMipmapLevel;FramePointer Data;CGraphicInfo*GraphicInfo;}; //native16
+#pragma pack(push,1)
+struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;CPixelFormat PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;unsigned long FrameDataSize,CompressedMipmapSizes;};
+#pragma pack(pop)
+struct BankNative {unsigned char NativeState[0x268];unsigned long UnloadFrameDelay;}; //retail+268 vs donor+2E4, actual donor header retained
+class CGraphicInfo { public:CGraphicInfo();GraphicHeader Header;long TextureType;BankNative*Bank;long Index;GraphicInfoFrame*Frames;void UnloadFrame(unsigned long);}; //actual default PDB00B57D00; no repository header
+FABLE_FORCEINLINE const unsigned long& MinAge(const unsigned long&a,const unsigned long&b){return a<b?a:b;}
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x009FE460 ?FreeTextureMemory@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z (was ?FreeTextureMemory@FrameData@@QAE_N_N@Z)
+namespace CGraphicInfoFrame { class CFrameData { public: bool FreeTextureMemory(bool); bool StopLoading(); }; }
+FABLE_FORCEINLINE bool StopLoading(FrameData* data){return reinterpret_cast<CGraphicInfoFrame::CFrameData*>(data)->StopLoading();}
+FABLE_FORCEINLINE unsigned long GetUnusedFrames(const FrameData* data){return reinterpret_cast<const CResource*>(data)->GetUnusedFrames();}
+void CGraphicInfo::UnloadFrame(unsigned long index){
+ unsigned long count=Header.FrameCount;
+ if(count>1){
+ unsigned long age=~0UL;
+ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long unused=GetUnusedFrames(f.Data.P);age=MinAge(unused,age);}}
+ if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long age=GetUnusedFrames(f.Data.P);if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+}
+@@FILE	swarm/names1d/t_var/var/009fe8e0_1.cpp	4491	9939c2dade080af416fb5063d1dcd54284525836
+// CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+// Leaf: ?UnloadFrame@CGraphicInfo@@QAEXK@Z
+#include "fable_compiler.h"
+#include "engine/CIVCountedPointeeBase.h"
+#define FABLE_RETAIL_CRESOURCE_FLAT_GETUNUSEDFRAMES_ONE
+#include "engine/CResource.h"
+#include "engine/CPixelFormat.h"
+#define CGraphicDataBank CGraphicDataBankDonor
+#include "engine/_quarantine/CGraphicDataBank.h"
+#undef CGraphicDataBank
+// Genuine hierarchy from native RTTI: FrameData -> ManagedTextureOwner -> Resource -> CIVCountedPointeeBase.
+struct CountedNative {CountedNative();virtual ~CountedNative();virtual void Delete()const;mutable unsigned long IVRefCount;long Release()const{return --IVRefCount;}}; // ctor PDB019F60F0, Delete const01934D60
+struct ResourceNative:CountedNative {ResourceNative();virtual ~ResourceNative();virtual bool UnloadResource();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual bool CanAbortResourceLoad(long)const;virtual void OnResourceLoadAborted();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();void*ResourceList;ResourceNative*Prev,*Next;unsigned long ResourceSize,LastUsedFrame;}; //009FBF70/PDB00B6BE20
+struct ManagedTextureOwner:ResourceNative {ManagedTextureOwner();virtual ~ManagedTextureOwner();virtual void ReleaseTexture()=0;}; // genuine ctor02D878F0; native baseVT129C848 slot10 is purecall
+struct GraphicInfoFrame;
+struct FrameData:ManagedTextureOwner {FrameData(const GraphicInfoFrame*);virtual ~FrameData();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();virtual void ReleaseTexture();unsigned char NativeTail[40];}; //009FDC20/PDB00B58150 bool nonconst;009FE460/PDB00B58A80 bool(bool); ctor00B589A0
+// Native FrameData VT0129C89C: A010A0,42D930,42D940,9FD830,9FD7F0,9FF860,42D970,42D980,9FDCB0,9FD4D0,9FEA00. Full11 real slots, no padding virtuals.
+struct FramePointer {FrameData*P;void Reset(){if(P){FrameData*old=P;if(old->Release()==0)old->Delete();P=0;}P=0;}};
+class CGraphicInfo;
+struct GraphicInfoFrame {void*VTable;unsigned short FrameNum;signed char SmallMipmapLevel;FramePointer Data;CGraphicInfo*GraphicInfo;}; //native16
+#pragma pack(push,1)
+struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;CPixelFormat PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;unsigned long FrameDataSize,CompressedMipmapSizes;};
+#pragma pack(pop)
+struct BankNative {unsigned char NativeState[0x268];unsigned long UnloadFrameDelay;}; //retail+268 vs donor+2E4, actual donor header retained
+class CGraphicInfo { public:CGraphicInfo();GraphicHeader Header;long TextureType;BankNative*Bank;long Index;GraphicInfoFrame*Frames;void UnloadFrame(unsigned long);}; //actual default PDB00B57D00; no repository header
+FABLE_FORCEINLINE const unsigned long& MinAge(const unsigned long&a,const unsigned long&b){return a<b?a:b;}
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x009FE460 ?FreeTextureMemory@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z (was ?FreeTextureMemory@FrameData@@QAE_N_N@Z)
+namespace CGraphicInfoFrame { class CFrameData { public: bool FreeTextureMemory(bool); bool StopLoading(); }; }
+inline bool StopLoading(FrameData* data){return reinterpret_cast<CGraphicInfoFrame::CFrameData*>(data)->StopLoading();}
+FABLE_FORCEINLINE unsigned long GetUnusedFrames(const FrameData* data){return reinterpret_cast<const CResource*>(data)->GetUnusedFrames();}
+void CGraphicInfo::UnloadFrame(unsigned long index){
+ unsigned long count=Header.FrameCount;
+ if(count>1){
+ unsigned long age=~0UL;
+ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long unused=GetUnusedFrames(f.Data.P);age=MinAge(unused,age);}}
+ if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long age=GetUnusedFrames(f.Data.P);if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+}
+@@FILE	swarm/names1d/t_var/var/009fe8e0_2.cpp	4491	dbe2e8b8566228aaaebe4bdbc7bcadc1a4c75213
+// CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+// Leaf: ?UnloadFrame@CGraphicInfo@@QAEXK@Z
+#include "fable_compiler.h"
+#include "engine/CIVCountedPointeeBase.h"
+#define FABLE_RETAIL_CRESOURCE_FLAT_GETUNUSEDFRAMES_ONE
+#include "engine/CResource.h"
+#include "engine/CPixelFormat.h"
+#define CGraphicDataBank CGraphicDataBankDonor
+#include "engine/_quarantine/CGraphicDataBank.h"
+#undef CGraphicDataBank
+// Genuine hierarchy from native RTTI: FrameData -> ManagedTextureOwner -> Resource -> CIVCountedPointeeBase.
+struct CountedNative {CountedNative();virtual ~CountedNative();virtual void Delete()const;mutable unsigned long IVRefCount;long Release()const{return --IVRefCount;}}; // ctor PDB019F60F0, Delete const01934D60
+struct ResourceNative:CountedNative {ResourceNative();virtual ~ResourceNative();virtual bool UnloadResource();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual bool CanAbortResourceLoad(long)const;virtual void OnResourceLoadAborted();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();void*ResourceList;ResourceNative*Prev,*Next;unsigned long ResourceSize,LastUsedFrame;}; //009FBF70/PDB00B6BE20
+struct ManagedTextureOwner:ResourceNative {ManagedTextureOwner();virtual ~ManagedTextureOwner();virtual void ReleaseTexture()=0;}; // genuine ctor02D878F0; native baseVT129C848 slot10 is purecall
+struct GraphicInfoFrame;
+struct FrameData:ManagedTextureOwner {FrameData(const GraphicInfoFrame*);virtual ~FrameData();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();virtual void ReleaseTexture();unsigned char NativeTail[40];}; //009FDC20/PDB00B58150 bool nonconst;009FE460/PDB00B58A80 bool(bool); ctor00B589A0
+// Native FrameData VT0129C89C: A010A0,42D930,42D940,9FD830,9FD7F0,9FF860,42D970,42D980,9FDCB0,9FD4D0,9FEA00. Full11 real slots, no padding virtuals.
+struct FramePointer {FrameData*P;void Reset(){if(P){FrameData*old=P;if(old->Release()==0)old->Delete();P=0;}P=0;}};
+class CGraphicInfo;
+struct GraphicInfoFrame {void*VTable;unsigned short FrameNum;signed char SmallMipmapLevel;FramePointer Data;CGraphicInfo*GraphicInfo;}; //native16
+#pragma pack(push,1)
+struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;CPixelFormat PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;unsigned long FrameDataSize,CompressedMipmapSizes;};
+#pragma pack(pop)
+struct BankNative {unsigned char NativeState[0x268];unsigned long UnloadFrameDelay;}; //retail+268 vs donor+2E4, actual donor header retained
+class CGraphicInfo { public:CGraphicInfo();GraphicHeader Header;long TextureType;BankNative*Bank;long Index;GraphicInfoFrame*Frames;void UnloadFrame(unsigned long);}; //actual default PDB00B57D00; no repository header
+FABLE_FORCEINLINE const unsigned long& MinAge(const unsigned long&a,const unsigned long&b){return a<b?a:b;}
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x009FE460 ?FreeTextureMemory@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z (was ?FreeTextureMemory@FrameData@@QAE_N_N@Z)
+namespace CGraphicInfoFrame { class CFrameData { public: bool FreeTextureMemory(bool); bool StopLoading(); }; }
+FABLE_FORCEINLINE bool StopLoading(FrameData* data){return reinterpret_cast<CGraphicInfoFrame::CFrameData*>(data)->StopLoading();}
+inline unsigned long GetUnusedFrames(const FrameData* data){return reinterpret_cast<const CResource*>(data)->GetUnusedFrames();}
+void CGraphicInfo::UnloadFrame(unsigned long index){
+ unsigned long count=Header.FrameCount;
+ if(count>1){
+ unsigned long age=~0UL;
+ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long unused=GetUnusedFrames(f.Data.P);age=MinAge(unused,age);}}
+ if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!StopLoading(f.Data.P))return;if(f.Data.P){unsigned long age=GetUnusedFrames(f.Data.P);if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+}
+@@FILE	swarm/names1d/w/C_ONE_10.script/rebuild/src/compiled/00/9f/CGraphicInfo_UnloadFrame_009fe8e0.cpp	4361	de202c864516a33f852ba47b56377832c828dce0
+// CGraphicInfo::UnloadFrame(ulong) -- PDB00B58F10
+// Leaf: UnloadFrame
+#define FABLE_RETAIL_CRESOURCE_GETUNUSEDFRAMES_ONE
+#include "fable_compiler.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/CResource.h"
+#include "engine/CPixelFormat.h"
+#define CGraphicDataBank CGraphicDataBankDonor
+#include "engine/_quarantine/CGraphicDataBank.h"
+#undef CGraphicDataBank
+// Genuine hierarchy from native RTTI: FrameData -> ManagedTextureOwner -> Resource -> CIVCountedPointeeBase.
+struct CountedNative {CountedNative();virtual ~CountedNative();virtual void Delete()const;mutable unsigned long IVRefCount;long Release()const{return --IVRefCount;}}; // ctor PDB019F60F0, Delete const01934D60
+struct ResourceNative:CountedNative {ResourceNative();virtual ~ResourceNative();virtual bool UnloadResource();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual bool CanAbortResourceLoad(long)const;virtual void OnResourceLoadAborted();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();void*ResourceList;ResourceNative*Prev,*Next;unsigned long ResourceSize,LastUsedFrame;}; //009FBF70/PDB00B6BE20
+struct ManagedTextureOwner:ResourceNative {ManagedTextureOwner();virtual ~ManagedTextureOwner();virtual void ReleaseTexture()=0;}; // genuine ctor02D878F0; native baseVT129C848 slot10 is purecall
+struct GraphicInfoFrame;
+struct FrameData:ManagedTextureOwner {FrameData(const GraphicInfoFrame*);virtual ~FrameData();virtual unsigned long GetUnloadableMemory()const;virtual bool IsResourceLoaded()const;virtual void OnResourceLoaded();virtual unsigned long GetDebugMemoryInUse()const;virtual void ResetDebugMemoryInUse();virtual void ReleaseTexture();bool FreeTextureMemory(bool);unsigned char NativeTail[40];}; //009FDC20/PDB00B58150 bool nonconst;009FE460/PDB00B58A80 bool(bool); ctor00B589A0
+// Native FrameData VT0129C89C: A010A0,42D930,42D940,9FD830,9FD7F0,9FF860,42D970,42D980,9FDCB0,9FD4D0,9FEA00. Full11 real slots, no padding virtuals.
+struct FramePointer {FrameData*P;void Reset(){if(P){FrameData*old=P;if(old->Release()==0)old->Delete();P=0;}P=0;}};
+class CGraphicInfo;
+struct GraphicInfoFrame {void*VTable;unsigned short FrameNum;signed char SmallMipmapLevel;FramePointer Data;CGraphicInfo*GraphicInfo;}; //native16
+#pragma pack(push,1)
+struct GraphicHeader {unsigned short Width,Height,Depth,FrameWidth,FrameHeight,FrameCount;CPixelFormat PixelFormat;unsigned char TransparencyType,MipmapLevels,Flags,Padding;unsigned long FrameDataSize,CompressedMipmapSizes;};
+#pragma pack(pop)
+struct BankNative {unsigned char NativeState[0x268];unsigned long UnloadFrameDelay;}; //retail+268 vs donor+2E4, actual donor header retained
+class CGraphicInfo { public:CGraphicInfo();GraphicHeader Header;long TextureType;BankNative*Bank;long Index;GraphicInfoFrame*Frames;void UnloadFrame(unsigned long);}; //actual default PDB00B57D00; no repository header
+FABLE_FORCEINLINE const unsigned long& MinAge(const unsigned long&a,const unsigned long&b){return a<b?a:b;}
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x009FE460 ?FreeTextureMemory@CFrameData@CGraphicInfoFrame@@QAE_N_N@Z (was ?FreeTextureMemory@FrameData@@QAE_N_N@Z)
+namespace CGraphicInfoFrame { class CFrameData { public: bool FreeTextureMemory(bool);  public: bool StopLoading(); public: }; }
+void CGraphicInfo::UnloadFrame(unsigned long index){
+ unsigned long count=Header.FrameCount;
+ if(count>1){
+ unsigned long age=~0UL;
+ for(unsigned long i=0;i<count;++i){GraphicInfoFrame&f=Frames[i];if(f.Data.P&&!((CGraphicInfoFrame::CFrameData*)(f.Data.P))->StopLoading())return;if(f.Data.P){unsigned long unused=((CResource*)(f.Data.P))->GetUnusedFrames();age=MinAge(unused,age);}}
+ if(age>=Bank->UnloadFrameDelay)for(unsigned long i=0;i<count;++i)Frames[i].Data.Reset();
+ }else{GraphicInfoFrame&f=Frames[index];if(f.Data.P&&!((CGraphicInfoFrame::CFrameData*)(f.Data.P))->StopLoading())return;if(f.Data.P){unsigned long age=((CResource*)(f.Data.P))->GetUnusedFrames();if(f.Data.P)reinterpret_cast<CGraphicInfoFrame::CFrameData*>(f.Data.P)->FreeTextureMemory(age>=Bank->UnloadFrameDelay);}}
+}
+@@FILE	swarm/names1/texts/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp	2352	467e22b476026b88e56854a64e57625590f3a6b7
+// Leaf: ?GetTexturesInUse@CPreallocTexturePool@@QBEKK@Z
+// CPreallocTexturePool::GetTexturesInUse(unsigned long) const -- count the pool's allocated textures that were used within the given number of frames
+// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69ED0, length 61 bytes.
+// Callees: CResource::GetUnusedFrames @ 0x009FBF70 (landed). Ego_r.pdb ?GetTexturesInUse@CPreallocTexturePool@@QBEKK@Z.
+// Layout (Ego_r.pdb, retail CArray 12 bytes): Count +0x3c, Textures (CArray<CIVCountedPointer<
+// CManagedTextureData> >, one word per entry) +0x48; CManagedTextureData::Allocated +0x48.
+// Shape: `if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames) ++inUse;` with the
+// limit in ebp, Count re-read at the bottom, unsigned `ja`.
+#include "engine/CManagedTextureData.h"                    // Allocated at +0x48 (PDB = retail here)
+
+struct CResource : CManagedTextureData {
+    unsigned long GetUnusedFrames() const;                  // CResource::GetUnusedFrames 0x009FBF70
+};
+
+template <class T> class CIVCountedPointer { public:               // intrusive counted pointer: one word
+    T* Data;
+    T* operator->() const { return Data; }
+};
+
+#include "engine/CArray.h"
+
+struct CPreallocTexturePool {
+    void*                                        __vftable; // +0x00
+    unsigned char                                _pad04[0x38];
+    unsigned long                                Count;     // +0x3c
+    unsigned long                                MaxSize;   // +0x40
+    long                                         PoolIndex; // +0x44
+    CArray<CIVCountedPointer<CResource> > Textures; // +0x48
+    unsigned long GetTexturesInUse(unsigned long maxUnusedFrames) const;
+};
+
+unsigned long CPreallocTexturePool::GetTexturesInUse(unsigned long maxUnusedFrames) const
+{
+    unsigned long inUse = 0;
+    for (unsigned long i = 0; i < Count; ++i) {
+        if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames)
+            ++inUse;
+    }
+    return inUse;
+}
+@@FILE	swarm/names1d/w/C_ONE_10.script/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp	2295	e99863afcee433fa69aae5eac444950de468465a
+// CPreallocTexturePool::GetTexturesInUse(unsigned long) const -- count the pool's allocated textures that were used within the given number of frames
+// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69ED0, length 61 bytes.
+// Callees: CResource::GetUnusedFrames @ 0x009FBF70 (landed). Ego_r.pdb ?GetTexturesInUse@CPreallocTexturePool@@QBEKK@Z.
+// Layout (Ego_r.pdb, retail CArray 12 bytes): Count +0x3c, Textures (CArray<CIVCountedPointer<
+// CManagedTextureData> >, one word per entry) +0x48; CManagedTextureData::Allocated +0x48.
+// Shape: `if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames) ++inUse;` with the
+// limit in ebp, Count re-read at the bottom, unsigned `ja`.
+#include "engine/CManagedTextureData.h"                    // Allocated at +0x48 (PDB = retail here)
+
+struct CResource : CManagedTextureData {
+    unsigned long GetUnusedFrames() const;                  // CResource::GetUnusedFrames 0x009FBF70
+};
+
+template <class T> class CIVCountedPointer { public:               // intrusive counted pointer: one word
+    T* Data;
+    T* operator->() const { return Data; }
+};
+
+#include "engine/CArray.h"
+
+struct CPreallocTexturePool {
+    void*                                        __vftable; // +0x00
+    unsigned char                                _pad04[0x38];
+    unsigned long                                Count;     // +0x3c
+    unsigned long                                MaxSize;   // +0x40
+    long                                         PoolIndex; // +0x44
+    CArray<CIVCountedPointer<CResource> > Textures; // +0x48
+    unsigned long GetTexturesInUse(unsigned long maxUnusedFrames) const;
+};
+
+unsigned long CPreallocTexturePool::GetTexturesInUse(unsigned long maxUnusedFrames) const
+{
+    unsigned long inUse = 0;
+    for (unsigned long i = 0; i < Count; ++i) {
+        if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames)
+            ++inUse;
+    }
+    return inUse;
+}
+@@FILE	swarm/names1d/w/C_ONE_10.script/rebuild/src/compiled/00/ab/CKeyboardDX_UpdateKeyEvents_00ab6240.cpp	8170	6f1e7ada4790d672c78ec7de08d6784de3863336
+// CKeyboardDX::UpdateKeyEvents() -- drain DirectInput's buffered keyboard data (up to 256 records, re-acquiring once when the input was lost) into the event store: each record becomes a key-pressed event, or a key-released event carrying the start time of the matching held key from the maintained-event list; then refresh the maintained events
+// Leaf: ?UpdateKeyEvents@CKeyboardDX@@IAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AB6240, 516 bytes (+ int3 padding); 8-aligned frame (`and esp,-8`, __chkstk 0x1450).
+// Callees: CInputEvent ctor 0x00A04410 / dtor 0x00A03B30, GetType 0x00A03B40, GetKey 0x00A03B70, SetAsKeyboardKeyPressed(EInputKey,
+//   double) 0x00A03BF0, SetAsKeyboardKeyReleased(EInputKey, double, double) 0x00A03C50 (FableWin.pdb names); CKeyboard
+//   EmptyEventStore 0x00A66760, AddEventToStore 0x00A66770, UpdateMaintainedEvents 0x00A66880, AddMaintainedEventsToEventStore
+//   0x00A668E0, ProcessMaintainedEventsFromEvent 0x00A669E0; UpdateAcquired (out-of-line copy 0x00AB6100, inlined here:
+//   GFGetSystemManager 0x009A4EC0, IsApplicationActive 0x009A57B0, HasInputFocus 0x009A4FB0, virtual slot 3 SetHasInputFocus);
+//   IDirectInputDevice8 COM slots 10 GetDeviceData and 7 Acquire. Constants 4294967296.0f 0x0122DCB4, 0.001f 0x01266300.
+// Layout: retail CKeyboardDX as the landed CKeyboardDX::UpdateKeyStates 0x00AB5FF0 (DKeyboard +0x3418, KeyMap +0x351c); the
+//   CKeyboard base keeps MaintainedEventsList (STLport list, node pointer) at +0x340c as in Ego_r.pdb; CMaintainedEvent
+//   holds its CInputEvent at +4 (Ego_r.pdb), whose StartTime is at +0x30.
+class CInputEvent;
+struct IDirectInputDevice8_Retail {                // COM: __stdcall methods, `this` pushed
+    virtual long __stdcall QueryInterface(void* iid, void** out);
+    virtual unsigned long __stdcall AddRef();
+    virtual unsigned long __stdcall Release();
+    virtual long __stdcall GetCapabilities(void* caps);
+    virtual long __stdcall EnumObjects(void* callback, void* ref, unsigned long flags);
+    virtual long __stdcall GetProperty(const void* guid, void* header);
+    virtual long __stdcall SetProperty(const void* guid, const void* header);
+    virtual long __stdcall Acquire();              // slot 7 (+0x1c)
+    virtual long __stdcall Unacquire();            // slot 8 (+0x20)
+    virtual long __stdcall GetDeviceState(unsigned long size, void* data);   // slot 9 (+0x24)
+    virtual long __stdcall GetDeviceData(unsigned long size, void* data, unsigned long* count, unsigned long flags);   // slot 10 (+0x28)
+};
+struct DIDEVICEOBJECTDATA_Retail {                 // 20 bytes
+    unsigned long dwOfs;
+    unsigned long dwData;
+    unsigned long dwTimeStamp;
+    unsigned long dwSequence;
+    unsigned long uAppData;
+};
+enum EInputKey { INPUT_KEY_NONE };
+enum EInputEventType { };   // Ego_r.pdb enum (values unused here)
+class CInputEvent { public:                               // 0x34 bytes
+    unsigned char Data[0x30];
+    float         StartTime;                       // +0x30
+    CInputEvent();                                 // 0x00A04410
+    ~CInputEvent();                                // 0x00A03B30
+    EInputEventType GetType() const;                          // 0x00A03B40
+    EInputKey GetKey() const;                      // 0x00A03B70
+    void SetAsKeyboardKeyPressed(EInputKey key, double time);                     // 0x00A03BF0
+    void SetAsKeyboardKeyReleased(EInputKey key, double startTime, double time);  // 0x00A03C50
+};
+class CMaintainedEvent { public:
+    long        _pad0;
+    CInputEvent Event;                             // +0x04
+};
+struct CMaintainedEventNode {                      // STLport _List_node<CMaintainedEvent>
+    CMaintainedEventNode* Next;
+    CMaintainedEventNode* Prev;
+    CMaintainedEvent      Data;                    // +0x08
+};
+class CSystemManager { public:
+    bool IsApplicationActive();                    // 0x009A57B0
+    bool IsApplicationInputFocus();                          // 0x009A4FB0 ?IsApplicationInputFocus@CSystemManager@@QAE_NXZ (Ego_r.pdb + FableWin.pdb; NF197: was HasInputFocus, in neither PDB)
+};
+CSystemManager* __fastcall GFGetSystemManager();      // 0x009A4EC0
+struct CKeyboardDX {
+    virtual void v000();
+    virtual void v001();
+    virtual void v002();
+    virtual void SetHasInputFocus(bool focus);     // slot 3 (+0x0c)
+    unsigned char               _pad4[0x340c - 4];
+    CMaintainedEventNode*       MaintainedEventsList;   // +0x340c (list node)
+    unsigned char               _pad3410[0x3418 - 0x3410];
+    IDirectInputDevice8_Retail* DKeyboard;         // +0x3418
+    unsigned char               KeyStates[0x100];  // +0x341c
+    unsigned short              KeyMap[0x7a];      // +0x351c
+    bool                        Acquired;          // +0x3610
+                            // 0x00A66760
+       // 0x00A669E0
+    void UpdateAcquired()
+    {
+        if (GFGetSystemManager()->IsApplicationActive() && GFGetSystemManager()->IsApplicationInputFocus())
+            SetHasInputFocus(true);
+        else
+            SetHasInputFocus(false);
+    }
+    EInputKey ConvertDXKeyToInputKey(long dxKey) const
+    {
+        for (long i = 0; i < 0x7a; ++i)
+            if (KeyMap[i] == dxKey)
+                return (EInputKey)i;
+        return (EInputKey)0;
+    }
+    protected:
+    bool UpdateKeyEvents();
+    public:
+};
+
+// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+//   0x00A66770 ?AddEventToStore@CKeyboard@@IAE_NPBVCInputEvent@@@Z (was ?AddEventToStore@CKeyboardDX@@QAE_NPBVCInputEvent@@@Z)
+//   0x00A66880 ?UpdateMaintainedEvents@CKeyboard@@IAEXXZ (was ?UpdateMaintainedEvents@CKeyboardDX@@QAEXXZ)
+struct CKeyboardDX;
+class CKeyboard { public: protected: bool AddEventToStore(CInputEvent const*); public: friend struct ::CKeyboardDX; protected: void UpdateMaintainedEvents(); public: friend struct ::CKeyboardDX; protected: void AddMaintainedEventsToEventStore(); public: friend struct ::CKeyboardDX;  friend class CKeyboardDX; protected: void EmptyEventStore(); public:  friend class CKeyboardDX; protected: void ProcessMaintainedEventsFromEvent(CInputEvent const*); public: };
+bool CKeyboardDX::UpdateKeyEvents()
+{
+    CInputEvent event;
+    ((CKeyboard*)this)->EmptyEventStore();
+    UpdateAcquired();
+    DIDEVICEOBJECTDATA_Retail data[0x100];
+    unsigned long count = 0x100;
+    long result = DKeyboard->GetDeviceData(sizeof(DIDEVICEOBJECTDATA_Retail), data, &count, 0);
+    if (result == (long)0x8007001E) {
+        DKeyboard->Acquire();
+        result = DKeyboard->GetDeviceData(sizeof(DIDEVICEOBJECTDATA_Retail), data, &count, 0);
+    }
+    if (result >= 0) {
+        for (unsigned long i = 0; i < count; ++i) {
+            EInputKey key = ConvertDXKeyToInputKey(data[i].dwOfs);
+            if (data[i].dwData & 0x80) {
+                event.SetAsKeyboardKeyPressed(key, (float)data[i].dwTimeStamp * 0.001f);
+            } else {
+                double startTime = (float)data[i].dwTimeStamp * 0.001f;
+                for (CMaintainedEventNode* node = MaintainedEventsList->Next; node != MaintainedEventsList; node = node->Next) {
+                    if (node->Data.Event.GetType() == 2 && node->Data.Event.GetKey() == key) {
+                        startTime = node->Data.Event.StartTime;
+                        break;
+                    }
+                }
+                event.SetAsKeyboardKeyReleased(key, startTime, (float)data[i].dwTimeStamp * 0.001f);
+            }
+            reinterpret_cast<CKeyboard*>(this)->AddEventToStore(&event);
+            ((CKeyboard*)this)->ProcessMaintainedEventsFromEvent(&event);
+        }
+    }
+    reinterpret_cast<CKeyboard*>(this)->UpdateMaintainedEvents();
+    reinterpret_cast<CKeyboard*>(this)->AddMaintainedEventsToEventStore();
+    return true;
+}
+// Naming (NF493, 2026-11-29): callee 0x00A668E0 ?AddMaintainedEventsToEventStore@CKeyboardDX@@QAEXXZ (in no PDB set) -> ?AddMaintainedEventsToEventStore@CKeyboard@@IAEXXZ through the existing bodiless CKeyboard declaration (NF443 form).
+
+@@FILE	swarm/names1/texts/rebuild/src/compiled/00/c3/CAudioSystem_SetError_00c3d090.cpp	2067	939aa05dde7f375c23ee2feb75588b45610b3777
+// CCodaContext::SetError(int code) -- latch the audio library's first error: when the last-error word at 0x0143BB48 is clear, store the code there and tail-call the system's `__stdcall` error callback at +0x7c with it
+// Leaf: ?SetError@CCodaContext@@QAEXH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3D090, length 35 bytes (the 64-byte chunk row also holds the sibling setter @ 0x00C3D0C0, `m_pfnErrorCallback = arg`, after int3 padding; only this body is authored).
+// Identity (sweep1, 2026-10-25): every caller passes `ecx = 0x0143BB58` (the libpk audio-system singleton, CAudioSystem in
+//   this pass) and a negative error code: -6 in the API forwarder 0x00C35A10 (agent437, "SetError"), -0xE / -0xF in the buffer
+//   queue's Enqueue 0x00C44460, a failed HRESULT in CAudioObject::PlaySource 0x00C43F80; agent437 (0x00C33DC0, 0x00C35A10,
+//   0x00C35EC0) and agent439 (0x00C43390, 0x00C43D30, 0x00C43E20, 0x00C449C0) model it as CAudioSystem::SetError(long). The
+//   word it latches is the same 0x0143BB48 that the landed 0x00C3DA00 / 0x00C3DCD0 / 0x00C3DDE0 / 0x00C3DF10 model as
+//   `CODA_Error` and set inline with the same "first error wins" test. Descriptive names (no PDB covers libpk).
+// Label correction: the landed row was CSingleton_00c3d090::Activate(void*) (a "current instance" slot and an activation
+//   callback); the chunk label "CDrawAutoPickups::ClearPrimitivesIfNecessary" is propagated.
+// Shape: the global is read once, the argument is stored into it and re-pushed through edx; both early exits share `ret 4`
+//   (the sibling call rewrites the argument slot and jumps).
+typedef void (__stdcall* TAudioErrorCallback)(long code);
+
+extern int CODA_Error;                             // 0x0143BB48
+
+class CCodaContext {
+public:
+    unsigned char       _pad[0x7c];
+    TAudioErrorCallback m_pfnErrorCallback;        // +0x7c
+    void SetError(int code);
+};
+
+void CCodaContext::SetError(int code)
+{
+    if (CODA_Error == 0) {
+        CODA_Error = code;
+        if (m_pfnErrorCallback)
+            m_pfnErrorCallback(code);
+    }
+}
+
+@@FILE	swarm/names1b/w/flat/k/00c3d090.cpp	884	609b9092f5b949eeaad6f8607494d35c5c77b897
+// CCodaContext::SetError(int error) -- keep the first error in CODA_Error and pass it to the error callback
+// Leaf: ?SetError@CCodaContext@@QAEXH@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3D090, length 35 bytes (the setter at 0x00C3D0C0 is another function).
+// Name: SDK 2.10 of CODA (CCodaContext, CODA_Error). Callers pass ecx = 0x0143BB58, the global context CODA.
+// Shape: the global is read once, the argument is stored into it and pushed again through edx; both early exits share `ret 4`
+//   (the sibling call rewrites the argument slot and jumps).
+#define FABLE_RETAIL_CCODACONTEXT_SETERROR
+#include "engine/CCodaContext.h"
+
+extern int CODA_Error;                         // 0x0143BB48
+
+void CCodaContext::SetError(int error)
+{
+    if (CODA_Error == 0) {
+        CODA_Error = error;
+        if (m_pfnErrorCallback)
+            m_pfnErrorCallback(error);
+    }
+}
+
+@@FILE	lanes/CD2/n1/st/rebuild/src/compiled/00/c4/PKCBufferedReader_Seek_00c4aa40.cpp	5594	39e454dad2b53076fa92ad301e20da05ff30f522
+// PKCBufferedReader::Seek(unsigned long offset) -- EH-framed repositioning (the manifest's "ConvertByteOffset" is propagated): false past the size at +0x20; the block index is offset / block size (+8) and the residue offset - index * block size; inside the resident window (+0x24 first block, +0x2c block count) an offset below the window start raises the warning at PKCBufferedReader.cpp line 414 (MFC-style string in a nested block, log sink at 0x0143BB2C, the trace temporary in the dead argument slot; state 0) and +0x30 becomes the offset relative to the window; outside it the window is reset (+0x28 / +0x2c cleared, +0x24 the block, +0x30 the residue) and pulled back by up to +0x10 blocks (`min` as a compare-and-move) so +0x24 drops and +0x30 grows by the pulled bytes; the buffer is refilled (@ 0x00C4A3B0) and true returned
+// Literal correction (chunk 345 report): the warning file name is `.\PKCBufferedReader.cpp` (retail .rdata file offset 0xEB8200, one backslash); the earlier landing wrote `.\\PKCBufferedReader.cpp`, which the grader cannot see because string literals are relocation-masked.
+// Leaf: ?Seek@PKCBufferedReader@@QAE_NK@Z
+// Class (sweep1, 2026-10-25; FINDINGS chunk 445 "CStreamReader Tell/GetSize/Seek/ReadBlock"): `this` is libpk's
+//   PKCBufferedReader (vtable 0x012B8458; its constructor 0x00C4B300 and this warning name `.\PKCBufferedReader.cpp`;
+//   destructor 0x00C4B270), the absolute seek its relative Seek 0x00C4AFD0 ends in; the catalog's nested
+//   "PKCBufferedReader::CBufferedReader" class and the earlier by-address model are the same class.
+// Flags: /O2 /Oy /W3 /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C4AA40, oracle length 325 bytes. Built under /EHsc.
+// Retail bytes:  ... mov ebx,[esp+18h] ; push esi ; mov esi,ecx ; cmp ebx,[esi+20h] ; jbe ok ; ... xor al,al ; ... ret 4 ; ok: mov ecx,[esi+8] ; xor edx,edx ; mov eax,ebx ; div ecx ; push ebp ; push edi ; mov edi,ecx ; mov edx,ebx ; imul edi,eax ; sub edx,edi ; mov edi,[esi+24h] ; cmp eax,edi ; jb outside ; mov ebp,[esi+2Ch] ; add ebp,edi ; cmp eax,ebp ; jae outside ; imul edi,ecx ; cmp ebx,edi ; jae inside ; mov eax,[g_pchNil] ; mov [esp+10h],eax ; xor ebp,ebp ; mov edx,offset "PKCBufferedReader.cpp" ; lea ecx,[esp+10h] ; mov [esp+1Ch],ebp ; call Append ; ... mov edx,19Eh ; ... call AppendNumber ; ... call Append ("Error: Byte offset out of scope???|!!???") ; ... call Append ("\n") ; mov eax,[g_pfnAssertHook] ; cmp eax,ebp ; je skip ; mov ecx,[esp+10h] ; call eax ; skip: lea ecx,[esp+10h] ; mov dword ptr [esp+1Ch],-1 ; call ~CString ; lea ecx,[esp+24h] ; call CTrace::CTrace ; inside: mov ecx,[esi+24h] ; imul ecx,[esi+8] ; sub ebx,ecx ; mov [esi+30h],ebx ; jmp refill ; outside: mov edi,[esi+10h] ; xor ebp,ebp ; cmp edi,eax ; mov [esi+28h],ebp ; mov [esi+2Ch],ebp ; mov [esi+24h],eax ; mov [esi+30h],edx ; jbe a ; mov edi,eax ; a: cmp edi,ebp ; je refill ; imul ecx,edi ; sub eax,edi ; add ecx,edx ; mov [esi+24h],eax ; mov [esi+30h],ecx ; refill: mov ecx,esi ; call Refill ; ... mov al,1 ; ... ret 4
+// The string helpers are named by address.
+extern char* _afxPchNil;            // 0x0139C900
+typedef void (__fastcall* PFNLOGSINK_00c4aa40)(const char* text);
+extern PFNLOGSINK_00c4aa40 g_pfnAssertHook;   // 0x0143BB2C
+
+class CString { public:                  // MFC-style string: one word, the shared empty data for the default constructor
+    char* m_pchData;
+    CString() : m_pchData(_afxPchNil) { }
+    ~CString();                       // 0x00C0BA40
+    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
+    CString& __fastcall operator<<(long value);   // 0x00C0DF00
+};
+
+struct CDebugBreak {                   // empty temporary (a debug-break helper): lands on a dead frame byte (here the argument slot)
+    CDebugBreak();                         // 0x00C16750
+};
+
+class PKCBufferedReader {                  // vtable 0x012B8458, 0x70 bytes
+public:
+    virtual void v00();                    // slot 0: 0x00C4AB90
+    unsigned char* m_pBufferMemory;        // +4
+    unsigned long m_blockSize;             // +8
+    long m_c;
+    unsigned long m_lookBehind;            // +0x10
+    unsigned char _pad[0xc];
+    unsigned long m_size;                  // +0x20
+    unsigned long m_firstBlock;            // +0x24
+    unsigned long m_28;
+    unsigned long m_blockCount;            // +0x2c
+    unsigned long m_position;              // +0x30
+    void Refill();                         // 0x00C4A3B0
+    bool Seek(unsigned long offset);
+};
+
+bool PKCBufferedReader::Seek(unsigned long offset)
+{
+    if (offset > m_size)
+        return false;
+    unsigned long block = offset / m_blockSize;
+    unsigned long residue = offset - block * m_blockSize;
+    if (block >= m_firstBlock && block < m_firstBlock + m_blockCount) {
+        if (!(offset >= m_firstBlock * m_blockSize)) {
+            {
+                CString line;
+                line << ".\\PKCBufferedReader.cpp" << "(" << 414L << ") : " << "Error: Byte offset out of scope???|!!???" << "\n";
+                if (g_pfnAssertHook)
+                    g_pfnAssertHook(line.m_pchData);
+            }
+            CDebugBreak();
+        }
+        m_position = offset - m_firstBlock * m_blockSize;
+    } else {
+        unsigned long pull = m_lookBehind;
+        m_28 = 0;
+        m_blockCount = 0;
+        m_firstBlock = block;
+        m_position = residue;
+        if (!(pull <= block))
+            pull = block;
+        if (pull != 0) {
+            m_firstBlock = block - pull;
+            m_position = residue + pull * m_blockSize;
+        }
+    }
+    Refill();
+    return true;
+}

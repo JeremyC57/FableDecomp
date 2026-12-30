@@ -256,3 +256,7 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - **Before the hand-back, read the new text for leftovers of scripts:** a lone `#`, an empty private:/public: pair, a comment line that lost its declaration, words like "label unverified" on a name that the kit proves.
 
 - **Thin rows of a changed unit (C_ONE_10, 0055f710):** when the unit changes a callee name INSIDE the function of a thin row, that row needs its own HAND.tsv line and a KIT.tsv binder line (owner = the thin row), although its text does not change. The trial does not see it; the build says "do not prove". Before the hand-back: for every line of model.tsv compare the relocation names of its OWN function in the HEAD object and the trial object.
+
+- **Background limit:** a build line with its full check of a kit over 100 rows needs more than 30 minutes: start it with timeout 7200000 (C_ONE_10 was cut off at 30 minutes on 30 Dec).
+
+- **C, 30 Dec 20:44, three checks of the dry pass (C_ONE_15 stopped on them after its build):** (1) retail.sh over ALL trial objects, every row EQUAL. (2) Used copies that differ from their home, measured on the trial objects against USED_OK.txt: none left over; new ones go to C before the build. (3) Outside copies of homes that go strong to pick-any: read ALL definers of a name, no limit per name.
