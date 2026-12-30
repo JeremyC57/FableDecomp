@@ -208,6 +208,11 @@ protected:
 protected:
     virtual void UpdateOldPos();
 public:
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_GETINTERPOLATORS
+    // Opt-in (row 0x00703590): all three PDBs, public. Declarations only: no layout change.
+    void GetPositionInterpolator(class C3DPositionInterpolator& position) const;             // 0x006B0250
+    void GetOrientationInterpolator(class C3DOrientationInterpolator& orientation) const;    // 0x006B0460
+#endif
 #ifndef FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR   // opt-in (row 0x006B0730): the class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (0x006B14F0)
     virtual ~CTCPhysicsBase();
 #endif

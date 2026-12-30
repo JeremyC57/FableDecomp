@@ -6612,3 +6612,24 @@ date	account	item	kind	status	note
 2026-12-30	C	stlport/fable_map.h	naming	claimed	C_NHARD_2, built at 30 Dec, goes to A next
 2026-12-30	C	engine/CGetMaxComboStage.h	naming	claimed	C_NHARD_2, built at 30 Dec, goes to A next
 2026-12-30	C	009913d0	naming	claimed	C_NHARD_2: only operator[] is instantiated, the unused find under the old name goes
+2026-12-30	C	engine/CDisplayEngine.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CEngineLocalDetailLayerDef.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CEnginePrimitiveHandle.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CNewFrontendGameComponent.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CPersistTraits.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CQuestManager.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CSoundThemeDef.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CSubtitleRenderer.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CTCCarryable.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CTCHeroStats.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CTCInventoryQuests.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CTCParticleAttachmentTracker.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CThingManager.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CThingMapManager.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CUserProfileManager.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CWorld.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/NGraphicAppearance_CTCGraphicAppearance.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/NPlayerGui_CDrawNPCName.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/NUISystem_CKeyRedefiner.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/NUISystem_CManager.h	naming	claimed	C_NTEXT_1, built, goes to A now
+2026-12-30	C	engine/CThingFilter_InArea.h	naming	claimed	C_NTEXT_1, built, goes to A now
