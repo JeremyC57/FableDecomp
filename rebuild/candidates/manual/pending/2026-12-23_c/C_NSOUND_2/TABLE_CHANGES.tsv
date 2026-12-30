@@ -1,0 +1,127 @@
+action	symbol	target	witness	note
+delete	??0?$PKCStaticQueue@USReadRequest@@@@QAE@J@Z	00c4be80	00c4b300	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c4b300,00c4be80,01215dd8,01215de3,01215dee,01215df6,01215dfe,01215e06)
+delete	??0CBaseIntelligentPointer@N_00c167b0@@QAE@XZ	00c167b0	00c48d90	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48d90)
+delete	??0CBaseIntelligentPointer_00c48300@@QAE@XZ	00c167b0	00c48300	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48300,01215972)
+delete	??0CBaseIntelligentPointer_00c483a0@@QAE@XZ	00c167b0	00c483a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c483a0,01215984)
+delete	??0CBaseIntelligentPointer_00c48430@@QAE@XZ	00c167b0	00c48430	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48430,01215996)
+delete	??0CBaseIntelligentPointer_00c484b0@@QAE@XZ	00c167b0	00c484b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c484b0,012159a8)
+delete	??0CBaseIntelligentPointer_00c48560@@QAE@XZ	00c167b0	00c48560	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48560,012159ba)
+delete	??0CDecoderBase_00c48640@@QAE@XZ	00c485e0	00c48640	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48640,012159e1,012159e9,012159f4)
+delete	??0CFirst_00c485e0@@QAE@J@Z	00c48f80	00c485e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c485e0,012159cc)
+delete	??0CHeapBlock@@QAE@XZ	00c167b0	00c48f30	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48f30)
+delete	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUSBufferedReaderSegment@@KKKM@Z	00c2d2f0	00c16050	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16050,00c2d2f0,01211c72,01211c7a)
+delete	??0CSecond_00c485e0@@QAE@PAUCFirst_00c485e0@@J@Z	00c48800	00c485e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c485e0,012159cc)
+delete	??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUSThreadParams_00c355e0@@@Z	00c25b10	00c11d00	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c11d00,00c25b10,0121162e,01211639,01211647,01211652,0121165d,01211668)
+delete	??0CUnprovenDecoderRecord_00C48770@@QAE@ABU0@@Z	00c48770	00c48e00	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48e00,01215a10)
+delete	??0CWorkerThread_00c355e0@@QAE@PAXPBUSThreadParams_00c355e0@@@Z	00c355e0	00c25b10	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c25b10,00c355e0,00c48640,01213262,0121326d,012159e1,012159e9,012159f4)
+delete	??1?$PKCStaticQueue@USReadRequest@@@@QAE@XZ	00c4bb00	00c4b270	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c4b270,00c4b300,00c4bb00,01215db0,01215dbb,01215dc6,01215dd8,01215de3,01215dee,01215df6,01215dfe,01215e06)
+delete	??1CBaseIntelligentPointer_00c48300@@QAE@XZ	00c167c0	00c48300	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48300,01215972)
+delete	??1CBaseIntelligentPointer_00c483a0@@QAE@XZ	00c167c0	00c483a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c483a0,01215984)
+delete	??1CBaseIntelligentPointer_00c48430@@QAE@XZ	00c167c0	00c48430	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48430,01215996)
+delete	??1CBaseIntelligentPointer_00c484b0@@QAE@XZ	00c167c0	00c484b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c484b0,012159a8)
+delete	??1CBaseIntelligentPointer_00c48560@@QAE@XZ	00c167c0	00c48560	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48560,012159ba)
+delete	??1CInputBase_00c48290@@QAE@XZ	00c48220	00c48290	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48290,01215960)
+delete	??1CInputObject_00c48290@@QAE@XZ	00c354a0	00c48290	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c25c20,00c354a0,00c48290,01215960)
+delete	??1CIntelligentPointer_00c16900@@QAE@XZ	00c167c0	00c47ea0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c47ea0,00c48740)
+delete	??1CMember_00c48220@@QAE@XZ	00c48db0	00c48220	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48220,01215943,0121594e)
+rewitness	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z	00c16950	006e8b60	respell_batch: 0x006E8B60 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??4CIntelligentPointer_00c48770@@QAEAAU0@ABU0@@Z	00c16900	00c48770	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48770)
+delete	??4CName@@QAEAAU0@ABU0@@Z	00c16950	00c2d5e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d5e0,01213b22)
+delete	??APKCAutoDeleteArray_00c16820@@QAEAAGK@Z	00c16b10	00c16820	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16820)
+delete	??_7?$PKCStaticQueue@USReadRequest@@@@6B@	012b8364	00c4bb00	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c4bb00,00c4be80)
+delete	??_7CScriptDefinitionManager_00c48220@@6B@	012b8034	00c48220	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48220,01215943,0121594e)
+delete	??_7CScriptDefinitionManager_00c485e0@@6B@	012b8034	00c485e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c485e0,012159cc)
+delete	?Add@SubListF2@@QAEXPAUSubObjA@@@Z	00c48430	00c38a20	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38a20)
+delete	?Assign@PKCWideString_00c16820@@QAEXPBG@Z	00c16820	00c168b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16820,00c168b0,00c16900,01211d40,01211d52)
+delete	?CompareMembersGreaterEqual_00c48df0@T@@QAEHXZ	00c48df0	00c48df0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48df0)
+delete	?Dtor_00c354a0@T@@QAEXXZ	00c354a0	00c259c0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c259c0)
+delete	?FindQuietestInstance@CInstanceManager@@QAEPAUCInstance@@XZ	00c2d520	00c2d5e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d5e0,01213b22)
+delete	?Food@SActionRequest_00c484b0@@QAEAAUSFoodTarget_00c484b0@@XZ	00c47eb0	00c484b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c484b0,012159a8)
+delete	?GetInfo170@CInstance@@QBEJXZ	00c38890	00c2d420	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d420)
+delete	?GetInfo174@CInstance@@QBEJXZ	00c38880	00c2d420	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d420)
+delete	?GetInfo178@CInstance@@QBEJXZ	00c38870	00c2d420	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d420)
+delete	?GetIntMember_00c38870@@YIHPBE@Z	00c38870	00c38870	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38870)
+delete	?GetIntMember_00c38880@@YIHPBE@Z	00c38880	00c38880	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38880)
+delete	?GetIntMember_00c38890@@YIHPBE@Z	00c38890	00c38890	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38890)
+delete	?GetIntMember_00c48de0@T@@QAEHXZ	00c48de0	00c48de0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48de0)
+delete	?GetString@CName@@QAEPBDXZ	00c16890	00c2d260	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d260)
+delete	?GetTarget_00c16800@CIntelligentPointer@@QAEPAVCThingCreatureBase@@XZ	00c16800	00c16950	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16950)
+delete	?GetValue@CRampedParamOwner_00c38510@@QBEMXZ	00c38510	00c44a90	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38510,00c44a90)
+delete	?IsIdle@CInstance@@QAE_NXZ	00c38840	00c2d5e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d5e0,01213b22)
+delete	?IsMemberEqualConstant_00c38830@@YI_NPAUS@@PAX@Z	00c38830	00c38830	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38830)
+delete	?IsMemberNull_00c38840@@YI_NPAUS@@PAX@Z	00c38840	00c38840	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38840)
+delete	?IsSettledAtZero@CInterpolatedFloat@@QAE_NXZ	00c3a8f0	00c38d60	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38d60,01214aaa,01214ab5,01214abd)
+delete	?Issue@CAIStateGroup_BirdFlyToFood_00c48300@@QAEXPAUSActionRequest_00c48300@@@Z	00c47f00	00c48300	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c47f00,00c48300,01215972)
+delete	?Issue@CAIStateGroup_BirdFlyToFood_00c483a0@@QAEXPAUSActionRequest_00c483a0@@@Z	00c47f00	00c483a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c483a0,01215984)
+delete	?Issue@CAIStateGroup_BirdFlyToFood_00c48430@@QAEXPAUSActionRequest_00c48430@@@Z	00c47f00	00c48430	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48430,01215996)
+delete	?Issue@CAIStateGroup_BirdFlyToFood_00c484b0@@QAEXPAUSActionRequest_00c484b0@@@Z	00c47f00	00c484b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c484b0,012159a8)
+delete	?Issue@CAIStateGroup_BirdFlyToFood_00c48560@@QAEXPAUSActionRequest_00c48560@@@Z	00c47f00	00c48560	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48560,012159ba)
+delete	?Pair34@SActionRequest_00c483a0@@QAEAAUSPair_00c483a0@@XZ	00c47ee0	00c483a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c483a0,01215984)
+delete	?ProcessMessage@CDecoderRequestMailbox@@QAEJPAX@Z	00c48960	00c47f00	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c47f00,00c48960)
+delete	?Quad24@SActionRequest_00c48300@@QAEAAUSQuad_00c48300@@XZ	00c47ed0	00c48300	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48300,01215972)
+delete	?Query@CQuerySource@@QAEMXZ	00c38510	00c46f40	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c46f40)
+delete	?Resize@PKCAutoDeleteArray_00c16820@@QAEXK@Z	00c169d0	00c16820	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16820)
+delete	?ScalarDeletingDestructor_00c259c0@T@@QAEPAXI@Z	00c259c0	00c259c0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c259c0)
+delete	?Set@CBaseIntelligentPointer_00c484b0@@QAEXPAX@Z	00c16970	00c484b0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c484b0,012159a8)
+delete	?SetTarget@CIntelligentPointer@@QAEXPAVCThingCreatureBase@@@Z	00c16820	00c16950	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16950)
+delete	?Setup@CInstance@@QAEXJPBDJJJPAVCInstanceManager@@JJ@Z	00c38cd0	00c2d260	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d260)
+delete	?StartFirst@CRequestPair@@QAEXJJJPAX@Z	00c484b0	00c38cd0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38cd0)
+delete	?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z	00c2d260	00c2d5e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d5e0,01213b22)
+delete	?StartSecond@CRequestPair@@QAEXJJJPAX@Z	00c48300	00c38cd0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c38cd0)
+delete	?Take@CDecoderRequestMailbox@@QAE?AUSDecoderMessage@@XZ	00c48860	00c47f10	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c47f10,01215910,01215918,01215920,0121592b)
+delete	?Target20@SActionRequest_00c48560@@QAEAAPAXXZ	00c47ec0	00c48560	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48560,012159ba)
+delete	?Target3c@SActionRequest_00c48430@@QAEAAPAXXZ	00c47ef0	00c48430	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c48430,01215996)
+delete	?ThreadProc_00c35510@@YGKPAX@Z	00c35510	00c355e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c355e0,012143e7,012143f2)
+delete	?UseInstance@CInstanceManager@@QAEXIPAUSThemeRequest@@@Z	00c2d260	00c2d490	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d260,00c2d490)
+delete	?fn_00c16800@@YIHPAURG@@@Z	00c16800	00c16900	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16800,00c16900,01211d52)
+delete	?h@RG@@QAEHH@Z	00c16b10	00c167e0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c167e0,00c16800)
+delete	?kMinusPi@CRampedParam@@2MB	012b1eb8	00c2d520	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d520)
+delete	?kPi@CRampedParam@@2MB	0128f604	00c2d520	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c2d520)
+delete	_ForwardCall_00c16890	00c16890	00c16890	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16890)
+delete	_ForwardCall_00c168a0	00c168a0	00c168a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c168a0)
+delete	_ForwardTarget_00c167e0	00c167e0	00c168a0	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c168a0)
+delete	_ForwardTarget_00c16800	00c16800	00c16890	respell_batch C_NSOUND_2: every binder of this spelling is respelt (00c16890)
+rewitness	_kMinusPi	012b1eb8	00c25f40	respell_batch: 0x00C25F40 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+rewitness	_kPi	0128f604	00c25f40	respell_batch: 0x00C25F40 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+add	__real@c0490fdb	012b1eb8	00c0b4c0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c0b4c0
+add	__real@40490fdb	0128f604	00c0b4c0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c0b4c0
+add	??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z	00c25b10	00c11d00	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c11d00
+add	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z	00c2d2f0	00c16050	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c16050
+add	?GetBuffer@PKCWideString@@QAEPAGXZ	00c167e0	00c167e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c167e0
+add	??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z	00c16b10	00c167e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c167e0
+add	?GetText@PKCWideString@@QBEPBGXZ	00c16800	00c16800	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c16800
+add	?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z	00c169d0	00c16820	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c16820
+add	??BPKCWideString@@QBEPBGXZ	00c16890	00c16890	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c16890
+add	??0PKCWideString@@QAE@PBG@Z	00c168b0	00c168b0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c168b0
+add	??4PKCWideString@@QAEAAV0@ABV0@@Z	00c16950	00c16950	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c16950
+add	??1PKCThreadManager@@QAE@XZ	00c354a0	00c259c0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c259c0
+add	??_GPKCThreadManager@@QAEPAXI@Z	00c259c0	00c259c0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c259c0
+add	??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z	00c355e0	00c25b10	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c25b10
+add	?Setup@CInstance@@QAEXPAVPKCFileManager@@PBGJMJABUPKCBufferedReaderParams@@MM@Z	00c38cd0	00c2d260	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d260
+add	?UseInstance@CInstanceManager@@QAEXIPBUSThemeRequest@@@Z	00c2d260	00c2d260	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d260
+add	?GetLength@CInstance@@QBEJXZ	00c38890	00c2d420	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d420
+add	?GetPosition@CInstance@@QBEJXZ	00c38880	00c2d420	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d420
+add	?GetLoopCount@CInstance@@QBEJXZ	00c38870	00c2d420	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d420
+add	?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ	00c2d520	00c2d5e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c2d5e0
+add	?PKCThreadProc@@YGKPAX@Z	00c35510	00c35510	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c35510
+add	?GetGain@CSoundAtmosChannel@@QBEMXZ	00c38510	00c38510	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c38510
+add	?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z	00c484b0	00c38cd0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c38cd0
+add	?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z	00c48300	00c38cd0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c38cd0
+add	?IsSettledAtZero@CInterpolatedFloat@@QBE_NXZ	00c3a8f0	00c38d60	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c38d60
+add	?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z	00c47f00	00c47f00	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c47f00
+add	?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z	00c48960	00c47f00	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c47f00
+add	?Run@CASyncDecoderWorker@@UAEXXZ	00c47f10	00c47f10	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c47f10
+add	?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ	00c48860	00c47f10	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c47f10
+add	??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ	00c48db0	00c48220	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48220
+add	??1CASyncDecoderWorker@@QAE@XZ	00c48220	00c48220	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48220
+add	??_7CASyncDecoderWorker@@6B@	012b8034	00c485e0	witness: the constructor of CASyncDecoderWorker 0x00C485E0 writes 0x012B8034 at 0x00C48605 (mov dword ptr [esi], imm32); written by respell_batch from HAND.tsv
+add	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z	00c48f80	00c485e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c485e0
+add	??0CASyncDecoderWorker@@QAE@XZ	00c485e0	00c485e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c485e0
+add	??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z	00c48800	00c485e0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c485e0
+add	??0SOpenArgs@@QAE@ABU0@@Z	00c48770	00c48770	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48770
+add	??0SOpenArgs@@QAE@XZ	00c48d90	00c48d90	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48d90
+add	?GetCount@?$PKCStaticQueue@USDecoderMessage@@@@UAEKXZ	00c48de0	00c48de0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48de0
+add	?IsFull@?$PKCStaticQueue@USDecoderMessage@@@@UAEJXZ	00c48df0	00c48df0	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c48df0
+add	??1?$PKCStaticQueue@K@@QAE@XZ	00c4bb00	00c4b270	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c4b270
+add	??0?$PKCStaticQueue@K@@QAE@J@Z	00c4be80	00c4b300	respell_batch C_NSOUND_2: the PDB spelling, bound by 00c4b300
+add	??_7?$PKCStaticQueue@K@@6B@	012b8364	00c4be80	witness: the constructor of PKCStaticQueue<unsigned long> 0x00C4BE80 writes 0x012B8364 at 0x00C4BE8E (mov dword ptr [esi], imm32); written by respell_batch from HAND.tsv
