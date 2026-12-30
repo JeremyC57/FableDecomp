@@ -1,0 +1,80 @@
+address	module	name	manifest_name_now	manifest_module_now
+004ae2f0	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>	~CVectorMap	sub_004ae2f0	_global
+004ae3e0	CMusicManager	~CMusicManager	~CCountedComponentHolder_004ae3e0	CCountedComponentHolder_004ae3e0
+004ae450	CMusicManager	`scalar deleting dtor'	`scalar deleting destructor'	CRecordSetOwner004ae450
+004b8c00	std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	clear	clear	list
+004b8c50	std::_List_base<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>	clear	clear	std::list<CQuestManager::CObjective>
+004b9af0	std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	~_List_base	~list	std::list<T_004b9af0>
+004b9b60	std::_List_base<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>	~_List_base	~list	std::list<T_004b9b60>
+004ba590	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	~list	StdList_Dtor_004ba590	_global
+004ba620	std::list<CQuestManager::CObjective, std::allocator<CQuestManager::CObjective>>	~list	~list	std::list<T_004ba620>
+004c2070	std	__copy_backward	CopyBackward_SElement12_004c2070	_global
+004c42b0	std	pop_heap	pop_heap<std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>	std
+004c5100	std	__insertion_sort	__insertion_sort	_global
+004c5720	std	__final_insertion_sort	FinalInsertionSort_SElement12_004c5720	_global
+004c5770	std	__final_insertion_sort	FinalInsertionSort_SElement12_004c5770	_global
+004c5c80	std	sort	Sort_SElement12_004c5c80	_global
+004c5ce0	std	sort	Sort_SElement12_004c5ce0	_global
+004cd2d0	std::list<std::pair<CIntelligentPointer<CThing>, CTCBase *>, std::allocator<std::pair<CIntelligentPointer<CThing>, CTCBase *>>>	push_back	push_back	CPointerRecordList
+004cfd80	std	__push_heap	_Push_heap	_global
+004cfe10	std	__push_heap	_Push_heap	_global
+004d04f0	std	__adjust_heap	_Adjust_heap	_global
+004d0590	std	__adjust_heap	_Adjust_heap	_global
+004d0d60	std	__pop_heap_aux	__pop_heap_aux	_global
+004d2060	CVectorMap<float, CCharString, CKeyPairCompareLess<float, CCharString>>	Insert	Insert	CVectorMap<float,CCharString>
+004dbf08	std	__copy_backward_ptrs	Forward_CForwarder_004dbf08	_unattributed
+004dd5ad	std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float>>>	~_Rb_tree	~map	std::map<EQuakeStrength,float,std::less<EQuakeStrength>,std::allocator<std::pair<EQuakeStrength const,float>>>
+004dd5ee	std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float>>>	~_Rb_tree	~map	std::map<EQuakeLength,float,std::less<EQuakeLength>,std::allocator<std::pair<EQuakeLength const,float>>>
+004dd6d4	std	__copy_ptrs	Forward_CForwarder_004dd6d4	_unattributed
+004dd860	std	__copy_backward_aux	Forward_CForwarder_004dd860	_unattributed
+004e6d8a	CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo>>	Insert	Register	CRegisteredTCTable_004e6d8a
+004e786c	CTextureMorphs	CTextureMorphs	CNavigationLayer	CNavQuadTree::CNavigationLayer
+004e9cba	CPersistContext	TransferVector	TransferBinary_004e9cba	CPersistContext
+004eaad0	std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>	operator=	operator=	std::vector<CPrizeScoreDef>
+004eabe5	std	__copy_ptrs	VectorReallocateCopyConstruct	_global
+004eacbb	std::vector<CPrizeScoreDef, std::allocator<CPrizeScoreDef>>	_M_allocate_and_copy	CShoveHaPennyRegionDef_AllocateCopyConstruct	_global
+004eae1e	std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>	operator=	operator=	std::vector<CShoveHaPennyRegionDef>
+004eafe8	std::vector<CShoveHaPennyRegionDef, std::allocator<CShoveHaPennyRegionDef>>	_M_allocate_and_copy	CShoveHaPennyRegionDef_AllocateCopyConstruct_B	_global
+004eb17a	CPersistContext	TransferVector	TransferBinary_004eb17a	CPersistContext
+004ec4b0	std::vector<CDefString, std::allocator<CDefString>>	vector	vector	std::vector<CDefString>
+004ed102	std	__copy_ptrs	CopyPtrs_CShopItemDef_004ed102	_global
+005179c0	std::vector<CRGBColour, std::allocator<CRGBColour>>	vector	vector	vector<CRGBColour>
+0051a3d0	CLevelLoader::CObject	`scalar deleting dtor'	`scalar_deleting_destructor'	CLevelLoader::CObject
+0051bb80	std	_Construct	_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std::pair<class_CCharString_const_,class_CArray<unsigned_long>_>_>	std
+0051d200	std::vector<CRegion, std::allocator<CRegion>>	push_back	push_back	std::vector<CRegion,std::allocator<CRegion>>
+00529230	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>, std::_Select1st<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>>	_M_copy	_M_copy	std::_Rb_tree<unsigned __int64, pair<const unsigned __int64, CPersistedDeadEntity>, _Select1st, less<unsigned __int64> >
+0052a070	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>, std::_Select1st<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, NThingManager::CEntityRuntimePersistence::CPersistedDeadEntity>>>	operator=	operator=	CRetailTree_00529230
+0053ca7b	std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>	insert	std_list_node_insert	_global
+0053cae8	std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>	push_back	StdList_InsertNode	_global
+0053cc90	std	__copy_ptrs	Forward_CForwarder_0053cc90	_unattributed
+00565a90	std	__copy	__copy<std::pair<float, CWideString> *, std::pair<float, CWideString> *, int>	std
+005684a0	std	_Destroy	_Destroy_LongWideStringPair	_global
+00568d40	std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>	operator=	operator=	CElement8Vector
+0056a230	std::vector<CTCHeroOnlineScoreboard::CActivity, std::allocator<CTCHeroOnlineScoreboard::CActivity>>	resize	resize	CRetailVectorSThreeStringEntry
+0057462c	CTCInventoryExperience	ProcessExperienceActionAdd	~vector<bool,std::allocator<bool>_>	std::vector<bool,std::allocator<bool>_>
+0057463b	CTCInventoryExperience	ProcessExperienceActionRemove	~vector<bool,std::allocator<bool>_>	std::vector<bool,std::allocator<bool>_>
+0057f525	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>	_M_create_node	Buynode	CRetailList_node0xc_dword
+0057f5e1	std::_List_base<CThingAICreature const *, std::allocator<CThingAICreature const *>>	clear	StdList_Clear_0057f5e1	_global
+0057fdbd	std::_List_base<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>	~_List_base	~list	std::list<T_0057fdbd>
+0057fe01	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>	insert	LinkedList_InsertNode	_global
+005805c9	std::list<CThingAICreature const *, std::allocator<CThingAICreature const *>>	push_back	LinkedList_InsertNode_Wrapper	_global
+0058117e	std::map<CCharString, CTCHeroStats::MirroredCriminalStatus, std::less<CCharString>, std::allocator<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>>	insert	Forward_CForwarder_0058117e	_unattributed
+00581bde	CTCInventory	GetContextSensitivePreferredItemPriority	ElemLoop0xc_00581bde	_global
+005938b1	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>	_M_create_node	Buynode	CRetailList_node0x30
+00593ce4	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>	_M_insert	_M_insert	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::less<CDateAndTime>>
+00593d76	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::_Select1st<std::pair<CDateAndTime const, CWideString>>, std::less<CDateAndTime>, std::allocator<std::pair<CDateAndTime const, CWideString>>>	insert_unique	insert_unique	std::_Rb_tree<CDateAndTime, std::pair<CDateAndTime const, CWideString>, std::less<CDateAndTime>>
+0059adf0	std::_Deque_iterator<NUISystem::CComponent *, std::_Nonconst_traits<NUISystem::CComponent *>>	operator++	CStringOwner_0059adf0	_unattributed
+0059adfc	std::_Deque_iterator<NUISystem::CComponent *, std::_Const_traits<NUISystem::CComponent *>>	operator++	CStringOwner_0059adfc	_unattributed
+005e90b0	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	erase	erase	list<CBoast>
+005e9280	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	_M_insert_dispatch	_M_insert_dispatch	list<CBoast>
+005e9630	std::list<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast>>	operator=	operator=	list<CBoast>
+005edf1f	CTCInventoryAbilities	SetExperienceSpentOnAbility	OnRegistedZSortingPatchRelocation	CEngineLandscapeRenderer
+0069e750	NCameraModes::CRotateAround	`scalar deleting dtor'	`scalar_deleting_destructor'	NCameraModes::CRotateAround
+0069e770	NCameraModes::COrbitGame	`scalar deleting dtor'	`scalar_deleting_destructor'	NCameraModes::COrbitGame
+00873b60	NCameraModes::CLookAtFront	`scalar deleting dtor'	`scalar_deleting_destructor'	NCameraModes::CLookAtFront
+009d3420	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>	operator=	operator=	CRetailTree_009d2d00
+009e7bd0	CSymbolMap	`scalar deleting dtor'	`scalar_deleting_destructor'	CSymbolMap
+00a399e0	CCRCSymbolMap	`scalar deleting dtor'	`scalar deleting destructor'	CCRCSymbolMap
+00a8e000	CCountedPointer<CTriangleStripifierBase>	~CCountedPointer	Release	CCountedPointer<CTriangleStripifierBase>
+00a8e040	C3DMeshStripifier	`scalar deleting dtor'	`scalar_deleting_destructor'	C3DMeshStripifier
+00b98560	CEngineSceneMap	`scalar deleting dtor'	`scalar_deleting_destructor'	CEngineSceneMap

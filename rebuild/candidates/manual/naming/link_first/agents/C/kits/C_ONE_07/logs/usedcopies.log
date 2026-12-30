@@ -1,0 +1,5 @@
+0057b3e2	004118c0	12	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 7312a3cc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0057bb8d	004118c0	12	bytes	unused	DIFF at 0 CALL ?test@?$bitset@$0BBC@@std@@QBE_NI@Z not 7312a3cc	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+0057bb8d	0040f020	64	bytes	USED by ??$GetTC@VCTCHeroOnlineScoreboard@@@CThing@@QAE_NW4ETCInterf, ?AddNewMarriage@CTCHeroStats@@AAEXPBVCThingAICreature@@PBVCT	DIFF at 0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterf
+005812df	0042aab3	43	bytes	USED by ??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@	DIFF at 0 CALL ??M?$CBasicString@D@@QBE_NABV0@@Z not c342aac8	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+005e4430	0042b040	15	bytes	USED by ?Activate@CTCQuestCompletionUI@@QAEXW4CompletionType@1@PAVCT	DIFF at 0	??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z

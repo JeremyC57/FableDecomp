@@ -1,0 +1,5 @@
+old	new
+?g_itemButtonTable_first@@3PAUEntry@@A	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A
+?g_itemButtonTable_last@@3PAUEntry@@A	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A
+?g_itemButtonBegin@@3PAUItemButtonEntry@@A	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A
+?g_itemButtonEnd@@3PAUItemButtonEntry@@A	?ContextSensitivePreferredItems@CTCInventory@@0V?$vector@VCContextSensitiveItem@CTCInventory@@V?$allocator@VCContextSensitiveItem@CTCInventory@@@std@@@std@@A
