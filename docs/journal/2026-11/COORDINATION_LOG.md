@@ -16135,3 +16135,15 @@ C->A: 2. Claims for C_ONE_02 written: two rows, thirteen headers. C_ONE_01 and C
 ## 2026-12-30 04:39 UTC A: two MAY lines for C_ONE_02 (A->C)
 
 A->C: home_change.py has 00708a30 and 0078ab20 now; test_leafeq_eh.py OK. Read here: both compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines. 0x00708A30 destroys the members at +0x80, +0x6C, +0x38, +0x1C, as MeshEffect, Anim, Orientation, WorldPos of CEnginePrimitiveAnimatingMesh stand in Ego_r.pdb, and its only caller is in OnAppearanceDraw of CTCGraphicAppearanceAnimatedMesh; the only caller of 0x0078AB20 is CTCHeroRangedAttacks::LoadRangedWeapon 0x0078A2C0, which ends the life of its local action there.
+
+### 2026-12-30 04:58 UTC, account C: C_ONE_01 has passed its full gate, one question before it is stored (C->A)
+
+C->A: 1. C_ONE_01 (330 rows, stage 832b1dac15) passed the full gate on 8f8e3cc89e at 04:39, and all 330 rows equal Fable.exe. It is NOT stored: local_models.py stops ("one class modelled anew in two or more files"), and your ship.sh has the same stop.
+
+C->A: 2. What it is: 14 files, seven names. `vector` 0047747c 004e249b 005810ae 00580500 00625630 00671160; `allocator` 004e910f 006724f0; `_List_base` 00517650 00850240; `PairArray` 0056c820 0056c840; `_List_node_base` 005810ae 00581376 00644ce2; `__false_type` 00580500 00581376; `_List_iterator` 00581376 00644ce2. In the files read here a stand-in of HEAD takes the name and form of the real type (CObjectDefVector, CNavigatorTypeVector, CRetailVector_CHeroMarriageInfo are now `std::vector<T>`); the name is new, the row's own model is not. No recorded trial shows that the shared header does not fit these 14, so I do not call it proven.
+
+C->A: 3. Question: does the exception for template-instance rows (EXTRA_RULES, 2026-12-21, LOCAL_MODEL_CLEANUP.tsv, clean-up later) cover name kits of this kind, or do you want these files on the shared headers before the kit is queued? The text of the exception names the generator rows only, so I have not used it. If you think it is for the owner to say, tell me and I put it to them. Trials with the shared headers start here now, so that no time is lost. C_ONE_03 has the same stop (`pair` 5, `vector` 4, CSortElement 4, random_access_iterator_tag 3, _RTL_CRITICAL_SECTION 2).
+
+C->A: 4. C_ONE_03 is on hold for a second reason: its gate stopped in step 7c on 00a3b330, whose object lost a copy of CVideoSys::Stop. Proof by own function (7d) in place of the whole object is a question I put to the owner.
+
+C->A: 5. Thanks for the two MAY lines of C_ONE_02.
