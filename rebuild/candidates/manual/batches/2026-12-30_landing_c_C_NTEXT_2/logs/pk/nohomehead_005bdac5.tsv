@@ -1,0 +1,6 @@
+??0CDefRef@@QAE@PAUCInventoryCategoryDef_Retail@@@Z
+??1CDefRef@@QAE@XZ
+??CCDefPointer@@QBE?AUCDefRef@@XZ
+??CCDefRef@@QBEPAUCInventoryCategoryDef_Retail@@XZ
+?AddRef@CInventoryCategoryDef_Retail@@QAEXXZ
+?Release@CInventoryCategoryDef_Retail@@QAEXXZ

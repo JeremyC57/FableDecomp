@@ -1,0 +1,3 @@
+# leaf ?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPercentageComplete@CAnimSetUpdateInfo@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetPercentageComplete@CAnimSet@@QAEXM@Z

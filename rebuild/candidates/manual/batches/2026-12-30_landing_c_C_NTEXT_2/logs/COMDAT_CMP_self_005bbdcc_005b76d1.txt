@@ -1,0 +1,7 @@
+selection	2	2	same
+size	29	29	same
+value	0	0	same
+bytes	11fb93d862d7c11f02132337b814dbdd8cd05f5e	11fb93d862d7c11f02132337b814dbdd8cd05f5e	same
+relocs	1	1	same
+  reloc	+d	type 20	??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z
+IDENTICAL

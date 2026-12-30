@@ -172,6 +172,16 @@ public:
 #if !defined(FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VIRTUALS) && !defined(FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE)
     virtual void OpenInventoryInternalPC(bool);                                     // 0x00577AC0
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_TRAINABLEABILITYTYPE
+    // Opt-in (row 0x0056E674): Ego_r.pdb + FableWin.pdb ?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z. Declaration only.
+    EHeroAbility GetHeroTrainableAbilityType(long button);                          // 0x0056E674
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_UPDATESPEND
+    // Opt-in (row 0x00572636): Ego_r.pdb + FableWin.pdb ?UpdateExperienceSpendStat@CTCInventoryExperience@@QAEXXZ and
+    // ?UpdateExperienceSpendAbility@CTCInventoryExperience@@QAEXXZ. Declarations only.
+    void UpdateExperienceSpendStat();                                               // 0x0057229B
+    void UpdateExperienceSpendAbility();                                            // 0x0057238F
+#endif
     long GetOriginalExperience(long);                                               // 0x0056EA9A
     void SaveExperienceValuesForCountDown();                                        // 0x00570161
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_UNDO

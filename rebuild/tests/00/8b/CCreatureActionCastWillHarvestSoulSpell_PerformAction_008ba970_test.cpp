@@ -1,81 +1,55 @@
-// Behaviour test for 0x008BA970 CCreatureAction_CastWillHarvestSoulSpell::PerformAction: a live target is killed
-// (Kill(true)) and the caster's interface-0xa7 component is notified once; a dead or missing target does nothing.
-#include <cstdio>
-
-class CTCBase { public: int calls; void* arg; };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* p = first; while (p != last && p->type < *type) ++p; return p; }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    int m_killed;
-    void Kill(bool removeNow) { m_killed = removeNow ? 2 : 1; m_flags91 |= 1; }
-    template <class T> void GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-        }
-    }
-    void Init()
-    {
-        for (int i = 0; i < 9; ++i) m_presentBits[i] = 0;
-        m_interfaces.first = m_interfaces.last = 0; m_flags91 = 0; m_killed = 0;
-    }
-    void AddTC(CInterfaceMap::SEntry* entries, int n, long type)
-    {
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        m_interfaces.first = entries; m_interfaces.last = entries + n;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+// Behaviour test of 0x008BA970, run on the object of the row: a living target is killed and the special abilities of the caster get its soul; a dead or missing target: nothing; without the component the word on the stack (the action) is asked
+#define ROW "008ba970"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-class CTCSpecialAbilities : public CTCBase { public: void OnSoulHarvested() { ++calls; } };
-class CCreatureAction_CastWillHarvestSoulSpell { public:
-    CBaseIntelligentPointer PCreature, PTarget;
-    void PerformAction()
-    {
-        if (IS_THING_ALIVE(PTarget)) {
-            PTarget.GetPItem()->Kill(true);
-            CTCSpecialAbilities* abilities;
-            PCreature.GetPItem()->GetInterface(&abilities, 0xa7);
-            abilities->OnSoulHarvested();
-        }
-    }
-};
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static long g_pairs[4][2];
+static void Thing(long* thing, long type, long component)
+{
+    memset(thing, 0, 0x200); long p[4][2] = { { type - 1, 0x11 }, { type, component }, { type + 1, 0x12 }, { 0, 0x13 } }; memcpy(g_pairs, p, sizeof p); thing[0x11] = (long)g_pairs; thing[0x12] = (long)(g_pairs + 3); thing[0x13] = (long)(g_pairs + 4); thing[8 + type / 32] = 1l << type % 32;
+}
+class CCreatureAction_CastWillHarvestSoulSpell;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CTCSpecialAbilities;
+class CThing;
+class CCreatureAction_CastWillHarvestSoulSpell { public: virtual void PerformAction();  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CTCSpecialAbilities { public: void AddHarvestedSoul();  friend int __cdecl ::main(); };
+class CThing { public: void Kill(bool a0);  friend int __cdecl ::main(); };
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)W((void*)this, 4); }
+void CTCSpecialAbilities::AddHarvestedSoul() { Did('s', (long)this); }
+void CThing::Kill(bool a0) { Did('k', (long)this, a0); }
 int main()
 {
-    CTCSpecialAbilities sa; sa.calls = 0; CTCBase other = { 0, 0 };
-    CInterfaceMap::SEntry e[2] = { { 0x31, &other }, { 0xa7, &sa } };
-    CThing caster; caster.Init(); caster.AddTC(e, 2, 0xa7);
-    CThing target; target.Init();
-    CCreatureAction_CastWillHarvestSoulSpell a; a.PCreature.m_pItem = &caster; a.PTarget.m_pItem = &target;
-    a.PerformAction();
-    bool ok = target.m_killed == 2 && sa.calls == 1;
-    a.PerformAction();                      // now dead: nothing
-    ok = ok && sa.calls == 1;
-    a.PTarget.m_pItem = 0; a.PerformAction();
-    ok = ok && sa.calls == 1 && other.calls == 0;
-    if (!ok) { std::printf("008ba970_TEST FAIL\n"); return 1; }
-    std::printf("008ba970_TEST PASS\n");
+    g_read = g_did = 0;
+    static long target[0x80], caster[0x80], action[0x40]; typedef CCreatureAction_CastWillHarvestSoulSpell A; int k; for (k = 0; k < 4; ++k) { memset(target, 0xff, sizeof target); ((char*)target)[0x91] = k & 1 ? 1 : (char)0xfe; W(action, 0xac) = k & 2 ? 0 : (long)target; Thing(caster, 0xa7, 0x99); W(action, 0xc) = (long)caster; FILL; ((A*)action)->CCreatureAction_CastWillHarvestSoulSpell::PerformAction(); if (!k) { WAS 'k', (long)target, 1); WAS 's', 0x99); } END; }
+    ((char*)target)[0x91] = 0; W(action, 0xac) = (long)target; g_pairs[1][0] = 0xa8; g_pairs[2][0] = 0xa9; FILL; ((A*)action)->CCreatureAction_CastWillHarvestSoulSpell::PerformAction(); WAS 'k', (long)target, 1); WAS 's', 0x13); END; caster[0x12] = (long)(g_pairs + 1); FILL; ((A*)action)->CCreatureAction_CastWillHarvestSoulSpell::PerformAction(); WAS 'k', (long)target, 1); WAS 's', 0x99); END; caster[13] = ~caster[13]; FILL; ((A*)action)->CCreatureAction_CastWillHarvestSoulSpell::PerformAction(); WAS 'k', (long)target, 1); WAS 's', (long)action); END;
+    if (g_bad) { printf("008ba970 FAIL\n"); return 1; }
+    printf("008ba970_TEST PASS\n");
     return 0;
 }

@@ -1,47 +1,49 @@
-#include "fable_compiler.h"
+// Behaviour test of 0x00AE6C70, run on the object of the row: for lengths from 0 to 4, every place, 0 to 7 new elements, with and without the rest behind the place: the new store, its size, its words and the release of the old one
+#define ROW "00ae6c70"
 #include <stdio.h>
 #include <string.h>
-// std::vector::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and copy the prefix, inserted values and suffix.
-// Leaf: ?_M_insert_overflow@?$vector@VCUnprovenRecord_00ae6c70@@V?$allocator@VCUnprovenRecord_00ae6c70@@@std@@@std@@QAEXPAVCUnprovenRecord_00ae6c70@@ABV3@ABU__false_type@2@I_N@Z
-// Identity: descriptive; Only caller00ae7290 is an unreferenced12-byte POD push_back. No use establishes record semantics. Three copied words and12-byte stride proven, record identity unresolved; helpers00ae4ea0/00ae4ee0 separate from other families.
-// Layout:12-byte POD element, real STLport vector12. Nested outer names provide only type scope, no outer fields touched.
-#include <new>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-namespace std {
-struct __false_type {__false_type(){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
-template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
-template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
-template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
-void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
-const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
-T* start=length?(T*)malloc(length*sizeof(T)):0;
-T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
-if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
-if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
-for(T* p=this->_M_start;p!=this->_M_finish;++p)p->~T();if(this->_M_start)free(this->_M_start);
-this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-};
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static void* g_free;
+extern "C" void __cdecl free(void* p) { g_free = p; }
+class CParticleConstraintDebugLine;
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+namespace std { struct __false_type; }
+namespace std { template<> class vector<CParticleConstraintDebugLine, std::allocator<CParticleConstraintDebugLine> > { protected: void _M_insert_overflow(CParticleConstraintDebugLine * a0, CParticleConstraintDebugLine const & a1, std::__false_type const & a2, unsigned int a3, bool a4);  friend int __cdecl ::main(); }; }
+int main()
+{
+    g_read = g_did = 0;
+    int len, at, count, end, i;
+    for (len = 0; len < 5; ++len) for (at = 0; at <= len; ++at) for (count = 0; count < 8; ++count) for (end = 0; end < 2; ++end) {
+        if (end && at != len) continue; long* old = len ? (long*)malloc(len * 3 * 4) : 0; for (i = 0; i < len * 3; ++i) old[i] = 100 + i; long v[4] = { (long)old, (long)(old + len * 3), (long)(old + len * 3), 0x55 }; long value[3]; for (i = 0; i < 3; ++i) value[i] = 0x700 + i; g_free = 0;
+        FILL; ((std::vector<CParticleConstraintDebugLine>*)v)->_M_insert_overflow((CParticleConstraintDebugLine*)(old + at * 3), *(const CParticleConstraintDebugLine*)value, *(const std::__false_type*)0, count, end != 0); long* now = (long*)v[0]; int room = len + (len > count ? len : count), size = len + count; CHECK(g_free == old); CHECK(v[1] == (long)(now + size * 3) && v[2] == (long)(now + room * 3) && v[3] == 0x55 && (room != 0) == (now != 0));
+        for (i = 0; i < size * 3; ++i) CHECK(now[i] == (i < at * 3 ? 100 + i : i < (at + count) * 3 ? 0x700 + i % 3 : 100 + i - count * 3)); END;
+    }
+    if (g_bad) { printf("00ae6c70 FAIL\n"); return 1; }
+    printf("00ae6c70_TEST PASS\n");
+    return 0;
 }
-class CUnprovenRecord_00ae6c70 {public:unsigned int Word0,Word1,Word2;};
-typedef CUnprovenRecord_00ae6c70 Element;
-template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
-
-static void init(Element& x,int n){x.Word0=n;x.Word1=n+10;x.Word2=n+20;}
-static bool same(const Element& x,const Element& y){return x.Word0==y.Word0 && x.Word1==y.Word1 && x.Word2==y.Word2;}
-static bool run(unsigned int count,bool atEnd){std::vector<Element> v;v._M_start=(Element*)malloc(3*sizeof(Element));v._M_finish=v._M_start+3;v._M_end_of_storage._M_data=v._M_finish;Element originals[3],input;
-for(int i=0;i<3;++i){init(originals[i],i+1);new(v._M_start+i)Element(originals[i]);}init(input,9);unsigned int pos=atEnd?3:1;
-v._M_insert_overflow(v._M_start+pos,input,std::__false_type(),count,atEnd);bool ok=(unsigned int)(v._M_finish-v._M_start)==3+count && (unsigned int)(v._M_end_of_storage._M_data-v._M_start)==3+(3<count?count:3);
-for(unsigned int i=0;i<pos;++i)ok=ok && same(v._M_start[i],originals[i]);for(unsigned int j=0;j<count;++j)ok=ok && same(v._M_start[pos+j],input);if(!atEnd)for(unsigned int k=pos;k<3;++k)ok=ok && same(v._M_start[count+k],originals[k]);
-for(Element* p=v._M_start;p!=v._M_finish;++p)p->~Element();free(v._M_start);return ok;}
-int main(){bool ok=run(1,false)&&run(4,false)&&run(1,true)&&run(0,false)&&run(5,true);puts(ok?"00ae6c70_TEST PASS":"00ae6c70_TEST FAIL");return ok?0:1;}

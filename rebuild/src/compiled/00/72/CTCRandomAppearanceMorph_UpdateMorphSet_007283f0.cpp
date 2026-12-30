@@ -1,5 +1,6 @@
 // Leaf: ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+// CTCRandomAppearanceMorph::UpdateDecapitationStatus() -- updates the morph set
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007283F0, 5 bytes: `jmp` to UpdateMorphSet.
 #define FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_SELFROWS_HP_G1PP2_2
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -42,7 +43,7 @@
 #include "engine/CTCRandomAppearanceMorph.h"
 #include "engine/CTCSkeletalMorph.h"
 #include "engine/CDefClassBase_GetSubDef.h"
-extern "C" void ForwardTarget_007280c0();
+
 
 void CTCRandomAppearanceMorph::UpdateDecapitationStatus()
-{ ForwardTarget_007280c0(); }
+{ UpdateMorphSet(); }

@@ -1,60 +1,47 @@
-// Behaviour test for 0x0058148D CTCHaste::UnsetActionSpeedMultiplier (NF64 / NF70 round 7), on the row's own shared headers
-// (engine/CTCHaste.h: Multipliers is the STLport map<void*,float> at +0x18). The row declares erase(const key&) 0x0058119B only, so
-// the test instantiates the shared header's STLport erase(const key&) / erase(first, last) / clear and supplies the private
-// UpdateActionSpeedMultiplier (0x00800020; counted here) and the single-position erase(iterator) (never reached by these cases: each
-// erase either clears the whole tree or erases an empty range). The tree is laid out by hand in STLport 4.6 node form (color, parent,
-// left, right, then the value) with malloc'd nodes, as the tree's clear frees them through deallocate.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTCHASTE
-#define FABLE_RETAIL_CTCHASTE_UNSET
-#define FABLE_RETAIL_STLP_TREE_ERASE
-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
-#define FABLE_RETAIL_STLP_TREE_POSTINC   // erase(first++) needs the iterator operator++(int) (C4620 falls back to prefix ++)
-#include "fable_compiler.h"
-#include "fable_string.h"
-#include "engine/ETCInterfaceType.h"
-#include "engine/CTCHaste.h"
-
-static int g_updates = 0;
-static int g_positionErases = 0;
-void CTCHaste::UpdateActionSpeedMultiplier() { ++g_updates; }
-typedef std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>,
-                      std::allocator<std::pair<void* const, float> > > TMultiplierTree;
-template <> void TMultiplierTree::erase(TMultiplierTree::iterator) { ++g_positionErases; }
-template unsigned int std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>,
-                                    std::allocator<std::pair<void* const, float> > >::erase(void* const&);   // 0x0058119B, imported by the row
-
-struct SNode { long color; SNode* parent; SNode* left; SNode* right; void* key; float value; };   // STLport _Rb_tree_node<pair<void* const,float> >
-
+// Behaviour test of 0x0058148D, run on the object of the row: the key goes out of the map at +0x18, then the speed is worked out again
+#define ROW "0058148d"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+class CTCHaste;
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> struct _Select1st; }
+namespace std { template <class> struct less; }
+namespace std { template <class> class allocator; }
+namespace std { template <class, class, class, class, class> class _Rb_tree; }
+class CTCHaste { public: void UnsetActionSpeedMultiplier(void * a0); private: void UpdateActionSpeedMultiplier();  friend int __cdecl ::main(); };
+namespace std { template<> class _Rb_tree<void *, std::pair<void *const, float>, std::_Select1st<std::pair<void *const, float> >, std::less<void *>, std::allocator<std::pair<void *const, float> > > { public: unsigned int erase(void *const & a0);  friend int __cdecl ::main(); }; }
+unsigned int std::_Rb_tree<void *, std::pair<void *const, float>, std::_Select1st<std::pair<void *const, float> >, std::less<void *>, std::allocator<std::pair<void *const, float> > >::erase(void *const & a0) { Did('e', (long)this, (long)a0); return 1; }
+void CTCHaste::UpdateActionSpeedMultiplier() { Did('u', (long)this); }
 int main()
 {
-    static unsigned long storage[0x40];
-    CTCHaste* haste = reinterpret_cast<CTCHaste*>(storage);
-    unsigned long* tree = storage + 0x18 / 4;   // the private Multipliers (+0x18): header node pointer, node count, comparator
-    static SNode header;
-    int a, b;
-    bool ok = true;
-    // one node {&a, 2.0f}
-    SNode* node = static_cast<SNode*>(std::malloc(sizeof(SNode)));
-    node->color = 1; node->parent = &header; node->left = 0; node->right = 0; node->key = &a; node->value = 2.0f;
-    header.color = 0; header.parent = node; header.left = node; header.right = node;
-    tree[0] = reinterpret_cast<unsigned long>(&header); tree[1] = 1;
-    // key absent (an empty equal_range): the tree is unchanged, the speed recomputed anyway
-    haste->UnsetActionSpeedMultiplier(&b);
-    if (tree[1] != 1 || header.parent != node || g_updates != 1 || g_positionErases != 0) ok = false;
-    // key present and the only one: erase(first, last) over the whole tree clears it (frees the node), then recomputes
-    haste->UnsetActionSpeedMultiplier(&a);
-    if (tree[1] != 0 || header.parent != 0 || header.left != &header || header.right != &header || g_updates != 2 || g_positionErases != 0) ok = false;
-    // empty tree: still recomputes
-    haste->UnsetActionSpeedMultiplier(&a);
-    if (tree[1] != 0 || g_updates != 3) ok = false;
-    if (!ok) { std::printf("0058148d_TEST FAIL\n"); return 1; }
-    std::printf("0058148d_TEST PASS\n");
+    g_read = g_did = 0;
+    FILL; ((CTCHaste*)0x1000)->UnsetActionSpeedMultiplier((void*)0x44); WAS 'e', 0x1018, 0x44); WAS 'u', 0x1000); END;
+    if (g_bad) { printf("0058148d FAIL\n"); return 1; }
+    printf("0058148d_TEST PASS\n");
     return 0;
 }

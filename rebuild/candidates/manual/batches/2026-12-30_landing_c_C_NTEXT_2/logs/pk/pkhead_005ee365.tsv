@@ -1,0 +1,5 @@
+# leaf ?GetSpecialAbilityPDefSetToButton@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QBEPBU?$pair@JW4EHeroAbility@@@@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?Find@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QBEPBU?$pair@JW4EHeroAbility@@@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ

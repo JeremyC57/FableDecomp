@@ -1,54 +1,43 @@
-// 0056e59b behaviour test for CTCInventoryExperience::SetInventorySelectionState
-#include <cstdio>
-#include <cstdlib>
-#ifndef _MSC_VER
-#ifndef __fastcall
-#define __fastcall
-#endif
-#ifndef __cdecl
-#define __cdecl
-#endif
-#endif
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { std::printf("check failed at line %d\n", __LINE__); g_fail = 1; } } while (0)
-static int g_hookCalls = 0;
-static long g_stateAtHook = -1;
-class CTCInventoryBase {
-public:
-    enum EInventorySelectionState { SELECTION_NONE = 0, SELECTION_ITEM = 2 };
-    bool FirstRenderFrame;
-    EInventorySelectionState InventorySelectionState;
-    CTCInventoryBase() : FirstRenderFrame(false), InventorySelectionState(SELECTION_NONE) { }
-    virtual ~CTCInventoryBase() { }
-    virtual void SetInventorySelectionState(EInventorySelectionState state) { InventorySelectionState = state; }
-    void EmptyHook_005bc58b() { ++g_hookCalls; g_stateAtHook = InventorySelectionState; }
-};
-class CTCInventoryExperience : public CTCInventoryBase {
-public:
-    virtual void SetInventorySelectionState(EInventorySelectionState state);
-};
-void CTCInventoryExperience::SetInventorySelectionState(EInventorySelectionState state)
+// Behaviour test of 0x0056E59B, run on the object of the row: the state is stored and the layout is updated after it
+#define ROW "0056e59b"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    InventorySelectionState = state;
-    EmptyHook_005bc58b();
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static void run()
-{
-    CTCInventoryExperience exp;
-    CTCInventoryBase* base = &exp;
-    base->SetInventorySelectionState(CTCInventoryBase::SELECTION_ITEM);
-    CHECK(exp.InventorySelectionState == CTCInventoryBase::SELECTION_ITEM);
-    CHECK(g_hookCalls == 1);
-    CHECK(g_stateAtHook == CTCInventoryBase::SELECTION_ITEM);
-}
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+class CTCInventoryExperience;
+namespace NInventory { class CTCInventoryBase; }
+namespace NInventory { class CTCInventoryBase { public: enum EInventorySelectionState { }; public: void UpdateLayout();  friend int __cdecl ::main(); }; }
+class CTCInventoryExperience : public NInventory::CTCInventoryBase { public: virtual void SetInventorySelectionState(NInventory::CTCInventoryBase::EInventorySelectionState a0);  friend int __cdecl ::main(); };
+void NInventory::CTCInventoryBase::UpdateLayout() { Did('u', (long)this, ((long*)this)[7]); }
 int main()
 {
-    run();
-    if (g_fail) {
-        std::printf("0056e59b_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("0056e59b_TEST PASS\n");
+    g_read = g_did = 0;
+    static long ui[0x100]; memset(ui, 0x55, sizeof ui); FILL; ((CTCInventoryExperience*)ui)->CTCInventoryExperience::SetInventorySelectionState((NInventory::CTCInventoryBase::EInventorySelectionState)2);
+    WAS 'u', (long)ui, 2); END; for (int i = 0; i < 0x100; ++i) CHECK(ui[i] == (i == 7 ? 2 : 0x55555555));
+    if (g_bad) { printf("0056e59b FAIL\n"); return 1; }
+    printf("0056e59b_TEST PASS\n");
     return 0;
 }

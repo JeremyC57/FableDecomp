@@ -1,62 +1,45 @@
-// CCreatureAction_ShowTrophy::FinishAction() -- kill the live trophy emitter, tell the shown trophy's CTCTrophy component (interface 0x39) that the owner showed it, then the base FinishAction
+// CCreatureAction_ShowTrophy::FinishAction() -- removes the light over the trophy and tells the trophy that the show is over
 // Leaf: ?FinishAction@CCreatureAction_ShowTrophy@@UAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00845850, length 176 bytes, plain `ret` (virtual).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CThing::Kill(bool) @ 0x004C9B80, CVectorMap::LowerBound @ 0x0040F020
-// (inlined GetInterface 0x39 = CTCTrophy, bit 25 of +0x24), the CTCTrophy member @ 0x006DD740 taking the showing creature
-// (manifest label "$E2" is a propagation; descriptive name), CCreatureActionBase::FinishAction @ 0x00694430.
-// Shape: two "present and not dead" (thing byte +0x91 bit 0) guards; the trophy's component lookup is the UNCHECKED
-// out-parameter GetInterface in an inline accessor (the absent path reads the never-written out pointer from the
-// lookup key's `push ecx` word).
-// Layout: Ego_r.pdb PTrophyBeingShown +0xb4, ShowingTrophyDeedHandle +0xbc, PostedDeed +0xc0, PEmitter +0xc1 (packed);
-// retail CCreatureActionBase is 0xa8, so the members sit 12 bytes lower (PEmitter at the odd offset +0xb5).
-#include "fable_compiler.h"
-class CTCBase;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00845850.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80, the LowerBound of the interface map 0x0040F020 (GetTC is expanded),
+//   CTCTrophy::OnShowTrophyFinishAction 0x006DD740, CCreatureActionBase::FinishAction 0x00694430.
+#define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_USE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCTrophy { public:
-    void OnShownByCreature(CThing* creature);   // 0x006DD740
-};
-
-#pragma pack(push, 1)
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-
-
-class CCreatureActionBase {
-public:
-    virtual void FinishAction();                // 0x00694430
-    unsigned char           _pad04[4];
-    CIntelligentPointer<CThing> PCreature;          // +0x08
-    unsigned char           _pad10[0xa8 - 0x10];
-};
-
-class CCreatureAction_ShowTrophy : public CCreatureActionBase {
-public:
-    CIntelligentPointer<CThing> PTrophyBeingShown;  // +0xa8 (PDB +0xb4)
-    unsigned long           ShowingTrophyDeedHandle;   // +0xb0
-    bool                    PostedDeed;         // +0xb4
-    CIntelligentPointer<CThing> PEmitter;           // +0xb5 (packed)
-    virtual void FinishAction();
-    FABLE_FORCEINLINE CTCTrophy* GetTrophy() const
-    {
-        CTCTrophy* trophy;
-        PTrophyBeingShown.Get()->GetTC(TCI_TROPHY, &trophy);
-        return trophy;
-    }
-};
-#pragma pack(pop)
+#include "stlport/fable_containers.h"
+#include "engine/ThingAlive.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CTCTrophy.h"
+#include "engine/CCreatureAction_ShowTrophy.h"
 
 void CCreatureAction_ShowTrophy::FinishAction()
 {
-    if (PEmitter.Get() && !PEmitter.Get()->IsDead())
-        PEmitter.Get()->Kill(true);
-    if (PTrophyBeingShown.Get() && !PTrophyBeingShown.Get()->IsDead())
-        GetTrophy()->OnShownByCreature(PCreature.Get());
+    if (IS_THING_ALIVE(PEmitter))
+        PEmitter->Kill(true);
+    if (IS_THING_ALIVE(PTrophyBeingShown)) {
+        CTCTrophy* trophy;
+        PTrophyBeingShown->GetTC(TCI_TROPHY, &trophy);
+        trophy->OnShowTrophyFinishAction(*PCreature);
+    }
     CCreatureActionBase::FinishAction();
 }

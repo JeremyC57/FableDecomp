@@ -1,0 +1,4 @@
+# leaf ?_M_create_node@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0?$pair@PAVCComponent@NUISystem@@PAV12@@std@@QAE@ABU01@@Z

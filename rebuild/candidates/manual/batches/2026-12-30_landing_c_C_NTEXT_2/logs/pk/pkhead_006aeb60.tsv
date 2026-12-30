@@ -1,0 +1,7 @@
+# leaf ?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@VCBaseIntelligentPointer@@@@QBEAAVCBaseIntelligentPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@VCBaseIntelligentPointer@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@?$CRetailList@VCBaseIntelligentPointer@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@VCBaseIntelligentPointer@@@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@VCBaseIntelligentPointer@@@@QBE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@VCBaseIntelligentPointer@@@@QBE?AUiterator@1@XZ

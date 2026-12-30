@@ -1,0 +1,11 @@
+??0?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@XZ
+??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEABVCItem@NInventory@@I@Z
+??C?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QBEPBVCInventoryCategoryDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QBEPBVCInventoryCategoryDef@@XZ
+?GetPDef@CCategory@NInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@XZ
+?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ
+?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

@@ -1,0 +1,15 @@
+SELECTION_CHANGE 0058148d NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+SELECTION_CHANGE 0059330e NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@2@ABU?$pair@VCCharString@@V1@@2@@Z
+SELECTION_CHANGE 005fa0c3 NODUPLICATES -> ANY NOT STATED (template) ??$partial_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+SELECTION_CHANGE 005fa0d5 NODUPLICATES -> ANY NOT STATED (template) ??$partial_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z
+SELECTION_CHANGE 00612980 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CUIMiniMapMarker@CTCInventoryMap@@QAE@ABV01@@Z
+SELECTION_CHANGE 00616870 NODUPLICATES -> ANY NOT STATED (template) ??1?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 0062f6d0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V1@@std@@YIXPAV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@ABV1@@Z
+SELECTION_CHANGE 006409a0 NODUPLICATES -> ANY NOT STATED (template) ?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z
+SELECTION_CHANGE 00672210 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00689370 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?floor@@YAMM@Z
+SELECTION_CHANGE 0069c380 NODUPLICATES -> ANY NOT STATED (template) ??4?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEAAV0@ABV0@@Z
+SELECTION_CHANGE 006baa40 NODUPLICATES -> ANY NOT STATED (template) ??0?$CPersistTraits@VCFaction@@@@QAE@XZ
+SELECTION_CHANGE 00720c00 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_partition@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+SELECTION_CHANGE 00ae4ee0 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z
+SELECTION_CHANGE summary: 94 rows measured, 80 unchanged, 14 changed, 0 not measured

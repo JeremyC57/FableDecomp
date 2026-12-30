@@ -1,10 +1,8 @@
-// Free-function forwarder: VC7.1 tail-calls its one callee (`jmp rel32`)
-// Leaf: _ForwardCall_00616870
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00616870, 5 bytes, no arguments.
-// Name: ForwardCall_00616870 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was insufficient naming
-//   evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes <stem>_<address>; the stem (ForwardCall) says what
-//   the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it. The old self was a shared catalog label (the
-//   bare word Forward), which many other addresses also define. Nothing calls it.
-// Naming (GEN5, 2026-12-21, hand kit 1): the self was the stand-in _Forward.
-extern "C" void ForwardTarget_00615420();
-extern "C" void ForwardCall_00616870() { ForwardTarget_00615420(); }
+// std::list<const CThingBuilding*>::~list() -- STLport 4.6: the empty body jumps to the base destructor
+// Leaf: ??1?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00616870, 5 bytes: `jmp 0x00615420` (~_List_base<const CThingBuilding*>). It stands between two list constructors
+//   (0x00616850, 0x00616880); nothing calls it.
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY   // 0x00615420
+#include "stlport/fable_containers.h"
+class CThingBuilding;
+template std::list<const CThingBuilding*>::~list();

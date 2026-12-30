@@ -1,0 +1,88 @@
+addr       parity           behav  name
+0058148d   RELOCATION_MATCH PASS   UnsetActionSpeedMultiplier
+005949c3   RELOCATION_MATCH PASS   operator[]
+005bba28   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005bc29e   WARN RELOC_NAME: ??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z -> 005bc277 labelled 'std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet>::`scalar deleting destructor''
+005bc29e   RELOCATION_MATCH PASS   CMeshInfo, CEngineTextureMorphSet> *>
+005eedcf   RELOCATION_MATCH PASS   AddLearnedExpression
+005fa0c3   RELOCATION_MATCH PASS   pair<long,EHeroAbility> *,CKeyPairCompareLess<long,EHeroAbility>>
+00616870   RELOCATION_MATCH PASS   allocator<CThingBuilding const *>>
+00643e9a   RELOCATION_MATCH PASS   UpdateMarkers
+00672210   MATCH            PASS   __copy_backward_ptrs<ENavigatorType *,ENavigatorType *>
+006a73f0   RELOCATION_MATCH PASS   operator()
+006dd740   MATCH            PASS   OnShowTrophyFinishAction
+0072a840   MATCH            PASS   AddHarvestedSoul
+00ae4ee0   MATCH            PASS   __uninitialized_fill_n<CParticleConstraintDebugLine *,unsigned int,CParticleConstraintDebugLine>
+
+WINS: 13
+  0058148d RELOCATION_MATCH CTCHaste::?UnsetActionSpeedMultiplier@CTCHaste@@QAEXPAX@Z
+  005949c3 RELOCATION_MATCH std::map::??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z
+  005bba28 RELOCATION_MATCH std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>::??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z
+  005bc29e RELOCATION_MATCH std::??$__destroy_aux@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@@std@@YIXPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@0ABU__false_type@0@@Z
+  005eedcf RELOCATION_MATCH CTCInventoryAbilities::?AddLearnedExpression@CTCInventoryAbilities@@QAEXJ@Z
+  005fa0c3 RELOCATION_MATCH std::??$partial_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+  00616870 RELOCATION_MATCH std::list<CThingBuilding const *,std::allocator<CThingBuilding const *>>::??1?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@QAE@XZ
+  00643e9a RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?UpdateMarkers@CDrawMiniMap@NPlayerGui@@QAEX_N@Z
+  00672210 MATCH std::??$__copy_backward_ptrs@PAW4ENavigatorType@@PAW41@@std@@YIPAW4ENavigatorType@@PAW41@00ABU__false_type@0@@Z
+  006a73f0 RELOCATION_MATCH CThingFilter_IsIncapacitated::??RCThingFilter_IsIncapacitated@@QBE_NABVCThing@@@Z
+  006dd740 MATCH CTCTrophy::?OnShowTrophyFinishAction@CTCTrophy@@QAEXAAVCThing@@@Z
+  0072a840 MATCH CTCSpecialAbilities::?AddHarvestedSoul@CTCSpecialAbilities@@QAEXXZ
+  00ae4ee0 MATCH std::??$__uninitialized_fill_n@PAVCParticleConstraintDebugLine@@IV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@IABV1@ABU__false_type@0@@Z
+addr       parity           behav  name
+0059330e   RELOCATION_MATCH PASS   _M_create_node
+005ba23a   MATCH            PASS   CMeshInfo *,CIsMeshInfoWithIndex>
+005bbdcc   WARN RELOC_NAME: ??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z -> 005bba28 labelled 'std::vector<std::pair<long,long>,std::allocator<std::pair<long,long>>>::`scalar deleting destructor''
+005bbdcc   RELOCATION_MATCH PASS   pair<long,long>>> *>
+005bc58b   MATCH            PASS   UpdateLayout
+005f7d85   MATCH            PASS   pair<long,EHeroAbility>,CKeyPairCompareLess<long,EHeroAbility>>
+005fa0d5   RELOCATION_MATCH PASS   pair<long,long> *,CKeyPairCompareLess<long,long>>
+0062f6d0   MATCH            PASS   CStrikeEvent>>
+00643eb1   MATCH            PASS   Update
+00689370   RELOCATION_MATCH PASS   floor
+006baa40   RELOCATION_MATCH PASS   CPersistTraits<CFaction>
+006f2200   RELOCATION_MATCH PASS   _M_insert
+0072dd10   MATCH            PASS   OnItemSelected
+00ae6c70   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 13
+  0059330e RELOCATION_MATCH std::list<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>>>::?_M_create_node@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@VCCharString@@V1@@std@@@2@ABU?$pair@VCCharString@@V1@@2@@Z
+  005ba23a MATCH std::??$__find_if@PAVCMeshInfo@NGraphicAppearance@@VCIsMeshInfoWithIndex@@@std@@YIPAVCMeshInfo@NGraphicAppearance@@PAV12@0VCIsMeshInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z
+  005bbdcc RELOCATION_MATCH std::??$__destroy_aux@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@@std@@YIXPAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@0@0ABU__false_type@0@@Z
+  005bc58b MATCH NInventory::CTCInventoryBase::?UpdateLayout@CTCInventoryBase@NInventory@@QAEXXZ
+  005f7d85 MATCH std::??$__push_heap@PAU?$pair@JW4EHeroAbility@@@std@@HU12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@HHU10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+  005fa0d5 RELOCATION_MATCH std::??$partial_sort@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@00V?$CKeyPairCompareLess@JJ@@@Z
+  0062f6d0 MATCH std::??$_Construct@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V1@@std@@YIXPAV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@ABV1@@Z
+  00643eb1 MATCH NPlayerGui::CDrawAutoPickups::?Update@CDrawAutoPickups@NPlayerGui@@QAEXXZ
+  00689370 RELOCATION_MATCH _global::?floor@@YAMM@Z
+  006baa40 RELOCATION_MATCH CPersistTraits<CFaction>::??0?$CPersistTraits@VCFaction@@@@QAE@XZ
+  006f2200 RELOCATION_MATCH std::_Rb_tree<CThingCreatureBase*, std::pair<CThingCreatureBase*const, CAttackingCombatantInfo*>, std::_Select1st<std::pair<CThingCreatureBase*const, CAttackingCombatantInfo*> >, std::less<CThingCreatureBase*>, std::allocator<std::pair<CThingCreatureBase*const, CAttackingCombatantInfo*> > >::?_M_insert@?$_Rb_tree@PAVCThingCreatureBase@@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Select1st@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@U?$less@PAVCThingCreatureBase@@@3@V?$allocator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@QAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@@2@0@Z
+  0072dd10 MATCH CTCInventoryMagic::?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z
+  00ae6c70 RELOCATION_MATCH std::vector<CParticleConstraintDebugLine,std::allocator<CParticleConstraintDebugLine>>::?_M_insert_overflow@?$vector@VCParticleConstraintDebugLine@@V?$allocator@VCParticleConstraintDebugLine@@@std@@@std@@IAEXPAVCParticleConstraintDebugLine@@ABV3@ABU__false_type@2@I_N@Z
+addr       parity           behav  name
+0059332f   RELOCATION_MATCH PASS   _M_create_node
+005ba2a3   MATCH            PASS   CMeshInfo,CEngineTextureMorphSet> *,CIsMeshAndMorphInfoWithIndex>
+005bc277   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005bdb68   RELOCATION_MATCH PASS   GetCategoryNameWithIndex
+005f7dd4   MATCH            PASS   pair<long,long>,CKeyPairCompareLess<long,long>>
+005fa900   MATCH            PASS   DropQuest
+006409a0   RELOCATION_MATCH PASS   DeleteData
+0066f060   RELOCATION_MATCH PASS   GetEventTypeFromGeneralButtonType
+0069c380   RELOCATION_MATCH PASS   operator=
+006d3a30   RELOCATION_MATCH PASS   pair<CCharString,long>>
+007283f0   WARN STANDIN_LEAF ?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ (catalog CTCRandomAppearanceMorph::UpdateMorphSet; names another function)
+007283f0   RELOCATION_MATCH PASS   UpdateMorphSet
+00ae4ea0   MATCH            PASS   __uninitialized_copy<CParticleConstraintDebugLine *,CParticleConstraintDebugLine *>
+
+WINS: 12
+  0059332f RELOCATION_MATCH std::list<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>,std::allocator<std::pair<NUISystem::CComponent *,NUISystem::CComponent *>>>::?_M_create_node@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@IAEPAU?$_List_node@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z
+  005ba2a3 MATCH std::??$__find_if@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@VCIsMeshAndMorphInfoWithIndex@@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@0VCIsMeshAndMorphInfoWithIndex@@ABUrandom_access_iterator_tag@0@@Z
+  005bc277 RELOCATION_MATCH std::pair<NGraphicAppearance::CMeshInfo,CEngineTextureMorphSet>::??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z
+  005bdb68 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetCategoryNameWithIndex@CTCInventoryBase@NInventory@@QBEXJAAVCWideString@@@Z
+  005f7dd4 MATCH std::??$__push_heap@PAU?$pair@JJ@std@@HU12@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@HHU10@V?$CKeyPairCompareLess@JJ@@@Z
+  005fa900 MATCH CTCInventoryMap::?DropQuest@CTCInventoryMap@@QAEXJ@Z
+  006409a0 RELOCATION_MATCH CCountedPointer<CTCLight::CLightInfo>::?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z
+  0066f060 RELOCATION_MATCH CInputTypeMouseButtonEvent::?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEvent@@ABE?AW4EInputEventType@@W4EInputButtonEventType@@@Z
+  0069c380 RELOCATION_MATCH CCountedPointer<NCameraModes::CScriptModuleBase>::??4?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAEAAV0@ABV0@@Z
+  006d3a30 RELOCATION_MATCH _global::??$GFSerialiseVectorBinaryOut@U?$pair@VCCharString@@J@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z
+  007283f0 RELOCATION_MATCH CTCRandomAppearanceMorph::?UpdateDecapitationStatus@CTCRandomAppearanceMorph@@QAEXXZ
+  00ae4ea0 MATCH std::??$__uninitialized_copy@PAVCParticleConstraintDebugLine@@PAV1@@std@@YIPAVCParticleConstraintDebugLine@@PAV1@00ABU__false_type@0@@Z

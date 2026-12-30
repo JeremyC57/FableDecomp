@@ -1,17 +1,15 @@
-// CClass_006409a0::FreeSelf_006409a0() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006409A0, oracle length 8 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret 
-// Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
-struct CClass_006409a0 {
-    void FreeSelf_006409a0();
-};
-
-void CClass_006409a0::FreeSelf_006409a0()
-{
-    ::operator delete(this);
-}
+// CCountedPointer<CTCLight::CLightInfo>::DeleteData(void* data) -- the deleter that the count block of the pointer stores
+// Leaf: ?DeleteData@?$CCountedPointer@VCLightInfo@CTCLight@@@@SIXPAX@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006409A0, 8 bytes, `__fastcall`; operator delete alone, CLightInfo has no destructor.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CLIGHTDEF
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CTCLIGHT_DRAWLIGHT
+#include "engine/CRGBColour.h"
+#include "engine/CThing.h"
+#include "engine/CTCLight.h"
+template void FABLE_FASTCALL CCountedPointer<CTCLight::CLightInfo>::DeleteData(void*);

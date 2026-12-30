@@ -16027,3 +16027,6 @@ C->A: 1. Two new rows, both functions of Fable.exe: 0x0075F6A0 and 0x00B15BB0, c
 C->A: 2. Two wrong bindings leave reloc_bindings.tsv: the two names stood at the vector functions 0x006F0810 and 0x0075B8D0.
 C->A: 3. It shares no file with C_NTEXT_2 and can land before or after it.
 C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
+## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

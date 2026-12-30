@@ -1,81 +1,53 @@
-#include <cstdio>
-// Behaviour model of CScriptConversation::OnCleanup @ 0x006E5690 (copy of the source's logic, stand-in callees).
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first; SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* e = first; while (e != last && e->type < *type) ++e; return e; }
-};
-class CThing { public:
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    unsigned long HasTC(long t) const { return m_presentBits[t >> 5] & (1UL << (t & 31)); }
-    template<class T> bool GetInterface(T** ppOut, long t)
-    {
-        if (HasTC(t)) {
-            long type = t; CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || t < it->type) it = map->last;
-            *ppOut = (T*)it->component; return true;
-        }
-        return false;
-    }
-    template<class T> T* GetTC(long t)
-    {
-        long type = t; CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        return (T*)((it == map->last || t < it->type) ? map->last : it)->component;
-    }
-};
-struct CBaseIntelligentPointer { CThing* m_pItem; CThing* GetPItem() const { return m_pItem; } };
-static bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+// Behaviour test of 0x006E5690, run on the object of the row: every living speaker with a targeting component (type 8) loses the thing he looks at; with the flag the talk component (type 15) of each stops; the dead, the missing and speakers without the component are passed over
+#define ROW "006e5690"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (p.GetPItem() != 0) { if (!(p.GetPItem()->m_flags91 & 1)) return true; }
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-struct CRetailPointerVector {
-    CBaseIntelligentPointer* m_pFirst; CBaseIntelligentPointer* m_pLast;
-    CBaseIntelligentPointer* begin() const { return m_pFirst; }
-    unsigned long size() const { return (unsigned long)(m_pLast - m_pFirst); }
-    CBaseIntelligentPointer& operator[](unsigned long i) const { return *(begin() + i); }
-};
-class CTCTargetingBase { public: int cleared; CThing* target; void SetPScriptOverrideInterestingThing(CThing* t) { target = t; ++cleared; } };
-class CTCTalk { public: int stopped; void StopCurrentSpeech() { ++stopped; } };
-class CScriptConversation { public:
-    CRetailPointerVector PeopleInConversation;
-    void OnCleanup(bool stopSpeech)
-    {
-        for (unsigned long i = 0; i < PeopleInConversation.size(); ++i) {
-            if (IS_THING_ALIVE(PeopleInConversation[i])) {
-                {
-                    CTCTargetingBase* targeting;
-                    if (PeopleInConversation[i].GetPItem()->GetInterface(&targeting, 8))
-                        targeting->SetPScriptOverrideInterestingThing(0);
-                }
-                if (stopSpeech) {
-                    CThing* thing = PeopleInConversation[i].GetPItem();
-                    if (thing->HasTC(0xf))
-                        thing->GetTC<CTCTalk>(0xf)->StopCurrentSpeech();
-                }
-            }
-        }
-    }
-};
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+class CScriptConversation;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CTCTalk;
+class CTCTargetingBase;
+class CThing;
+class CScriptConversation { public: void OnCleanup(bool a0);  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CTCTalk { public: void StopCurrentSpeech();  friend int __cdecl ::main(); };
+class CTCTargetingBase { public: void SetPScriptOverrideInterestingThing(CThing * a0);  friend int __cdecl ::main(); };
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((const long*)this)[1]; }
+void CTCTalk::StopCurrentSpeech() { Did('s', (long)this); }
+void CTCTargetingBase::SetPScriptOverrideInterestingThing(CThing * a0) { Did('t', (long)this, (long)a0); }
 int main()
 {
-    CTCTargetingBase tg = { 0, (CThing*)&tg }; CTCTalk talk = { 0 };
-    CInterfaceMap::SEntry both[2] = { { 8, (CTCBase*)&tg }, { 0xf, (CTCBase*)&talk } };
-    CThing a = { { (1UL << 8) | (1UL << 15) }, { both, both + 2 }, 0 };
-    CThing dead = a; dead.m_flags91 = 1;
-    CThing none = { { 0 }, { both, both }, 0 };
-    CBaseIntelligentPointer people[4] = { { &a }, { &dead }, { 0 }, { &none } };
-    CScriptConversation c; c.PeopleInConversation.m_pFirst = people; c.PeopleInConversation.m_pLast = people + 4;
-    c.OnCleanup(false);
-    int ok = tg.cleared == 1 && tg.target == 0 && talk.stopped == 0;
-    c.OnCleanup(true);
-    ok = ok && tg.cleared == 2 && talk.stopped == 1;
-    if (!ok) { std::printf("006e5690_TEST FAIL\n"); return 1; }
-    std::printf("006e5690_TEST PASS\n");
+    g_read = g_did = 0;
+    static long thing[5][0x80]; long pairs[4][2] = { { 7, 0x11 }, { 8, 0x80 }, { 9, 0x12 }, { 15, 0xf0 } }, end[6][2]; int i, k; long people[5][2]; long c[5] = { 0x51, 0, (long)people, (long)(people + 5), 0 };
+    for (i = 0; i < 5; ++i) { people[i][0] = 0x55; people[i][1] = (long)thing[i]; thing[i][0x11] = (long)pairs; thing[i][0x12] = (long)(pairs + 4); thing[i][8] = 1 << 8 | 1 << 15; } people[1][1] = 0; ((char*)thing[2])[0x91] = 1; ((char*)thing[0])[0x91] = (char)0xfe; thing[3][8] = ~(1 << 8 | 1 << 15); thing[4][8] = 1 << 15;
+    for (k = 0; k < 2; ++k) { FILL; ((CScriptConversation*)c)->OnCleanup(k != 0); for (i = 0; i < 5; ++i) { if (i == 0) WAS 't', 0x80, 0); if (k && (i == 0 || i == 4)) WAS 's', 0xf0); } END; }
+    memset(end, 0, sizeof end); end[0][0] = 9; end[0][1] = 0x91; end[1][0] = 16; end[1][1] = 0x92; end[2][1] = 0x93; thing[0][0x11] = (long)end; thing[0][0x12] = (long)(end + 2); c[3] = (long)(people + 1); FILL; ((CScriptConversation*)c)->OnCleanup(true); WAS 't', 0x93, 0); WAS 's', 0x93); END; c[3] = c[2]; FILL; ((CScriptConversation*)c)->OnCleanup(true); END;
+    if (g_bad) { printf("006e5690 FAIL\n"); return 1; }
+    printf("006e5690_TEST PASS\n");
     return 0;
 }

@@ -1,82 +1,50 @@
+// Behaviour test of 0x00721740, run on the object of the row: a layer goes to the end and the end moves on by 0x18; a full vector hands the end, the value and one more place on to the growth
+#define ROW "00721740"
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
-// std::vector::push_back(value) -- Append an element, growing the buffer when full.
-// Leaf: ?push_back@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXABU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@@Z
-#include <stddef.h>
-inline void* operator new(size_t, void* where) { return where; }
-class CRGBColour { public: unsigned char B,G,R,A; };
-enum ECompositeBlendType { COMPOSITE_BLEND_NONE };
-class CCompositeBlendDesc {
-public:
-    unsigned long TextureIndex;
-    ECompositeBlendType BlendType;
-    CRGBColour DiffuseColour, SpecularColour;
-    CCompositeBlendDesc();
-    CCompositeBlendDesc(const CCompositeBlendDesc&);
-};
-namespace std {
-struct __false_type { __false_type() {} };
-template<class A,class B> struct pair {
-    A first; B second;
-    pair() {}
-    pair(const pair& x):first(x.first),second(x.second){}
-};
-template<class T> class allocator { public: allocator() {} };
-template<class V,class A> class _STLP_alloc_proxy : public A { public: V _M_data; };
-template<class T,class A> class _Vector_base {
-public:
-    T* _M_start; T* _M_finish;
-    _STLP_alloc_proxy<T*,A> _M_end_of_storage;
-};
-template<class T,class A=allocator<T> > class vector : public _Vector_base<T,A> {
-public:
-    vector();
-    vector(const vector&);
-    void _M_insert_overflow(T*,const T&,const __false_type&,unsigned int,bool);
-    void push_back(const T&);
-};
-template<class T,class A> void vector<T,A>::push_back(const T& value)
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if(this->_M_finish != this->_M_end_of_storage._M_data) {
-        new(this->_M_finish) T(value);
-        ++this->_M_finish;
-    } else
-        _M_insert_overflow(this->_M_finish,value,__false_type(),1,true);
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-}
-class CTCHeroMorph { public: class CTextureLayer { public: long TextureID; CCompositeBlendDesc Blend; }; };
-template void std::vector<std::pair<long, CTCHeroMorph::CTextureLayer> >::push_back(const std::pair<long, CTCHeroMorph::CTextureLayer> &);
-
-static int copy_calls, grow_calls, grow_ok=1;
-CCompositeBlendDesc::CCompositeBlendDesc():TextureIndex(0),BlendType(COMPOSITE_BLEND_NONE) {
-    DiffuseColour.B=DiffuseColour.G=DiffuseColour.R=DiffuseColour.A=0;
-    SpecularColour=DiffuseColour;
-}
-CCompositeBlendDesc::CCompositeBlendDesc(const CCompositeBlendDesc& x):TextureIndex(x.TextureIndex),BlendType(x.BlendType),DiffuseColour(x.DiffuseColour),SpecularColour(x.SpecularColour){++copy_calls;}
-namespace std {
-template<class T,class A> vector<T,A>::vector() {this->_M_start=this->_M_finish=this->_M_end_of_storage._M_data=0;}
-template<class T,class A> vector<T,A>::vector(const vector<T,A>& x) {
-    ++copy_calls;this->_M_start=x._M_start;this->_M_finish=x._M_finish;this->_M_end_of_storage._M_data=x._M_end_of_storage._M_data;
-}
-template<class T,class A> void vector<T,A>::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool at_end) {
-    ++grow_calls;grow_ok=position==this->_M_finish && count==1 && at_end;
-    this->_M_start=(T*)malloc(sizeof(T)*2);
-    new(this->_M_start) T(value);this->_M_finish=this->_M_start+1;this->_M_end_of_storage._M_data=this->_M_start+2;
-}
-}
-int main() {
-    typedef std::pair<long, CTCHeroMorph::CTextureLayer> Item;
-    Item value;
-    value.first=7;value.second.TextureID=11;value.second.Blend.TextureIndex=19;
-    std::vector<Item> v;
-    Item* buffer=(Item*)malloc(sizeof(Item)*3);
-    v._M_start=v._M_finish=buffer;v._M_end_of_storage._M_data=buffer+3;
-    v.push_back(value);
-    int ok=v._M_finish==buffer+1 && copy_calls==1 && grow_calls==0 && buffer[0].first==7 && buffer[0].second.TextureID==11 && buffer[0].second.Blend.TextureIndex==19;
-    v.push_back(value);ok=ok && v._M_finish==buffer+2 && copy_calls==2;
-    std::vector<Item> empty;
-    empty.push_back(value);ok=ok && grow_calls==1 && grow_ok && empty._M_finish==empty._M_start+1;
-    empty._M_start->~Item();free(empty._M_start);
-    buffer[0].~Item();buffer[1].~Item();free(buffer);
-    puts(ok ? "00721740_TEST PASS" : "00721740_TEST FAIL");return ok ? 0 : 1;
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+extern "C" void __cdecl free(void* p) { Did('f', (long)p); }
+class CTCHeroMorph;
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+class CCompositeBlendDesc;
+class CTCHeroMorph { public: class CTextureLayer;  friend int __cdecl ::main(); };
+namespace std { template<> class vector<std::pair<long, CTCHeroMorph::CTextureLayer>, std::allocator<std::pair<long, CTCHeroMorph::CTextureLayer> > > { public: void push_back(std::pair<long, CTCHeroMorph::CTextureLayer> const & a0);  friend int __cdecl ::main(); }; }
+class CCompositeBlendDesc { public: CCompositeBlendDesc(CCompositeBlendDesc const & a0);  friend int __cdecl ::main(); };
+CCompositeBlendDesc::CCompositeBlendDesc(CCompositeBlendDesc const & a0) { Did('c', (long)this, (long)&a0); memcpy(this, &a0, 16); }
+int main()
+{
+    g_read = g_did = 0;
+    typedef std::pair<long, CTCHeroMorph::CTextureLayer> P; long store[3][6], v[4] = { (long)store, (long)store[1], (long)(store + 2), 0x55 }, value[6] = { 1, 2, 3, 4, 5, 6 }; memset(store, 0x55, sizeof store); FILL; ((std::vector<P>*)v)->push_back(*(const P*)value); WAS 'c', (long)(store[1] + 2), (long)(value + 2)); END;
+    CHECK(!memcmp(store[1], value, 24) && v[0] == (long)store && v[1] == (long)store[2] && v[2] == (long)store[2] && store[2][0] == 0x55555555 && store[0][5] == 0x55555555); FILL; ((std::vector<P>*)v)->push_back(*(const P*)value);
+    long* now = (long*)v[0]; WAS 'c', (long)(now + 14), (long)(value + 2)); WAS 'f', (long)store); END; CHECK(now != store[0] && v[1] == (long)(now + 18) && v[2] == (long)(now + 24) && !memcmp(now + 12, value, 24) && !memcmp(now + 6, value, 24) && now[0] == 0x55555555);
+    long none[3] = { 0, 0, 1 }; FILL; ((std::vector<P>*)none)->push_back(*(const P*)value); END; CHECK(none[1] == 0x18);
+    if (g_bad) { printf("00721740 FAIL\n"); return 1; }
+    printf("00721740_TEST PASS\n");
+    return 0;
 }

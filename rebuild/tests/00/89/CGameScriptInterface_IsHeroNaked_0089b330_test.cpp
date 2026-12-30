@@ -1,107 +1,59 @@
-#include <cstdio>
-typedef unsigned char u8;
-typedef unsigned int u32;
-
-struct TCEntry {
-    int   key;
-    void* iface;
-};
-
-struct HeroTarget {
-    char  pad00[0x28];
-    u32   field28;
-    char  pad2C[0x18];
-    char  mapStore[4];
-    TCEntry* mapEnd;
-    char  pad4C[0x45];
-    u8    flags91;
-};
-
-struct GSISelf {
-    char  pad00[0x14];
-    void* field14;
-};
-
-struct TCMap {
-    TCEntry* LowerBound(int* key);
-};
-
-// ---- test stubs ----
-static HeroTarget* g_target = 0;
-static TCEntry*    g_lb_result = 0;
-static bool        g_getname_ret = false;
-static void*       g_getname_arg = 0;
-
-extern "C" void* __fastcall GSI_Helper_A(void* p) { return p; }
-extern "C" HeroTarget* __fastcall GSI_Helper_B(void* p) { (void)p; return g_target; }
-TCEntry* TCMap::LowerBound(int* key) { (void)key; return g_lb_result; }
-extern "C" bool __fastcall TCShop_GetName(void* self) {
-    g_getname_arg = self; return g_getname_ret;
-}
-
-bool __fastcall CGameScriptInterface_IsHeroNaked(const GSISelf* self)
+// Behaviour test of 0x0089B330, run on the object of the row: the answer of the clothes component (type 0x5e) of the living hero; false without hero or component
+#define ROW "0089b330"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    HeroTarget* target = GSI_Helper_B(GSI_Helper_A(self->field14));
-
-    if (target != 0 &&
-        (target->flags91 & 0x1) == 0 &&
-        (target->field28 & 0x40000000) != 0)
-    {
-        char* base = (char*)target + 0x44;
-        int key = 0x5E;
-        TCEntry* e = ((TCMap*)base)->LowerBound(&key);
-        TCEntry* end = *(TCEntry**)(base + 4);
-        if (e == end || e->key > 0x5E)
-            e = end;
-        return TCShop_GetName(e->iface);
-    }
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static long* g_hero; static bool g_naked;
+static long g_pairs[4][2];
+static void Thing(long* thing, long type, long component)
+{
+    memset(thing, 0, 0x200); long p[4][2] = { { type - 1, 0x11 }, { type, component }, { type + 1, 0x12 }, { 0, 0x13 } }; memcpy(g_pairs, p, sizeof p); thing[0x11] = (long)g_pairs; thing[0x12] = (long)(g_pairs + 3); thing[0x13] = (long)(g_pairs + 4); thing[8 + type / 32] = 1l << type % 32;
+}
+class CGameScriptInterface;
+class CTCHeroAttachableAppearanceModifiers;
+class CPlayer;
+class CThingPlayerCreature;
+class CPlayerManager;
+class CGameScriptInterface { public: virtual bool IsHeroNaked() const;  friend int __cdecl ::main(); };
+class CTCHeroAttachableAppearanceModifiers { public: bool IsNaked() const;  friend int __cdecl ::main(); };
+class CPlayer { public: CThingPlayerCreature * GetPControlledCreature() const;  friend int __cdecl ::main(); };
+class CPlayerManager { public: CPlayer & GetMainPlayer();  friend int __cdecl ::main(); };
+bool CTCHeroAttachableAppearanceModifiers::IsNaked() const { Did('n', (long)this); return g_naked; }
+CThingPlayerCreature * CPlayer::GetPControlledCreature() const { Did('c', (long)this); return (CThingPlayerCreature*)g_hero; }
+CPlayer & CPlayerManager::GetMainPlayer() { Did('m', (long)this); return *(CPlayer*)0x72; }
 int main()
 {
-    GSISelf self;
-    self.field14 = (void*)0x1234;
+    g_read = g_did = 0;
+    static long hero[0x80], gsi[8]; gsi[5] = 0x71; const CGameScriptInterface* g = (const CGameScriptInterface*)gsi; g_hero = hero; long name; (void)name;
 
-    // Case 1: null target -> false
-    g_target = 0;
-    if (CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL null\n"); return 1; }
-
-    // Case 2: flags91 bit set -> false
-    static HeroTarget t;
-    for (u32 i = 0; i < sizeof(t); ++i) ((char*)&t)[i] = 0;
-    t.field28 = 0x40000000;
-    t.flags91 = 0x1;
-    g_target = &t;
-    if (CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL flag91\n"); return 1; }
-
-    // Case 3: field28 bit clear -> false
-    t.flags91 = 0;
-    t.field28 = 0;
-    if (CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL field28\n"); return 1; }
-
-    // Case 4: valid, lower_bound found entry with key==0x5E -> use it, GetName true
-    t.field28 = 0x40000000;
-    static TCEntry found; found.key = 0x5E; found.iface = (void*)0xABCD;
-    static TCEntry endEntry; endEntry.key = 0; endEntry.iface = (void*)0xEEEE;
-    t.mapEnd = &endEntry;
-    g_lb_result = &found;
-    g_getname_ret = true;
-    if (!CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL found\n"); return 1; }
-    if (g_getname_arg != (void*)0xABCD) { std::printf("FAIL arg\n"); return 1; }
-
-    // Case 5: lower_bound key > 0x5E -> falls back to end
-    found.key = 0x5F;
-    g_getname_ret = false;
-    g_getname_arg = 0;
-    if (CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL fallback\n"); return 1; }
-    if (g_getname_arg != (void*)0xEEEE) { std::printf("FAIL endarg\n"); return 1; }
-
-    // Case 6: lower_bound == end -> use end
-    g_lb_result = &endEntry;
-    found.key = 0x5E;
-    if (CGameScriptInterface_IsHeroNaked(&self)) { std::printf("FAIL endeq\n"); return 1; }
-
-    std::printf("CGameScriptInterface_0089b330_TEST PASS\n");
+    int k; for (k = 0; k < 2; ++k) { g_naked = !k; Thing(hero, 0x5e, 0x99); hero[0x24] = (long)0xfffffeff; CHECK(g->CGameScriptInterface::IsHeroNaked() == !k); WAS 'm', 0x71); WAS 'c', 0x72); WAS 'n', 0x99); END; } g_naked = true;
+    g_pairs[1][0] = 0x5f; g_pairs[2][0] = 0x60; CHECK(g->CGameScriptInterface::IsHeroNaked()); g_read = 2; WAS 'n', 0x13); END; hero[0x12] = (long)(g_pairs + 1); CHECK(g->CGameScriptInterface::IsHeroNaked()); g_read = 2; WAS 'n', 0x99); END; hero[10] = ~hero[10]; CHECK(!g->CGameScriptInterface::IsHeroNaked()); g_read = 2; END;
+    hero[10] = -1; ((char*)hero)[0x91] = 1; CHECK(!g->CGameScriptInterface::IsHeroNaked()); g_read = 2; END; g_hero = 0; CHECK(!g->CGameScriptInterface::IsHeroNaked()); g_read = 2; END;
+    if (g_bad) { printf("0089b330 FAIL\n"); return 1; }
+    printf("CGameScriptInterface_0089b330_TEST PASS\n");
     return 0;
 }

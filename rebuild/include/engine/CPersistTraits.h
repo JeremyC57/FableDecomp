@@ -767,6 +767,14 @@ public:
     CPersistTraits() : DefaultVal("", 0) { }
     void TransferIn(CPersistContext& context,CStringParser& parser,std::pair<CCharString,long>& value);    // 0x006D41F0
     void TransferOut(CPersistContext& context,CCharString& out,std::pair<CCharString,long>& value);        // 0x006D3880
+#ifdef FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG_BINARYOUT
+    // Opt-in (row 0x006D3A30): expanded in GFSerialiseVectorBinaryOut: the string, then the number.
+    void TransferBinaryOut(CDataOutputStream& stream,const std::pair<CCharString,long>& value)
+    {
+        stream.WriteNullTerminatedString(value.first);
+        stream.WriteSLONG(value.second);
+    }
+#endif
 };
 #endif
 #ifdef FABLE_RETAIL_GFSERIALISEMAPBINARYIN

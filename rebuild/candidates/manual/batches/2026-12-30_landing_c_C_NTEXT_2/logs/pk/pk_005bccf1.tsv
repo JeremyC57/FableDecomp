@@ -1,0 +1,5 @@
+# leaf ?DeselectAll@CTCInventoryBase@NInventory@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?DeselectSelectedItem@CCategory@NInventory@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEAAVCCategory@NInventory@@I@Z

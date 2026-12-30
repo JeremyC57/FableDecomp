@@ -1,0 +1,5 @@
+# leaf ?push_back@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXABU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CTextureLayer@CTCHeroMorph@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@QAE@ABU01@@Z
