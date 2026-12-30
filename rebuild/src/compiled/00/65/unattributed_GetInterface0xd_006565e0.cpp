@@ -11,38 +11,18 @@
 // (test @ 0x00410DE0) is consulted first, then the sorted vector map at +0x44 {first, last}
 // of {type, component} pairs is searched with LowerBound @ 0x004365B0 (key by address);
 // a miss (end, or a larger key) yields the end entry, whose value is handed out regardless. The
-// frame pointer and `leave` come from this TU's settings: `#pragma optimize("y",off)` +
-// `("s",on)`. The constant 0xd is the interface type.
-#pragma optimize("y", off)              // frame pointer kept (`leave`), size-optimised TU
-#pragma optimize("s", on)
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+// frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`.
+// The constant 0xd is the interface type.
+// Form: the member template of engine/CThing.h, explicitly instantiated, as the siblings 0x00485EEE, 0x00580FB8 and 0x0058104F; the key is CTCActionUseBase::StatGetInterfaceType().
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#include "engine/CVectorMap.h"      // first: the called LowerBound 0x004365B0 is compiled as its owner is (/O2), not with this file's size flags
+#include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
-
-class CTCActionUseBase;
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-template<>
-inline bool CThing::PeekTC<const CTCActionUseBase>(const CTCActionUseBase** out) const
-{
-    if (UsingComponents.test(TCI_ON_ACTION_USE)) {
-        ETCInterfaceType type = TCI_ON_ACTION_USE;
-        const CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || TCI_ON_ACTION_USE < it->first)
-            it = map->end();
-        *out = reinterpret_cast<const CTCActionUseBase*>(it->second);
-        return true;
-    }
-    return false;
-}
-
-namespace {
-// Fidelity: scaffolding, not retail. Take the address of the inline specialization
-// so VC7.1 emits the same pick-any linkage as the other CThing query instances.
-bool (CThing::*EmitPeekTC())(const CTCActionUseBase**) const
-{
-    return &CThing::PeekTC<const CTCActionUseBase>;
-}
-}
+#include "engine/CTCActionUseBase.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // the instance follows the mode at the end of the file: size code (`leave`)
+#endif
+template bool CThing::PeekTC<const CTCActionUseBase>(const CTCActionUseBase**) const;

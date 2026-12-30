@@ -1,0 +1,128 @@
+addr       parity           behav  name
+00455c43   RELOCATION_MATCH PASS   CEnvironmentThemeDaySetDef
+00457b56   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457e5b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00460289   RELOCATION_MATCH PASS   Alloc
+0047652b   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CAbilityButtonGuiDef>
+00479466   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<COpinionDeedReactionDef>
+0047a2f5   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CAbilityTrackDef>
+0047f58b   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+004861df   RELOCATION_MATCH PASS   resize
+004a0d90   RELOCATION_MATCH PASS   LoadQuestsFromFile
+004a9260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004fe2a0   RELOCATION_MATCH PASS   LoadAllLoadableGlobalThingsFromSingleFile
+005c155b   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z (catalog _unattributed::GetInterface_0x48; names another function)
+005c155b   RELOCATION_MATCH PASS   GetInterface_0x48
+006565e0   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z (catalog _unattributed::GetInterface_0xd; names another function)
+006565e0   RELOCATION_MATCH PASS   GetInterface_0xd
+00742910   WARN STANDIN_LEAF ??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeThunderLightningStorm::`scalar_deleting_destructor'; names another function)
+00742910   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0095b820   RELOCATION_MATCH PASS   Spawn
+009ae390   RELOCATION_MATCH PASS   CompressDefinitionBlock
+
+WINS: 18
+  00455c43 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??0CEnvironmentThemeDaySetDef@@QAE@XZ
+  00457b56 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::??_GCSpecialAbilitiesFireballSpellDef@@UAEPAXI@Z
+  00457e5b RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??_GCSpecialAbilitiesBurntEffectDef@@UAEPAXI@Z
+  004584e8 RELOCATION_MATCH CAttackPatternDef::??_GCAttackPatternDef@@UAEPAXI@Z
+  00460289 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::?Alloc@CSpecialAbilitiesFireballSpellDef@@SIPAVCDefClassBase@@XZ
+  0047652b RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCAbilityButtonGuiDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@@Z
+  00479466 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCOpinionDeedReactionDef@@@CPersistContext@@QAEXAAV?$vector@VCOpinionDeedReactionDef@@V?$allocator@VCOpinionDeedReactionDef@@@std@@@std@@@Z
+  0047a2f5 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCAbilityTrackDef@@@CPersistContext@@QAEXAAV?$vector@VCAbilityTrackDef@@V?$allocator@VCAbilityTrackDef@@@std@@@std@@@Z
+  0047f58b RELOCATION_MATCH CTCInGameMenu::?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z
+  004861df RELOCATION_MATCH std::vector<unsigned char>::?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+  004a0d90 RELOCATION_MATCH CWorld::?LoadQuestsFromFile@CWorld@@QAEXAAVCAFile@@_N@Z
+  004a9260 RELOCATION_MATCH CGameNavigatorManagerExternalInterface::??_GCGameNavigatorManagerExternalInterface@@UAEPAXI@Z
+  004fe2a0 RELOCATION_MATCH CWorldMap::?LoadAllLoadableGlobalThingsFromSingleFile@CWorldMap@@IAEXABVCWideString@@@Z
+  005c155b RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+  006565e0 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z
+  00742910 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z
+  0095b820 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?Spawn@CAIStateGroup_HoverHornetQueen@@IAEXXZ
+  009ae390 RELOCATION_MATCH CDefinitionManager::?CompressDefinitionBlock@CDefinitionManager@@IAEXAAVCMemoryDataOutputStream@@AAV?$CArray@G@@K@Z
+addr       parity           behav  name
+00455c64   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457b72   RELOCATION_MATCH PASS   ~CSpecialAbilitiesFireballSpellDef
+00457e77   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBurntEffectDef
+00458504   RELOCATION_MATCH PASS   ~CAttackPatternDef
+00460502   RELOCATION_MATCH PASS   Alloc
+004769d0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CLensFlareElementDef>
+004798ab   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CEngineLocalDetailLayerDef>
+0047e651   RELOCATION_MATCH PASS   VideoOptionsChanged
+004854df   RELOCATION_MATCH PASS   CActionParamCCountedPointer
+0049b5a0   RELOCATION_MATCH PASS   _M_fill_insert
+004a3740   WARN RELOC_NAME: ?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z -> 0049c9b0 labelled 'CTCCoopSpirit::ApplyMovementVector'
+004a3740   WARN RELOC_NAME: ??$GetAllThings@VCThing@@V?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z -> 004acd70 labelled 'CThingSearchTools::GetAllThings<CThing, std::list<CThing*>, CThingFilter_HasTC>'
+004a3740   WARN RELOC_NAME: ??$GetAllThings@VCThingAICreature@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@Z -> 004acf90 labelled 'CThingSearchTools::GetAllThings<CThingAICreature, std::list<CThingAICreature*>, CThingFilter_HasTC>'
+004a3740   RELOCATION_MATCH PASS   UpdateRegionLoad
+004b4f30   RELOCATION_MATCH PASS   SetQuestMasterDataPersistScript
+00545370   RELOCATION_MATCH PASS   AddChild
+005c15f1   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z (catalog _unattributed::GetInterface_0xdc; names another function)
+005c15f1   RELOCATION_MATCH PASS   GetInterface_0xdc
+006e7b40   RELOCATION_MATCH PASS   CScriptThing
+00877720   RELOCATION_MATCH PASS   GetStandardThings
+00969e70   RELOCATION_MATCH PASS   IsRunnable
+00a5b650   RELOCATION_MATCH PASS   Copy
+
+WINS: 18
+  00455c64 RELOCATION_MATCH CEnvironmentThemeDaySetDef::??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z
+  00457b72 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::??1CSpecialAbilitiesFireballSpellDef@@UAE@XZ
+  00457e77 RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??1CSpecialAbilitiesBurntEffectDef@@UAE@XZ
+  00458504 RELOCATION_MATCH CAttackPatternDef::??1CAttackPatternDef@@UAE@XZ
+  00460502 RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::?Alloc@CSpecialAbilitiesBurntEffectDef@@SIPAVCDefClassBase@@XZ
+  004769d0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCLensFlareElementDef@@@CPersistContext@@QAEXAAV?$vector@VCLensFlareElementDef@@V?$allocator@VCLensFlareElementDef@@@std@@@std@@@Z
+  004798ab RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCEngineLocalDetailLayerDef@@@CPersistContext@@QAEXAAV?$vector@VCEngineLocalDetailLayerDef@@V?$allocator@VCEngineLocalDetailLayerDef@@@std@@@std@@@Z
+  0047e651 RELOCATION_MATCH CTCInGameMenu::?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ
+  004854df RELOCATION_MATCH NUISystem::CActionParamCCountedPointer<NUISystem::CComponent>::??0?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUISystem@@QAE@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  0049b5a0 RELOCATION_MATCH std::vector<CTexture>::?_M_fill_insert@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXPAVCTexture@@IABV3@@Z
+  004a3740 RELOCATION_MATCH CWorld::?UpdateRegionLoad@CWorld@@IAEXXZ
+  004b4f30 RELOCATION_MATCH NQuestManager::CRuntimeQuestPersistence::?SetQuestMasterDataPersistScript@CRuntimeQuestPersistence@NQuestManager@@QAEXABVCCharString@@0@Z
+  00545370 RELOCATION_MATCH NUISystem::CSpellContainerList::?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  005c15f1 RELOCATION_MATCH _unattributed::??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z
+  006e7b40 RELOCATION_MATCH CScriptThing::??0CScriptThing@@QAE@XZ
+  00877720 RELOCATION_MATCH NCameraModes::CTools::?GetStandardThings@CTools@NCameraModes@@QBEXAAV?$list@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@M@Z
+  00969e70 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?IsRunnable@CAIStateGroup_SleepOnFloor@@UAE_NXZ
+  00a5b650 RELOCATION_MATCH CCachedFile::?Copy@CCachedFile@@AAEXABV1@@Z
+addr       parity           behav  name
+00457b35   RELOCATION_MATCH PASS   CSpecialAbilitiesFireballSpellDef
+00457e3a   RELOCATION_MATCH PASS   CSpecialAbilitiesBurntEffectDef
+004584c7   RELOCATION_MATCH PASS   CAttackPatternDef
+0045c0e1   RELOCATION_MATCH PASS   Alloc
+0047042a   RELOCATION_MATCH PASS   TransferBinaryIn
+00476e3e   WARN RELOC_NAME: ?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXIABVCEnvironmentThemeDef@@@Z -> 00476f4f labelled 'CArray<std::pair<unsigned_long,CSoundPair>_>::push_back'
+00476e3e   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CEnvironmentThemeDef>
+00479ef4   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CAppearanceModifierScalingDef>
+0047f30f   RELOCATION_MATCH PASS   VideoOptionsNotAccepted
+00485eee   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z (catalog CTCInterface::GetInterface_0xb1; names another function)
+00485eee   RELOCATION_MATCH PASS   GetInterface_0xb1
+0049b6b0   RELOCATION_MATCH PASS   push_back
+004a6e30   RELOCATION_MATCH PASS   Init
+004ebb1c   RELOCATION_MATCH PASS   ~CHeroExperienceDef
+005bfcd9   RELOCATION_MATCH PASS   CCategory
+005c1688   WARN STANDIN_LEAF ??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z (catalog _unattributed::GetInterface_0x48; names another function)
+005c1688   RELOCATION_MATCH PASS   GetInterface_0x48
+00740640   RELOCATION_MATCH PASS   CModeThunderLightningStorm
+00878390   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@VCThingBuilding@@V?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_IsOfType@@VCThingFilter_OverlappingSphere@@@@AAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@@Z -> 008780d0 labelled 'CThingSearchTools::GetPBestThingInRoughArea<CFilter_Bind2<CThingFilter_IsNot,CIsVeryCloseMotionlessCreature>,'
+00878390   RELOCATION_MATCH PASS   GetThingsOfType<CThingBuilding>
+00972f30   RELOCATION_MATCH PASS   SetupArena
+00eda8c0   RELOCATION_MATCH PASS   ProcessSongsAge
+
+WINS: 18
+  00457b35 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ
+  00457e3a RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::??0CSpecialAbilitiesBurntEffectDef@@QAE@XZ
+  004584c7 RELOCATION_MATCH CAttackPatternDef::??0CAttackPatternDef@@QAE@XZ
+  0045c0e1 RELOCATION_MATCH CEnvironmentThemeDaySetDef::?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ
+  0047042a RELOCATION_MATCH CSoundMap::?TransferBinaryIn@CSoundMap@@QAEXAAVCMemoryDataInputStream@@@Z
+  00476e3e RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCEnvironmentThemeDef@@@CPersistContext@@QAEXAAV?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@@Z
+  00479ef4 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCAppearanceModifierScalingDef@@@CPersistContext@@QAEXAAV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z
+  0047f30f RELOCATION_MATCH CTCInGameMenu::?VideoOptionsNotAccepted@CTCInGameMenu@@QAEXXZ
+  00485eee RELOCATION_MATCH CTCInterface::??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z
+  0049b6b0 RELOCATION_MATCH std::vector<CTexture>::?push_back@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QAEXABVCTexture@@@Z
+  004a6e30 RELOCATION_MATCH CWorld::?Init@CWorld@@UAEXXZ
+  004ebb1c RELOCATION_MATCH CHeroExperienceDef::??1CHeroExperienceDef@@UAE@XZ
+  005bfcd9 RELOCATION_MATCH NInventory::CCategory::??0CCategory@NInventory@@QAE@V?$CDefPointer@$$CBVCInventoryCategoryDef@@@@PAVCTCInventoryBase@1@J@Z
+  005c1688 RELOCATION_MATCH _unattributed::??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z
+  00740640 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::??0CModeThunderLightningStorm@NCreatureMode@@QAE@AAVCThing@@@Z
+  00878390 RELOCATION_MATCH NCameraModes::CTools::??$GetThingsOfType@VCThingBuilding@@@CTools@NCameraModes@@QBEXAAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@JABVC3DVector@@M@Z
+  00972f30 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage2::?SetupArena@CAIStateGroup_JackOfBladesStage2@@MAEXXZ
+  00eda8c0 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?ProcessSongsAge@CV_TalentlessBardScript@NScript@@QAEXXZ

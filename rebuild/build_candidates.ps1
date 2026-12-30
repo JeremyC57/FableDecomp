@@ -166834,6 +166834,7 @@ $catalog = @(
         Module = 'std::vector<CTexture>'
         Source = '00/49/stdvector_pushback_0049b6b0.cpp'
         TestSource = '00/49/stdvector_pushback_0049b6b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0049b6b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -267301,7 +267302,7 @@ $catalog = @(
         Module = 'NScript::CV_TalentlessBardScript'
         Source = '00/ed/NScriptCVTalentlessBardScript_ProcessSongsAge_00eda8c0.cpp'
         TestSource = '00/ed/NScriptCVTalentlessBardScript_ProcessSongsAge_00eda8c0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT59'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00eda8c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -316220,6 +316221,7 @@ $catalog = @(
         Module = 'std::vector<CTexture>'
         Source = '00/49/stdvectorCTexture_Mfillinsert_0049b5a0.cpp'
         TestSource = '00/49/stdvectorCTexture_Mfillinsert_0049b5a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0049b5a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -322938,6 +322940,7 @@ $catalog = @(
         Module = 'std::_Rb_tree'
         Source = '00/47/stdRbtree_insertunique_0047c8c0.cpp'
         TestSource = '00/47/stdRbtree_insertunique_0047c8c0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0047c8c0_TEST PASS'
     }
     [pscustomobject]@{
@@ -401645,6 +401648,7 @@ $catalog = @(
         Module = 'CCachedFile'
         Source = '00/a5/CCachedFile_Copy_00a5b650.cpp'
         TestSource = '00/a5/CCachedFile_Copy_00a5b650_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a5b650_TEST PASS'
     }
     [pscustomobject]@{
@@ -404498,6 +404502,7 @@ $catalog = @(
         Module = 'CDefinitionManager'
         Source = '00/9a/CDefinitionManager_CompressDefinitionBlock_009ae390.cpp'
         TestSource = '00/9a/CDefinitionManager_CompressDefinitionBlock_009ae390_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '009ae390_TEST PASS'
     }
     [pscustomobject]@{

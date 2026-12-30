@@ -1,6 +1,12 @@
 // NCameraModes::CTools::GetThingsOfType<CThingBuilding> -- collect nearby buildings of a type.
 // Leaf: ??$GetThingsOfType@VCThingBuilding@@@CTools@NCameraModes@@QBEXAAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@JABVC3DVector@@M@Z
 // Retail: Fable.exe 0x00878390,160 bytes.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLD
 #define FABLE_RETAIL_CGAMECAMERAMANAGER_WORLD

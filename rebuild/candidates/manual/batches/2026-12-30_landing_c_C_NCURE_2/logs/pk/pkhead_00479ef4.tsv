@@ -1,0 +1,25 @@
+# leaf ??$TransferVectorOfSubComponents@VCAppearanceModifierScalingDef@@@CPersistContext@@QAEXAAV?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	100	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAppearanceModifierScalingDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAppearanceModifierScalingDef@@UAE@XZ
+NEQ	NEQ	00478512	c	pickany	31	28	n	y	??_GCAppearanceModifierScalingDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEPAVCAppearanceModifierScalingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEPAVCAppearanceModifierScalingDef@@XZ
+NEQ	NEQ	0047848c	b	pickany	42	39	n	n	??4CAppearanceModifierScalingDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??$_Destroy@VCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??A?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEAAVCAppearanceModifierScalingDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	71	-	n	y	??$__copy@PAVCAppearanceModifierScalingDef@@PAV1@H@std@@YIPAVCAppearanceModifierScalingDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__destroy_aux@PAVCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCAppearanceModifierScalingDef@@PAV1@@std@@YAPAVCAppearanceModifierScalingDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__destroy@PAVCAppearanceModifierScalingDef@@V1@@std@@YAXPAVCAppearanceModifierScalingDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$_Destroy@PAVCAppearanceModifierScalingDef@@@std@@YAXPAVCAppearanceModifierScalingDef@@0@Z
+NEQ	NEQ	0047a03c	b,c	pickany	71	80	n	y	?erase@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEPAVCAppearanceModifierScalingDef@@PAV3@0@Z
+NEQ	NEQ	00479ff3	a,b	pickany	75	73	y	y	?resize@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXIABVCAppearanceModifierScalingDef@@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?resize@?$vector@VCAppearanceModifierScalingDef@@V?$allocator@VCAppearanceModifierScalingDef@@@std@@@std@@QAEXI@Z

@@ -1,0 +1,85 @@
+addr       parity           behav  name
+00455fca   RELOCATION_MATCH PASS   CCreatureGenerationFamilyDef
+0047c8c0   RELOCATION_MATCH PASS   insert_unique
+00485c90   RELOCATION_MATCH PASS   CStringParser
+0049bb60   RELOCATION_MATCH PASS   CGameJoystickManager
+004abf40   RELOCATION_MATCH PASS   MsgWhoExpressedToMe
+004d7e90   WARN STANDIN_LEAF ??_GCTCOwnedEntity@@UAEPAXI@Z (catalog CTCOwnedEntity::`scalar_deleting_destructor'; names another function)
+004d7e90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00580fb8   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z (catalog CTCShop::GetInterface_0x6f; names another function)
+00580fb8   RELOCATION_MATCH PASS   GetInterface_0x6f
+005be284   RELOCATION_MATCH PASS   SetNumberOfSelectedItemOwned
+005c3a95   RELOCATION_MATCH PASS   OnSerialise
+0065196c   RELOCATION_MATCH PASS   Update
+00a3ad20   RELOCATION_MATCH PASS   Compress
+00458504   RELOCATION_MATCH PASS   ~CAttackPatternDef
+
+WINS: 12
+  00455fca RELOCATION_MATCH CCreatureGenerationFamilyDef::??0CCreatureGenerationFamilyDef@@QAE@XZ
+  0047c8c0 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@5@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@5@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@std@@@2@@2@U32@ABU?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@VCHeroLogBookEntry@CHeroLogBook@@V?$allocator@VCHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@2@@Z
+  00485c90 RELOCATION_MATCH CStringParser::??0CStringParser@@QAE@XZ
+  0049bb60 RELOCATION_MATCH CGameJoystickManager::??0CGameJoystickManager@@QAE@XZ
+  004abf40 RELOCATION_MATCH CScriptThing::?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ
+  004d7e90 RELOCATION_MATCH CTCOwnedEntity::??_GCTCOwnedEntity@@UAEPAXI@Z
+  00580fb8 RELOCATION_MATCH CTCShop::??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+  005be284 RELOCATION_MATCH NInventory::CTCInventoryBase::?SetNumberOfSelectedItemOwned@CTCInventoryBase@NInventory@@IAEXJ@Z
+  005c3a95 RELOCATION_MATCH CTCInventoryWeapons::?OnSerialise@CTCInventoryWeapons@@MAEXAAVCPersistContext@@_N@Z
+  0065196c RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?Update@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+  00a3ad20 RELOCATION_MATCH CCompressorZlib::?Compress@CCompressorZlib@@QAEJPBXJJAAV?$CArray@E@@@Z
+  00458504 RELOCATION_MATCH CAttackPatternDef::??1CAttackPatternDef@@UAE@XZ
+addr       parity           behav  name
+00455ff4   WARN STANDIN_LEAF ??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z (catalog CCreatureGenerationFamilyDef::`scalar_deleting_destructor'; names another function)
+00455ff4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004804de   RELOCATION_MATCH PASS   OpenInGameMenuPC
+0048608c   RELOCATION_MATCH PASS   _M_fill_insert
+0049bb90   RELOCATION_MATCH PASS   Get
+004abf80   RELOCATION_MATCH PASS   MsgWhoKnockedMeOut
+004d966f   RELOCATION_MATCH PASS   CTCFlourishTarget
+0058104f   WARN STANDIN_LEAF ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z (catalog CTCShop::GetInterface_0x68; names another function)
+0058104f   RELOCATION_MATCH PASS   GetInterface_0x68
+005beb57   RELOCATION_MATCH PASS   GetMiniMapGraphic
+005ee6bf   RELOCATION_MATCH PASS   GetAbilityMaximumLevelWithRenown
+00798e70   RELOCATION_MATCH PASS   CTCShopKeeper
+004584c7   RELOCATION_MATCH PASS   CAttackPatternDef
+
+WINS: 11
+  00455ff4 RELOCATION_MATCH CCreatureGenerationFamilyDef::??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z
+  004804de RELOCATION_MATCH CTCInGameMenu::?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z
+  0048608c RELOCATION_MATCH std::vector<CDateAndTime>::?_M_fill_insert@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXPAVCDateAndTime@@IABV3@@Z
+  0049bb90 RELOCATION_MATCH CGameJoystickManager::?Get@CGameJoystickManager@@SIAAV1@XZ
+  004abf80 RELOCATION_MATCH CScriptThing::?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ
+  004d966f RELOCATION_MATCH CTCFlourishTarget::??0CTCFlourishTarget@@QAE@AAVCThing@@@Z
+  0058104f RELOCATION_MATCH CTCShop::??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+  005beb57 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetMiniMapGraphic@CTCInventoryBase@NInventory@@QBEKAAVCRegion@@@Z
+  005ee6bf RELOCATION_MATCH CTCInventoryAbilities::?GetAbilityMaximumLevelWithRenown@CTCInventoryAbilities@@QAEJW4EHeroAbility@@@Z
+  00798e70 RELOCATION_MATCH CTCShopKeeper::??0CTCShopKeeper@@QAE@AAVCThing@@@Z
+  004584c7 RELOCATION_MATCH CAttackPatternDef::??0CAttackPatternDef@@QAE@XZ
+addr       parity           behav  name
+004611c0   RELOCATION_MATCH PASS   Alloc
+004830a1   RELOCATION_MATCH PASS   OpenInGameMenu
+00490927   WARN RELOC_NAME: ?IsPerformingRegionLoad@CWorld@@QBE_NXZ -> 0048db13 labelled 'CWorld::Query_48db13'
+00490927   RELOCATION_MATCH PASS   IsAllowedToSetText
+0049be90   WARN RELOC_NAME: ??$GetAllThingsInRoughArea@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_HasPhysicsMesh@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_HasPhysicsMesh@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z -> 0049c490 labelled 'GetAllThingsInRoughArea<CThing const,std::vector<CThing const*,std::allocator<CThing const*> >,CThingFilter_HasPhysicsMesh>'
+0049be90   RELOCATION_MATCH PASS   IsParticleCollidingAt
+004d7e46   RELOCATION_MATCH PASS   CTCOwnedEntity
+004d96b7   WARN STANDIN_LEAF ??_GCTCFlourishTarget@@UAEPAXI@Z (catalog CTCFlourishTarget::`scalar_deleting_destructor'; names another function)
+004d96b7   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00583bd5   RELOCATION_MATCH PASS   OpenQuickAccessMenu
+005c19a3   RELOCATION_MATCH PASS   TransferBinaryIn
+0064a060   RELOCATION_MATCH PASS   Update
+0079a4b0   WARN STANDIN_LEAF ??_GCTCShopKeeper@@UAEPAXI@Z (catalog CTCShopKeeper::`scalar_deleting_destructor'; names another function)
+0079a4b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004584e8   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  004611c0 RELOCATION_MATCH CAttackPatternDef::?Alloc@CAttackPatternDef@@SIPAVCDefClassBase@@XZ
+  004830a1 RELOCATION_MATCH CTCInGameMenu::?OpenInGameMenu@CTCInGameMenu@@QAEXXZ
+  00490927 RELOCATION_MATCH CSubtitleRenderer::?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z
+  0049be90 RELOCATION_MATCH CParticleEnvironmentInteraction::?IsParticleCollidingAt@CParticleEnvironmentInteraction@@UBE_NABVC3DVector@@0_NAAV2@2AA_N@Z
+  004d7e46 RELOCATION_MATCH CTCOwnedEntity::??0CTCOwnedEntity@@QAE@AAVCThing@@@Z
+  004d96b7 RELOCATION_MATCH CTCFlourishTarget::??_GCTCFlourishTarget@@UAEPAXI@Z
+  00583bd5 RELOCATION_MATCH CTCInventory::?OpenQuickAccessMenu@CTCInventory@@QAEXXZ
+  005c19a3 RELOCATION_MATCH CPersistTraits<NInventory::CItem>::?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCMemoryDataInputStream@@AAVCItem@NInventory@@@Z
+  0064a060 RELOCATION_MATCH NPlayerGui::CDrawStatUpdates::?Update@CDrawStatUpdates@NPlayerGui@@QAEXXZ
+  0079a4b0 RELOCATION_MATCH CTCShopKeeper::??_GCTCShopKeeper@@UAEPAXI@Z
+  004584e8 RELOCATION_MATCH CAttackPatternDef::??_GCAttackPatternDef@@UAEPAXI@Z

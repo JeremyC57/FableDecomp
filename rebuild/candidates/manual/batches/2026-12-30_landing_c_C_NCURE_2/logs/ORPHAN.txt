@@ -1,0 +1,17 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13465 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 1 hits, 0 preprocessed, 1 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureGenerationFamilyDef_scalar_deleting_destructor@@YIPAXPAVCCreatureGenerationFamilyDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCOwnedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterface_0x68@CTCShop@@QAE_NPAPAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterface_0x6f@CTCShop@@QAE_NPAPAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetInterface_0xb1@CTCInterface@@QAE_NPAPAVCTCBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_NavigatorTypeHover@@3JA: 0 landed objects define or reference it, 0 not cleared

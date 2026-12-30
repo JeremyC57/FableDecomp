@@ -5,7 +5,7 @@
 // Identity: Ego_r.pdb 0x0048CD2B + FableWin.pdb 0x01AB1A2F ?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem@@0@Z; the one
 //   caller 0x0058B638 in the landed CTCInventory::OpenPCOptionsMenu passes its mouse pointer and its list.
 // Twin: the landed console builder CTCInGameMenu::OpenInGameMenu 0x004830A1 (same TU): its defines, `#pragma optimize("s", on)` alone,
-//   the local CTCFishing model, the save / load slot loop and signature-check spellings are copied (EVIDENCED by the twin); plus
+//   engine/CTCFishing.h, the save / load slot loop and signature-check spellings are copied (EVIDENCED by the twin); plus
 //   VIDEODIALOGS (VideoChangesTimer = -1.0 at +0xC0, double 0x01236700), OPENPC, CYESNO and CACTIONPARAMULONG.
 // Shape (bytes): the overwrite / confirm / load-confirm sub-lists each get accept / back containers and six actions; in the confirm
 //   sub-list the actions sit in a nested block (released 0x0048213B..0x0048216F before the PC_CONFIRM_DESCRIPTION lookup) and its
@@ -13,8 +13,13 @@
 // FITTED: `C2DVector position(...)` as a named function-scope local (retail keeps the C2DVector in its own frame slot at the bottom,
 //   [ebp-254h]; a temporary or a block-scoped local shares a slot, frame 0x2BC) and the parenthesised `(GetBackBufferWidth() * 0.5f)`
 //   (the PAREN tuple moves `fsubp` ahead of `lea ecx,[ebp-254h]` as at 0x00482FDE; MATCHING_PLAYBOOK "Scheduler").
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (shared header) -- the size body of vector<CComponent*>::_M_insert_overflow 0x00485DBC calls __copy_trivial.
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28
 #include "fable_compiler.h"
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCHARSTRING
@@ -78,7 +83,12 @@
 #define FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS
 #define FABLE_RETAIL_CTCINGAMEMENU_OPENPC
 #define FABLE_RETAIL_CYESNO
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the headers that hold speed code (they end with optimize("", on))
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/ThingAlive.h"
@@ -123,16 +133,10 @@
 
 using namespace NUISystem;
 
-// CTCFishing (no shared header): Ego_r.pdb layout (CTCBase +0x00..+0x0B, PFish +0x0C, Stage +0x14), the inline static
-// StatGetInterfaceType (TCI_FISHING = 177, the `push 0B1h` key) and ?IsActive@CTCFishing@@QBE_NXZ (FableWin.pdb, inline here:
-// `cmp dword ptr [eax+14h],0 ; setne`).
-class CTCFishing : public CTCBase {
-public:
-    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_FISHING; }
-    bool IsActive() const { return Stage != 0; }
-    unsigned char _pad_0x0c[0x14 - 0x0c];                // PFish (CIntelligentPointer<CThing>)
-    long Stage;                                          // +0x14 EFishingStage
-};
+#define FABLE_RETAIL_CFISHINGDEF_PASS22
+#define FABLE_RETAIL_CTCFISHING_PASS22
+#define FABLE_RETAIL_CTCFISHING_ISACTIVE
+#include "engine/CTCFishing.h"
 
 
 void CTCInGameMenu::OpenInGameMenuPC(CComponent* mousePointer, CComponent* list)

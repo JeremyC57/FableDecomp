@@ -3,12 +3,5 @@
 // Retail: Fable.exe @ 0x00457B35. Identity: the vtable it stores, 0x012345A4, is RTTI .?AVCSpecialAbilitiesFireballSpellDef@@ :
 //   CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0CSpecialAbilitiesFireballSpellDef@@QAE@XZ.
 // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ).
-// Model: the shared engine/CSpecialAbilitiesFireballSpellDef.h (hdr overlay opt-in FABLE_RETAIL_CSPECIALABILITIESFIREBALLSPELLDEF_MEMBERS
-//   declares the constructor and the overrides) over engine/CParentDefClassBase.h.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CSPECIALABILITIESFIREBALLSPELLDEF_MEMBERS
-#include "engine/CSpecialAbilitiesFireballSpellDef.h"
-
-CSpecialAbilitiesFireballSpellDef::CSpecialAbilitiesFireballSpellDef()
-{
-}
+// Unit: thin row of 0x00460289, CSpecialAbilitiesFireballSpellDef::Alloc: VC7.1 writes this function there, with the constructor that Alloc calls (both PDBs mark it compiler-generated).
+#include "../src/compiled/00/46/CSpecialAbilitiesFireballSpellDef_Alloc_00460289.cpp"

@@ -72,6 +72,10 @@ public:
     // the includer declares CArray (engine/CArray.h).
     unsigned long InternalCompress(const void*,unsigned long,CArray<unsigned char>&);
 #endif
+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_COMPRESS_ELEMENTS
+    // Opt-in (row 0x00A3AD20): FableWin.pdb ?Compress@CCompressorZlib@@QAEJPBXJJAAV?$CArray@E@@@Z; the includer has engine/CArray.h. Declaration only.
+    long Compress(const void* data,long count,long elementSize,CArray<unsigned char>& output);
+#endif
 #ifdef FABLE_RETAIL_CCOMPRESSORZLIB_ALLOCATORS
     // Opt-in (agent BEH55, row 0x00A3AB00 InternalDecompress): the zlib allocator hooks, private statics in Ego_r.pdb / FableWin.pdb /
     // Ego_d: ?Alloc@CCompressorZlib@@CAPAXPAXII@Z (retail 0x00A3A9C0) and ?Free@CCompressorZlib@@CAXPAX0@Z (0x00A3AA00), both bound.

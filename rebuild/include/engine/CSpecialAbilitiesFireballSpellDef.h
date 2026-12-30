@@ -21,7 +21,9 @@ public:
     // and the def's own overrides (both PDBs ?Transfer@, ?Copy@,
     // ?GetSizeofClass@ and the static ?Alloc@..@@SIPAVCDefClassBase@@XZ). Declarations only. Needs FABLE_RETAIL_DEF_CLASS_BASE.
     static CDefClassBase* FABLE_FASTCALL Alloc();
+#ifndef FABLE_RETAIL_CSPECIALABILITIESFIREBALLSPELLDEF_IMPLICIT_CTOR   // both PDBs mark the constructor compiler-generated: with the switch the class declares none, and VC7.1 writes it for Alloc
     CSpecialAbilitiesFireballSpellDef();                                         // 0x00457B35
+#endif
     virtual void Transfer(CPersistContext&);                                     // slot 18
     virtual void Copy(const CDefClassBase*);                                     // slot 19
     virtual unsigned long GetSizeofClass();                                      // slot 20

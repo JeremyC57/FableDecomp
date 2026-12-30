@@ -1,6 +1,6 @@
 // CTCInGameMenu::VideoOptionsChanged() -- shows (creating on first use) the "video options changed" OK dialog, gives it input focus and centres it
 // Leaf: ?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047E651, 752 bytes; frame-pointer size TU (`optimize("y", off)` + `("s", on)`).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047E651, 752 bytes; size TU with frame pointer (`optimize("s", on)`).
 // Shape: the X centre term is written `(GetBackBufferWidth() * 0.5f) - scale.X * K`; the redundant parentheses add a no-code PAREN
 //   tuple that moves the float-argument slot `push ecx` below the X `fsubp`, as retail (the unparenthesised form pushes it first).
 // Callees: ??0CCharString@@QAE@PBDJ@Z 0x0099EBF0 / ~CCharString 0x0099EAE0, NUISystem::CManager::GetInstance 0x0041E5F2,
@@ -14,9 +14,13 @@
 //   The callback is VideoOptionsChangedConfirmed 0x0047D9E3 (landed).
 // DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
 // inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26   // fill_n 0x0048514C, its body visible: the pushed pointer does not escape
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (noinline in fable_containers.h) -- _M_insert_overflow 0x00485DBC calls __copy_trivial
+//   0x00405BA0; without it the copy is 143 bytes and differs at 0x37.
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY   // _M_insert_overflow 0x00485DBC (frame-pointer size body)
 #define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #include "fable_compiler.h"
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
@@ -30,7 +34,11 @@
 #define FABLE_RETAIL_CTCINGAMEMENU
 #define FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
 #define FABLE_RETAIL_CTCINGAMEMENU_VIDEODIALOGS
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below this include: the size switches above end in optimize("", on)
+#endif
 #include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CYesNo.h"
 #include "engine/NUISystem_CText.h"
@@ -46,9 +54,8 @@ void __fastcall VideoOptionsChangedConfirmed();       // 0x0047D9E3
 
 using namespace NUISystem;
 
-// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
-// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
-#pragma optimize("y", off)
+// No optimize("y", off) here: optimize("s") alone gives this function its frame pointer, and the TU's pick-any copies (the CActionParam ??_G,
+// list<CActionParam*> insert / _M_create_node, vector<CComponent*> push_back ...) build frame-pointer-omitted as retail's.
 void CTCInGameMenu::VideoOptionsChanged()
 {
     if (!PVideoOptionsChangedDialog) {
@@ -89,4 +96,3 @@ void CTCInGameMenu::VideoOptionsChanged()
                   CUIScreenUnitConverter::GetBackBufferHeight() * 0.5f - CManager::GetInstance()->GetUIScale().Y * 52.0f);
     PVideoOptionsChangedDialog->ChangePosition(pos, 0.0f, false);
 }
-#pragma optimize("y", on)

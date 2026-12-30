@@ -24,55 +24,44 @@
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
+#define FABLE_RETAIL_CREGION
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
 #include "fable_string.h"
 #include "stlport/fable_map.h"
-typedef std::map<CCharString, long> CGraphicMap;
 #include "engine/CThing.h"
-class CPlayerGuiDef { public:
-    unsigned char      _pad00[0x94c];
-    CGraphicMap        MiniMapGraphics;         // +0x94c
-};
-// Naming (NF481 gen): 0x00438570 ?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ (was ?PeekGuiDef@@YIPAVCPlayerGuiDef@@XZ, STATIC)
-class CPlayerGui { public: static CPlayerGuiDef const & __fastcall PeekGuiDef(void); };  /* NF481: PDB declaration (bodiless, r3) */         // 0x00438570
-class CRegion { public:
-    unsigned char _pad00[0x28];
-    CCharString   MiniMapGraphic;               // +0x28
-};
+#include "engine/CPlayerGuiDef.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CRegion.h"
 #include "engine/C3DVector.h"
-
-class CThingPlayerCreature : public CThing { };
-class CThingPlayerCreature;
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0043DBF0
-bool IsThingPointerAlive(const void* thing);
-#pragma auto_inline(off)
-// Same-TU stand-in for the IS_THING_ALIVE<const CThingPlayerCreature*> template 0x0043DBF0: reads the pointer through its const reference.
-template <class T> bool __fastcall IS_THING_ALIVE(const T& thing) { return thing != 0 && IsThingPointerAlive(thing); }
-#pragma auto_inline(on)
-class CPlayer { public:
-    const CThingPlayerCreature* PeekPControlledCreature() const;            // 0x00487DD0
-};
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/ThingAlive.h"
 // CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
 //   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 extern const float g_mapEdgeZ;                  // 0x01253D40 (51.0f)
+#include "engine/NInventory_CTCInventoryBase.h"
 
-class CTCBase
-{
-protected:
-    const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50
-};
+typedef std::map<CCharString, long> CGraphicMap;
 
 namespace NInventory {
-class CTCInventoryBase : public CTCBase { public:
-    unsigned long GetMiniMapGraphic(CRegion& region) const;
-};
 unsigned long CTCInventoryBase::GetMiniMapGraphic(CRegion& region) const
 {
     const CPlayerGuiDef* guiDef = &CPlayerGui::PeekGuiDef();
     long graphic = 0;
     bool isPrisonCourtyard = false;
-    CGraphicMap::const_iterator found = guiDef->MiniMapGraphics.find(region.MiniMapGraphic);
+    CGraphicMap::const_iterator found = guiDef->MiniMapGraphics.find(region.GetMiniMapGraphic());
     if (found != guiDef->MiniMapGraphics.end()) {
         graphic = found->second;
         CGraphicMap::const_iterator courtyard;

@@ -58,6 +58,9 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE_STATREGISTER
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_C2DBOXI_CTORS
+// CScriptConversation has its two real vectors (people, lines): the tree of CScriptConversationManager then calls ~CScriptConversation 0x004AE0E0 in
+//   _M_erase 0x004AE490, as Fable.exe does; with the opaque bytes of the plain header it had nothing to destroy.
+#define FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
 #include "fable_profile.h"
 #include "engine/NProgressDisplay.h"
 #include "engine/CWorld.h"
@@ -98,7 +101,7 @@ void InitialiseManagers(const CMeshDataBank& mesh_bank);                        
 void LoadAnimationEvents(bool b);                                                       // 0x006FABF0 ?LoadAnimationEvents@NAnimationEvents@@YIX_N@Z
 }
 extern const unsigned long NAVIGATOR_TYPE_A_STAR;                                        // 0x0129CBA4 (A* navigator class type, 3; NF95 q11442: FableWin ?NAVIGATOR_TYPE_A_STAR@@3KB, was g_NavigatorTypeDefault)
-extern long g_NavigatorTypeHover;                                                       // 0x0129CB44 (flyer navigator class type, 4)
+extern const unsigned long NAVIGATOR_TYPE_FLYER;                                                       // 0x0129CB44 (flyer navigator class type, 4)
 
 void CWorld::Init()
 {
@@ -115,7 +118,7 @@ void CWorld::Init()
     NProgressDisplay::DisplayProgress("Init Navigation Manager", -1.0f, false, false);
     PNavigationManager.reset(new CNavigatorManager(4, Component->GetWorldSeed(), CGameNavigatorManagerExternalInterface(*this)));
     PNavigationManager->AddNewClassType(CClassTypeInit(NAVIGATOR_TYPE_A_STAR, 0, false, "Navigator A Star"));
-    PNavigationManager->AddNewClassType(CClassTypeInit(g_NavigatorTypeHover, 0, false, "Navigator flyer"));
+    PNavigationManager->AddNewClassType(CClassTypeInit(NAVIGATOR_TYPE_FLYER, 0, false, "Navigator flyer"));
 
     PFactionManager.reset(new CFactionManager(*this));
 

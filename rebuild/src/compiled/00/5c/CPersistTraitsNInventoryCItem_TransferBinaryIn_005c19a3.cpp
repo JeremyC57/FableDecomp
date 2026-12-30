@@ -17,90 +17,33 @@
 // Shape: a has-data byte, then (optionally) the per-item data block read into a frame-local CPerItemData whose address is
 //   passed to the CItem ctor (pData declared first: its zero store leads the frame init); the augmentation index goes through
 //   a named local so the call result is computed before the element address; the name/len/int temporaries live in the dead
-//   stream-argument slot (stream is in ebx). Shared fable_string.h (retail CCharString) and engine/CGameDefinitionManager.h
-//   (retail CDefinitionManager branch); the CMemoryDataInputStream / CDataInputStream::ReadString, CCountedPointer and
-//   NInventory::CItem / CPerItemData models are row-local as in the landed same-TU siblings 0x005C2AD8 / 0x00614AF0
-//   (engine/CItem.h flattens the counted pointer; the retail CDataInputStream branch has no ReadString; see NOTES.md).
+//   stream-argument slot (stream is in ebx). All classes from the shared headers (the item classes from engine/NInventory_CTCInventoryBase.h).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // 0x005C04BF; ~CCountedPointer is expanded
 #include "fable_compiler.h"
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READSTRING
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
+#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA_CTOR
+#define FABLE_RETAIL_NINVENTORY_CITEM_TRANSFERIN
 #include "fable_string.h"
 #include "engine/CGameDefinitionManager.h"
-#define CMemoryDataInputStream CMemoryDataInputStreamLayout
 #include "engine/CMemoryDataInputStream.h"
-#undef CMemoryDataInputStream
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-extern "C" void __cdecl free(void* p);
-#pragma intrinsic(memcpy)
+#include "engine/CDataOutputStream.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+#include "engine/CPersistTraits.h"
 
-class CDataInputStream
+template<> void CPersistTraits<NInventory::CItem>::TransferBinaryIn(CMemoryDataInputStream& stream, NInventory::CItem& value)
 {
-public:
-    CCharString ReadString(unsigned long length);      // 0x00996BE0
-private:
-    friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0
-};
-class CMemoryDataInputStream : public CDataInputStream, public CMemoryDataInputStreamLayout
-{
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    template <class T> FABLE_FORCEINLINE T ReadType() { T v; Read(&v, sizeof(T)); return v; }
-};
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
-#include "stlport/fable_containers.h"
-struct SCountBlock;
-#include "engine/CCountedPointer.h"
-namespace NInventory {
-class CPerItemData { public:
-    std::vector<long> Augmentations;                        // +0x00
-    long NumberOfKills;                                     // +0x0C
-    long TimeWielded;                                       // +0x10
-    long BestTrophyWitnessesAheadToDate;                    // +0x14
-    bool QuestPersistent;                                   // +0x18
-    long QuestPersistentRefCount;                           // +0x1C
-    float BestFishWeight;                                   // +0x20
-    CPerItemData() : NumberOfKills(0), TimeWielded(0), BestTrophyWitnessesAheadToDate(0), QuestPersistent(true), QuestPersistentRefCount(-1) { }
-};
-class CItem { public:
-    long ItemType;                                          // +0x00
-    long NumberOfItems;                                     // +0x04
-    CCountedPointer<CPerItemData> PPerItemData;             // +0x08
-    long AverageBoughtPrice;                                // +0x10
-    CItem(long type, long number, const CPerItemData* data, long price);   // 0x005BEC40
-    CItem& operator=(const CItem& other);                   // 0x005C0C24
-};
-}
-template <class T> class CPersistTraits;
-template <> class CPersistTraits<NInventory::CItem> {
-public:
-    void TransferBinaryIn(CMemoryDataInputStream& stream, NInventory::CItem& value);
-};
-
-void CPersistTraits<NInventory::CItem>::TransferBinaryIn(CMemoryDataInputStream& inStream, NInventory::CItem& value)
-{
-    CMemoryDataInputStreamReader& stream = static_cast<CMemoryDataInputStreamReader&>(inStream);
     NInventory::CPerItemData* pData = 0;
     NInventory::CPerItemData data;
     if (stream.ReadType<unsigned char>()) {
@@ -127,3 +70,8 @@ void CPersistTraits<NInventory::CItem>::TransferBinaryIn(CMemoryDataInputStream&
     long price = stream.ReadType<long>();
     value = NInventory::CItem(type, number, pData, price);
 }
+// Template instances are compiled with the optimize mode at the end of the source. Their homes in Fable.exe (0x00440590, 0x004428F0) are /O2 /Oy bodies,
+// so the command-line mode is restored here.
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif

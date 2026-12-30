@@ -1,299 +1,99 @@
-// TEST: CTCInGameMenu::VideoOptionsChanged() -- shows (creating on first use) the "video options changed" OK dialog, gives it input focus and centres it
-// Behaviour test for 0x0047E651: the row source below (pragmas dropped, unnamed filler virtual slots given empty bodies),
-// then recording stubs for every callee and a main that drives each path. C++03; builds with VC7.1 /Od and g++.
+// Behaviour test for 0x0047E651 CTCInGameMenu::VideoOptionsChanged, linked with the row's object: without the dialog (+0xb4) it is made, kept among the components (+0x58) and its button gets an action that sends event 4; an
+// existing dialog gets the text of success. When it is not on its way to state 1 it is opened, the observers are put in order and the time is noted (+0xc0); then it goes to the middle of the screen.
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-#define FABLE_FORCEINLINE inline
-// CTCInGameMenu::VideoOptionsChanged() -- shows (creating on first use) the "video options changed" OK dialog, gives it input focus and centres it
-// Leaf: ?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047E651, 752 bytes; frame-pointer size TU (`optimize("y", off)` + `("s", on)`).
-// Shape: the X centre term is written `(GetBackBufferWidth() * 0.5f) - scale.X * K`; the redundant parentheses add a no-code PAREN
-//   tuple that moves the float-argument slot `push ecx` below the X `fsubp`, as retail (the unparenthesised form pushes it first).
-// Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CFrontEndManager::GetInstance 0x0041E5F2
-// (__fastcall), CManager::CreateComponent(const CCharString&, bool) 0x0041DB1D, vector<CComponent*>::push_back 0x00486024,
-// operator new 0x00BFEA1A, CAction::CAction 0x0042BE50, CCountedPointer<CAction>(CAction*) 0x0042AA29 / dtor 0x00429160,
-// list<CActionParam*>::push_back 0x0042B646, CManager::GetUIScale 0x0041CF47, screen width/height 0x0041CC14/0x0041CC2B,
-// GFGetTime 0x009E1BC0. The OK callback is VideoOptionsChangedConfirmed 0x0047D9E3.
-// Layout: retail CTCInGameMenu (12-byte containers; engine/CTCInGameMenu.h carries PDB offsets, as the landed
-// ConfirmedVideoOptionsChanged 0x0047D012): Components +0x58, PVideoOptionsChangedDialog +0xB4, VideoChangesTimer +0xC0,
-// PMousePointer +0xEC. The action parameter is NUISystem::CActionParamSLONG (vtable 0x012366F4, type 3, 12 bytes).
 
-class CCharStringData;
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    CCharString(const CCharString& other);
-    ~CCharString();                                   // 0x0099EAE0
-};
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) { }
-    C2DVector(const C2DVector& o) : X(o.X), Y(o.Y) { }
-};
-namespace NUISystem {
-class CUIScreenUnitConverter { public:                // Ego_r static __fastcall getters
-    static float __fastcall GetBackBufferWidth();     // 0x0041CC14
-    static float __fastcall GetBackBufferHeight();    // 0x0041CC2B
-};
-}
-double __fastcall GFGetTime();                        // 0x009E1BC0
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
 
-namespace NUISystem {
-enum EEvent { UI_EVENT_MOUSE_MOVEMENT = 25 };
-enum EActionType { UI_ACTION_TYPE_SEND_EVENT = 231 };
-class CActionParam { public:
-    long Type;                                        // +0x04
-    CActionParam(long type) : Type(type) { }
-    virtual void a00() {}
-};
-class CActionParamSLONG : public CActionParam { public:             // vtable 0x012366F4
-    long Value;                                       // +0x08
-    CActionParamSLONG(long value) : CActionParam(3), Value(value) { }
-    virtual void a00() {}
-};
-class CActionParamList { public:                             // STLport list<CActionParam*>
-    void* _M_node;
-    void push_back(CActionParam* const& value);       // 0x0042B646
-};
-class CAction { public:                                      // retail 0x10 bytes
-    long             ActionType;                      // +0x00
-    CActionParamList UIActionParams;                  // +0x04
-    void*            ThingActionParams;               // +0x08
-    bool             Valid;                           // +0x0C
-    CAction();                                        // 0x0042BE50
-};
-struct SCountBlock;
-}
-template <class T> class CCountedPointer { public:             // test model of engine/CCountedPointer.h
-    T* Data; NUISystem::SCountBlock* Info;
-    CCountedPointer(T* data) : Data(data), Info(0) { }
-    ~CCountedPointer() { delete Data; }
-    T* operator->() const { return Data; }
-};
-namespace NUISystem {
-
-#define V10(n) virtual void n##0() {} virtual void n##1() {} virtual void n##2() {} virtual void n##3() {} virtual void n##4() {} \
-    virtual void n##5() {} virtual void n##6() {} virtual void n##7() {} virtual void n##8() {} virtual void n##9() {}
-class CObserver { public:                                    // the observer interface at +4 of every component
-    virtual void o00() {} virtual void o01() {} virtual void o02() {}
-    virtual void ObserveEvent(long eventType);        // slot 3 (+0x0C)
-    virtual void o04() {} virtual void o05() {}
-    virtual void ObserveAllEvents();                   // slot 6 (+0x18): Ego_r ?ObserveAllEvents@CObserver@NUISystem@@UAEXXZ (the no-argument slot after IgnoreAllEvents)
-};
-typedef void (__fastcall* TCallback)();
-struct CUIInterface {
-    virtual void v00() {} virtual void v01() {} virtual void v02() {}
-    virtual class CComponent* FindChild(CCharString name);   // slot 3 (+0x0C)
-    virtual void v04() {} virtual void v05() {} virtual void v06() {} virtual void v07() {} virtual void v08() {} virtual void v09() {}
-    V10(v1) V10(v2)
-    virtual void v30() {}
-    virtual void ChangePosition(const C2DVector& pos, float time, long mode);   // slot 31 (+0x7C)
-    virtual void v32() {} virtual void v33() {} virtual void v34() {} virtual void v35() {} virtual void v36() {} virtual void v37() {}
-    virtual void v38() {} virtual void v39() {} virtual void v40() {} virtual void v41() {} virtual void v42() {}
-    virtual void Initialise();                        // slot 43 (+0xAC)
-    virtual void v44() {} virtual void v45() {} virtual void v46() {} virtual void v47() {}
-    virtual void ChangeState(bool active);              // slot 48 (+0xC0)
-    virtual void v49() {}
-    V10(v5) V10(v6) V10(v7)
-    virtual void AddActionOnLeftUnclicked(CCountedPointer<CAction>& action);   // slot 80 (+0x140)
-    virtual void v81() {} virtual void v82() {} virtual void v83() {} virtual void v84() {} virtual void v85() {} virtual void v86() {}
-    virtual long GetTargetStateIndex();                          // slot 87 (+0x15C)
-    virtual void v88() {} virtual void v89() {}
-    V10(v9) V10(w0) V10(w1) V10(w2) V10(w3)
-    virtual void w40() {} virtual void w41() {}
-    virtual void SetYesCallBack(TCallback callback);   // slot 142 (+0x238)
-    virtual void SetNoCallBack(TCallback callback);   // slot 143 (+0x23C)
-    virtual void w44() {}
-    virtual void SetValue(const CCharString& text, bool a, bool b);   // slot 145 (+0x244)
-};
-class CComponent : public CUIInterface, public CObserver { public:
-};
-class CYesNo : public CComponent { public:
-};
-class CText : public CComponent { public:
-};
-class CManager { public:
-    virtual void m00() {} virtual void m01() {} virtual void m02() {} virtual void m03() {} virtual void m04() {}
-    virtual void RemoveObserver(CObserver* observer); // slot 5 (+0x14): CObservable vtable order of the landed 0x0047D0D5
-    virtual void m06() {} virtual void m07() {} virtual void m08() {}
-    virtual void AddConcurrentExclusiveObserver(CObserver* observer);   // slot 9 (+0x24)
-    CComponent* CreateComponent(const CCharString& definition, bool b);   // 0x0041DB1D
-    C2DVector GetUIScale() const;                           // 0x0041CF47
-    static CManager* __fastcall GetInstance();        // 0x0041E5F2
-};
-}
-
-struct CComponentVector {                             // retail std::vector<NUISystem::CComponent*> (12 bytes)
-    NUISystem::CComponent** m_first;
-    NUISystem::CComponent** m_last;
-    NUISystem::CComponent** m_end;
-    void push_back(NUISystem::CComponent* const& value);   // 0x00486024
-};
-void CComponentVector::push_back(NUISystem::CComponent* const& value)
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+static bool g_testing = false; static char g_heap[1 << 19]; static unsigned int g_heapAt = 0; static int g_blocks = 0;            // memory without reuse: each block is given back once, and what is given back is spoiled
+extern "C" void* __cdecl malloc(unsigned int n) { char* p = g_heap + g_heapAt + 16; g_heapAt += (n + 31) & ~15; if (g_heapAt > sizeof g_heap) exit(4); Put(p, -4, (long)n + 1); if (g_testing) { memset(p, 0x5a, n); ++g_blocks; } return p; }
+extern "C" void __cdecl free(void* block) { char* p = (char*)block; if (!p || !g_testing) return; if (p < g_heap || p >= g_heap + g_heapAt || !AT(long, p, -4)) { Word("free?; "); return; } memset(p, 0x5b, AT(long, p, -4) - 1); Put(p, -4, 0L); --g_blocks; }
+namespace std { void* __fastcall __copy_trivial(const void* first, const void* last, void* to) { size_t n = (const char*)last - (const char*)first; if (n) memmove(to, first, n); return (char*)to + n; } }   // 0x00405BA0
+static int g_alive, g_actions, g_manager_[2]; static void *g_managerSlots[0x10], *g_slots[0x100], *g_observerSlots[0x10]; static long g_state; static double g_time; static bool g_button, g_text, g_noParameter; extern "C" void Back() { } static float g_where[3];
+extern "C" void* __fastcall MakeText(const char** self, int, const char* text, long n) { if (n != -1) Word("text?; "); *self = text; ++g_alive; return self; }
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
+extern "C" void __fastcall DropText(const char** self) { *self = "gone"; --g_alive; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@DropText@4")
+struct SPart { void* Slots; void* Observer; char Name; };                                                    // a component: its class table, and that of its observer at +4
+static SPart g_dialog = { g_slots, g_observerSlots, 'd' }, g_ok = { g_slots, g_observerSlots, 'o' }, g_label = { g_slots, g_observerSlots, 't' }, g_mouse = { g_slots, g_observerSlots, 'm' };
+static void Of(const char* what, const void* part, int at = 0) { char name[2] = { ((const SPart*)((const char*)part - at))->Name, 0 }; Word(what); Word(name); Word("; "); }
+extern "C" void* __fastcall Instance() { return g_manager_; }
+#pragma comment(linker, "/alternatename:?GetInstance@CManager@NUISystem@@SIPAV12@XZ=@Instance@0")
+extern "C" void* __fastcall Create(void* manager, int, const char* const* name, bool flag) { Word(manager == g_manager_ && !flag ? "create " : "create? "); Word(*name); Word("; "); return &g_dialog; }
+#pragma comment(linker, "/alternatename:?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@ABVCCharString@@_N@Z=@Create@16")
+static void __fastcall Initialise(void* part) { Of("initialise ", part); }
+static void __fastcall SetYes(void* part, int, void (*back)()) { Of(back == Back ? "yes " : "yes? ", part); }
+static void __fastcall SetNo(void* part, int, void (*back)()) { Of(back == Back ? "no " : "no? ", part); }
+static void* __fastcall FindChild(void* part, int, const char* name) { --g_alive; Of("find ", part); if (!strcmp(name, "PC_OK_GAME_OKBUTTON")) return g_button ? &g_ok : 0; if (!strcmp(name, "PC_GAME_OPTIONS_CHANGED_TEXT")) return g_text ? &g_label : 0; Word("child?; "); return 0; }
+static void __fastcall SetValue(void* part, int, const char* const* text, bool first, bool second) { Of(first && second ? "value " : "value? ", part); Word(*text); Word("; "); }
+static long __fastcall StateOf(void* part) { Of("state ", part); return g_state; }
+static void __fastcall ChangeState(void* part, int, long state) { Of(state == 1 ? "change " : "change? ", part); }
+static void __fastcall ChangePosition(void* part, int, const float* place, float depth, bool flag) { Of(flag ? "position? " : "position ", part); g_where[0] = place[0]; g_where[1] = place[1]; g_where[2] = depth; }
+static void __fastcall Add(void* manager, int, const void* observer) { Of(manager == g_manager_ ? "add " : "add? ", observer, 4); }
+static void __fastcall Remove(void* manager, int, const void* observer) { Of(manager == g_manager_ ? "remove " : "remove? ", observer, 4); }
+static void __fastcall Observe(void* observer, int, long event) { Of(event == 25 ? "observe " : "observe? ", observer, 4); }
+static void __fastcall ObserveAll(void* observer) { Of("all ", observer, 4); }
+struct SNode { SNode* Next; SNode* Previous; long* Value; }; struct SAction { long Type; SNode* Parameters; long Rest[2]; };
+void* __cdecl operator new(unsigned int n) { if (n != sizeof(SAction) && n != 12) Word("size?; "); return n == 12 && g_noParameter ? 0 : malloc(n); }     // the action, its parameter
+void __cdecl operator delete(void* block) { free(block); }
+extern "C" void* __fastcall MakeAction(SAction* self) { self->Type = 0; self->Parameters = (SNode*)malloc(12); self->Parameters->Next = self->Parameters->Previous = self->Parameters; ++g_actions; return self; }
+#pragma comment(linker, "/alternatename:??0CAction@NUISystem@@QAE@XZ=@MakeAction@4")
+extern "C" void* __fastcall MakePointer(void** self, int, void* action) { *self = action; return self; }
+#pragma comment(linker, "/alternatename:??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z=@MakePointer@12")
+extern "C" const void* g_parameterSlots[];
+#pragma comment(linker, "/alternatename:_g_parameterSlots=??_7CActionParamSLONG@NUISystem@@6B@")
+static void __fastcall AddOnClick(void* part, int, SAction* const* pointer)
 {
-    if (m_last != m_end)
-        *m_last++ = value;
+    const SAction* a = *pointer; const SNode* n = a->Parameters->Next; Of(a->Type == 0xe7 && n != a->Parameters && n->Next == a->Parameters && n->Previous == a->Parameters && a->Parameters->Previous == n && (g_noParameter ? !n->Value : n->Value[0] == (long)g_parameterSlots && n->Value[1] == 3 && n->Value[2] == 4) ? "click " : "click? ", part);
 }
-
-void __fastcall VideoOptionsChangedConfirmed();       // 0x0047D9E3
-
-class CTCBase { public:                             // the thing-component base: vptr +0x00 (4-byte aligned base sub-object)
-    virtual void GlobalUpdate(bool);                  // Ego_r ?GlobalUpdate@CTCInGameMenu@@UAEX_N@Z overrides it
-};
-class CTCInGameMenu : public CTCBase { public:
-    unsigned char          _pad_0x04[0x54];
-    CComponentVector       Components;                // +0x58
-    unsigned char          _pad_0x64[0x4C];
-    NUISystem::CYesNo*     PVideoOptionsNotAcceptedDialog;   // +0xB0
-    NUISystem::CYesNo*     PVideoOptionsChangedDialog;       // +0xB4
-    unsigned char          _pad_0xb8[0x08];
-    double                 VideoChangesTimer;         // +0xC0
-    unsigned char          _pad_0xc8[0x24];
-    NUISystem::CComponent* PMousePointer;             // +0xEC
-    void VideoOptionsChanged();
-};
-
-
-
-void __fastcall VideoOptionsChangedConfirmed();       // 0x0047D9E3
-
-using namespace NUISystem;
-
-void CTCInGameMenu::VideoOptionsChanged()
+extern "C" void __fastcall Release(SAction** pointer) { SAction* a = *pointer; if (a->Parameters->Next->Value) free(a->Parameters->Next->Value); free(a->Parameters->Next); free(a->Parameters); free(a); --g_actions; *pointer = 0; }
+#pragma comment(linker, "/alternatename:?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ=@Release@4")
+extern "C" float __fastcall Height() { return 601.0f; }
+#pragma comment(linker, "/alternatename:?GetBackBufferHeight@CUIScreenUnitConverter@NUISystem@@SIMXZ=@Height@0")
+extern "C" float __fastcall Width() { return 803.0f; }
+#pragma comment(linker, "/alternatename:?GetBackBufferWidth@CUIScreenUnitConverter@NUISystem@@SIMXZ=@Width@0")
+extern "C" float* __fastcall Scale(const void* manager, int, float* result) { Word(manager == g_manager_ ? "" : "scale?; "); result[0] = 1.25f; result[1] = 1.5f; return result; }
+#pragma comment(linker, "/alternatename:?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ=@Scale@12")
+static char g_menu[0x100];
+static void SetUp()
 {
-    if (!PVideoOptionsChangedDialog) {
-        CComponent* dialog = CManager::GetInstance()->CreateComponent("PC_DIALOG_GAME_OPTIONS_CHANGED", false);
-        dialog->Initialise();
-        Components.push_back(dialog);
-        PVideoOptionsChangedDialog = static_cast<CYesNo*>(dialog);
-        PVideoOptionsChangedDialog->SetYesCallBack(VideoOptionsChangedConfirmed);
-        PVideoOptionsChangedDialog->SetNoCallBack(VideoOptionsChangedConfirmed);
-        CComponent* okButton = PVideoOptionsChangedDialog->FindChild("PC_OK_GAME_OKBUTTON");
-        if (okButton) {
-            CCountedPointer<CAction> action(new CAction);
-            action->ActionType = UI_ACTION_TYPE_SEND_EVENT;
-            action->UIActionParams.push_back(new CActionParamSLONG(4));
-            okButton->AddActionOnLeftUnclicked(action);
-        }
-    } else {
-        CText* text = static_cast<CText*>(PVideoOptionsChangedDialog->FindChild("PC_GAME_OPTIONS_CHANGED_TEXT"));
-        if (text)
-            text->SetValue("TEXT_GUI_OPTIONS_CHANGED_SUCCESSFULLY", true, true);
-    }
-    if (PVideoOptionsChangedDialog->GetTargetStateIndex() != 1) {
-        PVideoOptionsChangedDialog->ChangeState(1);
-        CComponent* okButton = PVideoOptionsChangedDialog->FindChild("PC_OK_GAME_OKBUTTON");
-        if (okButton) {
-            CManager::GetInstance()->AddConcurrentExclusiveObserver(okButton);
-            okButton->ObserveEvent(UI_EVENT_MOUSE_MOVEMENT);
-        }
-        CManager::GetInstance()->RemoveObserver(PVideoOptionsChangedDialog);
-        CManager::GetInstance()->AddConcurrentExclusiveObserver(PVideoOptionsChangedDialog);
-        CManager::GetInstance()->RemoveObserver(PMousePointer);
-        CManager::GetInstance()->AddConcurrentExclusiveObserver(PMousePointer);
-        PMousePointer->ObserveEvent(UI_EVENT_MOUSE_MOVEMENT);
-        PVideoOptionsChangedDialog->ObserveAllEvents();
-        VideoChangesTimer = GFGetTime();
-    }
-    C2DVector pos((CUIScreenUnitConverter::GetBackBufferWidth() * 0.5f) - CManager::GetInstance()->GetUIScale().X * 204.0f,
-                  CUIScreenUnitConverter::GetBackBufferHeight() * 0.5f - CManager::GetInstance()->GetUIScale().Y * 52.0f);
-    PVideoOptionsChangedDialog->ChangePosition(pos, 0.0f, false);
+    int t; for (t = 0; t < 0x10; ++t) g_managerSlots[t] = g_observerSlots[t] = (void*)UnusedSlot; for (t = 0; t < 0x100; ++t) g_slots[t] = (void*)UnusedSlot; g_manager_[0] = (int)g_managerSlots; g_testing = true;
+    g_managerSlots[0x24 / 4] = (void*)Add; g_managerSlots[0x14 / 4] = (void*)Remove; g_observerSlots[0xc / 4] = (void*)Observe; g_observerSlots[0x18 / 4] = (void*)ObserveAll; g_slots[0xc / 4] = (void*)FindChild; g_slots[0x7c / 4] = (void*)ChangePosition; g_slots[0xac / 4] = (void*)Initialise;
+    g_slots[0xc0 / 4] = (void*)ChangeState; g_slots[0x140 / 4] = (void*)AddOnClick; g_slots[0x15c / 4] = (void*)StateOf; g_slots[0x238 / 4] = (void*)SetYes; g_slots[0x23c / 4] = (void*)SetNo; g_slots[0x244 / 4] = (void*)SetValue;
 }
+static void** NewMenu(int room, int dialogAt, bool there)                                                    // room: free places behind the two components of the menu
+{
+    memset(g_menu, 0x5a, sizeof g_menu); g_blocks = 0; g_alive = 0; g_words[0] = 0; void** parts = (void**)malloc(16); parts[0] = &g_ok; parts[1] = &g_label; Put(g_menu, 0x58, (void*)parts); Put(g_menu, 0x5c, (void*)(parts + 2)); Put(g_menu, 0x60, (void*)(parts + 2 + room));
+    Put(g_menu, 0xec, (void*)&g_mouse); Put(g_menu, dialogAt, there ? (void*)&g_dialog : (void*)0); return parts;
+}
+static bool PartsAre(void** before, int room, bool added) { void** now = AT(void**, g_menu, 0x58); return (now == before) == (!added || room) && AT(void**, g_menu, 0x5c) == now + 2 + added && now[0] == &g_ok && now[1] == &g_label && (!added || now[2] == &g_dialog) && AT(void**, g_menu, 0x60) == now + (added && !room ? 4 : 2 + room); }
+static bool Placed() { return g_where[0] == 146.5f && g_where[1] == 222.5f && g_where[2] == 0.0f && !g_alive && !g_actions && g_blocks == 1; }     // 803 / 2 - 1.25 * 204, 601 / 2 - 1.5 * 52
 
-// ---------------- test stubs ----------------
-#define EXPECTED_CALLBACK VideoOptionsChangedConfirmed
-static char g_log[4096];
-static int g_bad, g_live;
-static void Log(const char* s) { if (strlen(g_log) + strlen(s) < sizeof(g_log) - 1) strcat(g_log, s); else g_bad = 1; }
-class CCharStringData { public: char Text[80]; };
-CCharString::CCharString(const char* text, long length) { if (length != -1) g_bad = 1; PStringData = new CCharStringData; strncpy(PStringData->Text, text, 79); PStringData->Text[79] = 0; ++g_live; }
-CCharString::CCharString(const CCharString& other) { PStringData = new CCharStringData(*other.PStringData); ++g_live; }
-CCharString::~CCharString() { delete PStringData; --g_live; }
-static float g_screenW = 800.0f, g_screenH = 600.0f;
-float __fastcall NUISystem::CUIScreenUnitConverter::GetBackBufferWidth() { return g_screenW; }
-float __fastcall NUISystem::CUIScreenUnitConverter::GetBackBufferHeight() { return g_screenH; }
-static double g_time = 100.0;
-double __fastcall GFGetTime() { return g_time; }
-static NUISystem::CYesNo g_dialog, g_button, g_mouse, g_text;
-static NUISystem::CComponent* g_created = &g_dialog;
-static NUISystem::CComponent* g_child = &g_button;
-static const char* Name(const void* p)
-{
-    if (p == (NUISystem::CUIInterface*)&g_dialog || p == (NUISystem::CObserver*)&g_dialog) return "D";
-    if (p == (NUISystem::CUIInterface*)&g_button || p == (NUISystem::CObserver*)&g_button) return "B";
-    if (p == (NUISystem::CUIInterface*)&g_mouse || p == (NUISystem::CObserver*)&g_mouse) return "M";
-    if (p == (NUISystem::CUIInterface*)&g_text || p == (NUISystem::CObserver*)&g_text) return "T";
-    return "?";
-}
-static char g_buf[256];
-namespace NUISystem {
-void CActionParamList::push_back(CActionParam* const& value)
-{
-    sprintf(g_buf, "Param(%ld,%ld);", value->Type, ((CActionParamSLONG*)value)->Value); Log(g_buf);
-    delete (CActionParamSLONG*)value;
-}
-CAction::CAction() : ActionType(0), ThingActionParams(0), Valid(true) { UIActionParams._M_node = 0; }
-void CObserver::ObserveEvent(long eventType) { sprintf(g_buf, "Observe(%s,%ld);", Name(this), eventType); Log(g_buf); }
-void CObserver::ObserveAllEvents() { sprintf(g_buf, "All(%s);", Name(this)); Log(g_buf); }
-CComponent* CUIInterface::FindChild(CCharString name) { sprintf(g_buf, "Find(%s,%s);", Name(this), name.PStringData->Text); Log(g_buf); return g_child; }
-void CUIInterface::ChangePosition(const C2DVector& pos, float time, long mode) { sprintf(g_buf, "Pos(%s,%g,%g,%g,%ld);", Name(this), pos.X, pos.Y, time, mode); Log(g_buf); }
-void CUIInterface::Initialise() { sprintf(g_buf, "Init(%s);", Name(this)); Log(g_buf); }
-void CUIInterface::ChangeState(bool active) { sprintf(g_buf, "Active(%s,%d);", Name(this), (int)active); Log(g_buf); }
-void CUIInterface::AddActionOnLeftUnclicked(CCountedPointer<CAction>& action) { sprintf(g_buf, "Action(%s,%ld);", Name(this), action->ActionType); Log(g_buf); }
-void CUIInterface::SetValue(const CCharString& text, bool a, bool b) { sprintf(g_buf, "Text(%s,%s,%d,%d);", Name(this), text.PStringData->Text, (int)a, (int)b); Log(g_buf); }
-static long g_state = 0;
-long CUIInterface::GetTargetStateIndex() { return g_state; }
-void CUIInterface::SetYesCallBack(TCallback callback) { sprintf(g_buf, "Ok(%s,%d);", Name(this), callback == EXPECTED_CALLBACK); Log(g_buf); }
-void CUIInterface::SetNoCallBack(TCallback callback) { sprintf(g_buf, "Cancel(%s,%d);", Name(this), callback == EXPECTED_CALLBACK); Log(g_buf); }
-static CManager g_manager;
-CManager* __fastcall CManager::GetInstance() { return &g_manager; }
-void CManager::RemoveObserver(CObserver* observer) { sprintf(g_buf, "Remove(%s);", Name(observer)); Log(g_buf); }
-void CManager::AddConcurrentExclusiveObserver(CObserver* observer) { sprintf(g_buf, "Concurrent(%s);", Name(observer)); Log(g_buf); }
-CComponent* CManager::CreateComponent(const CCharString& definition, bool b) { sprintf(g_buf, "Create(%s,%d);", definition.PStringData->Text, (int)b); Log(g_buf); return g_created; }
-C2DVector CManager::GetUIScale() const { return C2DVector(2.0f, 0.5f); }
-}
-void CTCBase::GlobalUpdate(bool) { }
-void __fastcall EXPECTED_CALLBACK() { }
-static NUISystem::CComponent* g_store[4];
-static void InitMenu(CTCInGameMenu& menu)
-{
-    menu.Components.m_first = menu.Components.m_last = g_store;
-    menu.Components.m_end = g_store + 4;
-    menu.PVideoOptionsNotAcceptedDialog = 0;
-    menu.PVideoOptionsChangedDialog = 0;
-    menu.VideoChangesTimer = -1.0;
-    menu.PMousePointer = &g_mouse;
-}
-static bool Check(const char* what, const char* expected)
-{
-    bool ok = strcmp(g_log, expected) == 0 && !g_bad && g_live == 0;
-    if (!ok) printf("%s\n  got      %s\n  expected %s\n", what, g_log, expected);
-    g_log[0] = 0;
-    return ok;
-}
+extern "C" double __fastcall Time() { return 1234.5; }
+#pragma comment(linker, "/alternatename:?GFGetTime@@YINXZ=@Time@0")
+#pragma comment(linker, "/alternatename:?VideoOptionsChangedConfirmed@@YIXXZ=_Back")
+extern "C" void __fastcall Changed(void* menu);
+#pragma comment(linker, "/alternatename:@Changed@4=?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ")
+
 int main()
 {
-    bool ok = true;
-    CTCInGameMenu menu;
-    InitMenu(menu);
-    menu.VideoOptionsChanged();       // first use: create and wire the dialog, then show it (state 0) and start the revert timer
-    ok = Check("create", "Create(PC_DIALOG_GAME_OPTIONS_CHANGED,0);Init(D);Ok(D,1);Cancel(D,1);Find(D,PC_OK_GAME_OKBUTTON);"
-        "Param(3,4);Action(B,231);Active(D,1);Find(D,PC_OK_GAME_OKBUTTON);Concurrent(B);Observe(B,25);Remove(D);Concurrent(D);"
-        "Remove(M);Concurrent(M);Observe(M,25);All(D);Pos(D,-8,274,0,0);") && ok;
-    ok = ok && menu.PVideoOptionsChangedDialog == &g_dialog && menu.VideoChangesTimer == 100.0 && menu.Components.m_last == g_store + 1;
-    g_child = &g_text; NUISystem::g_state = 1; g_time = 200.0;   // already shown: only the text is reset and the dialog recentred
-    menu.VideoOptionsChanged();
-    ok = Check("shown", "Find(D,PC_GAME_OPTIONS_CHANGED_TEXT);Text(T,TEXT_GUI_OPTIONS_CHANGED_SUCCESSFULLY,1,1);Pos(D,-8,274,0,0);") && ok;
-    ok = ok && menu.VideoChangesTimer == 100.0;
-    g_child = 0; NUISystem::g_state = 0;         // hidden again, no text child: show it again and restart the timer
-    menu.VideoOptionsChanged();
-    ok = Check("reshow", "Find(D,PC_GAME_OPTIONS_CHANGED_TEXT);Active(D,1);Find(D,PC_OK_GAME_OKBUTTON);Remove(D);Concurrent(D);Remove(M);"
-        "Concurrent(M);Observe(M,25);All(D);Pos(D,-8,274,0,0);") && ok;
-    ok = ok && menu.VideoChangesTimer == 200.0;
-    puts(ok ? "0047e651_TEST PASS" : "0047e651_TEST FAIL");
-    return ok ? 0 : 1;
+    SetUp();
+    for (int c = 0; c < 64; ++c) {
+        g_noParameter = (c & 32) != 0; bool there = (c & 1) != 0; int room = c & 2 ? 1 : 0; g_button = (c & 4) != 0; g_text = (c & 8) != 0; g_state = c & 16 ? 1 : c & 8 ? 2 : 0; void** parts = NewMenu(room, 0xb4, there); Dirty(); Changed(g_menu); char want[600];
+        sprintf(want, "%s%s%s%sstate d; %s%s%sposition d; ", there ? "" : "create PC_DIALOG_GAME_OPTIONS_CHANGED; initialise d; yes d; no d; ", "find d; ", there ? g_text ? "value t; TEXT_GUI_OPTIONS_CHANGED_SUCCESSFULLY; " : "" : g_button ? "click o; " : "", "", g_state == 1 ? "" : "change d; find d; ", g_state != 1 && g_button ? "add o; observe o; " : "", g_state == 1 ? "" : "remove d; add d; remove m; add m; observe m; all d; ");
+        CHECK(strcmp(g_words, want) == 0 && Placed() && PartsAre(parts, room, !there) && AT(void*, g_menu, 0xb4) == &g_dialog && AT(long, g_menu, 0xb0) == 0x5a5a5a5a && AT(long, g_menu, 0xb8) == 0x5a5a5a5a);
+        double untouched; memset(&untouched, 0x5a, 8); double time = AT(double, g_menu, 0xc0); CHECK(g_state == 1 ? !memcmp(&time, &untouched, 8) : time == 1234.5);
+    }
+    puts("0047e651_TEST PASS");
+    return 0;
 }

@@ -290,6 +290,10 @@ public:
     long GetCurrentServerFrame() const { return CurrentServerFrame; }
 #endif
 public:
+#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_HASRENDERED
+    // Opt-in (row 0x00490927): FableWin.pdb + Ego_d.pdb ?HasRendered@CMainGameComponent@@QBE_NXZ, inline in Fable.exe (the row tests +0x161E2). No layout change.
+    bool HasRendered() const { return Rendered; }
+#endif
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
     const CFontBank& PeekMainFont()const{return *PCutSceneMainFont;}
 #endif

@@ -1,131 +1,70 @@
-// Behaviour test for 0x0047042A CSoundMap::TransferBinaryIn: the row's defines, includes and body verbatim over the shared
-// headers, run on zeroed images of the map and of a CMemoryDataInputStream whose chunk holds the whole record stream (the
-// inline bounds-checked Read never overflows the chunk). Doubles: CDataInputStream::ReadWithSrcChunkOverflow (must not be
-// reached) and CDefString::TransferBinaryIn (reads one table position).
+// Behaviour test for 0x0047042A CSoundMap::TransferBinaryIn, linked with the row's object: the count and the entries of the sound map (+0: hash, first sound, last sound) and those of the map of criteria
+// (+0x10: hash, a definition name that reads itself), each map sorted when it is marked as unsorted (+0x0d of the map). Read in place, and once more with a stream that never has enough in its piece.
 #include <stdio.h>
 #include <string.h>
-// ---- row body ----
-#pragma optimize("s", on)
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_CDEFSTRING_TRANSFER
-#define FABLE_RETAIL_CDATAINPUTSTREAM
-#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
-#define FABLE_RETAIL_CVECTORMAP_SORT
-#define FABLE_RETAIL_STLP_SORT_FASTCALL
-#define FABLE_RETAIL_CSOUNDMAP
-#define FABLE_RETAIL_ASSERT_DEAD_ARM
-#define FABLE_RETAIL_CARRAY_INDEX_ASSERT
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "stlport/fable_algorithm.h"
-#include "engine/CMemoryDataInputStream.h"
-#include "engine/CSoundMap.h"
-
-void CSoundMap::TransferBinaryIn(CMemoryDataInputStream& stream)
-{
-    unsigned long count = stream.ReadULONG();
-    SoundMap.resize(count, std::pair<unsigned long,CSoundPair>());
-    for (unsigned long i = 0; i < SoundMap.size(); ++i) {
-        SoundMap[i].first = stream.ReadULONG();
-        SoundMap[i].second.FirstSound = stream.ReadSLONG();
-        SoundMap[i].second.LastSound = stream.ReadSLONG();
-    }
-    SoundMap.Update();
-    count = stream.ReadULONG();
-    CriteriaMap.resize(count, std::pair<unsigned long,CDefString>());
-    for (unsigned long j = 0; j < CriteriaMap.size(); ++j) {
-        CriteriaMap[j].first = stream.ReadULONG();
-        CriteriaMap[j].second.TransferBinaryIn(stream);
-    }
-    CriteriaMap.Update();
-}
-
-
-// ---- doubles ----
-static int g_overflowReads = 0;
-void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) { ++g_overflowReads; }
-static int g_defStringReads = 0;
-void CDefString::TransferBinaryIn(CDataInputStream& stream) { ++g_defStringReads; *(long*)this = stream.ReadSLONG(); }
-// the release ASSERT's dead arm is still referenced at /Od (never reached: the arm sits behind `if (0)`)
-static int g_assertCalls = 0;
-bool __fastcall GFAssertFailed(const char*, const char*, const char*, unsigned long) { ++g_assertCalls; return false; }
-// the two STLport bodies the row's headers only declare (retail calls them out of line): a plain growth-and-fill
-// _M_fill_insert and an insertion sort behind the __fastcall std::sort
 #include <stdlib.h>
-namespace std {
-template<class _Tp,class _Alloc> void vector<_Tp,_Alloc>::_M_fill_insert(iterator position,size_type n,const _Tp& x)
-{
-    size_type before = size_type(position - this->_M_start), after = size_type(this->_M_finish - position);
-    _Tp* fresh = (_Tp*)malloc((before + n + after) * sizeof(_Tp));
-    memcpy(fresh, this->_M_start, before * sizeof(_Tp));
-    for (size_type i = 0; i < n; ++i)
-        memcpy(fresh + before + i, &x, sizeof(_Tp));
-    memcpy(fresh + before + n, position, after * sizeof(_Tp));
-    free(this->_M_start);
-    this->_M_start = fresh; this->_M_finish = fresh + before + n + after; this->_M_end_of_storage._M_data = this->_M_finish;
-}
-template<class _RandomAccessIter,class _Compare> void __fastcall sort(_RandomAccessIter first,_RandomAccessIter last,_Compare comp)
-{
-    for (_RandomAccessIter i = first; i != last; ++i)
-        for (_RandomAccessIter j = i; j != first && comp(*j, *(j - 1)); --j) {
-            unsigned char tmp[64];
-            memcpy(tmp, &*j, sizeof(*j)); memcpy(&*j, &*(j - 1), sizeof(*j)); memcpy(&*(j - 1), tmp, sizeof(*j));
-        }
-}
-}
 
-// ---- harness ----
-static int g_fail = 0;
-static void check(int ok, const char* what) { if (!ok) { printf("FAIL %s\n", what); g_fail = 1; } }
-struct SSoundRecord { unsigned long key; long first; long last; };       // std::pair<unsigned long,CSoundPair>
-struct SCriteriaRecord { unsigned long key; long tablePos; };            // std::pair<unsigned long,CDefString>
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
+
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+static char g_map[0x24], g_stream[0x40]; static long g_data[32]; static int g_taken; static char g_sounds[12 * 8], g_names[8 * 8];
+extern "C" void __fastcall ReadSplit(void* stream, int, void* to, long bytes) { Word(stream == g_stream && bytes == 4 ? "" : "read?; "); memcpy(to, g_data + g_taken++, 4); }
+#pragma comment(linker, "/alternatename:?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z=@ReadSplit@16")
+extern "C" void __fastcall ReadName(long* name, int, void* stream)                            // a name takes one word
+{
+    Word("name; "); if (stream != g_stream) Word("name?; "); long left = AT(long, g_stream, 0x14);
+    if (left >= 4) { memcpy(name, AT(char*, g_stream, 0xc), 4); Put(g_stream, 0xc, AT(char*, g_stream, 0xc) + 4); Put(g_stream, 0x14, left - 4); Put(g_stream, 4, AT(long, g_stream, 4) + 4); } else *name = g_data[g_taken++];
+}
+#pragma comment(linker, "/alternatename:?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z=@ReadName@12")
+extern "C" void __fastcall FillSounds(char** v, int, char* at, unsigned int n, const long* value) { Word(v == (char**)g_map && at == v[1] && !value[0] ? "sounds " : "sounds? "); Number(n); Word("; "); v[1] += 12 * n; }
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEXPAU?$pair@KVCSoundPair@@@2@IABU32@@Z=@FillSounds@20")
+extern "C" void __fastcall FillNames(char** v, int, char* at, unsigned int n, const long* value) { Word(v == (char**)(g_map + 0x10) && at == v[1] && !value[0] && value[1] == -1 ? "names " : "names? "); Number(n); Word("; "); v[1] += 8 * n; }
+#pragma comment(linker, "/alternatename:?_M_fill_insert@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXPAU?$pair@KVCDefString@@@2@IABU32@@Z=@FillNames@20")
+extern "C" char* __fastcall CutSounds(char** v, int, char* first, char*) { Word("cut; "); v[1] = first; return first; }
+#pragma comment(linker, "/alternatename:?erase@?$vector@U?$pair@KVCSoundPair@@@std@@V?$allocator@U?$pair@KVCSoundPair@@@std@@@2@@std@@QAEPAU?$pair@KVCSoundPair@@@2@PAU32@0@Z=@CutSounds@16")
+extern "C" char* __fastcall CutNames(char** v, int, char* first, char*) { Word("cut; "); v[1] = first; return first; }
+#pragma comment(linker, "/alternatename:?erase@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEPAU?$pair@KVCDefString@@@2@PAU32@0@Z=@CutNames@16")
+static void SortMap(int map, void* first, void* last) { char** v = (char**)(g_map + 16 * map); Word(first == v[0] && last == v[1] ? "sort " : "sort? "); Number(map); Word("; "); }
+class CSoundPair { long First, Last; }; class CDefString { long Index; };
+template <class K, class V> class CKeyPairCompareLess { char Ascending; };
+namespace std {
+template <class A, class B> struct pair { A first; B second; };
+template <class I, class C> void __fastcall sort(I, I, C);
+template <> void __fastcall sort(pair<unsigned long, CSoundPair>* first, pair<unsigned long, CSoundPair>* last, CKeyPairCompareLess<unsigned long, CSoundPair>) { SortMap(0, first, last); }
+template <> void __fastcall sort(pair<unsigned long, CDefString>* first, pair<unsigned long, CDefString>* last, CKeyPairCompareLess<unsigned long, CDefString>) { SortMap(1, first, last); }
+}
+extern "C" void __fastcall TransferIn(void* map, int, void* stream);
+#pragma comment(linker, "/alternatename:@TransferIn@12=?TransferBinaryIn@CSoundMap@@QAEXAAVCMemoryDataInputStream@@@Z")
+
 int main()
 {
-    // the stream: 3 sound records (keys out of order), 2 criteria records (keys out of order)
-    static const unsigned long data[] = {
-        3, 30, 300, 301, 10, 100, 101, 20, 200, 201,
-        2, 9, 77, 5, 55,
-        0xdeadbeef };
-    static unsigned char streamImage[sizeof(CMemoryDataInputStream)];
-    static unsigned char mapImage[sizeof(CSoundMap)];
-    memset(streamImage, 0, sizeof(streamImage)); memset(mapImage, 0, sizeof(mapImage));
-    *(const unsigned char**)(streamImage + 0x0c) = (const unsigned char*)data;      // CurrentSourcePtr
-    *(long*)(streamImage + 0x14) = 15 * 4;                                          // SourceChunkBytesRemaining
-    CMemoryDataInputStream& stream = *(CMemoryDataInputStream*)streamImage;
-    CSoundMap& map = *(CSoundMap*)mapImage;
-    check(sizeof(CSoundMap) == 0x20 && sizeof(SSoundRecord) == sizeof(std::pair<unsigned long,CSoundPair>) && sizeof(SCriteriaRecord) == sizeof(std::pair<unsigned long,CDefString>), "layouts");
-    mapImage[0x0d] = 1;            // SoundMap.Dirty: the loaded records are re-sorted
-    mapImage[0x1d] = 0;            // CriteriaMap.Dirty clear: left in stream order
-
-    map.TransferBinaryIn(stream);
-
-    const SSoundRecord* sounds = *(const SSoundRecord**)(mapImage + 0x00);
-    const SSoundRecord* soundsEnd = *(const SSoundRecord**)(mapImage + 0x04);
-    check(soundsEnd - sounds == 3, "three sound records");
-    check(sounds[0].key == 10 && sounds[0].first == 100 && sounds[0].last == 101, "sound record sorted first");
-    check(sounds[1].key == 20 && sounds[1].first == 200 && sounds[1].last == 201, "sound record sorted second");
-    check(sounds[2].key == 30 && sounds[2].first == 300 && sounds[2].last == 301, "sound record sorted third");
-    check(mapImage[0x0d] == 0, "SoundMap dirty flag cleared by the sort");
-    const SCriteriaRecord* criteria = *(const SCriteriaRecord**)(mapImage + 0x10);
-    const SCriteriaRecord* criteriaEnd = *(const SCriteriaRecord**)(mapImage + 0x14);
-    check(criteriaEnd - criteria == 2 && g_defStringReads == 2, "two criteria records, one def-string read each");
-    check(criteria[0].key == 9 && criteria[0].tablePos == 77 && criteria[1].key == 5 && criteria[1].tablePos == 55, "criteria records in stream order (map not dirty)");
-    check(*(long*)(streamImage + 0x04) == 15 * 4 && *(long*)(streamImage + 0x14) == 0, "whole stream consumed");
-    check(*(const unsigned char**)(streamImage + 0x0c) == (const unsigned char*)(data + 15) && g_overflowReads == 0, "source pointer advanced inside the chunk");
-
-    // a second load over the same map replaces the records (resize down) and sorts the dirty criteria map
-    static const unsigned long data2[] = { 1, 7, 70, 71, 2, 8, 80, 4, 40 };
-    memset(streamImage, 0, sizeof(streamImage));
-    *(const unsigned char**)(streamImage + 0x0c) = (const unsigned char*)data2;
-    *(long*)(streamImage + 0x14) = 9 * 4;
-    mapImage[0x1d] = 1;
-    map.TransferBinaryIn(stream);
-    sounds = *(const SSoundRecord**)(mapImage + 0x00); soundsEnd = *(const SSoundRecord**)(mapImage + 0x04);
-    criteria = *(const SCriteriaRecord**)(mapImage + 0x10); criteriaEnd = *(const SCriteriaRecord**)(mapImage + 0x14);
-    check(soundsEnd - sounds == 1 && sounds[0].key == 7 && sounds[0].first == 70 && sounds[0].last == 71, "second load: one sound record");
-    check(criteriaEnd - criteria == 2 && criteria[0].key == 4 && criteria[0].tablePos == 40 && criteria[1].key == 8 && criteria[1].tablePos == 80, "second load: criteria sorted");
-    check(mapImage[0x1d] == 0 && g_overflowReads == 0 && g_assertCalls == 0, "CriteriaMap dirty flag cleared");
-    if (!g_fail) printf("0047042a_TEST PASS\n");
-    return g_fail;
+    static const long data[16] = { 3, 1001, 5, 6, 1002, 7, 8, 1003, 9, 10, 2, 2001, 55, 2002, 56, -1 };
+    for (int run = 0; run < 24; ++run) {                                                                    // 0..3 in place, 4..7 never enough in the piece, 8..23 the piece ends after 0..15 words
+        int split = run >= 4 && run < 8, marked = run & 3, cut = run >= 8 ? run - 8 : -1;
+        memcpy(g_data, data, sizeof data); g_taken = 0; g_words[0] = 0; memset(g_map, 0x5a, sizeof g_map); memset(g_sounds, 0x5a, sizeof g_sounds); memset(g_names, 0x5a, sizeof g_names);
+        Put(g_map, 0, g_sounds); Put(g_map, 4, g_sounds); Put(g_map, 8, g_sounds + sizeof g_sounds); g_map[0xd] = marked & 1;
+        Put(g_map, 0x10, g_names); Put(g_map, 0x14, g_names + 8); Put(g_map, 0x18, g_names + sizeof g_names); g_map[0x1d] = marked >> 1;
+        memset(g_stream, 0x5a, sizeof g_stream); Put(g_stream, 4, 40L); Put(g_stream, 0xc, (char*)g_data); Put(g_stream, 0x14, cut >= 0 ? 4L * cut : split ? 3L : (long)sizeof data); if (cut >= 0) g_taken = cut;
+        Dirty(); TransferIn(g_map, 0, g_stream);
+        static const char* const want[4] = { "sounds 3; names 1; name; name; ", "sounds 3; sort 0; names 1; name; name; ", "sounds 3; names 1; name; name; sort 1; ", "sounds 3; sort 0; names 1; name; name; sort 1; " };
+        CHECK(strcmp(g_words, want[marked]) == 0);
+        CHECK(memcmp(g_sounds, data + 1, 36) == 0 && g_sounds[36] == 0x5a && AT(char*, g_map, 4) == g_sounds + 36);
+        CHECK(memcmp(g_names, data + 11, 16) == 0 && g_names[16] == 0x5a && AT(char*, g_map, 0x14) == g_names + 16 && !g_map[0xd] && !g_map[0x1d]);
+        if (cut >= 0) CHECK(g_taken == 15 && AT(long, g_stream, 4) == 40 + 4 * cut && AT(char*, g_stream, 0xc) == (char*)(g_data + cut) && AT(long, g_stream, 0x14) == 0);
+        else if (split) CHECK(g_taken == 15 && AT(long, g_stream, 4) == 40 && AT(char*, g_stream, 0xc) == (char*)g_data); else CHECK(!g_taken && AT(long, g_stream, 4) == 100 && AT(char*, g_stream, 0xc) == (char*)(g_data + 15) && AT(long, g_stream, 0x14) == 4);
+    }
+    static const long none[2] = { 0, 0 }; memcpy(g_data, none, 8); g_taken = 0; g_words[0] = 0; Put(g_map, 4, g_sounds); Put(g_map, 0x14, g_names); Put(g_stream, 0xc, (char*)g_data); Put(g_stream, 0x14, 8L);
+    Dirty(); TransferIn(g_map, 0, g_stream); CHECK(strcmp(g_words, "sounds 0; names 0; ") == 0);
+    static const long one[8] = { 1, 1001, 5, 6, 1, 2001, 55, -1 }; memcpy(g_data, one, sizeof one); memset(g_sounds, 0x5a, sizeof g_sounds); memset(g_names, 0x5a, sizeof g_names); g_words[0] = 0; Put(g_map, 4, g_sounds); Put(g_map, 0x14, g_names);
+    Put(g_stream, 0xc, (char*)g_data); Put(g_stream, 0x14, (long)sizeof one); Dirty(); TransferIn(g_map, 0, g_stream); CHECK(strcmp(g_words, "sounds 1; names 1; name; ") == 0 && !memcmp(g_sounds, one + 1, 12) && !memcmp(g_names, one + 5, 8) && AT(long, g_stream, 0x14) == 4);
+    puts("0047042a_TEST PASS");
+    return 0;
 }

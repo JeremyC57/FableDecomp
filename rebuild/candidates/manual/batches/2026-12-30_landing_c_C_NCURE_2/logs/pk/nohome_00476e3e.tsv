@@ -1,0 +1,10 @@
+??$ReadType@J@CDataInputStream@@QAEJXZ
+??0CEnvironmentThemeDef@@QAE@XZ
+??1CEnvironmentThemeDef@@UAE@XZ
+??A?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEAAVCEnvironmentThemeDef@@I@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadSLONG@CDataInputStream@@QAEJXZ
+?begin@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEPAVCEnvironmentThemeDef@@XZ
+?end@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEPAVCEnvironmentThemeDef@@XZ
+?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXI@Z
+?size@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QBEIXZ

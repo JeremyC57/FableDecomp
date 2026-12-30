@@ -1,0 +1,53 @@
+[step 0] 01:02:04 +0s
+[step 0b] 01:02:15 +11s
+[step 0e] 01:02:19 +15s
+header snapshot: 157 staged sources / tests (0 new); HDR_AS_HEAD 31 rows
+[step 1] 01:02:23 +19s
+include_gate: 157 changed path(s), 21 includer line(s) (0 not carried, 0 flags_differ); 21 src/compiled include(s) checked in 185 file(s)
+placeholder_gate: 172 staged files, 0 new placeholder identifiers
+[step 1e] 01:02:46 +42s
+header policy: 157 staged sources / tests, 0 gained warnings, 66 notes (HDR_GATE.txt)
+[step 1b] 01:02:46 +42s
+catalog edits 6
+oracle edits 0
+rows: 0; owners: 85
+[step 2] 01:02:47 +43s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 01:02:50 +46s
+strict headers: 85 rows, 31 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 85 owners, 0 the regrade refuses
+[step 3] 01:02:52 +48s
+table lines 28 to apply; 0 adds already in the table
+{'delete': 4, 'add': 24} misses 0
+multi-target before 19 after 19 new []
+self_symbols lines added 43 replaced (in-place rows) 42
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 765, now 765; widened or new 0
+respelt selves 51; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3b] 01:02:53 +49s
+# residual binders: 0
+[step 8] 01:02:59 +55s
+moves 12 expected 12
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step end] 01:03:15 +71s
+KIT_C_NCURE_2_PRECHECK_PASS (steps 1 to 4 only; the result of the whole pre-check is the last line)
+== steps 3d, 5, 4c, 4d, 6b, 6 and 7b
+steps 1 to 4: KIT_C_NCURE_2_PRECHECK_PASS
+3d:   ?g_NavigatorTypeHover@@3JA: 0 landed objects define or reference it, 0 not cleared
+step 5 ahead: rows 85, stops 0
+4c: CALLTARGETS C_NCURE_2: 2756 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+4d: ROWDATA C_NCURE_2: 85 rows read, 390 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+new-self definers (N4_TOOLS3): 68 landed objects outside the kit define 11 of the 55 new selves (orphan cache census)
+strong-definition pre-check: 85 row objects, 528 self hits compiled, 0 clashes, 3 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 11 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 62 new selves (0 homes define no copy, 0 anonymous-namespace), 5574 candidate objects read (420 landed compiled, 0 not compilable), 72 define the self: 35 identical pick-any copies, 0 T3 pick-any debt, 37 pre-existing outside copies 
+6b: outside copies that differ are listed
+6: 85 rows pass, 0 stop
+owner link: 85 new owner objects + 0 definers: rc=145 LNK2005/LNK1169 lines=2; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=10; LNK2005 symbols or definers gained 0
+7b:  OK
+PRE6 STOP C_NCURE_2 01:16:02

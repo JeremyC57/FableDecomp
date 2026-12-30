@@ -1,0 +1,10 @@
+stand-in 00476e3e -> 00476f4f ?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThem | home self ?resize@CArrayPair196@@QAEXIABUPair196@@@Z
+stand-in 004a0d90 -> 004a08d0 ?ClearRegisteredQuests@CWorld@@QAEXXZ | home self ?ClearRegisteredQuests@CWorld_RetailLayout@@QAEXXZ
+stand-in 004a0d90 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 004a3740 -> 006bd830 ?PauseMusic@CMusicManager@@QAEX_N@Z | home self ?CTCPhysicsNavigator_EnableNavigator@@YIXPAUCTCPhysicsNavigator@@HD@Z
+stand-in 004a3740 -> 006c6010 ?PlayerPutWeaponAway@CTCHeroOpinionDeedLog@@QAEXXZ | home self ?ClearDeed@CDeedOwner_006c6010@@QAEXXZ
+stand-in 004a3740 -> 006bd830 ?PauseMusic@CMusicManager@@QAEX_N@Z | home self ?CTCPhysicsNavigator_EnableNavigator@@YIXPAUCTCPhysicsNavigator@@HD@Z
+stand-in 004fe2a0 -> 004046b0 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCString | home self ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParser
+stand-in 005c3a95 -> 005c30d3 ?RefreshActiveWeaponData@CTCInventoryWeapons@@QBEXXZ | home self ?RefreshActiveWeaponData@CTCInventoryWeapons@@QAEXXZ
+stand-in 00a5b650 -> 009e9900 ??$__copy@PBEV?$back_insert_iterator@V?$CArray@E@@@std@@H@std@@YI?AV?$ | home self ??$__copy@PBEV?$back_insert_iterator@V?$vector@E@std@@@std@@H@std@@YI?
+CALLTARGETS C_NCURE_2: 2756 references, 0 BAD, 0 BAD VALUE, 9 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

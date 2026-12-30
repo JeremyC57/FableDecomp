@@ -1,0 +1,8 @@
+selection	2	2	same
+size	34	34	same
+value	0	0	same
+bytes	aceb8f1b17a015aad459361500102c7c17173ae3	aceb8f1b17a015aad459361500102c7c17173ae3	same
+relocs	2	2	same
+  reloc	+13	type 6	??_7?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUISystem@@6B@
+  reloc	+18	type 20	??0?$CCountedPointer@VCComponent@NUISystem@@@@QAE@ABV0@@Z
+IDENTICAL

@@ -1,0 +1,8 @@
+??$_Destroy@PAE@std@@YAXPAE0@Z
+??$__copy_ptrs@PAEPAE@std@@YAPAEPAE00ABU__true_type@0@@Z
+??$__destroy@PAEE@std@@YAXPAE00@Z
+??$__destroy_aux@PAE@std@@YAXPAE0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ

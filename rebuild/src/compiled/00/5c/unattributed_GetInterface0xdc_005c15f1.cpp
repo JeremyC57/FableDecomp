@@ -6,7 +6,7 @@
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
 //
-// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push esi ; mov esi,ecx ; push 0xdc ; lea ecx,[esi+0x20] ; call bitset::test ; test al,al ; je F ; lea eax,[ebp-4] ; add esi,0x44 ; push eax ; mov ecx,esi ; mov dword ptr [ebp-4],0xdc ; call CVectorMap::LowerBound ; mov esi,[esi+4] ; cmp eax,esi ; je E ; cmp dword ptr [eax],0xdc ; jle G ; E: mov eax,esi ; G: mov eax,[eax+4] ; mov ecx,[ebp+8] ; mov [ecx],eax ; mov al,1 ; jmp R ; F: xor al,al ; R: pop esi ; leave ; ret 4
+// Retail bytes:  push ebp ; mov ebp,esp ; push ecx ; push esi ; push edi ; mov esi,ecx ; mov edi,0xdc ; push edi ; lea ecx,[esi+0x20] ; call bitset::test ; test al,al ; je F ; lea eax,[ebp-4] ; add esi,0x44 ; push eax ; mov ecx,esi ; mov dword ptr [ebp-4],edi ; call CVectorMap::LowerBound ; mov esi,[esi+4] ; cmp eax,esi ; je E ; cmp dword ptr [eax],edi ; jle G ; E: mov eax,esi ; G: mov eax,[eax+4] ; mov ecx,[ebp+8] ; mov [ecx],eax ; mov al,1 ; jmp R ; F: xor al,al ; R: pop edi ; pop esi ; leave ; ret 4
 // Per-interface-type lookup on a thing's component table: the presence bitset at +0x20
 // (test @ 0x00410DE0) is consulted first, then the sorted vector map at +0x44 {first, last}
 // of {type, component} pairs is searched with LowerBound @ 0x004365B0 (key by address);
@@ -14,35 +14,16 @@
 // frame pointer and `leave` come from this TU's size mode, `#pragma optimize("s",on)`. The constant 0xdc is the interface type. One of 25 bodies.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
-#pragma optimize("s", on)
-
-#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+// Form: the member template of engine/CThing.h, explicitly instantiated, as the siblings 0x00485EEE, 0x00580FB8 and 0x0058104F; the key is CTCFish::StatGetInterfaceType().
+#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+#include "engine/CVectorMap.h"      // first: the called LowerBound 0x004365B0 is compiled as its owner is (/O2), not with this file's size flags
+#include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
-
-class CTCFish;
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-template<>
-inline bool CThing::PeekTC<const CTCFish>(const CTCFish** out) const
-{
-    if (UsingComponents.test(TCI_FISH)) {
-        ETCInterfaceType type = TCI_FISH;
-        const CInterfaceMap* map = &Components;   // named pointer: retail advances esi to the map once (`add esi`)
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        if (it == map->end() || TCI_FISH < it->first)
-            it = map->end();
-        *out = reinterpret_cast<const CTCFish*>(it->second);
-        return true;
-    }
-    return false;
-}
-
-namespace {
-// Fidelity: scaffolding, not retail. Take the address of the inline specialization
-// so VC7.1 emits the same pick-any linkage as the other CThing query instances.
-bool (CThing::*EmitPeekTC())(const CTCFish**) const
-{
-    return &CThing::PeekTC<const CTCFish>;
-}
-}
+#include "engine/CTCFish.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // the instance follows the mode at the end of the file: size code (`leave`)
+#endif
+template bool CThing::PeekTC<const CTCFish>(const CTCFish**) const;

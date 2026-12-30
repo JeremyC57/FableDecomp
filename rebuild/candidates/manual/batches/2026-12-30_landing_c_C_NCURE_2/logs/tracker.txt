@@ -1,0 +1,15 @@
+moves 12 expected 12
+
+MOVE	00455ff4	rtti_identified	->	agree_pdb	1	??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z
+MOVE	00456010	split_fixable	->	agree_pdb	1	??1CCreatureGenerationFamilyDef@@UAE@XZ
+MOVE	00485eee	agree_unverified	->	agree_pdb	1	??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z
+MOVE	004d7e90	agree_unverified	->	agree_pdb	1	??_GCTCOwnedEntity@@UAEPAXI@Z
+MOVE	004d96b7	agree_unverified	->	agree_pdb	1	??_GCTCFlourishTarget@@UAEPAXI@Z
+MOVE	00580fb8	agree_unverified	->	agree_pdb	1	??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+MOVE	0058104f	agree_unverified	->	agree_pdb	1	??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+MOVE	00742910	agree_unverified	->	agree_pdb	1	??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z
+MOVE	00742930	split_fixable	->	agree_pdb	1	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ
+MOVE	0079a4b0	agree_unverified	->	agree_pdb	1	??_GCTCShopKeeper@@UAEPAXI@Z
+MOVE	0079a4d0	split_fixable	->	agree_pdb	1	??1CTCShopKeeper@@UAE@XZ
+MOVE	0129cb44	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

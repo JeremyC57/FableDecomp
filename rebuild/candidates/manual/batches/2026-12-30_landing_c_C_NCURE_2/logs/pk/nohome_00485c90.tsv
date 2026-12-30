@@ -1,0 +1,10 @@
+??$ReferenceDestructor@VCStringParser@@@?A0xee63170c@@YAXAAVCStringParser@@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@1@PAU?$_List_node@VCStringParserCommentBoundaries@@@1@@Z
+??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??0?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEPAU?$_List_node@VCStringParserCommentBoundaries@@@2@IPBX@Z

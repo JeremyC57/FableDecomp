@@ -289,6 +289,10 @@ public:
     // caller: `push ebp ; lea ecx,[esi+18h] ; call 0x00490494`, 0x00439342). Declaration only: no layout change.
     void DrawPreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info);   // 0x00490494
 #endif
+#ifdef FABLE_RETAIL_CSUBTITLERENDERER_ISALLOWEDTOSETTEXT
+    // Opt-in (row 0x00490927): ?IsAllowedToSetText@CSubtitleRenderer@@QBE_N_N@Z, as under FABLE_RETAIL_TUTORIAL_GIVE_PASS29 below (never both). Declaration only.
+    bool IsAllowedToSetText(bool force) const;                           // 0x00490927
+#endif
 #ifdef FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
     // Retail opt-in (chunk 890, row 0x0056AD40 CTCBoastUI::Activate): FableWin.pdb ?IsInCutscene@CSubtitleRenderer@@QBE_NXZ
     // (0x0187F200; no Ego_r.pdb copy, inline in retail: Activate tests the CPlayerGui singleton's byte +0xF6 = SubtitleRenderer +0x18 +

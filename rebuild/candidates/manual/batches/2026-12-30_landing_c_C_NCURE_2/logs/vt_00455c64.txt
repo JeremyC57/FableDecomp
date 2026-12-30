@@ -1,0 +1,3 @@
+00455c64.obj ??_7CEnvironmentThemeDaySetDef@@6B@ retail 0123360c slots 25 OK notes 0
+  0 OK 00455c64 ??_ECEnvironmentThemeDaySetDef@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

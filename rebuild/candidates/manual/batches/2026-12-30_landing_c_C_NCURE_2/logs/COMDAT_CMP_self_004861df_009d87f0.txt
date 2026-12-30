@@ -1,0 +1,7 @@
+selection	2	2	same
+size	24	25	DIFF
+value	0	0	same
+bytes	a7b9ddf9fe6a6a5ddb24b76b00032dbb1711c923	f4f8caf4b68515e7107cfc8dac8fb53c505bf39f	DIFF
+relocs	1	1	DIFF
+  reloc	+10	type 20	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+DIFFERENT

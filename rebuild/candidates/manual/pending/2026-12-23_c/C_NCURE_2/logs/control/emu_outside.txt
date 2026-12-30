@@ -1,0 +1,207 @@
+ROW 00485eee 007eff80 sd/007eff80.obj
+00485eee  73/76  same  85 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z
+   mistakes found 8 of 9
+   not found: constant +e lea eax, [esp + 4]
+ROW 004861df 009d87f0 sd/009d87f0.obj
+004861df  25/24  same  48 runs  blocks home 1/1 copy 1/1    ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+   mistakes found 3 of 3
+ROW 00580fb8 00658020 sd/00658020.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0072c430 sd/0072c430.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0078ecd0 sd/0078ecd0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0079a620 sd/0079a620.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0079a6e0 sd/0079a6e0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0079d360 sd/0079d360.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 0079e5f0 sd/0079e5f0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a09b0 sd/007a09b0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a4090 sd/007a4090.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a4310 sd/007a4310.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a43a0 sd/007a43a0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a5460 sd/007a5460.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a54a0 sd/007a54a0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007a62d0 sd/007a62d0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c30e0 sd/007c30e0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c3e70 sd/007c3e70.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c4bd0 sd/007c4bd0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c53d0 sd/007c53d0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c5560 sd/007c5560.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c66b0 sd/007c66b0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c6760 sd/007c6760.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007c77d0 sd/007c77d0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 007cd390 sd/007cd390.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 00580fb8 008edff0 sd/008edff0.obj
+00580fb8  68/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z
+   mistakes found 8 of 11
+   not found: branch +25 je 0x2c
+   not found: constant +c lea eax, [esp + 4]
+   not found: constant +27 cmp dword ptr [eax], 0x6f
+ROW 0058104f 00664ba0 sd/00664ba0.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 00667d30 sd/00667d30.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 00733b70 sd/00733b70.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 007348c0 sd/007348c0.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 0077a180 sd/0077a180.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 00789ce0 sd/00789ce0.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 0078a690 sd/0078a690.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 0078b410 sd/0078b410.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 007c99f0 sd/007c99f0.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 00803540 sd/00803540.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+ROW 0058104f 00839940 sd/00839940.obj
+0058104f  69/75  same  86 runs  blocks home 7/7 copy 6/6    ??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z
+   mistakes found 9 of 11
+   not found: constant +d lea eax, [esp + 4]
+   not found: constant +28 cmp dword ptr [eax], 0x68
+END40

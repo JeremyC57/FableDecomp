@@ -1,6 +1,14 @@
 // 009ae390 CDefinitionManager::CompressDefinitionBlock
-// Flags:
+// Flags: /Gr
+// Copies: /Gr as in the units of the byte-vector members (0x00485B18, 0x00485B6C, 0x00485F3A): __copy_trivial 0x00405BA0 takes ecx / edx (YI).
 // Leaf: ?CompressDefinitionBlock@CDefinitionManager@@IAEXAAVCMemoryDataOutputStream@@AAV?$CArray@G@@K@Z
+// The byte vector's erase 0x00485B18, resize(n, x) 0x00486189 and resize(n) 0x004861DF: the shared texts, each in the size mode of its home (the
+// *_OWNER_* switches). The own function is speed code and expands both resize overloads.
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_WATER_BYTE_RESIZE_SPELLINGS_PASS29
+#define FABLE_RETAIL_WATER_BYTE_ERASE_OWNER_PASS29
+#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_VALUE_OWNER_PASS29
+#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_ONE_OWNER_PASS29
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CDEFSTRING_CTOR_SETSTRING
@@ -30,19 +38,6 @@
 #include "engine/CMemoryDataOutputStream.h"
 #include "engine/CCompressorZlib.h"
 
-// Inline-budget: the speed-built enclosing leaf expands both resize overloads.
-// The out-of-line copies at 00486189 and 004861DF use size code; the latter has a frame.
-#if defined(_MSC_VER)
-#pragma optimize("s",on)
-#endif
-template<> inline void std::vector<unsigned char>::resize(size_type n,const unsigned char& x) { if (n<size()) erase(begin()+n,end()); else insert(end(),n-size(),x); }
-#if defined(_MSC_VER)
-#pragma optimize("y",off)
-#endif
-template<> inline void std::vector<unsigned char>::resize(size_type n) { resize(n,value_type()); }
-#if defined(_MSC_VER)
-#pragma optimize("",on)
-#endif
 void CDefinitionManager::CompressDefinitionBlock(CMemoryDataOutputStream& uncompressed_buffer,
     CArray<unsigned short>& def_offsets, unsigned long first_compressed_def)
 {

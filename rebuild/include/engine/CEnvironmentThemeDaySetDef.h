@@ -25,7 +25,9 @@ class CPersistContext;
 class CEnvironmentThemeDaySetDef : public CParentDefClassBase {
 public:
     static CDefClassBase* FABLE_FASTCALL Alloc();
+#ifndef FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF_IMPLICIT_CTOR   // both PDBs mark the constructor compiler-generated: with the switch the class declares none, and VC7.1 writes it for Alloc
     CEnvironmentThemeDaySetDef();                                       // 0x00455C43
+#endif
     virtual void Transfer(CPersistContext&);                            // slot 18
     virtual void Copy(const CDefClassBase*);                            // slot 19
     virtual unsigned long GetSizeofClass();                             // slot 20
@@ -40,7 +42,7 @@ public:
     CRGBColour EditorColour;                                            // +0x64
     float FishWeightMult;                                               // +0x68
 };
-FABLE_STATIC_ASSERT(sizeof(CEnvironmentThemeDaySetDef) == 0x6c);
+FABLE_STATIC_ASSERT_AT(43, sizeof(CEnvironmentThemeDaySetDef) == 0x6c);
 #else // generated flattened layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -73,18 +75,18 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CEnvironmentThemeDaySetDef) == 0x6c);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, TimeTheme) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, SunTilt) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, SunRotate) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, SunHeight) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, MoonTilt) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, MoonRotate) == 0x58);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, MoonHeight) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, ColourLookupColumn) == 0x60);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, EditorColour) == 0x64);
-FABLE_STATIC_ASSERT(offsetof(CEnvironmentThemeDaySetDef, FishWeightMult) == 0x68);
+FABLE_STATIC_ASSERT_AT(76, sizeof(CEnvironmentThemeDaySetDef) == 0x6c);
+FABLE_STATIC_ASSERT_AT(77, offsetof(CEnvironmentThemeDaySetDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(78, offsetof(CEnvironmentThemeDaySetDef, TimeTheme) == 0x3c);
+FABLE_STATIC_ASSERT_AT(79, offsetof(CEnvironmentThemeDaySetDef, SunTilt) == 0x48);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CEnvironmentThemeDaySetDef, SunRotate) == 0x4c);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CEnvironmentThemeDaySetDef, SunHeight) == 0x50);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CEnvironmentThemeDaySetDef, MoonTilt) == 0x54);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CEnvironmentThemeDaySetDef, MoonRotate) == 0x58);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CEnvironmentThemeDaySetDef, MoonHeight) == 0x5c);
+FABLE_STATIC_ASSERT_AT(85, offsetof(CEnvironmentThemeDaySetDef, ColourLookupColumn) == 0x60);
+FABLE_STATIC_ASSERT_AT(86, offsetof(CEnvironmentThemeDaySetDef, EditorColour) == 0x64);
+FABLE_STATIC_ASSERT_AT(87, offsetof(CEnvironmentThemeDaySetDef, FishWeightMult) == 0x68);
 #endif // FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
 
 #endif // FABLE_ENGINE_CENVIRONMENTTHEMEDAYSETDEF_H

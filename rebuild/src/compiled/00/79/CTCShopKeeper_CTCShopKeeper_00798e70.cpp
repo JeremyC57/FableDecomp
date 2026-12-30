@@ -1,6 +1,6 @@
 // CTCShopKeeper::CTCShopKeeper(CThing&) -- constructor: thing-component base, empty customer and shop pointers, three empty previous-customer slots, cleared customer index / shop-occupancy state / graphic / opinion flag, then the customer list emptied
 // Leaf: ??0CTCShopKeeper@@QAE@AAVCThing@@@Z
-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+// Ported 2026-11-16 onto the shared engine/CTCBase.h: the class itself is engine/CTCShopKeeper.h;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCShopKeeper@@QAE@AAVCThing@@@Z).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00798E70, 213 bytes (+ int3 padding), `ret 4`.
 // Label correction: the catalog's "CEngineSubPrimitive2DClockSprite::Constructor" is propagated; the vtable stored is
@@ -16,83 +16,18 @@
 //   through the intelligent pointer's copy ctor (base ctor, vtable, `SetPItem(other.GetPItem())`), the temporary destroyed
 //   by the base dtor (no user dtor on CIntelligentPointer); the scalars are init-list members.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-#include "fable_compiler.h"
-class CCharString; enum ETCInterfaceType;
-extern "C" void __cdecl free(void* block);             // 0x00BFEA14
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-inline void* operator new(unsigned int, void* where) { return where; }
-
-class CThing;
-class CThingCreatureBase;
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // 0x004D6915 as in Fable.exe
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"                  // ~CBaseIntelligentPointer 0x00A01C10
-
-struct SCustomerAllocProxy {                           // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    CIntelligentPointer<CThingCreatureBase>* _M_data;
-    SCustomerAllocProxy(CIntelligentPointer<CThingCreatureBase>* data) : _M_data(data) { }
-};
-struct CCustomerVector {                               // vector<CIntelligentPointer<CThingCreatureBase>> (12 bytes)
-    CIntelligentPointer<CThingCreatureBase>* _M_start;
-    CIntelligentPointer<CThingCreatureBase>* _M_finish;
-    SCustomerAllocProxy                      _M_end_of_storage;
-    static FABLE_FORCEINLINE CIntelligentPointer<CThingCreatureBase>* uninitialized_fill_n(
-        CIntelligentPointer<CThingCreatureBase>* first, unsigned long n, const CIntelligentPointer<CThingCreatureBase>& value)
-    {
-        CIntelligentPointer<CThingCreatureBase>* cur = first;
-        for (; n > 0; --n, ++cur)
-            new (cur) CIntelligentPointer<CThingCreatureBase>(value);
-        return cur;
-    }
-    static void Destroy(CIntelligentPointer<CThingCreatureBase>* pointer) { pointer->~CIntelligentPointer<CThingCreatureBase>(); }
-    static void Destroy(CIntelligentPointer<CThingCreatureBase>* first, CIntelligentPointer<CThingCreatureBase>* last) { for (; first != last; ++first) Destroy(&*first); }
-    ~CCustomerVector() { Destroy(_M_start, _M_finish); if (_M_start != 0) free(_M_start); }
-    FABLE_FORCEINLINE explicit CCustomerVector(unsigned long n)
-        : _M_start(0), _M_finish(0), _M_end_of_storage(0)
-    {
-        _M_start = (CIntelligentPointer<CThingCreatureBase>*)malloc(n * sizeof(CIntelligentPointer<CThingCreatureBase>));
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-        _M_finish = uninitialized_fill_n(_M_start, n, CIntelligentPointer<CThingCreatureBase>());
-    }
-};
-
-#pragma pack(push, 2)
-class CEngineGraphic { public:                                // Ego_r.pdb: 14 bytes (2-byte packed)
-    unsigned long BankIndex;                           // +0x00
-    float         AnimStep;                            // +0x04
-    float         RenderSizeX;                         // +0x08
-    bool          AdditiveAlpha;                       // +0x0c
-    unsigned char Type;                                // +0x0d
-    CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
-};
-#pragma pack(pop)
-
-class CTCShopKeeper : public CTCBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual ETCInterfaceType GetInterfaceType() const;
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnInitialActivate();
-    virtual bool HasFrameUpdate() const;
-    virtual void FrameUpdate();
-    virtual void OnDie();
- public:                       // vtable 0x0126C154
-    CIntelligentPointer<CThingCreatureBase> Customer;  // +0x0c
-    CIntelligentPointer<CThing>             Shop;      // +0x14
-    CCustomerVector                         PreviousCustomers;   // +0x1c
-    long                                    CustomerIndex;       // +0x28
-    bool                                    OtherPeopleInShop;   // +0x2c
-    long                                    FrameLastCalcedOtherPeopleInShop;   // +0x30
-    CEngineGraphic                          Graphic;   // +0x34
-    bool                                    RepressedOpinions;   // +0x42
-    void EmptyCustomerList();                          // 0x00798E10
-    CTCShopKeeper(CThing& owner);
-};
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+#define FABLE_RETAIL_CTCSHOPKEEPER_CTOR_PASS23
+#define FABLE_RETAIL_CTCSHOPKEEPER_ACQUIRE
+#define FABLE_RETAIL_CTCSHOPKEEPER_REPRESSED_PASS33
+#define FABLE_RETAIL_CTCSHOPKEEPER_VSLOTS
+#define FABLE_RETAIL_CTCSHOPKEEPER_VSLOTS_REST
+#include "fable_string.h"
+#include "engine/CTCShopKeeper.h"
 
 CTCShopKeeper::CTCShopKeeper(CThing& owner)
     : CTCBase(owner), PreviousCustomers(3), CustomerIndex(0), OtherPeopleInShop(false), FrameLastCalcedOtherPeopleInShop(0),

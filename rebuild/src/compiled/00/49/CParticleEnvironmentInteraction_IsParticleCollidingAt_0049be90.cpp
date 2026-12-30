@@ -8,12 +8,12 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0049BE90, 808 bytes, `ret 18h`; CParticleEnvironmentInteraction vtable 0x0122ED8C slot 1.
 //   Name from both PDBs (Ego_r 0x004A6240, FableWin 0x01853B2B) and the base NParticleEngine::CAEnvironmentInteraction slot 1.
 // Callees: __ftol2 0x00BFEA70 (x2); CThingSearchTools::GetAllThingsInRoughArea<const CThing, vector<const CThing*>,
-//   CThingFilter_HasPhysicsMesh> 0x0049C490 (instantiated in this TU, body visible: FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY);
+//   CThingFilter_HasPhysicsMesh> 0x0049C490 (instantiated in this TU, body visible: FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA / _ROUGHAREA_EGOD);
 //   CTCPhysicsBase::GetPhysicsMeshObject 0x006B0850; CPhysicsMeshObject::GetPointIntersectionFromTo 0x00A12450;
 //   ~CPhysicsMeshObject 0x00A127D0; free 0x00BFEA14 (vector storage); CWorld::PeekWorldMap (virtual slot 13, +0x34, x3);
 //   CWorldMap::GetGroundSizeZAt 0x0063A300 (x2); CWorldMap::GetGroundFaceNormalAt 0x0063AB10. Data: CMainGameComponent::
 //   PMainGameComponent 0x013B86A0 (+0x24 world, +0x20 search tools), 0.0f 0x0122DEDC.
-// Layout: CParticleEnvironmentInteraction has no engine header: Ego_r.pdb CWorld* PWorld +4 over the shared base header.
+// Layout: engine/CParticleEnvironmentInteraction.h (Ego_r.pdb CWorld* PWorld +4 over the shared base header).
 // Shape: the ground cases are two separate ifs, each storing hitPos field by field, fetching the face normal and returning (VC7.1
 //   tail-merges the second into the first, and the doubled hitNormal use is what puts hitPos/hitNormal in edi/ebp for the whole
 //   world path); the mesh hit is tested with nested ifs (no named bool: the call's result is spilled to a frame byte).
@@ -30,7 +30,17 @@
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE (noinline in fable_containers.h) -- the search 0x0049C490 calls
+//   _M_insert_overflow 0x0049C370 (0x0049C61F); without it the copy is 729 bytes and differs at 2.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
@@ -56,17 +66,9 @@ class CTCMapwho;
 #include "engine/CThingSearchTools.h"
 #include "engine/CAEnvironmentInteraction.h"
 
-class CThingFilter_HasPhysicsMesh {
-public:
-    CThingFilter_HasPhysicsMesh() { }
-    bool operator()(const CThing& thing) const;             // 0x006A6F50
-};
+#include "engine/CThingFilter_HasPhysicsMesh.h"
 
-class CParticleEnvironmentInteraction : public NParticleEngine::CAEnvironmentInteraction {
-public:
-    CWorld* PWorld;                                         // +0x04
-    virtual bool IsParticleCollidingAt(const C3DVector& pos, const C3DVector& velocity, const bool checkMeshes, C3DVector& hitPos, C3DVector& hitNormal, bool& hitGround) const;
-};
+#include "engine/CParticleEnvironmentInteraction.h"
 
 bool CParticleEnvironmentInteraction::IsParticleCollidingAt(const C3DVector& pos, const C3DVector& velocity, const bool checkMeshes, C3DVector& hitPos, C3DVector& hitNormal, bool& hitGround) const
 {

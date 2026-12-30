@@ -13,9 +13,17 @@
 //   (FableWin.pdb) is the inline Bind2 of two references (the empty negated filter in the dead byte at esp+0xf). The 2D centre is a
 //   named C2DVector (FableWin ??0C2DVector@@QAE@ABVC3DVector@@@Z, inline): GetPos and its X/Y loads come first, the creature is re-read
 //   for the filter, and the float box (FableWin ??0C2DBoxF@@QAE@ABVC2DVector@@M@Z, inline) is built among the argument pushes. The
-//   rough-area body is visible in this TU (FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY, noinline; retail compiles 0x00969FB0 right
+//   rough-area body is visible in this TU (the switch set _ORIGINAL_ROUGHAREA to _TYPEDLOCAL below; retail compiles 0x00969FB0 right
 //   after this function), so VC7.1 knows the result vector is not captured: its start stays in ebx and the zero in edi across the
 //   later calls. The random index is the inline GFRandom (Ego_r.pdb ?GFRandom@@YIKKPAK@Z, landed 0x009104D0 model).
+// Inline-budget: __declspec(noinline) through FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE -- push_back in the rough-area search; the home 0x00969FB0 (call 0x00436AC0) calls the grow function, without the switch VC7.1 expands it there (757 bytes; malloc / memmove / free in the copy). The row itself does not change.
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_STLP_REMOVE_COPY_IF
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -34,7 +42,6 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
 #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
@@ -77,24 +84,7 @@ public:
     bool operator()(const CThing& thing) const;                    // 0x006A8930 (Ego_r.pdb 0x005A48A0)
     CThing* Sleeper;
 };
-class CThingFilter_IsOccupiableOccupied {
-public:
-    typedef CThing argument_type;
-    typedef bool result_type;
-    CThingFilter_IsOccupiableOccupied() { }
-    bool operator()(const CThing& thing) const;                    // 0x006A8A30 (Ego_r.pdb 0x005A49E0)
-};
-
-namespace std {
-template <class _Predicate> class unary_negate {                    // STLport: the predicate held by value
-protected:
-    _Predicate _M_pred;
-public:
-    explicit unary_negate(const _Predicate& x) : _M_pred(x) { }
-    bool operator()(const typename _Predicate::argument_type& x) const { return !_M_pred(x); }
-};
-template <class _Predicate> inline unary_negate<_Predicate> not1(const _Predicate& pred) { return unary_negate<_Predicate>(pred); }
-}
+#include "engine/CThingFirePointFilters.h"
 
 bool CAIStateGroup_SleepOnFloor::IsRunnable()
 {

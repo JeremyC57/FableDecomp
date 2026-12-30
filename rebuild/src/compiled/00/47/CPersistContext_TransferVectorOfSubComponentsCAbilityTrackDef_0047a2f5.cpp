@@ -16,7 +16,6 @@
 //   CAbilityTrackDef::CAbilityTrackDef() 0x0047A3EA, std::vector<CAbilityTrackDef>::resize(unsigned int, const CAbilityTrackDef&) 0x0047A407, CAbilityTrackDef::~CAbilityTrackDef() 0x00478722, the element's virtual Transfer(CPersistContext&) (CDefClassBase slot 18, +0x48).
 // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CAbilityTrackDef
 //   (engine/CAbilityTrackDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -32,5 +31,10 @@
 #include "stlport/fable_containers.h"
 #include "engine/CAbilityTrackDef.h"
 #include "engine/CPersistContext.h"
+
+// The range erase 0x0047A452 is a function of its own in Fable.exe (size mode with an ebp frame); only resize 0x0047A407 calls it: declared, no copy here.
+namespace std {
+template<> vector<CAbilityTrackDef>::iterator vector<CAbilityTrackDef>::erase(iterator first, iterator last);
+}
 
 template void CPersistContext::TransferVectorOfSubComponents<CAbilityTrackDef>(std::vector<CAbilityTrackDef>& value);

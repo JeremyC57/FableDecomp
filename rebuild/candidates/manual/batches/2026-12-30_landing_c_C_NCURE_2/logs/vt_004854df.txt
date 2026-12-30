@@ -1,0 +1,5 @@
+004854df.obj ??_7?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUISystem@@6B@ retail 01236794 slots 1 OK notes 0
+  0 OK 00485524 ??_E?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUISystem@@UAEPAXI@Z ??_G bytes EQ (43)
+004854df.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+  0 OK 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK

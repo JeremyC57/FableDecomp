@@ -14,7 +14,9 @@ class CPersistContext;
 class CSpecialAbilitiesBurntEffectDef : public CParentDefClassBase {
 public:
     static CDefClassBase* FABLE_FASTCALL Alloc();
+#ifndef FABLE_RETAIL_CSPECIALABILITIESBURNTEFFECTDEF_IMPLICIT_CTOR   // both PDBs mark the constructor compiler-generated: with the switch the class declares none, and VC7.1 writes it for Alloc
     CSpecialAbilitiesBurntEffectDef();                                    // 0x00457E3A
+#endif
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();

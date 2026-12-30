@@ -10,6 +10,12 @@
 //   searches; each search binds a fresh IsOfType(type) + OverlappingSphere(origin, radius) pair (origin is re-read after the first
 //   call; the type word is homed in the dead `things` argument slot). The type words 3 and 5 are retail's immediates
 //   (0x008777C6 / 0x0087780F); no named enumerator for them is in the shared headers.
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_STANDARDTHINGS
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_WORLD

@@ -24,26 +24,14 @@ public:
 #pragma pack(pop)
 
 #include "engine/CArray.h"
+#ifdef _MSC_VER
+namespace std { template<> void vector<unsigned char>::resize(size_type, const unsigned char&); }   // called at 0x00486189 (size code), declared only
+#endif
 
-
-class CACompressor {
-public:
-    virtual ~CACompressor();
-    virtual void SetQuality(float quality);
-    virtual void CompressAsImage(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize,
-                                 long width, long height, long bpp, CCompressionInfo& info);
-    virtual void Decompress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize,
-                            CCompressionInfo& info);
-    virtual void v04();
-    virtual void Compress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize,
-                          CCompressionInfo& info);           // slot 5 (+0x14)
-};
-
-class CCompressorZlib : public CACompressor {
-public:
-    long Compress(const void* data, long count, long elementSize, CArray<unsigned char>& output);
-    using CACompressor::Compress;
-};
+#define FABLE_RETAIL_CACOMPRESSOR
+#define FABLE_RETAIL_CCOMPRESSORZLIB
+#define FABLE_RETAIL_CCOMPRESSORZLIB_COMPRESS_ELEMENTS
+#include "engine/CCompressorZlib.h"
 
 long CCompressorZlib::Compress(const void* data, long count, long elementSize, CArray<unsigned char>& output)
 {
@@ -56,3 +44,6 @@ long CCompressorZlib::Compress(const void* data, long count, long elementSize, C
     output.resize(info.CompressedSize);
     return info.CompressedSize;
 }
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size, as the home of resize(n) 0x004861DF
+#endif

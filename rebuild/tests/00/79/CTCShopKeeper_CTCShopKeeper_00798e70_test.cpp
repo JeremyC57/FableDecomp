@@ -1,142 +1,90 @@
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __stdcall
-#define __cdecl
-#define __forceinline inline
-#define __declspec(x)
-#endif
-// Behaviour test: the model and logic below are a copy of the src/ file; the callees are test doubles.
-#include <new>
-#include <cstdlib>
-#define malloc TestMalloc   // route the model's malloc() into the test double
-// CTCShopKeeper::CTCShopKeeper(CThing*) -- constructor: thing-component base, empty customer and shop pointers, three empty previous-customer slots, cleared customer index / shop-occupancy state / graphic / opinion flag, then the customer list emptied
-// Leaf: ??0CTCShopKeeper
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00798E70, 211 bytes (+ int3 padding), `ret 4`.
-// Label correction: the catalog's "CEngineSubPrimitive2DClockSprite::Constructor" is propagated; the vtable stored is
-//   0x0126C154 = CTCShopKeeper (rtti-vtables.tsv), and 0x00798E10 is CTCShopKeeper::EmptyCustomerList.
-// Callees: CTCBase::CTCBase(CThing*) 0x00686800, CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10 / GetPItem
-//   0x00A01B50 / SetPItem 0x00A01B90 / ~CBaseIntelligentPointer 0x00A01C10, malloc 0x00BFEA0E, EmptyCustomerList 0x00798E10.
-//   Vtables: CIntelligentPointer<CThingCreatureBase> 0x0123E7D8, CIntelligentPointer<CThing> 0x01238C6C.
-// Layout (retail; Ego_r.pdb with the 12-byte retail vector): Customer +0xc, Shop +0x14, PreviousCustomers +0x1c,
-//   CustomerIndex +0x28, OtherPeopleInShop +0x2c, FrameLastCalcedOtherPeopleInShop +0x30, Graphic +0x34 (CEngineGraphic,
-//   14 bytes, 2-byte packed), RepressedOpinions +0x42 (0x44 bytes).
-// Shape: PreviousCustomers is the STLport `explicit vector(3)`: _Vector_base zeroes with an _STLP_alloc_proxy end pointer
-//   (the `push 18h` between them), the allocation, then uninitialized_fill_n of a T() temporary (built after the allocation)
-//   through the intelligent pointer's copy ctor (base ctor, vtable, `SetPItem(other.GetPItem())`), the temporary destroyed
-//   by the base dtor (no user dtor on CIntelligentPointer); the scalars are init-list members.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-// (placement new from <new>)
+// Behaviour test for 0x00798E70 the constructor of CTCShopKeeper: the component base with the thing, the two pointers (+0x0c, +0x14), a customer list of three empty pointers, the rest zero, then the list is emptied, linked with the row's object.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
-class CThing;
-class CThingCreatureBase;
-
-class CTCBase { public:                                       // 0x0c bytes: vptr, ParentThing, ToBeRemoved, IsInGlobalUpdateTCs
-    virtual void v00() {}
-    CThing* ParentThing;                               // +0x04
-    bool    ToBeRemoved;                               // +0x08
-    bool    IsInGlobalUpdateTCs;                       // +0x09
-    CTCBase(CThing* owner);                            // 0x00686800
-};
-
-struct CBaseIntelligentPointer {
-    virtual void v00() {}
-    CThing* PItem;                                     // +0x04
-    CBaseIntelligentPointer();                         // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                        // 0x00A01C10
-    CThing* GetPItem() const;                          // 0x00A01B50
-    void SetPItem(CThing* item);                       // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00() {}
-    CIntelligentPointer() { }
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
-};
-
-struct SCustomerAllocProxy {                           // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    CIntelligentPointer<CThingCreatureBase>* _M_data;
-    SCustomerAllocProxy(CIntelligentPointer<CThingCreatureBase>* data) : _M_data(data) { }
-};
-struct CCustomerVector {                               // vector<CIntelligentPointer<CThingCreatureBase>> (12 bytes)
-    CIntelligentPointer<CThingCreatureBase>* _M_start;
-    CIntelligentPointer<CThingCreatureBase>* _M_finish;
-    SCustomerAllocProxy                      _M_end_of_storage;
-    static FABLE_FORCEINLINE CIntelligentPointer<CThingCreatureBase>* uninitialized_fill_n(
-        CIntelligentPointer<CThingCreatureBase>* first, unsigned long n, const CIntelligentPointer<CThingCreatureBase>& value)
-    {
-        CIntelligentPointer<CThingCreatureBase>* cur = first;
-        for (; n > 0; --n, ++cur)
-            new (cur) CIntelligentPointer<CThingCreatureBase>(value);
-        return cur;
-    }
-    FABLE_FORCEINLINE explicit CCustomerVector(unsigned long n)
-        : _M_start(0), _M_finish(0), _M_end_of_storage(0)
-    {
-        _M_start = (CIntelligentPointer<CThingCreatureBase>*)malloc(n * sizeof(CIntelligentPointer<CThingCreatureBase>));
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + n;
-        _M_finish = uninitialized_fill_n(_M_start, n, CIntelligentPointer<CThingCreatureBase>());
-    }
-};
-
-#pragma pack(push, 2)
-class CEngineGraphic { public:                                // Ego_r.pdb: 14 bytes (2-byte packed)
-    unsigned long BankIndex;                           // +0x00
-    float         AnimStep;                            // +0x04
-    float         RenderSizeX;                         // +0x08
-    bool          AdditiveAlpha;                       // +0x0c
-    unsigned char Type;                                // +0x0d
-    CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
-};
-#pragma pack(pop)
-
-class CTCShopKeeper : public CTCBase { public:                       // vtable 0x0126C154
-    CIntelligentPointer<CThingCreatureBase> Customer;  // +0x0c
-    CIntelligentPointer<CThing>             Shop;      // +0x14
-    CCustomerVector                         PreviousCustomers;   // +0x1c
-    long                                    CustomerIndex;       // +0x28
-    bool                                    OtherPeopleInShop;   // +0x2c
-    long                                    FrameLastCalcedOtherPeopleInShop;   // +0x30
-    CEngineGraphic                          Graphic;   // +0x34
-    bool                                    RepressedOpinions;   // +0x42
-    virtual void v00() {}
-    void EmptyCustomerList();                          // 0x00798E10
-    CTCShopKeeper(CThing* owner);
-};
-
-CTCShopKeeper::CTCShopKeeper(CThing* owner)
-    : CTCBase(owner), PreviousCustomers(3), CustomerIndex(0), OtherPeopleInShop(false), FrameLastCalcedOtherPeopleInShop(0),
-      RepressedOpinions(false)
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+extern "C" void UnusedSlot() { printf("FAIL: a slot was called that the function does not use\n"); exit(3); }   // the other entries of the class tables
+#pragma comment(linker, "/alternatename:?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GlobalUpdate@CTCBase@@UAEX_N@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsCopyable@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsDriver@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsComponentSerialisable@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetClassTypeName@CTCShopKeeper@@UBE?AVCCharString@@XZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?GetInterfaceType@CTCShopKeeper@@UBE?AW4ETCInterfaceType@@XZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsSerialisableForHeroState@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsSerialiseCreatable@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?IsFreeForDeletion@CTCBase@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Validate@CTCBase@@UBE_NAAVCCharString@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnSetInLimbo@CTCBase@@UAEX_N@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnLevelUnload@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnKill@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnDie@CTCShopKeeper@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?Copy@CTCBase@@UAEXABV1@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?BulletTimeFrameUpdate@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?FrameUpdate@CTCShopKeeper@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?HasFrameUpdate@CTCShopKeeper@@UBE_NXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?RenderUpdate@CTCBase@@UAEXM@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnInitialActivate@CTCShopKeeper@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?InitialActivate@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnCreate@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnRemove@CTCBase@@UAEXXZ=_UnusedSlot")
+#pragma comment(linker, "/alternatename:?OnSerialise@CTCBase@@MAEXAAVCPersistContext@@_N@Z=_UnusedSlot")
+#pragma comment(linker, "/alternatename:??1CTCBase@@UAE@XZ=_UnusedSlot")
+static int g_sink = 0, g_turn = 0;
+static void Dirty() { char room[6000]; memset(room, ++g_turn % 3 ? 0xa5 : 0x5a, sizeof room); g_sink += room[g_sink & 7]; }      // the stack below holds a pattern, another one each time, so that a missing start value is seen
+static char g_object[0x60]; static char g_thing[4];
+static bool Untouched(int from, int to) { for (int at = from; at < to; ++at) if (g_object[at] != 0x5a) return false; return true; }
+static char g_list[0x18]; static void* g_made;
+extern "C" void* __fastcall MakePointer(void* self)
 {
-    EmptyCustomerList();
+    char* at = (char*)self; if (at >= g_list && at < g_list + sizeof g_list) { Word("customer "); Number(at - g_list); }
+    else if (at >= g_object && at < g_object + sizeof g_object) { Word("pointer +"); Number(at - g_object); } else { Word("model"); g_made = self; }
+    Word("; "); Put(self, 0, (void*)0x11111111); return self;
 }
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+extern "C" void* __fastcall MakeBase(void* self, int, void* thing) { Word(self == g_object && thing == (void*)g_thing ? "base; " : "base?; "); Put(self, 0, (void*)0x22222222); return self; }
+#pragma comment(linker, "/alternatename:??0CTCBase@@QAE@AAVCThing@@@Z=@MakeBase@12")
+static bool g_testing = false; static char g_pool[65536]; static unsigned int g_poolAt = 0;                                // the runtime library asks for memory too, before the test begins
+static void* FromPool(unsigned int n) { void* p = g_pool + g_poolAt; g_poolAt += (n + 15) & ~15; if (g_poolAt > sizeof g_pool) exit(4); return p; }
+extern "C" void* __cdecl malloc(unsigned int n) { if (!g_testing) return FromPool(n); Word("memory "); Number(n); Word("; "); return g_list; }
+extern "C" const void* g_class[];
+#pragma comment(linker, "/alternatename:_g_class=??_7CTCShopKeeper@@6B@")
+extern "C" const void* g_pointer[];
+#pragma comment(linker, "/alternatename:_g_pointer=??_7?$CIntelligentPointer@VCThing@@@@6B@")
+extern "C" const void* g_creature[];
+#pragma comment(linker, "/alternatename:_g_creature=??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@")
+extern "C" void* __fastcall ItemOf(const void* self) { Word(self == g_made && AT(const void*, self, 0) == (const void*)g_creature ? "item of model; " : "item of?; "); return g_thing + 1; }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@ItemOf@4")
+extern "C" void __fastcall SetItem(void* self, int, void* item) { Word(item == g_thing + 1 ? "set " : "set? "); Number((char*)self - g_list); Word("; "); }
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetItem@12")
+extern "C" void __fastcall DropPointer(void* self) { Word(self == g_made ? "drop model; " : "drop?; "); }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@DropPointer@4")
+extern "C" void __fastcall EmptyList(void* self) { Word(self == g_object && AT(long, self, 0x28) == 0 && g_object[0x42] == 0 ? "empty list; " : "empty list?; "); }
+#pragma comment(linker, "/alternatename:?EmptyCustomerList@CTCShopKeeper@@QAEXXZ=@EmptyList@4")
+extern "C" void* __fastcall Make(void* self, int, void* thing);
+#pragma comment(linker, "/alternatename:@Make@12=??0CTCShopKeeper@@QAE@AAVCThing@@@Z")
 
-// ---- test doubles and driver ----
-static double g_heap[16]; static int g_mallocs = 0; static unsigned int g_size = 0;
-extern "C" void* __cdecl TestMalloc(unsigned int size) { ++g_mallocs; g_size = size; return g_heap; }
-CTCBase::CTCBase(CThing* owner) : ParentThing(owner), ToBeRemoved(false), IsInGlobalUpdateTCs(false) { }
-static int g_baseCtors = 0, g_baseDtors = 0, g_sets = 0, g_emptied = 0;
-CBaseIntelligentPointer::CBaseIntelligentPointer() : PItem(0) { ++g_baseCtors; }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { ++g_baseDtors; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return PItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { PItem = item; ++g_sets; }
-void CTCShopKeeper::EmptyCustomerList() { ++g_emptied; CustomerIndex = 99; }
 int main()
 {
-    CThing* owner = reinterpret_cast<CThing*>(&g_sets);
-    CTCShopKeeper* s = new CTCShopKeeper(owner);
-    // bases: Customer, Shop, the fill temporary and three copies; the temporary destroyed; three SetPItem copies
-    bool ok = s->ParentThing == owner && g_baseCtors == 6 && g_baseDtors == 1 && g_sets == 3 && g_mallocs == 1
-        && g_size == 3 * sizeof(CIntelligentPointer<CThingCreatureBase>)
-        && s->PreviousCustomers._M_finish == s->PreviousCustomers._M_start + 3 && s->PreviousCustomers._M_end_of_storage._M_data == s->PreviousCustomers._M_start + 3
-        && s->PreviousCustomers._M_start[1].PItem == 0 && s->Customer.PItem == 0 && s->Shop.PItem == 0
-        && s->OtherPeopleInShop == false && s->FrameLastCalcedOtherPeopleInShop == 0 && s->Graphic.BankIndex == 0
-        && s->Graphic.AnimStep == 0.0f && s->Graphic.Type == 0 && s->RepressedOpinions == false
-        && g_emptied == 1 && s->CustomerIndex == 99;
-    if (!ok) { std::printf("00798e70_TEST FAIL\n"); return 1; }
-    std::printf("00798e70_TEST PASS\n");
+    memset(g_object, 0x5a, sizeof g_object); Dirty();
+    memset(g_list, 0x5a, sizeof g_list); g_testing = true;
+    CHECK(Make(g_object, 0, g_thing) == (void*)g_object); g_testing = false;
+    CHECK(strcmp(g_words, "base; pointer +12; pointer +20; memory 24; model; customer 0; item of model; set 0; customer 8; item of model; set 8; customer 16; item of model; set 16; drop model; empty list; ") == 0);
+    CHECK(AT(const void*, g_object, 0) == (const void*)g_class && AT(const void*, g_object, 0xc) == (const void*)g_creature && AT(const void*, g_object, 0x14) == (const void*)g_pointer);
+    for (int i = 0; i < 3; ++i) CHECK(AT(const void*, g_list, 8 * i) == (const void*)g_creature && AT(long, g_list, 8 * i + 4) == 0x5a5a5a5a);
+    CHECK(AT(char*, g_object, 0x1c) == g_list && AT(char*, g_object, 0x20) == g_list + 24 && AT(char*, g_object, 0x24) == g_list + 24);
+    CHECK(AT(long, g_object, 0x28) == 0 && g_object[0x2c] == 0 && AT(long, g_object, 0x30) == 0 && AT(long, g_object, 0x34) == 0 && AT(long, g_object, 0x38) == 0 && AT(long, g_object, 0x3c) == 0);
+    CHECK(g_object[0x40] == 0 && g_object[0x41] == 0 && g_object[0x42] == 0);
+    CHECK(Untouched(4, 0xc) && Untouched(0x10, 0x14) && Untouched(0x18, 0x1c) && Untouched(0x2d, 0x30) && Untouched(0x43, 0x60));
+    puts("00798e70_TEST PASS");
     return 0;
 }

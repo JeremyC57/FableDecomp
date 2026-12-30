@@ -1,14 +1,5 @@
-struct CModeThunderLightningStorm {
-    void* vftable;
-};
-
-void __fastcall CModeThunderLightningStorm_dtor(CModeThunderLightningStorm* mode);
-void operator delete(void*);
-
-void* __fastcall CModeThunderLightningStorm_scalar_deleting_destructor(CModeThunderLightningStorm* mode, int edx_unused, unsigned int flags)
-{
-    CModeThunderLightningStorm_dtor(mode);
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeThunderLightningStorm::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00742910.
+// Unit: thin row of 0x00740640: that file writes the class table and with it this function.
+#include "../src/compiled/00/74/NCreatureModeCModeThunderLightningStorm_CModeThunderLightningStorm_00740640.cpp"

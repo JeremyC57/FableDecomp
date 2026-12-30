@@ -10,7 +10,6 @@
 // Shape: the compiler-generated destructor (no vptr store of its own, family K050 as 0x00F26DF0): members in reverse order, then the
 //   CDefPointeeBase vptr 0x01230BA0 and `jmp ~CResource`; the tree destructors stay calls (TREE_CTOR_DTOR_OUTOFLINE / TREE_CLEAR_OUTOFLINE,
 //   as the 0x004E81E4 row).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -19,7 +18,12 @@
 #define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
 #include "stlport/fable_map.h"
+#include "engine/CDefPointeeBase.h"          // read before the size pragma: ??_GCDefPointeeBase 0x0042D9A0 is speed code
+#pragma optimize("s", on)
 #include "engine/CHeroExperienceDef.h"
+#ifdef _MSC_VER
+namespace std { template<> vector<CAttackHistoryCombo>::~vector(); }   // called at 0x004E81C1
+#endif
 
 namespace {
 // Fidelity: scaffolding, not retail: the shared header declares no destructor, so the destructor is the compiler-generated one (retail

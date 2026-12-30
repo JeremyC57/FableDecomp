@@ -85,6 +85,14 @@ protected:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifdef FABLE_RETAIL_CTCSHOPKEEPER_VSLOTS_REST
+    // Opt-in (row 0x00798E70): the other overrides of the FableWin.pdb class record, declarations only.
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void FrameUpdate();
+    virtual void OnDie();
+#endif
     virtual bool HasFrameUpdate() const;  // slot 8, 0x00799D70
 public:
 #endif

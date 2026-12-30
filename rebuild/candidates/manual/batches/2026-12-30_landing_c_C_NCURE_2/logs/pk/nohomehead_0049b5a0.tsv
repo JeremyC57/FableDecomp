@@ -1,0 +1,15 @@
+??$_Construct@VCTexture@@V1@@std@@YAXPAVCTexture@@ABV1@@Z
+??$_Copy_Construct@VCTexture@@V1@@std@@YAXPAVCTexture@@ABV1@@Z
+??$_Destroy@PAVCTexture@@@std@@YAXPAVCTexture@@0@Z
+??$_Destroy@VCTexture@@@std@@YAXPAVCTexture@@@Z
+??$__copy_backward@PAVCTexture@@PAV1@H@std@@YAPAVCTexture@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__destroy_aux@PAVCTexture@@@std@@YAXPAVCTexture@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCTexture@@IV1@@std@@YAPAVCTexture@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+??1CTexture@@QAE@XZ
+?_M_clear@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@IAEXPAVCTexture@@00@Z
+?allocate@?$allocator@VCTexture@@@std@@QAEPAVCTexture@@IPBX@Z
+?deallocate@?$allocator@VCTexture@@@std@@QAEXPAVCTexture@@I@Z
+?size@?$vector@VCTexture@@V?$allocator@VCTexture@@@std@@@std@@QBEIXZ

@@ -3,12 +3,5 @@
 // Retail: Fable.exe @ 0x00455C43. Identity: the vtable it stores, 0x0123360C, is RTTI .?AVCEnvironmentThemeDaySetDef@@ :
 //   CParentDefClassBase (ghidra_out/rtti_bases.tsv); Ego_r.pdb / FableWin.pdb ??0CEnvironmentThemeDaySetDef@@QAE@XZ.
 // Callees: CParentDefClassBase::CParentDefClassBase 0x00430370 (Ego_r.pdb / FableWin.pdb ??0CParentDefClassBase@@QAE@XZ).
-// Model: the shared engine/CEnvironmentThemeDaySetDef.h (hdr overlay opt-in FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF, the retail def
-//   class) over engine/CParentDefClassBase.h.
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
-#include "engine/CEnvironmentThemeDaySetDef.h"
-
-CEnvironmentThemeDaySetDef::CEnvironmentThemeDaySetDef()
-{
-}
+// Unit: thin row of 0x0045C0E1, CEnvironmentThemeDaySetDef::Alloc: VC7.1 writes this function there, with the constructor that Alloc calls (both PDBs mark it compiler-generated).
+#include "../src/compiled/00/45/CEnvironmentThemeDaySetDef_Alloc_0045c0e1.cpp"
