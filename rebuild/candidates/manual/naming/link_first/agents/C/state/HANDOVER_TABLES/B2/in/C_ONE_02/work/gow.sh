@@ -1,0 +1,1 @@
+cd $S/swarm/names1; rm -f w/go.out; (nohup bash go2.sh "$@" </dev/null >/dev/null 2>&1 &); for i in $(seq 110); do sleep 1; grep -q GODONE w/go.out 2>/dev/null && break; done; cut -c1-${C:-420} w/go.out | grep -v '^new\|^head'

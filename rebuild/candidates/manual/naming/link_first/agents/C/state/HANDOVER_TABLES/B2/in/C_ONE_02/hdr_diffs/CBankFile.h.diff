@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CBankFile.h
++++ b/rebuild/include/engine/CBankFile.h
+@@ -324,6 +324,9 @@
+ #else
+     unsigned char               ChecksumCache[0x18];         // +0xf8 CChecksumCacheFile
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_GETMAXENTRYINDEX_ONE
++    long GetMaxEntryIndex() const;                                       // opt-in (row 0x009CC350): both PDBs, 0x009CC350. Declaration only.
++#endif
+ #if defined(FABLE_RETAIL_CBANKFILE_ENTRY_VALIDITY_PASS33) && !defined(FABLE_RETAIL_CBANKFILE_ENTRYQUERY) && !defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES)
+     bool EntryExists(unsigned long index) const;
+ #endif

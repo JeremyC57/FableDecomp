@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CTCFireballSpell.h
++++ b/rebuild/include/engine/CTCFireballSpell.h
+@@ -40,6 +40,9 @@
+ public:
+     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_FIREBALL_SPELL; }
+     void CancelMove();                                                   // 0x007C8FD0
++#ifdef FABLE_RETAIL_CTCFIREBALLSPELL_SETWEAPONSTATE_ONE
++    void SetWeaponState(CTCSpecialAbilities::EWEAPON_STATE state);   // opt-in (row 0x007C8660, with engine/CTCSpecialAbilities.h before): both PDBs. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CTCFIREBALLSPELL_FINISHSPELL
+     // NF200 opt-in (2026-11-20, row 0x007C9180): Ego_r.pdb 0x007C7F80 + FableWin.pdb 0x02721680 ?FinishSpell@CTCFireballSpell@@QAEXXZ
+     // (public, non-virtual), out of line in retail at 0x007C9180 (Ego_r order OnKill / OnRemove / FinishSpell / FrameUpdate = retail

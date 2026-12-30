@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CTCBulletTime.h
++++ b/rebuild/include/engine/CTCBulletTime.h
+@@ -135,6 +135,9 @@
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_BULLET_TIME; } void PlayCreatureOnHitEffect(CThingCreatureBase*);
+     void ImmediateCancel();                                              // 0x0079D020 ?ImmediateCancel@CTCBulletTime@@QAEXXZ (Ego_r + FableWin)
++#ifdef FABLE_RETAIL_CTCBULLETTIME_CANCELFORCUTSCENE_ONE
++    void CancelForCutscene();                                            // opt-in (row 0x0079C660): both PDBs, 0x0079C660. Declaration only.
++#endif
+     // chunk 755 (row 0x006A02B0): Ego_r.pdb / FableWin.pdb ?GetTimeMultiplier@CTCBulletTime@@QBEMXZ, out of line at 0x0079C740.
+     float GetTimeMultiplier() const;                                     // 0x0079C740
+ #ifdef FABLE_RETAIL_CTCBULLETTIME_VSLOTS

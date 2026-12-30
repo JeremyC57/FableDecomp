@@ -1,0 +1,3 @@
+delete	?h1@FableEndCut_007f81c0@@QAIXXZ	007f76e0	007f81c0	C_ONE_02: dead line; the row 0x007F81C0 binds the real name ?Activate@CTCActivationReceptorBase@@UAEXXZ now, and no landed object uses the stand-in (census of all rows)
+delete	?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00efc500	C_ONE_02: dead line; the row 0x00EFC500 binds the real name ??1CScriptGameResourceObjectMovieBase@@UAE@XZ now, and no landed object uses the stand-in (census of all rows)
+delete	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e74d0	00cbf679	C_ONE_02: dead line; the row 0x00CBF679 binds the virtual destructor ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ now, and no landed object uses the non-virtual spelling (census of all rows)

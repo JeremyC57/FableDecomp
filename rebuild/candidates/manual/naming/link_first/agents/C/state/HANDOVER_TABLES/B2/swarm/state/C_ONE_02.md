@@ -1,3 +1,9 @@
+# C_ONE_02: waits_for_main (30 Dec 04:55): prepared, all trials good, nothing built
+- Kit: names1/in/C_ONE_02 (README.md, logs/). Base 24ab061a2d. 187 addresses, 184 rows + thin 0081bbd0, 4 tests, 20 headers (22 switches), diffs in swarm/hdr/C_ONE_02.
+- Needs a yes: 2 MAY lines (00708a30 0078ab20), header diffs, 81 descriptive names (27 one-source), 5 --model rows, 3 claims (007ea2f0 007ea490 009cc190), names_here for 008e7e10.
+- Before the build: C_NCURE_6 lands first; its CTCSpecialAbilities.h and CThingBodyReorienter.h must be laid under ours (merge without conflict tested). HOME_CHANGE.tsv stops until account A has the two MAY lines.
+- Checks can be repeated: names1/redo.sh, ahead/full.sh base (pre-check + 6b), ahead/eq.sh (needs a copy of rebuild/include with in/../hdr laid in as ahead/inc). setup.sh rewrites ADDR.tsv: 13 cleaned evidence texts of this kit would come back with the old wording.
+
 ## 30 Dec 04:02 (newest)
 - W and setup moved to 24ab061a2d. Rows now 184 (+ thin 0081bbd0, joined by the tool): 009cc190, 007a0d90, 007ea2f0, 007ea490 (thin), 007ea580 (one switch) joined after the first 6b trial (20 clashes, all cured by n10b/n11/n12/n13.py).
 - Header proof: equiv_check.py over 9,635 readers, 0 differ (names1/ahead/log/equiv.*). pin_asserts 0 left to pin. pk5 0 findings (chk/pk5.txt). exe 183 of 184 + 008e7e10 (?A0x number only), retail 184. Tests 184.

@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CSmallVector.h
++++ b/rebuild/include/engine/CSmallVector.h
+@@ -44,6 +44,9 @@
+ public:
+ #endif
+     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
++#ifdef FABLE_RETAIL_CSMALLVECTOR_ERASE_ONE
++    T* erase(T* position);   // opt-in (row 0x008709F0): both PDBs, out of line in retail. Declaration only.
++#endif
+     T* begin() { return Start; }
+     T* end() { return Start + Size; }
+ #ifdef FABLE_RETAIL_CSMALLVECTOR_CARRAY

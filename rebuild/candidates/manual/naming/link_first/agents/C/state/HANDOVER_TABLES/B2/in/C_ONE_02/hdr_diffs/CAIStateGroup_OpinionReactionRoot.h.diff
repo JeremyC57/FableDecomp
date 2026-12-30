@@ -1,0 +1,12 @@
+--- a/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h
++++ b/rebuild/include/engine/CAIStateGroup_OpinionReactionRoot.h
+@@ -75,6 +75,9 @@
+     bool TurnToFace();                                                  // 0x0095EDF0
+     bool HeroImitationPlayUpdate();                                     // 0x00985440
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_COMMENTTOSELFISRUNNABLE_ONE
++    bool CommentToSelfIsRunnable();                                     // opt-in (row 0x00984B40): both PDBs, private, 0x00984B40. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_CALLINGCHILDREN
+     // hand3c nested opt-in (row 0x00986210; with _WIFEUPDATE): Ego_r.pdb / FableWin.pdb
+     // ?CallingChildrenIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (private; FableWin 0x02C76EB0). Declaration only.
