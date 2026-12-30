@@ -1,0 +1,7 @@
+# leaf ?GetChildInverseTransformStaticMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVCMatrix3x4@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?SetIdentity@CMatrix3x4@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	305	-	n	n	?SetInverse@CMatrix3x4@@QAEXABV1@@Z
+EQ	EQ	004c24c0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMeshStats@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ

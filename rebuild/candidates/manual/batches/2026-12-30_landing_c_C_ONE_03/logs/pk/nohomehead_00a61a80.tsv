@@ -1,0 +1,10 @@
+??0?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@std@@QBEAAUSDirectInputInterfaceEntry@@XZ
+??F?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@std@@QAEAAU01@XZ
+?back@?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAEAAUSDirectInputInterfaceEntry@@XZ
+?deallocate@?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@std@@QAEXPAU?$_List_node@USDirectInputInterfaceEntry@@@2@I@Z
+?end@?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAE?AU?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@2@XZ
+?erase@?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAE?AU?$_List_iterator@USDirectInputInterfaceEntry@@U?$_Nonconst_traits@USDirectInputInterfaceEntry@@@std@@@2@U32@@Z
+?pop_back@?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAEXXZ
+?size@?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QBEIXZ

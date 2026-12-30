@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCContainmentVolume@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$CCountedPointer@VCContainmentVolume@@@@QBEPAVCContainmentVolume@@XZ
+?GetAsCArray@?$CArray@VCPlane@@@@QBEPBVCPlane@@XZ
+?GetName@C3DMeshFileConvexVolumeChunk@@QBEABVCCharString@@XZ
+?GetPlaneCount@C3DMeshFileConvexVolumeChunk@@QBEKXZ
+?PeekPlanes@C3DMeshFileConvexVolumeChunk@@QBEPBVCPlane@@XZ
+?size@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QBEIXZ

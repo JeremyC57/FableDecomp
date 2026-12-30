@@ -1,0 +1,84 @@
+address	field	old	new
+00448950	Module	_global	std
+00462b4e	Module	std::vector<CBrainBehaviour>	std::vector<CBrainBehaviour, std::allocator<CBrainBehaviour>>
+00462ca2	Module	_global	std::vector<CBrainBehaviour, std::allocator<CBrainBehaviour>>
+004638a1	Module	CRetailList_004638a1	std::list<CStringParserCommentBoundaries, std::allocator<CStringParserCommentBoundaries>>
+004638c8	Module	std::list<CStringParserCommentBoundaries>	std::list<CStringParserCommentBoundaries, std::allocator<CStringParserCommentBoundaries>>
+00476f4f	Module	CArray<std::pair<unsigned_long	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>
+0048db98	Module	_global	CSubtitleRenderer
+004b14f0	Module	CManager	CQuestManager
+004b1670	Module	CManager	CQuestManager
+004b99e0	Module	CRetailList_004b99e0	std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard>>
+004c1f80	Module	_global	std
+004c2000	Module	_global	std
+004c2c70	Module	_global	std
+004c2d10	Module	_global	std
+004cfcb0	Module	_global	std
+004d03c0	Module	_global	std
+004d14a0	Module	_global	std
+004d2470	Module	_global	std
+004d24f0	Module	_global	std
+004d2ef0	Module	CRegisteredTCInfo	CTCBase::CRegisteredTCInfo
+004dbe8e	Module	_global	std
+004e0750	Module	_unattributed	CTimeAppearanceFadeDef
+004ebace	Module	CVectorMap<CCharString,CTCBase::CRegisteredTCInfo,CKeyPairCompareLess<CCharString,CTCBase::CRegisteredTCInfo>>	CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo>>
+00516f80	Module	CExitTextOffsetTree	std::_Rb_tree<CCharString, std::pair<CCharString const, C2DVector>, std::_Select1st<std::pair<CCharString const, C2DVector>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, C2DVector>>>
+00528610	Module	CNPCNameMapTree	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>, std::_Select1st<std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>>>
+00567ea0	Module	_global	std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>
+0056c820	Module	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap	std::pair<NUISystem::CMenuEntry *, CQuestManager::CBoast>
+0056c840	Module	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap	std::pair<NUISystem::CMenuEntry *const, CQuestManager::CBoast>
+00579cfb	Module	_unattributed	std::pair<EHeroAbility const, SExpSpendUndo>
+0057f092	Module	_global	std::pair<CRegion const *, C3DVector>
+00580407	Module	CRetailList_node0x58	std::_Rb_tree<CCharString, std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>, std::_Select1st<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>>
+00580500	Module	_global	std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>
+005810ae	Module	_global	std
+00581376	Module	_unattributed	std
+005bc7ee	Module	CCategory	NInventory::CCategory
+005bca46	Module	CTCInventoryBase	NInventory::CTCInventoryBase
+005bcf51	Module	CTCInventoryBase	NInventory::CTCInventoryBase
+005e07f0	Module	_global	std
+005e0940	Module	_global	std
+005e0a00	Module	_global	std
+005e1f30	Module	_Rb_tree<CCharString, pair<const CCharString, CIVCountedPointer<CAnimComponentBase> > >	std::_Rb_tree<CCharString, std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>, std::_Select1st<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>>
+005e26e0	Module	_global	std
+005e3ad0	Module	_global	std
+005e9a60	Module	_Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification	CTCTavernGame
+005edcef	Module	_global	CTCInventoryAbilities
+005fe830	Module	_global	CTCInventoryMap
+00615520	Module	_global	std::_List_base<CThing const *, std::allocator<CThing const *>>
+0062edd0	Module	CRetailVector_CCountedPointer_0062edd0	std::vector<CCountedPointer<NCreatureAction::CActionEventBase>, std::allocator<CCountedPointer<NCreatureAction::CActionEventBase>>>
+0062ee60	Module	_Cons_val<std	std
+006393d0	Module	std	std::vector<NThingMap::CThingMapManager::CThingMapInfo, std::allocator<NThingMap::CThingMapManager::CThingMapInfo>>
+0064da5c	Module	CDrawQuickAccessIcons	NPlayerGui::CDrawQuickAccessIcons
+00654dfd	Module	_global	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>
+00655125	Module	_global	std::list<NPlayerGui::CDrawDamage::SDamageValue, std::allocator<NPlayerGui::CDrawDamage::SDamageValue>>
+00655ba9	Module	_global	std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>
+00655be9	Module	_global	std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>
+00655c34	Module	_global	std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>
+00655fb0	Module	_global	std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>
+0065d87f	Module	_global	CCountedPointer<CVillageTaskTorch>
+0065f359	Module	_global	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>
+0065f3fe	Module	_global	std::list<CCountedPointer<CVillageTaskCarryCrate>, std::allocator<CCountedPointer<CVillageTaskCarryCrate>>>
+0065f4e2	Module	_unattributed	std
+0065f50a	Module	_unattributed	std
+0065f532	Module	_unattributed	std
+0065f55a	Module	_unattributed	std
+0065f582	Module	_unattributed	std
+0065f5aa	Module	_unattributed	std
+0065fd14	Module	_global	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>
+0065fe38	Module	CRetailList_CValue_0065d574	std::_List_base<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>
+0066051f	Module	_global	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>
+0066e260	Module	std::vector	std::vector<CRegionMinimap::RegionMinimapCellData, std::allocator<CRegionMinimap::RegionMinimapCellData>>
+00675790	Module	_global	std
+00680dc0	Module	_global	std
+006813a0	Module	_global	std
+006a7a40	Module	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	CThingFilter_IsAnAlly
+006a7f30	Module	CThingFilter_HasScriptData	CThingFilter_HasTrackName
+006a8be0	Module	CScriptBase	CThingFilter_IsRegionEntranceActive
+006a92b0	Module	CRecord_006a92b0	CJoystick::CInitRumble
+006b8370	Module	_Ucopy<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std	CEnvironmentSpellEffectInterpolator
+0086e770	Module	_global	std
+0086e920	Module	_global	std
+0086e950	Module	_global	std
+009d34e0	Module	CCharStringMultimap_009d34e0	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>
+00adc120	Module	_global	std

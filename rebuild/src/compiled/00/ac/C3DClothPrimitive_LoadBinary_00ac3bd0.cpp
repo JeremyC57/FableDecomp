@@ -1,3 +1,4 @@
+// Leaf: ?LoadBinary@C3DClothPrimitive@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
 // C3DClothPrimitive::LoadBinary(CMemoryDataInputStream&, CMovableResourceMemoryPool*) -- load the primitive and material indices, then the particle program from a pooled copy of its bytes
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC3BD0, length 560 bytes (`ret 8`).
 // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0, CHandleBasedMemoryPool::Allocate @ 0x00A032F0,
@@ -47,7 +48,7 @@ class CScopedMemoryHandle { public:
     void* GetPointer() const;
 };
 class CHandleBasedMemoryPool { public:
-    bool Allocate(CScopedMemoryHandle* handle, unsigned long size, unsigned long flags);   // 0x00A032F0
+    bool Allocate(CScopedMemoryHandle& handle, unsigned long size, unsigned long flags);   // 0x00A032F0
     void* GetPointerFromHandle(long handle);       // 0x00A026B0
     void Free(long handle);                        // 0x00A02B30
 };
@@ -77,7 +78,7 @@ bool C3DClothPrimitive::LoadBinary(CMemoryDataInputStream& in, CMovableResourceM
     MaterialIndex = in.ReadULONG();
     unsigned long size = in.ReadULONG();
     CScopedMemoryHandle handle;
-    if (!pool->Allocate(&handle, size, 0))
+    if (!pool->Allocate(handle, size, 0))
         return false;
     void* data = handle.GetPointer();
     in.ReadCompressed(data, size);

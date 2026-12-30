@@ -1,0 +1,13 @@
+# leaf ??1CSteeringAgent@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@?$CPtrList@PAVCSB@@@@QAEPAU?$SListNode@PAVCSB@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CPtrList@PAVCSB@@@@QAEPAU?$SListNode@PAVCSB@@@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@?$CPtrList@PAVCSBInput@@@@QAEPAU?$SListNode@PAVCSBInput@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CPtrList@PAVCSBInput@@@@QAEPAU?$SListNode@PAVCSBInput@@@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?begin@?$CPtrList@PAVCSBConstraint@@@@QAEPAU?$SListNode@PAVCSBConstraint@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@?$CPtrList@PAVCSBConstraint@@@@QAEPAU?$SListNode@PAVCSBConstraint@@@@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$CPtrList@PAVCSB@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$CPtrList@PAVCSBInput@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$CPtrList@PAVCSBConstraint@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$CPtrList@PAVCSB@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$CPtrList@PAVCSBInput@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$CPtrList@PAVCSBConstraint@@@@QAE@XZ

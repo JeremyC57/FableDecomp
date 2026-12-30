@@ -1,5 +1,5 @@
 // NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtIndex(C3DVector& out, long index, float time) -- copy control point `index` of the current spline (or of last frame's spline) into `out`
-// Leaf: ?GetPointAtIndex@CSplineRandomOffsetData@@QAEXAAVC3DVector@@JM@Z
+// Leaf: ?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@JM@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00B21090, 197 bytes, `ret 0Ch` (the time argument is unused).
 // Identity: Ego_r.pdb `?GetPointAtIndex@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@JM@Z`.
@@ -13,6 +13,10 @@
 //   and CCardinalSpline models replaced by the shared engine/CCardinalSpline.h (the 0x00B211B0 recipe defines; GetControlPoint /
 //   GetControlPointCount, opt-in FABLE_RETAIL_CCARDINALSPLINE_CONTROLPOINT): the spline copy is the implicit CCardinalSpline::operator=,
 //   whose ControlPoints copy calls std::vector<C3DVector>::operator= 0x0075B8D0 (Ego_r.pdb + FableWin.pdb).
+#define FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATINDEX_ONE
+#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
+#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
 #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #include "rebuild_abi.h"
@@ -21,19 +25,11 @@
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCARDINALSPLINE_GETSPLINEPOSITION
 #define FABLE_RETAIL_CCARDINALSPLINE_CONTROLPOINT
 #include "engine/CCardinalSpline.h"
-struct CSplineRandomOffsetData {
-    CCardinalSpline* InitialSpline;
-    CCardinalSpline ThisSpline;
-    CCardinalSpline PreviousSpline;
-    bool OffsetOnlyAtStartup;
-    bool ResetEachFrame;
-    CArray<C3DVector> SplinePosOffsetLimits;
-    CArray<C3DVector> SplinePosOffsetSpeed;
-    void GetPointAtIndex(C3DVector& out, long index, float time);
-};
-void CSplineRandomOffsetData::GetPointAtIndex(C3DVector& out, long index, float time)
+#include "engine/CPSCSplineBase.h"
+void NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtIndex(C3DVector& out, long index, float time)
 {
     if (OffsetOnlyAtStartup) { out = ThisSpline.GetControlPoint(index); return; }
     if (PreviousSpline.GetControlPointCount() != ThisSpline.GetControlPointCount()) {

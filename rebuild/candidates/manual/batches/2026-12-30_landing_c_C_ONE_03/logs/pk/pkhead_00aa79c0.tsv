@@ -1,0 +1,10 @@
+# leaf ?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULong@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CRootView@@QAE@ABUCRootPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CRootView@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCRootView@@QBEPAVCChunkedFileSuperChunk@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CExceptionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CChunkedFileException@@QAE@XZ
+NOADDR	NOADDR	-	-	static	10	-	n	n	?SameID@@YA_NPBX0@Z

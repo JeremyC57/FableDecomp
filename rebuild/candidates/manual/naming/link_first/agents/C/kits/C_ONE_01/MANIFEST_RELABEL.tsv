@@ -1,0 +1,90 @@
+address	module	name	manifest_name_now	manifest_module_now
+00448950	std	__adjust_heap	_Adjust_heap<FableHeap_00448950::pair<int, FableHeap_00448950::CCountedPointer<FableHeap_00448950::CNavConnectorNode>>, FableHeap_00448950::CKeyPairCompareLess>	FableHeap_00448950
+00462b4e	std::vector<CBrainBehaviour, std::allocator<CBrainBehaviour>>	operator=	operator=	std::vector<CBrainBehaviour>
+00462ca2	std::vector<CBrainBehaviour, std::allocator<CBrainBehaviour>>	_M_clear	FreeMember0_00462ca2	_global
+004638a1	std::list<CStringParserCommentBoundaries, std::allocator<CStringParserCommentBoundaries>>	insert	Insert	CRetailList_004638a1
+004638c8	std::list<CStringParserCommentBoundaries, std::allocator<CStringParserCommentBoundaries>>	_M_insert_dispatch	_M_insert_dispatch	std::list<CStringParserCommentBoundaries>
+00467062	CPersistContext	TransferVector	TransferBinary_00467062	CPersistContext
+00467090	_global	GFSerialiseVectorBinaryOut	GFSerialiseVectorBinaryOut<CBrainBehaviour>	_global
+0046712b	_global	GFSerialiseVectorBinaryIn	GFSerialiseVectorBinaryIn<CBrainBehaviour>	_global
+00476f4f	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>	resize	push_back	CArray<std::pair<unsigned_long,CSoundPair>_>
+0048db98	CSubtitleRenderer	IsThirdButtonActive	Forward_operator___member0x6c_0048db98	_global
+004b14f0	CQuestManager	AddFeatCard	RemoveThingActionParam	CManager
+004b1670	CQuestManager	AddAvailableQuestCardType	AddQuestCardEntry	CManager
+004b99e0	std::list<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard>>	insert	Insert	CRetailList_004b99e0
+004c1f80	std	__push_heap	_Push_heap	_global
+004c2000	std	__push_heap	_Push_heap	_global
+004c2c70	std	__adjust_heap	_Adjust_heap	_global
+004c2d10	std	__adjust_heap	_Adjust_heap	_global
+004cfcb0	std	__unguarded_linear_insert	__unguarded_linear_insert	_global
+004d03c0	std	__unguarded_insertion_sort_aux	UnguardedInsertionSortAux_SFloatKeyedPair_004d03c0	_global
+004d14a0	std	__insertion_sort	InsertionSort_SElement8_004d14a0	_global
+004d2470	std	sort	Sort_SElement8_004d2470	_global
+004d24f0	std	sort	Sort_SElement8_004d24f0	_global
+004d2ef0	CTCBase::CRegisteredTCInfo	CRegisteredTCInfo	CRegisteredTCInfo	CRegisteredTCInfo
+004dbe8e	std	__destroy_aux	ForEachElem0x10__Dest_val_std__allocator__004dbe8e	_global
+004e0750	CTimeAppearanceFadeDef	operator=	operator=	_unattributed
+004ebace	CVectorMap<CCharString, CTCBase::CRegisteredTCInfo, CKeyPairCompareLess<CCharString, CTCBase::CRegisteredTCInfo>>	Sort	Sort	CVectorMap<CCharString,CTCBase::CRegisteredTCInfo,CKeyPairCompareLess<CCharString,CTCBase::CRegisteredTCInfo>>
+00516f80	std::_Rb_tree<CCharString, std::pair<CCharString const, C2DVector>, std::_Select1st<std::pair<CCharString const, C2DVector>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, C2DVector>>>	_M_copy	_M_copy	CExitTextOffsetTree
+00528610	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>, std::_Select1st<std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, std::pair<CCharString, CWideString>>>>	_M_lower_bound	_M_lower_bound	CNPCNameMapTree
+00567ea0	std::vector<std::pair<float, CWideString>, std::allocator<std::pair<float, CWideString>>>	default_constructor_closure	StdVector_Construct	_global
+0056c820	std::pair<NUISystem::CMenuEntry *, CQuestManager::CBoast>	~pair	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>	std
+0056c840	std::pair<NUISystem::CMenuEntry *const, CQuestManager::CBoast>	~pair	_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>	std
+00579cfb	std::pair<EHeroAbility const, SExpSpendUndo>	pair	SPairLongCSecond_00579c35	_unattributed
+0057f092	std::pair<CRegion const *, C3DVector>	pair	GFToScreen	NPlayerGui
+00580407	std::_Rb_tree<CCharString, std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>, std::_Select1st<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CTCHeroStats::MirroredCriminalStatus>>>	_M_create_node	Buynode	CRetailList_node0x58
+00580500	std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>	push_back	PushBack_CHeroMarriageInfo_00580500	_global
+005810ae	std	__copy	Copy_ListToBackInserter_CHeroMarriageInfo_005810ae	_global
+0058123a	std	__copy_aux	__copy_aux<_List_iterator<CHeroMarriageInfo>, back_insert_iterator>	std
+00581376	std	copy	copy<std::_List_iterator<CHeroMarriageInfo,std::_Nonconst_traits<CHeroMarriageInfo> >,std::back_insert_iterator<std::vector<CHeroMarriageInfo> > >	std
+005bc7ee	NInventory::CCategory	UpdateNonQuestPersistentRefCountForItems	UpdateNonQuestPersistentRefCountForItems	CCategory
+005bca46	NInventory::CTCInventoryBase	UpdateNonQuestPersistentRefCountForItems	UpdateNonQuestPersistentRefCountForItems	CTCInventoryBase
+005bcf51	NInventory::CTCInventoryBase	IncrementQuestPersistentRefCountForNonPersistentItems	IncrementQuestPersistentRefCountForNonPersistentItems	CTCInventoryBase
+005cbdbd	_global	IS_THING_DEAD	IS_THING_DEAD<CThing*>	_global
+005e07f0	std	__unguarded_linear_insert	UnguardedLinearInsert_PairAnimComponent_005e07f0	_global
+005e0940	std	__push_heap	_Push_heap	_global
+005e0a00	std	__copy_backward	CopyBackward_PairAnimComponent_005e0a00	_global
+005e1f30	std::_Rb_tree<CCharString, std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>, std::_Select1st<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CIVCountedPointer<CAnimComponentBase>>>>	_M_erase	_M_erase	_Rb_tree<CCharString, pair<const CCharString, CIVCountedPointer<CAnimComponentBase> > >
+005e26e0	std	__linear_insert	InsertSortedEntry_005e26e0	_global
+005e3ad0	std	sort	Sort_SElement8_005e3ad0	_global
+005e9a60	CTCTavernGame	DestroyGamePiece	_Dest_val<std::allocator<NCreatureHitNotification::CFlash>,NCreatureHitNotification::CFlash>	std
+005edcef	CTCInventoryAbilities	OnSpecialAbilityButtonReleased	Nop_ret0_005edcef	_global
+005fe830	CTCInventoryMap	FindMarkerPositionsForActiveRegion	Dtor_FindTeleportsForActiveRegionBase_005fe830	_global
+00615520	std::_List_base<CThing const *, std::allocator<CThing const *>>	_List_base	DoublyLinkedList_InitializeHead	_global
+0062edd0	std::vector<CCountedPointer<NCreatureAction::CActionEventBase>, std::allocator<CCountedPointer<NCreatureAction::CActionEventBase>>>	vector	CRetailVector_CCountedPointer_0062edd0	CRetailVector_CCountedPointer_0062edd0
+0062ee60	std	_Construct	_Cons_val<std::allocator<CCountedPointer<C3DSkeletalMorphParameter>_>,CCountedPointer<C3DSkeletalMorphParameter>,CCountedPointer<class_C3DSkeletalMorphParameter>_const&>	std
+006393d0	std::vector<NThingMap::CThingMapManager::CThingMapInfo, std::allocator<NThingMap::CThingMapManager::CThingMapInfo>>	_M_insert_overflow	_M_insert_overflow	FableVector_006393d0::vector<FableVector_006393d0::pair<unsigned int, unsigned int>>
+00654dfd	CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>	CCountedPointer	CCountedPointer_CopyCtor_00654dfd	_global
+00655125	std::list<NPlayerGui::CDrawDamage::SDamageValue, std::allocator<NPlayerGui::CDrawDamage::SDamageValue>>	erase	std_list_node_unlink_and_free	_global
+00655ba9	std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>	_List_base	std_list_allocate_sentinel_0x14_2	_global
+00655be9	std::_List_base<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>	_List_base	std_list_allocate_sentinel_0x14_3	_global
+00655c34	std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>	_M_create_node	StdList_CreateNode_sz0x10_00655c34	_global
+00655fb0	std::list<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>, std::allocator<CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>>>	insert	StdList_Insert_00655fb0	_global
+0065d87f	CCountedPointer<CVillageTaskTorch>	CCountedPointer	CCountedPointer_CopyCtor_0065d87f	_global
+0065f359	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>	_M_create_node	StdList_CreateNode_sz0x10_0065f359	_global
+0065f3fe	std::list<CCountedPointer<CVillageTaskCarryCrate>, std::allocator<CCountedPointer<CVillageTaskCarryCrate>>>	_M_create_node	StdList_CreateNode_sz0x10_0065f3fe	_global
+0065f4e2	std	find	CVector_0065f4e2	_unattributed
+0065f50a	std	find	CVector_0065f50a	_unattributed
+0065f532	std	find	CVector_0065f532	_unattributed
+0065f55a	std	find	CVector_0065f55a	_unattributed
+0065f582	std	find	CVector_0065f582	_unattributed
+0065f5aa	std	find	CVector_0065f5aa	_unattributed
+0065fd14	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>	insert	StdList_Insert_0065fd14	_global
+0065fe38	std::_List_base<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>	clear	clear	CRetailList_CValue_0065d574
+0066051f	std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>	push_back	UpdateTorchTasks_LuaClosure	_global
+00661600	CTCPerceiveThing	IsThingPerceived	CanSeeOrSmellPerceivedThing	CTCPerceiveThing
+0066e260	std::vector<CRegionMinimap::RegionMinimapCellData, std::allocator<CRegionMinimap::RegionMinimapCellData>>	_M_insert_overflow	_M_insert_overflow	std::vector
+006724f0	_global	GFSerialiseVectorBinaryOut	GFSerialiseVectorBinaryOut<ENavigatorType>	_global
+00675790	std	__copy	Copy_CElement12_006755e0_00675790	_global
+00680dc0	std	__insertion_sort	InsertionSort_SElement8_00680dc0	_global
+006813a0	std	sort	Sort_SElement8_006813a0	_global
+006a7a40	CThingFilter_IsAnAlly	operator()	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	std
+006a7f30	CThingFilter_HasTrackName	operator()	operator()	CThingFilter_HasScriptData
+006a92b0	CJoystick::CInitRumble	CInitRumble	CRecord_006a92b0	CRecord_006a92b0
+006b8370	CEnvironmentSpellEffectInterpolator	DisplacementMonochromeEffectColourFadeTo	_Ucopy<std::_Tree_const_iterator<std::_Tree_val<std::_Tset_traits<CCharString,std::less<CCharString>,std::allocator<CCharString>,0>_>_>_>	std::vector<CCharString,std::allocator<CCharString>_>
+006d4ce0	_global	IS_THING_DEAD	IS_THING_DEAD<CThing*>	_global
+0086e770	std	__copy_backward	CopyBackward_CElement12_006755e0_0086e770	_global
+0086e920	std	fill	Fill_CElement12_006755e0_0086e920	_global
+0086e950	std	__copy	Copy_CElement12_006755e0_0086e950	_global
+009d34e0	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>	insert_equal	insert_equal	CCharStringMultimap_009d34e0
+00adc120	std	__copy	__copy<CVertexGroupBlock> (const)	std

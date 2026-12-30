@@ -1,0 +1,16 @@
+??$_Destroy@PAVC3DIndexedBoneWeight@@@std@@YAXPAVC3DIndexedBoneWeight@@0@Z
+??$_Destroy@VC3DIndexedBoneWeight@@@std@@YAXPAVC3DIndexedBoneWeight@@@Z
+??$__copy@PAVC3DIndexedBoneWeight@@PAV1@H@std@@YIPAVC3DIndexedBoneWeight@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVC3DIndexedBoneWeight@@PAV1@@std@@YAPAVC3DIndexedBoneWeight@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVC3DIndexedBoneWeight@@V1@@std@@YAXPAVC3DIndexedBoneWeight@@00@Z
+??$__destroy_aux@PAVC3DIndexedBoneWeight@@@std@@YAXPAVC3DIndexedBoneWeight@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??A?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEAAVC3DIndexedBoneWeight@@I@Z
+?begin@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEPAVC3DIndexedBoneWeight@@XZ
+?end@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEPAVC3DIndexedBoneWeight@@XZ
+?erase@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEPAVC3DIndexedBoneWeight@@PAV3@0@Z
+?resize@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QAEXIABVC3DIndexedBoneWeight@@@Z
+?size@?$vector@VC3DIndexedBoneWeight@@V?$allocator@VC3DIndexedBoneWeight@@@std@@@std@@QBEIXZ

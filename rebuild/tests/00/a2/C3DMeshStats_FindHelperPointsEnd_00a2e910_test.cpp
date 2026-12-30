@@ -30,8 +30,8 @@ public:
     std::pair<K, V>*     Elements;                         // +0x04
     unsigned long        Size;                             // +0x08
     bool                 Dirty;                            // +0x0C
-    std::pair<K, V>* LowerBound(const K& key) const;
-    std::pair<K, V>* UpperBound(const K& key) const;
+    const std::pair<K, V>* LowerBound(const K& key) const;
+    const std::pair<K, V>* UpperBound(const K& key) const;
 };
 
 class CCharString { public: void* PStringData; };
@@ -55,7 +55,7 @@ public:
 
 static const void* g_map = 0; static unsigned long g_key = 0; static int g_calls = 0;
 static std::pair<unsigned long, C3DHelperPoint> g_entries[4];
-template <> std::pair<unsigned long, C3DHelperPoint>* CPreAllocVectorMap<unsigned long, C3DHelperPoint, CKeyPairCompareLess<unsigned long, C3DHelperPoint> >::UpperBound(const unsigned long& key) const
+template <> const std::pair<unsigned long, C3DHelperPoint>* CPreAllocVectorMap<unsigned long, C3DHelperPoint, CKeyPairCompareLess<unsigned long, C3DHelperPoint> >::UpperBound(const unsigned long& key) const
 { ++g_calls; g_map = this; g_key = key; return &g_entries[key & 3]; }
 C3DMeshStats::~C3DMeshStats() { }
 int main()

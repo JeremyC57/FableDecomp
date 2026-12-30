@@ -1,0 +1,7 @@
+??4CGraphicFrame@@QAEABV0@ABV0@@Z
+??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+?AddReference@CGraphicFrameData@@QAEXXZ
+?IsNull@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBE_NXZ
+?Release@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z

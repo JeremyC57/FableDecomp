@@ -1,0 +1,12 @@
+# leaf ?ApplyForces@CParticleSimulation@@QAEXPBVCParticleForceSource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	_powf
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?pow@@YAMMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??DC3DVector@@QBE?BV0@M@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@MMMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C4DVector@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??HC4DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??GC4DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??DC4DVector@@QBE?AV0@M@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAVC4DVector@@@std@@YAXAAPAVC4DVector@@0@Z

@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@ABV0@@Z
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??1?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@XZ
+??ACMorphParameterArray@@QBEAAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@K@Z
+??C?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QBEPAVC3DSkeletalMorphTarget@@XZ
+??C?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QBEPAVCShared@C3DSkeletalMorphParameter@@XZ
+?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ
+?begin@CMorphParameterArray@@QBEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+?size@CMorphParameterArray@@QBEKXZ

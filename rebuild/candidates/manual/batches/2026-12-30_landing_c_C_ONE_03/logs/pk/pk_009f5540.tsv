@@ -1,0 +1,7 @@
+# leaf ?ClearEvents@CInputManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?clear@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCJoystick@@@@V?$allocator@V?$CCountedPointer@VCJoystick@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCJoystick@@@@I@Z

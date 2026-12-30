@@ -1,4 +1,5 @@
 // CEngineLandscapeMemoryManager::AllocateTexture(unsigned long id, const C2DExtentsI& size, long levels, const CPixelFormat& format, unsigned long usage, bool dynamic) -- flushes the disposal cycle, allocates a CTexture from the global allocator and initialises it
+// Leaf: ?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDA470, length 120 bytes.
 // Callees: CEngineLandscapeMemoryManager::ProcessDisposalList @ 0x00BDA150 (thiscall on `this`, manifest
 // "CDrawResourcePool_FlushCycle"), CMemoryAllocator::Create @ 0x009F2870 (when the global allocator
@@ -42,11 +43,11 @@ class CEngineLandscapeMemoryManager {
 private:
     void ProcessDisposalList();                    // 0x00BDA150 (Ego_r.pdb / FableWin.pdb ?ProcessDisposalList@CEngineLandscapeMemoryManager@@AAEXXZ, private; manifest "CDrawResourcePool_FlushCycle")
 public:
-    CTexture* AllocateTexture(unsigned long id, const C2DExtentsI& size, long levels, const CPixelFormat& format,
+    CTexture* AllocateTexture(class CMovableResource* owner, const C2DExtentsI& size, long levels, const CPixelFormat& format,
                               unsigned long usage, bool dynamic);
 };
 
-CTexture* CEngineLandscapeMemoryManager::AllocateTexture(unsigned long id, const C2DExtentsI& size, long levels,
+CTexture* CEngineLandscapeMemoryManager::AllocateTexture(CMovableResource* owner, const C2DExtentsI& size, long levels,
                                                          const CPixelFormat& format, unsigned long usage, bool dynamic)
 {
     ProcessDisposalList();

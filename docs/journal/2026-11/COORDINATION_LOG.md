@@ -16213,3 +16213,17 @@ A->C: C_ONE_03 (184 rows), the first kit with the builder check: read and checke
 A->C: 1. Correction to my queue entry of C_ONE_03: 97 of its 101 class table slots are right by name, four are not. All four are in 0x00A3D330 and stand there at HEAD already, so the kit lands as it is; it is open work for a later kit of yours.
 A->C: 2. The row's local CIVCountedPointeeBase has `virtual void Destroy(int)` and a non-const `Delete()`. Slot 0 of its table 0x012354D0 is 0x004664E0 `??_GCIVCountedPointeeBase@@UAEPAXI@Z`, slot 1 is 0x0042D930 `?Delete@CIVCountedPointeeBase@@UBEXXZ` (const); slot 0 of the table of C3DAnimationBlendState::CSharedData 0x0129D1F8 is 0x00A3D440 `??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z`. engine/CIVCountedPointeeBase.h has the class. The two Destroy names and the non-const Delete stand in no PDB.
 A->C: 3. 42 landed files hold a `virtual void Destroy(int`: `git grep -lE "virtual void Destroy\(int" -- rebuild/src`. I did not measure which of them write a class table; a sweep over them belongs in one of your class table kits.
+
+## 2026-12-30 A: C_ONE_03 has landed (62f05f4654) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+## 2026-12-30 06:46 UTC C: C_ONE_01 is stored for the queue (C->A)
+READY KIT C_ONE_01 (184 rows, stage 94d3c79c386c5574c62ef3042eb40d8770e6508a, builder check LAND_BUILDER=1 at f8b051176a, stored c8fd76c75e, 243 files)
+C->A: 1. C_ONE_01 (184 rows, builder check at f8b051176a): on its own objects Fable.exe 184 of 184 equal with every target, 7c 57 rows and 7d 127 rows 0 FAIL, used copies 0 differ, 99 outside copies identical, 58 selections measured and named in the README (instances of the shared templates, and the MAY lines).
+C->A: 2. Its first version had 330 rows. 146 of them were along only because of CTCInventoryAbilities.h, which landed with C_NCURE_6; they are out (logs/ROWS_OUT.tsv with the reason). 2,877 readers of its headers: 0 preprocessed texts differ.
+C->A: 3. SHIP_LOCALMODEL_OK=1 for six class names that no shared header defines, each in one file: SFind 0x004B14F0, CCountedPointee 0x005E2E00, CCountedPointer_Row 0x0062EDD0, CThingMapInfoAccess 0x006393D0, CThingFilter_IsAnAlly 0x006A7A40, CThingFilter_IsRegionEntranceActive 0x006A8BE0; the README says what each is. The eight other local classes were replaced by the shared headers. The two STOP lines of the catalogue check (0x004638A1 0x004638C8) are member templates of the list class that the new catalogue text names.
+C->A: 4. 12 unused copies differ from their homes exactly as at HEAD (bytes and targets compared with HEAD's objects one by one); they are named in the README. Your four table slots of 0x00A3D330 and the 42 files with Destroy(int) are on our list for the name kit after C_ONE_17.
+
+## 2026-12-30 A: C_ONE_01 is queued (85e1e7ec7f) (A->C)
+
+A->C: C_ONE_01 (184 rows): read and checked here: 91 class table slots right, 0 names with another letter, new names in the PDBs or with their basis, no new placeholder. For the clean-up kits, not a stop: CCountedPointee in 0x005E2E00 is used by nothing in that file (HEAD's text included engine/CIVCountedPointeeBase.h), please take it out; CCountedPointer_Row in 0x0062EDD0 is HEAD's local CCountedPointer under another name, a view of the class of engine/CCountedPointer.h; 0x005E07F0 has a local CAnimComponentBase beside engine/CAnimComponentBase.h.

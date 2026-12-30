@@ -57,7 +57,7 @@
 #include "engine/C3DMeshLODInfo.h"
 #include "engine/C3DMeshInfo.h"
 
-void FABLE_FASTCALL DisplayProgress(const CCharString&, bool, float, bool);
+namespace NProgressDisplay { void FABLE_FASTCALL DisplayProgress(const CCharString& text, float progress, bool a, bool b); }
 
 inline C3DMeshLODInfo* C3DMeshInfo::GetLODInfo(unsigned long lod) const
 {
@@ -85,7 +85,7 @@ bool C3DMeshInfo::GetMesh(CCountedPointer<const C3DMesh2>& out, unsigned long lo
         info = GetLODInfo(lod);
         if (flags & 0x10) {
             if (flags & 3) {
-                DisplayProgress("Asset Wait: Mesh 1", false, -1.0f, false);
+                NProgressDisplay::DisplayProgress("Asset Wait: Mesh 1", -1.0f, false, false);
                 if (info->FileData->WaitUntilFinished()) {
                     info->RemoveFromResourceList();
                     info->BuildMesh(true, false);
@@ -123,7 +123,7 @@ bool C3DMeshInfo::GetMesh(CCountedPointer<const C3DMesh2>& out, unsigned long lo
         }
     }
     if ((flags & 5) == 1) {
-        DisplayProgress("Asset Wait: Mesh 2", false, -1.0f, false);
+        NProgressDisplay::DisplayProgress("Asset Wait: Mesh 2", -1.0f, false, false);
         info->FileData->WaitUntilFinished();
         info->RemoveFromResourceList();
         info->BuildMesh(true, ((flags >> 6) & 1) != 0);

@@ -2,7 +2,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEE560, 854 bytes (+ int3 padding), `ret 8`.
 // Callees: CEnginePrimitiveParticleGroup(...) 0x00AF08D0, the engine's virtual slot 23 (+0x5c) through info->Engine,
-//   CParticleSystem::PreparePrimitives 0x00AF40B0. The 2D group constructor (out of line at 0x00AF0880) and
+//   CParticleSystem::PreparePrimitives 0x00AF40B0 (an ordinary function of particle_system.cpp, only declared here). The 2D group constructor (out of line at 0x00AF0880) and
 //   CMatrix3x4::SetInverse are inline here. 1.0f 0x0122DED8.
 // Layout: as the Initialise row 0x00AEE240 (Ego_r.pdb CParticleEmitter minus 0x0c); CParticleSystem Visible is bit 5 of
 //   +0x50; CEnginePrimitivePrepareInfo engine +0x34 (landed 0x00AEB2D0). CEnginePrimitiveParticleGroup2D (0x4c bytes):
@@ -44,6 +44,7 @@
 #define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_PREPAREPRIMITIVES_PASS24
 #define FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
 #define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
+#define FABLE_RETAIL_CENGINEPRIMITIVE_PUBLIC_CTOR
 #include "engine/CEnginePrimitivePrepareInfo.h"
 #include "engine/CParticleEmitter.h"
 
@@ -77,21 +78,6 @@ inline __declspec(noinline) CEnginePrimitiveParticleGroup::CEnginePrimitiveParti
       ClipEffectToWeatherMask(clip_effect_to_weather_mask), EnableDithering(enable_dithering),
       BSphere(bsphere)
 {
-}
-
-namespace NParticleEngine {
-typedef CVectorMap<EPSCType, CComponentInstance, CKeyPairCompareLess<EPSCType, CComponentInstance> > ComponentMap;
-
-inline __declspec(noinline) void CParticleSystem::PreparePrimitives(float interpolate, const CEnginePrimitivePrepareInfo& info,
-                                        CEnginePrimitiveHandle& emitter_group_prim)
-{
-    for (ComponentMap::const_iterator it_component = Components.begin(); it_component != Components.end(); ++it_component) {
-        const CComponentInstance& comp_inst = it_component->second;
-        if (comp_inst.Enabled)
-            comp_inst.Component->PreparePrimitives(interpolate, info, *this, UpdateParameters, emitter_group_prim);
-    }
-}
-
 }
 
 namespace NParticleEngine {

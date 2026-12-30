@@ -1,0 +1,9 @@
+??$CopyTrivial@PAVCEngineWaterBackgroundSubPatch@@@@YAPAPAVCEngineWaterBackgroundSubPatch@@PBQAV0@0PAPAV0@@Z
+??$CopyTrivial@PAVCWaterPatchMesh@@@@YAPAPAVCWaterPatchMesh@@PBQAV0@0PAPAV0@@Z
+??0SRandomAccessIteratorTag@@QAE@XZ
+?clear@?$CPtrArray@VCEngineWaterBackgroundSubPatch@@@@QAEXXZ
+?clear@?$CPtrArray@VCWaterPatchMesh@@@@QAEXXZ
+?clear@CIcePatchArray@@QAEXXZ
+?erase@?$CPtrArray@VCEngineWaterBackgroundSubPatch@@@@QAEXPAPAVCEngineWaterBackgroundSubPatch@@0@Z
+?erase@?$CPtrArray@VCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@0@Z
+?erase@CIcePatchArray@@QAEXPAUSIcePatchEntry@@0@Z

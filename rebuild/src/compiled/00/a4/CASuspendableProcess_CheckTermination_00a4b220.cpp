@@ -1,3 +1,4 @@
+// Leaf: ?CheckTermination@CASuspendableProcess@@QAE_NXZ
 // CASuspendableProcess::CheckTermination() -- non-zero (as a byte) when the byte at +0x5 is non-zero
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A4B220, oracle length 9 bytes.
 // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
@@ -10,10 +11,11 @@
 class CASuspendableProcess { public:
     unsigned char _pad[0x5];
     unsigned char m_value;                 // +0x5
-    unsigned char CheckTermination();                   // a byte result: a `bool` return would zero eax first
+public:
+    bool CheckTermination();   // 0x00A4B220
 };
 
-unsigned char CASuspendableProcess::CheckTermination()
+bool CASuspendableProcess::CheckTermination()
 {
-    return m_value != 0;
+    return (bool)(m_value != 0);
 }

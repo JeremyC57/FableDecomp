@@ -1,3 +1,4 @@
+// Leaf: ?IsNavigationMapActivated@CNavigatorManager@@QBE_NJ@Z
 // CNavigatorManager::IsNavigationMapActivated(long)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A14EB0, oracle length 41 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
@@ -27,15 +28,12 @@ struct CNavQuadTreeMapNode {
     long                 Index;          // +0x10
 };
 
-struct CNavigatorManager_Retail {
-    unsigned char        _pad_0x00[0x24];
-    CNavQuadTreeMapNode* QuadTrees_Head; // +0x24 (PDB +0x30)
-    bool IsNavigationMapActivated(long mapIndex);
-};
-
-bool CNavigatorManager_Retail::IsNavigationMapActivated(long mapIndex)
+#define FABLE_RETAIL_CNAVIGATORMANAGER
+#define FABLE_RETAIL_CNAVIGATORMANAGER_SWITCHABLENODES
+#include "engine/CNavigatorManager.h"
+bool CNavigatorManager::IsNavigationMapActivated(long mapIndex) const
 {
-    CNavQuadTreeMapNode* head = this->QuadTrees_Head;
+    CNavQuadTreeMapNode* head = *(CNavQuadTreeMapNode* const*)&QuadTrees;
     for (CNavQuadTreeMapNode* node = head->Next; node != head; node = node->Next) {
         if (node->Index == mapIndex)
             return node->PQuadTree_Data->Activated;

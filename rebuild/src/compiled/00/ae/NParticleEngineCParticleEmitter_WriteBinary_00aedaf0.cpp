@@ -1,3 +1,4 @@
+// Leaf: ?WriteBinary@CParticleEmitter@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z
 // NParticleEngine::CParticleEmitter::WriteBinary(CDataOutputStream*) -- serialize an emitter template: version 100, name, the render flag bits, spawn/draw/fade distances, priority, then every particle system each followed by a 0x26 separator byte
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEDAF0, length 432 bytes (421 + int3 padding).
 // Callees (lane names): WriteULong 0x00993EA0 (propagated "WriteCBYTE"), WriteNullTerminatedString 0x00995AE0,
@@ -19,7 +20,7 @@
 #include "engine/CDataOutputStream.h"
 namespace NParticleEngine {
 class CParticleSystem { public:
-    void WriteBinary(CDataOutputStream* out);                       // 0x00AF4240
+    void WriteBinary(class CDataOutputStream & out) const;                       // 0x00AF4240
 };
 struct CParticleSystemPointer {                                     // CCountedPointer<CParticleSystem>
     CParticleSystem* m_p;
@@ -94,7 +95,7 @@ void CParticleEmitter::WriteBinary(CDataOutputStream* destination)
     out->WriteEBOOL(CalcBoundingSphereOnceOnly);
     out->WriteULONG(ParticleSystems_finish - ParticleSystems_start);
     for (CParticleSystemPointer* it = ParticleSystems_start; it != ParticleSystems_finish; ++it) {
-        (*it)->WriteBinary(destination);
+        (*it)->WriteBinary(*destination);
         out->WriteUBYTE(0x26);
     }
 }

@@ -1,5 +1,5 @@
 // CVectorMap<unsigned long,C3DDummyObject>::Insert(const pair<unsigned long, C3DDummyObject>& x) -- append a (key, dummy object) entry to the mesh-stats dummy-object map and mark it dirty (unsorted)
-// Leaf: ?Insert@?$CVectorMap@
+// Leaf: ?Insert@?$CVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QAEXABU?$pair@KVC3DDummyObject@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A349B0, 82 bytes (+ int3 padding), thiscall `ret 4`.
 // Identity: Ego_r.pdb `?Insert@?$CVectorMap@KVC3DDummyObject@@...`; an unreferenced COMDAT copy (its callers inline it). The catalog's
 //   "Vector_PushBack_56bytes" is descriptive. Callee: vector::_M_insert_overflow(pos, x, const __false_type&, fill_len,
@@ -29,12 +29,15 @@ template <class T1, class T2> struct pair {
 
 template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
 
-template <class T> class vector {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector {
 public:
     T* _M_start;                                       // +0x00
     T* _M_finish;                                      // +0x04
     T* _M_end_of_storage;                              // +0x08
+protected:
     void _M_insert_overflow(T* position, const T& x, const __false_type&, unsigned int fill_len, bool atend);   // 0x00A33E80
+public:
     void push_back(const T& x)
     {
         if (_M_finish != _M_end_of_storage) {

@@ -1,3 +1,4 @@
+// Leaf: ?GetParticleStats@CParticleEmitterManager@@QAEXPAUCParticleStats@@@Z
 // CParticleEmitterManager::GetParticleStats(CParticleStats*) -- counts the active emitters, records the visible count, counts the sleeping ones and lets every active emitter add its own statistics
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AEB000, 89 bytes (`ret 4`).
@@ -9,6 +10,7 @@
 // an inline bool accessor (`return Sleeping;`): the zero-extended word, `shr edx,0Ah ; test dl,1` (testing the
 // bitfield directly gives `test byte ptr [ecx+41h],4`); the stats pointer is cached in edi and EmittersSleeping
 // bumped in memory (`inc dword ptr [edi+8]`).
+namespace NParticleEngine { class CParticleStats; }
 class CIEngine;
 struct CParticleStats;
 
@@ -37,7 +39,7 @@ class CParticleEmitter { public:
     bool HasAllocatedDecals() const;                 // 0x00AED220
     void ClearAllParticles(CIEngine* engine);        // 0x00AED140
     void ClearAllDecals(CIEngine* engine);           // 0x00AED1E0
-    void GetParticleStats(CParticleStats* stats);    // 0x00AED290
+    void GetParticleStats(class NParticleEngine::CParticleStats & stats);    // 0x00AED290
 };
 
 struct SCountBlock;
@@ -122,6 +124,6 @@ void CParticleEmitterManager::GetParticleStats(CParticleStats* stats)
     for (CRetailList<CEmitterPointer>::iterator it = ActiveEmitters.Active.begin(); it != ActiveEmitters.Active.end(); ++it) {
         if ((*it)->IsSleeping())
             ++stats->EmittersSleeping;
-        (*it)->GetParticleStats(stats);
+        (*it)->GetParticleStats(*(class NParticleEngine::CParticleStats*)(stats));
     }
 }

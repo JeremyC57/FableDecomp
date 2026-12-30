@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@XZ
+??A?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEAAVCPlane@@K@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadULong@CDataInputStream@@QAEKXZ
+?begin@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@XZ
+?end@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@XZ
+?resize@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXK@Z
+?resize@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXKABVCPlane@@@Z
+?size@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QBEKXZ

@@ -21,16 +21,18 @@ class CEnginePrimitiveHandle { public:
     long  m_index;
 };
 
-struct CParticleSystem {
-    void ClearAllDecals(const CEnginePrimitiveHandle& group);                // 0x00AF58D0
+namespace NParticleEngine {
+class CParticleSystem {
+public: void ClearAllDecals(CEnginePrimitiveHandle&);                // 0x00AF58D0
 };
+}
 
-struct CParticleSystemPtr {                                               // CCountedPointer<CParticleSystem> (8 bytes)
-    CParticleSystem* m_pObject;
+struct CParticleSystemPtr {                                               // CCountedPointer<NParticleEngine::CParticleSystem> (8 bytes)
+    NParticleEngine::CParticleSystem* m_pObject;
     void*            m_pCount;
 };
 
-struct CParticleSystemPtrVector {                                         // retail vector<CCountedPointer<CParticleSystem> > (12 bytes)
+struct CParticleSystemPtrVector {                                         // retail vector<CCountedPointer<NParticleEngine::CParticleSystem> > (12 bytes)
     CParticleSystemPtr* m_first;
     CParticleSystemPtr* m_last;
     CParticleSystemPtr* m_end;

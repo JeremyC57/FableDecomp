@@ -1,0 +1,7 @@
+??0?$_List_base@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAE@ABV?$allocator@USDirectInputInterfaceEntry@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@USDirectInputInterfaceEntry@@@std@@U12@V?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@1@PAU?$_List_node@USDirectInputInterfaceEntry@@@1@@Z
+??0?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@std@@QAE@XZ
+??0?$allocator@USDirectInputInterfaceEntry@@@std@@QAE@XZ
+??0?$list@USDirectInputInterfaceEntry@@V?$allocator@USDirectInputInterfaceEntry@@@std@@@std@@QAE@ABV?$allocator@USDirectInputInterfaceEntry@@@1@@Z
+?allocate@?$allocator@U?$_List_node@USDirectInputInterfaceEntry@@@std@@@std@@QAEPAU?$_List_node@USDirectInputInterfaceEntry@@@2@I@Z

@@ -1,0 +1,10 @@
+# leaf ?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??1CGraphicInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??$__copy@PAVCGraphicInfo@@PAV1@H@std@@YIPAVCGraphicInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GCGraphicInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??$__copy_ptrs@PAVCGraphicInfo@@PAV1@@std@@YIPAVCGraphicInfo@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCGraphicInfo@@@std@@YIXPAVCGraphicInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??$__destroy_aux@PAVCGraphicInfo@@@std@@YIXPAVCGraphicInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@PAVCGraphicInfo@@@std@@YIXPAVCGraphicInfo@@0@Z

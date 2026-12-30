@@ -1,14 +1,17 @@
 // C3DAnimationBlendState::CSharedData::CSharedData(const CSharedData& other) -- copy constructor: the CIVCountedPointeeBase part (vtable, reference count copied), this class's vtable, the intrusive BaseAnimation pointer add-ref'ed, the blend array copied out of line, the counted SkeletalMorph shared
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3D330, length 76 bytes.
-// Leaf: ??0CSharedData
-// Callees: CArray<C3DAnimationStateAlpha>::CArray(const CArray&) @ 0x00A3CDD0.
+// Leaf: ??0CSharedData@C3DAnimationBlendState@@QAE@ABV01@@Z
+// Callees: std::vector<C3DAnimationStateAlpha>::vector(const std::vector<C3DAnimationStateAlpha>&) @ 0x00A3CDD0.
 // Layout as the landed SetSkeletalMorph 0x00A3C350: IVRefCount +4, BaseAnimation +8 (CIVCountedPointer: the pointee's
-// IVRefCount at +4), the 12-byte retail CArray CombinationBlends +0xc, the CCountedPointer {object, count block}
+// IVRefCount at +4), the 12-byte retail std::vector<C3DAnimationStateAlpha> CombinationBlends +0xc, the CCountedPointer {object, count block}
 // SkeletalMorph +0x18 (the block's reference count at +0). Vtables 0x012354D0 (CIVCountedPointeeBase) and 0x0129D1F8.
 // engine/CIVCountedPointeeBase.h is a flat record (void* vptr, IVRefCount) with no virtual functions, so the polymorphic
 // base whose vtable store this body inlines is modelled locally with the header's member name.
 // Shape: the base's implicit copy (its vtable, then IVRefCount) before the derived vtable; each pointer copied, then
 // null-tested on the stored register and add-ref'ed with `inc dword ptr [reg+N]`; `ret 4`.
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY   // vector<C3DAnimationStateAlpha>(const vector&) 0x00A3CDD0
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#include "stlport/fable_containers.h"
 class CIVCountedPointeeBase { public:                  // vtable 0x012354D0
     virtual void Destroy(int flags);
     virtual void Delete();
@@ -45,20 +48,13 @@ template <class T> class CCountedPointer { public:     // non-intrusive: object 
     }
 };
 
-class C3DAnimationStateAlpha;
+#include "engine/C3DAnimationStateAlpha.h"
 class C3DSkeletalMorph;
-
-template <class T> class CArray { public:              // retail CArray: first, last, end (12 bytes)
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pEnd;
-    CArray(const CArray& other);                // 0x00A3CDD0
-};
 
 class C3DAnimationBlendState { public:
     class CSharedData : public CIVCountedPointeeBase { public:                        // vtable 0x0129D1F8
         CIVCountedPointer<C3DAnimationStateBase> BaseAnimation;         // +0x08
-        CArray<C3DAnimationStateAlpha>          CombinationBlends;     // +0x0c
+        std::vector<C3DAnimationStateAlpha>          CombinationBlends;     // +0x0c
         CCountedPointer<const C3DSkeletalMorph> SkeletalMorph;         // +0x18
         CSharedData(const CSharedData& other);
         virtual void Destroy(int flags);

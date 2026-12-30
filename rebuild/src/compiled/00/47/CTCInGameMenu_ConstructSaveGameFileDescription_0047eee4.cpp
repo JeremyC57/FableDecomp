@@ -61,12 +61,11 @@
 #include "engine/NUISystem_CManager.h"
 
 class CAFile { public: static bool __fastcall PathExists(const CWideString& path); };   // 0x00999230
-struct _FILETIME { unsigned long dwLowDateTime, dwHighDateTime; };
+#include "engine/CXBConfig.h"
 class CDateAndTime { public:
     long _body[7];
     _FILETIME ToFileTime() const;                       // 0x009E9D40
 };
-void __fastcall FormatDateTime(const _FILETIME& time, wchar_t* dateText, wchar_t* timeText, long flags);   // 0x00A0D980
 // wfn1 WN1A (2026-12-01, NF544-1 respell): the time-spent formatter 0x005CCC91 is Ego_r.pdb
 //   ?GetTimeSpentInGame@CTCInventoryStats@@SI?AVCWideString@@KPBVCDataBank@NGameText@@@Z (public static __fastcall), the declaration
 //   engine/CTCInventoryStats.h FABLE_RETAIL_CTCINVENTORYSTATS_TIMESPENT carries (was the stand-in CTCHeroStats::GetTimeSpentInGame(long,
@@ -145,7 +144,7 @@ void CTCInGameMenu::ConstructSaveGameFileDescription(CWideString& description, l
         description += L"\n";
         wchar_t timeText[128];
         wchar_t dateText[128];
-        FormatDateTime(FileTimes[index].ToFileTime(), dateText, timeText, 0);
+        CXBConfig::FormatDateTime(FileTimes[index].ToFileTime(), dateText, timeText, 0);
         CWideString when(dateText);
         when += manager->GetMiscThingsDef()->SpaceSeparator;
         when += CWideString(timeText);

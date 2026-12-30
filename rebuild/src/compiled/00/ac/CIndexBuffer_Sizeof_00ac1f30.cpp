@@ -1,3 +1,4 @@
+// Leaf: ?Sizeof@CIndexBuffer@@QBEKXZ
 // CIndexBuffer::Sizeof  @ 0x00ac1f30
 // Retail:
 //   mov eax,[ecx+4]      ; obj = this->m_desc
@@ -45,13 +46,13 @@ struct IDescObj {
     IDescVtbl* vptr;
 };
 
-class CIndexBuffer { public:
+class CIndexBuffer { public: unsigned long Sizeof() const; public:  public:
     int m_pad0;
     IDescObj* m_desc;   // +4
 };
 
-unsigned long __fastcall CIndexBuffer_Sizeof(CIndexBuffer* self)
-{
+unsigned long CIndexBuffer::Sizeof() const
+{ const CIndexBuffer* self = this;
     IDescObj* obj = self->m_desc;
     Desc20 buf;
     obj->vptr->slot13(obj, &buf);

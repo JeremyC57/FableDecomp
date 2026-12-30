@@ -2,7 +2,7 @@
 // position buffers swap and every particle moves to last + (last - previous) * damping + force * dt^2, where force is
 // gravity * GravityStrength + wind * WindStrength and damping is (1 - GlobalDamping)^dt * TimestepMultiplier; otherwise
 // the current positions are copied into the last-position buffer. Either way the timestep flags reset.
-// Leaf: ApplyForces
+// Leaf: ?ApplyForces@CParticleSimulation@@AAEXABVCParticleContext@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00ADF760, 0x1FB bytes (padded to 512), `ret 4`, `and esp,-16` frame.
 // Callees: the source's virtual slot 1 (gravity) and slot 2 (wind), both returning a C3DVector; pow (_CIpow 0x00BFEB40).
@@ -57,10 +57,10 @@ public:
     float          DraggingStrength;                // +0x40
     bool           AccelerationEnable;              // +0x44
     float          GlobalDamping;                   // +0x48
-    void ApplyForces(const CParticleForceSource* forces);
+    private: void ApplyForces(class CParticleContext const & forces); public:
 };
-void CParticleSimulation::ApplyForces(const CParticleForceSource* forces)
-{
+void CParticleSimulation::ApplyForces(class CParticleContext const & forces_)
+{ class CParticleForceSource const * forces = (class CParticleForceSource const *)&forces_;
     if (AccelerationEnable) {
         C3DVector gravity = forces->GetGravity();
         C3DVector wind = forces->GetWind();

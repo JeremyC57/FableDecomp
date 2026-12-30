@@ -1,3 +1,4 @@
+// Leaf: ?GetCellBoundingBox@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@KK@Z
 // CEngineSceneGrid::GetCellBoundingBox @ 0x00b92d10
 // bool __fastcall (CEngineSceneGrid*, C3DBoundingBox*, ulong, ulong)
 // Forwards to a helper (0xb919c0) passing bbox, &b(out-slot), a, b.
@@ -8,7 +9,7 @@ class C3DBoundingBox;
 class CEngineSceneGrid
 { public:
     // helper method the game forwards to (0x00b919c0), __fastcall
-    bool BuildCellBounds(C3DBoundingBox* bbox, unsigned long* pOut,
+    bool GetCellBoundingBoxAndDrawDistance(C3DBoundingBox& bbox, float& max_draw_dist,
                          unsigned long a, unsigned long b);
 
     bool GetCellBoundingBox(C3DBoundingBox& bbox, unsigned long a, unsigned long b);
@@ -17,5 +18,5 @@ class CEngineSceneGrid
 bool CEngineSceneGrid::GetCellBoundingBox(C3DBoundingBox& bbox,
                                           unsigned long a, unsigned long b)
 {
-    return BuildCellBounds((&bbox), &b, a, b);
+    { float max_draw_dist; return GetCellBoundingBoxAndDrawDistance(bbox, max_draw_dist, a, b); }
 }

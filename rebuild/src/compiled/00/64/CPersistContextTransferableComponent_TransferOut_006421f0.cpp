@@ -1,6 +1,6 @@
 // CPersistContext_TransferableComponent<CRGBColour>::TransferOut(CPersistContext& context, CCharString& out) -- formats the colour into the output string through a CPersistTraits<CRGBColour> whose DefaultVal is opaque black
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006421F0, length 46 bytes.
-// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent
+// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 // Callee: 0x009E8110 CPersistTraits<CRGBColour>::TransferOut(CPersistContext&, CCharString&, const CRGBColour*)
 // (thiscall, `ret 0Ch`: appends the R, G, B, A bytes with separators to the string).
 // Label correction: the manifest calls this "CPersistContext_TransferableComponent<float>::TransferIn". It is slot 0
@@ -22,7 +22,7 @@ public:
 
 template <class T> struct CPersistTraits {
     T DefaultVal;
-    void TransferOut(CPersistContext& context, CCharString& out, const T* value);   // 0x009E8110 for CRGBColour
+    void TransferOut(CPersistContext& context, CCharString& out, T& value);   // 0x009E8110 for CRGBColour
 };
 
 // The wrapper from the shared header: private virtual TransferOut / TransferIn (both PDBs, @@EAE), member Object +4.
@@ -32,7 +32,7 @@ template <class T>
 void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
     CPersistTraits<T> traits;
-    traits.TransferOut(context, out, Object);
+    traits.TransferOut(context, out, *Object);
 }
 
 template void CPersistContext_TransferableComponent<CRGBColour>::TransferOut(CPersistContext& context, CCharString& out);

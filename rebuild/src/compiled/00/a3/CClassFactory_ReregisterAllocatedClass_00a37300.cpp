@@ -1,4 +1,5 @@
-// CClassFactory::ReregisterAllocatedClass(CClass*, unsigned long, bool) -- the inlined UnregisterAllocatedClass(cls) (counts dropped, both list nodes unlinked and freed), then RegisterAllocatedClass(cls, type, local)
+// Leaf: ?MoveAllocatedClassInLists@CClassFactory@@QAEXAAVCClass@@J_N@Z
+// CClassFactory::MoveAllocatedClassInLists(CClass*, unsigned long, bool) -- the inlined UnregisterAllocatedClass(cls) (counts dropped, both list nodes unlinked and freed), then RegisterAllocatedClass(cls, type, local)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37300, length 91 bytes.
 // Callees: free @ 0x00BFEA14 (twice, one deferred `add esp,8`), CClassFactory::RegisterAllocatedClass
 // (CClass*, unsigned long, bool) @ 0x00A371F0 (auto-named "CClass_AddAllocation"). Called from
@@ -54,7 +55,6 @@ struct CClassFactory_Retail {                               // retail 0x1c bytes
     unsigned long MaxClassTypeID;                           // +0x10
     unsigned long NoAllocatedClasses;                       // +0x14
     CRetailList<CClass_Retail*> ClassList;                  // +0x18
-    void ReregisterAllocatedClass(CClass_Retail* cls, unsigned long type, bool local); // 0x00A37300
     // Inlined into both 0x00A37160 and 0x00A37300: drop the factory-wide and per-type counts, then
     // unlink the class from its type list and from the global class list.
     void UnregisterAllocatedClass(CClass_Retail* cls)
@@ -72,9 +72,14 @@ struct CClassFactory_Retail {                               // retail 0x1c bytes
 //   0x00A371F0 ?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z (was ?RegisterAllocatedClass@CClassFactory_Retail@@QAEXPAUCClass_Retail@@K_N@Z)
 class CClass;
 struct CClassFactory_Retail;
-class CClassFactory { public: protected: void RegisterAllocatedClass(CClass&, long, bool); public: friend struct ::CClassFactory_Retail; };
-void CClassFactory_Retail::ReregisterAllocatedClass(CClass_Retail* cls, unsigned long type, bool local)
+class CClassFactory { public: protected: void RegisterAllocatedClass(CClass&, long, bool); public: friend struct ::CClassFactory_Retail; public:
+    void MoveAllocatedClassInLists(class CClass & cls_, long type_, bool local);   // 0x00A37300
+};
+void CClassFactory::MoveAllocatedClassInLists(class CClass & cls_, long type_, bool local)
 {
-    UnregisterAllocatedClass(cls);
-    reinterpret_cast<CClassFactory*>(this)->RegisterAllocatedClass(*reinterpret_cast<CClass*>(cls), type, local);
+    CClassFactory_Retail* const self = (CClassFactory_Retail*)this;
+    CClass_Retail* cls = (CClass_Retail*)&cls_;
+    unsigned long type = (unsigned long)type_;
+    self->UnregisterAllocatedClass(cls);
+    reinterpret_cast<CClassFactory*>(self)->RegisterAllocatedClass(*reinterpret_cast<CClass*>(cls), type, local);
 }

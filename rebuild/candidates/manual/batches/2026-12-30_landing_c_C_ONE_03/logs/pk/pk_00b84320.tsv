@@ -1,0 +1,4 @@
+# leaf ?RenderListTwoPass@CEngineSubPrimitiveRenderer@@AAEXABV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@W4ERenderPassType@@1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QBEPBVCSortElement@CEngineSubPrimitiveRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@QBEABVCSortElement@CEngineSubPrimitiveRenderer@@I@Z

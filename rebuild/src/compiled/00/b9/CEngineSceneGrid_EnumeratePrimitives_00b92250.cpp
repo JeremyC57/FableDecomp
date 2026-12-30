@@ -1,4 +1,5 @@
 // CEngineSceneGrid::EnumeratePrimitives(unsigned long, unsigned long, CEnginePrimitiveEnumerator*) -- hand every primitive of a grid cell to the enumerator, then recurse into the four finer cells (2x+j, 2y+i) on LevelDown
+// Leaf: ?EnumeratePrimitives@CEngineSceneGrid@@QAEXKKAAVCEngineSceneEnumerator@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B92250, length 141 bytes.
 // Callees: virtual slot 1 of the enumerator (the primitive), itself @ 0x00B92250 (on LevelDown, re-read for every call).
 // Layout: the PDB CEngineSceneGrid / CEngineSceneGridCell (as in GetCellTotalPrimitiveCount @ 0x00B91D20); primitives are
@@ -39,7 +40,7 @@ class CEngineSceneGrid { public:                          // 0x24 bytes (PDB lay
     CEngineSceneGrid*             LevelDown;       // +0x0c
     unsigned long                 Size;            // +0x10
     CArray<CEngineSceneGridCell*> GridCells;       // +0x14
-    void EnumeratePrimitives(unsigned long x, unsigned long y, struct CEnginePrimitiveEnumerator* enumerator);
+    void EnumeratePrimitives(unsigned long x, unsigned long y, class CEngineSceneEnumerator& enumerator);
 };
 
 class CEngineInternalPrimitiveBase { public:
@@ -47,17 +48,14 @@ class CEngineInternalPrimitiveBase { public:
     CEngineInternalPrimitiveBase* m_pNextInCell;   // +0x38
 };
 
-struct CEnginePrimitiveEnumerator {
-    virtual void v00();
-    virtual void Visit(CEngineInternalPrimitiveBase* primitive);   // slot 1
-};
-
-void CEngineSceneGrid::EnumeratePrimitives(unsigned long x, unsigned long y, CEnginePrimitiveEnumerator* enumerator)
+#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
+#include "engine/CEngineSceneEnumerator.h"
+void CEngineSceneGrid::EnumeratePrimitives(unsigned long x, unsigned long y, CEngineSceneEnumerator& enumerator)
 {
     CEngineSceneGridCell* cell = GridCells.m_pData[y * Size + x];
     if (cell) {
         for (CEngineInternalPrimitiveBase* primitive = cell->FirstPrimitive; primitive; primitive = primitive->m_pNextInCell)
-            enumerator->Visit(primitive);
+            enumerator.ProcessPrimitive(*primitive);
         if (LevelDown) {
             for (unsigned long i = 0; i < 2; ++i)
                 for (unsigned long j = 0; j < 2; ++j)

@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00ac0fc0.obj : error LNK2005: "public: __thiscall C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk(void)" (??0C3DMeshFileMaterialChunk@@QAE@XZ) already defined in 00ac0ab0.obj
+00ac1e90.obj : error LNK2005: "public: __thiscall C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk(void)" (??0C3DMeshFileMaterialChunk@@QAE@XZ) already defined in 00ac0ab0.obj
+00af0880.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleEmitter::PreparePrimitives(float,class CEnginePrimitivePrepareInfo const &)" (?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z) already defined in 00aee560.obj
+00af08d0.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleEmitter::PreparePrimitives(float,class CEnginePrimitivePrepareInfo const &)" (?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z) already defined in 00aee560.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_03\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

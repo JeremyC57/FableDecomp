@@ -78,6 +78,10 @@ char* BoneName;float SamplesPerSecond;unsigned short FrameCount;
  float PositionFactor,ScalingFactor;CQuaternion* RotationTrack;
  unsigned short RotationTrackSize,PositionTrackSize,PalettedRotationTrackSize,PalettedPositionTrackSize;
  C3DVectorWord* PositionTrack;unsigned char* PalettedRotationTrack;unsigned char* PalettedPositionTrack;
+#ifdef FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_RELOCATEDATA_ONE
+public:
+    void RelocateData(void*, void*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(60, sizeof(C3DAnimationSequenceData)==0x2c);
 #if defined(FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_READ) && !defined(FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_INTERPOLATE)

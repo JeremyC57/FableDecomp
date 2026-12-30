@@ -1,0 +1,9 @@
+??0iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAE@PAU?$SListNode@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@@Z
+??9iterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE_NABU01@@Z
+??C?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@QBEPAVCParticleEmitter@1@XZ
+??Diterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBEAAV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@XZ
+??Eiterator@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QAEAAU01@XZ
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?begin@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+?end@?$CRetailList@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@NParticleEngine@@@@QBE?AUiterator@1@XZ
+?size@CParticleEmitterList@@QBEJXZ

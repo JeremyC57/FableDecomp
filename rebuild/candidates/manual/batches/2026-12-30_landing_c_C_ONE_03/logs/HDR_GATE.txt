@@ -1,0 +1,31 @@
+NOTE	rebuild/src/compiled/00/54/CVideoSys_scalardeletingdestructor_00547b70.cpp: 1 declarations added to the local model of CVideoSys, which has a shared header
+NOTE	rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Allocate_00a032f0.cpp: new local class CScopedMemoryHandle (no shared header)
+NOTE	rebuild/src/compiled/00/a1/CPhysicsMeshObject_GetRigidBodyBoundingPoints_00a12840.cpp: new local class CRescaleBy (no shared header)
+NOTE	rebuild/src/compiled/00/a3/C3DAnimationBlendState_ClearCombinationBlends_00a3c330.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/a3/CClassFactory_ReregisterAllocatedClass_00a37300.cpp: 1 declarations added to the local model of CClassFactory, which has a shared header
+NOTE	rebuild/src/compiled/00/a3/CVideoSys_AttemptToPlay_00a3b1a0.cpp: 1 declarations added to the local model of CVideoSys, which has a shared header
+NOTE	rebuild/src/compiled/00/a4/CSteeringAgent_scalardeletingdestructor_00a470e0.cpp: 1 declarations added to the local model of CSteeringAgent, which has a shared header
+NOTE	rebuild/src/compiled/00/a8/std_list_T_00a84640_dtor_00a84640.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/a8/std_list_T_00a84be0_dtor_00a84be0.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/ab/C3DMeshFileGroupChunk_AddVertex_00abcc20.cpp: 1 declarations added to the local model of C3DMeshFileGroupChunk, which has a shared header
+NOTE	rebuild/src/compiled/00/ac/CIndexBuffer_Sizeof_00ac1f30.cpp: 1 declarations added to the local model of CIndexBuffer, which has a shared header
+NOTE	rebuild/src/compiled/00/ae/global_InsertionSortSElement800ae7110_00ae7110.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/ae/std_list_T_00aeb970_dtor_00aeb970.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/ae/std_list_T_00aec910_dtor_00aec910.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/ae/std_list_T_00aec980_dtor_00aec980.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/ae/std_list_T_00aec9d0_dtor_00aec9d0.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af2910.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/af/CVectorMapNamedEntry_Add_00af3a40.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/b0/std_list_T_00b0f790_dtor_00b0f790.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/b0/std_list_T_00b0f810_dtor_00b0f810.cpp: new local class NParticleEngine (no shared header)
+NOTE	rebuild/src/compiled/00/b3/std_list_T_00b3a850_dtor_00b3a850.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/b3/std_list_T_00b3a8c0_dtor_00b3a8c0.cpp: new local class std (no shared header)
+NOTE	rebuild/src/compiled/00/b8/CEngineClothSimulationAnimatedMesh_CalcAndSetRunState_00b81230.cpp: 1 declarations added to the local model of CEngineClothSimulationMeshBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_CalcAndSetRunState_00b81180.cpp: 1 declarations added to the local model of CEngineClothSimulationMeshBase, which has a shared header
+NOTE	rebuild/src/compiled/00/b9/CEnginePrimitiveManagerRepeatedStaticMeshes_ClipSubSections_00b99710.cpp: 1 declarations added to the local model of CEnginePrimitiveManagerRepeatedStaticMeshes, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEngineLandscapeMap_ReleaseDefaultPoolSurfaces_00bdc040.cpp: 1 declarations added to the local model of CEngineLandscapeMap, which has a shared header
+NOTE	rebuild/src/compiled/00/bd/CEngineLandscapeMemoryManager_FrameStart_00bd9ac0.cpp: 1 declarations added to the local model of CEngineLandscapeMemoryManager, which has a shared header
+NOTE	rebuild/tests/00/a3/CVideoSys_AttemptToPlay_00a3b1a0_test.cpp: 1 declarations added to the local model of CVideoSys, which has a shared header
+NOTE	rebuild/tests/00/ac/CIndexBuffer_Sizeof_00ac1f30_test.cpp: 1 declarations added to the local model of CIndexBuffer, which has a shared header

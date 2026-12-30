@@ -1,12 +1,11 @@
-// CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(CAABox& box, float& drawDistance, long x, long y) -- return a cell's cached bounds and draw distance, building the cache on first use from the four child-level cells (recursively) and the cell's own primitives (union of boxes, maximum draw distance)
-// Leaf: GetCellBoundingBoxAndDrawDistance
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Leaf: ?GetCellBoundingBoxAndDrawDistance@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@AAMKK@Z
+// public: bool __thiscall CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(C3DBoundingBox &, float &, unsigned long, unsigned long)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B919C0, length 736 bytes (body 0x2dc + int3 padding), `ret 0x10`, recursive.
-// Callees: itself on the child grid, primitive virtuals GetBoundingBox (slot 0x44) and GetDrawRange (slot 0x34, by-value result).
-// Layout: local model (grid: Child +0x0c, Side +0x10, cell table +0x14; cell: primitive list +0x04, Box +0x08, DrawDistance +0x20,
-//   flags +0x44 bit 0 = cached).
-#include "engine/C3DVector.h"
-struct CAABox { C3DVector Min, Max; };
+// Name: as in the PDB name sets; the class is the one of the shared header.
+// Inline-budget: retail expands both C3DBoundingBox::ExpandToUnion calls. With the plain inline member VC7.1 calls it twice (own function 497 bytes, 0x1F1;
+//   /Ob2, auto_inline(on) and inline_depth(255) change nothing); with the forced one of engine/C3DBoundingBox.h it has the retail 732 (0x2DC).
+#define FABLE_RETAIL_C3DBOUNDINGBOX_EXPANDTOUNION_FORCED_ONE
+#include "engine/C3DBoundingBox.h"
 struct SDrawRange { float Near, Far; };
 class CEngineInternalPrimitiveBase { public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
@@ -14,14 +13,14 @@ class CEngineInternalPrimitiveBase { public:
     virtual void v30();
     virtual SDrawRange GetDrawRange() const;                  // +0x34
     virtual void v38(); virtual void v3c(); virtual void v40();
-    virtual bool GetBoundingBox(CAABox* box) const;          // +0x44
+    virtual bool GetBoundingBox(C3DBoundingBox* box) const;          // +0x44
     unsigned char                 _pad04[0x38 - 4];
     CEngineInternalPrimitiveBase* Next;                       // +0x38
 };
 struct CSceneCell {
     long                          _unk00;                     // +0x00
     CEngineInternalPrimitiveBase* Primitives;                 // +0x04
-    CAABox                        Box;                        // +0x08
+    C3DBoundingBox                        Box;                        // +0x08
     float                         DrawDistance;               // +0x20
     unsigned char                 _pad24[0x44 - 0x24];
     unsigned char                 Flags;                      // +0x44
@@ -33,10 +32,10 @@ class CEngineSceneGrid { public:
     CEngineSceneGrid* Child;                                  // +0x0c
     long              Side;                                   // +0x10
     CSceneCell**      Cells;                                  // +0x14
-    bool GetCellBoundingBoxAndDrawDistance(CAABox& box, float& drawDistance, long x, long y);
+    bool GetCellBoundingBoxAndDrawDistance(C3DBoundingBox&, float&, unsigned long, unsigned long);
 };
 
-bool CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(CAABox& box, float& drawDistance, long x, long y)
+bool CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(C3DBoundingBox& box, float& drawDistance, unsigned long x, unsigned long y)
 {
     CSceneCell* cell = Cells[x + Side * y];
     if (!cell)
@@ -46,16 +45,11 @@ bool CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(CAABox& box, float& dra
         if (Child) {
             for (unsigned long j = 0; j < 2; ++j) {
                 for (unsigned long i = 0; i < 2; ++i) {
-                    CAABox childBox;
+                    C3DBoundingBox childBox;
                     float childDistance;
                     if (Child->GetCellBoundingBoxAndDrawDistance(childBox, childDistance, i + x * 2, j + y * 2)) {
                         if (found) {
-                            if (cell->Box.Min.X > childBox.Min.X) cell->Box.Min.X = childBox.Min.X;
-                            if (cell->Box.Min.Y > childBox.Min.Y) cell->Box.Min.Y = childBox.Min.Y;
-                            if (cell->Box.Min.Z > childBox.Min.Z) cell->Box.Min.Z = childBox.Min.Z;
-                            if (cell->Box.Max.X < childBox.Max.X) cell->Box.Max.X = childBox.Max.X;
-                            if (cell->Box.Max.Y < childBox.Max.Y) cell->Box.Max.Y = childBox.Max.Y;
-                            if (cell->Box.Max.Z < childBox.Max.Z) cell->Box.Max.Z = childBox.Max.Z;
+                            cell->Box.ExpandToUnion(childBox);
                             if (cell->DrawDistance < childDistance) cell->DrawDistance = childDistance;
                         } else {
                             cell->Box = childBox;
@@ -67,15 +61,10 @@ bool CEngineSceneGrid::GetCellBoundingBoxAndDrawDistance(CAABox& box, float& dra
             }
         }
         for (CEngineInternalPrimitiveBase* p = cell->Primitives; p; p = p->Next) {
-            CAABox primitiveBox;
+            C3DBoundingBox primitiveBox;
             if (p->GetBoundingBox(&primitiveBox)) {
                 if (found) {
-                    if (cell->Box.Min.X > primitiveBox.Min.X) cell->Box.Min.X = primitiveBox.Min.X;
-                    if (cell->Box.Min.Y > primitiveBox.Min.Y) cell->Box.Min.Y = primitiveBox.Min.Y;
-                    if (cell->Box.Min.Z > primitiveBox.Min.Z) cell->Box.Min.Z = primitiveBox.Min.Z;
-                    if (cell->Box.Max.X < primitiveBox.Max.X) cell->Box.Max.X = primitiveBox.Max.X;
-                    if (cell->Box.Max.Y < primitiveBox.Max.Y) cell->Box.Max.Y = primitiveBox.Max.Y;
-                    if (cell->Box.Max.Z < primitiveBox.Max.Z) cell->Box.Max.Z = primitiveBox.Max.Z;
+                    cell->Box.ExpandToUnion(primitiveBox);
                     if (cell->DrawDistance < p->GetDrawRange().Far) cell->DrawDistance = p->GetDrawRange().Far;
                 } else {
                     cell->Box = primitiveBox;

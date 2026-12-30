@@ -1,0 +1,3 @@
+# leaf ?SetBridgeVertexBufferSize@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CTVertexSeaBackground@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?resize@?$vector@VCTVertexSeaBackground@@V?$allocator@VCTVertexSeaBackground@@@std@@@std@@QAEXI@Z

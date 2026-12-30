@@ -1,5 +1,5 @@
 // CSteeringAgent::~CSteeringAgent() -- unregister the agent, delete every behaviour/input/constraint object and free the three lists
-// Leaf: ??1CSteeringAgent
+// Leaf: ??1CSteeringAgent@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A1C950, 283 bytes (+5 int3 padding).
 // Callees: RemoveAgentFromLists 0x00A47D10 (__fastcall, the agent in ecx), free 0x00BFEA14 (STLport node deallocation).
 // Layout (retail): NavigatorInterface +0x00, DummyObstacle +0x04, RepulsionMultiplier +0x08, then three STLport
@@ -13,7 +13,9 @@
 //   null-tested deallocate of the sentinel.
 extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
 
-class CNavigatorExternalInterface;
+class CSteeringAgent;
+#define FABLE_RETAIL_CNAVIGATOREXTERNALINTERFACE_AGENTLISTS
+#include "engine/CNavigatorExternalInterface.h"
 class CSB { public: virtual ~CSB(); };
 class CSBInput { public: virtual ~CSBInput(); };
 class CSBConstraint { public: virtual ~CSBConstraint(); };
@@ -65,7 +67,7 @@ public:
 
 CSteeringAgent::~CSteeringAgent()
 {
-    RemoveAgentFromLists(this);
+    CNavigatorExternalInterface::RemoveAgentFromLists(this);
     NavigatorInterface = 0;
     for (SListNode<CSB*>* b = SteeringBehaviours.begin(); b != SteeringBehaviours.end(); b = b->_M_next) {
         delete b->_M_data;

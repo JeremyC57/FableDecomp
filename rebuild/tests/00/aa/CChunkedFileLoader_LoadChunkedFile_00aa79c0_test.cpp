@@ -21,11 +21,12 @@ class CChunkedFileSuperChunk { public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual void ReadFromFile(CDataInputStream& stream, unsigned long size, CChunkedFileLoader& loader);   // slot 7
 };
-struct CRootPointer { CChunkedFileSuperChunk* Data; void* Info; ~CRootPointer(); };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#include "engine/CCountedPointer.h"
 static char g_comment[] = "made by test"; static int g_bad = 0; static unsigned long g_rootSize = 0; static void* g_loader = 0; static void* g_comm = 0;
 const CCharString& CCharString::operator=(const CCharString& other) { PStringData = other.PStringData; return *this; }
 CCharString::~CCharString() { }
-CRootPointer::~CRootPointer() { }
+template <> CCountedPointer<CChunkedFileSuperChunk>::~CCountedPointer() { }
 void CDataInputStream::v0() { } void CDataInputStream::v1() { } void CDataInputStream::v2() { } void CDataInputStream::v3() { } void CDataInputStream::v4() { } void CDataInputStream::v5() { }
 CCharString CDataInputStream::ReadString() { CCharString s; s.PStringData = g_comment; return s; }
 void CChunkedFileSuperChunk::v0() { } void CChunkedFileSuperChunk::v1() { } void CChunkedFileSuperChunk::v2() { } void CChunkedFileSuperChunk::v3() { }

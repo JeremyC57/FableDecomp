@@ -1,5 +1,6 @@
 // std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >::resize(unsigned int newSize) -- STLport one-argument resize: resize(newSize, value_type()) with a default (type 0, no component, enabled) instance built and destroyed in the frame
-// Leaf: resize
+// Leaf: ?resize@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEXI@Z
+// Naming (R1, 2026-12-24): the self was ?resize@CComponentInstanceVector@@QAEXI@Z.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF7A10, 120 bytes (`ret 4`).
 // Identity: the manifest label "CThingCreatureBase::GetAnimsWithNameStartingWith" is propagated. The only caller
@@ -28,21 +29,7 @@ public:
     CComponentInstance() : Enabled(true) { }
 };
 }
-struct SComponentPair {                         // std::pair<EPSCType, CComponentInstance>
-    NParticleEngine::EPSCType first;
-    NParticleEngine::CComponentInstance second;
-    SComponentPair() : first(NParticleEngine::EPSCType()), second() { }
-};
-
-struct CComponentInstanceVector {               // std::vector<pair<EPSCType, CComponentInstance> >: first/last/end
-    SComponentPair* first;
-    SComponentPair* last;
-    SComponentPair* end_of_storage;
-    void resize(unsigned int newSize, const SComponentPair& value);     // 0x00AF7970
-    void resize(unsigned int newSize);
-};
-
-void CComponentInstanceVector::resize(unsigned int newSize)
-{
-    resize(newSize, SComponentPair());
-}
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // resize(unsigned int, const T&) 0x00AF7970
+#include "stlport/fable_containers.h"
+typedef std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> SComponentPair;   // CParticleSystem::Components
+template void std::vector<SComponentPair>::resize(unsigned int);

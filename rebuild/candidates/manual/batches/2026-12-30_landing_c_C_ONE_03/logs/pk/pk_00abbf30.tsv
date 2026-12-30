@@ -1,0 +1,5 @@
+# leaf ?WriteToFile@C3DMeshFileTrianglesChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetVertexIndex@C3DTriangle2@@QBEKK@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?size@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@QBEPBVC3DTriangle2@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VC3DTriangle2@@@@QBEABVC3DTriangle2@@I@Z

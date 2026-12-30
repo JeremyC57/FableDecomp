@@ -1,0 +1,5 @@
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadBool@CDataInputStream@@QAE_NXZ
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadLong@CDataInputStream@@QAEJXZ

@@ -1,0 +1,16 @@
+??$_Destroy@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YAXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0@Z
+??$copy@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YAPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@PAU10@00@Z
+??$swap@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@YAXAAPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@0@Z
+??$swap@V?$_STLP_alloc_proxy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@@std@@YAXAAV?$_STLP_alloc_proxy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@0@0@Z
+??0?$_STLP_alloc_proxy@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@1@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@1@@Z
+??0?$_Vector_base@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@1@@Z
+??0?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@QAE@XZ
+??0?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAE@XZ
+??1?$_Vector_base@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAE@XZ
+??1?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAE@XZ
+?begin@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ
+?clear@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEXXZ
+?deallocate@?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@std@@QAEXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@I@Z
+?end@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@XZ
+?erase@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@PAU32@0@Z
+?swap@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@QAEXAAV12@@Z

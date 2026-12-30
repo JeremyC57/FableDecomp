@@ -1,0 +1,17 @@
+??$GFPIsNull@VCBankFileAsyncData@@@@YI_NABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+??$GFPIsNull@VCLipSyncSampleData@@@@YI_NABV?$CCountedPointer@VCLipSyncSampleData@@@@@Z
+??$GFPSizeof@V?$CCountedPointer@VCBankFileAsyncData@@@@@@YIKABV?$CCountedPointer@VCBankFileAsyncData@@@@@Z
+??$GFPSizeof@V?$CCountedPointer@VCLipSyncSampleData@@@@@@YIKABV?$CCountedPointer@VCLipSyncSampleData@@@@@Z
+??$GFSizeof@$$CBVCLipSyncDataBankEntry@@@@YIKABVCLipSyncDataBankEntry@@@Z
+??$GFSizeof@VCBankFileAsyncData@@@@YIKAAVCBankFileAsyncData@@@Z
+??$GFSizeof@VCLipSyncSampleData@@@@YIKAAVCLipSyncSampleData@@@Z
+??C?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEPAVCData@CLipSyncDataBankEntry@@XZ
+??D?$CCountedPointer@VCBankFileAsyncData@@@@QBEAAVCBankFileAsyncData@@XZ
+??D?$CCountedPointer@VCLipSyncSampleData@@@@QBEAAVCLipSyncSampleData@@XZ
+?Get@?$CIVCountedPointer@VCData@CLipSyncDataBankEntry@@@@QBEPAVCData@CLipSyncDataBankEntry@@XZ
+?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+?IsNull@?$CCountedPointer@VCLipSyncSampleData@@@@QBE_NXZ
+?Sizeof@CLipSyncDataBankEntry@@QBEKXZ
+?begin@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEPAVCLipSyncDataBankEntry@@XZ
+?end@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QAEPAVCLipSyncDataBankEntry@@XZ
+?size@?$vector@VCLipSyncDataBankEntry@@V?$allocator@VCLipSyncDataBankEntry@@@std@@@std@@QBEIXZ

@@ -1,0 +1,13 @@
+??$swap@PAPAVCANavQuadTreeNode@@@std@@YAXAAPAPAVCANavQuadTreeNode@@0@Z
+??0?$CArray@PAVCANavQuadTreeNode@@@@QAE@XZ
+??1?$CArray@PAVCANavQuadTreeNode@@@@QAE@XZ
+??A?$vector@VCNavigationLayer@CNavQuadTree@@@@QAEAAVCNavigationLayer@CNavQuadTree@@K@Z
+?ClearAndFree@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ
+?CopyTrivial@?$CArray@PAVCANavQuadTreeNode@@@@SAPAPAVCANavQuadTreeNode@@PBQAV2@0PAPAV2@@Z
+?begin@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@XZ
+?capacity@?$CArray@PAVCANavQuadTreeNode@@@@QBEKXZ
+?clear@?$CArray@PAVCANavQuadTreeNode@@@@QAEXXZ
+?end@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@XZ
+?erase@?$CArray@PAVCANavQuadTreeNode@@@@QAEPAPAVCANavQuadTreeNode@@PAPAV2@0@Z
+?size@?$vector@VCNavigationLayer@CNavQuadTree@@@@QBEKXZ
+?swap@?$CArray@PAVCANavQuadTreeNode@@@@QAEXAAV1@@Z

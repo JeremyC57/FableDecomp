@@ -1,0 +1,18 @@
+# leaf ?PreloadPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsBelowLODCount@@YA_NK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QBEPAVCFrameData@CGraphicInfoFrame@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+EQ	EQ	00a36ec0	b	pickany	53	53	n	n	??1?$CCountedPointer@$$CBVC3DMesh2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@$$CBVC3DMesh2@@@@QBEPBVC3DMesh2@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Reset@?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@USBankGraphic@@@@QAEPAUSBankGraphic@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@USBankGraphic@@@@QAEPAUSBankGraphic@@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CIVCountedPointer@VCFrameData@CGraphicInfoFrame@@@@QAEAAV0@PAVCFrameData@CGraphicInfoFrame@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$CRetailVector@USBankGraphic@@@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$CRetailVector@USBankGraphic@@@@QAEAAUSBankGraphic@@K@Z
+NOADDR	NOADDR	-	-	pickany	306	-	n	n	?RequestLoad@CGraphicInfoFrameT@@QAE_NKK@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?Get@CGraphicBank@@QAEPAUSBankGraphic@@K@Z
+NOADDR	NOADDR	-	-	pickany	103	-	n	n	?GetFrame@CGraphicBank@@QAEPAUCGraphicInfoFrameT@@K@Z

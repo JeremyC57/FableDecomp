@@ -6,7 +6,7 @@
 // the dead stream-argument slot), then the base call with chunkSize - (GetPosition() - start).
 // Layout: retail C3DMeshFileChunk base is 0x2c (PDB 0x34), so LoopFlag +0x2c / Duration +0x30 (PDB +0x34/+0x38),
 // as in the landed HasMovementVector 0x00AAE4D0.
-// Leaf: ReadFromFile@C3DAnimFileRootChunk
+// Leaf: ?ReadFromFile@C3DAnimFileRootChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -50,7 +50,7 @@ private:
 class CChunkedFileSuperChunk { public:
     virtual void v0();
     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
 };
 
 class C3DAnimFileRootChunk : public CChunkedFileSuperChunk { public:

@@ -3,6 +3,9 @@
 #ifdef FABLE_RETAIL_NAV_QUAD_TREE_STATIC_ACCESS_PASS32
 // The navigation binders that use only static members need no CNavQuadTree object layout.
 // Both PDBs identify the private BlockedNode, the public fastcall accessor and the two static methods below.
+#ifdef FABLE_RETAIL_CNAVQUADTREE_ISACTIONPOINT_ONE
+class C2DVector;
+#endif
 class CNavBlockedQuadTreeNode;
 class CNavQuadTree {
 private:
@@ -11,6 +14,10 @@ public:
     static CNavBlockedQuadTreeNode* __fastcall GetBlockedNode() { return &BlockedNode; }
     static float __fastcall GetSmallestNodeSize();
     static void __fastcall SetBlockedNode(float, float, long, long);
+#ifdef FABLE_RETAIL_CNAVQUADTREE_ISACTIONPOINT_ONE
+public:
+    bool IsActionPoint(C2DVector const&) const;
+#endif
 };
 #elif defined(FABLE_RETAIL_CNAVQUADTREE)
 // Retail opt-in (2026-11-03, chunk 736 rows 0x00A78E20 IsAreaClear / 0x00A7A0A0 SetUpRegions): the polymorphic retail class.
@@ -162,6 +169,10 @@ private:
     // (private const; Ego_r donor order JoinNavigationLayers / VerifyTransitionPoints = retail 0x00A77480 / 0x00A77500). Declaration only.
     void VerifyTransitionPoints() const;                                 // 0x00A77500
 #endif
+#ifdef FABLE_RETAIL_CNAVQUADTREE_ISACTIONPOINT_ONE
+public:
+    bool IsActionPoint(C2DVector const&) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(89, sizeof(CNavQuadTree) == 0x88);
 FABLE_STATIC_ASSERT_AT(90, offsetof(CNavQuadTree, MapPos) == 0x7);
@@ -201,6 +212,10 @@ public:
     unsigned char RegionSeeds[0xc];                          // +0x68 vector<CNavigationPosition,std::allocator<CNavigationPosition>_>
     unsigned char Regions[0x4];                              // +0x74 list<CNavRegion,std::allocator<CNavRegion>_>
     unsigned char ConnectorNodes[0x10];                      // +0x78 CVectorMap<long,CCountedPointer<CNavConnectorNode>,CKeyPairCompareLess<long,CCountedPointer<CNavConnectorNode>_>_>
+#ifdef FABLE_RETAIL_CNAVQUADTREE_ISACTIONPOINT_ONE
+public:
+    bool IsActionPoint(C2DVector const&) const;
+#endif
 };
 #pragma pack(pop)
 

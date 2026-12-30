@@ -1,0 +1,15 @@
+00675980	006755a0	14	bytes	unused	DIFF at 0 CALL _free not f7a25a27	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+00675980	00675770	40	bytes	unused	DIFF at 3 CALL _free not 09db5887 CALL ??3@YAXPAX@Z not cc675c51	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z
+00675980	00675850	43	bytes	USED by ??$_Destroy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorp, ?_M_clear@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanc, ??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@	DIFF at 0 CALL _free not 250be58a	??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABU__fa
+006d1e30	004292c0	54	bytes	unused	DIFF at 1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+006d1e30	00660f06	68	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not 462dddb1	??$PeekTC@$$CBVCTCCreatureOpinionOfHero@@@CThing@@QBE_NPAPBVCTCCreatureOpinionOfHero@@@Z
+007d8e20	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+007d8e20	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+0086eca0	006755a0	5	bytes	unused	DIFF at 0 CALL ??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@ not 8c40e0fb	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+0091dd30	004d6915	30	bytes	USED by ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@	DIFF at e	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+0092bf50	0048bc40	33	bytes	unused	DIFF at 9	?IsIncludedInThingScans@CThing@@QBE_NXZ
+009d34e0	0042aab3	43	bytes	unused	DIFF at f CALL ??M?$CBasicString@D@@QBE_NABV0@@Z not 0905aada	??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z
+00675820	006755a0	14	bytes	unused	DIFF at 0 CALL _free not f7a25a27	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+00675820	00675770	40	bytes	unused	DIFF at 3 CALL _free not 09db5887 CALL ??3@YAXPAX@Z not cc675c51	??_G?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAEPAXI@Z
+00675820	00675850	43	bytes	USED by ??$_Destroy@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorp, ?_M_clear@?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanc, ??4?$vector@V?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@	DIFF at 0 CALL _free not 250be58a	??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@YIXPAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@0ABU__fa
+0086e740	006755a0	5	bytes	unused	DIFF at 0 CALL ??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@ not 8c40e0fb	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ

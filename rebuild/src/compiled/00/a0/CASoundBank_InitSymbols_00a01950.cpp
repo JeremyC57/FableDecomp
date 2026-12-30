@@ -1,3 +1,4 @@
+// Leaf: ?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z
 // CASoundBank::InitSymbols(const CWideString&) -- build the symbol-file path (drive + directory + name + ".bin"), show the "Sound Bank: Init Symbols" progress line, create the CRC symbol map and fill it: from the binary cache when enabled, else from the text file (optionally writing the binary cache back)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A01950, length 332 bytes (`ret 4`).
 // Callees: CWideString() @ 0x0099AED0 (x3), CAFile::SplitPath @ 0x00997620 (static __fastcall: path in ecx, drive in edx, directory / name /
@@ -19,7 +20,7 @@
 #define FABLE_RETAIL_CCHARSTRING             // the retail CCharString(const char*, long = -1) conversion (fable_string.h)
 #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
 #include "engine/CAFile.h"   // CAFile::SplitPath(const CWideString&, ...) 0x00997620 (Ego_r.pdb); CWideString / CCharString / operator+ from fable_string.h
-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
+namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
 void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
 
 class CCRCSymbolMap { public:                                   // 0x24 bytes
@@ -52,7 +53,7 @@ void CASoundBank::InitSymbols(const CWideString& path)
     CWideString name;
     CAFile::SplitPath(path, &drive, &directory, &name, 0);
     CWideString symbolPath = drive + directory + name + L".bin";
-    DisplayProgress("Sound Bank: Init Symbols", false, -1.0f, false);
+    NProgressDisplay::DisplayProgress("Sound Bank: Init Symbols", -1.0f, false, false);
     PSymbolMap.Reset(new CCRCSymbolMap);
     if (g_bLoadBinarySoundSymbols) {
         PSymbolMap.Data->LoadBinary(symbolPath);

@@ -10,6 +10,9 @@
 #ifndef FABLE_RETAIL_CSIMPLEMEMORYPOOL
 #define FABLE_RETAIL_CSIMPLEMEMORYPOOL
 #endif
+#ifdef FABLE_RETAIL_C3DANIMATIONMANAGER_INITIALISE_ONE
+class CMeshDataBank;
+#endif
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CBaseClassNonCopyable.h"
@@ -28,7 +31,9 @@ class CMatrix4x4;
 class C3DAnimationManager : public CBaseClassNonCopyable {
 public:
     C3DAnimationManager();                                               // 0x00AA0F60 ??0C3DAnimationManager@@QAE@XZ
+#ifndef FABLE_RETAIL_C3DANIMATIONMANAGER_IMPLICIT_DTOR   // opt-in (row 0x00B3B8E0): the compiler's own destructor, which stores no class table and is expanded there
     virtual ~C3DAnimationManager();                                      // 0x00AA4170
+#endif
 private:
     // Ego_r.pdb ?BlendAnimations@C3DAnimationManager@@AAEXPAVC3DKeyframe@@PBV2@KM@Z (private): blend `count` keyframes of `to`
     // into `from` (positions linearly, rotations by slerp) at weight t.
@@ -88,6 +93,10 @@ public:
 #ifdef FABLE_RETAIL_C3DANIMATIONMANAGER_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
 public:
     void Uninitialise();   // 0x00A9D740 Ego_r.pdb / FableWin.pdb
+#endif
+#ifdef FABLE_RETAIL_C3DANIMATIONMANAGER_INITIALISE_ONE
+public:
+    void Initialise(CMeshDataBank*);
 #endif
 };
 FABLE_STATIC_ASSERT_AT(69, sizeof(C3DAnimationManager) == 0x4c);

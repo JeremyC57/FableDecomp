@@ -1,3 +1,4 @@
+// Leaf: ?WriteBinary@CParticleSystem@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
 // instance modelled WITH its vptr (pair.second at entry +4, as Ego_r.pdb): VC then biases the strength-reduced pointer to InstanceName (+0x14) like retail
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
@@ -60,7 +61,7 @@ struct SComponentEntry {                           // pair<EPSCType, CComponentI
     CComponentInstance second;                        // +0x04
 };
 
-struct CParticleSystem {
+namespace NParticleEngine { struct CParticleSystem {
     void*                     m_vtable;            // +0x00
     void*                     PParentEmitter;      // +0x04
     void*                     PEngine;             // +0x08
@@ -87,10 +88,10 @@ struct CParticleSystem {
     float                     NormalisedTime;      // +0x5c
     C3DVector                 Scale;               // +0x60
     CCharString               Name;                // +0x6c
-    void WriteBinary(CDataOutputStream& stream);
-};
+    void WriteBinary(CDataOutputStream& stream) const;
+}; } using NParticleEngine::CParticleSystem;
 
-void CParticleSystem::WriteBinary(CDataOutputStream& stream)
+void CParticleSystem::WriteBinary(CDataOutputStream& stream) const
 {
     stream.WriteNullTerminatedString(Name);
     stream.WriteEBOOL(Enabled);

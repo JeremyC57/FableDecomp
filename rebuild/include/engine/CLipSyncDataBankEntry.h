@@ -46,12 +46,18 @@ public:
     virtual bool UnloadResource();
     virtual bool IsResourceLoaded() const;
     virtual void OnResourceLoaded();
+#ifdef FABLE_RETAIL_LIPSYNC_CDATA_SIZEOF_ONE
+    // Opt-in (row 0x00A43DF0, whose file defines it): FableWin.pdb has it on lines 425-430 of lib_lipsync_data_bank.cpp. No layout change.
+    unsigned long Sizeof() const;                                        // 0x00A42AF0
+#endif
+#ifndef FABLE_RETAIL_LIPSYNC_CDATA_SIZEOF_ONE
     unsigned long Sizeof() const {
         unsigned long size = sizeof(*this);
         size += GFPSizeof(LipSyncData);
         size += GFPSizeof(FileData);
         return size;
     }
+#endif
 private:
 #ifdef FABLE_RETAIL_LIPSYNC_CDATA_COMPGEN_DTOR
     friend class CLipSyncDataBankEntry;

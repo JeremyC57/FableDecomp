@@ -33,32 +33,28 @@ struct IMediaPosition : IDispatchRetail {
 struct IBasicAudio : IDispatchRetail {
     virtual long __stdcall put_Volume(long volume);                 // slot 7  (+0x1c)
 };
-struct CVideoSys {                            // engine/CVideoSys.h layout (no vptr)
+enum _FilterState { State_Stopped, State_Paused, State_Running };
+class CVideoSys { public:                            // engine/CVideoSys.h layout (no vptr)
     void*           GBuilder;                 // +0x00
     IMediaControl*  MControl;                 // +0x04
     unsigned char   _pad08[0x20];             // +0x08..+0x27
     long            State;                    // +0x28 (0 = nothing loaded, 1 playing, 2 paused, 3 stopped)
-    void WaitForState(long state);            // 0x00A3B0F0
+    void WaitForState(enum _FilterState state);   // 0x00A3B0F0
     float GetProgress();                      // 0x00A3B2A0
-    unsigned char Stop();                     // 0x00A3B1F0 (defined here so it is inlined)
+    bool Stop();                              // 0x00A3B1F0
     bool IsFinished();
 };
-
-unsigned char CVideoSys::Stop()
-{
-    if (State == 0)
-        return 0;
-    MControl->Stop();
-    WaitForState(0);
-    State = 3;
-    return 1;
-}
 
 bool CVideoSys::IsFinished()
 {
     if (State != 1 && State != 2)
         return 1;
-    if (GetProgress() >= 1.0f)
-        Stop();
+    if (GetProgress() >= 1.0f) {
+        if (State != 0) {                     // retail expands Stop() 0x00A3B1F0 of the same file here
+            MControl->Stop();
+            WaitForState(State_Stopped);
+            State = 3;
+        }
+    }
     return 0;
 }

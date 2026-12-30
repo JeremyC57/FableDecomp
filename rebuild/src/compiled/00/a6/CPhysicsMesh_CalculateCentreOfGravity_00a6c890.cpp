@@ -20,7 +20,7 @@ class CAddElements { public:
     CAddElements(T& sum) : Sum(&sum) { }
     void operator()(const T& value) { Sum->X += value.X; Sum->Y += value.Y; Sum->Z += value.Z; }
 };
-template <class It, class F> F __fastcall for_each(It first, It last, F f);   // 0x00A6ECE0 for (C3DVector*, CAddElements<C3DVector>)
+namespace std { template <class It, class F> F __fastcall for_each(It first, It last, F f); }   // 0x00A6ECE0 for (C3DVector*, CAddElements<C3DVector>)
 
 #include "engine/CArray.h"
 
@@ -38,6 +38,6 @@ void CPhysicsMesh::CalculateCentreOfGravity()
 {
     C3DVector& centre = CentreOfGravity;
     centre.X = centre.Y = centre.Z = 0.0f;
-    for_each(TotalPoints.begin(), TotalPoints.end(), CAddElements<C3DVector>(centre));
+    std::for_each(TotalPoints.begin(), TotalPoints.end(), CAddElements<C3DVector>(centre));
     centre *= 1.0f / TotalPoints.size();
 }

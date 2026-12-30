@@ -1,6 +1,9 @@
 #if defined(FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD)
 #ifndef FABLE_ENGINE_CENGINESUBPRIMITIVERENDERER_H
 #define FABLE_ENGINE_CENGINESUBPRIMITIVERENDERER_H
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DELETELIST_ONE
+template <class T0> class CArray;
+#endif
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CEngineComponent.h"
 #include "engine/CArray.h"
@@ -50,6 +53,9 @@ public:
 #endif
  class CSortElement {public:unsigned long Key;void* Primitive;
   CSortElement(unsigned long sortValue,CEngineSubPrimitiveBase* subPrimitive):Key(sortValue),Primitive(subPrimitive){}};
+#elif defined(FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RENDERLISTS)
+ // Opt-in (rows 0x00B842D0 0x00B84320 0x00B84400 0x00B849F0): the pointer with its type (Ego_r.pdb CSortElement).
+ class CSortElement {public:unsigned long Key;CEngineSubPrimitiveBase* Primitive;};
 #else
  class CSortElement {public:unsigned long Key;void* Primitive;};
 #endif
@@ -70,10 +76,21 @@ public:
  class CSubPrimitiveList {public:CArray<CSortElement> Elements;ERenderPassType RenderPass,PreRenderPass;bool BoundingVolumePass,RequiresStableSort,Sorted,Enable;};
 #endif
 private:
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RENDERLISTS
+ // The four private list functions of Ego_r.pdb / FableWin.pdb. Declarations only; no layout change.
+ void SortList(CArray<CSortElement>& list,bool stable);                                                             // 0x00B84990
+ void RenderList(const CArray<CSortElement>& list,ERenderPassType pass);                                            // 0x00B842D0
+ void RenderListTwoPass(const CArray<CSortElement>& list,ERenderPassType firstPass,ERenderPassType secondPass);     // 0x00B84320
+ void DeleteList(CArray<CSortElement>& list);                                                                       // 0x00B84400
+#endif
  float MaxSortDistance,SortDistanceMultiplier;
  CSubPrimitiveList SubPrimitiveLists[15];
  CArray<CSortElement> SortBuffer;
  bool EnableSolidPass,EnableAlphaPass;
+#if defined(FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DELETELIST_ONE) && !defined(FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_RENDERLISTS)
+private:
+    void DeleteList(CArray<CEngineSubPrimitiveRenderer::CSortElement>&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(47, sizeof(CEngineSubPrimitiveRenderer)==400);
 #endif
@@ -120,6 +137,10 @@ private:
     unsigned char _pad_0x10[0x170];             // +0x10 members not modelled yet
     CArray<CSortElement> SortBuffer;            // +0x180
     unsigned char _pad_0x18c[0x4];              // +0x18c EnableSolidPass, EnableAlphaPass, padding
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DELETELIST_ONE
+private:
+    void DeleteList(CArray<CEngineSubPrimitiveRenderer::CSortElement>&);
+#endif
 };
 #else
 private:
@@ -151,6 +172,10 @@ public:
     bool          EnableSolidPass;                           // +0x18c
     bool          EnableAlphaPass;                           // +0x18d
     unsigned char _pad_0x18e[0x2];                           // +0x18e
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DELETELIST_ONE
+private:
+    void DeleteList(CArray<CEngineSubPrimitiveRenderer::CSortElement>&);
+#endif
 };
 #pragma pack(pop)
 

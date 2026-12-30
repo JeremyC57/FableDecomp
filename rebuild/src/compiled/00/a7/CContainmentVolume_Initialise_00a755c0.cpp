@@ -30,7 +30,7 @@ class CPlane { public:
     CPlane();                                                      // 0x0063EC80 (empty, out of line)
 };
 
-CPlane* __fastcall CopyPlanes(const CPlane* first, const CPlane* last, CPlane* dest);   // 0x00A759E0
+namespace std { template <class I, class O> O __fastcall copy(I first, I last, O result); }   // 0x00A759E0
 
 
 static FABLE_FORCEINLINE bool IsValidSize(__int64 size) { return size >= 0 && size <= 0x7fffffff; }
@@ -59,6 +59,6 @@ bool CContainmentVolume::Initialise(class CPlane const * planes, unsigned long c
     }
     else
         ContainmentPlanes = (::CPlane*)new CPlane[count];
-    CopyPlanes(planes, planes + count, (CPlane*)ContainmentPlanes);
+    std::copy(planes, planes + count, (CPlane*)ContainmentPlanes);
     return true;
 }

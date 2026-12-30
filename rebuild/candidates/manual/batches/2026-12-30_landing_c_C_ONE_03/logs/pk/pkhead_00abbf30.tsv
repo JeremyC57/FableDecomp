@@ -1,0 +1,3 @@
+# leaf ?WriteToFile@C3DMeshFileTrianglesChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?Size@?$CArray@UC3DMeshFileTriangle@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UC3DMeshFileTriangle@@@@QBEABUC3DMeshFileTriangle@@K@Z

@@ -1,0 +1,6 @@
+??A?$CRetailVector@V?$CCountedPointer@VCJoystick@@@@@@QAEAAV?$CCountedPointer@VCJoystick@@@@J@Z
+?begin@?$CRetailVector@V?$CCountedPointer@VCJoystick@@@@@@QAEPAV?$CCountedPointer@VCJoystick@@@@XZ
+?begin@?$CRetailVector@VCInputEvent@@@@QAEPAVCInputEvent@@XZ
+?clear@?$CRetailVector@VCInputEvent@@@@QAEXXZ
+?end@?$CRetailVector@VCInputEvent@@@@QAEPAVCInputEvent@@XZ
+?size@?$CRetailVector@V?$CCountedPointer@VCJoystick@@@@@@QBEJXZ

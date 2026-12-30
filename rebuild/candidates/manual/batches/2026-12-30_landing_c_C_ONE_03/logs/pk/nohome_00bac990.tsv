@@ -1,0 +1,10 @@
+??$_Destroy@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@0@Z
+??$__copy_ptrs@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV1@@std@@YAPAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV1@00ABU__true_type@0@@Z
+??$__destroy@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAV1@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@00@Z
+??$__destroy_aux@PAPAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@YAXPAPAVCEngineInternalPrimitiveRepeatedZSprite@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@XZ
+?end@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@XZ
+?erase@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QAEPAPAVCEngineInternalPrimitiveRepeatedZSprite@@PAPAV3@0@Z
+?size@?$vector@PAVCEngineInternalPrimitiveRepeatedZSprite@@V?$allocator@PAVCEngineInternalPrimitiveRepeatedZSprite@@@std@@@std@@QBEIXZ

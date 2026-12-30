@@ -1,5 +1,5 @@
 // CEnginePrimitiveManagerRepeatedStaticMeshes::PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& position, unsigned long flags) -- preload a repeated static mesh for a viewer position: pick the LOD from the screen-size ratio at that distance, fetch that LOD's mesh and start loading every sub-mesh material texture not yet resident; true when any load was started
-// Leaf: PreloadPrimitive
+// Leaf: ?PreloadPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Layout: local models -- the mesh/material shapes of the landed 2DStaticMeshes Render2DPrimitive 0x00B9E950, the graphic-bank
 //   frame loading of the landed GetVolumeTexture 0x009FF710 / BeginLoading 0x009FE620 (inline RequestLoad as in 0x00B63800).
@@ -199,27 +199,9 @@ struct CGraphicBank {
 
 
 #include "engine/C3DVector.h"
-struct CRefInfo {
-    long  RefCount;                                // +0
-    void (__fastcall* Destroy)(void*);             // +4
-    void* Object;                                  // +8
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#include "engine/CCountedPointer.h"
 class C3DMesh2;
-struct CCountedMeshPointer {                       // CCountedPointer<const C3DMesh2>
-    C3DMesh2* Object;
-    CRefInfo* Info;
-    CCountedMeshPointer() : Object(0), Info(0) { }
-    ~CCountedMeshPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->Destroy(Info->Object);
-                operator delete(Info);
-            }
-        }
-    }
-};
 struct CMeshMaterial {                             // 0x30 bytes
     unsigned char _pad00[0x10];
     unsigned long TextureIndex;                    // +0x10
@@ -246,7 +228,7 @@ class C3DMeshInfo { public:
     unsigned char   _pad08[0x44 - 0x08];
     float           LODDistance[4];                // +0x44
     void*           LODMesh[4];                    // +0x54
-    bool GetMesh(CCountedMeshPointer& mesh, unsigned long lod, unsigned long flags) const;   // 0x00A25E70
+    bool GetMesh(CCountedPointer<const C3DMesh2>& mesh, unsigned long lod, unsigned long flags) const;   // 0x00A25E70
 };
 // NF46 (round 7): the 0x01436E78 global is NEngineInternal::GPPrimitiveRendererSharedData (Ego_r.pdb / FableWin.pdb
 // ?GPPrimitiveRendererSharedData@NEngineInternal@@3PAVCEnginePrimitiveRendererSharedData@@A); its fields are the Ego_r.pdb members of
@@ -291,13 +273,13 @@ bool CEnginePrimitiveManagerRepeatedStaticMeshes::PreloadPrimitive(CEngineIntern
         if (!info->LODMesh[lod] || info->LODDistance[lod] > ratio)
             break;
     }
-    CCountedMeshPointer meshPointer;
+    CCountedPointer<const C3DMesh2> meshPointer;
     if (info->GetMesh(meshPointer, lod, 0x10)) {
         bool started = false;
-        unsigned long count = meshPointer.Object->SubMeshCount;
+        unsigned long count = meshPointer->SubMeshCount;
         for (unsigned long i = 0; i < count; ++i) {
             CGraphicBank* bank = mesh.MeshInfo->Resources->GraphicBank;
-            unsigned long texture = meshPointer.Object->Materials[meshPointer.Object->SubMeshes[i].MaterialIndex].TextureIndex;
+            unsigned long texture = meshPointer->Materials[meshPointer->SubMeshes[i].MaterialIndex].TextureIndex;
             if (texture && bank->GetFrame(texture)->RequestLoad(0, 0))
                 started = true;
         }

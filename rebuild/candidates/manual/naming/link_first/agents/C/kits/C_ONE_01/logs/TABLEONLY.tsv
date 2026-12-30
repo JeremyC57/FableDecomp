@@ -1,0 +1,67 @@
+address	name that stays	landed rows that bind it (first six)	count	lines that go	lines that stay	row at the address
+0041db84	?ShowErrorMessage@CManager@NUISystem@@QAEXW4ERRORMESSAGE_TYPE@@@Z	0041e61b	1	1	1	row
+0042a34e	?_Rebalance_for_erase@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@AAPAU32@11@Z	0042adb6 0045deba 00475418 00475ca2 004b8b10 004b9c10	136	2	1	row
+0042ac25	??1?$_List_base@PAVCObserver@NUISystem@@V?$allocator@PAVCObserver@NUISystem@@@std@@@std@@QAE@XZ	0042bec0 0055cb10	2	1	1	row
+00440c40	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ	0047e07f 0057846f 00589c55 0059ec48 005c39f0 0064a515	13	1	1	row
+004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	004507a1 00451046 00a90ae0 00a96da0 00ad90c0 00ad94f0	10	2	1	row
+0045228f	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	00452256 0045266f 004569a7 00456f27 00457f91 00458d6f	25	1	1	row
+00453554	??0?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@QAE@XZ	00458573 00789238	2	1	1	row
+0045bbb7	?_M_clear@?$vector@VCRGBColour@@V?$allocator@VCRGBColour@@@std@@@std@@IAEXXZ	0045baaa	1	1	1	row
+004ab490	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	004a3740 004de6ed 004fe030 0079a890 007aa880	5	1	1	row
+004b8050	?clear@?$_List_base@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXXZ	004b4770 004b5500 004b8940 004b96f0 005fcbe0 005fddd0	21	1	1	row
+004db99f	?clear@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAEXXZ	004dd32b 004ec219 004ec66c	3	1	1	row
+004e9d34	?TransferBinaryOut@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCDataOutputStream@@ABVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9ce8	1	1	1	row
+004e9e0b	?TransferBinaryIn@?$CPersistTraits@VCParticleAttachmentInfo@NParticleAttachment@@@@QAEXAAVCMemoryDataInputStream@@AAVCParticleAttachmentInfo@NParticleAttachment@@@Z	004e9d71	1	1	1	row
+004e9f20	?resize@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEXI@Z	004e9d71	1	1	1	row
+005157f0	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ	005ad305 0065b400	2	1	1	row
+00519970	?_M_erase@?$_Rb_tree@PAVCThingBuilding@@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@U?$_Select1st@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@2@@Z	00502e90 00519970 0051a560 0051af20 0051af80 0051b720	6	1	1	row
+00592ffb	??$__median@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIABU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@ABU10@00VCContextSensitivePriorityCompare@@@Z	00594e4d	1	1	1	row
+005938f1	??$swap@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXAAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0@Z	00594637	1	1	1	row
+00594637	??$__unguarded_partition@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@0U10@VCContextSensitivePriorityCompare@@@Z	00594e4d	1	1	1	row
+005bd273	?GetInventoryText@CTCInventoryBase@NInventory@@QBE?AVCWideString@@J@Z	0056eef6 0056f26f 0056f2bd 0056fdc3 0056fe7c 00582073	15	1	1	row
+005d91f0	?GetInventoryCategory@CTCInventoryItem@@QBEJXZ	005bf414 005bf654	2	1	1	row
+00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	006e7eb0 006e8050 006e89b0 006e9700 006e99b0 006e9d90	33	2	1	row
+006755a0	??1?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBodyPartMesh@CRandomAppearanceMorph@@@std@@@std@@QAE@XZ	00675770 0086c4d0 0086eca0 0086ee50	4	1	1	row
+006e8850	?GetRingRadius@CCombatWheel@CDefendingCombatantInfo@@QBEMJ@Z	006e89b0 006e94d0 006e9680 006f2c00 006f2de0	5	1	1	row
+006e9200	?SetAttackerProngAsBlocked@CCombatWheel@CDefendingCombatantInfo@@QAEXABVCThingCreatureBase@@AAVCAttackingCombatantInfo@@@Z	006e9d10 006e9e40 006ea770	3	1	1	row
+006eff60	??0CProng@CDefendingCombatantInfo@@QAE@ABV01@@Z	006ec380 006f3f00 006f42a0	3	1	1	row
+007100a0	??$for_each@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@std@@VCMultiplyAnimSetAlphaBy@?A0x7b3a9c02@@@std@@YI?AVCMultiplyAnimSetAlphaBy@?A0x7b3a9c02@@U?$_List_iterator@VCAnimSet@@U?$_Nonconst_traits@VCAnimSet@@@std@@@0@0V12@@Z	0070d580	1	0	1	row
+0073cfc0	??$__unguarded_linear_insert@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@U10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00742360	1	1	1	row
+0073de50	??$__unguarded_partition@PAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@U12@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@std@@YIPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@0@PAU10@0U10@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00743ec0	1	1	1	row
+00807b70	??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@VCTargetPointIsNotEnemyOfThing@?A0x@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00VCTargetPointIsNotEnemyOfThing@?A0x@@@Z	00804020	1	0	1	row
+0080e060	??$__find_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x@@ABUrandom_access_iterator_tag@0@@Z	0080e2a0 0080e2f0	2	1	1	row
+00810c20	?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@J@2@@Z	00810d40	1	1	1	row
+00819670	??$__copy_backward@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@PAU12@H@std@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	0081bda0 0081cbb0	2	1	1	row
+0085a9c0	??$for_each@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x@@U?$_List_iterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@0@0V12@@Z	00856e50	1	1	1	row
+008ac970	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ	00cbfb7d 00cdd6b0 00ce1280 00cf68c0 00cfe030 00cff110	119	1	1	row
+008ddfb0	??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@MMMM@Z	008f4480	1	1	1	row
+0099a2f0	??0CBaseClassNonCopyable@@IAE@XZ	0040cec0 00415c10 00415c30 0042db40 00434e10 004473a0	311	1	6	row
+0099b3c0	?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b6b0 0099b770 0099b800 0099b860 0099b940 0099b9a0	10	1	1	row
+0099e5f0	?SaveToFile@CCharString@@QBEXAAVCAFile@@@Z	004fda60 004fe030 00501450 006f9be0 0088ac90 00ae8680	8	1	1	row
+0099ec30	??0CCharString@@QAE@ABV0@@Z	00408a70 00409fd0 0040b790 0040bca0 0040e1e0 00411010	1409	4	1	row
+00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	0041e6d3 004383d0 00439070 0043a080 00449f90 00487af0	3022	4	1	row
+00a0ccd0	?ReadAsStringUntilCharacter@CWStringParser@@QAE?AVCWideString@@G@Z	0048f50c 004900f5 00491ad2 00492381 00497fd0 009bca20	6	0	1	row
+00a49c60	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z	00a4aa10 00a4aa70 00a4af00 00a4b020	4	1	1	row
+00ad3a10	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@ABV01@@Z	00ac8840 00ac8960 00ac92c0 00ac9a60 00aca2b0 00aca380	13	1	1	row
+00ada7e0	??$__uninitialized_copy@PAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@@std@@YIPAVCBlockInfo@CVertexGroupBlockOptimiser@@PAV12@00ABU__false_type@0@@Z	00adb960 00adbd50	2	1	1	row
+00ae94a0	??1?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAE@XZ	00ae89e0 00aeb600 00aeb6d0 00af1bd0	4	1	1	row
+00c194f0	??0PKCTRRedblackTree@@QAE@PAUPKCTRAllocator@@@Z	00c094a0 00c0a660 00c0edf0 00c0ff30 00c14e40 00c15900	51	1	1	row
+00c1c820	??1PKCCriticalSection@@QAE@XZ	00c14560 00c14630 00c1a230 00c1adb0 00c1b2a0 00c1d780	66	1	1	row
+00c2a150	?Release@PKCSemaphore@@QAEXXZ	00c14560 00c14630 00c1a9c0 00c1b130 00c1dc40 00c26cd0	16	1	1	row
+00c3caa0	??1CCodaObjectList@@UAE@XZ	00c3cb00 00c3cb30 00c3e2a0 01214f08 01214f13 01214f1e	18	1	1	row
+00c43b30	?AllocateVoice@CCodaSource@@IAEHPBVCSalBuffer@@IABU_CVOICECAPS@@1PAPAVCSalVoice@@@Z	00c418c0 00c448a0	2	1	1	row
+00c4bb00	??1?$PKCStaticQueue@USReadRequest@@@@QAE@XZ	00c4b270 01215db0 01215dd8	3	1	1	row
+00c4cf40	??1CCodaObject@@UAE@XZ	00c3c5c0 00c3cec0 00c3cf40 00c3d7b0 00c3e4b0 00c3f3d0	10	1	1	row
+00c71f10	?SetPitchProperties@CAudioSource@@QAEXPBUSPitchProperties@@_J@Z	00c72af0 00c72e00	2	1	1	row
+00caefb0	??1CMediaPosition@@UAE@XZ	-	0	1	1	row
+00cb12e0	??0CBaseList@@QAE@PAG@Z	00cabe00 00caf500	2	1	1	row
+00f25d20	??0?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV01@@Z	00f25c60 00f281e0	2	1	1	row
+00f25f90	??4?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAEAAV01@ABV01@@Z	00f25f60	1	1	1	row
+01229a90	_$E5	0121ee50	1	1	0	row
+0122a3b0	_$E3	01221b20	1	1	0	row
+01230a5c	?Scale_01230a5c@@3MB	00c2e2b0	1	2	1	no row
+01238e00	?g_TurnsPerDegree@@3MB	00b314e0	1	1	1	no row
+01253d40	?g_mapEdgeZ@@3MB	005beb57	1	1	1	no row
+0128f608	?g_TwoPi@@3MB	00b314e0	1	2	1	no row
+013d27e4	_GNullName	012242d0 0122aa60	2	1	1	no row
+01437884	??_B?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@56	00b70230 00b7c510	2	1	1	no row

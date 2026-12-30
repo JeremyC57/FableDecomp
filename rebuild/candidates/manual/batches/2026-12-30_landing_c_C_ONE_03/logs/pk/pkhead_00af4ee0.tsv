@@ -1,0 +1,11 @@
+# leaf ?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?IsSameType@CPSCBase@NParticleEngine@@QBE_NABV12@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEPAVCPSCBase@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QBEAAVCPSCBase@NParticleEngine@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEKXZ
+EQ	EQ	00af5e10	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEPAUSComponentEntry@2@XZ
+EQ	EQ	00af6010	a,b,c	pickany	103	103	y	y	?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QAEAAUSComponentEntry@1@K@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEABUSComponentEntry@1@K@Z

@@ -6,6 +6,9 @@
 // Retail evidence: 0 trusted landed function(s); reconciliation clean.
 // Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLOCALDETAILCACHEMAP_ONE
+class CEngineMap;
+#endif
 #include <stddef.h>
 #include "rebuild_abi.h"
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
@@ -228,6 +231,10 @@ public:
     CObjectTypeCollectionPalette      CollectionTypePalette; // +0x64
 #else
     unsigned char                     CollectionTypePalette[0xc];  // +0x64 CObjectTypeCollectionPalette
+#endif
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLOCALDETAILCACHEMAP_ONE
+public:
+    CLocalDetailCacheMap(CEngineMap*);
 #endif
 };
 #pragma pack(pop)

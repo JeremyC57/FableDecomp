@@ -1,5 +1,5 @@
-// CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps) -- construct the colour-filter screen effect: default filter settings, saved render target and shaders, supported only when the device caps flag it, Rec. 709 grey weights (0.212671, 0.715160, 0.072169), grey level 1/3, the full-screen quad positions and the VSHADER_SCREEN_FX_COPY / PSHADER_SCREEN_FX_COLOUR_FILTER shaders
-// Leaf: ??0CEngineScreenEffectColourFilter@@QAE@ABUCEngineScreenEffectCaps@@@Z
+// CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit& caps) -- construct the colour-filter screen effect: default filter settings, saved render target and shaders, supported only when the device caps flag it, Rec. 709 grey weights (0.212671, 0.715160, 0.072169), grey level 1/3, the full-screen quad positions and the VSHADER_SCREEN_FX_COPY / PSHADER_SCREEN_FX_COLOUR_FILTER shaders
+// Leaf: ??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B5A1D0, length 542 bytes (`ret 4`). Label correction: the catalog name
 // "CEngineBillboardGenerator::CEngineBillboardGenerator" is propagated; the vtable 0x012A25CC stored after the base
 // ctor is RTTI CEngineScreenEffectColourFilter (rtti-vtables.tsv) and the members match its Ego_r.pdb layout.
@@ -75,12 +75,7 @@ class CTVertexColTex1 { public:                                // 0x18 bytes
 };
 class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
 
-struct CEngineScreenEffectCaps {
-    unsigned char _pad[0x60];
-    unsigned char _bits : 7;
-    unsigned char ColourFilterSupported : 1;            // +0x60 bit 7
-};
-
+#include "engine/CEngineInit.h"
 class CEngineScreenEffectColourFilter : public CEngineComponent { public:   // vtable 0x012A25CC
     bool                        ForceColourFilter;      // +0x0c
     CEngineColourFilterSettings Settings;               // +0x10
@@ -96,13 +91,13 @@ class CEngineScreenEffectColourFilter : public CEngineComponent { public:   // v
     virtual void Render(const CEngineComponentRenderParams&);
     virtual CCharString GetConsoleEnableFunctionName();
     virtual unsigned long PeekSceneFilterFlags() const;
-    CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps);
+    CEngineScreenEffectColourFilter(const CEngineInit& caps);
 };
 #pragma pack(pop)
 
-CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineScreenEffectCaps& caps)
+CEngineScreenEffectColourFilter::CEngineScreenEffectColourFilter(const CEngineInit& caps)
 {
-    if (caps.ColourFilterSupported) {
+    if (caps.InitFlags & 0x80) {
         EffectSupported = true;
     } else {
         EffectSupported = false;

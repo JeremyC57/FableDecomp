@@ -1,0 +1,5 @@
+??0?$CAddElements@VC3DVector@@@@QAE@AAVC3DVector@@@Z
+??XC3DVector@@QAEABV0@M@Z
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ
+?size@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEIXZ

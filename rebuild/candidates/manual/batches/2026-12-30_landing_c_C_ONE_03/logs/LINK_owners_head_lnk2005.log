@@ -1,0 +1,4 @@
+00ac0fc0.obj : error LNK2005: "public: __thiscall C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk(void)" (??0C3DMeshFileMaterialChunk@@QAE@XZ) already defined in 00ac0ab0.obj
+00ac1e90.obj : error LNK2005: "public: __thiscall C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk(void)" (??0C3DMeshFileMaterialChunk@@QAE@XZ) already defined in 00ac0ab0.obj
+00af0880.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleEmitter::PreparePrimitives(float,class CEnginePrimitivePrepareInfo const &)" (?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z) already defined in 00aee560.obj
+00af08d0.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleEmitter::PreparePrimitives(float,class CEnginePrimitivePrepareInfo const &)" (?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z) already defined in 00aee560.obj

@@ -1,10 +1,9 @@
-// CDirectInputDeviceLists_00a61b10::ReleaseAll() -- descriptive name: empty both STLport lists of DirectInput interfaces, second list first: while a list is non-empty, COM Release() the interface in its last element, then pop_back (unlink + free the node)
-// Leaf: ?ReleaseAll@CDirectInputDeviceLists_00a61b10@@QAEXXZ
+// CBusyResourceManager::ClearAllQueries() -- empty both STLport lists of queries, PendingQueories first: while a list is non-empty, COM Release() the interface in its last element, then pop_back (unlink + free the node)
+// Leaf: ?ClearAllQueries@CBusyResourceManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61A80, 131 bytes (+13 int3).
 // Caller: the landed destructor @ 0x00A61B10 (call at 0x00A61B13). Callees: IUnknown::Release (vtable slot 2, __stdcall),
 //   free @ 0x00BFEA14 (the node deallocate).
-// Label: the manifest's `DoubleLinkedList_ClearAndFree` is descriptive; no PDB names this member class.
-// Shape: `while (list.size() > 0) { list.back().Interface->Release(); list.pop_back(); }` -- STLport size() is the
+// Shape: `while (list.size() > 0) { ((IUnknown*)list.back().Query)->Release(); list.pop_back(); }` -- STLport size() is the
 //   inline node count (`jbe` on the unsigned compare), back()/pop_back() go through --end().
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                 // 0x00BFEA14
@@ -13,10 +12,6 @@ struct IUnknown {                                      // COM: Release is vtable
     virtual long __stdcall QueryInterface(const void* iid, void** out) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
-};
-struct SDirectInputInterfaceEntry {                    // 8-byte list element (node 0x10): the interface first
-    IUnknown*     Interface;                           // +0x00
-    unsigned long Data;                                // +0x04
 };
 
 namespace std {
@@ -125,24 +120,16 @@ public:
 
 }   // namespace std
 
-class CDirectInputDeviceLists_00a61b10 {               // CInputManagerDX member at +0x2B0 (0x10 bytes)
-public:
-    std::list<SDirectInputInterfaceEntry> m_devices;   // +0x00
-    std::list<SDirectInputInterfaceEntry> m_effects;   // +0x04
-    long          m_enabled;                            // +0x08 (1 after construction)
-    long          m_count;                              // +0x0c (0 after construction)
-    CDirectInputDeviceLists_00a61b10();
-    void ReleaseAll();
-};
-
-void CDirectInputDeviceLists_00a61b10::ReleaseAll()
+#define FABLE_RETAIL_CBUSYRESOURCEMANAGER_CLEARALLQUERIES_ONE
+#include "engine/CBusyResourceManager.h"
+void CBusyResourceManager::ClearAllQueries()
 {
-    while (m_effects.size() > 0) {
-        m_effects.back().Interface->Release();
-        m_effects.pop_back();
+    while (PendingQueories.size() > 0) {
+        ((IUnknown*)PendingQueories.back().Query)->Release();
+        PendingQueories.pop_back();
     }
-    while (m_devices.size() > 0) {
-        m_devices.back().Interface->Release();
-        m_devices.pop_back();
+    while (FreeQueoryObjects.size() > 0) {
+        ((IUnknown*)FreeQueoryObjects.back().Query)->Release();
+        FreeQueoryObjects.pop_back();
     }
 }

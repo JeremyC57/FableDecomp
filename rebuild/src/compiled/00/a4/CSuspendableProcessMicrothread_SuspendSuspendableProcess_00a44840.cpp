@@ -25,7 +25,7 @@ public:
     float TimeProcessSliceStarted;                 // +0x08
     float TimesliceLength;                         // +0x0c
     void TerminateProcess();                       // 0x00A4B200
-    bool CheckTermination() const;                 // 0x00A4B220 (`StopRunning != 0`)
+    bool CheckTermination();                 // 0x00A4B220 (`StopRunning != 0`)
 };
 
 // Naming (NF481 gen): 0x00A44690 ?InternalSuspend@CSuspendableProcessMicrothread@@KIXXZ (was ?YieldMicrothread@@YAXXZ, STATIC)

@@ -4,7 +4,7 @@
 // Callees: __ftol2 @ 0x00BFEA70 (the two coordinates truncated once, after the empty test), the tree's member. Shape: the sentinel in ebx, the node in esi, the integer coordinates in edi / eax, `ret`.
 class C2DVector { public: float X, Y; };
 class CNavQuadTree { public:
-    bool IsActionPoint(const C2DVector* position);   // 0x00A77540 (labelled CTCBuyableHouse::MovedInNotification)
+    bool IsActionPoint(const C2DVector& position) const;   // 0x00A77540 (labelled CTCBuyableHouse::MovedInNotification)
 };
 struct STreeNode_00a150a0 {                           // the navigation-map list node: id at +0x10, the tree at +8, the integer bounds at +0x14..+0x20
     STreeNode_00a150a0* m_pNext;                      // +0x00
@@ -30,7 +30,7 @@ bool CNavigatorManager::IsActionPoint(const C2DVector& position) const
         long x = (long)position.X;
         long y = (long)position.Y;
         if (x >= node->m_minX && x < node->m_maxX && y >= node->m_minY && y < node->m_maxY)
-            return node->m_pTree->IsActionPoint(&position);
+            return node->m_pTree->IsActionPoint(position);
     }
     return false;
 }

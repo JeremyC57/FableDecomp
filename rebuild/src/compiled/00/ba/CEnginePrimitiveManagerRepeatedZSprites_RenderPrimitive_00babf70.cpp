@@ -73,15 +73,7 @@ public:
 };
 
 class CEnginePrimitiveManager;
-class CEngineSubPrimitiveBase {
-public:
-    static void* __fastcall operator new(size_t size);   // 0x00BEB540 (sub-primitive pool)
-};
-class CEngineSubPrimitiveOcclusionTest : public CEngineSubPrimitiveBase {
-public:
-    unsigned char _body[0x18];
-    CEngineSubPrimitiveOcclusionTest(CEngineInternalPrimitiveBase& parent);   // 0x00B98B10
-};
+#include "engine/CEngineSubPrimitiveBoundingBox.h"
 class CEngineSubPrimitiveRenderer {
 public:
     void AddSubPrimitive(ESubPrimitiveType type, CEngineSubPrimitiveBase* subPrimitive, float distance, CEnginePrimitiveManager* manager);   // 0x00B84720 (Ego_r/FableWin ?AddSubPrimitive@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@PAVCEngineSubPrimitiveBase@@MPAVCEnginePrimitiveManager@@@Z)
@@ -143,7 +135,7 @@ ERendered CEnginePrimitiveManagerRepeatedZSprites::RenderPrimitive(CEngineIntern
                         goto queue;
                 }
             }
-            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveOcclusionTest(primitive), distance,
+            NEngineInternal::GPSubPrimitiveRenderer->AddSubPrimitive((ESubPrimitiveType)7, new CEngineSubPrimitiveBoundingBox((CEngineInternalPrimitiveOcclusionBase*)&primitive), distance,
                                                            (CEnginePrimitiveManager*)this);
             return RENDERED_OCCLUSION;
         }

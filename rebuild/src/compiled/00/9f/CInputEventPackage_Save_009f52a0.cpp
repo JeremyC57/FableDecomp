@@ -1,5 +1,5 @@
-// CInputEventPackage::Save(CDataOutputStream& stream) const -- write the event count, time stamp, checksum, mouse and joystick positions, then every event with its start time rebased to "now minus start" and a cleared current time
-// Leaf: Save
+// CInputEventPackage::Save(CAFile& file) -- write the event count, time stamp, checksum, mouse and joystick positions, then every event with its start time rebased to "now minus start" and a cleared current time
+// Leaf: ?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009F52A0, 234 bytes, `ret 4`.
 // Callees: the stream's virtual slot 4 (+0x10, Write(data, size, flags)), CInputEvent::CInputEvent(const CInputEvent&) @
 //   0x009E4850, GFGetTime @ 0x009E1BC0 (`__fastcall`, double), CInputEvent::~CInputEvent @ 0x00A03B30 (an empty `ret`,
@@ -25,11 +25,7 @@ public:
 double __fastcall GFGetTime();                     // 0x009E1BC0
 class CChecksum { public: unsigned long Words[4]; };      // 16 bytes
 class C2DVector { public: float X, Y; };
-class CDataOutputStream {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void Write(const void* data, long size, long flags);   // slot 4 (+0x10)
-};
+#include "engine/CAFile.h"
 template <class T> struct CRetailVector {          // STLport vector: first / last / end
     T* m_first; T* m_last; T* m_end;
     long size() const { return m_last - m_first; }
@@ -42,22 +38,22 @@ public:
     CChecksum                  Checksum;           // +0x10
     C2DVector                  MousePos;           // +0x20
     C2DVector                  JoystickPos;        // +0x28
-    void Save(CDataOutputStream& stream) const;
+    void Save(CAFile& file);
 };
 
-void CInputEventPackage::Save(CDataOutputStream& stream) const
+void CInputEventPackage::Save(CAFile& file)
 {
     long count = Events.size();
-    stream.Write(&count, 4, 0);
-    stream.Write(&TimeStamp, 4, 0);
-    stream.Write(&Checksum, 0x10, 0);
-    stream.Write(&MousePos, 8, 0);
-    stream.Write(&JoystickPos, 8, 0);
+    file.Write(&count, 4, 0);
+    file.Write(&TimeStamp, 4, 0);
+    file.Write(&Checksum, 0x10, 0);
+    file.Write(&MousePos, 8, 0);
+    file.Write(&JoystickPos, 8, 0);
     for (long i = 0; i < count; ++i) {
         CInputEvent event(Events[i]);
         double startTime = event.StartTime;
         event.CurrentTime = 0.0f;
         event.StartTime = (float)GFGetTime() - startTime;
-        stream.Write(&event, 0x34, 0);
+        file.Write(&event, 0x34, 0);
     }
 }

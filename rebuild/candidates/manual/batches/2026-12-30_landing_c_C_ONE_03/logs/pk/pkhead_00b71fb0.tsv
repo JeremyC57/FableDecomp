@@ -1,0 +1,10 @@
+# leaf ?FrameStart@CEngineWaterRenderer@@UAEXABVCEngineComponentParams@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SRandomAccessIteratorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@CIcePatchArray@@QAEXPAUSIcePatchEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?clear@CIcePatchArray@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$CopyTrivial@PAVCWaterPatchMesh@@@@YAPAPAVCWaterPatchMesh@@PBQAV0@0PAPAV0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$CopyTrivial@PAVCEngineWaterBackgroundSubPatch@@@@YAPAPAVCEngineWaterBackgroundSubPatch@@PBQAV0@0PAPAV0@@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?erase@?$CPtrArray@VCWaterPatchMesh@@@@QAEXPAPAVCWaterPatchMesh@@0@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	?erase@?$CPtrArray@VCEngineWaterBackgroundSubPatch@@@@QAEXPAPAVCEngineWaterBackgroundSubPatch@@0@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$CPtrArray@VCWaterPatchMesh@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@?$CPtrArray@VCEngineWaterBackgroundSubPatch@@@@QAEXXZ

@@ -1,0 +1,3 @@
+# leaf ?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEPAPAVCShaderBase@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEAAPAVCShaderBase@@I@Z

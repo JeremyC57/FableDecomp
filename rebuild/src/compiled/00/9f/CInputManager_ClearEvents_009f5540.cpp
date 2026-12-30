@@ -1,5 +1,5 @@
 // CInputManager::ClearEvents() -- empty the processed and stored event vectors, zero the stored-event count, and clear every joystick (its virtual reset plus Clear), the mouse and the keyboard
-// Leaf: ClearEvents
+// Leaf: ?ClearEvents@CInputManager@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_block->Info are the header CCountedPointer's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F5540, length 123 bytes.
 // Callees: vector<CInputEvent>::erase(first, last) @ 0x009F67E0 (x2), the joystick's virtual slot 15 (+0x3c) and
@@ -26,15 +26,8 @@ public:
     long GetDeviceNumber() const;                  // 0x00A03B60
     long GetJoystickButton() const;                // 0x00A03B90 (movzx of the byte at +8)
 };
-template <class T> struct CRetailVector {          // STLport vector: first / last / end
-    T* m_first; T* m_last; T* m_end;
-    T* begin() { return m_first; }
-    T* end() { return m_last; }
-    T& operator[](long n) { return *(begin() + n); }
-    long size() const { return m_last - m_first; }
-    T* erase(T* first, T* last);                   // 0x009F67E0 (vector<CInputEvent>)
-    void clear() { erase(begin(), end()); }
-};
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // vector<CInputEvent>::erase 0x009F67E0
+#include "stlport/fable_containers.h"
 class CJoystick {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -54,13 +47,13 @@ public:
 class CInputManager {
 public:
     virtual void v00();
-    CRetailVector<CInputEvent> ProcessedEvents;    // +0x04
-    CRetailVector<CInputEvent> EventStore;         // +0x10
+    std::vector<CInputEvent> ProcessedEvents;    // +0x04
+    std::vector<CInputEvent> EventStore;         // +0x10
     long                       NoStoredEvents;     // +0x1c
     long                       NoEventScansRunning;   // +0x20
     CMouse*                    PMouse;             // +0x24 scoped_ptr<CMouse>
     CKeyboard*                 PKeyboard;          // +0x28 scoped_ptr<CKeyboard>
-    CRetailVector<CCountedPointer<CJoystick> > PJoysticks;   // +0x2c
+    std::vector<CCountedPointer<CJoystick> > PJoysticks;   // +0x2c
     void ClearEvents();
 };
 

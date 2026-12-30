@@ -1,0 +1,5 @@
+??C?$CCountedPointer@$$CBVC3DMeshStats@@@@QBEPBVC3DMeshStats@@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ
+?SetIdentity@CMatrix3x4@@QAEXXZ
+?SetInverse@CMatrix3x4@@QAEXABV1@@Z
