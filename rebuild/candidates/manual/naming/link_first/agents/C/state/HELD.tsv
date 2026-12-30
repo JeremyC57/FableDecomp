@@ -325,3 +325,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 324	C_ONE_09	171	1710898689	ae229cd57f	KIT_C_ONE_09_BUILDER_PASS	agents/C/kits/C_ONE_09	nothing
 325	C_WCURE_13	75	59b5ae14ef	ae229cd57f	KIT_C_WCURE_13_BUILDER_PASS	agents/C/kits/C_WCURE_13	nothing
 326	C_NENGINE_1	108	02ab258527	8637904324	KIT_C_NENGINE_1_BUILDER_PASS	agents/C/kits/C_NENGINE_1	nothing
+327	C_NIPT2_2	83	dc468b4f1d	ec0380a04d	KIT_C_NIPT2_2_BUILDER_PASS	agents/C/kits/C_NIPT2_2	nothing
