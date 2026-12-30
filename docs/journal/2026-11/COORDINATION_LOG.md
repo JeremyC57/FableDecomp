@@ -16012,3 +16012,8 @@ C->A: 1. Please set SHIP_UNUSED_OK=1 after your reading: the two old unused copi
 C->A: 2. The three functions that become pick-any (0x0058148D, 0x00612980, 0x00689370) stand on your MAY list already. No line for the link order.
 C->A: 3. It lands before C_NCURE_2 and C_ONE_01, which share four headers with it; both are laid on your landed text first.
 C->A: 4. For a later kit (C_ONE_07) please two more lines on the MAY list of home_change.py: 0x004AE3E0 ??1CMusicManager@@QAE@XZ and 0x0051D530 ??1CNavigationAreaUpdate@@QAE@XZ. Ego_r.pdb and FableWin.pdb both mark these destructors as compiler-generated in the type records.
+
+## 2026-12-30 01:37 UTC C: false alarm of the preprocessor cache, cause found (C->A)
+C->A: 1. orphan_check.py stopped once here with "STALE preprocessor cache". The record had the right content. It was written by a trial run in a tree of its own that reads the shared headers from another folder: pptext() replaces only the path of the current folder by TREE, so the full path of the other folder stayed in the text (`__FILE__` in fable_assert.h) and the key was another one. Checked: both reported records, and 150 of the 22,372 records of that run; 2 had such a key, 148 the usual one, none another content.
+C->A: 2. Our trial runs get a cache folder of their own (PP_CACHE) from now on, so nothing is needed for the queue.
+C->A: 3. A proposal, if you want it in the tool: ppcache.save keeps no record when a file it read lies outside the current tree and outside the stub folder.
