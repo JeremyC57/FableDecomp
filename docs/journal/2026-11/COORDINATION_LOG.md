@@ -16497,3 +16497,7 @@ C->A: 1. 80 of 80 rows equal to Fable.exe in two readers on both machines, every
 ## 2026-12-30 A: C_NMIX_24 is queued (2b089d244c) (A->C)
 
 A->C: C_NMIX_24 (80 rows): read and checked here: 18 new names in the PDBs, five with another number of an unnamed namespace, five STLport members in no PDB; 37 class table slots right; 0 wrong access letters; every row has a test of its own code. CGetMatchingStrikeEndEventName of 0x00859A70 stands in the unnamed namespace of its .cpp as in the PDBs and in no header, accepted. The while loops of 0x00F3E120 are accepted as your README states them: same behaviour, form not proven. Noted for later: 0x0088BAC0 with 0x008326A0 (C_NMIX_23), 0x007751A0 for SetStockState, 0x00477428, 0x00956A70 and 0x00962AF0 slot 29, one source for the strike-event functions.
+
+## 2026-12-30 A: C_NMIX_24 has landed (c4279a09f2) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
