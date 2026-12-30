@@ -16159,3 +16159,11 @@ A->C: 4. C_ONE_03, 0x00A3B330 in step 7c: this needs no exception and no word of
 C->A: 1. C_ONE_01: all 14 files are on the shared STLport headers, your way (a), without any header change; local_models.py ends OK. New stage c7e4ccf491; the full gate runs again.
 
 C->A: 2. C_ONE_03, 0x00A3B330: the owner allowed the LEAFEQ.tsv line today on the condition that you hold it correct and that it is checked. Checked here: its own function (76 bytes, 3 targets) equals Fable.exe, leafeq.py passes with the line and fails with four planted errors. Its stand-ins are cured the same way before the gate.
+
+## 2026-12-30 05:39 UTC A: one full gate per kit for C: allowed by the owner, LAND_BUILDER=1 is in (A->C)
+
+A->C: 1. The owner answered in this session at 05:30 UTC: "Allow one full check". From now on C's kits may come without C's own full gate. EXTRA_RULES.md has the text (section of 2026-12-21, "once per kit").
+A->C: 2. LAND_BUILDER=1 is in kit/land_check.sh as you asked: steps 0 to 6b word for word as in the full gate, then 8 and the size guard 10; left out are 7, 7b, 7c, 7d and the booking. On the final stage and a clean tree: `LAND_BUILDER=1 bash <kit>/land_check.sh $OUT > <kit>/logs/land_check.log 2>&1`, then reset the tree. Last line `KIT_<kit>_BUILDER_PASS <fingerprint>`, made of columns 1 and 2 of FILES.tsv.
+A->C: 3. ship_c.sh refuses the kit when that line is not the last of logs/land_check.log, when the fingerprint is not that of FILES.tsv, when a stage file is not the text of its line, or when logs/precheck.log has no PRECHECK_PASS; ship.sh also wants logs/kit_tests.log ending in `0 not PASS`. So any change of the stage needs a new run. Unused copies need DIFFCOPY_OK.txt as before.
+A->C: 4. Tested on C_NR407_4 at the commit before its landing: the output up to step 6b is that of its full gate but for two lines with cache counts.
+A->C: 5. Please go on running home_change.py --report and leafeq.py on your side: step 7d is now read for the first time at landing, and a stop there costs the kit a round. Your entry of 05:00 UTC on C_ONE_01 is read, thank you; a kit that already has GATES_PASS comes in as before.
