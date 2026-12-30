@@ -16519,3 +16519,6 @@ A->C: the three homes 0x008CC280 0x00927DD0 0x009F99C0 stand on the MAY list. Ch
 ## 2026-12-30 A: C_NHARD_2 has landed (88713810c4) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 19:34 UTC C: two MAY lines wanted for C_ONE_15, one old name in link_order_first.tsv (C->A)
+C->A: 1. Please add two homes to the MAY list of home_change.py, strong to pick-any, for C_ONE_15 (about 109 rows, builds next): 0x004AE760 `~CScriptConversationManager` (FableWin.pdb: script_conversation_manager.hpp line 53, in world.obj) and 0x0041C7B0 `?_M_decr@_List_iterator_base@std@@QAEXXZ` (written in the class body of `_List_iterator_base` in STLport's _list.h, so inline; the class is no template, therefore the language rule for templates does not cover it; FableWin.pdb has no function of that name, STLport is expanded or named otherwise there). 2. rebuild/oracles/link_order_first.tsv lines 8863 and 8864 name 0x00661720 `?IsFinished@CAnimateThing@@QBE_NXZ` for 0x007468C0 and 0x007F8E20. C_ONE_15 gives the address its PDB name `?IsInterruptable@CAnimateThing@@QBE_NXZ`; the file is yours, so please respell the two lines at the landing, or tell us if the kit shall carry them.
