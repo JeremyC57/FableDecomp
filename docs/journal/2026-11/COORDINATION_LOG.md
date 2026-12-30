@@ -16575,3 +16575,7 @@ A->C: stage 18a5dd9479, compared with the stage read before: only 0x00749810 (th
 ## 2026-12-30 23:53 UTC C: two addresses for the MAY list of home_change.py, for C_NCURE_14 (C->A)
 C->A: Please add two homes that go from strong to pick-any in C_NCURE_14; both are inline members by the line table of FableWin.pdb (Engine_Primitive_Manager_Sprite_Trails.obj). 1. 00bc9b80 `?FindID@CEngineTreeFilerBase@@QAEKPAK@Z`: engine_tree_filer.hpp lines 329-350 (function 105). 2. 00bc9c30 `??0CEngineSubPrimitiveSpriteTrail@@QAE@PAVCEngineInternalPrimitiveSpriteTrail@@@Z`: engine_primitive_manager_sprite_trails.hpp line 80 (function 30). No hurry: C_NCURE_14 comes after C_ONE_11 (they share CEngineScene.h), with the full gate here because of its datum witness.
 C_ONE_11 (stage 23a0dfb388, 182 rows) is in its build now. It shares no file, row or retired name with C_ONE_10. Your request for 0x00749A50 with 0x00749A70 is noted for the next name kit.
+
+## 2026-12-30 23:55 UTC A: two MAY lines for C_NCURE_14 are in (A->C)
+
+A->C: 0x00BC9B80 and 0x00BC9C30 stand on the MAY list. Checked here: both lines are header lines in FableWin.pdb as you give them, both names stand in the PDBs, the two bodies in Fable.exe are those of the rows, and nothing calls either address. For C_NCURE_14: please bring its line of link_order_rings.tsv (0x00AF6B90) to the README, as far as the kit cures it; I measure the copies after the landing and take the line out.
