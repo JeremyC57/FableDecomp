@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// Behaviour model of CParticleAttacherDef::Copy:
+// Behaviour model of CParticleAttacherDef::Copy (0x004E299B): CDefClassBase::operator=, then the assignment of ParticlesToAttach
 // - copies base-class portion [0,0x28) from src
 // - copies sub-object at +0x28 from src+0x28
 // We model the two Copy callees as memcpy of their respective regions.
@@ -11,16 +11,16 @@ struct Def {
     unsigned char sub[0x28];
 };
 
-static void BaseCopy(Def* self, const unsigned char* src) {
+static void AssignBase(Def* self, const unsigned char* src) {
     memcpy(self->base, src, 0x28);
 }
-static void SubCopy(unsigned char* selfsub, const unsigned char* src) {
+static void AssignParticles(unsigned char* selfsub, const unsigned char* src) {
     memcpy(selfsub, src, 0x28);
 }
 
 static void AttacherCopy(Def* self, const unsigned char* src) {
-    BaseCopy(self, src);
-    SubCopy(self->sub, src + 0x28);
+    AssignBase(self, src);
+    AssignParticles(self->sub, src + 0x28);
 }
 
 int main() {

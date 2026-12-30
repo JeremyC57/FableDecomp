@@ -1,0 +1,14 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GFSqr@@YIMM@Z
+?Get@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ
+?GetEnabled@CParticleSystem@NParticleEngine@@QBE_NXZ
+?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ
+?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsDead@CParticleSystem@NParticleEngine@@QBE_NXZ
+?IsNonZero@C3DVector@@QBE_NXZ
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsWaitingToSleep@CParticleEmitter@NParticleEngine@@IBE_NXZ
+?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ

@@ -1,0 +1,11 @@
+??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@ABV01@@Z
+??0CBaseClass@@QAE@ABV0@@Z
+??0PairULongParamDesc@@QAE@ABU0@@Z
+??1?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAE@XZ
+??1PairULongParamDesc@@QAE@XZ
+??4?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAEAAV01@ABV01@@Z
+??4CBaseClass@@QAEAAV0@ABV0@@Z
+??4PairULongParamDesc@@QAEAAU0@ABU0@@Z
+?__pop_heap@@YIXPAUPairULongParamDesc@@00U1@UCParticleUpdateCCompareParamDesc@@PAJ@Z
+?__pop_heap_aux@@YIXPAUPairULongParamDesc@@00UCParticleUpdateCCompareParamDesc@@@Z
+?pop_heap@@YAXPAUPairULongParamDesc@@0UCParticleUpdateCCompareParamDesc@@@Z

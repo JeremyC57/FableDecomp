@@ -54,6 +54,10 @@ public:CParticleSystem();virtual ~CParticleSystem();
  float GetApproximateTotalSplineLength();   // 0x00AF3EE0
  bool GetEnabled() const { return Enabled; }
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_ISDEAD
+ // Opt-in (row 0x00AEE9F0): FableWin.pdb and Ego_d.pdb ?IsDead@CParticleSystem@NParticleEngine@@QBE_NXZ, bit 2 of +0x50, expanded in Fable.exe.
+ bool IsDead() const { return Dead; }
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESYSTEM
  // Retail opt-in (chunk 737, CPSCLight / CPSCSingleSprite::PreparePrimitives 0x00B19C60 / 0x00B087C0): FableWin.pdb members.
  // Out of line in retail: ?GetSystemTransform@CParticleSystem@NParticleEngine@@QBEXAAVCMatrix3x4@@@Z 0x00AF2250 and
@@ -209,6 +213,10 @@ public:CParticleSystem();virtual ~CParticleSystem();
 #endif
  std::list<CParticle*>& GetParticleList(){return Particles;}
  void SetGlobalAlpha(const float alpha){GlobalAlpha=alpha;}
+#ifdef FABLE_RETAIL_CPARTICLESYSTEM_UPDATE_MEMBER
+ // Opt-in (row 0x00AF59A0): ?Update@CParticleSystem@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z of Ego_r.pdb and FableWin.pdb. Declaration only.
+ void Update(const CParticleUpdateParameters<unsigned long,unsigned long>& params);   // 0x00AF59A0
+#endif
  void SetNormalisedTime(bool enabled,float value){NormalisedTimeEnabled=enabled;NormalisedTime=value;}
  void GetInverseSystemTransform(CMatrix3x4&)const;
  std::list<CParticle*>::iterator DeleteParticle(std::list<CParticle*>::iterator&);

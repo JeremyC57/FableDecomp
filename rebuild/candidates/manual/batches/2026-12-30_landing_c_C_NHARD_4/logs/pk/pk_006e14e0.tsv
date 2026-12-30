@@ -1,0 +1,9 @@
+# leaf ?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+EQ	EQ	006dfda0	b,c	pickany	33	33	n	n	?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Sleep@CParticleEmitter@NParticleEngine@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?SetAlwaysUpdate@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QBEPAVCParticleCreationParameters@CTCDParticleEmitter@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QBEPAVCParticleCreationParameters@CTCDParticleEmitter@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXXZ

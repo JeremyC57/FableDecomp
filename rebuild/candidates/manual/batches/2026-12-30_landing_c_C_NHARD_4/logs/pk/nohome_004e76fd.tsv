@@ -1,0 +1,7 @@
+??$_Destroy@PAVCFlash@NCreatureHitNotification@@@std@@YAXPAVCFlash@NCreatureHitNotification@@0@Z
+??$__destroy@PAVCFlash@NCreatureHitNotification@@V12@@std@@YAXPAVCFlash@NCreatureHitNotification@@00@Z
+??0__false_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCFlash@NCreatureHitNotification@@V12@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAE@XZ
+??1?$allocator@VCFlash@NCreatureHitNotification@@@std@@QAE@XZ
+?deallocate@?$allocator@VCFlash@NCreatureHitNotification@@@std@@QAEXPAVCFlash@NCreatureHitNotification@@I@Z

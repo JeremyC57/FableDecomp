@@ -1,191 +1,70 @@
-// Behaviour test for 00aee9f0: src/00aee9f0.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. CParticleEmitter::Update()
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CParticleEmitter::Update() -- initialise on first use, do nothing while sleeping, track the emitter's movement (the
-// velocity is refreshed unless both the old position and the velocity are still near zero), disable particle creation
-// while waiting to sleep or when a 3D emitter is out of spawn range of the engine camera, update every active,
-// unfinished particle system, and kill the emitter once none is left running
-// Leaf: Update
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AEE9F0, 0x1A3 bytes (padded to 432), plain `ret`.
-// Callees: CParticleEmitter::Initialise(CIEngine*) 0x00AEE240, the engine getter 0x00AEAB10 (returns the global at
-//   0x013D2E2C), the engine's virtual slot 6 (camera position, returned by value), GFWorld3DDistanceSmallerThan
-//   0x006614F0 (__fastcall), NParticleEngine::CParticleSystem::Update 0x00AF59A0, CParticleEmitter::Kill 0x00AEE8C0.
-//   Data: the near-zero epsilon 0x0129BA3C (0.0001f, squared at run time).
-// Layout: retail differs from the Ego_r PDB (rebuild/include/engine/CParticleEmitter.h): every vector/CArray is 12
-//   bytes here, so ParticleSystems sits at +0x08, UpdateParameters at +0x14, the flag word at +0x40, OldPos at +0x46,
-//   Velocity at +0x52, Transform's translation at +0xD4 and MaxDrawDistance at +0x15C (PDB +0x168). Local model.
-// Shape: GFWorld3DDistanceSmallerThan is the header inline whose out-of-line __fastcall copy is 0x006614F0; its body is
-//   defined here (auto_inline off, byte-exact to the retail copy), so VC7.1 knows the call leaves the emitter alone and
-//   keeps the flag word loaded before it for the ParticleCreationDisabled store. The near-zero tests repeat the
-//   epsilon square (CSE'd and spilled to a frame word) and branch to the velocity refresh on `>`. The disable flag is a
-//   bool local built from (bool) bitfield reads, and the running counter is zeroed before it (ebx pushed early).
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    float GetLengthSquared() const { return X * X + Y * Y + Z * Z; }
-};
-extern float g_epsilon_0129ba3c;                                     // 0x0129BA3C
-#pragma auto_inline(off)
-__declspec(noinline) bool __fastcall GFWorld3DDistanceSmallerThan(const C3DVector& a, const C3DVector& b, float distance)   // 0x006614F0
-{
-    float dx = a.X - b.X, dy = a.Y - b.Y, dz = a.Z - b.Z;
-    return dx * dx + dy * dy + dz * dz < distance * distance;
-}
-#pragma auto_inline(on)
-struct CParticleUpdateParameters { unsigned char _data[0x2c]; };
-namespace NParticleEngine {
-class CParticleSystem { public:
-    unsigned char _pad00[0x50];
-    unsigned char _bit0 : 1;
-    unsigned char Active : 1;                                       // +0x50 bit 1
-    unsigned char Finished : 1;                                     // +0x50 bit 2
-    void Update(CParticleUpdateParameters* parameters);             // 0x00AF59A0
-};
-}
-template<class T> class CCountedPointer { public: T* Data; void* Info; T* operator->() const { return Data; } };
-class CIEngine {
-public:
-    virtual void _v0(); virtual void _v1(); virtual void _v2(); virtual void _v3(); virtual void _v4(); virtual void _v5();
-    virtual C3DVector GetCameraPosition();                          // slot 6
-};
-CIEngine* GetParticleEngine();                                       // 0x00AEAB10
-class CMatrix3x4 { public: float M[9]; C3DVector Translation; };
+// Behaviour test for 0x00AEE9F0 CParticleEmitter::Update, linked with the row's object: first use initialises; a sleeping emitter does nothing; the velocity is written once the last position or the velocity is not near zero, the last position always; the creation-disabled mark follows waiting, 2D and the distance to the camera; every enabled system that is not dead is updated with the parameters of the emitter; without one the emitter is killed.
+#include <stdio.h>
+#include <string.h>
+
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+static void FillStack() { unsigned char area[1024]; memset(area, 0x5a, sizeof area); }     // what the row reads without writing it is 0x5A
+extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+struct SEnvironment { void** Table; };
+struct SSystem { char Pad[0x50]; unsigned char Bits; char Pad2[0x2f]; };
+struct SPointer { SSystem* Data; void* Info; };
 #pragma pack(push, 1)
-class CParticleEmitter {
-public:
-    void*                     __vftable;                            // +0x00
-    unsigned char             _base_0x04[0x4];                      // +0x04
-    CCountedPointer<NParticleEngine::CParticleSystem>* ParticleSystems_first;   // +0x08
-    CCountedPointer<NParticleEngine::CParticleSystem>* ParticleSystems_last;    // +0x0C
-    CCountedPointer<NParticleEngine::CParticleSystem>* ParticleSystems_end;     // +0x10
-    CParticleUpdateParameters UpdateParameters;                     // +0x14
-    unsigned short            Priority : 3;                         // +0x40
-    unsigned short            IsScreenDisplacement : 1;
-    unsigned short            ReadZBuffer : 1;
-    unsigned short            Dead : 1;
-    unsigned short            ParticleCreationDisabled : 1;
-    unsigned short            ContinuousEmitter : 1;
-    unsigned short            Initialised : 1;
-    unsigned short            WaitingToSleep : 1;
-    unsigned short            Sleeping : 1;
-    unsigned short            Emitter2D : 1;
-    unsigned short            _bits12 : 4;
-    unsigned char             _pad42[4];                            // +0x42
-    C3DVector                 OldPos;                               // +0x46
-    C3DVector                 Velocity;                             // +0x52
-    unsigned char             _pad5e[0x52];                         // +0x5E
-    CMatrix3x4                Transform;                            // +0xB0
-    unsigned char             _padE0[0x7c];                         // +0xE0
-    float                     MaxDrawDistance;                      // +0x15C
-    bool Initialise(CIEngine* engine);                              // 0x00AEE240
-    void Kill();                                                    // 0x00AEE8C0
-    void Update();
-};
+struct SEmitter { char Pad[8]; SPointer *First, *Last, *End; char Update[0x24]; char Pad2[8]; unsigned short Bits; char Pad3[4]; float OldPos[3], Velocity[3]; char Pad4[0x76]; float Place[3]; char Pad5[0x7c]; float MaxDrawDistance; char Pad6[12]; };
 #pragma pack(pop)
-void CParticleEmitter::Update()
-{
-    if (!Initialised)
-        Initialise(0);
-    if ((bool)Sleeping)
-        return;
-    C3DVector position(Transform.Translation.X, Transform.Translation.Y, Transform.Translation.Z);
-    if (OldPos.GetLengthSquared() > g_epsilon_0129ba3c * g_epsilon_0129ba3c
-        || Velocity.GetLengthSquared() > g_epsilon_0129ba3c * g_epsilon_0129ba3c) {
-        Velocity = position - OldPos;
-        OldPos = position;
-    } else {
-        OldPos = position;
-    }
-    C3DVector camera = GetParticleEngine()->GetCameraPosition();
-    long running = 0;
-    bool disable = (bool)WaitingToSleep
-        || (!(bool)Emitter2D && !GFWorld3DDistanceSmallerThan(camera, position, MaxDrawDistance));
-    ParticleCreationDisabled = disable;
-    for (CCountedPointer<NParticleEngine::CParticleSystem>* it = ParticleSystems_first; it != ParticleSystems_last; ++it) {
-        NParticleEngine::CParticleSystem* system = it->Data;
-        if (system->Active && !system->Finished) {
-            system->Update(&UpdateParameters);
-            ++running;
-        }
-    }
-    if (!running)
-        Kill();
-}
+static SEnvironment g_environment; static float g_camera[3]; static unsigned short g_begin; static int g_strange;
+extern "C" bool __fastcall Initialise(SEmitter* self, void*, void* engine) { LOG('I', self, engine, 0); self->Bits = (unsigned short)(self->Bits | g_begin); return true; }
+extern "C" void* __fastcall Environment() { LOG('E', 0, 0, 0); return &g_environment; }
+static void __fastcall Other(void*, void*, void*) { ++g_strange; }
+static void __fastcall CameraPos(void* self, void*, float* place) { LOG('C', self, 0, 0); memcpy(place, g_camera, sizeof g_camera); }
+extern "C" void __fastcall UpdateSystem(void* self, void*, const void* parameters) { LOG('U', self, parameters, 0); }
+extern "C" void __fastcall Kill(void* self) { LOG('K', self, 0, 0); }
+#pragma NAME("?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z", "@Initialise@12")
+#pragma NAME("?GetEnvironmentInteraction@NParticleEngine@@YIAAVCAEnvironmentInteraction@1@XZ", "@Environment@0")
+#pragma NAME("?Update@CParticleSystem@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z", "@UpdateSystem@12")
+#pragma NAME("?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ", "@Kill@4")
+extern "C" void __fastcall Update(SEmitter* self);
+#pragma NAME("@Update@4", "?Update@CParticleEmitter@NParticleEngine@@QAEXXZ")
 
-// ---- stubs and driver ----
-float g_epsilon_0129ba3c = 0.0001f;
-static int g_init = 0, g_kill = 0, g_upd = 0; static CIEngine* g_initArg = (CIEngine*)1;
-static CParticleUpdateParameters* g_updArg = 0;
-bool CParticleEmitter::Initialise(CIEngine* engine) { ++g_init; g_initArg = engine; Initialised = 1; return true; }
-void CParticleEmitter::Kill() { ++g_kill; }
-void NParticleEngine::CParticleSystem::Update(CParticleUpdateParameters* p) { ++g_upd; g_updArg = p; }
-static C3DVector g_cam(0.0f, 0.0f, 0.0f);
-static int g_camCalls = 0;
-void CIEngine::_v0() { } void CIEngine::_v1() { } void CIEngine::_v2() { } void CIEngine::_v3() { } void CIEngine::_v4() { } void CIEngine::_v5() { }
-C3DVector CIEngine::GetCameraPosition() { ++g_camCalls; return g_cam; }
-static CIEngine g_engine;
-CIEngine* GetParticleEngine() { return &g_engine; }
+static const float VECTORS[][4] = {                                     // the last number: is it more than near zero?
+    { 0, 0, 0, 0 }, { 0.00009f, 0, 0, 0 }, { 0, 0.00009f, 0, 0 }, { 0, 0, 0.00009f, 0 }, { 0.00011f, 0, 0, 1 }, { 0, -0.00011f, 0, 1 }, { 0, 0, 0.00011f, 1 },
+    { 0.00006f, 0.00006f, 0.00006f, 1 }, { 0.00005f, -0.00005f, 0.00005f, 0 }, { 3, 4, 5, 1 } };
+static const float CAMERAS[][5] = {                                     // place, draw distance, is the emitter within it?
+    { 10, 20, 30, 1, 1 }, { 13, 20, 30, 3, 0 }, { 13, 20, 30, 3.5f, 1 }, { 10, 24, 30, 4, 0 }, { 10, 24, 30, 4.5f, 1 }, { 10, 20, 35, 5, 0 }, { 10, 20, 25, 5.5f, 1 }, { 12, 17, 36, 7, 0 }, { 12, 17, 36, 7.5f, 1 } };
 
-static CParticleEmitter g_em;
-static NParticleEngine::CParticleSystem g_sys[3];
-static CCountedPointer<NParticleEngine::CParticleSystem> g_ptrs[3];
-static void SetPos(float x, float y, float z) { g_em.Transform.Translation = C3DVector(x, y, z); }
 int main()
 {
-    memset(&g_em, 0, sizeof(g_em));
-    memset(g_sys, 0, sizeof(g_sys));
-    for (int i = 0; i < 3; ++i) { g_ptrs[i].Data = &g_sys[i]; g_ptrs[i].Info = 0; }
-    g_sys[0].Active = 1; g_sys[0].Finished = 0;   // runs
-    g_sys[1].Active = 1; g_sys[1].Finished = 1;   // finished
-    g_sys[2].Active = 0;                          // inactive
-    g_em.ParticleSystems_first = g_ptrs; g_em.ParticleSystems_last = g_ptrs + 3; g_em.ParticleSystems_end = g_ptrs + 3;
-
-    // 1: not initialised and sleeping -> Initialise(0), then nothing else
-    g_em.Sleeping = 1; g_em.OldPos = C3DVector(9.0f, 9.0f, 9.0f); SetPos(1.0f, 2.0f, 3.0f);
-    g_em.Update();
-    CHECK(g_init == 1 && g_initArg == 0 && g_em.Initialised == 1);
-    CHECK(g_em.OldPos.X == 9.0f && g_camCalls == 0 && g_upd == 0 && g_kill == 0);
-
-    // 2: moving emitter in range: velocity refreshed, creation enabled, one system updated, not killed
-    g_em.Sleeping = 0; g_em.Priority = 5; g_em.ContinuousEmitter = 1; g_em.ParticleCreationDisabled = 1;
-    g_em.OldPos = C3DVector(1.0f, 1.0f, 1.0f); g_em.Velocity = C3DVector(0.0f, 0.0f, 0.0f);
-    SetPos(3.0f, 4.0f, 0.0f); g_em.MaxDrawDistance = 10.0f;
-    g_em.Update();
-    CHECK(g_init == 1 && g_camCalls == 1);
-    CHECK(g_em.Velocity.X == 2.0f && g_em.Velocity.Y == 3.0f && g_em.Velocity.Z == -1.0f);
-    CHECK(g_em.OldPos.X == 3.0f && g_em.OldPos.Y == 4.0f && g_em.OldPos.Z == 0.0f);
-    CHECK(g_em.ParticleCreationDisabled == 0 && g_em.Priority == 5 && g_em.ContinuousEmitter == 1 && g_em.Initialised == 1);
-    CHECK(g_upd == 1 && g_updArg == &g_em.UpdateParameters && g_kill == 0);
-
-    // 3: at rest near the origin, out of range, nothing running -> OldPos only, creation disabled, killed
-    g_sys[0].Finished = 1; g_upd = 0;
-    g_em.OldPos = C3DVector(0.00001f, 0.0f, 0.0f); g_em.Velocity = C3DVector(0.0f, 0.00002f, 0.0f);
-    SetPos(30.0f, 40.0f, 0.0f); g_em.MaxDrawDistance = 1.0f;
-    g_em.Update();
-    CHECK(g_em.OldPos.X == 30.0f && g_em.OldPos.Y == 40.0f);
-    CHECK(g_em.Velocity.X == 0.0f && g_em.Velocity.Y == 0.00002f);
-    CHECK(g_em.ParticleCreationDisabled == 1 && g_upd == 0 && g_kill == 1);
-
-    // 4: only the velocity is non-zero -> refreshed
-    g_sys[0].Finished = 0; g_kill = 0;
-    g_em.OldPos = C3DVector(0.0f, 0.0f, 0.0f); g_em.Velocity = C3DVector(1.0f, 0.0f, 0.0f);
-    SetPos(0.5f, 0.0f, 0.0f); g_em.MaxDrawDistance = 1.0f;
-    g_em.Update();
-    CHECK(g_em.Velocity.X == 0.5f && g_em.OldPos.X == 0.5f && g_em.ParticleCreationDisabled == 0 && g_kill == 0);
-
-    // 5: waiting to sleep -> disabled even in range; 2D emitter far away -> enabled
-    g_em.WaitingToSleep = 1;
-    g_em.Update();
-    CHECK(g_em.ParticleCreationDisabled == 1 && g_em.WaitingToSleep == 1);
-    g_em.WaitingToSleep = 0; g_em.Emitter2D = 1; SetPos(100.0f, 0.0f, 0.0f);
-    g_em.Update();
-    CHECK(g_em.ParticleCreationDisabled == 0 && g_em.Emitter2D == 1);
-    if (fails == 0) printf("00aee9f0_TEST PASS\n");
-    return fails;
+    if (sizeof(SEmitter) != 0x16c || (char*)&((SEmitter*)0)->MaxDrawDistance != (char*)0x15c || (char*)((SEmitter*)0)->Place != (char*)0xd4) return 2;
+    static void* table[12]; static SEmitter e, want; static SSystem system[3]; static SPointer list[3]; int i;
+    for (i = 0; i < 12; ++i) table[i] = (void*)Other;
+    table[6] = (void*)CameraPos; g_environment.Table = table;
+    for (int o = 0; o < 10; ++o) for (int v = 0; v < 10; ++v) for (int c = 0; c < 9; ++c) for (int mode = 0; mode < 64; ++mode) {
+        int n = mode & 3, systems = (o * 7 + v * 5 + c * 3 + mode) & 63; bool ready = (mode & 4) != 0, disabled = (mode & 8) != 0, waiting = (mode & 16) != 0, flat = (mode & 32) != 0;
+        g_case = ((o * 10 + v) * 10 + c) * 100 + mode; g_calls = 0; memset(&e, 0x5a, sizeof e); memset(system, 0xff, sizeof system);
+        for (i = 0; i < 3; ++i) { list[i].Data = &system[i]; list[i].Info = 0; system[i].Bits = (unsigned char)(0xf9 | (systems >> i * 2 & 3) << 1); }
+        e.First = list; e.Last = list + n; e.End = list + 3; e.Bits = (unsigned short)(0xf03f | (ready ? 0x100 : 0) | (disabled ? 0x40 : 0) | (waiting ? 0x200 : 0) | (flat ? 0x800 : 0)); g_begin = 0x100;
+        memcpy(e.OldPos, VECTORS[o], 12); memcpy(e.Velocity, VECTORS[v], 12); memcpy(g_camera, CAMERAS[c], 12); e.MaxDrawDistance = CAMERAS[c][3]; e.Place[0] = 10; e.Place[1] = 20; e.Place[2] = 30; want = e;
+        FillStack(); Update(&e); int k = 0;
+        if (!ready) { CHECK(IS(k, 'I', &e, 0, 0)); ++k; want.Bits |= 0x100; }
+        if (VECTORS[o][3] != 0 || VECTORS[v][3] != 0) for (i = 0; i < 3; ++i) want.Velocity[i] = e.Place[i] - want.OldPos[i];
+        memcpy(want.OldPos, e.Place, 12); CHECK(IS(k, 'E', 0, 0, 0) && IS(k + 1, 'C', &g_environment, 0, 0)); k += 2;
+        bool off = waiting || (!flat && CAMERAS[c][4] == 0); want.Bits = (unsigned short)((want.Bits & ~0x40) | (off ? 0x40 : 0)); int running = 0;
+        for (i = 0; i < n; ++i) if ((systems >> i * 2 & 3) == 1) { CHECK(IS(k, 'U', &system[i], e.Update, 0)); ++k; ++running; }
+        if (running == 0) { CHECK(IS(k, 'K', &e, 0, 0)); ++k; }
+        CHECK(g_calls == k && g_strange == 0 && memcmp(&e, &want, sizeof e) == 0);
+    }
+    for (int s = 0; s < 4; ++s) {                                       // asleep, before the call or by Initialise
+        g_case = -1 - s; g_calls = 0; memset(&e, 0x5a, sizeof e); e.First = e.Last = e.End = list; g_begin = (unsigned short)(s & 1 ? 0x100 : 0x500); e.Bits = (unsigned short)(0xf03f | (s & 1 ? 0x400 : 0) | (s & 2 && s & 1 ? 0x100 : 0)); want = e;
+        FillStack(); Update(&e); bool first = (want.Bits & 0x100) == 0; if (first) { CHECK(IS(0, 'I', &e, 0, 0)); want.Bits |= g_begin; }
+        CHECK(g_calls == (first ? 1 : 0) && memcmp(&e, &want, sizeof e) == 0);
+    }
+    puts("00aee9f0_TEST PASS");
+    return 0;
 }

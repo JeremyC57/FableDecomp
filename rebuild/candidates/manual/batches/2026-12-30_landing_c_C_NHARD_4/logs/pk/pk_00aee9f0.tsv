@@ -1,0 +1,18 @@
+# leaf ?Update@CParticleEmitter@NParticleEngine@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	?IsNonZero@C3DVector@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetTranslation@CMatrix3x4@@QBE?AVC3DVector@@XZ
+EQ	EQ	006e1b10	b,c	pickany	33	33	n	n	?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsWaitingToSleep@CParticleEmitter@NParticleEngine@@IBE_NXZ
+EQ	EQ	006dfda0	b,c	pickany	33	33	n	n	?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetEnabled@CParticleSystem@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?IsDead@CParticleSystem@NParticleEngine@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GFSqr@@YIMM@Z
+EQ	EQ	006614f0	a,b,c	pickany	68	68	y	y	?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ

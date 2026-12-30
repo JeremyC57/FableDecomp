@@ -1,0 +1,4 @@
+# leaf ?SetUpdateParameters@CParticleEmitter@@QAEXABUCParticleUpdateParameters@NParticleEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CVectorParamMap@NParticleEngine@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4CUpdateParamMap@NParticleEngine@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??4CParticleUpdateParameters@NParticleEngine@@QAEAAU01@ABU01@@Z

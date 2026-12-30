@@ -1,90 +1,34 @@
-// Behaviour test for CParticleEmitter::SetUpdateParameters (0x00AF0610): the emitter's embedded
-// parameter block takes both vector maps (vector + Dirty flag) of the argument.
-#include <cstdio>
+// Behaviour test for 0x00AF0610 NParticleEngine::CParticleEmitter::SetUpdateParameters, linked with the row's object: both vectors by their operator=, then the mark of unsorted elements of each map; nothing else.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
 
-static int g_order[4];
-static int g_calls = 0;
-
-namespace NParticleEngine {
-
-struct SVectorParam { unsigned long m_key; float m_value[3]; };
-struct SUpdateParam { unsigned long m_key; unsigned long m_desc[3]; };
-
-struct CVectorParamVector {
-    SVectorParam* m_first; SVectorParam* m_last; SVectorParam* m_end;
-    CVectorParamVector& operator=(const CVectorParamVector& o)
-    { m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; g_order[g_calls++] = 1; return *this; }
-};
-
-struct CUpdateParamVector {
-    SUpdateParam* m_first; SUpdateParam* m_last; SUpdateParam* m_end;
-    CUpdateParamVector& operator=(const CUpdateParamVector& o)
-    { m_first = o.m_first; m_last = o.m_last; m_end = o.m_end; g_order[g_calls++] = 2; return *this; }
-};
-
-struct CCompareVector {};
-struct CCompareParamDesc {};
-
-struct CVectorParamMap {
-    CVectorParamVector Vector;
-    CCompareVector     Compare;
-    bool               Dirty;
-    CVectorParamMap& operator=(const CVectorParamMap& other) { Vector = other.Vector; Dirty = other.Dirty; return *this; }
-};
-
-struct CUpdateParamMap {
-    CUpdateParamVector Vector;
-    CCompareParamDesc  Compare;
-    bool               Dirty;
-    CUpdateParamMap& operator=(const CUpdateParamMap& other) { Vector = other.Vector; Dirty = other.Dirty; return *this; }
-};
-
-struct CParticleUpdateParameters {
-    virtual void v00() {}
-    CVectorParamMap VectorParams;
-    CUpdateParamMap UpdateParams;
-    CParticleUpdateParameters& operator=(const CParticleUpdateParameters& other)
-    {
-        VectorParams = other.VectorParams;
-        UpdateParams = other.UpdateParams;
-        return *this;
-    }
-};
-
-} // namespace NParticleEngine
-
-struct CParticleEmitter {
-    virtual void v00() {}
-    unsigned char _base4[4];
-    unsigned char ParticleSystems[0xc];
-    NParticleEngine::CParticleUpdateParameters UpdateParameters;
-    void SetUpdateParameters(const NParticleEngine::CParticleUpdateParameters& parameters);
-};
-
-void CParticleEmitter::SetUpdateParameters(const NParticleEngine::CParticleUpdateParameters& parameters)
-{
-    UpdateParameters = parameters;
-}
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+extern "C" void* __fastcall AssignVectors(void* self, void*, const void* from) { LOG('V', self, from, 0); return self; }
+extern "C" void* __fastcall AssignDescs(void* self, void*, const void* from) { LOG('D', self, from, 0); return self; }
+#pragma NAME("??4?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEAAV01@ABV01@@Z", "@AssignVectors@12")
+#pragma NAME("??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEAAV01@ABV01@@Z", "@AssignDescs@12")
+extern "C" void __fastcall Assign(void* self, void*, const void* from);
+#pragma NAME("@Assign@12", "?SetUpdateParameters@CParticleEmitter@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z")
 
 int main()
 {
-    static NParticleEngine::SVectorParam vp[2];
-    static NParticleEngine::SUpdateParam up[3];
-    CParticleEmitter e;
-    NParticleEngine::CParticleUpdateParameters& a = e.UpdateParameters;
-    NParticleEngine::CParticleUpdateParameters b;
-    a.VectorParams.Vector.m_first = a.VectorParams.Vector.m_last = a.VectorParams.Vector.m_end = 0;
-    a.UpdateParams.Vector.m_first = a.UpdateParams.Vector.m_last = a.UpdateParams.Vector.m_end = 0;
-    a.VectorParams.Dirty = false; a.UpdateParams.Dirty = true;
-    b.VectorParams.Vector.m_first = vp; b.VectorParams.Vector.m_last = vp + 2; b.VectorParams.Vector.m_end = vp + 2;
-    b.UpdateParams.Vector.m_first = up; b.UpdateParams.Vector.m_last = up + 3; b.UpdateParams.Vector.m_end = up + 3;
-    b.VectorParams.Dirty = true; b.UpdateParams.Dirty = false;
-    e.SetUpdateParameters(b);
-    if (g_calls != 2 || g_order[0] != 1 || g_order[1] != 2 || a.VectorParams.Vector.m_last != vp + 2
-        || a.UpdateParams.Vector.m_end != up + 3 || !a.VectorParams.Dirty || a.UpdateParams.Dirty) {
-        std::printf("00af0610_TEST FAIL\n");
-        return 1;
+    static unsigned char self[0x50], from[0x24], before[0x50];
+    for (int marks = 0; marks < 4; ++marks) {
+        g_case = marks; g_calls = 0; memset(self, 0x5a, sizeof self); memset(from, 0x33, sizeof from); from[0x11] = (unsigned char)(marks & 1); from[0x21] = (unsigned char)(marks >> 1); memcpy(before, self, sizeof self);
+        Assign(self, 0, from);
+        CHECK(g_calls == 2 && IS(0, 'V', self + 20 + 4, from + 4, 0) && IS(1, 'D', self + 20 + 0x14, from + 0x14, 0));
+        before[20 + 0x11] = from[0x11]; before[20 + 0x21] = from[0x21]; CHECK(memcmp(self, before, sizeof self) == 0);
     }
-    std::printf("00af0610_TEST PASS\n");
+    puts("00af0610_TEST PASS");
     return 0;
 }

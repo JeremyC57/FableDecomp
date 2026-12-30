@@ -1,0 +1,6 @@
+# leaf ??4?$vector@VCShopItemDef@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCShopItemDef@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?capacity@?$vector@VCShopItemDef@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@VCShopItemDef@@@std@@YAPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@VCShopItemDef@@@std@@YAXPAVCShopItemDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCShopItemDef@@@std@@YAXPAVCShopItemDef@@0@Z

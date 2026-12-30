@@ -1,0 +1,8 @@
+rc=145 LNK2005/LNK1169 lines=7
+006e14e0.obj : error LNK2005: "public: void __thiscall NParticleEngine::CParticleEmitter::SetParticleCreationDisabled(bool)" (?SetParticleCreationDisabled@CParticleEmitter@NParticleEngine@@QAEX_N@Z) already defined in 006dfda0.obj
+00770aa0.obj : error LNK2005: "private: __thiscall CTCWeaponTrail::CTCWeaponTrail(class CThing &)" (??0CTCWeaponTrail@@AAE@AAVCThing@@@Z) already defined in 0076e620.obj
+00aee9f0.obj : error LNK2005: "bool __fastcall GFWorld3DDistanceSmallerThan(class C3DVector const &,class C3DVector const &,float)" (?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z) already defined in 006614f0.obj
+00af0610.obj : error LNK2005: "public: struct NParticleEngine::CParticleUpdateParameters & __thiscall NParticleEngine::CParticleUpdateParameters::operator=(struct NParticleEngine::CParticleUpdateParameters const &)" (??4CParticleUpdateParameters@NParticleEngine@@QAEAAU01@ABU01@@Z) already defined in 006e2570.obj
+00415d70.obj : error LNK2005: "public: class CWideString __thiscall CDefString::ToWideString(void)const " (?ToWideString@CDefString@@QBE?AVCWideString@@XZ) already defined in 00415d90.obj
+00415dd0.obj : error LNK2005: "public: class CWideString __thiscall CDefString::ToWideString(void)const " (?ToWideString@CDefString@@QBE?AVCWideString@@XZ) already defined in 00415d90.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NHARD_4\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

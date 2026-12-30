@@ -1,0 +1,9 @@
+# leaf ??$GFSerialiseVectorBinaryIn@UCQuestActivityRecord@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@UCQuestActivityRecord@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CQuestActivityRecord@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+EQ	EQ	004b85d0	a	pickany	129	129	y	y	?TransferBinaryIn@?$CPersistTraits@UCQuestActivityRecord@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCQuestActivityRecord@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?resize@?$vector@UCQuestActivityRecord@@@std@@QAEXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@UCQuestActivityRecord@@@std@@QAEPAUCQuestActivityRecord@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@UCQuestActivityRecord@@@std@@QAEAAUCQuestActivityRecord@@I@Z

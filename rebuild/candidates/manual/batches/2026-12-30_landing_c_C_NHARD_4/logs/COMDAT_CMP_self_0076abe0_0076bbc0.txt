@@ -1,0 +1,8 @@
+selection	2	2	same
+size	97	97	same
+value	0	0	same
+bytes	3c4ee6be577076fa401d2d0ec878317e2e3a8385	3c4ee6be577076fa401d2d0ec878317e2e3a8385	same
+relocs	2	2	same
+  reloc	+37	type 6	??_7?$CParticleUpdateParamDesc@KK@NParticleEngine@@6B@
+  reloc	+4c	type 20	??$__adjust_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+IDENTICAL

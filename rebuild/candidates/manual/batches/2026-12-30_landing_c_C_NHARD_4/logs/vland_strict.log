@@ -1,0 +1,123 @@
+addr       parity           behav  name
+00415d90   RELOCATION_MATCH PASS   ToWideString
+004dfd8a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e366b   RELOCATION_MATCH PASS   __destroy_aux
+004e9c63   RELOCATION_MATCH PASS   _M_allocate_and_copy<CShopItemDef const *>
+00567ac0   RELOCATION_MATCH PASS   clear
+006614f0   MATCH            PASS   GFWorld3DDistanceSmallerThan
+006bf500   RELOCATION_MATCH PASS   Insert
+006e1b10   MATCH            PASS   GetCurrentPos
+00769ea0   MATCH            PASS   CParticleUpdateParamDesc<unsigned long, unsigned long>> *, int>
+0076abe0   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z -> 0076a4e0 labelled 'std::__adjust_heap<std::pair<unsigned long,NParticleEngine::CParticleUpdateParamDesc<unsigned long,unsigned long> >*>'
+0076abe0   RELOCATION_MATCH PASS   __make_heap
+0076bb70   RELOCATION_MATCH PASS   __insertion_sort
+0076e6a0   RELOCATION_MATCH PASS   DrawAddWeaponTrails
+00770350   RELOCATION_MATCH PASS   __destroy_aux
+00770790   RELOCATION_MATCH PASS   erase
+00770aa0   WARN STANDIN_LEAF ??_GCTCWeaponTrail@@UAEPAXI@Z (catalog CTCWeaponTrail::`scalar_deleting_destructor'; names another function)
+00770aa0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00864f80   RELOCATION_MATCH PASS   CFlash
+00865650   RELOCATION_MATCH PASS   __uninitialized_copy
+00415d70   RELOCATION_MATCH PASS   GetString
+
+WINS: 18
+  00415d90 RELOCATION_MATCH CDefString::?ToWideString@CDefString@@QBE?AVCWideString@@XZ
+  004dfd8a RELOCATION_MATCH NCreatureHitNotification::CFlash::??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z
+  004e366b RELOCATION_MATCH _global::??$__destroy_aux@PAVCFlash@NCreatureHitNotification@@@std@@YIXPAVCFlash@NCreatureHitNotification@@0ABU__false_type@0@@Z
+  004e9c63 RELOCATION_MATCH std::vector<CShopItemDef>::??$_M_allocate_and_copy@PBVCShopItemDef@@@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEPAVCShopItemDef@@IPBV2@0@Z
+  00567ac0 RELOCATION_MATCH std::vector<int>::?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ
+  006614f0 MATCH _global::?GFWorld3DDistanceSmallerThan@@YI_NABVC3DVector@@0M@Z
+  006bf500 RELOCATION_MATCH CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>::?Insert@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXABJABVCRegisteredMusicEntry@CMusicManager@@@Z
+  006e1b10 MATCH NParticleEngine::CParticleEmitter::?GetCurrentPos@CParticleEmitter@NParticleEngine@@QBE?AVC3DVector@@XZ
+  00769ea0 MATCH _global::??$__copy_backward@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@H@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  0076abe0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@U12@H@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@0PAH@Z
+  0076bb70 RELOCATION_MATCH std::??$__insertion_sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076e6a0 RELOCATION_MATCH CTCWeaponTrail::?DrawAddWeaponTrails@CTCWeaponTrail@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+  00770350 RELOCATION_MATCH std::??$__destroy_aux@PAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@std@@YIXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@0@0ABU__false_type@0@@Z
+  00770790 RELOCATION_MATCH std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>,std::allocator<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>>>::?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@PAV32@0@Z
+  00770aa0 RELOCATION_MATCH CTCWeaponTrail::??_GCTCWeaponTrail@@UAEPAXI@Z
+  00864f80 RELOCATION_MATCH NCreatureHitNotification::CFlash::??0CFlash@NCreatureHitNotification@@QAE@ABV01@@Z
+  00865650 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCFlash@NCreatureHitNotification@@PAV12@@std@@YIPAVCFlash@NCreatureHitNotification@@PAV12@00ABU__false_type@0@@Z
+  00415d70 RELOCATION_MATCH CDefString::?GetString@CDefString@@QBE?AVCCharString@@XZ
+addr       parity           behav  name
+004c3760   MATCH            PASS   find<void *>
+004e29ba   RELOCATION_MATCH PASS   operator=
+004e76fd   RELOCATION_MATCH PASS   ~vector
+004ed353   RELOCATION_MATCH PASS   _M_insert_overflow
+005697c0   RELOCATION_MATCH PASS   Resize_CRetailVector_005697c0
+006bf2c0   RELOCATION_MATCH PASS   CRegisteredMusicEntry>>
+006bf6a0   RELOCATION_MATCH PASS   CRegisteredMusicEntry>>
+006e22f0   WARN RELOC_NAME: ?_M_clear@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@IAEXXZ -> 006e2230 labelled 'CCombatWheel::ResetRings'
+006e22f0   WARN RELOC_NAME: ??$_Destroy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0@Z -> 006e2200 labelled '_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>'
+006e22f0   WARN STANDIN_LEAF ??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEAAV01@ABV01@@Z (catalog std::vector<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>, std::allocator<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>>>>::operator=; names another function)
+006e22f0   RELOCATION_MATCH PASS   operator=
+0076a3b0   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+0076b5d0   RELOCATION_MATCH PASS   __linear_insert
+0076c1a0   RELOCATION_MATCH PASS   CParticleUpdateCCompareParamDesc<unsigned long>>
+0076fde0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007703b0   RELOCATION_MATCH PASS   CEnginePrimitiveWeaponTrail
+00770810   RELOCATION_MATCH PASS   _M_insert_overflow
+00770ac0   RELOCATION_MATCH PASS   ~CTCWeaponTrail
+00864ff0   RELOCATION_MATCH PASS   DrawHitNotification
+008657e0   RELOCATION_MATCH PASS   _M_insert_overflow
+00415dd0   WARN STANDIN_LEAF ??BCDefString@@QBE?AVCCharString@@XZ (catalog CDefString::operator CCharString; names another function)
+00415dd0   RELOCATION_MATCH PASS   operator CCharString
+
+WINS: 18
+  004c3760 MATCH std::_Rb_tree<void *, std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>, std::_Select1st<std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>>, std::less<void *>>::??$find@PAX@?$_Rb_tree@PAXU?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Select1st@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@U?$_Nonconst_traits@U?$pair@QAXUCMeshEffectPriorityEntry@CTCGraphicAppearance@NGraphicAppearance@@@std@@@2@@1@ABQAX@Z
+  004e29ba RELOCATION_MATCH std::vector<NParticleAttachment::CParticleAttachmentInfo>::??4?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004e76fd RELOCATION_MATCH std::vector<NCreatureHitNotification::CFlash,std::allocator<NCreatureHitNotification::CFlash>>::??1?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAE@XZ
+  004ed353 RELOCATION_MATCH std::vector<CShopItemDef>::?_M_insert_overflow@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEXPAVCShopItemDef@@ABV3@ABU__false_type@2@I_N@Z
+  005697c0 RELOCATION_MATCH _global::?resize@?$vector@HV?$allocator@H@std@@@std@@QAEXIABH@Z
+  006bf2c0 RELOCATION_MATCH _global::??$__insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  006bf6a0 RELOCATION_MATCH _global::??$sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  006e22f0 RELOCATION_MATCH std::vector<std::pair<unsigned long,NParticleEngine::CParticleUpdateParamDesc<unsigned long,unsigned long> > >::??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  0076a3b0 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@00V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076b5d0 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076c1a0 RELOCATION_MATCH _global::??$sort@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076fde0 RELOCATION_MATCH std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::??_G?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAEPAXI@Z
+  007703b0 RELOCATION_MATCH CEnginePrimitiveWeaponTrail::??0CEnginePrimitiveWeaponTrail@@QAE@_KABV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@KKW4EWeaponTrailType@0@EMMMMW4EEngineInterpolationSet@@@Z
+  00770810 RELOCATION_MATCH std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>,std::allocator<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>>>::?_M_insert_overflow@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@IAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z
+  00770ac0 RELOCATION_MATCH CTCWeaponTrail::??1CTCWeaponTrail@@UAE@XZ
+  00864ff0 RELOCATION_MATCH CTCCreatureHitNotification::?DrawHitNotification@CTCCreatureHitNotification@@QBEXABVCEnginePrimitivePrepareInfo@@@Z
+  008657e0 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@IAEXPAVCFlash@NCreatureHitNotification@@ABV34@ABU__false_type@2@I_N@Z
+  00415dd0 RELOCATION_MATCH CDefString::??BCDefString@@QBE?AVCCharString@@XZ
+addr       parity           behav  name
+004db5bb   RELOCATION_MATCH PASS   ~_List_base
+004e2aec   RELOCATION_MATCH PASS   _M_clear
+004e9ad3   RELOCATION_MATCH PASS   operator=
+004ed437   WARN STANDIN_LEAF ??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YIPAVCShopItemDef@@PAV1@IABV1@@Z (catalog _global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>; names another function)
+004ed437   RELOCATION_MATCH PASS   _Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+00569f20   RELOCATION_MATCH PASS   TransferVector<int>
+006bf480   RELOCATION_MATCH PASS   CRegisteredMusicEntry>>
+006bf700   RELOCATION_MATCH PASS   Sort
+00769d00   RELOCATION_MATCH PASS   __unguarded_linear_insert
+0076aa30   RELOCATION_MATCH PASS   __unguarded_partition
+0076b650   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z -> 0076a4e0 labelled 'std::__adjust_heap<std::pair<unsigned long,NParticleEngine::CParticleUpdateParamDesc<unsigned long,unsigned long> >*>'
+0076b650   RELOCATION_MATCH PASS   sort_heap
+0076e620   RELOCATION_MATCH PASS   CTCWeaponTrail
+007702b0   RELOCATION_MATCH PASS   __uninitialized_fill_n
+007705a0   RELOCATION_MATCH PASS   __uninitialized_copy
+00770990   RELOCATION_MATCH PASS   _M_fill_insert
+00770d60   RELOCATION_MATCH PASS   resize
+008651b0   RELOCATION_MATCH PASS   SetHitNotification
+00b0f670   RELOCATION_MATCH PASS   CParticleUpdateParamDesc<unsigned long, unsigned long>> *>
+
+WINS: 17
+  004db5bb RELOCATION_MATCH std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ
+  004e2aec RELOCATION_MATCH std::vector<NParticleAttachment::CParticleAttachmentInfo>::?_M_clear@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@IAEXXZ
+  004e9ad3 RELOCATION_MATCH std::vector<CShopItemDef>::??4?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEAAV01@ABV01@@Z
+  004ed437 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YIPAVCShopItemDef@@PAV1@IABV1@@Z
+  00569f20 RELOCATION_MATCH CPersistContext::??$TransferVector@H@CPersistContext@@QAEXPBDAAV?$vector@HV?$allocator@H@std@@@std@@@Z
+  006bf480 RELOCATION_MATCH _global::??$__final_insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  006bf700 RELOCATION_MATCH CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>::?Sort@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ
+  00769d00 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076aa30 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@0U10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076b650 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@0V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  0076e620 RELOCATION_MATCH CTCWeaponTrail::??0CTCWeaponTrail@@AAE@AAVCThing@@@Z
+  007702b0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@IV12@@std@@YIPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@0@PAV10@IABV10@ABU__false_type@0@@Z
+  007705a0 RELOCATION_MATCH std::??$__uninitialized_copy@PAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@PAV12@@std@@YIPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@0@PAV10@00ABU__false_type@0@@Z
+  00770990 RELOCATION_MATCH std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>,std::allocator<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>>>::?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@IABV32@@Z
+  00770d60 RELOCATION_MATCH std::vector<list<CWeaponTrailEntry> >::?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXI@Z
+  008651b0 RELOCATION_MATCH CTCCreatureHitNotification::?SetHitNotification@CTCCreatureHitNotification@@QAEXABVCThing@@@Z
+  00b0f670 RELOCATION_MATCH _global::??$__uninitialized_copy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABU__false_type@0@@Z

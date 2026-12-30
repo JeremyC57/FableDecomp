@@ -1,0 +1,7 @@
+??C?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QBEPAVCParticleCreationParameters@CTCDParticleEmitter@@XZ
+?Get@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QBEPAVCParticleCreationParameters@CTCDParticleEmitter@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?ReleaseData@?$CCountedPointer@VCParticleCreationParameters@CTCDParticleEmitter@@@@QAEXXZ
+?SetAlwaysUpdate@CParticleEmitter@NParticleEngine@@QAEX_N@Z
+?Sleep@CParticleEmitter@NParticleEngine@@QAEXXZ

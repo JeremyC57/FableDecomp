@@ -1,68 +1,41 @@
-// Behaviour test for 0x00770D60 vector<list<CWeaponTrailEntry> >::resize(n)
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00770D60 std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::resize, linked with the row's object: an empty list is made for the time of the call; fewer elements: erase of the end, else _M_fill_insert at the end with the missing count and the empty list.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
 
-static int g_lists = 0;       // live sentinels
-struct SNodeBase { SNodeBase* m_next; SNodeBase* m_prev; };
-struct CTrailList {
-    SNodeBase* m_node;
-    CTrailList()
-    {
-        SNodeBase* n = (SNodeBase*)std::malloc(0x24);
-        n->m_next = n;
-        n->m_prev = n;
-        m_node = n;
-        ++g_lists;
-    }
-    CTrailList(const CTrailList&)
-    {
-        SNodeBase* n = (SNodeBase*)std::malloc(0x24);
-        n->m_next = n; n->m_prev = n; m_node = n; ++g_lists;
-    }
-    ~CTrailList() { std::free(m_node); --g_lists; }
-};
-struct CTrailListVector {
-    CTrailList* _M_start;
-    CTrailList* _M_finish;
-    CTrailList* _M_end_of_storage;
-    int erases, inserts;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    CTrailList* erase(CTrailList* first, CTrailList* last)
-    {   // stand-in for 0x00770790 (tail erase only)
-        ++erases;
-        for (CTrailList* p = first; p != last; ++p) p->~CTrailList();
-        _M_finish = first;
-        return first;
-    }
-    void _M_fill_insert(CTrailList* pos, unsigned int n, const CTrailList& x)
-    {   // stand-in for 0x00770990 (append within capacity)
-        ++inserts;
-        for (; n > 0; --n, ++pos) new (pos) CTrailList(x);
-        _M_finish = pos;
-    }
-    void resize(unsigned int newSize, const CTrailList& x)
-    {
-        if (newSize < size())
-            erase(_M_start + newSize, _M_finish);
-        else
-            _M_fill_insert(_M_finish, newSize - size(), x);
-    }
-    void resize(unsigned int newSize) { resize(newSize, CTrailList()); }
-};
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+struct SNode { SNode* Next; SNode* Prev; float Data[7]; };                // 0x24 bytes: a trail entry between its two links
+struct SList { SNode* Node; };
+typedef SList E;
+struct SVector { E* Start; E* Finish; E* End; };
+static const E* g_value;
+extern "C" void __fastcall DestroyList(SList* self) { LOG('~', self, self->Node, 0); }
+#pragma NAME("??1?$_List_base@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ", "@DestroyList@4")
+extern "C" E* __fastcall Erase(SVector* self, void*, E* first, E* last) { LOG('E', first, last, 0); return self ? first : 0; }
+#pragma NAME("?erase@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@PAV32@0@Z", "@Erase@16")
+extern "C" void __fastcall FillInsert(SVector* self, void*, E* place, unsigned int n, const E& value) { LOG('I', place, n, value.Node); g_value = self ? &value : 0; }
+#pragma NAME("?_M_fill_insert@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXPAV?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@2@IABV32@@Z", "@FillInsert@20")
+extern "C" void __fastcall Resize(SVector* self, void*, unsigned int n);
+#pragma NAME("@Resize@12", "?resize@?$vector@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@V?$allocator@V?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@@2@@std@@QAEXI@Z")
 
 int main()
 {
-    static unsigned char raw[sizeof(CTrailList) * 8];
-    CTrailListVector v = { (CTrailList*)raw, (CTrailList*)raw, (CTrailList*)raw + 8, 0, 0 };
-    v.resize(5);
-    if (v.size() != 5 || g_lists != 5 || v.inserts != 1 || v.erases != 0) { std::printf("00770d60_TEST FAIL\n"); return 1; }
-    v.resize(2);
-    if (v.size() != 2 || g_lists != 2 || v.erases != 1) { std::printf("00770d60_TEST FAIL\n"); return 1; }
-    v.resize(2);                       // equal size: the insert path with n == 0
-    if (v.size() != 2 || g_lists != 2 || v.inserts != 2 || v.erases != 1) { std::printf("00770d60_TEST FAIL\n"); return 1; }
-    for (CTrailList* p = v._M_start; p != v._M_finish; ++p)
-        if (p->m_node->m_next != p->m_node || p->m_node->m_prev != p->m_node) { std::printf("00770d60_TEST FAIL\n"); return 1; }
-    std::printf("00770d60_TEST PASS\n");
+    static E a[8]; SVector v;
+    for (int n = 0; n <= 7; ++n) for (int to = 0; to <= 9; ++to) {
+        g_case = n * 10 + to; g_calls = 0; v.Start = a; v.Finish = a + n; v.End = a + 8; g_value = 0; Resize(&v, 0, to);
+        CHECK(g_calls == 2 && v.Start == a && v.Finish == a + n && v.End == a + 8 && g_call[1].What == '~' && _msize((void*)g_call[1].B) == sizeof(SNode));
+        SNode* node = (SNode*)g_call[1].B; CHECK(node->Next == node && node->Prev == node);
+        if (to < n) CHECK(IS(0, 'E', a + to, a + n, 0)); else CHECK(IS(0, 'I', a + n, to - n, node) && g_call[1].A == (long)g_value);
+    }
+    puts("00770d60_TEST PASS");
     return 0;
 }

@@ -1,6 +1,5 @@
 // 008651b0 CTCCreatureHitNotification::SetHitNotification
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
-#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
 #define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
 // Leaf: ?SetHitNotification@CTCCreatureHitNotification@@QAEXABVCThing@@@Z
 // Flags: /O2 /Oy /Gr
@@ -37,9 +36,9 @@ template<> inline void _List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry
     _M_node._M_data->_M_next=_M_node._M_data;
     _M_node._M_data->_M_prev=_M_node._M_data;
 }
-template<> FABLE_STLP_NOINLINE inline list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~list() {
-    this->clear();
-    this->_M_node.deallocate(this->_M_node._M_data,1);
+template<> FABLE_STLP_NOINLINE inline _List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> >::~_List_base() {
+    clear();
+    _M_node.deallocate(_M_node._M_data,1);
 }
 template<> FABLE_STLP_NOINLINE inline void FABLE_FASTCALL __destroy_aux(NCreatureHitNotification::CFlash* first, NCreatureHitNotification::CFlash* last, const __false_type&) {
     for (; first!=last; ++first) first->~CFlash();

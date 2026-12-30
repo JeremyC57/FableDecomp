@@ -1,68 +1,18 @@
-// _global::CopyPtrs_CShopItemDef_004e9bda(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&) -- STLport __copy_ptrs<CShopItemDef*> (non-POD): counted forward assignment of 72-byte shop item defs, returns the advanced result
-// Leaf: CopyPtrs_CShopItemDef_004e9bda
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E9BDA, length 95 bytes, `ret 8`; size-optimised TU.
-// Callees: CDefClassBase::operator=(const CDefClassBase&) @ 0x00431F10 (landed; catalog "CThingBuildingDef::operator=").
-// Caller: vector<CShopItemDef>::operator= @ 0x004E9B00.. (stores a zero tag byte -- `xor eax,eax ; stosb` -- and pushes its
-// address and result); the placement copy @ 0x004E9C39 (_Construct<CShopItemDef>) follows this body.
-// Shape: STLport 4.x `__copy_ptrs(first, last, result, const __false_type&)` with `__copy(first, last, result,
-// random_access_iterator_tag(), (ptrdiff_t*)0)` inlined (its own `result` parameter re-homed in the same slot: `mov esi,[ebp+8] ;
-// mov [ebp+8],esi`). The count is the size-optimised division (`push 48h ; cdq ; pop edi ; idiv edi`); the loop keeps the
-// running result in its argument slot (`add [ebp+8],48h`), the count and `result - first` in two frame words, and runs
-// CShopItemDef's assignment: CDefClassBase::operator= out of line, Type (+0x28), then the 28-byte POD CShopItem (+0x2C) as
-// `push 7 ; pop ecx ; rep movsd` from src+0x2C to (result - first) + src+0x2C. Under "s" the implicit operator= would be a
-// call, so the memberwise assignment is spelled out and __forceinline (as the landed _Construct @ 0x004E9C39 does for the
-// copy constructor), and the inner __copy is __forceinline too (a plain `inline` __copy stays a call under "s": 21 bytes).
-// Frame pointer + `leave` with esi/edi free: optimize("y", off) + ("s", on) (GOTCHAS).
-// Layout: engine/CShopItemDef.h (PDB: Type +0x28, Item +0x2C..+0x48, sizeof 0x48); modelled locally because the generated
-// header is a flat byte-packed POD that cannot express the base assignment. CDefClassBase is 0x25 bytes, pack 1.
-// Label correction: the catalog's `_Copy_impl<std::pair<unsigned long,C3DDummyObject>*,...>` is propagated.
+// std::__copy_ptrs(const CShopItemDef*, const CShopItemDef*, CShopItemDef*, const __false_type&) -- STLport 4.6 _algobase.h: assigns the range forwards, element by element
+// Leaf: ??$__copy_ptrs@PBVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E9BDA, 95 bytes, the range in ecx and edx, `ret 8`, compiled for size with a frame pointer; two calls, in operator= 0x004E9AD3.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source.
+// Callee: CDefClassBase::operator= 0x00431F10; Type and the seven words of Item follow it.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSHOPITEMDEF
+#define FABLE_RETAIL_CSHOPITEMDEF_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#define FABLE_RETAIL_STLP_COPY_FORCEINLINE
 #include "fable_compiler.h"
-#pragma optimize("y", off)
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #pragma optimize("s", on)
+#pragma optimize("y", off)
+#include "engine/CShopItemDef.h"
 
-#pragma pack(push, 1)
-class CDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x21];                       // +0x04..+0x25
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
-#pragma pack(pop)
-class CShopItem { public:                                   // 28 bytes, POD
-    float Quantity;                                  // +0x00
-    float PriceMultiplier;                           // +0x04
-    float MaxStock;                                  // +0x08
-    long  RestockPeriod;                             // +0x0c
-    float RestockPeriodRandomness;                   // +0x10
-    float SalesPerDay;                               // +0x14
-    float SalesPerDayRandomness;                     // +0x18
-};
-class CShopItemDef : public CDefClassBase { public:                // vtable 0x0123B644
-    long      Type;                                  // +0x28
-    CShopItem Item;                                  // +0x2c
-    virtual void v00();
-    FABLE_FORCEINLINE CShopItemDef& operator=(const CShopItemDef& o)
-    {
-        CDefClassBase::operator=(o);
-        Type = o.Type;
-        Item = o.Item;
-        return *this;
-    }
-};
-
-struct __false_type { __false_type() { } };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-
-FABLE_FORCEINLINE CShopItemDef* __fastcall __copy(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const random_access_iterator_tag&, int*)
-{
-    for (int n = int(last - first); n > 0; --n) {
-        *result = *first;
-        ++first;
-        ++result;
-    }
-    return result;
-}
-
-CShopItemDef* __fastcall CopyPtrs_CShopItemDef_004e9bda(const CShopItemDef* first, const CShopItemDef* last, CShopItemDef* result, const __false_type&)
-{
-    return __copy(first, last, result, random_access_iterator_tag(), (int*)0);
-}
+template CShopItemDef* FABLE_FASTCALL std::__copy_ptrs<const CShopItemDef*, CShopItemDef*>(const CShopItemDef*, const CShopItemDef*, CShopItemDef*, const std::__false_type&);

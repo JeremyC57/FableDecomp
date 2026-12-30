@@ -25,7 +25,7 @@ static int fails = 0;
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AED2F0, 778 bytes (+ int3 padding), `ret 8`.
 // Callees: CParticleEmitter::GetFadeAlpha(float) const 0x00AECD70 (landed under that name, Ego_r/FableWin.pdb ?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z; catalog label was "IsVisible_CalcFadeAlpha"; same TU, its body is
 //   compiled above as the stand-in so VC7.1 knows it writes no emitter flags and keeps the flag word in edi across the
-//   call, as retail does), CParticleSystem::GetBoundingSphereWorldSpace 0x00AF3FB0, CParticleEmitter::GetPosition 0x006E1B10
+//   call, as retail does), CParticleSystem::GetBoundingSphereWorldSpace 0x00AF3FB0, CParticleEmitter::GetCurrentPos 0x006E1B10
 //   (ICF-shared with CTCCameraPointScripted's getter; Transform translation +0xd4), C3DBoundingSphere::AddToBounds
 //   0x00ADDD80, the engine's virtual slot 21 (+0x54, IsSphereVisible). Floats 0.0 0x0122DEDC, 0.1 immediate.
 // Layout: Ego_r.pdb CParticleEmitter minus 0x0c (the landed constructor 0x00AF0380): ParticleSystems +0x08, UpdateParameters
@@ -151,7 +151,7 @@ public:
             bool visible = false;
             if (system->Enabled && !system->Dead && system->GlobalAlpha > 0.0f) {
                 if (!system->GetBoundingSphereWorldSpace(&sphere, distance, &UpdateParameters)) {
-                    sphere.Center = GetPosition();
+                    sphere.Center = GetCurrentPos();
                     sphere.Radius = 0.1f;
                     allValid = false;
                 }
@@ -164,7 +164,7 @@ public:
         }
         return allValid;
     }
-    C3DVector GetPosition() const;                     // 0x006E1B10
+    C3DVector GetCurrentPos() const;                     // 0x006E1B10
     bool IsVisible(float distance, const CEnginePrimitivePrepareInfo* info);
 };
 
@@ -230,7 +230,7 @@ bool CParticleSystem::GetBoundingSphereWorldSpace(C3DBoundingSphere* sphere, flo
     int i = g_worldSpheres++ % 8; if (!g_systemHasSphere[i]) return false;
     sphere->Center = C3DVector(distance, (float)i, 1.0f); sphere->Radius = 2.0f + (float)i; return true;
 }
-C3DVector CParticleEmitter::GetPosition() const { return g_position; }
+C3DVector CParticleEmitter::GetCurrentPos() const { return g_position; }
 struct Fixture {
     CParticleEmitter emitter; CParticleSystem systems[3]; CParticleSystemPtr ptrs[3]; CTestEngine engine; CEnginePrimitivePrepareInfo info;
     Fixture(int count)

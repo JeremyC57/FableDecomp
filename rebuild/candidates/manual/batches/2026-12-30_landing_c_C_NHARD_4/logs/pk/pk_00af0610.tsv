@@ -1,0 +1,7 @@
+# leaf ?SetUpdateParameters@CParticleEmitter@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@U?$pair@KVC3DVector@@@std@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006e2570	b,c	pickany	59	59	n	n	??4?$CParticleUpdateParameters@KK@NParticleEngine@@QAEAAV01@ABV01@@Z

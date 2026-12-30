@@ -1,0 +1,19 @@
+# leaf ??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??4CBaseClass@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@std@@QAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CBaseClass@@QAE@ABV0@@Z
+EQ	EQ	004371f0	c	pickany	30	30	n	n	??_GCBaseClass@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??4?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0?$CParticleUpdateParamDesc@KK@NParticleEngine@@QAE@ABV01@@Z
+EQ	EQ	006e1ad0	b,c	pickany	30	30	n	y	??_G?$CParticleUpdateParamDesc@KK@NParticleEngine@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??4?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@QAEAAU01@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@QAE@ABU01@@Z
+NEQ	NEQ	006e1f40	a,b,c	pickany	59	54	y	y	??$__copy_ptrs@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$_Construct@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@U12@@std@@YAXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@ABU10@@Z
+EQ	EQ	006e1f80	a,b,c	pickany	64	64	y	y	??$__uninitialized_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$_M_allocate_and_copy@PBU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@IAEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@1@IPBU21@0@Z

@@ -1,0 +1,3 @@
+00569f20.obj ??_7?$CPersistContext_TransferableVector@H@@6B@ retail 0124c5cc slots 4 OK notes 0
+00569f20.obj ??_7CPersistContext_TransferableVectorGenericType@@6B@ retail 0122dee8 slots 4 OK notes 0
+GATE2 OK

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	ea11cb78845d906dc40e495e04fe07b3a95c1418	ea11cb78845d906dc40e495e04fe07b3a95c1418	same
+relocs	2	2	same
+  reloc	+14	type 20	??4?$vector@U?$pair@KVC3DVector@@@std@@V?$allocator@U?$pair@KVC3DVector@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  reloc	+28	type 20	??4?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@V?$allocator@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+IDENTICAL

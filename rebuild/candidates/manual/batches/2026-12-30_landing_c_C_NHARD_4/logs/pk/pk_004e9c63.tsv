@@ -1,0 +1,4 @@
+# leaf ??$_M_allocate_and_copy@PBVCShopItemDef@@@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEPAVCShopItemDef@@IPBV2@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCShopItemDef@@@std@@QAEPAVCShopItemDef@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_copy@PBVCShopItemDef@@PAV1@@std@@YAPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@0@@Z

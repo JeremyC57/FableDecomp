@@ -75,6 +75,11 @@ public:
         float Gain;                                                         // +0x08
         float Offset;                                                       // +0x0C
         bool CacheToHD;                                                     // +0x10
+#ifdef FABLE_RETAIL_CMUSICMANAGER_REGISTEREDMUSICENTRY_CTOR
+        // Opt-in (row 0x006BE080): the constructor of FableWin.pdb and Ego_d.pdb, expanded in retail (Offset starts at 0). No layout change.
+        CRegisteredMusicEntry(const CWideString& src, const CWideString& dst, float gain, bool cache)
+            : SrcFileName(src), DstFileName(dst), Gain(gain), Offset(0.0f), CacheToHD(cache) {}
+#endif
     };
 
     CMusicManager();                                                        // 0x006BE300

@@ -48,6 +48,9 @@ public:CParticleEmitter();virtual ~CParticleEmitter();
 #ifdef FABLE_RETAIL_PARTICLE_EMITTER_CURRENT_POS
  // Both the FableWin emitter visibility fallback and the accessor call the matrix translation getter.
  C3DVector GetCurrentPos() const;
+#elif defined(FABLE_RETAIL_PARTICLE_EMITTER_CURRENT_POS_INLINE)
+ // Opt-in (rows 0x00AEE9F0 / 0x00AEAC90, which expand it): the accessor with the body of FableWin.exe 0x01D67170. Needs a CMatrix3x4 with GetTranslation.
+ C3DVector GetCurrentPos() const { return Transform.GetTranslation(); }
 #endif
 #ifdef FABLE_RETAIL_PARTICLE_EMITTER_VISIBILITY
  float GetFadeAlpha(float) const;
@@ -55,6 +58,10 @@ public:CParticleEmitter();virtual ~CParticleEmitter();
 #ifdef FABLE_RETAIL_EMITTER_NAME_PASS33
  // FableWin.pdb: ?GetName@CParticleEmitter@NParticleEngine@@QBEABVCCharString@@XZ.
  const CCharString& GetName() const { return Name; }
+#endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_GETPARTICLESYSTEM
+ // Opt-in (row 0x00AEAC90, which expands it): FableWin.pdb ?GetParticleSystem@CParticleEmitter@NParticleEngine@@QAEAAVCParticleSystem@2@J@Z. No layout change.
+ CParticleSystem& GetParticleSystem(long index) { return *ParticleSystems[index]; }
 #endif
 #ifdef FABLE_RETAIL_EMITTER_CAMERA_ATTACHMENT_PASS29
  CRightHandedSet GetCurrentOrientation() const;
@@ -116,6 +123,11 @@ public:
  // Opt-in (rows 0x00AED1B0 / 0x00AED220): both PDBs, out of line in retail. Declarations only.
  bool HasAllocatedParticles();                                         // 0x00AED1B0
  bool HasAllocatedDecals();                                            // 0x00AED220
+#endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTER_SETUPDATEPARAMETERS
+ // Opt-in (rows 0x00AF0610 / 0x006E14E0): SetUpdateParameters stands in all three PDBs, SetParticleCreationDisabled in FableWin.pdb and Ego_d.pdb (expanded in retail). No layout change.
+ void SetUpdateParameters(const CParticleUpdateParameters<unsigned long,unsigned long>& parameters);   // 0x00AF0610
+ void SetParticleCreationDisabled(bool disabled) { ParticleCreationDisabled = disabled; }
 #endif
  void DatabaseSerialise(CPersistContext&,const CEmitterDatabaseSerialiseInfo&);
 #ifdef FABLE_RETAIL_CPARTICLEEMITTER_SHOULDSPAWN

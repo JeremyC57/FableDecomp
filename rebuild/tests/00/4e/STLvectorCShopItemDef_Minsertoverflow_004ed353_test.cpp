@@ -1,47 +1,49 @@
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-// Behaviour copy of STLport vector<CShopItemDef>::_M_insert_overflow: new capacity size + max(size, n), head copy, n copies
-// of x, tail copy unless atend, old block released.
-static int g_live = 0;
-struct SItem {
-    long Type;
-    explicit SItem(long t) : Type(t) { ++g_live; }
-    SItem(const SItem& o) : Type(o.Type) { ++g_live; }
-    ~SItem() { --g_live; }
-};
-struct SVec {
-    SItem* start; SItem* finish; SItem* eos;
-    unsigned size() const { return unsigned(finish - start); }
-    void clear() { for (SItem* p = start; p != finish; ++p) p->~SItem(); std::free(start); }
-    void insert_overflow(SItem* position, const SItem& x, unsigned fill_len, bool atend)
-    {
-        const unsigned old_size = size();
-        const unsigned len = old_size + (old_size < fill_len ? fill_len : old_size);
-        SItem* new_start = len ? (SItem*)std::malloc(len * sizeof(SItem)) : 0;
-        SItem* new_finish = new_start;
-        for (SItem* f = start; f != position; ++f, ++new_finish) new (new_finish) SItem(*f);
-        if (fill_len == 1) { new (new_finish) SItem(x); ++new_finish; }
-        else for (unsigned n = fill_len; n > 0; --n, ++new_finish) new (new_finish) SItem(x);
-        if (!atend) for (SItem* f = position; f != finish; ++f, ++new_finish) new (new_finish) SItem(*f);
-        clear();
-        start = new_start; finish = new_finish; eos = new_start + len;
-    }
-};
+// Behaviour test for 0x004ED353 std::vector<CShopItemDef>::_M_insert_overflow, linked with the row's object: new room for size + max(size, fill), the elements before the place, fill copies of the value, the elements behind it (not with atEnd), then _M_clear of the old ones.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
+
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+struct E;
+struct STable { void (__fastcall *Destroy)(E* self, void*, int flag); };  // slot 0 of the class table
+struct E { STable* Table; long Words[17]; };                              // 0x48 bytes, as CShopItemDef
+static void __fastcall DestroyItem(E* self, void*, int flag) { LOG('D', self, flag, 0); }
+static STable g_table = { DestroyItem };
+static void Put(E& e, long tag) { e.Table = &g_table; for (int i = 0; i < 17; ++i) e.Words[i] = tag * 100 + i; }
+static bool Holds(const E& e, long tag) { for (int i = 0; i < 17; ++i) if (e.Words[i] != tag * 100 + i) return false; return e.Table == &g_table; }
+struct SVector { E* Start; E* Finish; E* End; };                        // the three words of STLport's vector
+extern "C" void __fastcall Construct(E* place, const E& from) { LOG('K', place, &from, 0); *place = from; }
+#pragma NAME("??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z", "@Construct@8")
+#pragma NAME("?_Construct@std@@YIXPAVCShopItemDef@@ABV2@@Z", "@Construct@8")
+static E* g_cleared;
+extern "C" void __fastcall Clear(SVector* self) { LOG('C', self, 0, 0); g_cleared = self->Start; }
+#pragma NAME("?_M_clear@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEXXZ", "@Clear@4")
+extern "C" void __fastcall InsertOverflow(SVector* self, void*, E* place, const E& value, const char*, unsigned int fill, int atEnd);
+#pragma NAME("@InsertOverflow@28", "?_M_insert_overflow@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEXPAVCShopItemDef@@ABV3@ABU__false_type@2@I_N@Z")
+
 int main()
 {
-    bool ok = true;
-    SVec v; v.start = (SItem*)std::malloc(3 * sizeof(SItem)); v.finish = v.start; v.eos = v.start + 3;
-    for (int i = 0; i < 3; ++i) { new (v.finish) SItem(i); ++v.finish; }
-    v.insert_overflow(v.finish, SItem(9), 1, true);                 // push_back overflow: capacity 6
-    if (v.size() != 4 || unsigned(v.eos - v.start) != 6 || v.start[3].Type != 9 || v.start[0].Type != 0 || g_live != 4) ok = false;
-    v.insert_overflow(v.start + 1, SItem(5), 7, false);             // insert 7 in the middle: capacity 4 + 7 = 11
-    if (v.size() != 11 || unsigned(v.eos - v.start) != 11 || g_live != 11) ok = false;
-    const long expect[11] = { 0, 5, 5, 5, 5, 5, 5, 5, 1, 2, 9 };
-    for (int i = 0; ok && i < 11; ++i) if (v.start[i].Type != expect[i]) ok = false;
-    v.clear();
-    if (g_live != 0) ok = false;
-    if (!ok) { std::printf("004ed353_TEST FAIL\n"); return 1; }
-    std::printf("004ed353_TEST PASS\n");
+    static E old[8]; E value; SVector v; Put(value, 77);
+    for (int n = 0; n <= 5; ++n) for (int at = 0; at <= n; ++at) for (int fill = 1; fill <= 7; ++fill) for (int end = 0; end < 2; ++end) {
+        g_case = n * 1000 + at * 100 + fill * 10 + end; g_calls = 0; int i;
+        for (i = 0; i < 8; ++i) Put(old[i], 10 + i);
+        v.Start = old; v.Finish = old + n; v.End = old + n;
+        InsertOverflow(&v, 0, old + at, value, 0, fill, end);
+        int size = at + fill + (end ? 0 : n - at), room = n + (n > fill ? n : fill);
+        CHECK(v.Start != old && v.Finish == v.Start + size && v.End == v.Start + room && _msize(v.Start) == room * 0x48);
+        CHECK(g_calls == size + 1 && IS(size, 'C', &v, 0, 0) && g_cleared == old);      // the old elements go last, with the vector still on them
+        for (i = 0; i < size; ++i) { const E* from = i < at ? old + i : i < at + fill ? &value : old + i - fill; CHECK(IS(i, 'K', v.Start + i, from, 0) && Holds(v.Start[i], from == &value ? 77 : 10 + (from - old))); }
+        free(v.Start);
+    }
+    puts("004ed353_TEST PASS");
     return 0;
 }

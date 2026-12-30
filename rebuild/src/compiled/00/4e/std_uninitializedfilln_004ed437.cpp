@@ -1,30 +1,15 @@
-// std::uninitialized_fill_n(CShopItemDef* first, unsigned int n, const CShopItemDef& x) -- copy-construct n copies of x into raw storage; returns the end
+// std::uninitialized_fill_n(CShopItemDef* first, unsigned int n, const CShopItemDef& x) -- STLport 4.6 _uninitialized.h: copy-construct n copies of x into raw storage at first, return the end
 // Flags: /Gr
-// Leaf: ??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YI
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004ED437, 34 bytes, __fastcall (first ecx, n edx, &x on the stack), `ret 4`.
-// Identity (proven): reloc_bindings ??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YIPAVCShopItemDef@@PAV1@IABV1@@Z; its _Construct 0x004E9C39 is
-//   bound ??$_Construct@VCShopItemDef@@@std@@ (0x48 stride); caller the landed vector<CShopItemDef>::_M_fill_insert 0x004ED161.
-// Callee: _Construct(T*, const T&) 0x004E9C39 (__fastcall, per element).
-// Shape (family K125, representative 0x004ED437): STLport 4.6 `uninitialized_fill_n` -> `__uninitialized_fill_n(..., __false_type)`
-//   loop inline (size TU: __forceinline), the element construct out of line, &x re-read from its argument slot each pass.
-#include "fable_compiler.h"
+// Leaf: ??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YIPAVCShopItemDef@@PAV1@IABV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004ED437, 34 bytes, __fastcall (first ecx, n edx, &x on the stack), `ret 4`; size TU.
+// Identity (proven): its caller is vector<CShopItemDef>::_M_fill_insert 0x004ED161.
+// Callee: std::_Construct<CShopItemDef, CShopItemDef> 0x004E9C39, out of line, for each element.
+// Form: as row 0x00469149 (the same template function), shared headers.
 #pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL_DECL
+#include "stlport/fable_containers.h"
 #include "engine/CShopItemDef.h"
-namespace std {
-struct __false_type { };
-template <class T> void __fastcall _Construct(T* p, const T& val);                     // 0x004E9C39
-template <class _ForwardIter, class _Size, class _Tp>
-FABLE_FORCEINLINE _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x, const __false_type&)
-{
-    _ForwardIter __cur = __first;
-    for (; __n > 0; --__n, ++__cur)
-        _Construct(&*__cur, __x);
-    return __cur;
-}
-template <class _ForwardIter, class _Size, class _Tp>
-inline _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
-{
-    return __uninitialized_fill_n(__first, __n, __x, __false_type());
-}
-template CShopItemDef* __fastcall uninitialized_fill_n<CShopItemDef*, unsigned int, CShopItemDef>(CShopItemDef*, unsigned int, const CShopItemDef&);
-}
+template CShopItemDef* __fastcall std::uninitialized_fill_n<CShopItemDef*, unsigned int, CShopItemDef>(CShopItemDef*, unsigned int, const CShopItemDef&);

@@ -1,0 +1,4 @@
+# leaf ?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	static	52	-	n	n	?Increment@@YAPAUSScoreNode@@PAU1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??ACActivityVector@@QAEAAUCActivity@@K@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?GetSignedInUserName@CTCHeroOnlineScoreboard@@QAE?AVCCharString@@XZ

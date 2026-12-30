@@ -1,64 +1,21 @@
-// CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>::TransferIn(CPersistContext& context, CStringParser& parser, long index) -- parse element `index` of the vector through the long reader
-// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
+// CPersistContext_TransferableVector<int>::TransferIn(CPersistContext& context, CStringParser& parser, long index) -- parse element `index` of the vector through the long reader
+// Leaf: ?TransferIn@?$CPersistContext_TransferableVector@H@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00566330, 39 bytes, thiscall, `ret 0Ch`.
-// Identity (probable): slot 3 of the vtable 0x0124C5CC that CPersistContext::Transfer 0x00569F20 builds -- bound ??$Transfer@W4EOnlineScoreboardActivity@CTCHeroOnlineScoreboard@@@CPersistContext@@QAEXPBDAAV?$vector@W4EOnlineScoreboardActivity@...; its slot 2 is the landed float-vector-shaped writer family.
-// Callees: TransferInLong(CPersistContext&, CStringParser&, long*) 0x009E2590 (__fastcall; the landed binding name).
-// Shape (family K078, representative 0x0040FB70): `T* elements = TransVector->begin(); elements[index] =
-//   CPersistTraits<T>().TransferIn(context, parser);` -- the vector start is read into a local before the call (esi;
-//   `(*TransVector)[index] = ...` reads it after the call), the parsed value is homed in the dead parser slot.
-//   PDB: TransferableVector { vptr; vector<T>* TransVector; }.
-// NF136 (2026-11-20, q5199 / q5220): the free stand-in declaration TransferInLong(CPersistContext&, CStringParser&, long*) (0x009E2590) replaced by the shared
-//   engine/CPersistTraits.h CPersistTraitsSLONG (partial mode FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY): the static __fastcall Ego_r.pdb / FableWin.pdb
-//   ?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z (the landed self spelling of 0x009E2590).
-class CPersistContext;
-class CStringParser;
-class CCharString;
-#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
+// Identity (proven): slot 3 of the vtable 0x0124C5CC, whose RTTI name in Fable.exe is .?AV?$CPersistContext_TransferableVector@H@@ (slot 0 Size 0x00566320, slot 1 Resize
+//   0x00569AF0, slot 2 TransferOut 0x00566360); Ego_r.pdb and FableWin.pdb name the instance. The row had the element CTCHeroOnlineScoreboard::EOnlineScoreboardActivity.
+// Callee: CPersistTraitsSLONG::TransferIn(CPersistContext&, CStringParser&, long&) 0x009E2590 (static, __fastcall).
+// Shape (as row 0x0057F6E9): the vector's start is read before the call (esi), the parsed value lies in the dead parser slot.
+// Form: the private override of engine/CPersistContext_TransferableVector.h, template member definition + explicit instantiation.
+#include "engine/CPersistContext.h"
+#include "engine/CDataOutputStream.h"
 #include "engine/CPersistTraits.h"
-class CTCHeroOnlineScoreboard {
-public:
-    enum EOnlineScoreboardActivity { };                  // enumerators not needed here
-};
-namespace std {
-template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {   // STLport, 12 bytes
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    _Tp* begin() { return _M_start; }
-};
+#include "engine/CPersistContext_TransferableVector.h"
+template <class T>
+void CPersistContext_TransferableVector<T>::TransferIn(CPersistContext& context, CStringParser& parser, long index)
+{
+    T* first = TransVector->begin();
+    long value;
+    CPersistTraitsSLONG::TransferIn(context, parser, value);
+    first[index] = (T)value;
 }
-template <class T> class CPersistTraits {
-public:
-    T DefaultVal;                                       // Ego_r.pdb (not touched here)
-    CPersistTraits() { }
-    T TransferIn(CPersistContext& context, CStringParser& parser)
-    {
-        long value;
-        CPersistTraitsSLONG::TransferIn(context, parser, value);
-        return (T)value;
-    }
-};
-class CPersistContext_TransferableVectorGenericType {
-public:
-    virtual long Size() = 0;                            // slot 0
-    virtual void Resize(long count) = 0;                // slot 1
-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index) = 0;   // slot 2
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index) = 0;   // slot 3
-};
-template <class T> class CPersistContext_TransferableVector : public CPersistContext_TransferableVectorGenericType {
-public:
-    CPersistContext_TransferableVector(std::vector<T>& vec) : TransVector(&vec) { }
-private:
-    virtual long Size();
-    virtual void Resize(long count);
-    virtual void TransferOut(CPersistContext& context, CCharString& out, long index);
-    virtual void TransferIn(CPersistContext& context, CStringParser& parser, long index)
-    {
-        T* elements = TransVector->begin();
-        elements[index] = CPersistTraits<T>().TransferIn(context, parser);
-    }
-    std::vector<T>* TransVector;                        // +0x04
-};
-template void CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>::TransferIn(CPersistContext&, CStringParser&, long);
+template void CPersistContext_TransferableVector<int>::TransferIn(CPersistContext&, CStringParser&, long);

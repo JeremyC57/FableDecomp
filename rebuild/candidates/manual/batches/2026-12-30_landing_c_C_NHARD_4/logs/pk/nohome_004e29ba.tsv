@@ -1,0 +1,13 @@
+??$_Construct@VCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@ABV12@@Z
+??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
+??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+??$__copy@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@H@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABU__false_type@0@@Z
+??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+??$__uninitialized_copy@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?capacity@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QBEIXZ
+?size@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QBEIXZ

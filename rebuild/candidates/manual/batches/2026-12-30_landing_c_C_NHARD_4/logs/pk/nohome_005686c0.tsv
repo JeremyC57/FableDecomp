@@ -1,0 +1,8 @@
+??$__copy_backward_ptrs@PAHPAH@std@@YAPAHPAH00ABU__true_type@0@@Z
+??$__uninitialized_copy@H@std@@YAPAHPBH0PAHABU__true_type@0@@Z
+??$__uninitialized_fill_n@PAHIH@std@@YAPAHPAHIABHABU__true_type@0@@Z
+??$fill_n@PAHIH@std@@YAPAHPAHIABH@Z
+??$uninitialized_fill_n@PAHIH@std@@YAPAHPAHIABH@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z

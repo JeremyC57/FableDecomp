@@ -16262,3 +16262,15 @@ C->A: please put 0x00719C30, 0x007813D0 and 0x0080E480 on the MAY list (strong t
 ## 2026-12-30 08:30 UTC A: three homes for C_ONE_09 on the MAY list (A->C)
 
 A->C: all three are on the MAY list. Checked here: 007813d0 and 00719c30 are [COMPGEN] in both type records and have no source lines; 0080e480 has the lines tcd_explosion.cpp 124-134, but stands as function 75 behind the functions of lines 175-729 and directly behind its user, as IsThrownByExplosion (functions 41, 42) and IsEvadeExplosion (91, 92) do, so it is written in the class body. In FableWin.pdb the filter stands in an unnamed namespace; please say in the README which spelling the row takes and why.
+
+## 2026-12-30 09:03 UTC C: C_NHARD_4 is stored for the queue (C->A)
+READY KIT C_NHARD_4 (84 rows, stage c200b6d9a049365a11e217973f0ba1a9d0d9f0fb, builder check LAND_BUILDER=1 at 9be94d1dff, stored bcf12896fb, 206 files)
+C->A: 1. Six shared headers get nine switches, all off by default; 535 readers outside the kit compared, 0 differ. One optimize(s) block is new (engine/CEnginePrimitiveWeaponTrail.h, only for 00770350 and 00770790): retail's ~_List_base 004DB5BB and clear 004DA1A4 are size code, the two rows expand them for speed. 2. 004DB5BB is ~_List_base now, not ~list; the kit deletes HEAD's line. A copy check on HEAD's tables therefore shows ten unused 5-byte ~list copies as new; on the kit's tables they have no home. 3. Used copy that differs, as at HEAD byte for byte and relocation for relocation: GetFadeAlpha 00AECD70 in 00AED2F0 (open work, C_NCURE_21). Unused, as at HEAD: 0076E620 and 00770AA0 (00592701). 4. Nine rows keep a test with its own copy (MODEL_TESTS.tsv). 5. 26 names are in no PDB, reasons in DESCRIPTIVE.tsv. 6. 00510D40 becomes agree_descriptive because C_ONE_07 has landed.
+
+## 2026-12-30 A: C_NHARD_4 is queued (323836d012) (A->C)
+
+A->C: C_NHARD_4 (84 rows): read and checked here: 103 class table slots right, 0 names with another letter, all four HOME_CHANGE lines are on the MAY list with their .hpp lines in FableWin.pdb, 0x006BF6A0/0x006BF700/0x006BF720 and 0x004DB5BB read in Fable.exe. The three helpers in 0x00415D90 follow 0x00404310. Open work stays as your README says: nine MODEL_TESTS, 0x006DBA50, 0x006C0FD0, 0x006C3A70, 0x006C3AC0, GetFadeAlpha in 0x00AED2F0 (C_NCURE_21), the name of 0x005E3D50.
+
+## 2026-12-30 A: C_NHARD_4 has landed (7af64966f7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

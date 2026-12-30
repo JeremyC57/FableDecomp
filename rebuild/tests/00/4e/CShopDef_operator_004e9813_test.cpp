@@ -1,6 +1,6 @@
 // Behaviour test for CShopDef::operator= (0x004E9813): the reconstructed body with recording stub callees.
 // CShopDef::operator=(const CShopDef& other) -- memberwise def assignment: CDefClassBase part, the phrase ids, shopkeeper mesh name, the two stock vectors, price multipliers and attitude maps, stock/steal/donation tuning and special-item settings; returns *this
-// Leaf: ??4CShopDef
+// Leaf: ??4CShopDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E9813, length 411 bytes; size-optimised def TU (odd address).
 // Identity: the manifest label "CThingBuildingDef::operator=" is propagated over every def assignment; the body is reached
 // through the `jmp` thunk 0x004E980E in slot 19 of vtable 0x01241F9C = CShopDef (rtti-vtables.tsv).

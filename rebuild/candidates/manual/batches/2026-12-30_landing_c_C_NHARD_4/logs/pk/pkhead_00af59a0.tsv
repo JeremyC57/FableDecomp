@@ -1,0 +1,13 @@
+# leaf ?Update@CParticleSystem@NParticleEngine@@QAEXABV?$CParticleUpdateParameters@KK@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@KUC3DVector@NParticleEngine@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??4?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@NParticleEngine@@QBEPAVCPSCBase@1@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEPAUSComponentEntry@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEPAUSComponentEntry@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KUC3DVector@NParticleEngine@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KUC3DVector@NParticleEngine@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+EQ	EQ	006e2570	b,c	pickany	59	59	n	n	??4?$CParticleUpdateParameters@KK@NParticleEngine@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@?$CVectorMap@KUC3DVector@NParticleEngine@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEXXZ

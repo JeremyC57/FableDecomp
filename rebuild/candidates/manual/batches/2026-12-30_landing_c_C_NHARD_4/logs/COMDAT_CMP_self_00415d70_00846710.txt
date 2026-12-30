@@ -1,0 +1,10 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	7aec3742dc9caf76e91f92472b81be46d98f20f5	7aec3742dc9caf76e91f92472b81be46d98f20f5	same
+relocs	4	4	same
+  reloc	+b	type 6	?GDefStringTable@@3VCDefStringTable@@A
+  reloc	+10	type 20	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z
+  reloc	+1e	type 20	?ToWideString@CCharString@@QBE?AVCWideString@@XZ
+  reloc	+27	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

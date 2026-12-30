@@ -1,20 +1,13 @@
-// CGuiVarTransferBool::TransferToGui @ 0x006bf700
-// Leaf: TransferToGui
+// CVectorMap<long, CMusicManager::CRegisteredMusicEntry>::Sort() -- sorts the pairs by key and clears the dirty flag
+// Leaf: ?Sort@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006BF700. Callee: std::sort of the pair range 0x006BF6A0 (landed), which fixes the element type.
+// Name: FableWin.pdb lists this instance. The older text called it CGuiVarTransferBool::TransferToGui, a propagated label.
+// Layout: the {long, CRegisteredMusicEntry} pairs are 24 bytes; vector +0x00, Compare +0x0C, Dirty +0x0D.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "engine/CMusicManager.h"
 
-class CGuiVarTransferBool
-{ public:
-    void*         field0;   // +0x00 -> ecx to helper
-    void*         field4;   // +0x04 -> edx to helper
-    int           field8;   // +0x08
-    bool          valueC;   // +0x0c bool value pushed
-    unsigned char valueD;   // +0x0d cleared to 0
-};
-
-// helper @ 0x6bf6a0, __fastcall(ecx=field0, edx=field4, stack: bool value)
-extern void __fastcall guivar_bool_helper_006bf6a0(void* self, void* edx, bool value);
-
-void __fastcall TransferToGui(CGuiVarTransferBool* self)
-{
-    guivar_bool_helper_006bf6a0(self->field0, self->field4, self->valueC);
-    self->valueD = 0;
-}
+template void CVectorMap<long, CMusicManager::CRegisteredMusicEntry>::Sort();

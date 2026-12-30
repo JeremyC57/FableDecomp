@@ -1,0 +1,11 @@
+??4?$CVectorMap@KUC3DVector@NParticleEngine@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEAAV01@ABV01@@Z
+??4?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEAAV01@ABV01@@Z
+??C?$CCountedPointer@VCPSCBase@NParticleEngine@@@NParticleEngine@@QBEPAVCPSCBase@1@XZ
+?Sort@?$CVectorMap@KUC3DVector@NParticleEngine@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEXXZ
+?Sort@?$CVectorMap@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@U?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@2@@NParticleEngine@@QAEXXZ
+?begin@?$vector@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KUC3DVector@NParticleEngine@@@2@XZ
+?begin@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+?begin@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEPAUSComponentEntry@2@XZ
+?end@?$vector@U?$pair@KUC3DVector@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KUC3DVector@NParticleEngine@@@2@XZ
+?end@?$vector@U?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@NParticleEngine@@@NParticleEngine@@QBEPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@2@XZ
+?end@?$vector@USComponentEntry@NParticleEngine@@@NParticleEngine@@QBEPAUSComponentEntry@2@XZ

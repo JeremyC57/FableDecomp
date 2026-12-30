@@ -1,0 +1,4 @@
+# leaf ?erase@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEPAVCShopItemDef@@PAV3@0@Z  source_a=yes  
+EQ	EQ	004da5bd	a	pickany	28	28	y	y	??$__destroy_aux@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$__destroy@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$_Destroy@VCShopItemDef@@@std@@YIXPAVCShopItemDef@@0@Z

@@ -1,44 +1,40 @@
-// Behaviour test for 0x00B0F670 UninitCopy_ParamDescPair_00b0f670: placement copy of pair<unsigned long, CParticleUpdateParamDesc>.
-#include <cstdio>
-#include <new>
+// Behaviour test for 0x00B0F670 std::__uninitialized_copy over the keyed update descriptors, linked with the row's object: each descriptor is built in the new place with its class table; the place behind the last is returned.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <malloc.h>
 
-struct __false_type { __false_type() { } };
-struct CParticleUpdateParamCallback { int m_id; };
-struct CParticleUpdateParamDesc {
-    CParticleUpdateParamCallback* Callback;
-    unsigned long                 Index;
-    CParticleUpdateParamDesc() : Callback(0), Index(0) { }
-    CParticleUpdateParamDesc(const CParticleUpdateParamDesc& o) : Callback(o.Callback), Index(o.Index) { }
-    virtual int Kind() const { return 42; }
-};
-struct CParamDescPair {
-    unsigned long            first;
-    CParticleUpdateParamDesc second;
-    CParamDescPair() : first(0) { }
-    CParamDescPair(const CParamDescPair& o) : first(o.first), second(o.second) { }
-};
-
-static CParamDescPair* UninitCopy(const CParamDescPair* first, const CParamDescPair* last, CParamDescPair* result, const __false_type&)
+#define NAME(plain, full) comment(linker, "/alternatename:" plain "=" full)     // the plain name stands for the full one of the engine
+static int g_case;
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (case %d, %d calls)\n", __LINE__, #c, g_case, g_calls); return 1; } } while (0)
+struct SCall { int What; long A, B, C; };                               // a call of the row, in its order
+static SCall g_call[256]; static int g_calls;
+static void Log(int what, long a, long b, long c) { SCall& r = g_call[g_calls++ % 256]; r.What = what; r.A = a; r.B = b; r.C = c; }
+#define LOG(what, a, b, c) Log(what, (long)(a), (long)(b), (long)(c))
+static bool Is(int i, int what, long a, long b, long c) { const SCall& r = g_call[i]; return i < g_calls && r.What == what && r.A == a && r.B == b && r.C == c; }
+#define IS(i, what, a, b, c) Is(i, what, (long)(a), (long)(b), (long)(c))
+struct E { unsigned long Key; void* Table; unsigned long Callback, Index; };      // std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long> >
+extern "C" void __fastcall DestroyBase(void* self) { LOG('D', self, 0, 0); }
+#pragma NAME("??1CBaseClass@@UAE@XZ", "@DestroyBase@4")
+static void Put(E& e, unsigned long tag) { e.Key = tag; e.Table = &e; e.Callback = tag * 16; e.Index = ~tag; }
+static bool Has(const E& e, unsigned long tag) { return e.Key == tag && e.Callback == tag * 16 && e.Index == ~tag; }
+static bool Old(const E& e, unsigned long tag) { return Has(e, tag) && e.Table == &e; }                       // its table is still the test's own
+static bool Made(E& e, unsigned long tag)                                // built by the row: with the class table of the descriptor, whose slot 0 destroys the descriptor
 {
-    for (; first != last; ++first, ++result)
-        new (result) CParamDescPair(*first);
-    return result;
+    if (!Has(e, tag) || e.Table == 0 || e.Table == &e || *(void**)e.Table == 0) return false;
+    int calls = g_calls; ((void (__fastcall*)(void*, int, unsigned int))**(void***)&e.Table)(&e.Table, 0, 0); bool ok = Is(calls, 'D', (long)&e.Table, 0, 0) && g_calls == calls + 1; g_calls = calls; return ok;
 }
+extern "C" E* __fastcall Copy(E* first, E* last, E* to, const char*);
+#pragma NAME("@Copy@16", "??$__uninitialized_copy@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@PAU12@@std@@YIPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@PAU10@00ABU__false_type@0@@Z")
 
 int main()
 {
-    CParticleUpdateParamCallback cb[3];
-    CParamDescPair src[3];
-    for (int i = 0; i < 3; ++i) { cb[i].m_id = i; src[i].first = 0x10u + i; src[i].second.Callback = &cb[i]; src[i].second.Index = 7u * i; }
-    static double storage[3 * sizeof(CParamDescPair) / sizeof(double) + 1];
-    CParamDescPair* dst = (CParamDescPair*)storage;
-    __false_type tag;
-    CParamDescPair* r = UninitCopy(src, src + 3, dst, tag);
-    bool ok = r == dst + 3;
-    for (int k = 0; k < 3; ++k)
-        if (dst[k].first != 0x10u + k || dst[k].second.Callback != &cb[k] || dst[k].second.Index != 7u * k || dst[k].second.Kind() != 42) ok = false;
-    if (UninitCopy(src, src, dst, tag) != dst) ok = false;
-    if (!ok) { std::printf("00b0f670_TEST FAIL\n"); return 1; }
-    std::printf("00b0f670_TEST PASS\n");
+    static E from[7], to[9];
+    for (int n = 0; n <= 6; ++n) {
+        g_case = n; g_calls = 0; int i; for (i = 0; i < 7; ++i) Put(from[i], 20 + i); for (i = 0; i < 9; ++i) Put(to[i], 40 + i);
+        E* r = Copy(from, from + n, to + 1, 0);
+        CHECK(r == to + 1 + n && Old(to[0], 40)); for (i = 0; i < n; ++i) CHECK(Made(to[1 + i], 20 + i)); for (i = n + 1; i < 9; ++i) CHECK(Old(to[i], 40 + i)); for (i = 0; i < 7; ++i) CHECK(Old(from[i], 20 + i));
+    }
+    puts("00b0f670_TEST PASS");
     return 0;
 }

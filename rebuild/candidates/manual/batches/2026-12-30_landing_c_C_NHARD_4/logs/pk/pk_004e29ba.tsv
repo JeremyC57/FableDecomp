@@ -1,0 +1,15 @@
+# leaf ??4?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCParticleAttachmentInfo@NParticleAttachment@@V?$allocator@VCParticleAttachmentInfo@NParticleAttachment@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??$__copy@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@H@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@VCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??$__copy_ptrs@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__uninitialized_copy@PBVCParticleAttachmentInfo@NParticleAttachment@@PAV12@@std@@YAPAVCParticleAttachmentInfo@NParticleAttachment@@PBV12@0PAV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YIXPAVCParticleAttachmentInfo@NParticleAttachment@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@V12@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCParticleAttachmentInfo@NParticleAttachment@@@std@@YAXPAVCParticleAttachmentInfo@NParticleAttachment@@0@Z
