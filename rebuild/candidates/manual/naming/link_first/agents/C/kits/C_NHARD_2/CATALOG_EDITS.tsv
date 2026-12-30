@@ -1,0 +1,26 @@
+address	field	old	new
+006a98d0	Module	CThingCreatureBase	CThingPlayerCreature
+006d6530	Module	_unattributed	CTCHeroExperience
+006d6540	Module	_unattributed	CTCHeroExperience
+006e7c40	Module	std::_Rb_tree<long,std::pair<const long, long >,std::_Select1st<std::pair<const long, long > >,std::less<long >,std::allocator<std::pair<const long, long > > >	std::_Rb_tree
+006eab60	Module	CAttachingThingsDialog	CCombatManager
+006eba60	Module	CCombatManager	_global
+006efc30	Module	_unattributed	std::_Rb_tree
+006f0a20	Module	_global	std::_Rb_tree
+006f1410	Module	_global	std
+006f19a0	Module	CRetailTree_erase006efc30	std::_Rb_tree
+006f2350	Module	CRetailTree_erase006efc30	std::map
+00738d10	Module	multimap<ECombatAbilityDataType, pair<CCountedPointer<CCombatAbilityData>, CCombatAbility> >	std::_Rb_tree
+00751b70	Module	_unattributed	CTCLook
+0098f0e0	Module	_global	CThreadedFile
+0098f370	Module	_global	CThreadedFile
+0098fe70	Module	std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey,std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*>,std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> >,std::less<CThreadedFileManager::CPendingObjectSortKey>,std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> > >	std::_Rb_tree
+009902d0	Module	std::_Rb_tree<unsigned long,std::pair<const unsigned long, CThreadedFileManager::CFileObject* >,std::_Select1st<std::pair<const unsigned long, CThreadedFileManager::CFileObject* > >,std::less<unsigned long >,std::allocator<std::pair<const unsigned long, CThreadedFileManager::CFileObject* > > >	std::_Rb_tree
+009e6270	Module	_global	std
+009e72c0	Module	std::vector<pair<CCharString,CSymbolInfo>>	std::vector
+009e7c70	Module	CArray<std::pair<CCharString, CSymbolInfo> >	CArray
+00a42df0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a42e70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00cfee30	Module	COracleTablet	NScript::CQ_AwakeningTheOracleScript::COracleTablet
+00d3a9b0	Module	CFH_Prisoner	NScript::CQ_FireHeartScript::CFH_Prisoner
+00d3ace0	Module	CFishCompOrganiser	NScript::CQ_FireHeartScript::CFH_Prisoner
