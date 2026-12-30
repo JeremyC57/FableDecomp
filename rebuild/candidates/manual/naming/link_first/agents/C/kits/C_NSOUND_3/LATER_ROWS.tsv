@@ -1,0 +1,2 @@
+rows	what	why
+00c48f80 01215a30	the switch FABLE_RETAIL_PKCQUEUE_NOVTABLE of libpk/PKCStaticQueue.h in the source of 0x00C48F80	both objects write a class table of PKCQueue<SDecoderMessage> that Fable.exe does not have, as at HEAD; the switch settled the same for 0x00C4BE80 in C_NSOUND_2. Neither row is in this kit

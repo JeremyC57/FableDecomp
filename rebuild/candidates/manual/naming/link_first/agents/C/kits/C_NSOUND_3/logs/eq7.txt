@@ -1,0 +1,1 @@
+EQ7 C_NSOUND_3 pass 298 stop 0
