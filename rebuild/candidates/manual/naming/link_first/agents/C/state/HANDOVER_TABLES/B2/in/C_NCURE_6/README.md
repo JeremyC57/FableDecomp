@@ -132,8 +132,8 @@ The kit changes none of these 35 copies. They come from classes in the rows that
 | `?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z` | 0x006604EB | 1: 0x006C1E70 | none |
 
 ## Landing
+- **C_ONE_01 lands before this kit.** `engine/CTCInventoryAbilities.h` in the stage is the text of C_ONE_01 plus the 4 lines of this kit (`FABLE_RETAIL_CTCINVENTORYABILITIES_RESETASSIGNED`): the switches `.._GETBUTTONABILITYISSETTO_ONE` and `.._ONSPECIALABILITYBUTTONRELEASED_ONE` belong to C_ONE_01, are off by default and are used by no text of this kit. Only the base sha1 of this header in FILES.tsv changes when the kit is stored.
 - For account A, not done by this kit (`??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z`; tried on a copy of the files: rc 0, 2 lines set anew behind the home (the tool counts 1985 places), no new ring, logs/link_order_try.txt): `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2`
-- 0x00707B10 has no copy of `??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z` any more (33 bytes at HEAD, home 0x005BC277 31): its line in the DIFFCOPY_OK.txt of the landed kit C_NTEXT_2 has no use after this landing.
 - 0x00707B10 has no copy of `??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z` any more (33 bytes at HEAD, home 0x005BC277 31): its line in the DIFFCOPY_OK.txt of the landed kit C_NTEXT_2 has no use after this landing.
 - Queue subject: `land: the inventory, village and interface rows of C_NCURE_6 get shared classes, real names and equal copies`
 - Body: `75 rows. 159 used copies that differed from Fable.exe are gone, one stays. 264 local classes go. No own function changes a byte.`

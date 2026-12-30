@@ -8,3 +8,5 @@
 - 04:49 all 171 rows grade 1 (112) or 2 (59); tables.py TABLES ok; copyhome 59 of 59 hold; tests 171 pass (166 alone, 5 with the object, respelt by fixtests.py). steps.sh = all of that again
 - 05:03 first pre-check ran (only the tracker list was missing). Joined: 00ed4420 (inline member respelt), 00becba0 (switch of a copy out) in n5.py; dead table lines w/TABLE_ADD.keep; steps.sh now ends with the input folder in/C_ONE_04 and the Fable.exe proof
 - 05:05 message of C (04:47): localm.sh + eqdry.py before hand-back; n6.py = local_models STOPs (two NEW headers in newhdr/: engine/CWaterSeaGenerator.h, libpk/CRACBuffer.h; go.sh copies them after hdrmin)
+- 05:07 RULING of C: local_models.py must end OK, no exception: shared header with switch; twice needed = once in the header; else the file leaves the kit (HEAD text, home and callers together, note row, flags, lengths)
+- 05:16 localm OK (3 REVIEW), eqdry: 7 rows leafonly (w/leafonly.keep). next: two4.sh pre-check
