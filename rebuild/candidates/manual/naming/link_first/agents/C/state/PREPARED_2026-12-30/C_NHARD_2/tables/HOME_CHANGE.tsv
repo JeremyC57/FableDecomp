@@ -1,0 +1,4 @@
+address	from	to	rule
+006f2f60	NODUPLICATES	ANY	implicit destructor: FableWin.pdb gives it no source line and has it in combat_manager.obj, not in the object of its own file; no PDB class record declares one
+00ef7800	NODUPLICATES	ANY	FableWin.pdb: written in jonathan_test_scripts.hpp lines 1164-1178, a header, so an inline member function
+00ef84d0	NODUPLICATES	ANY	FableWin.pdb: written in jonathan_test_scripts.hpp lines 1409-1419, a header, so an inline member function

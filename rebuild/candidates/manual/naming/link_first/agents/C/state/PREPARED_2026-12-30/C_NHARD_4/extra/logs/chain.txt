@@ -1,0 +1,15 @@
+REHD C_NHARD_4 rows 74 headers 5 apply
+TRIAL equal 74 other 0
+KIT_TESTS C_NHARD_4 74 rows, 0 not PASS
+C_NHARD_4 copies equal 155 differing as at HEAD 1 COPIES DIFFERENT, NEW 0
+THINCHECK C_NHARD_4 rows 74 equal 74 bad 0
+PKDOK C_NHARD_4 new copies 0, all in PKD.tsv or DIFFCOPY_REF.tsv
+KITHOMES C_NHARD_4 74 objects, 229 copies with a home, 1 differ from every home, 0 to cure
+d 5 new 0 rows 501 differ in the kit 0 outside 0 
+ part 0 rc 0 rows checked 251 -> differing lines in /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tmp/eq/C_NHARD_4/E0.tsv
+ part 1 rc 0 rows checked 250 -> differing lines in /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tmp/eq/C_NHARD_4/E1.tsv
+ACCESS names 675 wrong 0
+ACCDEF rc 0 objects 74 of 74 missing none | names with another letter 0
+SD7 C_NHARD_4 clashes 0 1
+SELFMULTI C_NHARD_4 rows without a line 0
+CHAIN_DONE

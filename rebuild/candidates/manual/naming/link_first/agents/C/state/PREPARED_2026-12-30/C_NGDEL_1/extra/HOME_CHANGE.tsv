@@ -1,0 +1,4 @@
+address	from	to	rule
+00a9c980	NODUPLICATES	ANY	destructor of C3DMeshFileHelperPointChunk, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb; the units that use it each write a copy (home_change.py MAY list)
+00a9c9a0	NODUPLICATES	ANY	destructor of C3DMeshFileDummyObjectChunk, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb; the units that use it each write a copy (home_change.py MAY list)
+00a9d3f0	NODUPLICATES	ANY	destructor of C3DMeshFileConvexVolumeChunk, compiler-generated in the class records of Ego_r.pdb and FableWin.pdb; the units that use it each write a copy (home_change.py MAY list)

@@ -1,0 +1,13 @@
+address	test	why
+00457b56	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+00457b72	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+00457e5b	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+00457e77	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+004584e8	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+00458504	NAME_ONLY	the object of the row has no difference to the one of HEAD but names and comments; own bytes and call targets equal Fable.exe
+0047f58b	MODEL	the test of HEAD stays, it checks a model of the function and does not link the object of the row; the function has 2296 bytes; own bytes and call targets equal Fable.exe
+004804de	MODEL	the test of HEAD stays, it checks a model of the function and does not link the object of the row; the function has 11203 bytes; own bytes and call targets equal Fable.exe
+004830a1	MODEL	the test of HEAD stays, it checks a model of the function and does not link the object of the row; the function has 7896 bytes; own bytes and call targets equal Fable.exe
+004a3740	MODEL	the test of HEAD stays, it checks a model of the function and does not link the object of the row; the function has 8948 bytes; own bytes and call targets equal Fable.exe
+004a6e30	MODEL	the test of HEAD stays, it checks a model of the function and does not link the object of the row; the function has 2259 bytes; own bytes and call targets equal Fable.exe
+004fe2a0	COPIES_ONLY	own function and 1 changed copies equal Fable.exe, 1 copies gone; flags: as in the catalog

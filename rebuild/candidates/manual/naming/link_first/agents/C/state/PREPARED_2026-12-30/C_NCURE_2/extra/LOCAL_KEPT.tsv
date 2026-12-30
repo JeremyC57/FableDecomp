@@ -1,0 +1,4 @@
+row	class	why it stays
+004a3740	CThingFilter_IsRegionEntranceActive	filter of this file only (its copies stand in the object of the row); no shared header has it
+00969e70	CThingFilter_IsMySleepPoint	filter of this file only; no shared header has it
+00a3ad20	CCompressionInfo	the record that slot +0x14 fills; no shared header has it

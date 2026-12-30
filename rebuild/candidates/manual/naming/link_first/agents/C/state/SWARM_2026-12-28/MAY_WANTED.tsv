@@ -48,3 +48,5 @@
 00f34f80	strong -> pick-any	??0CArenaRoundDef@@QAE@ABV0@@Z COMPGEN in FableWin.pdb, written on demand in register_scripts.obj (C_NCURE_14)
 00f35780	strong -> pick-any	??0CHeroSoulsRoundDef@@QAE@ABV0@@Z COMPGEN in FableWin.pdb, written on demand in register_scripts.obj (C_NCURE_14)
 00661600	strong -> pick-any	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ on tc_perceive_thing.hpp line 41 (C_ONE_01)
+00661720	?IsInterruptable@CAnimateThing@@QBE_NXZ	C_ONE_15	animate_thing.hpp line 281 (FableWin.pdb 01d9fc00); asked A 29 Dec 23:5x
+00668a80	?IsMainAnimFinished@CAnimateThing@@QBE_NXZ	C_ONE_15	animate_thing.hpp line 305 (FableWin.pdb 01d92820); asked A 29 Dec 23:5x

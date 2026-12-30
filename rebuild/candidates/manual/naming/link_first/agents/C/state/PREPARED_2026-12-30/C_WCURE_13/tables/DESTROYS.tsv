@@ -1,0 +1,2 @@
+01215d7a	It destroys the local CString (0x00C0BA40).
+01216410	It destroys the CCodaObjectBase at +0x00 (0x00C3C830).

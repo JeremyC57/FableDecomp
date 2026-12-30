@@ -1,0 +1,64 @@
+004bfe20	CMeshEffectMap CMeshEffectPriorityEntry CTCCarrying CTCGraphicAppearance SNode iterator	-	-	-
+004c3760	CRetailTree_ulongkey iterator node	-	-	-
+004c4c70	CEngineMeshEffect CIVCountedPointer CMeshEffectPriorityEntry CTCGraphicAppearance _Rb_global _Rb_tree _Rb_tree_iterator _Rb_tree_node _Rb_tree_node_base pair	-	-	-
+004db5bb	-	-	-	-
+004dfd8a	-	-	-	-
+004e299b	BaseDef CParticleAttacherDef SubDef	-	-	-
+004e29ba	CParticleAttachmentInfoVector ParticleAttachmentInfo	-	-	-
+004e2aec	CFirstMemberOwner_004e2aec	-	-	-
+004e366b	Alloc Pair	-	-	-
+004e76fd	-	-	-	-
+004e9813	CCharString CShopDef CShopItemDefVector	-	-	-
+004e9ad3	__false_type __type_traits vector	-	-	-
+004e9bb7	CShopItemDef __false_type allocator	-	-	-
+004e9bda	CDefClassBase CShopItem CShopItemDef __false_type random_access_iterator_tag	-	-	-
+004e9c63	__false_type vector	-	-	-
+004ed0c6	CDefClassBase CDefPointeeBase CResource CShopItem CShopItemDef CSubDefClassBase CSubDefInfo _STLP_alloc_proxy __false_type __type_traits allocator less pair	-	-	-
+004ed353	_STLP_alloc_proxy __false_type allocator vector	-	-	-
+004ed437	__false_type	-	-	-
+0055f480	CActivity CActivityVector CCharString CScoreMap CTCHeroOnlineScoreboard CUserProfileManager CWideString EOnlineScoreboardActivity SScoreNode	-	-	-
+00560720	CPersistContext CTCHeroOnlineScoreboard EOnlineScoreboardActivity _Rb_global _Rb_tree_iterator _Rb_tree_node _Rb_tree_node_base _STLP_alloc_proxy _Vector_base __true_type allocator map pair vector	-	-	-
+00565a70	CTCHeroOnlineScoreboard EOnlineScoreboardActivity	-	-	-
+00566330	CPersistContext_TransferableVector CPersistContext_TransferableVectorGenericType CPersistTraits CTCHeroOnlineScoreboard EOnlineScoreboardActivity allocator	-	-	-
+005665b0	CDataOutputStream CTCHeroOnlineScoreboard EOnlineScoreboardActivity allocator	-	-	-
+00567ac0	CByteVector_00567ac0	-	-	-
+00568150	CTCHeroOnlineScoreboard _STLP_alloc_proxy _Vector_base __true_type allocator	-	-	-
+005686c0	CTCHeroOnlineScoreboard EOnlineScoreboardActivity _STLP_alloc_proxy _Vector_base __true_type allocator vector	-	-	-
+005697c0	-	-	-	-
+00569b30	CDataInputStream CMemoryDataInputStreamReader CPersistTraits CQuestActivityRecord vector	-	-	-
+00569f20	-	-	-	-
+006be080	CCharString CDefPointer CDefStringTable CKeyPairCompareLess CMusicEntry CMusicEntryVector CMusicManager CRegisteredMusicEntry CRegisteredMusicMap CRegisteredMusicPair CRegisteredMusicVector CSoundDef CWideString	-	-	-
+006bf2c0	CWideString SCompare SPair SValue	-	-	-
+006bf410	CArray CMusicManager CRegisteredMusicEntry CWideString _STLP_alloc_proxy _Vector_base __false_type allocator pair vector	-	-	-
+006bf480	SCompare SElement24	-	-	-
+006bf500	CLongKeyedWideRecordMap006bf500 CWideRecordVector CWideString SWideRecord SWideRecordValue	-	-	-
+006bf6a0	SCompare SElement24	-	-	-
+006bf700	CGuiVarTransferBool	-	-	-
+006bf720	CTCVillage	-	-	-
+006c0fd0	CBackInserter CCreatureList CCreatureListIterator CTCBuyableHouse CTCShopKeeper CTCVillage CTCVillageMember CThing CThingAICreature CVectorMap ETCInterfaceType HasBuildingAsHomeOrWork SCreatureNode	-	-	-
+006d4d40	CAIFollowerList CPlayerGui CTBaseSingletonNoDefaultAlloc CTCFollowed	-	-	-
+006dda20	CTCTrophy CWitnessList	-	-	-
+006e14e0	CCreationParametersPointer CParticleCreationParameters CParticleEmitter CParticleEmitterManager CParticleUpdateParameters CRightHandedSet CTCDParticleEmitter SCountBlock	-	-	-
+006e22f0	CParticleUpdateParamDesc _STLP_alloc_proxy _Vector_base __false_type allocator bidirectional_iterator_tag forward_iterator_tag input_iterator_tag output_iterator_tag pair random_access_iterator_tag vector	-	-	-
+00769d00	CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc pair	-	-	-
+00769ea0	CParticleUpdateParamDesc PairULongUpdateParamDesc random_access_iterator_tag	-	-	-
+0076a3b0	CBase CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc pair	-	-	-
+0076aa30	CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc pair	-	-	-
+0076abe0	CBase CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc pair	-	-	-
+0076b5d0	CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc pair random_access_iterator_tag	-	-	-
+0076b650	CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc PairULongParamDesc	-	-	-
+0076bb70	CBase CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc SKeyedDesc	-	-	-
+0076bbc0	CParticleUpdateParamDesc CParticleUpdateParameters pair	-	-	-
+0076c080	CParticleUpdateCCompareParamDesc CParticleUpdateParamDesc CParticleUpdateParameters pair	-	-	-
+0076c1a0	SCompare SElement16	-	-	-
+0076e6a0	-	-	-	-
+0076fde0	-	-	-	-
+00770810	-	-	-	-
+00770990	-	-	-	-
+00770ac0	-	-	-	-
+00770d60	-	-	-	-
+008651b0	-	-	-	-
+008657e0	-	-	-	-
+00af0610	CCompareParamDesc CCompareVector CParticleEmitter CParticleUpdateParameters CUpdateParamMap CUpdateParamVector CVectorParamMap CVectorParamVector SUpdateParam SVectorParam	-	-	-
+00af59a0	C3DVector CComponentInstance CPSCBase CParticleSystem CParticleUpdateCCompareParamDesc CParticleUpdateCCompareVector CParticleUpdateParamDesc CParticleUpdateParameters CVectorMap SComponentEntry pair vector	-	-	-
+00b0f670	CParamDescPair CParticleUpdateParamDesc __false_type	-	-	-

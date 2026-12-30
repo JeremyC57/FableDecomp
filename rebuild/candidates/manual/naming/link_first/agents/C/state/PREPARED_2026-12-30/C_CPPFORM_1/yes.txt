@@ -1,0 +1,4 @@
+04:24 main: both header diffs (CQuestManager.h, NShape_CSubdivisionTriangle.h) are read and accepted. Checked: all files that define CONTAINSREGION_BOOL_ARMS are rows of the kit; 004b3860 and 004b3a20 keep the same preprocessed text; 00762620 defines _PASS26 but never includes the triangle header.
+05:03 main: 004afd80 00aa7590 00aa75c0 00aa76d0 off the MAY list of home_change.py: passed to account A. TO_STRONG.tsv stays; give the better reasons the checker names for 00761b90 and 00aa75c0.
+05:57 main: all 24 texts read as prepared (copy research/draftread/C_CPPFORM_1), no fault.
+== main 29 Dec 15:0x: the *.proposed.txt list in r/C_CPPFORM_1 (ahead check) is read and ACCEPTED; run ahead.sh again before the build, a changed line comes back to me. 

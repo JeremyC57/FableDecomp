@@ -1,0 +1,3 @@
+# C_NHARD_2
+00733910	CAnimationSet	the shared engine/CAnimationSet.h (FABLE_RETAIL_CANIMATIONSET_ANIMS, 14 spellings of the loop over Anims) gives 68, 66 or 64 bytes with another order or register; Fable.exe reads begin and end straight from the object, as the local class does
+00733950	CAnimationSet	same loop, expanded from 00733910; the header also has no IsAppropriateEntryExisting (0x00738F90)
