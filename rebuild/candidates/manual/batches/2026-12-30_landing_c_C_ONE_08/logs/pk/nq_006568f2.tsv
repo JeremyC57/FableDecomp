@@ -1,0 +1,5 @@
+00405c10	??2@YAPAXIPAX@Z
+00654e90	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@IABV1@ABU__false_type@0@@Z
+006556a8	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
+006556d3	??$fill@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABV1@@Z
+00655855	??$__copy_backward@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z

@@ -1,5 +1,5 @@
 // std::count_if(list<CIntelligentPointer<CThingAICreature> >::const_iterator first, last, HasBuildingAsWork pred) -- count the living village people whose workplace is the predicate's building
-// Leaf: count_if
+// Leaf: ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VHasBuildingAsWork@@@std@@YGJU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0VHasBuildingAsWork@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C1C70, length 106 bytes, `ret 0Ch`. Caller: CTCBuyableHouse::
 // IsHouseBeingUsed (0x006BFB63, landed: it declares this `long __stdcall` taking first, last and the 4-byte predicate by
 // value). The manifest label names the instantiation (Dinkumware-style spelling).
@@ -32,9 +32,10 @@ struct _List_node_base {
 template <class T> struct _List_node : _List_node_base {
     T _M_data;                                               // +0x08
 };
-template <class T> struct _List_iterator {                   // the 4-byte STLport node iterator
+template <class T> struct _Const_traits;
+template <class T, class Traits> struct _List_iterator {                   // the 4-byte STLport node iterator
     _List_node_base* _M_node;
-    T& operator*() const { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
+    const T& operator*() const { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
     _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
     bool operator!=(const _List_iterator& x) const { return _M_node != x._M_node; }
 };
@@ -71,5 +72,5 @@ class HasBuildingAsWork { public:
     }
 };
 
-template long __stdcall std::count_if(std::_List_iterator<CIntelligentPointer<CThingAICreature> >,
-                                      std::_List_iterator<CIntelligentPointer<CThingAICreature> >, HasBuildingAsWork);
+template long __stdcall std::count_if(std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature> > >,
+                                      std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature> > >, HasBuildingAsWork);

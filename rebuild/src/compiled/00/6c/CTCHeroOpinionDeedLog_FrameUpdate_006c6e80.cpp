@@ -78,6 +78,25 @@
 #include "engine/CQuestManager.h"
 #include "engine/NEntityEvents_CEventHeroHasBeenSpottedStealing.h"
 #include "engine/CTCEntityEvents.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+// ~CCountedPointer<CEventBase> in size mode: Fable.exe has its own copy so (0x004D78ED); the functions of this file expand it.
+template <> inline CCountedPointer<NEntityEvents::CEventBase>::~CCountedPointer()
+{
+    if (Info) {
+        --Info->RefCount;
+        if (Info->RefCount == 0) {
+            Info->DeleteFunc(Info->Data);
+            delete Info;
+        }
+    }
+    Data = 0;
+    Info = 0;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 CDefPointer<const COpinionDeedEffectsDef> CTCHeroOpinionDeedLog::PeekPDeedEffectsDef(EOpinionDeedType type) const
 {
     CDefPointer<const COpinionDeedEffectsDef> def;

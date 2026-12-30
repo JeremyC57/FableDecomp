@@ -1,6 +1,6 @@
 // std::advance<_List_iterator<CIntelligentPointer<CThingBuilding> >,int>(_List_iterator& i, int n) -- STLport advance:
 // dispatch to __advance with the iterator's (bidirectional) category tag
-// Leaf: ??$advance@
+// Leaf: ??$advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@J@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@J@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065F8B2, 24 bytes, `__cdecl` (caller-cleaned): `lea eax,[ebp-1]` is the empty
 //   bidirectional_iterator_tag temporary, then __advance(i, n, tag) (0x0065E8B8, landed) and `add esp,0Ch`.
@@ -30,7 +30,8 @@ struct _List_node_base {
 template <class _Tp> struct _List_node : public _List_node_base {
     _Tp _M_data;                                  // +0x08
 };
-template <class _Tp> struct _List_iterator {
+template <class _Tp> struct _Nonconst_traits;
+template <class _Tp, class _Traits> struct _List_iterator {
     typedef bidirectional_iterator_tag iterator_category;
     _List_node_base* _M_node;
 };
@@ -44,5 +45,5 @@ void advance(_InputIterator& __i, _Distance __n)
     __advance(__i, __n, typename _InputIterator::iterator_category());
 }
 
-template void advance(_List_iterator<CIntelligentPointer<CThingBuilding> >&, int);
+template void advance(_List_iterator<CIntelligentPointer<CThingBuilding>, _Nonconst_traits<CIntelligentPointer<CThingBuilding> > >&, long);
 }

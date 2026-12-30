@@ -1,0 +1,11 @@
+??$GetTC@VCTCInventoryItem@@@CThing@@QAEPAVCTCInventoryItem@@J@Z
+??0CIsInventoryCategory@NInventory@@QAE@J@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??RCIsInventoryCategory@NInventory@@QBE_NABVCCategory@1@@Z
+?HasTC@CThing@@QAEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ

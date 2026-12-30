@@ -54,6 +54,11 @@ public: void InitAbility();
 public: float GetBerserkDamageToMeMultiplier() const;                    // 0x0078BE40 ?GetBerserkDamageToMeMultiplier@CTCBerserk@@QBEMXZ (both PDBs)
 #endif
 public:void PlayHitEffectAtPos(const C3DVector& pos)const;
+#ifdef FABLE_RETAIL_CTCBERSERK_DAMAGE_DECAPITATE_ONE
+    // Opt-in (rows 0x0078BE50, 0x0078BFC0): both PDBs. Declarations only.
+    float GetBerserkDamageToEnemyMultiplier() const;                     // 0x0078BE50
+    bool ShouldAttackDecapitate() const;                                 // 0x0078BFC0
+#endif
 #ifdef FABLE_RETAIL_CTCBERSERK_SETANIMATIONTIME_DECL
     // Ego_r.pdb / FableWin.pdb ?SetAnimationTime@CTCBerserk@@QAEXM@Z, out of line in retail. Declaration only.
     void SetAnimationTime(float seconds);                                // 0x0078BE60
@@ -132,6 +137,10 @@ public:
     virtual void OnRemove();
 #endif
 public:
+#ifdef FABLE_RETAIL_CTCBERSERK_FLAT_SHOULDATTACKDECAPITATE_ONE
+    // Opt-in (row 0x00857CB0) for the flattened view: both PDBs. Declaration only.
+    bool ShouldAttackDecapitate() const;                                 // 0x0078BFC0
+#endif
 #ifndef FABLE_RETAIL_CTCBERSERK_VSLOTS
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
 #endif

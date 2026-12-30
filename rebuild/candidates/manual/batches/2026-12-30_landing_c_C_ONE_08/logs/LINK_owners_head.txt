@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+006c6e80.obj : error LNK2005: "public: class CDefPointer<class COpinionDeedEffectsDef const> __thiscall CTCHeroOpinionDeedLog::PeekPDeedEffectsDef(enum EOpinionDeedType)const " (?PeekPDeedEffectsDef@CTCHeroOpinionDeedLog@@QBE?AV?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@W4EOpinionDeedType@@@Z) already defined in 006c5630.obj
+006c6e80.obj : error LNK2005: "public: class COpinionDeed const * __thiscall CTCHeroOpinionDeedLog::GetDeedFromHandle(long)const " (?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z) already defined in 006c58f0.obj
+007ed560.obj : error LNK2005: "public: virtual void __thiscall CTCCarriedActionUseGoldBag::OnActionUse(class CThing &)" (?OnActionUse@CTCCarriedActionUseGoldBag@@UAEXAAVCThing@@@Z) already defined in 007ed420.obj
+007495b0.obj : error LNK2005: "public: __thiscall CTCStealth::CTCStealth(class CThing &)" (??0CTCStealth@@QAE@AAVCThing@@@Z) already defined in 00747820.obj
+007e7010.obj : error LNK2005: "public: __thiscall CTCOracleMinigame::CTCOracleMinigame(class CThing &)" (??0CTCOracleMinigame@@QAE@AAVCThing@@@Z) already defined in 007e5f00.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_08\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

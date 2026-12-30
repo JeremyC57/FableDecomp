@@ -1,5 +1,19 @@
-#pragma optimize("s",on)
-// Leaf: ?ListNode_InsertBefore_0065600a@@YGPAPAUInsertNode_0065600a@@PAPAU1@PAU1@K@Z
-struct InsertNode_0065600a{InsertNode_0065600a* next;InsertNode_0065600a* prev;unsigned long value;};
-InsertNode_0065600a* __stdcall AllocateInsertNode_0065600a(unsigned long value);
-InsertNode_0065600a** __stdcall ListNode_InsertBefore_0065600a(InsertNode_0065600a** output,InsertNode_0065600a* before,unsigned long value){InsertNode_0065600a* inserted=AllocateInsertNode_0065600a(value);InsertNode_0065600a* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+// std::list<CEnginePrimitive2DText>::insert(iterator, const CEnginePrimitive2DText&)
+// Leaf: ?insert@?$list@VCEnginePrimitive2DText@@V?$allocator@VCEnginePrimitive2DText@@@std@@@std@@QAE?AU?$_List_iterator@VCEnginePrimitive2DText@@U?$_Nonconst_traits@VCEnginePrimitive2DText@@@std@@@2@U32@ABVCEnginePrimitive2DText@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065600A.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
+#include <new>
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CEnginePrimitive2DText.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+
+template std::list<CEnginePrimitive2DText>::iterator std::list<CEnginePrimitive2DText>::insert(std::list<CEnginePrimitive2DText>::iterator, const CEnginePrimitive2DText&);

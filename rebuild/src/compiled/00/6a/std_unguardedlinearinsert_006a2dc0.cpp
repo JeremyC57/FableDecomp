@@ -1,5 +1,5 @@
-// std::__unguarded_linear_insert(SThingEntry* last, SThingEntry val, CKeyPairCompareLess comp) -- STLport insertion step: shift greater-keyed (long, CIntelligentPointer<CThing>) pairs up one slot, drop val into the hole
-// Leaf: __unguarded_linear_insert
+// void std::__unguarded_linear_insert<std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>(std::pair<long, CIntelligentPointer<CThing>> *, std::pair<long, CIntelligentPointer<CThing>>, CKeyPairCompareLess<
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006A2DC0, length 87 bytes (+ int3 padding), `ret 10h`.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, ::SetPItem @ 0x00A01B90, ::~CBaseIntelligentPointer
 //   @ 0x00A01C10.
@@ -11,55 +11,17 @@
 //   destructor at the end. The key compare is the signed `jl`/`jge`.
 // Shape: /Gr TU (__fastcall); `next = last - 1` is kept in esi, the shifted-from key stays in eax between the
 //   compare and the key store (`mov [edi],eax`).
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CVectorMap.h"
+
 class CThing;
-class CBaseObject;
-
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = other.GetPItem();
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
-
-template <class K, class V> struct pair {
-    K first;
-    V second;
-};
-
-typedef pair<long, CIntelligentPointer<CThing> > SThingEntry;   // 12 bytes: key +0, pointer +4 (vptr) / +8 (item)
-
-struct CKeyPairCompareLess {                            // empty comparator, passed by value
-    bool operator()(const SThingEntry& a, const SThingEntry& b) const { return a.first < b.first; }
-};
-
-namespace std {
-
-void __fastcall __unguarded_linear_insert(SThingEntry* __last, SThingEntry __val, CKeyPairCompareLess __comp)
-{
-    SThingEntry* __next = __last;
-    --__next;
-    while (__comp(__val, *__next)) {
-        *__last = *__next;
-        __last = __next;
-        --__next;
-    }
-    *__last = __val;
-}
-
-}
+typedef std::pair<long, CIntelligentPointer<CThing> > CThingEntry;
+template void __fastcall std::__unguarded_linear_insert(std::pair<long, CIntelligentPointer<CThing> >*, std::pair<long, CIntelligentPointer<CThing> >, CKeyPairCompareLess<long, CIntelligentPointer<CThing> >);

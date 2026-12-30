@@ -25,10 +25,8 @@ class CCreatureActionBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThingAICreature : public CThing { public:
-    bool SetCurrentAction(CCreatureActionBase* action);     // 0x006644F0 (CThingCreatureBase)
-};
-
+#define FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
+#include "engine/CThingCreatureBase.h"
 class CTCCarrying { public:
     void RemoveThing(CThing& thing);                        // 0x006A19B0   // agentNF19: ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z (Ego_r/FableWin: by reference)
 };
@@ -54,12 +52,12 @@ struct CTCCarriedActionUseDrop : CTCCarriedActionUseBase {
 
 void CTCCarriedActionUseDrop::OnActionUse(CThing& thing)
 {
-    CThingAICreature* user = (CThingAICreature*)&thing;
+    CThing* user = &thing;
     CTCCarriedActionUseBase::OnActionUse(thing);
     CTCCarrying* carrying;
     user->GetTC(TCI_CARRYING, &carrying);                    // TC_CARRYING
     if (ParentThing->HasTC(TCI_WEAPON) && (user->GetTypeFlags() & 8))
-        user->SetCurrentAction(&CCreatureAction_DropWeapon(*(CThingCreatureBase*)user));
+        ((CThingCreatureBase*)user)->SetCurrentAction(CCreatureAction_DropWeapon(*(CThingCreatureBase*)user));
     else
         carrying->RemoveThing(*ParentThing);
 }

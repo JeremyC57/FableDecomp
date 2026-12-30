@@ -71,9 +71,8 @@ class CThing { public:
 class CThingCreatureBase;
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_GiveMoneyToThing.h"   // ctor 0x007ED450, sizeof 0xb4
-class CThingAICreature : public CThing { public:
-    bool SetCurrentAction(CCreatureActionBase* action);     // 0x006644F0 (CThingCreatureBase)
-};
+#define FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
+#include "engine/CThingCreatureBase.h"
 class CTCTargetingBase { public:                                   // interface 8
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -86,9 +85,8 @@ class CTCTargetingBase { public:                                   // interface 
     virtual bool CanInteractWithTarget(long type);          // slot 38 (+0x98)
     bool IsTargetedThingOfType(ETargetingType type) const;  // 0x007F5A70
 };
-struct CTCInterface1A {                                     // interface 0x1a component of the carried thing
-    void OnUseFailed();                                     // 0x005D8E50
-};
+#define FABLE_RETAIL_CTCINVENTORYITEM_FLAT_RETURNTOINVENTORY_ONE
+#include "engine/CTCInventoryItem.h"
 class CThing;
 class CTCActionUseBase { public:                 // Ego_r.pdb base of CTCCarriedActionUseBase (row-local view: the one member called)
     virtual void OnActionUse(CThing& user);   // 0x007EAB90 Ego_r.pdb ?OnActionUse@CTCActionUseBase@@UAEXAAVCThing@@@Z (empty `ret 4`, RTTI slot 28; was OnUseBase(CThingAICreature*))
@@ -97,36 +95,33 @@ class CTCCarriedActionUseBase : public CTCActionUseBase { public:
     virtual void v00();
     CThing* ParentThing;                                    // +0x04 (CTCBase)
 };
-long GetDefaultGoldGift();                                 // 0x007898F0
 class CTCHeroStats { public:                                       // interface 4
     unsigned char _pad00[0x3c];
     long          Gold;                                     // +0x3c
 };
-struct CTCGoldReceiver {                                    // interface 0x80
-    long GetGoldGiftAmount();                               // 0x00789900
-};
+#include "engine/CTCMoneyReceiver.h"
 struct CTCCarriedActionUseGoldBag : CTCCarriedActionUseBase {
     virtual void OnActionUse(CThing& user);   // Ego_r.pdb (UAE; RTTI slot 28, was vfunc_28(CThingAICreature*))
 };
 
 void CTCCarriedActionUseGoldBag::OnActionUse(CThing& thing)
 {
-    CThingAICreature* user = (CThingAICreature*)&thing;
+    CThing* user = &thing;
     CTCCarriedActionUseBase::OnActionUse(thing);
     if (user->HasTC(8)) {
         CTCTargetingBase* targeting = user->GetTCConst<CTCTargetingBase>(8);
         CTCHeroStats* stats;
         if (targeting->IsTargetedThingOfType(TARGETING_TALKABLE) && targeting->CanInteractWithTarget(2)
             && user->GetInterface(&stats, 4) && stats->Gold > 0) {
-            long amount = GetDefaultGoldGift();
+            long amount = CTCMoneyReceiver::GetDefaultAmountOfMoneyWanted();
             CThing* receiver = targeting->GetTargetedThing();
             if (receiver->HasTC(0x80))
-                amount = receiver->GetTCConst<CTCGoldReceiver>(0x80)->GetGoldGiftAmount();
+                amount = receiver->GetTCConst<CTCMoneyReceiver>(0x80)->GetAmountOfMoneyWanted();
             if (amount > 0)
-                user->SetCurrentAction(&CCreatureAction_GiveMoneyToThing(*(CThingCreatureBase*)user,
+                ((CThingCreatureBase*)user)->SetCurrentAction(CCreatureAction_GiveMoneyToThing(*(CThingCreatureBase*)user,
                                                                          *targeting->GetTargetedThing(), amount));
         }
     }
     if (ParentThing->HasTC(0x1a))
-        ParentThing->GetTC<CTCInterface1A>(0x1a)->OnUseFailed();
+        ParentThing->GetTC<CTCInventoryItem>(0x1a)->ReturnToInventory();
 }

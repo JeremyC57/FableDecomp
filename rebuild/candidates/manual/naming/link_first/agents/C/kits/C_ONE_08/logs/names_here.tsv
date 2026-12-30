@@ -1,0 +1,10 @@
+005db6b0	?GetRotationInAnimationBetweenTimes@?A0xf3f8a9dc@@YIXJAAMMM@Z
+00668ab0	??RCThingFindHeightZBelowAt@?A0xb37ca267@@QBE_NABVCThing@@@Z
+00979910	?IsInMeleeWithCombatWheelAttackers@?A0x2604b1a4@@YI_NABVCThingCreatureBase@@@Z
+?GetRotationInAnimationBetweenTimes@?A0x9139a068@@YIXJAAMMM@Z	005db6b0
+?HOLDING_LOG_ANIM_NAME@?A0xf2de31da@@3VCCharString@@A	013bb67c
+?LOG_DEF_NAME@?A0xf2de31da@@3VCCharString@@A	013bb674
+?PICK_UP_ANIM_NAME@?A0xf2de31da@@3VCCharString@@A	013bb678
+?PUT_LOG_IN_BONFIRE_ANIM_NAME@?A0xf2de31da@@3VCCharString@@A	013bb680
+?PlayCameraSoundThroughObservedThing@?A0x977748a1@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30
+?PlayCameraSoundThroughObservedThing@?A0xd4641959@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30

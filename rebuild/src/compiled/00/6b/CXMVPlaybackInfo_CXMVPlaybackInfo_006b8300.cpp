@@ -1,3 +1,10 @@
-struct C006b8300 { char pad[0x78]; unsigned char f; void M(); };
-// Leaf: ?M@C006b8300@@QAEXXZ
-void C006b8300::M(){ this->f = 0u; }
+// CEnvironmentSpellEffectInterpolator::CancelRadialBlurFade()
+// Leaf: ?CancelRadialBlurFade@CEnvironmentSpellEffectInterpolator@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B8300.
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CANCELRADIALBLURFADE_ONE
+#include "engine/CEnvironmentSpellEffectInterpolator.h"
+
+void CEnvironmentSpellEffectInterpolator::CancelRadialBlurFade()
+{
+    RadialBlurFadeActive = false;
+}

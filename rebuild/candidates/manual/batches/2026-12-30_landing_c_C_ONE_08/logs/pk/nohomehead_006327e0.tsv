@@ -1,0 +1,9 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??9?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QBE_NABU01@@Z
+??C?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QBEPBU?$pair@$$CBW4ETableSprites@NUISystem@@J@1@XZ
+??E?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@std@@QAEAAU01@XZ
+?TransferBinaryOut@?$CPersistTraits@J@@QBEXAAUCDataOutputStreamWriter@@ABJ@Z
+?TransferBinaryOut@?$CPersistTraits@W4ETableSprites@NUISystem@@@@QBEXAAUCDataOutputStreamWriter@@ABW4ETableSprites@NUISystem@@@Z
+?begin@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@XZ
+?end@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@XZ
+?size@?$map@W4ETableSprites@NUISystem@@JU?$less@W4ETableSprites@NUISystem@@@std@@@std@@QBEKXZ

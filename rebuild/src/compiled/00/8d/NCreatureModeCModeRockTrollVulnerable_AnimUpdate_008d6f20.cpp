@@ -1,6 +1,6 @@
 // NCreatureMode::CModeRockTrollVulnerable::AnimUpdate(CAnimateThing&) -- when the main animation set is empty or finished, have the troll start "VULNERABLE_LOOP" (type 0x15, update mode 1, not looping, priority 100) with the entry's blend-in time
 // Retry 10: RELOCATION_MATCH -- the CAnimInit is a temporary passed straight to SetMainAnim (a named local colours BankIndex into a callee-saved register and hoists the load).
-// Leaf: AnimUpdate
+// Leaf: ?AnimUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 // Naming (NF544, 2026-11-30): callee 0x005DC230 respelled to its PDB self ?GetTimeToBlendIn@CAnimationEntry@@QBEJABVCThing@@@Z (Ego_r.pdb /
 //   FableWin.pdb; engine/CAnimationEntry.h declares it): the thing goes by const reference (unit 005dc230, F541-3). Was
 //   ?GetTimeToBlendIn@CAnimationEntry@@QBEJPAVCThing@@@Z.
@@ -68,8 +68,8 @@ class CAnimateThing { public:                     // starts with CCompleteAnimat
 };
 
 class CThingCreatureBase { public:
-    CAnimationEntry* GetAnimFromName(const CCharString& name, long flags);                    // 0x00662A00
-    CAnimationEntry* GetAnimFromName(const CCharString& name, const CAnimFilterBase* filter); // 0x00662B10
+    const CAnimationEntry& GetAnimFromName(const CCharString& name, long flags) const;        // 0x00662A00
+    const CAnimationEntry& GetAnimFromName(const CCharString& name, const CAnimFilterBase& filter, long flags) const; // 0x00662B10
 };
 
 struct CModeBase {
@@ -91,10 +91,10 @@ struct CModeRockTrollVulnerable : CModeBase {
 void CModeRockTrollVulnerable::AnimUpdate(CAnimateThing& anim)
 {
     if (anim.m_animsFirst == anim.m_animsLast || anim.Finished) {
-        CAnimationEntry* entry;
+        const CAnimationEntry* entry;
         {
             CCharString name("VULNERABLE_LOOP");
-            entry = PCreature->GetAnimFromName(name, 0L);
+            entry = &PCreature->GetAnimFromName(name, 0L);
         }
         CThing* thing = (CThing*)ParentThing;
         anim.SetMainAnim(CAnimInit(0x15, 0, entry->BankIndex, 1, false, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);

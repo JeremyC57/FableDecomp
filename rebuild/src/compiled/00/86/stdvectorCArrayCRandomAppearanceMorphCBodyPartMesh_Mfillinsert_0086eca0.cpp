@@ -76,6 +76,7 @@ class vector : protected _Vector_base<_Tp, _Alloc> {
 public:
     typedef unsigned int size_type;
     typedef _Tp* pointer;
+    vector(const vector& __x);                                                                 // 0x00675230
     ~vector() { }
     vector& operator=(const vector& __x);
 protected:
@@ -119,6 +120,5 @@ public:
 namespace std { template <> vector<CRandomAppearanceMorph::CBodyPartMesh>::~vector(); }   // 0x006755A0
 template <class T> class CArray : public std::vector<T> {  // retail CArray<T> = 12-byte STLport vector
 public:
-    CArray(const CArray& other);                          // 0x00675230 for CBodyPartMesh
 };
 template void std::vector<CArray<CRandomAppearanceMorph::CBodyPartMesh> >::_M_fill_insert(CArray<CRandomAppearanceMorph::CBodyPartMesh>*, unsigned int, const CArray<CRandomAppearanceMorph::CBodyPartMesh>&);

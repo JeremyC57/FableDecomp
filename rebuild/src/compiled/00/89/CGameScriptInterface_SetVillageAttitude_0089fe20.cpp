@@ -98,17 +98,9 @@ FABLE_FORCEINLINE bool IsThingAlive(const CScriptThing& thing)   // the thing ex
     return t && !t->m_dead;
 }
 enum EScriptVillageAttitude { SCRIPT_VILLAGE_ATTITUDE_0, SCRIPT_VILLAGE_ATTITUDE_1, SCRIPT_VILLAGE_ATTITUDE_2 };
-struct CTCVillage_Retail {
-    void SetAttitude(long attitude);               // 0x0065BFBC
-    FABLE_FORCEINLINE void SetScriptAttitude(EScriptVillageAttitude attitude)
-    {
-        switch (attitude) {
-        case SCRIPT_VILLAGE_ATTITUDE_0: SetAttitude(0); break;
-        case SCRIPT_VILLAGE_ATTITUDE_1: SetAttitude(1); break;
-        case SCRIPT_VILLAGE_ATTITUDE_2: SetAttitude(2); break;
-        }
-    }
-};
+#include "engine/EVillageStanceToHero.h"
+#define FABLE_RETAIL_CTCVILLAGE_FLAT_SETSTANCETOHERO_ONE
+#include "engine/CTCVillage.h"
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
@@ -118,7 +110,13 @@ void CGameScriptInterface::SetVillageAttitude(const CScriptThing& village, EScri
 {
     if (village.IsAlive()) {
         CThing_Retail* t = ((CThing_Retail*)village.GetPThing());
-        if (t && !t->m_dead && t->HasTC(0x22))
-            ((CTCVillage_Retail*)GetTC(t, 0x22))->SetScriptAttitude(attitude);
+        if (t && !t->m_dead && t->HasTC(0x22)) {
+            CTCVillage* village_tc = (CTCVillage*)GetTC(t, 0x22);
+            switch (attitude) {
+            case SCRIPT_VILLAGE_ATTITUDE_0: village_tc->SetStanceToHero(VILLAGE_STANCE_NEUTRAL); break;
+            case SCRIPT_VILLAGE_ATTITUDE_1: village_tc->SetStanceToHero(VILLAGE_STANCE_HOSTILE); break;
+            case SCRIPT_VILLAGE_ATTITUDE_2: village_tc->SetStanceToHero(VILLAGE_STANCE_FRIENDLY); break;
+            }
+        }
     }
 }

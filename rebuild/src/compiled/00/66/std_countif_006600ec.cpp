@@ -1,5 +1,5 @@
 // std::count_if(list<CIntelligentPointer<CThingAICreature> >::const_iterator first, last, HasBuildingAsHomeOrWork pred) -- count the village people whose home or workplace is the predicate's building
-// Leaf: count_if
+// Leaf: ??$count_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@VHasBuildingAsHomeOrWork@@@std@@YGJU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@0VHasBuildingAsHomeOrWork@@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006600EC, length 43 bytes, `ret 0Ch`. Callers: CTCVillage::UpdateCurfew
 // (0x0065AE13), CTCBuyableHouse::IsHouseBeingUsed (0x006BFB6A, landed: it declares this `long __stdcall` taking first, last
@@ -23,9 +23,10 @@ struct _List_node_base {
 template <class T> struct _List_node : _List_node_base {
     T _M_data;                                               // +0x08
 };
-template <class T> struct _List_iterator {                   // the 4-byte STLport node iterator
+template <class T> struct _Const_traits;
+template <class T, class Traits> struct _List_iterator {                   // the 4-byte STLport node iterator
     _List_node_base* _M_node;
-    T& operator*() const { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
+    const T& operator*() const { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
     _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
     bool operator!=(const _List_iterator& x) const { return _M_node != x._M_node; }
 };
@@ -48,5 +49,5 @@ class HasBuildingAsHomeOrWork { public:
     bool operator()(const CIntelligentPointer<CThingAICreature>& creature) const;   // 0x0065FBE1
 };
 
-template long __stdcall std::count_if(std::_List_iterator<CIntelligentPointer<CThingAICreature> >,
-                                      std::_List_iterator<CIntelligentPointer<CThingAICreature> >, HasBuildingAsHomeOrWork);
+template long __stdcall std::count_if(std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature> > >,
+                                      std::_List_iterator<CIntelligentPointer<CThingAICreature>, std::_Const_traits<CIntelligentPointer<CThingAICreature> > >, HasBuildingAsHomeOrWork);

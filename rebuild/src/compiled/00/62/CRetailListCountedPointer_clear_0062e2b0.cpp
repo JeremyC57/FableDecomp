@@ -1,13 +1,5 @@
-// Leaf: ?clear_0062e2b0@CRetailList_CountedPointer@@QAEXXZ
-// Name: clear_0062e2b0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::clear; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?clear@CRetailList_CountedPointer@@QAEXXZ was a shared catalog label, also
-//   defined at 0x00441140, 0x005356A0, 0x00719280, 0x0073E6A0, 0x007A3910. Callers resolve through the alias table: they keep their spelling (?base_0x62e2b0@@YIXPAUCActiveFile@@@Z; ?base_helper@@YIXPAUCActiveFile@@@Z; ?clear@CStrikeEventList@@QAEXXZ), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   The body is an instance of _List_base<T>::clear (masked bytes equal to its named rows); T not determinable.
-//   The class token CRetailList_CountedPointer is a pre-existing stand-in, kept because renaming it would move other symbols.
-// CRetailList_CountedPointer::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
+// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAEXXZ
+// std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent> >::clear() -- release every node's CCountedPointer (count block destroy + delete at zero), free the node, re-link the head to itself
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0062E2B0, oracle length 89 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -19,50 +11,12 @@
 // block through the flag-tested operator delete @ 0x00BFE9BC; then null both fields), frees
 // the node (free @ 0x00BFEA14) and finally links the head to itself. The head is re-read from
 // `this` on every iteration (retail reloads [ebx]). One of 14 bodies of this shape.
-extern "C" void __cdecl free(void* block);
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_STRIKEEVENT
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CCombatActionBase.h"
 
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CRetailList_CountedPointer {
-    struct node {
-        node* next;                        // +0
-        node* prev;                        // +4
-        CCountedPointer value;             // +0x8
-    };
-    node* head;
-    void clear_0062e2b0();
-};
-
-void CRetailList_CountedPointer::clear_0062e2b0()
-{
-    node* n = head->next;
-    while (n != head) {
-        node* victim = n;                  // retail advances the cursor first, then destroys the old node
-        n = n->next;
-        victim->value.~CCountedPointer();
-        free(victim);
-    }
-    head->next = head;
-    head->prev = head;
-}
+template void std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent> > >::clear();

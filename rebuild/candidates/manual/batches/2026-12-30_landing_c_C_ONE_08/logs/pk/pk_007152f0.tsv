@@ -1,0 +1,9 @@
+# leaf ?Update@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ  source_a=yes  
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCCreatureActionBase@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?pop_front@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEXXZ

@@ -1,0 +1,8 @@
+??$copy_backward@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@PAU12@@std@@YAPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@PAU10@00@Z
+??0?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAE@ABU01@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??1?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAE@XZ
+??4?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@QAEAAU01@ABU01@@Z
+??R?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@QBE_NABU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@0@Z

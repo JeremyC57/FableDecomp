@@ -1,3 +1,4 @@
+// Leaf: ?SetAsAbleToMoveThroughSolidObjects@CTCCreatureNavigation@@QAEX_N@Z
 struct CObj;
 struct CObjVtbl {
     void (__fastcall *slots[32])(CObj*);
@@ -9,14 +10,15 @@ class CTCCreatureNavigation { public:
     char pad0[0x0c];
     CObj* obj;
     char pad1[0x55 - 0x10];
-    unsigned char flag;
+    bool flag;
+    void SetAsAbleToMoveThroughSolidObjects(bool able);
 };
 
-void __fastcall CTCCreatureNavigation_SetAsAbleToMoveThroughSolidObjects(CTCCreatureNavigation* navigation, void* edx, unsigned char b)
+void CTCCreatureNavigation::SetAsAbleToMoveThroughSolidObjects(bool able)
 {
-    if (b != navigation->flag) {
-        CObj* o = navigation->obj;
+    if (able != flag) {
+        CObj* o = obj;
         o->vtbl->slots[0x48/4](o);
     }
-    navigation->flag = b;
+    flag = able;
 }

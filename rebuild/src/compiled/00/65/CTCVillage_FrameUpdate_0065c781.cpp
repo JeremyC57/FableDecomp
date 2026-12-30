@@ -111,7 +111,7 @@ public:
     static CThingSoundEmitter* __fastcall Create(const C3DVector& position, const CThing* parent, bool unattached);   // 0x008369F0
     unsigned long PlaySample(CASoundBank& bank, long sample, bool loop, const CSoundInit& init, bool attached);       // 0x00836810
 };
-bool __fastcall IS_THING_ALIVE(CThingSoundEmitter* const& thing);   // 0x0065D55F
+template <> bool __fastcall IS_THING_ALIVE<CThingSoundEmitter*>(CThingSoundEmitter* const& thing);   // 0x0065D55F
 #define FABLE_RETAIL_CASOUNDMANAGER_BANKLOOKUP
 #include "engine/CASoundManager.h"
 namespace NGlobalConsole { extern bool RespawnVillage; }   // 0x013B86E9 (Ego_d)

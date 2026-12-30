@@ -1,0 +1,11 @@
+# leaf ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z  source_a=yes  
+NEQ	NEQ	00405c10	b,c	pickany	8	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@UAE@XZ
+NEQ	NEQ	006556d3	a,b	pickany	34	31	y	y	??$fill@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YIXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Copy_Construct@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V1@@std@@YAXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ABV1@@Z
+NEQ	NEQ	00655855	a,b	pickany	48	47	y	y	??$__copy_backward@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NEQ	NEQ	006556a8	a,b,c	pickany	46	43	y	y	??$__uninitialized_copy@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_backward_ptrs@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@YAPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@00ABU__false_type@0@@Z
+NEQ	NEQ	00654e90	a,b,c	pickany	41	38	y	y	??$__uninitialized_fill_n@PAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IV1@@std@@YIPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@PAV1@IABV1@ABU__false_type@0@@Z

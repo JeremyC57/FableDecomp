@@ -1,12 +1,15 @@
 // Leaf: ?InitialiseSecuritySweeps@CTCVillage@@AAEXXZ
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#include "stlport/fable_map.h"
+#include "engine/CCountedPointer.h"
+class CVillageTaskSecuritySweep;
 #pragma optimize("s",on)
 // CTCVillage::InitialiseSecuritySweeps @ 0x00659085
 
-struct Sweeps
-{
-    int dummy;
-    void Reset();  // 0x65fefc, non-inlined method on member at +0x5c
-};
+typedef std::list<CCountedPointer<CVillageTaskSecuritySweep> > Sweeps;
 
 class CTCVillage
 { public:
@@ -23,7 +26,7 @@ class CTCVillage
 
 void CTCVillage::InitialiseSecuritySweeps()
 {
-    m_sweeps.Reset();
+    m_sweeps.clear();
     m_field10 = 0;
     m_field_b8 = 20.0f;
 }

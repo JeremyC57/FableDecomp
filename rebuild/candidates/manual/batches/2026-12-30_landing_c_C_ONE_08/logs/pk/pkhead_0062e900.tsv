@@ -1,0 +1,6 @@
+# leaf ??1CCombatActionBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CStrikeEventList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPtrVector@$$CBVCAnimationEntry@@@@QAE@XZ

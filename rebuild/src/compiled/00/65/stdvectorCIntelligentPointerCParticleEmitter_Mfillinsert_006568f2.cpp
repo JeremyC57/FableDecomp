@@ -1,5 +1,5 @@
 // std::vector<CIntelligentPointer<CParticleEmitter> >::_M_fill_insert(pointer position, unsigned int n, const value_type& x) -- STLport insert of n copies of x before position (in place when capacity allows, else the growth path)
-// Leaf: _M_fill_insert
+// Leaf: ?_M_fill_insert@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXPAV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006568F2, 232 bytes, thiscall `ret 0Ch`. Callers: the two-argument resize
 // 0x00656F6D (jmp 0x00656EE8 / call 0x00656FA1) of the NPlayerGui CDraw* Effects vectors, element
 // CIntelligentPointer<NParticleEngine::CParticleEmitter> (copy constructor 0x00654DAF, vtable 0x0125A26C).
@@ -96,18 +96,20 @@ public:
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     pointer _M_start;                                                   // +0x00
     pointer _M_finish;                                                  // +0x04
     _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
+protected:
     void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, unsigned int __fill_len, bool __atend = false);   // 0x006566C3
+public:
     void _M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x);
 };
 
-template <class _Tp>
-void vector<_Tp>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, unsigned int __n, const _Tp& __x)
 {
     if (__n != 0) {
         if ((unsigned int)(this->_M_end_of_storage._M_data - this->_M_finish) >= __n) {

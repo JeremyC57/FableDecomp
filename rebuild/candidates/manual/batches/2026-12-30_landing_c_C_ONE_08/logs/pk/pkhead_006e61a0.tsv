@@ -1,0 +1,10 @@
+# leaf ?MakeNewConversation@CScriptConversationManager@@QAEJAAVCThing@@_N1@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@JVCScriptConversation@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1?$pair@$$CBJVCScriptConversation@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCIntelligentPointer_Thing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCConversationLine@@@@QAE@XZ
+EQ	EQ	006e6b60	a,b	pickany	79	79	y	y	??0CScriptConversation@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$pair@JVCScriptConversation@@@std@@QAE@ABJABVCScriptConversation@@@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??0CScriptConversation@@QAE@AAVCScriptConversationManager@@JAAVCThing@@_N2@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$make_pair@JVCScriptConversation@@@std@@YA?AU?$pair@JVCScriptConversation@@@0@ABJABVCScriptConversation@@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$?0JVCScriptConversation@@@?$pair@$$CBJVCScriptConversation@@@std@@QAE@ABU?$pair@JVCScriptConversation@@@1@@Z

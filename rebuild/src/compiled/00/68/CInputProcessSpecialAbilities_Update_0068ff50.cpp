@@ -1,5 +1,5 @@
 // CInputProcessSpecialAbilities::Update(CProcessedInput& input) -- keep the special-ability buttons on screen: in spell mode show them (both flags) and latch the player's trigger lock; when the spell-mode game action is queued show them (first flag) and latch; otherwise, for a live hero whose kind-0xf6 menu component is not active, show them (second flag); then clear the latch
-// Leaf: Update
+// Leaf: ?Update@CInputProcessSpecialAbilities@@UAEXAAVCProcessedInput@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -62,6 +62,8 @@ public:
     CThingPlayerCreature* GetPControlledCreature() const;                        // 0x00487DC0
 };
 class CWorld; class CGameDefinitionManager; class CMainGameComponent; class CGamePlayerInterface;
+enum EGameAction { };
+enum EInputButtonEventType { };
 class CInputProcessGameBase {                      // engine/CInputProcessGameBase.h layout
 public:
     virtual void v00();
@@ -71,7 +73,8 @@ public:
     CGameDefinitionManager* DefinitionManager;     // +0x1c
     CMainGameComponent*     Component;             // +0x20
     CGamePlayerInterface*   PGamePlayerInterface;  // +0x24
-    bool IsGameActionEventInQueue(long action, long buttonEventType);   // 0x00687D50
+protected:
+    bool IsGameActionEventInQueue(EGameAction action, EInputButtonEventType type) const;   // 0x00687D50
 };
 class CInputProcessSpecialAbilities : public CInputProcessGameBase {
 public:
@@ -85,7 +88,7 @@ void CInputProcessSpecialAbilities::Update(CProcessedInput& input)
         MyPlayer->RightTriggerTargetLocked = true;
         return;
     }
-    if (IsGameActionEventInQueue(0x49, 2)) {
+    if (IsGameActionEventInQueue((EGameAction)0x49, (EInputButtonEventType)2)) {
         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().SetSpecialAbilityButtonsAsDisplaying(true, false);
         MyPlayer->RightTriggerTargetLocked = true;
         return;

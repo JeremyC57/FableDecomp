@@ -1,6 +1,6 @@
 // CPersistContext_TransferableComponent<C3DVector>::TransferOut(CPersistContext& context, CCharString& out) -- formats the vector into the output string through a CPersistTraits<C3DVector> whose DefaultVal is the zero vector
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00485348, length 42 bytes.
-// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent
+// Leaf: ?TransferOut@?$CPersistContext_TransferableComponent@VC3DVector@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Callee: 0x009E7F90 CPersistTraits<C3DVector>::TransferOut(CPersistContext&, CCharString&, const C3DVector*) (thiscall,
 // `ret 0Ch`; manifest-named).
@@ -23,7 +23,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<C3DVector> {
     C3DVector DefaultVal;
     CPersistTraits() : DefaultVal(0.0f, 0.0f, 0.0f) {}
-    void TransferOut(CPersistContext& context, CCharString& out, const C3DVector* value);   // 0x009E7F90
+    void TransferOut(CPersistContext& context, CCharString& out, C3DVector& value);   // 0x009E7F90
     void TransferIn(CPersistContext& context, CStringParser& parser, C3DVector* value);     // 0x009E84D0
 };
 
@@ -34,7 +34,7 @@ template <class T>
 void CPersistContext_TransferableComponent<T>::TransferOut(CPersistContext& context, CCharString& out)
 {
     CPersistTraits<T> traits;
-    traits.TransferOut(context, out, Object);
+    traits.TransferOut(context, out, *Object);
 }
 
 template void CPersistContext_TransferableComponent<C3DVector>::TransferOut(CPersistContext& context, CCharString& out);

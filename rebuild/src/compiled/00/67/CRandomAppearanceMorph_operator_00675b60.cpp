@@ -8,25 +8,22 @@
 // GeneralTextureMorphs +0x28, MaxTextureGroupID +0x38 (the PDB's 16-byte containers put it at +0x48).
 // Shape: the class's member-wise assignment; each CVectorMap's implicit assignment is inlined with its own `this`/`other`
 // registers (ebp/ebx: the vector's operator=, nothing for the empty comparator, then the sorted byte).
-// Leaf: ??4CRandomAppearanceMorph
-template<class T> class CArray { public:                       // retail CArray<T>: begin/end/capacity
-    T* m_first; T* m_last; T* m_end;
-    CArray& operator=(const CArray& other);             // out of line per instantiation
-};
-
-struct CKeyPairCompareLess {};
-
-template<class K, class V> class CVectorMap { public:          // retail: 16 bytes
-    CArray<V>           m_vector;                       // +0x00
-    CKeyPairCompareLess m_compare;                      // +0x0c (empty)
+// Leaf: ??4CRandomAppearanceMorph@@QAEAAV0@ABV0@@Z
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+#include "stlport/fable_containers.h"
+template<class T> class CArray : public std::vector<T> { };                 // its assignment is the vector's
+template<class K, class V> class CKeyPairCompareLess {};
+template<class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap : public CArray<std::pair<K, V> > { public:
+    C                   m_compare;                      // +0x0c (empty)
     bool                m_sorted;                       // +0x0d
 };
 
-struct CBodyPartMesh;
-struct CTextureMorph;
-struct CSkeletalMorph;
-
 class CRandomAppearanceMorph { public:
+    class CBodyPartMesh;
+    class CTextureMorph;
+    class CSkeletalMorph;
     CArray<CArray<CBodyPartMesh> >                         BodyParts;               // +0x00
     CArray<CVectorMap<unsigned long, CTextureMorph> >      BodyPartTextureMorphs;   // +0x0c
     CVectorMap<long, CSkeletalMorph>                       SkeletalMorphs;          // +0x18

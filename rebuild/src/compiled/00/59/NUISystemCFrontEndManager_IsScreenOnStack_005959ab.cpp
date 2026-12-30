@@ -1,5 +1,5 @@
 // NUISystem::CFrontEndManager::IsScreenOnStack(NUISystem::CComponent* screen) const -- walk a copy of the screen stack from the top and report whether the screen is on it
-// Leaf: IsScreenOnStack@CFrontEndManager
+// Leaf: ?IsScreenOnStack@CFrontEndManager@NUISystem@@QBE_NPAVCComponent@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005959AB, 88 bytes, `ret 4` (thiscall; bool in al).
 // Name: FableWin.pdb `?IsScreenOnStack@CFrontEndManager@NUISystem@@QBE_NPAVCComponent@2@@Z`. Only caller 0x00597CA2.
 // Callees: deque<CComponent*>::deque(const deque&) @ 0x0059B4FE (the local stack's implicit copy ctor),
@@ -22,64 +22,15 @@ namespace NUISystem {
 class CComponent;
 }
 
-namespace std {
-template <class T> struct _Deque_iterator {
-    T*  _M_cur;
-    T*  _M_first;
-    T*  _M_last;
-    T** _M_node;
-    void _M_set_node(T** new_node) { _M_last = (_M_first = *(_M_node = new_node)) + 32; }   // 32 per 128-byte node
-    void _M_decrement();                             // 0x0059AC41 (body below)
-    _Deque_iterator& operator--() { _M_decrement(); return *this; }
-    T& operator*() const { return *_M_cur; }
-};
-template <class T> class deque {
-public:
-    _Deque_iterator<T> _M_start;                     // +0x00
-    _Deque_iterator<T> _M_finish;                    // +0x10
-    T**                _M_map;                       // +0x20
-    size_t             _M_map_size;                  // +0x24
-    deque(const deque& x);                           // 0x0059B4FE
-    ~deque();                                        // 0x0059AC77
-    bool empty() const { return _M_finish._M_cur == _M_start._M_cur; }
-    T& back();                                       // 0x0059B039 (body below)
-    void _M_pop_back_aux();                          // 0x0059AD35
-    void pop_back()
-    {
-        if (_M_finish._M_cur != _M_finish._M_first)
-            --_M_finish._M_cur;
-        else
-            _M_pop_back_aux();
-    }
-};
-// Same-TU stand-ins for deque::back() and the iterator's _M_decrement() (their STLport bodies; 0x0059B039 and
-// 0x0059AC41 sit in this TU): with both visible VC7.1 knows the call leaves the copy's `_M_finish._M_cur` alone and
-// keeps it in esi across the call, as retail.
-#pragma auto_inline(off)
-template <class T> void _Deque_iterator<T>::_M_decrement()
-{
-    if (_M_cur == _M_first) {
-        _M_set_node(_M_node - 1);
-        _M_cur = _M_last;
-    }
-    --_M_cur;
-}
-template <class T> T& deque<T>::back()
-{
-    _Deque_iterator<T> __tmp = _M_finish;
-    --__tmp;
-    return *__tmp;
-}
-#pragma auto_inline(on)
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_EXPANDED_ONE
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR_DECL_ONLY_ONE
+#define FABLE_RETAIL_STLP_DEQUE_BACK_POP_BODIES
+#define FABLE_RETAIL_STLP_DEQUE_MDECREMENT_BODY_ONE
+#define FABLE_RETAIL_STLP_STACK_TOP_POP
+#define FABLE_RETAIL_STLP_STACK_EMPTY
+#include "stlport/fable_deque.h"
 
-template <class T, class C = deque<T> > class stack {
-public:
-    C c;
-    bool empty() const { return c.empty(); }
-    T& top() { return c.back(); }
-    void pop() { c.pop_back(); }
-};
-}
 
 namespace NUISystem {
 class CFrontEndManager {

@@ -1,13 +1,10 @@
-// Zero the first 2 dword members and return `this`. __fastcall this=ecx.
-#pragma pack(push,1)
-struct T {
-    int f0;
-    int f1;
-    T* Init();
-};
-#pragma pack(pop)
-T* T::Init() {
-    this->f0 = 0;
-    this->f1 = 0;
-    return this;
+// CDisplayViewManager::CDisplayViewManager() -- no current view
+// Leaf: ??0CDisplayViewManager@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00640040.
+#define FABLE_RETAIL_CDISPLAYVIEWMANAGER_CTOR_ONE
+#include "engine/CDisplayViewManager.h"
+
+CDisplayViewManager::CDisplayViewManager()
+    : PCurrentView_Data(0), PCurrentView_Info(0)
+{
 }

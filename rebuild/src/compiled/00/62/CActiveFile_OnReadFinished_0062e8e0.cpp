@@ -1,25 +1,16 @@
-// CActiveFile::OnReadFinished @ 0062e8e0
-// Leaf: ?dtor_0062e8e0@@YIXPAUCActiveFile@@@Z
-// Name: dtor_0062e8e0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+// the destructor of the list of strike events -- the base destructor, expanded
+// Leaf: ??1?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAE@XZ
 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
 //   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_List_base::~_List_base; later evidence replaces it.
 //   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-struct CActiveFile;
-
-void __fastcall base_0x62e2b0(CActiveFile* self);   // 0x62e2b0
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-struct CActiveFile {
-    void* field0;
-};
-
-void __fastcall dtor_0062e8e0(CActiveFile* self);
-
-void __fastcall dtor_0062e8e0(CActiveFile* self)
-{
-    base_0x62e2b0(self);
-    void* p = *(void**)self;   // esi = [esi] ; reload from this
-    if (p) {
-        free(p);
-    }
-}
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0062E8E0.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOMBATACTIONBASE_STRIKEEVENT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "engine/CCombatActionBase.h"
+#include "stlport/fable_containers.h"
+typedef CCountedPointer<CCombatActionBase::CStrikeEvent> TElem;
+template std::list<TElem>::~list();

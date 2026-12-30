@@ -1,4 +1,5 @@
 // SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
+// Leaf: ??$__final_insertion_sort@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@0V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BAF40, oracle length 80 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -10,23 +11,9 @@
 // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
 // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
 // is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_006bad60(SElement12* first, SElement12* last, SCompare comp);   // 0x006BAD60
-void __fastcall UnguardedInsertionSortAux_006b9ed0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x006B9ED0
-
-void __fastcall FinalInsertionSort_SElement12_006baf40(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_006bad60(first, first + 16, comp);
-        UnguardedInsertionSortAux_006b9ed0(first + 16, last, (SElement12*)0, comp);
-    }
-    else
-        InsertionSort_006bad60(first, last, comp);
-}
+#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CVectorMap.h"
+class CFaction;
+template void __fastcall std::__final_insertion_sort(std::pair<unsigned long, CCountedPointer<CFaction> >*, std::pair<unsigned long, CCountedPointer<CFaction> >*, CKeyPairCompareLess<unsigned long, CCountedPointer<CFaction> >);

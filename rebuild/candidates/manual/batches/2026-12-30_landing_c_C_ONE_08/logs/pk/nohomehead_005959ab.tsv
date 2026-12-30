@@ -1,0 +1,10 @@
+??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+??1?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??D?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QBEAAPAVCComponent@NUISystem@@XZ
+??F?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEAAU01@XZ
+?_M_set_node@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@@Z
+?empty@?$deque@PAVCComponent@NUISystem@@@std@@QBE_NXZ
+?empty@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QBE_NXZ
+?pop@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+?pop_back@?$deque@PAVCComponent@NUISystem@@@std@@QAEXXZ
+?top@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ

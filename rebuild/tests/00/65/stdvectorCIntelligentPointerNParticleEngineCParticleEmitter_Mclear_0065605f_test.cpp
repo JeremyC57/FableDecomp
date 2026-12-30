@@ -39,13 +39,15 @@ public:
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     pointer _M_start;                                                   // +0x00
     pointer _M_finish;                                                  // +0x04
     _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
-    void _M_clear();
+    void clear_of_row() { _M_clear(); }                                 // the member is protected
+protected:
+    void _M_clear();                                                    // the row (linked)
 };
 }
 static int g_dtors, g_aux;
@@ -58,8 +60,6 @@ void __fastcall __destroy_aux(CIntelligentPointer<NParticleEngine::CParticleEmit
     ++g_aux;
     for (; __first != __last; ++__first) __first->~CIntelligentPointer<NParticleEngine::CParticleEmitter>();
 }
-template <class _Tp>
-void vector<_Tp>::_M_clear();
 }
 typedef CIntelligentPointer<NParticleEngine::CParticleEmitter> P;
 int main()
@@ -67,10 +67,10 @@ int main()
     P* block = (P*)malloc(4 * sizeof(P));
     for (int k = 0; k < 3; ++k) new (block + k) P();
     std::vector<P> v; v._M_start = block; v._M_finish = block + 3; v._M_end_of_storage._M_data = block + 4;
-    v._M_clear();
+    v.clear_of_row();
     if (g_aux != 1 || g_dtors != 3) return 1;
     std::vector<P> e; e._M_start = e._M_finish = e._M_end_of_storage._M_data = 0;
-    e._M_clear();
+    e.clear_of_row();
     if (g_aux != 2 || g_dtors != 3) return 2;
     puts("0065605f_TEST PASS");
     return 0;

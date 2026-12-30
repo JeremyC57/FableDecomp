@@ -1,5 +1,5 @@
 // CPersistTraits<std::pair<long,COpinionDeed*> >::TransferOut(CPersistContext&, CCharString&, const std::pair<long,COpinionDeed*>*) -- text persist write of a {long, opinion deed} pair as "(first,second)"
-// Leaf: TransferOut
+// Leaf: ?TransferOut@?$CPersistTraits@U?$pair@JPAVCOpinionDeed@@@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JPAVCOpinionDeed@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006C78F0, 100 bytes (+12 int3 padding), `__fastcall`, `ret 0Ch`.
 // Callees: CCharString::operator+=(const char*) @ 0x0099F100 (x3; literals "(" 0x0122E028, "," 0x0122E024, ")" 0x0122E020),
 //   TransferOutLong @ 0x009E2560 (`__fastcall`: context in ecx, output string in edx, &value on the stack),
@@ -36,28 +36,28 @@ template <class T1, class T2> struct pair {
 template <class T> struct CPersistTraits {
     T DefaultVal;
     CPersistTraits() : DefaultVal() { }
-    void TransferOut(CPersistContext& context, CCharString& out, const T* value) const;
+    void TransferOut(CPersistContext& context, CCharString& out, T& value);
 };
 
-template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long* value) const
+template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, long& value)
 {
-    long copy = *value;
+    long copy = value;
     CPersistTraitsSLONG::TransferOut(context, out, copy);
 }
 
 class COpinionDeed;
-template <> void CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext& context, CCharString& out, COpinionDeed* const* value) const;   // 0x006C7960
+template <> void CPersistTraits<COpinionDeed*>::TransferOut(CPersistContext& context, CCharString& out, COpinionDeed*& value);   // 0x006C7960
 
 template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {
     std::pair<T1, T2> DefaultVal;
-    void TransferOut(CPersistContext& context, CCharString& out, const std::pair<T1, T2>* value) const
+    void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)
     {
         CPersistTraits<T1> firstTraits;
         CPersistTraits<T2> secondTraits;
         out += "(";
-        firstTraits.TransferOut(context, out, &value->first);
+        firstTraits.TransferOut(context, out, value.first);
         out += ",";
-        secondTraits.TransferOut(context, out, &value->second);
+        secondTraits.TransferOut(context, out, value.second);
         out += ")";
     }
 };

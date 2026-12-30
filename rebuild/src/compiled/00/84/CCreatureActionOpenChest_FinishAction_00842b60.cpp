@@ -1,6 +1,7 @@
-// CCreatureAction_OpenChest::FinishAction() -- unless the chest is already open, post the "chest opened" message (type 72, radius 50, at the origin) to the world's message manager, then run the base FinishAction
+// Leaf: ?FinishAction@CCreatureAction_OpenChest@@UAEXXZ
+// CCreatureAction_OpenChest::FinishAction() -- unless the action has been performed already, post the "chest opened" message (type 72, radius 50, at the origin) to the world's message manager, then run the base FinishAction
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842B60, length 84 bytes.
-// Callees: CCreatureAction_OpenChest::IsChestOpen @ 0x006925A0 (thiscall, bool; the manifest label of that address is propagated), CCreatureActionBase::GetWorld @ 0x00692940
+// Callees: CCreatureActionBase::HasPerformedAction @ 0x006925A0, CCreatureActionBase::GetWorld @ 0x00692940
 // (thiscall; propagated STL label in the manifest), CMessageEventManager::AddMessage @ 0x00687540 on the world's manager at +0x60 (result dropped), CCreatureActionBase::FinishAction @ 0x00694430 (non-virtual).
 // Shape: a 12-byte frame for the zero vector built by its inline constructor; the message's eight arguments pushed right to left.
 // Name fix (agentNF5 2026-11-10): CMessageEventManager::AddMessage 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb): EMessageEventType, a const C3DVector reference, CMessageEvent* result.
@@ -28,15 +29,15 @@ class CCreatureActionBase { public:
 protected:
     CWorld& GetWorld();                      // 0x00692940 (Ego_r / FableWin protected IAE; NF164 q5102)
 public:
+    bool HasPerformedAction() const;        // 0x006925A0
 };
 class CCreatureAction_OpenChest : public CCreatureActionBase { public:
     virtual void FinishAction();
-    bool IsChestOpen();                     // 0x006925A0
 };
 
 void CCreatureAction_OpenChest::FinishAction()
 {
-    if (!IsChestOpen()) {
+    if (!HasPerformedAction()) {
         C3DVector origin;
         CWorld* world = &GetWorld();          // named: retail fetches the world before pushing the arguments
         world->m_pMessages->AddMessage((EMessageEventType)(72), 50, origin, 0, 0, 0.0f, 0.0f, 0);

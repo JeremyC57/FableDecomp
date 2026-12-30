@@ -1,0 +1,6 @@
+??$_Destroy@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0@Z
+??$_Destroy@VCGameMapCell@@@std@@YAXPAVCGameMapCell@@@Z
+??$__destroy@PAVCGameMapCell@@V1@@std@@YAXPAVCGameMapCell@@00@Z
+??$__destroy_aux@PAVCGameMapCell@@@std@@YAXPAVCGameMapCell@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?allocate@?$allocator@VCGameMapCell@@@std@@QAEPAVCGameMapCell@@IPBX@Z

@@ -10,8 +10,11 @@
 // Shape: the list walk re-reads end() each step; the merge arm jumps straight to the shared mode tail (a `goto`); the new
 // update is a 12-byte frame aggregate filled Change, Colour, Type (retail store order) before push_back.
 #include "engine/EStatUpdateType.h"
-#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#include "stlport/fable_containers.h"
 #pragma optimize("y", off)
+#pragma optimize("s", on)
 // Leaf: ?AddStatUpdate@CMultiStatBar@NPlayerGui@@QAEXW4EStatUpdateType@@J@Z
 // NF553 (2026-11-30; R489-3: the enum comes from its engine header): EStatUpdateType is the global enum of engine/EStatUpdateType.h (both
 //   PDB enum records; the header engine/NPlayerGui_CMultiStatBar.h declares AddStatUpdate(EStatUpdateType, long) with it), so the self is the
@@ -23,7 +26,6 @@ class CRGBColour { public:
 };
 
 namespace NPlayerGui {
-
 template <class T> struct CVector {        // STLport vector: 12 bytes
     T* _M_start;
     T* _M_finish;
@@ -45,22 +47,12 @@ class CMultiStatBar { public:
         long            Change;
         CRGBColour      Colour;
     };
-    struct CUpdateNode {                   // STLport _List_node<CStatUpdate>
-        CUpdateNode* _M_next;
-        CUpdateNode* _M_prev;
-        CStatUpdate  _M_data;
-    };
-    struct CUpdateList {                   // STLport list<CStatUpdate>: the sentinel pointer
-        CUpdateNode* _M_node;
-        void push_back(const CStatUpdate& update);   // 0x00655F36
-    };
-
     void*           __vftable;             // +0x00
     CStatBarOwner*  POwner;                // +0x04
     unsigned char   _pad0[0x20];
     long            DisplayMode;           // +0x28
     unsigned char   _pad1[0x3c];
-    CUpdateList     Updates;               // +0x68
+    std::list<CStatUpdate> Updates;               // +0x68
     EStatUpdateType CurrentType;           // +0x6c
     CRGBColour      CurrentColour;         // +0x70
     long            CurrentGraphic;        // +0x74
@@ -73,10 +65,10 @@ class CMultiStatBar { public:
 
 void CMultiStatBar::AddStatUpdate(EStatUpdateType type, long change)
 {
-    for (CUpdateNode* it = Updates._M_node->_M_next; it != Updates._M_node; it = it->_M_next) {
-        if (it->_M_data.Type == type) {
-            it->_M_data.Colour = POwner->UpdateColour;
-            it->_M_data.Change += change;
+    for (std::list<CStatUpdate>::iterator it = Updates.begin(); it != Updates.end(); ++it) {
+        if (it->Type == type) {
+            it->Colour = POwner->UpdateColour;
+            it->Change += change;
             goto done;
         }
     }

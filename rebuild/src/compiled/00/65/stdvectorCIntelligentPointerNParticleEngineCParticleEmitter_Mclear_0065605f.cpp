@@ -1,6 +1,6 @@
 // std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::_M_clear() -- STLport: destroy [start, finish),
 // then release the block
-// Leaf: ?_M_clear@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@
+// Leaf: ?_M_clear@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@IAEXXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065605F, 35 bytes, thiscall `ret`: `__destroy_aux(start, finish, __false_type())`
 //   (0x0043F850, `__fastcall` -- ecx = first, edx = last, the empty tag by reference in the high byte of the `push ecx`
@@ -49,17 +49,18 @@ public:
     _Value _M_data;
 };
 
-template <class _Tp> class vector {
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
 public:
     typedef _Tp* pointer;
     pointer _M_start;                                                   // +0x00
     pointer _M_finish;                                                  // +0x04
     _STLP_alloc_proxy<pointer, _Tp, allocator<_Tp> > _M_end_of_storage; // +0x08
+protected:
     void _M_clear();
 };
 
-template <class _Tp>
-void vector<_Tp>::_M_clear()
+template <class _Tp, class _Alloc>
+void vector<_Tp, _Alloc>::_M_clear()
 {
     _Destroy(_M_start, _M_finish);
     _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);

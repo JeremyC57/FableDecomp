@@ -24,27 +24,10 @@ public:
     bool          Finished;                        // +0x61
     long GetActionID() const;                      // 0x00692620
 };
-struct SCreatureActionNode {
-    SCreatureActionNode*                  _M_next; // +0x00
-    SCreatureActionNode*                  _M_prev; // +0x04
-    CCountedPointer<CCreatureActionBase>  _M_data; // +0x08
-};
-struct CCreatureActionListIterator {
-    SCreatureActionNode* _M_node;
-    CCreatureActionListIterator(SCreatureActionNode* node) : _M_node(node) { }
-};
-struct CCreatureActionListConstIterator {
-    SCreatureActionNode* _M_node;
-    CCreatureActionListConstIterator(const CCreatureActionListIterator& it) : _M_node(it._M_node) { }
-};
-struct CCreatureActionList {                       // STLport list<CCountedPointer<CCreatureActionBase>>
-    SCreatureActionNode* _M_node;
-    bool empty() const { return _M_node->_M_next == _M_node; }
-    CCreatureActionListIterator begin() { return CCreatureActionListIterator(_M_node->_M_next); }
-    CCountedPointer<CCreatureActionBase>& front() { return _M_node->_M_next->_M_data; }
-    CCreatureActionListIterator erase(CCreatureActionListConstIterator position);   // 0x00669AF0
-    void pop_front() { erase(begin()); }
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
+typedef std::list<CCountedPointer<CCreatureActionBase> > CCreatureActionList;
 class CThingCreatureBase {
 public:
     unsigned char        _pad00[0x100];

@@ -1,3 +1,4 @@
+// Leaf: ?OnActionUse@CTCCarriedActionUseGive@@UAEXAAVCThing@@@Z
 // CTCCarriedActionUseGive::OnActionUse(CThing& user) [Ego_r.pdb; was vfunc_28(CThingAICreature*)] -- run the base use hook; when the user is targeting a creature (targeting type 2) it may give to, start a give-item action towards it; otherwise tell the carried thing's interface-0x1a component that the use failed
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
@@ -59,9 +60,8 @@ class CCreatureAction_GiveItemToThing : public CCreatureActionBase { public:   /
     CBaseIntelligentPointer PReceiver;                      // +0xb0
     CCreatureAction_GiveItemToThing(CThingCreatureBase& giver, CThing& receiver, CThing& item);   // 0x0062D9E0
 };
-class CThingAICreature : public CThing { public:
-    bool SetCurrentAction(CCreatureActionBase* action);     // 0x006644F0 (CThingCreatureBase)
-};
+#define FABLE_RETAIL_CTHINGCREATUREBASE_SETCURRENTACTION_DECL
+#include "engine/CThingCreatureBase.h"
 class CTCTargetingBase { public:                                   // interface 8
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -93,13 +93,13 @@ struct CTCCarriedActionUseGive : CTCCarriedActionUseBase {
 
 void CTCCarriedActionUseGive::OnActionUse(CThing& thing)
 {
-    CThingAICreature* user = (CThingAICreature*)&thing;
+    CThing* user = &thing;
     CTCCarriedActionUseBase::OnActionUse(thing);
     if (user->HasTC(8)) {
         CTCTargetingBase* targeting = user->GetTCConst<CTCTargetingBase>(8);
         if (targeting->IsTargetedThingOfType(TARGETING_TALKABLE) && targeting->CanInteractWithTarget(2)) {
             CThing* item = ParentThing;
-            user->SetCurrentAction(&CCreatureAction_GiveItemToThing(*(CThingCreatureBase*)user,
+            ((CThingCreatureBase*)user)->SetCurrentAction(CCreatureAction_GiveItemToThing(*(CThingCreatureBase*)user,
                                                                     *targeting->GetTargetedThing(), *item));
             return;
         }

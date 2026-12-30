@@ -1,44 +1,37 @@
+// Test for 0x005E3D50 CVectorMap<unsigned long, CAnimationEntry>::Sort: one std::sort of all elements with the comparator of the map, then the dirty mark goes. The row's object is linked; the sort 0x005E3CD0 is defined here.
 #include <cstdio>
-
-struct GuiTarget { int probe; };
-
-class CGuiVarTransferBool { public:
-    GuiTarget* target;
-    int        arg2;
-    int        pad8;
-    bool       value;
-    char       flag;
+class CAnimationEntry { public: long Words[3]; };
+namespace std {
+template <class T1, class T2> struct pair { T1 first; T2 second; };
+template <class Iter, class Compare> void __fastcall sort(Iter first, Iter last, Compare comp);
+}
+template <class K, class V> class CKeyPairCompareLess { public: char Value; };   // one byte; the test keeps a number in it
+template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap {
+public:
+    std::pair<K, V>* Start; std::pair<K, V>* Finish; std::pair<K, V>* End;
+    C Compare;                                                                  // +0x0C
+    bool Dirty;                                                                 // +0x0D
+    void Sort();                                                                // the row (linked)
 };
-
-static GuiTarget* g_self;
-static int        g_edx;
-static bool       g_val;
-static int        g_calls;
-
-void __fastcall GuiSetBool(GuiTarget* self, int edx, bool val)
+typedef CVectorMap<unsigned long, CAnimationEntry > CMap;
+typedef std::pair<unsigned long, CAnimationEntry > CEntry;
+static CMap* g_map; static int g_calls; static CEntry* g_first; static CEntry* g_last; static char g_value; static bool g_dirtyThen;
+template <> void __fastcall std::sort(CEntry* first, CEntry* last, CKeyPairCompareLess<unsigned long, CAnimationEntry > comp)
 {
-    g_self = self; g_edx = edx; g_val = val; ++g_calls;
+    ++g_calls; g_first = first; g_last = last; g_value = comp.Value; g_dirtyThen = g_map->Dirty;
 }
-
-void __fastcall TransferToGui(CGuiVarTransferBool* self)
-{
-    GuiSetBool(self->target, self->arg2, self->value);
-    self->flag = 0;
-}
-
 int main()
 {
-    GuiTarget t; t.probe = 7;
-    CGuiVarTransferBool o;
-    o.target = &t; o.arg2 = 0x1234; o.pad8 = 0; o.value = 1; o.flag = 0x55;
-    TransferToGui(&o);
-    bool ok = (g_calls==1) && (g_self==&t) && (g_edx==0x1234) && (g_val==true) && (o.flag==0);
-
-    o.value = 0; o.flag = 0x55; g_calls=0;
-    TransferToGui(&o);
-    ok = ok && (g_calls==1) && (g_val==false) && (o.flag==0);
-
-    if (ok) printf("005e3d50_TEST PASS\n");
-    else    printf("FAIL calls=%d val=%d flag=%d\n", g_calls, (int)g_val, (int)o.flag);
+    CEntry* at = (CEntry*)0x11112220; CMap map; g_map = &map;
+    for (int n = 0; n < 4; ++n) for (int dirty = 0; dirty < 2; ++dirty) {
+        g_calls = 0; map.Start = at; map.Finish = at + n; map.End = at + 5; map.Compare.Value = (char)(0x35 + n); map.Dirty = dirty != 0;
+        map.Sort();
+        if (g_calls != 1 || g_first != at || g_last != at + n || g_value != 0x35 + n || g_dirtyThen != (dirty != 0)      // the mark goes after the sort
+            || map.Dirty || map.Start != at || map.Finish != at + n || map.End != at + 5 || map.Compare.Value != 0x35 + n) {
+            std::printf("005e3d50_TEST FAIL n=%d dirty=%d calls=%d\n", n, dirty, g_calls);
+            return 1;
+        }
+    }
+    std::printf("005e3d50_TEST PASS\n");
     return 0;
 }

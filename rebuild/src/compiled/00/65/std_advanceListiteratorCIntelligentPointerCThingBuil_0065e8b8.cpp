@@ -1,5 +1,5 @@
 // std::__advance<_List_iterator<CIntelligentPointer<CThingBuilding> >,int>(_List_iterator& i, int n, const bidirectional_iterator_tag&) -- step a list iterator n nodes forward (n > 0) or -n nodes back
-// Leaf: ??$__advance@
+// Leaf: ??$__advance@U?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@J@std@@YAXAAU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@0@JABUbidirectional_iterator_tag@0@@Z
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0065E8B8, 41 bytes, `__cdecl` (iterator reference, distance, the tag reference
 // unused; caller-cleaned). Only caller: std::advance(iterator&, int) @ 0x0065F8B2 (builds the empty
@@ -28,7 +28,8 @@ struct _List_node_base {
 template <class _Tp> struct _List_node : public _List_node_base {
     _Tp _M_data;                                  // +0x08
 };
-template <class _Tp> struct _List_iterator {
+template <class _Tp> struct _Nonconst_traits;
+template <class _Tp, class _Traits> struct _List_iterator {
     _List_node_base* _M_node;
     _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
     _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
@@ -47,5 +48,5 @@ void __advance(_BidirectionalIterator& __i, _Distance __n, const bidirectional_i
         while (__n++) --__i;
 }
 
-template void __advance(_List_iterator<CIntelligentPointer<CThingBuilding> >&, int, const bidirectional_iterator_tag&);
+template void __advance(_List_iterator<CIntelligentPointer<CThingBuilding>, _Nonconst_traits<CIntelligentPointer<CThingBuilding> > >&, long, const bidirectional_iterator_tag&);
 }

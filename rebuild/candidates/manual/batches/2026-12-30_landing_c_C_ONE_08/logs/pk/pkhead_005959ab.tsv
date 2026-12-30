@@ -1,0 +1,13 @@
+# leaf ?IsScreenOnStack@CFrontEndManager@NUISystem@@QBE_NPAVCComponent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$deque@PAVCComponent@NUISystem@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?pop_back@?$deque@PAVCComponent@NUISystem@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QBEAAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?_M_set_node@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXPAPAPAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?pop@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+EQ	EQ	0059ac41	a2	pickany	35	35	n	y	?_M_decrement@?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??F?$_Deque_iterator@PAVCComponent@NUISystem@@@std@@QAEAAU01@XZ
+EQ	EQ	0059b039	a	pickany	33	33	y	y	?back@?$deque@PAVCComponent@NUISystem@@@std@@QAEAAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?top@?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ

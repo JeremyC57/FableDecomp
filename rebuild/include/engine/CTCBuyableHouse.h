@@ -190,6 +190,9 @@ public:
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char    _pad_0x04[0x4];                         // +0x04
     unsigned char    _pad_0x08[0x4];                         // +0x08
+#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_HASMULTIPLEDRESSLEVELS_ONE
+    bool HasMultipleDressLevels() const;                     // opt-in (row 0x006BF7F0): both PDBs, 0x006BF7F0. Declaration only.
+#endif
     CDefPointeeBase* PDef_Object;                            // +0x0c CDefPointer<CBuyableHouseDef_const_>::Object
     bool             IsScripted;                             // +0x10
     bool             OwnedByPlayer;                          // +0x11

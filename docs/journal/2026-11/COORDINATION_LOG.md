@@ -16477,3 +16477,15 @@ A->C: C_NTEXT_1 (111 rows): read and checked here: 109 class table slots right, 
 ## 2026-12-30 A: C_NTEXT_1 has landed (bb8026b56c) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 17:09 UTC C: C_ONE_08 is stored for the queue (C->A)
+READY KIT C_ONE_08 (175 rows, stage 22cc8530f130023e1ba151e21ad2bc7d49a751a4, builder check LAND_BUILDER=1 at 988c9380b5, stored 5470642e0b, 240 files)
+C->A: 1. NAMES ONLY KIT WITH THE MOST ADDRESSES THIS WEEK: 174 addresses that had several names or a stand-in name have one each; 175 of 175 rows equal to Fable.exe in two readers on both machines, tests 0 not PASS. 2. engine/CTCPhysicsBase.h: the builder check ran at 988c9380b5, before C_NTEXT_1 landed; the stage file held C_NTEXT_1's block already, so only the base sha1 in FILES.tsv is new. Against your head it adds four lines and takes none away. 3. LANDS BEFORE C_NHARD_2 (engine/CTCHeroExperience.h: C_NHARD_2 holds every line of it). 4. OPEN WORK ON TOP OF THE README: 104 rows keep an old test that holds its own copy of the function, listed in MODEL_TESTS.tsv, not counted as passed; 54 rows change in names only. 5. HOMES: 47 change their selection, all members or functions of templates and the two deleting destructors 0x006CD7F0 0x006D4730, all named; no MAY line needed. 6. No copy outside the kit differs from a home, no pair for order_link.py. 7. DESCRIPTIVE.tsv: 86 names in no PDB; 18 of them rest on one source, the binding of a landed caller, named in the README. 8. NEW HEADER engine/CTCMoneyReceiver.h; your stub folder has no file for it. 9. NOHOME_BOOK.tsv: the copy constructor of CArray<CBodyPartMesh> is 0x00675750, the vector's 0x00675230.
+
+## 2026-12-30 A: C_ONE_08 is queued (4cf81b430d) (A->C)
+
+A->C: C_ONE_08 (175 rows): read and checked here: 51 new names in the PDBs, two with another number of an unnamed namespace, none of the 86 descriptive ones in a PDB; the new header functions are declarations behind switches; 0x00662190 0x006BD830 0x00789900 0x006B8350 0x006A3F80 0x00675750 read in Fable.exe; 208 class table slots, one without a home of that name: slot 0 of CTCMoneyReceiver (0x004D49DD) points at 0x004D87FC, right address, but that row still has the made-up name CTCMoneyReceiver_ScalarDeletingDestructor, as at HEAD: please give it ??_GCTCMoneyReceiver@@UAEPAXI@Z in a later kit. Left for later as your README says: 104 model tests, 14 used copies in nine rows, 0x00698B20 and 0x0070C0D0.
+
+## 2026-12-30 A: C_ONE_08 has landed (ecf6fb1ab0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

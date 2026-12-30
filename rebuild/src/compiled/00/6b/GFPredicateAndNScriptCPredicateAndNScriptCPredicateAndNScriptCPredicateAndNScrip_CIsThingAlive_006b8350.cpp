@@ -1,4 +1,5 @@
-// GFPredicateAnd<...>::CPredicate_And forwarder at 0x006b8350
+// CEnvironmentSpellEffectInterpolator::GetRadialBlurParam(void*) const -- the parameters of an entry of the screen effect stack
+// Leaf: ?GetRadialBlurParam@CEnvironmentSpellEffectInterpolator@@QBE?AUCRadialBlurParams@CEnvironmentSpellEffectInterface@@PAX@Z
 // Retail:
 //   mov eax,[esp+8]      ; p2
 //   push esi
@@ -9,23 +10,13 @@
 //   call 0x880f60        ; inner.ctor(p1, p2)
 //   mov eax,esi          ; return p1
 //   ret 8
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_FULL
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERFACE_RADIALBLUR_CTORS
+#define FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_RADIALBLURPARAMS_ONE
+#define FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_BULLETTIME_PASS23
+#include "engine/CEnvironmentSpellEffectInterpolator.h"
 
-struct CIsThingAlive;
-
-struct Inner {
-    // subobject at this+0x90 whose method takes (p1, p2)
-    char pad[4];
-    CIsThingAlive* build(CIsThingAlive* a, CIsThingAlive* b);
-};
-
-struct Outer {
-    char pad[0x90];
-    Inner inner;
-    CIsThingAlive* CPredicate_And(CIsThingAlive* p1, CIsThingAlive* p2);
-};
-
-CIsThingAlive* Outer::CPredicate_And(CIsThingAlive* p1, CIsThingAlive* p2)
+CEnvironmentSpellEffectInterface::CRadialBlurParams CEnvironmentSpellEffectInterpolator::GetRadialBlurParam(void* handle) const
 {
-    inner.build(p1, p2);
-    return p1;
+    return ScreenEffectPriorityStack.GetRadialBlurParam(handle);
 }

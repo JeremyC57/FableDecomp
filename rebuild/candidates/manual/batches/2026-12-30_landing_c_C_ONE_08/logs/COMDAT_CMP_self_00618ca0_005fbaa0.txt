@@ -1,0 +1,8 @@
+selection	2	2	same
+size	111	111	same
+value	0	0	same
+bytes	7f3a0c5e5b46fe5af01789df13187a6d5fe03c19	7f3a0c5e5b46fe5af01789df13187a6d5fe03c19	same
+relocs	2	2	same
+  reloc	+23	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+66	type 20	?_M_insert_overflow@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@IAEXPAVCUIMiniMapMarker@CTCInventoryMap@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

@@ -1,0 +1,22 @@
+# leaf ?CreateRegionMinimapTGAFile@CRegionMinimap@@QAEXABVCWorldMap@@ABVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	70	-	n	n	?InitialiseSurface@CRegionMinimap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAURegionMinimapCellData@CRegionMinimap@@U12@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAEXPAURegionMinimapCellData@CRegionMinimap@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXAAPAURegionMinimapCellData@CRegionMinimap@@0@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_STLP_alloc_proxy@PAURegionMinimapCellData@CRegionMinimap@@U12@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@URegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAURegionMinimapCellData@CRegionMinimap@@U12@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@ABV?$allocator@URegionMinimapCellData@CRegionMinimap@@@1@PAURegionMinimapCellData@CRegionMinimap@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$swap@V?$_STLP_alloc_proxy@PAURegionMinimapCellData@CRegionMinimap@@U12@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@@std@@YAXAAV?$_STLP_alloc_proxy@PAURegionMinimapCellData@CRegionMinimap@@U12@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?swap@?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAEXAAV12@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@ABV?$allocator@URegionMinimapCellData@CRegionMinimap@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAURegionMinimapCellData@CRegionMinimap@@U12@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@ABV?$allocator@URegionMinimapCellData@CRegionMinimap@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAURegionMinimapCellData@CRegionMinimap@@@std@@YAXPAURegionMinimapCellData@CRegionMinimap@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@URegionMinimapCellData@CRegionMinimap@@V?$allocator@URegionMinimapCellData@CRegionMinimap@@@std@@@std@@QAE@XZ

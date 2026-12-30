@@ -38,35 +38,24 @@ class CTexture { public:
     void*         PD3DTexture;
     unsigned long ByteLengthAndSource;
 };
-struct RegionMinimapCellData {                     // 8 bytes
-    long  eTheme;
-    float light;
-};
-struct CCellVector {                               // retail std::vector<RegionMinimapCellData>
-    RegionMinimapCellData* m_pFirst;
-    RegionMinimapCellData* m_pLast;
-    RegionMinimapCellData* m_pEnd;
-    void resize(unsigned int n);                   // 0x0066E6D0
-    void Free()
-    {
-        RegionMinimapCellData* first = m_pFirst;
-        m_pFirst = 0;
-        m_pLast = 0;
-        m_pEnd = 0;
-        if (first)
-            free(first);
-    }
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#include "stlport/fable_containers.h"
 class CRGBColour { public: unsigned char B, G, R, A; };
 struct CColourVector { CRGBColour* m_pFirst; CRGBColour* m_pLast; CRGBColour* m_pEnd; };
 struct CRegionMinimap {
+    struct RegionMinimapCellData {
+        long  eTheme;
+        float light;
+    };
     long          RegionMinimapSize;               // +0x00
     long          RegionMapBox[4];                 // +0x04 C2DBoxI
     long          RegionMapSquare[4];              // +0x14 C2DBoxI
     CSurface      RegionMinimapSurface;            // +0x24
     CTexture      RegionMinimapTexture;            // +0x34
     float         IlluminationDirection[3];        // +0x3c C3DVector
-    CCellVector   RegionMinimapCellList;           // +0x48
+    std::vector<RegionMinimapCellData> RegionMinimapCellList;           // +0x48
     unsigned long MaxRegionMinimapThemeColours;    // +0x54
     CColourVector RegionMinimapThemeColour;        // +0x58
     void InitialiseSurface()
@@ -91,5 +80,5 @@ void CRegionMinimap::CreateRegionMinimapTGAFile(const CWorldMap& worldMap, const
     InitialiseRegionBox();
     PopulateRegionMinimap(worldMap);
     BuildRegionMinimapTGA(filename);
-    RegionMinimapCellList.Free();
+    std::vector<RegionMinimapCellData>().swap(RegionMinimapCellList);
 }

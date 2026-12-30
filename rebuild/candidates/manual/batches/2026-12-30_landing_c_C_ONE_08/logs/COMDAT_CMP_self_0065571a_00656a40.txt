@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	19	same
+value	0	0	same
+bytes	3713c160258ed118b678842bd307deed29b7521d	3713c160258ed118b678842bd307deed29b7521d	same
+relocs	1	1	same
+  reloc	+b	type 20	??$__uninitialized_fill_n@PAVC2DCoordI@@IV1@@std@@YIPAVC2DCoordI@@PAV1@IABV1@ABU__false_type@0@@Z
+IDENTICAL

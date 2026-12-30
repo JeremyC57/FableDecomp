@@ -1,0 +1,4 @@
+# leaf ?_M_create_node@?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@IAEPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@ABVCAutoPickup@CAutoPickupBar@NPlayerGui@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?allocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$_Construct@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V123@@std@@YAXPAVCAutoPickup@CAutoPickupBar@NPlayerGui@@ABV123@@Z

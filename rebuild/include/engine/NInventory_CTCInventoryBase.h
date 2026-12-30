@@ -59,6 +59,10 @@ private:
     CDefPointer<const ::CInventoryItemDef> GetInventoryItemDef() const;       // 0x005BD82E
 public:
 #endif
+#ifdef FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT_ONE
+    void SetQuestPersistentFlag(bool flag);             // opt-in (row 0x005BC7A6): both PDBs, 0x005BC6F9. Declaration only.
+    bool IsQuestPersistent() const;                     // opt-in (row 0x005BF97D): both PDBs, 0x005BC729. Declaration only.
+#endif
 #ifdef FABLE_RETAIL_NINVENTORY_CITEM_ONKILL
     // Opt-in (account C, 2026-12-27; rows 0x005BC754 / 0x005BC9C8): ?OnKill@CItem@NInventory@@QAEXXZ (public) in Ego_d.pdb, Ego_r.pdb and FableWin.pdb.
     // Inline and empty in retail: the loop of CCategory::OnKill (0x005BC754) has no call and no code for it.

@@ -1,5 +1,5 @@
 // std::list<NPlayerGui::CStatBar::CChangeText>::erase(iterator position) -- unlink one node, destroy its change text, free the node, return the next position
-// Leaf: ?erase@?$list@
+// Leaf: ?erase@?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@U?$_Nonconst_traits@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@U32@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00655A52, 44 bytes, thiscall `ret 8` (hidden iterator result + the iterator by
 // value; `this` is never read). Only caller: NPlayerGui::CStatBar::UpdateChangeTexts @ 0x00646C30 (the
 // `it = ChangeTexts.erase(it)` of a finished change text; Ego_r.pdb: CStatBar::ChangeTexts is a
@@ -66,16 +66,17 @@ template <class _Tp> struct _List_node : public _List_node_base {
     _Tp _M_data;                                     // +0x08
 };
 
-template <class _Tp> struct _List_iterator {
+template <class _Tp> struct _Nonconst_traits;
+template <class _Tp, class _Traits> struct _List_iterator {
     _List_node_base* _M_node;
     _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
     _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
 };
 
-template <class _Tp> class list {
+template <class _Tp, class _Alloc = allocator<_Tp> > class list {
 public:
     typedef _List_node<_Tp> _Node;
-    typedef _List_iterator<_Tp> iterator;
+    typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
     _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;   // +0x00 sentinel
 
     iterator erase(iterator __position)

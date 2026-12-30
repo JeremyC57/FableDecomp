@@ -113,7 +113,7 @@ class CHitParameters { public:
     float ShotBuildupTime;                      // +0x2c
     void SetThingHitting(CThing& thing);        // 0x008685F0
     void SetWeapon(CThing& weapon);             // 0x00868CE0
-    void SetHitLocation(NHitLocations::CHitLocation* location);   // 0x00868590
+    void SetHitLocation(NHitLocations::CHitLocation& location);   // 0x00868590
     void AddDamageWithAttribute(EDamageAttribute attribute, float damage);   // 0x00868CA0
 };
 #pragma pack(pop)
@@ -152,7 +152,7 @@ void CThingGameObject::GetShotHitParameters(NHitLocations::CHitLocation* hitLoca
     if (hitLocation) {
         if (hitLocation->IsToCauseDecapitionOnHit() && shotTC->IsDecapitate())
             params.Decapitate = true;
-        params.SetHitLocation(hitLocation);
+        params.SetHitLocation(*hitLocation);
     }
     params.Position = position;
     params.Localised = true;

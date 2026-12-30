@@ -1,0 +1,7 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	4fc48573ec85c6bf3487c2f9f1bd247929d5c66c	4fc48573ec85c6bf3487c2f9f1bd247929d5c66c	same
+relocs	1	1	same
+  reloc	+13	type 20	??RHasBuildingAsHomeOrWork@@QBE_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+IDENTICAL

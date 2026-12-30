@@ -1,21 +1,16 @@
-// CGuiVarTransferBool::TransferToGui @ 006a3f80
-// Leaf: TransferToGui
-class CGuiVarTransferBool { public:
-    void* f0;    // +0x00 -> ecx
-    void* f4;    // +0x04 -> edx
-    unsigned char f8;
-    unsigned char f9;
-    unsigned char fa;
-    unsigned char fb;
-    bool f0c;            // +0x0c  value transferred
-    bool f0d;            // +0x0d  cleared to 0
-};
+// CVectorMap<long, CIntelligentPointer<CThing> >::Sort() -- sorts the pairs by key and clears the dirty flag
+// Leaf: ?Sort@?$CVectorMap@JV?$CIntelligentPointer@VCThing@@@@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006A3F80. Callee: std::sort of the pair range 0x006A3F20, which fixes the element type.
+// Name: FableWin.pdb lists this instance. The older text called it CGuiVarTransferBool::TransferToGui, a propagated label.
+// Layout: the {long, CIntelligentPointer<CThing>} pairs; vector +0x00, Compare +0x0C, Dirty +0x0D.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CVectorMap.h"
 
-// helper @ 0x6a3f20: __fastcall(ecx, edx, bool pushed as int)
-extern void __fastcall CGuiVarTransferBool_helper(void* ecx, void* edx, bool val);
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* self)
-{
-    CGuiVarTransferBool_helper(self->f0, self->f4, self->f0c);
-    self->f0d = false;
-}
+class CThing;
+template void CVectorMap<long, CIntelligentPointer<CThing> >::Sort();

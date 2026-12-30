@@ -1,4 +1,7 @@
 // NPlayerGui::CStatBar::UpdateChangeTexts() -- while the bar is idle (state 0) or in state 3, move each floating change text along the bar box (start to end or end to start) by the frame step, fading its alpha as it goes; texts that finish (or are fully faded) are erased
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 // Leaf: ?UpdateChangeTexts@CStatBar@NPlayerGui@@QAEXXZ
@@ -44,31 +47,12 @@ public:
         bool        StartToEnd;                 // +0x1c
         float       PercentageThrough;          // +0x20
     };
-    struct SNode {
-        SNode*      _M_next;
-        SNode*      _M_prev;
-        CChangeText _M_data;
-    };
-    struct iterator {
-        SNode* _M_node;
-        iterator() { }
-        iterator(const iterator& o) : _M_node(o._M_node) { }
-        CChangeText* operator->() const { return &_M_node->_M_data; }
-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
-        iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    };
-    struct CChangeTextList {
-        SNode* _M_node;
-        iterator begin() { iterator it; it._M_node = _M_node->_M_next; return it; }
-        iterator end() { iterator it; it._M_node = _M_node; return it; }
-        iterator erase(iterator position);      // 0x00655A52
-    };
     void*          __vftable;                   // +0x00
     CStatBarOwner* Owner;                       // +0x04
     unsigned char  _pad08[0x28 - 0x08];
     long           State;                       // +0x28
     unsigned char  _pad2c[0x64 - 0x2c];
-    CChangeTextList ChangeTexts;                // +0x64
+    std::list<CChangeText> ChangeTexts;                // +0x64
     void UpdateChangeTexts();
 };
 }
@@ -77,7 +61,7 @@ void NPlayerGui::CStatBar::UpdateChangeTexts()
 {
     if (State != 0 && State != 3)
         return;
-    iterator it = ChangeTexts.begin();
+    std::list<CChangeText>::iterator it = ChangeTexts.begin();
     while (it != ChangeTexts.end()) {
         C2DVector start, end;
         if (it->StartToEnd) {

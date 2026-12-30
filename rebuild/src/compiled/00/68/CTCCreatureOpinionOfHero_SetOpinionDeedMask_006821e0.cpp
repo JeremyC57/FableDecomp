@@ -101,7 +101,8 @@ template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
 struct _Rb_tree_base_iterator {
     _Rb_tree_node_base* _M_node;
 };
-template <class _Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
+template <class _Value> struct _Const_traits;
+template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
     _Rb_tree_iterator() { }
     _Rb_tree_iterator(_Rb_tree_node_base* __x) { _M_node = __x; }
     const _Value& operator*() const { return ((_Rb_tree_node<_Value>*)_M_node)->_M_value_field; }
@@ -113,8 +114,8 @@ template <class _Value> struct _Rb_tree_iterator : public _Rb_tree_base_iterator
 // Same-TU stand-in for _Rb_tree_iterator<pair<const EOpinionDeedType, bool> >::operator++ (0x006856C0, compiled in this TU):
 // it only moves _M_node to the in-order successor.
 #pragma auto_inline(off)
-template <class _Value>
-__declspec(noinline) _Rb_tree_iterator<_Value>& _Rb_tree_iterator<_Value>::operator++()
+template <class _Value, class _Traits>
+__declspec(noinline) _Rb_tree_iterator<_Value, _Traits>& _Rb_tree_iterator<_Value, _Traits>::operator++()
 {
     _Rb_tree_node_base* __x = _M_node;
     if (__x->_M_right != 0) {
@@ -137,7 +138,7 @@ __declspec(noinline) _Rb_tree_iterator<_Value>& _Rb_tree_iterator<_Value>::opera
 template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
 class map {
 public:
-    typedef _Rb_tree_iterator<pair<const _Key, _Tp> > const_iterator;
+    typedef _Rb_tree_iterator<pair<const _Key, _Tp>, _Const_traits<pair<const _Key, _Tp> > > const_iterator;
     _STLP_alloc_proxy<_Rb_tree_node_base*, _Rb_tree_node<pair<const _Key, _Tp> >, _Alloc> _M_header;   // +0x00
     unsigned int _M_node_count;
     _Compare _M_key_compare;

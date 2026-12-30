@@ -1,5 +1,5 @@
 // std::__copy(CRandomAppearanceMorph::CBodyPartMesh* first, CRandomAppearanceMorph::CBodyPartMesh* last, CRandomAppearanceMorph::CBodyPartMesh* result, const random_access_iterator_tag&, int*) -- STLport random-access copy of body-part meshes by assignment; returns the end of the destination run
-// Leaf: ??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@
+// Leaf: ??$__copy@PAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@H@std@@YIPAVCBodyPartMesh@CRandomAppearanceMorph@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Retail 0x0086DC50, 0x57 bytes (+ int3 padding to 0x60), `ret 0Ch` (/Gr: first in ecx, last in edx; result, the
 // iterator-category tag and the null distance pointer on the stack). Callers 0x0086DE2C, 0x0086E169 (the
 // vector<CBodyPartMesh> insert/erase paths of the CRandomAppearanceMorph container run).
@@ -20,13 +20,14 @@ template <class _T1, class _T2> struct pair
     _T2 second;
 };
 
-template <class _Tp> class vector                    // STLport vector<_Tp, allocator<_Tp> >, 12 bytes
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> > class vector
 {
 public:
     _Tp* _M_start;                                   // +0x00
     _Tp* _M_finish;                                  // +0x04
     _Tp* _M_end_of_storage;                          // +0x08
-    vector<_Tp>& operator=(const vector<_Tp>& __x);  // 0x006741E0 for pair<unsigned long, CTextureMorph> (out of line)
+    vector& operator=(const vector& __x);  // 0x006741E0 for pair<unsigned long, CTextureMorph> (out of line)
 };
 
 template <class _RandomAccessIter, class _OutputIter, class _Distance>

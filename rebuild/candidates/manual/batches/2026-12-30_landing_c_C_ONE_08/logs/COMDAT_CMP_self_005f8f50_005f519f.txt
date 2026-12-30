@@ -1,0 +1,7 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	00ad216fbcab756fede35d9e10505c673fd387f9	00ad216fbcab756fede35d9e10505c673fd387f9	same
+relocs	1	1	same
+  reloc	+12	type 20	?insert@?$list@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE?AU?$_List_iterator@W4EHeroAbility@@U?$_Nonconst_traits@W4EHeroAbility@@@std@@@2@U32@ABW4EHeroAbility@@@Z
+IDENTICAL

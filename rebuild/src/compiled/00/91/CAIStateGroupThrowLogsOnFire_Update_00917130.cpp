@@ -46,27 +46,32 @@ namespace { extern CCharString PUT_LOG_IN_BONFIRE_ANIM_NAME; }      // "ST_WORK_
 class CTCCarrying { public:                            // interface 0x46
     CThing* GetThingInPrimarySlot() const;            // 0x006A1440
 };
-struct CThingCreature : CThing {
-    void* GetAnimFromName(const CCharString& name, long index); // 0x00662A00
-};
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+class CAnimationEntry;
+#include "engine/CThingCreatureBase.h"
 class CAIBrain { public:
     unsigned char _pad[0x18];
-    CThingCreature* PCreature;                  // +0x18
+    CThingCreatureBase* PCreature;                  // +0x18
 };
 struct CAIStateGroup_ThrowLogsOnFire : CAIStateGroup_MoveGoodsBase {
-    CThing* GetPLogPile();                      // 0x00917050
-    CThing* GetPBonfire();                      // 0x009170B0
+private:
+    class CThingObject* GetPNearestFreeLogPile() const;                      // 0x00917050
+    class CThingObject* GetPNearestBonfire() const;                      // 0x009170B0
+public:
     virtual void Update();
 };
 
 void CAIStateGroup_ThrowLogsOnFire::Update()
 {
-    CThing* pile = GetPLogPile();
+    CThing* pile = (CThing*)GetPNearestFreeLogPile();
     if (pile == 0) {
         Terminate();
         return;
     }
-    CThing* fire = GetPBonfire();
+    CThing* fire = (CThing*)GetPNearestBonfire();
     if (fire == 0) {
         Terminate();
         return;
@@ -75,7 +80,7 @@ void CAIStateGroup_ThrowLogsOnFire::Update()
     PBrain->PCreature->PeekTC(TCI_CARRYING, &carrying);
     if (carrying->GetThingInPrimarySlot() == 0) {
         PeekDefinitionManager().GetDefGlobalIndexFromName(LOG_DEF_NAME);
-        PBrain->PCreature->GetAnimFromName(HOLDING_LOG_ANIM_NAME, 0);
+        (void)&PBrain->PCreature->GetAnimFromName(HOLDING_LOG_ANIM_NAME, 0);
         std::vector<const CCharString*> getAnims;
         getAnims.push_back(&PICK_UP_ANIM_NAME);
         bool failed = !FetchGoods(CIntelligentPointer<CThing>(pile), 3.5f, getAnims, CAIFilterBase(), 0);

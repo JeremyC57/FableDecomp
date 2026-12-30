@@ -1,0 +1,8 @@
+# leaf ?Update@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CCreatureActionListIterator@@QAE@PAUSCreatureActionNode@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CCreatureActionListConstIterator@@QAE@ABUCCreatureActionListIterator@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CCreatureActionList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CCreatureActionList@@QAE?AUCCreatureActionListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CCreatureActionList@@QAEAAV?$CCountedPointer@VCCreatureActionBase@@@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?pop_front@CCreatureActionList@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ

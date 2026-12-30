@@ -1,14 +1,4 @@
-class CTCWife { public:
-    void* vftable;
-};
-
-void __fastcall CTCWife_dtor(CTCWife* wife);
-void operator delete(void*);
-
-void* __fastcall CTCWife_scalar_deleting_destructor(CTCWife* wife, int edx_unused, unsigned int flags)
-{
-    CTCWife_dtor(wife);
-    if (flags & 1)
-        operator delete(wife);
-    return wife;
-}
+// CTCWife::`scalar deleting destructor'(unsigned int) -- written out by the unit of the constructor 0x006CF040
+// Leaf: ??_GCTCWife@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4730.
+#include "../src/compiled/00/6c/CTCWife_CTCWife_006cf040.cpp"

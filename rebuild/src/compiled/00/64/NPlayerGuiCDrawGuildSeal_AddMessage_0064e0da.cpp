@@ -3,7 +3,7 @@
 #pragma optimize("s", on)
 // NPlayerGui::CDrawGuildSeal::AddMessage(const CCharString& text, long time, bool force) -- queue a guild-seal message when the hero is alive, not a child and carries a guild seal (OBJECT_GUILD_SEAL_1) in the inventory; unless forced, only when no message is queued
 // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the interface lookup written as the ternary entry pick (`((it == last || type < it->type) ? last : it)->component`, the landed 0x00584157 idiom): the component loads straight into ecx
-// Leaf: AddMessage
+// Leaf: ?AddMessage@CDrawGuildSeal@NPlayerGui@@QAEXABVCCharString@@J_N@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad1[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E0DA, length 226 bytes, `ret 0Ch`.
@@ -76,26 +76,21 @@ class CTCInventoryBase { public:
     long GetNumberOfItemsOfTypeInInventory(long type) const;   // 0x005BDF08 Ego_r.pdb ?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z
 };
 }
+#define FABLE_RETAIL_STLP_DEQUE_PUSH_BACK_OUTOFLINE
+#define FABLE_RETAIL_STLP_STACK_EMPTY
+#include "stlport/fable_deque.h"
+// Inline-budget: forceinline -- Fable.exe builds the pair in place in this size-mode unit; an ordinary inline constructor is called instead.
+// STLport's pair constructor, expanded: retail builds the pair in place in this size unit.
+namespace std { template <> FABLE_FORCEINLINE pair<CCharString, long>::pair(const CCharString& a, const long& b) : first(a), second(b) { } }
 using NInventory::CTCInventoryBase;
 
 namespace NPlayerGui {
-struct SGuildSealMessage {
-    CCharString Text;                              // +0
-    long Time;                                     // +4
-    FABLE_FORCEINLINE SGuildSealMessage(const CCharString& text, long time) : Text(text), Time(time) { }
-};
-struct CMessageDeque {                             // STLport deque<SGuildSealMessage>
-    void* StartCur; void* StartFirst; void* StartLast; void* StartNode;   // +0x00 start iterator
-    void* FinishCur; void* FinishFirst; void* FinishLast; void* FinishNode;   // +0x10 finish iterator
-    bool empty() const { return FinishCur == StartCur; }
-    void push_back(const SGuildSealMessage& message);   // 0x00656E0C
-};
 class CDrawGuildSeal { public:
     unsigned char _pad0[8];
     CPlayerManager* PlayerManager;                 // +0x08
     CDefinitionOwner* Definitions;                 // +0x0c
     unsigned char _pad1[0x58];
-    CMessageDeque Messages;                        // +0x68
+    std::deque<std::pair<CCharString, long> > Messages;                        // +0x68
     void AddMessage(const CCharString& text, long time, bool force);
 };
 
@@ -114,6 +109,6 @@ void CDrawGuildSeal::AddMessage(const CCharString& text, long time, bool force)
         seal = definitions->GetDefGlobalIndexFromName(name);
     }
     if (seal > 0 && inventory->GetNumberOfItemsOfTypeInInventory(seal) > 0 && (force || Messages.empty()))
-        Messages.push_back(SGuildSealMessage(text, time));
+        Messages.push_back(std::pair<CCharString, long>(text, time));
 }
 }

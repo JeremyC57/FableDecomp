@@ -1,0 +1,9 @@
+# leaf ?UpdateAction@CThingCreatureBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer_CCreatureActionBase@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCCountedPointer_CCreatureActionBase@@QBEPAVCCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CCreatureActionList@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@CCreatureActionList@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@CCreatureActionList@@QAEAAUCCountedPointer_CCreatureActionBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CCreatureActionList@@QAE?AUiterator@1@XZ
+NEQ	NEQ	006622a0	b	pickany	23	26	n	n	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ

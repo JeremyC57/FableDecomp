@@ -1,0 +1,6 @@
+# leaf ?erase@?$list@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@U?$_Nonconst_traits@VCChangeText@CStatBar@NPlayerGui@@@std@@@2@U32@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAEXPAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@VCChangeText@CStatBar@NPlayerGui@@U?$_Nonconst_traits@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@PAU?$_List_node@VCChangeText@CStatBar@NPlayerGui@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CChangeText@CStatBar@NPlayerGui@@QAE@XZ
+NEQ	NEQ	0043f750	a,b	pickany	31	33	y	y	??_GCChangeText@CStatBar@NPlayerGui@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCChangeText@CStatBar@NPlayerGui@@@std@@YAXPAVCChangeText@CStatBar@NPlayerGui@@@Z

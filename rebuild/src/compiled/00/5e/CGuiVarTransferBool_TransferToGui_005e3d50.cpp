@@ -1,21 +1,17 @@
-// CGuiVarTransferBool::TransferToGui @ 005e3d50
-// Leaf: TransferToGui
+// CVectorMap<unsigned long, CAnimationEntry>::Sort() -- sorts the pairs by key and clears the dirty flag
+// Leaf: ?Sort@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005E3D50. Callee: std::sort of the pair range 0x005E3CD0, which fixes the element type.
+// Name: FableWin.pdb lists this instance. The older text called it CGuiVarTransferBool::TransferToGui, a propagated label.
+// Layout: the {unsigned long, CAnimationEntry} pairs; vector +0x00, Compare +0x0C, Dirty +0x0D.
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include "stlport/fable_containers.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CVectorMap.h"
 
-struct GuiTarget;
-
-// helper @ 0x5e3cd0 : __fastcall(GuiTarget* ecx, int edx, bool val)
-extern void __fastcall GuiSetBool(GuiTarget* self, int edx, bool val);
-
-class CGuiVarTransferBool { public:
-    GuiTarget* target;   // +0x0  -> helper ecx
-    int        arg2;     // +0x4  -> helper edx
-    int        pad8;     // +0x8
-    bool       value;    // +0xc  bool arg pushed
-    char       flag;     // +0xd  cleared to 0
-};
-
-void __fastcall TransferToGui(CGuiVarTransferBool* self)
-{
-    GuiSetBool(self->target, self->arg2, self->value);
-    self->flag = 0;
-}
+template void CVectorMap<unsigned long, CAnimationEntry>::Sort();
