@@ -1,0 +1,40 @@
+address	module	name	manifest_name_now	manifest_module_now
+00412970	std::vector<CDateAndTime, std::allocator<CDateAndTime>>	push_back	push_back	CRetailVector_00412970
+0041c7b0	std::_List_iterator_base	_M_decr	operator--	std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>
+0042d191	std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>	operator=	operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	NScript
+0043006f	std::_Rb_tree_base<std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>	_Rb_tree_base	Stack_Initialize	_global
+004301c9	std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>	_Rb_tree	ListNode_Construct	_global
+00434d60	CDisplayEngine	IsRenderingNormalScene	CanRelocateData	C3DAnimation2
+0043f750	NPlayerGui::CStatBar::CChangeText	`scalar deleting dtor'	`scalar deleting destructor'	CRecordWithWideStringAt10
+004406a0	std::list<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>	~list	~list	std::list<T_004406a0>
+00471865	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>	operator=	vector	std
+0047197a	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>	_M_allocate_and_copy	_M_allocate_and_copy	std::vector<pair<unsigned long, CAnimationEntry> >
+00471a4f	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>	_M_clear	_M_clear	std::vector<std::pair<unsigned long, CAnimationEntry> >
+004ae300	std::pair<long const, CScriptConversation>	`scalar deleting dtor'	ScalarDeletingDtor_004ae300	_global
+004ae490	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>	_M_erase	FreeTree_CTreeOwner_004ae490	_unattributed
+004ae550	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>	clear	RbTree_Clear_004ae550	_global
+004ae6c0	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>	~_Rb_tree	~CRetailTree_erase004ae490	CRetailTree_erase004ae490
+004ae710	std::map<long, CScriptConversation, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>	~map	~CRetailTree_erase004ae490	CRetailTree_erase004ae490
+004ae760	CScriptConversationManager	~CScriptConversationManager	~CRetailTree_erase004ae490	CRetailTree_erase004ae490
+004d78ed	CCountedPointer<NEntityEvents::CEventBase>	~CCountedPointer	CCountedPointer_Release_004d78ed	_global
+004da3e7	std::_List_base<CAnimInit, std::allocator<CAnimInit>>	clear	StdList_Clear_004da3e7	_global
+004dbe1d	CCountedPointer<NEntityEvents::CEventBase>	`scalar deleting dtor'	ScalarDeletingDtor_004dbe1d	_global
+004dfb5e	std::_List_base<CCountedPointer<NEntityEvents::CEventBase>, std::allocator<CCountedPointer<NEntityEvents::CEventBase>>>	clear	clear	CRetailList_CValue_004d78ed
+00515020	std::vector<CMapInfo, std::allocator<CMapInfo>>	_M_allocate_and_copy	AllocateAndInitMapInfoArray	_global
+005150e0	std	__copy	Copy_CElement72_00513bf0_005150e0	_global
+00515250	std	__destroy_aux	_Destroy_range_CMapInfo	_global
+005190b0	std	copy	copy<CMapInfo const *, CMapInfo *>	std
+00519800	std::vector<CMapInfo, std::allocator<CMapInfo>>	reserve	reserve	vector<CMapInfo>
+00519cd0	std::vector<CMapInfo, std::allocator<CMapInfo>>	_M_range_insert	_M_range_insert<const CMapInfo*>	std::vector<CMapInfo>
+005c0d9d	CThingSearchTools	GetPFirstLeafThing	GetPFirstLeafThing<CThingFilter_HasTC,CThingBuilding>	CThingSearchTools
+005f9c88	std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent *, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>	insert	Forward_CForwarder_005f9c88	_unattributed
+00661720	CAnimateThing	IsInterruptable	IsFinished	CAnimateThing
+00668a80	CAnimateThing	IsMainAnimFinished	IsFinished	CAnimSet
+006698d0	CThingSearchTools	GetPFirstLeafThing	GetPFirstLeafThing<CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>, CThingBuilding>	CThingSearchTools
+00685ee0	CThingSearchTools	GetPFirstLeafThing	GetPFirstLeafThing<CThingFilter_AICreatureHasProperty, CThingAICreature>	CThingSearchTools
+00687d20	CInputProcessGameBase	GetMouseMovement	GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	NScript
+007461c0	CThingSearchTools	GetPBestLeafThing	GetPBestLeafThing<CFilter_Bind2<CThingFilter_NoiseCameFromThing, CThingFilter_NoiseCanBeHeardFromPosition >, CThingCompare_GetMostRecentlyCreatedThing, CThingNoise>	CThingSearchTools
+0076d900	CTCEnemy	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCEnemy
+0098d9f0	CIndexedArray<CCharString>	~CIndexedArray	~CNamedShaderTable	CNamedShaderTable
+009b91f0	std	__final_insertion_sort	FinalInsertionSort_SElement24_009b91f0	_global
+009b9490	std	sort	sort<ClassInfoPair24>	std

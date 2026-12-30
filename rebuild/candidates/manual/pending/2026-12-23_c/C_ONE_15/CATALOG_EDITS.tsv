@@ -1,0 +1,32 @@
+address	field	old	new
+00412970	Module	CRetailVector_00412970	std::vector<CDateAndTime, std::allocator<CDateAndTime>>
+0041c7b0	Module	_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery	std::_List_iterator_base
+0042d191	Module	NScript	std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>
+0043006f	Module	_global	std::_Rb_tree_base<std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>
+004301c9	Module	_global	std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>
+0043f750	Module	_global	NPlayerGui::CStatBar::CChangeText
+004406a0	Module	std	std::list<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>
+00471865	Module	std	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>
+0047197a	Module	std::vector<pair<unsigned long, CAnimationEntry> >	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>
+00471a4f	Module	std::vector<std::pair<unsigned long, CAnimationEntry> >	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>
+004ae300	Module	_global	std::pair<long const, CScriptConversation>
+004ae490	Module	_unattributed	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>
+004ae550	Module	_global	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>
+004ae6c0	Module	CRetailTree_erase004ae490	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>
+004ae710	Module	CRetailTree_erase004ae490	std::map<long, CScriptConversation, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>
+004ae760	Module	CRetailTree_erase004ae490	CScriptConversationManager
+004d78ed	Module	_global	CCountedPointer<NEntityEvents::CEventBase>
+004da3e7	Module	_global	std::_List_base<CAnimInit, std::allocator<CAnimInit>>
+004dbe1d	Module	_global	CCountedPointer<NEntityEvents::CEventBase>
+004dfb5e	Module	CRetailList_CValue_004d78ed	std::_List_base<CCountedPointer<NEntityEvents::CEventBase>, std::allocator<CCountedPointer<NEntityEvents::CEventBase>>>
+00515020	Module	std::vector<CMapInfo>	std::vector<CMapInfo, std::allocator<CMapInfo>>
+005150e0	Module	_global	std
+00515250	Module	_global	std
+00519800	Module	vector<CMapInfo>	std::vector<CMapInfo, std::allocator<CMapInfo>>
+00519cd0	Module	std::vector<CMapInfo>	std::vector<CMapInfo, std::allocator<CMapInfo>>
+005f9c88	Module	_unattributed	std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent *, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>
+00668a80	Module	CAnimSet	CAnimateThing
+00687d20	Module	GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript	CInputProcessGameBase
+0098d9f0	Module	CNamedShaderTable	CIndexedArray<CCharString>
+009b71b0	Module	std::vector	std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>
+009b91f0	Module	_global	std

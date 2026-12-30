@@ -1,0 +1,40 @@
+address	field	old	new
+00412970	name	CRetailVector_00412970::push_back	std::vector<CDateAndTime, std::allocator<CDateAndTime>>::push_back
+0041c7b0	name	std::_List_const_iterator<std::_List_val<CVsyncCallbackTimer::CPendingQuery,std::allocator<CVsyncCallbackTimer::CPendingQuery>_>_>::operator--	std::_List_iterator_base::_M_decr
+0042d191	name	NScript::operator&&<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::operator=
+0043006f	name	Stack_Initialize	std::_Rb_tree_base<std::pair<unsigned long const, unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>::_Rb_tree_base
+004301c9	name	ListNode_Construct	std::_Rb_tree<unsigned long, std::pair<unsigned long const, unsigned long>, std::_Select1st<std::pair<unsigned long const, unsigned long>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, unsigned long>>>::_Rb_tree
+00434d60	name	C3DAnimation2::CanRelocateData	CDisplayEngine::IsRenderingNormalScene
+0043f750	name	CRecordWithWideStringAt10::`scalar deleting destructor'	NPlayerGui::CStatBar::CChangeText::`scalar deleting dtor'
+004406a0	name	std::list<T_004406a0>::~list	std::list<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>::~list
+00471865	name	std::vector	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>::operator=
+0047197a	name	std::vector<pair<unsigned long, CAnimationEntry> >::_M_allocate_and_copy	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>::_M_allocate_and_copy
+00471a4f	name	std::vector<std::pair<unsigned long, CAnimationEntry> >::_M_clear	std::vector<std::pair<unsigned long, CAnimationEntry>, std::allocator<std::pair<unsigned long, CAnimationEntry>>>::_M_clear
+004ae300	name	_global::ScalarDeletingDtor_004ae300	std::pair<long const, CScriptConversation>::`scalar deleting dtor'
+004ae490	name	_unattributed::FreeTree_CTreeOwner_004ae490	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>::_M_erase
+004ae550	name	_global::RbTree_Clear_004ae550	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>::clear
+004ae6c0	name	CRetailTree_erase004ae490::~CRetailTree_erase004ae490	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>::~_Rb_tree
+004ae710	name	CRetailTree_erase004ae490::~CRetailTree_erase004ae490	std::map<long, CScriptConversation, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>::~map
+004ae760	name	CRetailTree_erase004ae490::~CRetailTree_erase004ae490	CScriptConversationManager::~CScriptConversationManager
+004d78ed	name	_global::CCountedPointer_Release_004d78ed	CCountedPointer<NEntityEvents::CEventBase>::~CCountedPointer
+004da3e7	name	_global::StdList_Clear_004da3e7	std::_List_base<CAnimInit, std::allocator<CAnimInit>>::clear
+004dbe1d	name	_global::ScalarDeletingDtor_004dbe1d	CCountedPointer<NEntityEvents::CEventBase>::`scalar deleting dtor'
+004dfb5e	name	CRetailList_CValue_004d78ed::clear	std::_List_base<CCountedPointer<NEntityEvents::CEventBase>, std::allocator<CCountedPointer<NEntityEvents::CEventBase>>>::clear
+00515020	name	_global::AllocateAndInitMapInfoArray	std::vector<CMapInfo, std::allocator<CMapInfo>>::_M_allocate_and_copy
+005150e0	name	_global::Copy_CElement72_00513bf0_005150e0	std::__copy
+00515250	name	_global::_Destroy_range_CMapInfo	std::__destroy_aux
+005190b0	name	std::copy<CMapInfo const *, CMapInfo *>	std::copy
+00519800	name	vector<CMapInfo>::reserve	std::vector<CMapInfo, std::allocator<CMapInfo>>::reserve
+00519cd0	name	std::vector<CMapInfo>::_M_range_insert<const CMapInfo*>	std::vector<CMapInfo, std::allocator<CMapInfo>>::_M_range_insert
+005c0d9d	name	CThingSearchTools::GetPFirstLeafThing<CThingFilter_HasTC,CThingBuilding>	CThingSearchTools::GetPFirstLeafThing
+005f9c88	name	_unattributed::Forward_CForwarder_005f9c88	std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent *, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent *>>>::insert
+00661720	name	CAnimateThing::IsFinished	CAnimateThing::IsInterruptable
+00668a80	name	CAnimSet::IsFinished	CAnimateThing::IsMainAnimFinished
+006698d0	name	CThingSearchTools::GetPFirstLeafThing<CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>, CThingBuilding>	CThingSearchTools::GetPFirstLeafThing
+00685ee0	name	CThingSearchTools::GetPFirstLeafThing<CThingFilter_AICreatureHasProperty, CThingAICreature>	CThingSearchTools::GetPFirstLeafThing
+00687d20	name	NScript::GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	CInputProcessGameBase::GetMouseMovement
+007461c0	name	CThingSearchTools::GetPBestLeafThing<CFilter_Bind2<CThingFilter_NoiseCameFromThing, CThingFilter_NoiseCanBeHeardFromPosition >, CThingCompare_GetMostRecentlyCreatedThing, CThingNoise>	CThingSearchTools::GetPBestLeafThing
+0076d900	name	CTCEnemy::`scalar_deleting_destructor'	CTCEnemy::`scalar deleting dtor'
+0098d9f0	name	CNamedShaderTable::~CNamedShaderTable	CIndexedArray<CCharString>::~CIndexedArray
+009b91f0	name	_global::FinalInsertionSort_SElement24_009b91f0	std::__final_insertion_sort
+009b9490	name	std::sort<ClassInfoPair24>	std::sort

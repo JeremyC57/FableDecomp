@@ -1,0 +1,61 @@
+address	conditions	copies_with_home	copies_without_home	found	not_found	too_short	test	reason
+00412970	holds	0	2	0	1	1	PASS alone	-
+0041c7b0	holds	0	0	0	0	0	PASS alone	-
+0042d191	holds	0	1	0	1	0	PASS alone	-
+0043006f	holds	0	6	2	0	4	PASS alone	-
+004301c9	holds	1	9	5	0	4	PASS alone	-
+004406a0	holds	1	4	1	1	2	PASS alone	-
+00471865	holds	2	9	1	8	0	PASS alone	-
+0047197a	holds	0	1	0	0	1	PASS alone	-
+00471a4f	holds	0	3	1	2	0	PASS alone	-
+00499aa0	holds	0	0	0	0	0	PASS alone	-
+004ae300	holds	0	2	1	1	0	PASS alone	-
+004ae490	holds	1	3	2	1	0	PASS alone	-
+004ae6c0	holds	1	4	2	0	2	PASS alone	-
+004ae710	holds	2	4	2	0	2	PASS alone	-
+004ae760	holds	3	5	2	1	2	PASS alone	-
+004ae810	holds	4	4	2	0	2	PASS alone	-
+004da3e7	holds	0	1	1	0	0	PASS alone	-
+004dbe1d	holds	0	1	0	1	0	PASS alone	-
+004dfb5e	holds	2	1	1	0	0	PASS alone	-
+00506940	holds	4	9	5	1	3	PASS alone	-
+00513bf0	holds	2	1	0	1	0	PASS alone	-
+005150e0	holds	4	4	3	1	0	PASS alone	-
+00515250	holds	1	1	0	1	0	PASS alone	-
+00519cd0	holds	4	4	3	1	0	PASS alone	-
+0051b560	holds	10	33	16	7	10	PASS alone	-
+0051f980	holds	7	32	15	1	16	PASS alone	-
+0051fa00	holds	10	45	24	1	20	PASS alone	-
+0052b300	holds	6	21	10	4	7	PASS alone	-
+005c0d9d	holds	3	6	4	0	2	PASS alone	-
+005f9e60	holds	1	8	4	2	2	PASS alone	-
+006186f0	holds	6	20	10	4	6	PASS alone	-
+00618790	holds	6	20	10	4	6	PASS alone	-
+00655a52	holds	1	4	2	1	1	PASS alone	-
+00661720	holds	0	0	0	0	0	PASS alone	-
+00665860	holds	1	0	0	0	0	PASS alone	-
+00668a80	holds	0	0	0	0	0	PASS alone	-
+006698d0	holds	4	12	9	0	3	PASS alone	-
+00685ee0	holds	4	7	5	0	2	PASS alone	-
+00687fd0	holds	1	3	1	0	2	PASS alone	-
+00689df0	holds	0	0	0	0	0	PASS alone	-
+0068ae30	holds	0	0	0	0	0	PASS alone	-
+0068b2e0	holds	0	0	0	0	0	PASS with object	-
+0068b7c0	holds	0	0	0	0	0	PASS with object	-
+0068bc70	holds	0	0	0	0	0	PASS alone	-
+00691130	holds	0	0	0	0	0	PASS with object	-
+00691ae0	holds	0	0	0	0	0	PASS alone	-
+007461c0	holds	4	11	6	2	3	PASS alone	-
+0076c810	OPEN	1	0	0	0	0	LINK_FAIL alone	5: LINK_FAIL alone
+0076c8a0	OPEN	1	0	0	0	0	LINK_FAIL alone	5: LINK_FAIL alone
+0076d900	holds	12	33	18	0	15	PASS alone	-
+0098d9f0	holds	3	14	4	5	5	PASS alone	-
+009b05f0	holds	6	33	19	6	8	PASS alone	-
+009b0ac0	holds	9	27	11	3	13	PASS alone	-
+009b71b0	holds	1	9	5	4	0	PASS alone	-
+009b91f0	holds	0	1	0	1	0	PASS alone	-
+009d4ce0	holds	1	0	0	0	0	PASS alone	-
+009f7910	holds	0	1	1	0	0	PASS alone	-
+009f7940	holds	0	1	1	0	0	PASS alone	-
+009f7970	holds	0	1	1	0	0	PASS alone	-
+009f79a0	holds	0	1	1	0	0	PASS alone	-
