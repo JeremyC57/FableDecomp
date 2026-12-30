@@ -76,4 +76,3 @@ rebuild/include/engine/CInputEvent.h	C_NTEXT_2	C_NTEXT_1	C_NTEXT_2 on e63c4b20fd
 rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h	C_NCURE_8	C_NTEXT_2	the switch _ISNAKED has landed with C_NCURE_8 (same declaration): C_NTEXT_2 has dropped its own hunk
 rebuild/include/engine/CTCSpecialAbilities.h	C_NCURE_6	C_ONE_02	switches _CUNDEADFOLLOWER_ONE and _EWEAPON_STATE_ONE of C_ONE_02, 11 lines, off by default; both edits merge without a conflict
 rebuild/include/engine/CThingBodyReorienter.h	C_NCURE_6	C_ONE_02	switch _SETSTILLCHECKINGFORREORIENTATIONANGLE_ONE of C_ONE_02, 3 lines, off by default; both edits merge without a conflict
-rebuild/include/libpk/CStreamBuffer.h	C_NSOUND_3	C_ONE_04	both declare Covers(long): C_NSOUND_3 behind FABLE_RETAIL_LIBPK_STREAM_BUFFER_COVERS, C_ONE_04 behind _COVERS_ONE, 3 lines, off by default; the later kit can take the other switch

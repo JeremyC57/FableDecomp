@@ -1,12 +1,11 @@
-# C_ONE_04 state (30 Dec, 07:29): PREPARED but for gate step 6b on the trial objects; nothing built, no commit
-- Kit input: swarm/names1b/in/C_ONE_04 (173 rows + thin 00bed440 00c6be60, 14 changed headers, 2 new, 5 tests, README.md), header diffs swarm/hdr/C_ONE_04, laid on head 6e57aed113.
-- After a new head: `bash move.sh` (whole chain to the pre-check and pk5, log w/move.log), hdrproof.sh, vt.sh, sel.sh, 6bs.sh, readme.py, swarm/drypass.sh. After a text change: steps.sh, two4.sh, 6bs.sh.
-- Text scripts n1..n6.py, own switches ownhdr.py, new headers newhdr/. Overlay mount ov/t: umount at the end, then rm -rf ov.
-- 6b waits for swarm/sixb.lock: ahead/6bs.sh, result ahead/log/6bout.txt, end word ahead/log/6bdone.
+# C_ONE_04 state (30 Dec, 09:07): waits_for_main. PREPARED, nothing built, no commit, no push
+- Kit input: swarm/names1b/in/C_ONE_04 (173 rows + thin 00bed440 00c6be60, 12 changed headers, 2 new, 5 tests, README.md, logs/), header diffs swarm/hdr/C_ONE_04. Trial objects w/C_ONE_04/one/obj and headobj/obj. Base 69b6f38e50 / 9be94d1dff.
+- Results: PRECHECK_PASS (206 moves), 6b 0 clashes, pk5 0 findings, usednow NEW 0, equiv_check 3340 readers 0 differ, retail 173 EQUAL, tests 173, eqdry 173 leaf pass STOP 0, local_models OK, drypass clean but 1 claim (00ed4420).
+- Needs a yes: 4 MAY lines (HOME_CHANGE.tsv), 2 new headers + 12 header diffs, 104 descriptive names, copy allocate in 00cd3604, 012b8dc0 -> standin, model.tsv (00becba0 00ed4420), claim 00ed4420.
+- After a new head: `bash ahead/tree.sh` is run by move.sh (own tree ov/t = overlay mount; it is removed now, move.sh's umount line then only prints a message), then hdrproof.sh, vt.sh, sel.sh, usednow.py, ahead/6bs.sh, readme.py, swarm/drypass.sh. At the end umount ov/t before ov is deleted.
+- Text scripts n1..n6.py, own switches ownhdr.py, new headers newhdr/.
 
-Older entries (oldest first):
-# C_ONE_04 (30 Dec, 04:27): preparation started, folder swarm/names1b (copy of the pack), W = wt_census (read only, flock -s lanes/census.lock)
-- 04:29 setup OK at f691d7344b3c32cc7c0f28eef8bcde0a588685bb; 137 of 171 texts right (88 grade 1, 49 grade 2) in w/C_ONE_04, 34 to write (lk1.sh = run under the census lock; chk.py for grades)
+Older entries:
 - 04:32 hand texts: n1.py (order n1, n2 ..), own switches ownhdr.py; bash go.sh ROWS compiles and grades; 12 of 34 right
 - 04:36 all 34 written texts right; running g1.sh (one try for grade 1 of the 49, w/C_ONE_04.g1)
 - 04:38 n3.py = whole stage w/C_ONE_04 again from texts/ and the hand texts (python3 n3.py; then leaf.py); g1 try: 0 of 49 to grade 1. Now: real tries with shared headers for 27 local definitions that stood at HEAD under other names (n4.py)
@@ -25,3 +24,6 @@ Older entries (oldest first):
 - 06:55 C: no newly made unused copy that differs from its home (compare with HEAD's object); C_ONE_01 and C_ONE_03 land first: check common rows/headers/old names (kit folders agents/C/kits/..)
 - 06:58 wt_census moved again (6e57aed113); move.sh lays the kit on the present head and repeats all steps (w/move.log)
 - 07:25 move.sh done at 6e57aed113: PRECHECK_PASS, pk5 0 findings with the kit's table deletes (pk5t.sh); 6bs.sh started (sixb.lock); next hdrproof.sh, readme.py, drypass.sh
+- 08:18 6b at 6e57aed113: 23 clashes in 4 groups; cures in n6.py: 00c3d090 00c40f50 00ed43d0 inline (HOME_CHANGE lines), 00c19610 thin row of 00c19340's file (flags /EHsc, CATALOG_EDITS); 00c26280 takes the switch landed with C_NSOUND_3 (CStreamBuffer.h leaves the kit). Head now 1c548a1aed: move.sh
+- 08:32 C 08:27: usednow.py STAGE ROWS (last line NEW 0) before hand-back; C_ONE_07 landed 2bdf09ed7f (CSmallVector.h)
+- 08:57 6b rc 0, 0 clashes at 69b6f38e50; PRECHECK_PASS there; base now 9be94d1dff (tool line only). last checks: hdrproof, pk5, vt, sel, drypass

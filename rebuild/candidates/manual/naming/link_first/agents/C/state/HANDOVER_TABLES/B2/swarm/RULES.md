@@ -224,3 +224,4 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - eq7.sh needs head and new objects of ONE tree (the ?A0x number breaks the $L / $T pairing): take _work/obj/*.head.obj and *.new.obj of the lane's build, not the objects of the builder run.
 - fin.sh / finkit.sh read the lane's pb.log; with nopreb there is none and the kit keeps the generated README: put the accepted text in by hand (tokens), read its first 60 lines before the push.
 - 30 Dec 08:15: 6b on trial objects: ORPHAN_CACHE must be the shared warm $S/orphan_cache (keyed by content); an own empty folder costs an hour.
+- 30 Dec 08:27 (C): a differing copy unused at HEAD but USED in the new object counts as NEW: names1/usednow.py STAGE ROWS (NEW 0) on trial objects before every build.
