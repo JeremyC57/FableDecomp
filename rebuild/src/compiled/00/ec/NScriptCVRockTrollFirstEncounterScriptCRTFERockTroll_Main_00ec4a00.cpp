@@ -25,6 +25,7 @@
 //   SuspendableProcess 0x00EC52F0; without it every copy is called, DIFFER(1524v1540)); FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 //   (retail expands the pause ctor at this f 0.0117 site; plain inline calls it, DIFFER(1532v1540)).
 // No `// Inferred:` lines.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
 #define FABLE_RETAIL_NSCRIPT
@@ -39,6 +40,9 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_GETSTRING
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY   // 0x00CD3D2E, called out of line
+// _M_erase 0x00CD344A stays declared only, as operator[]: its home and ~pair 0x00CD27B4 below it are size-optimized code of the owner rows (NF178b).
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -55,7 +59,6 @@
 #include "engine/fable_script_def_global.h"
 #include "engine/TRetVoid.h"
 #include "stlport/fable_map.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
 template<> std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::map();                         // 0x00CDBF70
 template<> std::map<CCharString,CScriptGameResourceObjectScriptedThingBase>::~map();                        // 0x00CDBFB0
 

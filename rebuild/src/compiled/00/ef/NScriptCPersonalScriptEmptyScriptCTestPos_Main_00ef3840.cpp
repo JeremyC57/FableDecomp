@@ -14,56 +14,45 @@
 //   followed by `if (IsActiveThreadTerminating()) return;`; the outer loop is a top-tested `while (!IsActiveThreadTerminating())` after the first frame and
 //   its own early-out test.
 // Naming wave 35: identity reg 00ef026e "TestPos" in 00ef0090; Alloc 00ef3740; vtable 012f63d0 slot 1; PDB ?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CTestPos::Main (wave3/labels_alloc.tsv); PDB ?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
-//   Was already this symbol, with a bare `// Leaf:` line and the old file name; this source now defines the PDB member (class model unchanged); same bytes.
-namespace NScript { class CPredicateBase; }
-class CCPPointerInfo;
+//   Was already this symbol, with a bare `// Leaf:` line and the old file name; this source now defines the PDB member; same bytes.
+// Model: the script's classes are the shared headers' now; no class of its own.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#define FABLE_RETAIL_CTESTPOS_ONPERSIST
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
+#include "engine/C3DVector.h"
 #include "engine/CScriptThing.h"
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-
+#include "engine/CIsThingAlive.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CPersonalScript_EmptyScript.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
 bool __fastcall IsDistanceBetweenThingsOver(const CScriptThing& a, const CScriptThing& b, float distance);    // 0x00CBE3EA
-
-// NScript predicates: the retail models from the shared headers (CPredicateBase: operator() / Clone / ~ slots 0-2; CIsThingAlive: CScriptThing Thing +0x04, 0x10).
-#include "engine/CIsThingAlive.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
-namespace NScript {
-}
-namespace NScript {
-}
 using NScript::CIsThingAlive;
 
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-namespace NScript {
-class CPersonalScript_EmptyScript {                // the PDB owner script (naming wave 11); only its nested entity class is modelled
-public:
-    class CTestPos;                        // the entity class below (naming wave 11)
-};
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
 }
-using NScript::CPersonalScript_EmptyScript;
-namespace NScript {
-class CPersonalScript_EmptyScript::CTestPos : public CEntityScriptBase {
-public:
-private:
-        virtual void Main();   // PDB ?Main@<entity>@..@@EAEXXZ: every entity override is private (slot 1)
-public:
-};
-}
-
-void NScript::CPersonalScript_EmptyScript::CTestPos::Main()
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CPersonalScript_EmptyScript::CTestPos::Main()
 {
     {
         CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
@@ -86,4 +75,9 @@ void NScript::CPersonalScript_EmptyScript::CTestPos::Main()
         Game->EntityUnsheatheRangedWeapon(Game->GetHero(), false);
         Game->NewScriptFrame();
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CPersonalScript_EmptyScript::CTestPos& other) { return new NScript::CPersonalScript_EmptyScript::CTestPos(other); }
 }

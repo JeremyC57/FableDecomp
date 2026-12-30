@@ -387326,7 +387326,7 @@ $catalog = @(
         Module = 'NScript::CPersonalScript_EmptyScript::CTestPerson'
         Source = '00/ef/NScriptCPersonalScriptEmptyScriptCTestPerson_Main_00ef4b40.cpp'
         TestSource = '00/ef/NScriptCPersonalScriptEmptyScriptCTestPerson_Main_00ef4b40_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /d2inlT36'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00ef4b40_TEST PASS'
     }
     [pscustomobject]@{

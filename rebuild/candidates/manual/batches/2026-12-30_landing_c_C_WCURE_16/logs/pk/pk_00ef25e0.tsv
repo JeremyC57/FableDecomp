@@ -1,0 +1,16 @@
+# leaf ?Main@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+EQ	EQ	004aa840	a,a2,b,c	pickany	66	66	y	y	??1CScriptThing@@UAE@XZ
+EQ	EQ	004ab170	c	pickany	87	87	n	y	??_GCScriptThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	strong	44	-	n	n	?MakePredicate@?A0x7e70ddb6@@YAPAXABVCScriptThing@@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CTriggerCrate@CPersonalScript_EmptyScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+EQ	EQ	00e241b0	a,b,c	pickany	84	84	y	y	??1CIsThingAlive@NScript@@UAE@XZ
+EQ	EQ	00ef25c0	c	pickany	30	30	n	n	??_GCTriggerCrate@CPersonalScript_EmptyScript@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	72	-	n	n	?MakeEntity@?A0x7e70ddb6@@YAPAXAAVCPersonalScript_EmptyScript@NScript@@PAVCScriptDataBase@@ABVCScriptThing@@@Z

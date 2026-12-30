@@ -18,120 +18,28 @@
 // Shape: the CMeleeThunder handle model (implicit handle dtor expanded only at the first return, by VC7.1's per-site frequency rule (docs/pipeline/INLINE_DEPTH_REVISIT.md)).
 // Naming wave 35: identity reg 00e6e3ca "DF_ShineLight" in 00e6e380; Alloc 00e6e960; vtable 012e8c20 slot 1; PDB ?Main@CDF_ShineLight@CV_DemonDoorsScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CDF_ShineLight::Main (wave3/labels_alloc.tsv); PDB ?Main@CDF_ShineLight@CV_DemonDoorsScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CDF_ShineLight@@QAEXXZ`; this source now defines the PDB member (outer stand-in CV_DemonDoorsScript moved into NScript); same bytes.
-namespace NScript { class CPredicateBase; }
+// Model: the counted pointer, the predicate, the two handles, the script base and the script's classes are the shared headers' now; no class of its own.
+#define FABLE_RETAIL_SCRIPT_FOR_MACRO   // the `for` macro of register_scripts.obj, engine/CEntityScriptBase.h
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"                              // CCharString (agentNF60: was a local stand-in)
-void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
-template <class T> class CCountedPointer { public:
-    T*              Data;
-    CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) {}
-    ~CCountedPointer()
-    {
-        if (Info) {
-            --Info->RefCount;
-            if (Info->RefCount == 0) {
-                Info->DeleteFunc(Info->Data);
-                delete Info;
-            }
-        }
-        Data = 0;
-        Info = 0;
-    }
-};
-struct CScriptThingImpl;
-struct CBase {
-    CBase();                                            // 0x0099A2D0
-    virtual ~CBase();                                   // 0x0099A2E0
-};
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-#include "engine/CPredicateBase.h"
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
-    CScriptThing m_thing;                               // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                                   // 0x00E241B0
-};
-}
-using NScript::CIsThingAlive;
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-class CScriptGameResourceObjectBase : public CBaseObject { public:   // vtable 0x0126008C
-    CScriptGameResourceObjectBase() { }
-    ~CScriptGameResourceObjectBase() { }
-};
-enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };
-#include "engine/fable_slot_types.h"
-class CScriptGameResourceObjectScriptedThingBase : public CScriptGameResourceObjectBase { public:   // vtable 0x0127094C, 0x10 bytes
-    CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
-    CScriptGameResourceObjectScriptedThingBase() { }
-    // implicit destructor (stores no vptr); out-of-line copy 0x007E74D0
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-
-public:
-};
-class CScriptGameResourceObjectMovieBase : public CScriptGameResourceObjectBase { public:   // vtable 0x01260EF4, 0x10 bytes
-    CCountedPointer<void> PImp;                         // +0x08 Data, +0x0c Info
-    CScriptGameResourceObjectMovieBase() { }
-    ~CScriptGameResourceObjectMovieBase();              // 0x006E7B80
-};
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C (CDefPointer<const CScriptDef>; agentNF60: was a local CScriptDef model and `CScriptDef* pGlobalScriptDef`)
-namespace NScript {
-class CV_DemonDoorsScript {
-public:
-    void FadeOutFaceAndOpenDoor(const CScriptThing& face, const CCharString& doorName);   // 0x00E6F040
-public:
-    class CDF_ShineLight;            // the entity class below (naming wave 35)
-};
-}
-using NScript::CV_DemonDoorsScript;
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-    bool IsActiveThreadTerminating() const;             // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-namespace NScript {
-class CV_DemonDoorsScript::CDF_ShineLight : public CEntityScriptBase {
-public:
-    CV_DemonDoorsScript* ParentClass;                   // +0x14
-    void*                PMasterData;                   // +0x18
-private:
-    virtual void Main();                          // PDB ?Main@CDF_ShineLight@CV_DemonDoorsScript@NScript@@EAEXXZ
-};
-}
+#include "engine/CV_DemonDoorsScript.h"
+#include "engine/CScriptGameResourceObjectMovieBase.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/fable_script_def_global.h"          // pGlobalScriptDef 0x0143E90C
+bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+using NScript::CIsThingAlive;
 
+// The endless loop is a `for` under the unit's macro, with the script language's check behind it: FableWin.exe tests a constant and jumps to that check at
+//   the head of the loop (0x039C6285 to 0x039C6BF0). With this form VC7.1 calls ~CScriptGameResourceObjectMovieBase 0x006E7B80 (0x00E6EDEC, 0x00E6F00F) and
+//   ~CScriptGameResourceObjectScriptedThingBase 0x007E74D0 (0x00E6F021) where Fable.exe does, without a control.
 void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
 {
     CScriptGameResourceObjectScriptedThingBase face;
@@ -144,7 +52,7 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
         return;
     if (face.IsValid())
         face.Release();
-    while (!Game->StartScriptingEntity(Me, face, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Me, face, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             {
@@ -161,7 +69,9 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
     Game->EntitySetAsKillable(Me, false, false);
     CScriptThing exitPoint = Game->GetNearestWithDefName(Me, "REGION_EXIT_POINT");
     Game->SetRegionExitAsActive(exitPoint, false);
-    while (!IsActiveThreadTerminating()) {
+    for (;; Game->NewScriptFrame()) {
+        if (IsActiveThreadTerminating())
+            return;
         if (IsDistanceBetweenThingsUnder(Me, Game->GetHero(), pGlobalScriptDef->DemonDoor_ShineLight_TriggerDistance) && Game->IsHeroHandLampLit()) {
             if (IsActiveThreadTerminating())
                 {
@@ -169,13 +79,13 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
                 }
             CScriptGameResourceObjectMovieBase movie;
             Game->StartMovieSequence("", movie);
-            CGameScriptInterface* game = Game;
+            CGameScriptInterfaceBase* game = Game;
             game->PauseAllNonScriptedEntities(true);
             Game->FixMovieSequenceCamera(true);
             Game->EntityTeleportToThing(Game->GetHero(), Game->GetThingWithScriptName("MK_DD"), false);
             Game->CameraUseCameraPoint(Game->GetThingWithScriptName("CAM_DD_WIDE"), Me, -1.0f, 0, -1);
             if (Game->GetHealth(face.GetScriptThing()) > 0.0f) {
-                face.Speak(Game->GetHero(), "TEXT_QST_088_SHINE_LIGHT_OPENING", (ETextGroupSelectionMethod)0, false, true, false);
+                face.Speak(Game->GetHero(), "TEXT_QST_088_SHINE_LIGHT_OPENING", GROUP_SELECT_NONE, false, true, false);
                 while (face.IsPerformingScriptTask()) {
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating()) {
@@ -190,7 +100,7 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
             }
             {
                 CCharString door("DD_ShineLight");
-                ParentClass->FadeOutFaceAndOpenDoor(Me, door);
+                ParentClass.FadeOutFaceAndOpenDoor(Me, door);
             }
             Game->SetRegionExitAsActive(exitPoint, true);
             Game->FixMovieSequenceCamera(false);
@@ -203,13 +113,13 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
                 }
             CScriptGameResourceObjectMovieBase movie;
             Game->StartMovieSequence("", movie);
-            CGameScriptInterface* game = Game;
+            CGameScriptInterfaceBase* game = Game;
             game->PauseAllNonScriptedEntities(true);
             Game->FixMovieSequenceCamera(true);
             Game->EntitySetAsDrawable(Game->GetHero(), false);
             Game->CameraUseCameraPoint(Game->GetThingWithScriptName("CAM_DD_CLOSE"), Me, -1.0f, 0, -1);
             if (Game->GetHealth(face.GetScriptThing()) > 0.0f) {
-                face.Speak(Game->GetHero(), "TEXT_QST_088_SHINE_LIGHT_INTRO", (ETextGroupSelectionMethod)0, false, true, false);
+                face.Speak(Game->GetHero(), "TEXT_QST_088_SHINE_LIGHT_INTRO", GROUP_SELECT_NONE, false, true, false);
                 while (face.IsPerformingScriptTask()) {
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating()) {
@@ -226,6 +136,7 @@ void NScript::CV_DemonDoorsScript::CDF_ShineLight::Main()
             Game->FixMovieSequenceCamera(false);
             game->PauseAllNonScriptedEntities(false);
         }
-        Game->NewScriptFrame();
     }
+    if (IsActiveThreadTerminating())
+        return;
 }

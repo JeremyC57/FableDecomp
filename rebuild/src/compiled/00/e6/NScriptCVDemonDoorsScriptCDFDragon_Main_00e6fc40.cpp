@@ -31,6 +31,7 @@
 //   (attempt a, 1712v1664). FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR (the header's per-TU opt-in) is
 //   defined for one model across the TU: CDF_SummonsCreatures::Main 0x00E74D70 needs it (its second pause ctor stays a call
 //   otherwise); this row grades the same with or without it.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
@@ -42,18 +43,37 @@
 #include "engine/CIsThingAlive.h"
 #include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/ETextGroupSelectionMethod.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST = 0, SCRIPT_AI_PRIORITY_LOW = 1, SCRIPT_AI_PRIORITY_MEDIUM = 2,
-                         SCRIPT_AI_PRIORITY_HIGH = 3, SCRIPT_AI_PRIORITY_HIGHEST = 4 };
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0 (out of line in retail)
 
-void NScript::CV_DemonDoorsScript::CDF_Dragon::Main()
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the movie handle before this function; here this helper does.
+namespace {
+void UseMovie() { CScriptGameResourceObjectMovieBase movie; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_DemonDoorsScript::CDF_Dragon::Main()
 {
     CScriptGameResourceObjectScriptedThingBase dragon;
     {
         CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game->NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
@@ -150,4 +170,9 @@ void NScript::CV_DemonDoorsScript::CDF_Dragon::Main()
         }
         Game->NewScriptFrame();
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_DemonDoorsScript::CDF_Dragon& other) { return new NScript::CV_DemonDoorsScript::CDF_Dragon(other); }
 }

@@ -1,7 +1,7 @@
 // NScript::CPersonalScript_EmptyScript::CTestPerson::Main() -- a test person: under a conscious filter on Me take scripted control and walk to TestPos; then while the thread runs wait to be talked to by the hero, play the seated daydream loop under a paused movie (and send a fresh hero handle to HeroStandPos), wait to be talked to again, clear the actions and, when alive, say the "no camera tags" line under a second paused movie
-// Inline-budget: flag /d2inlT36 -- seh_hero's implicit CScriptGameResourceObjectScriptedThingBase ctor: VC7.1 expands it at the default threshold T74, retail calls the COMDAT 0x007E72A0 there and expands only seh_me's (call 0x0099A380 ; vtable 0x0127094C ; zero +8/+C); RELOCATION_MATCH for T28..T36, T27 and T37+ differ; /d2inlS2..S20 never move it
+// Inline-budget: #pragma inline_depth(0) -- round the declaration of seh_hero: retail calls the implicit ScriptedThingBase ctor 0x007E72A0 there (0x00EF4DD5) and expands it for seh_me; without it the ctor is expanded at both (1241 bytes for 1268). Default budget: /d2inlT36 (used before) wrote ??_G 0x007E7520 and ~ 0x007E74D0 with other bytes than Fable.exe
+// Inline-budget: FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR (shared header) -- the two `movie` handles: retail calls the ctor 0x006E7B60 (0x00EF4D4F, 0x00EF4EEB); without the switch it is expanded (1302 bytes for 1268)
 // Leaf: ?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ
-// Flags: /d2inlT36
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00EF4B40, 1268 bytes, thiscall, plain `ret`, no EH frame; ebp saved only on the loop path.
 // Identity (proven): slot 1 (Main) of the CTestPerson entity vtable stored by its Alloc (bound "TestPerson" by the landed
 //   CPersonalScript_EmptyScript::Main 0x00EF0090); Ego_r.pdb ?Main@CTestPerson@CPersonalScript_EmptyScript@NScript@@EAEXXZ.
@@ -13,15 +13,14 @@
 //   0x0143E8E0 (GetPos expanded), NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations 0x01375748; CGameScriptInterfaceBase
 //   slots 7, 8, 72 GetThingWithScriptName, 264 GetHealth, 370 StartMovieSequence, 379 PauseAllNonScriptedEntities (the inline
 //   CWideScreenMagicPauseEntities); CScriptThing slot 27 MsgIsTalkedToBy on Me.
-#define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
-// (STB ctor implicit: retail expands it for seh_me and calls the COMDAT for seh_hero)
+// (STB ctor and dtor implicit: retail expands the ctor for seh_me and calls the COMDAT for seh_hero; the dtor 0x007E74D0 is called at every site)
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_CTOR
-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
@@ -32,8 +31,7 @@
 #include "engine/CPersonalScript_EmptyScript.h"
 #include "engine/CIsThingConscious.h"
 #include "engine/fable_script_animation_defaults.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GROUP_SELECT_RANDOM_NO_REPEAT=2, GROUP_SELECT_SEQUENTIAL=3, GROUP_SELECT_FIRST_ONLY=4 };
+#include "engine/ETextGroupSelectionMethod.h"
 inline NScript::CIsThingConscious::CIsThingConscious(const CScriptThing& thing) : Thing(thing) { }
 inline NScript::CIsThingConscious::~CIsThingConscious() { }
 // NF326 one-definition respell: the body in the shape of the self row 0x004AA980 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
@@ -56,7 +54,7 @@ void NScript::CPersonalScript_EmptyScript::CTestPerson::Main()
     if (IsActiveThreadTerminating())
         return;
     CScriptThing test_pos = Game->GetThingWithScriptName("TestPos");
-    seh_me.MoveToThing(test_pos, 0.0f, (EScriptEntityMoveType)0, false, true, false, true);
+    seh_me.MoveToThing(test_pos, 0.0f, ENTITY_MOVE_WALK, false, true, false, true);
     while (seh_me.IsPerformingScriptTask()) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
@@ -77,9 +75,15 @@ void NScript::CPersonalScript_EmptyScript::CTestPerson::Main()
             Game->StartMovieSequence("", movie);
             CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
             seh_me.PlayLoopingAnimation("MS18_SEATED_DAYDREAM_LOOP", -1, false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
             CScriptGameResourceObjectScriptedThingBase seh_hero;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
             CScriptThing hero_stand_pos = Game->GetThingWithScriptName("HeroStandPos");
-            seh_hero.MoveToPosition(hero_stand_pos.GetPos(), 0.0f, (EScriptEntityMoveType)0, true, true);
+            seh_hero.MoveToPosition(hero_stand_pos.GetPos(), 0.0f, ENTITY_MOVE_WALK, true, true);
         }
         while (!Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
             Game->NewScriptFrame();
@@ -94,7 +98,7 @@ void NScript::CPersonalScript_EmptyScript::CTestPerson::Main()
             CWideScreenMagicPauseEntities PauseMyEntitiesPlease(*Game);
             seh_me.ClearAllActions();
             if (Game->GetHealth(seh_me.GetScriptThing()) > 0.0f) {
-                seh_me.Speak(Me, "This speech doesn't have any camera tags in it!", (ETextGroupSelectionMethod)0, false, true, false);
+                seh_me.Speak(Me, "This speech doesn't have any camera tags in it!", GROUP_SELECT_NONE, false, true, false);
                 while (seh_me.IsPerformingScriptTask()) {
                     Game->NewScriptFrame();
                     if (IsActiveThreadTerminating())

@@ -19,6 +19,7 @@
 //   FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31 opt-in (FABLE_FORCEINLINE resize(n) with #pragma inline_depth(1) inside, the same
 //   "expand the wrapper, call the value overload and the dtor" shape as 0x00625160) gives it; the inline empty ~CScriptThing is
 //   FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31, the expanded handle assignment FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_UISTATE_VECTOR_TRANSFER_PASS31
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
@@ -27,14 +28,15 @@
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
 #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY   // ~CSpawnedFuncBase 0x00CDD4C0 calls 0x00CDD4F0
 #define FABLE_RETAIL_CLEVELSCRIPTBASE
 #define FABLE_RETAIL_CCS_OAKVALEREVISITEDSCRIPT_OAKVALEFLAG_MAP
 #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST,SCRIPT_AI_PRIORITY_LOW,SCRIPT_AI_PRIORITY_MEDIUM,SCRIPT_AI_PRIORITY_HIGH,SCRIPT_AI_PRIORITY_HIGHEST };
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
+inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }   // 0x008AB980, expanded in __copy 0x008AC2A0
 #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
 template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
 #include "engine/CScriptGameResourceObjectMovieBase.h"

@@ -143,7 +143,23 @@ private:
     virtual void Main()
     {
         TRetVoid _Fail_Val;
+#ifdef FABLE_RETAIL_MEANBANDIT_PREDICATE_DTOR_CALLED
+        // Opt-in (row 0x00EF4320), for a file that has the body of ~CIsThingAlive in sight.
+        // Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object
+        // the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in a small file it does not.
+        {
+            CIsThingAlive alive(Me);
+            SetPredicate(alive);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#else
         SetPredicate(CIsThingAlive(Me));
+#endif
         Game.NewScriptFrame();
         if (IsActiveThreadTerminating()) return _Fail_Val.Return();
         for (;; Game.NewScriptFrame()) {
@@ -215,6 +231,9 @@ public:
 private:
     virtual void Init();
     virtual void Main();
+#ifdef FABLE_RETAIL_CTESTPOS_ONPERSIST
+    virtual void OnPersist(CPersistContext&);   // opt-in: slot 4 of the class table 0x012F63D0, home 0x00EF5450 (Ego_r.pdb, FableWin.pdb)
+#endif
 };
 class CPersonalScript_EmptyScript::COpinionMan : public CEntityScriptBase {
 public:
@@ -337,6 +356,9 @@ public:
 protected:
     CPersonalScript_EmptyScript& ParentClass;
     CEmptyData* PMasterData;
+#ifdef FABLE_RETAIL_CVILLAGER_CRATE
+    CScriptThing Crate;   // +0x1c (Ego_r.pdb CVillager, 0x28 bytes), set by Init 0x00EF49A0
+#endif
 public:
     CVillager(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_EmptyScript&,CScriptDataBase*,const CScriptThing&);

@@ -10,121 +10,74 @@
 //   IsPerformingScriptTask 0x007E7450 / dtor 0x007E74D0, CTimer ctor 0x00CD4450 / dtor 0x00CD4470, rand 0x00BFEB16, the eh vector
 //   destructor iterator 0x00401400 (the ten cheering lines); GameCalls slots 7, 8, 70, 72, 87-90 timers (pDSTGame
 //   0x0143E8F8), 364 AddNewConversation, 366 AddLineToConversation, 453 EntitySetInLimbo, 475 EntitySetFacingAngleTowardsThing.
-// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14 (duel quest: set-up +0x4b, started +0x4c, cheer due +0x50,
-//   jeering +0x51, duel over +0x52, spectators released +0x53, hero hit count +0x54), PMasterData +0x18, facing-hero toggle +0x1c.
+// Layout: CEntityScriptBase {vptr, Game +4, Me +8}, ParentClass +0x14, PMasterData +0x18, FacingThunder +0x1c.
 // Naming wave 35: identity reg 00e988a0 "Spectator" in 00e987c0; Alloc 00e997e0; vtable 012ed1c8 slot 1; PDB ?Main@CSpectator@CV_HeroDuelScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CSpectator::Main (wave3/labels_alloc.tsv); PDB ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CSpectator@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes. Also: global 0x01375748 respelled NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations.
-#include "fable_compiler.h"
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
-extern "C" int __cdecl rand();                                     // 0x00BFEB16 (MSVCR71)
-class CCPPointerInfo;
-struct CScriptThingImpl;
-struct CBase {                                          // vtable 0x01231710
-    CBase() { }
-    virtual ~CBase();                                   // 0x0099A2E0
-};
-class CScriptThing : public CBase { public:
-    virtual void s001() const; virtual void s002() const; virtual void s003() const; virtual void s004() const; virtual void s005() const; virtual void s006() const; virtual void s007() const; virtual void s008() const; virtual void s009() const; virtual void s010() const;
-    virtual void s011() const; virtual void s012() const; virtual void s013() const; virtual void s014() const; virtual void s015() const; virtual void s016() const; virtual void s017() const; virtual void s018() const; virtual void s019() const; virtual void s020() const;
-    virtual bool MsgIsHitBy(const CCharString& name) const;   // slot 21 (+0x54)
-    virtual void s022() const; virtual void s023() const; virtual void s024() const; virtual void s025() const; virtual void s026() const; virtual void s027() const; virtual void s028() const; virtual void s029() const; virtual void s030() const; virtual void s031() const;
-    virtual void s032() const; virtual void s033() const; virtual void s034() const; virtual void s035() const; virtual void s036() const; virtual void s037() const; virtual void s038() const; virtual void s039() const; virtual void s040() const;
-    virtual bool MsgIsHitBySpecialAbilityFrom(long ability, const CCharString& name) const;   // slot 41 (+0xa4)
-    virtual bool MsgIsHitByAnySpecialAbilityFrom(const CCharString& name) const;   // slot 42 (+0xa8)
-    void* PImpData;                                     // +0x04
-    void* PImpInfo;                                     // +0x08
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-    virtual ~CScriptThing();                                    // 0x004AA840
-};
+// Model: the local classes are replaced by the shared headers. The members of the parent have the names of Ego_r.pdb: GotToExecutionTree +0x4b, DuelStarted, OkToCheer +0x50, SupportThunder +0x51,
+//   StopSupportersCheering +0x52, SaidSurprisedLine +0x53, TimesHitSpectators +0x54; the own one is FacingThunder +0x1c.
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CPredicateBase.h"
-#undef FABLE_RETAIL_NSCRIPT
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                  // vtable 0x012C32F0
-    CScriptThing m_thing;                               // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                                   // 0x00E241B0
-};
-}
-using NScript::CIsThingAlive;
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-#include "engine/fable_slot_types.h"
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C
-    void* PImpData;                                     // +0x08
-    void* PImpInfo;                                     // +0x0c
-    CScriptGameResourceObjectScriptedThingBase() { PImpData = 0; PImpInfo = 0; }
-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
-    bool IsValid() const;                                 // 0x00CD23B9
-    void Release();                                     // 0x00CD2770
-public:
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 29
-#include "engine/CScriptGameResourceObjectScriptedThingBaseSlots.h"
-};
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+#include "fable_string.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/CScriptThing.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/NScript_CV_HeroDuelScript.h"
+extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8
 #include "engine/CTimer.h"
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long time) { pDSTGame->SetTimer(TimerIndex, time); return *this; }
 FABLE_FORCEINLINE long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
-namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748 (established spelling; naming wave 35: was g_bScriptAnimationFlag)
-struct CQ_HeroDuelScript {
-    unsigned char _pad00[0x4b];
-    bool DuelSetUp;                                     // +0x4b
-    bool DuelStarted;                                   // +0x4c
-    unsigned char _pad4d[3];
-    bool CheerDue;                                      // +0x50
-    bool Jeering;                                       // +0x51
-    bool DuelOver;                                      // +0x52
-    bool SpectatorsReleased;                            // +0x53
-    long HeroHits;                                      // +0x54
-};
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                         // +0x04
-    CScriptThing          Me;                           // +0x08
-    bool IsActiveThreadTerminating() const;             // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
+namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748
+extern "C" int __cdecl rand();                         // 0x00BFEB16 (MSVCR71)
+#include "engine/ETextGroupSelectionMethod.h"
+#include "engine/EHeroAbility.h"
+inline CScriptThing::~CScriptThing() { }
 namespace NScript {
-class CV_HeroDuelScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CSpectator;
-};
-}
-using NScript::CV_HeroDuelScript;
-namespace NScript {
+// Ego_r.pdb CV_HeroDuelScript::CSpectator; the overrides are those of the entity table 0x012ED1C8.
 class CV_HeroDuelScript::CSpectator : public CEntityScriptBase {
 public:
-    CQ_HeroDuelScript* ParentClass;                     // +0x14
-    void*              PMasterData;                     // +0x18
-    bool               FacingHero;                      // +0x1c
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_HeroDuelScript&, CScriptDataBase*, const CScriptThing&);
+    virtual CScriptBase* GetParentScript() const;        // 0x00E99880
+protected:
+    CV_HeroDuelScript& ParentClass;                      // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                 // +0x18
 private:
-    virtual void Main();                          // PDB ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
+    virtual void Init();                                 // 0x00E99890
+    virtual void OnPredicateFail();                      // 0x00E998C0
+    bool FacingThunder;                                  // +0x1c
+    virtual void Main();                                 // 0x00E998F0
 };
 }
 
-void NScript::CV_HeroDuelScript::CSpectator::Main()
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_HeroDuelScript::CSpectator::Main()
 {
     {
-        CIsThingAlive filter(Me);
+        NScript::CIsThingAlive filter(Me);
         SetPredicate(filter);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
-    if (!ParentClass->DuelSetUp) {
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    if (!ParentClass.GotToExecutionTree) {
         if (IsActiveThreadTerminating())
             return;
         Game->EntitySetInLimbo(Me, true, false);
@@ -132,14 +85,14 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
     CScriptGameResourceObjectScriptedThingBase face;
     if (face.IsValid())
         face.Release();
-    while (!Game->StartScriptingEntity(Me, face, (EScriptAIPriority)3)) {
+    while (!Game->StartScriptingEntity(Me, face, SCRIPT_AI_PRIORITY_HIGH)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    while (!ParentClass->DuelSetUp) {
+    while (!ParentClass.GotToExecutionTree) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -149,14 +102,14 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
     Game->EntitySetInLimbo(Me, false, true);
     if (face.IsValid())
         face.Release();
-    while (!Game->StartScriptingEntity(Me, face, (EScriptAIPriority)4)) {
+    while (!Game->StartScriptingEntity(Me, face, SCRIPT_AI_PRIORITY_HIGHEST)) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
     }
     if (IsActiveThreadTerminating())
         return;
-    while (!ParentClass->DuelStarted) {
+    while (!ParentClass.DuelStarted) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
@@ -166,14 +119,14 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
     CTimer cheerTimer;
     cheerTimer = rand() % 60 + 2;
     Game->EntitySetFacingAngleTowardsThing(Me, Game->GetThingWithScriptName("Thunder"), true);
-    while (!ParentClass->DuelOver) {
+    while (!ParentClass.StopSupportersCheering) {
         Game->NewScriptFrame();
         if (IsActiveThreadTerminating())
             return;
         if (cheerTimer.GetTime() <= 0) {
             if (IsActiveThreadTerminating())
                 return;
-            ParentClass->CheerDue = true;
+            ParentClass.OkToCheer = true;
         }
         while (face.IsPerformingScriptTask()) {
             Game->NewScriptFrame();
@@ -196,10 +149,10 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
             face.PlayAnimation("SCRIPT_CHEER_1", false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
             break;
         }
-        if (ParentClass->CheerDue) {
+        if (ParentClass.OkToCheer) {
             if (IsActiveThreadTerminating())
                 return;
-            ParentClass->CheerDue = false;
+            ParentClass.OkToCheer = false;
             CCharString lines[10] = {
                 "TEXT_QST_044_HERO_DUEL_CHEERING_10", "TEXT_QST_044_HERO_DUEL_CHEERING_20",
                 "TEXT_QST_044_HERO_DUEL_CHEERING_30", "TEXT_QST_044_HERO_DUEL_CHEERING_40",
@@ -208,7 +161,7 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
                 "TEXT_QST_044_HERO_DUEL_CHEERING_90", "TEXT_QST_044_HERO_DUEL_CHEERING_100"
             };
             long line;
-            if (ParentClass->Jeering) {
+            if (ParentClass.SupportThunder) {
                 if (IsActiveThreadTerminating())
                     return;
                 line = rand() % 5 + 5;
@@ -219,30 +172,30 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
             }
             long conversation = Game->AddNewConversation(Me, false, false);
             Game->AddLineToConversation(conversation, lines[line], false, Me, Game->GetHero());
-            if (FacingHero) {
+            if (FacingThunder) {
                 if (IsActiveThreadTerminating())
                     return;
                 Game->EntitySetFacingAngleTowardsThing(Me, Game->GetHero(), true);
-                FacingHero = false;
+                FacingThunder = false;
             } else {
                 if (IsActiveThreadTerminating())
                     return;
                 Game->EntitySetFacingAngleTowardsThing(Me, Game->GetThingWithScriptName("Thunder"), true);
-                FacingHero = true;
+                FacingThunder = true;
             }
             cheerTimer = rand() % 60 + 2;
         }
-        if (!ParentClass->Jeering) {
+        if (!ParentClass.SupportThunder) {
             if (IsActiveThreadTerminating())
                 return;
-            if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(14, "SCRIPT_NAME_HERO"))) {
+            if (Me.MsgIsHitBy("SCRIPT_NAME_HERO") || (Me.MsgIsHitByAnySpecialAbilityFrom("SCRIPT_NAME_HERO") && !Me.MsgIsHitBySpecialAbilityFrom(HERO_ABILITY_HEAL_LIFE_SPELL, "SCRIPT_NAME_HERO"))) {
                 if (IsActiveThreadTerminating())
                     return;
-                ++ParentClass->HeroHits;
-                if (ParentClass->HeroHits >= 3) {
+                ++ParentClass.TimesHitSpectators;
+                if (ParentClass.TimesHitSpectators >= 3) {
                     if (IsActiveThreadTerminating())
                         return;
-                    ParentClass->Jeering = true;
+                    ParentClass.SupportThunder = true;
                     long conversation = Game->AddNewConversation(Me, false, false);
                     Game->AddLineToConversation(conversation, "TEXT_QST_044_HERO_DUEL_JEERING_10", false, Me, Game->GetHero());
                 }
@@ -251,9 +204,14 @@ void NScript::CV_HeroDuelScript::CSpectator::Main()
     }
     if (IsActiveThreadTerminating())
         return;
-    if (!ParentClass->SpectatorsReleased) {
+    if (!ParentClass.SaidSurprisedLine) {
         if (IsActiveThreadTerminating())
             return;
-        ParentClass->SpectatorsReleased = true;
+        ParentClass.SaidSurprisedLine = true;
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_HeroDuelScript::CSpectator& other) { return new NScript::CV_HeroDuelScript::CSpectator(other); }
 }

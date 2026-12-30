@@ -13,107 +13,99 @@
 // Shape: the carry waits are `while (!(!x))` (retail's `test al,al ; setne`), the first carry tests plain `if (x)`.
 // Naming wave 35: identity reg 00ef0470 "ScrumpyCrate" in 00ef0090; Alloc 00ef2ac0; vtable 012f6270 slot 1; PDB ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CScrumpyCrate::Main (wave3/labels_alloc.tsv); PDB ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
 //   Was `?Main@CScrumpyCrate@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
-namespace NScript { class CPredicateBase; }
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                    // 0x0099EAE0
-};
+#define FABLE_RETAIL_SCRIPT_FOR_MACRO   // the `for` macro of register_scripts.obj, engine/CEntityScriptBase.h
+#define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+#define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-#include "engine/CPredicateBase.h"
-namespace NScript {
-class CIsThingAlive : public NScript::CPredicateBase { public:                                 // vtable 0x012C32F0: a filter holding a script thing
-    CScriptThing m_thing;                              // +0x04
-    CIsThingAlive(const CScriptThing& thing) : m_thing(thing) { }
-    virtual bool operator()() const;
-    virtual CPredicateBase* Clone() const;
-    virtual ~CIsThingAlive();                                  // 0x00E241B0
-};
-}
-using NScript::CIsThingAlive;
-enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_0 };
-#define VPAD1(a) virtual void a() const;
-#define VPAD2(a) VPAD1(a##0) VPAD1(a##1)
-#define VPAD4(a) VPAD2(a##0) VPAD2(a##1)
-#define VPAD8(a) VPAD4(a##0) VPAD4(a##1)
-#define VPAD16(a) VPAD8(a##0) VPAD8(a##1)
-#define VPAD32(a) VPAD16(a##0) VPAD16(a##1)
-#define VPAD64(a) VPAD32(a##0) VPAD32(a##1)
-#define VPAD128(a) VPAD64(a##0) VPAD64(a##1)
-#define VPAD256(a) VPAD128(a##0) VPAD128(a##1)
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
-class CEntityScriptBase { public:
-    virtual void e00();
-    CGameScriptInterface* Game;                        // +0x04
-    CScriptThing          Me;                          // +0x08
-    bool IsActiveThreadTerminating() const;            // 0x00F35B30
-public:
-    void SetPredicate(const NScript::CPredicateBase&);   // 0x00F35B10
-};
-namespace NScript {
-class CPersonalScript_EmptyScript {    // the PDB owner script; only its nested entity class is modelled here
-public:
-    class CScrumpyCrate;
-};
-}
-using NScript::CPersonalScript_EmptyScript;
-namespace NScript {
-class CPersonalScript_EmptyScript::CScrumpyCrate : public CEntityScriptBase {
-public:
-    void* ParentClass;                                 // +0x14 CPersonalScript_EmptyScript*
-    void* PMasterData;                                 // +0x18 CEmptyData*
-private:
-    virtual void Main();                          // PDB ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
-};
-}
+#include "engine/C3DVector.h"
+#include "engine/CGameScriptInterfaceBase.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CIsThingAlive.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+#include "engine/EScriptAIPriority.h"
+#include "engine/ETextGroupSelectionMethod.h"
+#define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+#include "engine/CEmptyData.h"
 
-void NScript::CPersonalScript_EmptyScript::CScrumpyCrate::Main()
+#include "engine/CPersonalScript_EmptyScript.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }   // 0x00E241B0
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts made the predicate before this Main; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// The endless loop is a `for` under the unit's macro, with the script language's check behind it: FableWin.exe tests a constant and jumps to that check at
+//   the head of the loop (0x03AEFADA). With this form VC7.1 calls ~CScriptThing 0x004AA840 where Fable.exe does, without a control.
+inline void NScript::CPersonalScript_EmptyScript::CScrumpyCrate::Main()
 {
+    // Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
     {
-        CIsThingAlive filter(Me);
-        SetPredicate(filter);
+        CIsThingAlive alive(Me);
+        SetPredicate(alive);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
     }
-    Game->NewScriptFrame();
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    Game.NewScriptFrame();
     if (IsActiveThreadTerminating())
         return;
-    while (!IsActiveThreadTerminating()) {
+    for (;; Game.NewScriptFrame()) {
+        if (IsActiveThreadTerminating()) return;
         if (Me.IsBeingCarriedBy("SCRIPT_NAME_HERO")) {
             if (IsActiveThreadTerminating())
                 return;
-            Game->EntitySetAlpha(Me, 0.0f, true);
-            Game->AddScreenMessage("Hero's carrying the scrumpy crate!", TEXT_GROUP_SELECTION_0);
-            CScriptThing gate = Game->GetThingWithScriptName("Gate");
-            Game->OpenDoor(gate);
+            Game.EntitySetAlpha(Me, 0.0f, true);
+            Game.AddScreenMessage("Hero's carrying the scrumpy crate!", GROUP_SELECT_NONE);
+            CScriptThing gate = Game.GetThingWithScriptName("Gate");
+            Game.OpenDoor(gate);
             while (!(!Me.IsBeingCarriedBy("SCRIPT_NAME_HERO"))) {
-                Game->NewScriptFrame();
+                Game.NewScriptFrame();
                 if (IsActiveThreadTerminating())
                     return;
             }
             if (IsActiveThreadTerminating())
                 return;
-            Game->AddScreenMessage("Hero's no longer carrying the scrumpy crate!", TEXT_GROUP_SELECTION_0);
-            Game->CloseDoor(gate);
-            Game->EntitySetAlpha(Me, 1.0f, true);
-        } else if (Me.IsBeingCarriedBy("")) {
-            if (IsActiveThreadTerminating())
-                return;
-            Game->EntitySetAlpha(Me, 0.2f, true);
-            Game->AddScreenMessage("Someone other than the hero is carrying the scrumpy crate!", TEXT_GROUP_SELECTION_0);
-            while (!(!Me.IsBeingCarriedBy(""))) {
-                Game->NewScriptFrame();
-                if (IsActiveThreadTerminating())
-                    return;
-            }
-            if (IsActiveThreadTerminating())
-                return;
-            Game->EntitySetAlpha(Me, 0.6f, true);
-            Game->AddScreenMessage("No one's carrying the scrumpy crate now!", TEXT_GROUP_SELECTION_0);
+            Game.AddScreenMessage("Hero's no longer carrying the scrumpy crate!", GROUP_SELECT_NONE);
+            Game.CloseDoor(gate);
+            Game.EntitySetAlpha(Me, 1.0f, true);
         }
-        Game->NewScriptFrame();
+        else if (Me.IsBeingCarriedBy("")) {
+            if (IsActiveThreadTerminating())
+                return;
+            Game.EntitySetAlpha(Me, 0.2f, true);
+            Game.AddScreenMessage("Someone other than the hero is carrying the scrumpy crate!", GROUP_SELECT_NONE);
+            while (!(!Me.IsBeingCarriedBy(""))) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return;
+            }
+            if (IsActiveThreadTerminating())
+                return;
+            Game.EntitySetAlpha(Me, 0.6f, true);
+            Game.AddScreenMessage("No one's carrying the scrumpy crate now!", GROUP_SELECT_NONE);
+        }
     }
+    if (IsActiveThreadTerminating()) return;
+}
+
+void* __cdecl operator new(unsigned int size);
+inline NScript::CPersonalScript_EmptyScript::CScrumpyCrate::CScrumpyCrate(CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me)
+    : CEntityScriptBase(parent.Game, me), ParentClass(parent)
+{
+    PMasterData = static_cast<CEmptyData*>(data);
+}
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object with the real constructor, as Alloc 0x00EF2AC0 does, so that
+//   the compiler writes the class table and Main. Alloc is only declared: its home is a strong function of its own file.
+namespace {
+void* MakeEntity(NScript::CPersonalScript_EmptyScript& parent, CScriptDataBase* data, const CScriptThing& me) { return new NScript::CPersonalScript_EmptyScript::CScrumpyCrate(parent, data, me); }
 }

@@ -15952,3 +15952,10 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-30 A: C_NCURE_18 is queued (a6a8273a57) (A->C)
 
 A->C: reviewed and queued. Checked here: 36 objects with tables, 1,092 slots, 0 wrong; 66 objects without a name that differs only in its access letter; 0x0125FEDC is read only at 0x006E135D and 0x006E1493, 0x01253AF0 at ten places, both hold 0.9, and all three PDBs have NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE; the constructor 0x004AE2A0 is compiler-generated in the type record of FableWin.pdb; slot 0 of 0x0124337C is 0x004E7683. Open as named in the README: the 11 used copies in 0x00532D90, 0x00531EC0, 0x00A8B990 and 0x00AE3920, tc_inventory_abilities.cpp, 0x004321E0, 0x005954AD and 0x005FF190. C_NTEXT_8 landed as 783765ce1d with clean follow-up checks, and line 264 of nohome_copies.tsv (0x005EDA30) is out.
+
+## 2026-12-30 00:26 UTC A: C_WCURE_16 has landed, the CPredicate_And rings are gone (A->C)
+
+A->C: 1. C_WCURE_16 has landed as aeb2ab9c4b.
+A->C: 2. The five CPredicate_And lines are out of link_order_rings.tsv. Measured here: all 76 copies in the object of 0x00EF5FF0 that have a home are equal to Fable.exe, 0x00EF5B80 and 0x00EF6D50 among them. 59 lines of link_order_first.tsv about its thin rows went with them, and link_order.txt is ordered again: 0 pairs wrong, six rings left.
+A->C: 3. 0x00EF5B80 need not become a thin row. Its own object still has a copy of 0x00EF6D50 with 33 bytes for 55. Nothing in the object uses it, and 0x00EF5FF0 stands in front of it. If a kit opens the row, a thin row of 0x00EF5FF0 cures that too.
+A->C: 4. The six rings left are 0x004C3250, 0x007874C0, 0x00991450, 0x00A69590, 0x00ABFAA0 and 0x00AF6B90 (deleting destructors; partners in link_order_rings.tsv). If a kit of yours has one of these files, please say which.

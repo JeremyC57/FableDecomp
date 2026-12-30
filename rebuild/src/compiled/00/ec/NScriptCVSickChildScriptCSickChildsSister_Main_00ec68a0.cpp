@@ -3,6 +3,8 @@
 // Inline-budget: Forced original Timer equality/assignment preserve native expansions; plain comparison rejects the far site (measured score20157). Donor common latch ownership restores all layout without budget flags.
 // Leaf: ?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
 // Retail: 0x00EC68A0, 5962 bytes, thiscall.
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CPREDICATEBASE_ORIGINAL_MEMBERS
 #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS
@@ -25,8 +27,7 @@
 #include "engine/CWideScreenMagicPauseEntities.h"
 #include "engine/TRetVoid.h"
 #include "engine/CIsThingAlive.h"
-enum EScriptAIPriority { SCRIPT_AI_PRIORITY_LOWEST=0, SCRIPT_AI_PRIORITY_LOW=1, SCRIPT_AI_PRIORITY_MEDIUM=2, SCRIPT_AI_PRIORITY_HIGH=3, SCRIPT_AI_PRIORITY_HIGHEST=4 };
-enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GROUP_SELECT_RANDOM_NO_REPEAT=2, GROUP_SELECT_SEQUENTIAL=3, GROUP_SELECT_FIRST_ONLY=4 };
+#include "engine/ETextGroupSelectionMethod.h"
 #include "engine/EHeroAbility.h"
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_GETSTRING
@@ -34,26 +35,50 @@ enum ETextGroupSelectionMethod { GROUP_SELECT_NONE=0, GROUP_SELECT_RANDOM=1, GRO
 #include "engine/CTimer.h"
 #include "engine/fable_script_def_global.h"
 #include "engine/fable_script_text.h"
+inline CScriptThing::~CScriptThing() { }   // 0x004AA840
 enum ECrime { CRIME_NONE=0, CRIME_WEAPON_OUT=1, CRIME_TRESPASS=2, CRIME_VANDALISM=3, CRIME_LOCKPICKING=4, CRIME_PICK_POCKETS=5, CRIME_THEFT=6, CRIME_ASSAULT=7, CRIME_GBH=8, CRIME_MURDER=9, CRIME_LAST=10 };
-enum EOpinionPostDeedType { OPINION_POST_DEED_TYPE_NULL=0, OPINION_POST_DEED_TYPE_RECIPIENT=1, OPINION_POST_DEED_TYPE_WITNESSES=2, OPINION_POST_DEED_TYPE_VILLAGE=4, OPINION_POST_DEED_TYPE_GUARDS=16, OPINION_POST_DEED_TYPE_RECIPIENT_AND_WITNESSES=3, OPINION_POST_DEED_TYPE_ALL=7 };
-inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
 extern CGameScriptInterfaceBase* pDSTGame;
 inline bool CScriptThing::IsDead() const { return !IsAlive(); }
 inline CTimer::CTimer() { TimerIndex=pDSTGame->RegisterTimer(); }
 inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
 extern "C" int FABLE_CDECL rand();
 namespace NGlobalConsole { extern bool GDefaultToUsingPhysicsInCutsceneAnimations; }   // 0x01375748
-enum EScriptEntityMoveType { ENTITY_MOVE_WALK=0, ENTITY_MOVE_RUN=1, ENTITY_MOVE_SNEAK=2 };
 inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
 FABLE_FORCEINLINE bool CTimer::operator==(long seconds) const { return GetTime()==seconds; }
 FABLE_FORCEINLINE CTimer& CTimer::operator=(long seconds) { pDSTGame->SetTimer(TimerIndex, seconds); return *this; }
 bool FABLE_FASTCALL IsDistanceBetweenThingsUnder(const CScriptThing& thing_a, const CScriptThing& thing_b, float distance);   // 0x00CBE2FF
 float FABLE_FASTCALL GetDistanceBetweenThings(const CScriptThing& thing_a, const CScriptThing& thing_b);   // 0x00CBE512
 inline const C3DVector& CScriptThing::GetPos() const { if (PImp.IsNull()) return NullCoord; return PImp->GetPos(); }
-void NScript::CV_SickChildScript::CSickChildsSister::Main()
+inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+inline NScript::CIsThingAlive::~CIsThingAlive() { }
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used the handle before this Main; here this helper does.
+namespace {
+void UseScriptedThingHandle() { CScriptGameResourceObjectScriptedThingBase handle; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object other scripts used these classes before this function; here each helper does.
+namespace {
+void UseTimer() { CTimer object; }
+void UseScriptGameResourceObjectMovieBase() { CScriptGameResourceObjectMovieBase object; }
+void UseCharString() { CCharString object; }
+}
+// Fidelity: scaffolding, not retail. In Fable.exe's object an earlier script used the predicate before this one; here this helper does.
+namespace {
+void* MakePredicate(const CScriptThing& thing) { return new NScript::CIsThingAlive(thing); }
+}
+// Inline-budget: inline_depth(0) at the end of the predicate's block: Fable.exe calls ~CIsThingAlive there (0x00E241B0). In its object the destructor stood compiled since CTraderToEscort::Main 0x00E20600, too large to be expanded; in this small file it does not.
+inline void NScript::CV_SickChildScript::CSickChildsSister::Main()
 {
     TRetVoid _Fail_Val;
-    SetPredicate(CIsThingAlive(Me));
+    {
+        CIsThingAlive predicate(Me);
+        SetPredicate(predicate);
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+    }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
     Game.NewScriptFrame();
     if (IsActiveThreadTerminating()) return _Fail_Val.Return();
     CScriptGameResourceObjectScriptedThingBase seh_me;
@@ -297,4 +322,9 @@ void NScript::CV_SickChildScript::CSickChildsSister::Main()
             }
         }
     }
+}
+
+// Fidelity: scaffolding, not retail. Main is an inline function of its class (FableWin.pdb: a line of a header); this helper makes an object, so that the compiler writes the class table and Main.
+namespace {
+void* MakeEntity(const NScript::CV_SickChildScript::CSickChildsSister& other) { return new NScript::CV_SickChildScript::CSickChildsSister(other); }
 }
