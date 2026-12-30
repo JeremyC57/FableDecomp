@@ -21,7 +21,7 @@ RD=[l.split() for l in open('ahead/log/readers_count.txt').read().split('\n')[1:
 SW=[l.rstrip('\n').split('\t') for l in subprocess.run(['python3','-B','hdrclass.py','w/'+K],capture_output=True,text=True).stdout.split('\n') if l]
 tab='\n'.join('| %s | `%s` | `%s` | %s |'%(X(a),sh(b),sh(c),('descriptive: '+dn[a]) if a in dn else 'PDB') for a,b,c in sorted(own)); hd=open('base_head.txt').read()[:10]; six=open('w/6b.line').read().strip() if os.path.exists('w/6b.line') else 'NOT RUN'
 LKN=len({l.split('\t')[0] for l in open(I+'LOCAL_KEPT.tsv').read().split('\n')[1:] if l})
-R=f'''# {K}: 173 addresses get one name each
+R=f'''# {K}: 172 addresses get one name each
 
 Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0x00BED440 includes 0x00BECBA0, 0x00C6BE60 includes 0x00C6BDC0), {len(lk)} respelled tests, {len(RD)} shared headers with new text behind {len({s[1] for s in SW})} switches that are off by default, {len(NEW)} new headers. No own function changes a byte.
 
@@ -29,7 +29,10 @@ Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0
 
 - **OPEN WORK, {len(g2)} rows keep their old test, which holds its own copy of the function** (MODEL_TESTS.tsv, reason "own function unchanged, classes replaced"). These are not evidence and not counted as passed: a test on the row's object is still to be written. {XS(g2)}
 - **{len(n1)} rows change in names only** and keep the old test too (reason "names only"). {len(lk)} rows have a test that links their object, respelled with the names: {XS(lk)}.
-- **Four homes go from strong to pick-any and need account A's list** (HOME_CHANGE.tsv). Three are inline by a source: 0x00D701C0 `CHTG_FreedomFighter::Main` (FableWin.pdb: q_hangingtreegood.hpp 1348-1370), 0x00ED43D0 `CV_StatueMasterScript::GetAngleBasedOnTimeOfDay` (v_statuemaster.hpp 47-58) and 0x00C40F50 `sal_gainToLevel` (pick-any in three objects of the SDK's CODAApi.lib). 0x00C3D090 `CCodaContext::SetError` is inline by its use only: Fable.exe expands it in functions of several files (0x00C33100 0x00C3CEA0 0x00C3D970 0x00C3DA60 and others), whose landed objects have the copy pick-any; in the SDK's library it is a function of its own.
+- **Three homes go from strong to pick-any and need account A's list** (HOME_CHANGE.tsv), each inline by a source: 0x00D701C0 `CHTG_FreedomFighter::Main` (FableWin.pdb: q_hangingtreegood.hpp 1348-1370), 0x00ED43D0 `CV_StatueMasterScript::GetAngleBasedOnTimeOfDay` (v_statuemaster.hpp 47-58) and 0x00C40F50 `sal_gainToLevel` (pick-any in three objects of the SDK's CODAApi.lib). A helper in an unnamed namespace uses each, so that the compiler writes the body; it is scaffolding, not retail.
+- **0x00D701C0 has one more helper, `UseScriptedThingHandle`.** Measured without it: the compiler expands the destructor of the script handle in Main (it calls `~CCountedPointer` and `~CBaseObject`), Fable.exe calls the destructor 0x007E74D0, so the own function is not equal.
+- **0x00C3D090 keeps its own name and its strong kind as at HEAD**; only the global in it gets its one name `CODA_Error` (0x0143BB48). It is an ordinary function that Fable.exe expands behind its definition in its own .cpp; its rename waits for the rows of that file (LATER_ROWS.tsv).
+- **0x00CD3604 `_Rb_tree::_M_create_node` stands as an explicit specialisation in the row** (malloc and placement new, as HEAD's text): with STLport's body the object gets an unused copy of `allocator<_Rb_tree_node<..>>::allocate` (28 bytes) that differs from its home 0x00E9A270. This text has no such copy and no local class.
 - **{len(SEL)} rows go from strong to pick-any by their kind (template instances, implicit members)** and need no line: {XS(SEL)}.
 - **Two new headers**, because one class stood in three rows each and no header had it: engine/CWaterSeaGenerator.h (0x00B6D420 0x00BE9140 0x00BE9150; class and LoadSea from Ego_r.pdb and FableWin.pdb, its one member is descriptive) and libpk/CRACBuffer.h (0x00C4BFA0 0x00C4BFC0 0x00C4C030; descriptive, libpk has no PDB; layout of the landed 0x00C4C080 and 0x00C3BF30).
 - **One tracker move ends in a stand-in state, by the tracker's pattern:** 0x012B8DC0 has the compiler's own name `__GUID_00000001_0000_0010_8000_00aa00389b71` alone now (0x00C56EC0 named it `KSDATAFORMAT_SUBTYPE_PCM`). It is what `__uuidof` makes; six such names stand at HEAD in the same state.
@@ -37,7 +40,7 @@ Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0
 - **Two rows respell nothing** and are on the builder's `--model` list (model.tsv): 0x00BECBA0 (a switch goes out, so that it no longer writes a copy under a name that changes) and 0x00ED4420 (it expands the function of 0x00ED43D0 as an inline member, which takes the new name). leafeq.py proves their own functions unchanged.
 - **Inline control, 0x00CFF9A0:** one new forceinline, `clear()` of the map class that the row defines itself: Fable.exe calls `_Rb_tree::clear` 0x00CD3699 directly there. No new pragma in any row; 0x00CD3604 keeps HEAD's size mode for the whole file.
 - **Copies without a home: {len(NH)} in {len({q[0] for q in NH})} rows** (logs/COPY_NOHOME.tsv, with the addresses). Same bytes found in Fable.exe: {f['found']} (no proof of the name); not found: {f['not found']}; too short to search: {f['too short']}.
-- **Three copies have other bytes than a copy of the same name in another landed object.** `~CCompositeSurfaceInfo` in 0x00BEDB60 and 0x00BEE990: the 60 bytes stand in Fable.exe at 0x00AF6570 and 0x00BA7F40. `allocator<_Rb_tree_node<..>>::allocate` in 0x00CD3604 (28 bytes, size mode, unused, no home row): these bytes are not in Fable.exe, those of 0x00E9A270 are. HEAD's object did not have this copy. Tried: allocate as a forceinline (`FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27`) and the size-mode line after the headers: the same copy stays. The landed size-mode rows of `_M_create_node` write such a copy too (0x0042B5EC 0x005B200C). **This one needs a yes, or the row waits.**
+- **Two copies have other bytes than a copy of the same name in another landed object:** `~CCompositeSurfaceInfo` in 0x00BEDB60 and 0x00BEE990; the 60 bytes stand in Fable.exe at 0x00AF6570 and 0x00BA7F40.
 - **{len(DE)} names of DESCRIPTIVE.tsv.** {len(sdk)} are whole symbols of the GameCODA SDK's CODAApi.lib, {len(one)} rest on the binding of one landed caller ({XS(one)}), {len(bst)} are best evidence (libpk and the statics of unnamed namespaces have no PDB name; template instances follow from their users). None stands in one of the three PDBs (raw search).
 - **Section alignment:** as in Fable.exe for all rows but 0x00CD2D28, which is aligned to 16 at HEAD too while its address is not a multiple of 16.
 - **Class tables:** 17 of 19 objects with a class table are GATE2 OK; 0x00CFF9A0 and 0x00E7F7F0 keep HEAD's verdict, line for line. Six get better: 0x00AF4E10 0x00BEDB60 0x00BEE990 0x00D6B240 0x00D701C0 0x00D7F880.
@@ -84,7 +87,7 @@ Account C kit. {len(rows)} rows (and two thin rows whose text does not change: 0
 
 ## Landing
 
-- Queue subject: `land: 173 addresses with several names or a stand-in name have one name each now ({K})`
+- Queue subject: `land: 172 addresses with several names or a stand-in name have one name each now ({K})`
 - No used copy differs from its home (no USED_OK.txt), no unwind row without its `Unwind@` mark (17 run along).
 - No line of DIFFCOPY_OK.txt, so no pair for order_link.py.
 '''

@@ -199,3 +199,4 @@ whole('00c19610','''// PKCTRAllocator::FreeAndClear(PKCTRRedblackNode**) -- free
 ''')
 p=ST+src('00c26280'); t=text(p).replace('\r',''); assert t.count('FABLE_RETAIL_CSTREAMBUFFER_COVERS_ONE')==1; whole('00c26280',t.replace('FABLE_RETAIL_CSTREAMBUFFER_COVERS_ONE','FABLE_RETAIL_LIBPK_STREAM_BUFFER_COVERS'))      # the switch that C_NSOUND_3 landed
 exec(open('n7.py').read())
+exec(open('n8.py').read())
