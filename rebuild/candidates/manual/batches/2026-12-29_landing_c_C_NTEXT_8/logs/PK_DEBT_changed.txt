@@ -1,0 +1,16 @@
+004940ac no-home debt copy changed: ??$_Destroy@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@YAXPAVCEmbeddedHighlight@CSubtitleRenderer@@@Z
+004940ac no-home debt copy changed: ??_GCEmbeddedHighlight@CSubtitleRenderer@@QAEPAXI@Z
+004edcc2 no-home debt copy changed: ??4CPrizeScoreDef@@QAEAAV0@ABV0@@Z
+005066e0 no-home debt copy changed: ??$uninitialized_fill_n@PAVCPlayerPositionInfo@CWorldMap@@IV12@@std@@YAPAVCPlayerPositionInfo@CWorldMap@@PAV12@IABV12@@Z
+005066e0 no-home debt copy changed: ??0?$_Vector_base@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@IABV?$allocator@VCPlayerPositionInfo@CWorldMap@@@1@@Z
+005066e0 no-home debt copy changed: ??0?$_Vector_base@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@IABV?$allocator@VCRegion@@@1@@Z
+005066e0 no-home debt copy changed: ??0?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@I@Z
+0051d1e0 no-home debt copy changed: ??$uninitialized_fill_n@PAVCPlayerPositionInfo@CWorldMap@@IV12@@std@@YAPAVCPlayerPositionInfo@CWorldMap@@PAV12@IABV12@@Z
+0051d1e0 no-home debt copy changed: ??0?$_Vector_base@VCPlayerPositionInfo@CWorldMap@@V?$allocator@VCPlayerPositionInfo@CWorldMap@@@std@@@std@@QAE@IABV?$allocator@VCPlayerPositionInfo@CWorldMap@@@1@@Z
+0051d1e0 no-home debt copy changed: ??0?$_Vector_base@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@IABV?$allocator@VCRegion@@@1@@Z
+0051d1e0 no-home debt copy changed: ??0?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAE@I@Z
+0058301a no-home debt copy changed: ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+00594fdb no-home debt copy changed: ??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+00594fdb no-home debt copy changed: ??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+00625a20 no-home debt copy changed: ?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z
+00625a20 no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z

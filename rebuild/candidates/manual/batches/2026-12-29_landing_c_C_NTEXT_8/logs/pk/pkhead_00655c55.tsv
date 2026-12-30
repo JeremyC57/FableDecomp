@@ -1,0 +1,6 @@
+# leaf ??0?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAU?$pair@VCCharString@@J@std@@PAU12@V?$allocator@PAU?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@PAU?$pair@VCCharString@@J@std@@@1@PAPAU?$pair@VCCharString@@J@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAU?$pair@VCCharString@@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@IU?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@J@std@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator_base@U?$pair@VCCharString@@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator@U?$pair@VCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ

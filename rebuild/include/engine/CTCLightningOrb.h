@@ -22,7 +22,9 @@ class CThing;
 class CTCLightningOrb : public CTCBase {
 public:
     CTCLightningOrb(CThing&);                                            // ??0CTCLightningOrb@@QAE@AAVCThing@@@Z
+#ifndef FABLE_RETAIL_CTCLIGHTNINGORB_IMPLICIT_DTOR   // Opt-in (row 0x004DCEDD): the destructor is left to the compiler. Fable.exe does not store the class table in it.
     virtual ~CTCLightningOrb();
+#endif
     virtual void OnInitialActivate();                                    //  6 0x007F23D0
     virtual bool HasFrameUpdate() const;                                 //  8 0x004DB540
     virtual void FrameUpdate();                                          //  9 0x007F24E0
@@ -41,8 +43,8 @@ public:
     long                                        NumFramesForSplineTraversal;   // +0x28
     CCountedPointer<NBBBMaths::CLinearSpline>   PSpline;                 // +0x2c
 };
-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PTarget) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PDef) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CTCLightningOrb, PSpline) == 0x2c);
-FABLE_STATIC_ASSERT(sizeof(CTCLightningOrb) == 0x34);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CTCLightningOrb, PTarget) == 0x14);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CTCLightningOrb, PDef) == 0x1c);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CTCLightningOrb, PSpline) == 0x2c);
+FABLE_STATIC_ASSERT_AT(47, sizeof(CTCLightningOrb) == 0x34);
 #endif

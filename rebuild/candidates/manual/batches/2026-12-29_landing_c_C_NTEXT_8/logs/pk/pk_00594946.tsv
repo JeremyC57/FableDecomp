@@ -1,0 +1,14 @@
+# leaf ??$__linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0U10@VCContextSensitivePriorityCompare@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	005930f3	a,b	pickany	26	26	y	y	??1?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@XZ
+EQ	EQ	0059308a	a,a2,b	pickany	58	58	y	y	??4?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	00592dfb	a,b,c	pickany	26	26	y	y	??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABU01@@Z
+EQ	EQ	005930c4	a,b	pickany	47	47	y	y	??$__copy_backward@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$copy_backward@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@PAU12@@std@@YAPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@00@Z

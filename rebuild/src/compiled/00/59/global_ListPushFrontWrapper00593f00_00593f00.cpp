@@ -1,6 +1,13 @@
-#include "fable_compiler.h"
-#pragma optimize("s",on)
-struct ListIterator_00593f00{unsigned long node;FABLE_FORCEINLINE ListIterator_00593f00(const ListIterator_00593f00& other):node(other.node){}};class ListWrapper_00593f00{public:ListIterator_00593f00 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00593f00 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00593f00(unsigned long value);};
-#pragma optimize("y",off)
-void ListWrapper_00593f00::ListPushFrontWrapper_00593f00(unsigned long value){InsertBefore(&value,first,value);}
-#pragma optimize("y",on)
+// std::list<std::pair<CCharString, CCharString>>::push_back(const value_type& __x) -- STLport 4.6 stl/_list.h: `{ insert(end(), __x); }`, the insert out of line
+// Leaf: ?push_back@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V1@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00593F00, 26 bytes, thiscall, `ret 4`; size-optimised unit that keeps the frame pointer.
+// Callee: list<std::pair<CCharString, CCharString>>::insert(iterator, const value_type&) 0x00593ADE (landed).
+// Form: as row 0x00493D16 (the same template function), shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+typedef std::pair<CCharString, CCharString> CStringPair;
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+namespace std { template <> list<CStringPair >::iterator list<CStringPair >::insert(iterator position, CStringPair const& value); }   // declared only
+template void std::list<CStringPair >::push_back(CStringPair const&);

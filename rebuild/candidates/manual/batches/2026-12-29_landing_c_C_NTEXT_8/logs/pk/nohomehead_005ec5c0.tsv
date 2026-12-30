@@ -1,0 +1,8 @@
+??0random_access_iterator_tag@@QAE@XZ
+?GetRefCount@CEnginePrimitiveHandle@@QBEJXZ
+?Reset@CEnginePrimitiveHandle@@QAEXXZ
+?_Destroy@CHandleVector@@SAXPAVCEnginePrimitiveHandle@@0@Z
+?begin@CHandleVector@@QAEPAVCEnginePrimitiveHandle@@XZ
+?clear@CHandleVector@@QAEXXZ
+?end@CHandleVector@@QAEPAVCEnginePrimitiveHandle@@XZ
+?erase@CHandleVector@@QAEPAVCEnginePrimitiveHandle@@PAV2@0@Z

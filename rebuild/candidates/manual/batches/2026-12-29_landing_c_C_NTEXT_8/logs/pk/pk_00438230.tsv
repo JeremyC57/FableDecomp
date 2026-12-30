@@ -1,0 +1,12 @@
+# leaf ?ClearGui@CPlayerGui@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetAsDrawing@CDrawBase@NPlayerGui@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawHealth@NPlayerGui@@@@QBEPAVCDrawHealth@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawStamina@NPlayerGui@@@@QBEPAVCDrawStamina@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawQuickAccessIcons@NPlayerGui@@@@QBEPAVCDrawQuickAccessIcons@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawAbilityButtons@NPlayerGui@@@@QBEPAVCDrawAbilityButtons@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCDrawMeleeActionButtonEffects@NPlayerGui@@@@QBEPAVCDrawMeleeActionButtonEffects@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@QAEPAPAVCDrawBase@NPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$mem_fun_t@XVCDrawBase@NPlayerGui@@@std@@QAE@P8CDrawBase@NPlayerGui@@AEXXZ@Z
+EQ	EQ	0043e420	a,b,c	pickany	4	4	y	y	??_9@$BA@AE
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$mem_fun@XVCDrawBase@NPlayerGui@@@std@@YA?AV?$mem_fun_t@XVCDrawBase@NPlayerGui@@@0@P8CDrawBase@NPlayerGui@@AEXXZ@Z

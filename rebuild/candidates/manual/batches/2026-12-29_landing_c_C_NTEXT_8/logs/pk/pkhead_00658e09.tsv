@@ -1,0 +1,7 @@
+# leaf ?IsThereACratePutDownTask@CTCVillage_Retail@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@?$CRetailList@UCCountedPointer_CrateTask@@@@QBEAAUCCountedPointer_CrateTask@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@?$CRetailList@UCCountedPointer_CrateTask@@@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9iterator@?$CRetailList@UCCountedPointer_CrateTask@@@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@UCCountedPointer_CrateTask@@@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CRetailList@UCCountedPointer_CrateTask@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@UCCountedPointer_CrateTask@@@@QAE?AUiterator@1@XZ

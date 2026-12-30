@@ -1,0 +1,7 @@
+selection	2	2	same
+size	26	26	same
+value	0	0	same
+bytes	00ad216fbcab756fede35d9e10505c673fd387f9	00ad216fbcab756fede35d9e10505c673fd387f9	same
+relocs	1	1	same
+  reloc	+12	type 20	?insert@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@2@U32@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z
+IDENTICAL

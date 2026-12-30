@@ -1,136 +1,39 @@
-// Behaviour test for 0052b5e0: a copy of the source's model and logic with its out-of-line callees stubbed.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-static int g_fail = 0;
-static void Check(bool ok, int line)
+// Behaviour test of 0x0052B5E0, run on the object of the row: every script record goes over with its name, its own copy of the saved data, the size and the flag; the end comes back
+#define ROW "0052b5e0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (!ok) {
-        g_fail = 1;
-        std::printf("check failed at line %d\n", line);
-    }
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-#define CHECK(c) Check((c) ? true : false, __LINE__)
-
-#include <new>
-static int g_strCopies = 0, g_strAssigns = 0, g_strDtors = 0, g_vecAssigns = 0, g_vecFrees = 0;
-class CCharString {
-public:
-    int PData;
-    CCharString(int v) : PData(v) { }
-    CCharString(const CCharString& other) : PData(other.PData) { ++g_strCopies; }
-    ~CCharString() { ++g_strDtors; }
-    const CCharString& operator=(const CCharString& other) { PData = other.PData; ++g_strAssigns; return *this; }   // stub for 0x0099EFB0
-};
-struct __true_type { __true_type() { } };
-struct __false_type { __false_type() { } };
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-template <class T> class CArray {                // retail CArray<T>: an STLport vector (start, finish, end of storage)
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    CArray(const T* data, unsigned int n) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { Assign(data, n); }
-    CArray(const CArray& x) : _M_start(0), _M_finish(0), _M_end_of_storage(0)
-    {
-        Assign(x._M_start, (unsigned int)(x._M_finish - x._M_start));
-    }
-    ~CArray() { if (_M_start != 0) { std::free(_M_start); ++g_vecFrees; } }
-    CArray& operator=(const CArray& x)           // stub for 0x005295B0
-    {
-        ++g_vecAssigns;
-        if (this != &x) {
-            if (_M_start != 0) std::free(_M_start);
-            _M_start = _M_finish = _M_end_of_storage = 0;
-            Assign(x._M_start, (unsigned int)(x._M_finish - x._M_start));
-        }
-        return *this;
-    }
-    void Assign(const T* data, unsigned int n)
-    {
-        if (n != 0) {
-            _M_start = (T*)std::malloc(n * sizeof(T));
-            std::memcpy(_M_start, data, n * sizeof(T));
-        }
-        _M_finish = _M_end_of_storage = _M_start + n;
-    }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-};
-struct CEntityScriptInfo {                       // NThingManager::CEntityRuntimePersistence::CEntityScriptInfo
-    CCharString           Script;
-    CArray<unsigned char> SaveData;
-    long                  UncompressedSize;
-    bool                  Valid;
-    CEntityScriptInfo(int id, const unsigned char* data, unsigned int n)
-        : Script(id), SaveData(data, n), UncompressedSize(id * 100), Valid((id & 1) != 0) { }
-};
-static const unsigned char g_bytes[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
-static CEntityScriptInfo* MakeRange(int n, int base)   // n records in raw storage, ids base..base+n-1
-{
-    CEntityScriptInfo* p = (CEntityScriptInfo*)std::malloc(n * sizeof(CEntityScriptInfo));
-    for (int i = 0; i < n; ++i)
-        new (p + i) CEntityScriptInfo(base + i, g_bytes, (unsigned int)(i + 1));
-    return p;
-}
-static bool SameRecord(const CEntityScriptInfo& a, const CEntityScriptInfo& b)
-{
-    return a.Script.PData == b.Script.PData && a.SaveData.size() == b.SaveData.size() &&
-           (a.SaveData.size() == 0 || std::memcmp(a.SaveData._M_start, b.SaveData._M_start, a.SaveData.size()) == 0) &&
-           a.SaveData._M_start != b.SaveData._M_start && a.UncompressedSize == b.UncompressedSize && a.Valid == b.Valid;
-}
-static void DestroyRange(CEntityScriptInfo* p, int n)
-{
-    for (int i = 0; i < n; ++i)
-        p[i].~CEntityScriptInfo();
-    std::free(p);
-}
-static void ResetCounters() { g_strCopies = g_strAssigns = g_strDtors = g_vecAssigns = g_vecFrees = 0; }
-
-template <class _RandomAccessIter, class _OutputIter, class _Distance>
-_OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last,
-                   _OutputIter __result, const random_access_iterator_tag&, _Distance*)
-{
-    for (_Distance __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
-}
-static void RunTest()
-{
-    CEntityScriptInfo* src = MakeRange(3, 10);
-    CEntityScriptInfo* dst = MakeRange(4, 50);
-    ResetCounters();
-    CEntityScriptInfo* end = __copy<const CEntityScriptInfo*, CEntityScriptInfo*, int>(src, src + 3, dst, random_access_iterator_tag(), (int*)0);
-    CHECK(end == dst + 3);
-    CHECK(SameRecord(src[0], dst[0]) && SameRecord(src[1], dst[1]) && SameRecord(src[2], dst[2]));
-    CHECK(dst[3].Script.PData == 53);                 // untouched past the copied count
-    CHECK(g_strAssigns == 3 && g_vecAssigns == 3 && g_strCopies == 0);
-    // overlapping forward copy (the erase use): shift records 1..3 down to 0..2
-    ResetCounters();
-    end = __copy<const CEntityScriptInfo*, CEntityScriptInfo*, int>(dst + 1, dst + 4, dst, random_access_iterator_tag(), (int*)0);
-    CHECK(end == dst + 3 && dst[0].Script.PData == 11 && dst[1].Script.PData == 12 && dst[2].Script.PData == 53);
-    // empty range
-    ResetCounters();
-    end = __copy<const CEntityScriptInfo*, CEntityScriptInfo*, int>(src, src, dst, random_access_iterator_tag(), (int*)0);
-    CHECK(end == dst && g_strAssigns == 0);
-    DestroyRange(src, 3);
-    DestroyRange(dst, 4);
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+namespace NThingManager { class CEntityRuntimePersistence; }
+namespace std { struct random_access_iterator_tag; }
+class CCharString;
+namespace NThingManager { class CEntityRuntimePersistence { public: class CEntityScriptInfo;  friend int __cdecl ::main(); }; }
+class CCharString { public: CCharString const & operator=(CCharString const & a0);  friend int __cdecl ::main(); };
+namespace std { template <class A0, class A1, class A2> NThingManager::CEntityRuntimePersistence::CEntityScriptInfo * __fastcall __copy(NThingManager::CEntityRuntimePersistence::CEntityScriptInfo const * a0, NThingManager::CEntityRuntimePersistence::CEntityScriptInfo const * a1, NThingManager::CEntityRuntimePersistence::CEntityScriptInfo * a2, std::random_access_iterator_tag const & a3, int * a4); }
+CCharString const & CCharString::operator=(CCharString const & a0) { Did('=', (long)this, (long)&a0); *(long*)this = *(const long*)&a0; return *this; }
 int main()
 {
-    RunTest();
-    if (g_fail) {
-        std::printf("0052b5e0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("0052b5e0_TEST PASS\n");
+    typedef NThingManager::CEntityRuntimePersistence::CEntityScriptInfo E; const std::random_access_iterator_tag& tag = *(std::random_access_iterator_tag*)0; long to[2][6]; char data[4] = { 1, 2, 3, 4 }; memset(to, 0, sizeof to); to[0][5] = to[1][5] = 0x55555555;
+    long from[2][6] = { { 11, (long)data, (long)data + 3, (long)data + 4, 77, 0x01 }, { 12, 0, 0, 0, 78, 0x00 } };
+    CHECK(((void*)std::__copy<const E*, E*, int>((const E*)from, (const E*)from, (E*)to, tag, 0) == to)); END;
+    CHECK(((void*)std::__copy<const E*, E*, int>((const E*)from, (const E*)(from + 2), (E*)to, tag, 0) == to + 2)); WAS '=', (long)to[0], (long)from[0]); WAS '=', (long)to[1], (long)from[1]); END;
+    CHECK(to[0][0] == 11 && to[0][2] - to[0][1] == 3 && to[0][1] != (long)data && !memcmp((void*)to[0][1], data, 3) && to[0][4] == 77 && to[0][5] == 0x55555501); CHECK(to[1][0] == 12 && to[1][1] == to[1][2] && to[1][4] == 78 && to[1][5] == 0x55555500);
+    if (g_bad) { printf("0052b5e0 FAIL\n"); return 1; }
+    printf("0052b5e0_TEST PASS\n");
     return 0;
 }

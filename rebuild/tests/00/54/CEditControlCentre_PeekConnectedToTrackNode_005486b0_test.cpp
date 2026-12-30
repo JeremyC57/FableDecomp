@@ -1,51 +1,30 @@
+// Behaviour test of 0x005486B0, run on the object of the row: the value of the new profile while new values are in use, else the present one
+#define ROW "005486b0"
 #include <stdio.h>
-
-class CEditControlCentre { public:
-    char pad0[0xC];
-    unsigned char connectedFlag;
-    char pad1[0x48 - 0xC - 1];
-    void* trackNodeA;
-    char pad2[0x104 - 0x48 - 4];
-    void* trackNodeB;
-};
-
-void* __fastcall CEditControlCentre_PeekConnectedToTrackNode(CEditControlCentre* self)
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (self->connectedFlag)
-        return self->trackNodeB;
-    return self->trackNodeA;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-static void* callit(CEditControlCentre* obj)
-{
-    void* r;
-    void* fn = (void*)&CEditControlCentre_PeekConnectedToTrackNode;
-    __asm {
-        mov ecx, obj
-        call fn
-        mov r, eax
-    }
-    return r;
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CUserProfileManager;
+class CUserProfileManager { public: unsigned long GetResolution() const;  friend int __cdecl ::main(); };
 int main()
 {
-    CEditControlCentre a;
-    int nodeA = 111;
-    int nodeB = 222;
-    a.trackNodeA = &nodeA;
-    a.trackNodeB = &nodeB;
-
-    a.connectedFlag = 0;
-    void* r0 = callit(&a);
-
-    a.connectedFlag = 1;
-    void* r1 = callit(&a);
-
-    if (r0 == &nodeA && r1 == &nodeB) {
-        printf("OK_0x005486b0\n");
-        return 0;
-    }
-    printf("BAD r0=%p r1=%p\n", r0, r1);
-    return 1;
+    static long m[0x140 / 4]; char* b = (char*)m; const CUserProfileManager* p = (CUserProfileManager*)m; W(m, 72) = 0x12345; W(m, 260) = 0x54321; CHECK(p->GetResolution() == 0x12345); b[0x0c] = 1; CHECK(p->GetResolution() == 0x54321);
+    if (g_bad) { printf("005486b0 FAIL\n"); return 1; }
+    printf("OK_0x005486b0\n");
+    return 0;
 }

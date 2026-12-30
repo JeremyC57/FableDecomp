@@ -12,7 +12,7 @@
 // Layout: retail LSocket (0x9C bytes) as the landed LSocket rows: LocalAddress +0x1c, Socket +0x38,
 //   SocketInterfaceInformation +0x4c, ListeningSocket +0x5c, ConnectionMode +0x60.
 // Shape: the report string is inlined at the first two sites and called out of line at the third (VC7.1's inline
-//   budget: modelled as a __forceinline constructor plus the out-of-line allocator overload); the first two reports
+//   budget: modelled as a __forceinline constructor at the first two, std::string at the third; with std::string at all three the function has 347 bytes); the first two reports
 //   tail-merge; each return keeps its own cookie-check epilogue.
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);                                // 0x00BFEA0E
@@ -23,8 +23,9 @@ extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();               
 extern "C" unsigned int __cdecl strlen(const char* text);
 #pragma intrinsic(strlen)
 
+#define FABLE_RETAIL_STLP_STRING_CSTR_CTOR_DECL_ONLY   // basic_string<char>(const char*, const allocator&) 0x00568440
 #include "stlport/fable_string.h"
-struct CNetErrorString {                           // STLport basic_string<char> (12 bytes), built from a literal
+struct CNetErrorString {                           // STLport basic_string<char> (12 bytes), built from a literal; the two expanded sites
     char* m_start;
     char* m_finish;
     char* m_endOfStorage;
@@ -41,7 +42,6 @@ struct CNetErrorString {                           // STLport basic_string<char>
         m_finish = CopyTrivial(text, text + n, m_start);
         *m_finish = 0;
     }
-    CNetErrorString(const char* text, const std::allocator<char>& a);   // 0x00568440
     FABLE_FORCEINLINE ~CNetErrorString()
     {
         if (m_start)
@@ -49,57 +49,10 @@ struct CNetErrorString {                           // STLport basic_string<char>
     }
 };
 
-struct sockaddr_in {                               // winsock sockaddr_in, 16 bytes
-    short          sin_family;
-    unsigned short sin_port;
-    unsigned long  sin_addr;
-    char           sin_zero[8];
-};
-
-struct CCharVector {                               // STLport vector<char>, 12 bytes in retail
-    char* _M_start;
-    char* _M_finish;
-    char* _M_end_of_storage;
-};
-
-namespace LHNetworkLib {
-enum LSOCKET_PROTOCOL { };                          // engine/LHNetworkTypes.h (the values are not needed here)
-enum LSOCKET_FLAGS { };
-
-struct LAddress {                                  // Ego_r.pdb names; retail 0x1C bytes (12-byte STLport string)
-    std::string    ServerName;                   // +0x00
-    unsigned long  ServerIP;                       // +0x0C
-    unsigned short ServerPort;                     // +0x10
-    LSOCKET_PROTOCOL TransportProtocol;            // +0x14
-    LSOCKET_FLAGS  TransportFlags;                 // +0x18
-};
-
-class LSocketServer;
-
-class LSocket {                                    // retail 0x9C bytes (Ego_r.pdb 196 with its larger LAddress/vector)
-public:
-    LAddress       RemoteAddress;                  // +0x00
-    LAddress       LocalAddress;                   // +0x1C
-    unsigned int   Socket;                         // +0x38
-    sockaddr_in    SocketInformation;              // +0x3C
-    sockaddr_in    SocketInterfaceInformation;     // +0x4C
-    bool           ListeningSocket;                // +0x5C
-    LSOCKET_PROTOCOL ConnectionMode;               // +0x60
-    CCharVector    SendOutputQueue;                // +0x64
-    CCharVector    InternalPacketBuffer;           // +0x70
-    bool           NoListeningBinding;             // +0x7C
-    LSocketServer* ServerObject;                   // +0x80
-    bool           ActivityPending;                // +0x84
-    unsigned long  NrTotalDataSent;                // +0x88
-    unsigned long  NrTotalDataReceived;            // +0x8C
-    unsigned long  NrLastDataSent;                 // +0x90
-    unsigned long  NrLastDataReceived;             // +0x94
-    void*          _DEBUGFP;                       // +0x98
-    static bool __fastcall ResolveHost(LAddress& address, unsigned long& ip);   // 0x008F86F0
-    bool Listen(LAddress& address);
-};
-
-} // namespace LHNetworkLib
+#define FABLE_RETAIL_LSOCKET_RECEIVE
+#define FABLE_RETAIL_LSOCKET_LISTEN_DECL
+#include "stlport/fable_containers.h"
+#include "engine/LSocket.h"
 
 extern "C" __declspec(dllimport) unsigned short __stdcall htons(unsigned short value);                       // WSOCK32 #9
 extern "C" __declspec(dllimport) unsigned int __stdcall socket(int af, int type, int protocol);              // WSOCK32 #23
@@ -120,8 +73,8 @@ bool LHNetworkLib::LSocket::Listen(LAddress& address)
     sockaddr_in information;
     information.sin_port = 0;
     information.sin_family = 2;
-    ResolveHost(address, information.sin_addr);
-    if (information.sin_addr != 0xffffffff)
+    ResolveHost(address, information.sin_addr.S_un.S_addr);
+    if (information.sin_addr.S_un.S_addr != 0xffffffff)
         information.sin_port = htons(address.ServerPort);
     SocketInterfaceInformation = information;
     LocalAddress = address;
@@ -132,7 +85,7 @@ bool LHNetworkLib::LSocket::Listen(LAddress& address)
         return false;
     }
     if (listen(Socket, 0x7fffffff) != 0) {
-        CNetErrorString error("Winsock Error: ", std::allocator<char>());
+        std::string error("Winsock Error: ", std::allocator<char>());
         char number[50];
         _itoa(WSAGetLastError(), number, 10);
         return false;

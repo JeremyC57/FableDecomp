@@ -1,5 +1,5 @@
-#pragma optimize("s",on)
-// CTCVillage::SetCropTaskAsAcceptedByThing(CVillageTaskPickCrops*, CThing*)
+// Leaf: ?SetCropTaskAsAcceptedByThing@CTCVillage@@QAE_NAAVCVillageTaskPickCrops@@ABVCThing@@@Z
+// CTCVillage::SetCropTaskAsAcceptedByThing(CVillageTaskPickCrops& task, const CThing& thing)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00658561, oracle length 37 bytes.
 // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
 //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
@@ -10,27 +10,24 @@
 //
 // Lane feedback: byte-exact only under #pragma optimize("s",on) (shared epilogue, pass-through push);
 // the lander sweep finds it. MATCH["s"].
-class CThing;
+#define FABLE_RETAIL_CROP_TASK_UPDATE_PASS24
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CVILLAGETASKPICKCROPS
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CTCBase.h"
+#include "engine/CThingObject.h"
+#include "engine/CVillageTaskPickCrops.h"
+#include "engine/CTCVillage.h"
+#pragma optimize("s",on)
 
-// Vtable-shaped view of the crop task; only slots 4 and 8 are called here.
-struct CVillageTaskVirtuals {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual bool IsAvailable();                   // slot 4 (+0x10)
-    virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void SetAcceptedBy(CThing* thing);    // slot 8 (+0x20)
-};
-
-struct CTCVillage_Methods {
-    bool SetCropTaskAsAcceptedByThing(CVillageTaskVirtuals* task, CThing* thing);
-};
-
-bool CTCVillage_Methods::SetCropTaskAsAcceptedByThing(CVillageTaskVirtuals* task, CThing* thing)
+bool CTCVillage::SetCropTaskAsAcceptedByThing(CVillageTaskPickCrops& task, const CThing& thing)
 {
-    // Retail passes `thing` straight through (`push dword ptr [esp+0Ch]`) and shares one
-    // epilogue between the true/false arms: the size-optimised layout, selected by the
-    // lander's #pragma optimize("s",on) sweep. Under plain /O2 the epilogue is duplicated.
-    if (task->IsAvailable()) {
-        task->SetAcceptedBy(thing);
+    if (task.IsTaskAvailable()) {
+        task.AssignCreatureToTask(thing);
         return true;
     }
     return false;

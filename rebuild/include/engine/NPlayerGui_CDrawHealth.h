@@ -14,6 +14,10 @@ public:
     // Original GUI helper at 00644644 forwards Effects to CDrawBase, matching the FableWin member call.
     void ClearEffects() { CDrawBase::ClearEffects(Effects); }
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CLEAREFFECTS_DECL
+    // Opt-in (row 0x00438230 CPlayerGui::ClearGui): ?ClearEffects@CDrawHealth@NPlayerGui@@QAEXXZ, in all three PDBs. Declaration only.
+    void ClearEffects();                                                 // 0x00644644
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWHEALTH_HP21_DECLS
     // HP21 opt-in (2026-11-30, RHP15-6; for 0x0043B570's `new CDrawHealth(gui, illustrators)`): Ego_r.pdb / FableWin.pdb
     // ??0CDrawHealth@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z

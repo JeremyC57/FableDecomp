@@ -1,0 +1,9 @@
+005fa461.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+005fa461.obj ??_7CTCInventoryAbilities@@6BCBase@NHeroInformationScreens@@@ retail 01256ac0 slots 4 OK notes 0
+  BOUND 01256ac0 from the landed bindings; stored by the instruction at 005f3c06, 005f3d07
+  BASE CBase@NHeroInformationScreens@@ at offset 304 by the type descriptor
+005fa461.obj ??_7CTCInventoryAbilities@@6BCTCInventoryBase@NInventory@@@ retail 01256ad4 slots 86 OK notes 0
+  BOUND 01256ad4 from the landed bindings; stored by the instruction at 005f3c00, 005f3d01
+  BASE CTCInventoryBase@NInventory@@ at offset 0 by the type descriptor
+  0 OK 005fa461 ??_ECTCInventoryAbilities@@UAEPAXI@Z ??_G by name
+GATE2 OK

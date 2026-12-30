@@ -10,76 +10,10 @@
 //   pointer/size are zero-stored from one register, then _M_initialize_map(0) (the map pointer is STLport's
 //   _STLP_alloc_proxy over the empty map allocator: a plain pointer schedules the `push 0` one store early); the body is
 //   `RecentPositions.resize(30, C2DVector(0.0f, 0.0f))`, whose 8-byte temporary is stored with immediates after the pushes.
-class C2DVector {                                       // 8 bytes
-public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) {}
-    C2DVector(const C2DVector& v) : X(v.X), Y(v.Y) {}
-};
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() {}
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc> class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
-};
-
-template <class _Tp> struct _Nonconst_traits { typedef _Tp& reference; typedef _Tp* pointer; };
-
-template <class _Tp> struct _Deque_iterator_base {      // 16 bytes
-    typedef _Tp** _Map_pointer;
-    _Tp*         _M_cur;                                // +0x00
-    _Tp*         _M_first;                              // +0x04
-    _Tp*         _M_last;                               // +0x08
-    _Map_pointer _M_node;                               // +0x0C
-    _Deque_iterator_base() : _M_cur(0), _M_first(0), _M_last(0), _M_node(0) {}
-};
-
-template <class _Tp, class _Traits> struct _Deque_iterator : public _Deque_iterator_base<_Tp> {
-    _Deque_iterator() {}
-};
-
-template <class _Tp, class _Alloc> class _Deque_base {
-public:
-    typedef _Tp value_type;
-    typedef _Alloc allocator_type;
-    typedef _Deque_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
-
-    _Deque_base(const allocator_type&, unsigned int __num_elements)
-        : _M_start(), _M_finish(), _M_map(allocator<_Tp*>(), 0), _M_map_size(0)
-    {
-        _M_initialize_map(__num_elements);
-    }
-    void _M_initialize_map(unsigned int __num_elements);   // 0x00A0E310
-
-    iterator     _M_start;                              // +0x00
-    iterator     _M_finish;                             // +0x10
-    _STLP_alloc_proxy<value_type**, value_type*, allocator<value_type*> > _M_map;   // +0x20
-    unsigned int _M_map_size;                           // +0x24
-};
-
-template <class _Tp, class _Alloc = allocator<_Tp> > class deque : public _Deque_base<_Tp, _Alloc> {
-public:
-    typedef _Tp value_type;
-    typedef _Alloc allocator_type;
-    typedef unsigned int size_type;
-
-    explicit deque(const allocator_type& __a = allocator_type()) : _Deque_base<_Tp, _Alloc>(__a, 0) {}
-    void resize(size_type __new_size, const value_type& __x);   // 0x00A0FC80
-};
-}
-
-class CJoystickPositionTracker {
-public:
-    std::deque<C2DVector> RecentPositions;             // +0x00
-    CJoystickPositionTracker();
-};
-
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_DEQUE_RESIZE_DECL
+#define FABLE_RETAIL_CJOYSTICKPOSITIONTRACKER_DEQUE_MEMBER
+#include "engine/CJoystickPositionTracker.h"
 CJoystickPositionTracker::CJoystickPositionTracker()
 {
     RecentPositions.resize(30, C2DVector(0.0f, 0.0f));

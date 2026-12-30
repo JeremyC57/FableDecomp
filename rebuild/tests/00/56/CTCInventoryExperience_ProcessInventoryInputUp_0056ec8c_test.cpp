@@ -1,90 +1,39 @@
-// Behaviour test for 0x0056EC8C CTCInventoryExperience::ProcessInventoryInputUp: the method comes from the source object.
-#include <cstdio>
-#include <stddef.h>
-static int g_baseUp = 0, g_baseDown = 0, g_refresh = 0, g_v29 = 0; static long g_pos = -9, g_max = -9;
-static struct SLongVector* g_items = 0;
-struct SLongVector {
-    long* _M_start;
-    long* _M_finish;
-    long* _M_end_of_storage;
-};
-
-namespace NInventory {
-
-class CTCInventoryBase {
-public:
-    virtual void v00() {}
-    virtual void v01() {}
-    virtual void v02() {}
-    virtual void v03() {}
-    virtual void v04() {}
-    virtual void v05() {}
-    virtual void v06() {}
-    virtual void v07() {}
-    virtual void v08() {}
-    virtual void v09() {}
-    virtual void v10() {}
-    virtual void v11() {}
-    virtual void v12() {}
-    virtual void v13() {}
-    virtual void v14() {}
-    virtual void v15() {}
-    virtual void v16() {}
-    virtual void v17() {}
-    virtual void v18() {}
-    virtual void v19() {}
-    virtual void v20() {}
-    virtual void v21() {}
-    virtual void v22() {}
-    virtual void v23() {}
-    virtual void v24() {}
-    virtual void v25() {}
-    virtual void v26() {}
-    virtual void v27() {}
-    virtual void v28() {}
-    virtual void vfunc_29() { ++g_v29; }                    // slot 29 (+0x74)
-    virtual void v30() {}
-    virtual void v31() {}
-    virtual void v32() {}
-    virtual void v33() {}
-    virtual void v34() {}
-    virtual void v35() {}
-    virtual void v36() {}
-    virtual void v37() {}
-    virtual void ProcessInventoryInputUp() { ++g_baseUp; }           // slot 38 (0x005BDD8C)
-    virtual void ProcessInventoryInputDown() { ++g_baseDown; }         // slot 39 (0x005BDDB8)
-    void UpdateIndicatorSlider(SLongVector* items, long pos, long max);    // 0x005BC58C
-    unsigned char _pad_004[0x18];
-    long State;                                 // +0x01C (InventorySelectionState)
-};
-
-} // namespace NInventory
-
-class CTCInventoryExperience : public NInventory::CTCInventoryBase {   // RTTI .?AVCTCInventoryExperience@@, vtable 0x0124F11C
-public:
-    unsigned char _pad_020[0x19C];
-    long statIndicatorPos;                      // +0x1BC
-    long statIndicatorMax;                      // +0x1C0
-    unsigned char _pad_1c4[0x44];
-    SLongVector MenuDisplayListExperienceItem;  // +0x208
-    void DecrementStatIndicator();              // 0x0056E5DE
-    virtual void ProcessInventoryInputUp();     // slot 38 (0x0056EC8C)
-    virtual void ProcessInventoryInputDown();   // slot 39 (0x0056ECCB)
-};
-void CTCInventoryExperience::ProcessInventoryInputDown() { }
-void CTCInventoryExperience::DecrementStatIndicator() { statIndicatorPos += (-1); }
-void NInventory::CTCInventoryBase::UpdateIndicatorSlider(SLongVector* items, long pos, long max) { ++g_refresh; g_items = items; g_pos = pos; g_max = max; }
+// Behaviour test of 0x0056EC8C, run on the object of the row: in the list of items the base handles it; at the indicators the place goes down, the list and the screen follow
+#define ROW "0056ec8c"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void __fastcall Slot29(void* self, int) { Did('v', (long)self); }
+class CTCInventoryExperience;
+namespace NInventory { class CTCInventoryBase; }
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+class CTCInventoryExperience { public: virtual void ProcessInventoryInputUp(); public: void DecrementStatIndicator();  friend int __cdecl ::main(); };
+namespace NInventory { class CTCInventoryBase { public: virtual void ProcessInventoryInputUp(); public: void UpdateMenuDisplayList(std::vector<long, std::allocator<long> > & a0, long a1, long a2);  friend int __cdecl ::main(); }; }
+void NInventory::CTCInventoryBase::ProcessInventoryInputUp() { Did('b', (long)this); }
+void NInventory::CTCInventoryBase::UpdateMenuDisplayList(std::vector<long, std::allocator<long> > & a0, long a1, long a2) { Did('u', (long)this, (long)&a0, a1, a2); }
+void CTCInventoryExperience::DecrementStatIndicator() { Did('d', (long)this); --((long*)this)[0x1bc / 4]; }
 int main()
 {
-    CTCInventoryExperience e; e.statIndicatorPos = 2; e.statIndicatorMax = 5; int ok = 1;
-    e.State = 0; e.ProcessInventoryInputUp();
-    ok &= g_baseUp == 1 && g_refresh == 0 && g_v29 == 0;
-    e.State = 1; e.ProcessInventoryInputUp();
-    ok &= g_baseUp == 1 && g_refresh == 1 && g_v29 == 1 && g_items == &e.MenuDisplayListExperienceItem && g_pos == 2 + (-1) && g_max == 5;
-    e.State = 2; e.ProcessInventoryInputUp();
-    ok &= g_baseUp == 1 && g_refresh == 1 && g_v29 == 1 && g_baseDown == 0;
-    ok &= offsetof(CTCInventoryExperience, statIndicatorPos) == 0x1bc && offsetof(CTCInventoryExperience, MenuDisplayListExperienceItem) == 0x208;
-    if (!ok) { std::printf("0056ec8c_TEST FAIL\n"); return 1; }
-    std::printf("0056ec8c_TEST PASS\n");
+    static long m[0x220 / 4]; static void* table[64]; table[29] = (void*)Slot29; m[0] = (long)table; CTCInventoryExperience* p = (CTCInventoryExperience*)m; m[0x1bc / 4] = 2; m[0x1c0 / 4] = 3;
+    p->CTCInventoryExperience::ProcessInventoryInputUp(); WAS 'b', (long)m); END; m[0x1c / 4] = 1; p->CTCInventoryExperience::ProcessInventoryInputUp(); WAS 'd', (long)m); WAS 'u', (long)m, (long)m + 0x208, 1, 3); WAS 'v', (long)m); END; m[0x1c / 4] = 2; p->CTCInventoryExperience::ProcessInventoryInputUp(); END;
+    if (g_bad) { printf("0056ec8c FAIL\n"); return 1; }
+    printf("0056ec8c_TEST PASS\n");
     return 0;
 }

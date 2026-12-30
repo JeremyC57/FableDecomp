@@ -1,0 +1,3 @@
+# leaf ?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?IsActive@CFadeInFadeOutBase@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QBEABVCFadeInFadeOutBase@@I@Z

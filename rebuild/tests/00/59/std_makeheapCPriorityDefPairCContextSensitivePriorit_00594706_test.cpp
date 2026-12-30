@@ -1,47 +1,40 @@
-// Behaviour test for 0x00594706 std::__make_heap (priority-compare pairs, model copy with the STLport sift-down)
-#include <cstdio>
-struct Entry { int id; int priority; };
-struct PriorityCompare { bool operator()(const Entry& l, const Entry& r) const { return l.priority > r.priority; } };
-static void push_heap(Entry* first, int hole, int top, Entry val, PriorityCompare comp)
+// Behaviour test of 0x00594706, run on the object of the row: a value for every parent, the last one first; nothing for less than two
+#define ROW "00594706"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], val)) { first[hole] = first[parent]; hole = parent; parent = (hole - 1) / 2; }
-    first[hole] = val;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static void adjust_heap(Entry* first, int hole, int len, Entry val, PriorityCompare comp)
-{
-    int top = hole;
-    int child = 2 * hole + 2;
-    while (child < len) {
-        if (comp(first[child], first[child - 1])) child--;
-        first[hole] = first[child]; hole = child; child = 2 * (child + 1);
-    }
-    if (child == len) { first[hole] = first[child - 1]; hole = child - 1; }
-    push_heap(first, hole, top, val, comp);
-}
-static void make_heap(Entry* first, Entry* last, PriorityCompare comp, Entry*, int*)
-{
-    if (last - first < 2) return;
-    int len = int(last - first);
-    int parent = (len - 2) / 2;
-    for (;;) {
-        adjust_heap(first, parent, len, Entry(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CContextSensitiveItemDef;
+template <class> class CDefPointer;
+namespace std { template <class, class> struct pair; }
+class CContextSensitivePriorityCompare;
+namespace std { template<> struct pair<long, CDefPointer<CContextSensitiveItemDef const> > {  public: long First; long* Second; pair() { } friend int __cdecl ::main(); }; }
+class CContextSensitivePriorityCompare { public: long v; };
+namespace std { template <class A0, class A1, class A2, class A3> void __fastcall __make_heap(std::pair<long, CDefPointer<CContextSensitiveItemDef const> > * a0, std::pair<long, CDefPointer<CContextSensitiveItemDef const> > * a1, CContextSensitivePriorityCompare a2, std::pair<long, CDefPointer<CContextSensitiveItemDef const> > * a3, int * a4); }
+namespace std { template <class A0, class A1, class A2, class A3> void __fastcall __adjust_heap(std::pair<long, CDefPointer<CContextSensitiveItemDef const> > * a0, int a1, int a2, std::pair<long, CDefPointer<CContextSensitiveItemDef const> > a3, CContextSensitivePriorityCompare a4); }
+namespace std { template<> void __fastcall __adjust_heap<std::pair<long, CDefPointer<CContextSensitiveItemDef const> > *, int, std::pair<long, CDefPointer<CContextSensitiveItemDef const> >, CContextSensitivePriorityCompare>(std::pair<long, CDefPointer<CContextSensitiveItemDef const> > * a0, int a1, int a2, std::pair<long, CDefPointer<CContextSensitiveItemDef const> > a3, CContextSensitivePriorityCompare a4) { Did('a', (long)a0, a1, a2, a3.First); } }
 int main()
 {
-    int pr[9] = { 5, 3, 9, 1, 7, 2, 8, 6, 4 };
-    Entry v[9];
-    for (int i = 0; i < 9; ++i) { v[i].id = i; v[i].priority = pr[i]; }
-    make_heap(v, v + 9, PriorityCompare(), (Entry*)0, (int*)0);
-    PriorityCompare comp;
-    for (int i = 1; i < 9; ++i) if (comp(v[(i - 1) / 2], v[i])) { std::printf("00594706_TEST FAIL\n"); return 1; }
-    if (v[0].priority != 1) { std::printf("00594706_TEST FAIL\n"); return 1; }
-    Entry one[1]; one[0].id = 7; one[0].priority = 3;
-    make_heap(one, one + 1, comp, (Entry*)0, (int*)0);
-    if (one[0].id != 7) { std::printf("00594706_TEST FAIL\n"); return 1; }
-    std::printf("00594706_TEST PASS\n");
+    typedef std::pair<long, CDefPointer<const CContextSensitiveItemDef> > E; static CContextSensitivePriorityCompare cmp; E v[6]; int i; for (i = 0; i < 6; ++i) { static const long key[6] = { 5, 3, 9, 1, 7, 4 }; v[i].First = key[i]; v[i].Second = 0; }
+
+#define MAKE std::__make_heap<E*, CContextSensitivePriorityCompare, E, int>
+    MAKE(v, v, cmp, 0, 0); MAKE(v, v + 1, cmp, 0, 0); END; MAKE(v, v + 2, cmp, 0, 0); WAS 'a', (long)v, 0, 2, 5); END; MAKE(v, v + 5, cmp, 0, 0); WAS 'a', (long)v, 1, 5, 3); WAS 'a', (long)v, 0, 5, 5); END; MAKE(v, v + 4, cmp, 0, 0); WAS 'a', (long)v, 1, 4, 3); WAS 'a', (long)v, 0, 4, 5); END;
+    if (g_bad) { printf("00594706 FAIL\n"); return 1; }
+    printf("00594706_TEST PASS\n");
     return 0;
 }

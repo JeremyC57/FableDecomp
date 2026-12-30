@@ -1,20 +1,19 @@
-#pragma optimize("s",on)
-// CSpecialAbilitiesMultiStrikeDef::Alloc() -- factory: new CSpecialAbilitiesMultiStrikeDef with the default constructor @ 0x00457178 out of line
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045F7A9, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push 0x9c ; call operator new ; test eax,eax ; pop ecx ; je N ; mov ecx,eax ; jmp CSpecialAbilitiesMultiStrikeDef::CSpecialAbilitiesMultiStrikeDef ; N: xor eax,eax ; ret
-// A no-argument factory: allocates sizeof(CSpecialAbilitiesMultiStrikeDef) = 0x9c bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and tail-jumps into the out-of-line default constructor
-// (which returns `this`). The class is named from the constructor's manifest label when that label
-// is unique. One of 12 bodies of this shape.
-class CSpecialAbilitiesMultiStrikeDef { public:
-    unsigned char _body[0x9c];       // sizeof(CSpecialAbilitiesMultiStrikeDef) = 0x9c
-    CSpecialAbilitiesMultiStrikeDef();                               // 0x00457178
-};
+// CSpecialAbilitiesMultiStrikeDef::Alloc() -- the def factory: new CSpecialAbilitiesMultiStrikeDef (operator new 0x00BFEA1A, 0x9c bytes), the default constructor 0x00457178 out of line
+// Leaf: ?Alloc@CSpecialAbilitiesMultiStrikeDef@@SIPAVCDefClassBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045F7A9, 25 bytes, static __fastcall. Name: Ego_r.pdb / FableWin.pdb.
+//   `push 9Ch ; call operator new ; test eax,eax ; pop ecx ; je N ; mov ecx,eax ; jmp 0x00457178 ; N: xor eax,eax ; ret`
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_ALLOC
+#define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DTOR_DECL
+#define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_COPY_DECLS
+#include "fable_string.h"
+#include "engine/CSpecialAbilitiesMultiStrikeDef.h"
+#pragma optimize("s", on)
 
-CSpecialAbilitiesMultiStrikeDef* CSpecialAbilitiesMultiStrikeDef_Alloc()
+CDefClassBase* FABLE_FASTCALL CSpecialAbilitiesMultiStrikeDef::Alloc()
 {
     return new CSpecialAbilitiesMultiStrikeDef;
 }

@@ -128,6 +128,14 @@ private:
     void AutoBuildWorldMapGrid();                                          // 0x00B40070
     void OpenStaticMapsUsingCommonRetailHeader(long entry);                // 0x00B420F0
 #endif
+#ifdef FABLE_RETAIL_CENGINEWORLDMAP_FRAMESTART
+    // Opt-in (row 0x00B424D0; with _GAMEWORLD and _STATICMAPFILE, not with _OPENSTATICMAPS or _GAMEWORLDMAP): ?FrameStart@CEngineWorldMap@@UAEXABVCEngineComponentParams@@@Z
+    // and ?AutoBuildWorldMapGrid@CEngineWorldMap@@AAEXXZ, in all three PDBs, and the two members that FrameStart writes. Same size and later offsets.
+public:
+    virtual void FrameStart(const CEngineComponentParams& params);         // 0x00B424D0
+private:
+    void AutoBuildWorldMapGrid();                                          // 0x00B40070
+#endif
 #ifdef FABLE_RETAIL_CENGINEWORLDMAP_LOADWATERDATA
     // NF76 opt-in (row 0x00B41FA0): Ego_r.pdb 0x009E2760 / FableWin.pdb 0x02D5FE00 ?LoadWaterData@CEngineWorldMap@@AAEXXZ (private).
     // Declaration only.
@@ -165,6 +173,11 @@ private:
 #else
     unsigned char       _pad_0x1ac[0x14];                    // +0x1ac
 #endif
+#elif defined(FABLE_RETAIL_CENGINEWORLDMAP_FRAMESTART)
+    unsigned char       _pad_0x19c[0x9];                     // +0x19c GameWorldMap .. (not modelled)
+    bool                FirstWorldUpdate;                    // +0x1a5
+    unsigned char       _pad_0x1a6[0xe];                     // +0x1a6
+    std::vector<C2DBoxI> ChangedAreas;                       // +0x1b4
 #else
     unsigned char       _pad_0x19c[0x24];                    // +0x19c GameWorldMap .. (not modelled)
 #endif

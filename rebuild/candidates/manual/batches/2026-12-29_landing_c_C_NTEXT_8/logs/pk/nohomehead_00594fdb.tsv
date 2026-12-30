@@ -1,0 +1,12 @@
+??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+??ACTagArray@@QBEABKK@Z
+??C?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QBEPBVCGroupEntry@NGameText@@XZ
+??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ
+?ReleaseTemporary@CRefBase@@QBEXXZ
+?size@CTagArray@@QBEJXZ

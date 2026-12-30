@@ -1,136 +1,43 @@
-// behaviour test for 00624fc0: SGI sort_heap over CTestQuest records ordered by QuestName (CTestQuestNameCompare)
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-static int g_live = 0;                          // live CCharString instances
-class CCharString {
-public:
-    char m_text[16];
-    CCharString() { m_text[0] = 0; ++g_live; }
-    CCharString(const char* s) { Set(s); ++g_live; }
-    CCharString(const CCharString& other) { Set(other.m_text); ++g_live; }
-    ~CCharString() { --g_live; }
-    const CCharString& operator=(const CCharString& other) { if (this != &other) Set(other.m_text); return *this; }
-    void Set(const char* s) { int i = 0; for (; s[i] && i < 15; ++i) m_text[i] = s[i]; m_text[i] = 0; }
-    const char* c_str() const { return m_text; }
-};
-static CCharString Name(const char* prefix, int k) { char buf[32]; std::sprintf(buf, "%s%03d", prefix, k); return CCharString(buf); }
-static int NumOf(const CCharString& s) { const char* p = s.c_str(); while (*p && (*p < '0' || *p > '9')) ++p; return std::atoi(p); }
-static bool Same(const CCharString& s, const char* prefix, int k) { char buf[32]; std::sprintf(buf, "%s%03d", prefix, k); return std::strcmp(s.c_str(), buf) == 0; }
-static bool StrLess(const CCharString& a, const CCharString& b) { return std::strcmp(a.c_str(), b.c_str()) < 0; }
-
-class CTestQuest {
-public:
-    CCharString QuestName;
-    CCharString HSPName;
-    long        ColourIndex;
-    CCharString DisplayName;
-    CCharString IniFile;
-    CCharString OutiFile;
-    CCharString QuestCardDefName;
-    CTestQuest() : ColourIndex(0) { }
-};
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const { return StrLess(a.QuestName, b.QuestName); }
-};
-typedef CTestQuest ElemT;
-typedef CTestQuestNameCompare CompT;
-static CompT MakeComp() { return CompT(); }
-static void Fill(ElemT& e, int k)
+// Behaviour test of 0x00624FC0, run on the object of the row: the last value gives its place to the top, again and again, until one is left
+#define ROW "00624fc0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    e.QuestName = Name("Q", k);
-    e.HSPName = Name("HSP", k);
-    e.ColourIndex = k * 2 + 1;
-    e.DisplayName = Name("Disp", k);
-    e.IniFile = Name("Ini", k);
-    e.OutiFile = Name("Out", k);
-    e.QuestCardDefName = Name("Card", k);
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static int KeyOf(const ElemT& e) { return NumOf(e.QuestName); }
-static bool Check(const ElemT& e)
-{
-    int k = KeyOf(e);
-    return Same(e.HSPName, "HSP", k) && e.ColourIndex == k * 2 + 1 && Same(e.DisplayName, "Disp", k)
-        && Same(e.IniFile, "Ini", k) && Same(e.OutiFile, "Out", k) && Same(e.QuestCardDefName, "Card", k);
-}
-static bool Live(int n) { return g_live == 6 * n; }
-static bool Final() { return g_live == 0; }
-
-static void PushHeapT(ElemT* first, long hole, long top, ElemT value, CompT comp)
-{
-    long parent = (hole - 1) / 2;
-    while (top < hole && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
-static void AdjustHeapT(ElemT* first, long hole, long len, ElemT value, CompT comp)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < len; idx = 2 * idx + 2) {
-        if (comp(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx];
-        hole = idx;
-    }
-    if (idx == len) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    PushHeapT(first, hole, top, value, comp);
-}
-
-// the out-of-line callee (__pop_heap in retail), modelled with the standard hole algorithm
-static void __pop_heap(ElemT* first, ElemT* last, ElemT* result, ElemT value, CompT comp, int*)
-{
-    *result = *first;
-    AdjustHeapT(first, 0, long(last - first), value, comp);
-}
-// the reconstructed body: SGI sort_heap with pop_heap / __pop_heap_aux inline
-inline void __pop_heap_aux(ElemT* first, ElemT* last, ElemT*, CompT comp)
-{
-    __pop_heap(first, last - 1, last - 1, ElemT(*(last - 1)), comp, (int*)0);
-}
-inline void pop_heap(ElemT* first, ElemT* last, CompT comp)
-{
-    __pop_heap_aux(first, last, (ElemT*)0, comp);
-}
-static void sort_heap(ElemT* first, ElemT* last, CompT comp)
-{
-    while (last - first > 1)
-        pop_heap(first, last--, comp);
-}
-#define SORT(a, n, comp) sort_heap(a, a + n, comp)
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CTestQuest;
+class CTestQuestNameCompare;
+class CCharString;
+class CCharString { public: CCharString(CCharString const & a0); public: ~CCharString();  public: long Id; CCharString() { ++g_live; } friend int __cdecl ::main(); };
+class CTestQuest {  public: CCharString QuestName; CCharString HSPName; long ColourIndex; CCharString DisplayName; CCharString IniFile; CCharString OutiFile; CCharString QuestCardDefName; CTestQuest(long id = 0) { for (int i = 0; i < 7; ++i) ((long*)this)[i] = id * 10 + i; } long Id() const { return QuestName.Id / 10; } bool Whole() const { for (int i = 1; i < 7; ++i) if (((const long*)this)[i] != QuestName.Id + i) return false; return true; } friend int __cdecl ::main(); };
+class CTestQuestNameCompare { public: long v; };
+namespace std { template <class A0, class A1> void __fastcall sort_heap(CTestQuest * a0, CTestQuest * a1, CTestQuestNameCompare a2); }
+CCharString::CCharString(CCharString const & a0) { Id = a0.Id; ++g_live; }
+CCharString::~CCharString() { }
+namespace std { template <class A0, class A1, class A2, class A3> void __fastcall __pop_heap(CTestQuest * a0, CTestQuest * a1, CTestQuest * a2, CTestQuest a3, CTestQuestNameCompare a4, int * a5); }
+namespace std { template<> void __fastcall __pop_heap<CTestQuest *, CTestQuest, CTestQuestNameCompare, int>(CTestQuest * a0, CTestQuest * a1, CTestQuest * a2, CTestQuest a3, CTestQuestNameCompare a4, int * a5) { Did('p', (long)a0, (long)a1, (long)a2, a3.Id()); CHECK(a3.Whole() && a5 == 0); } }
 int main()
 {
-    static const int keys[9] = { 5, 31, 12, 7, 64, 0, 99, 40, 2 };
-    const int n = 9;
-    int ok = 1;
-    {
-        ElemT a[9];
-        CompT comp = MakeComp();
-        int i = 0;
-        for (i = 0; i < n; ++i) Fill(a[i], keys[i]);
-        for (i = n / 2; 0 < i; ) { --i; AdjustHeapT(a, i, n, ElemT(a[i]), comp); }
-        SORT(a, n, comp);
-        for (i = 1; i < n; ++i) if (!(KeyOf(a[i - 1]) < KeyOf(a[i]))) ok = 0;
-        for (i = 0; i < n; ++i) if (!Check(a[i])) ok = 0;
-        if (KeyOf(a[0]) != 0 || KeyOf(a[n - 1]) != 99) ok = 0;
-        if (!Live(n)) ok = 0;
-        // re-heap the sorted output and sort again; a one-element range is left as it is
-        for (i = n / 2; 0 < i; ) { --i; AdjustHeapT(a, i, n, ElemT(a[i]), comp); }
-        SORT(a, n, comp);
-        for (i = 1; i < n; ++i) if (!(KeyOf(a[i - 1]) < KeyOf(a[i]))) ok = 0;
-        SORT(a, 1, comp);
-        if (KeyOf(a[0]) != 0 || !Check(a[0])) ok = 0;
-        if (!Live(n)) ok = 0;
+    { static CTestQuestNameCompare cmp;
+    CTestQuest v[4]; for (int i = 0; i < 4; ++i) v[i] = CTestQuest(i + 1);
+#define SORT std::sort_heap<CTestQuest*, CTestQuestNameCompare>
+    SORT(v, v, cmp); SORT(v, v + 1, cmp); END; SORT(v, v + 4, cmp); for (long n = 3; n; --n) WAS 'p', (long)v, (long)(v + n), (long)(v + n), n + 1); END;
     }
-    if (!Final()) ok = 0;
-    if (!ok) { std::printf("00624fc0_TEST FAIL\n"); return 1; }
-    std::printf("00624fc0_TEST PASS\n");
+    if (g_bad) { printf("00624fc0 FAIL\n"); return 1; }
+    printf("00624fc0_TEST PASS\n");
     return 0;
 }
