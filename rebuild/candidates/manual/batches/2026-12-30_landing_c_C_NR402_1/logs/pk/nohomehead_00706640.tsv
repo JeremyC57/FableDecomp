@@ -1,0 +1,7 @@
+??$CopyRange@UCModifierEntry@@@@YAPAUCModifierEntry@@PAU0@00@Z
+??ACModifierVectorVector@@QAEAAUCModifierVector@@J@Z
+?SetAsChanged@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+?begin@CModifierVector@@QAEPAUCModifierEntry@@XZ
+?clear@CModifierVector@@QAEXXZ
+?end@CModifierVector@@QAEPAUCModifierEntry@@XZ
+?erase@CModifierVector@@QAEPAUCModifierEntry@@PAU2@0@Z

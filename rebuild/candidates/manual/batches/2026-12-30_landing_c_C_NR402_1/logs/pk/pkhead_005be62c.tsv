@@ -1,0 +1,6 @@
+# leaf ?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?empty@CPrerequisiteMap@@QBE_NXZ
+NEQ	NEQ	004b7d40	b,c	pickany	17	27	n	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z

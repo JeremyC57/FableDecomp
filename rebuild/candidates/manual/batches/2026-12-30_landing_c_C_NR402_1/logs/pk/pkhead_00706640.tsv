@@ -1,0 +1,8 @@
+# leaf ?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CModifierVector@@QAEPAUCModifierEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CModifierVector@@QAEPAUCModifierEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACModifierVectorVector@@QAEAAUCModifierVector@@J@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?SetAsChanged@CTCHeroAttachableAppearanceModifiers@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$CopyRange@UCModifierEntry@@@@YAPAUCModifierEntry@@PAU0@00@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	?erase@CModifierVector@@QAEPAUCModifierEntry@@PAU2@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@CModifierVector@@QAEXXZ

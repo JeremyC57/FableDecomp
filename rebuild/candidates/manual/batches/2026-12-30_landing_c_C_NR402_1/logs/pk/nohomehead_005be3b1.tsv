@@ -1,0 +1,10 @@
+??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z
+??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@PBVCQuestCardDef@@@Z
+??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetDef@@YA?AV?$CDefPointer@$$CBVCQuestCardDef@@@@PBVCTCQuestCard@@@Z
+?GetRenownLevel@CTCHeroStats@@QBEJXZ
+?GetTextBank@@YAPAVCDataBank@NGameText@@XZ
+?begin@CPrerequisiteMap@@QBEPAUSNode@@XZ
+?empty@CPrerequisiteMap@@QBE_NXZ
+?end@CPrerequisiteMap@@QBEPAUSNode@@XZ

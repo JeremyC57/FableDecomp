@@ -1,0 +1,170 @@
+addr       parity           behav  name
+004293f2   WARN STANDIN_LEAF ?Increment_004293f2@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_004293f2; generic placeholder)
+004293f2   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_004293f2
+00429db7   WARN STANDIN_LEAF ?Increment_00429db7@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00429db7; generic placeholder)
+00429db7   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00429db7
+00461660   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z -> 00461695 labelled '_global::GFSerialiseMapBinaryOut<float,EObjectAugmentationType,std::less<EObjectAugmentationType>>'
+00461660   RELOCATION_MATCH PASS   TransferMap<float, EObjectAugmentationType>
+00578dda   WARN STANDIN_LEAF ?Increment_00578dda@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00578dda; generic placeholder)
+00578dda   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00578dda
+00579a1c   RELOCATION_MATCH PASS   list
+005925ca   WARN STANDIN_LEAF ?Increment_005925ca@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005925ca; generic placeholder)
+005925ca   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005925ca
+005929df   WARN STANDIN_LEAF ?Increment_005929df@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005929df; generic placeholder)
+005929df   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005929df
+005ba3e4   WARN STANDIN_LEAF ?Increment_005ba3e4@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005ba3e4; generic placeholder)
+005ba3e4   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005ba3e4
+005c0822   WARN STANDIN_LEAF ?Increment_005c0822@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005c0822; generic placeholder)
+005c0822   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005c0822
+005d82bd   WARN STANDIN_LEAF ?Increment_005d82bd@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005d82bd; generic placeholder)
+005d82bd   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005d82bd
+0099af00   WARN STANDIN_LEAF ??BCWideString@@QBEPBGXZ (catalog CWideString::operator unsigned short const *; names another function)
+0099af00   RELOCATION_MATCH PASS   operator unsigned short const *
+0099bdb0   RELOCATION_MATCH PASS   GetSubString
+00cd2247   WARN STANDIN_LEAF ?Increment_00cd2247@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00cd2247; generic placeholder)
+00cd2247   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00cd2247
+0099af70   WARN STANDIN_LEAF ??MCWideString@@QBE_NABV0@@Z (catalog CWideString::operator<(CWideString const &) const; names another function)
+0099af70   RELOCATION_MATCH PASS   operator<(CWideString const &) const
+0099b2c0   RELOCATION_MATCH PASS   ToCharString
+0099b510   RELOCATION_MATCH PASS   ~CWideString
+0099b720   RELOCATION_MATCH PASS   CWideString
+0099b860   RELOCATION_MATCH PASS   operator=
+0099b9a0   RELOCATION_MATCH PASS   operator+=
+0099bff0   RELOCATION_MATCH PASS   operator+
+0099cc40   RELOCATION_MATCH PASS   CWideStringData
+004615fb   RELOCATION_MATCH PASS   Transfer
+
+WINS: 22
+  004293f2 RELOCATION_MATCH _global::?Increment_004293f2@T@@QAEPAU1@XZ
+  00429db7 RELOCATION_MATCH _global::?Increment_00429db7@T@@QAEPAU1@XZ
+  00461660 RELOCATION_MATCH CPersistContext::??$TransferMap@MW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
+  00578dda RELOCATION_MATCH _global::?Increment_00578dda@T@@QAEPAU1@XZ
+  00579a1c RELOCATION_MATCH std::list<long,std::allocator<long> >::??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z
+  005925ca RELOCATION_MATCH _global::?Increment_005925ca@S@@QAEPAU1@XZ
+  005929df RELOCATION_MATCH _global::?Increment_005929df@S@@QAEPAU1@XZ
+  005ba3e4 RELOCATION_MATCH _global::?Increment_005ba3e4@T@@QAEPAU1@XZ
+  005c0822 RELOCATION_MATCH _global::?Increment_005c0822@T@@QAEPAU1@XZ
+  005d82bd RELOCATION_MATCH _global::?Increment_005d82bd@T@@QAEPAU1@XZ
+  0099af00 RELOCATION_MATCH CWideString::??BCWideString@@QBEPBGXZ
+  0099bdb0 RELOCATION_MATCH CWideString::?GetSubString@CWideString@@QBE?AV1@KK@Z
+  00cd2247 RELOCATION_MATCH _global::?Increment_00cd2247@T@@QAEPAU1@XZ
+  0099af70 RELOCATION_MATCH CWideString::??MCWideString@@QBE_NABV0@@Z
+  0099b2c0 RELOCATION_MATCH CWideString::?ToCharString@CWideString@@QBE?AVCCharString@@XZ
+  0099b510 RELOCATION_MATCH CWideString::??1CWideString@@QAE@XZ
+  0099b720 RELOCATION_MATCH CWideString::??0CWideString@@QAE@ABV0@@Z
+  0099b860 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@G@Z
+  0099b9a0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@G@Z
+  0099bff0 RELOCATION_MATCH _global::??H@YI?AVCWideString@@PBGABV0@@Z
+  0099cc40 RELOCATION_MATCH CWideStringData::??0CWideStringData@@QAE@PBGJ@Z
+  004615fb RELOCATION_MATCH CArmourDef::?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z
+addr       parity           behav  name
+00429403   WARN STANDIN_LEAF ?Increment_00429403@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00429403; generic placeholder)
+00429403   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00429403
+00458573   RELOCATION_MATCH PASS   CArmourDef
+00461695   RELOCATION_MATCH PASS   less<EObjectAugmentationType>>
+00578e22   WARN STANDIN_LEAF ?Increment_00578e22@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00578e22; generic placeholder)
+00578e22   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00578e22
+0057f1f6   WARN STANDIN_LEAF ?Increment_0057f1f6@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_0057f1f6; generic placeholder)
+0057f1f6   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_0057f1f6
+005925db   WARN STANDIN_LEAF ?Increment_005925db@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005925db; generic placeholder)
+005925db   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005925db
+0059aa21   WARN STANDIN_LEAF ?Increment_0059aa21@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_0059aa21; generic placeholder)
+0059aa21   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_0059aa21
+005ba50e   WARN STANDIN_LEAF ?Increment_005ba50e@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005ba50e; generic placeholder)
+005ba50e   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005ba50e
+005cbf2e   WARN STANDIN_LEAF ?Increment_005cbf2e@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005cbf2e; generic placeholder)
+005cbf2e   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005cbf2e
+005f7aa6   WARN STANDIN_LEAF ?Increment_005f7aa6@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005f7aa6; generic placeholder)
+005f7aa6   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005f7aa6
+0099af10   RELOCATION_MATCH PASS   GetAsCharArray
+009cc1d0   RELOCATION_MATCH PASS   GetEntrySymbol
+00cd2290   WARN STANDIN_LEAF ?Increment_00cd2290@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00cd2290; generic placeholder)
+00cd2290   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00cd2290
+0099b220   MATCH            PASS   GetLength
+0099b3c0   RELOCATION_MATCH PASS   AllocStringData
+0099b560   RELOCATION_MATCH PASS   MakeOwnCopyOfData
+0099b7d0   RELOCATION_MATCH PASS   operator=
+0099b8d0   RELOCATION_MATCH PASS   operator+=
+0099be70   RELOCATION_MATCH PASS   operator+
+0099c120   RELOCATION_MATCH PASS   operator+
+01223da0   WARN RELOC_NAME: _$E2 -> 0122a550 labelled 'CWideString::DestroyNullString'
+01223da0   RELOCATION_MATCH PASS   NullString
+004618c9   RELOCATION_MATCH PASS   less<EDamageAttribute>>
+
+WINS: 22
+  00429403 RELOCATION_MATCH _global::?Increment_00429403@T@@QAEPAU1@XZ
+  00458573 RELOCATION_MATCH CArmourDef::??0CArmourDef@@QAE@XZ
+  00461695 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@MW4EObjectAugmentationType@@U?$less@W4EObjectAugmentationType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
+  00578e22 RELOCATION_MATCH _global::?Increment_00578e22@T@@QAEPAU1@XZ
+  0057f1f6 RELOCATION_MATCH _global::?Increment_0057f1f6@T@@QAEPAU1@XZ
+  005925db RELOCATION_MATCH _global::?Increment_005925db@S@@QAEPAU1@XZ
+  0059aa21 RELOCATION_MATCH _global::?Increment_0059aa21@S@@QAEPAU1@XZ
+  005ba50e RELOCATION_MATCH _global::?Increment_005ba50e@S@@QAEPAU1@XZ
+  005cbf2e RELOCATION_MATCH _global::?Increment_005cbf2e@T@@QAEPAU1@XZ
+  005f7aa6 RELOCATION_MATCH _global::?Increment_005f7aa6@T@@QAEPAU1@XZ
+  0099af10 RELOCATION_MATCH CWideString::?GetAsCharArray@CWideString@@QBEPBGXZ
+  009cc1d0 RELOCATION_MATCH CBankFile::?GetEntrySymbol@CBankFile@@QBE?AVCCharString@@K@Z
+  00cd2290 RELOCATION_MATCH _global::?Increment_00cd2290@T@@QAEPAU1@XZ
+  0099b220 MATCH CWideString::?GetLength@CWideString@@QBEJXZ
+  0099b3c0 RELOCATION_MATCH CWideString::?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z
+  0099b560 RELOCATION_MATCH CWideString::?MakeOwnCopyOfData@CWideString@@IAEXXZ
+  0099b7d0 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@ABV0@@Z
+  0099b8d0 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@ABV0@@Z
+  0099be70 RELOCATION_MATCH _global::??H@YI?AVCWideString@@ABV0@0@Z
+  0099c120 RELOCATION_MATCH global::??H@YI?AVCWideString@@ABV0@G@Z
+  01223da0 RELOCATION_MATCH _static_init::_$E1
+  004618c9 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+addr       parity           behav  name
+004295fa   WARN STANDIN_LEAF ?Increment_004295fa@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_004295fa; generic placeholder)
+004295fa   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_004295fa
+004585a1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00461894   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z -> 004618c9 labelled '_global::GFSerialiseMapBinaryOut<float,EDamageAttribute,std::less<EDamageAttribute>>'
+00461894   RELOCATION_MATCH PASS   TransferMap<float, EDamageAttribute>
+00578e39   WARN STANDIN_LEAF ?Increment_00578e39@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00578e39; generic placeholder)
+00578e39   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00578e39
+0057f425   WARN STANDIN_LEAF ?Increment_0057f425@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_0057f425; generic placeholder)
+0057f425   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_0057f425
+0059299d   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_0059299d
+005ba1cc   WARN STANDIN_LEAF ?Increment_005ba1cc@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005ba1cc; generic placeholder)
+005ba1cc   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005ba1cc
+005ba539   WARN STANDIN_LEAF ?Increment_005ba539@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005ba539; generic placeholder)
+005ba539   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005ba539
+005d80f3   WARN STANDIN_LEAF ?Increment_005d80f3@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_005d80f3; generic placeholder)
+005d80f3   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005d80f3
+0099aed0   RELOCATION_MATCH PASS   CWideString
+0099b070   RELOCATION_MATCH PASS   FindCharPos
+009ccef0   RELOCATION_MATCH PASS   FindIndicesByFilename
+0099af20   RELOCATION_MATCH PASS   Contains
+0099b240   MATCH            PASS   GetByteLength
+0099b4d0   RELOCATION_MATCH PASS   UnassignString
+0099b6b0   RELOCATION_MATCH PASS   CWideString
+0099b800   RELOCATION_MATCH PASS   operator=
+0099b940   RELOCATION_MATCH PASS   operator+=
+0099bf30   RELOCATION_MATCH PASS   operator+
+0099c1e0   RELOCATION_MATCH PASS   Replace
+0122a550   RELOCATION_MATCH PASS   DestroyNullString
+009cd140   RELOCATION_MATCH PASS   FindIndexByPathname
+
+WINS: 22
+  004295fa RELOCATION_MATCH _global::?Increment_004295fa@T@@QAEPAU1@XZ
+  004585a1 RELOCATION_MATCH CArmourDef::??_GCArmourDef@@UAEPAXI@Z
+  00461894 RELOCATION_MATCH CPersistContext::??$TransferMap@MW4EDamageAttribute@@@CPersistContext@@QAEXAAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+  00578e39 RELOCATION_MATCH _global::?Increment_00578e39@T@@QAEPAU1@XZ
+  0057f425 RELOCATION_MATCH _global::?Increment_0057f425@T@@QAEPAU1@XZ
+  0059299d RELOCATION_MATCH _global::??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ
+  005ba1cc RELOCATION_MATCH _global::?Increment_005ba1cc@T@@QAEPAU1@XZ
+  005ba539 RELOCATION_MATCH _global::?Increment_005ba539@S@@QAEPAU1@XZ
+  005d80f3 RELOCATION_MATCH _global::?Increment_005d80f3@T@@QAEPAU1@XZ
+  0099aed0 RELOCATION_MATCH CWideString::??0CWideString@@QAE@XZ
+  0099b070 RELOCATION_MATCH CWideString::?FindCharPos@CWideString@@QBEJG@Z
+  009ccef0 RELOCATION_MATCH CBankFile::?FindIndicesByFilename@CBankFile@@QBE?AV?$CArray@K@@ABVCCharString@@J_N@Z
+  0099af20 RELOCATION_MATCH CWideString::?Contains@CWideString@@QBE_NABV1@@Z
+  0099b240 MATCH CWideString::?GetByteLength@CWideString@@QBEJXZ
+  0099b4d0 RELOCATION_MATCH CWideString::?UnassignString@CWideString@@IAEXXZ
+  0099b6b0 RELOCATION_MATCH CWideString::??0CWideString@@QAE@PBG@Z
+  0099b800 RELOCATION_MATCH CWideString::??4CWideString@@QAEABV0@PBG@Z
+  0099b940 RELOCATION_MATCH CWideString::??YCWideString@@QAEABV0@PBG@Z
+  0099bf30 RELOCATION_MATCH _global::??H@YI?AVCWideString@@ABV0@PBG@Z
+  0099c1e0 RELOCATION_MATCH CWideString::?Replace@CWideString@@QAEXABV1@0@Z
+  0122a550 RELOCATION_MATCH CWideString::_$E2
+  009cd140 RELOCATION_MATCH CBankFile::?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z

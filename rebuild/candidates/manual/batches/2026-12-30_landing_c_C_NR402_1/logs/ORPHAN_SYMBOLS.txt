@@ -1,0 +1,12 @@
+?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	005be62c
+?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640
+?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z	0099bdb0
+?Successor@@YAPAUSNode@@PAU1@@Z	004292c0
+?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0
+?WriteState_004618c9@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	004618c9
+?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z	005baae3
+?g_emptyWideString@@3PAGA	0129a8e0
+_RegionExitTextHelper	004292c0
+_g_emptyWideStringData	0129a8e0
+_helper_4292c0	004292c0
+_sub	004292c0

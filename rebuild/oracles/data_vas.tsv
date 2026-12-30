@@ -2245,7 +2245,7 @@ va	section	kind	evidence
 0x0129A7C4	.rdata	vftable	RTTI .?AVCBaseClassNonCopyable@@
 0x0129A7CC	.rdata	vftable	RTTI .?AVCInitBaseClass@@
 0x0129A7D8	.rdata	vftable	RTTI .?AVCBaseObject@@
-0x0129A8E0	.rdata	bound	?g_emptyWideString@@3PAGA (witness 0099b070)
+0x0129A8E0	.rdata	bound	?NullChar@CWideString@@1GB (witness 0099af00)
 0x0129AAF4	.rdata	bound	?NullChar@CCharString@@1DB (witness 00ae8d50)
 0x0129AB30	.rdata	bound	?g_RegisteredEntryCount@@3KA (witness 009a60d0)
 0x0129AB38	.rdata	vftable	RTTI .?AVCFontBank@@

@@ -666,7 +666,6 @@ _puts	00bfeaf2	00565360
 ?ShowScoreboard@CTCHeroOnlineScoreboard@@QAEXXZ	00563130	00587b93
 ?Helper@CForwarder_00592d0a@@QAEPAXPAXABUSScalarTag@@J@Z	0059266b	00592d0a
 ?Helper@CForwarder_00592d68@@QAEPAXPAXABUSScalarTag@@J@Z	005926ce	00592d68
-?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640	005b406d
 ??1CTCInventoryBase@NInventory@@UAE@XZ	005c00a0	005b7049
 ??_7CBase@NHeroInformationScreens@@6B@	0123a3e0	005b7049
 ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@	01243558	005b7049
@@ -2162,7 +2161,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 __imp__SetFilePointer@16	0143fde8	0099a560
 __imp__FlushFileBuffers@4	0143fda8	0099a920
 __TI2?AVCBBBFileException@@	01369380	0099aa90
-?g_emptyWideString@@3PAGA	0129a8e0	0099b070
 _wcschr	00bfed8e	0099b070
 ?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099be70
 ?MakeOwnCopyOfData@CWideString@@IAEXXZ	0099b560	0099b8d0
@@ -4581,7 +4579,7 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?GetSpeechDurationInFrames@CTCTalk@@ABEJJ@Z	006e2940	006e29a0
 ?FrameUpdate@CScriptConversation@@QAEXXZ	006e5a00	006e60f0
 ?_M_insert_overflow@?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QAEXPAVCConversationLine@CScriptConversation@@ABV34@ABU__false_type@2@I_N@Z	006e6bc0	006e6d30
-??E_Rb_tree_iterator@@QAEAAU0@XZ	0059299d	006e75c0
+??E_Rb_tree_iterator@@QAEAAU0@XZ	0059299d	0055e7f0
 ?GetAttackerProng@CCombatRing@CDefendingCombatantInfo@@QAEPAVCProng@2@ABVCThingCreatureBase@@@Z	006e8790	006e9200
 ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z	006e9140	006e9200
 ??0CBaseClassNonCopyable@@IAE@XZ	0099a2f0	006ed3f0
@@ -17860,7 +17858,6 @@ __imp___strupr	0144002c	00c0c910
 ?LogReaction@COpinionReactionManager@@QAEXJPAVCThing@@_N@Z	00700940	0095f580
 ?NoStrings@CWideString@@1JA	013bca20	0099aed0
 ?AllocStringData@CWideString@@IAEPAVCWideStringData@@PBGJ@Z	0099b3c0	0099b6b0
-_g_emptyWideStringData	0129a8e0	0099bdb0
 ?UnassignString@CWideString@@IAEXXZ	0099b4d0	0099c120
 ?g_RampMaximum@@3MB	0129b3f0	009beaa0
 ?g_ASinTable@@3PAMA	013cc540	00a0db60
@@ -22800,7 +22797,6 @@ _wcscpy	00bfed76	00999850
 ?ShowErrorMessage@CManager@NUISystem@@SIXW4ERRORMESSAGE_TYPE@2@@Z	0041e61b	0042dc94
 ?Update@CFrontEndManager@NUISystem@@QAEXM@Z	00599e3f	0042dc94
 ??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	0054dae0	00582ace
-?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z	005baae3	005b43a2
 ?AddClothingMenuEntry@CTCInventoryClothing@@QAEXW4EClothingSuitPart@@PAVCComponent@NUISystem@@@Z	005b4771	005b70b8
 ?ConstructTitleString@CTCInventoryClothing@@QAEXAAVCWideString@@@Z	005b6881	005b70b8
 ?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z	0064ae80	0064db2b
@@ -35495,7 +35491,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Sizeof@CTextEntry@NGameText@@QBEKXZ	009c7d90	009c8de0
 ?StartCountdownTimer@CWorld@@QAEXJ@Z	0049d8b0	0088f8d0
 ?StartMinionSpawnTimer@CQ_MinionCampScript@NScript@@QAEXXZ	00d9f200	00d9f1b0
-?Successor@@YAPAUSNode@@PAU1@@Z	004292c0	005be3b1
 ?SwordPullCutscene@CV_SwordInTheStoneScript@NScript@@QAEXXZ	00ed5830	00ed57e0
 ?TeleportOutHero@CQ_GuildTrainingWoodsDepartureScript@NScript@@QAEXXZ	00d64080	00d63dc0
 ?TeleportOutHero@CQ_GuildTrainingWoodsMeleeScript@NScript@@QAEXXZ	00d66f50	00d66ca0
@@ -35504,7 +35499,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?TransferBinaryIn@CDefString@@QAEXAAUCMemoryDataInputStreamReader@@@Z	0044fc00	00465852
 ?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	00678250	0067bfb0
 ?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	006ba030	006babd0
-?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	004618c9
 ?UpdateNavMaps@CWorldMap@@QAEXABV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@W4ELoadType@1@@Z	00501990	004b2510
 ?UpdatePointerScale@CTCTavernGameCardBase@@QAEXXZ	008f1bd0	008f1d40
 ?UpdateTick@CDrawQuestInfo@NPlayerGui@@QAEXJ_N@Z	00644ec4	00891bf0
@@ -35695,15 +35689,12 @@ _FLEE_MIN_DURATION_SECS	0123088c	00984f60
 ??4CDefClassBase@@QAEAAV0@ABV0@@Z	00431f10	004e0a00
 ??4CTavernGameShoveHaPennyDef@@QAEAAV0@ABV0@@Z	004ead07	004ead02
 ?ClearEmitterCells@CAmbientZone@@QAEXXZ	00c36390	00c36480
-_Helper	004292c0	004293f2
+_Helper	004292c0	00429cfb
 _INV_TWO_PI	01237f08	00875a30
-_RegionExitTextHelper	004292c0	0057f564
 ___ArrayUnwind@16	00bfee7a	00bfeed8
 ___rtc_iaa	01368e58	004012ce
 ___rtc_izz	01368f58	004012ce
 __imp__timeEndPeriod@4	014404a8	00ca4e30
-_helper_4292c0	004292c0	00cd2410
-_sub	004292c0	005925ca
 ?SetEAX4ContextPrimaryFXSlotID@CEAXListener@@AAEHU_GUID@@@Z	00c64420	00c683c0
 ?SetEAX4ContextDistanceFactor@CEAXListener@@AAEHM@Z	00c645d0	00c683c0
 ?SetEAX4ContextAirAbsorptionHF@CEAXListener@@AAEHM@Z	00c64630	00c683c0
@@ -48367,3 +48358,9 @@ __real@40490fdb	0128f604	00c0b4c0
 ?erase@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@PAV34@0@Z	009cacd0	009cb7d0
 ?ReadData@CBankFile@@IBEXKPAXK@Z	009cbf60	009cbf60
 ??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@IABV?$allocator@VCScriptThing@@@1@@Z	00dfde90	00dfde30
+?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z	004615fb	004615fb
+??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ	0059299d	0059299d
+?erase@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEPAU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@PAU32@@Z	005baae3	005b43a2
+?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@PAVCTCQuestCard@@@Z	005be3b1	005be3b1
+?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z	005be62c	005be62c
+?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z	009cd140	009cd140

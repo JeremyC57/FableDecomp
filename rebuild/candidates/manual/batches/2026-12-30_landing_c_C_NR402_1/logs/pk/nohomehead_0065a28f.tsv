@@ -1,0 +1,16 @@
+??0?$CDefPointer@VCRegionDef@@@@QAE@PAVCRegionDef@@@Z
+??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+??1?$CDefPointer@VCRegionDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QBEPBVCOpinionDeedEffectsDef@@XZ
+??C?$CDefPointer@VCRegionDef@@@@QBEPAVCRegionDef@@XZ
+?DecRef@CRefCounted@@QBEXXZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetFramesSince@CWorld@@SAJJ@Z
+?GetRefCount@CRefCounted@@QBEJXZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?Release@COpinionDeedEffectsDef@@QBEXXZ
+?Release@CRegionDef@@QBEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

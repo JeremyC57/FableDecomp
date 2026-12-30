@@ -1,0 +1,12 @@
+# leaf ?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@PAVCTCQuestCard@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetTextBank@@YAPAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?begin@CPrerequisiteMap@@QBEPAUSNode@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?end@CPrerequisiteMap@@QBEPAUSNode@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?empty@CPrerequisiteMap@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRenownLevel@CTCHeroStats@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@PBVCQuestCardDef@@@Z
+NEQ	NEQ	004b7d40	b,c	pickany	17	27	n	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@VCTCHeroStats@@@CThing@@QAE_NPAPAVCTCHeroStats@@J@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	?GetDef@@YA?AV?$CDefPointer@$$CBVCQuestCardDef@@@@PBVCTCQuestCard@@@Z

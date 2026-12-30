@@ -50,7 +50,7 @@ extern "C" void __fastcall DropText(const char** p) { CHECK(!strcmp(*p, "CHeroSu
 #pragma comment(linker, "/alternatename:?GetDefinitionManager@CTCBase@@IBEABVCGameDefinitionManager@@XZ=@Manager@4")
 #pragma comment(linker, "/alternatename:?GetAppearanceModifierList@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$list@JV?$allocator@J@std@@@std@@W4EHeroAttachableAppearanceModifierType@@@Z=@GetList@16")
 #pragma comment(linker, "/alternatename:?RemoveAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z=@RemoveOne@12")
-#pragma comment(linker, "/alternatename:?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z=@RemoveAll@12")
+#pragma comment(linker, "/alternatename:?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXW4EHeroAttachableAppearanceModifierType@@@Z=@RemoveAll@12")
 #pragma comment(linker, "/alternatename:?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z=@AddOne@12")
 #pragma comment(linker, "/alternatename:?GetNumberOfItemsOfTypeInInventory@CTCInventoryBase@NInventory@@QBEJJ@Z=@Number@12")
 #pragma comment(linker, "/alternatename:?erase@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@U32@@Z=@EraseNode@16")
@@ -70,7 +70,7 @@ extern "C" void* __fastcall MakeText(const char** p, void*, const char* text, lo
 static void* __fastcall FindChild(void* p, void*, const char* name) { CHECK(!strcmp(name, "PC_MENU_ENTRY_ARROW")); Log2("find", p); return (g_arrows >> ((void***)p - g_component)) & 1 ? &g_arrow : 0; }
 static void __fastcall SetDeletion(void* p, void*, long method, long parents) { CHECK(p == &g_arrow && method == 1 && parents == 0x78); --g_lists; strcat(g_log, "delete "); }
 static void __fastcall MakeUnavailable(void* p) { Log2("unavailable", p); }
-#pragma comment(linker, "/alternatename:?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z=@EraseEntry@12")
+#pragma comment(linker, "/alternatename:?erase@?$vector@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAEPAU?$pair@W4EClothingSuitPart@@PAVCComponent@NUISystem@@@2@PAU32@@Z=@EraseEntry@12")
 #pragma comment(linker, "/alternatename:??0CDeletion@NUISystem@@QAE@XZ=@MakeDeletion@4")
 #pragma comment(linker, "/alternatename:??0CDeletion@NUISystem@@QAE@ABV01@@Z=@CopyDeletion@12")
 #pragma comment(linker, "/alternatename:??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ=@DestroyParents@4")
