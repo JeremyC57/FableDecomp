@@ -27,6 +27,7 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
 public:
     CIntelligentPointer(const CIntelligentPointer& other);   // 0x004A9730 for <CThing>
 };
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData 0x0065D5A0 is called
 #include "engine/CCountedPointer.h"
 
 class CIsHornTaskWithThisHorn {

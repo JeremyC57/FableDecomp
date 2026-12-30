@@ -1,0 +1,6 @@
+??$uninitialized_fill_n@PAUCModifierEntryList@@IU1@@@YAPAUCModifierEntryList@@PAU0@IABU0@@Z
+??0CModifierEntryList@@QAE@XZ
+??0SModifierListAllocProxy@@QAE@ABUSModifierListAllocator@@PAUCModifierEntryList@@@Z
+??0SModifierListAllocator@@QAE@XZ
+??0SModifierListVectorBase@@QAE@IABUSModifierListAllocator@@@Z
+?allocate@SModifierListAllocator@@QAEPAUCModifierEntryList@@I@Z

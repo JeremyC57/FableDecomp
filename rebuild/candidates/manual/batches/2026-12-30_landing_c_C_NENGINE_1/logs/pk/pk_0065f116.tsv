@@ -1,0 +1,6 @@
+# leaf ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCVillageTaskHorn@@@@QBEPAVCVillageTaskHorn@@XZ
+EQ	EQ	0065d5a0	a,b,c	pickany	44	44	y	y	?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetHorn@CVillageTaskHorn@@QBEPAVCThing@@XZ
+NOHOME_EQ	NOHOME_EQ	0065e2db	nohome	pickany	5	-	n	n	??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ

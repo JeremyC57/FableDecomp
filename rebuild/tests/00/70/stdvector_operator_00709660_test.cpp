@@ -1,113 +1,41 @@
-// Behaviour test for 0x00709660 std::vector<vector<CModifierEntry> >::operator=: the outer STLport operator= over
-// owning inner vectors (grow = allocate-and-copy + destroy old; shrink = assign + destroy the surplus; middle =
-// assign the live part + copy-construct the rest), deep copies, no leaks, self-assignment untouched
-#include <cstdio>
-#include <cstdlib>
-#include <new>
+// Behaviour test for 0x00709660: std::vector<vector<CModifierEntry> >::operator=
+// Growing takes a new block, then clears the old one; else live lists are assigned and the rest is freed or constructed. All sizes from 0 to 4 on both sides, and x = x.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
+class CTCHeroAttachableAppearanceModifiers { public: class CModifierEntry; }; namespace std { struct __false_type { }; struct random_access_iterator_tag { }; template<class T> class allocator; template<class T, class A> class vector { public: void* First; void* Last; void* End; protected: template<class I> T* _M_allocate_and_copy(unsigned int n, I first, I last); }; }
+typedef std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry, std::allocator<CTCHeroAttachableAppearanceModifiers::CModifierEntry> > Inner;
 
-namespace model {
-
-int g_live = 0;
-
-struct CModifierEntry { int DefIndex; int Flags; };
-
-struct Inner {                                       // vector<CModifierEntry>
-    CModifierEntry* s;
-    unsigned int n;
-    Inner() : s(0), n(0) { ++g_live; }
-    Inner(const Inner& o) : s(0), n(0) { ++g_live; copy(o); }
-    void copy(const Inner& o)
-    {
-        CModifierEntry* t = o.n ? (CModifierEntry*)std::malloc(o.n * sizeof(CModifierEntry)) : 0;
-        for (unsigned int i = 0; i < o.n; ++i) t[i] = o.s[i];
-        if (s) std::free(s);
-        s = t;
-        n = o.n;
-    }
-    Inner& operator=(const Inner& o) { if (this != &o) copy(o); return *this; }
-    ~Inner() { if (s) std::free(s); --g_live; }
-};
-
-struct Outer {
-    Inner* s;
-    Inner* f;
-    Inner* e;
-    unsigned int size() const { return (unsigned int)(f - s); }
-    unsigned int capacity() const { return (unsigned int)(e - s); }
-    void clear_all() { for (Inner* p = s; p != f; ++p) p->~Inner(); if (s) std::free(s); s = f = e = 0; }
-    Outer& assign(const Outer& x)
-    {
-        if (&x != this) {
-            const unsigned int xlen = x.size();
-            if (xlen > capacity()) {
-                Inner* tmp = (Inner*)std::malloc(xlen * sizeof(Inner));
-                for (unsigned int i = 0; i < xlen; ++i) new (tmp + i) Inner(x.s[i]);
-                clear_all();
-                s = tmp;
-                e = s + xlen;
-            }
-            else if (size() >= xlen) {
-                Inner* i = s;
-                for (unsigned int k = 0; k < xlen; ++k, ++i) *i = x.s[k];
-                for (Inner* p = i; p != f; ++p) p->~Inner();
-            }
-            else {
-                unsigned int old = size();
-                for (unsigned int k = 0; k < old; ++k) s[k] = x.s[k];
-                for (unsigned int k = old; k < xlen; ++k) new (s + k) Inner(x.s[k]);
-            }
-            f = s + xlen;
-        }
-        return *this;
-    }
-};
-
-Outer make(unsigned int n, int base)
-{
-    Outer o;
-    o.s = (Inner*)std::malloc(n * sizeof(Inner));
-    o.f = o.s + n;
-    o.e = o.s + n;
-    for (unsigned int i = 0; i < n; ++i) {
-        new (o.s + i) Inner();
-        o.s[i].n = i + 1;
-        o.s[i].s = (CModifierEntry*)std::malloc((i + 1) * sizeof(CModifierEntry));
-        for (unsigned int j = 0; j <= i; ++j) { o.s[i].s[j].DefIndex = base + (int)(i * 10 + j); o.s[i].s[j].Flags = 1 << j; }
-    }
-    return o;
-}
-bool same(const Outer& a, const Outer& b)
-{
-    if (a.size() != b.size()) return false;
-    for (unsigned int i = 0; i < a.size(); ++i) {
-        if (a.s[i].n != b.s[i].n || (a.s[i].n && a.s[i].s == b.s[i].s)) return false;
-        for (unsigned int j = 0; j < a.s[i].n; ++j)
-            if (a.s[i].s[j].DefIndex != b.s[i].s[j].DefIndex || a.s[i].s[j].Flags != b.s[i].s[j].Flags) return false;
-    }
-    return true;
-}
-
-}
-
+extern "C" Vec* __fastcall Function(Vec* self, void*, const Vec* x);
+#pragma comment(linker, "/alternatename:@Function@12=??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z")
+static Vec g_new[5];
+template<> template<> Inner* std::vector<Inner, std::allocator<Inner> >::_M_allocate_and_copy<const Inner*>(unsigned int n, const Inner* first, const Inner* last) { int count = last - first; CHECK(n == (unsigned int)count); Log("allocate"); for (int i = 0; i < count; ++i) { g_new[i].First = (char*)first[i].First; } return (Inner*)g_new; }
+extern "C" void __fastcall Clear(Vec* self) { Log("clear"); }
+static int g_assigned, g_constructed;
+extern "C" Vec* __fastcall Assign(Vec* self, void*, const Vec* x) { ++g_assigned; self->First = x->First; return self; }
+extern "C" Vec* __fastcall Construct(Vec* self, void*, const Vec* x) { ++g_constructed; self->First = x->First; return self; }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@IAEXXZ=@Clear@4")
+#pragma comment(linker, "/alternatename:??4?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEAAV01@ABV01@@Z=@Assign@12")
+#pragma comment(linker, "/alternatename:??0?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAE@ABV01@@Z=@Construct@12")
 int main()
 {
-    using namespace model;
-    int bad = 0;
-    {
-        Outer four = make(4, 100), two = make(2, 200), three = make(3, 300);
-        Outer d = make(1, 0);
-        d.assign(four);                              // grow
-        if (!same(d, four) || d.capacity() != 4 || g_live != 4 + 2 + 3 + 4) bad = 1;
-        d.assign(two);                               // shrink: surplus destroyed, capacity kept
-        if (!same(d, two) || d.capacity() != 4 || g_live != 4 + 2 + 3 + 2) bad = 2;
-        d.assign(three);                             // middle
-        if (!same(d, three) || d.capacity() != 4 || g_live != 4 + 2 + 3 + 3) bad = 3;
-        d.assign(d);
-        if (d.size() != 3 || d.s[2].s[2].DefIndex != 322) bad = 4;
-        four.clear_all(); two.clear_all(); three.clear_all(); d.clear_all();
+    for (int have = 0; have <= 4; ++have) for (int room = have; room <= 4; ++room) for (int n = 0; n <= 4; ++n) {
+        Vec a[5], b[5]; int i; for (i = 0; i < 5; ++i) { a[i].First = (char*)(10 + i); b[i].First = (char*)(20 + i); } Vec v = { (char*)a, (char*)(a + have), (char*)(a + room) }, x = { (char*)b, (char*)(b + n), (char*)(b + 5) }; Fresh(); g_assigned = g_constructed = 0;
+        Poison(); CHECK(Function(&v, 0, &x) == &v); EXPECT(n > room ? "allocate clear " : ""); CHECK(v.First == (n > room ? (char*)g_new : (char*)a) && v.Last == v.First + 12 * n && v.End == (n > room ? v.First + 12 * n : (char*)(a + room))); for (i = 0; i < n; ++i) CHECK(((Vec*)v.First)[i].First == (char*)(20 + i));
+        int over = n > room ? 0 : have < n ? have : n; CHECK(g_assigned == over && g_constructed == (n > room ? 0 : n - over)); int gone = n <= room && have > n ? have - n : 0; CHECK(g_frees == gone); for (i = 0; i < gone; ++i) CHECK(g_freed[i] == (char*)(10 + n + i));
     }
-    if (g_live != 0) bad = 5;
-    if (bad) { std::printf("00709660_TEST FAIL\n"); return 1; }
-    std::printf("00709660_TEST PASS\n");
-    return 0;
+    Vec v = { (char*)0x10, (char*)0x28, (char*)0x28 }; g_assigned = g_frees = 0; CHECK(Function(&v, 0, &v) == &v); EXPECT(""); CHECK(v.First == (char*)0x10 && v.Last == (char*)0x28 && g_assigned + g_frees == 0);
+    printf(g_fails ? "00709660_TEST FAIL\n" : "00709660_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

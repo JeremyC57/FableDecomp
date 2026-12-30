@@ -1,0 +1,19 @@
+# leaf ?push_back@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEXABVCKeyCamera@CTCCameraPointScriptedSpline@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCKeyCamera@CTCCameraPointScriptedSpline@@V12@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV12@@Z
+EQ	EQ	0075ee70	b,c	pickany	29	29	n	n	?size@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@QAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+EQ	EQ	0075f3e0	a2,b,c	pickany	46	46	n	y	??$__uninitialized_copy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@@std@@YIPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??$__uninitialized_fill_n@PAVCKeyCamera@CTCCameraPointScriptedSpline@@IV12@@std@@YAPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@IABV12@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CKeyCamera@CTCCameraPointScriptedSpline@@QAE@XZ
+EQ	EQ	0075f0b0	c	pickany	33	33	n	n	??_GCKeyCamera@CTCCameraPointScriptedSpline@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@V12@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@0@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?_M_clear@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXXZ
+EQ	EQ	0075f860	a,b,c	pickany	283	283	y	y	?_M_insert_overflow@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV34@ABU__false_type@2@I_N@Z

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	aed0d59d879704a967fc8ae14baf92191fc84eb6	aed0d59d879704a967fc8ae14baf92191fc84eb6	same
+relocs	2	2	same
+  reloc	+10	type 20	_malloc
+  reloc	+27	type 20	??$__uninitialized_copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+IDENTICAL

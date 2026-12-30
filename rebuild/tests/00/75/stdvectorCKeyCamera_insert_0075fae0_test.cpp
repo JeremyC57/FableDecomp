@@ -1,82 +1,36 @@
-// Behaviour test for 0x0075FAE0 vector<CKeyCamera>::insert(position, x): inserting at the end, in the middle (tail
-// shifted up, x assigned into position) and at the front all keep order and return the iterator at the insert index;
-// a full vector takes the growth path.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
+// Behaviour test for 0x0075FAE0: std::vector<CKeyCamera>::insert(iterator, const CKeyCamera&)
+// Every place in vectors of none to four keys, with and without room, the new key from outside or out of the vector itself; the place of the new key is the answer.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
+struct Key { long Numbers[12]; long Name; long Last; }; static int g_copies, g_gone;
+static void SetKey(Key* k, int n) { for (int i = 0; i < 12; ++i) k->Numbers[i] = 100 * n + i; k->Name = 1000 + n; k->Last = 5000 + n; }
+static bool Is(const Key& k, int n) { Key w; SetKey(&w, n); return !memcmp(&k, &w, sizeof w); }
+extern "C" Key* __fastcall CopyKey(Key* self, void*, const Key* x) { ++g_copies; CHECK(x->Name != 0); memcpy(self, x, sizeof *self); return self; }
+extern "C" void __fastcall FreeName(long* name) { ++g_gone; CHECK(*name != 0); *name = 0; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@FreeName@4")
+#pragma comment(linker, "/alternatename:??0CKeyCamera@CTCCameraPointScriptedSpline@@QAE@ABV01@@Z=@CopyKey@12")
 
-class CCharString {
-public:
-    char* PStringData;
-    CCharString(const char* s) { PStringData = new char[std::strlen(s) + 1]; std::strcpy(PStringData, s); }
-    CCharString(const CCharString& o) { PStringData = new char[std::strlen(o.PStringData) + 1]; std::strcpy(PStringData, o.PStringData); }
-    const CCharString& operator=(const CCharString& o) { if (this != &o) { delete[] PStringData; PStringData = new char[std::strlen(o.PStringData) + 1]; std::strcpy(PStringData, o.PStringData); } return *this; }
-    ~CCharString() { delete[] PStringData; }
-};
-
-struct CKeyCamera {
-    float DeltaIndex;
-    CCharString EventName;
-    CKeyCamera(float d, const char* n) : DeltaIndex(d), EventName(n) { }
-};
-
-struct Vec {
-    CKeyCamera* _M_start;
-    CKeyCamera* _M_finish;
-    CKeyCamera* _M_end_of_storage;
-    int m_overflows;
-    void _M_insert_overflow(CKeyCamera* pos, const CKeyCamera& x)
-    {
-        ++m_overflows;
-        unsigned int n = (unsigned int)(_M_finish - _M_start), cap = n ? 2 * n : 1;
-        CKeyCamera* s = (CKeyCamera*)std::malloc(cap * sizeof(CKeyCamera)), *d = s;
-        for (CKeyCamera* p = _M_start; p != pos; ++p, ++d) new (d) CKeyCamera(*p);
-        new (d) CKeyCamera(x); ++d;
-        for (CKeyCamera* p = pos; p != _M_finish; ++p, ++d) new (d) CKeyCamera(*p);
-        for (CKeyCamera* p = _M_start; p != _M_finish; ++p) p->~CKeyCamera();
-        std::free(_M_start);
-        _M_start = s; _M_finish = d; _M_end_of_storage = s + cap;
-    }
-    CKeyCamera* insert(CKeyCamera* position, const CKeyCamera& x)
-    {
-        unsigned int n = (unsigned int)(position - _M_start);
-        if (_M_finish != _M_end_of_storage) {
-            if (position == _M_finish) { new (_M_finish) CKeyCamera(x); ++_M_finish; }
-            else {
-                new (_M_finish) CKeyCamera(*(_M_finish - 1));
-                ++_M_finish;
-                CKeyCamera x_copy = x;
-                CKeyCamera* last = _M_finish - 2; CKeyCamera* result = _M_finish - 1;
-                for (int k = (int)(last - position); k > 0; --k) *--result = *--last;
-                *position = x_copy;
-            }
-        }
-        else _M_insert_overflow(position, x);
-        return _M_start + n;
-    }
-};
-
+extern "C" char* __fastcall Function(Vec* self, void*, Key* position, const Key* x);
+#pragma comment(linker, "/alternatename:@Function@16=?insert@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV34@ABV34@@Z")
+extern "C" Key* __fastcall Assign(Key* self, void*, const Key* x) { CHECK(self->Name != 0 && x->Name != 0); memcpy(self, x, sizeof *self); return self; }
+#pragma comment(linker, "/alternatename:??4CKeyCamera@CTCCameraPointScriptedSpline@@QAEAAV01@ABV01@@Z=@Assign@12")
 int main()
 {
-    Vec v = { 0, 0, 0, 0 };
-    v._M_start = (CKeyCamera*)std::malloc(8 * sizeof(CKeyCamera)); v._M_finish = v._M_start; v._M_end_of_storage = v._M_start + 8;
-    CKeyCamera* it = v.insert(v._M_finish, CKeyCamera(1.0f, "one"));
-    int ok = it == v._M_start;
-    it = v.insert(v._M_finish, CKeyCamera(3.0f, "three"));
-    if (it != v._M_start + 1) ok = 0;
-    it = v.insert(v._M_start + 1, CKeyCamera(2.0f, "two"));
-    if (it != v._M_start + 1) ok = 0;
-    it = v.insert(v._M_start, CKeyCamera(0.0f, "zero"));
-    if (it != v._M_start || v._M_finish - v._M_start != 4) ok = 0;
-    const char* want[4] = { "zero", "one", "two", "three" };
-    for (int i = 0; i < 4; ++i) if (v._M_start[i].DeltaIndex != (float)i || std::strcmp(v._M_start[i].EventName.PStringData, want[i])) ok = 0;
-    v._M_end_of_storage = v._M_finish;                        // full: growth path
-    it = v.insert(v._M_start + 2, CKeyCamera(1.5f, "mid"));
-    if (v.m_overflows != 1 || it != v._M_start + 2 || v._M_start[2].DeltaIndex != 1.5f || v._M_start[4].DeltaIndex != 3.0f) ok = 0;
-    for (CKeyCamera* p = v._M_start; p != v._M_finish; ++p) p->~CKeyCamera();
-    std::free(v._M_start);
-    if (!ok) { std::printf("0075fae0_TEST FAIL\n"); return 1; }
-    std::printf("0075fae0_TEST PASS\n");
-    return 0;
+    for (int have = 0; have < 5; ++have) for (int full = 0; full < 2; ++full) for (int at = 0; at <= have; ++at) for (int from = -1; from < have; ++from) {
+        Key a[6], x; int i; for (i = 0; i < 6; ++i) SetKey(&a[i], i); SetKey(&x, 9); Vec v = { (char*)a, (char*)(a + have), (char*)(a + (full ? have : 6)) }; int n = from < 0 ? 9 : from; g_copies = g_gone = 0; Fresh(); Poison(); char* place = Function(&v, 0, a + at, from < 0 ? &x : a + from);
+        CHECK(place == v.First + 56 * at && v.Last == v.First + 56 * (have + 1)); CHECK(v.First == (full ? g_heap + 0x4000 : (char*)a) && v.End == v.First + 56 * (full ? have ? 2 * have : 1 : 6)); CHECK(g_copies - g_gone == 1 && g_mallocs == full && g_frees == full);
+        Key* p = (Key*)v.First; for (i = 0; i <= have; ++i) CHECK(Is(p[i], i < at ? i : i == at ? n : i - 1)); if (!full && have < 5) CHECK(Is(a[have + 1], have + 1));
+    }
+    printf(g_fails ? "0075fae0_TEST FAIL\n" : "0075fae0_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

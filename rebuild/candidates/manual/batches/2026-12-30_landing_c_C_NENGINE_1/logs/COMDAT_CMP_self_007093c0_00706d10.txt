@@ -1,0 +1,8 @@
+selection	2	2	same
+size	117	117	same
+value	0	0	same
+bytes	593deef23618a75b8f62d22b81dde7da0d0beb52	593deef23618a75b8f62d22b81dde7da0d0beb52	same
+relocs	2	2	same
+  reloc	+23	type 20	_malloc
+  reloc	+5c	type 20	??0?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

@@ -1,0 +1,6 @@
+0041c780	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0041c7a0	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0041c7c0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0065db8e	??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z
+0065e9a5	??_G?$CCountedPointer@VCVillageTaskCarryCrate@@@@QAEPAXI@Z
+006601e9	?erase@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@2@U32@@Z

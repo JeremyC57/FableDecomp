@@ -1,14 +1,10 @@
-#pragma optimize("s",on)
-// CCountedPointer<CVillageTaskHorn>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D5A0, 44 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
-//
-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
-// freed. Data and then Info are cleared (the destructor's Data-first order, engine/CCountedPointer.h: retail emits one
-// ~CCountedPointer COMDAT per T). The catalog's "Release" placeholder and the earlier _Dest_val label name this body; the
-// order of the two stores is the destructor's, not ReleaseData's (Info first).
-// T = CVillageTaskHorn: caller binding CVillageTaskHorn (0065f116,00660141) + PDB fablewin ??1 symbol.
-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+// CCountedPointer<CVillageTaskHorn>::ReleaseData() -- drop one reference: at zero the block's DeleteFunc runs on its Data and the block is freed; then Data and Info are cleared
+// Leaf: ?ReleaseData@?$CCountedPointer@VCVillageTaskHorn@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065D5A0, 44 bytes; size TU.
+// Name: Ego_r.pdb, Ego_d.pdb and FableWin.pdb. The destructor is `{ ReleaseData(); }`: 5 bytes, a `jmp` here, at 0x0065E2DB and 0x0065F92A.
+// Callees: the count block's DeleteFunc (indirect, __fastcall), operator delete 0x00BFE9BC.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/CCountedPointer.h"
 class CVillageTaskHorn;
-template CCountedPointer<CVillageTaskHorn>::~CCountedPointer();
+#pragma optimize("s", on)
+template void CCountedPointer<CVillageTaskHorn>::ReleaseData();

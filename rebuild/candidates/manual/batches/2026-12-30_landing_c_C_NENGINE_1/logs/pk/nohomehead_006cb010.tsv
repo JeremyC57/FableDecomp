@@ -1,0 +1,9 @@
+??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXXZ
+?_M_insert_overflow@?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXPAVCCompositeBlendDesc@@ABV3@ABU__false_type@2@I_N@Z
+?_M_set@?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXPAVCCompositeBlendDesc@@00@Z
+?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@I@Z
+?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+?size@?$vector@VCCompositeBlendDesc@@U?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ

@@ -1,0 +1,14 @@
+00805fe0 __median: 1 bodies, 11 changed texts, 11 fail, 0 pass
+00806910 __unguarded_linear_insert: 1 bodies, 6 changed texts, 6 fail, 0 pass
+00806990 __push_heap: 1 bodies, 9 changed texts, 9 fail, 0 pass
+00807320 __unguarded_insertion_sort_aux: 1 bodies, 3 changed texts, 3 fail, 0 pass
+00807520 __adjust_heap: 1 bodies, 18 changed texts, 17 fail, 1 pass | number 1+1
+008081b0 __pop_heap: 1 bodies, 3 changed texts, 3 fail, 0 pass
+00808230 __make_heap: 1 bodies, 10 changed texts, 10 fail, 0 pass
+00808950 __unguarded_partition: 1 bodies, 11 changed texts, 11 fail, 0 pass
+00809650 __linear_insert: 1 bodies, 4 changed texts, 4 fail, 0 pass
+00809700 sort_heap: 1 bodies, 4 changed texts, 4 fail, 0 pass
+00809f30 __insertion_sort: 1 bodies, 6 changed texts, 6 fail, 0 pass
+0080a240 __partial_sort: 1 bodies, 6 changed texts, 5 fail, 1 pass | number 0+1
+0080af70 __introsort_loop: 1 bodies, 11 changed texts, 8 fail, 3 pass | number 2+1 | number 1+1 | number 0+1
+0080b4f0 sort: 1 bodies, 5 changed texts, 3 fail, 2 pass | number 0+1 | number 2+1

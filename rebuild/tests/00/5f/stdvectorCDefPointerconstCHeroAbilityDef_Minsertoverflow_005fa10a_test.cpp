@@ -1,124 +1,38 @@
-// Behaviour test for 0x005FA10A std::vector<CDefPointer<const CHeroAbilityDef> >::_M_insert_overflow(pos, x, __false_type,
-// fill_len, atend): grow to old + max(old, fill_len), add-ref copies of the head, of x and of the tail, then _M_clear
-// (0x005F9F37: release the old elements, free the block).
-#include <cstdio>
-#include <cstdlib>
-#include <cstddef>
-#include <new>
+// Behaviour test for 0x005FA10A: std::vector<CDefPointer<const CHeroAbilityDef> >::_M_insert_overflow
+// A new block of twice the size, or of the size and the new elements; prefix, n copies of x and, unless appending, the suffix; each pointer gains a reference; the old block is cleared before the new one goes in.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
+static void* g_freed[64]; static int g_frees, g_mallocs; static unsigned int g_size;
+static char g_heap[0x20000]; static unsigned int g_used;
+extern "C" void* __cdecl malloc(unsigned int size) { if (g_on) { ++g_mallocs; g_size = size; } char* p = g_heap + g_used; g_used += (size + 23) & ~7u; CHECK(g_used < sizeof g_heap); memset(p, 0x5B, size); return p; }      // never given out twice, filled with 5Bh
+extern "C" void __cdecl free(void* p) { if (g_on && g_frees < 64) g_freed[g_frees++] = p; }
+static void Fresh() { g_used = 0x4000; g_frees = g_mallocs = 0; g_size = 0; }
+struct Vec { char* First; char* Last; char* End; };
+struct Def { void** Table; long Refs; int Index; };
+static Def g_def[8]; static void* g_defTable[4];
+static void __fastcall Gone(Def* d) { char b[16]; sprintf(b, "gone%d", d->Index); Log(b); }
+static void Wrong() { ++g_fails; printf("wrong slot\n"); exit(1); }
+static void Defs(long refs) { g_defTable[0] = g_defTable[2] = g_defTable[3] = (void*)Wrong; g_defTable[1] = (void*)Gone; for (int i = 0; i < 8; ++i) { g_def[i].Table = g_defTable; g_def[i].Refs = refs; g_def[i].Index = i; } }
 
-class CDefPointeeBase { public:
-    virtual void v00() { }
-    virtual void Destroy() const { }
-    mutable long m_refCount;
-    CDefPointeeBase() : m_refCount(1) { }
-    virtual ~CDefPointeeBase() { }
-};
-class CHeroAbilityDef : public CDefPointeeBase { public: };
-
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    explicit CDefPointer(T* p) : Object(p) { if (Object) ++Object->m_refCount; }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
-    ~CDefPointer() { if (Object && --Object->m_refCount == 0) Object->Destroy(); }
-};
-typedef CDefPointer<const CHeroAbilityDef> CAbilityDefPointer;
-
-namespace stl {
-struct __false_type { __false_type() { } };
-
-CAbilityDefPointer* __uninitialized_copy(const CAbilityDefPointer* __first, const CAbilityDefPointer* __last,
-                                         CAbilityDefPointer* __result, const __false_type&)
-{
-    CAbilityDefPointer* __cur = __result;
-    for (; __first != __last; ++__first, ++__cur)
-        new (__cur) CAbilityDefPointer(*__first);
-    return __cur;
-}
-CAbilityDefPointer* __uninitialized_fill_n(CAbilityDefPointer* __first, size_t __n, const CAbilityDefPointer& __x,
-                                           const __false_type&)
-{
-    for (; __n > 0; --__n, ++__first)
-        new (__first) CAbilityDefPointer(__x);
-    return __first;
-}
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-template <class _T1, class _T2> inline void _Copy_Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-template <class _Tp> struct allocator {
-    _Tp* allocate(size_t __n, const void* = 0) { return __n != 0 ? (_Tp*)std::malloc(__n * sizeof(_Tp)) : 0; }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
-    _Value _M_data;
-};
-template <class _Tp> class vector {
-public:
-    typedef _Tp* pointer;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, allocator<_Tp> > _M_end_of_storage;
-    size_t size() const { return size_t(_M_finish - _M_start); }
-    void _M_clear()
-    {
-        for (pointer p = _M_start; p != _M_finish; ++p) p->~_Tp();
-        std::free(_M_start);
-    }
-    void _M_set(pointer __s, pointer __f, pointer __e)
-    {
-        _M_start = __s;
-        _M_finish = __f;
-        _M_end_of_storage._M_data = __e;
-    }
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __false_type&, size_t __fill_len,
-                            bool __atend = false)
-    {
-        const size_t __old_size = size();
-        const size_t __len = __old_size + (max)(__old_size, __fill_len);
-        pointer __new_start = _M_end_of_storage.allocate(__len);
-        pointer __new_finish = __new_start;
-        __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
-        if (__fill_len == 1) {
-            _Copy_Construct(__new_finish, __x);
-            ++__new_finish;
-        }
-        else
-            __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
-        if (!__atend)
-            __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
-        _M_clear();
-        _M_set(__new_start, __new_finish, __new_start + __len);
-    }
-};
-}
-
-typedef stl::vector<CAbilityDefPointer> V;
-
+extern "C" void __fastcall Function(Vec* self, void*, Def** position, Def* const* x, void* tag, unsigned int n, bool atEnd);
+#pragma comment(linker, "/alternatename:@Function@28=?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z")
+static Vec g_before; extern "C" void __fastcall Clear(Vec* self) { Log("clear"); CHECK(!memcmp(self, &g_before, sizeof g_before)); }
+#pragma comment(linker, "/alternatename:?_M_clear@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXXZ=@Clear@4")
 int main()
 {
-    int ok = 1;
-    CHeroAbilityDef d[3], x;
-    V v;
-    v._M_start = (CAbilityDefPointer*)std::malloc(3 * sizeof(CAbilityDefPointer));
-    for (int i = 0; i < 3; ++i) new (v._M_start + i) CAbilityDefPointer(d + i);
-    v._M_finish = v._M_start + 3;
-    v._M_end_of_storage._M_data = v._M_finish;
-    {
-        CAbilityDefPointer px(&x);
-        // insert two copies of x before element 1 (not at the end): head, fill, tail
-        v._M_insert_overflow(v._M_start + 1, px, stl::__false_type(), 2, false);
-        if (v.size() != 5 || v._M_end_of_storage._M_data - v._M_start != 6) ok = 0;
-        if (v._M_start[0].Object != &d[0] || v._M_start[1].Object != &x || v._M_start[2].Object != &x ||
-            v._M_start[3].Object != &d[1] || v._M_start[4].Object != &d[2]) ok = 0;
-        // old copies released, new copies added: each d[i] still holds one extra reference, x two (plus px)
-        if (d[0].m_refCount != 2 || d[2].m_refCount != 2 || x.m_refCount != 4) ok = 0;
-        // push_back shape: one element at the end
-        v._M_insert_overflow(v._M_finish, px, stl::__false_type(), 1, true);
-        if (v.size() != 6 || v._M_start[5].Object != &x || x.m_refCount != 5 ||
-            v._M_end_of_storage._M_data - v._M_start != 10) ok = 0;   // 5 + max(5, 1)
+    for (int have = 0; have <= 4; ++have) for (int at = 0; at <= have; ++at) for (int n = 0; n <= 5; ++n) for (int end = 0; end < 2; ++end) for (int none = 0; none < 2; ++none) {
+        Defs(3); Def* a[4]; int i; for (i = 0; i < 4; ++i) a[i] = i == 2 ? 0 : &g_def[i]; Def* x = none ? 0 : &g_def[7]; Vec v = { (char*)a, (char*)(a + have), (char*)(a + have) }; g_before = v; Fresh(); int room = have + (have > n ? have : n);
+        Poison(); Function(&v, 0, a + at, &x, 0, n, end != 0); EXPECT("clear "); CHECK(g_mallocs == (room != 0) && g_size == 4u * room && g_frees == 0);
+        int count = at + n + (end ? 0 : have - at); CHECK(v.Last == v.First + 4 * count && v.End == v.First + 4 * room); CHECK(room ? v.First == g_heap + 0x4000 : v.First == 0);
+        Def** p = (Def**)v.First; for (i = 0; i < at; ++i) CHECK(p[i] == a[i]); for (i = 0; i < n; ++i) CHECK(p[at + i] == x); if (!end) for (i = at; i < have; ++i) CHECK(p[n + i] == a[i]);
+        for (i = 0; i < 4; ++i) CHECK(g_def[i].Refs == (i != 2 && i < have && (i < at || !end) ? 4 : 3)); CHECK(g_def[7].Refs == (none ? 3 : 3 + n));
     }
-    v._M_clear();
-    if (d[1].m_refCount != 1 || x.m_refCount != 1) ok = 0;
-    if (!ok) { std::printf("005fa10a_TEST FAIL\n"); return 1; }
-    std::printf("005fa10a_TEST PASS\n");
-    return 0;
+    printf(g_fails ? "005fa10a_TEST FAIL\n" : "005fa10a_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

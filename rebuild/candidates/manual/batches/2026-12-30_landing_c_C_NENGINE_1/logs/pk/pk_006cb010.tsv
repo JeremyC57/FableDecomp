@@ -1,0 +1,20 @@
+# leaf ?push_back@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXABVCCompositeBlendDesc@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXPAVCCompositeBlendDesc@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEPAVCCompositeBlendDesc@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCompositeBlendDesc@@@std@@QAEXPAVCCompositeBlendDesc@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+EQ	EQ	005ba48a	a,b,c	pickany	91	91	y	y	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$_Construct@VCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@ABV1@@Z
+EQ	EQ	006cac20	a,b,c	pickany	139	139	y	y	??$__uninitialized_copy@PAVCCompositeBlendDesc@@PAV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	006cacb0	c	pickany	128	128	n	n	??$__uninitialized_fill_n@PAVCCompositeBlendDesc@@IV1@@std@@YIPAVCCompositeBlendDesc@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCCompositeBlendDesc@@V1@@std@@YAXPAVCCompositeBlendDesc@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCCompositeBlendDesc@@@std@@YAXPAVCCompositeBlendDesc@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?_M_clear@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	193	-	n	n	?_M_insert_overflow@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@IAEXPAVCCompositeBlendDesc@@ABV3@ABU__false_type@2@I_N@Z

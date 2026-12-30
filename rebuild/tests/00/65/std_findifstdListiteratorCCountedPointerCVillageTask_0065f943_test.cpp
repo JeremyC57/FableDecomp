@@ -1,72 +1,23 @@
-// Test for 0x0065F943 std::find_if<_List_iterator<CCountedPointer<CVillageTaskTorch> >,CIsThingInvolvedWithTask>: the
-// source object's find_if must hand (first, last, pred) to __find_if (stubbed here) and return its result.
+// Behaviour test for 0x0065F943: std::find_if over the torch tasks with CIsThingInvolvedWithTask
+// Hands both iterators, the predicate and an iterator tag to __find_if and returns its answer.
 #include <stdio.h>
-class CThing;
+#include <stdlib.h>
+#include <string.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_sink, g_on; static void Poison() { unsigned char b[1200]; g_on = 1; memset(b, 0x5B, sizeof b); g_sink += b[g_fails & 1023]; }                                  // so that a lost start value on the stack shows
 
-class CVillageTaskBase;
-class CVillageTaskTorch;
-
-template <class T> class CCountedPointer {
-public:
-    T*    m_pObject;                                  // +0x00
-    void* m_pInfo;                                    // +0x04 the shared count block
-};
-
-class CIsThingInvolvedWithTask {                      // Ego_r.pdb, 4 bytes
-public:
-    const CThing* Thing;                              // +0x00
-};
-
-namespace std {
-struct input_iterator_tag { input_iterator_tag() { } };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-struct bidirectional_iterator_tag : public forward_iterator_tag { bidirectional_iterator_tag() { } };
-
-struct _List_node_base {
-    _List_node_base* _M_next;                         // +0x00
-    _List_node_base* _M_prev;                         // +0x04
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                      // +0x08
-};
-template <class _Tp> struct _List_iterator {
-    typedef bidirectional_iterator_tag iterator_category;
-    _List_node_base* _M_node;
-    _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
-};
-
-template <class _InputIter, class _Predicate>
-_InputIter __fastcall __find_if(_InputIter __first, _InputIter __last, _Predicate __pred, const input_iterator_tag&);   // 0x0065EA75
-
-template <class _InputIter, class _Predicate>
-_InputIter __fastcall find_if(_InputIter __first, _InputIter __last, _Predicate __pred);
+extern "C" void** __fastcall Function(void** result, void* unused, void* first, void* last, void* pred);
+#pragma comment(linker, "/alternatename:@Function@20=??$find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@0@U10@0VCIsThingInvolvedWithTask@@@Z")
 static int g_calls;
-template <>
-_List_iterator<CCountedPointer<CVillageTaskTorch> > __fastcall __find_if(_List_iterator<CCountedPointer<CVillageTaskTorch> > __first,
-    _List_iterator<CCountedPointer<CVillageTaskTorch> > __last, CIsThingInvolvedWithTask __pred, const input_iterator_tag&)
-{
-    ++g_calls;
-    while (__first._M_node != __last._M_node &&
-           ((_List_node<CCountedPointer<CVillageTaskTorch> >*)__first._M_node)->_M_data.m_pInfo != (void*)__pred.Thing)
-        __first._M_node = __first._M_node->_M_next;
-    return __first;
-}
-}
-
+class CVillageTaskTorch; class CIsThingInvolvedWithTask { public: void* Thing; }; template<class T> class CCountedPointer;
+namespace std { template<class T> struct _Nonconst_traits; template<class T, class R> struct _List_iterator { void* At; _List_iterator(void* p) : At(p) { } _List_iterator(const _List_iterator& o) : At(o.At) { } };
+struct input_iterator_tag; template<class I, class P> I __fastcall __find_if(I first, I last, P pred, const input_iterator_tag& tag); template<class I, class P> I __fastcall find_if(I first, I last, P pred); }
+typedef std::_List_iterator<CCountedPointer<CVillageTaskTorch>, std::_Nonconst_traits<CCountedPointer<CVillageTaskTorch> > > Iter;
+namespace std { template<> Iter __fastcall __find_if(Iter first, Iter last, CIsThingInvolvedWithTask pred, const input_iterator_tag& tag) { ++g_calls; CHECK(first.At == (void*)0x101 && last.At == (void*)0x202 && pred.Thing == (void*)0x303 && &tag != 0); return Iter((void*)0x404); } }
 int main()
 {
-    typedef std::_List_node<CCountedPointer<CVillageTaskTorch> > N;
-    N s, a, b;
-    s._M_next = &a; a._M_next = &b; b._M_next = &s;
-    a._M_data.m_pInfo = (void*)0x10; b._M_data.m_pInfo = (void*)0x20;
-    std::_List_iterator<CCountedPointer<CVillageTaskTorch> > first((N*)s._M_next), last(&s);
-    CIsThingInvolvedWithTask p; p.Thing = (const CThing*)0x20;
-    std::_List_iterator<CCountedPointer<CVillageTaskTorch> > r = std::find_if(first, last, p);
-    if (r._M_node != &b || std::g_calls != 1) return 1;
-    p.Thing = (const CThing*)0x30;
-    r = std::find_if(first, last, p);
-    if (r._M_node != &s || std::g_calls != 2) return 2;
-    puts("0065f943_TEST PASS");
-    return 0;
+    void* found = 0; Poison(); CHECK(Function(&found, 0, (void*)0x101, (void*)0x202, (void*)0x303) == &found); CHECK(found == (void*)0x404 && g_calls == 1);
+    printf(g_fails ? "0065f943_TEST FAIL\n" : "0065f943_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

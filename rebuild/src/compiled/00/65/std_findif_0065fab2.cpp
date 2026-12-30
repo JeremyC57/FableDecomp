@@ -11,6 +11,7 @@
 // Shape: explicit instantiation of stlport/fable_algorithm.h find_if (FABLE_RETAIL_STLP_FIND_IF_INPUT) in the binder's size TU
 //   (frame pointer kept, optimize("s", on)).
 // Flags: none
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

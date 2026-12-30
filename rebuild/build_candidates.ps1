@@ -18437,7 +18437,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594f78'
-        Module = '_global'
+        Module = 'CVirtualKeyboard'
         Source = '00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_00594f78.cpp'
         TestSource = '00/59/CLandscapeBackgroundPatch_vectordeletingdestructor_00594f78_test.cpp'
         PassPattern = 'AUTO_TINY_00594f78_TEST PASS'
@@ -18570,7 +18570,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065e935'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskHorn>'
         Source = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_0065e935.cpp'
         TestSource = '00/65/CLandscapeBackgroundPatch_vectordeletingdestructor_0065e935_test.cpp'
         PassPattern = 'AUTO_TINY_0065e935_TEST PASS'
@@ -21044,7 +21044,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f9f37'
-        Module = '_global'
+        Module = 'std::vector<CDefPointer<const CHeroAbilityDef> >'
         Source = '00/5f/CActiveFile_OnReadFinished_005f9f37.cpp'
         TestSource = '00/5f/CActiveFile_OnReadFinished_005f9f37_test.cpp'
         PassPattern = 'AUTO_TINY_005f9f37_TEST PASS'
@@ -29323,7 +29323,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0047b330'
-        Module = '_global'
+        Module = 'CHeroLogBook::CHeroLogBookEntry'
         Source = '00/47/CThingSwitch_vectordeletingdestructor_0047b330.cpp'
         TestSource = '00/47/CThingSwitch_vectordeletingdestructor_0047b330_test.cpp'
         PassPattern = 'AUTO_TINY_0047b330_TEST PASS'
@@ -74198,14 +74198,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065d507'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskPatrol>'
         Source = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d507.cpp'
         TestSource = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d507_test.cpp'
         PassPattern = 'PASS_0065d507'
     }
     [pscustomobject]@{
         Address = '0065d533'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskPickCrops>'
         Source = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d533.cpp'
         TestSource = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d533_test.cpp'
         PassPattern = 'PASS_0065d533'
@@ -74219,7 +74219,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065d5a0'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskHorn>'
         Source = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d5a0.cpp'
         TestSource = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065d5a0_test.cpp'
         PassPattern = 'PASS_0065d5a0'
@@ -74240,7 +74240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065da6b'
-        Module = '_global'
+        Module = 'CCountedPointer<CVillageTaskBase>'
         Source = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065da6b.cpp'
         TestSource = '00/65/DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0065da6b_test.cpp'
         PassPattern = 'PASS_0065da6b'
@@ -154076,7 +154076,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070a860'
-        Module = 'std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >'
+        Module = 'std::_Rb_tree'
         Source = '00/70/CRetailTreelongkey_find_0070a860.cpp'
         TestSource = '00/70/CRetailTreelongkey_find_0070a860_test.cpp'
         PassPattern = '0070a860_TEST PASS'
@@ -156693,7 +156693,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00709030'
-        Module = '_global'
+        Module = 'std'
         Source = '00/70/global_UninitCopyCElement120070883000709030_00709030.cpp'
         TestSource = '00/70/global_UninitCopyCElement120070883000709030_00709030_test.cpp'
         PassPattern = '00709030_TEST PASS'
@@ -166745,7 +166745,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075faa0'
-        Module = '_global'
+        Module = 'std::vector<CTCCameraPointScriptedSpline::CKeyCamera>'
         Source = '00/75/global_PushBackCKeyCamera0075faa0_0075faa0.cpp'
         TestSource = '00/75/global_PushBackCKeyCamera0075faa0_0075faa0_test.cpp'
         PassPattern = '0075faa0_TEST PASS'
@@ -170885,7 +170885,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00709090'
-        Module = '_global'
+        Module = 'std'
         Source = '00/70/global_CopyCElement1200708ca000709090_00709090.cpp'
         TestSource = '00/70/global_CopyCElement1200708ca000709090_00709090_test.cpp'
         PassPattern = '00709090_TEST PASS'
@@ -173889,21 +173889,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065fe69'
-        Module = 'std::_List_base'
+        Module = 'std::_List_base<CCountedPointer<CVillageTaskHorn> >'
         Source = '00/65/CRetailListCValue0065d5a0_clear_0065fe69.cpp'
         TestSource = '00/65/CRetailListCValue0065d5a0_clear_0065fe69_test.cpp'
         PassPattern = '0065fe69_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0065fe9a'
-        Module = 'CRetailList_CValue_0065d507'
+        Module = 'std::_List_base<CCountedPointer<CVillageTaskPatrol> >'
         Source = '00/65/CRetailListCValue0065d507_clear_0065fe9a.cpp'
         TestSource = '00/65/CRetailListCValue0065d507_clear_0065fe9a_test.cpp'
         PassPattern = '0065fe9a_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0065fecb'
-        Module = 'std::_List_base<CCountedPointer<CVillageTaskPickCrops>>'
+        Module = 'std::_List_base<CCountedPointer<CVillageTaskPickCrops> >'
         Source = '00/65/CRetailListCValue0065d533_clear_0065fecb.cpp'
         TestSource = '00/65/CRetailListCValue0065d533_clear_0065fecb_test.cpp'
         PassPattern = '0065fecb_TEST PASS'
@@ -176402,7 +176402,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8c0a'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/5f/unattributed_ForwardCForwarder005f8c0a_005f8c0a.cpp'
         TestSource = '00/5f/unattributed_ForwardCForwarder005f8c0a_005f8c0a_test.cpp'
         PassPattern = '005f8c0a_TEST PASS'
@@ -180695,14 +180695,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00709510'
-        Module = '_unattributed'
+        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >'
         Source = '00/70/unattributed_DestroyCRetailVector00709510_00709510.cpp'
         TestSource = '00/70/unattributed_DestroyCRetailVector00709510_00709510_test.cpp'
         PassPattern = '00709510_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00709580'
-        Module = '_unattributed'
+        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >'
         Source = '00/70/unattributed_DestroyCRetailVector00709580_00709580.cpp'
         TestSource = '00/70/unattributed_DestroyCRetailVector00709580_00709580_test.cpp'
         PassPattern = '00709580_TEST PASS'
@@ -199020,7 +199020,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b2ef70'
-        Module = 'CRetailTree_00b2ef70'
+        Module = 'std::_Rb_tree'
         Source = '00/b2/CRetailTree00b2ef70_BuyNode_00b2ef70.cpp'
         TestSource = '00/b2/CRetailTree00b2ef70_BuyNode_00b2ef70_test.cpp'
         PassPattern = '00b2ef70_TEST PASS'
@@ -204326,7 +204326,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00befbc0'
-        Module = 'CEntryTable_00befbc0'
+        Module = 'CVectorMap<std::pair<long, long>, CEngineTextureDecal>'
         Source = '00/be/CEntryTable00befbc0_AddEntry_00befbc0.cpp'
         TestSource = '00/be/CEntryTable00befbc0_AddEntry_00befbc0_test.cpp'
         PassPattern = '00befbc0_TEST PASS'
@@ -205503,7 +205503,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075e460'
-        Module = 'CLipSyncDataBank_0075e460'
+        Module = 'CTCCameraPointScriptedSpline'
         Source = '00/75/CLipSyncDataBank0075e460_InsertSample_0075e460.cpp'
         TestSource = '00/75/CLipSyncDataBank0075e460_InsertSample_0075e460_test.cpp'
         PassPattern = '0075e460_TEST PASS'
@@ -209827,7 +209827,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bef9c0'
-        Module = 'CEntryVector_00bef9c0'
+        Module = 'std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >'
         Source = '00/be/CEntryVector00bef9c0_pushback_00bef9c0.cpp'
         TestSource = '00/be/CEntryVector00bef9c0_pushback_00bef9c0_test.cpp'
         PassPattern = '00bef9c0_TEST PASS'
@@ -226118,7 +226118,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075ef00'
-        Module = 'CKeyCamera'
+        Module = 'CTCCameraPointScriptedSpline::CKeyCamera'
         Source = '00/75/CKeyCamera_operator_0075ef00.cpp'
         TestSource = '00/75/CKeyCamera_operator_0075ef00_test.cpp'
         PassPattern = '0075ef00_TEST PASS'
@@ -228310,7 +228310,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075f1f0'
-        Module = 'CKeyCamera'
+        Module = 'CTCCameraPointScriptedSpline::CKeyCamera'
         Source = '00/75/CKeyCamera_CKeyCamera_0075f1f0.cpp'
         TestSource = '00/75/CKeyCamera_CKeyCamera_0075f1f0_test.cpp'
         PassPattern = '0075f1f0_TEST PASS'
@@ -228704,7 +228704,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075f180'
-        Module = 'CKeyCamera'
+        Module = 'CTCCameraPointScriptedSpline::CKeyCamera'
         Source = '00/75/CKeyCamera_CKeyCamera_0075f180.cpp'
         TestSource = '00/75/CKeyCamera_CKeyCamera_0075f180_test.cpp'
         PassPattern = '0075f180_TEST PASS'
@@ -284211,7 +284211,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075f130'
-        Module = '_global'
+        Module = 'std'
         Source = '00/75/global_CopyCKeyCamera0075f130_0075f130.cpp'
         TestSource = '00/75/global_CopyCKeyCamera0075f130_0075f130_test.cpp'
         PassPattern = '0075f130_TEST PASS'
@@ -294608,7 +294608,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00708600'
-        Module = 'std::vector<CModifierEntry>'
+        Module = 'std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>'
         Source = '00/70/stdvectorCModifierEntry_erase_00708600.cpp'
         TestSource = '00/70/stdvectorCModifierEntry_erase_00708600_test.cpp'
         PassPattern = '00708600_TEST PASS'
@@ -294629,7 +294629,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007093c0'
-        Module = 'std::vector<CModifierEntryList>'
+        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >'
         Source = '00/70/stdvectorCModifierEntryList_vector_007093c0.cpp'
         TestSource = '00/70/stdvectorCModifierEntryList_vector_007093c0_test.cpp'
         PassPattern = '007093c0_TEST PASS'
@@ -294669,6 +294669,7 @@ $catalog = @(
         Module = 'std::vector<CEngineTextureDecal>'
         Source = '00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240.cpp'
         TestSource = '00/70/stdvectorCEngineTextureDecal_Minsertoverflow_0070b240_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT48'
         PassPattern = '0070b240_TEST PASS'
     }
     [pscustomobject]@{
@@ -295158,7 +295159,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075fae0'
-        Module = 'std::vector<CKeyCamera>'
+        Module = 'std::vector<CTCCameraPointScriptedSpline::CKeyCamera>'
         Source = '00/75/stdvectorCKeyCamera_insert_0075fae0.cpp'
         TestSource = '00/75/stdvectorCKeyCamera_insert_0075fae0_test.cpp'
         PassPattern = '0075fae0_TEST PASS'
@@ -317084,7 +317085,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00709660'
-        Module = 'std::vector'
+        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >'
         Source = '00/70/stdvector_operator_00709660.cpp'
         TestSource = '00/70/stdvector_operator_00709660_test.cpp'
         PassPattern = '00709660_TEST PASS'
@@ -317241,7 +317242,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075f860'
-        Module = 'std::vector'
+        Module = 'std::vector<CTCCameraPointScriptedSpline::CKeyCamera>'
         Source = '00/75/stdvector_Minsertoverflow_0075f860.cpp'
         TestSource = '00/75/stdvector_Minsertoverflow_0075f860_test.cpp'
         PassPattern = '0075f860_TEST PASS'
@@ -332611,9 +332612,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e54d0'
-        Module = 'std::vector'
+        Module = 'CLipSyncFrameData'
         Source = '00/6e/stdvector_vector_006e54d0.cpp'
         TestSource = '00/6e/stdvector_vector_006e54d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '006e54d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -336458,7 +336460,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f83d7'
-        Module = 'std::vector<CDefPointer<const CHeroAbilityDef>>'
+        Module = 'std::vector<CDefPointer<const CHeroAbilityDef> >'
         Source = '00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f83d7.cpp'
         TestSource = '00/5f/stdvectorCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f83d7_test.cpp'
         PassPattern = '005f83d7_TEST PASS'
@@ -336717,7 +336719,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007092b0'
-        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>>'
+        Module = 'std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >'
         Source = '00/70/stdvectorstdvectorCTCHeroAttachableAppearanceModifiersCModifierEntry_Mallocateandcopy_007092b0.cpp'
         TestSource = '00/70/stdvectorstdvectorCTCHeroAttachableAppearanceModifiersCModifierEntry_Mallocateandcopy_007092b0_test.cpp'
         PassPattern = '007092b0_TEST PASS'
@@ -338251,6 +338253,7 @@ $catalog = @(
         Module = 'std::vector<CLipSyncFrameData>'
         Source = '00/a4/stdvectorCLipSyncFrameData_resize_00a4b1d0.cpp'
         TestSource = '00/a4/stdvectorCLipSyncFrameData_resize_00a4b1d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a4b1d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -341752,6 +341755,7 @@ $catalog = @(
         Module = 'std::vector<CLipSyncFrameData>'
         Source = '00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020.cpp'
         TestSource = '00/a4/stdvectorCLipSyncFrameData_Mfillinsert_00a4b020_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a4b020_TEST PASS'
     }
     [pscustomobject]@{
@@ -355433,7 +355437,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070b350'
-        Module = 'std::vector'
+        Module = 'std::vector<CEngineTextureDecal>'
         Source = '00/70/stdvector_pushback_0070b350.cpp'
         TestSource = '00/70/stdvector_pushback_0070b350_test.cpp'
         PassPattern = '0070b350_TEST PASS'

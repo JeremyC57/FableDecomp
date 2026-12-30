@@ -1,0 +1,40 @@
+address	field	old	new
+00a4b1d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a4b020	CompilerFlags	-	/O2 /Oy /W3 /Gr
+006e54d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+0070b240	CompilerFlags	-	/O2 /Oy /W3 /d2inlT48
+0047b330	Module	_global	CHeroLogBook::CHeroLogBookEntry
+005f83d7	Module	std::vector<CDefPointer<const CHeroAbilityDef>>	std::vector<CDefPointer<const CHeroAbilityDef> >
+005f8c0a	Module	_unattributed	std
+005f9f37	Module	_global	std::vector<CDefPointer<const CHeroAbilityDef> >
+0065d507	Module	_global	CCountedPointer<CVillageTaskPatrol>
+0065d533	Module	_global	CCountedPointer<CVillageTaskPickCrops>
+0065d5a0	Module	_global	CCountedPointer<CVillageTaskHorn>
+0065da6b	Module	_global	CCountedPointer<CVillageTaskBase>
+0065e935	Module	_global	CCountedPointer<CVillageTaskHorn>
+0065fe69	Module	std::_List_base	std::_List_base<CCountedPointer<CVillageTaskHorn> >
+0065fe9a	Module	CRetailList_CValue_0065d507	std::_List_base<CCountedPointer<CVillageTaskPatrol> >
+0065fecb	Module	std::_List_base<CCountedPointer<CVillageTaskPickCrops>>	std::_List_base<CCountedPointer<CVillageTaskPickCrops> >
+006e54d0	Module	std::vector	CLipSyncFrameData
+00708600	Module	std::vector<CModifierEntry>	std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>
+00709030	Module	_global	std
+00709090	Module	_global	std
+007092b0	Module	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>>	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >
+007093c0	Module	std::vector<CModifierEntryList>	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >
+00709510	Module	_unattributed	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >
+00709580	Module	_unattributed	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >
+00709660	Module	std::vector	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >
+0070a860	Module	std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >	std::_Rb_tree
+0070b350	Module	std::vector	std::vector<CEngineTextureDecal>
+0075e460	Module	CLipSyncDataBank_0075e460	CTCCameraPointScriptedSpline
+0075ef00	Module	CKeyCamera	CTCCameraPointScriptedSpline::CKeyCamera
+0075f130	Module	_global	std
+0075f180	Module	CKeyCamera	CTCCameraPointScriptedSpline::CKeyCamera
+0075f1f0	Module	CKeyCamera	CTCCameraPointScriptedSpline::CKeyCamera
+0075f860	Module	std::vector	std::vector<CTCCameraPointScriptedSpline::CKeyCamera>
+0075faa0	Module	_global	std::vector<CTCCameraPointScriptedSpline::CKeyCamera>
+0075fae0	Module	std::vector<CKeyCamera>	std::vector<CTCCameraPointScriptedSpline::CKeyCamera>
+00b2ef70	Module	CRetailTree_00b2ef70	std::_Rb_tree
+00bef9c0	Module	CEntryVector_00bef9c0	std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >
+00befbc0	Module	CEntryTable_00befbc0	CVectorMap<std::pair<long, long>, CEngineTextureDecal>
+00594f78	Module	_global	CVirtualKeyboard

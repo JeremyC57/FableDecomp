@@ -1,0 +1,6 @@
+# leaf ??$IsThingInTaskList@VCVillageTaskTorch@@@CTCVillage@@QBE_NABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CIsThingInvolvedWithTask@@QAE@ABVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??9?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAE@PAU?$_List_node@V?$CCountedPointer@VCVillageTaskTorch@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?begin@?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?end@?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@@2@XZ

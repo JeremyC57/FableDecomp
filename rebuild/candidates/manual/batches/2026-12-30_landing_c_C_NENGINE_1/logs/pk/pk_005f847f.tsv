@@ -1,0 +1,4 @@
+# leaf ??$__copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z

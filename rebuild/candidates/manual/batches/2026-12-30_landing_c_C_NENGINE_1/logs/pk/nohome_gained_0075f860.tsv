@@ -1,0 +1,11 @@
+??$_Construct@VCKeyCamera@CTCCameraPointScriptedSpline@@V12@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@ABV12@@Z
+??$_Destroy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@0@Z
+??$_Destroy@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@@Z
+??$__destroy@PAVCKeyCamera@CTCCameraPointScriptedSpline@@V12@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@00@Z
+??$__destroy_aux@PAVCKeyCamera@CTCCameraPointScriptedSpline@@@std@@YAXPAVCKeyCamera@CTCCameraPointScriptedSpline@@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVCKeyCamera@CTCCameraPointScriptedSpline@@IV12@@std@@YAPAVCKeyCamera@CTCCameraPointScriptedSpline@@PAV12@IABV12@ABU__false_type@0@@Z
+??1CKeyCamera@CTCCameraPointScriptedSpline@@QAE@XZ
+?_M_clear@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXXZ
+?_M_set@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@IAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@00@Z
+?allocate@?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@IPBX@Z
+?deallocate@?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@QAEXPAVCKeyCamera@CTCCameraPointScriptedSpline@@I@Z

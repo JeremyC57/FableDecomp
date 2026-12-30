@@ -1,25 +1,19 @@
-#pragma optimize("s",on)
-// CForwarder_005f8c0a::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x005F847F with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005F8C0A, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x005F847F together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_005f8c0a {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x005F847F
-    void* Forward_CForwarder_005f8c0a(void* first, void* unused);
-};
-
-void* CForwarder_005f8c0a::Forward_CForwarder_005f8c0a(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
-}
+// std::__copy_ptrs(const CDefPointer<const CHeroAbilityDef>* first, const CDefPointer<const CHeroAbilityDef>* last, CDefPointer<const CHeroAbilityDef>* result, const __false_type&) -- STLport 4.6: assigns [first, last) over result element by element
+// Leaf: ??$__copy_ptrs@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005F8C0A, 21 bytes, `ret 8` (__fastcall: first in ecx, last in edx); frame-pointer size TU.
+// Name: descriptive, in no PDB. Nothing in Fable.exe calls it: the unit wrote it out for operator= 0x005F9F5A, which expands it in both copy
+//   arms (const_pointer sources, STLport 4.6 _vector.c).
+// Callee: __copy(first, last, result, const random_access_iterator_tag&, int*) 0x005F847F; the empty tag lives in the high byte of the dead
+//   __false_type slot (`lea eax,[ebp+0Bh]`), the null distance pointer is `push 0`.
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
+class CHeroAbilityDef;
+extern template CDefPointer<const CHeroAbilityDef>* __fastcall std::__copy(const CDefPointer<const CHeroAbilityDef>*, const CDefPointer<const CHeroAbilityDef>*, CDefPointer<const CHeroAbilityDef>*, const std::random_access_iterator_tag&, int*);   // 0x005F847F, called out of line
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+template CDefPointer<const CHeroAbilityDef>* __fastcall std::__copy_ptrs(const CDefPointer<const CHeroAbilityDef>*, const CDefPointer<const CHeroAbilityDef>*, CDefPointer<const CHeroAbilityDef>*, const std::__false_type&);

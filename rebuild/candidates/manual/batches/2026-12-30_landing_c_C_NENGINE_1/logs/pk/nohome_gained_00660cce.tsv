@@ -1,0 +1,10 @@
+??1?$CCountedPointer@VCVillageTaskBase@@@@QAE@XZ
+??$_Destroy@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@YAXPAV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CIsTask@@QAE@ABVCVillageTaskBase@@@Z
+??1?$CCountedPointer@VCVillageTaskSecuritySweep@@@@QAE@XZ
+??RCIsTask@@QBE_NABV?$CCountedPointer@VCVillageTaskBase@@@@@Z
+?begin@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@2@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@2@I@Z
+?end@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@2@XZ

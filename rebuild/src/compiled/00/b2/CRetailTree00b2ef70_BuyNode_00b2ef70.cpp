@@ -1,27 +1,15 @@
-// CRetailTree_00b2ef70::BuyNode(const SValue_00b2ef70&) -- allocate one 44-byte red-black tree node and copy-construct the value at +0x10 (the links are left for the caller)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EF70, length 64 bytes.
-// Callees: malloc @ 0x00BFEA0E. The chunk label ("CCreatureAction_NavToPos::Clone" / "...::Clone") is a propagated STL label: the body is the Dinkumware tree's
-// node factory for one value type (value at +0x10 after the four link/colour words), `this` unused. The value type is reconstructed from the copy:
-// four words and a 12-byte vector whose copy constructor @ 0x005BB346 is called with the +0x10 sub-objects.
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (landed-trusted)
-inline void* operator new(unsigned int, void* p) { return p; }   // placement form: the null test on its result is what retail emits
-struct CRetailVector_00b2ef70 { void* first; void* last; void* end; CRetailVector_00b2ef70(const CRetailVector_00b2ef70& other); };   // 0x005BB346: the vector copy constructor
-struct SValue_00b2ef70 { long a, b, c, d; CRetailVector_00b2ef70 m_items; };
-struct SNode_00b2ef70 {                     // 44 bytes: colour / parent / left / right, then the value
-    unsigned char m_color; unsigned char _pad[3];
-    SNode_00b2ef70* m_pParent;
-    SNode_00b2ef70* m_pLeft;
-    SNode_00b2ef70* m_pRight;
-    SValue_00b2ef70 m_value;                 // +0x10
-};
+// std::_Rb_tree<..>::_M_create_node(const value_type& x) of map<pair<long, long>, CEngineTextureMorph> -- allocate a 44-byte node and copy-construct the value at +0x10
+// Leaf: ?_M_create_node@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EF70, 64 bytes. Name: bound by the landed _M_insert of the same tree (STLport 4.6 _tree.h).
+// Callees: malloc 0x00BFEA0E, vector<CCompositeBlendDesc>'s copy constructor 0x005BB346.
+#define FABLE_RETAIL_ENGINE_MORPH_EXTERNAL_ELEMENT_PASS33
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_COPY_SIZE_BODY   // the copy of 0x005BB9FA is size code
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY        // 0x005BB346
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP                   // pair operator<
+#include "stlport/fable_map.h"
+#include "engine/CEngineTextureMorph.h"
 
-struct CRetailTree_00b2ef70 {
-    SNode_00b2ef70* BuyNode(const SValue_00b2ef70& value);
-};
-
-SNode_00b2ef70* CRetailTree_00b2ef70::BuyNode(const SValue_00b2ef70& value)
-{
-    SNode_00b2ef70* node = (SNode_00b2ef70*)malloc(sizeof(SNode_00b2ef70));
-    new (&node->m_value) SValue_00b2ef70(value);
-    return node;
-}
+typedef std::pair<const std::pair<long, long>, CEngineTextureMorph> CTextureMorphEntry;
+template std::_Rb_tree_node<CTextureMorphEntry>* std::_Rb_tree<std::pair<long, long>, CTextureMorphEntry, std::_Select1st<CTextureMorphEntry>, std::less<std::pair<long, long> >, std::allocator<CTextureMorphEntry> >::_M_create_node(const CTextureMorphEntry&);

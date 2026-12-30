@@ -1,182 +1,73 @@
-// CTCHeroAttachableAppearanceModifiers::RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags, EHeroAttachableAppearanceModifierType type) -- collect every worn modifier of the type whose appearance def covers any of the body areas (for type 2, one that only shares the 0x100 area with a 0x100 request is kept), remove them one by one and stamp the change frame
-// Leaf: RemoveAppearanceModifiersCoveringBodyArea
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007066A0, 352 bytes (`ret 8`). Ego_r.pdb
-// `?RemoveAppearanceModifiersCoveringBodyArea@CTCHeroAttachableAppearanceModifiers@@QAEXJW4EHeroAttachableAppearanceModifierType@@@Z`.
-// Callees: malloc @ 0x00BFEA0E / free @ 0x00BFEA14 (the local STLport list<long>), CTCBase::GetDefinitionManager @ 0x006869D0,
-// CDefinitionManager::GetDef<CThingObjectDef> @ 0x0042B040, CDefClassBase::GetSubDef<CAppearanceModifierDef> @ 0x0057FF92,
-// RemoveAppearanceModifier(long) @ 0x00706370, CTCBase::PeekWorld @ 0x00686A80, the world frame getter @ 0x0049D870 (static).
-// Layout: as the landed RemoveAllAppearanceModifiers 0x00706640 (local model; retail 12-byte containers): FrameLastChanged +0x10,
-// AppearanceModifiers +0x30 (vector< vector<CModifierEntry{DefIndex, Rendered}> >). CAppearanceModifierDef CoversBodyAreaFlags
-// +0x40 (Ego_r.pdb +0x48 less two 4-byte container shrinks).
-// Shape: same-TU noinline stand-in bodies for GetDef / GetSubDef (the out pointers do not escape: the sub def stays in ebp and the
-// releases are `dec [reg+4]`; with both def pointers declared at the loop top the failed-GetDef path skips the sub def release);
-// the type's vector is a named reference; push_back reads the old tail once.
-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
-inline void* operator new(unsigned int, void* where) { return where; }
+// CTCHeroAttachableAppearanceModifiers::RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags, EHeroAttachableAppearanceModifierType type) -- collect every worn modifier of the type whose appearance def covers one of the body areas (for clothing, one that shares only bit 0x100 with them stays), then take each of them off and stamp the frame
+// Leaf: ?RemoveAppearanceModifiersCoveringBodyArea@CTCHeroAttachableAppearanceModifiers@@QAEXJW4EHeroAttachableAppearanceModifierType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007066A0, 345 bytes, `ret 8`.
+// Name: Ego_r.pdb, Ego_d.pdb and FableWin.pdb.
+// Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (the local list<long>), CTCBase::GetDefinitionManager() const 0x006869D0,
+//   CDefinitionManager::GetDef<CThingObjectDef> 0x0042B040, CDefClassBase::GetSubDef<CAppearanceModifierDef> 0x0057FF92,
+//   RemoveAppearanceModifier(long) 0x00706370, CTCBase::PeekWorld() const 0x00686A80, CWorld::GetFrame (static) 0x0049D870.
+// Shape: both def pointers are declared at the top of the loop, so the failed GetDef path skips the release of the second; the list of the type is a
+//   named reference.
+// Layout: engine/CTCHeroAttachableAppearanceModifiers.h (retail FrameLastChanged +0x10, AppearanceModifiers +0x30); CAppearanceModifierDef CoversBodyAreaFlags +0x40.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY   // 0x00485033, 0x0048550C
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGOBJECTDEF_SIZE_BODY   // the copy of GetDef<CThingObjectDef> is its home 0x0042B040
+#define FABLE_RETAIL_CDEFPOINTER_CAPPEARANCEMODIFIERDEF_SETDYNAMICCAST_SIZE_BODY   // 0x00592E9E
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CAPPEARANCEMODIFIERDEF_SIZE_BODY   // the copy of GetSubDef<CAppearanceModifierDef> is its home 0x0057FF92
+#define FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_EDIT
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingObjectDef.h"
+#include "engine/CAppearanceModifierDef.h"
+#include "engine/CTextureReplacementDef.h"
+#include "engine/CTCHeroAttachableAppearanceModifiers.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CWorld.h"
 
-class CThing;
-class CWorld { public:
-    static long __fastcall GetFrame();                  // 0x0049D870 (Ego_r ?GetFrame@CWorld@@SIJXZ; naming wave 24, was CWorld_Calls)
-};
-struct CModifierEntry {
-    long DefIndex;
-    bool Rendered;
-};
-struct CModifierVector {
-    CModifierEntry* _Myfirst;
-    CModifierEntry* _Mylast;
-    CModifierEntry* _Myend;
-    CModifierEntry* begin() { return _Myfirst; }
-    CModifierEntry* end() { return _Mylast; }
-};
-struct CModifierVectorVector {
-    CModifierVector* _Myfirst;
-    CModifierVector* _Mylast;
-    CModifierVector* _Myend;
-    CModifierVector& operator[](long i) { return _Myfirst[i]; }
-};
-
-struct SLongNode {
-    SLongNode* _M_next;
-    SLongNode* _M_prev;
-    long       _M_data;
-};
-struct CLongList {                                      // STLport list<long>
-    SLongNode* _M_node;
-    CLongList()
-    {
-        SLongNode* node = (SLongNode*)malloc(sizeof(SLongNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~CLongList()
-    {
-        clear();
-        free(_M_node);
-    }
-    void clear()
-    {
-        SLongNode* cur = _M_node->_M_next;
-        while (cur != _M_node) {
-            SLongNode* tmp = cur;
-            cur = cur->_M_next;
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-    void push_back(const long& x)
-    {
-        SLongNode* pos = _M_node;
-        SLongNode* node = (SLongNode*)malloc(sizeof(SLongNode));
-        new (&node->_M_data) long(x);
-        SLongNode* prev = pos->_M_prev;
-        node->_M_next = pos;
-        node->_M_prev = prev;
-        prev->_M_next = node;
-        pos->_M_prev = node;
-    }
-};
-
-template<class T> class CDefPointer;
-class CDefClassBase {
-public:
-    virtual void v00();
-    virtual void Destroy() const;                       // slot 1
-    mutable long RefCount;                              // +0x04
-    void Release() const
-    {
-        if (--RefCount == 0)
-            Destroy();
-    }
-    template<class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0057FF92 for CAppearanceModifierDef
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer()
-    {
-        if (Object)
-            Object->Release();
-    }
-    T* operator->() const { return Object; }
-};
-class CThingObjectDef : public CDefClassBase { };
-class CAppearanceModifierDef : public CDefClassBase {
-public:
-    unsigned char _pad08[0x40 - 0x08];
-    long CoversBodyAreaFlags;                           // +0x40
-};
-class CDefinitionManager {
-public:
-    template<class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 for CThingObjectDef
-};
-class CGameDefinitionManager : public CDefinitionManager { };
-void* FindDef_007066a0(long index);
-void* FindSubDef_007066a0(const void* def);
-#pragma auto_inline(off)
-// Same-TU stand-in bodies for the two def lookups (instantiated elsewhere in retail).
-template<class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+void CTCHeroAttachableAppearanceModifiers::RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags, EHeroAttachableAppearanceModifierType type)
 {
-    out->Object = (const T*)FindDef_007066a0(index);
-    return out->Object != 0;
-}
-template<class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
-{
-    out->Object = (const T*)FindSubDef_007066a0(this);
-    return out->Object != 0;
-}
-#pragma auto_inline(on)
-
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;
-    bool ToBeRemoved;
-    bool IsInGlobalUpdateTCs;
-protected:
-    const CWorld& PeekWorld() const;                    // 0x00686A80 (Ego_r.pdb ?PeekWorld@CTCBase@@IBEABVCWorld@@XZ; naming wave 24, was GetWorld)
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb CTCBase, protected)
-};
-typedef long EHeroAttachableAppearanceModifierType;
-
-class CTCHeroAttachableAppearanceModifiers : public CTCBase { public:
-    void* __vftable_0c;                                 // +0x0c secondary vptr
-    unsigned long FrameLastChanged;                     // +0x10
-    bool Changed : 1;                                   // +0x14 bit 0
-    bool RecreatePrimitives : 1;                        // +0x14 bit 1
-    bool AppearanceModifiersLoaded : 1;                 // +0x14 bit 2
-    unsigned char PrimHandles[0xc];                     // +0x18
-    unsigned char HiddenMaterialNames[0xc];             // +0x24
-    CModifierVectorVector AppearanceModifiers;          // +0x30
-    unsigned char Graphics[0xc];                        // +0x3c
-    void RemoveAppearanceModifier(long defIndex);       // 0x00706370
-    void RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags, EHeroAttachableAppearanceModifierType type);
-};
-
-void CTCHeroAttachableAppearanceModifiers::RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags,
-                                                                                     EHeroAttachableAppearanceModifierType type)
-{
-    CModifierVector& modifiers = AppearanceModifiers[type];
-    CLongList toRemove;
-    for (CModifierEntry* it = modifiers.begin(); it != modifiers.end(); ++it) {
-        CDefPointer<const CThingObjectDef> thingDef;
-        CDefPointer<const CAppearanceModifierDef> modifierDef;
-        if (GetDefinitionManager().GetDef(it->DefIndex, &thingDef)) {
-            if (thingDef->GetSubDef(&modifierDef)) {
-                long covers = modifierDef->CoversBodyAreaFlags;
-                if (covers & bodyAreaFlags) {
-                    bool remove = true;
-                    if (type == 2 && (bodyAreaFlags & 0x100) && (covers & 0x100))
-                        remove = (covers & bodyAreaFlags & ~0x100) != 0;
-                    if (remove)
-                        toRemove.push_back(it->DefIndex);
+    std::vector<CModifierEntry>& modifiers = AppearanceModifiers[type];
+    std::list<long> to_remove;
+    for (std::vector<CModifierEntry>::iterator it = modifiers.begin(); it != modifiers.end(); ++it) {
+        CDefPointer<const CThingObjectDef> thing_def;
+        CDefPointer<const CAppearanceModifierDef> modifier_def;
+        if (GetDefinitionManager().GetDef(it->DefIndex, &thing_def)) {
+            if (thing_def->GetSubDef(&modifier_def) && (modifier_def->CoversBodyAreaFlags & bodyAreaFlags)) {
+                bool remove_item = true;
+                if (type == APPEARANCE_CLOTHING && (bodyAreaFlags & 0x100) && (modifier_def->CoversBodyAreaFlags & 0x100)) {
+                    long flags_without_moustache = bodyAreaFlags & ~0x100;
+                    remove_item = (modifier_def->CoversBodyAreaFlags & flags_without_moustache) != 0;
                 }
+                if (remove_item)
+                    to_remove.push_back(it->DefIndex);
             }
         }
     }
-    for (SLongNode* node = toRemove._M_node->_M_next; node != toRemove._M_node; node = node->_M_next)
-        RemoveAppearanceModifier(node->_M_data);
+    for (std::list<long>::iterator it = to_remove.begin(); it != to_remove.end(); ++it)
+        RemoveAppearanceModifier(*it);
     FrameLastChanged = PeekWorld().GetFrame();
 }
+
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // mode at the end of the file = mode of the template copies: size
+#endif

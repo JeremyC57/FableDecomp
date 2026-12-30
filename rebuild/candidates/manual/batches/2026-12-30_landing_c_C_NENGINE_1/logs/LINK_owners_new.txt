@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+00706b50.obj : error LNK2005: "public: bool __thiscall CDefinitionManager::GetDef<class CThingObjectDef>(long,class CDefPointer<class CThingObjectDef const> *)const " (??$GetDef@VCThingObjectDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingObjectDef@@@@@Z) already defined in 00706370.obj
+00706b50.obj : error LNK2005: "public: bool __thiscall CDefClassBase::GetSubDef<class CAppearanceModifierDef>(class CDefPointer<class CAppearanceModifierDef const> *)const " (??$GetSubDef@VCAppearanceModifierDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@Z) already defined in 00706370.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NENGINE_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

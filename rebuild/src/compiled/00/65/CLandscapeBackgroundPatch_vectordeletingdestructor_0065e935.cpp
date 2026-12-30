@@ -1,14 +1,18 @@
-#pragma optimize("s", on)
-// Leaf: ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Naming (NF423, 2026-11-25): the member release 0x0065D5A0 now binds its PDB spelling ??1?$CCountedPointer@VCVillageTaskHorn@@@@QAE@XZ (FableWin.pdb name set; the self row's
-//   Leaf), called on the object through the shared engine/CCountedPointer.h under FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (declaration only: retail calls the out-of-line COMDAT); was the free stand-in ?AutoTinyScalarDestructor_0065d5a0@@YIXPAX@Z. Object otherwise unchanged.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+// CCountedPointer<CVillageTaskHorn>::`scalar deleting destructor'(unsigned int flags) -- destroy, free the block when bit 0 of the flags is set, return this
+// Leaf: ??_G?$CCountedPointer@VCVillageTaskHorn@@@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065E935, 28 bytes, thiscall `ret 4`; size TU. Nothing in Fable.exe calls it.
+// Name: written by the compiler for a class with a non-virtual destructor; the PDBs hold this member for other T (FableWin.pdb
+//   ??_G?$CCountedPointer@VCComponent@NUISystem@@@@QAEPAXI@Z). T comes from the callee.
+// Callees: CCountedPointer<CVillageTaskHorn>::ReleaseData 0x0065D5A0 (the inline destructor), operator delete 0x00BFE9BC.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
 #include "engine/CCountedPointer.h"
 class CVillageTaskHorn;
-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+#pragma optimize("s", on)
+namespace {
+// Fidelity: scaffolding, not retail: a delete-expression of the header class makes VC7.1 write its scalar deleting destructor (as for
+// 0x00AD79C0). Internal to this unit; never called.
+void EmitDeletingDestructor(CCountedPointer<CVillageTaskHorn>* pointer)
 {
-    static_cast<CCountedPointer<CVillageTaskHorn>*>(self)->CCountedPointer<CVillageTaskHorn>::~CCountedPointer();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete pointer;
+}
 }

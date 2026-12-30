@@ -1,0 +1,8 @@
+selection	2	2	same
+size	87	87	same
+value	0	0	same
+bytes	7b492d35f56f7a283a32a4edb568919bd2e7c2b9	7b492d35f56f7a283a32a4edb568919bd2e7c2b9	same
+relocs	2	2	same
+  reloc	+31	type 20	??0?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAE@ABV01@@Z
+  reloc	+4f	type 20	?_M_insert_overflow@?$vector@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@V?$allocator@U?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@@2@@std@@IAEXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@2@ABU32@ABU__false_type@2@I_N@Z
+IDENTICAL

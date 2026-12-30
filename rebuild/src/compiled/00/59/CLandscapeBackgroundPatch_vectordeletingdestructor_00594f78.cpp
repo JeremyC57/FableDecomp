@@ -1,13 +1,16 @@
 #pragma optimize("s", on)
-// Leaf: `vector_deleting_destructor'
-// Callee 0x00851720 is ??1CVirtualKeyboard@@QAE@XZ (Ego_r + FableWin; landed in chunk 707), respelled from the stand-in
-// AutoTinyScalarDestructor_00851720 at that landing. This row itself is ??_GCVirtualKeyboard@@QAEPAXI@Z (FableWin; NAME_FIXES_QUEUE c707).
+// CVirtualKeyboard::`scalar deleting destructor'(unsigned int flags) -- destroy, free the block when bit 0 of the flags is set, return this
+// Leaf: ??_GCVirtualKeyboard@@QAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00594F78, 28 bytes, thiscall `ret 4`; size TU.
+// Name: Ego_d.pdb and FableWin.pdb.
+// Callees: CVirtualKeyboard::~CVirtualKeyboard 0x00851720, operator delete 0x00BFE9BC.
 #define FABLE_RETAIL_CVIRTUALKEYBOARD
 #include "engine/CVirtualKeyboard.h"
-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+namespace {
+// Fidelity: scaffolding, not retail: a delete-expression of the header class makes VC7.1 write its scalar deleting destructor (as for
+// 0x00AD79C0). Internal to this unit; never called.
+void EmitDeletingDestructor(CVirtualKeyboard* keyboard)
 {
-    static_cast<CVirtualKeyboard*>(self)->~CVirtualKeyboard();
-    if (flags & 1)
-        operator delete(self);
-    return self;
+    delete keyboard;
+}
 }

@@ -1,0 +1,137 @@
+addr       parity           behav  name
+005ee0e7   RELOCATION_MATCH PASS   SetAllAbilitiesAsAvailable
+005f847f   MATCH            PASS   __copy
+005fa3a5   RELOCATION_MATCH PASS   push_back
+0065ead6   WARN RELOC_NAME: ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z -> 0065da52 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>'
+0065ead6   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskTorch>>>, CIsTask>
+0065ebe4   WARN RELOC_NAME: ??$?0VCVillageTaskPickCrops@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z -> 0065db5c labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPickCrops>'
+0065ebe4   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskPickCrops>>>, CIsTask>
+0065f116   RELOCATION_MATCH PASS   operator()
+0065ffca   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0065ffca   WARN SHARED_HEADER_AVAILABLE CIsHornTaskWithThisHorn (engine/CIsHornTaskWithThisHorn.h)
+0065ffca   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskHorn>>>, CIsHornTaskWithThisHorn>
+006602f0   WARN RELOC_NAME: ??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z -> 0065db75 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskSecuritySweep>'
+006602f0   RELOCATION_MATCH PASS   remove_if<CIsTask>
+00660894   WARN RELOC_NAME: ??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 0065db2a labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskHorn>'
+00660894   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskHorn>
+006609f6   WARN RELOC_NAME: ??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z -> 0065db75 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskSecuritySweep>'
+006609f6   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskSecuritySweep>
+006e54d0   RELOCATION_MATCH PASS   ~CLipSyncFrameData
+00706880   RELOCATION_MATCH PASS   AddAppearanceModifier
+00706d10   RELOCATION_MATCH PASS   CTCHeroAttachableAppearanceModifiers
+007092b0   RELOCATION_MATCH PASS   _M_allocate_and_copy
+0070a570   RELOCATION_MATCH PASS   PeekEngineDecals
+0070b240   RELOCATION_MATCH PASS   _M_insert_overflow
+00a4b020   RELOCATION_MATCH PASS   _M_fill_insert
+00b2f5e0   RELOCATION_MATCH PASS   operator[]
+
+WINS: 18
+  005ee0e7 RELOCATION_MATCH CTCInventoryAbilities::?SetAllAbilitiesAsAvailable@CTCInventoryAbilities@@QAEX_N@Z
+  005f847f MATCH std::??$__copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
+  005fa3a5 RELOCATION_MATCH std::vector<CDefPointer<const CHeroAbilityDef> >::?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z
+  0065ead6 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065ebe4 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065f116 RELOCATION_MATCH CIsHornTaskWithThisHorn::??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+  0065ffca RELOCATION_MATCH std::??$find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsHornTaskWithThisHorn@@@Z
+  006602f0 RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskSecuritySweep> >::??$remove_if@VCIsTask@@@?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@QAEXVCIsTask@@@Z
+  00660894 RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskHorn@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@@Z
+  006609f6 RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskSecuritySweep@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@@Z
+  006e54d0 RELOCATION_MATCH CLipSyncFrameData::??1CLipSyncFrameData@@QAE@XZ
+  00706880 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?AddAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z
+  00706d10 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::??0CTCHeroAttachableAppearanceModifiers@@QAE@AAVCThing@@@Z
+  007092b0 RELOCATION_MATCH std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >::??$_M_allocate_and_copy@PBV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@IAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@1@IPBV21@0@Z
+  0070a570 RELOCATION_MATCH CTCTextureDecal::?PeekEngineDecals@CTCTextureDecal@@QAEABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@XZ
+  0070b240 RELOCATION_MATCH std::vector<CEngineTextureDecal>::?_M_insert_overflow@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@IAEXPAVCEngineTextureDecal@@ABV3@ABU__false_type@2@I_N@Z
+  00a4b020 RELOCATION_MATCH std::vector<CLipSyncFrameData>::?_M_fill_insert@?$vector@VCLipSyncFrameData@@V?$allocator@VCLipSyncFrameData@@@std@@@std@@QAEXPAVCLipSyncFrameData@@IABV3@@Z
+  00b2f5e0 RELOCATION_MATCH std::map::??A?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@QAEAAVCEngineTextureMorph@@ABU?$pair@JJ@1@@Z
+addr       parity           behav  name
+005f4c45   RELOCATION_MATCH PASS   GetAvailableAbilityDefs
+005f9f5a   WARN RELOC_NAME: ??$__destroy_aux@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@YIXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@0ABU__false_type@0@@Z -> 005f939f labelled '_global::ForEachElem0x4__scalar_deleting_destruct_005f939f'
+005f9f5a   RELOCATION_MATCH PASS   operator=
+0065b854   RELOCATION_MATCH PASS   AddThingToVillage
+0065eb30   WARN RELOC_NAME: ??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 0065db2a labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskHorn>'
+0065eb30   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskHorn>>>, CIsTask>
+0065ec3e   WARN RELOC_NAME: ??$?0VCVillageTaskSecuritySweep@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@Z -> 0065db75 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskSecuritySweep>'
+0065ec3e   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskSecuritySweep>>>, CIsTask>
+0065f943   RELOCATION_MATCH PASS   find_if
+00660240   WARN RELOC_NAME: ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z -> 0065da52 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>'
+00660240   RELOCATION_MATCH PASS   remove_if<CIsTask>
+00660348   WARN RELOC_NAME: ??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z -> 0065db8e labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskCarryCrate>'
+00660348   RELOCATION_MATCH PASS   remove_if<CIsTask>
+0066090a   WARN RELOC_NAME: ??$?0VCVillageTaskPatrol@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z -> 0065db43 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPatrol>'
+0066090a   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskPatrol>
+00660a6c   WARN RELOC_NAME: ??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z -> 0065db8e labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskCarryCrate>'
+00660a6c   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskCarryCrate>
+00706370   RELOCATION_MATCH PASS   RemoveAppearanceModifier
+00706950   RELOCATION_MATCH PASS   AddAppearanceModifierWithReplace
+00706e00   RELOCATION_MATCH PASS   ~CTCHeroAttachableAppearanceModifiers
+007094d0   RELOCATION_MATCH PASS   _Destroy
+0070a860   MATCH            PASS   find
+0070b350   RELOCATION_MATCH PASS   push_back
+00a4b1d0   RELOCATION_MATCH PASS   resize
+0065f96d   RELOCATION_MATCH PASS   __find_if
+
+WINS: 18
+  005f4c45 RELOCATION_MATCH CTCInventoryAbilities::?GetAvailableAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@@Z
+  005f9f5a RELOCATION_MATCH std::vector<CDefPointer<const CHeroAbilityDef> >::??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV01@ABV01@@Z
+  0065b854 RELOCATION_MATCH CTCVillage::?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z
+  0065eb30 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065ec3e RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskSecuritySweep@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065f943 RELOCATION_MATCH std::??$find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@0@U10@0VCIsThingInvolvedWithTask@@@Z
+  00660240 RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskTorch> >::??$remove_if@VCIsTask@@@?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAEXVCIsTask@@@Z
+  00660348 RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskCarryCrate> >::??$remove_if@VCIsTask@@@?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@QAEXVCIsTask@@@Z
+  0066090a RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskPatrol@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@@Z
+  00660a6c RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskCarryCrate@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@@Z
+  00706370 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?RemoveAppearanceModifier@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z
+  00706950 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z
+  00706e00 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ
+  007094d0 RELOCATION_MATCH std::??$_Destroy@PAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@std@@YIXPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@0@0@Z
+  0070a860 MATCH std::_Rb_tree::??$find@J@?$_Rb_tree@JU?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Select1st@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEngineTextureDecal@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEngineTextureDecal@@@std@@@2@@1@ABJ@Z
+  0070b350 RELOCATION_MATCH std::vector<CEngineTextureDecal>::?push_back@?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAEXABVCEngineTextureDecal@@@Z
+  00a4b1d0 RELOCATION_MATCH std::vector<CLipSyncFrameData>::?resize@?$vector@VCLipSyncFrameData@@V?$allocator@VCLipSyncFrameData@@@std@@@std@@QAEXI@Z
+  0065f96d RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@VCIsHornTaskWithThisHorn@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@0@U10@0VCIsHornTaskWithThisHorn@@ABUinput_iterator_tag@0@@Z
+addr       parity           behav  name
+005f83d7   RELOCATION_MATCH PASS   _M_allocate_and_copy
+005fa10a   RELOCATION_MATCH PASS   _M_insert_overflow
+0065ea75   WARN RELOC_NAME: ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z -> 0065da52 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>'
+0065ea75   RELOCATION_MATCH PASS   __find_if
+0065eb8a   WARN RELOC_NAME: ??$?0VCVillageTaskPatrol@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z -> 0065db43 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPatrol>'
+0065eb8a   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskPatrol>>>, CIsTask>
+0065ec98   WARN RELOC_NAME: ??$?0VCVillageTaskCarryCrate@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskCarryCrate@@@@@Z -> 0065db8e labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskCarryCrate>'
+0065ec98   RELOCATION_MATCH PASS   _Nonconst_traits<CCountedPointer<CVillageTaskCarryCrate>>>, CIsTask>
+0065ff5e   RELOCATION_MATCH PASS   IsThingInTaskList<CVillageTaskTorch>
+00660298   WARN RELOC_NAME: ??$?0VCVillageTaskHorn@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z -> 0065db2a labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskHorn>'
+00660298   RELOCATION_MATCH PASS   remove_if<CIsTask>
+00660787   WARN RELOC_NAME: ??$?0VCVillageTaskTorch@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z -> 0065da52 labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskTorch>'
+00660787   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskTorch>
+00660980   WARN RELOC_NAME: ??$?0VCVillageTaskPickCrops@@@?$CCountedPointer@VCVillageTaskBase@@@@QAE@ABV?$CCountedPointer@VCVillageTaskPickCrops@@@@@Z -> 0065db5c labelled 'CCountedPointer<CVillageTaskBase>::CCountedPointer<CVillageTaskPickCrops>'
+00660980   RELOCATION_MATCH PASS   RemoveThingFromTaskList<CVillageTaskPickCrops>
+006cb010   RELOCATION_MATCH PASS   push_back
+007066a0   RELOCATION_MATCH PASS   RemoveAppearanceModifiersCoveringBodyArea
+00706b50   RELOCATION_MATCH PASS   GetAppearanceModifierListWithCoversBodyAreaFlags
+00706ec0   RELOCATION_MATCH PASS   Copy
+00709660   RELOCATION_MATCH PASS   operator=
+0070aaf0   RELOCATION_MATCH PASS   __uninitialized_fill_n<CEngineTextureDecal*,unsigned int,CEngineTextureDecal>
+0075e4c0   RELOCATION_MATCH PASS   OnSerialseLeaf
+00b2e830   MATCH            PASS   _M_lower_bound
+00709970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 18
+  005f83d7 RELOCATION_MATCH std::vector<CDefPointer<const CHeroAbilityDef> >::??$_M_allocate_and_copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IPBV2@0@Z
+  005fa10a RELOCATION_MATCH std::vector<CDefPointer<const CHeroAbilityDef> >::?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z
+  0065ea75 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@0@U10@0VCIsThingInvolvedWithTask@@ABUinput_iterator_tag@0@@Z
+  0065eb8a RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065ec98 RELOCATION_MATCH std::??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@std@@VCIsTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskCarryCrate@@@@@std@@@0@U10@0VCIsTask@@ABUinput_iterator_tag@0@@Z
+  0065ff5e RELOCATION_MATCH CTCVillage::??$IsThingInTaskList@VCVillageTaskTorch@@@CTCVillage@@ABE_NABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z
+  00660298 RELOCATION_MATCH std::list<CCountedPointer<CVillageTaskHorn> >::??$remove_if@VCIsTask@@@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAEXVCIsTask@@@Z
+  00660787 RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskTorch@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@@Z
+  00660980 RELOCATION_MATCH CTCVillage::??$RemoveThingFromTaskList@VCVillageTaskPickCrops@@@CTCVillage@@ABEXABVCThing@@AAV?$list@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@@Z
+  006cb010 RELOCATION_MATCH std::vector<CCompositeBlendDesc>::?push_back@?$vector@VCCompositeBlendDesc@@V?$allocator@VCCompositeBlendDesc@@@std@@@std@@QAEXABVCCompositeBlendDesc@@@Z
+  007066a0 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?RemoveAppearanceModifiersCoveringBodyArea@CTCHeroAttachableAppearanceModifiers@@QAEXJW4EHeroAttachableAppearanceModifierType@@@Z
+  00706b50 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?GetAppearanceModifierListWithCoversBodyAreaFlags@CTCHeroAttachableAppearanceModifiers@@QBE?AV?$list@JV?$allocator@J@std@@@std@@JW4EHeroAttachableAppearanceModifierType@@@Z
+  00706ec0 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::?Copy@CTCHeroAttachableAppearanceModifiers@@UAEXABVCTCBase@@@Z
+  00709660 RELOCATION_MATCH std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >::??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  0070aaf0 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCEngineTextureDecal@@IV1@@std@@YIPAVCEngineTextureDecal@@PAV1@IABV1@ABU__false_type@0@@Z
+  0075e4c0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?OnSerialseLeaf@CTCCameraPointScriptedSpline@@UAEXAAVCPersistContext@@@Z
+  00b2e830 MATCH std::_Rb_tree::?_M_lower_bound@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@ABU?$pair@JJ@2@@Z
+  00709970 RELOCATION_MATCH CTCHeroAttachableAppearanceModifiers::??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z

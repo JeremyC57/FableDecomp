@@ -1,0 +1,38 @@
+address	module	name	manifest_name_now	manifest_module_now
+0047b330	CHeroLogBook::CHeroLogBookEntry	`scalar deleting destructor'	ScalarDeletingDtor_0047b330	_global
+005f83d7	std::vector<CDefPointer<const CHeroAbilityDef> >	_M_allocate_and_copy	std_vector_allocate_Pair32	_global
+005f8c0a	std	__copy_ptrs	Forward_CForwarder_005f8c0a	_unattributed
+005f9f37	std::vector<CDefPointer<const CHeroAbilityDef> >	_M_clear	StdList_Dtor_005f9f37	_global
+0065d507	CCountedPointer<CVillageTaskPatrol>	ReleaseData	~CCountedPointer	CCountedPointer<CVillageTaskPatrol>
+0065d533	CCountedPointer<CVillageTaskPickCrops>	ReleaseData	~CCountedPointer	CCountedPointer<CVillageTaskPickCrops>
+0065d5a0	CCountedPointer<CVillageTaskHorn>	ReleaseData	~CCountedPointer	CCountedPointer<CVillageTaskHorn>
+0065da6b	CCountedPointer<CVillageTaskBase>	ReleaseData	~CCountedPointer	CCountedPointer<CVillageTaskBase>
+0065e935	CCountedPointer<CVillageTaskHorn>	`scalar deleting destructor'	ScalarDeletingDtor_0065e935	_global
+0065ea75	std	__find_if	__find_if<_List_iterator<CCountedPointer<CVillageTaskTorch> >,CIsThingInvolvedWithTask>	std
+0065f116	CIsHornTaskWithThisHorn	operator()	operator	CIsHornTaskWithThisHorn
+0065f943	std	find_if	find_if<std::_List_iterator<CCountedPointer<CVillageTaskTorch> >,CIsThingInvolvedWithTask>	std
+0065fe69	std::_List_base<CCountedPointer<CVillageTaskHorn> >	clear	clear	std::_List_base
+0065fe9a	std::_List_base<CCountedPointer<CVillageTaskPatrol> >	clear	clear	CRetailList_CValue_0065d507
+0065fecb	std::_List_base<CCountedPointer<CVillageTaskPickCrops> >	clear	clear	CRetailList_CValue_0065d533
+006e54d0	CLipSyncFrameData	~CLipSyncFrameData	~vector	std::vector<CLipSyncPhoneme, std::allocator<CLipSyncPhoneme>>
+00708600	std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry>	erase	erase	std::vector<CModifierEntry>
+00709030	std	__uninitialized_copy	UninitCopy_CElement12_00708830_00709030	_global
+00709090	std	__copy	Copy_CElement12_00708ca0_00709090	_global
+007092b0	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >	_M_allocate_and_copy	Vector_AllocAndInitVectorElements	_global
+007093c0	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >	vector	vector	std::vector<CModifierEntryList>
+00709510	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >	_M_clear	Destroy_CRetailVector_00709510	_unattributed
+00709580	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >	~vector	Destroy_CRetailVector_00709580	_unattributed
+00709660	std::vector<std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry> >	operator=	operator=	std::vector
+00709970	CTCHeroAttachableAppearanceModifiers	`scalar deleting destructor'	`scalar_deleting_destructor'	CTCHeroAttachableAppearanceModifiers
+0070a860	std::_Rb_tree	find	find<long>	std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >
+0070b350	std::vector<CEngineTextureDecal>	push_back	push_back	std::vector<CEngineTextureDecal, std::allocator<CEngineTextureDecal>>
+0075e460	CTCCameraPointScriptedSpline	EditUpdateInsert	InsertSample	CLipSyncDataBank_0075e460
+0075ef00	CTCCameraPointScriptedSpline::CKeyCamera	operator=	operator=	CKeyCamera
+0075f0e0	std	__copy_backward	__copy_backward<CKeyCamera*,CKeyCamera*,int>	std
+0075f130	std	__copy	Copy_CKeyCamera_0075f130	_global
+0075f3e0	std	__uninitialized_copy	__uninitialized_copy<CKeyCamera*,CKeyCamera*>	std
+0075faa0	std::vector<CTCCameraPointScriptedSpline::CKeyCamera>	push_back	PushBack_CKeyCamera_0075faa0	_global
+0075fae0	std::vector<CTCCameraPointScriptedSpline::CKeyCamera>	insert	insert	std::vector<CKeyCamera>
+00b2ef70	std::_Rb_tree	_M_create_node	BuyNode	CRetailTree_00b2ef70
+00bef9c0	std::vector<std::pair<std::pair<long, long>, CEngineTextureDecal> >	push_back	push_back	CEntryVector_00bef9c0
+00befbc0	CVectorMap<std::pair<long, long>, CEngineTextureDecal>	Insert	AddEntry	CEntryTable_00befbc0

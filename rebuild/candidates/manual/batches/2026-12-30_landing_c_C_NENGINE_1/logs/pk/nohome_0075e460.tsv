@@ -1,0 +1,5 @@
+??1CKeyCamera@CTCCameraPointScriptedSpline@@QAE@XZ
+?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ
+?PeekViewDirection@CCamera@@QBEABVC3DVector@@XZ
+?PeekWorldPos@CCamera@@QBEABVC3DVector@@XZ
+?end@?$vector@VCKeyCamera@CTCCameraPointScriptedSpline@@V?$allocator@VCKeyCamera@CTCCameraPointScriptedSpline@@@std@@@std@@QAEPAVCKeyCamera@CTCCameraPointScriptedSpline@@XZ

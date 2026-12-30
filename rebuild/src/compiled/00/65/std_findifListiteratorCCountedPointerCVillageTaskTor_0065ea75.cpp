@@ -1,65 +1,19 @@
-// std::__find_if<_List_iterator<CCountedPointer<CVillageTaskTorch> >,CIsThingInvolvedWithTask>(first, last, pred, const input_iterator_tag&) -- first torch task the thing is involved with, or last
-// Leaf: __find_if
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pInfo->Info are the header CCountedPointer's (same offsets).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EA75, 97 bytes, `__fastcall` (hidden result in ecx, the empty tag reference in
-// edx, both iterators and the 4-byte predicate on the stack, `ret 0Ch`). Only caller: std::find_if @ 0x0065F943 (landed as
-// "ConstructCRangeString"), itself called by CTCVillage::IsThingInTaskList<CVillageTaskTorch> 0x0065FF5E on TorchTasks.
-// Callees: CCountedPointer<CVillageTaskBase>(const CCountedPointer<CVillageTaskTorch>&) @ 0x0065DA52 (out of line; the
-// count bump), the task's virtual IsThingInvolvedWithTask(const CThing&) const (slot 5, +0x14; CVillageTaskTorch's is
-// 0x00860310), ~CCountedPointer @ 0x0065DA6B (out of line).
-// Label correction: the catalog "Container_FindEntry" is descriptive; this is STLport `__find_if` for input iterators.
-// Shape: STLport verbatim `while (first != last && !pred(*first)) ++first; return first;` with the predicate's operator()
-// INLINE taking `const CCountedPointer<CVillageTaskBase>&`: the up-cast copy of `*first` is a temporary of the loop
-// condition, so its destruction is conditional on the `&&` (the `or [ebp-4],1` / `test byte ptr [ebp-4],1` flag; a
-// by-value parameter is destroyed unconditionally inside the inlined call instead). The condition lands in bl.
-// Opt: size TU (`optimize("s", on)`; VC7.1 picks the ebp frame for the temporary and its flag word).
+// std::__find_if<list<CCountedPointer<CVillageTaskTorch> >::iterator, CIsThingInvolvedWithTask>(first, last, pred, const input_iterator_tag&) -- STLport 4.6: the first torch task the thing is involved with, or last
+// Leaf: ??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@VCIsThingInvolvedWithTask@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskTorch@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@0@U10@0VCIsThingInvolvedWithTask@@ABUinput_iterator_tag@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065EA75, 97 bytes, __fastcall `ret 0Ch` (hidden result pointer in ecx, the tag reference in edx, both iterators and
+//   the 4-byte predicate by value on the stack); size TU with an ebp frame. Only caller: std::find_if 0x0065F943.
+// Callees: CCountedPointer<CVillageTaskBase>'s converting copy from CCountedPointer<CVillageTaskTorch> 0x0065DA52 (the argument of the predicate's
+//   operator()), the task's virtual IsThingInvolvedWithTask (slot 5, +0x14), CCountedPointer<CVillageTaskBase>::ReleaseData 0x0065DA6B (its inline destructor).
+// Shape: `while (first != last && !pred(*first)) ++first;`: the converted temporary lives only in the right operand of `&&`, hence the flag at [ebp-4].
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY   // the destructor is { ReleaseData(); } inline, ReleaseData is called
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/CIsThingInvolvedWithTask.h"
+#define FABLE_RETAIL_CVILLAGETASKTORCH
+#include "engine/CVillageTaskTorch.h"
+#include "stlport/fable_algorithm.h"
 #pragma optimize("s", on)
-
-class CThing;
-
-class CVillageTaskBase {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsThingInvolvedWithTask(const CThing& thing) const;   // slot 5 (+0x14)
-};
-class CVillageTaskTorch : public CVillageTaskBase {
-};
-
-#include "engine/CCountedPointer.h"
-
-class CIsThingInvolvedWithTask {                      // Ego_r.pdb, 4 bytes
-public:
-    const CThing* Thing;                              // +0x00
-    bool operator()(const CCountedPointer<CVillageTaskBase>& task) const { return task->IsThingInvolvedWithTask(*Thing); }
-};
-
-namespace std {
-struct input_iterator_tag { };
-
-struct _List_node_base {
-    _List_node_base* _M_next;                         // +0x00
-    _List_node_base* _M_prev;                         // +0x04
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                      // +0x08
-};
-template <class _Tp> struct _List_iterator {
-    _List_node_base* _M_node;
-    _List_iterator(_List_node<_Tp>* __x) : _M_node(__x) { }
-    _List_iterator(const _List_iterator& __x) : _M_node(__x._M_node) { }
-    _Tp& operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
-    _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    bool operator!=(const _List_iterator& __y) const { return _M_node != __y._M_node; }
-};
-
-template <class _InputIter, class _Predicate>
-_InputIter __fastcall __find_if(_InputIter __first, _InputIter __last, _Predicate __pred, const input_iterator_tag&)
-{
-    while (__first != __last && !__pred(*__first))
-        ++__first;
-    return __first;
-}
-
-template _List_iterator<CCountedPointer<CVillageTaskTorch> > __fastcall __find_if(_List_iterator<CCountedPointer<CVillageTaskTorch> >,
-    _List_iterator<CCountedPointer<CVillageTaskTorch> >, CIsThingInvolvedWithTask, const input_iterator_tag&);
-}
+template std::list<CCountedPointer<CVillageTaskTorch> >::iterator FABLE_FASTCALL std::__find_if(std::list<CCountedPointer<CVillageTaskTorch> >::iterator, std::list<CCountedPointer<CVillageTaskTorch> >::iterator, CIsThingInvolvedWithTask, const std::input_iterator_tag&);

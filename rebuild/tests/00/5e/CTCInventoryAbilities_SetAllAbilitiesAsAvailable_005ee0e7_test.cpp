@@ -10,7 +10,7 @@ struct CAbilityEntryVector {
     long size() const { return last - first; }
     SAbilityEntry& operator[](unsigned long n) { return first[n]; }
 };
-struct CTCInventoryAbilities_Retail {
+struct CTCInventoryAbilities {
     CThingPlayerCreature* ParentThing;
     CAbilityEntryVector Abilities;
     int morphUpdates;
@@ -50,7 +50,7 @@ int main()
 {
     SAbilityEntry e[4] = { { 0, 3 }, { 1, 3 }, { 0, 2 }, { 2, 2 } };
     CThingPlayerCreature hero; hero.count = 0;
-    CTCInventoryAbilities_Retail a; a.ParentThing = &hero; a.morphUpdates = 0;
+    CTCInventoryAbilities a; a.ParentThing = &hero; a.morphUpdates = 0;
     a.Abilities.first = e; a.Abilities.last = e + 4; a.Abilities.end_of_storage = e + 4;
     a.SetAllAbilitiesAsAvailable(true);
     if (hero.count != 2 || hero.learned[0] != 1 || hero.learned[1] != 3)

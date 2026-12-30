@@ -235,6 +235,10 @@ public:
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
 class CTCHeroAttachableAppearanceModifiers::CModifierEntry {
     public:
+#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ENTRY_CTOR
+        // Opt-in (rows 0x00706880 / 0x00706950): FableWin.pdb ??0CModifierEntry@CTCHeroAttachableAppearanceModifiers@@QAE@J_N@Z, expanded in retail.
+        CModifierEntry(long defIndex, bool rendered) : DefIndex(defIndex), Rendered(rendered) { }
+#endif
         long DefIndex;
         bool Rendered;
     };

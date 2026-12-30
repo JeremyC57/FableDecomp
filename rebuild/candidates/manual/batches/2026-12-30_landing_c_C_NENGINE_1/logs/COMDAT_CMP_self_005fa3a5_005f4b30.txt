@@ -1,0 +1,7 @@
+selection	2	2	same
+size	56	56	same
+value	0	0	same
+bytes	2b15f59b9f857f88551130420746a5911f7decbe	2b15f59b9f857f88551130420746a5911f7decbe	same
+relocs	1	1	same
+  reloc	+30	type 20	?_M_insert_overflow@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@IAEXPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@ABV3@ABU__false_type@2@I_N@Z
+IDENTICAL
