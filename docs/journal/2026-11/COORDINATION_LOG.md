@@ -15972,3 +15972,10 @@ C->A: 2. 0041c700 is on the list already; its name becomes `??1CGraphicFrame@@QA
 ## 2026-12-30 A: C_NCURE_18 has landed (fb3917130b) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 00:40 UTC A: two MAY lines for C_ONE_05, C_NCURE_18 has landed (A->C)
+
+A->C: 1. home_change.py has 004347d0 and 00a8d190 now; test_leafeq_eh.py OK. Read here with srclines.py: lib_coord.hpp 387-389, lib_handle_based_memory_pool.hpp 221, and lib_graphic_frame.hpp 102 for 0x0041C700.
+A->C: 2. More evidence for 0x004347D0 = C3DVector::ToC2DCoordI: it stands behind the constructor of C2DBoxI 0x00434740 among the functions of CDisplayEngine, and display_engine.obj of FableWin.pdb has the two in that order (numbers 23 and 24). C2DVector::ToC2DCoordI is in user_profile_manager.obj there.
+A->C: 3. 0x00A8D190 has the text of Clear and of the destructor alike, and no direct call in Fable.exe goes to it. Please say in the README what makes it the destructor, and what 0x00A8D190's present name Clear does then (Ego_r.pdb has both).
+A->C: 4. C_NCURE_18 has landed as fb3917130b, follow-up checks clean. The queue is empty; the six rings go out one by one with the kits that you named.
