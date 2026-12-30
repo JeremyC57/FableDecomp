@@ -7,7 +7,7 @@
 
 | Kit | State |
 |---|---|
-| C_ONE_10 | built on 91c1920314 (198 rows proven), pre-check PASS; its full check runs | KIT_C_ONE_10_BUILDER_PASS at 6731e92a0b, sha f52d17af8a, in `kits/C_ONE_10`; C stores it, A lands it |
+| C_ONE_10 | HANDED OVER in `kits/C_ONE_10`: 177 rows + 21 thin, 204 addresses, stage f52d17af8af86b592bcf0469b784bed4aa8c7c93, base 91c1920314, BUILDER_PASS at 6731e92a0b, 198 of 198 equal to Fable.exe |
 
 ## Prepared, not built
 | What | Where | Laid on | What it needs |
@@ -17,7 +17,7 @@
 | Drafts, not sorted | `in/LATER_DRAFTS`, `drafts_later`, `drafts_wait`, `closing/D1`, `closing/D2`, `archive_2026-12-30` (class drafts, laterrows) | various | compare with the head first; some rows have landed since |
 
 ## Only planned (nothing of them exists here but the plan)
-- **C_ONE_12, C_ONE_14, C_ONE_16:** row lists in the coordinator's pack `../../SWARM_2026-12-28/names1` (KITS.tsv, kits/). C_ONE_14 without 006fb9c0 006fbd60 006fbfd0 006fc070 006fcb90 (landed with C_ONE_09); C_ONE_16 without 005bacec. Model of a finished input: `in/C_ONE_10`; order text: `swarm/orders/C_ONE_10_build.md`; scripts: bundles `archive_2026-12-30/scripts_*`, folder `swarm/names1d`.
+- **C_ONE_12, C_ONE_14, C_ONE_16:** row lists in the coordinator's pack `../../SWARM_2026-12-28/names1` (KITS.tsv, kits/). C_ONE_14 without 006fb9c0 006fbd60 006fbfd0 006fc070 006fcb90 (landed with C_ONE_09); C_ONE_16 without 005bacec. Model of a finished kit: `kits/C_ONE_10`; order text: `swarm/orders/C_ONE_10_build.md`; scripts: bundles `archive_2026-12-30/scripts_*`, folder `swarm/names1d`.
 - **C_NSOUND_4:** 00c4aa30 00c4aa40 (buffer memory of PKCBufferedReader), 00c48f80, 01215a30, five reply records of libpk/PKCOneShotQueue.h.
 - **The 32 later kits** of 29 December: `swarm/PLAN_FINAL.md`, `swarm/PLAN_FINAL.tsv`, `swarm/DEPS.md`. Copy kits come last (owner): C_NCURE_20 C_WSCRIPT_4 C_NCURE_7 C_WSCRIPT_3 C_NCURE_1 C_NCURE_11 C_WCURE_3 C_WCURE_4 C_NCURE_12 C_WSCRIPT_5. Some may have been taken over by the other machine: look at the claims first.
 
