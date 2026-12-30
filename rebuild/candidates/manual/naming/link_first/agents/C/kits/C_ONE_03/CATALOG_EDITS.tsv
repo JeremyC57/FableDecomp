@@ -1,0 +1,47 @@
+address	field	old	new
+009f1470	Module	std::map<unsigned long, CSectionDesc>	std::map<unsigned long, CCodeSectionManager::CSectionDesc, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CCodeSectionManager::CSectionDesc>>>
+009f1f10	Module	_global	CMemoryAllocator
+009f67e0	Module	std::vector<CInputEvent>	std::vector<CInputEvent, std::allocator<CInputEvent>>
+009f8d60	Module	_global	CProfileManager
+009fc160	Module	CTCCoopSpirit	CResourceList
+00a00e60	Module	std::vector<CGraphicInfo>	std::vector<CGraphicInfo, std::allocator<CGraphicInfo>>
+00a026d0	Module	CDefinitionManager	CHandleBasedMemoryPool
+00a03780	Module	std::vector	std::vector<CHandleBasedMemoryPool::CHeader *, std::allocator<CHandleBasedMemoryPool::CHeader *>>
+00a23ce0	Module	_global	C3DAnimationInfo
+00a42af0	Module	C3DMeshLODInfo	CLipSyncDataBankEntry::CData
+00a46680	Module	_global	std
+00a53650	Module	std::vector<C3DTriangle2>	std::vector<C3DAnimationSequenceData::C3DVectorWord, std::allocator<C3DAnimationSequenceData::C3DVectorWord>>
+00a547c0	Module	std::_Rb_tree	std::_Rb_tree<CCharString, std::pair<CCharString const, float>, std::_Select1st<std::pair<CCharString const, float>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, float>>>
+00a55c00	Module	CFourFlagState	COpenCloseHelper
+00a5cab0	Module	_unattributed	CMatrix4x4
+00a5cb00	Module	CLayer	CMatrix4x4
+00a5d4e0	Module	_global	CShaderResource
+00a5dee0	Module	std::vector	std::vector<CVertexStreamFormat::CDataElement, std::allocator<CVertexStreamFormat::CDataElement>>
+00a5e6a0	Module	_global	std::vector<CShaderBase *, std::allocator<CShaderBase *>>
+00a61880	Module	CDirectInputDeviceLists_00a61b10	CBusyResourceManager
+00a61a80	Module	CDirectInputDeviceLists_00a61b10	CBusyResourceManager
+00a77540	Module	CTCBuyableHouse	CNavQuadTree
+00a7dda0	Module	_unattributed	CVectorMap<long, CCountedPointer<CNavConnectorNode>, CKeyPairCompareLess<long, CCountedPointer<CNavConnectorNode>>>
+00a84380	Module	_global	std
+00a8e770	Module	CAnimatedBlock	N3DPrimitive::CAnimatedBlock
+00a9a350	Module	_global	CCountedPointer<CChunkedFileSuperChunk>
+00a9d730	Module	_global	C3DAnimationManager
+00ac0250	Module	CShadowColourState_00ac0250	C3DMeshFileMaterialChunk
+00ac85d0	Module	COptimisedPrimitive	QuadricOptimiserInternals::COptimisedPrimitive
+00adb670	Module	std::_Rb_tree	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Select1st<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>
+00adbff0	Module	std::map	std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>
+00ae7110	Module	_global	std
+00ae7d10	Module	std::vector<pair<CCharString,unsigned long> >	std::vector<std::pair<CCharString, unsigned long>, std::allocator<std::pair<CCharString, unsigned long>>>
+00aed020	Module	CParticleEmitter	NParticleEngine::CParticleEmitter
+00aed290	Module	CParticleEmitter	NParticleEngine::CParticleEmitter
+00af2d60	Module	_global	std
+00af3000	Module	CVectorMap<CCharString,CRegisteredPSCInfo,CKeyPairCompareLess<CCharString,CRegisteredPSCInfo> >	CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>
+00af4010	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00af40b0	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00af4240	Module	CParticleSystem	NParticleEngine::CParticleSystem
+00af7a10	Module	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance> >	std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>
+00b59760	Module	CAIGameCameraBase	CEngineComponent
+00b7ac20	Module	_global	std
+00b847b0	Module	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs	CEngineSubPrimitiveRenderer
+00b852f0	Module	_global	std
+00bac990	Module	_global	std::vector<CEngineInternalPrimitiveRepeatedZSprite *, std::allocator<CEngineInternalPrimitiveRepeatedZSprite *>>
