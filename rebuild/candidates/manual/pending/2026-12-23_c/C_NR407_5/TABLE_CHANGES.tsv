@@ -1,0 +1,55 @@
+action	symbol	target	witness	note
+delete	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	00b21a00	00b22310	respell_batch C_NR407_5: every binder of this spelling is respelt (00b22310,00b22530)
+delete	??0CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAE@PAVCCardinalSpline@@@Z	00b21dd0	00b22310	respell_batch C_NR407_5: every binder of this spelling is respelt (00b21dd0,00b22310,00b22530,00b22b40)
+delete	??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	0075b8d0	00764e90	respell_batch C_NR407_5: every binder of this spelling is respelt (00764e90,00bcd8f0)
+delete	??4CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEAAV012@ABV012@@Z	00b20b60	00b22310	respell_batch C_NR407_5: every binder of this spelling is respelt (00b22310)
+delete	??_7CIntelligentPointer@@6B@	0125a858	007b85f0	respell_batch C_NR407_5: every binder of this spelling is respelt (007b85f0,008d5480)
+delete	?IsSeatTaken@CTCSeatTable@@QAE_NJ@Z	007b8570	0096cfc0	respell_batch C_NR407_5: every binder of this spelling is respelt (0096cfc0)
+delete	?IsSeatValid@CTCTavernTable@@QAE_NJ@Z	007b8570	00967250	respell_batch C_NR407_5: every binder of this spelling is respelt (00967250)
+delete	?LowerBound@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEPAU?$pair@JJ@@ABJ@Z	005f7fdf	005f66d9	respell_batch C_NR407_5: every binder of this spelling is respelt (005f66d9)
+delete	?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThingObject@@PBVC3DVector@@PAVCThing@@@Z	00923510	009236c0	respell_batch C_NR407_5: every binder of this spelling is respelt (009236c0)
+delete	?NotifyFoodServed@CTCTable@@QAEXJJ@Z	007b85f0	009239c0	respell_batch C_NR407_5: every binder of this spelling is respelt (009239c0)
+delete	?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z	007b85f0	009236c0	respell_batch C_NR407_5: every binder of this spelling is respelt (009236c0)
+delete	?Reset@?$CCountedPointer@UCLightInfo@@@@QAEXPAUCLightInfo@@@Z	00641eb0	00640df0	respell_batch C_NR407_5: every binder of this spelling is respelt (00640df0,00640e60)
+delete	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveLine@@QAEXM@Z	00b8fd40	00bc7f70	respell_batch C_NR407_5: every binder of this spelling is respelt (00bc7f70)
+delete	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSprite@@QAEXM@Z	00b8fd40	00bad670	respell_batch C_NR407_5: every binder of this spelling is respelt (00bad670)
+delete	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveSpriteTrail@@QAEXM@Z	00b8fd40	00bcbc00	respell_batch C_NR407_5: every binder of this spelling is respelt (00bcbc00)
+delete	?SetFadeDistanceWithGamePrimitiveDefaults@CEngineInternalPrimitiveStaticMesh@@QAEXM@Z	00b8fd40	00b9d8e0	respell_batch C_NR407_5: every binder of this spelling is respelt (00b9d8e0)
+delete	?SetOccupant@CTCSeatTable@@QAEXJPAVCThing@@@Z	007b85f0	0096cfc0	respell_batch C_NR407_5: every binder of this spelling is respelt (0096cfc0)
+delete	?SetPDef@CTCInventoryBase_Abilities@@QAEXJ@Z	005bdb4d	005f4a86	respell_batch C_NR407_5: every binder of this spelling is respelt (005f4a86)
+delete	?SetPDef@CTCInventoryBase_Experience@@QAEXJ@Z	005bdb4d	0057713f	respell_batch C_NR407_5: every binder of this spelling is respelt (0057713f)
+delete	?SetPDef@CTCInventoryBase_Magic@@QAEXJ@Z	005bdb4d	0072dc70	respell_batch C_NR407_5: every binder of this spelling is respelt (0072dc70)
+delete	?SetPDef@CTCInventoryBase_Map@@QAEXJ@Z	005bdb4d	00602e30	respell_batch C_NR407_5: every binder of this spelling is respelt (00602e30)
+delete	?SetPDef@CTCInventoryBase_Stats@@QAEXJ@Z	005bdb4d	005cd33f	respell_batch C_NR407_5: every binder of this spelling is respelt (005cd33f)
+delete	?SetPDef@CTCInventoryBase_Trade@@QAEXJ@Z	005bdb4d	0059c8f2	respell_batch C_NR407_5: every binder of this spelling is respelt (0059c8f2)
+delete	?SetPDef@CTCInventoryBase_Weapons@@QAEXJ@Z	005bdb4d	005c3057	respell_batch C_NR407_5: every binder of this spelling is respelt (005c3057)
+delete	?_M_fill_insert@CSpriteTrailVector@@QAEXPAUCSpriteTrailEntry@@KABU2@@Z	00bcc080	00bcbc00	respell_batch C_NR407_5: every binder of this spelling is respelt (00bcbc00)
+delete	?erase@?$vector@U?$pair@JJ@@@@QAEPAU?$pair@JJ@@PAU2@@Z	00593139	005f66d9	respell_batch C_NR407_5: every binder of this spelling is respelt (005f66d9)
+delete	?erase@CSpriteTrailVector@@QAEPAUCSpriteTrailEntry@@PAU2@0@Z	00bcbf20	00bcbc00	respell_batch C_NR407_5: every binder of this spelling is respelt (00bcbc00)
+delete	?push_back@?$vector@U?$pair@JJ@@@@QAEXABU?$pair@JJ@@@Z	005947b6	005f66d9	respell_batch C_NR407_5: every binder of this spelling is respelt (005f66d9)
+delete	?push_back@CLongPairVector_005f9eea@@QAEXABUSLongPair_005f9eea@@@Z	005947b6	005f9eea	respell_batch C_NR407_5: every binder of this spelling is respelt (005f9eea)
+delete	?resize@?$CArray@VC3DVector@@@@QAEXIABVC3DVector@@@Z	0075c040	00b21dd0	respell_batch C_NR407_5: every binder of this spelling is respelt (00b21dd0)
+delete	?resize@CSpriteTrailVector@@QAEXK@Z	00bcc3b0	00bcbc00	respell_batch C_NR407_5: every binder of this spelling is respelt (00bcbc00)
+delete	?resize@CVector3D@@QAEXIABVC3DVector@@@Z	0075c040	00b18110	respell_batch C_NR407_5: every binder of this spelling is respelt (00b18110,00b18390)
+add	?OnCreate@CTCInventoryExperience@@UAEXXZ	0057713f	0057713f	respell_batch C_NR407_5: the PDB spelling, bound by 0057713f
+add	?OnCreate@CTCInventoryTrade@@UAEXXZ	0059c8f2	0059c8f2	respell_batch C_NR407_5: the PDB spelling, bound by 0059c8f2
+add	?OnCreate@CTCInventoryWeapons@@UAEXXZ	005c3057	005c3057	respell_batch C_NR407_5: the PDB spelling, bound by 005c3057
+add	?LowerBound@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEPAU?$pair@JJ@std@@ABJ@Z	005f7fdf	005f66d9	respell_batch C_NR407_5: the PDB spelling, bound by 005f66d9
+add	?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z	005f9eea	005f9eea	respell_batch C_NR407_5: the PDB spelling, bound by 005f9eea
+add	?OnCreate@CTCInventoryMap@@UAEXXZ	00602e30	00602e30	respell_batch C_NR407_5: the PDB spelling, bound by 00602e30
+add	??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z	00764e90	00764e90	respell_batch C_NR407_5: the PDB spelling, bound by 00764e90
+add	?GetSeatState@CTCTavernTable@@QAE_NJ@Z	007b8570	007b8570	respell_batch C_NR407_5: the PDB spelling, bound by 007b8570
+add	?SetFood@CTCTavernTable@@QAEXJPAVCThingObject@@@Z	007b85f0	007b85f0	respell_batch C_NR407_5: the PDB spelling, bound by 007b85f0
+add	?FinishAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ	008d5480	008d5480	respell_batch C_NR407_5: the PDB spelling, bound by 008d5480
+add	?MakeFood@CAIStateGroup_ServeFood@@IAEPAVCThingObject@@ABVC3DVector@@PAVCThing@@@Z	00923510	00923510	respell_batch C_NR407_5: the PDB spelling, bound by 00923510
+add	?OnReplace@CAIStateGroup_ServeFood@@MAEXXZ	009239c0	009239c0	respell_batch C_NR407_5: the PDB spelling, bound by 009239c0
+add	?DatabaseSerialise@CPSCAttractor@NParticleEngine@@UAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	00b18110	00b18110	respell_batch C_NR407_5: the PDB spelling, bound by 00b18110
+add	?ReadBinary@CPSCAttractor@NParticleEngine@@UAEXAAVCDataInputStream@@@Z	00b18390	00b18390	respell_batch C_NR407_5: the PDB spelling, bound by 00b18390
+add	?Copy@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@@Z	00b20b60	00b20b60	respell_batch C_NR407_5: the PDB spelling, bound by 00b20b60
+add	??0CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAE@ABVCCardinalSpline@@@Z	00b21a00	00b21a00	respell_batch C_NR407_5: the PDB spelling, bound by 00b21a00
+add	?Update@CEngineInternalPrimitiveLine@@UAEXABVCEnginePrimitive@@K@Z	00bc7f70	00bc7f70	respell_batch C_NR407_5: the PDB spelling, bound by 00bc7f70
+add	?resize@?$vector@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@V?$allocator@VCSpriteTrailEntry@CEngineInternalPrimitiveSpriteTrail@@@std@@@std@@QAEXI@Z	00bcc3b0	00bcbc00	respell_batch C_NR407_5: the PDB spelling, bound by 00bcbc00
+add	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z	0075f6a0	0075f6a0	C_NR407_5: the address of the function itself, by the new row
+delete	??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z	006f0810	00bd8b30	C_NR407_5: wrong address, it is that of the std::vector function; the row now uses engine/CArray.h
+add	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	00b15bb0	00b15bb0	C_NR407_5: the address of the function itself, by the new row
+delete	??4?$CArray@VC3DVector@@@@QAEAAV0@ABV0@@Z	0075b8d0	00b21dd0	C_NR407_5: wrong address, it is that of the std::vector function; the row now uses engine/CArray.h

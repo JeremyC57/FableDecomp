@@ -1,0 +1,21 @@
+step4 regrade 42 / 42
+CALLTARGETS C_NR407_5: 415 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_NR407_5: 39 rows read, 38 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_NR407_5 37 objects 0075f6a0 no catalog row at HEAD 00b15bb0 no catalog row at HEAD
+step5 C_NR407_5 39 rows done
+new-self definers (N4_TOOLS3): 25 landed objects outside the kit define 3 of the 15 new selves (orphan cache census)
+strong-definition pre-check: 39 row objects, 264 self hits compiled, 0 clashes, 2 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 15 new selves (0 homes define no copy, 0 anonymous-namespace), 599 candidate objects read (33 landed compiled, 0 not compilable), 45 define the self: 45 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 005f9eea NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@JJV?$CKeyPairCompareLess@JJ@@@@QAEXABJ0@Z
+SELECTION_CHANGE 00764e90 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@PAV12@H@std@@YIPAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@0@PAV10@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00bcd8f0 NODUPLICATES -> ANY NOT STATED (template) ??$fill@PAV?$CArray@VC3DVector@@@@V1@@std@@YIXPAV?$CArray@VC3DVector@@@@0ABV1@@Z
+SELECTION_CHANGE 0075f6a0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00b15bb0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 37 rows measured, 34 unchanged, 3 changed, 2 not measured
+ 
+step6 C_NR407_5: 7 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
