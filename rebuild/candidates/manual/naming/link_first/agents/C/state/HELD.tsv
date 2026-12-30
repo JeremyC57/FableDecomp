@@ -309,3 +309,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 308	C_NTEXT_2	94	a508f1daa9	a03f0d7ce1	KIT_C_NTEXT_2_GATES_PASS	agents/C/kits/C_NTEXT_2	nothing
 309	C_NR407_5	39	905ebfd3cd	c7db4e2842	KIT_C_NR407_5_GATES_PASS	agents/C/kits/C_NR407_5	nothing
 310	C_NCURE_2	85	ef17420756	d2ffdb3981	KIT_C_NCURE_2_GATES_PASS	agents/C/kits/C_NCURE_2	nothing
+311	C_NSOUND_2	180	20b68465b9	61bc456914	KIT_C_NSOUND_2_GATES_PASS	agents/C/kits/C_NSOUND_2	nothing

@@ -1,0 +1,2 @@
+named     casyncdecoder.h forceinline 0 -> 1
+INLCTL C_NSOUND_2: 1 new inline controls, 0 not named on top

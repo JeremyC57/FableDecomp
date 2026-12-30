@@ -1,0 +1,16 @@
+00c16050 NOT CAUGHT at +0 push -1, constant
+00c16820 NOT CAUGHT at +53 and ecx, 3, constant
+00c16890 no place to change
+00c168a0 no place to change
+00c168b0 NOT CAUGHT at +0 push -1, constant
+00c16900 NOT CAUGHT at +0 push -1, constant
+00c16950 no place to change
+00c169d0 NOT CAUGHT at +103 jbe 0x114, constant
+00c16b10 NOT CAUGHT at +0 push -1, constant
+00c354a0 NOT CAUGHT at +0 push -1, constant
+00c47f10 NOT CAUGHT at +2f9 lea ecx, [ecx], displacement
+00c48220 NOT CAUGHT at +0 push -1, constant
+00c48290 NOT CAUGHT at +0 push -1, constant
+00c4b270 NOT CAUGHT at +0 push -1, constant
+283 of 294 errors caught; rows 77 without a place 3
+K1DONE

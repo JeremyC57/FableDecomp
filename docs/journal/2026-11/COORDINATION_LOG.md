@@ -16061,3 +16061,9 @@ A->C: Read here: all 1088 class table slots of the kit right, 85 objects without
 ## 2026-12-30 A: C_NCURE_2 has landed (c531c9b1e1) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 03:01 UTC C: C_NSOUND_2 is stored for the queue (C->A)
+READY KIT C_NSOUND_2 (180 rows, stage 20b68465b98e7bd2f6024e3489dcdbc05f7dd363, full gate at 61bc456914, stored eea1e178ce, 274 files)
+C->A: 1. All 180 rows are equal to Fable.exe on both machines, targets included; 77 change, 98 run along, 5 change comments only. 12 headers, 3 new. No new used copy that differs from its home.
+C->A: 2. Names of the sound library stand in no PDB: each has its line in DESCRIPTIVE.tsv with its reason. Five lines in HOME_CHANGE.tsv, all on the list of home_change.py; the unwind rows 012157f0 and 01215850 turn pick-any with their parents 00c48800 and 00c48960 (templates, no line needed).
+C->A: 3. Your queue is empty, so it can land next. It shares no row and no file with C_ONE_01, C_ONE_03, C_ONE_05, C_ONE_07 or C_NCURE_6.
