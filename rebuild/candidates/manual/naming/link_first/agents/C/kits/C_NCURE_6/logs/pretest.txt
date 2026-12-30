@@ -1,0 +1,76 @@
+0059f51e PASS | MODEL: links alone (PASS)
+005a8c66 PASS | does not link without the object of the row
+005a30a1 PASS | does not link without the object of the row
+005b3c95 PASS | does not link without the object of the row
+005b690b PASS | does not link without the object of the row
+005bf00b PASS | does not link without the object of the row
+005b2337 PASS | MODEL: links alone (PASS)
+005bb1cf PASS | MODEL: links alone (PASS)
+005bb1fa PASS | MODEL: links alone (PASS)
+005c1946 PASS | MODEL: links alone (PASS)
+005c7452 PASS | does not link without the object of the row
+005cacb9 PASS | MODEL: links alone (PASS)
+005c552c PASS | does not link without the object of the row
+005c1121 PASS | does not link without the object of the row
+005c2831 PASS | does not link without the object of the row
+005d8978 PASS | does not link without the object of the row
+005e9820 PASS | does not link without the object of the row
+005ee77c PASS | MODEL: links alone (PASS)
+005eede2 PASS | does not link without the object of the row
+005eea9b PASS | does not link without the object of the row
+005ec8a0 PASS | does not link without the object of the row
+005eb590 PASS | does not link without the object of the row
+005e1a40 PASS | does not link without the object of the row
+005e9760 PASS | does not link without the object of the row
+005f1526 PASS | MODEL: links alone (PASS)
+005f1b10 PASS | does not link without the object of the row
+005f64dd PASS | does not link without the object of the row
+005f4b30 PASS | does not link without the object of the row
+005f694d PASS | does not link without the object of the row
+005f91e5 PASS | does not link without the object of the row
+005f8ec0 PASS | does not link without the object of the row
+005f9bfe PASS | does not link without the object of the row
+00607330 PASS | does not link without the object of the row
+00600b60 PASS | does not link without the object of the row
+00619560 PASS | MODEL: links alone (PASS)
+00618be0 PASS | does not link without the object of the row
+00618de0 PASS | does not link without the object of the row
+00621a20 PASS | does not link without the object of the row
+00627400 PASS | does not link without the object of the row
+00625340 PASS | MODEL: links alone (PASS)
+0063d960 PASS | does not link without the object of the row
+00642a30 PASS | does not link without the object of the row
+0064db2b PASS | does not link without the object of the row
+0064a639 PASS | does not link without the object of the row
+0064a2db PASS | does not link without the object of the row
+0064fa77 PASS | does not link without the object of the row
+0064fadf PASS | does not link without the object of the row
+0064f93f PASS | does not link without the object of the row
+00659800 PASS | does not link without the object of the row
+0065c2d0 PASS | does not link without the object of the row
+00659295 PASS | does not link without the object of the row
+0065a8ee PASS | does not link without the object of the row
+0065935e PASS | does not link without the object of the row
+0065b0b4 PASS | does not link without the object of the row
+0065cb6b PASS | does not link without the object of the row
+00656202 PASS | does not link without the object of the row
+00656677 PASS | does not link without the object of the row
+006604eb PASS | does not link without the object of the row
+00660dd8 PASS | does not link without the object of the row
+006c1e70 PASS | does not link without the object of the row
+006d5260 PASS | does not link without the object of the row
+00707b10 PASS | does not link without the object of the row
+0077d5b0 PASS | does not link without the object of the row
+0078809b PASS | does not link without the object of the row
+0079a610 PASS | does not link without the object of the row
+007ce1f0 PASS | does not link without the object of the row
+007e2780 PASS | MODEL: links alone (PASS)
+0080cc40 PASS | does not link without the object of the row
+008099b0 PASS | MODEL: links alone (PASS)
+00863ca0 PASS | does not link without the object of the row
+00896120 PASS | does not link without the object of the row
+008bc1a0 PASS | does not link without the object of the row
+008dd7e0 PASS | does not link without the object of the row
+00970f30 PASS | does not link without the object of the row
+009710d0 PASS | does not link without the object of the row
+KIT_TESTS C_NCURE_6 75 rows, 0 not PASS

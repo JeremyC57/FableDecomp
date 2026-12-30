@@ -1,0 +1,158 @@
+NAMES_HERE 008099b0	??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@std@@VCToIntelligentPointer@?A0xc84426c3@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@0@PAPAVCThing@@0V10@VCToIntelligentPointer@?A0xc84426c3@@@Z
+NAMES_HERE ?AUGMENTATIONS_MENU_ENTRY_NAME@?A0xbb54973d@@3VCCharString@@B	013b8bc0
+NAMES_HERE ?WEAPON_DESCRIPTION_STRING@?A0xbb54973d@@3VCCharString@@B	013b8bac
+EQUAL 0059f51e own  1504 bytes 86 relocations ?AddSellItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJPAVCList
+EQUAL 005a30a1 own  917 bytes 34 relocations ?InitialiseBuyableItems@CTCInventoryTrade@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$al
+EQUAL 005a8c66 own  2135 bytes 134 relocations ?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
+EQUAL 005b2337 own  136 bytes 3 relocations ?_M_insert@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@
+EQUAL 005b3c95 own  229 bytes 11 relocations ?OnItemAdded@CTCInventoryClothing@@MAEXJ_N0@Z
+EQUAL 005b690b own  290 bytes 12 relocations ?RefreshDescriptions@CTCInventoryClothing@@QAEXXZ
+EQUAL 005bb1cf own  43 bytes 1 relocations ??$__uninitialized_copy@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@
+EQUAL 005bb1fa own  38 bytes 1 relocations ??$__uninitialized_fill_n@PAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@st
+EQUAL 005bf00b own  49 bytes 1 relocations ?RemoveItem@CItem@NInventory@@QAEXJ@Z
+EQUAL 005c1121 own  31 bytes 1 relocations ??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+EQUAL 005c1946 own  59 bytes 3 relocations ?Reset@?$CCountedPointer@VCPerItemData@NInventory@@@@QAEXPAVCPerItemData@NInvent
+EQUAL 005c2831 own  237 bytes 8 relocations ?_M_fill_insert@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std
+EQUAL 005c552c own  546 bytes 22 relocations ?RemoveWeaponsFromSheathes@CTCInventoryWeapons@@QAEXXZ
+EQUAL 005c7452 own  698 bytes 41 relocations ?ConstructWeaponDescriptionDamage@CTCInventoryWeapons@@QBEXAAVCWideString@@JM@Z
+EQUAL 005cacb9 own  1135 bytes 66 relocations ?RefreshWeaponDescriptions@CTCInventoryWeapons@@QAEXXZ
+EQUAL 005d8978 own  754 bytes 53 relocations ??$TransferMap@JK@CPersistContext@@QAEXPBDAAV?$map@KJU?$less@K@std@@V?$allocator
+EQUAL 005e1a40 own  112 bytes 7 relocations ??$__linear_insert@PAVCCharString@@V1@U?$less@VCCharString@@@std@@@std@@YIXPAVCC
+EQUAL 005e9760 own  115 bytes 1 relocations ??A?$map@JKU?$less@J@std@@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@QAEAAKABJ@Z
+EQUAL 005e9820 own  30 bytes 1 relocations ?Resize@?$CPersistContext_TransferableVector@K@@EAEXJ@Z
+EQUAL 005eb590 own  631 bytes 25 relocations ?GivePrize@CTCTavernGame@@QAEXXZ
+EQUAL 005ec8a0 own  217 bytes 8 relocations ??0CTCTavernGame@@QAE@AAVCThing@@@Z
+EQUAL 005ee77c own  267 bytes 3 relocations ?GetExperienceCostToUpgradeAbility@CTCInventoryAbilities@@QBEJW4EHeroAbility@@J_
+EQUAL 005eea9b own  684 bytes 26 relocations ?OnSpecialAbilityUsed@CTCInventoryAbilities@@QAEXW4EHeroAbility@@_N@Z
+EQUAL 005eede2 own  260 bytes 12 relocations ?InitialiseAbilities@CTCInventoryAbilities@@QAEXXZ
+EQUAL 005f1526 own  1514 bytes 85 relocations ?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$
+EQUAL 005f1b10 own  8383 bytes 487 relocations ?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@PAV23@@
+EQUAL 005f4b30 own  277 bytes 9 relocations ?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer
+EQUAL 005f64dd own  508 bytes 21 relocations ?CycleAssignedAbilities@CTCInventoryAbilities@@QAEX_N@Z
+EQUAL 005f694d own  290 bytes 6 relocations ?ResetAssignedAbilities@CTCInventoryAbilities@@QAEXXZ
+EQUAL 005f8ec0 own  47 bytes 2 relocations ??0?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@I@Z
+EQUAL 005f91e5 own  134 bytes 2 relocations ?insert_unique@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CB
+EQUAL 005f9bfe own  44 bytes 2 relocations ??0?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U
+EQUAL 00600b60 own  1963 bytes 111 relocations ?ConstructRegionDescriptionBuyableBuildings@CTCInventoryMap@@IAEXPAVCComponent@N
+EQUAL 00607330 own  9124 bytes 375 relocations ?ConstructLogbookList@CTCInventoryMap@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+EQUAL 00618be0 own  115 bytes 1 relocations ??A?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@U?
+EQUAL 00618de0 own  123 bytes 1 relocations ??A?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@
+EQUAL 00619560 own  180 bytes 3 relocations ??$GFSerialiseVectorBinaryIn@VCUIRegionInfo@CTCInventoryMap@@@@YIXAAVCMemoryData
+EQUAL 00621a20 own  600 bytes 21 relocations ?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
+EQUAL 00625340 own  5 bytes 1 relocations ?Copy@CUIStateDef@NUISystem@@UAEXPBVCDefClassBase@@@Z
+EQUAL 00627400 own  742 bytes 43 relocations ?ConstructExpressionCategoryList@CTCQuickAccessMenu@@AAEXAAVCWideString@@PAVCLis
+EQUAL 0063d960 own  461 bytes 6 relocations ?FindLastUnblockedGroundPositionAndReportCollision@CWorldMap@@QBE_NABVC3DVector@
+EQUAL 00642a30 own  45 bytes 1 relocations ??0CMinimapData@@QAE@XZ
+EQUAL 0064a2db own  83 bytes 4 relocations ?AddPerceivingThing@CDrawPerceivers@NPlayerGui@@QAEXAAVCThing@@@Z
+EQUAL 0064a639 own  911 bytes 31 relocations ?Draw@CDrawGuildSeal@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+EQUAL 0064db2b own  546 bytes 11 relocations ?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareI
+EQUAL 0064f93f own  104 bytes 7 relocations ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z
+EQUAL 0064fa77 own  104 bytes 7 relocations ?AddCounterList@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z
+EQUAL 0064fadf own  104 bytes 7 relocations ?AddTick@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@_NM@Z
+EQUAL 00656202 own  55 bytes 2 relocations ?erase@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$a
+EQUAL 00656677 own  76 bytes 2 relocations ??$PeekTC@$$CBVCTCBattleCharge@@@CThing@@QBE_NPAPBVCTCBattleCharge@@@Z
+EQUAL 00659295 own  77 bytes 3 relocations ?InitialiseToggleTorchTypes@CTCVillage@@AAEXAAVCThingObject@@@Z
+EQUAL 0065935e own  349 bytes 19 relocations ?OnHeroSlept@CTCVillage@@QAEXXZ
+EQUAL 00659800 own  1074 bytes 44 relocations ?CalculateSecuritySweepTasks@CTCVillage@@AAEXXZ
+EQUAL 0065a8ee own  385 bytes 19 relocations ?IsTimeToGoToSchool@CTCVillage@@QAE_NPAVCThingAICreature@@ABVCWorld@@_N@Z
+EQUAL 0065b0b4 own  142 bytes 9 relocations ?OnKill@CTCVillage@@UAEXXZ
+EQUAL 0065c2d0 own  158 bytes 8 relocations ?ClearCrimes@CTCVillage@@QAEXXZ
+EQUAL 0065cb6b own  747 bytes 35 relocations ?ReportCrime@CTCVillage@@QAEXJ@Z
+EQUAL 006604eb own  26 bytes 1 relocations ?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CI
+EQUAL 00660dd8 own  75 bytes 2 relocations ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+EQUAL 006c1e70 own  82 bytes 5 relocations ??4?$back_insert_iterator@V?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?
+EQUAL 006d5260 own  340 bytes 22 relocations ?CullNullFollowers@CTCFollowed@@IAEXXZ
+EQUAL 00707b10 own  526 bytes 9 relocations ?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$
+EQUAL 0077d5b0 own  1491 bytes 64 relocations ?FrameUpdate@CTCHeroCentre@@UAEXXZ
+EQUAL 0078809b own  253 bytes 12 relocations ?InitialiseAnimation@CTCMeleeTrap@@AAEXABVCCharString@@_N@Z
+EQUAL 0079a610 own  7 bytes 0 relocations ?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ
+EQUAL 007ce1f0 own  201 bytes 9 relocations ??$__copy@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@
+EQUAL 007e2780 own  5 bytes 0 relocations ?Reset@CTCFineDialogue@@QAEXXZ
+EQUAL 008099b0 own  181 bytes 9 relocations ??$transform@PAPAVCThing@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPoint
+EQUAL 0080cc40 own  162 bytes 9 relocations ?SetSpecificThingsToHit@CTCDExplosion@@QAEXABV?$vector@PAVCThing@@V?$allocator@P
+EQUAL 00863ca0 own  358 bytes 17 relocations ?FillBodyReorientationPossibleIntersecting@CThingBodyReorienter@@AAEXXZ
+EQUAL 00896120 own  143 bytes 5 relocations ?TryToRespawnDefNamed@CGameScriptInterface@@UBE?AVCScriptThing@@ABV2@ABVCCharStr
+EQUAL 008bc1a0 own  1083 bytes 56 relocations ?PerformAction@CCreatureAction_CastWillRaiseDeadSpell@@UAEXXZ
+EQUAL 008dd7e0 own  744 bytes 34 relocations ?UpdateDamage@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+EQUAL 00970f30 own  402 bytes 17 relocations ?IsRunnableLeaf@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ
+EQUAL 009710d0 own  250 bytes 10 relocations ?RefreshCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXXZ
+EQUAL 005eda30 thin 30 bytes 2 relocations ??_GCTCTavernGame@@UAEPAXI@Z
+EXE C_NCURE_6 rows 76 equal to Fable.exe 76 other bytes 0 other target 0
+0059f51e	EQUAL	1620 bytes in 7 sections, all targets proven
+005a30a1	EQUAL	917 bytes in 1 sections, all targets proven
+005a8c66	EQUAL	2618 bytes in 21 sections, all targets proven
+005b2337	EQUAL	136 bytes in 1 sections, all targets proven
+005b3c95	EQUAL	236 bytes in 2 sections, all targets proven
+005b690b	EQUAL	326 bytes in 3 sections, all targets proven
+005bb1cf	EQUAL	43 bytes in 1 sections, all targets proven
+005bb1fa	EQUAL	38 bytes in 1 sections, all targets proven
+005bf00b	EQUAL	49 bytes in 1 sections, all targets proven
+005c1121	EQUAL	31 bytes in 1 sections, all targets proven
+005c1946	EQUAL	59 bytes in 1 sections, all targets proven
+005c2831	EQUAL	237 bytes in 1 sections, all targets proven
+005c552c	EQUAL	546 bytes in 1 sections, all targets proven
+005c7452	EQUAL	742 bytes in 4 sections, all targets proven
+005cacb9	EQUAL	1317 bytes in 7 sections, all targets proven
+005d8978	EQUAL	874 bytes in 10 sections, all targets proven
+005e1a40	EQUAL	112 bytes in 1 sections, all targets proven
+005e9760	EQUAL	115 bytes in 1 sections, all targets proven
+005e9820	EQUAL	30 bytes in 1 sections, all targets proven
+005eb590	EQUAL	632 bytes in 2 sections, all targets proven
+005ec8a0	EQUAL	217 bytes in 1 sections, all targets proven
+005ee77c	EQUAL	267 bytes in 1 sections, all targets proven
+005eea9b	EQUAL	709 bytes in 2 sections, all targets proven
+005eede2	EQUAL	273 bytes in 2 sections, all targets proven
+005f1526	EQUAL	1788 bytes in 12 sections, all targets proven
+005f1b10	EQUAL	9509 bytes in 47 sections, all targets proven
+005f4b30	EQUAL	277 bytes in 1 sections, all targets proven
+005f64dd	EQUAL	520 bytes in 2 sections, all targets proven
+005f694d	EQUAL	290 bytes in 1 sections, all targets proven
+005f8ec0	EQUAL	47 bytes in 1 sections, all targets proven
+005f91e5	EQUAL	134 bytes in 1 sections, all targets proven
+005f9bfe	EQUAL	44 bytes in 1 sections, all targets proven
+00600b60	EQUAL	2274 bytes in 12 sections, all targets proven
+00607330	EQUAL	10149 bytes in 40 sections, all targets proven
+00618be0	EQUAL	115 bytes in 1 sections, all targets proven
+00618de0	EQUAL	123 bytes in 1 sections, all targets proven
+00619560	EQUAL	180 bytes in 1 sections, all targets proven
+00621a20	EQUAL	600 bytes in 1 sections, all targets proven
+00625340	EQUAL	5 bytes in 1 sections, all targets proven
+00627400	EQUAL	929 bytes in 8 sections, all targets proven
+0063d960	EQUAL	461 bytes in 1 sections, all targets proven
+00642a30	EQUAL	45 bytes in 1 sections, all targets proven
+0064a2db	EQUAL	83 bytes in 1 sections, all targets proven
+0064a639	EQUAL	958 bytes in 5 sections, all targets proven
+0064db2b	EQUAL	550 bytes in 2 sections, all targets proven
+0064f93f	EQUAL	104 bytes in 1 sections, all targets proven
+0064fa77	EQUAL	104 bytes in 1 sections, all targets proven
+0064fadf	EQUAL	104 bytes in 1 sections, all targets proven
+00656202	EQUAL	55 bytes in 1 sections, all targets proven
+00656677	EQUAL	76 bytes in 1 sections, all targets proven
+00659295	EQUAL	77 bytes in 1 sections, all targets proven
+0065935e	EQUAL	349 bytes in 1 sections, all targets proven
+00659800	EQUAL	1114 bytes in 11 sections, all targets proven
+0065a8ee	EQUAL	408 bytes in 5 sections, all targets proven
+0065b0b4	EQUAL	142 bytes in 1 sections, all targets proven
+0065c2d0	EQUAL	158 bytes in 1 sections, all targets proven
+0065cb6b	EQUAL	747 bytes in 1 sections, all targets proven
+006604eb	EQUAL	26 bytes in 1 sections, all targets proven
+00660dd8	EQUAL	75 bytes in 1 sections, all targets proven
+006c1e70	EQUAL	82 bytes in 1 sections, all targets proven
+006d5260	EQUAL	340 bytes in 1 sections, all targets proven
+00707b10	EQUAL	526 bytes in 1 sections, all targets proven
+0077d5b0	EQUAL	1515 bytes in 3 sections, all targets proven
+0078809b	EQUAL	253 bytes in 1 sections, all targets proven
+0079a610	EQUAL	7 bytes in 1 sections, all targets proven
+007ce1f0	EQUAL	201 bytes in 1 sections, all targets proven
+007e2780	EQUAL	5 bytes in 1 sections, all targets proven
+008099b0	EQUAL	181 bytes in 1 sections, all targets proven
+0080cc40	EQUAL	162 bytes in 1 sections, all targets proven
+00863ca0	EQUAL	362 bytes in 2 sections, all targets proven
+00896120	EQUAL	143 bytes in 1 sections, all targets proven
+008bc1a0	EQUAL	1162 bytes in 6 sections, all targets proven
+008dd7e0	EQUAL	766 bytes in 2 sections, all targets proven
+00970f30	EQUAL	406 bytes in 2 sections, all targets proven
+009710d0	EQUAL	250 bytes in 1 sections, all targets proven
+005eda30	EQUAL	30 bytes in 1 sections, all targets proven
+RETAIL rows 76 {'EQUAL': 76}
+rc 0 stage f90e7bb8c973c32954868592f48761ce9c83ab89

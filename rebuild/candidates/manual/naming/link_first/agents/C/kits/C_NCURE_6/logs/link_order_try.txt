@@ -1,0 +1,5 @@
+order_link.py on a copy of HEAD's four link_order files (sources read only), pairs 00660dd8:005eb9e0 00660dd8:006592e2
+before, without the pairs: 0 in the wrong order, rc 0
+with the pairs, report only: 2 in the wrong order, rc 1
+with --write: rc 0, 'written: 1985 objects moved, 2 pairs added'; no new ring (known rings 11 before and after). The tool counts places: only the lines of 005eb9e0 and 006592e2 are set anew, behind 00660dd8; the others keep their order and move up by one or two places.
+report afterwards: 0 in the wrong order, rc 0
