@@ -213,3 +213,6 @@ Each line: how many errors were made in the own function of the row, one at a ti
     without at +51 mov dword ptr [esp + 0x24], esi: the end of the capacity of an empty list; the copy constructor reads begin and end only
 00bef9c0 errors 10 noticed 10
 00befbc0 errors 12 noticed 12
+0065f96d errors 8 noticed 8
+0065ffca errors 7 noticed 6
+    field at +f lea esi, [ebp + 0xf]: the address of the empty tag, which __find_if never reads
