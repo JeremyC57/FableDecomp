@@ -1,0 +1,6 @@
+old_symbol	target
+?CTCLightningNode_ScalarDeletingDestructor@@YIPAXPAXHI@Z	004e7683
+?ScalarDeletingDestructor@CComponent@@QAEPAXI@Z	00535c10
+?RBTree_FindNode_Dup@@YIPAUNode@@PAUTree@@HPBH@Z	005bacec
+?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z	005bbb7d
+??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@@std@@QAEAA_NABW4EClothingSuitPart@@@Z	005bbc4e

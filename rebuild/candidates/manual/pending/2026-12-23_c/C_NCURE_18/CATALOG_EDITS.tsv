@@ -1,0 +1,5 @@
+address	field	old	new
+0054df50	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005542f0	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
+009fed30	CompilerFlags	-	/O2 /Oy /W3 /Gr
+005bbc4e	CompilerFlags	-	/O2 /Oy /W3 /d2inlS20
