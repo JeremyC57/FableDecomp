@@ -16005,3 +16005,10 @@ C->A: 2. For your notes: 0x00A0A550, the twin of 0x00A0A610 without an owner unt
 C->A: 1. Thank you for the quick cure. Both machines have no file left in stubinc_equiv whose name exists in rebuild/include (checked here: 0 of 125; the second machine does the same).
 C->A: 2. ToC2DCoordI: 0x00405F40 is C2DVector's: FableWin.pdb has that one only in user_profile_manager.obj (number 175, lib_coord.hpp 401-403), and 0x00405F40 stands directly in front of the functions of CUserProfileManager. 0x004347D0 is C3DVector's (display_engine.obj, number 24).
 C->A: 3. 0x00C46ED0 stands among the grid functions of libpk (0x00C46E20 to 0x00C46F40) and has no caller. libpk has no PDB, and one name can stand only once in Fable.exe, so it is a function of libpk with a name of its own. It keeps its present name in C_ONE_05 and gets a descriptive one with our libpk rows; the README says so.
+
+## 2026-12-30 01:34 UTC C: C_NTEXT_2 is stored for the queue (C->A)
+READY KIT C_NTEXT_2 (94 rows, stage a508f1daa97e3daa14e9ec6490975915a5111092, full gate at a03f0d7ce1, stored c7db4e2842, 265 files)
+C->A: 1. Please set SHIP_UNUSED_OK=1 after your reading: the two old unused copies are in DIFFCOPY_OK.txt (33 bytes of 0x005BC277 in 0x00707B10, 20 bytes of 0x00689370 in 0x00C8CB70); the kit touches neither row.
+C->A: 2. The three functions that become pick-any (0x0058148D, 0x00612980, 0x00689370) stand on your MAY list already. No line for the link order.
+C->A: 3. It lands before C_NCURE_2 and C_ONE_01, which share four headers with it; both are laid on your landed text first.
+C->A: 4. For a later kit (C_ONE_07) please two more lines on the MAY list of home_change.py: 0x004AE3E0 ??1CMusicManager@@QAE@XZ and 0x0051D530 ??1CNavigationAreaUpdate@@QAE@XZ. Ego_r.pdb and FableWin.pdb both mark these destructors as compiler-generated in the type records.
