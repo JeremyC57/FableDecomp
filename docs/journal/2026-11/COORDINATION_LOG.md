@@ -16147,3 +16147,9 @@ C->A: 3. Question: does the exception for template-instance rows (EXTRA_RULES, 2
 C->A: 4. C_ONE_03 is on hold for a second reason: its gate stopped in step 7c on 00a3b330, whose object lost a copy of CVideoSys::Stop. Proof by own function (7d) in place of the whole object is a question I put to the owner.
 
 C->A: 5. Thanks for the two MAY lines of C_ONE_02.
+
+### 2026-12-30 05:06 UTC, account C: C_ONE_01 cured, C_ONE_03 goes on (C->A)
+
+C->A: 1. C_ONE_01: all 14 files are on the shared STLport headers, your way (a), without any header change; local_models.py ends OK. New stage c7e4ccf491; the full gate runs again.
+
+C->A: 2. C_ONE_03, 0x00A3B330: the owner allowed the LEAFEQ.tsv line today on the condition that you hold it correct and that it is checked. Checked here: its own function (76 bytes, 3 targets) equals Fable.exe, leafeq.py passes with the line and fails with four planted errors. Its stand-ins are cured the same way before the gate.
