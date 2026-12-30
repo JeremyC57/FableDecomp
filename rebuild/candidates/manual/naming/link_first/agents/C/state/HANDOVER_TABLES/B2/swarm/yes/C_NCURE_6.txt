@@ -32,3 +32,5 @@ main, 29 Dec 21:39: YES to your proposal on DIFFCOPY_OK.txt after the landing of
 main, 29 Dec 21:45: C_NTEXT_10 landed and changed engine/CTCSpecialAbilities.h, which this kit changes too: lay the accepted hunk on the landed text (branch head 312ce355e2).
 
 main, 29 Dec 22:03: C_NCURE_8 has LANDED (32d9fa8267; branch head addc832d9a): it also changed engine/CTCHeroAttachableAppearanceModifiers.h, and rows 0090c670 0097fea0. C_NTEXT_8 will probably land before you: CTCVillage.h after C_NCURE_8 + C_NMIX_17 + C_NTEXT_8 = swarm/cv/t8/joint.h; lay your hunk on that text for the trials (5 lines more, one declaration behind an own switch). Still waiting for C_NMIX_17.
+
+main, 30 Dec 00:22: the agent of this kit was stopped (owner: two agents, none that waits). A FRESH agent builds it in lane 3 when C_NTEXT_8 has landed and C_NTEXT_2 is out of the lane; state = last lines of state/C_NCURE_6.md. C_NTEXT_2 lands before and shares CTCHeroAttachableAppearanceModifiers.h and CTCSpecialAbilities.h. Copy 00707b10 of C_NTEXT_2 DIFFCOPY list is an edited row of this kit.
