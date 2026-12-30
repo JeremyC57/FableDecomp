@@ -392,6 +392,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '008cc280', '00927dd0', '009f99c0',   # destructors marked compiler-generated in Ego_r.pdb and FableWin.pdb, no source line (C_ONE_10): CModeSummonerLightningOrb, CCreatureAction_ShopkeeperPutAway, CProfileTreeEntry
        '004ae760', '0041c7b0',   # inline: ~CScriptConversationManager in script_conversation_manager.hpp 53 (FableWin.pdb), _List_iterator_base::_M_decr in the class body of STLport's _list.h (C_ONE_15)
        '00a16960',   # compiler-generated copy constructor of CNavQuadTreeMap in Ego_r.pdb and FableWin.pdb, no source line (C_ONE_11)
+       '0049c9b0', '00960f80',   # inline: CWorld::SetGuildSealRecallPos world.hpp 596 (FableWin.pdb), the constructor of CThingFilter_IsOpinionSourceWithFreshDeed written in its class body, line 52 but behind the file's last ordinary function (C_ONE_13)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
