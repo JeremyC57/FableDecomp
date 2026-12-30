@@ -1,0 +1,13 @@
+00760020 no-home debt copy changed: ?GetSquaredMagnitude@C2DVector@@QBEMXZ
+00aa8360 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+00aa8360 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+00aa8360 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ
+00aa8360 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+00aa83b0 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+00aa83b0 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+00aa83b0 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ
+00aa83b0 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ
+00aa9600 no-home debt copy changed: ??$_Destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@0@Z
+00aa9600 no-home debt copy changed: ??$__destroy@PAV?$CCountedPointer@VCChunkedFileChunk@@@@V1@@std@@YAXPAV?$CCountedPointer@VCChunkedFileChunk@@@@00@Z
+00aa9600 no-home debt copy changed: ??1?$CArray@V?$CCountedPointer@VCChunkedFileChunk@@@@@@QAE@XZ
+00aa9600 no-home debt copy changed: ??1?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@QAE@XZ

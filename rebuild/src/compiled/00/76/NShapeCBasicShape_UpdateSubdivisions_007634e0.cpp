@@ -1,4 +1,14 @@
-// 007634e0 NShape::CBasicShape::UpdateSubdivisions
+// NShape::CBasicShape::UpdateSubdivisions() -- cut the shape into convex pieces and keep a triangle shape for each
+// Leaf: ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007634E0, 627 bytes; slot of the class tables of the shapes.
+// This is a part of tc_geometric_shapes.cpp: seven rows, in the order of the source lines of FableWin.pdb. The other six rows include it.
+//   0x00760020 IsLineIntersectingWithOthersInList (lines 82-128)     0x00760190 IsTriangleWithPointsInside (132-185)     0x00763060 FractureShape (189-293)
+//   0x007634E0 UpdateSubdivisions (845-882)     0x00761B90 constructor of CSubdivisionTriangle (887-890)     0x00761BD0 its destructor (894-896)
+//   0x00765370 its deleting destructor, which the compiler writes beside the class table
+// FractureShape stands in front of its caller: with a declaration alone UpdateSubdivisions has 639 bytes for 627.
+// ~CShape and ~CClosedShapeBase are inline: the headers only declare them, and every file that needs them has the empty body.
+// __destroy_aux for the counted triangle pointers is a pick-any copy of 0x00764EE0 (engine/NShape_STLHelpers.h).
 #define FABLE_RETAIL_NSHAPE_COPY_PICKANY
 #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_COMPARE
 #define FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_BODY
@@ -14,53 +24,29 @@
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22      // _M_allocate_and_copy is protected, as its home 0x0075B800 has it
-// Full shared shape classes and original TestShapes/ConvexShapes/iterators; no subdivisions or triangle aliases.
-// Leaf: ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
-// Flags: /Gr
 #define FABLE_RETAIL_NSHAPE_CONSTRUCTOR_BODIES_PASS26
 #define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_CROSSWITHUP
 #define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
-// NF397 (T3 nf395 0x00762440): __destroy_aux<CCountedPointer<NShape::CSubdivisionTriangle>*> is pick-any here (engine/NShape_STLHelpers.h
-// opt-in), as retail's implicit STLport instantiation: its out-of-line owner is 0x00764EE0, whose copy is byte-and-reloc identical.
 #define FABLE_RETAIL_NSHAPE_DESTROY_AUX_PICKANY
 #include "engine/C3DVector.h"
 #include "stlport/fable_containers.h"
-
-// Inline-budget: retail expands the element fill in this concrete vector insertion.
-namespace std {
-template<> FABLE_FORCEINLINE C3DVector* __uninitialized_fill_n(C3DVector* first, unsigned int n, const C3DVector& x, const __false_type&) {
-    for (; n > 0; --n, ++first) _Construct(first,x);
-    return first;
-}
-}
-
 #include "engine/NShape.h"
 #include "engine/NShape_CBasicShape.h"
 #include "engine/NShape_CSubdivisionTriangle.h"
 #include "engine/NShape_STLHelpers.h"
 #include "stlport/fable_algorithm.h"
-// Inline (NF540, F538-1; NF532-1 / NF538-2): retail has no out-of-line ~CShape (three copies: 0x00761BD0, 0x00764F70, 0x00765050);
-//   this TU's pick-any ??_GCShape@NShape@@UAEPAXI@Z (0x00764FC0, 63 bytes) inlines it, so the row carries the inline body the
-//   header declares without one (engine/NShape_CClosedShapeBase.h `virtual ~CShape();`), as 0x00764F70 and 0x00761F40 do.
+
 inline NShape::CShape::~CShape()
 {
 }
-// Inline-budget: the deleting destructor 0x00765370 of CSubdivisionTriangle, whose copy stands here too, has its destructor and that of its
-//   base expanded in retail. The compiler leaves a call at the end of this file without the keyword.
-FABLE_FORCEINLINE NShape::CClosedShapeBase::~CClosedShapeBase()
+inline NShape::CClosedShapeBase::~CClosedShapeBase()
 {
 }
-FABLE_FORCEINLINE NShape::CSubdivisionTriangle::~CSubdivisionTriangle()
-{
-}
-// Fidelity: FableWin and Ego_d agree on the frame slots for it_start, it_anchor and it_begin.
-// FableWin 025D456C and 025D45B3 advance it_start twice. The second returned iterator is it_anchor.
-// FableWin 025D4657 passes it_begin to find_if, then 025D46B1 advances it_begin after the call.
 namespace NShape {
 
-// Fidelity: same-TU strong definition of 0x00760020
 bool FABLE_FASTCALL IsLineIntersectingWithOthersInList(const C2DLineF& line, const std::vector<C3DVector>& points_list)
 {
     long number_of_intersections = 0;
@@ -84,16 +70,13 @@ bool FABLE_FASTCALL IsLineIntersectingWithOthersInList(const C2DLineF& line, con
             number_of_intersections++;
         else if ((this_line.Point1 - line.Point2).GetSquaredMagnitude() < DELTA_NOTIONAL_ZERO && (this_line.Point2 - line.Point1).GetSquaredMagnitude() < DELTA_NOTIONAL_ZERO)
             number_of_intersections++;
-        else {
-            C2DVector intersection;
-            if (this_line.IntersectsWith(line, intersection, DELTA_NOTIONAL_ZERO))
-                number_of_intersections++;
-        }
+        else if (this_line.IntersectsWith(line, C2DVector(), DELTA_NOTIONAL_ZERO))
+            number_of_intersections++;
         start_pos = end_pos;
     }
     return number_of_intersections > 4;
 }
-// Fidelity: same-TU strong definition of 0x00760190
+
 bool FABLE_FASTCALL IsTriangleWithPointsInside(const std::vector<C3DVector>& triangle, const std::vector<C3DVector>& p_list, ECirculationOrder circ)
 {
     long number_of_points_inside = 0;
@@ -117,7 +100,7 @@ bool FABLE_FASTCALL IsTriangleWithPointsInside(const std::vector<C3DVector>& tri
             }
             C3DVector line = end_pos - start_pos;
             C3DVector edge = *it - start_pos;
-            C3DVector perp(line.Y, -line.X, 0.0f);
+            C3DVector perp = line.CrossWithUp();
             if (circ == CIRCULATION_ANTICLOCKWISE)
                 perp *= -1.0f;
             if (perp.Dot(edge) > -DELTA_NOTIONAL_ZERO)
@@ -132,8 +115,9 @@ bool FABLE_FASTCALL IsTriangleWithPointsInside(const std::vector<C3DVector>& tri
     return false;
 }
 
-// Fidelity: same-TU strong definition of 0x00763060 (retail TU-mate), the owner row's body verbatim. Declaration-only measured
-// DIFFER for this leaf (639v627, frame 0x34 v 0x30).
+// Fidelity: FableWin and Ego_d agree on the frame slots for it_start, it_anchor and it_begin.
+// FableWin 025D456C and 025D45B3 advance it_start twice. The second returned iterator is it_anchor.
+// FableWin 025D4657 passes it_begin to find_if, then 025D46B1 advances it_begin after the call.
 void FABLE_FASTCALL FractureShape(const std::vector<C3DVector>& test_shape,
                                  ECirculationOrder& circ,
                                  std::vector<std::vector<C3DVector> >& convex_shapes,
@@ -225,4 +209,13 @@ void NShape::CBasicShape::UpdateSubdivisions()
   std::vector<C3DVector>& shape_to_add=*it_add;
   Subdivisions.push_back(CCountedPointer<CSubdivisionTriangle>(new CSubdivisionTriangle(Owner,shape_to_add)));
  }
+}
+
+NShape::CSubdivisionTriangle::CSubdivisionTriangle(CTCShapeManager& owner, const std::vector<C3DVector>& pnts) : CClosedShapeBase(owner, pnts)
+{
+    GetUpDirection();
+}
+
+NShape::CSubdivisionTriangle::~CSubdivisionTriangle()
+{
 }

@@ -1,0 +1,61 @@
+addr       parity           behav  name
+004af5b0   RELOCATION_MATCH PASS   GetActiveQuestFromScriptName
+004b01b0   RELOCATION_MATCH PASS   IsRegionValidInRegionLockingMode
+00761b90   RELOCATION_MATCH PASS   CSubdivisionTriangle
+007634e0   WARN RELOC_NAME: ??$__copy@PAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCSubdivisionTriangle@NShape@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 00764bc0 labelled '_global::Move_CountedPointer_00764bc0'
+007634e0   RELOCATION_MATCH PASS   UpdateSubdivisions
+00aa75c0   RELOCATION_MATCH PASS   ~CChunkedFileChunk
+00aa7850   RELOCATION_MATCH PASS   CreateNewInstance
+00aa84f0   RELOCATION_MATCH PASS   AddSubChunk
+00aa8d80   WARN STANDIN_LEAF ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z (catalog CChunkedFileRawDataChunk::`scalar_deleting_destructor'; names another function)
+00aa8d80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 8
+  004af5b0 RELOCATION_MATCH CQuestManager::?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z
+  004b01b0 RELOCATION_MATCH CQuestManager::?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
+  00761b90 RELOCATION_MATCH NShape::CSubdivisionTriangle::??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  007634e0 RELOCATION_MATCH NShape::CBasicShape::?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+  00aa75c0 RELOCATION_MATCH CChunkedFileChunk::??1CChunkedFileChunk@@UAE@XZ
+  00aa7850 RELOCATION_MATCH CChunkedFileRawDataChunk::?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00aa84f0 RELOCATION_MATCH CChunkedFileSuperChunk::?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk@@@@@Z
+  00aa8d80 RELOCATION_MATCH CChunkedFileRawDataChunk::??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+addr       parity           behav  name
+004afd80   RELOCATION_MATCH PASS   ContainsRegion
+00760020   RELOCATION_MATCH PASS   IsLineIntersectingWithOthersInList
+00761bd0   WARN STANDIN_LEAF ??1CSubdivisionTriangle@NShape@@UAE@XZ (catalog NShape::CShape::~CShape; names another function)
+00761bd0   RELOCATION_MATCH PASS   ~CShape
+00765370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00aa76d0   RELOCATION_MATCH PASS   CChunkedFileRawDataChunk
+00aa83b0   RELOCATION_MATCH PASS   CChunkedFileSuperChunk
+00aa8830   RELOCATION_MATCH PASS   ReadFromFile
+00aa9600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  004afd80 RELOCATION_MATCH CQuestManager::CActiveQuest::?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+  00760020 RELOCATION_MATCH NShape::?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00761bd0 RELOCATION_MATCH NShape::CShape::??1CSubdivisionTriangle@NShape@@UAE@XZ
+  00765370 RELOCATION_MATCH NShape::CSubdivisionTriangle::??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z
+  00aa76d0 RELOCATION_MATCH CChunkedFileRawDataChunk::??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+  00aa83b0 RELOCATION_MATCH CChunkedFileSuperChunk::??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
+  00aa8830 RELOCATION_MATCH CChunkedFileSuperChunk::?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00aa9600 RELOCATION_MATCH CChunkedFileSuperChunk::??_GCChunkedFileSuperChunk@@UAEPAXI@Z
+addr       parity           behav  name
+004afdd0   RELOCATION_MATCH PASS   IsActiveQuestInRegion
+00760190   RELOCATION_MATCH PASS   IsTriangleWithPointsInside
+00763060   RELOCATION_MATCH PASS   FractureShape
+00aa7590   RELOCATION_MATCH PASS   CChunkedFileChunk
+00aa7710   RELOCATION_MATCH PASS   ~CChunkedFileRawDataChunk
+00aa8490   RELOCATION_MATCH PASS   ~CChunkedFileSuperChunk
+00aa8d50   WARN STANDIN_LEAF ??_GCChunkedFileChunk@@UAEPAXI@Z (catalog CChunkedFileChunk::ScalarDeletingDestructor; names another function)
+00aa8d50   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+00aa8360   RELOCATION_MATCH PASS   CChunkedFileSuperChunk
+
+WINS: 8
+  004afdd0 RELOCATION_MATCH CQuestManager::?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
+  00760190 RELOCATION_MATCH NShape::?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z
+  00763060 RELOCATION_MATCH NShape::?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAW4ECirculationOrder@1@AAV?$vector@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@V?$allocator@V?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@2@@3@2@Z
+  00aa7590 RELOCATION_MATCH CChunkedFileChunk::??0CChunkedFileChunk@@IAE@PBD@Z
+  00aa7710 RELOCATION_MATCH CChunkedFileRawDataChunk::??1CChunkedFileRawDataChunk@@UAE@XZ
+  00aa8490 RELOCATION_MATCH CChunkedFileSuperChunk::??1CChunkedFileSuperChunk@@UAE@XZ
+  00aa8d50 RELOCATION_MATCH CChunkedFileChunk::??_GCChunkedFileChunk@@UAEPAXI@Z
+  00aa8360 RELOCATION_MATCH CChunkedFileSuperChunk::??0CChunkedFileSuperChunk@@IAE@PBD@Z
