@@ -1,0 +1,16 @@
+006f34b0	004292c0	54	bytes	unused	DIFF at 1	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+007275c0	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+007275c0	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00733750	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+00733750	005c155b	69	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not fca1dd4a	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z
+007d0a40	004110b0	65	bytes	unused	DIFF at 0 CALL ?CheckCRC@CPersistContext@@IAEXPBD@Z not 0c655548 CALL ?WriteSLONG@CDataOutputStream@@QAEXJ@Z not 14658562 CALL ?TransferBinaryIn@?$CPe	??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z
+007d0a40	004107e0	65	bytes	unused	DIFF at 0 CALL ?CheckCRC@CPersistContext@@IAEXPBD@Z not 0c654c78 CALL ?WriteFloat@CDataOutputStream@@QAEXM@Z not 04ce142b CALL ?TransferBinaryIn@?$CPe	??$Transfer@M@CPersistContext@@QAEXPBDAAM@Z
+007f4500	0078915c	50	bytes	unused	DIFF at 0 CALL ?_M_insert_overflow@?$vector@PAVCThingGameObject@@ not c2d6918a	?push_back@?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAEXABQAVCThingGameObject@@@Z
+00802d10	004d6954	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+00802d10	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+00802d10	004d9947	27	bytes	unused	DIFF at 8	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+00802d10	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+00802d10	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+008039a0	0059422b	67	bytes	unused	DIFF at 0 CALL ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCT not c827cd9a	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z
+008650e0	004dfd8a	30	bytes	unused	DIFF at e	??_GCFlash@NCreatureHitNotification@@QAEPAXI@Z
+00aed2f0	00aecd70	207	bytes	USED by ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEngin	DIFF at 0	?GetFadeAlpha@CParticleEmitter@NParticleEngine@@QBEMM@Z

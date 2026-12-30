@@ -1,0 +1,6 @@
+address	from	to	rule
+00719c30	NODUPLICATES	ANY	destructor of CCreatureAction_SummonerLightningOrbInto: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb
+00730440	NODUPLICATES	ANY	destructor of CTCDummyVillager: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb
+007b5130	NODUPLICATES	ANY	destructor of CTCGuard: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb
+007813d0	NODUPLICATES	ANY	copy constructor of NFire::CFirePoint: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines in FableWin.pdb
+0080e480	NODUPLICATES	ANY	operator() of CThingFilter_IsAffectedByExplosions: lines 124-134 of tcd_explosion.cpp, in the .cpp file, inside the class body; function 75 in the object of FableWin, directly behind its user 74, so written on demand

@@ -1,0 +1,5 @@
+// CTCFishingRod::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCFishingRod@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E24B0.
+// Unit: thin row of 0x007E2450: that file writes the class table and with it this function.
+#include "../src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp"

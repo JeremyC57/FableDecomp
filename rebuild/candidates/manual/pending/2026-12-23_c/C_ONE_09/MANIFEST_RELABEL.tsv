@@ -1,0 +1,95 @@
+address	module	name	manifest_name_now	manifest_module_now
+006db7c0	CTCHeroExperience	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCHeroExperience
+006dc550	_global	GFSerialiseVectorBinaryOut	GFSerialiseVectorBinaryOut<CAttackHistoryCombo>	_global
+006e6bc0	std::vector<CScriptConversation::CConversationLine, std::allocator<CScriptConversation::CConversationLine>>	_M_insert_overflow	_M_insert_overflow	std::vector
+006e8400	CCombatManager	PerformCurrentActionReset	UpdateCurrentAction	CAIStateGroup_MeleeCombatNearbyBase
+006fb960	std	__unguarded_linear_insert	__unguarded_linear_insert	_global
+006fb9c0	std	__push_heap	_Push_heap	std
+006fbd60	std	__adjust_heap	_Adjust_heap	_global
+006fcb90	std	sort_heap	_Sort_heap	std
+00719c30	CCreatureAction_SummonerLightningOrbInto	~CCreatureAction_SummonerLightningOrbInto	Dtor_CCombatActionBaseBase_00719c30	_global
+0071edd0	std	__copy_backward	CopyBackward_SElement24_0071edd0	_global
+00721360	std	__insertion_sort	InsertionSort_00721360	_global
+007218e0	std	__final_insertion_sort	FinalInsertionSort_SElement24_007218e0	_global
+00722070	CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>	Sort	TransferToGui	CGuiVarTransferBool
+007220c0	CVectorMap<long, CTCHeroMorph::CTextureLayer, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>	Update	OnInitialActivate	CTCVillage
+00727500	std	for_each	for_each	_global
+00728f80	std::vector<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts, std::allocator<CTCAppearanceMorphBase::CMeshMorphSet::CMeshMorphSetParts>>	resize	resize	CKeyedVectorVector_00728f80
+00730420	CTCDummyVillager	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCDummyVillager
+00730440	CTCDummyVillager	~CTCDummyVillager	~CAggregate_00730440	_unattributed
+0073a5d0	NCreatureMode::CModeDragonBase	~CModeDragonBase	~CModeWithTwoFilters_0073a5d0	CModeWithTwoFilters_0073a5d0
+0073d7c0	std	__adjust_heap	_Adjust_heap	_global
+00741eb0	NCreatureMode::CModeIntangible	`scalar deleting dtor'	`scalar_deleting_destructor'	NCreatureMode::CModeIntangible
+007423d0	std	sort_heap	SortHeap_007423d0	_global
+00743430	std	__insertion_sort	InsertionSort_SElement8_00743430	_global
+007441d0	std	sort	Sort_SElement8_007441d0	_global
+007442d0	CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>	Sort	CVectorMap_Sort_007442d0	_global
+007442f0	CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>	Update	CVectorMap_SortIfDirty_007442f0	_global
+007495b0	CTCStealth	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCStealth
+007504e0	CTCChest	SetTargetable	SetInterface9Flag	_unattributed
+00755d00	CPersistTraits<std::pair<long, long>>	TransferBinaryIn	TransferBinaryIn	CPersistTraits<std::pair<long,long> >
+007583f0	std	__push_heap	_Push_heap	_global
+0075c0e0	CTCCameraPointDefinitionBase	StatRegisterClass	ResetCameraPointEnable	CameraState
+0076bc70	std::vector<AttackParticleAndEndPoints, std::allocator<AttackParticleAndEndPoints>>	push_back	PushBack_CElement24_00769040_0076bc70	_global
+0076c790	CTCObjectAugmentations	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCObjectAugmentations
+00770230	std	__copy	Copy_SListHandle04_0076ff90_00770230	_global
+00770cd0	std::vector<std::vector<std::pair<C3DVector, C3DVector>, std::allocator<std::pair<C3DVector, C3DVector>>>, std::allocator<std::vector<std::pair<C3DVector, C3DVector>, std::allocator<std::pair<C3DVector, C3DVector>>>>>	push_back	PushBack_CElement12_0076fb00_00770cd0	_global
+00771f10	CTCHeroPodium	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCHeroPodium
+00776750	std	__push_heap	_Push_heap	_global
+00777ee0	std	sort_heap	_Sort_heap	std
+007783d0	CTCShop	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCShop
+007813d0	NFire::CFirePoint	CFirePoint	CFirePoint	CFirePoint
+00781d30	std::vector<NFire::CFirePoint, std::allocator<NFire::CFirePoint>>	push_back	PushBack_CFirePoint_00781d30	_global
+00787500	std::vector<CTCSkeletalMorph::CSkeletalMorph, std::allocator<CTCSkeletalMorph::CSkeletalMorph>>	push_back	push_back	CArray<CSkeletalMorph>
+0078be40	CTCBerserk	GetBerserkDamageToMeMultiplier	GetMember_float0x24_0078be40	_global
+00798cc0	CTCForcePushed	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCForcePushed
+007a9800	CTCBattleCharge	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCBattleCharge
+007ab5e0	CTCAssassinRush	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCAssassinRush
+007aff50	CTCBoss	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCBoss
+007b3b50	std::_Deque_base<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>	_M_destroy_nodes	Buffer_FreeAll	_global
+007b3fa0	std::_Deque_base<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>	~_Deque_base	FreeBuffer	CBankFileAsyncData
+007b4d60	std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>	~deque	FreeBuffer	CBankFileAsyncData
+007b4f20	std::back_insert_iterator<std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>>	operator=	operator=	std::back_insert_iterator<vector<CCrimeWaitingForBribe> >
+007b5110	CTCGuard	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCGuard
+007b5130	CTCGuard	~CTCGuard	~CTCCountedComponent_007b5130	CTCCountedComponent_007b5130
+007b9830	std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>	~vector	~vector<CConversation,std::allocator<CConversation>_>	std::vector<CConversation,std::allocator<CConversation>_>
+007bab30	CTCTavernBar	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCTavernBar
+007c2b30	std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, long>, std::_Select1st<std::pair<EObjectAugmentationType const, long>>, std::less<EObjectAugmentationType>, std::allocator<std::pair<EObjectAugmentationType const, long>>>	find	find	std::_Rb_tree<CUnprovenKey_007c2b30,CUnprovenValue_007c2b30,CUnprovenKeyOfValue_007c2b30,std::less<CUnprovenKey_007c2b30>,std::allocator<CUnprovenValue_007c2b30> >
+007c8100	CTCTurncoat	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCTurncoat
+007cc990	CTCMultiArrow	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCMultiArrow
+007ce1b0	CTCBurntEffect	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCBurntEffect
+007d2740	CPersistContext	TransferVectorOfSubComponents	TransferVectorOfSubComponents<CShoveHaPennyRegionDef>	CPersistContext
+007dfad0	CTCWallMountEffects	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCWallMountEffects
+007e0600	CTCTeleporter	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCTeleporter
+007e0b00	CTCHeroSpecialMovement	`scalar deleting dtor'	`scalar deleting destructor'	CTCHeroSpecialMovement
+007e24b0	CTCFishingRod	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCFishingRod
+007e3350	CTCCameraCollision	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCCameraCollision
+007e7010	CTCOracleMinigame	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCOracleMinigame
+007fffa0	CTCHaste	StatRegisterClass	ResetActionSpeedMultiplierOverride_007fffa0	_global
+00800380	std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char>>>	_M_allocate_and_copy	_M_allocate_and_copy	std::vector
+00800ca0	std::vector<std::pair<C2DVector, unsigned char>, std::allocator<std::pair<C2DVector, unsigned char>>>	reserve	reserve	std::vector
+00802890	`anonymous namespace'	GetTargetingRange	GetTargetingRange	_global
+00805890	`anonymous namespace'::CThingFilter_IsValidTargetForPlayerCreature	CThingFilter_IsValidTargetForPlayerCreature	CThingFilter_IsValidTargetForPlayerCreature	CThingFilter_IsValidTargetForPlayerCreature
+008059f0	`anonymous namespace'::CGetBestTargetInDirection	CGetBestTargetInDirection	CGetBestTargetInDirection	CGetBestTargetInDirection
+00805a90	`anonymous namespace'::CGetBestTargetInDirection	operator()	operator()	CGetBestTargetInDirection
+008090e0	`anonymous namespace'::CThingFilter_IsInTargetingRangeAndFOV	operator()	operator()	CThingFilter_IsInTargetingRangeAndFOV
+0080e480	`anonymous namespace'::CThingFilter_IsAffectedByExplosions	operator()	operator()	CThingFilter_IsAffectedByObstructions
+008170d0	std	__push_heap	_Push_heap	_global
+00817fb0	std::map<EHitLocationCodelet, void (__fastcall *)(CThing &, CHitParameters const &), std::less<EHitLocationCodelet>, std::allocator<std::pair<EHitLocationCodelet const, void (__fastcall *)(CThing &, CHitParameters const &)>>>	~map	~CRetailTree_erase00817280	CRetailTree_erase00817280
+00819bc0	std	__push_heap	_Push_heap	_global
+00819ec0	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>	UpperBound	UpperBound_CVectorMap_00819ec0	_unattributed
+0081ba10	std	copy_backward	copy_backward<std::pair<EHeroMorphType, CParticleMorphs::CEntry>>	std
+0081c700	std	sort_heap	_Sort_heap	std
+0081d820	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>	Insert	Add	CVectorMap
+0081e090	std	sort	Sort_SElement40_0081e090	_global
+0081e170	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>	Sort	Sort	CVectorMap<T_40_0081e170>
+0081e1d0	CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>	Update	CVectorMap_SortIfDirty_0081e1d0	_global
+00824870	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	_M_erase	_M_erase	std::_Rb_tree<unsigned __int64,pair<const unsigned __int64,CScriptedMapBrush::CThingPosAndOrientation>,...>
+00824eb0	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	clear	RbTree_Clear_00824eb0	_global
+00825880	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	~_Rb_tree	~CRetailTree_erase00824870	CRetailTree_erase00824870
+00825a80	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	_M_clone_node	_M_clone_node	_Rb_tree
+00825f70	std::map<unsigned __int64, CScriptedMapBrush::CThingPosAndOrientation, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	~map	~CRetailTree_erase00824870	CRetailTree_erase00824870
+008260c0	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>, std::_Select1st<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CScriptedMapBrush::CThingPosAndOrientation>>>	_M_copy	_M_copy	_Rb_tree
+008300d0	CThingAICreature	GetHasInformation	CanCollideWithLandscape	CTCPhysicsStandard
+00830100	CThingAICreature	GetContinueAIWithInformation	CanCollideWithLandscape	CTCPhysicsStandard
+00af3fb0	NParticleEngine::CParticleSystem	GetBoundingSphereWorldSpace	GetBoundingSphereWorldSpace	CParticleSystem
