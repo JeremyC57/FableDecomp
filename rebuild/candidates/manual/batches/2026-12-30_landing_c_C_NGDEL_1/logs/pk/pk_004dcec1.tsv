@@ -1,0 +1,9 @@
+# leaf ??_GCTCLightningOrb@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	004d6bd8	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCLightningOrbDef@@@@QAEXXZ
+EQ	EQ	004d9b6f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCLightningOrbDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCLightningOrbDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004b6830	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCLinearSpline@NBBBMaths@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004db4d7	b,c	strong	83	83	n	n	??0CTCLightningOrb@@QAE@AAVCThing@@@Z

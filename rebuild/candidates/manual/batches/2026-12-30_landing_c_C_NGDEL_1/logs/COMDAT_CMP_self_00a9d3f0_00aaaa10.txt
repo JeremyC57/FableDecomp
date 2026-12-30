@@ -1,0 +1,9 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	10a8721ac1e8b9cbb4ec9663631525b33d25e385	10a8721ac1e8b9cbb4ec9663631525b33d25e385	same
+relocs	3	3	same
+  reloc	+c	type 20	_free
+  reloc	+17	type 20	??1CCharString@@QAE@XZ
+  reloc	+1f	type 20	??1CChunkedFileSuperChunk@@UAE@XZ
+IDENTICAL

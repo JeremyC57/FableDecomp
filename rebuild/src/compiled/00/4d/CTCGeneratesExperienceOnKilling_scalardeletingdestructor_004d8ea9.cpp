@@ -1,12 +1,5 @@
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-void* __fastcall CTCGeneratesExperienceOnKilling_ScalarDeletingDestructor(void* killing, int, unsigned int flags)
-{
-    ((CTCBase*)(killing))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(killing);
-    return killing;
-}
+// CTCGeneratesExperienceOnKilling::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCGeneratesExperienceOnKilling@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D8EA9.
+// Unit: thin row of 0x004D5769: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCGeneratesExperienceOnKilling_CTCGeneratesExperienceOnKilling_004d5769.cpp"

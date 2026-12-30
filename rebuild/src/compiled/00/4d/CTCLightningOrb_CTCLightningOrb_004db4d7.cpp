@@ -12,6 +12,7 @@
 // (pass-through argument push, `or dword ptr [..],0FFFFFFFFh` for -1, the vtable constant in ebx), inline CIntelligentPointer
 // constructors, and initialisers in declaration order sharing the `xor eax,eax` zero.
 #define FABLE_RETAIL_VT_CTCLIGHTNINGORB
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // the destructor of PSpline (0x004D76B8) is not called here; without this the file holds an unused copy of it with other bytes
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z

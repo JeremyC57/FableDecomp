@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DCCD2 now binds its PDB spelling ??1CTCResurrectionItem@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCResurrectionItem_Destruct@@YIXPAX@Z.
-class CTCResurrectionItem { public: virtual ~CTCResurrectionItem(); };
-void* __fastcall CTCResurrectionItem_ScalarDeletingDestructor(void* item, int, unsigned int flags)
-{
-    reinterpret_cast<CTCResurrectionItem*>(item)->CTCResurrectionItem::~CTCResurrectionItem();
-    if (flags & 1)
-        operator delete(item);
-    return item;
-}
+// CTCResurrectionItem::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCResurrectionItem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DCCB6.
+// Unit: thin row of 0x004DB2B5: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCResurrectionItem_CTCResurrectionItem_004db2b5.cpp"

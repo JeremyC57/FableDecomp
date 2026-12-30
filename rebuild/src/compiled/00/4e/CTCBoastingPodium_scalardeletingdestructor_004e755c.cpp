@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004E7578 now binds its PDB spelling ??1CTCBoastingPodium@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCBoastingPodium_Destruct@@YIXPAX@Z.
-class CTCBoastingPodium { public: virtual ~CTCBoastingPodium(); };
-void* __fastcall CTCBoastingPodium_ScalarDeletingDestructor(void* podium, int, unsigned int flags)
-{
-    reinterpret_cast<CTCBoastingPodium*>(podium)->CTCBoastingPodium::~CTCBoastingPodium();
-    if (flags & 1)
-        operator delete(podium);
-    return podium;
-}
+// CTCBoastingPodium::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCBoastingPodium@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E755C.
+// Unit: thin row of 0x004E7513: that file writes the class table and with it this function.
+#include "../src/compiled/00/4e/CTCBoastingPodium_CTCBoastingPodium_004e7513.cpp"

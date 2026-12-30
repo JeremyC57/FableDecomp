@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00455899   WARN STANDIN_LEAF ??_GCSkyDef@@UAEPAXI@Z (catalog CSkyDef::`scalar_deleting_destructor'; names another function)
+00455899   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004583de   WARN STANDIN_LEAF ??_GCSpecialAbilitiesCreatureTintDef@@UAEPAXI@Z (catalog CSpecialAbilitiesCreatureTintDef::`scalar_deleting_destructor'; names another function)
+004583de   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dccb6   WARN STANDIN_LEAF ??_GCTCResurrectionItem@@UAEPAXI@Z (catalog CTCResurrectionItem::`scalar_deleting_destructor'; names another function)
+004dccb6   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00756cc0   WARN STANDIN_LEAF ??_GCTCHeroRememberCrimes@@UAEPAXI@Z (catalog CTCHeroRememberCrimes::`scalar_deleting_destructor'; names another function)
+00756cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00455899 RELOCATION_MATCH CSkyDef::??_GCSkyDef@@UAEPAXI@Z
+  004583de RELOCATION_MATCH CSpecialAbilitiesCreatureTintDef::??_GCSpecialAbilitiesCreatureTintDef@@UAEPAXI@Z
+  004dccb6 RELOCATION_MATCH CTCResurrectionItem::??_GCTCResurrectionItem@@UAEPAXI@Z
+  00756cc0 RELOCATION_MATCH CTCHeroRememberCrimes::??_GCTCHeroRememberCrimes@@UAEPAXI@Z
+addr       parity           behav  name
+00455cab   WARN STANDIN_LEAF ??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z (catalog CEngineLocalDetailGeneratorDef::`scalar_deleting_destructor'; names another function)
+00455cab   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004c5d80   WARN STANDIN_LEAF ??_GCTCGraphicAppearance@NGraphicAppearance@@UAEPAXI@Z (catalog NGraphicAppearance::CTCGraphicAppearance::`scalar_deleting_destructor'; names another function)
+004c5d80   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007420c0   WARN STANDIN_LEAF ??_GCModeStrafe@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeStrafe::`scalar_deleting_destructor'; names another function)
+007420c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcec1   WARN STANDIN_LEAF ??_GCTCLightningOrb@@UAEPAXI@Z (catalog CTCLightningOrb::`scalar_deleting_destructor'; names another function)
+004dcec1   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  00455cab RELOCATION_MATCH CEngineLocalDetailGeneratorDef::??_GCEngineLocalDetailGeneratorDef@@UAEPAXI@Z
+  004c5d80 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearance::??_GCTCGraphicAppearance@NGraphicAppearance@@UAEPAXI@Z
+  007420c0 RELOCATION_MATCH NCreatureMode::CModeStrafe::??_GCModeStrafe@NCreatureMode@@UAEPAXI@Z
+  004dcec1 RELOCATION_MATCH CTCLightningOrb::??_GCTCLightningOrb@@UAEPAXI@Z
+addr       parity           behav  name
+0045728b   WARN STANDIN_LEAF ??_GCSpecialAbilitiesMultiArrowDef@@UAEPAXI@Z (catalog CSpecialAbilitiesMultiArrowDef::`scalar_deleting_destructor'; names another function)
+0045728b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004db4d7   RELOCATION_MATCH PASS   CTCLightningOrb
+00743880   WARN STANDIN_LEAF ??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeDragonFlying::`scalar_deleting_destructor'; names another function)
+00743880   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  0045728b RELOCATION_MATCH CSpecialAbilitiesMultiArrowDef::??_GCSpecialAbilitiesMultiArrowDef@@UAEPAXI@Z
+  004db4d7 RELOCATION_MATCH CTCLightningOrb::??0CTCLightningOrb@@QAE@AAVCThing@@@Z
+  00743880 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::??_GCModeDragonFlying@NCreatureMode@@UAEPAXI@Z

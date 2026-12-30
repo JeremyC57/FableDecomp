@@ -1,12 +1,5 @@
-#pragma optimize("s", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-void* __fastcall CTCSleep_ScalarDeletingDestructor(void* sleep, int, unsigned int flags)
-{
-    ((CTCBase*)(sleep))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(sleep);
-    return sleep;
-}
+// CTCSleep::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCSleep@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D9384.
+// Unit: thin row of 0x004D60E5: that file writes the class table and with it this function.
+#include "../src/compiled/00/4d/CTCSleep_CTCSleep_004d60e5.cpp"

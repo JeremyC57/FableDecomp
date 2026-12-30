@@ -4719,7 +4719,7 @@ $catalog = @(
         Module = 'CCameraManagerDef'
         Source = '00/45/CCameraManagerDef_scalardeletingdestructor_004567bf.cpp'
         TestSource = '00/45/CCameraManagerDef_scalardeletingdestructor_004567bf_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_004567bf_TEST PASS'
+        PassPattern = 'CCameraManagerDef_004567bf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00456851'
@@ -4810,7 +4810,7 @@ $catalog = @(
         Module = 'CSpecialAbilitiesMultiArrowDef'
         Source = '00/45/CSpecialAbilitiesMultiArrowDef_scalardeletingdestructor_0045728b.cpp'
         TestSource = '00/45/CSpecialAbilitiesMultiArrowDef_scalardeletingdestructor_0045728b_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_0045728b_TEST PASS'
+        PassPattern = 'CSpecialAbilitiesMultiArrowDef_0045728b_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004573e1'
@@ -4831,7 +4831,7 @@ $catalog = @(
         Module = 'CSpecialAbilitiesForcePushDef'
         Source = '00/45/CSpecialAbilitiesForcePushDef_scalardeletingdestructor_004576bf.cpp'
         TestSource = '00/45/CSpecialAbilitiesForcePushDef_scalardeletingdestructor_004576bf_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_004576bf_TEST PASS'
+        PassPattern = 'CSpecialAbilitiesForcePushDef_004576bf_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00454f15'
@@ -4894,7 +4894,7 @@ $catalog = @(
         Module = 'CSkyDef'
         Source = '00/45/CSkyDef_scalardeletingdestructor_00455899.cpp'
         TestSource = '00/45/CSkyDef_scalardeletingdestructor_00455899_test.cpp'
-        PassPattern = 'CEngineSubPrimitiveText_00455899_TEST PASS'
+        PassPattern = 'CSkyDef_00455899_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00455c1d'
@@ -4915,7 +4915,7 @@ $catalog = @(
         Module = 'CEngineLocalDetailGeneratorDef'
         Source = '00/45/CEngineLocalDetailGeneratorDef_scalardeletingdestructor_00455cab.cpp'
         TestSource = '00/45/CEngineLocalDetailGeneratorDef_scalardeletingdestructor_00455cab_test.cpp'
-        PassPattern = 'CEngineSubPrimitiveText_00455cab_TEST PASS'
+        PassPattern = 'CEngineLocalDetailGeneratorDef_00455cab_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00455eca'
@@ -40233,16 +40233,17 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a9c980'
-        Module = 'C3DMeshFileDummyObjectChunk'
+        Module = 'C3DMeshFileHelperPointChunk'
         Source = '00/a9/global_Destval_00a9c980.cpp'
         TestSource = '00/a9/global_Destval_00a9c980_test.cpp'
         PassPattern = 'DESTVAL_00a9c980_OK'
     }
     [pscustomobject]@{
         Address = '00a9c9a0'
-        Module = '_global'
+        Module = 'C3DMeshFileDummyObjectChunk'
         Source = '00/a9/global_Destval_00a9c9a0.cpp'
         TestSource = '00/a9/global_Destval_00a9c9a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'DESTVAL_00a9c9a0_OK'
     }
     [pscustomobject]@{
@@ -50177,7 +50178,7 @@ $catalog = @(
         Module = 'NGraphicAppearance::CTCGraphicAppearance'
         Source = '00/4c/NGraphicAppearanceCTCGraphicAppearance_scalardeletingdestructor_004c5d80.cpp'
         TestSource = '00/4c/NGraphicAppearanceCTCGraphicAppearance_scalardeletingdestructor_004c5d80_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_004c5d80_TEST PASS'
+        PassPattern = 'CTCGraphicAppearance_004c5d80_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004cd3e0'
@@ -50941,7 +50942,7 @@ $catalog = @(
         Module = 'CTCSpecialAbilities'
         Source = '00/72/CTCSpecialAbilities_scalardeletingdestructor_0072da40.cpp'
         TestSource = '00/72/CTCSpecialAbilities_scalardeletingdestructor_0072da40_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_0072da40_TEST PASS'
+        PassPattern = 'CTCSpecialAbilities_0072da40_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00730420'
@@ -51011,7 +51012,7 @@ $catalog = @(
         Module = 'NCreatureMode::CModeStrafe'
         Source = '00/74/NCreatureModeCModeStrafe_scalardeletingdestructor_007420c0.cpp'
         TestSource = '00/74/NCreatureModeCModeStrafe_scalardeletingdestructor_007420c0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007420c0_TEST PASS'
+        PassPattern = 'CModeStrafe_007420c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00742910'
@@ -51053,7 +51054,7 @@ $catalog = @(
         Module = 'NCreatureMode::CModeDragonFlying'
         Source = '00/74/NCreatureModeCModeDragonFlying_scalardeletingdestructor_00743880.cpp'
         TestSource = '00/74/NCreatureModeCModeDragonFlying_scalardeletingdestructor_00743880_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_00743880_TEST PASS'
+        PassPattern = 'CModeDragonFlying_00743880_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00743fc0'
@@ -51209,7 +51210,7 @@ $catalog = @(
         Module = 'CTCThingUIDDummyForSerialisation'
         Source = '00/77/CTCThingUIDDummyForSerialisation_scalardeletingdestructor_007711e0.cpp'
         TestSource = '00/77/CTCThingUIDDummyForSerialisation_scalardeletingdestructor_007711e0_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007711e0_TEST PASS'
+        PassPattern = 'CTCThingUIDDummyForSerialisation_007711e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00771a70'
@@ -51475,14 +51476,14 @@ $catalog = @(
         Module = 'CTCTavernGameCoinBase'
         Source = '00/7d/CTCTavernGameCoinBase_scalardeletingdestructor_007d2200.cpp'
         TestSource = '00/7d/CTCTavernGameCoinBase_scalardeletingdestructor_007d2200_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007d2200_TEST PASS'
+        PassPattern = 'CTCTavernGameCoinBase_007d2200_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007d2240'
         Module = 'CTCTavernGameShoveHaPenny'
         Source = '00/7d/CTCTavernGameShoveHaPenny_scalardeletingdestructor_007d2240.cpp'
         TestSource = '00/7d/CTCTavernGameShoveHaPenny_scalardeletingdestructor_007d2240_test.cpp'
-        PassPattern = 'CLandscapeBackgroundPatch_007d2240_TEST PASS'
+        PassPattern = 'CTCTavernGameShoveHaPenny_007d2240_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007d79a0'
@@ -215803,6 +215804,7 @@ $catalog = @(
         Module = 'C3DMeshFileConvexVolumeChunk'
         Source = '00/a9/C3DMeshFileConvexVolumeChunk_C3DMeshFileConvexVolumeChunk_00a9d3f0.cpp'
         TestSource = '00/a9/C3DMeshFileConvexVolumeChunk_C3DMeshFileConvexVolumeChunk_00a9d3f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a9d3f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -303647,6 +303649,7 @@ $catalog = @(
         Module = 'C3DMeshFileLoader'
         Source = '00/a9/C3DMeshFileLoader_AddChunkType_00a9ad00.cpp'
         TestSource = '00/a9/C3DMeshFileLoader_AddChunkType_00a9ad00_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a9ad00_TEST PASS'
     }
     [pscustomobject]@{

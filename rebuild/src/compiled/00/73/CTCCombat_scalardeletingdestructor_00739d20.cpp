@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class CTCCombat { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CTCCombat::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CTCCombat::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCCombat@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00739D20.
+// Unit: thin row of 0x00735540: that file writes the class table and with it this function.
+#include "../src/compiled/00/73/CTCCombat_CTCCombat_00735540.cpp"

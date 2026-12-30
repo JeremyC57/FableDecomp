@@ -1,0 +1,17 @@
+??0?$_List_base@VCUndeadFollower@CTCSpecialAbilities@@V?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@ABV?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@U12@V?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@1@PAU?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@1@@Z
+??0?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@XZ
+??0?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@QAE@XZ
+??0?$list@VCUndeadFollower@CTCSpecialAbilities@@V?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@ABV?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@1@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_List_base@VCUndeadFollower@CTCSpecialAbilities@@V?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@U12@V?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@XZ
+??1?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@QAE@XZ
+??1?$list@VCUndeadFollower@CTCSpecialAbilities@@V?$allocator@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAE@XZ
+??1CUndeadFollower@CTCSpecialAbilities@@QAE@XZ
+??_GCUndeadFollower@CTCSpecialAbilities@@QAEPAXI@Z
+?allocate@?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAEPAU?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@2@IPBX@Z
+?deallocate@?$allocator@U?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@std@@@std@@QAEXPAU?$_List_node@VCUndeadFollower@CTCSpecialAbilities@@@2@I@Z
+??$__copy_ptrs@PA_NPA_N@std@@YAPA_NPA_N00ABU__true_type@0@@Z
