@@ -18,3 +18,5 @@ ON 9de50bd954: PRECHECK_PASS 202 moves, oldcallee 0 against all six, comhdr 0. R
 TREE MOVES to 50b0e4be45 (C_ONE_08 landed; message of 17:35). Same steps again.
 ON 50b0e4be45: 6b found 8 clashes (009cc640 comparator, 009cc190 EntryExists, 009f99c0 ~CProfileTreeEntry): cured by units (fz.py): 009cc640 one file with six sort functions, 009cc350 with GetTotalDataSize; 009f99c0 thin of 009f9b30. Joined rows 009cc350 009f99c0 (model_rows.lst), thin 009cc190. 008ee890 CATALOG line left out (spaces only). Running w/all5.sh, then w/after.sh, senten/readme/logs/drypass.
 TREE MOVES to 51386f2811 (C_NMIX_24 landed): final pass there with w/pass.sh
+DONE on 51386f2811 (final pass): PRECHECK_PASS 202 moves, 6b rc 0 0 clashes, 3d rc 0, pk5 198 rows 0 findings, class tables 22 OK, eq 18,263 rows 0 differ, drypass clean (7 rows without a claim). Input in/C_ONE_10 complete with README and logs. Trees taken down (mkbase.sh down); restart: mkbase.sh, fillcs.sh, w/pass.sh. HANDED BACK.
+Trial kit of the pre-check kept: names1d/trialkit/C_ONE_10 (for swarm/builtsame.py).

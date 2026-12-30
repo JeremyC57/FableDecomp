@@ -1,0 +1,305 @@
+--- H/CBankFile.h
++++ N/CBankFile.h
+@@ -220,4 +220,26 @@
+     long GetSize() const { return Size; }
+ #endif
++#ifdef FABLE_RETAIL_CBANKFILE_COMPAREDATAOFFSET_ONE
++public:
++    // Opt-in (rows 0x009CC640, 0x009D2E40 .. 0x009D48C0): the comparator of the sort of the block order, both PDBs (constructor: FableWin.pdb).
++    class CompareDataOffset {
++    public:
++        CompareDataOffset(CBankFile& bank_file) : BankFile(&bank_file) { }
++        bool operator()(unsigned long a, unsigned long b);               // 0x009CC640
++        CBankFile* BankFile;
++    };
++#endif
++#ifdef FABLE_RETAIL_CBANKFILE_TOTALDATASIZE_ONE
++public:
++    unsigned long GetTotalDataSize() const;                              // opt-in (rows 0x009CC450, 0x009CC4C0): both PDBs, 0x009CC450. Declaration only.
++    unsigned long GetUnusedSpace() const;                                // both PDBs, 0x009CC4C0. Declaration only.
++#endif
++#ifdef FABLE_RETAIL_CBANKFILE_BLOCKORDER_ONE
++private:
++    void InitBlockOrder();                                               // opt-in (rows 0x009D0630, 0x009D0EF0, 0x009D0FC0): Ego_r.pdb, 0x009D0630. Declaration only.
++    unsigned long FindEmptyBlockOffset(unsigned long size);              // both PDBs, 0x009D0EF0. Declaration only.
++    unsigned long GetAllocatedBlockSize(unsigned long index);            // FableWin.pdb, 0x009D0FC0. Declaration only.
++public:
++#endif
+     unsigned long               Size;                        // +0x04
+ #ifdef FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+--- H/CCreatureInteraction.h
++++ N/CCreatureInteraction.h
+@@ -16,4 +16,7 @@
+     const std::list<CThingCreatureBase*>& GetParticipants() const { return Participants; }
+     ECreatureInteractionType GetType() const { return Type; }
++#ifdef FABLE_RETAIL_CCREATUREINTERACTION_REMOVEPARTICIPANT_ONE
++    void RemoveParticipant(CThingCreatureBase& creature);                // opt-in (row 0x008631B0): both PDBs, 0x008631B0. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL
+     // NFB9 opt-in (rows 0x008631A0 / 0x00668E20 / 0x00669440): Ego_r.pdb 0x00831F10 / FableWin.pdb 0x02830940 ??1CCreatureInteraction@@QAE@XZ,
+--- H/CDataInputStream.h
++++ N/CDataInputStream.h
+@@ -216,4 +216,10 @@
+     unsigned long SourceChunkStreamPos;                      // +0x10
+     long          SourceChunkBytesRemaining;                 // +0x14
++#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_READ3DVECTOR_ONE
++    class C3DVector Read3DVector();                          // opt-in (row 0x009950F0) for the flattened view: FableWin.pdb. Declaration only.
++#endif
++#ifdef FABLE_RETAIL_CDATAINPUTSTREAM_FLAT_COPYTO_ONE
++    void CopyTo(class CDataOutputStream& out, unsigned long length);   // opt-in (rows 0x009964E0, 0x00996970) for the flattened view: both PDBs. Declaration only.
++#endif
+ #ifdef FABLE_CDATAINPUTSTREAM_FRIEND
+     friend FABLE_CDATAINPUTSTREAM_FRIEND;                   // the including row's inline-helper class
+--- H/CDataOutputStream.h
++++ N/CDataOutputStream.h
+@@ -22,4 +22,7 @@
+ #endif
+     virtual void Write(const void* data, long size) = 0;
++#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_COPYFROM_ONE
++    void CopyFrom(class CDataInputStream& input, unsigned long size);   // opt-in (rows 0x00996970, 0x009D4AB0): FableWin.pdb, 0x00996970. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITESTREAM
+     // Retail opt-in (chunk Q2, row 0x004C84B0 CThing::SaveBinary): Ego_r.pdb ?Write@CDataOutputStream@@QAEXABVCMemoryDataOutputStream@@@Z
+--- H/CGPUScratchBufferTextureManager.h
++++ N/CGPUScratchBufferTextureManager.h
+@@ -86,4 +86,10 @@
+ private:
+ #ifdef FABLE_RETAIL_GPU_SCRATCH_RESOURCES_PASS29
++#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_RESOURCEENTRY_ONE
++private:
++    long AllocResourceEntry(long page);                      // opt-in (row 0x00F37390): both PDBs. Declarations only.
++    void FreeResourceEntry(long handle);                     // 0x00F36F40
++public:
++#endif
+     enum EResourceType { RESOURCE_TYPE_NOT_ALLOCATED, RESOURCE_TYPE_TEXTURE, RESOURCE_TYPE_DEPTH_BUFFER_SURFACE };
+     struct CResourceEntry {
+--- H/CGameEvent.h
++++ N/CGameEvent.h
+@@ -65,4 +65,7 @@
+     signed char GetPlayerNumber() const { return Player; }
+ #endif
++#ifdef FABLE_RETAIL_CGAMEEVENT_INITFROMCOMPRESSEDBUFFER_ONE
++    long InitFromCompressedBuffer(const unsigned char* buffer);   // opt-in (row 0x009F1870): both PDBs. Declaration only.
++#endif
+     long          Type;                                      // +0x00
+     signed char   Player;                                    // +0x04
+--- H/CInitialisedValue.h
++++ N/CInitialisedValue.h
+@@ -0,0 +1,11 @@
++#ifndef FABLE_ENGINE_CINITIALISEDVALUE_H
++#define FABLE_ENGINE_CINITIALISEDVALUE_H
++// A value with a start value, in the unnamed namespace of the shader statistics' source file. Ego_r.pdb layout: one member, Value; FableWin.pdb names the map
++// std::map<std::pair<CCharString, CCharString>, CInitialisedValue<unsigned long, 0> > (tree functions 0x0098D120, 0x0098D320, 0x0098D910, 0x0098DBE0).
++namespace {
++template <class T, int Initial> class CInitialisedValue {
++public:
++    T Value;                                                 // +0x00
++};
++}
++#endif
+--- H/CMeshBankManager.h
++++ N/CMeshBankManager.h
+@@ -44,4 +44,8 @@
+     CMeshBankManager();                                          // 0x00A0A110
+     virtual ~CMeshBankManager();                                 // 0x00A0A150
++#ifdef FABLE_RETAIL_CMESHBANKMANAGER_CLOSEMESHBANK_ONE
++    void CloseMeshBank(CCountedPointer<CMeshDataBank> bank);         // opt-in (rows 0x00A09DC0, 0x00A09E70): both PDBs. Declarations only.
++    void FlushUnusedBanks();                                         // 0x00A09E70
++#endif
+     virtual void OnPreDeviceReset();                             // 0x00A09D90
+     virtual bool OnPostDeviceReset();                            // 0x00A09D80
+--- H/CProfileManager.h
++++ N/CProfileManager.h
+@@ -3,6 +3,36 @@
+ // CProfileManager: the profile manager that CSystemManager holds (engine/CSystemManager.h, ProfileManager +0xF8). Ego_r.pdb and FableWin.pdb.
+ // Declarations only: the members (Ego_r.pdb: 144 bytes) are not laid out here, so do not take its size or derive from it.
++#ifdef FABLE_RETAIL_CPROFILEMANAGER_PROFILETREE_ONE
++// Opt-in (rows 0x009F9A90, 0x009F9B30, 0x009F9B80, 0x009F9C20): the profile and its tree node. Members: Ego_r.pdb layout, STLport containers.
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++class CProfileManager;
++class CProfile {
++public:
++    CProfile(const CProfile& other);                        // 0x009F9450
++    CProfileManager* Manager;                               // +0x00
++    double           StartTime;                             // +0x08
++    double           TotalTime;                             // +0x10
++    double           LastTime;                              // +0x18
++    bool             Running;                               // +0x20
++    double           Percentage;                            // +0x28
++    CWideString      Name;                                  // +0x30
++    long             TreeDepth;                             // +0x34
++    bool             NewNode;                               // +0x38
++    long             Visible;                               // +0x3c
++    long             CallCounter;                           // +0x40
++    long             UpdatedCallCounter;                    // +0x44
++};
++#endif
+ class CProfileManager {
+ public:
++#ifdef FABLE_RETAIL_CPROFILEMANAGER_PROFILETREE_ONE
++    struct CProfileTreeEntry {
++        CProfile                        Profile;            // +0x00
++        long                            ID;                 // +0x48
++        std::vector<CProfileTreeEntry*> Children;           // +0x4c
++        CProfileTreeEntry*              Parent;             // +0x58
++    };
++#endif
+     void Update();                                                       // 0x009F8C10
+ #ifdef FABLE_RETAIL_CPROFILEMANAGER_DRAWPROFILES_ONE
+--- H/CRandomAppearanceMorph.h
++++ N/CRandomAppearanceMorph.h
+@@ -21,4 +21,7 @@
+ #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_CTOR_ONE
+     CRandomAppearanceMorph();   // opt-in (row 0x00675BE0): both PDBs, 0x0086C4D0. Declaration only.
++#endif
++#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_TRANSFERBINARYOUT_ONE
++    void TransferBinaryOut(class CDataOutputStream& out) const;   // opt-in (row 0x0086B6D0): both PDBs, 0x0086B6D0. Declaration only.
+ #endif
+ #ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL
+--- H/CResource.h
++++ N/CResource.h
+@@ -92,4 +92,11 @@
+     unsigned long  ResourceSize;                             // +0x14
+     unsigned long  LastUsedFrame;                            // +0x18
++#ifdef FABLE_RETAIL_CRESOURCE_FLAT_SETASLRU_ONE
++    void SetAsLRU();                                         // opt-in (rows 0x009FC450, 0x009FC4A0) for the flattened view: both PDBs. Declarations only.
++    void SetAsMRU();                                         // 0x009FC4A0
++#endif
++#ifdef FABLE_RETAIL_CRESOURCE_FLAT_GETUNUSEDFRAMES_ONE
++    unsigned long GetUnusedFrames() const;                   // opt-in (rows 0x009FE8E0, 0x00A69ED0) for the flattened view: both PDBs. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_CRESOURCE_FLAT_SETRESOURCESIZE
+     // Add-only opt-in (naming agent NF302, 2026-11-23, binder 0x009C8470 NGameText::CGroupEntry::ReadFromDataStream): Ego_r.pdb /
+--- H/CSurface.h
++++ N/CSurface.h
+@@ -254,4 +254,8 @@
+ class CSurface {
+ public:
++#ifdef FABLE_RETAIL_CSURFACE_GETNEXTVALIDDIMENSIONS_ONE
++    // Opt-in (row 0x009F3220) for the flattened view: both PDBs. Declaration only.
++    static class C2DExtentsI __fastcall GetNextValidDimensions(const class C2DExtentsI& size, const class CPixelFormat& format);
++#endif
+ #ifdef FABLE_RETAIL_CSURFACE_GETPITCH
+     // NF378 add-only opt-in (flattened layout; row 0x009F3390): Ego_r.pdb / FableWin.pdb ?GetPitch@CSurface@@QBEKXZ (public const, out of
+--- H/CSystemManager.h
++++ N/CSystemManager.h
+@@ -174,4 +174,9 @@
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CSYSTEMMANAGER_NOINSTANCES_ONE
++private:
++ static unsigned char NoInstances;   // opt-in (row 0x009A60D0): FableWin.pdb, 0x013CA608. Declaration only.
++public:
++#endif
+ #ifdef FABLE_RETAIL_CSYSTEMMANAGER_UNINITIALISE
+ public:
+--- H/CTCEntityEvents.h
++++ N/CTCEntityEvents.h
+@@ -87,4 +87,16 @@
+ };
+ FABLE_STATIC_ASSERT_AT(50, sizeof(CTCEntityEvents)==0x10);
++#ifdef FABLE_RETAIL_CTCENTITYEVENTS_HASEVENT_BODY_ONE
++// Opt-in (rows 0x008D4F80, 0x008E89D0; needs _HASEVENT_DECL): the body of the member template, for the two units that write an instance out.
++template<class TFilter> bool CTCEntityEvents::HasEvent(const TFilter& filter) const
++{
++    for (std::list<CCountedPointer<NEntityEvents::CEventBase> >::const_reverse_iterator it = Events.rbegin(); it != Events.rend(); ++it)
++    {
++        if (filter((*it).Get()))
++            return true;
++    }
++    return false;
++}
++#endif
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY
+ // NF67 opt-in (round 7, row 0x00915190 CAIStateGroup_KidHurtSelfRunToMother::Cleanup): the member template's body, as the instantiation
+@@ -127,4 +139,9 @@
+ #pragma pack(push, 1)
+ class CTCEntityEvents {
++#ifdef FABLE_RETAIL_CTCENTITYEVENTS_PLAIN_HASEVENT_ONE
++public:
++    // Opt-in (row 0x008D3CF0): the member template of both PDBs for this view of the class. Declaration only.
++    template<class F> bool HasEvent(const F& filter) const;
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+--- H/CThingBodyReorienter.h
++++ N/CThingBodyReorienter.h
+@@ -9,4 +9,7 @@
+ #ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_SETSTILLCHECKINGFORREORIENTATIONANGLE_ONE
+     void SetStillCheckingForReorientationAngle(bool checking);   // opt-in (row 0x00863260): both PDBs, 0x00863260. Declaration only.
++#endif
++#ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_CTOR_ONE
++    CThingBodyReorienter(CThing& body);                                 // opt-in (rows 0x00663490, 0x00863750): both PDBs, 0x00863750. Declaration only.
+ #endif
+ #ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
+--- H/LHHttp2.h
++++ N/LHHttp2.h
+@@ -107,4 +107,7 @@
+     LH_RETURN SetConnectionDetails(const std::string&,unsigned short);   // 0x0083FB20
+ #endif
++#ifdef FABLE_RETAIL_LHHTTP2_OPEN_HOST_ONE
++    LH_RETURN Open(const std::string& host,unsigned short port);         // opt-in (rows 0x0055F710, 0x00560D00): both PDBs, 0x0083FB20. Declaration only.
++#endif
+ #ifdef FABLE_RETAIL_LHHTTP2_OPEN
+     // NF116 opt-in (row 0x0083FB20 SetConnectionDetails): Ego_r.pdb / FableWin.pdb ?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@XZ
+--- H/NCameraModes_CBase.h
++++ N/NCameraModes_CBase.h
+@@ -131,4 +131,7 @@
+  void SetDefaultRollAngle(float p0);
+  void SetDefaultObservedPositionZOffset(float p0);
++#ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_BASEINIT_FRIEND_ONE
++ friend class CBaseInit;   // opt-in (row 0x0084D270 CBaseInit::AllocMain, which stores the three defaults in place)
++#endif
+  unsigned long * GetPWorldSeed() const;
+  #ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_VIEWOCCLUDED_INLINE
+--- H/NCameraModes_CProjectileWeapon.h
++++ N/NCameraModes_CProjectileWeapon.h
+@@ -18,4 +18,9 @@
+     CProjectileWeapon(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float max_zoom_in_fov, float min_zoom_in_fov);   // 0x00879620
+ private:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_SETSHOTFIRED_ONE
++public:
++    void SetShotFired();                                         // opt-in (rows 0x00698470, 0x00878B00): both PDBs, 0x00878B00. Declaration only.
++private:
++#endif
+     long ShotFiredTimer;                                         // +0xa4
+     bool Finished;                                               // +0xa8
+@@ -28,5 +33,5 @@
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CProjectileWeapon) == 0x108);
++FABLE_STATIC_ASSERT_AT(30, sizeof(NCameraModes::CProjectileWeapon) == 0x108);
+ #endif
+ #else
+--- H/fable_list_resize_decl.h
++++ N/fable_list_resize_decl.h
+@@ -0,0 +1,28 @@
++#ifndef FABLE_STLPORT_FABLE_LIST_RESIZE_DECL_H
++#define FABLE_STLPORT_FABLE_LIST_RESIZE_DECL_H
++// std::list with declared members only, for a unit that calls clear and resize out of line for one list and has the same members in place for another (in the
++// manner of stlport/fable_list_base_decl.h; the switches of stlport/fable_containers.h hold for every list of a unit). STLport 4.6 names and layout.
++// Rows: 0x00BBD200 CEngineInternalPrimitiveParticleGroup::ClearAllChildPrimitives, 0x00BBDCB0 list<CEnginePrimitiveHandle>::resize(size_type).
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp> struct _List_node {
++    _List_node* _M_next;                               // +0x00
++    _List_node* _M_prev;                               // +0x04
++    _Tp         _M_data;                               // +0x08
++};
++template <class _Tp, class _Alloc> class _List_base {
++public:
++    void clear();                                      // 0x00834F90 for CEnginePrimitiveHandle
++    _List_node<_Tp>* _M_node;
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
++public:
++    void resize(unsigned int new_size, const _Tp& x);  // 0x00BBDC60 for CEnginePrimitiveHandle, 0x00BBDA70 for long
++#ifdef FABLE_RETAIL_STLP_LIST_RESIZE_DECL_DEFAULT_BODY
++    void resize(unsigned int new_size) { resize(new_size, _Tp()); }
++#else
++    void resize(unsigned int new_size);                // 0x00BBDCB0 for CEnginePrimitiveHandle
++#endif
++};
++} // namespace std
++#endif

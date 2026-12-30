@@ -1,0 +1,12 @@
+new 160 177 18:36:52
+new 177 177 18:36:55
+EQUAL 009abdb0 ??M?$CBasicString@D@@QBE_NABV0@@Z 00429950 51
+EQUAL 009abdb0 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std 009a9860 12
+EQUAL 009abdb0 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std 009aa370 80
+EQUAL 009abdb0 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z 0042aab3 43
+EQUAL 009b54e0 ??$__copy_backward_ptrs@PAU?$pair@KK@std@@PAU12@@std@@YIPAU?$pair@KK@0@PAU10@00ABU__false_type@0@@Z 009b2830 49
+EQUAL 009d4380 ??R?$less@VCCharString@@@std@@QBE_NABVCCharString@@0@Z 0042aab3 43
+EQUAL 009e2e30 ?DeleteData@?$CCountedPointer@VCFontDataBank@@@@SIXPAX@Z 009e2960 8
+EQUAL 009e2e30 ?DeleteData@?$CCountedPointer@VCStreamingFontDataBank@@@@SIXPAX@Z 009e2970 8
+EQUAL 009e2e30 ?DeleteData@?$CCountedPointer@VCSymbolMap@@@@SIXPAX@Z 009b0e90 8
+USEDEQ 9 unequal 0
