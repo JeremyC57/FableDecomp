@@ -1,3 +1,10 @@
+## 30 Dec 04:02 (newest)
+- W and setup moved to 24ab061a2d. Rows now 184 (+ thin 0081bbd0, joined by the tool): 009cc190, 007a0d90, 007ea2f0, 007ea490 (thin), 007ea580 (one switch) joined after the first 6b trial (20 clashes, all cured by n10b/n11/n12/n13.py).
+- Header proof: equiv_check.py over 9,635 readers, 0 differ (names1/ahead/log/equiv.*). pin_asserts 0 left to pin. pk5 0 findings (chk/pk5.txt). exe 183 of 184 + 008e7e10 (?A0x number only), retail 184. Tests 184.
+- Redo after any text change: `bash redo.sh`; pre-check + 6b: `bash ahead/full.sh` (writes only in wt_cd2_t, puts it back); then delete ahead/pp_cache.
+- Two MAY lines asked: 00708a30, 0078ab20 (in/C_ONE_02/HOME_CHANGE.tsv).
+- To do: 6b result, README, drypass.sh, localdefs/casts count, cleanup.
+
 ## 30 Dec 02:36 (newest) prepared up to the pre-check
 02:55 PRECHECK_PASS 187/187 moves; EXPECTED_ADD, TABLE_ADD (3), RESIDUAL_ADD (3) saved in in/C_ONE_02
 - Input folder: names1/in/C_ONE_02 (made by mkinput.py from stage names1/w/C_ONE_02; spec.py wrote CATALOG_EDITS 64, ORACLE_EDITS 76, MANIFEST_RELABEL 73, LABELS 124). ALWAYS `source ./e2.sh` in names1 first.
