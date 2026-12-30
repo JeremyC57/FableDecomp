@@ -1,38 +1,70 @@
-// CMultiStatBar::GetCurrentChange() -- the change of the first queued entry (the list at +0x68: the sentinel's next node's value at +8), or 6 when the bar is in state 1 (+0x28) or the list is empty
+// NPlayerGui::CMultiStatBar::GetCurrentType() const -- the type of the first queued change, STAT_UPDATE_COUNT in the GUI mode 1 or when none is queued
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00646D90, length 23 bytes.
-// Leaf: GetCurrentChange
+// Leaf: ?GetCurrentType@CMultiStatBar@NPlayerGui@@QBE?AW4EStatUpdateType@@XZ
 // Shape: the size-optimised module (`push 6 ; pop eax`), no frame, `ret`.
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+#define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_C2DBOXF_CORNERS
+#define FABLE_RETAIL_C2DBOXF_EXTENTS
+#define FABLE_RETAIL_C2DBOXF_COPY
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CPLAYERGUI_DRAWTEXT
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CPLAYERGUI_EXPERIENCE_PASS23
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+#define FABLE_RETAIL_CIENGINE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+#define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+#define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_BASE
+#define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
+#define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "engine/C2DExtentsF.h"
+#include "engine/C2DBoxF.h"
+#include "engine/CRGBColour.h"
+#include "engine/CEnginePrimitive2DSprite.h"
+#include "engine/CEnginePrimitivePrepareInfo.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CIEngine.h"
+#include "engine/CGraphicDataBank.h"
+#include "engine/CFontBank.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/NPlayerGui_CDrawBase.h"
+#include "engine/NPlayerGui_CMultiStatBar.h"
+#include "engine/NPlayerGui_CDrawExperience.h"
+#include "engine/NPlayerGui_Graphics.h"
 #pragma optimize("s", on)
-struct SChangeNode_00646d90 {
-    SChangeNode_00646d90* m_pNext;                 // +0x00
-    SChangeNode_00646d90* m_pPrev;                 // +0x04
-    long                  m_change;                // +0x08
-};
-
-struct CChangeIterator {
-    SChangeNode_00646d90* m_pNode;
-    CChangeIterator(SChangeNode_00646d90* node) : m_pNode(node) { }
-    bool operator!=(const CChangeIterator& other) const { return m_pNode != other.m_pNode; }
-    long& operator*() const { return m_pNode->m_change; }
-};
-struct CChangeList {
-    SChangeNode_00646d90* m_pHead;
-    CChangeIterator begin() const { return CChangeIterator(m_pHead->m_pNext); }
-    CChangeIterator end() const { return CChangeIterator(m_pHead); }
-    bool empty() const { return m_pHead->m_pNext == m_pHead; }
-    long& front() const { return m_pHead->m_pNext->m_change; }
-};
-struct CMultiStatBar {
-    unsigned char         _pad00[0x28];
-    long                  m_state;                 // +0x28
-    unsigned char         _pad2c[0x3c];
-    CChangeList           m_changes;               // +0x68
-    long GetCurrentChange();
-};
-
-long CMultiStatBar::GetCurrentChange()
+namespace NPlayerGui {
+EStatUpdateType CMultiStatBar::GetCurrentType() const
 {
-    if (m_state != 1 && !m_changes.empty())
-        return m_changes.front();
-    return 6;
+    return GuiMode != 1 && !Updates.empty() ? (*Updates.begin()).Type : STAT_UPDATE_COUNT;
+}
 }

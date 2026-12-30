@@ -1,0 +1,5 @@
+??0?$_List_iterator@VCWitnessesSearchingDeed@@U?$_Nonconst_traits@VCWitnessesSearchingDeed@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+?_M_create_node@?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@IAEPAU?$_List_node@VCWitnessesSearchingDeed@@@2@ABVCWitnessesSearchingDeed@@@Z
+?allocate@?$allocator@U?$_List_node@VCWitnessesSearchingDeed@@@std@@@std@@QAEPAU?$_List_node@VCWitnessesSearchingDeed@@@2@IPBX@Z
+?end@?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE?AU?$_List_iterator@VCWitnessesSearchingDeed@@U?$_Nonconst_traits@VCWitnessesSearchingDeed@@@std@@@2@XZ
+?insert@?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAE?AU?$_List_iterator@VCWitnessesSearchingDeed@@U?$_Nonconst_traits@VCWitnessesSearchingDeed@@@std@@@2@U32@ABVCWitnessesSearchingDeed@@@Z

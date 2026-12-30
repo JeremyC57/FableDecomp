@@ -1,55 +1,56 @@
-// Behaviour test for CTCInventoryStats::GetCreatureGroupAsString @ 0x005CC9AD: first set group bit picks the label
-#include <cstdio>
-#include <cstring>
-static const char* Pick(unsigned long groups)
+// Behaviour test of 0x005CC9AD, run on the object of the row: every single bit has its text; of several bits the first in the order of the function; no bit gives the last text
+#define ROW "005cc9ad"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (groups & 0x1) return "CRVILLAGERS";
-    if (groups & 0x2) return "CRGUARDS";
-    if (groups & 0x4) return "CRBANDITS";
-    if (groups & 0x8) return "CRBALVERINES";
-    if (groups & 0x10) return "CRWHITEBALVERINES";
-    if ((groups & 0x20) || (groups & 0x40)) return "CRHOBBES";
-    if (groups & 0x80) return "CRSCREAMERS";
-    if (groups & 0x100) return "CRWASPS";
-    if (groups & 0x200) return "CRSCORPIONS";
-    if ((groups & 0x400) || (groups & 0x800)) return "CRUNDEAD";
-    if (groups & 0x1000) return "CRRIVALHEROES";
-    if (groups & 0x2000) return "CRNYMPHS";
-    if (groups & 0x4000) return "CRMINIONS";
-    if (groups & 0x8000) return "CREARTHTROLLS";
-    if (groups & 0x10000) return "CRROCKTROLLS";
-    if (groups & 0x20000) return "CRDRAGONS";
-    if (groups & 0x40000) return "CRBEETLES";
-    if (groups & 0x80000) return "CRSCORPIONKINGS";
-    if (groups & 0x100000) return "CRKRAKEN";
-    if (groups & 0x400000) return "CRWASPQUEENS";
-    if (groups & 0x800000) return "CRFAMILYMEMBERS";
-    if (groups & 0x1000000) return "CRBIRDS";
-    if (groups & 0x4000000) return "CRSUMMONER";
-    if (groups & 0x2000000) return "CRICETROLL";
-    return "CROTHER";
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static int Is(unsigned long g, const char* s)
-{
-    char buf[64];
-    std::strcpy(buf, "TEXT_GUI_STATS_LABEL_");
-    std::strcat(buf, Pick(g));
-    char want[64];
-    std::strcpy(want, "TEXT_GUI_STATS_LABEL_");
-    std::strcat(want, s);
-    return std::strcmp(buf, want) == 0;
-}
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static char g_text[64]; static wchar_t g_wide[64];
+class CTCInventoryStats;
+class CWideString;
+class CMainGameComponent;
+class CCharString;
+namespace NGameText { class CDataBank; }
+class CTCInventoryStats { public: CWideString GetCreatureGroupAsString(unsigned long a0);  friend int __cdecl ::main(); };
+class CWideString {  public: long v; CWideString(int value, int) : v(value) { } friend int __cdecl ::main(); };
+class CMainGameComponent { protected: static CMainGameComponent * PMainGameComponent;  friend int __cdecl ::main(); };
+class CCharString { public: ~CCharString(); public: CCharString(char const * a0, long a1);  public: long v; static int Live; CCharString(long value, int) : v(value) { ++Live; } CCharString(const CCharString& o) : v(o.v) { ++Live; } friend int __cdecl ::main(); };
+namespace NGameText { class CDataBank { public: CWideString const GetTextBySymbol(CCharString const & a0) const;  friend int __cdecl ::main(); }; }
+CMainGameComponent * CMainGameComponent::PMainGameComponent;
+CCharString::~CCharString() { --Live; }
+CWideString const NGameText::CDataBank::GetTextBySymbol(CCharString const & a0) const { if ((long)this != 0x4400) ++g_bad; strcpy(g_text, (char*)a0.v); return CWideString(1, 0); }
+CCharString __fastcall operator+(CCharString const & a0, CCharString const & a1) { if (strcmp((char*)a0.v, "TEXT_GUI_STATS_LABEL_")) ++g_bad; return CCharString(a1.v, 0); }
+CCharString::CCharString(char const * a0, long a1) { v = (long)a0; ++Live; if (a1 != -1) ++g_bad; }
+int CCharString::Live;
 int main()
 {
-    int ok = 1;
-    if (!Is(0x3, "CRVILLAGERS")) ok = 0;
-    if (!Is(0x40, "CRHOBBES")) ok = 0;
-    if (!Is(0x800, "CRUNDEAD")) ok = 0;
-    if (!Is(0x6000000, "CRSUMMONER")) ok = 0;
-    if (!Is(0x2000000, "CRICETROLL")) ok = 0;
-    if (!Is(0x200000, "CROTHER")) ok = 0;
-    if (!Is(0, "CROTHER")) ok = 0;
-    if (!ok) { std::printf("005cc9ad_TEST FAIL\n"); return 1; }
-    std::printf("005cc9ad_TEST PASS\n");
+    g_read = g_did = 0;
+    static long game[8]; game[5] = 0x4400; CMainGameComponent::PMainGameComponent = (CMainGameComponent*)game; int i; static const char* const names[33] = { "CRVILLAGERS", "CRGUARDS", "CRBANDITS", "CRBALVERINES", "CRWHITEBALVERINES", "CRHOBBES", "CRHOBBES", "CRSCREAMERS", "CRWASPS", "CRSCORPIONS", "CRUNDEAD", "CRUNDEAD", "CRRIVALHEROES", "CRNYMPHS", "CRMINIONS", "CREARTHTROLLS", "CRROCKTROLLS", "CRDRAGONS", "CRBEETLES", "CRSCORPIONKINGS", "CRKRAKEN", "CROTHER", "CRWASPQUEENS", "CRFAMILYMEMBERS", "CRBIRDS", "CRICETROLL", "CRSUMMONER", "CROTHER", "CROTHER", "CROTHER", "CROTHER", "CROTHER", "CROTHER" };
+    for (i = 0; i < 33; ++i) { unsigned long groups = i < 32 ? 1ul << i : 0; g_text[0] = 0; CWideString s = ((CTCInventoryStats*)0x10)->GetCreatureGroupAsString(groups); CHECK(s.v == 1 && !strcmp(g_text, names[i])); CHECK(CCharString::Live == 0); if (strcmp(g_text, names[i])) printf("%d %s\n", i, g_text); }
+    for (i = 0; i < 27; ++i) { if (i == 21) continue; ((CTCInventoryStats*)0x10)->GetCreatureGroupAsString(0xffffffff << i); CHECK(!strcmp(g_text, names[i == 25 ? 26 : i])); }
+    if (g_bad) { printf("005cc9ad FAIL\n"); return 1; }
+    printf("005cc9ad_TEST PASS\n");
     return 0;
 }

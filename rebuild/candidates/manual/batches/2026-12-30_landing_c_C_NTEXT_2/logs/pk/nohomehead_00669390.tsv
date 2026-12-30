@@ -1,0 +1,4 @@
+??4CCountedPointer@@QAEAAU0@PAUCCountedObject@@@Z
+?Clear@CHandle@@QAEXXZ
+?GetRefCount@CCountedPointer@@QBEJXZ
+?Release@CCountedPointer@@QAEXXZ

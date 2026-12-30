@@ -1,0 +1,7 @@
+selection	2	2	same
+size	20	20	same
+value	0	0	same
+bytes	40696eeb48eb76d0abd757c99f2a49a32cf5e2fe	40696eeb48eb76d0abd757c99f2a49a32cf5e2fe	same
+relocs	1	1	same
+  reloc	+c	type 6	__imp__floor
+IDENTICAL

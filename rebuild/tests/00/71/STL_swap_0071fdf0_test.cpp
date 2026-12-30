@@ -1,52 +1,45 @@
-// Behaviour test for 0x0071FDF0 std::swap<pair<EHeroMorphType,CTextureMorphEntry>>.
-#include <cstdio>
-#include <cstring>
-#define CHECK(c) do { if (!(c)) { std::printf("0071fdf0_TEST FAIL\n"); return 1; } } while (0)
-
-static int g_blendCopies = 0;
-enum EHeroMorphType { HERO_MORPH_NONE = 0, HERO_MORPH_FAT = 2, HERO_MORPH_EVIL = 5 };
-enum ECompositeBlendType { COMPOSITE_BLEND_NONE = 0, COMPOSITE_BLEND_ADD = 3 };
-class CRGBColour { public: unsigned char B, G, R, A; };
-class CCompositeBlendDesc { public:
-    unsigned long       TextureIndex;
-    ECompositeBlendType BlendType;
-    CRGBColour          DiffuseColour;
-    CRGBColour          SpecularColour;
-    CCompositeBlendDesc(unsigned long t, ECompositeBlendType b, unsigned char d, unsigned char s) : TextureIndex(t), BlendType(b)
-    { DiffuseColour.B = DiffuseColour.G = DiffuseColour.R = DiffuseColour.A = d; SpecularColour.B = SpecularColour.G = SpecularColour.R = SpecularColour.A = s; }
-    CCompositeBlendDesc(const CCompositeBlendDesc& o) : TextureIndex(o.TextureIndex), BlendType(o.BlendType), DiffuseColour(o.DiffuseColour), SpecularColour(o.SpecularColour) { ++g_blendCopies; }
-};
-class CTextureMorphEntry { public:
-    long                TextureLayer;
-    CCompositeBlendDesc Blend;
-    CTextureMorphEntry(long l, const CCompositeBlendDesc& b) : TextureLayer(l), Blend(b) { }
-};
-
-template <class _T1, class _T2> struct pair {
-    _T1 first;
-    _T2 second;
-    pair(const _T1& __a, const _T2& __b) : first(__a), second(__b) {}
-    pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) {}
-};
-
-template <class _Tp> inline void swap_model(_Tp& __a, _Tp& __b)    // STLport swap
+// Behaviour test of 0x0071FDF0, run on the object of the row: both layers of 0x18 bytes change places, the first through a copy; what stands beside them stays
+#define ROW "0071fdf0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    _Tp __tmp = __a;
-    __a = __b;
-    __b = __tmp;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static const long* g_from;
+class CTCHeroMorph;
+namespace std { template <class, class> struct pair; }
+class CCompositeBlendDesc;
+class CTCHeroMorph { public: class CTextureLayer;  friend int __cdecl ::main(); };
+class CCompositeBlendDesc { public: CCompositeBlendDesc(CCompositeBlendDesc const & a0);  friend int __cdecl ::main(); };
+namespace std { template <class A0> void __fastcall swap(std::pair<long, CTCHeroMorph::CTextureLayer> & a0, std::pair<long, CTCHeroMorph::CTextureLayer> & a1); }
+CCompositeBlendDesc::CCompositeBlendDesc(CCompositeBlendDesc const & a0) { g_from = (const long*)&a0; memcpy(this, &a0, 16); }
 int main()
 {
-    pair<EHeroMorphType, CTextureMorphEntry> a(HERO_MORPH_FAT, CTextureMorphEntry(1, CCompositeBlendDesc(11, COMPOSITE_BLEND_ADD, 0x10, 0x20)));
-    pair<EHeroMorphType, CTextureMorphEntry> b(HERO_MORPH_EVIL, CTextureMorphEntry(2, CCompositeBlendDesc(22, COMPOSITE_BLEND_NONE, 0x30, 0x40)));
-    g_blendCopies = 0;
-    swap_model(a, b);
-    CHECK(a.first == HERO_MORPH_EVIL && a.second.TextureLayer == 2 && a.second.Blend.TextureIndex == 22 && a.second.Blend.BlendType == COMPOSITE_BLEND_NONE);
-    CHECK(a.second.Blend.DiffuseColour.R == 0x30 && a.second.Blend.SpecularColour.A == 0x40);
-    CHECK(b.first == HERO_MORPH_FAT && b.second.TextureLayer == 1 && b.second.Blend.TextureIndex == 11 && b.second.Blend.BlendType == COMPOSITE_BLEND_ADD);
-    CHECK(b.second.Blend.DiffuseColour.G == 0x10 && b.second.Blend.SpecularColour.B == 0x20);
-    CHECK(g_blendCopies == 1);
-    std::printf("0071fdf0_TEST PASS\n");
+    g_read = g_did = 0;
+    typedef std::pair<long, CTCHeroMorph::CTextureLayer> P; long v[3][6]; int i; for (i = 0; i < 18; ++i) v[0][i] = 100 + i; FILL; std::swap<P>(*(P*)v[0], *(P*)v[2]); for (i = 0; i < 6; ++i) CHECK(v[0][i] == 112 + i && v[1][i] == 106 + i && v[2][i] == 100 + i); CHECK(g_from == v[0] + 2);
+    if (g_bad) { printf("0071fdf0 FAIL\n"); return 1; }
+    printf("0071fdf0_TEST PASS\n");
     return 0;
 }

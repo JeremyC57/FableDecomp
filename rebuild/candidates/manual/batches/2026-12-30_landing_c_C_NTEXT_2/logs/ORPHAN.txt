@@ -1,0 +1,86 @@
+orphan check: 79 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13475 live self addresses added)
+orphan check: 79 symbols lose their last address
+orphan check: 47005 landed candidate objects
+orphan check: 3 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 8 names no text rule can read, candidates from the symbol cache only: @CCountedPtr_assign@12 @FableCons_62f6d0@8 @TCShop_GetName@4 _Clear@8 _Cons_val_pair_morph_b@4
+orphan check: preprocessor cache 49011 hits, 2930 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46941 hits (4936 of them thin rows read from their unit), 64 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryOut@U?$pair@VCCharString@@J@std@@@@YIXAAVCDataOutputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetComponent@VCAnimComponentCombatComboChain@@@CAnimationEntry@@QBEXPAPAVCAnimComponentCombatComboChain@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@PAU?$pair@JJ@N005f7d85@@HU12@UCKeyPairCompareLess@2@@N005f7d85@@YIXPAU?$pair@JJ@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_Push_heap@PAU?$pair@JJ@N005f7dd4@@HU12@UCKeyPairCompareLess@2@@N005f7dd4@@YIXPAU?$pair@JJ@0@HHU10@UCKeyPairCompareLess@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PAUSKeyedRecord12@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord12@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__find_if@PAUSKeyedRecord24@@UCIsRecordKeyEqualTo@@@std@@YIPAUSKeyedRecord24@@PAU1@0UCIsRecordKeyEqualTo@@ABUrandom_access_iterator_tag@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_copy@PAVCUnprovenRecord_00ae6c70@@PAV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@00ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__uninitialized_fill_n@PAVCUnprovenRecord_00ae6c70@@IV1@@std@@YIPAVCUnprovenRecord_00ae6c70@@PAV1@IABV1@ABU__false_type@0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$swap@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@std@@YIXAAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CMember_006ba420Member@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CStringOwner_006baa40@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCSimpleAppearanceMorph@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThemeChannel@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUIMiniMapMarker@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0value_type@CRetailList_node0x10@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCUnprovenRecord_005bbdcc@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddLearnedExpression@FableAddLearned_005eedcf@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABUvalue_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearHandle@CViewport@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CopyBackwardPtrs_long_00672210@@YIPAJPBJ0PAJABU__false_type@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DeselectAll@CTCInventoryBase_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DisplayMiniGameInfo@CDrawQuestInfo@@QAEXJJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?EmptyHook_005bc58b@CTCInventoryBase@NInventory@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FinishAction@Base@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FreeSelf_006409a0@CClass_006409a0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetBestFishWeight@CTCInventory_Retail@@QAEMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBestSequenceIndexAttackerOnDefender@CCombatManager_Retail@@QAEJAAUCCombatantInfo@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlockHeight@CMyAtmosMap@@UAEMABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetBlockValue@CMyAtmosMap@@UAEJABVC2DCoordI@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCategoryName@CCategory_Retail@@QAE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCategoryName@CCategory_Retail@@QBE?AVCWideString@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCategoryNameWithIndex@CTCInventoryBase_Retail@@QAEXJAAVCWideString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetContextSensitiveItemButtonIndex@CTCInventory@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetContextSensitiveItemGraphicIndex@CTCInventory@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCreatureGroupAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentChange@CMultiStatBar@@QAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCurrentRelativeMovementAngleXY@Creature@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetFatnessAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSelectedCategory@CTCInventoryExperience@@QAEPAVCCategory@NInventory@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetState@CTCTurnSource@@QAEPAUCTurnState@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTarget_00643e9a@CClass_00643e9a@@UAEPAVCBaseObject@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetVisibilityMultiplier@CTCVisibility68@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetWheelDelta@CInputEvent@@QBEMXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HasSequenceAgainstAttacked@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QBEPBU?$pair@JW4EHeroAbility@@@@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?MakeNoise@CThing@@QAEXABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnCleanup@CScriptConversationRetail@@QAEX_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnShownByCreature@CTCTrophy@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnSoulHarvested@CTCSpecialAbilities@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PanMap@CTCInventoryMap@@QAEXUCMousePosition@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Release@COwner@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveItem@CItem_Methods@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveSelectedItem@CCategory_Retail@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Serialise@CTCBase_Calls@@QAEXPAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetAsInDanger@CTCStealth@@QAEXPAVCThingCreatureBase@@W4EDangerStatus@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TeleportHeroToTeleporter@CTCInventoryMap@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_00ae4ee0@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QBEPAU_Rb_tree_node_base@2@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__unguarded_partition@@YIPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@PAU1@0U1@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CMultiplierMap@@QAEKABQAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_005fa0c3@@YGHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?fn_005fa0d5@@YGHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h_005fa0c3@@YGHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?h_005fa0d5@@YGHHHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U32@ABU?$pair@$$CBJPAVCComponent@NUISystem@@@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?iter_swap@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  @CCountedPtr_assign@12: 0 landed objects define or reference it, 0 not cleared
+  @FableCons_62f6d0@8: 0 landed objects define or reference it, 0 not cleared
+  @TCShop_GetName@4: 0 landed objects define or reference it, 0 not cleared
+  _Clear@8: 0 landed objects define or reference it, 0 not cleared
+  _Cons_val_pair_morph_b@4: 0 landed objects define or reference it, 0 not cleared
+  _ForwardCall_00616870: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00615420: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_007280c0: 0 landed objects define or reference it, 0 not cleared

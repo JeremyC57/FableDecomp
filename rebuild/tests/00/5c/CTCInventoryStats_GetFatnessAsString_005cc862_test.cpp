@@ -1,55 +1,60 @@
-#include <cstdio>
-#include <string>
-#include <cmath>
-#include <cwchar>
-// Behaviour test for CTCInventoryStats::GetFatnessAsString (0x005CC862): same body as src/, with the strings and the
-// text bank modelled by std::string (the bank echoes the symbol).
-class CCharString { public:
-    std::string s;
-    CCharString(const char* text, long = -1) : s(text) { }
-    CCharString(const std::string& t) : s(t) { }
-};
-CCharString operator+(const CCharString& l, const CCharString& r) { return CCharString(l.s + r.s); }
-class CWideString { public:
-    std::string s;
-    CWideString(const std::string& t) : s(t) { }
-    CWideString(const wchar_t* text) { for (; *text; ++text) s += (char)*text; }
-};
-struct CDataBank { CWideString GetTextBySymbol(const CCharString& sym) { return CWideString(sym.s); } };
-class CMainGameComponent { public: CDataBank* TextBank; };
-static CDataBank g_bank; static CMainGameComponent g_mgc = { &g_bank };
-static CMainGameComponent* g_pMainGameComponent = &g_mgc;
-namespace NInventory {
-struct CTCInventoryStats { CWideString GetFatnessAsString(float fatness); };
-CWideString CTCInventoryStats::GetFatnessAsString(float fatness)
+// Behaviour test of 0x005CC862, run on the object of the row: the five bands with their edges on both sides, and the text for a value that is no number
+#define ROW "005cc862"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    CDataBank* bank = g_pMainGameComponent->TextBank;
-    if (fatness < 0.2)
-        return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("FATNESS1"));
-    if (fatness >= 0.2 && fatness < 0.4)
-        return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("FATNESS2"));
-    if (fatness >= 0.4 && fatness < 0.6)
-        return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("FATNESS3"));
-    if (fatness >= 0.6 && fatness < 0.8)
-        return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("FATNESS4"));
-    if (fatness >= 0.8)
-        return bank->GetTextBySymbol(CCharString("TEXT_GUI_STATS_LABEL_") + CCharString("FATNESS5"));
-    return CWideString(L"Unbelievably Fat");
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-}
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static char g_text[64]; static wchar_t g_wide[64];
+class CTCInventoryStats;
+class CWideString;
+class CMainGameComponent;
+class CCharString;
+namespace NGameText { class CDataBank; }
+class CTCInventoryStats { public: CWideString GetFatnessAsString(float a0);  friend int __cdecl ::main(); };
+class CWideString { public: CWideString(unsigned short const * a0);  public: long v; CWideString(int value, int) : v(value) { } friend int __cdecl ::main(); };
+class CMainGameComponent { protected: static CMainGameComponent * PMainGameComponent;  friend int __cdecl ::main(); };
+class CCharString { public: ~CCharString(); public: CCharString(char const * a0, long a1);  public: long v; static int Live; CCharString(long value, int) : v(value) { ++Live; } CCharString(const CCharString& o) : v(o.v) { ++Live; } friend int __cdecl ::main(); };
+namespace NGameText { class CDataBank { public: CWideString const GetTextBySymbol(CCharString const & a0) const;  friend int __cdecl ::main(); }; }
+CMainGameComponent * CMainGameComponent::PMainGameComponent;
+CWideString::CWideString(unsigned short const * a0) { v = 2; wcscpy(g_wide, a0); }
+CCharString::~CCharString() { --Live; }
+CWideString const NGameText::CDataBank::GetTextBySymbol(CCharString const & a0) const { if ((long)this != 0x4400) ++g_bad; strcpy(g_text, (char*)a0.v); return CWideString(1, 0); }
+CCharString __fastcall operator+(CCharString const & a0, CCharString const & a1) { if (strcmp((char*)a0.v, "TEXT_GUI_STATS_LABEL_")) ++g_bad; return CCharString(a1.v, 0); }
+CCharString::CCharString(char const * a0, long a1) { v = (long)a0; ++Live; if (a1 != -1) ++g_bad; }
+int CCharString::Live;
 int main()
 {
-    int fails = 0;
-    NInventory::CTCInventoryStats st;
-    const char* p = "TEXT_GUI_STATS_LABEL_FATNESS";
-    struct { float f; char band; } cases[] = { { -1.0f, '1' }, { 0.0f, '1' }, { 0.19f, '1' }, { 0.2f, '2' }, { 0.21f, '2' },
-        { 0.39f, '2' }, { 0.4f, '3' }, { 0.59f, '3' }, { 0.6f, '4' }, { 0.79f, '4' }, { 0.8f, '5' }, { 3.0f, '5' } };
-    for (unsigned i = 0; i < sizeof cases / sizeof cases[0]; ++i)
-        if (st.GetFatnessAsString(cases[i].f).s != std::string(p) + cases[i].band) { std::printf("case %u\n", i); ++fails; }
-    union { unsigned long u; float f; } qnan; qnan.u = 0x7fc00000UL;            // quiet NaN (VC7.1 has no nanf)
-    if (st.GetFatnessAsString(qnan.f).s != "Unbelievably Fat") ++fails;
-    if (fails) { std::printf("005cc862_TEST FAIL %d\n", fails); return 1; }
-    std::printf("005cc862_TEST PASS\n");
+    g_read = g_did = 0;
+    static long game[8]; game[5] = 0x4400; CMainGameComponent::PMainGameComponent = (CMainGameComponent*)game; struct { double From; const char* Name; } bands[5] = { { -1000, "FATNESS1" }, { 0.2, "FATNESS2" }, { 0.4, "FATNESS3" }, { 0.6, "FATNESS4" }, { 0.8, "FATNESS5" } };
+    for (int i = 0; i < 5; ++i) for (int k = 0; k < 3; ++k) {
+        float f = (float)bands[i].From; if (f < bands[i].From) ++*(long*)&f; if (k == 1) { if (i == 4) f = 1000; else { f = (float)bands[i + 1].From; if (f >= bands[i + 1].From) --*(long*)&f; } } if (k == 2) f = (float)(bands[i].From + 0.1);
+        g_text[0] = 0; CWideString s = ((CTCInventoryStats*)0x10)->GetFatnessAsString(f); CHECK(s.v == 1 && !strcmp(g_text, bands[i].Name)); CHECK(CCharString::Live == 0);
+    }
+    long nan = 0x7fc00000; CWideString s = ((CTCInventoryStats*)0x10)->GetFatnessAsString(*(float*)&nan); CHECK(s.v == 2 && !wcscmp(g_wide, L"Unbelievably Fat")); CHECK(CCharString::Live == 0);
+    if (g_bad) { printf("005cc862 FAIL\n"); return 1; }
+    printf("005cc862_TEST PASS\n");
     return 0;
 }

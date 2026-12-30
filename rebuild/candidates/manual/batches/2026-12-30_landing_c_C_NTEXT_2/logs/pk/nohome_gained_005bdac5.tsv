@@ -1,0 +1,9 @@
+??0?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@XZ
+??C?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QBEPBVCInventoryCategoryDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QBEPBVCInventoryCategoryDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPDef@CCategory@NInventory@@QBE?AV?$CDefPointer@$$CBVCInventoryCategoryDef@@@@XZ
+?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

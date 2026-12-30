@@ -187,6 +187,16 @@ private:
  void Update(const CAnimateThingUpdate& update);                       // 0x0070D030
  void UpdateInternalAlphas();                                          // 0x0070C2C0
 #endif
+#ifdef FABLE_RETAIL_CANIMSET_UPDATE
+ // Opt-in (row 0x0070D030; with FABLE_RETAIL_CANIMSET_ANIMATETHING_UPDATE): Ego_r.pdb + FableWin.pdb ?UpdateTimePassed@CAnimSet@@AAEXM@Z and
+ // ?UpdateDistanceMoved@CAnimSet@@AAEXM@Z. Declarations only.
+ void UpdateTimePassed(float time);                                    // 0x0070C330
+#ifndef FABLE_RETAIL_CANIMSET_UPDATEDISTANCE
+ void UpdateDistanceMoved(float distance);                             // 0x0070CE10
+ // The same two PDBs, expanded in retail; the debug copy (FableWin.pdb 0x01E9BA00) has these two statements.
+ void UpdatePercentageCompleteTo(float percentage) { LastPercentageComplete=CurrentPercentageComplete;CurrentPercentageComplete=percentage; }
+#endif
+#endif
 #ifdef FABLE_RETAIL_CANIMSET_UPDATEDISTANCE
  // Retail opt-in (row 0x0070CE10): Ego_r.pdb ?UpdateDistanceMoved@CAnimSet@@AAEXM@Z, ?PeekAnimInfo@CAnimSet@@ABEABVC3DAnimationInfo@@F@Z
  // and ?UpdatePercentageCompleteTo@CAnimSet@@AAEXM@Z (FableWin.pdb 0x01E9BFF0 / 0x01E9B410 / 0x01E9BA00). The two helpers are

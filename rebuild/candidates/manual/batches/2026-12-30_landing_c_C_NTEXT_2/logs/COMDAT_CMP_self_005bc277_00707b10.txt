@@ -1,0 +1,8 @@
+selection	2	2	same
+size	31	33	DIFF
+value	0	0	same
+bytes	c828493f6ef378ab7f43a64246b74aa2e84a0578	0903c44209953f58b292d4f58457873079a0d14c	DIFF
+relocs	2	2	same
+  reloc	+7	type 20	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+  reloc	+14	type 20	??3@YAXPAX@Z
+DIFFERENT

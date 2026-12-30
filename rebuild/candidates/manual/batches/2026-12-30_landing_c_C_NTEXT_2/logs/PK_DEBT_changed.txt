@@ -1,0 +1,3 @@
+005bc29e no-home debt copy changed: ??1?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAE@XZ
+005ee365 no-home debt copy changed: ??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+006e5690 no-home debt copy changed: ?IsDead@CThing@@QBE_NXZ

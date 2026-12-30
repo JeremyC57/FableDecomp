@@ -1,32 +1,52 @@
-// Behaviour test for 0x006D5AF0 IsFacingCorrectDirectionForMovementToPos: true unless the creature's interface-90
-// component reports a state of kind 7; the brain output, look component and target position do not matter.
-#include <cstdio>
-
-struct CTurnState { unsigned char m_kind; };
-struct CTCTurnSource { CTurnState* m_pState; CTurnState* GetState() { return m_pState; } };
-class CThingAICreature { public:
-    CTCTurnSource* m_source;
-    bool GetInterface(long, CTCTurnSource** out) const { if (!m_source) return false; *out = m_source; return true; }
-};
-class CBrainOutput { public: int x; };
-class CTCLook { public: int y; };
-class C3DVector { public: float X, Y, Z; };
-
-static bool IsFacingCorrectDirectionForMovementToPos(const CThingAICreature& creature, const CBrainOutput&, const CTCLook&, const C3DVector&)
+// Behaviour test of 0x006D5AF0, run on the object of the row: false when the main animation of the thing is of type 7, true for the types beside it; without the component the pointer is not set and what stands on the stack (the creature) is asked
+#define ROW "006d5af0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    CTCTurnSource* source = 0;
-    creature.GetInterface(90, &source);
-    return source->GetState()->m_kind != 7 ? true : false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+static long* g_animation;
+static long g_pairs[4][2];
+static void Thing(long* thing, long type, long component)
+{
+    memset(thing, 0, 0x200); long p[4][2] = { { type - 1, 0x11 }, { type, component }, { type + 1, 0x12 }, { 0, 0x13 } }; memcpy(g_pairs, p, sizeof p); thing[0x11] = (long)g_pairs; thing[0x12] = (long)(g_pairs + 3); thing[0x13] = (long)(g_pairs + 4); thing[8 + type / 32] = 1l << type % 32;
+}
+class CTCAnimationComplex;
+class CAnimateThing;
+class CTCAnimationComplex { public: CAnimateThing const & PeekAnimation() const;  friend int __cdecl ::main(); };
+CAnimateThing const & CTCAnimationComplex::PeekAnimation() const { Did('a', (long)this); return *(const CAnimateThing*)g_animation; }
+class CThingAICreature; class CBrainOutput; class CTCLook; class C3DVector;
+extern bool (__fastcall* g_pIsFacingCorrectDirectionForMovementToPos)(const CThingAICreature&, const CBrainOutput&, const CTCLook&, const C3DVector&);
 int main()
 {
-    CTurnState st; CTCTurnSource src; src.m_pState = &st;
-    CThingAICreature c; c.m_source = &src;
-    CBrainOutput o; CTCLook l; C3DVector p = { 1.0f, 2.0f, 3.0f };
-    st.m_kind = 7; if (IsFacingCorrectDirectionForMovementToPos(c, o, l, p)) { std::printf("006d5af0_TEST FAIL\n"); return 1; }
-    st.m_kind = 3; if (!IsFacingCorrectDirectionForMovementToPos(c, o, l, p)) { std::printf("006d5af0_TEST FAIL\n"); return 1; }
-    st.m_kind = 0; if (!IsFacingCorrectDirectionForMovementToPos(c, o, l, p)) { std::printf("006d5af0_TEST FAIL\n"); return 1; }
-    std::printf("006d5af0_TEST PASS\n");
+    g_read = g_did = 0;
+    static long thing[0x80], animation[0x20]; unsigned char* type = (unsigned char*)animation + 0x50; Thing(thing, 0x5a, 0x99); g_animation = animation; const CThingAICreature& c = *(const CThingAICreature*)thing; memset(animation, 7, sizeof animation);
+    #define ASK g_pIsFacingCorrectDirectionForMovementToPos(c, *(const CBrainOutput*)0, *(const CTCLook*)0, *(const C3DVector*)0)
+    CHECK(!ASK); WAS 'a', 0x99); END; *type = 6; CHECK(ASK); WAS 'a', 0x99); END; *type = 8; CHECK(ASK); WAS 'a', 0x99); END; *type = 0; CHECK(ASK); g_read = 1; END;
+    thing[10] = ~thing[10]; *type = 7; CHECK(!ASK); WAS 'a', (long)thing); END; *type = 5; CHECK(ASK); WAS 'a', (long)thing); END; thing[10] = -1; g_pairs[1][0] = 0x5b; g_pairs[2][0] = 0x5c; CHECK(ASK); WAS 'a', 0x13); END; thing[0x12] = (long)(g_pairs + 1); CHECK(ASK); WAS 'a', 0x99); END;
+    if (g_bad) { printf("006d5af0 FAIL\n"); return 1; }
+    printf("006d5af0_TEST PASS\n");
     return 0;
 }

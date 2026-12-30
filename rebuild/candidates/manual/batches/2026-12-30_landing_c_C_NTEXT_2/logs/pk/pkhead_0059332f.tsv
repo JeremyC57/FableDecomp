@@ -1,0 +1,4 @@
+# leaf ?_M_create_node@?$list@VCUnprovenElement_0059332f@@V?$allocator@VCUnprovenElement_0059332f@@@std@@@std@@IAEPAU?$_List_node@VCUnprovenElement_0059332f@@@2@ABVCUnprovenElement_0059332f@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?allocate@?$allocator@U?$_List_node@VCUnprovenElement_0059332f@@@std@@@std@@QAEPAU?$_List_node@VCUnprovenElement_0059332f@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCUnprovenElement_0059332f@@V1@@std@@YAXPAVCUnprovenElement_0059332f@@ABV1@@Z

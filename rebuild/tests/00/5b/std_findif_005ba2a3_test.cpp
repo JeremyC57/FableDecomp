@@ -1,67 +1,46 @@
-// behaviour test for 005ba2a3: STLport random-access __find_if (4x unrolled + 3/2/1 remainder switch) over SKeyedRecord24 (24 bytes)
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-namespace std {
-struct input_iterator_tag {};
-struct forward_iterator_tag : public input_iterator_tag {};
-struct bidirectional_iterator_tag : public forward_iterator_tag {};
-struct random_access_iterator_tag : public bidirectional_iterator_tag {};
-}
-template <class RandomAccessIter, class Predicate>
-RandomAccessIter __fastcall FindIfModel(RandomAccessIter first, RandomAccessIter last, Predicate pred, const std::random_access_iterator_tag&)
+// Behaviour test of 0x005BA2A3, run on the object of the row: the first element whose index fits, for every length up to 11; the end when there is none; nothing behind the end is read as a hit
+#define ROW "005ba2a3"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    int trip_count = (last - first) >> 2;
-    for ( ; trip_count > 0 ; --trip_count) {
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-        if (pred(*first)) return first;
-        ++first;
-    }
-    switch (last - first) {
-    case 3:
-        if (pred(*first)) return first;
-        ++first;
-    case 2:
-        if (pred(*first)) return first;
-        ++first;
-    case 1:
-        if (pred(*first)) return first;
-    case 0:
-    default:
-        return last;
-    }
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-struct SKeyedRecord24 { int Key; int Value[5]; };
-struct CIsRecordKeyEqualTo { int Key; bool operator()(const SKeyedRecord24& record) const { return record.Key == Key; } };
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+namespace NGraphicAppearance { class CMeshInfo; }
+class CEngineTextureMorphSet;
+namespace std { template <class, class> struct pair; }
+class CIsMeshAndMorphInfoWithIndex;
+namespace std { struct random_access_iterator_tag; }
+class CIsMeshAndMorphInfoWithIndex { public: long v; };
+namespace std { template <class A0, class A1> std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> * __fastcall __find_if(std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> * a0, std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> * a1, CIsMeshAndMorphInfoWithIndex a2, std::random_access_iterator_tag const & a3); }
 int main()
 {
-    SKeyedRecord24 items[12];
-    for (int i = 0; i < 12; ++i) {
-        unsigned char* b = (unsigned char*)&items[i];
-        for (unsigned j = 0; j < sizeof(items[i]); ++j) b[j] = 0xEE;
-        items[i].Key = 100 + i;
-    }
-    if (sizeof(SKeyedRecord24) != 24) { std::printf("005ba2a3_TEST FAIL\n"); return 1; }
-    std::random_access_iterator_tag tag;
-    int bad = 0;
-    for (int n = 0; n <= 12; ++n) {
-        for (int k = 0; k < 13; ++k) {
-            CIsRecordKeyEqualTo p; p.Key = 100 + k;
-            SKeyedRecord24* r = FindIfModel(items, items + n, p, tag);
-            SKeyedRecord24* want = (k < n) ? items + k : items + n;
-            if (r != want) ++bad;
-        }
-    }
-    items[5].Key = 102;   /* duplicate key: the first match wins */
-    { CIsRecordKeyEqualTo p; p.Key = 102; if (FindIfModel(items, items + 12, p, tag) != items + 2) ++bad; }
-    { CIsRecordKeyEqualTo p; p.Key = -1; if (FindIfModel(items, items + 12, p, tag) != items + 12) ++bad; }
-    if (bad) { std::printf("005ba2a3_TEST FAIL\n"); return 1; }
-    std::printf("005ba2a3_TEST PASS\n");
+    g_read = g_did = 0;
+    typedef std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> E; long v[12][6]; int i, len; for (i = 0; i < 12; ++i) for (int k = 0; k < 6; ++k) v[i][k] = k ? 7 : 100 + i; const std::random_access_iterator_tag& tag = *(std::random_access_iterator_tag*)0; CIsMeshAndMorphInfoWithIndex p;
+    for (len = 0; len < 12; ++len) for (i = 0; i < 12; ++i) { p.v = 100 + i; CHECK(((void*)std::__find_if<E*, CIsMeshAndMorphInfoWithIndex>((E*)v, (E*)(v + len), p, tag) == v + (i < len ? i : len))); }
+    p.v = 7; CHECK(((void*)std::__find_if<E*, CIsMeshAndMorphInfoWithIndex>((E*)v, (E*)(v + 11), p, tag) == v + 11)); v[9][0] = 104; p.v = 104; CHECK(((void*)std::__find_if<E*, CIsMeshAndMorphInfoWithIndex>((E*)v, (E*)(v + 11), p, tag) == v + 4));
+    if (g_bad) { printf("005ba2a3 FAIL\n"); return 1; }
+    printf("005ba2a3_TEST PASS\n");
     return 0;
 }

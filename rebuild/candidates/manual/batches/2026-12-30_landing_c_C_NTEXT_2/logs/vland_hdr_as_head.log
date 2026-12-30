@@ -1,0 +1,132 @@
+addr       parity           behav  name
+004d2a14   RELOCATION_MATCH PASS   Alloc
+00572636   RELOCATION_MATCH PASS   ProcessExperienceAction
+005bccf1   MATCH            PASS   DeselectAll
+005bf24a   RELOCATION_MATCH PASS   RemoveSelectedItem
+005d8e20   RELOCATION_MATCH PASS   RemoveFromInventory
+005fc840   RELOCATION_MATCH PASS   TeleportHeroToRegionTeleporter
+00646d90   MATCH            PASS   GetCurrentType
+00669390   MATCH            PASS   ClearPrimitives
+0068b7c0   RELOCATION_MATCH PASS   ProcessInput
+006b1580   WARN RELOC_NAME: ?GetSoundThemeAtBlock@CWorldMap@@QBEKABVC2DCoordI@@@Z -> 0063a6e0 labelled 'CWorldMap::GetSoundAtBlock'
+006b1580   RELOCATION_MATCH PASS   GetBlockValue
+006b6180   RELOCATION_MATCH PASS   operator=
+006e5690   RELOCATION_MATCH PASS   OnCleanup
+00708540   RELOCATION_MATCH PASS   CModifierEntry const *>
+00720c00   RELOCATION_MATCH PASS   CTextureLayer>>
+0073d250   MATCH            PASS   UpperBound
+0079d2d0   RELOCATION_MATCH PASS   FinalCleanup
+007f8e20   RELOCATION_MATCH PASS   FrameUpdate
+00895a10   RELOCATION_MATCH PASS   GetBestFishWeight
+008ed830   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 19
+  004d2a14 RELOCATION_MATCH CTCSimpleAppearanceMorph::?Alloc@CTCSimpleAppearanceMorph@@SIPAVCTCBase@@AAVCThing@@@Z
+  00572636 RELOCATION_MATCH CTCInventoryExperience::?ProcessExperienceAction@CTCInventoryExperience@@QAEXXZ
+  005bccf1 MATCH NInventory::CTCInventoryBase::?DeselectAll@CTCInventoryBase@NInventory@@IAEXXZ
+  005bf24a RELOCATION_MATCH NInventory::CCategory::?RemoveSelectedItem@CCategory@NInventory@@QAEXXZ
+  005d8e20 RELOCATION_MATCH CTCInventoryItem::?RemoveFromInventory@CTCInventoryItem@@QAEXXZ
+  005fc840 RELOCATION_MATCH CTCInventoryMap::?TeleportHeroToRegionTeleporter@CTCInventoryMap@@QBEXJ@Z
+  00646d90 MATCH NPlayerGui::CMultiStatBar::?GetCurrentType@CMultiStatBar@NPlayerGui@@QBE?AW4EStatUpdateType@@XZ
+  00669390 MATCH CTCEmoteIcon::?ClearPrimitives@CTCEmoteIcon@@QAEXXZ
+  0068b7c0 RELOCATION_MATCH CInputProcessInventoryTradeScreen::?ProcessInput@CInputProcessInventoryTradeScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  006b1580 RELOCATION_MATCH CAtmosProcess::CMyAtmosMap::?GetBlockValue@CMyAtmosMap@CAtmosProcess@@UAEJABVC2DCoordI@@@Z
+  006b6180 RELOCATION_MATCH CIDrawEnvironmentParams::CThemeChannel::??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z
+  006e5690 RELOCATION_MATCH CScriptConversation::?OnCleanup@CScriptConversation@@QAEX_N@Z
+  00708540 RELOCATION_MATCH std::vector<CTCHeroAttachableAppearanceModifiers::CModifierEntry,std::allocator<CTCHeroAttachableAppearanceModifiers::CModifierEntry>>::??$_M_allocate_and_copy@PBVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@IPBV23@0@Z
+  00720c00 RELOCATION_MATCH std::??$__unguarded_partition@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
+  0073d250 MATCH CVectorMap<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo,CKeyPairCompareLess<unsigned long,CTCCreatureModeManager::CRegisteredModeInfo> >::?UpperBound@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEPBU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@std@@ABK@Z
+  0079d2d0 RELOCATION_MATCH CTCBulletTime::?FinalCleanup@CTCBulletTime@@AAEXXZ
+  007f8e20 RELOCATION_MATCH CTCAnimatingObject::?FrameUpdate@CTCAnimatingObject@@UAEXXZ
+  00895a10 RELOCATION_MATCH CGameScriptInterface::?GetBestFishWeight@CGameScriptInterface@@UBEMABVCCharString@@@Z
+  008ed830 RELOCATION_MATCH CCreatureAction_Die::?FinishAction@CCreatureAction_Die@@UAEXXZ
+addr       parity           behav  name
+0056e59b   RELOCATION_MATCH PASS   SetInventorySelectionState
+00581cfd   RELOCATION_MATCH PASS   GetContextSensitiveItemGraphicIndex
+005bcf61   MATCH            PASS   GetNextOccupiedSlot
+005cc862   RELOCATION_MATCH PASS   GetFatnessAsString
+005ee365   RELOCATION_MATCH PASS   GetSpecialAbilityPDefSetToButton
+00612980   RELOCATION_MATCH PASS   CUIMiniMapMarker
+00646da7   MATCH            PASS   GetCurrentChange
+00686aa0   MATCH            PASS   Serialise
+00691130   RELOCATION_MATCH PASS   ProcessInput
+006b15c0   RELOCATION_MATCH PASS   GetBlockHeight
+006c91e0   RELOCATION_MATCH PASS   push_back
+006eb9f0   RELOCATION_MATCH PASS   HasSequenceAgainstAttacked
+0070d030   RELOCATION_MATCH PASS   Update
+00721740   RELOCATION_MATCH PASS   push_back
+00747660   RELOCATION_MATCH PASS   GetVisibilityMultiplier
+007cc4d0   RELOCATION_MATCH PASS   Init
+00845850   RELOCATION_MATCH PASS   FinishAction
+0089b330   RELOCATION_MATCH PASS   IsHeroNaked
+0094c900   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CTCRegionFollower (engine/CTCRegionFollower.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0094c900   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0094c900   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 19
+  0056e59b RELOCATION_MATCH CTCInventoryExperience::?SetInventorySelectionState@CTCInventoryExperience@@UAEXW4EInventorySelectionState@CTCInventoryBase@NInventory@@@Z
+  00581cfd RELOCATION_MATCH CTCInventory::?GetContextSensitiveItemGraphicIndex@CTCInventory@@QBEJJ@Z
+  005bcf61 MATCH NInventory::CCategory::?GetNextOccupiedSlot@CCategory@NInventory@@ABEJJ@Z
+  005cc862 RELOCATION_MATCH CTCInventoryStats::?GetFatnessAsString@CTCInventoryStats@@QAE?AVCWideString@@M@Z
+  005ee365 RELOCATION_MATCH CTCInventoryAbilities::?GetSpecialAbilityPDefSetToButton@CTCInventoryAbilities@@QBE?AV?$CDefPointer@$$CBVCHeroAbilityDef@@@@J@Z
+  00612980 RELOCATION_MATCH CTCInventoryMap::CUIMiniMapMarker::??0CUIMiniMapMarker@CTCInventoryMap@@QAE@ABV01@@Z
+  00646da7 MATCH NPlayerGui::CMultiStatBar::?GetCurrentChange@CMultiStatBar@NPlayerGui@@QBEJXZ
+  00686aa0 MATCH CTCBase::?Serialise@CTCBase@@QAEXAAVCPersistContext@@_N@Z
+  00691130 RELOCATION_MATCH CInputProcessQuestCompletionUI::?ProcessInput@CInputProcessQuestCompletionUI@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  006b15c0 RELOCATION_MATCH CAtmosProcess::CMyAtmosMap::?GetBlockHeight@CMyAtmosMap@CAtmosProcess@@UAEMABVC2DCoordI@@@Z
+  006c91e0 RELOCATION_MATCH std::list<CWitnessesSearchingDeed,std::allocator<CWitnessesSearchingDeed>>::?push_back@?$list@VCWitnessesSearchingDeed@@V?$allocator@VCWitnessesSearchingDeed@@@std@@@std@@QAEXABVCWitnessesSearchingDeed@@@Z
+  006eb9f0 RELOCATION_MATCH CCombatManager::?HasSequenceAgainstAttacked@CCombatManager@@QAE_NABVCThingCreatureBase@@@Z
+  0070d030 RELOCATION_MATCH CAnimSet::?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+  00721740 RELOCATION_MATCH std::vector::?push_back@?$vector@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$allocator@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@2@@std@@QAEXABU?$pair@JVCTextureLayer@CTCHeroMorph@@@2@@Z
+  00747660 RELOCATION_MATCH CTCStealth::?GetVisibilityMultiplier@CTCStealth@@QBEMXZ
+  007cc4d0 RELOCATION_MATCH CTCMultiArrow::?Init@CTCMultiArrow@@QAEXXZ
+  00845850 RELOCATION_MATCH CCreatureAction_ShowTrophy::?FinishAction@CCreatureAction_ShowTrophy@@UAEXXZ
+  0089b330 RELOCATION_MATCH CGameScriptInterface::?IsHeroNaked@CGameScriptInterface@@UBE_NXZ
+  0094c900 RELOCATION_MATCH CAIStateGroup_GameMaster::?IsRunnable@CAIStateGroup_GameMaster@@MAE_NXZ
+addr       parity           behav  name
+0056e674   RELOCATION_MATCH PASS   GetHeroTrainableAbilityType
+00581d4e   MATCH            PASS   GetContextSensitiveItemButtonIndex
+005bdac5   RELOCATION_MATCH PASS   GetCategoryName
+005cc9ad   RELOCATION_MATCH PASS   GetCreatureGroupAsString
+005fbd20   RELOCATION_MATCH PASS   TeleportHeroToTeleporter
+00619b40   RELOCATION_MATCH PASS   _M_insert
+00655145   RELOCATION_MATCH PASS   CIntelligentPointer
+0068b2e0   RELOCATION_MATCH PASS   ProcessInput
+006aeb60   RELOCATION_MATCH PASS   IsRegionFollower
+006b5fb0   MATCH            PASS   CThemeChannel
+006d5af0   RELOCATION_MATCH PASS   IsFacingCorrectDirectionForMovementToPos
+006eda80   RELOCATION_MATCH PASS   RegisterAttackingCombatant
+0071fdf0   RELOCATION_MATCH PASS   CTextureLayer>>
+00738f90   RELOCATION_MATCH PASS   IsAppropriateEntryExisting<CIsCombatAnimAppropriateFollowingCombo>
+0077d190   RELOCATION_MATCH PASS   UpdateAnimation
+007e62d0   RELOCATION_MATCH PASS   Quit
+00857b70   RELOCATION_MATCH PASS   ProcessPlayerControl
+008ba970   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 18
+  0056e674 RELOCATION_MATCH CTCInventoryExperience::?GetHeroTrainableAbilityType@CTCInventoryExperience@@QAE?AW4EHeroAbility@@J@Z
+  00581d4e MATCH CTCInventory::?GetContextSensitiveItemButtonIndex@CTCInventory@@QBEJJ@Z
+  005bdac5 RELOCATION_MATCH NInventory::CCategory::?GetCategoryName@CCategory@NInventory@@QBE?AVCWideString@@XZ
+  005cc9ad RELOCATION_MATCH CTCInventoryStats::?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z
+  005fbd20 RELOCATION_MATCH CTCInventoryMap::?TeleportHeroToTeleporter@CTCInventoryMap@@QBEXAAVCThing@@@Z
+  00619b40 RELOCATION_MATCH std::_Rb_tree<long,std::pair<long const,CRegion>,std::_Select1st<std::pair<long const,CRegion>>,std::less<long>,std::allocator<std::pair<long const,CRegion>>>::?_M_insert@?$_Rb_tree@JU?$pair@$$CBJVCRegion@@@std@@U?$_Select1st@U?$pair@$$CBJVCRegion@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCRegion@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCRegion@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCRegion@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJVCRegion@@@2@0@Z
+  00655145 RELOCATION_MATCH CIntelligentPointer<const CThingPhysical>::??0?$CIntelligentPointer@$$CBVCThingPhysical@@@@QAE@PBVCThingPhysical@@@Z
+  0068b2e0 RELOCATION_MATCH CInputProcessInventoryExperienceScreen::?ProcessInput@CInputProcessInventoryExperienceScreen@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  006aeb60 RELOCATION_MATCH CTCRegionFollower::?IsRegionFollower@CTCRegionFollower@@QBE_NPBVCThing@@@Z
+  006b5fb0 MATCH CIDrawEnvironmentParams::CThemeChannel::??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ
+  006d5af0 RELOCATION_MATCH _global::?IsFacingCorrectDirectionForMovementToPos@?A0xf643d1dd@@YI_NABVCThingAICreature@@ABVCBrainOutput@@ABVCTCLook@@ABVC3DVector@@@Z
+  006eda80 RELOCATION_MATCH CCombatManager::?RegisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@0_N@Z
+  0071fdf0 RELOCATION_MATCH std::??$swap@U?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@@std@@YIXAAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0@Z
+  00738f90 RELOCATION_MATCH CAnimationSet::??$IsAppropriateEntryExisting@VCIsCombatAnimAppropriateFollowingCombo@@@CAnimationSet@@QBE_NABVCIsCombatAnimAppropriateFollowingCombo@@@Z
+  0077d190 RELOCATION_MATCH CTCCreatureHive::?UpdateAnimation@CTCCreatureHive@@AAEXXZ
+  007e62d0 RELOCATION_MATCH CTCOracleMinigame::?Quit@CTCOracleMinigame@@QAEXXZ
+  00857b70 RELOCATION_MATCH CCombatActionBase::?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
+  008ba970 RELOCATION_MATCH CCreatureAction_CastWillHarvestSoulSpell::?PerformAction@CCreatureAction_CastWillHarvestSoulSpell@@UAEXXZ

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	19	20	DIFF
+value	0	0	same
+bytes	507295bddef63eb854baf28e18699c7157b802f0	40696eeb48eb76d0abd757c99f2a49a32cf5e2fe	DIFF
+relocs	1	1	DIFF
+  reloc	+b	type 20	_floor
+DIFFERENT

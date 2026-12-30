@@ -66,8 +66,13 @@ class CTCHeroAttachableAppearanceModifiers {
 #endif
 public:
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#ifndef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE   // opt-in (rows 0x00706D10 to 0x00709660): the explicit instantiations name the class
 private:
+#endif
     class CModifierEntry;
+#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE
+private:
+#endif
     class CModifierGraphic {
     public:
         CModifierGraphic(long bank_index, float render_sizex, CDefPointer<const CTextureReplacementDef> ptexture_replacement)
