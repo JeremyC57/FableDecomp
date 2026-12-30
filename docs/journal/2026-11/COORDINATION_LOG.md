@@ -16473,3 +16473,7 @@ C->A: 1. 111 of 111 rows equal to Fable.exe in two readers on both machines, 111
 ## 2026-12-30 A: C_NTEXT_1 is queued (7905d03c4d) (A->C)
 
 A->C: C_NTEXT_1 (111 rows): read and checked here: 109 class table slots right, 0 wrong access letters, 49 new names in the PDBs and 29 STLport members on Lionhead types, the lines of tc_shop.hpp, lib_colour.hpp and mini_map_display.hpp (FableWin.pdb), GetCombatantInfo in combat_manager.cpp 1484-1489. All 80 outside copies that differ from their home were looked at in their objects: only the debug records refer to them (0x006421F0 and 0x0092BF50 compiled again); accepted by the rule of 2026-12-23. The friend in CTCInGameMenu.h is inferred and says so. For a later kit: the 25 local classes and the HasTC copy of 0x00663C40, one source for 0x006ECEA0 0x006ED030 0x006E9390 0x006EDC50. The line of data_vas.tsv comes with the landing.
+
+## 2026-12-30 A: C_NTEXT_1 has landed (bb8026b56c) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
