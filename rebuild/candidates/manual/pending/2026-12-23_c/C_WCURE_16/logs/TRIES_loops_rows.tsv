@@ -1,0 +1,177 @@
+row	form	bytes of Main	equal to Fable.exe	copies that differ
+00e6ea30	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1549	yes	00cdf160
+00e6ea30	predicate named, retail loop, no inline_depth region	1549	yes	00cdf160
+00e6ea30	retail loop, regions as in the kit	1549	yes	00cdf160
+00e6fc40	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1672	no	006e7b80 006e7bd0
+00e6fc40	predicate named, retail loop, no inline_depth region	1672	no	006e7b80 006e7bd0
+00e6fc40	retail loop, regions as in the kit	1664	no	006e7b80 006e7bd0
+00e6fc40	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1688	no	006e7bd0 007e7520 00cdf160
+00e70460	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1665	no	-
+00e70460	predicate named, retail loop, no inline_depth region	1665	no	-
+00e70460	retail loop, regions as in the kit	1665	yes	-
+00e70460	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1634	no	007e7520 00cdf160
+00e70bc0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1966	no	-
+00e70bc0	predicate named, retail loop, no inline_depth region	1966	no	-
+00e70bc0	retail loop, regions as in the kit	1970	yes	-
+00e70bc0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2049	no	006e7bd0 007e7520 00cdf160
+00e740c0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2804	no	-
+00e740c0	predicate named, retail loop, no inline_depth region	2804	no	-
+00e740c0	retail loop, regions as in the kit	2812	yes	-
+00e740c0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2767	no	006e7bd0 007e7520 00cdf160
+00e7bb30	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	232	no	-
+00e7bb30	predicate named, retail loop, no inline_depth region	232	no	-
+00e7bb30	retail loop, regions as in the kit	233	no	-
+00e7bb30	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	176	no	007e74d0 007e7520 00cdf160
+00e8bef0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2938	no	-
+00e8bef0	predicate named, retail loop, no inline_depth region	2938	no	-
+00e8bef0	retail loop, regions as in the kit	2922	yes	-
+00e8bef0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	3006	no	006e7bd0 007e7520 00cdf160
+00e95e80	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	153	no	-
+00e95e80	predicate named, retail loop, no inline_depth region	153	no	-
+00e95e80	retail loop, regions as in the kit	141	no	-
+00e95e80	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	141	no	00cdf160
+00e998f0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2023	no	-
+00e998f0	predicate named, retail loop, no inline_depth region	2023	no	-
+00e998f0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2053	no	007e7520 00cdf160
+00ea0090	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2392	no	-
+00ea0090	predicate named, retail loop, no inline_depth region	2392	no	-
+00ea0090	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2622	no	006e7bd0 007e7520 00cdf160
+00ea0b10	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1024	no	-
+00ea0b10	predicate named, retail loop, no inline_depth region	1024	no	-
+00ea0b10	retail loop, regions as in the kit	1008	no	-
+00ea0b10	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1077	no	007e7520 00cdf160
+00ea8f40	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	7895	no	006e7b80 006e7bd0
+00ea8f40	predicate named, retail loop, no inline_depth region	7895	no	006e7b80 006e7bd0
+00ea8f40	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	8068	no	006e7bd0 007e7520 00cdf160
+00eaafe0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2639	no	006e7b80 006e7bd0
+00eaafe0	predicate named, retail loop, no inline_depth region	2639	no	006e7b80 006e7bd0
+00eaafe0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2698	no	006e7bd0 007e7520 00cdf160
+00eabb30	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2452	no	006e7b80 006e7bd0
+00eabb30	predicate named, retail loop, no inline_depth region	2452	no	006e7b80 006e7bd0
+00eabb30	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2506	no	006e7bd0 007e7520 00cdf160
+00eac5b0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2089	no	006e7b80 006e7bd0
+00eac5b0	predicate named, retail loop, no inline_depth region	2089	no	006e7b80 006e7bd0
+00eac5b0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2171	no	006e7bd0 007e7520 00cdf160
+00eacf00	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2089	no	006e7b80 006e7bd0
+00eacf00	predicate named, retail loop, no inline_depth region	2089	no	006e7b80 006e7bd0
+00eacf00	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2171	no	006e7bd0 007e7520 00cdf160
+00eadbb0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2452	no	006e7b80 006e7bd0
+00eadbb0	predicate named, retail loop, no inline_depth region	2452	no	006e7b80 006e7bd0
+00eadbb0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2631	no	006e7bd0 007e7520 00cdf160
+00eb7b00	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	3318	no	-
+00eb7b00	predicate named, retail loop, no inline_depth region	3318	no	-
+00eb7b00	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	3410	no	007e7520 00cdf160
+00eb8900	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	3060	no	006e7b80 006e7bd0
+00eb8900	predicate named, retail loop, no inline_depth region	3060	no	006e7b80 006e7bd0
+00eb8900	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	3227	no	006e7bd0 00cdf160
+00ebe620	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1480	no	-
+00ebe620	predicate named, retail loop, no inline_depth region	1480	no	-
+00ebe620	retail loop, regions as in the kit	1480	no	-
+00ebe620	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1615	no	006e7bd0 007e7520 00cdf160
+00ebfd10	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	3030	no	-
+00ebfd10	predicate named, retail loop, no inline_depth region	3030	no	-
+00ebfd10	retail loop, regions as in the kit	3046	yes	-
+00ebfd10	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	3131	no	007e7520 00cdf160
+00ec0ba0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1105	no	-
+00ec0ba0	predicate named, retail loop, no inline_depth region	1105	no	-
+00ec0ba0	retail loop, regions as in the kit	1130	no	-
+00ec0ba0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1164	no	007e7520 00cdf160
+00ec1ef0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	854	no	-
+00ec1ef0	predicate named, retail loop, no inline_depth region	854	no	-
+00ec1ef0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	842	no	007e7520 00cdf160
+00ec42f0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	412	no	-
+00ec42f0	predicate named, retail loop, no inline_depth region	412	no	-
+00ec42f0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	412	yes	00cdf160
+00ec4a00	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1692	no	00415dd0 007e70e0 00cd3699
+00ec5de0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2507	no	-
+00ec5de0	predicate named, retail loop, no inline_depth region	2507	no	-
+00ec5de0	retail loop, regions as in the kit	2499	yes	-
+00ec5de0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2515	no	007e7520 00cdf160
+00ec68a0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	5946	no	-
+00ec68a0	predicate named, retail loop, no inline_depth region	5946	no	-
+00ec68a0	retail loop, regions as in the kit	5962	yes	-
+00ec68a0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	6819	no	006e7bd0 007e7520 00cdf160
+00ec8300	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	6472	no	00415dd0 00f35b40
+00ec8300	predicate named, retail loop, no inline_depth region	6472	no	00415dd0 00f35b40
+00ec8300	retail loop, regions as in the kit	6394	yes	-
+00ec8300	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	6251	no	00cdf160
+00ec9d30	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	4720	no	-
+00ec9d30	predicate named, retail loop, no inline_depth region	4720	no	-
+00ec9d30	retail loop, regions as in the kit	4708	yes	-
+00ec9d30	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	4863	no	006e7bd0 007e7520 00cdf160
+00ecb0e0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2963	no	-
+00ecb0e0	predicate named, retail loop, no inline_depth region	2963	no	-
+00ecb0e0	retail loop, regions as in the kit	2963	yes	-
+00ecb0e0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	3435	no	006e7bd0 007e7520 00cdf160
+00ecd530	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	152	no	-
+00ecd530	predicate named, retail loop, no inline_depth region	152	no	-
+00ecd530	retail loop, regions as in the kit	145	yes	-
+00ecd530	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	145	yes	00cdf160
+00ecd9e0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	2679	no	-
+00ecd9e0	predicate named, retail loop, no inline_depth region	2679	no	-
+00ecd9e0	retail loop, regions as in the kit	2679	yes	-
+00ecd9e0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	2766	no	006e7bd0 00cdf160
+00ece7f0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	4086	no	006e7b80 006e7bd0
+00ece7f0	predicate named, retail loop, no inline_depth region	4086	no	006e7b80 006e7bd0
+00ece7f0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	4077	no	006e7bd0 00cdf160
+00ee06b0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	306	no	-
+00ee06b0	predicate named, retail loop, no inline_depth region	306	no	-
+00ee06b0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	298	yes	00cdf160
+00ee0a20	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	288	no	-
+00ee0a20	predicate named, retail loop, no inline_depth region	288	no	-
+00ee0a20	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	307	yes	00cdf160
+00ee3b20	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	952	no	-
+00ee3b20	predicate named, retail loop, no inline_depth region	952	no	-
+00ee3b20	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	952	yes	00cdf160
+00ee3ee0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	232	no	-
+00ee3ee0	predicate named, retail loop, no inline_depth region	232	no	-
+00ee3ee0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	224	yes	00cdf160
+00ee3fc0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	232	no	-
+00ee3fc0	predicate named, retail loop, no inline_depth region	232	no	-
+00ee3fc0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	219	yes	00cdf160
+00eed8b0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	403	no	-
+00eed8b0	predicate named, retail loop, no inline_depth region	403	no	-
+00eed8b0	retail loop, regions as in the kit	391	yes	-
+00eed8b0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	391	yes	00cdf160
+00ef12f0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	693	no	-
+00ef12f0	predicate named, retail loop, no inline_depth region	693	no	-
+00ef12f0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	693	yes	00cdf160
+00ef1690	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1253	no	-
+00ef1690	predicate named, retail loop, no inline_depth region	1253	no	-
+00ef1690	retail loop, regions as in the kit	1237	yes	-
+00ef1690	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	1237	yes	00cdf160
+00ef1e10	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	384	no	-
+00ef1e10	predicate named, retail loop, no inline_depth region	384	no	-
+00ef1e10	retail loop, regions as in the kit	384	yes	-
+00ef1e10	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	384	yes	00cdf160
+00ef2290	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	399	no	-
+00ef2290	predicate named, retail loop, no inline_depth region	399	no	-
+00ef2290	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	394	yes	00cdf160
+00ef25e0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	568	no	-
+00ef25e0	predicate named, retail loop, no inline_depth region	568	no	-
+00ef25e0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	568	yes	00cdf160
+00ef2ba0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	882	no	-
+00ef2ba0	predicate named, retail loop, no inline_depth region	882	no	-
+00ef2ba0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	882	yes	00cdf160
+00ef3200	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	443	no	-
+00ef3200	predicate named, retail loop, no inline_depth region	443	no	-
+00ef3200	retail loop, regions as in the kit	443	yes	-
+00ef3200	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	443	yes	00cdf160
+00ef34a0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	454	no	-
+00ef34a0	predicate named, retail loop, no inline_depth region	454	no	-
+00ef34a0	retail loop, regions as in the kit	441	yes	-
+00ef34a0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	458	no	007e7520 00cdf160
+00ef3840	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	372	no	-
+00ef3840	predicate named, retail loop, no inline_depth region	372	no	-
+00ef3840	retail loop, regions as in the kit	372	yes	-
+00ef3840	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	372	yes	00cdf160
+00ef3aa0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	444	no	-
+00ef3aa0	predicate named, retail loop, no inline_depth region	444	no	-
+00ef3aa0	retail loop, regions as in the kit	444	yes	-
+00ef3aa0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	461	no	007e7520 00cdf160
+00ef45b0	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	534	no	-
+00ef45b0	predicate named, retail loop, no inline_depth region	534	no	-
+00ef45b0	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	535	no	007e7520 00cdf160
+00ef4b40	predicate as a temporary, retail loop where the row has an endless loop, no inline_depth region	1251	no	00ef7ab0
+00ef4b40	retail loop, regions as in the kit	1251	no	00ef7ab0
+00eae820	retail loop, regions as in the kit, helpers that only use the predicate or a handle left out	103	yes	004ab170
