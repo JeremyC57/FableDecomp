@@ -1,0 +1,5 @@
+??C?$CIVCountedPointer@VCSharedData@C3DAnimationBlendState@@@@QBEPAVCSharedData@C3DAnimationBlendState@@XZ
+??D?$CIVCountedPointer@VC3DAnimationStateBase@@@@QBEAAVC3DAnimationStateBase@@XZ
+?GetAnimationIndex@C3DAnimationState@@QBEKXZ
+?PeekBaseAnimation@C3DAnimationBlendState@@QBEABVC3DAnimationStateBase@@XZ
+?PeekMeshBank@C3DAnimationManager@@QBEPBVCMeshDataBank@@XZ

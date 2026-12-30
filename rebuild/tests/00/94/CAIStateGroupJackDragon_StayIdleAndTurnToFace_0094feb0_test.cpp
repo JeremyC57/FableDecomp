@@ -1,223 +1,59 @@
-// CAIStateGroup_JackDragon::StayIdleAndTurnToFace(float,const C3DVector&) -- interpolate facing while idling until the duration expires or the enemy becomes invalid.
-// Retail0094feb0 length311. Shared JackDragon/Base/Brain headers; narrow thing view exposes retail physics60 and dead91.
-#include "fable_compiler.h"
-#ifdef _MSC_VER
-#include "engine/CAIStateGroup_JackDragon.h"
-#include "engine/CAIStateGroupBase.h"
-#include "engine/CAIBrain.h"
-#else
-class CAIBrain{ public:char prefix[24];void* Creature;};
-class CAIStateGroupBase{ public:void* vtable;CAIBrain* PBrain;char state[12];};
-struct CAIStateGroup_JackDragon:CAIStateGroupBase{void* PEnemy[2];};
-#define __forceinline inline
-#endif
-class C3DVector{ public:float X,Y,Z;C3DVector(){}C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}};
-class CRightHandedSet{ public:C3DVector Up,Forward;CRightHandedSet(const C3DVector& direction){Forward=direction;Up=C3DVector(0,0,1);}CRightHandedSet Interpolate(const CRightHandedSet&,float)const;}; //00a23190
-struct CDragonPhysics {
-virtual ~CDragonPhysics();
-virtual void slot1();
-virtual void slot2();
-virtual void slot3();
-virtual void slot4();
-virtual void slot5();
-virtual void slot6();
-virtual void slot7();
-virtual void slot8();
-virtual void slot9();
-virtual void slot10();
-virtual void slot11();
-virtual void slot12();
-virtual void slot13();
-virtual void slot14();
-virtual void slot15();
-virtual void slot16();
-virtual void slot17();
-virtual void slot18();
-virtual void slot19();
-virtual void slot20();
-virtual void slot21();
-virtual void slot22();
-virtual void slot23();
-virtual void slot24();
-virtual void slot25();
-virtual void slot26();
-virtual void slot27();
-virtual void slot28();
-virtual void slot29();
-virtual void slot30();
-virtual void slot31();
-virtual void slot32();
-virtual void slot33();
-virtual void slot34();
-virtual void slot35();
-virtual void slot36();
-virtual void slot37();
-virtual void slot38();
-virtual void slot39();
-virtual void slot40();
-virtual void slot41();
-virtual void slot42();
-virtual void slot43();
-virtual void slot44();
-virtual void slot45();
-virtual void slot46();
-virtual void slot47();
-virtual void slot48();
-virtual void slot49();
-virtual void slot50();
-virtual void slot51();
-virtual void slot52();
-virtual void slot53();
-virtual void slot54();
-virtual void slot55();
-virtual void slot56();
-virtual void slot57();
-virtual void slot58();
-virtual void slot59();
-virtual void slot60();
-virtual void slot61();
-virtual void slot62();
-virtual void slot63();
-virtual void slot64();
-virtual void slot65();
-virtual void slot66();
-virtual void slot67();
-virtual void slot68();
-virtual void slot69();
-virtual void slot70();
-virtual void slot71();
-virtual const CRightHandedSet& GetFacing()const; //slot72,00724bd0
-virtual void slot73();virtual void slot74();virtual void SetFacingAnglesFromRHSet(const CRightHandedSet&); //slot75,007239c0
-};
-struct CDragonThing{char prefix[0x60];CDragonPhysics* Physics;char beforeDead[0x2d];unsigned char dead;};
-struct CDragonPointer{CDragonThing* GetPItem()const;}; //00a01b50
-extern long FramesPerSecond; //01375550
-struct CDragonWorld{static long GetWorldFrame();}; //0049d870
-struct DragonMethods:CAIStateGroup_JackDragon{
-CDragonWorld* GetPWorld();void Terminate();bool IsStopping();long AIAction_DoNothing(); //008fcfc0,008fcf40,008fd010,0097e200
-FABLE_FORCEINLINE CDragonThing* Creature(){return (CDragonThing*)((CAIStateGroupBase*)this)->PBrain->Creature;}
-FABLE_FORCEINLINE CDragonPointer& Enemy(){return *(CDragonPointer*)PEnemy;}
-void StayIdleAndTurnToFace(float,const C3DVector&);
-};
-void DragonMethods::StayIdleAndTurnToFace(float duration,const C3DVector& facing){
-long start=GetPWorld()->GetWorldFrame();
-CRightHandedSet orientation(facing);
-do{
-AIAction_DoNothing();
-orientation=Creature()->Physics->GetFacing().Interpolate(orientation,0.1f);
-Creature()->Physics->SetFacingAnglesFromRHSet(orientation);
-if(!Enemy().GetPItem()||(Enemy().GetPItem()->dead&1)||IsStopping()){Terminate();return;}
-}while((float)(GetPWorld()->GetWorldFrame()-start)/FramesPerSecond<duration);
+// Behaviour test of 0x0094FEB0, run on the object of the row: every round the creature waits and turns a tenth of the way, until the time is over; without a living enemy, or when it has to stop, the group ends
+#define ROW "0094feb0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-#include <cstdio>
-static int errors,scenario,idles,getters,interpolations,setters,stops,terminates,worlds,frames;
-static CDragonThing owner,enemy;
-static CDragonThing* target;
-static DragonMethods* expectedGroup;
-static C3DVector initial(2,3,4);
-static CRightHandedSet physicsFacing(initial),expectedInput(initial);
-static CDragonWorld world;
-long FramesPerSecond=10;
-static bool Equal(const CRightHandedSet& a,const CRightHandedSet& b){return a.Up.X==b.Up.X&&a.Up.Y==b.Up.Y&&a.Up.Z==b.Up.Z&&a.Forward.X==b.Forward.X&&a.Forward.Y==b.Forward.Y&&a.Forward.Z==b.Forward.Z;}
-CDragonPhysics::~CDragonPhysics(){}
-void CDragonPhysics::slot1(){}
-void CDragonPhysics::slot2(){}
-void CDragonPhysics::slot3(){}
-void CDragonPhysics::slot4(){}
-void CDragonPhysics::slot5(){}
-void CDragonPhysics::slot6(){}
-void CDragonPhysics::slot7(){}
-void CDragonPhysics::slot8(){}
-void CDragonPhysics::slot9(){}
-void CDragonPhysics::slot10(){}
-void CDragonPhysics::slot11(){}
-void CDragonPhysics::slot12(){}
-void CDragonPhysics::slot13(){}
-void CDragonPhysics::slot14(){}
-void CDragonPhysics::slot15(){}
-void CDragonPhysics::slot16(){}
-void CDragonPhysics::slot17(){}
-void CDragonPhysics::slot18(){}
-void CDragonPhysics::slot19(){}
-void CDragonPhysics::slot20(){}
-void CDragonPhysics::slot21(){}
-void CDragonPhysics::slot22(){}
-void CDragonPhysics::slot23(){}
-void CDragonPhysics::slot24(){}
-void CDragonPhysics::slot25(){}
-void CDragonPhysics::slot26(){}
-void CDragonPhysics::slot27(){}
-void CDragonPhysics::slot28(){}
-void CDragonPhysics::slot29(){}
-void CDragonPhysics::slot30(){}
-void CDragonPhysics::slot31(){}
-void CDragonPhysics::slot32(){}
-void CDragonPhysics::slot33(){}
-void CDragonPhysics::slot34(){}
-void CDragonPhysics::slot35(){}
-void CDragonPhysics::slot36(){}
-void CDragonPhysics::slot37(){}
-void CDragonPhysics::slot38(){}
-void CDragonPhysics::slot39(){}
-void CDragonPhysics::slot40(){}
-void CDragonPhysics::slot41(){}
-void CDragonPhysics::slot42(){}
-void CDragonPhysics::slot43(){}
-void CDragonPhysics::slot44(){}
-void CDragonPhysics::slot45(){}
-void CDragonPhysics::slot46(){}
-void CDragonPhysics::slot47(){}
-void CDragonPhysics::slot48(){}
-void CDragonPhysics::slot49(){}
-void CDragonPhysics::slot50(){}
-void CDragonPhysics::slot51(){}
-void CDragonPhysics::slot52(){}
-void CDragonPhysics::slot53(){}
-void CDragonPhysics::slot54(){}
-void CDragonPhysics::slot55(){}
-void CDragonPhysics::slot56(){}
-void CDragonPhysics::slot57(){}
-void CDragonPhysics::slot58(){}
-void CDragonPhysics::slot59(){}
-void CDragonPhysics::slot60(){}
-void CDragonPhysics::slot61(){}
-void CDragonPhysics::slot62(){}
-void CDragonPhysics::slot63(){}
-void CDragonPhysics::slot64(){}
-void CDragonPhysics::slot65(){}
-void CDragonPhysics::slot66(){}
-void CDragonPhysics::slot67(){}
-void CDragonPhysics::slot68(){}
-void CDragonPhysics::slot69(){}
-void CDragonPhysics::slot70(){}
-void CDragonPhysics::slot71(){}
-void CDragonPhysics::slot73(){}
-void CDragonPhysics::slot74(){}
-
-const CRightHandedSet& CDragonPhysics::GetFacing()const{++getters;if(getters!=idles||setters!=idles-1)++errors;return physicsFacing;}
-CRightHandedSet CRightHandedSet::Interpolate(const CRightHandedSet& rhs,float amount)const{
-++interpolations;if(this!=&physicsFacing||amount!=0.1f||!Equal(rhs,expectedInput)||getters!=interpolations)++errors;
-CRightHandedSet result=rhs;result.Up.X+=1;result.Up.Y+=2;result.Up.Z+=3;result.Forward.X+=4;result.Forward.Y+=5;result.Forward.Z+=6;expectedInput=result;return result;
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static long g_frame; static bool g_stop; static int g_turn; static void* __fastcall GetSet(void* self, int) { Did('G', (long)self); return (void*)0x500; } static void __fastcall SetSet(void* self, int, const float* v) { Did('S', (long)self, (long)v[0], (long)v[5]); }
+class CAIStateGroup_JackDragon;
+class C3DVector;
+class CMainGameComponent;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CAIStateGroupBase;
+class CRightHandedSet;
+enum EAIActionReturn { };
+class CWorld;
+class CAIStateGroup_JackDragon { private: void StayIdleAndTurnToFace(float a0, C3DVector const & a1);  friend int __cdecl ::main(); };
+class CMainGameComponent { protected: static long ConstantFPS;  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CAIStateGroupBase { public: void Terminate(); protected: bool IsStopping() const; protected: EAIActionReturn AIAction_DoNothing(); protected: CWorld & GetWorld() const;  friend int __cdecl ::main(); };
+class CRightHandedSet { public: CRightHandedSet Interpolate(CRightHandedSet const & a0, float a1) const;  public: float v[6]; friend int __cdecl ::main(); };
+class CWorld { public: static long __fastcall GetFrame();  friend int __cdecl ::main(); };
+long CMainGameComponent::ConstantFPS;
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+void CAIStateGroupBase::Terminate() { Did('t', (long)this); }
+bool CAIStateGroupBase::IsStopping() const { Did('i', (long)this); return g_stop; }
+CRightHandedSet CRightHandedSet::Interpolate(CRightHandedSet const & a0, float a1) const { const float* v = (const float*)&a0; if (!g_turn && (((const long*)v)[0] || ((const long*)v)[1] || v[2] != 1)) ++g_bad; Did('I', (long)this, (long)v[0], (long)v[2], (long)(v[3] + 100 * v[1] + 10000 * v[4] + 1000000 * v[5])); if (a1 != 0.1f) ++g_bad; CRightHandedSet r; ++g_turn; for (int i = 0; i < 6; ++i) r.v[i] = g_turn * 10.0f + 1 + i; return r; }
+EAIActionReturn CAIStateGroupBase::AIAction_DoNothing() { Did('n', (long)this); return *(EAIActionReturn*)this; }
+long __fastcall CWorld::GetFrame() { Did('f'); long f = g_frame; g_frame += 15; return f; }
+CWorld & CAIStateGroupBase::GetWorld() const { Did('W', (long)this); return *(CWorld*)0x600; }
+int main()
+{
+    static long self[8], brain[8], creature[0x60], enemy[0x60], body[2]; static void* table[80]; table[72] = (void*)GetSet; table[75] = (void*)SetSet; body[0] = (long)table; self[1] = (long)brain; brain[6] = (long)creature; creature[0x18] = (long)body; self[6] = (long)enemy; float to[3] = { 1, 2, 3 }; g_frame = 100; CMainGameComponent::ConstantFPS = 30;
+    long me = (long)self, b = (long)body; CAIStateGroup_JackDragon* s = (CAIStateGroup_JackDragon*)self; const C3DVector& face = *(const C3DVector*)to; (Dirty(), s)->StayIdleAndTurnToFace(1.5f, face); WAS 'W', me); WAS 'f'); for (int i = 0; i < 3; ++i) { WAS 'n', me); WAS 'G', b); WAS 'I', 0x500, i ? i * 10 + 1 : 0, i ? i * 10 + 3 : 1, i ? (i * 10 + 4) + 100 * (i * 10 + 2) + 10000 * (i * 10 + 5) + 1000000 * (i * 10 + 6) : 3020001); WAS 'S', b, i * 10 + 11, i * 10 + 16); WAS 'i', me); WAS 'W', me); WAS 'f'); } END;
+    (Dirty(), s)->StayIdleAndTurnToFace(1.51f, face); CHECK(g_did == 2 + 4 * 7); g_did = 0; g_turn = 0; g_stop = true; (Dirty(), s)->StayIdleAndTurnToFace(9, face); WAS 'W', me); WAS 'f'); WAS 'n', me); WAS 'G', b); WAS 'I', 0x500, 0, 1, 3020001); WAS 'S', b, 11, 16); WAS 'i', me); WAS 't', me); END;
+    ((char*)enemy)[0x91] = 1; (Dirty(), s)->StayIdleAndTurnToFace(9, face); CHECK(g_did == 7 && g_calls[6].What == 't'); g_did = 0; self[6] = 0; (Dirty(), s)->StayIdleAndTurnToFace(0, face); CHECK(g_did == 7 && g_calls[6].What == 't');
+    if (g_bad) { printf("0094feb0 FAIL\n"); return 1; }
+    printf("0094feb0_TEST PASS\n");
+    return 0;
 }
-void CDragonPhysics::SetFacingAnglesFromRHSet(const CRightHandedSet& rhs){++setters;if(setters!=interpolations||!Equal(rhs,expectedInput))++errors;physicsFacing=rhs;}
-CDragonThing* CDragonPointer::GetPItem()const{if(this!=(CDragonPointer*)expectedGroup->PEnemy)++errors;return target;}
-CDragonWorld* DragonMethods::GetPWorld(){++worlds;return &world;}
-long CDragonWorld::GetWorldFrame(){++frames;if(frames!=worlds)++errors;return 100+(frames-1);}
-long DragonMethods::AIAction_DoNothing(){++idles;return 4;}
-bool DragonMethods::IsStopping(){++stops;return scenario==3;}
-void DragonMethods::Terminate(){++terminates;}
-int main(){DragonMethods group;CAIBrain brain;CDragonPhysics physics;expectedGroup=&group;owner.Physics=&physics;
-#ifdef _MSC_VER
-((CAIStateGroupBase*)&group)->PBrain=&brain;brain.Creature=(CThingAICreature*)&owner;
-#else
-group.PBrain=&brain;brain.Creature=&owner;
-#endif
-for(scenario=0;scenario<6;++scenario){idles=getters=interpolations=setters=stops=terminates=worlds=frames=0;target=scenario==1?0:&enemy;enemy.dead=scenario==2?1:0;expectedInput=CRightHandedSet(initial);physicsFacing=CRightHandedSet(initial);
-float duration=scenario==4?-1.0f:scenario==5?0.0f:0.25f;
-group.StayIdleAndTurnToFace(duration,initial);
-int loops=scenario==0?3:1;if(idles!=loops||getters!=loops||interpolations!=loops||setters!=loops)++errors;
-if(scenario>=1&&scenario<=3){if(terminates!=1||worlds!=1||frames!=1||stops!=(scenario==3))++errors;}
-else {if(terminates||worlds!=loops+1||frames!=loops+1||stops!=loops)++errors;}
-}
-if(errors){std::printf("0094feb0_TEST FAIL %d\n",errors);return 1;}std::printf("0094feb0_TEST PASS\n");return 0;}

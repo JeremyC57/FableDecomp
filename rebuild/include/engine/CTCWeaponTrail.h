@@ -49,6 +49,10 @@ public: CTCWeaponTrail & operator=(const CTCWeaponTrail & p0);
 #else
 public:
     void SetLastProjectileWeaponTrailPoint(const C3DVector& point);
+#ifdef FABLE_RETAIL_CTCWEAPONTRAIL_STRIKEEVENTINDEX
+    // Opt-in (row 0x00859A70): ?GetStrikeEventIndexFromEventName@CTCWeaponTrail@@QAEJABVCCharString@@@Z, Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only.
+    long GetStrikeEventIndexFromEventName(const CCharString& event_name);   // 0x0076DF90
+#endif
 #ifdef FABLE_RETAIL_CTCWEAPONTRAIL_UPDATEWEAPONTRAILS
     // Overlay opt-in (row 0x007BF790 CTCShotDefinitionBase::Init): inline StatGetInterfaceType (retail tests TCI_WEAPON_TRAIL = 0x4C in
     // place, `test ch,10h`, 0x007BFA2D) and Ego_r/FableWin ?UpdateWeaponTrails@CTCWeaponTrail@@QAEXXZ, out of line at 0x0076EFA0.

@@ -1,0 +1,5 @@
+# leaf ?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?IsAISuspended@CThingAICreature@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JPAVCAIStateGroupBase@@@std@@V?$allocator@U?$pair@JPAVCAIStateGroupBase@@@std@@@2@@std@@QAEPAU?$pair@JPAVCAIStateGroupBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JPAVCAIStateGroupBase@@@std@@V?$allocator@U?$pair@JPAVCAIStateGroupBase@@@std@@@2@@std@@QAEPAU?$pair@JPAVCAIStateGroupBase@@@2@XZ

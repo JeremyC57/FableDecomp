@@ -1,0 +1,12 @@
+??$find_if@PBVCEvent@NAnimationEvents@@VCIsEventIndexEqualTo@2@@std@@YIPBVCEvent@NAnimationEvents@@PBV12@0VCIsEventIndexEqualTo@2@@Z
+??0CIsEventIndexEqualTo@NAnimationEvents@@QAE@K@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??RCIsEventIndexEqualTo@NAnimationEvents@@QBE_NABVCEvent@1@@Z
+?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z
+?GetPExtraAnimEvents@CManager@NAnimationEvents@@ABEPBV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@K@Z
+?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+?begin@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ
+?end@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+?end@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ

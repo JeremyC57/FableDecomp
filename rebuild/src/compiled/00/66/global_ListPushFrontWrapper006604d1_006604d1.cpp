@@ -1,6 +1,12 @@
-#include "fable_compiler.h"
-#pragma optimize("s",on)
-struct ListIterator_006604d1{unsigned long node;FABLE_FORCEINLINE ListIterator_006604d1(const ListIterator_006604d1& other):node(other.node){}};class ListWrapper_006604d1{public:ListIterator_006604d1 first;void InsertBefore(unsigned long* valueAddress,ListIterator_006604d1 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_006604d1(unsigned long value);};
-#pragma optimize("y",off)
-void ListWrapper_006604d1::ListPushFrontWrapper_006604d1(unsigned long value){InsertBefore(&value,first,value);}
-#pragma optimize("y",on)
+// public: void __thiscall std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding>>>::push_back(CIntelligentPointer<CThingBuilding> const &)
+// Leaf: ?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006604D1.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+class CThingBuilding;
+#pragma optimize("s", on)
+template void std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding> > >::push_back(const CIntelligentPointer<CThingBuilding>&);

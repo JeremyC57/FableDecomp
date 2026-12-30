@@ -1,0 +1,5 @@
+# leaf ??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+EQ	EQ	0050c060	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSimBuildingDef@@@@QAEXXZ
+EQ	EQ	0050f890	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSimBuildingDef@@@@QAE@XZ

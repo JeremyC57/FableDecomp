@@ -1,0 +1,5 @@
+??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ

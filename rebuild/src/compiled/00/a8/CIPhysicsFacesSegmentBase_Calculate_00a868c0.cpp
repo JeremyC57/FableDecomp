@@ -6,6 +6,7 @@
 // Unit: the three functions stand in one source file here; the rows 0x00A86110 and 0x00A86CD0 include this file. In 0x00A86CD0 Fable.exe keeps the end of the face list
 //   in a register while the list is filled: the compiler saw that neither Calculate nor what it calls keeps the list's address. With declarations only the function
 //   has 335 bytes instead of 331.
+// Callees of Calculate: CalculateDividingPlane 0x00A86110, CArray<unsigned short>::push_back 0x009B4A20 (three of the four appends; the first is expanded) and std::vector<unsigned short>::_M_insert_overflow.
 // Inline-budget: VC7.1 scores the four original CArray appends of Calculate at 51, 61, 61, 61.
 // T=51 expands none, 52..61 expand the first only, and 62 expands all four.
 #define FABLE_RETAIL_C3DVECTOR
@@ -14,6 +15,7 @@
 #define FABLE_RETAIL_C3DPRIMITIVE_CORNER_ACCESSORS
 #define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
 #define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CALCULATE_PASS32
+#define FABLE_RETAIL_CARRAY_PUSHBACK
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #define FABLE_RETAIL_C3DVECTOR_SUBTRACT_ASSIGN

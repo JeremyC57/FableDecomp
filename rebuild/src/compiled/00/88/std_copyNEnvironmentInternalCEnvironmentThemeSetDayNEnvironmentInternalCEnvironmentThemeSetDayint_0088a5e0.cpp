@@ -1,10 +1,9 @@
+// std::__copy<CEnvironmentThemeSetDay*, CEnvironmentThemeSetDay*, int> -- STLport 4.6 _algobase.h: assigns the days of [first, last) to the places from result on, the first one first, and returns the end
 // Leaf: ??$__copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Flags: /O2 /Oy /W3
 #define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
 #define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
-#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
-#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_RETAIL_STLP_FILL_NOINLINE
 #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
@@ -30,6 +29,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR
 
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_COPY_CTOR_DECL
 #include "fable_string.h"
 #include "engine/CEnvironmentThemeDaySetDef.h"
 #include "engine/CEnvironmentThemeResourcePallette.h"

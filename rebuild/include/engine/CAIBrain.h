@@ -196,7 +196,11 @@ public:
 #ifdef FABLE_RETAIL_FLIGHT_PASS29
     const CBrainUpdateZone* PeekPCurrentUpdateZone() const { return PCurrentUpdateZone; }
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_UPDATE
+    const CBrainUpdateZone* PCurrentUpdateZone;              // +0xa0, what GetUpdateZone gives back
+#else
     CBrainUpdateZone*   PCurrentUpdateZone;                  // +0xa0
+#endif
     bool                OnKillCalled;                        // +0xa4
     unsigned char       _pad_0xa5[0x3];                      // +0xa5
 #ifdef FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
@@ -214,6 +218,11 @@ private:
     // row 0x0088BBB0: ?InitCreaturePosition@CAIBrain@@QAEXXZ
 public:
     void InitCreaturePosition();
+#endif
+#ifdef FABLE_RETAIL_CAIBRAIN_UPDATE
+    // Opt-in (rows 0x0088B910 0x0088BCB0): private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only; Update has its own switch, _UPDATE_ONE.
+private:
+    const CBrainUpdateZone* GetUpdateZone(long distance) const;          // 0x0088B910
 #endif
 #ifdef FABLE_RETAIL_CAIBRAIN_FINDNEXTSTATEGROUPTOUSE_DECL
     // Retail opt-in (row 0x0088B870): declaration of 0x0088B870 only, under its decided name and types; off by default, no layout change.

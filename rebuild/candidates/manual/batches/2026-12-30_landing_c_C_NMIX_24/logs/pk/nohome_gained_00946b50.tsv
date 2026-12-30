@@ -1,0 +1,10 @@
+??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z

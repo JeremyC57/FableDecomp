@@ -1,106 +1,74 @@
-// CCombatActionBase::SetupCombatStrikeEvents() -- build one CStrikeEvent per strike-start event of the action's animation (weapon doing the damage, its weapon-trail strike index, the first helper point name, the start frame), then give each strike event the nearest matching end frame (dropping the events without one), shift both frames by the anim delay and record the last end frame
+// CCombatActionBase::SetupCombatStrikeEvents() -- builds one CStrikeEvent for each strike-start event of the action's animation (the weapon that does the damage, its weapon-trail index, the first helper point name, the start frame),
+//   gives each the nearest matching end event and drops those that have none
 // Leaf: ?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
-//   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00859A70, 775 bytes (784 with padding), 8-byte aligned ebp frame, plain `ret`.
-// Callees: the anim-manager getter 0x006F90B0 (`__fastcall`) and CManager::GetEvents (virtual slot 0), the same-TU
-//   strike-event name parser 0x00856780 (`__fastcall`; manifest "CComboStrike_CheckPattern" is propagated),
-//   GetThingDoingDamageFromCreatureAndEventName 0x00859040 and GetHelperPointNamesFromStrikeEventName 0x00858E00 (both
-//   `__fastcall`), CBaseIntelligentPointer::GetPItem 0x00A01B50, CInterfaceMap::LowerBound 0x0040F020 (the inlined
-//   GetInterface for the weapon trail, interface 0x4c), CTCWeaponTrail::GetStrikeEventIndexFromEventName 0x0076DF90,
-//   operator new 0x00BFEA1A, CStrikeEvent::CStrikeEvent 0x0085ADB0, CCountedPointer<CStrikeEvent>(T*) 0x0085B250 and its
-//   out-of-line destructor 0x0062D9A0 (manifest "_Dest_val<...COptimisedPrimitive...>" is a folded body), the strike list's
-//   push_back 0x0085AE20 (manifest "_Buynode" is propagated), ~vector<CCharString> 0x00414EA0 (manifest
-//   "CCombatWheel::ResetRings" is propagated), the end-event finder's operator() 0x0085B720 (manifest
-//   "CDefendingCombatantInfo_SetupHelperRings" is propagated), virtual GetAnimDelayTime (slot 6, +0x18), _ftol 0x00BFEA70,
-//   ~CCharString 0x0099EAE0, operator delete 0x00BFE9BC, free 0x00BFEA14 (the event vector's storage and the list nodes).
-//   Data: CMainGameComponent::GetConstantFPS() 0x01375550 (long).
-// Layout: engine/CCombatActionBase.h is quarantined (PDB build differs); retail offsets follow the landed
-//   InitialiseActionTimes 0x00856A20 / SetupCombatInterrupts 0x00858A20 models: PCreature +8, Initialised +0x63 (PDB
-//   CCreatureActionBase, unchanged below +0x84), PAnimEntry +0x74, the STLport strike list (one node pointer) +0xbc,
-//   LastStrikeEventEndTime +0xc0. CStrikeEvent (retail 0x28): StartFrame +0xc, EndFrame +0x10 (Ego_r.pdb).
-//   CThing: interface bitset +0x20, interface map +0x44, Dead bit +0x91.
-// Shape: the frame rate is a float local and the 1.0f time scale folds into the fild/_ftol round trips of the two frames.
-//   The parser is a same-TU stand-in (it only writes through its four bool references, so two of them stay cached in
-//   ebx/ebp across the later calls). The creature is a named local fetched before the damage lookup (otherwise the bools
-//   are pushed before GetPItem). GetInterface spells `m_interfaces.last` (no map pointer local). The end-event search is
-//   for_each(events.begin(), events.end(), CFindStrikeEventEnd(event)) through inline begin()/end() accessors (field reads
-//   schedule the `last` register move one store later); the finder's NearestFrame starts at 10000000000 (0x540BE400 once
-//   truncated to long). The list erase is inline (unlink, counted-pointer release, zeroed words, free).
-extern "C" void __cdecl free(void* block);            // 0x00BFEA14
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
-// NF59 (round 7, queue q10538): the helper-name list is the STLport std::vector<CCharString> (stlport/fable_containers.h; its ~vector is the
-//   out-of-line COMDAT 0x00414EA0 here, FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE) and 0x00858E00 is Ego_r.pdb 0x008386C0
-//   ?GetHelperPointNamesFromStrikeEventName@?A0x...@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z,
-//   the strike-events TU's anonymous-namespace helper (hash per TU); were the CCharStringVector stand-in and a global declaration.
-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
-#include "stlport/fable_containers.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00859A70, 775 bytes, 8-byte aligned ebp frame, plain `ret`.
+// Callees: NAnimationEvents::GetGameEventManager 0x006F90B0 and CManager::GetEvents (virtual slot 0), IsValidStrikeEventName 0x00856780, GetThingDoingDamageFromCreatureAndEventName 0x00859040, GetHelperPointNamesFromStrikeEventName
+//   0x00858E00, CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::LowerBound 0x0040F020 (GetTC expanded, 0x4C), CTCWeaponTrail::GetStrikeEventIndexFromEventName 0x0076DF90, operator new 0x00BFEA1A, the constructor of
+//   CStrikeEvent 0x0085ADB0, CCountedPointer<CStrikeEvent>(T*) 0x0085B250 and its destructor 0x0062D9A0, list::push_back 0x0085AE20, ~vector<CCharString> 0x00414EA0, CGetMatchingStrikeEndEventName::operator() 0x0085B720, the virtual
+//   GetAnimDelayTime (slot 6), _ftol 0x00BFEA70, ~CCharString 0x0099EAE0, operator delete 0x00BFE9BC, free 0x00BFEA14.
+// Shape: a time scale of 1.0f leaves the frames' way through a float. The parser stands in this unit and only writes through its references, so two of the four flags stay in registers across the later calls. The search for the end event
+//   starts at 10000000000 (0x540BE400 as a long).
+// Classes: the shared headers.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CTCWEAPONTRAIL_STRIKEEVENTINDEX
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_COMBAT_STRIKE_EVENT_MEMBERS
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_EMBEDDED_ANIMATION_EVENTS_PASS33
+#define FABLE_RETAIL_CCHARSTRING_STARTSWITH
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQ
+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CAnimationEntry.h"
+#include "engine/CCombatActionBase.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/NAnimationEvents_CManager.h"
+#include "engine/CTCWeaponTrail.h"
 
-struct CAnimEvent {                                    // std::pair<CCharString, float>
-    CCharString Name;
-    float       Time;
-};
-struct CAnimEventVector {                              // std::vector<std::pair<CCharString, float> >
-    CAnimEvent* First;
-    CAnimEvent* Last;
-    CAnimEvent* End;
-    CAnimEventVector() : First(0), Last(0), End(0) { }
-    CAnimEvent* begin() const { return First; }
-    CAnimEvent* end() const { return Last; }
-    static void Destroy(CAnimEvent* first, CAnimEvent* last)
-    {
-        for (; first != last; ++first)
-            first->~CAnimEvent();
-    }
-    ~CAnimEventVector()
-    {
-        Destroy(First, Last);
-        if (First)
-            free(First);
-    }
-};
-namespace NAnimationEvents {
-class CManager { public:
-    virtual void GetEvents(unsigned long animID, CAnimEventVector& events) const;          // slot 0
-};
+class CThingGameObject;
+extern const CCharString STRIKE_EVENT_WEAPON_START_IDENTIFIER,STRIKE_EVENT_WEAPON_END_IDENTIFIER,STRIKE_EVENT_START_IDENTIFIER,STRIKE_EVENT_END_IDENTIFIER;   // 0x013BAC64 / 68 / 6C / 70
+extern const CCharString STRIKE_EVENT_BEGIN_LEGACY,STRIKE_EVENT_END_LEGACY,SECONDARY_STRIKE_EVENT_BEGIN_LEGACY,SECONDARY_STRIKE_EVENT_END_LEGACY;   // 0x013BAC78 / 7C / 80 / 84
+// The parser 0x00856780, Ego_r.pdb / FableWin.pdb ?IsValidStrikeEventName@?A0x...@@YI_NABVCCharString@@AA_N111@Z (the strike-events TU's anonymous
+// namespace, hash per TU): the landed body of that row, as in 0x0085B720. The retail body sits in this TU and only writes through its reference
+// arguments, so VC7.1 knows they do not escape.
+namespace {
+bool __fastcall IsValidStrikeEventName(const CCharString&name,bool&first,bool&prefix,bool&named,bool&second){
+ prefix=false;bool primary=name.StartsWith(STRIKE_EVENT_WEAPON_START_IDENTIFIER);bool secondary=name.StartsWith(STRIKE_EVENT_WEAPON_END_IDENTIFIER);
+ if(!primary&&!secondary){primary=name.StartsWith(STRIKE_EVENT_START_IDENTIFIER);secondary=name.StartsWith(STRIKE_EVENT_END_IDENTIFIER);}else prefix=true;
+ if(primary||secondary){named=false;first=primary;return true;}
+ named=true;
+ if(name==STRIKE_EVENT_BEGIN_LEGACY){first=true;second=true;return true;}
+ if(name==SECONDARY_STRIKE_EVENT_BEGIN_LEGACY){first=true;second=false;return true;}
+ if(name==STRIKE_EVENT_END_LEGACY){first=false;second=true;return true;}
+ if(name==SECONDARY_STRIKE_EVENT_END_LEGACY){first=false;second=false;return true;}
+ return false;
 }
-NAnimationEvents::CManager* __fastcall GetAnimManager();   // 0x006F90B0
-
-class CTCBase;
-
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCWeaponTrail { public:                                // interface 0x4c
-    long GetStrikeEventIndexFromEventName(const CCharString& eventName);   // 0x0076DF90
-};
-
-bool StrikeEventNameHasFlag(const CCharString& eventName, long flag);   // stand-in callee of the body below
-#pragma auto_inline(off)
-// Same-TU stand-in for the out-of-line parser 0x00856780 (the retail body sits in this TU and only writes through its
-// reference arguments, so VC7.1 knows they do not escape).
-__declspec(noinline) bool __fastcall ParseStrikeEventName(const CCharString& eventName, bool& isStart, bool& isWeapon,
-                                                          bool& legacy, bool& primaryLegacy)   // 0x00856780
-{
-    isWeapon = StrikeEventNameHasFlag(eventName, 0);
-    legacy = StrikeEventNameHasFlag(eventName, 1);
-    primaryLegacy = StrikeEventNameHasFlag(eventName, 2);
-    isStart = StrikeEventNameHasFlag(eventName, 3);
-    return StrikeEventNameHasFlag(eventName, 4);
 }
-#pragma auto_inline(on)
 namespace {
 CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing& creature, const CCharString& eventName,
                                                                bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00859040 (file-static)
@@ -110,142 +78,68 @@ void __fastcall GetHelperPointNamesFromStrikeEventName(const CCharString& eventN
                                                        bool isWeapon, bool legacy, bool primaryLegacy);   // 0x00858E00
 }
 
-// Ruling R4b (link-first group 2): retail stores the deleter home 0x0085B090 (Ego_r ?DeleteData@?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@SIXPAX@Z)
-// from the counted-pointer constructor; this TU only declares it, so it emits no differing local-model copy.
-#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
-#include "engine/CCountedPointer.h"
-void operator delete(void* p);                         // 0x00BFE9BC
-
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CAnimationEntry { public:
-    unsigned long AnimID;                              // +0x00
+namespace {
+// A class of this unit's unnamed namespace (FableWin.pdb): finds the nearest end event of one strike event.
+class CGetMatchingStrikeEndEventName {
+public:
+    CGetMatchingStrikeEndEventName(const CCombatActionBase::CStrikeEvent& strike_event) : StrikeEvent(&strike_event), BestEventEndFrame((long)10000000000), FoundEvent(false) { }
+    void operator()(std::pair<CCharString, float>& event);   // 0x0085B720
+    bool IsValidEventTimeFound(long& end_frame) const { if (FoundEvent) { end_frame = BestEventEndFrame; return true; } return false; }
+private:
+    const CCombatActionBase::CStrikeEvent* StrikeEvent;      // +0x00
+    long                                   BestEventEndFrame;   // +0x04
+    bool                                   FoundEvent;       // +0x08
 };
-
-class CCombatActionBase { public:
-    class CStrikeEvent { public:                              // retail 0x28 bytes
-        bool          Legacy;                          // +0x00
-        bool          PrimaryLegacy;                   // +0x01
-        bool          Weapon;                          // +0x02
-        CCharString   HelperPointName;                 // +0x04
-        long          StrikeEventIndex;                // +0x08
-        long          StartFrame;                      // +0x0c
-        long          EndFrame;                        // +0x10
-        unsigned char _pad14[0x28 - 0x14];             // PWeapon, StruckThingList
-        CStrikeEvent(CThing* weapon, long strikeEventIndex, const CCharString& helperPointName, long startFrame,
-                     bool isWeapon, bool legacy, bool primaryLegacy);   // 0x0085ADB0
-    };
-    struct CFindStrikeEventEnd {                       // the nearest end event of one strike event
-        CStrikeEvent* Event;
-        long          NearestFrame;
-        bool          Found;
-        CFindStrikeEventEnd(CStrikeEvent* strikeEvent) : Event(strikeEvent), NearestFrame(10000000000), Found(false) { }
-        void operator()(const CAnimEvent& animEvent);  // 0x0085B720
-    };
-    struct CStrikeEventNode {                          // STLport _List_node
-        CStrikeEventNode*             _M_next;
-        CStrikeEventNode*             _M_prev;
-        CCountedPointer<CStrikeEvent> _M_data;
-    };
-    struct CStrikeEventList {                          // std::list<CCountedPointer<CStrikeEvent> > (STLport, 4 bytes)
-        CStrikeEventNode* _M_node;
-        CStrikeEventNode* begin() const { return _M_node->_M_next; }
-        CStrikeEventNode* end() const { return _M_node; }
-        void push_back(const CCountedPointer<CStrikeEvent>& value);   // 0x0085AE20
-        CStrikeEventNode* erase(CStrikeEventNode* position)
-        {
-            CStrikeEventNode* next = position->_M_next;
-            CStrikeEventNode* prev = position->_M_prev;
-            prev->_M_next = next;
-            next->_M_prev = prev;
-            CCPPointerInfo* info = position->_M_data.Info;
-            if (info) {
-                --info->RefCount;
-                if (position->_M_data.Info->RefCount == 0) {
-                    position->_M_data.Info->DeleteFunc(position->_M_data.Info->Data);
-                    delete position->_M_data.Info;
-                }
-            }
-            position->_M_data.Data = 0;
-            position->_M_data.Info = 0;
-            free(position);
-            return next;
-        }
-    };
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual long GetAnimDelayTime() const;             // slot 6 (+0x18)
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;                 // +0x08
-    unsigned char           _pad10[0x63 - 0x10];
-    bool                    Initialised;               // +0x63
-    unsigned char           _pad64[0x74 - 0x64];
-    CAnimationEntry*        PAnimEntry;                // +0x74 (CCountedPointer<CAnimationEntry>)
-    void*                   PAnimEntryInfo;            // +0x78
-    unsigned char           _pad7c[0xbc - 0x7c];
-    CStrikeEventList        StrikeEvents;              // +0xbc
-    long                    LastStrikeEventEndTime;    // +0xc0
-    unsigned char           _padc4[0x114 - 0xc4];
-    protected: void SetupCombatStrikeEvents(); public:
-};
-
-template <class It, class F> inline F for_each(It first, It last, F f)
-{
-    for (; first != last; ++first)
-        f(*first);
-    return f;
 }
 
 void CCombatActionBase::SetupCombatStrikeEvents()
 {
     if (!Initialised)
         return;
-    float framesPerSecond = (float)CMainGameComponent::GetConstantFPS();
-    float timeScale = 1.0f;
-    unsigned long animID = PAnimEntry->AnimID;
-    NAnimationEvents::CManager* manager = GetAnimManager();
-    CAnimEventVector events;
-    manager->GetEvents(animID, events);
-    for (CAnimEvent* it = events.First; it != events.Last; ++it) {
-        long startFrame = (long)(it->Time * framesPerSecond);
-        bool isStart, isWeapon, legacy, primaryLegacy;
-        if (ParseStrikeEventName(it->Name, isStart, isWeapon, legacy, primaryLegacy) && isStart) {
-            if (startFrame == 0)
-                startFrame = 1;
-            CThing* creature = ((CThing*)PCreature.GetPItem());
-            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(*creature, it->Name, isWeapon, legacy, primaryLegacy);
+    float frames_per_second = (float)CMainGameComponent::GetConstantFPS();
+    float time_scale = 1.0f;
+    unsigned long anim_index = PAnimEntry->BankIndex;
+    const NAnimationEvents::CManager& manager = NAnimationEvents::GetGameEventManager();
+    typedef std::vector<std::pair<CCharString, float> > CEvents;
+    CEvents events;
+    manager.GetEvents(anim_index, events);
+    for (CEvents::iterator it = events.begin(); it != events.end(); ++it) {
+        long start_frame = (long)(it->second * frames_per_second);
+        bool is_start, is_weapon, legacy, primary_legacy;
+        if (IsValidStrikeEventName(it->first, is_start, is_weapon, legacy, primary_legacy) && is_start) {
+            if (start_frame == 0)
+                start_frame = 1;
+            CThing* creature = PCreature.Get();
+            CThing* weapon = GetThingDoingDamageFromCreatureAndEventName(*creature, it->first, is_weapon, legacy, primary_legacy);
             if (weapon && !weapon->IsDead()) {
                 CTCWeaponTrail* trail;
                 if (weapon->GetTC(TCI_WEAPON_TRAIL, &trail)) {
-                    long index = trail->GetStrikeEventIndexFromEventName(it->Name);
-                    std::vector<CCharString> helperNames;
-                    GetHelperPointNamesFromStrikeEventName(it->Name, helperNames, isWeapon, legacy, primaryLegacy);
-                    StrikeEvents.push_back(CCountedPointer<CStrikeEvent>(new CStrikeEvent(weapon, index, helperNames.front(),
-                                                                                          startFrame, isWeapon, legacy, primaryLegacy)));
+                    long index = trail->GetStrikeEventIndexFromEventName(it->first);
+                    std::vector<CCharString> helper_names;
+                    GetHelperPointNamesFromStrikeEventName(it->first, helper_names, is_weapon, legacy, primary_legacy);
+                    StrikeEvents.push_back(CCountedPointer<CStrikeEvent>(new CStrikeEvent(weapon, index, helper_names.front(), start_frame, is_weapon, legacy, primary_legacy)));
                 }
             }
         }
     }
-    long lastEndTime = 0;
-    for (CStrikeEventNode* node = StrikeEvents.begin(); node != StrikeEvents.end(); ) {
-        CStrikeEvent* strikeEvent = node->_M_data.Data;
-        CFindStrikeEventEnd finder = for_each(events.begin(), events.end(), CFindStrikeEventEnd(strikeEvent));
-        if (finder.Found) {
-            strikeEvent->EndFrame = finder.NearestFrame;
-            if (strikeEvent->EndFrame <= strikeEvent->StartFrame)
-                strikeEvent->EndFrame = strikeEvent->StartFrame + 1;
-            strikeEvent->StartFrame = (long)(strikeEvent->StartFrame * timeScale);
-            strikeEvent->EndFrame = (long)(strikeEvent->EndFrame * timeScale);
+    long last_end_frame = 0;
+    for (std::list<CCountedPointer<CStrikeEvent> >::iterator it = StrikeEvents.begin(); it != StrikeEvents.end(); ) {
+        CStrikeEvent* strike_event = it->Get();
+        CGetMatchingStrikeEndEventName finder = std::for_each(events.begin(), events.end(), CGetMatchingStrikeEndEventName(*strike_event));
+        if (finder.IsValidEventTimeFound(strike_event->EndFrame)) {
+            if (strike_event->EndFrame <= strike_event->StartFrame)
+                strike_event->EndFrame = strike_event->StartFrame + 1;
+            strike_event->StartFrame = (long)(strike_event->StartFrame * time_scale);
+            strike_event->EndFrame = (long)(strike_event->EndFrame * time_scale);
             long delay = GetAnimDelayTime();
-            strikeEvent->StartFrame += delay;
-            strikeEvent->EndFrame += delay + 1;
-            if (strikeEvent->EndFrame > lastEndTime)
-                lastEndTime = strikeEvent->EndFrame;
-            node = node->_M_next;
+            strike_event->StartFrame += delay;
+            strike_event->EndFrame += delay + 1;
+            if (strike_event->EndFrame > last_end_frame)
+                last_end_frame = strike_event->EndFrame;
+            ++it;
         } else {
-            node = StrikeEvents.erase(node);
+            it = StrikeEvents.erase(it);
         }
     }
-    LastStrikeEventEndTime = lastEndTime;
+    LastStrikeEventEndTime = last_end_frame;
 }
-// Naming (CX1 link-first, 2026-12-19): callee 0x00859040 is the file-static `GetThingDoingDamageFromCreatureAndEventName(CThing&, const CCharString&, bool, bool, bool)` of this translation unit (Ego_r.pdb + FableWin.pdb ?GetThingDoingDamageFromCreatureAndEventName@?A0xad05d24c@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z); the call now binds it in an anonymous namespace with the PDB signature (was a global-namespace declaration taking the creature by pointer; same bytes).

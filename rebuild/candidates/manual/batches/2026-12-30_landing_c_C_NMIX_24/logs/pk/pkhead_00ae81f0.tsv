@@ -1,0 +1,12 @@
+# leaf ?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@00@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC3DGroup2@@@std@@QAEPAVC3DGroup2@@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0C3DGroup2@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Construct@VC3DGroup2@@V1@@std@@YAXPAVC3DGroup2@@ABV1@@Z
+EQ	EQ	00ae7480	a,b	pickany	54	54	y	y	??$__uninitialized_copy@PAVC3DGroup2@@PAV1@@std@@YIPAVC3DGroup2@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$_Copy_Construct@VC3DGroup2@@V1@@std@@YAXPAVC3DGroup2@@ABV1@@Z
+EQ	EQ	00ae74c0	a,b	pickany	50	50	y	y	??$__uninitialized_fill_n@PAVC3DGroup2@@IV1@@std@@YIPAVC3DGroup2@@PAV1@IABV1@ABU__false_type@0@@Z

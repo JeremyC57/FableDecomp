@@ -1,5 +1,5 @@
-// std::fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&) -- store the value into n consecutive words, return the end
-// Leaf: fill_n
+// std::fill_n<float*, unsigned int, float>(float*, unsigned int, const float&) -- store the value into n consecutive words, return the end
+// Leaf: ??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0043E060, length 30 bytes, `ret 4` (__fastcall: first in ecx, n in edx, &value on the
 // stack), returns first + n.
 // Name: STLport 4.x `fill_n(first, n, val)` (it returns the iterator; Dinkumware's _Fill_n returns void, so the donor PDB's
@@ -16,5 +16,5 @@ OutputIter __fastcall fill_n(OutputIter first, Size n, const T& val)
         *first = val;
     return first;
 }
-template unsigned long* __fastcall fill_n<unsigned long*, unsigned int, unsigned long>(unsigned long*, unsigned int, const unsigned long&);
+template float* __fastcall fill_n<float*, unsigned int, float>(float*, unsigned int, const float&);
 }

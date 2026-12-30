@@ -1,0 +1,12 @@
+??0?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??0?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+??9?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QBE_NABU01@@Z
+??9?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QBE_NABU01@@Z
+??C?$CDefPointer@$$CBVCArmourDef@@@@QBEPBVCArmourDef@@XZ
+??C?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QBEPBU?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@1@XZ
+??C?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QBEPBU?$pair@$$CBW4EDamageAttribute@@M@1@XZ
+??E?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QAEAAU01@XZ
+?begin@?$map@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@XZ
+?end@?$map@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@XZ
+?end@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@XZ
+?find@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@ABW4EDamageAttribute@@@Z

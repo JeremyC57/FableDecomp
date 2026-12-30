@@ -1,0 +1,11 @@
+??$GetTC@VCTCShopKeeper@@@CThing@@QAE_NPAPAVCTCShopKeeper@@@Z
+??$GetTC@VCTCVillageMember@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCVillageMember@@@Z
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?StatGetInterfaceType@CTCShopKeeper@@SI?AW4ETCInterfaceType@@XZ

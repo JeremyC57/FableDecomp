@@ -1,0 +1,8 @@
+# leaf ?AddGroup@CParticleProgram@@QAEXABVC3DGroup2@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C3DVertexBlend2@@QAE@KM@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??1C3DGroup2@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@VC3DVertexBlend2@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VC3DVertexBlend2@@@@QBEAAVC3DVertexBlend2@@K@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@?$CArray@VC3DGroup2@@@@QAEAAVC3DGroup2@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@J@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@J@@QBEAAJK@Z

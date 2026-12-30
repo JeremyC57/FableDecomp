@@ -327,6 +327,12 @@ public:
     bool IsTerminated() const { return Terminated; }
 #endif
     void Terminate();                                                    // 0x008FCF40 ?Terminate@CAIStateGroupBase@@QAEXXZ
+#ifdef FABLE_RETAIL_CAISTATEGROUPBASE_BRAINCALLS
+    // Opt-in (rows 0x0088B870 0x0088BAC0 0x0088BCB0 0x008FCF50): the calls of CAIBrain, public in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
+    bool IsRunnableMain();                                               // 0x008FCF10
+    void ClearTerminateFlag();                                           // 0x008FCF50
+    void CleanupMain();                                                  // 0x008FD050
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUPBASE_UPDATEMAIN
     // Opt-in (rows 0x008FCF30 self, 0x0088B7A0 caller): Ego_r.pdb / FableWin.pdb ?UpdateMain@CAIStateGroupBase@@QAEXXZ, out of line; calls Update.
     void UpdateMain();                                                   // 0x008FCF30

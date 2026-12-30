@@ -1,5 +1,13 @@
-#pragma optimize("s",on)
-// Leaf: ?ListNode_InsertBefore_0065fcca@@YGPAPAUInsertNode_0065fcca@@PAPAU1@PAU1@K@Z
-struct InsertNode_0065fcca{InsertNode_0065fcca* next;InsertNode_0065fcca* prev;unsigned long value;};
-InsertNode_0065fcca* __stdcall AllocateInsertNode_0065fcca(unsigned long value);
-InsertNode_0065fcca** __stdcall ListNode_InsertBefore_0065fcca(InsertNode_0065fcca** output,InsertNode_0065fcca* before,unsigned long value){InsertNode_0065fcca* inserted=AllocateInsertNode_0065fcca(value);InsertNode_0065fcca* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+// public: std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding>>> __thiscall std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding>>>::insert(std::_List_iterator<CIntelligentPointer<CThingBuilding>,
+// Leaf: ?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065FCCA.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGBUILDING_SPEED_DELETE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+class CThingBuilding;
+#pragma optimize("s", on)
+template std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding> > > std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding> > >::insert(std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding> > >, CIntelligentPointer<CThingBuilding> const &);

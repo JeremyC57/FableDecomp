@@ -1,228 +1,62 @@
-// 00783380 behaviour test: CTCBoastingCrowdControl::SpawnCrowdMember (control flow + data of the final.cpp body)
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
+// Behaviour test of 0x00783380: a jobless man or woman of the village is made near the place, looks at the speaker and belongs to the crowd; without such people, or when none can be made, nothing happens
+// The source of the row is compiled here: names of its unnamed namespace hold the path of the file, so no other object can bind them.
+#define private public   // the function is private; the test calls it itself
+#include "../src/compiled/00/78/CTCBoastingCrowdControl_SpawnCrowdMember_00783380.cpp"
+#define ROW "00783380"
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
-
-class CCharString { public:
-    const char* text;
-    CCharString(const char* t, long length = -1) : text(t) { (void)length; }
-    CCharString(const CCharString& o) : text(o.text) { }
-    const CCharString& operator=(const CCharString& o) { text = o.text; return *this; }
-};
-static CCharString g_CrowdMemberScriptName("CrowdMember");
-class C3DVector { public: float X, Y, Z; };
-static unsigned long __fastcall GFROR13(unsigned long v) { return (v >> 13) | (v << 19); }
-static float g_floatRandom;
-static float __fastcall GFFloatRandom(float range, unsigned long* seed) { (void)seed; return g_floatRandom * range; }
-FABLE_FORCEINLINE unsigned long GFRandom(unsigned long* seed)
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    *seed = *seed * 0x24a1 + 0x24df;
-    *seed = GFROR13(*seed);
-    return *seed;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-FABLE_FORCEINLINE float WrapAngle(float angle)
-{
-    if (angle < 0.0f || angle >= 1.0f) {
-        angle = (float)fmod((double)angle, 1.0);
-        if (angle < 0.0f)
-            angle += 1.0f;
-    }
-    return angle;
-}
-class CThingAICreatureInit { public:
-    CCharString ScriptName;
-    bool EnableCreatureAutoPlacing;
-    CThingAICreatureInit() : ScriptName(""), EnableCreatureAutoPlacing(true) { }
-};
-static float g_facing;
-struct CTCPlacement { void SetFacingAngleXY(float a) { g_facing = a; } };
-class CThing;
-static CThing* g_added;
-class CTCVillage { public:
-    CThing* ParentThing;
-    void AddThingToVillage(CThing* t) { g_added = t; }
-};
-struct STCEntry { long type; void* component; };
-struct CTCMap {
-    STCEntry* m_pFirst;
-    STCEntry* m_pLast;
-    STCEntry* m_pEnd;
-    STCEntry* LowerBound(const unsigned long& kind)
-    {
-        STCEntry* first = m_pFirst;
-        long count = m_pLast - m_pFirst;
-        while (count > 0) {
-            long half = count >> 1;
-            STCEntry* mid = first + half;
-            if ((unsigned long)mid->type < kind) {
-                first = mid + 1;
-                count -= half + 1;
-            } else
-                count = half;
-        }
-        return first;
-    }
-    FABLE_FORCEINLINE void* Find(long kind)
-    {
-        STCEntry* it = LowerBound((unsigned long)kind);
-        return ((it == m_pLast || kind < it->type) ? m_pLast : it)->component;
-    }
-};
-static int g_destroys;
-struct CCrowdDef {
-    long RefCount;
-    float MaleChance;
-    long MaleDef;
-    long FemaleDef;
-    void Destroy() { ++g_destroys; }
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (--Object->RefCount == 0) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-};
-static CCrowdDef* g_crowdDef;
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CCrowdDef>* out) { if (!g_crowdDef) return false; ++g_crowdDef->RefCount; out->Object = g_crowdDef; return true; }
-};
-static bool g_persisted;
-class CThing { public:
-    unsigned long  m_tcMask[9];
-    CTCMap         m_tcs;
-    CDefClassBase* m_pDef;
-    unsigned char  InCrowd : 1;
-    unsigned char  IsCrowdMember : 1;
-    unsigned char  NoLOD : 1;
-    C3DVector      Pos;
-    CDefClassBase* GetDef() const { return m_pDef; }
-    const C3DVector& GetPosition() const { return Pos; }
-    void SetAsGameStatePersisted(bool p) { g_persisted = p; }
-    unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
-    FABLE_FORCEINLINE void* GetTC(long kind) { return m_tcs.Find(kind); }
-};
-static long g_createDef = -1; static long g_createPlayer; static bool g_createAuto; static const char* g_createScript;
-static float g_autoRadius; static float g_sexuality;
-class CThingAICreature : public CThing { public:
-    void AutoPlaceNear(const C3DVector&, float radius) { g_autoRadius = radius; }
-    void AutoSetupSexuality(float c) { g_sexuality = c; }
-    static CThingAICreature* g_next;
-    static CThingAICreature* __fastcall Create(long defIndex, const C3DVector&, long player, CThingAICreatureInit* init)
-    {
-        g_createDef = defIndex; g_createPlayer = player; g_createAuto = init->EnableCreatureAutoPlacing;
-        g_createScript = init->ScriptName.text;
-        return g_next;
-    }
-};
-CThingAICreature* CThingAICreature::g_next;
-static unsigned long g_seed;
-class CTCBoastingCrowdControl { public:
-    CThing* ParentThing;
-    unsigned long* GetRandomSeed() { return &g_seed; }
-    bool SpawnCrowdMember(CThing* lookAt, CThing* spawnPoint, CThing* village);
-};
-
-bool CTCBoastingCrowdControl::SpawnCrowdMember(CThing* lookAt, CThing* spawnPoint, CThing* village)
-{
-    if (village->HasTC(0x22)) {
-        CTCVillage* tcVillage = (CTCVillage*)village->GetTC(0x22);
-        CDefPointer<CCrowdDef> def;
-        if (tcVillage->ParentThing->GetDef()->GetSubDef(&def)) {
-            if (def->MaleDef == 0 && def->FemaleDef == 0)
-                return false;
-            bool female;
-            if (def->FemaleDef == 0)
-                female = false;
-            else if (def->MaleDef == 0)
-                female = true;
-            else
-                female = (GFRandom(GetRandomSeed()) & 1) != 0;
-            CThingAICreatureInit init;
-            init.ScriptName = g_CrowdMemberScriptName;
-            init.EnableCreatureAutoPlacing = false;
-            CThingAICreature* creature = CThingAICreature::Create(female ? def->FemaleDef : def->MaleDef,
-                                                                  spawnPoint->GetPosition(), 4, &init);
-            if (creature) {
-                creature->AutoPlaceNear(spawnPoint->GetPosition(), (GFFloatRandom(0.5f, GetRandomSeed()) + 0.5f) * 5.0f);
-                CTCPlacement* placement;
-                if (creature->HasTC(2))
-                    placement = (CTCPlacement*)creature->GetTC(2);
-                const C3DVector& from = creature->GetPosition();
-                const C3DVector& to = lookAt->GetPosition();
-                placement->SetFacingAngleXY(WrapAngle((float)atan2(to.X - from.X, to.Y - from.Y) * 0.15915494f));
-                tcVillage->AddThingToVillage(creature);
-                creature->AutoSetupSexuality(def->MaleChance);
-                creature->SetAsGameStatePersisted(false);
-                creature->InCrowd = false;
-                creature->NoLOD = true;
-                creature->IsCrowdMember = true;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-static int g_fail;
-static void Check(const char* name, bool cond) { if (!cond) { printf("FAIL %s\n", name); g_fail = 1; } }
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+static void Entry(long* thing, int key, long component, bool over) { long* p = (long*)thing[0x11]; int n = (thing[0x12] - thing[0x11]) / 8, i; for (i = 0; i < n; ++i) if (p[2 * i] == key) { if (over) p[2 * i + 1] = component; return; } long* q = (long*)calloc(40, 8); if (!n) { q[0] = -5; q[1] = 0x660; n = 1; } else memcpy(q, p, n * 8); for (i = n; q[2 * i - 2] > key; --i) { q[2 * i] = q[2 * i - 2]; q[2 * i + 1] = q[2 * i - 1]; } q[2 * i] = key; q[2 * i + 1] = component; thing[0x11] = (long)q; thing[0x12] = (long)(q + 2 * n + 2); }
+// the bit of the component and its entry in the sorted list, with a strange entry just below and just above it
+static void Components(long* thing, int key, void* component) { Entry(thing, key - 1, 0x661, false); Entry(thing, key + 1, 0x662, false); Entry(thing, key, (long)component, true); thing[8 + key / 32] |= 1L << key % 32; }
+static void __fastcall DeleteDef(void* self, int) { Did('D', (long)self); }
+static void* g_deftable[2] = { 0, (void*)DeleteDef };
+static void* g_people; static void* g_person; static bool g_none; static long g_look, g_turn = 6, g_info[1] = { 77 }; static unsigned long g_seed;
+static void* __fastcall SubDef(void* self, int, const char* const* name) { Did('b', (long)self, !strcmp(*name, "CVillagePeopleDef")); return g_none ? 0 : g_info; }
+static void __fastcall Face(void* self, int, float angle) { Did('F', (long)self, (long)(angle * 256)); }
+CCharString::CCharString(const char* text, long) { *(const char**)this = text; ++g_live; }
+CCharString::CCharString(const CCharString& other) { *(long*)this = *(const long*)&other; ++g_live; }
+CCharString::~CCharString() { --g_live; }
+const CCharString& CCharString::operator=(const CCharString& other) { *(long*)this = *(const long*)&other; return *this; }
+namespace { CCharString BOASTING_CROWD_MEMBER_SCRIPT_NAME("CROWD"); struct SCount { SCount() { g_live = 0; } } g_count; }
+CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long index) { Did('x', (long)this, index); ++((long*)g_people)[1]; CDefPointer<CDefClassBase> p; *(void**)&p = g_people; return p; }
+unsigned long* CTCBase::GetPWorldSeed() const { Did('w', (long)this); return &g_seed; }
+long __fastcall GFROR13(unsigned long value) { Did('R', value); return g_turn; }
+float __fastcall GFFloatRandom(float range, unsigned long* seed) { Did('r', (long)(range * 4), seed == &g_seed ? 0x4440 : 0); return 2.5f; }
+const C3DVector& CThing::GetPos() const { return *(const C3DVector*)((const char*)this + 4); }
+void CThing::SetAsGameStatePersisted(bool on) { Did('K', (long)this, on); }
+void CThingAICreature::AutoSetupSexuality(float chance) { Did('S', (long)this, (long)(chance * 4)); }
+CThingAICreature* __fastcall CThingAICreature::Create(long def, const C3DVector& pos, long player, const CThingAICreatureInit& init) { const long* i = (const long*)&init; Did('n', def, (long)&pos, player); Did('N', i[0] == 0 && i[1] == 0 && !strcmp((const char*)i[2], "CROWD") && !strcmp((const char*)i[3], ""), i[4] & 0xffff, i[4] >> 16 & 0xffff, i[5] | i[6]); return (CThingAICreature*)g_person; }
+void CTCVillage::AddThingToVillage(CThing& thing) { Did('V', (long)this, (long)&thing); }
+bool CThingCreatureBase::AutoPlaceNear(const C3DVector& pos, float range) { Did('P', (long)this, (long)&pos, (long)range); return true; }
 int main()
 {
-    CDefClassBase defBase;
-    CThing villageParent; memset(&villageParent, 0, sizeof(villageParent)); villageParent.m_pDef = &defBase;
-    CTCVillage tcVillage; tcVillage.ParentThing = &villageParent;
-    STCEntry vEntries[2] = { { 0x22, &tcVillage }, { 0x30, 0 } };
-    CThing village; memset(&village, 0, sizeof(village)); village.m_tcMask[1] = 1UL << 2;   // 0x22
-    village.m_tcs.m_pFirst = vEntries; village.m_tcs.m_pLast = vEntries + 2; village.m_tcs.m_pEnd = vEntries + 2;
-    CThing lookAt; memset(&lookAt, 0, sizeof(lookAt)); lookAt.Pos.X = 0; lookAt.Pos.Y = 10;
-    CThing spawn; memset(&spawn, 0, sizeof(spawn));
-    CTCPlacement placement;
-    STCEntry cEntries[1] = { { 2, &placement } };
-    CThingAICreature creature; memset((CThing*)&creature, 0, sizeof(CThing));
-    creature.m_tcMask[0] = 1UL << 2; creature.m_tcs.m_pFirst = cEntries; creature.m_tcs.m_pLast = cEntries + 1;
-    creature.InCrowd = 1; creature.NoLOD = 0; creature.IsCrowdMember = 0; creature.Pos.X = 0; creature.Pos.Y = 0;
-    CCrowdDef def; def.RefCount = 1; def.MaleChance = 0.25f; def.MaleDef = 11; def.FemaleDef = 22;
-    CTCBoastingCrowdControl ctl; ctl.ParentThing = 0;
-    g_floatRandom = 0.5f;
-
-#define RESET() (g_createDef = -1, g_added = 0, g_destroys = 0, g_crowdDef = &def, CThingAICreature::g_next = &creature, \
-                 creature.InCrowd = 1, creature.NoLOD = 0, creature.IsCrowdMember = 0, g_persisted = true)
-    // no village TC
-    { CThing bare; memset(&bare, 0, sizeof(bare)); RESET();
-      Check("no village tc", !ctl.SpawnCrowdMember(&lookAt, &spawn, &bare) && g_createDef == -1); }
-    // no crowd def
-    RESET(); g_crowdDef = 0; Check("no def", !ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && g_createDef == -1);
-    // neither def -> false, def released
-    RESET(); def.MaleDef = 0; def.FemaleDef = 0;
-    Check("no defs", !ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && g_createDef == -1 && def.RefCount == 1);
-    // male only -> male def
-    RESET(); def.MaleDef = 11; def.FemaleDef = 0;
-    bool ok = ctl.SpawnCrowdMember(&lookAt, &spawn, &village);
-    Check("male only", ok && g_createDef == 11 && g_createPlayer == 4 && !g_createAuto
-        && strcmp(g_createScript, "CrowdMember") == 0 && g_added == &creature && g_sexuality == 0.25f && !g_persisted
-        && creature.InCrowd == 0 && creature.NoLOD == 1 && creature.IsCrowdMember == 1
-        && g_autoRadius == 3.75f && fabs(g_facing - 0.0f) < 1e-6f && def.RefCount == 1);
-    // female only -> female def
-    RESET(); def.MaleDef = 0; def.FemaleDef = 22;
-    Check("female only", ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && g_createDef == 22);
-    // both -> random bit picks
-    RESET(); def.MaleDef = 11; def.FemaleDef = 22; g_seed = 1;
-    { unsigned long s = 1; s = GFROR13(s * 0x24a1 + 0x24df); long expect = (s & 1) ? 22 : 11;
-      Check("both", ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && g_createDef == expect && g_seed == s); }
-    // create fails -> false
-    RESET(); CThingAICreature::g_next = 0; Check("create fails", !ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && g_added == 0);
-    // facing: look at (10,0) from origin -> atan2(10,0)/2pi = 0.25
-    RESET(); lookAt.Pos.X = 10; lookAt.Pos.Y = 0;
-    Check("facing", ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && fabs(g_facing - 0.25f) < 1e-4f);
-    // negative angle wraps
-    RESET(); lookAt.Pos.X = -10; lookAt.Pos.Y = 0;
-    Check("wrap", ctl.SpawnCrowdMember(&lookAt, &spawn, &village) && fabs(g_facing - 0.75f) < 1e-4f);
-    if (g_fail) return 1;
+    static long village[0x60], keeper[0x60], vtc[2], base[8], people[0x30], self[2], person[0x80], place[2], mark[4], podium[4]; static void* bt[20]; static void* pt[70]; bt[14] = (void*)SubDef; pt[66] = (void*)Face; place[0] = (long)pt; base[0] = (long)bt; base[7] = 0x660; keeper[0x1c] = (long)base; vtc[1] = (long)keeper; people[0] = (long)g_deftable; people[1] = 1; people[0x20] = 31; people[0x21] = 32; F(people, 0x34) = 0.25f; g_people = people; F(podium, 4) = 5; F(podium, 8) = 6; F(mark, 4) = 9; F(person, 4) = 2; F(person, 8) = 2;
+    CTCBoastingCrowdControl* s = (CTCBoastingCrowdControl*)self; const CThing& pod = *(const CThing*)podium; const CThingMarker& mk = *(const CThingMarker*)mark; CThingVillage& v = *(CThingVillage*)village; long c = (long)person, me = (long)self; char* f = (char*)person;
+    #define RUN(want) f[0x92] = -1; f[0x15c] = 0; f[0x1c8] = f[0x1c9] = f[0x1ca] = 0; CHECK((Dirty(), s)->SpawnCrowdMember(pod, mk, v) == want); CHECK(g_live == 0)
+    #define MADE(who) WAS 'n', who, (long)mark + 4, 4); WAS 'N', 1, 0x0100, 0x0001, 0); WAS 'w', me); WAS 'r', 2, 0x4440); WAS 'P', c, (long)mark + 4, 15); WAS 'F', (long)place, g_look); WAS 'V', (long)vtc, c); WAS 'S', c, 1); WAS 'K', c, 0)
+    RUN(false); END; Components(village, 0x22, vtc); g_person = person; Components(person, 2, place); g_look = 26; g_seed = 4; RUN(true); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); WAS 'w', me); WAS 'R', 4 * 0x24a1 + 0x24df); MADE(31); END; CHECK(people[1] == 1 && g_seed == 6 && f[0x92] == (char)0xef && f[0x15c] == 0x40 && f[0x1c9] == 1 && !f[0x1c8] && !f[0x1ca]);
+    g_turn = 7; F(podium, 4) = -1; F(podium, 8) = 6; g_look = 229; RUN(true); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); WAS 'w', me); WAS 'R', 6 * 0x24a1 + 0x24df); MADE(32); END; people[0x20] = 0; F(podium, 4) = 5; F(podium, 8) = -2; g_look = 101; RUN(true); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); MADE(32); END; people[0x20] = 31; people[0x21] = 0; F(podium, 4) = 2; F(podium, 8) = 9; g_look = 0; RUN(true); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); MADE(31); END;
+    g_person = 0; RUN(false); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); WAS 'n', 31, (long)mark + 4, 4); WAS 'N', 1, 0x0100, 0x0001, 0); END; CHECK(people[1] == 1); people[0x20] = 0; RUN(false); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); END; people[1] = 0; RUN(false); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); WAS 'D', (long)people); END; g_none = true; RUN(false); WAS 'b', (long)base, 1); END;
+    if (g_bad) { printf("00783380 FAIL\n"); return 1; }
     printf("00783380_TEST PASS\n");
     return 0;
 }

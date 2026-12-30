@@ -1,151 +1,76 @@
-#include <cstdio>
-#include <cstdlib>
-// Behaviour test for CCombatActionBase::SetupCombatStrikeEvents @ 0x00859A70: every strike-start event of the animation
-// whose damage-dealing thing is alive and has a weapon trail becomes a strike event (start frame clamped to >= 1); each
-// strike event then takes the nearest end frame (at least start + 1), both frames shift by the anim delay (end + 1) and
-// the action records the last end frame; strike events without an end event are erased from the list.
-struct AnimEvent { int kind; int id; float time; };     // kind 1 = strike start, 2 = strike end, 0 = other
-struct Thing { bool dead; bool hasTrail; };
-struct StrikeEvent { int id; long StartFrame; long EndFrame; Thing* weapon; };
-struct Node { Node* next; Node* prev; StrikeEvent* data; };
-
-static Thing g_weapon = { false, true };
-static Thing g_deadWeapon = { true, true };
-static Thing g_noTrail = { false, false };
-
-static bool Parse(const AnimEvent& e, bool& isStart, bool& isWeapon)
+// Behaviour test of 0x00859A70: every start of a strike by a living weapon with a trail becomes a strike event of at least frame 1; it takes the end that fits it, or goes; both frames wait for the delay, and the last end is kept
+// The source of the row is compiled here: names of its unnamed namespace hold the path of the file, so no other object can bind them.
+#include "../src/compiled/00/85/CCombatActionBase_SetupCombatStrikeEvents_00859a70.cpp"
+#define ROW "00859a70"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    isWeapon = e.id != 9;
-    if (e.kind == 0)
-        return false;
-    isStart = e.kind == 1;
-    return true;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static Thing* DamageThing(const AnimEvent& e)
-{
-    if (e.id == 7) return &g_deadWeapon;
-    if (e.id == 8) return &g_noTrail;
-    if (e.id == 6) return 0;
-    return &g_weapon;
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+static void Entry(long* thing, int key, long component, bool over) { long* p = (long*)thing[0x11]; int n = (thing[0x12] - thing[0x11]) / 8, i; for (i = 0; i < n; ++i) if (p[2 * i] == key) { if (over) p[2 * i + 1] = component; return; } long* q = (long*)calloc(40, 8); if (!n) { q[0] = -5; q[1] = 0x660; n = 1; } else memcpy(q, p, n * 8); for (i = n; q[2 * i - 2] > key; --i) { q[2 * i] = q[2 * i - 2]; q[2 * i + 1] = q[2 * i - 1]; } q[2 * i] = key; q[2 * i + 1] = component; thing[0x11] = (long)q; thing[0x12] = (long)(q + 2 * n + 2); }
+// the bit of the component and its entry in the sorted list, with a strange entry just below and just above it
+static void Components(long* thing, int key, void* component) { Entry(thing, key - 1, 0x661, false); Entry(thing, key + 1, 0x662, false); Entry(thing, key, (long)component, true); thing[8 + key / 32] |= 1L << key % 32; }
+namespace std { template <class T, class A> void list<T, A>::push_back(const T& x) { insert(end(), x); } }   // the row 0x0085AE20
+template void std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::push_back(const CCountedPointer<CCombatActionBase::CStrikeEvent>&);
+struct SOpen : CCombatActionBase { using CCombatActionBase::SetupCombatStrikeEvents; };   // protected in the class
+static long g_delay; static long __fastcall Delay(void* self, int) { Did('6', (long)self); return g_delay; }
+long CMainGameComponent::ConstantFPS = 30;
+struct SEvent { const char* Name; float Time; void* Thing; }; static const SEvent* g_ev; static int g_n; static void* g_man; static bool g_early; static void* g_made[4]; static int g_nmade;
+static long* Text(const char* text) { long* p = (long*)calloc(4, 4); p[0] = (long)text; p[1] = strlen(text); p[2] = p[1] + 1; p[3] = 1; return p; }
+CCharString::CCharString(const char* text, long) { *(long**)this = Text(text); }
+CCharString::CCharString(const CCharString& other) { *(long*)this = *(const long*)&other; }
+CCharString::~CCharString() { --g_live; }
+const char CCharString::NullChar = 0;
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+CBaseIntelligentPointer::CBaseIntelligentPointer() { }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
+const CCharString STRIKE_EVENT_WEAPON_START_IDENTIFIER("WS_"), STRIKE_EVENT_WEAPON_END_IDENTIFIER("WE_"), STRIKE_EVENT_START_IDENTIFIER("S_"), STRIKE_EVENT_END_IDENTIFIER("E_"), STRIKE_EVENT_BEGIN_LEGACY("BL"), STRIKE_EVENT_END_LEGACY("EL"), SECONDARY_STRIKE_EVENT_BEGIN_LEGACY("SBL"), SECONDARY_STRIKE_EVENT_END_LEGACY("SEL");
+static void __fastcall Events(void* self, int, unsigned long animation, long* out) { Did('E', (long)self, animation); if (!g_n) return; out[0] = (long)calloc(g_n, 8); out[1] = out[2] = out[0] + 8 * g_n; for (int i = 0; i < g_n; ++i) { ((long*)out[0])[2 * i] = (long)Text(g_ev[i].Name); ((float*)out[0])[2 * i + 1] = g_ev[i].Time; ++g_live; } }
+static int Index(const CCharString& name) { for (int i = 0; i < g_n; ++i) if (**(const char* const* const*)&name == g_ev[i].Name) return i; return -1; }
+NAnimationEvents::CManager& __fastcall NAnimationEvents::GetGameEventManager() { Did('m'); return *(CManager*)g_man; }
+long CTCWeaponTrail::GetStrikeEventIndexFromEventName(const CCharString& name) { int i = Index(name); Did('x', (long)this, i); return 40 + i; }
+namespace {
+// the third flag has a value only for the old names
+CThing* __fastcall GetThingDoingDamageFromCreatureAndEventName(CThing& creature, const CCharString& name, bool weapon, bool legacy, bool primary) { int i = Index(name); Did('T', (long)&creature, i, weapon | legacy << 1 | (legacy && primary) << 2); return (CThing*)g_ev[i].Thing; }
+void __fastcall GetHelperPointNamesFromStrikeEventName(const CCharString& name, std::vector<CCharString>& names, bool weapon, bool legacy, bool primary) { Did('h', Index(name), weapon | legacy << 1 | (legacy && primary) << 2); long* v = (long*)&names; v[0] = (long)calloc(2, 4); v[1] = v[2] = v[0] + 8; ((long*)v[0])[0] = (long)Text("p"); ((long*)v[0])[1] = (long)Text("q"); g_live += 2; }
+// the nearest end behind the start
+void CGetMatchingStrikeEndEventName::operator()(std::pair<CCharString, float>& event) { const char* text = **(char***)&event; long frame = (long)(event.second * 30); if (g_early) { BestEventEndFrame = StrikeEvent->StartFrame; FoundEvent = true; } else if ((text[0] == 'E' || text[1] == 'E') && frame > StrikeEvent->StartFrame && frame < BestEventEndFrame) { BestEventEndFrame = frame; FoundEvent = true; } }
 }
-
-struct Finder {
-    StrikeEvent* Event;
-    long NearestFrame;
-    bool Found;
-    Finder(StrikeEvent* e) : Event(e), NearestFrame(2147483647L), Found(false) { }
-    void operator()(const AnimEvent& e)
-    {
-        long frame = (long)(e.time * 30.0f);
-        if (e.kind == 2 && e.id == Event->id && frame >= Event->StartFrame && frame < NearestFrame) {
-            NearestFrame = frame;
-            Found = true;
-        }
-    }
-};
-template <class It, class F> F ForEach(It first, It last, F f)
-{
-    for (; first != last; ++first)
-        f(*first);
-    return f;
-}
-
-struct Action {
-    Node head;                                        // list sentinel
-    long LastStrikeEventEndTime;
-    long delay;
-    bool Initialised;
-    int created, erased;
-    void PushBack(StrikeEvent* e)
-    {
-        Node* n = new Node; n->data = e;
-        n->next = &head; n->prev = head.prev; head.prev->next = n; head.prev = n;
-        ++created;
-    }
-    Node* Erase(Node* n)
-    {
-        Node* next = n->next; Node* prev = n->prev;
-        prev->next = next; next->prev = prev;
-        delete n->data; delete n; ++erased;
-        return next;
-    }
-    void Setup(const AnimEvent* first, const AnimEvent* last)
-    {
-        if (!Initialised)
-            return;
-        float framesPerSecond = 30.0f;
-        float timeScale = 1.0f;
-        for (const AnimEvent* it = first; it != last; ++it) {
-            long startFrame = (long)(it->time * framesPerSecond);
-            bool isStart = false, isWeapon = false;
-            if (Parse(*it, isStart, isWeapon) && isStart) {
-                if (startFrame == 0)
-                    startFrame = 1;
-                Thing* weapon = DamageThing(*it);
-                if (weapon && !weapon->dead && weapon->hasTrail) {
-                    StrikeEvent* e = new StrikeEvent;
-                    e->id = it->id; e->StartFrame = startFrame; e->EndFrame = 0; e->weapon = weapon;
-                    PushBack(e);
-                }
-            }
-        }
-        long lastEndTime = 0;
-        for (Node* node = head.next; node != &head; ) {
-            StrikeEvent* e = node->data;
-            Finder finder = ForEach(first, last, Finder(e));
-            if (finder.Found) {
-                e->EndFrame = finder.NearestFrame;
-                if (e->EndFrame <= e->StartFrame)
-                    e->EndFrame = e->StartFrame + 1;
-                e->StartFrame = (long)(e->StartFrame * timeScale);
-                e->EndFrame = (long)(e->EndFrame * timeScale);
-                e->StartFrame += delay;
-                e->EndFrame += delay + 1;
-                if (e->EndFrame > lastEndTime)
-                    lastEndTime = e->EndFrame;
-                node = node->next;
-            } else {
-                node = Erase(node);
-            }
-        }
-        LastStrikeEventEndTime = lastEndTime;
-    }
-};
-
-static int Fail(int n) { std::printf("00859a70_TEST FAIL %d\n", n); return 1; }
-
+static void* __cdecl Give(unsigned int size) { return calloc(1, size); }
+void* __cdecl operator new(unsigned int size) { Did('n', size); return Give(size); }
+void __cdecl operator delete(void* p) { Did('d', p != 0); }
+static void __fastcall DeleteStrike(void* data, int) { Did('k', (long)data); }
+CCombatActionBase::CStrikeEvent::CStrikeEvent(CThing* weapon, long index, const CCharString& helper, long start, bool is_weapon, bool legacy, bool primary) : HelperPointName(helper), StrikeEventIndex(index), StartFrame(start) { Did('c', (long)weapon, index, ***(char***)&helper, start); }
+template<> CCountedPointer<CCombatActionBase::CStrikeEvent>::CCountedPointer(CCombatActionBase::CStrikeEvent* data) { long* info = (long*)calloc(3, 4); info[0] = 1; info[1] = (long)DeleteStrike; info[2] = (long)data; ((void**)this)[0] = data; ((long**)this)[1] = info; Did('f', g_nmade); g_made[g_nmade++] = data; }
 int main()
 {
-    // frames at 30 fps: 0.0 -> 0 (clamped to 1), 0.5 -> 15, 1.0 -> 30
-    static const AnimEvent events[] = {
-        { 1, 1, 0.0f },   // start of strike 1 at frame 0 -> 1
-        { 0, 0, 0.2f },   // unrelated event
-        { 1, 2, 0.5f },   // start of strike 2 at 15
-        { 2, 2, 0.5f },   // end of strike 2 at 15 (== start -> start + 1)
-        { 1, 3, 0.5f },   // start of strike 3: no end event -> erased
-        { 1, 7, 0.5f },   // dead weapon -> not created
-        { 1, 8, 0.5f },   // no weapon trail -> not created
-        { 1, 6, 0.5f },   // no damage thing -> not created
-        { 2, 1, 1.0f },   // end of strike 1 at 30
-        { 2, 1, 0.8f },   // nearer end of strike 1 at 24
-    };
-    Action a;
-    a.head.next = a.head.prev = &a.head;
-    a.LastStrikeEventEndTime = -5; a.delay = 4; a.Initialised = true; a.created = a.erased = 0;
-    a.Setup(events, events + sizeof(events) / sizeof(events[0]));
-    if (a.created != 3 || a.erased != 1) return Fail(1);
-    Node* n = a.head.next;
-    if (n == &a.head || n->data->id != 1 || n->data->StartFrame != 1 + 4 || n->data->EndFrame != 24 + 4 + 1) return Fail(2);
-    n = n->next;
-    if (n == &a.head || n->data->id != 2 || n->data->StartFrame != 15 + 4 || n->data->EndFrame != 16 + 4 + 1) return Fail(3);
-    if (n->next != &a.head) return Fail(4);
-    if (a.LastStrikeEventEndTime != 29) return Fail(5);
-    // not initialised: nothing happens
-    Action b;
-    b.head.next = b.head.prev = &b.head;
-    b.LastStrikeEventEndTime = -5; b.delay = 0; b.Initialised = false; b.created = b.erased = 0;
-    b.Setup(events, events + 3);
-    if (b.created != 0 || b.LastStrikeEventEndTime != -5 || b.head.next != &b.head) return Fail(6);
-    std::printf("00859a70_TEST PASS\n");
+    static long self[0x60], creature[0x40], sword[0x60], broken[0x60], stick[0x60], entry[1] = { 17 }, head[4], man[1]; static void* table[8]; static void* mt[1]; mt[0] = (void*)Events; man[0] = (long)mt; g_man = man; table[6] = (void*)Delay; long me = (long)self, c = (long)creature, m = (long)man, w = (long)sword; self[0] = (long)table; self[3] = c; self[0x1d] = (long)entry; self[0x2f] = (long)head; head[0] = head[1] = (long)head; self[0x30] = 77; g_delay = 5;
+    Components(sword, 0x4c, (void*)0x700); Components(broken, 0x4c, (void*)0x701); ((char*)broken)[0x91] = 1; SOpen* s = (SOpen*)self;
+    static const SEvent ev[9] = { { "S_a", 0, sword }, { "XX", 0.25f, sword }, { "E_a", 0.5f, sword }, { "WS_b", 1, broken }, { "BL", 2, stick }, { "WS_c", 3, sword }, { "WE_c", 3.5f, sword }, { "SBL", 4, sword }, { "S_n", 4, 0 } }; g_ev = ev;
+    #define RUN(n) g_n = n; (Dirty(), s)->SetupCombatStrikeEvents(); CHECK(g_live == 0)
+    RUN(9); END; CHECK(self[0x30] == 77); ((char*)self)[0x63] = 1; RUN(9); WAS 'm'); WAS 'E', m, 17);
+    WAS 'T', c, 0, 0); WAS 'x', 0x700, 0); WAS 'h', 0, 0); WAS 'n', 0x28); WAS 'c', w, 40, 'p', 1); WAS 'f', 0); WAS 'T', c, 3, 1); WAS 'T', c, 4, 6); WAS 'T', c, 5, 1); WAS 'x', 0x700, 5); WAS 'h', 5, 1); WAS 'n', 0x28); WAS 'c', w, 45, 'p', 90); WAS 'f', 1);
+    WAS 'T', c, 7, 2); WAS 'x', 0x700, 7); WAS 'h', 7, 2); WAS 'n', 0x28); WAS 'c', w, 47, 'p', 120); WAS 'f', 2); WAS 'T', c, 8, 0); WAS '6', me); WAS '6', me); WAS 'k', (long)g_made[2]); WAS 'd', 1); END;
+    CHECK(self[0x30] == 111 && ((long*)g_made[0])[3] == 6 && ((long*)g_made[0])[4] == 21 && ((long*)g_made[1])[3] == 95 && ((long*)g_made[1])[4] == 111); long* first = (long*)head[0]; long* second = (long*)first[0]; CHECK((void*)first[2] == g_made[0] && (void*)second[2] == g_made[1] && second[0] == (long)head && head[1] == (long)second && first[1] == (long)head && *(long*)first[3] == 1);
+    // the end that is found may not lie before the start
+    head[0] = head[1] = (long)head; g_nmade = 0; g_early = true; g_delay = 0; RUN(1); CHECK(self[0x30] == 3 && ((long*)g_made[0])[3] == 1 && ((long*)g_made[0])[4] == 3); g_did = 0; head[0] = head[1] = (long)head; g_nmade = 0; g_early = false; RUN(0); WAS 'm'); WAS 'E', m, 17); END; CHECK(self[0x30] == 0);
+    if (g_bad) { printf("00859a70 FAIL\n"); return 1; }
+    printf("00859a70_TEST PASS\n");
     return 0;
 }

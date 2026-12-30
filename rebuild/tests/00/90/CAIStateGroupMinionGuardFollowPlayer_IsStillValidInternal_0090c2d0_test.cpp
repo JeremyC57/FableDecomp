@@ -1,126 +1,77 @@
-// Behaviour test for CAIStateGroup_MinionGuardFollowPlayer::IsStillValidInternal (0x0090C2D0): model copy, scripted stubs.
-#include <cstdio>
-
-static int g_released;
-struct CBuildingSimDefinition { int Count; void* Owner; };
-struct CDefPointer {
-    CBuildingSimDefinition* Object;
-    CDefPointer(CBuildingSimDefinition* p) : Object(p) { if (p) ++p->Count; }
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->Count; }
-    ~CDefPointer() { if (Object) { if (--Object->Count == 0) ++g_released; Object = 0; } }
-    CBuildingSimDefinition* operator->() const { return Object; }
-};
-struct CTCShopSign { bool m_closed; };
-struct CTCBuildingGuarded { bool Guarded; };
-class CThing { public:
-    unsigned char ThingType;
-    unsigned char m_flags91;
-    bool has53;
-    CTCShopSign* sign;
-    CTCBuildingGuarded* guarded;
-    CBuildingSimDefinition* sim;
-    bool HasTC53() const { return has53; }
-    bool GetInterface(CTCShopSign** out) { if (!sign) return false; *out = sign; return true; }
-    bool GetInterface(CTCBuildingGuarded** out) { if (!guarded) return false; *out = guarded; return true; }
-    CDefPointer PeekPSimDefinition() const { return CDefPointer(sim); }
-};
-static bool IsAlive(const CThing* thing)
+// Behaviour test of 0x0090C2D0, run on the object of the row: the hero is in a building of the village of the follower, in a shop open to all or in a house where people live, long enough after the last time, and not in a house of his own
+#define ROW "0090c2d0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (thing && !(thing->m_flags91 & 1))
-        return true;
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-struct CVillage { int NextFollowFrame; };
-static CThing* g_player;
-static CThing* g_inside;          // the player's 0x75 building pointer (0: no component)
-static bool g_hasInsideTC;
-static CVillage* g_village;
-static bool g_member;
-static int g_frame;
-struct CAIStateGroup_MinionGuardFollowPlayer {
-    bool IsStillValidInternal(bool);
-};
-
-bool CAIStateGroup_MinionGuardFollowPlayer::IsStillValidInternal(bool)
-{
-    CThing* player = g_player;
-    if (player && !(player->m_flags91 & 1)) {
-        if (g_hasInsideTC && IsAlive(g_inside)) {
-            CThing* building = g_inside;
-            if (building->ThingType == 3 && g_member && g_village) {
-                CVillage* village = g_village;
-                CTCShopSign* sign;
-                if (building->GetInterface(&sign) && sign->m_closed) {
-                    if (!building->HasTC53())
-                        return false;
-                } else {
-                    if (building->HasTC53())
-                        return false;
-                    bool unowned = !building->PeekPSimDefinition().Object || !building->PeekPSimDefinition()->Owner;
-                    if (unowned)
-                        return false;
-                }
-                int nextFrame = village->NextFollowFrame;
-                if (g_frame < nextFrame)
-                    return false;
-                CTCBuildingGuarded* guarded;
-                if (building->GetInterface(&guarded) && guarded->Guarded && !building->HasTC53())
-                    return false;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void Entry(long* thing, int key, long component, bool over) { long* p = (long*)thing[0x11]; int n = (thing[0x12] - thing[0x11]) / 8, i; for (i = 0; i < n; ++i) if (p[2 * i] == key) { if (over) p[2 * i + 1] = component; return; } long* q = (long*)calloc(40, 8); if (!n) { q[0] = -5; q[1] = 0x660; n = 1; } else memcpy(q, p, n * 8); for (i = n; q[2 * i - 2] > key; --i) { q[2 * i] = q[2 * i - 2]; q[2 * i + 1] = q[2 * i - 1]; } q[2 * i] = key; q[2 * i + 1] = component; thing[0x11] = (long)q; thing[0x12] = (long)(q + 2 * n + 2); }
+// the bit of the component and its entry in the sorted list, with a strange entry just below and just above it
+static void Components(long* thing, int key, void* component) { Entry(thing, key - 1, 0x661, false); Entry(thing, key + 1, 0x662, false); Entry(thing, key, (long)component, true); thing[8 + key / 32] |= 1L << key % 32; }
+static void __fastcall DeleteDef(void* self, int) { Did('D', (long)self); }
+static void* g_deftable[2] = { 0, (void*)DeleteDef };
+static long g_frame; static void* g_village; static void* g_hero;
+class CAIStateGroup_MinionGuardFollowPlayer;
+class CMainGameComponent;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CWorld;
+class CAIStateGroupBase;
+class CThingBuilding;
+class CSimBuildingDef;
+template <class> class CDefPointer;
+class CTCVillageMember;
+class CTCVillage;
+class CPlayer;
+class CThingPlayerCreature;
+class CAIStateGroup_MinionGuardFollowPlayer { protected: virtual bool IsStillValidInternal(bool a0) const;  friend int __cdecl ::main(); };
+class CMainGameComponent { protected: static CMainGameComponent * PMainGameComponent;  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CWorld { public: static long __fastcall GetFrame(); public: CPlayer const * PeekMyPlayer() const;  friend int __cdecl ::main(); };
+class CAIStateGroupBase { protected: CWorld & GetWorld() const;  friend int __cdecl ::main(); };
+class CThingBuilding { public: CDefPointer<CSimBuildingDef const> PeekPSimDefinition() const;  friend int __cdecl ::main(); };
+template<> class CDefPointer<CSimBuildingDef const> {  public: const CSimBuildingDef* Object; CDefPointer(void* p) : Object((const CSimBuildingDef*)p) { } CDefPointer(const CDefPointer& other) : Object(other.Object) { } friend int __cdecl ::main(); };
+class CTCVillageMember { public: CTCVillage * GetPVillage() const;  friend int __cdecl ::main(); };
+class CPlayer { public: CThingPlayerCreature * GetPControlledCreature() const;  friend int __cdecl ::main(); };
+CMainGameComponent * CMainGameComponent::PMainGameComponent;
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+long __fastcall CWorld::GetFrame() { Did('f'); return g_frame; }
+CWorld & CAIStateGroupBase::GetWorld() const { Did('W', (long)this); return *(CWorld*)0x600; }
+CDefPointer<CSimBuildingDef const> CThingBuilding::PeekPSimDefinition() const { long* def = (long*)((long*)this)[1]; Did('p', (long)this); if (def) ++def[1]; return CDefPointer<const CSimBuildingDef>(def); }
+CTCVillage * CTCVillageMember::GetPVillage() const { Did('V', (long)this); return (CTCVillage*)g_village; }
+CThingPlayerCreature * CPlayer::GetPControlledCreature() const { Did('C', (long)this); return (CThingPlayerCreature*)g_hero; }
+CPlayer const * CWorld::PeekMyPlayer() const { Did('P', (long)this); return (const CPlayer*)0xa00; }
 int main()
 {
-    int ok = 1;
-    int owner = 1;
-    CBuildingSimDefinition sim = { 1, &owner };
-    CTCShopSign sign = { false };
-    CTCBuildingGuarded guarded = { false };
-    CThing hero = { 1, 0, false, 0, 0, 0 };
-    CThing house = { 3, 0, false, &sign, &guarded, &sim };
-    CVillage village = { 10 };
-    CAIStateGroup_MinionGuardFollowPlayer s;
-    g_player = &hero; g_inside = &house; g_hasInsideTC = true; g_village = &village; g_member = true; g_frame = 20;
-    // an owned open building, frame passed: valid; the temporaries leave the count as it was
-    if (!s.IsStillValidInternal(false) || sim.Count != 1 || g_released) ok = 0;
-    // frame not yet reached
-    g_frame = 5;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    g_frame = 20;
-    // unowned / no sim definition
-    sim.Owner = 0;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    house.sim = 0;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    house.sim = &sim; sim.Owner = &owner;
-    // an open building carrying 0x53 is invalid; a closed shop needs it
-    house.has53 = true;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    sign.m_closed = true;
-    if (!s.IsStillValidInternal(false)) ok = 0;
-    house.has53 = false;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    sign.m_closed = false;
-    // a guarded building without 0x53 is invalid
-    guarded.Guarded = true;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    guarded.Guarded = false;
-    // not a building / dead building / no village / dead player
-    house.ThingType = 2;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    house.ThingType = 3; house.m_flags91 = 1;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    house.m_flags91 = 0; g_village = 0;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    g_village = &village; hero.m_flags91 = 1;
-    if (s.IsStillValidInternal(false)) ok = 0;
-    hero.m_flags91 = 0;
-    if (!s.IsStillValidInternal(true) || sim.Count != 1) ok = 0;
-    if (!ok) { std::printf("0090c2d0_TEST FAIL\n"); return 1; }
-    std::printf("0090c2d0_TEST PASS\n");
+    static long self[8], brain[8], follower[0x60], hero[0x60], tracker[8], house[0x60], village[0x40], open[8], owned[8], def[0x12], game[0x10]; long me = (long)self, h = (long)house, mb = 0x230;
+    CMainGameComponent::PMainGameComponent = (CMainGameComponent*)game; game[9] = 0x900; self[1] = (long)brain; brain[6] = (long)follower; g_hero = hero; tracker[4] = h; ((char*)house)[0x10] = 3; house[1] = (long)def; def[0] = (long)g_deftable; def[1] = 2; def[0x11] = 4; g_village = village; village[0x32] = 500; g_frame = 500;
+    const CAIStateGroup_MinionGuardFollowPlayer* s = (const CAIStateGroup_MinionGuardFollowPlayer*)self;
+    #define RUN (Dirty(), s)->CAIStateGroup_MinionGuardFollowPlayer::IsStillValidInternal(false)
+    #define HERO WAS 'P', 0x900); WAS 'C', 0xa00)
+    hero[11] = ~0x200000L; CHECK(!RUN); HERO; END; hero[11] = 0; Components(hero, 0x75, tracker); CHECK(!RUN); HERO; END; Components(follower, 0x23, (void*)mb); CHECK(RUN); HERO; WAS 'V', mb); WAS 'V', mb); WAS 'p', h); WAS 'p', h); WAS 'W', me); WAS 'f'); END; CHECK(def[1] == 2);
+    g_frame = 499; CHECK(!RUN); g_did = 0; g_frame = 501; Components(house, 0xd5, owned); CHECK(RUN); g_did = 0; ((char*)owned)[0x11] = 1; CHECK(!RUN); g_did = 0; ((char*)owned)[0x11] = 0; def[0x11] = 0; CHECK(!RUN); HERO; WAS 'V', mb); WAS 'V', mb); WAS 'p', h); WAS 'p', h); END; CHECK(def[1] == 2); def[0x11] = 1; def[1] = 0; CHECK(RUN); CHECK(def[1] == 0 && g_calls[6].What == 'D' && g_did == 9); g_did = 0; def[1] = 2;
+    house[1] = 0; CHECK(!RUN); HERO; WAS 'V', mb); WAS 'V', mb); WAS 'p', h); END; house[1] = (long)def; house[10] = 0x80000; CHECK(!RUN); HERO; WAS 'V', mb); WAS 'V', mb); END;
+    Components(house, 0xbd, open); CHECK(!RUN); HERO; WAS 'V', mb); WAS 'V', mb); END; ((char*)open)[0xc] = 1; CHECK(RUN); HERO; WAS 'V', mb); WAS 'V', mb); WAS 'W', me); WAS 'f'); END; ((char*)owned)[0x11] = 1; CHECK(RUN); g_did = 0; g_frame = 499; CHECK(!RUN); g_did = 0; g_frame = 501; house[10] = ~0x80000L; CHECK(!RUN); HERO; WAS 'V', mb); WAS 'V', mb); END;
+    house[10] = 0x80000; g_village = 0; CHECK(!RUN); HERO; WAS 'V', mb); END; g_village = village; ((char*)house)[0x10] = 2; CHECK(!RUN); HERO; END; ((char*)house)[0x10] = 3; ((char*)house)[0x91] = 1; CHECK(!RUN); HERO; END; ((char*)house)[0x91] = 0; tracker[4] = 0; CHECK(!RUN); HERO; END; tracker[4] = h; ((char*)hero)[0x91] = 1; CHECK(!RUN); HERO; END; g_hero = 0; CHECK(!RUN); HERO; END;
+    if (g_bad) { printf("0090c2d0 FAIL\n"); return 1; }
+    printf("0090c2d0_TEST PASS\n");
     return 0;
 }

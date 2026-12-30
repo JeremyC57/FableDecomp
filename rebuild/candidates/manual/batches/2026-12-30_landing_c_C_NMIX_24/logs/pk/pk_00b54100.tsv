@@ -1,0 +1,6 @@
+# leaf ?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@VCVertexShaderConstant@@@@AAEPAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@VCVertexShaderConstant@@V?$allocator@VCVertexShaderConstant@@@std@@@std@@QAEAAVCVertexShaderConstant@@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetAsCArray@?$CArray@VCVertexShaderConstant@@@@QAEPAVCVertexShaderConstant@@XZ
+EQ	EQ	009e1280	c	pickany	411	411	n	n	?PrepareForRender@CShaderRenderManager@@QAEXK@Z

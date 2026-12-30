@@ -1,103 +1,53 @@
-// Behaviour test for 006f9790: src/006f9790.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. NAnimationEvents::CManager::GetEventTimeInSeconds(long animation, long event)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NAnimationEvents::CManager::GetEventTimeInSeconds(long animation, long event) -- the time of an animation event in seconds: the event's frame (from the embedded events when they are enabled and the animation carries the event, else from the event table) times the animation stats' seconds-per-frame, the counted stats released afterwards
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F9790, length 141 bytes.
-// Callees: the bank's GetAnimation @ 0x00A242C0, C3DAnimationInfo::GetAnimationStats @ 0x00A269C0 (counted pointer by hidden result),
-//   AnimHasEmbeddedEvent @ 0x006F90D0, the embedded-event frame @ 0x006F9130, the event-table frame @ 0x006F96C0, operator delete @ 0x00BFE9BC.
-// Layout: as the landed 0x006F91E0 / 0x006F9720 (bank +0x04, embedded-events flag +0x3d); C3DAnimationStats seconds-per-frame float +0x0c.
-// Shape: the product is held in a `double` local and returned as `(float)seconds`: VC7.1 then stores it into the dead
-//   `animation` argument slot (`fst [esp+18h]`) before popping edi/esi; a float local or the product returned directly
-//   pops first.
-void __cdecl operator delete(void* block);         // 0x00BFE9BC
-class C3DAnimationStats { public:
-    unsigned char _pad[0xc];
-    float         m_secondsPerFrame;               // +0x0c
-};
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(const C3DAnimationStats*);
-    const C3DAnimationStats* m_pObject;
-};
-struct CCountedPointer_C3DAnimationStats {
-    const C3DAnimationStats* m_pObject;
-    SCountBlock*             m_pCount;
-    FABLE_FORCEINLINE ~CCountedPointer_C3DAnimationStats()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-    const C3DAnimationStats* operator->() const { return m_pObject; }
-};
-class C3DAnimationInfo { public:
-    CCountedPointer_C3DAnimationStats GetAnimationStats();   // 0x00A269C0
-};
-struct CAnimationBank {
-    C3DAnimationInfo* GetAnimation(long animation);   // 0x00A242C0
-};
-struct CManager {
-    void*           __vftable;
-    CAnimationBank* m_pBank;                       // +0x04
-    unsigned char   _pad08[0x35];
-    bool            m_useEmbeddedEvents;           // +0x3d
-    bool  AnimHasEmbeddedEvent(long animation, long event);     // 0x006F90D0
-    float GetEmbeddedEventFrame(long animation, long event);    // 0x006F9130
-    float GetEventFrame(long animation, long event);            // 0x006F96C0
-    float GetEventTimeInSeconds(long animation, long event);
-};
-float CManager::GetEventTimeInSeconds(long animation, long event)
+// Behaviour test of 0x006F9790, run on the object of the row: the embedded event when they are used and there is one, else the extra one, times the length of the animation
+#define ROW "006f9790"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    CCountedPointer_C3DAnimationStats stats = m_pBank->GetAnimation(animation)->GetAnimationStats();
-    float frame;
-    if (m_useEmbeddedEvents && AnimHasEmbeddedEvent(animation, event))
-        frame = GetEmbeddedEventFrame(animation, event);
-    else
-        frame = GetEventFrame(animation, event);
-    double seconds = frame * stats->m_secondsPerFrame;
-    return (float)seconds;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-// ---- stubs and driver ----
-static C3DAnimationStats g_stats; static int g_destroyed = 0; static SCountBlock* g_block = 0;
-static bool g_frameFetched = false;
-static void __fastcall DestroyStats(const C3DAnimationStats* s) { if (s == &g_stats && g_frameFetched) ++g_destroyed; }
-static C3DAnimationInfo g_info; static long g_lastAnim = -1;
-C3DAnimationInfo* CAnimationBank::GetAnimation(long animation) { g_lastAnim = animation; return &g_info; }
-CCountedPointer_C3DAnimationStats C3DAnimationInfo::GetAnimationStats()
-{
-    // two references: the local below is destroyed when it is copied out (no NRVO in VC7.1), the caller holds the other
-    g_block = new SCountBlock; g_block->m_references = 2; g_block->m_pfnDestroy = DestroyStats; g_block->m_pObject = &g_stats;
-    CCountedPointer_C3DAnimationStats r; r.m_pObject = &g_stats; r.m_pCount = g_block;
-    return r;
-}
-static bool g_has = false; static int g_embCalls = 0, g_tableCalls = 0, g_hasCalls = 0;
-bool CManager::AnimHasEmbeddedEvent(long animation, long event) { ++g_hasCalls; return g_has && animation == 5 && event == 7; }
-float CManager::GetEmbeddedEventFrame(long animation, long event) { ++g_embCalls; g_frameFetched = true; return 12.0f; }
-float CManager::GetEventFrame(long animation, long event) { ++g_tableCalls; g_frameFetched = true; return 30.0f; }
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static float g_stats[4]; static long* g_info; static void __fastcall DeleteStats(void* data, int) { Did('D', (long)data); }
+static bool g_has;
+namespace NAnimationEvents { class CManager; }
+class CCharString;
+class C3DAnimationInfo;
+class C3DAnimationStats;
+template <class> class CCountedPointer;
+class CMeshDataBank;
+namespace NAnimationEvents { class CManager { public: float GetEventTimeInSeconds(unsigned long a0, CCharString const & a1) const; private: float GetExtraEventTime(unsigned long a0, CCharString const & a1) const; private: float GetEmbeddedEventTime(unsigned long a0, CCharString const & a1) const; private: bool AnimHasEmbeddedEvent(unsigned long a0, CCharString const & a1) const;  friend int __cdecl ::main(); }; }
+class CCharString {  public: long v; CCharString() : v(0) { } friend int __cdecl ::main(); };
+class C3DAnimationInfo { public: CCountedPointer<C3DAnimationStats const> GetAnimationStats() const;  friend int __cdecl ::main(); };
+template<> class CCountedPointer<C3DAnimationStats const> {  public: void* Object; long* Info; CCountedPointer(void* o, long* i) : Object(o), Info(i) { } CCountedPointer(const CCountedPointer& o) : Object(o.Object), Info(o.Info) { } friend int __cdecl ::main(); };
+class CMeshDataBank { public: C3DAnimationInfo const * PeekAnimation(unsigned long a0) const;  friend int __cdecl ::main(); };
+void __cdecl operator delete(void * a0) { Did('d', (long)a0); }
+float NAnimationEvents::CManager::GetExtraEventTime(unsigned long a0, CCharString const & a1) const { Did('y', (long)this, a0, (long)&a1); return 0.5f; }
+float NAnimationEvents::CManager::GetEmbeddedEventTime(unsigned long a0, CCharString const & a1) const { Did('x', (long)this, a0, (long)&a1); return 0.25f; }
+bool NAnimationEvents::CManager::AnimHasEmbeddedEvent(unsigned long a0, CCharString const & a1) const { Did('h', (long)this, a0, (long)&a1); return g_has; }
+CCountedPointer<C3DAnimationStats const> C3DAnimationInfo::GetAnimationStats() const { Did('s', (long)this); if (g_info) ++g_info[0]; return CCountedPointer<C3DAnimationStats const>(g_stats, g_info); }
+C3DAnimationInfo const * CMeshDataBank::PeekAnimation(unsigned long a0) const { Did('a', (long)this, a0); return (C3DAnimationInfo*)0x80; }
 int main()
 {
-    g_stats.m_secondsPerFrame = 0.5f;
-    CManager m; CAnimationBank bank; m.m_pBank = &bank; m.m_useEmbeddedEvents = false;
-    g_frameFetched = false; float t = m.GetEventTimeInSeconds(5, 7);
-    CHECK(t == 15.0f && g_tableCalls == 1 && g_hasCalls == 0 && g_lastAnim == 5 && g_destroyed == 1);
-    m.m_useEmbeddedEvents = true; g_has = true;
-    g_frameFetched = false; t = m.GetEventTimeInSeconds(5, 7);
-    CHECK(t == 6.0f && g_embCalls == 1 && g_hasCalls == 1 && g_destroyed == 2);
-    g_has = false;
-    g_frameFetched = false; t = m.GetEventTimeInSeconds(5, 7);
-    CHECK(t == 15.0f && g_tableCalls == 2 && g_hasCalls == 2 && g_destroyed == 3);
-    if (fails == 0) printf("006f9790_TEST PASS\n");
-    return fails;
+    long man[0x10], info[3] = { 1, (long)DeleteStats, 0x1234 }; memset(man, 0, sizeof man); man[1] = 0x70; const NAnimationEvents::CManager* c = (const NAnimationEvents::CManager*)man; const CCharString& name = *(const CCharString*)0x60; long m = (long)man; g_info = info; g_stats[3] = 8;
+    CHECK((Dirty(), c)->GetEventTimeInSeconds(5, name) == 4); WAS 'a', 0x70, 5); WAS 's', 0x80); WAS 'y', m, 5, 0x60); END; CHECK(info[0] == 1); ((char*)man)[0x3d] = 1; CHECK((Dirty(), c)->GetEventTimeInSeconds(5, name) == 4); WAS 'a', 0x70, 5); WAS 's', 0x80); WAS 'h', m, 5, 0x60); WAS 'y', m, 5, 0x60); END;
+    g_has = true; info[0] = 0; CHECK((Dirty(), c)->GetEventTimeInSeconds(5, name) == 2); WAS 'a', 0x70, 5); WAS 's', 0x80); WAS 'h', m, 5, 0x60); WAS 'x', m, 5, 0x60); WAS 'D', 0x1234); WAS 'd', (long)info); END; g_info = 0; CHECK((Dirty(), c)->GetEventTimeInSeconds(5, name) == 2);
+    if (g_bad) { printf("006f9790 FAIL\n"); return 1; }
+    printf("006f9790_TEST PASS\n");
+    return 0;
 }

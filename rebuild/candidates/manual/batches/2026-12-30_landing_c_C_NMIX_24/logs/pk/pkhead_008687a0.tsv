@@ -1,0 +1,15 @@
+# leaf ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x5a61289a@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QBEPBU?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@1@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCArmourDef@@@@QBEPBVCArmourDef@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QBEPBU?$pair@$$CBW4EDamageAttribute@@M@1@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NEQ	NEQ	004292c0	b,c	pickany	54	44	n	n	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	71	-	n	n	?find@?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@2@ABW4EDamageAttribute@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@?$map@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??E?$_Rb_tree_iterator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	strong	5	-	n	n	?CallGetArmourResponseDamageAttributeDamageMultiplier@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z

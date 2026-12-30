@@ -1,0 +1,33 @@
+orphan check: 28 symbols to census (--symbols)
+orphan check: operator ??RCThingFilter_IsValidCombatSpline@?A0x@@QBE_NABVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 40347 landed candidate objects
+orphan check: preprocessor cache 44432 hits, 6 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40342 hits (4090 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z: 21 landed objects define or reference it, 21 not cleared
+  ??$find@J@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@1@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_IsValidCombatSpline@?A0x@@QBE_NABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?AnimHasEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ClearTerminateFlag@CAIStateGroupBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?FindNextStateGroupToUse@CAIBrain@@AAEPAVCAIStateGroupBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetArmourResponseAugmentationDamageMultiplier@?A0x@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetArmourThresholdValueFromArmourWeights@?A0x@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetEmbeddedEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTime@C3DMeshObject@@QBEMABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetUpdateZone@CAIBrain@@ABEPBVCBrainUpdateZone@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InitialiseActionPause@CCreatureActionBase@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@ABE_NABVCTCPerceiveThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?SpawnCrowdMember@CTCBoastingCrowdControl@@AAE_NABVCThing@@ABVCThingMarker@@AAVCThingVillage@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?StartFlying@CAIStateGroup_JackDragon@@AAEXAAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@V?$CCountedPointer@VCCreatureActionBase@@@@@Z: 7 landed objects define or reference it, 7 not cleared
+  ?StayIdleAndTurnToFace@CAIStateGroup_JackDragon@@AAEXMABVC3DVector@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@2@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CArray@G@@QAEXABG@Z: 6 landed objects define or reference it, 6 not cleared
+  ?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: 1 landed objects define or reference it, 1 not cleared

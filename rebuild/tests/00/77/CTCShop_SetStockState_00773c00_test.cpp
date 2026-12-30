@@ -1,130 +1,53 @@
-// CTCShop::SetStockState(long state) -- on a change: store it, tell the keeper's CTCShopKeeper component (interface 0x90) to repress opinions unless the state is 1, then refresh the player GUI
-// Leaf: SetStockState
-// Retail: Fable.exe 0x00773C00, 140 bytes (`ret 4`; the GUI refresh is a `mov [esp+4],0 ; jmp` tail call).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound
-// @ 0x0040F020 (inline GetInterface), CTCShopKeeper::RepressOpinions(bool) @ 0x007996B0, CPlayerGui::Refresh(long)
-// @ 0x004378C0 (`mov ecx,[ecx+160h] ; jmp`; manifest "_Cons_val<...>" is propagated) on the global @ 0x013B8790.
-// Layout: retail CTCShop: StockState +0x0C, PShopKeeper +0x10; CThing presence bitset +0x20 (0x90 = bit 16 of +0x30),
-// interface map +0x44, dead flag +0x91 bit 0.
-// Shape: the new state is stored before the keeper tests; `state != 1` is pushed as `setne dl`. The shop-keeper
-// component comes from the out-parameter GetInterface whose entry pick is one end/hit ternary: the component loads
-// straight into ecx before the bool is formed (a HasInterface test + GetTC, or the if-form pick, forms the bool first).
-#include "fable_compiler.h"
-struct CTCBaseAny;
-struct CInterfaceMap {                              // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
-    struct SEntry { long type; CTCBaseAny* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);           // 0x0040F020
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                 // +0x20
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad4c[0x91 - 0x4c];
-    unsigned char m_flags91;                        // +0x91 bit 0: dead
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long key = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&key);
-            *ppOut = (T*)(it == map->last || interfaceType < it->type ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +4
-    CThing* GetPItem() const;                       // 0x00A01B50
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+// Behaviour test of 0x00773C00, run on the object of the row: a new state is kept, the living shop keeper hears of it, and the map markers are made again; the same state does nothing
+#define ROW "00773c00"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-class CTCShopKeeper { public:
-    void RepressOpinions(bool repress);             // 0x007996B0
-};
-class CPlayerGui { public:
-    void Refresh(long flag);                        // 0x004378C0
-};
-extern CPlayerGui* g_pPlayerGui;                    // 0x013B8790
-class CTCShop { public:
-    virtual void v00();
-    void*                   ParentThing;            // +0x04 (CTCBase)
-    bool                    ToBeRemoved;            // +0x08
-    bool                    IsInGlobalUpdateTCs;    // +0x09
-    long                    StockState;             // +0x0c
-    CBaseIntelligentPointer PShopKeeper;            // +0x10
-    void SetStockState(long state);
-};
-
-void CTCShop::SetStockState(long state)
-{
-    if (state != StockState) {
-        StockState = state;
-        if (IS_THING_ALIVE(PShopKeeper)) {
-            CThing* keeper = PShopKeeper.GetPItem();
-            CTCShopKeeper* shopKeeper;
-            if (keeper->GetInterface(&shopKeeper, 0x90))
-                shopKeeper->RepressOpinions(state != 1);
-        }
-        g_pPlayerGui->Refresh(0);
-    }
-}
-// ---- harness ----
-#include <cstdio>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
-{
-    SEntry* it = first;
-    while (it != last && it->type < *type)
-        ++it;
-    return it;
-}
-void CBaseIntelligentPointer::v00() { }
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-static int g_represses = 0; static bool g_lastRepress = false; static const void* g_keeperThis = 0;
-void CTCShopKeeper::RepressOpinions(bool repress) { ++g_represses; g_lastRepress = repress; g_keeperThis = this; }
-static int g_refreshes = 0; static long g_lastRefresh = -1;
-void CPlayerGui::Refresh(long flag) { ++g_refreshes; g_lastRefresh = flag; }
-static CPlayerGui g_gui;
-CPlayerGui* g_pPlayerGui = &g_gui;
-void CTCShop::v00() { }
-static CThing g_keeper;
-static CTCShopKeeper g_shopKeeper;
-static CInterfaceMap::SEntry g_entries[2];
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void Component(long* thing, int key, void* component) { static long pairs[8][6]; static int n; long* p = pairs[n++ & 7]; p[0] = key - 1; p[1] = 0x661; p[2] = key; p[3] = (long)component; p[4] = key + 1; p[5] = 0x662; thing[8 + key / 32] |= 1L << key % 32; thing[0x11] = (long)p; thing[0x12] = (long)(p + 6); }
+class CTCShop;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CPlayerGui;
+template <class> class CCountedPointer;
+template <class> class CTBaseSingletonNoDefaultAlloc;
+class CTCShopKeeper;
+class CTCShop { public: enum ESTOCK_STATE { }; public: void SetStockState(CTCShop::ESTOCK_STATE a0);  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CPlayerGui { public: void UpdateMiniMapMarkers(bool a0);  friend int __cdecl ::main(); };
+template<> class CCountedPointer<CPlayerGui> {  public: void* p[2]; friend int __cdecl ::main(); };
+template<> class CTBaseSingletonNoDefaultAlloc<CPlayerGui> { private: static CCountedPointer<CPlayerGui> PClass;  friend int __cdecl ::main(); };
+class CTCShopKeeper { public: void RepressOpinions(bool a0);  friend int __cdecl ::main(); };
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+CCountedPointer<CPlayerGui> CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass;
+void CPlayerGui::UpdateMiniMapMarkers(bool a0) { Did('u', (long)this, a0); }
+void CTCShopKeeper::RepressOpinions(bool a0) { Did('r', (long)this, a0); }
 int main()
 {
-    g_entries[0].type = 0x40; g_entries[0].component = 0;
-    g_entries[1].type = 0x90; g_entries[1].component = (CTCBaseAny*)&g_shopKeeper;
-    g_keeper.m_interfaces.first = g_entries; g_keeper.m_interfaces.last = g_entries + 2;
-    g_keeper.m_presentBits[0x90 >> 5] = 1UL << (0x90 & 31);
-    CTCShop shop;
-    shop.StockState = 0;
-    shop.PShopKeeper.m_pItem = &g_keeper;
-    shop.SetStockState(2);
-    CHECK(shop.StockState == 2 && g_represses == 1 && g_lastRepress && g_keeperThis == &g_shopKeeper && g_refreshes == 1 && g_lastRefresh == 0);
-    shop.SetStockState(2);                          // unchanged: nothing
-    CHECK(g_represses == 1 && g_refreshes == 1);
-    shop.SetStockState(1);
-    CHECK(shop.StockState == 1 && g_represses == 2 && !g_lastRepress && g_refreshes == 2);
-    g_keeper.m_flags91 = 1;                         // keeper dead: refresh only
-    shop.SetStockState(3);
-    CHECK(shop.StockState == 3 && g_represses == 2 && g_refreshes == 3);
-    g_keeper.m_flags91 = 0; g_keeper.m_presentBits[0x90 >> 5] = 0;   // not a shop keeper
-    shop.SetStockState(4);
-    CHECK(g_represses == 2 && g_refreshes == 4);
-    shop.PShopKeeper.m_pItem = 0;                   // no keeper
-    shop.SetStockState(5);
-    CHECK(g_represses == 2 && g_refreshes == 5 && shop.StockState == 5);
-    if (fails == 0) printf("00773c00_TEST PASS\n");
-    return fails;
+    static long keeper[0x40]; long shop[8]; memset(shop, 0, sizeof shop); shop[3] = 1; shop[5] = (long)keeper; Component(keeper, 0x90, (void*)0x5150); *(long*)&CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass = 0x60; CTCShop* s = (CTCShop*)shop; typedef CTCShop::ESTOCK_STATE E;
+    (Dirty(), s)->SetStockState((E)1); END; CHECK(shop[3] == 1);
+    (Dirty(), s)->SetStockState((E)2); WAS 'r', 0x5150, 1); WAS 'u', 0x60, 0); END; CHECK(shop[3] == 2); (Dirty(), s)->SetStockState((E)1); WAS 'r', 0x5150, 0); WAS 'u', 0x60, 0); END; CHECK(shop[3] == 1); (Dirty(), s)->SetStockState((E)0); WAS 'r', 0x5150, 1); WAS 'u', 0x60, 0); END;
+    ((char*)keeper)[0x91] = 1; (Dirty(), s)->SetStockState((E)2); WAS 'u', 0x60, 0); END; CHECK(shop[3] == 2); ((char*)keeper)[0x91] = 2; keeper[0xc] = 0; (Dirty(), s)->SetStockState((E)1); WAS 'u', 0x60, 0); END; shop[5] = 0; (Dirty(), s)->SetStockState((E)2); WAS 'u', 0x60, 0); END; CHECK(shop[3] == 2);
+    if (g_bad) { printf("00773c00 FAIL\n"); return 1; }
+    printf("00773c00_TEST PASS\n");
+    return 0;
 }

@@ -1,0 +1,70 @@
+addr       parity           behav  name
+0043e060   MATCH            PASS   fill_n<float *,unsigned int,float>
+0065f317   RELOCATION_MATCH PASS   _M_create_node
+00692380   RELOCATION_MATCH PASS   InitialiseActionPause
+0088a5e0   RELOCATION_MATCH PASS   CEnvironmentThemeSetDay*, int>
+009b4a20   RELOCATION_MATCH PASS   push_back
+00f3b970   RELOCATION_MATCH PASS   StripUnusedVerts
+00f3d200   RELOCATION_MATCH PASS   CheckForReshadedVerts
+00f3e120   RELOCATION_MATCH PASS   FindBestStartVertex
+00f3f5a0   RELOCATION_MATCH PASS   ReorderTriangleListInPlace
+00a86110   RELOCATION_MATCH PASS   CalculateDividingPlane
+
+WINS: 10
+  0043e060 MATCH std::??$fill_n@PAMIM@std@@YIPAMPAMIABM@Z
+  0065f317 RELOCATION_MATCH std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>::?_M_create_node@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@2@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  00692380 RELOCATION_MATCH CCreatureActionBase::?InitialiseActionPause@CCreatureActionBase@@AAEXXZ
+  0088a5e0 RELOCATION_MATCH std::??$__copy@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@H@std@@YIPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  009b4a20 RELOCATION_MATCH CArray<unsigned short>::?push_back@?$CArray@G@@QAEXABG@Z
+  00f3b970 RELOCATION_MATCH CTriangleStripifier2::?StripUnusedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@_N@@@Z
+  00f3d200 RELOCATION_MATCH CTriangleStripifier2::?CheckForReshadedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@@Z
+  00f3e120 RELOCATION_MATCH CTriangleStripifier2::?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z
+  00f3f5a0 RELOCATION_MATCH CTriangleStripifier2::?ReorderTriangleListInPlace@CTriangleStripifier2@@QAEXPAGJ@Z
+  00a86110 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@G@@J@Z
+addr       parity           behav  name
+0056ad40   WARN RELOC_NAME: ?size@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBEIXZ -> 004b87d0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+0056ad40   WARN RELOC_NAME: ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z -> 0056cb60 labelled 'std::pair<NUISystem::CMenuEntry* const, CQuestManager::CBoast>::pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>'
+0056ad40   WARN RELOC_NAME: ??$?0JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAE@ABU?$pair@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@1@@Z -> 0056dab0 labelled 'std::pair<const long, std::vector<NUISystem::CMenuEntry *> >::pair<long, std::vector<NUISystem::CMenuEntry *> >'
+0056ad40   RELOCATION_MATCH PASS   Activate
+0065fcca   RELOCATION_MATCH PASS   insert
+006923a0   RELOCATION_MATCH PASS   GetActionStartRunningTimeSeconds
+0088aa30   RELOCATION_MATCH PASS   resize
+00a868c0   RELOCATION_MATCH PASS   Calculate
+00f3ba70   RELOCATION_MATCH PASS   BuildCacheOptimizedVertexList
+00f3d830   RELOCATION_MATCH PASS   CalcSectionScore
+00f3ea50   RELOCATION_MATCH PASS   GenerateTriangleListAndStrip
+00f3f820   RELOCATION_MATCH PASS   _M_clear
+00a86cd0   RELOCATION_MATCH PASS   Create
+
+WINS: 10
+  0056ad40 RELOCATION_MATCH CTCBoastUI::?Activate@CTCBoastUI@@QAEXXZ
+  0065fcca RELOCATION_MATCH std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>::?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  006923a0 RELOCATION_MATCH CCreatureActionBase::?GetActionStartRunningTimeSeconds@CCreatureActionBase@@MBEMXZ
+  0088aa30 RELOCATION_MATCH std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::?resize@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
+  00a868c0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@ABV?$CArray@G@@JAAVCPlane@@AAV4@4@Z
+  00f3ba70 RELOCATION_MATCH CTriangleStripifier2::?BuildCacheOptimizedVertexList@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@02AAV2@@Z
+  00f3d830 RELOCATION_MATCH CTriangleStripifier2::?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z
+  00f3ea50 RELOCATION_MATCH CTriangleStripifier2::?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAV?$CArray@G@@00@Z
+  00f3f820 RELOCATION_MATCH std::vector<CArray<unsigned short>>::?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ
+  00a86cd0 RELOCATION_MATCH CIPhysicsFacesSegmentBase::?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z
+addr       parity           behav  name
+0056d130   MATCH            PASS   find<long>
+006604d1   RELOCATION_MATCH PASS   push_back
+006f9720   RELOCATION_MATCH PASS   AnimHasEvent
+008fcf50   MATCH            PASS   ClearTerminateFlag
+00ae3920   RELOCATION_MATCH PASS   RemapBoneIndices
+00f3cf50   RELOCATION_MATCH PASS   CalcSectionPolyMask
+00f3d980   RELOCATION_MATCH PASS   BuildRings
+00f3f3a0   RELOCATION_MATCH PASS   GenerateTriangleListAndStrip
+00f3f890   RELOCATION_MATCH PASS   _M_insert_overflow
+
+WINS: 9
+  0056d130 MATCH std::_Rb_tree<long,std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>,std::_Select1st<std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>>,std::less<long>,std::allocator<std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>>>::??$find@J@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@1@ABJ@Z
+  006604d1 RELOCATION_MATCH std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>::?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  006f9720 RELOCATION_MATCH NAnimationEvents::CManager::?AnimHasEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z
+  008fcf50 MATCH CAIStateGroupBase::?ClearTerminateFlag@CAIStateGroupBase@@QAEXXZ
+  00ae3920 RELOCATION_MATCH CParticleProgram::?RemapBoneIndices@CParticleProgram@@CIXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAV?$CArray@VC3DGroup2@@@@@Z
+  00f3cf50 RELOCATION_MATCH CTriangleStripifier2::?CalcSectionPolyMask@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0AAV?$CArray@_N@@@Z
+  00f3d980 RELOCATION_MATCH CTriangleStripifier2::?BuildRings@CTriangleStripifier2@@AAEXJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@AAV2@3AAV4@@Z
+  00f3f3a0 RELOCATION_MATCH CTriangleStripifier2::?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3DTriangle2@@@@AAV2@AAV?$CArray@G@@@Z
+  00f3f890 RELOCATION_MATCH std::vector<CArray<unsigned short>>::?_M_insert_overflow@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXPAV?$CArray@G@@ABV3@ABU__false_type@2@I_N@Z

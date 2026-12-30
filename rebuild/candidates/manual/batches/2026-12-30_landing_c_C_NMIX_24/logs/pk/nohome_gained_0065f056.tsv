@@ -1,0 +1,8 @@
+??C?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?Get@?$CDefPointer@$$CBVCSimBuildingDef@@@@QBEPBVCSimBuildingDef@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+??0C3DVector@@QAE@MMM@Z

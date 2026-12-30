@@ -1,22 +1,33 @@
-// Behaviour test for std::fill_n<unsigned long*, unsigned int, unsigned long> (0x0043E060): n words get the value, the word after
-// them is untouched, the return is first + n; n == 0 writes nothing and returns first.
-#include <cstdio>
-template <class OutputIter, class Size, class T>
-OutputIter fill_n_model(OutputIter first, Size n, const T& val)
+// Behaviour test of 0x0043E060, run on the object of the row: n words get the value, the end comes back, nothing behind it is touched
+#define ROW "0043e060"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    for (; n > 0; --n, ++first)
-        *first = val;
-    return first;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+namespace std { template <class A0, class A1, class A2> float * __fastcall fill_n(float * a0, unsigned int a1, float const & a2); }
 int main()
 {
-    int bad = 0;
-    unsigned long buf[6] = { 1, 2, 3, 4, 5, 6 };
-    unsigned long v = 0xdeadbeef;
-    unsigned long* end = fill_n_model(buf + 1, 3u, v);
-    if (end != buf + 4 || buf[0] != 1 || buf[1] != v || buf[2] != v || buf[3] != v || buf[4] != 5) bad = 1;
-    if (fill_n_model(buf, 0u, v) != buf || buf[0] != 1) bad = 1;
-    if (bad) { std::printf("0043e060_TEST FAIL\n"); return 1; }
-    std::printf("0043e060_TEST PASS\n");
+    float v[4] = { 1, 2, 3, 4 }, x = 7.5f; CHECK((Dirty(), std::fill_n<float*, unsigned int, float>(v, 3u, x)) == v + 3); CHECK(v[0] == 7.5f && v[1] == 7.5f && v[2] == 7.5f && v[3] == 4); x = 1; CHECK((Dirty(), std::fill_n<float*, unsigned int, float>(v, 0u, x)) == v && v[0] == 7.5f);
+    if (g_bad) { printf("0043e060 FAIL\n"); return 1; }
+    printf("0043e060_TEST PASS\n");
     return 0;
 }

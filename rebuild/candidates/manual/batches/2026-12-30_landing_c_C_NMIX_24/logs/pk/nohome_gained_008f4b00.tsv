@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@ABV0@@Z
+??0CAnimFrameInfo@@QAE@MM@Z
+??A?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@I@Z
+??C?$CCountedPointer@VCAnimationEntry@@@@QBEPAVCAnimationEntry@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?SetFrame@CAnimSet@@QAEXABVCAnimFrameInfo@@@Z
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@XZ

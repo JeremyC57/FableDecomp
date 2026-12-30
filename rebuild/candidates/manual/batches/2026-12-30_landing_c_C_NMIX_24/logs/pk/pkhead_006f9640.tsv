@@ -1,0 +1,15 @@
+# leaf ?AnimHasExtraEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CIsEventIndexEqualTo@NAnimationEvents@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??RCIsEventIndexEqualTo@NAnimationEvents@@QBE_NABVCEvent@1@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?End@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?end@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QBEPBVCEvent@NAnimationEvents@@XZ
+NEQ	NEQ	006faf80	a,b	pickany	79	82	y	y	?LowerBound@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z
+EQ	EQ	006f8ea0	a,b,c	pickany	152	152	y	y	??$__find_if@PBVCEvent@NAnimationEvents@@VCIsEventIndexEqualTo@2@@std@@YIPBVCEvent@NAnimationEvents@@PBV12@0VCIsEventIndexEqualTo@2@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@K@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find_if@PBVCEvent@NAnimationEvents@@VCIsEventIndexEqualTo@2@@std@@YAPBVCEvent@NAnimationEvents@@PBV12@0VCIsEventIndexEqualTo@2@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?GetPExtraAnimEvents@CManager@NAnimationEvents@@QBEPBV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@K@Z

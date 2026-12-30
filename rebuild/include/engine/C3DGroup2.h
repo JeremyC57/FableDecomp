@@ -16,6 +16,14 @@ public:
 #ifdef FABLE_RETAIL_C3DPRIMITIVE2_LOADER
     C3DGroup2(const C3DMeshFileGroupChunk& chunk);           // 0x00AC4150
 #endif
+#ifdef FABLE_RETAIL_C3DGROUP2_ADDVERTEXBLEND
+    // Opt-in (rows 0x00AE37D0 0x00AE8490): Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
+    C3DGroup2();                                             // 0x00AC40C0
+    void AddVertexBlend(const C3DVertexBlend2& blend);       // 0x00AC4110
+    // FableWin.pdb and Ego_d.pdb, inline.
+    long GetVertexBlendCount() const { return VertexBlends.size(); }
+    const C3DVertexBlend2& PeekVertexBlend(unsigned long index) const { return VertexBlends[index]; }
+#endif
     long GetBoneIndex() const { return BoneIndex; }
 #ifdef FABLE_RETAIL_C3DGROUP2_VERTEXBLENDS
     // Opt-in (LF3 link-first, 2026-12-19, rows 0x00AC4080 / 0x00AC40A0): Ego_r.pdb + FableWin.pdb ?GetVertexBlends@C3DGroup2@@QAEPAVC3DVertexBlend2@@XZ

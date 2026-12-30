@@ -1,47 +1,42 @@
-// NAnimationEvents::CManager::GetEmbeddedEventTime(ulong,const CCharString&)const -- normalized embedded event time, zero for tiny duration.
-// Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
-// Retail006F9130 length169. A242C0 animation lookup; A269C0 owning stats; A4EAE0 event-time; scalar deleteBFE9BC.
-#define CManager CManagerDonor
-#include "engine/CManager.h"
-#undef CManager
-#define CMeshDataBank CMeshDataBankDonor
-#include "engine/CMeshDataBank.h"
-#undef CMeshDataBank
-#define C3DAnimationInfo C3DAnimationInfoDonor
-#include "engine/C3DAnimationInfo.h"
-#undef C3DAnimationInfo
+// NAnimationEvents::CManager::GetEmbeddedEventTime(unsigned long animation, const CCharString& event) const -- the time of an event that the animation itself carries, as a part of its duration; 0 for an animation of next to no duration
+// Leaf: ?GetEmbeddedEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F9130, 169 bytes.
+// Name: private in Ego_r.pdb 0x0071E7B0, FableWin.pdb and Ego_d.pdb.
+// Callees: CMeshDataBank::PeekAnimation 0x00A242C0, C3DAnimationInfo::GetAnimationStats 0x00A269C0, C3DAnimationStats::GetEventTime 0x00A4EAE0, operator delete 0x00BFE9BC. Data: DELTA_NOTIONAL_ZERO 0x0129BA3C (1e-4f).
+// Classes: the shared headers.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CBASECLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_UPDATE_ACTION_ANIMATION_PASS29
+#define FABLE_RETAIL_NANIMATIONEVENTS_CMANAGER_ANIMHASEVENT_PARTS
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_C3DANIMATIONSTATS_EVENTTIME
 #include "fable_string.h"
-void operator delete(void*) throw(); //00BFE9BC
-class CCPPointerInfo { public:unsigned long RefCount;void(FABLE_FASTCALL* DeleteFunc)(void*);void* Data;};
-template<class T>class CCountedPointer { public:
- T* Data;CCPPointerInfo* Info;
- CCountedPointer():Data(0),Info(0){}
- CCountedPointer(const CCountedPointer& o):Data(o.Data),Info(o.Info){if(Info)++Info->RefCount;}
- ~CCountedPointer(){if(Info){--Info->RefCount;if(Info->RefCount==0){Info->DeleteFunc(Info->Data);delete Info;}}}
-};
-class C3DAnimationStats { public:
- // No header exists. PDB stats Duration+0C; native6F914E independently reads+0C.
- unsigned char NativeStatsPrefix[12];float Duration;
- float GetEventTime(const CCharString&)const; //00A4EAE0
-};
-class C3DAnimationInfo { public:
- CCountedPointer<const C3DAnimationStats> GetAnimationStats()const; //00A269C0
-};
-class CMeshDataBank { public:
- // NativeA242C0 returns an indexed pointer from table+380; original inline getter spelling and full bank layout remain unestablished.
-public:
-    const C3DAnimationInfo* PeekAnimation(unsigned long) const;   // 0x00A242C0
-};
-extern const float DELTA_NOTIONAL_ZERO;                 //0129BA3C exactfloat0.0001
-namespace NAnimationEvents {class CManager { public:
- unsigned long NativeManagerPrefix;CMeshDataBank* MeshDataBank;
- float GetEmbeddedEventTime(unsigned long,const CCharString&)const;
-};}
-float NAnimationEvents::CManager::GetEmbeddedEventTime(unsigned long animation,const CCharString& event)const{
- CCountedPointer<const C3DAnimationStats> stats=MeshDataBank->PeekAnimation(animation)->GetAnimationStats();
- if(stats.Data->Duration>DELTA_NOTIONAL_ZERO){
-  float duration=stats.Data->Duration;
-  return stats.Data->GetEventTime(event)/duration;
- }
- return 0.0f;
+#include "stlport/fable_containers.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/C3DAnimationStats.h"
+#include "engine/CMeshDataBank.h"
+#include "engine/NAnimationEvents_CManager.h"
+extern const float DELTA_NOTIONAL_ZERO;                  // 0x0129BA3C
+
+float NAnimationEvents::CManager::GetEmbeddedEventTime(unsigned long animation, const CCharString& event) const
+{
+    CCountedPointer<const C3DAnimationStats> stats = MeshDataBank->PeekAnimation(animation)->GetAnimationStats();
+    if (stats->GetDuration() > DELTA_NOTIONAL_ZERO) {
+        float duration = stats->GetDuration();
+        return stats->GetEventTime(event) / duration;
+    }
+    return 0.0f;
 }

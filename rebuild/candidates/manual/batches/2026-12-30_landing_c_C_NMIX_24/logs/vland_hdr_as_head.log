@@ -1,0 +1,113 @@
+addr       parity           behav  name
+00512410   RELOCATION_MATCH PASS   operator()
+0065f056   RELOCATION_MATCH PASS   operator()
+006f9790   RELOCATION_MATCH PASS   GetEventTimeInSeconds
+00783380   RELOCATION_MATCH PASS   SpawnCrowdMember
+00856a20   RELOCATION_MATCH PASS   InitialiseActionTimes
+0085afd0   RELOCATION_MATCH PASS   operator()
+008687a0   RELOCATION_MATCH PASS   GetArmourResponseDamageAttributeDamageMultiplier
+0088b910   MATCH            PASS   GetUpdateZone
+008d5970   RELOCATION_MATCH PASS   PerformAction
+0090c2d0   RELOCATION_MATCH PASS   IsStillValidInternal
+00927ea0   RELOCATION_MATCH PASS   InitCreaturePosition
+0093c6d0   RELOCATION_MATCH PASS   SetWhatsThatAnimation
+00946850   RELOCATION_MATCH PASS   Update
+0094feb0   RELOCATION_MATCH PASS   StayIdleAndTurnToFace
+00a36df0   RELOCATION_MATCH PASS   GetEventTime
+00ae80f0   RELOCATION_MATCH PASS   reserve
+00ae8490   RELOCATION_MATCH PASS   push_back
+
+WINS: 17
+  00512410 RELOCATION_MATCH CIsHouseLargerThan::??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z
+  0065f056 RELOCATION_MATCH CNearestBuildingWithProperty::??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+  006f9790 RELOCATION_MATCH NAnimationEvents::CManager::?GetEventTimeInSeconds@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z
+  00783380 RELOCATION_MATCH CTCBoastingCrowdControl::?SpawnCrowdMember@CTCBoastingCrowdControl@@AAE_NABVCThing@@ABVCThingMarker@@AAVCThingVillage@@@Z
+  00856a20 RELOCATION_MATCH CCombatActionBase::?InitialiseActionTimes@CCombatActionBase@@IAEXXZ
+  0085afd0 RELOCATION_MATCH `anonymous namespace::??RCThingFilter_IsValidCombatSpline@?A0x6aa6404f@@QBE_NABVCThing@@@Z
+  008687a0 RELOCATION_MATCH `anonymous namespace::?GetArmourResponseDamageAttributeDamageMultiplier@?A0x82cbdb50@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z
+  0088b910 MATCH CAIBrain::?GetUpdateZone@CAIBrain@@ABEPBVCBrainUpdateZone@@J@Z
+  008d5970 RELOCATION_MATCH CCreatureAction_FireMissileWeaponTest::?PerformAction@CCreatureAction_FireMissileTest@@UAEXXZ
+  0090c2d0 RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::?IsStillValidInternal@CAIStateGroup_MinionGuardFollowPlayer@@MBE_N_N@Z
+  00927ea0 RELOCATION_MATCH CAIStateGroup_SetupWares::?InitCreaturePosition@CAIStateGroup_SetupWares@@UAE_NXZ
+  0093c6d0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?SetWhatsThatAnimation@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
+  00946850 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::?Update@CAIStateGroup_LightHomeCandle@@MAEXXZ
+  0094feb0 RELOCATION_MATCH CAIStateGroup_JackDragon::?StayIdleAndTurnToFace@CAIStateGroup_JackDragon@@AAEXMABVC3DVector@@@Z
+  00a36df0 RELOCATION_MATCH C3DMeshObject::?GetEventTime@C3DMeshObject@@QBEMABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z
+  00ae80f0 RELOCATION_MATCH std::vector<C3DGroup2>::?reserve@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXI@Z
+  00ae8490 RELOCATION_MATCH CArray<C3DGroup2>::?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ
+addr       parity           behav  name
+0065d795   RELOCATION_MATCH PASS   CIntelligentPointer
+006f9130   RELOCATION_MATCH PASS   GetEmbeddedEventTime
+00717f90   RELOCATION_MATCH PASS   CIntelligentPointer
+007b9f60   RELOCATION_MATCH PASS   GetJug
+00858a20   RELOCATION_MATCH PASS   SetupCombatInterrupts
+0085b0d0   RELOCATION_MATCH PASS   CThingFilter_IsValidCombatSpline>
+00868a80   RELOCATION_MATCH PASS   GetArmourResponseAugmentationDamageMultiplier
+0088bac0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0088bac0   RELOCATION_MATCH PASS   IsReadyToRunStateGroupWithHigherScriptPriorityThan
+008f47e0   RELOCATION_MATCH PASS   FinishAction
+00917a10   RELOCATION_MATCH PASS   IsRunnable
+0093b740   RELOCATION_MATCH PASS   IsRunnable
+0093c7b0   RELOCATION_MATCH PASS   MoveTowardsEnemy
+00946b50   RELOCATION_MATCH PASS   IsRunnable
+00950c30   RELOCATION_MATCH PASS   StartFlying
+00ae37d0   RELOCATION_MATCH PASS   AddGroup
+00ae81f0   RELOCATION_MATCH PASS   _M_insert_overflow
+00b54100   RELOCATION_MATCH PASS   RenderRainBox
+
+WINS: 17
+  0065d795 RELOCATION_MATCH CIntelligentPointer<CThingObject>::??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z
+  006f9130 RELOCATION_MATCH NAnimationEvents::CManager::?GetEmbeddedEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z
+  00717f90 RELOCATION_MATCH CIntelligentPointer<CThingObject>::??0?$CIntelligentPointer@VCThingObject@@@@QAE@XZ
+  007b9f60 RELOCATION_MATCH CTCTavernBar::?GetJug@CTCTavernBar@@QAE?AV?$CIntelligentPointer@VCThingObject@@@@J@Z
+  00858a20 RELOCATION_MATCH CCombatActionBase::?SetupCombatInterrupts@CCombatActionBase@@IAEXXZ
+  0085b0d0 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x1830ccb7@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x1830ccb7@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00868a80 RELOCATION_MATCH `anonymous namespace::?GetArmourResponseAugmentationDamageMultiplier@?A0xe26b6e18@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z
+  0088bac0 RELOCATION_MATCH CAIBrain::?IsReadyToRunStateGroupWithHigherScriptPriorityThan@CAIBrain@@QAE_NJJ@Z
+  008f47e0 RELOCATION_MATCH CCreatureAction_DragonTakeOffIntoFlying::?FinishAction@CCreatureAction_DragonTakeOffIntoFlying@@UAEXXZ
+  00917a10 RELOCATION_MATCH CAIStateGroup_Clean::?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ
+  0093b740 RELOCATION_MATCH CAIStateGroup_SeekEnemy::?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ
+  0093c7b0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
+  00946b50 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::?IsRunnable@CAIStateGroup_LightHomeCandle@@MAE_NXZ
+  00950c30 RELOCATION_MATCH CAIStateGroup_JackDragon::?StartFlying@CAIStateGroup_JackDragon@@AAEXAAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@V?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  00ae37d0 RELOCATION_MATCH CParticleProgram::?AddGroup@CParticleProgram@@QAEXABVC3DGroup2@@@Z
+  00ae81f0 RELOCATION_MATCH std::vector<C3DGroup2>::?_M_insert_overflow@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@ABV3@ABU__false_type@2@I_N@Z
+  00b54100 RELOCATION_MATCH CEngineWeatherRenderer::?RenderRainBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z
+addr       parity           behav  name
+0065e133   RELOCATION_MATCH PASS   CIntelligentPointer
+006f9640   RELOCATION_MATCH PASS   AnimHasExtraEvent
+00773c00   RELOCATION_MATCH PASS   SetStockState
+007f50b0   RELOCATION_MATCH PASS   OnInitialActivate
+00859a70   RELOCATION_MATCH PASS   SetupCombatStrikeEvents
+008686e0   RELOCATION_MATCH PASS   GetArmourThresholdValueFromArmourWeights
+0088b870   RELOCATION_MATCH PASS   FindNextStateGroupToUse
+0088bcb0   RELOCATION_MATCH PASS   Update
+008f4b00   RELOCATION_MATCH PASS   Initialise
+00927df0   RELOCATION_MATCH PASS   IsRunnable
+0093c4e0   RELOCATION_MATCH PASS   IsStillRunnable
+00946730   RELOCATION_MATCH PASS   IsCandleInNeedOfChanging
+00946c60   RELOCATION_MATCH PASS   operator()
+00969470   RELOCATION_MATCH PASS   Update
+00ae7530   RELOCATION_MATCH PASS   __uninitialized_copy<C3DGroup2 const *, C3DGroup2 *>
+00ae83d0   WARN STANDIN_LEAF ?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z (catalog CArray<C3DGroup2>::push_back; names another function)
+00ae83d0   RELOCATION_MATCH PASS   push_back
+00b54210   RELOCATION_MATCH PASS   RenderSnowBox
+
+WINS: 17
+  0065e133 RELOCATION_MATCH CIntelligentPointer<CThingObject>::??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+  006f9640 RELOCATION_MATCH NAnimationEvents::CManager::?AnimHasExtraEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z
+  00773c00 RELOCATION_MATCH CTCShop::?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z
+  007f50b0 RELOCATION_MATCH CTCSoundAtmosphereVillage::?OnInitialActivate@CTCSoundAtmosphereVillage@@UAEXXZ
+  00859a70 RELOCATION_MATCH CCombatActionBase::?SetupCombatStrikeEvents@CCombatActionBase@@IAEXXZ
+  008686e0 RELOCATION_MATCH `anonymous namespace::?GetArmourThresholdValueFromArmourWeights@?A0x71e43bfe@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z
+  0088b870 RELOCATION_MATCH CAIBrain::?FindNextStateGroupToUse@CAIBrain@@AAEPAVCAIStateGroupBase@@J@Z
+  0088bcb0 RELOCATION_MATCH CAIBrain::?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z
+  008f4b00 RELOCATION_MATCH CCreatureAction_DragonFlyInto::?Initialise@CCreatureAction_DragonFlyInto@@UAEXXZ
+  00927df0 RELOCATION_MATCH CAIStateGroup_SetupWares::?IsRunnable@CAIStateGroup_SetupWares@@UAE_NXZ
+  0093c4e0 RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@ABE_NABVCTCPerceiveThing@@@Z
+  00946730 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QBE_NABVCThing@@@Z
+  00946c60 RELOCATION_MATCH CIsCandleNeedingChanging::??RCIsCandleNeedingChanging@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+  00969470 RELOCATION_MATCH CAIStateGroup_TavernKeeper::?Update@CAIStateGroup_TavernKeeper@@MAEXXZ
+  00ae7530 RELOCATION_MATCH std::??$__uninitialized_copy@PBVC3DGroup2@@PAV1@@std@@YIPAVC3DGroup2@@PBV1@0PAV1@ABU__false_type@0@@Z
+  00ae83d0 RELOCATION_MATCH std::vector<C3DGroup2>::?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z
+  00b54210 RELOCATION_MATCH CEngineWeatherRenderer::?RenderSnowBox@CEngineWeatherRenderer@@AAEXABVC3DVector@@@Z

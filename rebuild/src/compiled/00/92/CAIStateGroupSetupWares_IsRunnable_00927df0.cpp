@@ -1,94 +1,53 @@
-// CAIStateGroup_SetupWares::IsRunnable() -- runnable when the shop's stock state is out of step with its opening hours (open but packed away, closed but still set out, or mid-change) and the wares are not permanently stocked; a permanently stocked shop is just snapped to the right state instead.
+// CAIStateGroup_SetupWares::IsRunnable() -- runnable when the shop's stock state is out of step with its opening hours (open but packed away, closed but still set out, or not known) and the wares are not permanently stocked; a permanently stocked shop is put into the right state at once instead
 // Leaf: ?IsRunnable@CAIStateGroup_SetupWares@@UAE_NXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Grade: RELOCATION_MATCH -- the permanently-stocked branch is `if (open) SetStockState(0); else SetStockState(1); return false;` (one shared return-false tail after the second arm, which the no-shop / condition-false jumps also reach)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00927DF0, length 172 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x90 = CTCShopKeeper, bit 16 of the dword at
-// +0x30; miss path reads the never-written slot), CTCShopKeeper::GetShopTC @ 0x00798F50, CTCShop::IsOpeningHours @
-// 0x00773950 (up to three times), CTCShop::IsPermanentlyStocked @ 0x007721A0, CTCShop::SetStockState @ 0x00773C00.
-// Shape: `(open && s == 1) || (!open && s == 0) || s == 2` with IsOpeningHours re-called per term; the two SetStockState
-// arms each keep their own `xor al,al` return. No engine header for this class; StockState is CTCShop +0x0c.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-#include "fable_compiler.h"
-class CTCBase;
-class CThing;
-class CWorld;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00927DF0, 173 bytes (+ int3 padding).
+// Callees: CVectorMap::LowerBound 0x0040F020 (GetTC expanded, 0x90; without the component the out word is read as it stands), CTCShopKeeper::GetShopTC 0x00798F50, CTCShop::IsOpeningHours 0x00773950 (up to three times), IsPermanentlyStocked 0x007721A0 and
+//   SetStockState 0x00773C00.
+// Shape: IsOpeningHours is asked again for each part of the condition; the arms of the permanently stocked shop share one `return false`.
+// Classes: the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CTCSHOP
+#define FABLE_RETAIL_CTCSHOP_STOCKSTATE
+#define FABLE_RETAIL_CTCSHOP_STALL_STOCK_ACCESSORS
+#define FABLE_RETAIL_CTCSHOPKEEPER_SHOP
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsStillValid();                // slot 5  (+0x14)
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void InitStateGroup();              // slot 13 (+0x34)
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-class CTCShop { public:
-    unsigned char _pad[0xc];
-    long StockState;                            // +0x0c
-    bool IsPermanentlyStocked() const;                // 0x007721A0
-    bool IsOpeningHours() const;                    // 0x00773950
-    void SetStockState(long state);             // 0x00773C00
-};
-class CTCShopKeeper { public:
-public:
-    CTCShop* GetShopTC() const;   // 0x00798F50
-};
-
-struct CAIStateGroup_SetupWares : CAIStateGroupBase {
-    virtual bool IsRunnable();
-};
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_SetupWares.h"
+#include "engine/CTCShop.h"
+#include "engine/CTCShopKeeper.h"
 
 bool CAIStateGroup_SetupWares::IsRunnable()
 {
     CTCShopKeeper* keeper;
-    PBrain->PCreature->GetTC(TCI_SHOP_KEEPER, &keeper);
+    GetCreature().GetTC(TCI_SHOP_KEEPER, &keeper);
     CTCShop* shop = keeper->GetShopTC();
     if (shop != 0) {
-        if ((shop->IsOpeningHours() && shop->StockState == 1) || (!shop->IsOpeningHours() && shop->StockState == 0) ||
-            shop->StockState == 2) {
+        if ((shop->IsOpeningHours() && shop->GetStockState() == CTCShop::STOCKED_NO) || (!shop->IsOpeningHours() && shop->GetStockState() == CTCShop::STOCKED_YES) ||
+            shop->GetStockState() == CTCShop::STOCKED_DONTKNOW) {
             if (shop->IsPermanentlyStocked()) {
                 if (shop->IsOpeningHours())
-                    shop->SetStockState(0);
+                    shop->SetStockState(CTCShop::STOCKED_YES);
                 else
-                    shop->SetStockState(1);
+                    shop->SetStockState(CTCShop::STOCKED_NO);
                 return false;
             }
             return true;

@@ -1,111 +1,56 @@
-// CIsCandleNeedingChanging::operator()(const CIntelligentPointer<CThing>& thing) const -- true for an object candle (state-flag bit 8, or bit 9 plus interface 0x27), not flagged +0x91 bit 5, with a free and unused user-action point, that the light-home-candle state group says needs changing
-// Leaf: ??RCIsCandleNeedingChanging
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00946C60, 224 bytes, `ret 4`. Callers: the find_ifs at 0x00946D40 / 0x00946D80
-// (CAIStateGroup_LightHomeCandle). Callees: GetPItem @ 0x00A01B50, LowerBound @ 0x004365B0, IsActionPointFree @ 0x007FEBF0,
-// GetNumberOfActionPointsInUse @ 0x007FEC10, CAIStateGroup_LightHomeCandle::IsCandleInNeedOfChanging(CThing*) @ 0x00946730.
-// Model: CThing keeps the interface-present bitset at +0x20 (HasTC returns the masked word, so a constant type tests the
-// byte/word in place: `test ch,20h`, `test dword ptr [eax+24h],200000h`) and the sorted {type, component} CVectorMap at +0x44
-// (LowerBound const @ 0x004365B0, key in the dead argument slot); slot 48 (+0xC0) returns the kind-flag word, read as
-// `(unsigned char)(flags >> n) & 1` (`shr eax,n ; test al,1`); +0x10 is the thing type byte, +0x91 a flag byte.
-// Same model as the landed CIsFreeHopscotchBoard (0x00941BE0) / CThingFilter_HasFreeActionPoint (0x006A8B40) / 0x00938BF0.
-// Shape: one `&&` chain with a single trailing `return false;` and a __forceinline IsCandle(candle, thing) helper (the flags read
-// twice through the helper's pointer in esi): early returns make VC shrink-wrap esi; a plain inline helper is not inlined.
-#include "fable_compiler.h"
-class CTCBase;
-// A thing's component table: the presence bitset at +0x20 (bit N of dword N/32) and the sorted {type, component}
-// CVectorMap at +0x44 searched by LowerBound (non-const copy 0x0040F020, const copy 0x004365B0).
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
-    virtual unsigned long GetStateFlags();        // slot 48 (+0xC0): a word of 1-bit kind flags
-    unsigned char _pad04[0xc];
-    unsigned char m_thingType;                    // +0x10 (5: object)
-    unsigned char _pad11[0xf];
-    unsigned long m_presentBits[9];               // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                   // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char m_flags91;                      // +0x91
-    unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(long type, T** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetInterfaceConst(long type, T** out) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+// CIsCandleNeedingChanging::operator()(const CIntelligentPointer<CThing>& thing) const -- true for an object that is a candle (property bit 8, or bit 9 and a light component), not in limbo, with a free action point and none in use, whose light the state group wants changed
+// Leaf: ??RCIsCandleNeedingChanging@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00946C60, 224 bytes, `ret 4`. Callers: the find_if 0x00946D40 and 0x00946D80.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CThingObject::GetProperties (virtual slot 48), CVectorMap::LowerBound const 0x004365B0 (PeekTC expanded, 0x2D), CTCUserActionPointBase::IsActionPointFree 0x007FEBF0 and
+//   GetNumberOfActionPointsInUse 0x007FEC10, CAIStateGroup_LightHomeCandle::IsCandleInNeedOfChanging 0x00946730.
+// Classes: the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHINGOBJECT_STATGETTYPE
+#define FABLE_RETAIL_CTHINGOBJECT_HASPROPERTY
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_ACTIONPOINTFREE_PASS26
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_POINTSINUSE
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_CANDLECALLS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CThingObject.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCUserActionPointBase.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_LightHomeCandle.h"
+#include "engine/CIsCandleNeedingChanging.h"
 
-public:
-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
-public:
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
-};
-struct CTCUserActionPointBase {
-    bool IsActionPointFree() const;                     // 0x007FEBF0
-    long GetNumberOfActionPointsInUse() const;          // 0x007FEC10
-};
-
-class CAIStateGroup_LightHomeCandle {
-public:
-    bool IsCandleInNeedOfChanging(CThing* candle);   // 0x00946730
-};
-class CIsCandleNeedingChanging {
-public:
-    CAIStateGroup_LightHomeCandle* m_pStateGroup;  // +0x00
-    bool operator()(const CIntelligentPointer<CThing>& thing) const;
-    // a candle: state-flag bit 8, or bit 9 together with interface 0x27 (the flags read twice through one pointer)
-    static FABLE_FORCEINLINE bool IsCandle(CThing* candle, const CIntelligentPointer<CThing>& thing)
-    {
-        return ((unsigned char)(candle->GetStateFlags() >> 8) & 1)
-            || (((unsigned char)(candle->GetStateFlags() >> 9) & 1) && thing.GetPItem()->HasTC(0x27));
-    }
-};
 bool CIsCandleNeedingChanging::operator()(const CIntelligentPointer<CThing>& thing) const
 {
-    if (thing.GetPItem() && thing.GetPItem()->m_thingType == 5 && IsCandle(thing.GetPItem(), thing)
-        && !(thing.GetPItem()->m_flags91 & 0x20)) {
-        CTCUserActionPointBase* actionPoint;
-        if (thing.GetPItem()->GetInterfaceConst(0x2d, &actionPoint) && actionPoint->IsActionPointFree()
-            && actionPoint->GetNumberOfActionPointsInUse() == 0)
-            return m_pStateGroup->IsCandleInNeedOfChanging(thing.GetPItem());
+    if (thing.Get() && thing->GetType() == CThingObject::StatGetType()) {
+        const CThingObject& object = static_cast<const CThingObject&>(*thing);
+        if ((object.HasProperty(8) || object.HasProperty(9) && thing->HasTC(TCI_LIGHT)) && !thing->IsInLimbo()) {
+            const CTCSingleUserActionPoints* action_points;
+            if (thing->PeekTC(TCI_SINGLE_USER_ACTION_POINTS, &action_points) && action_points->IsActionPointFree() && action_points->GetNumberOfActionPointsInUse() == 0)
+                return HomeCandle->IsCandleInNeedOfChanging(*thing);
+        }
     }
     return false;
 }

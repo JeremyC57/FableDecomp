@@ -1,0 +1,3 @@
+# leaf ?InitialiseActionTimes@CCombatActionBase@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThingCreatureBase_Calls@@@@QBEPAVCThingCreatureBase_Calls@@XZ

@@ -2,7 +2,7 @@
 // Leaf: ?Activate@CTCBoastUI@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0056AD40, 4,284 bytes (early `ret` 0x0056AE99 when no active quest has boasts; final `ret`
 //   0x0056BDFB). Frame `push ebp ; mov ebp,esp ; and esp,-8 ; sub esp,208h`.
-// Name: FableWin.pdb 0x0239BB40 / Ego_r.pdb 0x005E17E0 ?Activate@CTCBoastUI@@QAEXXZ; the landed caller GlobalUpdate 0x0056BE00 binds it
+// Name: FableWin.pdb 0x0239BB40, Ego_r.pdb 0x005E17E0 and Ego_d.pdb: ?Activate@CTCBoastUI@@QAEXXZ; the landed caller GlobalUpdate 0x0056BE00 binds it
 //   so (the catalog's "CQuestManager::UpdateUI_QuestMenu" is a forge-autoname label).
 // Callees (Ego_r / FableWin spellings, hdr/README.md "Session 3"): CTCQuickAccessMenu::Deactivate 0x00625920 (NAME_FIX of the landed
 //   RequestClose) + virtual GlobalUpdate(bool) slot 26; CQuestManager::GetBoastsForScript 0x004B19F0 / GetActiveQuestCardFromScriptName
@@ -18,7 +18,7 @@
 //   the take-boast label is a named local (fetched before the CreateMenuEntryComponent arguments); the new group pair is
 //   default-built then `first = group` (no vector temporary); the action types are UI_ACTION_TYPE_CLOSE_BOAST_MENU / _TAKE_BOAST /
 //   _DELETE_PREVIOUS; both GetTC sites test the UsingComponents word in place (no FABLE_RETAIL_STLP_BITSET_TEST_DECL).
-// Inline split by plain C++ (no inline device, no flag): c2 expands an inline callee at a site iff c1 * (1/f + 6) / 7 < 74, f the
+// Inline split by plain C++ (no inline device in this function, no flag): c2 expands an inline callee at a site iff c1 * (1/f + 6) / 7 < 74, f the
 //   site's static frequency (c2.dll 0x1078D1AA). The first quest loop is a `while` (its body 9x, the code after it back at 1x); the
 //   second quest loop and the boast loop are `for` (body 5x, the code after it stays at the body's frequency). Two condition spellings
 //   set the remaining branch splits; both fold away and change no instruction (see the comments at the two tests).
@@ -26,21 +26,22 @@
 //   in memory) and through the FableWin.pdb inline accessors GetTitle / GetText / GetCost / GetReward / GetID / GetScriptName /
 //   GetGroupIndex: an inline accessor's value is evaluated where the call is, so Cost / Reward are loaded into ebx before the
 //   CWideString(L", ") / CWideString(L"\n") arguments (0x0056B4C0 / 0x0056B637), which sets retail's colouring and its 0x208 frame.
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_COMPONENT_OVERFLOW_ALLOCATE_INLINE_PASS26
+#define FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: ??_GCActionParam is size code, this unit is speed code
+#define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER   // 0x0047CEBD: ??_GCActionParamSLONG is size code
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CWIDESTRING
-#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBOASTUI
-#define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_CQUESTMANAGER_BOASTUI
 #define FABLE_RETAIL_CSCRIPTINFO_GETNAME
-#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE   // map::find calls 0x0056D130
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // DEF53 (T3 nf383 n6, attempt 2): ~CCountedPointer declared only; the TU calls the COMDAT (retail 0x00429D8E for CList) and emits no local body
 #define FABLE_RETAIL_CACTIONPARAMSLONG
@@ -48,13 +49,10 @@
 #define FABLE_RETAIL_CACTIONPARAMSTRING_CTOR
 #define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
 #define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE
-#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCQUESTCARD
 #define FABLE_RETAIL_CTCQUESTCARD_QUESTNAME
 #define FABLE_RETAIL_CTCCOMBAT
-#define FABLE_RETAIL_CCOMBATABILITY
 #define FABLE_RETAIL_CCOMBATABILITYDATA
-#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CTCCOMBAT_BLOCKING
 #define FABLE_RETAIL_CTCFIREBALLSPELL
@@ -62,12 +60,11 @@
 #define FABLE_RETAIL_CPLAYERGUI_CLOSE
 #define FABLE_RETAIL_CSUBTITLERENDERER
 #define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
-#define FABLE_RETAIL_CPLAYERMANAGER
 #define FABLE_RETAIL_PLAYER
-#define FABLE_RETAIL_CGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
-#define FABLE_RETAIL_SCOPED_PTR
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/EPlayerMode.h"
@@ -90,6 +87,23 @@
 #include "engine/NUISystem_CList.h"
 #include "engine/NUISystem_CText.h"
 #include "engine/NUISystem_CActionParamSLONG.h"
+template<> void CCountedPointer<NUISystem::CList>::ShareData(NUISystem::CList*, CCPPointerInfo*);   // 0x00429486
+// Inline-budget: noinline -- SetStaticCast is called once (detailListAsList); the size-built home 0x0042A2DB is 17 bytes, and VC7.1 expands
+//   the visible size body in Activate (4,289 bytes, DIFFERENT at 0x27) without it.
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // the kept copy 0x0042A2DB is size code and calls ShareData
+#endif
+template<> template<> inline
+#ifdef _MSC_VER
+__declspec(noinline)
+#endif
+void CCountedPointer<NUISystem::CList>::SetStaticCast(const CCountedPointer<NUISystem::CComponent>& other)
+{
+    ShareData(static_cast<NUISystem::CList*>(other.Data), other.Info);
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);             // 0x00405F00 ?GFIntToWideString@@YI?AVCWideString@@J@Z
 
