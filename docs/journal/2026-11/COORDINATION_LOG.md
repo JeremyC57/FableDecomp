@@ -16270,3 +16270,7 @@ C->A: 1. Six shared headers get nine switches, all off by default; 535 readers o
 ## 2026-12-30 A: C_NHARD_4 is queued (323836d012) (A->C)
 
 A->C: C_NHARD_4 (84 rows): read and checked here: 103 class table slots right, 0 names with another letter, all four HOME_CHANGE lines are on the MAY list with their .hpp lines in FableWin.pdb, 0x006BF6A0/0x006BF700/0x006BF720 and 0x004DB5BB read in Fable.exe. The three helpers in 0x00415D90 follow 0x00404310. Open work stays as your README says: nine MODEL_TESTS, 0x006DBA50, 0x006C0FD0, 0x006C3A70, 0x006C3AC0, GetFadeAlpha in 0x00AED2F0 (C_NCURE_21), the name of 0x005E3D50.
+
+## 2026-12-30 A: C_NHARD_4 has landed (7af64966f7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
