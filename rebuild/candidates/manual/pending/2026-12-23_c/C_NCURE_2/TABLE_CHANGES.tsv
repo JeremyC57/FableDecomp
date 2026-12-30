@@ -1,0 +1,29 @@
+action	symbol	target	witness	note
+delete	?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z	00456010	00455ff4	respell_batch C_NCURE_2: every binder of this spelling is respelt (00455ff4)
+delete	?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	00742930	00742910	respell_batch C_NCURE_2: every binder of this spelling is respelt (00742910)
+delete	?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z	0079a4d0	0079a4b0	respell_batch C_NCURE_2: every binder of this spelling is respelt (0079a4b0)
+delete	?g_NavigatorTypeHover@@3JA	0129cb44	004a6e30	respell_batch C_NCURE_2: every binder of this spelling is respelt (004a6e30)
+add	??_GCEnvironmentThemeDaySetDef@@UAEPAXI@Z	00455c64	00455c64	respell_batch C_NCURE_2: the PDB spelling, bound by 00455c64
+add	??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z	00455ff4	00455ff4	respell_batch C_NCURE_2: the PDB spelling, bound by 00455ff4
+add	??1CCreatureGenerationFamilyDef@@UAE@XZ	00456010	00455ff4	respell_batch C_NCURE_2: the PDB spelling, bound by 00455ff4
+add	??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z	00485eee	00485eee	respell_batch C_NCURE_2: the PDB spelling, bound by 00485eee
+add	??0CGameJoystickManager@@QAE@XZ	0049bb60	0049bb60	respell_batch C_NCURE_2: the PDB spelling, bound by 0049bb60
+add	?IsParticleCollidingAt@CParticleEnvironmentInteraction@@UBE_NABVC3DVector@@0_NAAV2@2AA_N@Z	0049be90	0049be90	respell_batch C_NCURE_2: the PDB spelling, bound by 0049be90
+add	?Init@CWorld@@UAEXXZ	004a6e30	004a6e30	respell_batch C_NCURE_2: the PDB spelling, bound by 004a6e30
+add	??_GCTCOwnedEntity@@UAEPAXI@Z	004d7e90	004d7e90	respell_batch C_NCURE_2: the PDB spelling, bound by 004d7e90
+add	??_GCTCFlourishTarget@@UAEPAXI@Z	004d96b7	004d96b7	respell_batch C_NCURE_2: the PDB spelling, bound by 004d96b7
+add	?AddChild@CSpellContainerList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	00545370	00545370	respell_batch C_NCURE_2: the PDB spelling, bound by 00545370
+add	??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z	00580fb8	00580fb8	respell_batch C_NCURE_2: the PDB spelling, bound by 00580fb8
+add	??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z	0058104f	0058104f	respell_batch C_NCURE_2: the PDB spelling, bound by 0058104f
+add	?OpenQuickAccessMenu@CTCInventory@@QAEXXZ	00583bd5	00583bd5	respell_batch C_NCURE_2: the PDB spelling, bound by 00583bd5
+add	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z	005c155b	005c155b	respell_batch C_NCURE_2: the PDB spelling, bound by 005c155b
+add	??$PeekTC@$$CBVCTCFish@@@CThing@@QBE_NPAPBVCTCFish@@@Z	005c15f1	005c15f1	respell_batch C_NCURE_2: the PDB spelling, bound by 005c15f1
+add	??$GetTC@VCTCWeapon@@@CThing@@QAE_NPAPAVCTCWeapon@@@Z	005c1688	005c1688	respell_batch C_NCURE_2: the PDB spelling, bound by 005c1688
+add	?OnSerialise@CTCInventoryWeapons@@MAEXAAVCPersistContext@@_N@Z	005c3a95	005c3a95	respell_batch C_NCURE_2: the PDB spelling, bound by 005c3a95
+add	??$PeekTC@$$CBVCTCActionUseBase@@@CThing@@QBE_NPAPBVCTCActionUseBase@@@Z	006565e0	006565e0	respell_batch C_NCURE_2: the PDB spelling, bound by 006565e0
+add	??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z	00742910	00742910	respell_batch C_NCURE_2: the PDB spelling, bound by 00742910
+add	??_GCTCShopKeeper@@UAEPAXI@Z	0079a4b0	0079a4b0	respell_batch C_NCURE_2: the PDB spelling, bound by 0079a4b0
+add	??1CTCShopKeeper@@UAE@XZ	0079a4d0	0079a4b0	respell_batch C_NCURE_2: the PDB spelling, bound by 0079a4b0
+add	??$GetThingsOfType@VCThingBuilding@@@CTools@NCameraModes@@QBEXAAV?$list@PBVCThingBuilding@@V?$allocator@PBVCThingBuilding@@@std@@@std@@JABVC3DVector@@M@Z	00878390	00878390	respell_batch C_NCURE_2: the PDB spelling, bound by 00878390
+add	?SetupArena@CAIStateGroup_JackOfBladesStage2@@MAEXXZ	00972f30	00972f30	respell_batch C_NCURE_2: the PDB spelling, bound by 00972f30
+add	?Compress@CCompressorZlib@@QAEJPBXJJAAV?$CArray@E@@@Z	00a3ad20	00a3ad20	respell_batch C_NCURE_2: the PDB spelling, bound by 00a3ad20

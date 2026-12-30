@@ -1,0 +1,13 @@
+old	new	address	note
+?CCreatureGenerationFamilyDef_scalar_deleting_destructor@@YIPAXPAVCCreatureGenerationFamilyDef@@HI@Z	??_GCCreatureGenerationFamilyDef@@UAEPAXI@Z	00455ff4	the self (respell_batch)
+?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z	??1CCreatureGenerationFamilyDef@@UAE@XZ	00455ff4	the call / reference to 0x00456010 (respell_batch)
+?GetInterface_0xb1@CTCInterface@@QAE_NPAPAVCTCBase@@@Z	??$PeekTC@$$CBVCTCFishing@@@CThing@@QBE_NPAPBVCTCFishing@@@Z	00485eee	the self (respell_batch)
+?g_NavigatorTypeHover@@3JA	?NAVIGATOR_TYPE_FLYER@@3KB	004a6e30	the call / reference to 0x0129CB44 (respell_batch)
+?CTCOwnedEntity_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCOwnedEntity@@UAEPAXI@Z	004d7e90	the self (respell_batch)
+?CTCFlourishTarget_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCFlourishTarget@@UAEPAXI@Z	004d96b7	the self (respell_batch)
+?GetInterface_0x6f@CTCShop@@QAE_NPAPAVCTCBase@@@Z	??$PeekTC@$$CBVCTCInventoryAbilities@@@CThing@@QBE_NPAPBVCTCInventoryAbilities@@@Z	00580fb8	the self (respell_batch)
+?GetInterface_0x68@CTCShop@@QAE_NPAPAVCTCBase@@@Z	??$PeekTC@$$CBVCTCHeroExperience@@@CThing@@QBE_NPAPBVCTCHeroExperience@@@Z	0058104f	the self (respell_batch)
+?CModeThunderLightningStorm_scalar_deleting_destructor@@YIPAXPAUCModeThunderLightningStorm@@HI@Z	??_GCModeThunderLightningStorm@NCreatureMode@@UAEPAXI@Z	00742910	the self (respell_batch)
+?CModeThunderLightningStorm_dtor@@YIXPAUCModeThunderLightningStorm@@@Z	??1CModeThunderLightningStorm@NCreatureMode@@UAE@XZ	00742910	the call / reference to 0x00742930 (respell_batch)
+?CTCShopKeeper_scalar_deleting_destructor@@YIPAXPAVCTCShopKeeper@@HI@Z	??_GCTCShopKeeper@@UAEPAXI@Z	0079a4b0	the self (respell_batch)
+?CTCShopKeeper_dtor@@YIXPAVCTCShopKeeper@@@Z	??1CTCShopKeeper@@UAE@XZ	0079a4b0	the call / reference to 0x0079A4D0 (respell_batch)
