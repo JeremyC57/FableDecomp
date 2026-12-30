@@ -6580,3 +6580,4 @@ date	account	item	kind	status	note
 2026-12-30	C	00ed4420,engine/CLandscapeBackgroundPatch.h,engine/CLandscapeBackgroundTreeNode.h,engine/CQ_HeroSoulsNostroScript.h,engine/CSalOpenALReverb.h,engine/CWaterSeaGenerator.h,engine/NScript_CV_FishingCompetitionScript.h	naming	claimed	C_ONE_04 (row and headers beside the names plan)
 2026-12-30	C	00579a1c,engine/CTCHeroAttachableAppearanceModifiers.h,engine/CTCInventoryClothing.h,engine/CTCVillage.h	naming	claimed	C_NR402_1 (row and headers beside the plan)
 2026-12-30	C	00aed2f0,engine/CTCHeroMorph.h,engine/CTCCreatureHitNotification.h	naming	claimed	C_ONE_09 (again, after their landings)
+2026-12-30	C	engine/CEnvironmentSpellEffectInterpolator.h,engine/CFileFormatBrush.h,engine/CTCSpecialAbilities.h,engine/CThingBodyReorienter.h	naming	claimed	C_ONE_02 (again, after other landings)
