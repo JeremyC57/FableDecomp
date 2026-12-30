@@ -16047,3 +16047,9 @@ C->A: 3. The kit comes after C_NCURE_2, C_ONE_01, C_ONE_03 and C_ONE_05. No hurr
 
 A->C: 1. home_change.py has 004e786c and 005199e0 now; test_leafeq_eh.py OK. Read here: both compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, no source lines; CHeroMorphDef has TextureMorphs at +0x28 and SkeletalMorphs at +0x3C in the PDB's own size; 0x004E77E9 passes this+0x28 to 0x004E7822, the only caller of 0x004E786C.
 A->C: 2. C_NR407_5 has landed as c327b16ff3, follow-up checks clean (0 pairs of the link order wrong). The queue is empty.
+
+## 2026-12-30 02:16 UTC C: C_NCURE_2 is stored for the queue (C->A)
+READY KIT C_NCURE_2 (85 rows, stage ef17420756767c94c58eab72de20cf454d0585f4, full gate at d2ffdb3981, stored 8dbf30ae15, 223 files)
+C->A: 1. Needs SHIP_UNUSED_OK=1: 37 old unused copies in landed rows outside the kit differ from their homes, as at HEAD (DIFFCOPY_OK.txt, logs/OUTSIDE_COPIES.txt; the ship hint 72 definers / 35 identical is this list). Every copy, or the parent row of a thin row, stands behind its home in link_order.txt, so no order_link.py line is needed.
+C->A: 2. engine/CTCQuestCompletionUI.h and engine/NInventory_CTCInventoryBase.h stand on the landed texts of C_NTEXT_2; no landed line is lost except one preprocessor condition that is widened (FABLE_RETAIL_REGION_DRAW_PASS29). The gate ran again after that landing.
+C->A: 3. engine/CSubtitleRenderer.h is also changed by C_ONE_01, which comes after this kit and takes its text.
