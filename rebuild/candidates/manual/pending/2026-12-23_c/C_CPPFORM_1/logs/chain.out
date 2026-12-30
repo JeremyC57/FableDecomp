@@ -1,0 +1,15 @@
+REHD C_CPPFORM_1 rows 24 headers 2 apply
+TRIAL equal 24 other 0
+KIT_TESTS C_CPPFORM_1 24 rows, 0 not PASS
+C_CPPFORM_1 copies equal 505 differing as at HEAD 0 COPIES DIFFERENT, NEW 0
+THINCHECK C_CPPFORM_1 rows 24 equal 24 bad 0
+PKDOK C_CPPFORM_1 new copies 0, all in PKD.tsv or DIFFCOPY_REF.tsv
+KITHOMES C_CPPFORM_1 24 objects, 529 copies with a home, 0 differ from every home, 0 to cure
+d 2 new 0 rows 320 differ in the kit 8 outside 0 
+ part 0 rc 0 rows checked 160 -> differing lines in $S/lanes/CB2/tmp/eq/C_CPPFORM_1/E0.tsv
+ part 1 rc 0 rows checked 160 -> differing lines in $S/lanes/CB2/tmp/eq/C_CPPFORM_1/E1.tsv
+ACCESS names 294 wrong 0
+ACCDEF rc 0 objects 24 of 24 missing none | names with another letter 0
+SD7 C_CPPFORM_1 clashes 0
+SELFMULTI C_CPPFORM_1 rows without a line 0
+CHAIN_DONE

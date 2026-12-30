@@ -1,0 +1,25 @@
+EQUAL 004af5b0 thin 87 bytes 1 relocations ?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString
+EQUAL 004afd80 thin 41 bytes 1 relocations ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+EQUAL 004afdd0 thin 72 bytes 1 relocations ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
+EQUAL 004b01b0 own  277 bytes 6 relocations ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
+EQUAL 00760020 thin 360 bytes 6 relocations ?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVec
+EQUAL 00760190 thin 340 bytes 4 relocations ?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3
+EQUAL 00761b90 thin 59 bytes 4 relocations ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@
+EQUAL 00761bd0 thin 43 bytes 3 relocations ??1CSubdivisionTriangle@NShape@@UAE@XZ
+EQUAL 00763060 thin 1146 bytes 31 relocations ?FractureShape@NShape@@YIXABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+EQUAL 007634e0 own  627 bytes 21 relocations ?UpdateSubdivisions@CBasicShape@NShape@@UAEXXZ
+EQUAL 00765370 thin 63 bytes 4 relocations ??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z
+EQUAL 00aa7590 thin 47 bytes 2 relocations ??0CChunkedFileChunk@@IAE@PBD@Z
+EQUAL 00aa75c0 thin 11 bytes 2 relocations ??1CChunkedFileChunk@@UAE@XZ
+EQUAL 00aa76d0 thin 59 bytes 3 relocations ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+EQUAL 00aa7710 thin 35 bytes 4 relocations ??1CChunkedFileRawDataChunk@@UAE@XZ
+EQUAL 00aa7850 thin 87 bytes 4 relocations ?CreateNewInstance@CChunkedFileRawDataChunk@@UBEPAVCChunkedFileChunk@@XZ
+EQUAL 00aa8360 thin 74 bytes 3 relocations ??0CChunkedFileSuperChunk@@IAE@PBD@Z
+EQUAL 00aa83b0 thin 72 bytes 3 relocations ??0CChunkedFileSuperChunk@@AAE@ABV0@@Z
+EQUAL 00aa8490 thin 95 bytes 8 relocations ??1CChunkedFileSuperChunk@@UAE@XZ
+EQUAL 00aa84f0 thin 69 bytes 1 relocations ?AddSubChunk@CChunkedFileSuperChunk@@QAEXABV?$CCountedPointer@VCChunkedFileChunk
+EQUAL 00aa8830 own  889 bytes 19 relocations ?ReadFromFile@CChunkedFileSuperChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileL
+EQUAL 00aa8d50 thin 36 bytes 3 relocations ??_GCChunkedFileChunk@@UAEPAXI@Z
+EQUAL 00aa8d80 thin 56 bytes 5 relocations ??_GCChunkedFileRawDataChunk@@UAEPAXI@Z
+EQUAL 00aa9600 thin 30 bytes 2 relocations ??_GCChunkedFileSuperChunk@@UAEPAXI@Z
+EXE C_CPPFORM_1 rows 24 equal to Fable.exe 24 other bytes 0 other target 0

@@ -1,0 +1,47 @@
+1017891cdf
+?? pp_cache/
+?? stubinc_equiv/
+HEADERS 2 of the kit, include copy $S/lanes/CB2/tmp/ovinc_C_CPPFORM_1
+OUTCLASH C_CPPFORM_1 base 1017891cdf names 24 objects read 0 clashes 0
+SELECTION 004afd80 pickany -> strong ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+SELECTION 004afdd0 pickany -> strong ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+SELECTION 004b01b0 pickany -> strong ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+SELECTION 00761b90 pickany -> strong ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+SELECTION 00761bd0 pickany -> strong ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+SELECTION 00763060 pickany -> strong ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+SELECTION 007634e0 pickany -> strong ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+SELECTION 00765370 pickany -> strong ??0CSubdivisionTriangle@NShape@@QAE@AAVCTCShapeManager@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@
+SELECTION 00aa7590 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa7590 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa7590 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa75c0 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa75c0 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa75c0 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa76d0 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa76d0 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa76d0 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa7710 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa7710 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa7710 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa7850 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa7850 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa7850 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa8360 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa83b0 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa83b0 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa8490 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa84f0 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa84f0 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa84f0 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa8830 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa8830 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa8830 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa8d50 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa8d50 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa8d50 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa8d80 pickany -> strong ??0CChunkedFileChunk@@IAE@PBD@Z
+SELECTION 00aa8d80 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+SELECTION 00aa8d80 pickany -> strong ??0CChunkedFileRawDataChunk@@QAE@PBD@Z
+SELECTION 00aa9600 pickany -> strong ??1CChunkedFileChunk@@UAE@XZ
+NEWDEF kit base 1017891cdf new names 245 strong 19 clashes 0
+OC_END
