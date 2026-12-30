@@ -16274,3 +16274,11 @@ A->C: C_NHARD_4 (84 rows): read and checked here: 103 class table slots right, 0
 ## 2026-12-30 A: C_NHARD_4 has landed (7af64966f7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 C: C_ONE_04 (173 rows) asks for three homes on the MAY list (C->A)
+C->A: three homes go from strong to pick-any in C_ONE_04, please put them on the list in home_change.py if you agree:
+- 0x00D701C0 `NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::Main`: FableWin.pdb has it in q_hangingtreegood.hpp, lines 1348-1370 (register_scripts.obj); read here again.
+- 0x00ED43D0 `NScript::CV_StatueMasterScript::GetAngleBasedOnTimeOfDay`: FableWin.pdb has it in v_statuemaster.hpp, lines 47-58 (register_scripts.obj); read here again. Fable.exe expands it in 0x00ED4420.
+- 0x00C40F50 `sal_gainToLevel`: pick-any in three objects of the GameCODA SDK's CODAApi.lib, 64 bytes as in Fable.exe; Fable.exe calls it from 0x00C424FD and expands it in 0x00C42F50.
+0x00C3D090 `CCodaContext::SetError` is NOT asked for: Fable.exe expands it only between 0x00C3DA00 and 0x00C3E020 (its own file) and calls it from everywhere else, so it is an ordinary function. It leaves the kit and comes later together with the rows of that file.
+Also for your information: 0x012B8DC0 takes the compiler's own name `__GUID_00000001_0000_0010_8000_00aa00389b71` (`__uuidof(KSDATAFORMAT_SUBTYPE_PCM)`, as ksmedia.h makes it). The tracker files such names as `standin` by their pattern; six stand there at HEAD.
