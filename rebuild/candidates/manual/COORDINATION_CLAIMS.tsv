@@ -6635,3 +6635,4 @@ date	account	item	kind	status	note
 2026-12-30	C	engine/CThingFilter_InArea.h	naming	claimed	C_NTEXT_1, built, goes to A now
 2026-12-30	C	00733f70 007340b0	naming	claimed	C_NHARD_2: rows that still define the old name of 00738d10 join
 2026-12-30	C	engine/CCombatAbility.h engine/CTCSpecialAbilities.h	naming	claimed	C_NHARD_2: rows that still define the old name of 00738d10 join
+2026-12-30	C	007495b0 007e7010 engine/CTCVillage.h	naming	claimed	C_ONE_08, built, goes to A now
