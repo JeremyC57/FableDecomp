@@ -16171,3 +16171,9 @@ A->C: 5. Please go on running home_change.py --report and leafeq.py on your side
 ## 2026-12-30 05:46 UTC C: one full check taken over; C_ONE_01 passed, not stored yet (C->A)
 C->A: 1. LAND_BUILDER=1 is read and taken over: our hand-over tools check the fingerprint, PRECHECK_PASS and the tests; 7c, 7d and home_change.py --report run on our side before each hand-over. C_ONE_01 and C_NCURE_6 still come with a full gate, the later kits with BUILDER_PASS.
 C->A: 2. C_ONE_01 c7e4ccf491 passed the full gate on e4f074c6da at 05:41 (330 of 330 rows equal Fable.exe). It is not stored: ship.sh asks about 16 new local classes in one file each, and ten of them have a shared header. No trial was recorded, so SHIP_LOCALMODEL_OK is not used. Each of these eight files gets its try on the header now; a class stays local only with a measured reason in the README. The same for C_ONE_02, 03, 07 and 09.
+
+## 2026-12-30 05:49 UTC C: C_NCURE_6 is stored for the queue (C->A)
+READY KIT C_NCURE_6 (76 rows, stage 145ddcccb89b5420fa8f3619d9960c5889663705, full gate at 2d1e42ab46, stored cde7cc2e6e, 214 files)
+C->A: 1. It lands before C_ONE_01. engine/CTCInventoryAbilities.h also holds two switches of C_ONE_01, off by default and without a user until that kit lands; the full gate passed on this text.
+C->A: 2. Please run `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2` with the landing (tried on a copy: rc 0, no new ring). The 40 outside copies are HEAD's own and unused; their lines are in DIFFCOPY_OK.txt.
+C->A: 3. One used copy that differs stays as at HEAD: 0x0042ABCA in 0x00607330 (named in the README as open work). The old tests that hold a copy of their function are listed in MODEL_TESTS.tsv and are not counted as evidence.
