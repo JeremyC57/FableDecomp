@@ -1,4 +1,0 @@
-address	from	to	rule
-0058148d	NODUPLICATES	ANY	inline in retail: FableWin.pdb has the function on tc_haste.hpp line 17 (creature_action_base.obj)
-00689370	NODUPLICATES	ANY	inline in retail: FableWin.pdb has the function on math.h line 520 (edit_control_centre.obj)
-00612980	NODUPLICATES	ANY	compiler-generated copy constructor: FableWin.pdb gives the function no lines (tc_inventory_map.obj 843); made in the unit of its one caller 0x00618860

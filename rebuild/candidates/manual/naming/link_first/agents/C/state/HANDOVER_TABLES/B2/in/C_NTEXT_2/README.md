@@ -1,6 +1,6 @@
-# C_NTEXT_2: 93 functions of the inventory, the input screens and their lists have retail's names
+# C_NTEXT_2: 94 functions of the inventory, the input screens and their lists have retail's names
 
-Account C kit (second builder machine). 93 changed rows, 24 shared headers (one of them new), no new row. Built with `respell_batch.py prep / build` at BASESHA, gated at GATEDSHA.
+Account C kit (second builder machine). 94 changed rows, 24 shared headers (one of them new), no new row. Built with `respell_batch.py prep / build` at 76e5c3fcfb, gated at GATEDSHA.
 
 **On top: what needs reading**
 
@@ -14,8 +14,11 @@ Account C kit (second builder machine). 93 changed rows, 24 shared headers (one 
 - **Eight rows read a pointer that nobody has set when a component is missing,** as Fable.exe does: 0x006D5AF0, 0x0077D190, 0x007CC4D0, 0x007E62D0, 0x007F8E20, 0x00845850, 0x00857B70 and 0x008BA970. The result of `GetTC` or `PeekTC` is not asked. Where the compiler has put a known word there, the tests check it.
 - **Account A: 0x0058148D, 0x00612980 and 0x00689370 turn from strong to pick-any** (`HOME_CHANGE.tsv`); the three stand on the MAY list of `home_change.py`. 0x00612980 is the copy constructor of `CTCInventoryMap::CUIMiniMapMarker`, which the compiler writes itself: FableWin.pdb gives it no lines. It is a thin row of its one caller 0x00618860 now (`OPTION_S.tsv`). The two others are inline functions in retail: FableWin.pdb has `CTCHaste::UnsetActionSpeedMultiplier` on line 17 of `tc_haste.hpp` and `floor(float)` on line 520 of `math.h`. The rows 0x0079D2D0, 0x0068B2E0, 0x0068B7C0 and 0x00691130 hold copies of them now, because they use the shared headers; beside a strong home gate step 6b stops at such a copy. These two homes join the kit for this.
 - **0x005BBA28 and 0x005BC29E join too.** 0x005BBA28 is the scalar deleting destructor of `vector<pair<long, long> >`, which 0x005BBDCC calls; at HEAD both use the made-up class `CUnprovenRecord_005bbdcc`. 0x005BC29E is the caller of 0x005BC277; its own copy of that destructor had other bytes.
-- **Seven rows of the order stay as they are at HEAD,** because rows of other kits hold copies of the same functions with other bytes, and step 6b stops there: 0x005B1A43 (0x005AECC0; 0x005AF64E, C_NCURE_17), 0x005B1A8D (0x0059D1B1, C_NCURE_1; 0x005A3734 and 0x005A8175, C_NCURE_5; 0x005AF64E, C_NCURE_17), 0x005CC6C0 (0x005D8978, C_NCURE_6), 0x006B6560 (0x006B5B80, 0x006B6590 and 0x006B6B30, C_NCURE_19), 0x006F25A0 (0x006EAB00, C_NCURE_7), 0x00748AF0 (0x00749280, C_NMIX_5) and 0x00BDB8E0 (0x00BDBB70 and its thin row 0x00BDBF20, in no kit). Their finished texts and tests wait for those cures.
-- **Tests: all 93 rows have new tests that link their own object.** No row keeps a model test.
+- **Seven rows of the order stay as they are at HEAD,** because landed rows hold copies of the same functions with other bytes, and step 6b stops there (measured on 4c8d6bf941, before C_NCURE_17 and C_NCURE_8 landed; 0x006B6560 again on e63c4b20fd: 3 clashes). The rows, with the kit that has them: 0x005B1A43 (0x005AECC0; 0x005AF64E, C_NCURE_17), 0x005B1A8D (0x0059D1B1, C_NCURE_1; 0x005A3734 and 0x005A8175, C_NCURE_5; 0x005AF64E, C_NCURE_17), 0x005CC6C0 (0x005D8978, C_NCURE_6), 0x006B6560 (0x006B5B80, 0x006B6590 and 0x006B6B30, C_NCURE_19), 0x006F25A0 (0x006EAB00, C_NCURE_7), 0x00748AF0 (0x00749280, C_NMIX_5) and 0x00BDB8E0 (0x00BDBB70 and its thin row 0x00BDBF20, in no kit). Their finished texts and tests wait for those cures.
+- **0x0094C900 joins, name only.** It is the last landed caller that had 0x006AEB60 under another signature, `IsRegionFollower(CThing*)`; now it is `IsRegionFollower(const CThing*) const`, as in Ego_r.pdb and FableWin.pdb. Nothing else in its text changes: its eleven own classes stay, though shared headers have the same names, and it keeps its test.
+- **Two landed callers outside the kit still use the old name of a home that gets its real name here** (`RESIDUAL_OK.tsv`): 0x006B6560 calls 0x006B6180 as `CThemeChannel::operator=` and has to wait for the cure of its copies (C_NCURE_19); 0x0070D390 calls 0x0070D030 with the made-up `CAnimSetUpdateInfo` and is a row of C_NHARD_2. Until then these two calls would not link.
+- **Two copies outside the kit differ from their home, as at HEAD; nothing in their object uses them** (`DIFFCOPY_OK.txt`): the deleting destructor of `pair<CMeshInfo, CEngineTextureMorphSet>` in 0x00707B10, 33 bytes (home 0x005BC277, 31), and `floor(float)` in 0x00C8CB70, 20 bytes (home 0x00689370, 19). The kit does not touch these rows. They show up now because the homes get their real name or become pick-any. 0x00707B10 is a row of C_NCURE_6. In 0x00C8CB70, `ov_bitrate` of libvorbis, Fable.exe calls the imported `floor` directly, so the copy written for the same source does so too.
+- **Tests: 93 rows have new tests that link their own object.** 0x0094C900 keeps its landed test, a model that neither links nor includes the source (`MODEL_TESTS.tsv`); an own-object test is open work.
 - **Names that stand in no PDB,** by a raw search of the three files for the exact symbols (`logs/pdbraw.tsv`): 26. 22 are instances of STLport 4.6 templates; the others are `CVectorMap::UpperBound` 0x0073D250, `GetBlockValue` 0x006B1580, `GetBlockHeight` 0x006B15C0 and `CCombatManager::HasSequenceAgainstAttacked` 0x006EB9F0. Each has its line in `descriptive_names.tsv`.
 - **Three things in the shared headers are not proven by a PDB:** the descriptive names `CWorldMap::GetSoundThemesDisabled` (the byte that the two functions of `CMyAtmosMap` test) and `CCombatManager::HasSequenceAgainstAttacked`, and the inferred `friend class CTCInventoryItem` in `NInventory::CTCInventoryBase`: 0x005D8E20 calls a protected function of that class.
 - **Clean portable C++.** No assembler, no `volatile`.
@@ -23,7 +26,7 @@ Account C kit (second builder machine). 93 changed rows, 24 shared headers (one 
 
 ## 1. What changes, and why
 
-**Problem.** The functions stood under stand-in names or in a class of the wrong name: `C005fa900::M`, `FableCons_62f6d0`, `CCategory_Retail`, `CViewport::ClearHandle`. A link would not have joined callers and functions. The texts brought 421 classes, structures and enums of their own.
+**Problem.** The functions stood under stand-in names or in a class of the wrong name: `C005fa900::M`, `FableCons_62f6d0`, `CCategory_Retail`, `CViewport::ClearHandle`. A link would not have joined callers and functions. The texts brought 432 classes, structures and enums of their own.
 
 **Change.** Every function has the name of the PDBs, or the name of the STLport template that it is. Among others:
 
@@ -43,21 +46,21 @@ Account C kit (second builder machine). 93 changed rows, 24 shared headers (one 
 
 No function changes a byte.
 
-**Local classes.** The 93 texts at HEAD define 421 classes, structures and enums of their own; 317 of them have the name of one in a shared header. Now they define two, and no shared header has either of them (`logs/ld_head.txt`, `logs/ld_src.txt`):
+**Local classes.** The 94 texts at HEAD define 432 classes, structures and enums of their own; 328 of them have the name of one in a shared header. Now they define thirteen (`logs/ld_head.txt`, `logs/ld_src.txt`): the eleven of 0x0094C900, where only a name changes, and two that no shared header has:
 
 | Class | Row | Why it stays |
 |---|---|---|
 | `STrainableEntry` | 0x0056E674 | the entries of the table 0x0137C960: ability, category, button; no PDB names them. The landed twin 0x0056E632 has a struct of the same name with a `long` first, because its table holds statistics |
 | `CIsCombatAnimAppropriateFollowingCombo` | 0x00738F90 | the predicate of the PDBs; its other user 0x00733950 has a local class too, as at HEAD |
 
-**Headers.** `engine/CParticleConstraintDebugLine.h` is new: two indices and a float, as in Ego_r.pdb, with a check of the size 0x0C; only the three rows include it. The 23 others only gain switches that are off by default: declarations that the PDBs have, getters that Fable.exe expands, the enumerators of the oracle game, one enumerator of `EGameEventType`, and `CSpecialAbilitiesMultiArrowDef` on its real base. With the switches off the text is the same as before for all 5,357 landed rows that read one of 22 of them (`logs/readers.log`) and the 6 that read `EGameEventType.h` (`logs/readers3.log`); six rows differ only in the path that `__FILE__` holds (0x004FB310, 0x005BC1B0, 0x0093B640, 0x0094FDF0, 0x00951FB0, 0x00B4D370).
+**Headers.** `engine/CParticleConstraintDebugLine.h` is new: two indices and a float, as in Ego_r.pdb, with a check of the size 0x0C; only the three rows include it. The 23 others only gain switches that are off by default: declarations that the PDBs have, getters that Fable.exe expands, the enumerators of the oracle game, one enumerator of `EGameEventType`, and `CSpecialAbilitiesMultiArrowDef` on its real base. With the switches off the text is the same as before for all 5,516 landed rows that read one of them (`logs/readers.log`).
 
 ## 2. Evidence
 
-- All 93 rows are equal to Fable.exe (`logs/retail.tsv`).
-- Checks before the gate, with the kit applied at PREBASE: STEPS
-- Behaviour tests, `logs/kit_tests.log`: TESTLINE. Each test links the object of its row. In the linked programs 785 places of the rows' own functions were changed one at a time: field offsets of one and of four bytes, constants, conditions (at most six of these three kinds in a row, spread over the function; offsets from `esp` and `ebp` are left out), every number of `test` and `and`, and every store to memory taken out once; 768 are noticed, at least one in every row. Ten rows have no such place: 0x005BC58B, 0x00616870, 0x006409A0, 0x00643EB1, 0x00689370, 0x006A73F0, 0x006BAA40, 0x006DD740, 0x007283F0 and 0x0072A840. There the first byte becomes `int3`, and what else the function has is changed too: the target of the call or jump, the offset of an argument, the number of `ret`. 0x005BC58B, 0x00643EB1 and 0x0072A840 are a bare `ret`; for them the `int3` is all there is, and it only shows that the test runs the row's function. The bytes of 0x005BC58B, 0x00616870, 0x00643EB1, 0x006DD740, 0x007283F0 and 0x0072A840 stand in the linked program more than once; only the row's own place was changed.
-- Class tables, gate step 6: STEP6.
+- All 94 rows are equal to Fable.exe (`logs/retail.tsv`).
+- Checks before the gate, with the kit applied at 76e5c3fcfb: pre-check PASS; step 4: 94 of 94 rows; step 4c: 577 references, 0 BAD; step 4d: 94 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
+- Behaviour tests, `logs/kit_tests.log`: 94 rows, 0 not PASS. Each test but that of 0x0094C900 links the object of its row. In the linked programs 785 places of the rows' own functions were changed one at a time: field offsets of one and of four bytes, constants, conditions (at most six of these three kinds in a row, spread over the function; offsets from `esp` and `ebp` are left out), every number of `test` and `and`, and every store to memory taken out once; 768 are noticed, at least one in each of the 93 rows. Ten rows have no such place: 0x005BC58B, 0x00616870, 0x006409A0, 0x00643EB1, 0x00689370, 0x006A73F0, 0x006BAA40, 0x006DD740, 0x007283F0 and 0x0072A840. There the first byte becomes `int3`, and what else the function has is changed too: the target of the call or jump, the offset of an argument, the number of `ret`. 0x005BC58B, 0x00643EB1 and 0x0072A840 are a bare `ret`; for them the `int3` is all there is, and it only shows that the test runs the row's function. The bytes of 0x005BC58B, 0x00616870, 0x00643EB1, 0x006DD740, 0x007283F0 and 0x0072A840 stand in the linked program more than once; only the row's own place was changed.
+- Class tables, gate step 6: 94 OK.
 - Strong to pick-any: 0x0058148D, 0x0059330E, 0x005FA0C3, 0x005FA0D5, 0x00612980, 0x00616870, 0x0062F6D0, 0x006409A0, 0x00672210, 0x00689370, 0x0069C380, 0x006BAA40, 0x00720C00 and 0x00AE4EE0. All but the three named on top are templates or members of class templates, which the compiler makes only as pick-any.
 
 ## 3. Not checked, and open work
@@ -67,12 +70,14 @@ No function changes a byte.
 
 ## Used copies that call a name without a home (NONAME, `usedcopies.py`)
 
-NONAMELINE
+None in the rows of this kit.
 
 ## Copies that differ from their landed function at HEAD already
 
-NEQOLD
+None in the rows of this kit.
+
+engine/CTCHeroOnlineScoreboard.h stands on the text that C_NCURE_18 (fb3917130b) landed while this kit was built: exactly the four lines of `FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORACLE_SCORE` are added to it. No source of this kit turns the switch of C_NCURE_18 on, and no landed row turns this one on.
 
 ## Landing
-- Queue subject: `land: 93 functions of the inventory, the input screens and their lists have retail's names (C_NTEXT_2)`
-- Body: `The functions stood under stand-in names or under a wrong class. They take the names of the PDBs or of the STLport templates that they are. 93 rows and 24 headers change; one header is new, the others only gain switches that are off by default. No function changes a byte.`
+- Queue subject: `land: 94 functions of the inventory, the input screens and their lists have retail's names (C_NTEXT_2)`
+- Body: `The functions stood under stand-in names or under a wrong class. They take the names of the PDBs or of the STLport templates that they are. 94 rows and 24 headers change; one header is new, the others only gain switches that are off by default. No function changes a byte.`

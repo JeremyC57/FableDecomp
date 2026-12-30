@@ -1,2 +1,0 @@
-??4CThemeChannel@@QAEAAU0@ABU0@@Z	the table line at 0x006B6180 stays: the landed row 0x006B6560 outside the kit still calls the function by this name
-?Update@CAnimSet@@QAEXABUCAnimSetUpdateInfo@@@Z	the table line at 0x0070D030 stays: the landed row 0x0070D390 outside the kit still calls the function by this name

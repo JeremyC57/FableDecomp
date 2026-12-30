@@ -1,0 +1,24 @@
+0056e674	STrainableEntry	-	no header:	-
+00738f90	CIsCombatAnimAppropriateFollowingCombo	12	no header:	-
+0094c900	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:27	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE
+0094c900	CIntelligentPointer	-	engine/CIntelligentPointer_CreatureSizes.h:43	#ifdef FABLE_RETAIL_IPTR_SIZE_POINTEE && #ifdef FABLE_RETAIL_BUY_FROM_SELLER_SIZE_OWNERS_PASS30
+0094c900	CIntelligentPointer	-	engine/CIntelligentPointer.h:43	#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER
+0094c900	CIntelligentPointer	-	engine/CIntelligentPointer.h:253	NOT(#ifdef FABLE_RETAIL_CINTELLIGENTPOINTER)
+0094c900	CThing	168	engine/CThing.h:79	-
+0094c900	CThing	168	engine/_quarantine/CThing.h:22	-
+0094c900	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:35	#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE)
+0094c900	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:297	NOT(#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE))
+0094c900	CThingAICreature	528	engine/CThingAICreature.h:45	#ifdef FABLE_RETAIL_CTHINGAICREATURE
+0094c900	CThingAICreature	528	engine/CThingAICreature.h:598	NOT(#ifdef FABLE_RETAIL_CTHINGAICREATURE)
+0094c900	CTCFollowed	56	engine/CTCFollowed.h:10	-
+0094c900	CTCRegionFollower	24	engine/CTCRegionFollower.h:15	#ifdef FABLE_RETAIL_CTCREGIONFOLLOWER
+0094c900	CTCRegionFollower	24	engine/CTCRegionFollower.h:60	#if defined(FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERS_ONLY) && !defined(FABLE_RETAIL_CTCREGIONFOLLOWER)
+0094c900	CTCVillageMember	32	engine/CTCVillageMember.h:27	-
+0094c900	CPlayer	564	engine/CPlayer.h:131	#ifdef FABLE_RETAIL_PLAYER
+0094c900	CPlayer	564	engine/CPlayer.h:133	NOT(#ifdef FABLE_RETAIL_PLAYER)
+0094c900	CAIBrain	176	engine/CAIBrain.h:43	-
+0094c900	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:50	#ifdef FABLE_RETAIL_CAISTATEGROUPBASE
+0094c900	CAIStateGroupBase	20	engine/CAIStateGroupBase.h:408	NOT(#ifdef FABLE_RETAIL_CAISTATEGROUPBASE)
+0094c900	CAIStateGroup_GameMaster	176	engine/CAIStateGroup_GameMaster.h:16	-
+0094c900	CAIStateGroup_GameMaster	176	engine/_quarantine/CAIStateGroup_GameMaster.h:12	-
+files 94, local definitions {'no header': 2, 'with a header': 11}
