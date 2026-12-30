@@ -1,0 +1,4 @@
+005c1121	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z	RELOCATION_MATCH	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z
+00660dd8	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	RELOCATION_MATCH	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z
+0079a610	?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ	RELOCATION_MATCH	?GetResetCreatureManaCost@CTCSummonSpell@@QBEJXZ
+007e2780	?Reset@CTCFineDialogue@@QAEXXZ	RELOCATION_MATCH	?Reset@CTCFineDialogue@@QAEXXZ

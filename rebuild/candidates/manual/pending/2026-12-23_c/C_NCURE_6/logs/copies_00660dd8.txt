@@ -1,0 +1,117 @@
+HOME 75
+     0 push     ebp 
+     1 mov      ebp, esp 
+     3 push     ecx 
+     4 push     esi 
+     5 mov      esi, ecx 
+     7 push     0x23 
+     9 lea      ecx, [esi + 0x20] 
+     c call     0x11 ('?test@?$bitset@$0BBC@@std@@QBE_NI@Z', 20)
+    11 test     al, al 
+    13 je       0x44 
+    15 lea      eax, [ebp - 4] 
+    18 add      esi, 0x44 
+    1b push     eax 
+    1c mov      ecx, esi 
+    1e mov      dword ptr [ebp - 4], 0x23 
+    25 call     0x2a ('?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z', 20)
+    2a mov      esi, dword ptr [esi + 4] 
+    2d cmp      eax, esi 
+    2f je       0x36 
+    31 cmp      dword ptr [eax], 0x23 
+    34 jle      0x38 
+    36 mov      eax, esi 
+    38 mov      eax, dword ptr [eax + 4] 
+    3b mov      ecx, dword ptr [ebp + 8] 
+    3e mov      dword ptr [ecx], eax 
+    40 mov      al, 1 
+    42 jmp      0x46 
+    44 xor      al, al 
+    46 pop      esi 
+    47 leave     
+    48 ret      4 
+COPY 67 31 005eb9e0 006592e2 006c6040 006d18a0 0072fb70 00744fb0 00773950 00775b40 007b3120 00839940 0090c1a0 0090c540 0090c670 00919ae0 0091a6f0 0091ea70 0092c5a0 0092ee10 0092f310 009331e0 009334f0 00939ed0 00942d40 00943c20 00944940 00945060 009478a0 00949580 0094b8b0 00967d40 0097fea0
+     0 push     ecx 
+     1 test     byte ptr [ecx + 0x24], 8 
+     5 je       0x3d 
+     7 push     esi 
+     8 lea      esi, [ecx + 0x44] 
+     b lea      eax, [esp + 4] 
+     f push     eax 
+    10 mov      ecx, esi 
+    12 mov      dword ptr [esp + 8], 0x23 
+    1a call     0x1f ('?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z', 20)
+    1f mov      esi, dword ptr [esi + 4] 
+    22 cmp      eax, esi 
+    24 je       0x2b 
+    26 cmp      dword ptr [eax], 0x23 
+    29 jle      0x2d 
+    2b mov      eax, esi 
+    2d mov      ecx, dword ptr [eax + 4] 
+    30 mov      edx, dword ptr [esp + 0xc] 
+    34 mov      dword ptr [edx], ecx 
+    36 mov      al, 1 
+    38 pop      esi 
+    39 pop      ecx 
+    3a ret      4 
+    3d xor      al, al 
+    3f pop      ecx 
+    40 ret      4 
+COPY 68 1 0091b190
+     0 push     ecx 
+     1 push     ebx 
+     2 mov      ebx, dword ptr [ecx + 0x24] 
+     5 shr      ebx, 3 
+     8 and      bl, 1 
+     b je       0x3d 
+     d push     esi 
+     e lea      esi, [ecx + 0x44] 
+    11 lea      eax, [esp + 8] 
+    15 push     eax 
+    16 mov      ecx, esi 
+    18 mov      dword ptr [esp + 0xc], 0x23 
+    20 call     0x25 ('?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z', 20)
+    25 mov      esi, dword ptr [esi + 4] 
+    28 cmp      eax, esi 
+    2a je       0x31 
+    2c cmp      dword ptr [eax], 0x23 
+    2f jle      0x33 
+    31 mov      eax, esi 
+    33 mov      ecx, dword ptr [eax + 4] 
+    36 mov      edx, dword ptr [esp + 0x10] 
+    3a mov      dword ptr [edx], ecx 
+    3c pop      esi 
+    3d mov      al, bl 
+    3f pop      ebx 
+    40 pop      ecx 
+    41 ret      4 
+COPY 81 1 00922860
+     0 sub      esp, 8 
+     3 mov      eax, dword ptr [ecx + 0x24] 
+     6 shr      eax, 3 
+     9 and      al, 1 
+     b mov      byte ptr [esp + 3], al 
+     f je       0x49 
+    11 push     esi 
+    12 lea      esi, [ecx + 0x44] 
+    15 lea      ecx, [esp + 8] 
+    19 push     ecx 
+    1a mov      ecx, esi 
+    1c mov      dword ptr [esp + 0xc], 0x23 
+    24 call     0x29 ('?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z', 20)
+    29 mov      esi, dword ptr [esi + 4] 
+    2c cmp      eax, esi 
+    2e je       0x35 
+    30 cmp      dword ptr [eax], 0x23 
+    33 jle      0x37 
+    35 mov      eax, esi 
+    37 mov      edx, dword ptr [eax + 4] 
+    3a mov      eax, dword ptr [esp + 0x10] 
+    3e mov      dword ptr [eax], edx 
+    40 mov      al, 1 
+    42 pop      esi 
+    43 add      esp, 8 
+    46 ret      4 
+    49 xor      al, al 
+    4b add      esp, 8 
+    4e ret      4 

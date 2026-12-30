@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??$__uninitialized_copy@VCEngineTextureMorph@@@std@@YIPAVCEngineTextureMorph@@PBV1@0PAV1@ABU__false_type@0@@Z	005bbc93	00707b10	respell_batch C_NCURE_6: every binder of this spelling is respelt (00707b10)
+delete	?Destroy@Pair@@QAEXPAUAllocator@@@Z	005c0c24	005c1121	respell_batch C_NCURE_6: every binder of this spelling is respelt (005c1121)
+delete	?GetCost@CTCSpellCost@@QAEJXZ	0079a610	005eea9b	respell_batch C_NCURE_6: every binder of this spelling is respelt (005eea9b)
+delete	?OnVillageKilled@CTCInterface243@@QAEXXZ	007e2780	0065b0b4	respell_batch C_NCURE_6: every binder of this spelling is respelt (0065b0b4)
+delete	?TryToRespawnDefNamed@CTCVillage_Retail@@QAEPAVCThing@@ABVCCharString@@J@Z	0065b349	00896120	respell_batch C_NCURE_6: every binder of this spelling is respelt (00896120)
+delete	?fill@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121	005c2831	respell_batch C_NCURE_6: every binder of this spelling is respelt (005c2831)
+add	??$fill@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@0ABV12@@Z	005c1121	005c1121	respell_batch C_NCURE_6: the PDB spelling, bound by 005c1121
+add	?Reset@CTCFineDialogue@@QAEXXZ	007e2780	0065b0b4	respell_batch C_NCURE_6: the PDB spelling, bound by 0065b0b4
+add	??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z	00660dd8	00660dd8	respell_batch C_NCURE_6: the PDB spelling, bound by 00660dd8
+add	?TryToRespawnDefNamed@CTCVillage@@QAEPAVCThingAICreature@@ABVCCharString@@ABVC3DVector@@@Z	0065b349	00896120	respell_batch C_NCURE_6: the PDB spelling, bound by 00896120
