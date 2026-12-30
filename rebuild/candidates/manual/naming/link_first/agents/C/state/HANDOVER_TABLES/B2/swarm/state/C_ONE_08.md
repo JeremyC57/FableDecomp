@@ -1,5 +1,11 @@
 # C_ONE_08 (30 Dec, 04:42): preparation started, folder swarm/names1c (copy of the pack), W = wt_cd2_t
 
+## 10:56 last round running (names1c/ahead/round.sh, log w/round.out, end word ahead/log/ROUND); after it the kit is prepared: waits_for_main
+- Head of the trials 3ffbbcc14b (C_ONE_01 03 07, C_NSOUND_3, C_NHARD_4 landed). 172 rows + thin 007ed420 (--model), 174 addresses, 173 measured moves (in/C_ONE_08/EXPECTED_ADD.tsv), 10 tests that link the object, 17 headers (CTCBerserk.h and CEnvironmentSpellEffectInterpolator.h on C_ONE_02's texts: newhdr/).
+- 6b: 12 clashes at first, 0 now. Cures (n15.py): 006bfb10 thin of 006c1250; 006c6010 006c5630 006c58f0 thin of 006c6e80; 006753f0 on the shared vector. Left for a later kit: own names of 00698b20 and 0070c0d0.
+- n16.py: 005e3d50 006a3f80 = CVectorMap::Sort (oldcallee.py C_NHARD_4: 0). n14.py: guards round new pragmas, two needless mode lines out. n17.py: needless casts, Inline-budget line.
+- Order after a text change: n.sh, then ahead/round.sh (steps, pre-check, 6b, pk5t), readme.py, drypass.sh. After a new head: git checkout in wt_cd2_t, setup.sh, addadd.py, rows from w/C_ONE_08/rows, own census folder w/cs for rows without an entry.
+
 ## 07:30 169 rows (8 rows and 11 addresses left for C_NHARD_4: kits/leave.txt, every HAND line equal), all trials good; pre-check and 6b being repeated
 - One command after a text change: `bash n.sh; bash steps.sh` (log w/steps.log). Then `bash ahead/full.sh` (pre-check + 6b under swarm/sixb.lock, in wt_cd2_t: NEVER run n.sh / mkinput.py while it runs, they read that tree), then ahead/eq.sh, then readme.py.
 - First pre-check found: CTCMoneyReceiver local model in 004d49dd (cured: header has two views); second: three old descriptive lines (cured in mkinput.py: delete lines, one ?A0x number); 004e33bb / 0077c2a0 stand in orph.txt with an old name of 00686800: to be checked.
