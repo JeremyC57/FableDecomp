@@ -8860,8 +8860,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 0065e3a3	009407e0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	not decided	True
 0065e3a3	00943aa0	??_G?$CIntelligentPointer@VCVillageTaskBase@@@@UAEPAXI@Z	not decided	True
 00661640	00669040	??RCThingFilter_SolidToThing@@QBE_NABVCThing@@@Z	not decided	False
-00661720	007468c0	?IsFinished@CAnimateThing@@QBE_NXZ	not decided	False
-00661720	007f8e20	?IsFinished@CAnimateThing@@QBE_NXZ	not decided	False
+00661720	007468c0	?IsInterruptable@CAnimateThing@@QBE_NXZ	not decided	False
+00661720	007f8e20	?IsInterruptable@CAnimateThing@@QBE_NXZ	not decided	False
 006622a0	006622d0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	not decided	False
 006622a0	006643c0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	not decided	False
 006689e0	00877eb0	??RCThingFilter_OverlappingSphere@@QBE_NABVCThing@@@Z	not decided	False
