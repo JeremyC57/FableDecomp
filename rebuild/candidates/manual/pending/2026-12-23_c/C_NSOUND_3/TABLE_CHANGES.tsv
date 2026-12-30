@@ -1,0 +1,103 @@
+action	symbol	target	witness	note
+delete	??0CEntry_00c312c0@@QAE@PAX@Z	00c3b900	00c312c0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c312c0,01214090,0121409b)
+delete	??0CSBAgents@@QAE@H@Z	00c1b950	00c094a0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c094a0,01210bae,01210bb6,01210bbe,01210bc9,01210bd4,01210bdc,01210be7,01210bf2,01210bfd,01210c08,01210c13)
+delete	??0CSBDefaultAgents@@QAE@H@Z	00c1ac40	00c094a0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c094a0,01210bae,01210bb6,01210bbe,01210bc9,01210bd4,01210bdc,01210be7,01210bf2,01210bfd,01210c08,01210c13)
+delete	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z	00c4b300	00c88780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c4b300,00c88780,0121685d,01216865)
+delete	??0PKCDefaultFileManager@@QAE@PAX@Z	00c1ac40	00c1ac40	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1ac40)
+delete	??ACSoundEventPool@@QAEAAUCSoundEvent@@K@Z	00c13620	00c11cb0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c11cb0)
+delete	?AddUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26410	00c20950	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c20950,00c20a20,00c20ce0,00c26410)
+delete	?Advance@CThird_00c091f0@@QAEXXZ	00c14dd0	00c091f0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c091f0,01210b48)
+delete	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSoundSample@@JJ@Z	00c262e0	00c21780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c21780,01212a43)
+delete	?Attach@CStreamBuffer@@QAEXPAVCPooledResourceManager@@PAVCSoundSample@@JJ@Z	00c262e0	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?CheckPlayable@CSoundFormat@@QAEJXZ	00c2d7b0	00c26090	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c26090)
+delete	?CreateDriver@CStreamSoundBank@@QAEPAVCSoundDriver@@PAVCSoundSample@@PBVCSoundPlayParameters@@@Z	00c0e870	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?CreateSample@CStreamSoundBank@@QAEPAVCSoundSample@@PAUSSampleFormat@@JJJ@Z	00c0e7e0	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?DetachBuffer@CPanel@@QAEXPAUCStreamBuffer@@@Z	00c12270	00c22080	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c22080)
+delete	?FillPlayParameters@CSampleHeader@@QAEJPAVCSoundPlayParameters@@@Z	00c35770	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?Find@CObservable_00c11330@@QAEPAUCObserver_00c11330@@PAX@Z	00c21e20	00c11330	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c11330,01211506)
+delete	?FinishLoading@CStreamBuffer@@QAEJPAVCPooledResourceManager@@J@Z	00c26090	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?FrameUpdate@CSoundSystem@@QAEXXZ	00c08a80	00c09380	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c09380,01210b7e,01210b86,01210b91,01210b9c)
+delete	?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z	00c13620	00c12140	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c12140,00c135e0,012116a1)
+delete	?Get@CEntityArray_00c12270@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12270	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c12270,012116b3)
+delete	?Get@CPanelItemArray@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12300	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c12300,012116c5)
+delete	?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z	00c13620	00c12720	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c12720,00c12880,01211731,0121175d)
+delete	?GetChecked@CBankDataOwner@@QAEPAUCBankData@@XZ	00c17740	00c17400	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c17400,01211e45)
+delete	?GetDefaultSettings@@YGXPAUCDefaultSettings@@@Z	00c33400	00c1c030	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1c030,00c1c0b0)
+delete	?GetDuration@CSampleInfo@@QBEMXZ	00c2d840	00c351b0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c351b0)
+delete	?GetFormat@CSampleHeader@@QAEJPAUSSampleFormat@@K@Z	00c356f0	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?GetIntMember_00c2d900@@YIHPBE@Z	00c2d900	00c2d900	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c2d900)
+delete	?GetLoopEnd@CSampleInfo@@QBEKXZ	00c2d910	00c351b0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c351b0)
+delete	?GetLoopStart@CSampleInfo@@QBEKXZ	00c2d900	00c351b0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c351b0)
+delete	?GetPhysicalPlayer@CSoundEventManager@@QAEPAXK@Z	00c10c90	00c21780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c10c90,00c21780,01212a43)
+delete	?GetSample@CSampleRef@@QAEJXZ	00c25c60	00c20880	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c20880,00c20950,00c20b00)
+delete	?GetSample@CSampleRef@@QAEPAUCSoundSample@@XZ	00c25c60	00c21780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c21780,01212a43)
+delete	?GetSize@CSoundSample@@QAEJXZ	00c1ea80	00c21780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c21780,01212a43)
+delete	?Helper_00c1bd80@@YGXPAX@Z	00c1bd80	00c10dd0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c10dd0,0121149a)
+delete	?Insert@PKCTRRedblackMap_00c1b720@@QAEJPBKPBQAX@Z	00c1b720	00c1a510	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1a510,00c1b720,01212313,0121231b,01212323,0121232b,01212333)
+delete	?InsertFixup@PKCTRRedblackMap_00c1b720@@QAEXPAUPKCTRRedblackNode_00c1b720@@@Z	00c1b470	00c1b720	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1b720)
+delete	?IsActive@CSoundEvent@@QAEJXZ	00c20840	00c12720	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c120a0,00c12140,00c12720,00c12880,00c135e0,0121168f,012116a1,01211731,0121175d)
+delete	?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z	00c2d8e0	00c2d8e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c2d8e0)
+delete	?IsFinished@CSprite@@QAE_NXZ	00c15b00	00c08ae0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c08ae0,01210a48)
+delete	?LoadData@CSoundSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1ea60	00c21780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1ea60,00c21780,01212a43)
+delete	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSEventLevel@@MM@Z	00c271f0	00c20a20	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c20a20,00c271f0)
+delete	?Query@CStats_00c15d50@@QAE_NPAJ00@Z	00c2d420	00c15d50	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c15d50,01211c3c)
+delete	?Query@CTarget_00c15b00@@QAE_NXZ	00c2d160	00c15b00	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c15b00,01211be2)
+delete	?Refresh@CInventory_00c11330@@QAEXXZ	00c10cd0	00c11330	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c11330,01211506)
+delete	?Release@CPooledResource@@QAEXPAVCPooledResourceManager@@@Z	00c265b0	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?Release@CStreamBuffer@@QAEXPAUCPanel@@@Z	00c26390	00c22080	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c22080)
+delete	?Release@CStreamBuffer@@QAEXPAVCPooledResourceManager@@@Z	00c26390	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?RemoveUsers@CStreamBuffer@@QAEXPAUCPanel@@J@Z	00c26480	00c209c0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c209c0,00c20b50,00c20ce0,00c26480)
+delete	?RotateLeft@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z	00c1b200	00c1b470	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1b470)
+delete	?RotateRight@PKCTRRedblackMap_00c1b470@@QAEXPAUPKCTRRedblackNode_00c1b470@@@Z	00c1b250	00c1b470	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1b470)
+delete	?SetSteeringRange@@YGXHH@Z	00c1b9a0	00c094a0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c094a0,01210bae,01210bb6,01210bbe,01210bc9,01210bd4,01210bdc,01210be7,01210bf2,01210bfd,01210c08,01210c13)
+delete	?SetSteeringTimeStep@@YGXM@Z	00c1bd80	00c094a0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c094a0,01210bae,01210bb6,01210bbe,01210bc9,01210bd4,01210bdc,01210be7,01210bf2,01210bfd,01210c08,01210c13)
+delete	?SetTarget@CMarkedBufferOwner_00c43810@@QAE_NPAUCTarget_00c43e20@@@Z	00c43e20	00c35d50	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c35d50)
+delete	?Start@CVirtualPlayer@@QAEXJPAUSEventLevel@@M@Z	00c351b0	00c20880	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c20880,00c20950,00c20b00)
+delete	?StartSound@CPooledResourceManager@@QAEXPAVCSoundDriver@@JPAJ1@Z	00c12cd0	00c267e0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c267e0,01213280,01213288)
+delete	?Step@CActionSummonerLightning_00c14dd0@@QAEXXZ	00c14d80	00c14dd0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c14dd0,012119e5)
+delete	?Update@CSecond_00c14dd0@@QAEXXZ	00c2bca0	00c14dd0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c14dd0,012119e5)
+delete	?Update@CTCGraphicAppearanceSprite_00c15ea0@@QAEXXZ	00c15c00	00c15ea0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c15ea0,01211c60)
+delete	?Update@CTarget_00c08a80@@QAEXXZ	00c15aa0	00c08a80	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c08a80,00c15aa0,01210a36)
+delete	?Update@CTarget_00c15aa0@@QAEXXZ	00c2d2d0	00c15aa0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c15aa0,01211bd0)
+delete	?WaitForSprite@CSoundSystem@@QAEXXZ	00c08ae0	00c09380	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c08ae0,00c09380,01210b7e,01210b86,01210b91,01210b9c)
+delete	?g_SteeringActive@@3_NA	0143baf8	00c094a0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c094a0,01210bae,01210bb6,01210bbe,01210bc9,01210bd4,01210bdc,01210be7,01210bf2,01210bfd,01210c08,01210c13)
+delete	?g_alphaFalloffExponent@@3MA	0139c974	00c1bd80	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c1bd80)
+delete	?g_bJumping_0143baf8@@3EA	0143baf8	00c09380	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c09380,01210b7e,01210b86,01210b91,01210b9c)
+delete	?h1@OA@@QAEXH@Z	00c2d210	00c2d2d0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c2d2d0)
+delete	?h2@OA@@QAEXXZ	00c2d160	00c2d2d0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c2d2d0)
+delete	?ov_clear@@YIHPAUOggVorbis_File@@@Z	00c8a7e0	00c885c0	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c885c0,01216840,01216848)
+delete	?ov_comment@@YIPAUvorbis_comment@@PAUOggVorbis_File@@H@Z	00c8bae0	00c88780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c88780,0121685d,01216865)
+delete	?ov_info@@YIPAUvorbis_info@@PAUOggVorbis_File@@H@Z	00c8bab0	00c88780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c88780,0121685d,01216865)
+delete	?ov_open@@YIHPAXPAUOggVorbis_File@@PADJ@Z	00c8cae0	00c88780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c88780,0121685d,01216865)
+delete	?ov_seekable@@YIJPAUOggVorbis_File@@@Z	00c8a950	00c88780	respell_batch C_NSOUND_3: every binder of this spelling is respelt (00c88780,0121685d,01216865)
+add	?StopMusic@CSoundSystem@@QAEXXZ	00c08a80	00c08a80	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c08a80
+add	?StopAll@CSoundPlayer@@QAEXXZ	00c15aa0	00c08a80	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c08a80
+add	?IsFinished@CSoundPlayer@@QAE_NXZ	00c15b00	00c08ae0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c08ae0
+add	?WaitForMusic@CSoundSystem@@QAEXXZ	00c08ae0	00c08ae0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c08ae0
+add	?Advance@PKCDeferredBank@@QAEXXZ	00c14dd0	00c091f0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c091f0
+add	?g_SoundSystemActive@@3_NA	0143baf8	00c09380	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c09380
+add	??0PKCDefaultFileManager@@QAE@K@Z	00c1ac40	00c094a0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c094a0
+add	?SetDefaultRange@@YGXMM@Z	00c1b9a0	00c094a0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c094a0
+add	?SetRolloffCurve@@YGXM@Z	00c1bd80	00c094a0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c094a0
+add	?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z	00c10c90	00c10c90	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c10c90
+add	?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z	00c12270	00c12270	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c12270
+add	?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z	00c12300	00c12300	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c12300
+add	?StopAll@CInstanceManager@@QAEXXZ	00c2d2d0	00c15aa0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c15aa0
+add	?StartIdleInstances@CInstanceManager@@QAE_NXZ	00c2d160	00c15b00	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c15b00
+add	?GetCurrentInfo@CInstanceManager@@QAEHPAJ00@Z	00c2d420	00c15d50	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c15d50
+add	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z	00c1b720	00c1a510	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c1a510
+add	?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z	00c1b470	00c1b470	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c1b470
+add	?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z	00c1ea60	00c1ea60	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c1ea60
+add	?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z	00c351b0	00c20880	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c20880
+add	?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	00c26410	00c20950	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c20950
+add	?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z	00c26480	00c209c0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c209c0
+add	?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z	00c271f0	00c20a20	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c20a20
+add	?Attach@CStreamBuffer@@QAEXPAUCSoundEventManager@@PAUCSample@@JJ@Z	00c262e0	00c21780	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c21780
+add	?CheckPlayable@CAudioFormat@@QAEJXZ	00c2d7b0	00c26090	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c26090
+add	?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z	00c35770	00c267e0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c267e0
+add	?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z	00c356f0	00c267e0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c267e0
+add	??0SWaveEntry@@QAE@PAX@Z	00c3b900	00c312c0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c312c0
+add	?GetBytesPerSecond@CAudioFormat@@QAEMXZ	00c2d840	00c351b0	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c351b0
+add	@ov_comment@8	00c8bae0	00c88780	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c88780
+add	@ov_open_callbacks@16	00c8cae0	00c88780	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c88780
+add	@ov_seekable@4	00c8a950	00c88780	respell_batch C_NSOUND_3: the PDB spelling, bound by 00c88780
