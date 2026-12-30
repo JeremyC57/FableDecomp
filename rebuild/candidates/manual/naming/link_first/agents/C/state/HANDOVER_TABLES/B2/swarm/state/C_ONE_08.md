@@ -1,5 +1,12 @@
 # C_ONE_08 (30 Dec, 04:42): preparation started, folder swarm/names1c (copy of the pack), W = wt_cd2_t
 
+## 07:30 169 rows (8 rows and 11 addresses left for C_NHARD_4: kits/leave.txt, every HAND line equal), all trials good; pre-check and 6b being repeated
+- One command after a text change: `bash n.sh; bash steps.sh` (log w/steps.log). Then `bash ahead/full.sh` (pre-check + 6b under swarm/sixb.lock, in wt_cd2_t: NEVER run n.sh / mkinput.py while it runs, they read that tree), then ahead/eq.sh, then readme.py.
+- First pre-check found: CTCMoneyReceiver local model in 004d49dd (cured: header has two views); second: three old descriptive lines (cured in mkinput.py: delete lines, one ?A0x number); 004e33bb / 0077c2a0 stand in orph.txt with an old name of 00686800: to be checked.
+- fable_containers.h is not touched any more (37,242 readers): 0064e0da and 005e3920 specialise in the row.
+- Rows of the 30 Dec 05:46 rule (n12.py): 005e3d50 006a3f80 006baf40 0065fefc 00979910 008e7040 00632b30 0045e33f on shared headers. New local classes without a header: CEntryRange (005e3920), CTCPhysicsBaseVTable (006afd30).
+- readme.py writes in/C_ONE_08/README.md; it reads ahead/log/moves.txt, b6.txt, eq.txt (one sentence each, by hand from the logs).
+
 ## 05:50 trials: 176 rows (00675980 is one too), TABLES ok, tests 176 PASS (10 respelled, fixtests.py), exe 172 + 4 (?A0x number only), eqdry STOP 0 (14 rows in leafonly), copyhome 107 hold, local_models OK, newcommits 0
 - Input names1c/in/C_ONE_08 (redo.sh writes it again). Header diffs swarm/hdr/C_ONE_08 (19 headers, one new: CTCMoneyReceiver.h). overlap.py = common rows / headers with the other kits.
 - Running: ahead/full.sh base (pre-check, 6b) in wt_cd2_t; then ahead/eq.sh (readers of the headers, with fable_containers.h and fable_deque.h many).

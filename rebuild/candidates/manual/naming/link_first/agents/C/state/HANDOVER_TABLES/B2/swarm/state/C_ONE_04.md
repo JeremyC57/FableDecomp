@@ -1,3 +1,10 @@
+# C_ONE_04 state (30 Dec, 07:29): PREPARED but for gate step 6b on the trial objects; nothing built, no commit
+- Kit input: swarm/names1b/in/C_ONE_04 (173 rows + thin 00bed440 00c6be60, 14 changed headers, 2 new, 5 tests, README.md), header diffs swarm/hdr/C_ONE_04, laid on head 6e57aed113.
+- After a new head: `bash move.sh` (whole chain to the pre-check and pk5, log w/move.log), hdrproof.sh, vt.sh, sel.sh, 6bs.sh, readme.py, swarm/drypass.sh. After a text change: steps.sh, two4.sh, 6bs.sh.
+- Text scripts n1..n6.py, own switches ownhdr.py, new headers newhdr/. Overlay mount ov/t: umount at the end, then rm -rf ov.
+- 6b waits for swarm/sixb.lock: ahead/6bs.sh, result ahead/log/6bout.txt, end word ahead/log/6bdone.
+
+Older entries (oldest first):
 # C_ONE_04 (30 Dec, 04:27): preparation started, folder swarm/names1b (copy of the pack), W = wt_census (read only, flock -s lanes/census.lock)
 - 04:29 setup OK at f691d7344b3c32cc7c0f28eef8bcde0a588685bb; 137 of 171 texts right (88 grade 1, 49 grade 2) in w/C_ONE_04, 34 to write (lk1.sh = run under the census lock; chk.py for grades)
 - 04:32 hand texts: n1.py (order n1, n2 ..), own switches ownhdr.py; bash go.sh ROWS compiles and grades; 12 of 34 right
@@ -17,3 +24,4 @@
 - 06:44 wt_census moved to c2554414ac (C_NCURE_6 landed, C_ONE_03 handed over): no common row, test or header; base moved, all steps run again
 - 06:55 C: no newly made unused copy that differs from its home (compare with HEAD's object); C_ONE_01 and C_ONE_03 land first: check common rows/headers/old names (kit folders agents/C/kits/..)
 - 06:58 wt_census moved again (6e57aed113); move.sh lays the kit on the present head and repeats all steps (w/move.log)
+- 07:25 move.sh done at 6e57aed113: PRECHECK_PASS, pk5 0 findings with the kit's table deletes (pk5t.sh); 6bs.sh started (sixb.lock); next hdrproof.sh, readme.py, drypass.sh
