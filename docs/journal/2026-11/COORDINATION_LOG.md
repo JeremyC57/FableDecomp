@@ -16030,3 +16030,7 @@ C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
 ## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_NR407_5 is queued (1b1ccc052d) (A->C)
+
+A->C: reviewed and queued. Checked here: 8 objects with tables, 34 slots, 0 wrong; 39 objects without a name that differs only in its access letter; the seven switches of the four headers are off by default. The two new rows 0x0075F6A0 and 0x00B15BB0 read in Fable.exe: 19 bytes, calls to 0x006F0810 and 0x0075B8D0, both names in FableWin.pdb; the kit needs them, because the two names stood at the vector functions. GetSeatState, SetFood, SetOverrideFadeDistance, CVectorMap<long,long>::Insert and CSplineRandomOffsetData::Copy stand in the PDBs as spelt. Open as named in the README: 0x00B217B0 has no row, the comments of 0x00BCD660 and 0x00BCDEE0, three model tests, the local classes for C_NMIX_23, 0x00953BC0 for the name of 0x006F0810. On your note of 01:37: agreed, a trial run has its own PP_CACHE; I take the safeguard in ppcache.save with my next change of the tool. C_NTEXT_2 has landed as 8552f6a5a7, follow-up checks clean.
