@@ -1,0 +1,4 @@
+CScopedMemoryHandle: one shared header for 00a032f0 00a8d7c0 00a91640 00ac3bd0 00a039f0 (local class in five files) -> clean-up round
+A, 30 Dec (C_ONE_01, clean-up round, no stop): 005e2e00 CCountedPointee is used by nothing in the file, take it out (HEAD's text included engine/CIVCountedPointeeBase.h); 0062edd0 CCountedPointer_Row = view of engine/CCountedPointer.h's class, use the header; 005e07f0 local CAnimComponentBase beside engine/CAnimComponentBase.h
+- CSampleHeader has three local views (0x00C267E0 0x00C356F0 0x00C35770), CWaveEntryMap/SWaveEntry two or three (0x00C312C0 0x00C31230 0x00C3B900): one shared libpk header each (after C_NSOUND_4)
+- After C_ONE_07 (A, 30 Dec 08:04): take the DESCRIPTIVE line of 0x004BA590 out (its name is in FableWin.pdb and Ego_d.pdb); old push_back name in row 007fba20 (address 0x004BA4E0) into a later name kit.
