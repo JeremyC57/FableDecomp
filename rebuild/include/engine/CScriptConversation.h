@@ -32,6 +32,10 @@ public:
     void AddLineToConversation(const CThing& speaker, const CThing* listener, const CCharString& line,
                                bool play_during_cut_scenes);                                       // 0x006E58A0
 #endif
+#ifdef FABLE_RETAIL_CSCRIPTCONVERSATION_ONCLEANUP
+    // Opt-in (row 0x006E5690): Ego_r.pdb + FableWin.pdb ?OnCleanup@CScriptConversation@@QAEX_N@Z. Declaration only.
+    void OnCleanup(bool stop_speech);                                                      // 0x006E5690
+#endif
     CScriptConversationManager* Manager;                     // +0x00
     long                        ConversationIndex;           // +0x04
 #ifdef FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31

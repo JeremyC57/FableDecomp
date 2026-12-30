@@ -1,0 +1,3 @@
+Copies that nothing in their row's object refers to and that stand there at HEAD with the same bytes (owner's decision of 2026-12-23, "Allow unused copies"). One line per row; the homes have 31 and 19 bytes. Open work of HEAD, not of this kit.
+- home 0x005BC277 ??_G?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@QAEPAXI@Z: 0x00707B10, 33 bytes
+- home 0x00689370 ?floor@@YAMM@Z: 0x00C8CB70, 20 bytes

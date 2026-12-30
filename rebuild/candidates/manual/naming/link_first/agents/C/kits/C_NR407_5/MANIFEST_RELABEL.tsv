@@ -1,0 +1,7 @@
+address	module	name	manifest_name_now	manifest_module_now
+005f9eea	CVectorMap	Insert	Add	CVectorMap<long,long>
+00764e90	std	__copy	Copy_CElement12_0075b8d0_00764e90	_global
+007b8570	CTCTavernTable	GetSeatState	GetSelectedCategory	NInventory::CTCInventoryBase
+007b85f0	CTCTavernTable	SetFood	SetOccupant	CSeatTable_007b85f0
+00b20b60	NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData	Copy	CopyFrom	CSplineData_00b20b60
+00bcd8f0	std	fill	Fill_CElement12_0075b8d0_00bcd8f0	_global

@@ -15,6 +15,11 @@ public:
     virtual bool IsInputTypeWithButton(EXboxControllerButton) const;
     virtual bool IsInputTypeWithMouseButton(EMouseButtonControl) const;
 private:
+#ifdef FABLE_RETAIL_CINPUTTYPEMOUSEBUTTONEVENT_GETEVENTTYPE
+    // Opt-in (row 0x0066F060): Ego_r.pdb + FableWin.pdb
+    // ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEvent@@ABE?AW4EInputEventType@@W4EInputButtonEventType@@@Z. Declaration only.
+    EInputEventType GetEventTypeFromGeneralButtonType(EInputButtonEventType type) const;          // 0x0066F060
+#endif
     EMouseButtonControl Button;
     C2DVector ControlDirection;
 };

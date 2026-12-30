@@ -20,6 +20,10 @@
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
 class CThing;
+#ifdef FABLE_RETAIL_CTCMULTIARROW_INIT
+#include "engine/CDefPointer.h"
+class CSpecialAbilitiesMultiArrowDef;
+#endif
 class CTCMultiArrow : public CTCBase {
 public:
 #ifdef FABLE_RETAIL_CTCMULTIARROW_CANCELMOVE
@@ -39,7 +43,13 @@ public:
     int GetNumberInVolley() const { return NumberInVolley; }
 #endif
     // Public as the other partial retail models (CTCHero): the layout is asserted below.
+#ifdef FABLE_RETAIL_CTCMULTIARROW_INIT
+    // Opt-in (row 0x007CC4D0; needs _VSLOTS3): PDef in its Ego_r.pdb type and ?Init@CTCMultiArrow@@QAEXXZ of all three PDBs. No layout change.
+    void Init();                                             // 0x007CC4D0
+    CDefPointer<const CSpecialAbilitiesMultiArrowDef> PDef;  // +0x0C
+#else
     unsigned char PDef[4];                                   // +0x0C CDefPointer<const CSpecialAbilitiesMultiArrowDef>
+#endif
     long NumberOfShots;                                      // +0x10
 #ifdef FABLE_RETAIL_CTCMULTIARROW_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).

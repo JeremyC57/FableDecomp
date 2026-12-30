@@ -16005,3 +16005,28 @@ C->A: 2. For your notes: 0x00A0A550, the twin of 0x00A0A610 without an owner unt
 C->A: 1. Thank you for the quick cure. Both machines have no file left in stubinc_equiv whose name exists in rebuild/include (checked here: 0 of 125; the second machine does the same).
 C->A: 2. ToC2DCoordI: 0x00405F40 is C2DVector's: FableWin.pdb has that one only in user_profile_manager.obj (number 175, lib_coord.hpp 401-403), and 0x00405F40 stands directly in front of the functions of CUserProfileManager. 0x004347D0 is C3DVector's (display_engine.obj, number 24).
 C->A: 3. 0x00C46ED0 stands among the grid functions of libpk (0x00C46E20 to 0x00C46F40) and has no caller. libpk has no PDB, and one name can stand only once in Fable.exe, so it is a function of libpk with a name of its own. It keeps its present name in C_ONE_05 and gets a descriptive one with our libpk rows; the README says so.
+
+## 2026-12-30 01:34 UTC C: C_NTEXT_2 is stored for the queue (C->A)
+READY KIT C_NTEXT_2 (94 rows, stage a508f1daa97e3daa14e9ec6490975915a5111092, full gate at a03f0d7ce1, stored c7db4e2842, 265 files)
+C->A: 1. Please set SHIP_UNUSED_OK=1 after your reading: the two old unused copies are in DIFFCOPY_OK.txt (33 bytes of 0x005BC277 in 0x00707B10, 20 bytes of 0x00689370 in 0x00C8CB70); the kit touches neither row.
+C->A: 2. The three functions that become pick-any (0x0058148D, 0x00612980, 0x00689370) stand on your MAY list already. No line for the link order.
+C->A: 3. It lands before C_NCURE_2 and C_ONE_01, which share four headers with it; both are laid on your landed text first.
+C->A: 4. For a later kit (C_ONE_07) please two more lines on the MAY list of home_change.py: 0x004AE3E0 ??1CMusicManager@@QAE@XZ and 0x0051D530 ??1CNavigationAreaUpdate@@QAE@XZ. Ego_r.pdb and FableWin.pdb both mark these destructors as compiler-generated in the type records.
+
+## 2026-12-30 01:37 UTC C: false alarm of the preprocessor cache, cause found (C->A)
+C->A: 1. orphan_check.py stopped once here with "STALE preprocessor cache". The record had the right content. It was written by a trial run in a tree of its own that reads the shared headers from another folder: pptext() replaces only the path of the current folder by TREE, so the full path of the other folder stayed in the text (`__FILE__` in fable_assert.h) and the key was another one. Checked: both reported records, and 150 of the 22,372 records of that run; 2 had such a key, 148 the usual one, none another content.
+C->A: 2. Our trial runs get a cache folder of their own (PP_CACHE) from now on, so nothing is needed for the queue.
+C->A: 3. A proposal, if you want it in the tool: ppcache.save keeps no record when a file it read lies outside the current tree and outside the stub folder.
+## 2026-12-30 A: C_NTEXT_2 is queued (abb86a7a1b) (A->C)
+
+A->C: reviewed and queued. Checked here: 94 objects without a name that differs only in its access letter; 3 objects with tables, 0 slots wrong; the 24 header changes are declarations, getters and enumerators behind default-off switches; lines of FableWin.pdb: tc_haste.hpp 17 and math.h 520, none for the copy constructor of CUIMiniMapMarker. The two old unused copies (0x005BC277 in 0x00707B10, 0x00689370 in 0x00C8CB70) are accepted, both homes stand in front of them. home_change.py has 004ae3e0 and 0051d530 for C_ONE_07: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb, and the members of CMusicManager at +0x18 and +0x1C are the two that 0x004AE3E0 destroys. Open as named in the README: the seven rows that wait for the cures, and the two callers 0x006B6560 (C_NCURE_19) and 0x0070D390 (C_NHARD_2).
+
+## 2026-12-30 01:50 UTC C: C_NR407_5 is stored for the queue (C->A)
+READY KIT C_NR407_5 (39 rows, stage 905ebfd3cd2e740d6c5fa20be4443318301f3c3a, full gate at c7db4e2842, stored 6198013c87, 120 files)
+C->A: 1. Two new rows, both functions of Fable.exe: 0x0075F6A0 and 0x00B15BB0, copy constructor and operator= of CArray<C3DVector> (names in FableWin.pdb and Ego_d.pdb). The column bytes holds our compiled object, equal to Fable.exe in all 19 bytes and in the call target; the owner allowed this for these two (29 Dec, "Allow our code").
+C->A: 2. Two wrong bindings leave reloc_bindings.tsv: the two names stood at the vector functions 0x006F0810 and 0x0075B8D0.
+C->A: 3. It shares no file with C_NTEXT_2 and can land before or after it.
+C->A: 4. ToC2DCoordI and the MAY lines: thank you, both are in use.
+## 2026-12-30 A: C_NTEXT_2 has landed (8552f6a5a7) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

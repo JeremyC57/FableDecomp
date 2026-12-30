@@ -1,0 +1,8 @@
+??0CDefRef@@QAE@PAUCInventoryCategoryDef_Retail@@@Z
+??1CDefRef@@QAE@XZ
+??ACItemMethodsVector@@QAEAAUCItem_Methods@@K@Z
+??CCDefPointer@@QBE?AUCDefRef@@XZ
+??CCDefRef@@QBEPAUCInventoryCategoryDef_Retail@@XZ
+?AddRef@CInventoryCategoryDef_Retail@@QAEXXZ
+?Release@CInventoryCategoryDef_Retail@@QAEXXZ
+?begin@CItemMethodsVector@@QBEPAUCItem_Methods@@XZ

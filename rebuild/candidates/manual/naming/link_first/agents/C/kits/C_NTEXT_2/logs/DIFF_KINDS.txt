@@ -1,0 +1,683 @@
+# C_NTEXT_2: every changed line against 76e5c3fcfb: 94 source files, 7123 lines. X is the class the row declares.
+# lines	files	pattern
+333	76	- };
+210	53	- (empty line)
+145	64	- }
+93	57	- {
+92	34	- public:
+66	62	+ (empty line)
+56	56	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+51	51	+ #define FABLE_RETAIL_CTCBASE
+46	46	+ #define FABLE_RETAIL_CCHARSTRING
+42	42	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+37	37	+ #include "fable_string.h"
+33	33	+ #include "stlport/fable_containers.h"
+27	27	+ #define FABLE_RETAIL_CTHING
+23	23	+ }
+20	20	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+20	20	- namespace std {
+19	19	+ #define FABLE_RETAIL_CCLASS
+19	19	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+19	19	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+19	19	- class CTCBase;
+19	14	- protected:
+17	17	- #include "fable_compiler.h"
+16	16	+ #define FABLE_RETAIL_C3DVECTOR
+16	16	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+16	16	+ #define FABLE_RETAIL_CWIDESTRING
+16	14	- virtual void v00();
+14	14	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT
+14	14	+ #include "engine/C3DVector.h"
+14	14	+ #include "engine/CMainGameComponent.h"
+13	13	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+13	13	+ #define FABLE_RETAIL_STLP_LIST
+13	13	+ #define FABLE_RETAIL_STLP_VECTOR
+12	12	+ #define FABLE_RETAIL_BASE_OBJECT
+12	12	+ #include "engine/ETCInterfaceType.h"
+12	12	+ {
+12	12	- #include "engine/CVectorMap.h"
+11	11	+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+11	11	+ #define FABLE_RETAIL_STLP_MAP
+10	10	+ #include "engine/CThing.h"
+10	10	+ #include "stlport/fable_map.h"
+9	9	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+9	9	+ #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+9	9	+ #define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+9	9	+ #include "engine/CThingPlayerCreature.h"
+9	9	+ #include "engine/CWorld.h"
+9	9	- class CBaseObject;
+8	8	+ #define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+8	8	+ #define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+8	8	+ #define FABLE_RETAIL_CWORLD
+8	8	+ #define FABLE_RETAIL_PLAYER
+8	8	+ #include "engine/CPlayer.h"
+8	8	+ #include "engine/NInventory_CTCInventoryBase.h"
+7	7	+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+7	7	+ #define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+7	7	+ #include "engine/CThingCreatureBase.h"
+7	5	- private:
+6	6	+ #define FABLE_RETAIL_CRGBCOLOUR
+6	6	- namespace NInventory {
+5	5	+ #define FABLE_RETAIL_C2DVECTOR
+5	5	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+5	5	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+5	5	+ #define FABLE_RETAIL_CGAMECOMPONENT
+5	5	+ #define FABLE_RETAIL_CRESOURCELIST
+5	5	+ #define FABLE_RETAIL_SCOPED_PTR
+5	5	+ #include "engine/C2DVector.h"
+5	5	+ #include "engine/CEnginePrimitiveHandle.h"
+5	5	+ #include "engine/CTCInventoryMap.h"
+5	5	+ #include "engine/EHeroAbility.h"
+5	5	- #include "engine/CIntelligentPointer.h"
+5	5	- class CBaseObjectPointer;
+5	5	- class CThing;
+4	4	+ #define FABLE_RETAIL_CANIMSET_TYPE
+4	4	+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+4	4	+ #define FABLE_RETAIL_CLOTHING_MESH_LOOKUP_PASS33
+4	4	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_PLAYERMANAGER
+4	4	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+4	4	+ #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+4	4	+ #define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+4	4	+ #define FABLE_RETAIL_CWORLDMAP
+4	4	+ #define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+4	4	+ #include "engine/CAnimateThing.h"
+4	4	+ #include "engine/CInputEvent.h"
+4	4	+ #include "engine/CIntelligentPointer.h"
+4	4	+ #include "engine/CRGBColour.h"
+4	4	+ #include "engine/CVectorMap.h"
+4	4	+ #include "engine/CWorldMap.h"
+4	4	+ #include "engine/NGraphicAppearance_CMeshInfo.h"
+4	4	+ namespace NInventory {
+4	4	- namespace NUISystem {
+4	4	- virtual void Destroy(); // ...
+4	4	- virtual ~X();
+3	3	+ #define FABLE_RETAIL_ASSERT_DEAD_ARM
+3	3	+ #define FABLE_RETAIL_C2DBOXF
+3	3	+ #define FABLE_RETAIL_CANIMATETHING_MAINANIM
+3	3	+ #define FABLE_RETAIL_CANIMATETHING_UPDATEANIMATION
+3	3	+ #define FABLE_RETAIL_CCATEGORY_GETPDEF
+3	3	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+3	3	+ #define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
+3	3	+ #define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+3	3	+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+3	3	+ #define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+3	3	+ #define FABLE_RETAIL_CGAMEEVENT_INLINE
+3	3	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+3	3	+ #define FABLE_RETAIL_CINVENTORYCATEGORYDEF_PARENTDEF
+3	3	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_ADDGAMEEVENT
+3	3	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETPLAYERMANAGER
+3	3	+ #define FABLE_RETAIL_CMANAGER
+3	3	+ #define FABLE_RETAIL_CMANAGER_SCROLLMENU
+3	3	+ #define FABLE_RETAIL_CMANAGER_SETMOUSEMOVEMENT
+3	3	+ #define FABLE_RETAIL_CPLAYERGUI
+3	3	+ #define FABLE_RETAIL_CPROCESSEDINPUT_PERFORMED
+3	3	+ #define FABLE_RETAIL_CREGION
+3	3	+ #define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+3	3	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES
+3	3	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+3	3	+ #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+3	3	+ #define FABLE_RETAIL_INPUTPROCESS
+3	3	+ #define FABLE_RETAIL_INPUTPROCESS_GETMOUSEMOVEMENT
+3	3	+ #define FABLE_RETAIL_INPUTPROCESS_MOVEMENT
+3	3	+ #define FABLE_RETAIL_INPUTPROCESS_ZTARGET
+3	3	+ #define FABLE_RETAIL_INPUT_WHEEL_PASS33
+3	3	+ #define FABLE_RETAIL_IS_THING_ALIVE
+3	3	+ #define FABLE_RETAIL_KRAKEN_ROAR
+3	3	+ #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+3	3	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+3	3	+ #include "engine/CAnimateThingUpdate.h"
+3	3	+ #include "engine/CCombatActionBase.h"
+3	3	+ #include "engine/CCreatureActionBase.h"
+3	3	+ #include "engine/CDefPointer.h"
+3	3	+ #include "engine/CEnginePrimitivePrepareInfo.h"
+3	3	+ #include "engine/CGameEvent.h"
+3	3	+ #include "engine/CParticleConstraintDebugLine.h"
+3	3	+ #include "engine/CPlayerGui.h"
+3	3	+ #include "engine/CProcessedInput.h"
+3	3	+ #include "engine/CRegion.h"
+3	3	+ #include "engine/CTCAnimationComplex.h"
+3	3	+ #include "engine/CTCBase.h"
+3	3	+ #include "engine/CTCHeroMorph.h"
+3	3	+ #include "engine/CTCInventoryAbilities.h"
+3	3	+ #include "engine/NUISystem_CManager.h"
+3	3	+ #include "engine/NUISystem_enums.h"
+3	3	+ #include "engine/ThingAlive.h"
+3	3	+ #include "engine/_quarantine/CInventoryCategoryDef.h"
+3	3	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+3	3	- #include "engine/CCountedPointer.h"
+3	3	- #include "engine/CItem.h"
+3	3	- #include "engine/CThing.h"
+3	3	- virtual void ProcessInput(const CInputEvent& event, CProcessedInput& processed);
+3	3	- virtual void SendEvent(long event); // ...
+2	2	+ #define FABLE_RETAIL_C2DBOXF_COPY
+2	2	+ #define FABLE_RETAIL_C2DBOXF_CORNERS
+2	2	+ #define FABLE_RETAIL_C2DBOXF_EXTENTS
+2	2	+ #define FABLE_RETAIL_CANIMSET_STRAFE_FINISHED_INLINE
+2	2	+ #define FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
+2	2	+ #define FABLE_RETAIL_CCATEGORY_DESELECTSELECTEDITEM
+2	2	+ #define FABLE_RETAIL_CCATEGORY_GETCATEGORYNAME
+2	2	+ #define FABLE_RETAIL_CCATEGORY_GETNEXTOCCUPIEDSLOT
+2	2	+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+2	2	+ #define FABLE_RETAIL_CCOMBATANTINFO_COPIES_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_CCOMBATTYPEDEF
+2	2	+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+2	2	+ #define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+2	2	+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_INCLUDE_PASS23
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO
+2	2	+ #define FABLE_RETAIL_CENGINEPRIMITIVE_ID_CTOR
+2	2	+ #define FABLE_RETAIL_CFONTBANK
+2	2	+ #define FABLE_RETAIL_CFONTBANK_BASE
+2	2	+ #define FABLE_RETAIL_CFONTBANK_STRING_HELPERS
+2	2	+ #define FABLE_RETAIL_CGRAPHICDATABANK_FRAMESIZE
+2	2	+ #define FABLE_RETAIL_CGRAPHICDATABANK_GRAPHICSIZE
+2	2	+ #define FABLE_RETAIL_CIENGINE
+2	2	+ #define FABLE_RETAIL_CLIGHTDEF
+2	2	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
+2	2	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_MAINFONT
+2	2	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+2	2	+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
+2	2	+ #define FABLE_RETAIL_CMODESTRAFE_ANIMUPDATE_PASS32
+2	2	+ #define FABLE_RETAIL_COMBAT_MANAGER_DEFENDER_TRACE_PASS32
+2	2	+ #define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+2	2	+ #define FABLE_RETAIL_CPLAYERGUI_DRAWTEXT
+2	2	+ #define FABLE_RETAIL_CPLAYERGUI_EXPERIENCE_PASS23
+2	2	+ #define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+2	2	+ #define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+2	2	+ #define FABLE_RETAIL_CPLAYERMANAGER
+2	2	+ #define FABLE_RETAIL_CTCBASE_PEEKPLAYERMANAGER
+2	2	+ #define FABLE_RETAIL_CTCHASTE_UNSET_INLINE
+2	2	+ #define FABLE_RETAIL_CTCINVENTORY
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYMAP_STATGETINTERFACETYPE
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORT
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORTHEROTOGUILD
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYSTATS
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYSTATS_PERSONALITY
+2	2	+ #define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+2	2	+ #define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+2	2	+ #define FABLE_RETAIL_CTCSPECIALABILITIES_ADDHARVESTEDSOUL
+2	2	+ #define FABLE_RETAIL_CTHINGAICREATURE
+2	2	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATTYPE
+2	2	+ #define FABLE_RETAIL_CWORLDMAP_FINDMAXZINCELL
+2	2	+ #define FABLE_RETAIL_CWORLDMAP_GETSOUNDTHEMESDISABLED
+2	2	+ #define FABLE_RETAIL_CWORLDMAP_SOUNDTHEMEATBLOCK
+2	2	+ #define FABLE_RETAIL_CWORLDMAP_THEMEFACENORMAL
+2	2	+ #define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
+2	2	+ #define FABLE_RETAIL_EGAMEEVENTTYPE_CLOSE_HERO_INFO_SCREEN
+2	2	+ #define FABLE_RETAIL_INPUT_PAN_MAP_PASS33
+2	2	+ #define FABLE_RETAIL_JACK_STAGE1_UPDATE
+2	2	+ #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CMANAGER
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_ORIGINAL_REFERENCES
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_SETASDRAWING
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWEXPERIENCE_PASS23
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
+2	2	+ #define FABLE_RETAIL_NPLAYERGUI_GFTOSCREEN_BOX_PASS23
+2	2	+ #define FABLE_RETAIL_PROCESS_ROLLING_PASS30
+2	2	+ #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+2	2	+ #define FABLE_RETAIL_STLP_DECAL_HEAP
+2	2	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+2	2	+ #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+2	2	+ #define FABLE_RETAIL_STLP_FIND_IF_INPUT
+2	2	+ #define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS
+2	2	+ #define FABLE_RETAIL_STLP_FIND_IF_RANDOM_ACCESS_BODY
+2	2	+ #define FABLE_RETAIL_STLP_INTROSORT_LOOP
+2	2	+ #define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+2	2	+ #define FABLE_RETAIL_STLP_SORT_INTERNALS
+2	2	+ #define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY
+2	2	+ #include "engine/C2DBoxF.h"
+2	2	+ #include "engine/C2DCoordI.h"
+2	2	+ #include "engine/C2DExtentsF.h"
+2	2	+ #include "engine/CAtmosProcess.h"
+2	2	+ #include "engine/CCombatManager.h"
+2	2	+ #include "engine/CEnginePrimitive2DSprite.h"
+2	2	+ #include "engine/CFadeInFadeOutBase.h"
+2	2	+ #include "engine/CFontBank.h"
+2	2	+ #include "engine/CGameScriptInterface.h"
+2	2	+ #include "engine/CGraphicDataBank.h"
+2	2	+ #include "engine/CIDrawEnvironment.h"
+2	2	+ #include "engine/CIEngine.h"
+2	2	+ #include "engine/CPersistTraits.h"
+2	2	+ #include "engine/CPlayerGuiDef.h"
+2	2	+ #include "engine/CTCHeroAttachableAppearanceModifiers.h"
+2	2	+ #include "engine/CTCInventory.h"
+2	2	+ #include "engine/CTCInventoryExperience.h"
+2	2	+ #include "engine/CTCInventoryStats.h"
+2	2	+ #include "engine/CTCLight.h"
+2	2	+ #include "engine/CTCSpecialAbilities.h"
+2	2	+ #include "engine/CTCStealth.h"
+2	2	+ #include "engine/CTCTrophy.h"
+2	2	+ #include "engine/CThingAICreature.h"
+2	2	+ #include "engine/EGameEventType.h"
+2	2	+ #include "engine/EHeroMorphType.h"
+2	2	+ #include "engine/NGameText_CDataBank.h"
+2	2	+ #include "engine/NPlayerGui_CDrawBase.h"
+2	2	+ #include "engine/NPlayerGui_CDrawExperience.h"
+2	2	+ #include "engine/NPlayerGui_CMultiStatBar.h"
+2	2	+ #include "engine/NPlayerGui_Graphics.h"
+2	2	+ #include "stlport/fable_algorithm.h"
+2	2	+ namespace NPlayerGui {
+2	2	- #define FABLE_RETAIL_INPUTPROCESS // ...
+2	2	- #define FABLE_RETAIL_INPUTPROCESS_MOVEMENT // ...
+2	2	- #define FABLE_RETAIL_INPUTPROCESS_ZTARGET // ...
+2	2	- #define __fastcall
+2	2	- #include "engine/CArray.h"
+2	2	- #include "engine/CInputProcessGameBase.h"
+2	2	- #include "rebuild_abi.h"
+2	2	- #include "stlport/fable_map.h"
+2	2	- class C2DCoordI;
+2	2	- namespace NGameText {
+2	2	- virtual CWorldMap* GetMap(); // ...
+2	2	- virtual float GetBlockHeight(const C2DCoordI& block);
+2	2	- virtual long GetBlockValue(const C2DCoordI& block);
+2	2	- virtual void FinishAction();
+2	2	- virtual void FinishAction(); // ...
+2	1	- virtual void PerformAction();
+2	2	- virtual void SetZoomDirection(const CMousePosition& direction); // ...
+2	2	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+2	2	- virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+2	2	- virtual void v02();
+2	2	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+2	2	- virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+2	2	- virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+2	2	- virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+2	2	- virtual void v22();
+2	2	- virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
+2	2	- virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+2	2	- virtual void v36(); virtual void v37();
+2	2	- virtual ~X(); // ...
+2	2	- } // ...
+1	1	+ #define FABLE_RETAIL_ACTION_DIE_CLONE_PASS33
+1	1	+ #define FABLE_RETAIL_ACTION_NAME_PASS33
+1	1	+ #define FABLE_RETAIL_ANIMCOMPONENT
+1	1	+ #define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+1	1	+ #define FABLE_RETAIL_CAINPUTPROCESS_INIT
+1	1	+ #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+1	1	+ #define FABLE_RETAIL_CANIMATIONSET_ANIMS
+1	1	+ #define FABLE_RETAIL_CANIMATIONSET_ISAPPROPRIATEENTRYEXISTING
+1	1	+ #define FABLE_RETAIL_CANIMINIT_CTORS
+1	1	+ #define FABLE_RETAIL_CANIMSET_ANIMATETHING_UPDATE
+1	1	+ #define FABLE_RETAIL_CANIMSET_STRAFE_ACCESSORS_PASS24
+1	1	+ #define FABLE_RETAIL_CANIMSET_UPDATE
+1	1	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER
+1	1	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
+1	1	+ #define FABLE_RETAIL_CBULLETTIMEMANAGER_SLOWDOWNMULTIPLIER
+1	1	+ #define FABLE_RETAIL_CCATEGORY_REMOVESELECTEDITEM
+1	1	+ #define FABLE_RETAIL_CCOMBATABILITY
+1	1	+ #define FABLE_RETAIL_CCOMBATABILITYDATA
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_DEREGISTERATTACKCOMBATANT
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_FILLCOMBATSEQUENCELIST
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_HASSEQUENCEAGAINSTATTACKED
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKEDCOMBATANT
+1	1	+ #define FABLE_RETAIL_CCOMBATMANAGER_REGISTERATTACKINGCOMBATANT
+1	1	+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_DIE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_USE
+1	1	+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+1	1	+ #define FABLE_RETAIL_CDEFSTRING
+1	1	+ #define FABLE_RETAIL_CDRAWQUESTINFO_ORACLESYMBOLS
+1	1	+ #define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+1	1	+ #define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+1	1	+ #define FABLE_RETAIL_CFACTION_CTOR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
+1	1	+ #define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_SCREENEFFECTS
+1	1	+ #define FABLE_RETAIL_CIDRAWENVIRONMENTPARAMS_THEMECHANNEL_ASSIGN
+1	1	+ #define FABLE_RETAIL_CINPUTEVENT_ALL_EVENTTYPES
+1	1	+ #define FABLE_RETAIL_CINPUTTYPEMOUSEBUTTONEVENT_GETEVENTTYPE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+1	1	+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CMINIMAPDISPLAY
+1	1	+ #define FABLE_RETAIL_COMBAT_INPUT_PASS26
+1	1	+ #define FABLE_RETAIL_CONTROL_SCHEME_PASS32
+1	1	+ #define FABLE_RETAIL_CORACLEMINIGAMEDEF_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CPERSISTTRAITS
+1	1	+ #define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG
+1	1	+ #define FABLE_RETAIL_CPERSISTTRAITS_PAIR_CCHARSTRING_LONG_BINARYOUT
+1	1	+ #define FABLE_RETAIL_CPLAYERGUI_QUEST_DRAW
+1	1	+ #define FABLE_RETAIL_CREGION_EXTERNAL_COPY_PASS33
+1	1	+ #define FABLE_RETAIL_CRESOURCE
+1	1	+ #define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+1	1	+ #define FABLE_RETAIL_CSCRIPTCONVERSATION_ONCLEANUP
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESMULTIARROWDEF
+1	1	+ #define FABLE_RETAIL_CSTEALTHDEF_SUBDEF
+1	1	+ #define FABLE_RETAIL_CSUBTITLERENDERER
+1	1	+ #define FABLE_RETAIL_CSUBTITLERENDERER_BUTTONOVERRIDE
+1	1	+ #define FABLE_RETAIL_CSUBTITLERENDERER_CUTSCENE
+1	1	+ #define FABLE_RETAIL_CTCANIMATIONCOMPLEX_PEEKANIMATION_DECL
+1	1	+ #define FABLE_RETAIL_CTCBASE_SERIALISE
+1	1	+ #define FABLE_RETAIL_CTCBULLETTIME
+1	1	+ #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
+1	1	+ #define FABLE_RETAIL_CTCBULLETTIME_VSLOTS2
+1	1	+ #define FABLE_RETAIL_CTCCARRYING_BYPASSFILTERS
+1	1	+ #define FABLE_RETAIL_CTCCOMBAT
+1	1	+ #define FABLE_RETAIL_CTCCOMBAT_RESETCOMBO
+1	1	+ #define FABLE_RETAIL_CTCCREATUREHIVE_VSLOTS2
+1	1	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_REGISTRY
+1	1	+ #define FABLE_RETAIL_CTCEMOTEICON_LIFETIME
+1	1	+ #define FABLE_RETAIL_CTCHASTE
+1	1	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_CMODIFIERENTRY_VISIBLE
+1	1	+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ISNAKED
+1	1	+ #define FABLE_RETAIL_CTCHEROEXPERIENCE
+1	1	+ #define FABLE_RETAIL_CTCHEROEXPERIENCE_OUT_OF_LINE_MEMBERS
+1	1	+ #define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYER_UNINIT_BODIES
+1	1	+ #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORACLE_SCORE
+1	1	+ #define FABLE_RETAIL_CTCHEROSTATS
+1	1	+ #define FABLE_RETAIL_CTCHEROSTATS_GETVISIBILITYMULTIPLIER
+1	1	+ #define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES_LEARNEDEXPRESSION
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYABILITIES_SPECIALBUTTONS
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYBASE_FRIEND_CTCINVENTORYITEM
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_MENULIST
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSEXPERIENCEACTION_DECL
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDEVENT
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_TRAINABLEABILITYTYPE
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_UPDATESPEND
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYITEM
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYITEM_FLAT_GETENGINEGRAPHIC
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYMAP_DROPQUEST
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYMAP_TELEPORTHEROTOREGIONTELEPORTER
+1	1	+ #define FABLE_RETAIL_CTCINVENTORYWEAPONS_ACTIVERANGED
+1	1	+ #define FABLE_RETAIL_CTCLIGHT_ACTIVE_PASS27
+1	1	+ #define FABLE_RETAIL_CTCLIGHT_DRAWLIGHT
+1	1	+ #define FABLE_RETAIL_CTCMULTIARROW_INIT
+1	1	+ #define FABLE_RETAIL_CTCMULTIARROW_VSLOTS2
+1	1	+ #define FABLE_RETAIL_CTCMULTIARROW_VSLOTS3
+1	1	+ #define FABLE_RETAIL_CTCORACLEMINIGAME_CLASS
+1	1	+ #define FABLE_RETAIL_CTCORACLEMINIGAME_STAGES
+1	1	+ #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DEACTIVATE
+1	1	+ #define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_GLOBALUPDATE
+1	1	+ #define FABLE_RETAIL_CTCREGIONFOLLOWER
+1	1	+ #define FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERLIST
+1	1	+ #define FABLE_RETAIL_CTCTARGETINGAI_ATTACK
+1	1	+ #define FABLE_RETAIL_CTCTARGETINGBASE_SCRIPTOVERRIDE
+1	1	+ #define FABLE_RETAIL_CTCTELEPORTER_TELEPORTHERO
+1	1	+ #define FABLE_RETAIL_CTEXTURE
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
+1	1	+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+1	1	+ #define FABLE_RETAIL_CTHING_HASBASEDEF
+1	1	+ #define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
+1	1	+ #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_UPPERBOUND
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_UPPERBOUND_BODY
+1	1	+ #define FABLE_RETAIL_CWIDESTRING_NULLSTRING
+1	1	+ #define FABLE_RETAIL_CWITNESSESSEARCHINGDEED_COPY_DECL
+1	1	+ #define FABLE_RETAIL_CWORLD_BULLETTIME_CONST
+1	1	+ #define FABLE_RETAIL_GFSERIALISEVECTORBINARYOUT
+1	1	+ #define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
+1	1	+ #define FABLE_RETAIL_INPUTPROCESS_VTABLE
+1	1	+ #define FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+1	1	+ #define FABLE_RETAIL_NINVENTORY_CITEM_REMOVEITEM
+1	1	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_PASS26
+1	1	+ #define FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_UPDATEMARKERS
+1	1	+ #define FABLE_RETAIL_NSCRIPT
+1	1	+ #define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
+1	1	+ #define FABLE_RETAIL_PLAYER_REMOVEMODE
+1	1	+ #define FABLE_RETAIL_POST_DEED_PASS29
+1	1	+ #define FABLE_RETAIL_RISE_REMOVE_UNDERGROUND_PASS33
+1	1	+ #define FABLE_RETAIL_SCRIPT_CONVERSATION_UPDATE_PASS31
+1	1	+ #define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+1	1	+ #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY // ...
+1	1	+ #define FABLE_RETAIL_STLP_LIST_CTORS_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_STLP_MAP_EMPTY
+1	1	+ #define FABLE_RETAIL_STLP_NOT1
+1	1	+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+1	1	+ #define FABLE_RETAIL_STLP_SET_EMPTY
+1	1	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_STLP_TREE_ITERATOR_TRAITS
+1	1	+ #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_C
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_COPY_DECL_ONLY
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE // ...
+1	1	+ #define FABLE_RETAIL_TARGETINGINTERACTION_FILTERS_PASS24
+1	1	+ #define FABLE_RETAIL_VT_CTCANIMATINGOBJECT
+1	1	+ #define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
+1	1	+ #define FABLE_RETAIL_VT_CTCINVENTORYEXPERIENCE
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+1	1	+ #define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+1	1	+ #include "../src/compiled/00/61/stdvector_Mfillinsert_00618860.cpp"
+1	1	+ #include "engine/CAnimComponentCombatComboChain.h"
+1	1	+ #include "engine/CAnimInit.h"
+1	1	+ #include "engine/CAnimSet.h"
+1	1	+ #include "engine/CAnimationEntry.h"
+1	1	+ #include "engine/CAnimationSet.h"
+1	1	+ #include "engine/CBulletTimeManager.h"
+1	1	+ #include "engine/CCountedPointer.h"
+1	1	+ #include "engine/CCreatureAction_CastWillHarvestSoulSpell.h"
+1	1	+ #include "engine/CCreatureAction_Die.h"
+1	1	+ #include "engine/CCreatureAction_ShowTrophy.h"
+1	1	+ #include "engine/CCreatureInteraction.h"
+1	1	+ #include "engine/CDataOutputStream.h"
+1	1	+ #include "engine/CDefString.h"
+1	1	+ #include "engine/CDefinitionManager.h"
+1	1	+ #include "engine/CDrawMiniMap.h"
+1	1	+ #include "engine/CEngineGraphic.h"
+1	1	+ #include "engine/CFaction.h"
+1	1	+ #include "engine/CGameTimeManager.h"
+1	1	+ #include "engine/CHeroAbilityDef.h"
+1	1	+ #include "engine/CInputProcessInventoryExperienceScreen.h"
+1	1	+ #include "engine/CInputProcessInventoryTradeScreen.h"
+1	1	+ #include "engine/CInputProcessQuestCompletionUI.h"
+1	1	+ #include "engine/CMeleeCombatAbilityDef.h"
+1	1	+ #include "engine/CMemoryDataInputStream.h"
+1	1	+ #include "engine/COracleMinigameDef.h"
+1	1	+ #include "engine/CPersistContext.h"
+1	1	+ #include "engine/CPlayerManager.h"
+1	1	+ #include "engine/CScriptConversation.h"
+1	1	+ #include "engine/CStealthDef.h"
+1	1	+ #include "engine/CTCAnimatingObject.h"
+1	1	+ #include "engine/CTCBulletTime.h"
+1	1	+ #include "engine/CTCCarrying.h"
+1	1	+ #include "engine/CTCCreatureHive.h"
+1	1	+ #include "engine/CTCCreatureModeManager.h"
+1	1	+ #include "engine/CTCEmoteIcon.h"
+1	1	+ #include "engine/CTCHaste.h"
+1	1	+ #include "engine/CTCHeroExperience.h"
+1	1	+ #include "engine/CTCHeroOnlineScoreboard.h"
+1	1	+ #include "engine/CTCHeroStats.h"
+1	1	+ #include "engine/CTCInventoryItem.h"
+1	1	+ #include "engine/CTCInventoryMagic.h"
+1	1	+ #include "engine/CTCInventoryWeapons.h"
+1	1	+ #include "engine/CTCMultiArrow.h"
+1	1	+ #include "engine/CTCOracleMinigame.h"
+1	1	+ #include "engine/CTCQuestCompletionUI.h"
+1	1	+ #include "engine/CTCRegionFollower.h"
+1	1	+ #include "engine/CTCSimpleAppearanceMorph.h"
+1	1	+ #include "engine/CTCSoundPlayer.h"
+1	1	+ #include "engine/CTCTalk.h"
+1	1	+ #include "engine/CTCTargetingBase.h"
+1	1	+ #include "engine/CTCTeleporter.h"
+1	1	+ #include "engine/CTargetingDef.h"
+1	1	+ #include "engine/CThingBaseDef.h"
+1	1	+ #include "engine/CThingCreatureDef.h"
+1	1	+ #include "engine/CThingPhysical.h"
+1	1	+ #include "engine/CWitnessesSearchingDeed.h"
+1	1	+ #include "engine/EAnimUpdateMode.h"
+1	1	+ #include "engine/EHeroTrainableStatType.h"
+1	1	+ #include "engine/EInputButtonEventType.h"
+1	1	+ #include "engine/EPlayerMode.h"
+1	1	+ #include "engine/NCreatureMode.h"
+1	1	+ #include "engine/NPlayerGui_CDrawAutoPickups.h"
+1	1	+ #include "engine/NPlayerGui_CDrawQuestInfo.h"
+1	1	+ #include "engine/TargetingInteractionFilters_pass24.h"
+1	1	+ #include "engine/_quarantine/CSpecialAbilitiesMultiArrowDef.h"
+1	1	+ #include "fable_compiler.h"
+1	1	+ #include "rebuild_abi.h"
+1	1	+ class CThingBuilding;
+1	1	+ private:
+1	1	+ public:
+1	1	- #define FABLE_RETAIL_BASE_OBJECT
+1	1	- #define FABLE_RETAIL_CCLASS
+1	1	- #define FABLE_RETAIL_CTCBASE
+1	1	- #define FABLE_RETAIL_CTCCOMBAT_FLAT_RESETCOMBO
+1	1	- #define FABLE_RETAIL_CTCHASTE_UNSET
+1	1	- #define FABLE_RETAIL_CTCINVENTORYITEM_FLAT_GETENGINEGRAPHIC // ...
+1	1	- #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+1	1	- #define FABLE_RETAIL_NSCRIPT
+1	1	- #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+1	1	- #define FABLE_RETAIL_STLP_TREE_ERASE_KEY_DECL_ONLY // ...
+1	1	- #define FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE
+1	1	- #define __cdecl
+1	1	- #include "engine/CBaseObject.h" // ...
+1	1	- #include "engine/CEngineTextureMorph.h"
+1	1	- #include "engine/CGameScriptInterface.h" // ...
+1	1	- #include "engine/CScriptThing.h"
+1	1	- #include "engine/CTCBase.h"
+1	1	- #include "engine/EHeroAbility.h" // ...
+1	1	- #include "engine/_quarantine/CCombatActionBase.h"
+1	1	- #undef CCombatActionBase
+1	1	- #undef CCreatureActionBase
+1	1	- #undef CTCInventoryExperience
+1	1	- class CCombatActionBase;
+1	1	- class CCombatSequenceBase;
+1	1	- class CComponent;
+1	1	- class CInputEvent;
+1	1	- class CModeBase;
+1	1	- class CPlayer;
+1	1	- class CRegion;
+1	1	- class CThing; // ...
+1	1	- class CThingPhysical;
+1	1	- class CWorld;
+1	1	- enum EHeroAbility; // ...
+1	1	- enum EPlayerMode; // ...
+1	1	- namespace N005f7d85 {
+1	1	- namespace N005f7dd4 {
+1	1	- namespace NGraphicAppearance {
+1	1	- struct CDefinitionManager_Retail;
+1	1	- struct CHandle;
+1	1	- struct CTCBaseInterface;
+1	1	- struct CTCBase_Any;
+1	1	- struct CTCBase_Retail;
+1	1	- struct CThing_Retail;
+1	1	- struct MorphPair; // ...
+1	1	- struct SCountBlock;
+1	1	- virtual CBaseObject* GetTarget_00643e9a();
+1	1	- virtual CCreatureActionBase* Clone()const;virtual void Initialise();virtual bool IsStrikeEvent(long)const;virtual bool IsStrikeEventActive()const;
+1	1	- virtual CWideString GetThingName(CThing* thing); // ...
+1	1	- virtual bool IsActionWithStrikeEventHelperName()const;virtual CCharString GetStrikeEventHelperName()const;
+1	1	- virtual bool IsOverrideableByActionOfSamePriority()const;virtual void OnFrameUpdate(float);virtual bool IsQueuable()const;virtual bool IsActionReadyForInterruption()const;
+1	1	- virtual bool IsPlayer(); // ...
+1	1	- virtual bool IsPlayingAnimation()const;virtual long GetAnimDelayTime()const;virtual long GetAnimationIndex()const;
+1	1	- virtual bool IsStrikeAction()const;virtual bool IsPartOfComboChain()const;virtual bool IsStrikeEventFinishedBeingActive()const;
+1	1	- virtual bool IsVitalStrike()const;virtual bool IsKnockdownStrike()const;virtual bool IsBlockCounter()const;virtual bool IsMeleeFlourish()const;
+1	1	- virtual bool ShouldBeSaved(); // ...
+1	1	- virtual float GetBestFishWeight(const CCharString& defName) const;
+1	1	- virtual long GetAnimationTransitionInTime()const;virtual long GetAnimationTransitionOutTime()const;virtual unsigned long GetAnimExtraFlags()const;
+1	1	- virtual void OnLastHandle(CHandle* handle); // ...
+1	1	- virtual void Refresh(); // ...
+1	1	- virtual void Release() const; // ...
+1	1	- virtual void SetInventorySelectionState(EInventorySelectionState state);
+1	1	- virtual void SetInventorySelectionState(NInventory::CTCInventoryBase::EInventorySelectionState state);
+1	1	- virtual void Transfer(CPersistContext* context, long arg); // ...
+1	1	- virtual void Validate()const;virtual void EditUpdate(float);virtual void PerformAction();virtual void FinishAction();
+1	1	- virtual void t000(); virtual void t001(); virtual void t002(); virtual void t003(); virtual void t004(); virtual void t005(); virtual void t006(); virtual void t007();
+1	1	- virtual void t008(); virtual void t009(); virtual void t010(); virtual void t011(); virtual void t012(); virtual void t013(); virtual void t014(); virtual void t015();
+1	1	- virtual void t016(); virtual void t017(); virtual void t018(); virtual void t019(); virtual void t020(); virtual void t021(); virtual void t022(); virtual void t023();
+1	1	- virtual void t024(); virtual void t025(); virtual void t026(); virtual void t027(); virtual void t028(); virtual void t029(); virtual void t030(); virtual void t031();
+1	1	- virtual void t032(); virtual void t033(); virtual void t034(); virtual void t035(); virtual void t036(); virtual void t037(); virtual void t038(); virtual void t039();
+1	1	- virtual void t040(); virtual void t041(); virtual void t042(); virtual void t043(); virtual void t044(); virtual void t045(); virtual void t046(); virtual void t047();
+1	1	- virtual void t048(); virtual void t049(); virtual void t050(); virtual void t051(); virtual void t052(); virtual void t053(); virtual void t054(); virtual void t055();
+1	1	- virtual void t056(); virtual void t057(); virtual void t058(); virtual void t059(); virtual void t060(); virtual void t061(); virtual void t062(); virtual void t063();
+1	1	- virtual void t064(); virtual void t065(); virtual void t066(); virtual void t067(); virtual void t068(); virtual void t069(); virtual void t070(); virtual void t071();
+1	1	- virtual void t072(); virtual void t073(); virtual void t074(); virtual void t075(); virtual void t076();
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02();
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+1	1	- virtual void v000();
+1	1	- virtual void v01();
+1	1	- virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
+1	1	- virtual void v03();
+1	1	- virtual void v04();
+1	1	- virtual void v05();
+1	1	- virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+1	1	- virtual void v06();
+1	1	- virtual void v06(); virtual void v07(); virtual bool IsBusy(); /* slot 8 (+0x20) */ virtual void v09(); virtual void v10();
+1	1	- virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+1	1	- virtual void v07();
+1	1	- virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+1	1	- virtual void v08();
+1	1	- virtual void v09();
+1	1	- virtual void v10();
+1	1	- virtual void v11();
+1	1	- virtual void v12();
+1	1	- virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+1	1	- virtual void v13();
+1	1	- virtual void v14();
+1	1	- virtual void v15();
+1	1	- virtual void v16();
+1	1	- virtual void v17();
+1	1	- virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+1	1	- virtual void v18();
+1	1	- virtual void v19();
+1	1	- virtual void v20();
+1	1	- virtual void v21();
+1	1	- virtual void v23();
+1	1	- virtual void v24();
+1	1	- virtual void v25();
+1	1	- virtual void v26();
+1	1	- virtual void v27();
+1	1	- virtual void v28();
+1	1	- virtual void v29();
+1	1	- virtual void v30();
+1	1	- virtual void v31();
+1	1	- virtual void v32();
+1	1	- virtual void v33();
+1	1	- virtual void v34();
+1	1	- virtual void v35();
+1	1	- virtual void v36();
+1	1	- virtual void v37();
+1	1	- virtual void v38();
+1	1	- virtual void v39();
+1	1	- virtual void v40();
+1	1	- virtual void v41();
+1	1	- virtual void v42();
+1	1	- virtual void v43();
+1	1	- virtual void v44();
+1	1	- virtual void v45();
+1	1	- virtual void v46();
+1	1	- virtual void v47();
+1	1	- virtual void v48();
+1	1	- virtual void v49();
+1	1	- virtual void v50();
+1	1	- virtual void v51();
+1	1	- virtual void v52();
+1	1	- virtual void v53();
+1	1	- virtual void v54();
+1	1	- virtual void v55();
+1	1	- virtual void v56();
+1	1	- virtual void v57();
+1	1	- virtual void v58();
+1	1	- virtual void v59();
+1	1	- virtual void v60();
+1	1	- virtual void v61();
+1	1	- virtual void v62();
+1	1	- virtual void v63();
+1	1	- virtual void v64();
+1	1	- virtual void v65();
+1	1	- virtual void v66();
+1	1	- virtual void v67();
+1	1	- virtual void v68();
+1	1	- virtual void v69();
+1	1	- virtual void v70();
+1	1	- virtual void v71();
+1	1	- virtual void v72();
+1	1	- virtual void v73();
+1	1	- virtual void v74();
+1	1	- virtual void v75();
+

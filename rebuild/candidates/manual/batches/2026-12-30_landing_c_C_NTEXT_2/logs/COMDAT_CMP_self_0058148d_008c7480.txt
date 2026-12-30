@@ -1,0 +1,8 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	83e645be7421381df87ad56b1a8f28b242673702	83e645be7421381df87ad56b1a8f28b242673702	same
+relocs	2	2	same
+  reloc	+c	type 20	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z
+  reloc	+13	type 20	?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ
+IDENTICAL

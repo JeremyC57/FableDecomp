@@ -1,34 +1,29 @@
-// CCreatureAction_Die::FinishAction  (retail 0x008ed830, __fastcall, void)
+// CCreatureAction_Die::FinishAction() -- finishes the action as its base class does, then kills the creature
 // Leaf: ?FinishAction@CCreatureAction_Die@@UAEXXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-
-#include "engine/CThing.h"
-struct RetObj
-{
-};
-
-class CBaseObject;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008ED830, 27 bytes.
+// Callees: CCreatureActionBase::FinishAction 0x00694430, CBaseIntelligentPointer::GetPItem 0x00A01B50, CThing::Kill 0x004C9B80.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct SubObj
-{
-};
-
-struct Base
-{
-    virtual void FinishAction();  // call 0x694430 (base FinishAction on this)
-};
-
-class CCreatureAction_Die : public Base
-{ public:
-    int    filler;   // +4
-    SubObj sub;      // +8
-
-    virtual void FinishAction();
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_DIE
+#define FABLE_RETAIL_ACTION_DIE_CLONE_PASS33
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_Die.h"
 
 void CCreatureAction_Die::FinishAction()
 {
-    Base::FinishAction();
-    ((CThing*)(((RetObj*)((CBaseIntelligentPointer*)&(this->sub))->GetPItem())))->Kill(true);
+    CCreatureActionBase::FinishAction();
+    PCreature->Kill(true);
 }

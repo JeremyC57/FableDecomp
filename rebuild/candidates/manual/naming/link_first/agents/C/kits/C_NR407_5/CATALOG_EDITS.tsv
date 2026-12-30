@@ -1,0 +1,8 @@
+address	field	old	new
+005f9eea	Module	CVectorMap<long,long>	CVectorMap
+00764e90	Module	_global	std
+007b8570	Module	CTCInventoryBase	CTCTavernTable
+007b85f0	Module	CSeatTable_007b85f0	CTCTavernTable
+00b20b60	Module	CSplineData_00b20b60	NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData
+00bcd8f0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00bcd8f0	Module	_global	std

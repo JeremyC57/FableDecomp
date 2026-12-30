@@ -1,0 +1,3 @@
+HOME_CHANGE 0058148d NODUPLICATES -> ANY, as measured (inline in retail: FableWin.pdb has the function on tc_haste.hpp line 17 (creature_action_base.obj))
+HOME_CHANGE 00689370 NODUPLICATES -> ANY, as measured (inline in retail: FableWin.pdb has the function on math.h line 520 (edit_control_centre.obj))
+HOME_CHANGE 00612980 NODUPLICATES -> ANY, as measured (compiler-generated copy constructor: FableWin.pdb gives the function no lines (tc_inventory_map.obj 843); made in the unit of its one caller 0x00618860)

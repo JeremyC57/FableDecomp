@@ -1,0 +1,7 @@
+??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ
+?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?PeekPlayerManager@CMainGameComponent@@QBEABVCPlayerManager@@XZ
+?SetCutsceneAsSkippable@CSubtitleRenderer@@QAEX_N@Z
+?clear@?$_List_base@W4EOracleMinigameInput@@V?$allocator@W4EOracleMinigameInput@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@W4EOracleMinigameInput@@@std@@@std@@QAEXPAU?$_List_node@W4EOracleMinigameInput@@@2@I@Z

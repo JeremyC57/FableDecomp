@@ -1,0 +1,89 @@
+# changed objects that pass: address TAB offset TAB instruction and change TAB group. One reason for each group (read in the code, not proven one by one):
+# A (11): the test cannot see it: the upper half of the position is always 0, so the jump behind it never decides
+# B (8): the value at this address is not set: the constructor of the point or entry sets nothing, or the object is an empty tag
+# C (11): the default of a value that is written or of a count: the word beside it holds the same 0, or the default is not read when the context writes
+# D (5): division by the size of a point: the change shows only from 165 million points (2 GB) on, and the row copies them
+# E (7): dead store: the word is written again before anything reads it
+# F (1): the flag was set in the instruction before; it is neither 0 nor 4
+# G (2): a flag that is only compared with 0
+# H (3): the added bit of the floating point status is set only together with the tested ones
+# I (5): the word in which the compiler notes which texts live; only one bit of it is ever set and tested
+# J (1): the function that is called does not use its object
+# K (1): only reached with a count above 0; the word compared then is above 0 too
+# L (3): an empty list: its first and last pointer are both 0, and a full one ends at the end of its block
+# M (4): compared with 2 only: both numbers are above 2
+# N (5): not reachable: the list has no spare room when points are added, so it always gets a new block
+# O (2): not reachable without a crash: no memory for the parameters
+# P (1): the register is not read again
+# Q (1): a word that is passed over: it is read from the stream and not used
+0059c8f2	+0x2f	and dword ptr [ebp - 4], 0 constant+4	E
+005c3057	+0x2f	and dword ptr [ebp - 4], 0 constant+4	E
+005cd33f	+0x31	and dword ptr [ebp - 4], 0 constant+4	E
+005f4a86	+0x2f	and dword ptr [ebp - 4], 0 constant+4	E
+005f66d9	+0xa1	cmp byte ptr [esi + 0xd], 0 constant+4	F
+00764e90	+0x5	mov eax, 0x2aaaaaab constant+4	D
+007b8cc0	+0x2bd	mov edx, dword ptr [esp + 0x18] stack+4	I
+007b8cc0	+0x2c1	or edx, 1 constant+4	I
+007b8cc0	+0x2e5	test byte ptr [esp + 0x18], 1 constant+4	I
+007b8cc0	+0x2ec	mov eax, dword ptr [esp + 0x18] stack+4	I
+007b8cc0	+0x2f0	and eax, 0xfffffffe constant+4	I
+0096cfc0	+0x52	mov byte ptr [esp + 0xb], 1 constant+4	G
+00b18110	+0x224	lea eax, [esp + 0x1c] stack+4	B
+00b18390	+0x132	jg 0x138 turned round	A
+00b18390	+0x17	jg 0x1d turned round	A
+00b18390	+0x187	jg 0x18d turned round	A
+00b18390	+0x1b9	lea eax, [esp + 0x24] stack+4	Q
+00b18390	+0x1cf	jg 0x1d5 turned round	A
+00b18390	+0x224	jg 0x22a turned round	A
+00b18390	+0x279	jg 0x27f turned round	A
+00b18390	+0x2bd	lea eax, [esp + 0x10] stack+4	B
+00b18390	+0x79	jg 0x7f turned round	A
+00b18390	+0xdd	jg 0xe3 turned round	A
+00b21630	+0x18	mov eax, 0x2aaaaaab constant+4	D
+00b21dd0	+0x66	lea edx, [esp + 0x10] stack+4	B
+00b21dd0	+0x87	lea ecx, [esp + 0x10] stack+4	B
+00b22310	+0x12a	test ah, 0x41 constant+4	H
+00b22310	+0x18e	test ah, 0x41 constant+4	H
+00b22310	+0x3b	mov dword ptr [esp + 0x1c], 0 stack+4	E
+00b22310	+0xe0	test ah, 0x41 constant+4	H
+00b22670	+0x116	lea ecx, [esp + 0x2c] stack+4	C
+00b22670	+0x167	lea edx, [esp + 0x28] stack+4	C
+00b22670	+0x1a5	lea ecx, [esp + 0x38] stack+4	B
+00b22670	+0x1b4	cmp dword ptr [esp + 0x14], esi stack+4	K
+00b22670	+0x20b	lea ecx, [esp + 0x28] stack+4	C
+00b22670	+0x21c	mov dword ptr [esp + 0x34], esi stack+4	C
+00b22670	+0x229	lea eax, [esp + 0x38] stack+4	B
+00b22670	+0x2d3	mov ebx, dword ptr [esp + 0x2c] stack+4	L
+00b22670	+0x2d7	mov ecx, dword ptr [esp + 0x30] stack+4	L
+00b22670	+0x2df	mov eax, 0x2aaaaaab constant+4	M
+00b22670	+0x2ea	shr eax, 0x1f constant+4	M
+00b22670	+0x318	je 0x322 turned round	N
+00b22670	+0x31c	mov dword ptr [ecx + 4], esi offset+4	N
+00b22670	+0x31f	mov dword ptr [ecx + 8], esi offset+4	N
+00b22670	+0x322	add ecx, 0xc constant+4	N
+00b22670	+0x325	mov dword ptr [esp + 0x30], ecx stack+4	N
+00b22670	+0x32b	push 1 constant+4	G
+00b22670	+0x32f	lea edx, [esp + 0x54] stack+4	B
+00b22670	+0x343	mov ecx, dword ptr [esp + 0x30] stack+4	L
+00b22670	+0x34f	mov eax, 0x2aaaaaab constant+4	M
+00b22670	+0x35a	shr eax, 0x1f constant+4	M
+00b22670	+0x38c	lea eax, [esp + 0x13] stack+4	C
+00b22670	+0x3a6	mov byte ptr [esp + 0x1f], 0 stack+4	C
+00b22670	+0x3d	lea edx, [esp + 0x13] stack+4	C
+00b22670	+0x42e	mov eax, 0x2aaaaaab constant+4	D
+00b22670	+0x45a	mov esi, dword ptr [esp + 0x1c] stack+4	O
+00b22670	+0x45e	lea ecx, [esi + 0x2c] offset+4	O
+00b22670	+0x483	add eax, 0xc constant+4	P
+00b22670	+0x82	mov eax, 0x2aaaaaab constant+4	D
+00b22670	+0x92	lea ecx, [esp + 0x20] stack+4	C
+00b22670	+0xa9	mov dword ptr [esp + 0x2c], ebx stack+4	C
+00b22670	+0xce	mov dword ptr [esp + 0x2c], esi stack+4	C
+00b22670	+0xd2	mov dword ptr [esp + 0x30], esi stack+4	C
+00b22b40	+0x193	jg 0x199 turned round	A
+00b22b40	+0x1f	jg 0x25 turned round	A
+00b22b40	+0x208	mov eax, 0x2aaaaaab constant+4	D
+00b22b40	+0xe4	jg 0xea turned round	A
+00b9d8e0	+0x5b	mov dword ptr [esi + 0x68], 0 constant+4	E
+00b9d8e0	+0x5b	mov dword ptr [esi + 0x68], 0 offset+4	E
+00bcbc00	+0x125	lea edx, [esp + 0x10] stack+4	B
+00bd8b30	+0xa0	mov ecx, dword ptr [esp + 0x10] stack+4	J

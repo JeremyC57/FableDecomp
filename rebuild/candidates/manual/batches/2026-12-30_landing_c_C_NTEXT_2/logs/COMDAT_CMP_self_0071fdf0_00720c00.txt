@@ -1,0 +1,7 @@
+selection	2	2	same
+size	118	118	same
+value	0	0	same
+bytes	cca4eb8899d0f574c18ead8cb40b3cbb49562906	cca4eb8899d0f574c18ead8cb40b3cbb49562906	same
+relocs	1	1	same
+  reloc	+1f	type 20	??0CCompositeBlendDesc@@QAE@ABV0@@Z
+IDENTICAL

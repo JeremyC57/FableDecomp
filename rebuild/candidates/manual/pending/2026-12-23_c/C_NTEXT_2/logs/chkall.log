@@ -1,0 +1,103 @@
+== reach
+0066f060 DIFF 0066f16b $L668 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f163 $L667 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f15b $L666 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f153 $L665 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f14b $L664 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f173 $L658 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f13b $L662 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f143 $L663 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f133 $L661 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f119 $L681 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f111 $L680 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f109 $L679 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f101 $L678 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0f9 $L677 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0e9 $L675 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0f1 $L676 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0e1 $L674 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0c3 $L694 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0bb $L693 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0b3 $L692 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0ab $L691 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f0a3 $L690 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f093 $L688 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f09b $L689 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f08b $L687 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f1d8 $L713 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f1a8 $L712 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0066f060 DIFF 0066f178 $L711 424 via ?GetEventTypeFromGeneralButtonType@CInputTypeMouseButtonEven
+0070d030 DIFF 0070d075 $L2574 112 via ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+0070d030 DIFF 0070d05b $L2573 112 via ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+0070d030 DIFF 0070d042 $L2572 112 via ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+0070d030 DIFF 0070d090 $L2805 112 via ?Update@CAnimSet@@AAEXABVCAnimateThingUpdate@@@Z
+functions compared 216 differ 32
+homes with another name:
+== calls
+004d2a14 +13 00727580 ??0CTCSimpleAppearanceMorph@@QAE@AAVCThing@@@Z | HEAD ??0CComponentContainer@@QAE@J@Z / ??0CTCSimpleAppearanceMorph@@QAE@J@Z
+0059330e +17 0059256c ??0?$pair@VCCharString@@V1@@std@@QAE@ABU01@@Z | HEAD ??0value_type@CRetailList_node0x10@@QAE@ABU01@@Z
+005949c3 +36 00594821 ?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std | HEAD ?insert@?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std
+other names 3
+== copies
+005bba28: 005bba28 NOHOME 36 bytes USED by ??$_Destroy@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@ ??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z
+005bbdcc: 005bbdcc NOHOME 36 bytes USED by ??$_Destroy@V?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@ ??_G?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEPAXI@Z
+00655145: _00655145.obj ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@ retail 0125a294 slots 1 OK notes 0
+0094c900: _0094c900.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+== copies HEAD
+005bdac5: 005bdac5	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+00655145: _00655145.obj ??_7?$CIntelligentPointer@$$CBVCThingPhysical@@@@6B@ retail 0125a294 slots 1 BAD notes 0
+00655145:   0 BAD 00655164 ?v00@?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEXXZ want ??_G?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAEPAXI@Z
+00655145: GATE2 BAD
+007cc4d0: 007cc4d0	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+007cc4d0: 007cc4d0	00485033	27	bytes	unused	DIFF at 8	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+007cc4d0: 007cc4d0	0048550c	27	bytes	unused	DIFF at 8	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+007f8e20: 007f8e20	00661720	23	bytes	unused	DIFF at 0	?IsFinished@CAnimateThing@@QBE_NXZ
+0094c900: _0094c900.obj ??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@ retail 01244344 slots 1 OK notes 0
+== gained
+rows 94 gained copies 0
+== access
+ACCESS names 720 wrong 0
+== access_def
+objects 94 of 94 missing none | names with another letter 0
+== pdbname
+nt2 006a73f0.cpp no Leaf or Name
+nt2 006aeb60.cpp no Leaf or Name
+nt2 006b1580.cpp no Leaf or Name
+nt2 006b15c0.cpp no Leaf or Name
+nt2 006b5fb0.cpp no Leaf or Name
+nt2 006b6180 claims [] exact ['Ego_d', 'FableWin'] other access [] ??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z | the PDB constructor and destructor stand in CIDrawEnvironmentParams (??0CThemeChannel@CIDrawEnvironmentParams@@QAE@XZ).
+nt2 006c91e0.cpp no Leaf or Name
+nt2 006d3a30.cpp no Leaf or Name
+nt2 006d5af0 claims ['Ego_r', 'FableWin'] exact [] other access [] ?IsFacingCorrectDirectionForMovementToPos@?A0xf643d1dd@@YI_NABVCThingAICreature@@ABVCBrainOutput@@ABVCTCLook@@ | Ego_r.pdb and FableWin.pdb, a function of the file (unnamed namespace).
+nt2 006dd740.cpp no Leaf or Name
+nt2 006e5690.cpp no Leaf or Name
+nt2 006eb9f0.cpp no Leaf or Name
+nt2 006eda80.cpp no Leaf or Name
+nt2 006f2200.cpp no Leaf or Name
+nt2 00708540.cpp no Leaf or Name
+nt2 0070d030.cpp no Leaf or Name
+nt2 0071fdf0.cpp no Leaf or Name
+nt2 00720c00.cpp no Leaf or Name
+nt2 00721740.cpp no Leaf or Name
+nt2 007283f0.cpp no Leaf or Name
+nt2 0072a840.cpp no Leaf or Name
+nt2 0072dd10 claims [] exact ['Ego_d', 'Ego_r', 'FableWin'] other access [] ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z | slot 33 of CTCInventoryMagic's vftable 0x012668EC (word 0x01266970, its only reference); slot 33 is OnItemSelected in the landed inventory c
+nt2 00738f90.cpp no Leaf or Name
+nt2 0073d250.cpp no Leaf or Name
+nt2 00747660.cpp no Leaf or Name
+nt2 0077d190.cpp no Leaf or Name
+nt2 0079d2d0.cpp no Leaf or Name
+nt2 007cc4d0.cpp no Leaf or Name
+nt2 007e62d0.cpp no Leaf or Name
+nt2 007f8e20.cpp no Leaf or Name
+nt2 00845850.cpp no Leaf or Name
+nt2 00857b70.cpp no Leaf or Name
+nt2 00895a10.cpp no Leaf or Name
+nt2 0089b330.cpp no Leaf or Name
+nt2 008ba970.cpp no Leaf or Name
+nt2 008ed830.cpp no Leaf or Name
+nt2 0094c900.cpp no Leaf or Name
+nt2 00ae4ea0.cpp no Leaf or Name
+nt2 00ae4ee0.cpp no Leaf or Name
+nt2 00ae6c70.cpp no Leaf or Name
+CHKALLDONE

@@ -1,0 +1,23 @@
+# Deliberate errors that the tests do not notice (ctl.log), and why the place cannot matter
+00581d4e +e	sar edx,2 -> 3	the first count of the items is only asked for "none"; the loop counts anew
+005bccf1 +8	push 2Ch -> 2Dh	the divisor of the first count, which is only asked for "none"; the loop divides anew
+006e5690 +c	sar eax,3 -> 2	the first count of the speakers is only asked for "none"; the loop counts anew
+0059330e +1	push 10h -> 11h	malloc is asked for one byte more; the node is as before
+0059332f +0	push 10h -> 11h	malloc is asked for one byte more; the node is as before
+006c91e0 +4	push 24h -> 25h	malloc is asked for one byte more; the node is as before
+005bf24a +19	mov [ebp-8],0 taken out	nothing reads the word: the start value of a variable that the optimiser has removed
+006d3a30 +33	mov [esp+1Ch],0 taken out	nothing reads the word: the start value of the loop counter, which lives in edi
+005cc862 +74 +99 +be	test ah,1 -> 2	the lower edge of a band: the band before has caught every smaller number, so only a value that is no number gets here with the bit set, and then the test of the upper edge behind it is false too
+00669390 +2a +31	mov [esi+4],0 taken out	two stores of the same 0, one behind the other; either is enough
+0068b2e0 +1ea	mov byte [esp+18h],0FFh taken out	the number of the player is written over it at +207 before the event is sent
+0068b7c0 +1a7	mov byte [esp+18h],0FFh taken out	the number of the player is written over it before the event is sent
+006b6180 +b	mov [esp+10h],esi taken out	the place was made by push ecx at +0 and holds this already
+007cc4d0 +146	mov [esp+24h],0 taken out	the word is only read when GetEffectFromString has found the effect and written it
+# Ten rows have no offset, constant, condition or store that the script changes: 005bc58b 00616870 006409a0 00643eb1 00689370 006a73f0 006baa40 006dd740 007283f0 0072a840
+#   Their errors: int3 (0CCh) over the first byte, and where there is one: the target of the call or jump (a bare ret instead), the offset of the argument from esp, the number of ret
+#   005bc58b 00643eb1 0072a840 are a bare ret: int3 only. It shows that the test runs the row's function, no more
+# The bytes of 005bc58b 00616870 00643eb1 006dd740 007283f0 0072a840 stand in the linked program more than once (ctl.log); only the row's own place, the first in .text, is changed
+# 93 rows, 785 places, 768 noticed, 17 not
+# The three rows of vector<CParticleConstraintDebugLine> were run once more with EVERY offset, constant and condition changed (logs/ctl_all3.log): 00ae4ea0 12 of 12, 00ae4ee0 11 of 11, 00ae6c70 24 of 26 noticed
+#   00ae6c70 +1c	shr eax,1Fh -> 1Eh	the sign correction of the division by 12; a size is never negative, so both give 0
+#   00ae6c70 +3b	shl eax,2 -> 3	malloc is asked for twice the bytes; the block is used as before

@@ -1,0 +1,4 @@
+# leaf ?DeselectAll@CTCInventoryBase_Retail@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?Deselect@CCategory@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CCategoryVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACCategoryVector@@QAEAAUCCategory@@K@Z

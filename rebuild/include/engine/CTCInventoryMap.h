@@ -111,6 +111,10 @@ public:
  // Declaration only, no layout change.
  void FakeClosingScreenPC();                                          // 0x005FAD30
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_DROPQUEST
+ // Opt-in (row 0x005FA900): Ego_r.pdb + FableWin.pdb ?DropQuest@CTCInventoryMap@@QAEXJ@Z. Declaration only.
+ void DropQuest(long quest);                                          // 0x005FA900
+#endif
  void AddLogBookSaveInfo(const CWideString&,const CWideString&,const CWideString&,CHeroLogBook::CHeroLogBookEntry::ECategory);
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_ONCHANGECATEGORY
  // Opt-in (row 0x005FC610): ?OnChangeCategory@CTCInventoryMap@@UAEXXZ, the slot-37 override (vftable 0x01257A9C), and the function it
@@ -250,6 +254,10 @@ public:
  // ?TeleportHeroToGuild@CTCInventoryMap@@QBEXXZ (public const). Declarations only.
  void TeleportHeroToTeleporter(CThing& teleporter) const;             // 0x005FBD20
  void TeleportHeroToGuild() const;                                    // 0x005FBD90
+#endif
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_TELEPORTHEROTOREGIONTELEPORTER
+ // Opt-in (row 0x005FC840): Ego_r.pdb + FableWin.pdb ?TeleportHeroToRegionTeleporter@CTCInventoryMap@@QBEXJ@Z. Declaration only.
+ void TeleportHeroToRegionTeleporter(long region_index) const;        // 0x005FC840
 #endif
 private:
  #endif

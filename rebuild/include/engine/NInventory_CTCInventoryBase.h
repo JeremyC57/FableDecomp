@@ -168,6 +168,9 @@ class CGraphicDataBank;
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_MINIMAPGRAPHIC
 class CRegion;
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_FRIEND_CTCINVENTORYITEM
+class CTCInventoryItem;
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
 #include "fable_string.h"
 class CThing;
@@ -340,6 +343,10 @@ public:
  virtual void GetItemDescription(CWideString&,long,bool) const;
 protected:
  void RemoveItemFromInventory(CThing&);
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_FRIEND_CTCINVENTORYITEM
+ // Opt-in (row 0x005D8E20): CTCInventoryItem::RemoveFromInventory calls the protected function above (Ego_r.pdb + FableWin.pdb: IAE).
+ friend class ::CTCInventoryItem;
+#endif
 public:
  virtual void RemoveItemFromInventory(long,long);
  virtual bool AddItemToInventory(long,long,bool,bool,long,bool);

@@ -9,6 +9,10 @@ class CFaction;
 class CWitnessesSearchingDeed {
 public:
     CWitnessesSearchingDeed(long,EOpinionDeedType,CThingAICreature*,EOpinionPostDeedType,const CFaction*,bool);
+#ifdef FABLE_RETAIL_CWITNESSESSEARCHINGDEED_COPY_DECL
+    // Opt-in (row 0x006C91E0): the compiler's own copy constructor, called out of line in retail. Declaration only.
+    CWitnessesSearchingDeed(const CWitnessesSearchingDeed& other);       // 0x006C5460
+#endif
 #else
 struct CWitnessesSearchingDeed {
 #endif

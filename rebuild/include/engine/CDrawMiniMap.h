@@ -169,6 +169,10 @@ public:
     // Opt-in (rows 0x00643E2E, 0x0064401C, 0x00438460): ?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z, in all three PDBs. Declaration only.
     void SetAsActive(bool active);                                       // 0x00643E2E
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_TYPED_UPDATEMARKERS
+    // Opt-in (row 0x00643E9A): ?UpdateMarkers@CDrawMiniMap@NPlayerGui@@QAEX_N@Z, as in the class with the untyped members above. Declaration only.
+    void UpdateMarkers(bool now);                                                      // 0x00643E9A
+#endif
     void Draw(const CEnginePrimitivePrepareInfo& interpolation, bool drawing_hud);     // 0x00648820
 #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWMINIMAP_FORCETOBENOTCENTERED
     // Opt-in (CX1, row 0x00643EA2): Ego_r.pdb 0x00686D8C / FableWin.pdb ?ForceToBeNotCentered@CDrawMiniMap@NPlayerGui@@QAEXXZ (out of line,

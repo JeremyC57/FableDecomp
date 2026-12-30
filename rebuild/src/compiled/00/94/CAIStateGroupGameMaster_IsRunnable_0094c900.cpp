@@ -64,7 +64,7 @@ class CTCFollowed { public:                            // interface 0xbc
     bool IsFollower(const CThing* thing) const;      // 0x006D4D70 (Ego_r.pdb)
 };
 class CTCRegionFollower { public:                      // interface 0x7a
-    bool IsRegionFollower(CThing* thing);       // 0x006AEB60
+    bool IsRegionFollower(const CThing* thing) const;       // 0x006AEB60 (Ego_r.pdb)
 };
 class CTCVillage;
 class CTCVillageMember { public:                       // interface 0x23

@@ -1,36 +1,13 @@
-// std::vector::_M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd) -- Grow storage and copy the prefix, inserted values and suffix.
-// Leaf: ?_M_insert_overflow@?$vector@VCUnprovenRecord_00ae6c70@@V?$allocator@VCUnprovenRecord_00ae6c70@@@std@@@std@@QAEXPAVCUnprovenRecord_00ae6c70@@ABV3@ABU__false_type@2@I_N@Z
-// Identity: descriptive; Only caller00ae7290 is an unreferenced12-byte POD push_back. No use establishes record semantics. Three copied words and12-byte stride proven, record identity unresolved; helpers00ae4ea0/00ae4ee0 separate from other families.
-// Layout:12-byte POD element, real STLport vector12. Nested outer names provide only type scope, no outer fields touched.
-#include "fable_compiler.h"
-#include <new>
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#endif
-namespace std {
-struct __false_type {__false_type(){}};
-template<class T>class allocator{};
-template<class V,class T,class A>class _STLP_alloc_proxy:public A {public:V _M_data;};
-template<class T,class A>class _Vector_base {public:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;};
-template<class T,class U>FABLE_FORCEINLINE void _Construct(T* p,const U& value){new(p)T(value);}
-template<class Input,class Output>__declspec(noinline) Output __fastcall __uninitialized_copy(Input first,Input last,Output result,const __false_type&){for(;first!=last;++first,++result)_Construct(result,*first);return result;}
-template<class Iter,class Size,class T>__declspec(noinline) Iter __fastcall __uninitialized_fill_n(Iter first,Size count,const T& value,const __false_type&){for(;count>0;--count,++first)_Construct(first,value);return first;}
-template<class T>FABLE_FORCEINLINE const T& max(const T& a,const T& b){return a<b?b:a;}
-template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A> {public:
-void _M_insert_overflow(T* position,const T& value,const __false_type&,unsigned int count,bool atEnd){
-const unsigned int oldSize=this->_M_finish-this->_M_start;const unsigned int length=oldSize+max(oldSize,count);
-T* start=length?(T*)malloc(length*sizeof(T)):0;
-T* finish=__uninitialized_copy(this->_M_start,position,start,__false_type());
-if(count==1){new(finish)T(value);++finish;}else finish=__uninitialized_fill_n(finish,count,value,__false_type());
-if(!atEnd)finish=__uninitialized_copy(position,this->_M_finish,finish,__false_type());
-for(T* p=this->_M_start;p!=this->_M_finish;++p)p->~T();if(this->_M_start)free(this->_M_start);
-this->_M_finish=finish;this->_M_start=start;this->_M_end_of_storage._M_data=start+length;
-}
-};
-}
-class CUnprovenRecord_00ae6c70 {public:unsigned int Word0,Word1,Word2;};
-typedef CUnprovenRecord_00ae6c70 Element;
-template void std::vector<Element>::_M_insert_overflow(Element*,const Element&,const std::__false_type&,unsigned int,bool);
+// std::vector<CParticleConstraintDebugLine>::_M_insert_overflow(position, x, tag, n, atEnd) -- STLport 4.6 _vector.c: grow the block to size + max(size, n) and put the head, n copies of x and (unless atEnd) the tail into it
+// Leaf: ?_M_insert_overflow@?$vector@VCParticleConstraintDebugLine@@V?$allocator@VCParticleConstraintDebugLine@@@std@@@std@@IAEXPAVCParticleConstraintDebugLine@@ABV3@ABU__false_type@2@I_N@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AE6C70, 219 bytes, thiscall `ret 14h`.
+// Identity: the only caller, 0x00AE7290, is the push_back of the same vector. Of the vectors that lib_particle_simulation.obj of FableWin.pdb fills with
+//   push_back, three have elements of 12 bytes. Two of them, CParticleScriptParser::COutputIndex and C3DClothTriangle, are filled by the script parser
+//   only, and Fable.exe has no parser: its texts "Unknown command: ", "invscale" and "EndRepeat" are missing. The third is CParticleConstraintDebugLine: 0x00AE2550,
+//   CParticleProgram::GetDebugLines, has the same growth code expanded and writes two indices and a float.
+// Callees: malloc 0x00BFEA0E, free 0x00BFEA14, __uninitialized_copy 0x00AE4EA0, __uninitialized_fill_n 0x00AE4EE0.
+// Form: explicit instantiation of the member of stlport/fable_containers.h, as row 0x008F6BB0.
+// Flags: /Gr
+#include "stlport/fable_containers.h"
+#include "engine/CParticleConstraintDebugLine.h"
+template void std::vector<CParticleConstraintDebugLine, std::allocator<CParticleConstraintDebugLine> >::_M_insert_overflow(CParticleConstraintDebugLine *, CParticleConstraintDebugLine const &, std::__false_type const &, unsigned int, bool);

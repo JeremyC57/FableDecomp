@@ -1,0 +1,16 @@
+??$GetTC@VCTCStealth@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCStealth@@@Z
+??$_Destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@0@Z
+??$__destroy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@V1@@std@@YAXPAV?$CCountedPointer@VCCombatSequenceBase@@@@00@Z
+??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCCombatSequenceBase@@@@V1@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@V?$CCountedPointer@VCCombatSequenceBase@@@@V?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@@std@@QAE@XZ
+??1?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@QAE@XZ
+?GetUniqueID@CThing@@QBE_KXZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?deallocate@?$allocator@V?$CCountedPointer@VCCombatSequenceBase@@@@@std@@QAEXPAV?$CCountedPointer@VCCombatSequenceBase@@@@I@Z
+?size@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QBEIXZ
+?size@?$map@_KPAVCThingCreatureBase@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@3@@std@@QBEIXZ

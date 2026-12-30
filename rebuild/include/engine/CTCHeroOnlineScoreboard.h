@@ -47,7 +47,11 @@ public:
 #ifdef FABLE_RETAIL_FISHING_STAGES_PASS33
     enum EOnlineScoreboardActivity { OSA_BIGGEST_FISH = 7 };
 #else
+#ifdef FABLE_RETAIL_CTCHEROONLINESCOREBOARD_ORACLE_SCORE   // opt-in (row 0x007E62D0): the one enumerator the row names, as in the full list above
+    enum EOnlineScoreboardActivity { OSA_HIGH_SCORE_ORACLE_MINIGAME = 21 };
+#else
     enum EOnlineScoreboardActivity { };
+#endif
 #endif
 #endif
 #endif

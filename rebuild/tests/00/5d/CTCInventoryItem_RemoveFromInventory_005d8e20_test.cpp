@@ -1,57 +1,44 @@
+// Behaviour test of 0x005D8E20, run on the object of the row: the thing of the item leaves its inventory and the pointer to the inventory is cleared; without an inventory nothing happens
+#define ROW "005d8e20"
 #include <stdio.h>
-
-struct COwner
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+// The stack below the caller is filled before each call, so that a start value that gets lost is seen.
+static unsigned char g_fill = 0x5a;
+static void FillStack() { unsigned char stack[0x800]; memset(stack, g_fill, sizeof stack); }
+static void (*Fill)() = FillStack;
+#define CHECK(c) do { Fill(); if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    void Release(int slot);
-};
-
-class CTCInventoryItem
-{ public:
-    int    field0;
-    int    slot;
-    int    field8;
-    int    fieldC;
-    COwner* owner;
-    void RemoveFromInventory();
-};
-
-static int g_released_slot = -999;
-static int g_release_calls = 0;
-
-void COwner::Release(int slot)
-{
-    g_released_slot = slot;
-    g_release_calls++;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-void CTCInventoryItem::RemoveFromInventory()
-{
-    if (this->owner != 0)
-    {
-        this->owner->Release(this->slot);
-        this->owner = 0;
-    }
-}
-
+#define FILL Fill()
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// slot 1 of a counted object: called when the last reference goes
+static void __fastcall Gone(void* self, int) { Did('r', (long)self); }
+static void* g_counted[2] = { 0, (void*)Gone };
+class CTCInventoryItem;
+namespace NInventory { class CTCInventoryBase; }
+class CThing;
+class CTCInventoryItem { public: void RemoveFromInventory();  friend int __cdecl ::main(); };
+namespace NInventory { class CTCInventoryBase { protected: void RemoveItemFromInventory(CThing & a0);  friend int __cdecl ::main(); }; }
+void NInventory::CTCInventoryBase::RemoveItemFromInventory(CThing & a0) { Did('R', (long)this, (long)&a0); }
 int main()
 {
-    COwner owner;
-    CTCInventoryItem item;
-    item.field0 = 0; item.slot = 77; item.field8 = 0; item.fieldC = 0;
-    item.owner = &owner;
-
-    // case 1: owner present -> Release(slot) called, owner nulled
-    item.RemoveFromInventory();
-    bool ok1 = (g_release_calls == 1) && (g_released_slot == 77) && (item.owner == 0);
-
-    // case 2: owner null -> no call, stays null
-    g_release_calls = 0;
-    item.RemoveFromInventory();
-    bool ok2 = (g_release_calls == 0) && (item.owner == 0);
-
-    if (ok1 && ok2)
-        printf("REMOVE_INV_OK\n");
-    else
-        printf("REMOVE_INV_FAIL c=%d s=%d o=%p\n", g_release_calls, g_released_slot, (void*)item.owner);
-    return (ok1 && ok2) ? 0 : 1;
+    g_read = g_did = 0;
+    long item[8]; memset(item, 0x55, sizeof item); item[1] = 0x44; item[4] = 0x66; FILL; ((CTCInventoryItem*)item)->RemoveFromInventory(); WAS 'R', 0x66, 0x44); END; CHECK(item[4] == 0 && item[1] == 0x44 && item[3] == 0x55555555 && item[5] == 0x55555555);
+    FILL; ((CTCInventoryItem*)item)->RemoveFromInventory(); END; CHECK(item[4] == 0);
+    if (g_bad) { printf("005d8e20 FAIL\n"); return 1; }
+    printf("REMOVE_INV_OK\n");
+    return 0;
 }

@@ -1,0 +1,5 @@
+# leaf ?ClearHandle@CViewport@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CCountedPointer@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CCountedPointer@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??4CCountedPointer@@QAEAAU0@PAUCCountedObject@@@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?Clear@CHandle@@QAEXXZ

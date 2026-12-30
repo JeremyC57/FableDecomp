@@ -1,0 +1,8 @@
+??0CMousePosition@@QAE@ABU0@@Z
+??0CMousePosition@@QAE@MM@Z
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAVCTCInventoryMap@@J@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetMousePosition@CInputProcessInventoryExperienceScreen@@QBE?AUCMousePosition@@ABVCInputEvent@@@Z
+?GetTC@CThing@@QAEPAVCTCInventoryMap@@J@Z
+?HasTC@CThing@@QBEKJ@Z
+?SetMousePosition@CManager@NUISystem@@QAEXAAUCMousePosition@@@Z

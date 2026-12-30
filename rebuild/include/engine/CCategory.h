@@ -155,6 +155,18 @@ public:
  // Declaration only.
  void RemoveItem(long itemDefIndex, long count);                                               // 0x005BF221
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_GETCATEGORYNAME
+ // Opt-in (rows 0x005BDAC5 / 0x005BDB68): Ego_r.pdb + FableWin.pdb ?GetCategoryName@CCategory@NInventory@@QBE?AVCWideString@@XZ. Declaration only.
+ CWideString GetCategoryName() const;                                                          // 0x005BDAC5
+#endif
+#ifdef FABLE_RETAIL_CCATEGORY_REMOVESELECTEDITEM
+ // Opt-in (row 0x005BF24A): Ego_r.pdb + FableWin.pdb ?RemoveSelectedItem@CCategory@NInventory@@QAEXXZ. Declaration only.
+ void RemoveSelectedItem();                                                                    // 0x005BF24A
+#endif
+#ifdef FABLE_RETAIL_CCATEGORY_DESELECTSELECTEDITEM
+ // Opt-in (row 0x005BCCF1): ?DeselectSelectedItem@CCategory@NInventory@@QAEXXZ, expanded in retail: `or [eax+20h],-1 ; and [eax+24h],0`.
+ void DeselectSelectedItem() { SelectedItemIndex = -1; HighlightedItemIndex = 0; }
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_SELECTITEMOFTYPE
  // NF93 opt-in (round 8, q11239 row 0x005BDFB1 CTCInventoryBase::SelectItemWithDefIndex): Ego_r.pdb (0x00620BE3) + FableWin.pdb
  // ?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z (public), out of line in retail at 0x005BDEC1. Declaration only.

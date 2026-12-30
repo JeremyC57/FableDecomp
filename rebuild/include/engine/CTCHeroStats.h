@@ -388,6 +388,10 @@ public:
     float            AppearanceGoodstrength;                             // +0xa4
     float            SoundRadiusMultiplier;                              // +0xa8
     float            VisibilityMultiplier;                               // +0xac
+#ifdef FABLE_RETAIL_CTCHEROSTATS_GETVISIBILITYMULTIPLIER
+    // Opt-in (row 0x00747660): FableWin.pdb + Ego_d.pdb ?GetVisibilityMultiplier@CTCHeroStats@@QBEMXZ, expanded in retail.
+    float            GetVisibilityMultiplier() const { return VisibilityMultiplier; }
+#endif
     long             FrameUpdatedClothingStats;                          // +0xb0
     long             FrameUpdatedTattooStats;                            // +0xb4
     long             NumFailedAQuest;                                    // +0xb8
