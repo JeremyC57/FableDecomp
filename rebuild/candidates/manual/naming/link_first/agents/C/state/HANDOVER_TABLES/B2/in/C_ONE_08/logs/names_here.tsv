@@ -1,7 +1,0 @@
-?GetRotationInAnimationBetweenTimes@?A0xe7cb324b@@YIXJAAMMM@Z	005db6b0
-?HOLDING_LOG_ANIM_NAME@?A0x46e02674@@3VCCharString@@A	013bb67c
-?LOG_DEF_NAME@?A0x46e02674@@3VCCharString@@A	013bb674
-?PICK_UP_ANIM_NAME@?A0x46e02674@@3VCCharString@@A	013bb678
-?PUT_LOG_IN_BONFIRE_ANIM_NAME@?A0x46e02674@@3VCCharString@@A	013bb680
-?PlayCameraSoundThroughObservedThing@?A0x001c0a55@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30
-?PlayCameraSoundThroughObservedThing@?A0x8e06c7e0@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	00698a30

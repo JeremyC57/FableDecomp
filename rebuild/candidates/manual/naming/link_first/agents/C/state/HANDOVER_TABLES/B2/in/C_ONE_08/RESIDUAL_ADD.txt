@@ -1,1 +1,0 @@
-?GetCombatManager@CThingCreatureBase@CombatLists@@QAEPAUCCombatManager@2@XZ	respell_batch: the object census (census cache pairs at HEAD) shows that no landed row binds this spelling at 0x00661EC0; the row 0x006EBA60 binds ?GetCombatManager@CThingCreatureBase@@QBEABVCCombatManager@@XZ
