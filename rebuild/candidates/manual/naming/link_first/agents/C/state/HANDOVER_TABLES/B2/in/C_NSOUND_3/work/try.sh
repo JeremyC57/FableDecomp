@@ -1,4 +1,0 @@
-# try.sh [ROW..]: compile v/ROW.cpp against t and compare the row's own function with Fable.exe (drafts)
-S=SCRATCH;L=$S/lanes/CD2; source $L/ht.sh >/dev/null; S=SCRATCH;L=$S/lanes/CD2; export S L FABLE_EXE; cd $L/n3; cp -r hdr/. t/rebuild/include/
-for r in "$@"; do f=v/$r.cpp; [ -f $f ] || f=src/$r.cpp; n=$(grep -m1 '^// Leaf:' $f | awk '{print $3}'); fl=$(awk -F'\t' -v r=$r '$1==r{print $2}' flags.tsv); grep -q '/GS' <<<"$fl" || true
- timeout 90 nice -n 19 bash cc.sh $f obj/v/$r.obj ${fl:-/O2 /Oy} > v/$r.log 2>&1; if [ -f obj/v/$r.obj ]; then echo "$r $(python3 $L/x5/fn.py $L/n3/obj/v/$r.obj $r "$n" 2>&1 | head -${H:-3} | cut -c1-${C:-260} | tr '\n' ' ')"; grep warn v/$r.log | cut -c1-260| sed 's/.*include.//' | head -2; else echo "$r NO OBJECT"; sed 's/.*\\\(.*(.*\)/\1/' v/$r.log | cut -c1-250 | head -${E:-6}; fi; done; echo TRYDONE

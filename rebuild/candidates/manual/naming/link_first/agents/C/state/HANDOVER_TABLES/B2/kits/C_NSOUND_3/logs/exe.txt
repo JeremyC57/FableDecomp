@@ -1,0 +1,599 @@
+EQUAL 00c088d0 own  103 bytes 7 relocations ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+EQUAL 00c08940 own  149 bytes 10 relocations ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
+EQUAL 00c089f0 own  13 bytes 0 relocations ?SetBankParsingBufferSize@CSoundSystem@@UAEXI@Z
+EQUAL 00c08a00 own  118 bytes 8 relocations ?DeleteAllBanks@CSoundSystem@@QAEXXZ
+EQUAL 00c08a80 own  93 bytes 8 relocations ?StopMusic@CSoundSystem@@QAEXXZ
+EQUAL 00c08ae0 own  133 bytes 9 relocations ?WaitForMusic@CSoundSystem@@QAEXXZ
+EQUAL 00c08b70 own  12 bytes 0 relocations ?DeleteMe@CSoundSystem@@UAEXXZ
+EQUAL 00c08b80 own  198 bytes 11 relocations ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+EQUAL 00c08c50 own  139 bytes 9 relocations ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+EQUAL 00c08d40 own  964 bytes 50 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 00c09110 own  141 bytes 10 relocations ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+EQUAL 00c091a0 own  65 bytes 5 relocations ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+EQUAL 00c091f0 own  116 bytes 11 relocations ?Update@CSoundSystem@@QAEXXZ
+EQUAL 00c09270 own  96 bytes 8 relocations ?Process@CSoundSystem@@UAEXXZ
+EQUAL 00c092d0 own  175 bytes 14 relocations ?TimerUpdate@CSoundSystem@@QAEXXZ
+EQUAL 00c09380 own  287 bytes 23 relocations ??1CSoundSystem@@UAE@XZ
+EQUAL 00c094a0 own  573 bytes 32 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 00c09860 thin 31 bytes 2 relocations ??_GPKSerialiseCWriter@@UAEPAXI@Z
+EQUAL 00c09ad0 thin 7 bytes 1 relocations ??1PKCBinaryDataWriterStream@@UAE@XZ
+EQUAL 00c09db0 thin 7 bytes 1 relocations ??1?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAE@XZ
+EQUAL 00c0a160 thin 73 bytes 7 relocations ??1CSoundSystemList@@UAE@XZ
+EQUAL 00c0a1b0 own  100 bytes 0 relocations ?TransferAllFrom@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEXPAV?$PKCTRList@VCSt
+EQUAL 00c0a220 own  18 bytes 0 relocations ?IsEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+EQUAL 00c0a240 own  15 bytes 0 relocations ?IsLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+EQUAL 00c0a250 own  175 bytes 19 relocations ?IsKeyEqual@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+EQUAL 00c0a300 own  175 bytes 19 relocations ?IsKeyLess@?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UBEHPBX0@Z
+EQUAL 00c0a470 thin 30 bytes 2 relocations ??_GCSoundSystemList@@UAEPAXI@Z
+EQUAL 00c0a530 thin 30 bytes 2 relocations ??_G?$PKCTRUnkeyedList@VCStreamSoundBank@@@@UAEPAXI@Z
+EQUAL 00c0a550 own  4 bytes 0 relocations ?GetEventTriggers@CSoundSystem@@UAEPAVCEventTriggers@LHA@@XZ
+EQUAL 00c0a560 own  4 bytes 0 relocations ?GetCustomDrivers@CSoundSystem@@UAEPAVCCustomDrivers@LHA@@XZ
+EQUAL 00c0a570 own  4 bytes 0 relocations ?GetMusicSystem@CSoundSystem@@UAEPAVCMusicSystem@LHA@@XZ
+EQUAL 00c0a580 own  4 bytes 0 relocations ?GetAtmosSystem@CSoundSystem@@UAEPAVCAtmosSystem@LHA@@XZ
+EQUAL 00c0a590 own  4 bytes 0 relocations ?GetEngine@CSoundSystem@@UAEPAVCEngine@LHA@@XZ
+EQUAL 00c0a5a0 own  4 bytes 0 relocations ?GetDebugSystem@CSoundSystem@@UAEPAVCDebugSystem@LHA@@XZ
+EQUAL 00c0a5b0 own  4 bytes 0 relocations ?GetMixer@CSoundSystem@@UAEPAVCMixer@LHA@@XZ
+EQUAL 00c0a660 own  79 bytes 6 relocations ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+EQUAL 00c0a6b0 thin 30 bytes 2 relocations ??_GCSoundSystem@@UAEPAXI@Z
+EQUAL 00c0ab60 own  156 bytes 9 relocations ?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z
+EQUAL 00c0af20 own  108 bytes 4 relocations ?Update@CAudioParamBlock@@QAEXXZ
+EQUAL 00c0b380 own  149 bytes 10 relocations ?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z
+EQUAL 00c0e580 thin 7 bytes 1 relocations ??1CBank@LHA@@UAE@XZ
+EQUAL 00c0e590 thin 31 bytes 2 relocations ??_GCBank@LHA@@UAEPAXI@Z
+EQUAL 00c0e600 own  171 bytes 9 relocations ?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z
+EQUAL 00c0e970 own  10 bytes 1 relocations ?DeleteMe@CStreamSoundBank@@UAEXXZ
+EQUAL 00c0ece0 own  271 bytes 24 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 00c0edf0 thin 248 bytes 14 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 00c0ffa0 thin 30 bytes 2 relocations ??_GCStreamSoundBank@@UAEPAXI@Z
+EQUAL 00c10c90 own  60 bytes 4 relocations ?GetPhysicalPlayer@CSoundEventManager@@QAEPAUCPhysicalPlayer@@K@Z
+EQUAL 00c10dd0 own  119 bytes 8 relocations ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z
+EQUAL 00c11180 own  49 bytes 3 relocations ?MarkGainChanged@CSoundEventManager@@QAEXXZ
+EQUAL 00c111c0 own  49 bytes 3 relocations ?MarkPitchChanged@CSoundEventManager@@QAEXXZ
+EQUAL 00c11330 own  116 bytes 9 relocations ?EventStop@CSoundEventManager@@UAEXI@Z
+EQUAL 00c11cb0 own  72 bytes 4 relocations ?UpdateItems@CSoundEventManager@@QAEXXZ
+EQUAL 00c11d00 own  507 bytes 17 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 00c120a0 own  148 bytes 10 relocations ?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z
+EQUAL 00c12140 own  291 bytes 17 relocations ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+EQUAL 00c12270 own  134 bytes 9 relocations ?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z
+EQUAL 00c12300 own  165 bytes 10 relocations ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z
+EQUAL 00c12720 own  152 bytes 12 relocations ?TraceEvents@CSoundEventManager@@QAEXXZ
+EQUAL 00c12880 own  179 bytes 13 relocations ?Update@CSoundEventManager@@QAEXXZ
+EQUAL 00c135e0 thin 30 bytes 2 relocations ??_GCStreamBuffer@@QAEPAXI@Z
+EQUAL 00c14c30 own  8 bytes 1 relocations ?DeleteMe@PKCDeferredBank@@UAEXXZ
+EQUAL 00c14dd0 own  112 bytes 10 relocations ?Advance@PKCDeferredBank@@QAEXXZ
+EQUAL 00c15a70 own  35 bytes 1 relocations ?GetGain@CSoundPlayer@@QAEMXZ
+EQUAL 00c15aa0 own  93 bytes 8 relocations ?StopAll@CSoundPlayer@@QAEXXZ
+EQUAL 00c15b00 own  133 bytes 10 relocations ?IsFinished@CSoundPlayer@@QAE_NXZ
+EQUAL 00c15c00 own  106 bytes 8 relocations ?UpdatePitch@CSoundPlayer@@QAEXXZ
+EQUAL 00c15c70 own  90 bytes 8 relocations ?Update@CSoundPlayer@@QAEXXZ
+EQUAL 00c15d50 own  219 bytes 12 relocations ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+EQUAL 00c15ea0 own  98 bytes 8 relocations ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+EQUAL 00c16050 own  212 bytes 8 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 00c16c10 own  203 bytes 12 relocations ?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+EQUAL 00c16ce0 thin 166 bytes 7 relocations ?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRe
+EQUAL 00c16d90 thin 122 bytes 9 relocations ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z
+EQUAL 00c16f00 thin 857 bytes 58 relocations ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 00c172f0 own  269 bytes 17 relocations ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+EQUAL 00c17400 thin 155 bytes 13 relocations ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 00c174a0 thin 406 bytes 32 relocations ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPB
+EQUAL 00c17640 own  203 bytes 13 relocations ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@
+EQUAL 00c17740 own  186 bytes 19 relocations ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+EQUAL 00c19680 thin 20 bytes 0 relocations ?GetScope@PKCEventTriggers@@QAEPAUCItemDispatcher@@PAVCBank@LHA@@@Z
+EQUAL 00c196a0 own  186 bytes 12 relocations ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+EQUAL 00c1a510 own  850 bytes 82 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 00c1ac40 own  337 bytes 29 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 00c1b200 own  73 bytes 0 relocations ?RotateLeft@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z
+EQUAL 00c1b250 own  75 bytes 0 relocations ?RotateRight@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z
+EQUAL 00c1b470 own  230 bytes 4 relocations ?InsertFixup@PKCTRRedblackMap@@QAEXPAUPKCTRRedblackMapNode@@@Z
+EQUAL 00c1b720 thin 167 bytes 1 relocations ?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z
+EQUAL 00c1bd80 own  26 bytes 3 relocations ?SetRolloffCurve@@YGXM@Z
+EQUAL 00c1c030 own  54 bytes 4 relocations ?GetDefaultRate@CAudioDevice@@QAEKXZ
+EQUAL 00c1c0b0 own  90 bytes 6 relocations ?GetDefaultRateRatio@CAudioDevice@@QAEMXZ
+EQUAL 00c1c110 own  129 bytes 13 relocations ?Tick@CAudioResources@@UAEXXZ
+EQUAL 00c1d8c0 own  101 bytes 4 relocations ?ReadIntoBuffer@CStreamedSample@@UAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+EQUAL 00c1ea60 own  31 bytes 1 relocations ?LoadData@CSample@@QAEJPAUCSoundEventManager@@PAUCStreamBuffer@@@Z
+EQUAL 00c20720 thin 43 bytes 3 relocations ?CheckState@CSoundEvent@@QAEXJ@Z
+EQUAL 00c20750 thin 68 bytes 8 relocations ?GetActivePlayer@CSoundEvent@@QAEPAUCEventPlayer@@XZ
+EQUAL 00c207a0 thin 21 bytes 1 relocations ?IsPlayingVirtual@CSoundEvent@@QAEJXZ
+EQUAL 00c207c0 thin 38 bytes 1 relocations ?IsWaitingOrPlayingPhysical@CSoundEvent@@QAEJXZ
+EQUAL 00c207f0 thin 21 bytes 3 relocations ??1CSoundEvent@@QAE@XZ
+EQUAL 00c20810 thin 34 bytes 1 relocations ?StopListening@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c20880 own  83 bytes 4 relocations ?WaitForMemory@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c20950 own  109 bytes 5 relocations ?WaitForPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@
+EQUAL 00c209c0 own  91 bytes 2 relocations ?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventMa
+EQUAL 00c20a20 own  218 bytes 8 relocations ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCStreamBuffer@@PAUCPhys
+EQUAL 00c20b00 own  65 bytes 4 relocations ?PlayVirtual@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c20b50 own  95 bytes 3 relocations ?StopPhysical@CSoundEvent@@QAEPAUCStreamBuffer@@PAUCSoundEventManager@@@Z
+EQUAL 00c20be0 thin 41 bytes 2 relocations ?GetPlaybackPosition@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUSSamplePlaybackP
+EQUAL 00c20cb0 thin 46 bytes 3 relocations ?HasPositiveGain@CSoundEvent@@QAEJPAUCSoundEventManager@@@Z
+EQUAL 00c20ce0 own  261 bytes 5 relocations ?SetPriority@CSoundEvent@@QAEXPAUCSoundEventManager@@J@Z
+EQUAL 00c20df0 thin 83 bytes 4 relocations ?StopPlayback@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c20ee0 thin 11 bytes 1 relocations ?GetMode@CSoundEvent@@QAEJXZ
+EQUAL 00c20ef0 thin 41 bytes 1 relocations ?IsWaiting@CSoundEvent@@QAEJXZ
+EQUAL 00c20f20 thin 21 bytes 1 relocations ?IsPlayingPhysical@CSoundEvent@@QAEJXZ
+EQUAL 00c20f40 thin 21 bytes 1 relocations ?IsVirtualPlayback@CSoundEvent@@QAEJXZ
+EQUAL 00c20f60 thin 100 bytes 7 relocations ?CountInto@CSoundEvent@@QAEXPAUCSoundEventStats@@@Z
+EQUAL 00c20fd0 thin 5 bytes 1 relocations ?EventStop@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQUAL 00c20fe0 thin 5 bytes 1 relocations ?QueryPlaying@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQUAL 00c20ff0 thin 13 bytes 1 relocations ?SetUserGain@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQUAL 00c21000 thin 13 bytes 1 relocations ?SetUserPitch@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQUAL 00c21010 thin 43 bytes 2 relocations ?EventRelease@CSoundEvent@@UAEXPAUCSoundEventManager@@@Z
+EQUAL 00c212f0 thin 22 bytes 2 relocations ?Set3DPosition@CSoundEvent@@UAEXPAUCSoundEventManager@@ABUCSoundPosition@@@Z
+EQUAL 00c21310 thin 27 bytes 2 relocations ?SetPositionParameters@CSoundEvent@@UAEXPAUCSoundEventManager@@MM@Z
+EQUAL 00c21330 thin 42 bytes 2 relocations ?GetPositionFlag@CSoundEvent@@UAE_NPAUCSoundEventManager@@@Z
+EQUAL 00c21360 thin 22 bytes 2 relocations ?ApplyPan@CSoundEvent@@UAEXPAUCSoundEventManager@@M@Z
+EQUAL 00c213c0 own  415 bytes 8 relocations ?UpdateTrackedParameters@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c21620 thin 167 bytes 8 relocations ?Stop@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c216d0 thin 35 bytes 3 relocations ?YieldPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c21700 thin 74 bytes 5 relocations ?Restart@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c21750 thin 40 bytes 3 relocations ?AssignPhysicalPlayer@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCPhysicalPlayer
+EQUAL 00c21780 own  622 bytes 43 relocations ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c21a20 thin 34 bytes 3 relocations ?ResumeAfterData@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c21a50 thin 325 bytes 16 relocations ?Update@CSoundEvent@@QAEXPAUCSoundEventManager@@K@Z
+EQUAL 00c22080 own  120 bytes 5 relocations ?HandleFailedAllocation@CPanelFailedAllocationHandler@@UAEHJ@Z
+EQUAL 00c26090 own  431 bytes 16 relocations ?FinishLoading@CStreamBuffer@@QAEJPAUCSoundEventManager@@J@Z
+EQUAL 00c262a0 own  52 bytes 0 relocations ??0CStreamBuffer@@QAE@XZ
+EQUAL 00c26410 own  101 bytes 1 relocations ?AddUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z
+EQUAL 00c26480 own  122 bytes 1 relocations ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z
+EQUAL 00c267e0 own  577 bytes 28 relocations ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+EQUAL 00c271f0 own  846 bytes 37 relocations ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@
+EQUAL 00c27540 own  5 bytes 1 relocations ?UpdateReverbLevel@CCodaPlayback@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 00c2cad0 own  174 bytes 8 relocations ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+EQUAL 00c2d2d0 own  18 bytes 2 relocations ?StopAll@CInstanceManager@@QAEXXZ
+EQUAL 00c2d7b0 own  22 bytes 0 relocations ?CheckPlayable@CAudioFormat@@QAEJXZ
+EQUAL 00c2d8e0 own  23 bytes 0 relocations ?HasLoop@CAudioFormat@@QAEJXZ
+EQUAL 00c2d900 own  4 bytes 0 relocations ?GetLoopStart@CAudioFormat@@QBEKXZ
+EQUAL 00c2d910 own  10 bytes 0 relocations ?GetLoopEnd@CAudioFormat@@QBEKXZ
+EQUAL 00c312c0 own  249 bytes 21 relocations ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+EQUAL 00c31d80 own  11 bytes 0 relocations ??0PKCAutoFile@@QAE@PAVCAudioFile@@@Z
+EQUAL 00c31d90 own  12 bytes 0 relocations ??1PKCAutoFile@@QAE@XZ
+EQUAL 00c31db0 own  186 bytes 19 relocations ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
+EQUAL 00c34410 own  40 bytes 1 relocations ?GetPitch@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+EQUAL 00c34440 own  138 bytes 6 relocations ?GetGain@CQuadHolder@@QBEMPBUCSoundEventManager@@@Z
+EQUAL 00c351b0 own  211 bytes 6 relocations ?Start@CVirtualPlayer@@QAEXPAUCSample@@PAUSSamplePlaybackPosition@@M@Z
+EQUAL 00c356f0 own  123 bytes 0 relocations ?GetFormat@CSampleHeader@@QBEJPAUCAudioFormat@@K@Z
+EQUAL 00c35770 own  309 bytes 19 relocations ?FillPlayParameters@CSampleHeader@@QBEJAAUCSoundPlayParameters@@@Z
+EQUAL 00c35d50 own  39 bytes 2 relocations ?Uninitialise@@YGXPAUCMarkedBufferOwner_00c43810@@@Z
+EQUAL 00c377e0 own  11 bytes 0 relocations ?GetEventManager@CSoundResource@@QAEPAUCSoundEventManager@@XZ
+EQUAL 00c4b270 own  137 bytes 11 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 00c4b300 own  830 bytes 75 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 00c885c0 own  96 bytes 8 relocations ??1COggVorbisStream@@UAE@XZ
+EQUAL 00c88780 own  237 bytes 11 relocations ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 00c88870 thin 30 bytes 2 relocations ??_GCOggVorbisStream@@UAEPAXI@Z
+EQUAL 01210a00 thin 8 bytes 1 relocations ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+EQUAL 01210a12 thin 8 bytes 1 relocations ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z
+EQUAL 01210a24 thin 8 bytes 1 relocations ?DeleteAllBanks@CSoundSystem@@QAEXXZ
+EQUAL 01210a36 thin 8 bytes 1 relocations ?StopMusic@CSoundSystem@@QAEXXZ
+EQUAL 01210a48 thin 8 bytes 1 relocations ?WaitForMusic@CSoundSystem@@QAEXXZ
+EQUAL 01210a5a thin 19 bytes 2 relocations ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+EQUAL 01210a62 thin 11 bytes 1 relocations ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z
+EQUAL 01210a77 thin 19 bytes 2 relocations ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+EQUAL 01210a7f thin 11 bytes 1 relocations ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z
+EQUAL 01210a94 thin 126 bytes 7 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210a9f thin 115 bytes 6 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210aad thin 101 bytes 5 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210ab8 thin 90 bytes 4 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210ac3 thin 79 bytes 3 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210ace thin 68 bytes 2 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210af0 thin 34 bytes 1 relocations ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z
+EQUAL 01210b1c thin 16 bytes 2 relocations ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+EQUAL 01210b24 thin 8 bytes 1 relocations ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+EQUAL 01210b36 thin 8 bytes 1 relocations ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ
+EQUAL 01210b48 thin 8 bytes 1 relocations ?Update@CSoundSystem@@QAEXXZ
+EQUAL 01210b5a thin 8 bytes 1 relocations ?Process@CSoundSystem@@UAEXXZ
+EQUAL 01210b6c thin 8 bytes 1 relocations ?TimerUpdate@CSoundSystem@@QAEXXZ
+EQUAL 01210b7e thin 38 bytes 4 relocations ??1CSoundSystem@@UAE@XZ
+EQUAL 01210b86 thin 30 bytes 3 relocations ??1CSoundSystem@@UAE@XZ
+EQUAL 01210b91 thin 19 bytes 2 relocations ??1CSoundSystem@@UAE@XZ
+EQUAL 01210b9c thin 8 bytes 1 relocations ??1CSoundSystem@@UAE@XZ
+EQUAL 01210bae thin 112 bytes 11 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bb6 thin 104 bytes 10 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bbe thin 96 bytes 9 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bc9 thin 85 bytes 8 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bd4 thin 74 bytes 7 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bdc thin 66 bytes 6 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210be7 thin 55 bytes 5 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bf2 thin 44 bytes 4 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210bfd thin 33 bytes 3 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210c08 thin 22 bytes 2 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210c13 thin 11 bytes 1 relocations ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z
+EQUAL 01210ce0 thin 8 bytes 1 relocations ??1CSoundSystemList@@UAE@XZ
+EQUAL 01210da0 thin 8 bytes 1 relocations ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z
+EQUAL 01210e3e thin 8 bytes 1 relocations ?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z
+EQUAL 01210f03 thin 8 bytes 1 relocations ?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z
+EQUAL 01210fe0 thin 8 bytes 1 relocations ?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z
+EQUAL 01211091 thin 106 bytes 11 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 01211099 thin 98 bytes 10 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110a4 thin 87 bytes 9 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110af thin 76 bytes 8 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110ba thin 65 bytes 7 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110c5 thin 54 bytes 6 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110d0 thin 43 bytes 5 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110db thin 32 bytes 4 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110e3 thin 24 bytes 3 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110eb thin 16 bytes 2 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 012110f3 thin 8 bytes 1 relocations ??1CStreamSoundBank@@UAE@XZ
+EQUAL 01211105 thin 106 bytes 11 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 0121110d thin 98 bytes 10 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211118 thin 87 bytes 9 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211123 thin 76 bytes 8 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 0121112b thin 68 bytes 7 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211136 thin 57 bytes 6 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 0121113e thin 49 bytes 5 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211149 thin 38 bytes 4 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211151 thin 30 bytes 3 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 0121115c thin 19 bytes 2 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 01211164 thin 11 bytes 1 relocations ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z
+EQUAL 0121149a thin 8 bytes 1 relocations ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z
+EQUAL 01211506 thin 8 bytes 1 relocations ?EventStop@CSoundEventManager@@UAEXI@Z
+EQUAL 0121162e thin 69 bytes 6 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211639 thin 58 bytes 5 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211647 thin 44 bytes 4 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211652 thin 33 bytes 3 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 0121165d thin 22 bytes 2 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211668 thin 11 bytes 1 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 0121168f thin 8 bytes 1 relocations ?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z
+EQUAL 012116a1 thin 8 bytes 1 relocations ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z
+EQUAL 012116b3 thin 8 bytes 1 relocations ?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z
+EQUAL 012116c5 thin 8 bytes 1 relocations ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z
+EQUAL 01211731 thin 8 bytes 1 relocations ?TraceEvents@CSoundEventManager@@QAEXXZ
+EQUAL 0121175d thin 8 bytes 1 relocations ?Update@CSoundEventManager@@QAEXXZ
+EQUAL 012119e5 thin 8 bytes 1 relocations ?Advance@PKCDeferredBank@@QAEXXZ
+EQUAL 01211bd0 thin 8 bytes 1 relocations ?StopAll@CSoundPlayer@@QAEXXZ
+EQUAL 01211be2 thin 8 bytes 1 relocations ?IsFinished@CSoundPlayer@@QAE_NXZ
+EQUAL 01211c06 thin 8 bytes 1 relocations ?UpdatePitch@CSoundPlayer@@QAEXXZ
+EQUAL 01211c18 thin 8 bytes 1 relocations ?Update@CSoundPlayer@@QAEXXZ
+EQUAL 01211c3c thin 8 bytes 1 relocations ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z
+EQUAL 01211c60 thin 8 bytes 1 relocations ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z
+EQUAL 01211c72 thin 19 bytes 2 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 01211c7a thin 11 bytes 1 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 01211d70 thin 50 bytes 2 relocations ?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+EQUAL 01211d89 thin 25 bytes 1 relocations ?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+EQUAL 01211dac thin 11 bytes 1 relocations ?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRe
+EQUAL 01211dc1 thin 8 bytes 1 relocations ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z
+EQUAL 01211de8 thin 33 bytes 3 relocations ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 01211df3 thin 22 bytes 2 relocations ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 01211dfe thin 11 bytes 1 relocations ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 01211e25 thin 22 bytes 2 relocations ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+EQUAL 01211e30 thin 11 bytes 1 relocations ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z
+EQUAL 01211e45 thin 8 bytes 1 relocations ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z
+EQUAL 01211e57 thin 33 bytes 3 relocations ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPB
+EQUAL 01211e62 thin 22 bytes 2 relocations ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPB
+EQUAL 01211e6d thin 11 bytes 1 relocations ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPB
+EQUAL 01211e82 thin 11 bytes 1 relocations ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@
+EQUAL 01211ea0 thin 8 bytes 1 relocations ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+EQUAL 01212100 thin 8 bytes 1 relocations ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z
+EQUAL 01212313 thin 40 bytes 5 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 0121231b thin 32 bytes 4 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 01212323 thin 24 bytes 3 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 0121232b thin 16 bytes 2 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 01212333 thin 8 bytes 1 relocations ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z
+EQUAL 0121238e thin 57 bytes 6 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 01212396 thin 49 bytes 5 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 012123a1 thin 38 bytes 4 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 012123a9 thin 30 bytes 3 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 012123b4 thin 19 bytes 2 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 012123bf thin 8 bytes 1 relocations ??0PKCDefaultFileManager@@QAE@K@Z
+EQUAL 01212460 thin 8 bytes 1 relocations ?Tick@CAudioResources@@UAEXXZ
+EQUAL 01212a43 thin 11 bytes 1 relocations ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z
+EQUAL 01213280 thin 19 bytes 2 relocations ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+EQUAL 01213288 thin 11 bytes 1 relocations ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z
+EQUAL 012133c0 thin 8 bytes 1 relocations ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@
+EQUAL 012139b7 thin 8 bytes 1 relocations ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z
+EQUAL 01214090 thin 19 bytes 2 relocations ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+EQUAL 0121409b thin 8 bytes 1 relocations ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z
+EQUAL 01214170 thin 8 bytes 1 relocations ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ
+EQUAL 01215db0 thin 30 bytes 3 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dbb thin 19 bytes 2 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dc6 thin 8 bytes 1 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dd8 thin 54 bytes 6 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01215de3 thin 43 bytes 5 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01215dee thin 32 bytes 4 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01215df6 thin 24 bytes 3 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01215dfe thin 16 bytes 2 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01215e06 thin 8 bytes 1 relocations ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01216840 thin 19 bytes 2 relocations ??1COggVorbisStream@@UAE@XZ
+EQUAL 01216848 thin 11 bytes 1 relocations ??1COggVorbisStream@@UAE@XZ
+EQUAL 0121685d thin 19 bytes 2 relocations ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EQUAL 01216865 thin 11 bytes 1 relocations ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z
+EXE C_NSOUND_3 rows 298 equal to Fable.exe 298 other bytes 0 other target 0
+00c088d0	EQUAL	157 bytes in 3 sections, all targets proven
+00c08940	EQUAL	203 bytes in 3 sections, all targets proven
+00c089f0	EQUAL	13 bytes in 1 sections, all targets proven
+00c08a00	EQUAL	172 bytes in 3 sections, all targets proven
+00c08a80	EQUAL	147 bytes in 3 sections, all targets proven
+00c08ae0	EQUAL	187 bytes in 3 sections, all targets proven
+00c08b70	EQUAL	12 bytes in 1 sections, all targets proven
+00c08b80	EQUAL	271 bytes in 3 sections, all targets proven
+00c08c50	EQUAL	212 bytes in 3 sections, all targets proven
+00c08d40	EQUAL	1222 bytes in 10 sections, all targets proven
+00c09110	EQUAL	211 bytes in 3 sections, all targets proven
+00c091a0	EQUAL	119 bytes in 3 sections, all targets proven
+00c091f0	EQUAL	170 bytes in 3 sections, all targets proven
+00c09270	EQUAL	150 bytes in 3 sections, all targets proven
+00c092d0	EQUAL	233 bytes in 4 sections, all targets proven
+00c09380	EQUAL	395 bytes in 3 sections, all targets proven
+00c094a0	EQUAL	811 bytes in 3 sections, all targets proven
+00c09860	EQUAL	31 bytes in 1 sections, all targets proven
+00c09ad0	EQUAL	7 bytes in 1 sections, all targets proven
+00c09db0	EQUAL	7 bytes in 1 sections, all targets proven
+00c0a160	EQUAL	127 bytes in 3 sections, all targets proven
+00c0a1b0	EQUAL	100 bytes in 1 sections, all targets proven
+00c0a220	EQUAL	18 bytes in 1 sections, all targets proven
+00c0a240	EQUAL	15 bytes in 1 sections, all targets proven
+00c0a250	EQUAL	341 bytes in 8 sections, all targets proven
+00c0a300	EQUAL	341 bytes in 8 sections, all targets proven
+00c0a470	EQUAL	30 bytes in 1 sections, all targets proven
+00c0a530	EQUAL	30 bytes in 1 sections, all targets proven
+00c0a550	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a560	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a570	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a580	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a590	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a5a0	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a5b0	EQUAL	4 bytes in 1 sections, all targets proven
+00c0a660	EQUAL	133 bytes in 3 sections, all targets proven
+00c0a6b0	EQUAL	30 bytes in 1 sections, all targets proven
+00c0ab60	EQUAL	210 bytes in 3 sections, all targets proven
+00c0af20	EQUAL	112 bytes in 2 sections, all targets proven
+00c0b380	EQUAL	203 bytes in 3 sections, all targets proven
+00c0e580	EQUAL	7 bytes in 1 sections, all targets proven
+00c0e590	EQUAL	31 bytes in 1 sections, all targets proven
+00c0e600	EQUAL	225 bytes in 3 sections, all targets proven
+00c0e970	EQUAL	10 bytes in 1 sections, all targets proven
+00c0ece0	EQUAL	503 bytes in 3 sections, all targets proven
+00c0edf0	EQUAL	480 bytes in 3 sections, all targets proven
+00c0ffa0	EQUAL	30 bytes in 1 sections, all targets proven
+00c10c90	EQUAL	60 bytes in 1 sections, all targets proven
+00c10dd0	EQUAL	173 bytes in 3 sections, all targets proven
+00c11180	EQUAL	49 bytes in 1 sections, all targets proven
+00c111c0	EQUAL	49 bytes in 1 sections, all targets proven
+00c11330	EQUAL	170 bytes in 3 sections, all targets proven
+00c11cb0	EQUAL	72 bytes in 1 sections, all targets proven
+00c11d00	EQUAL	666 bytes in 4 sections, all targets proven
+00c120a0	EQUAL	202 bytes in 3 sections, all targets proven
+00c12140	EQUAL	345 bytes in 3 sections, all targets proven
+00c12270	EQUAL	188 bytes in 3 sections, all targets proven
+00c12300	EQUAL	219 bytes in 3 sections, all targets proven
+00c12720	EQUAL	206 bytes in 3 sections, all targets proven
+00c12880	EQUAL	233 bytes in 3 sections, all targets proven
+00c135e0	EQUAL	30 bytes in 1 sections, all targets proven
+00c14c30	EQUAL	8 bytes in 1 sections, all targets proven
+00c14dd0	EQUAL	166 bytes in 3 sections, all targets proven
+00c15a70	EQUAL	35 bytes in 1 sections, all targets proven
+00c15aa0	EQUAL	147 bytes in 3 sections, all targets proven
+00c15b00	EQUAL	187 bytes in 3 sections, all targets proven
+00c15c00	EQUAL	160 bytes in 3 sections, all targets proven
+00c15c70	EQUAL	144 bytes in 3 sections, all targets proven
+00c15d50	EQUAL	273 bytes in 3 sections, all targets proven
+00c15ea0	EQUAL	152 bytes in 3 sections, all targets proven
+00c16050	EQUAL	285 bytes in 3 sections, all targets proven
+00c16c10	EQUAL	350 bytes in 5 sections, all targets proven
+00c16ce0	EQUAL	223 bytes in 3 sections, all targets proven
+00c16d90	EQUAL	176 bytes in 3 sections, all targets proven
+00c16f00	EQUAL	1350 bytes in 15 sections, all targets proven
+00c172f0	EQUAL	345 bytes in 3 sections, all targets proven
+00c17400	EQUAL	234 bytes in 4 sections, all targets proven
+00c174a0	EQUAL	588 bytes in 8 sections, all targets proven
+00c17640	EQUAL	260 bytes in 3 sections, all targets proven
+00c17740	EQUAL	329 bytes in 8 sections, all targets proven
+00c19680	EQUAL	20 bytes in 1 sections, all targets proven
+00c196a0	EQUAL	240 bytes in 3 sections, all targets proven
+00c1a510	EQUAL	1110 bytes in 12 sections, all targets proven
+00c1ac40	EQUAL	541 bytes in 8 sections, all targets proven
+00c1b200	EQUAL	73 bytes in 1 sections, all targets proven
+00c1b250	EQUAL	75 bytes in 1 sections, all targets proven
+00c1b470	EQUAL	230 bytes in 1 sections, all targets proven
+00c1b720	EQUAL	167 bytes in 1 sections, all targets proven
+00c1bd80	EQUAL	34 bytes in 2 sections, all targets proven
+00c1c030	EQUAL	54 bytes in 1 sections, all targets proven
+00c1c0b0	EQUAL	94 bytes in 2 sections, all targets proven
+00c1c110	EQUAL	183 bytes in 3 sections, all targets proven
+00c1d8c0	EQUAL	101 bytes in 1 sections, all targets proven
+00c1ea60	EQUAL	31 bytes in 1 sections, all targets proven
+00c20720	EQUAL	43 bytes in 1 sections, all targets proven
+00c20750	EQUAL	68 bytes in 1 sections, all targets proven
+00c207a0	EQUAL	21 bytes in 1 sections, all targets proven
+00c207c0	EQUAL	38 bytes in 1 sections, all targets proven
+00c207f0	EQUAL	21 bytes in 1 sections, all targets proven
+00c20810	EQUAL	34 bytes in 1 sections, all targets proven
+00c20880	EQUAL	83 bytes in 1 sections, all targets proven
+00c20950	EQUAL	109 bytes in 1 sections, all targets proven
+00c209c0	EQUAL	91 bytes in 1 sections, all targets proven
+00c20a20	EQUAL	218 bytes in 1 sections, all targets proven
+00c20b00	EQUAL	65 bytes in 1 sections, all targets proven
+00c20b50	EQUAL	95 bytes in 1 sections, all targets proven
+00c20be0	EQUAL	41 bytes in 1 sections, all targets proven
+00c20cb0	EQUAL	46 bytes in 1 sections, all targets proven
+00c20ce0	EQUAL	261 bytes in 1 sections, all targets proven
+00c20df0	EQUAL	83 bytes in 1 sections, all targets proven
+00c20ee0	EQUAL	11 bytes in 1 sections, all targets proven
+00c20ef0	EQUAL	41 bytes in 1 sections, all targets proven
+00c20f20	EQUAL	21 bytes in 1 sections, all targets proven
+00c20f40	EQUAL	21 bytes in 1 sections, all targets proven
+00c20f60	EQUAL	100 bytes in 1 sections, all targets proven
+00c20fd0	EQUAL	5 bytes in 1 sections, all targets proven
+00c20fe0	EQUAL	5 bytes in 1 sections, all targets proven
+00c20ff0	EQUAL	13 bytes in 1 sections, all targets proven
+00c21000	EQUAL	13 bytes in 1 sections, all targets proven
+00c21010	EQUAL	43 bytes in 1 sections, all targets proven
+00c212f0	EQUAL	22 bytes in 1 sections, all targets proven
+00c21310	EQUAL	27 bytes in 1 sections, all targets proven
+00c21330	EQUAL	42 bytes in 1 sections, all targets proven
+00c21360	EQUAL	22 bytes in 1 sections, all targets proven
+00c213c0	EQUAL	415 bytes in 1 sections, all targets proven
+00c21620	EQUAL	167 bytes in 1 sections, all targets proven
+00c216d0	EQUAL	35 bytes in 1 sections, all targets proven
+00c21700	EQUAL	74 bytes in 1 sections, all targets proven
+00c21750	EQUAL	40 bytes in 1 sections, all targets proven
+00c21780	EQUAL	679 bytes in 3 sections, all targets proven
+00c21a20	EQUAL	34 bytes in 1 sections, all targets proven
+00c21a50	EQUAL	325 bytes in 1 sections, all targets proven
+00c22080	EQUAL	120 bytes in 1 sections, all targets proven
+00c26090	EQUAL	431 bytes in 1 sections, all targets proven
+00c262a0	EQUAL	52 bytes in 1 sections, all targets proven
+00c26410	EQUAL	101 bytes in 1 sections, all targets proven
+00c26480	EQUAL	122 bytes in 1 sections, all targets proven
+00c267e0	EQUAL	650 bytes in 3 sections, all targets proven
+00c271f0	EQUAL	908 bytes in 5 sections, all targets proven
+00c27540	EQUAL	5 bytes in 1 sections, all targets proven
+00c2cad0	EQUAL	228 bytes in 3 sections, all targets proven
+00c2d2d0	EQUAL	18 bytes in 1 sections, all targets proven
+00c2d7b0	EQUAL	22 bytes in 1 sections, all targets proven
+00c2d8e0	EQUAL	23 bytes in 1 sections, all targets proven
+00c2d900	EQUAL	4 bytes in 1 sections, all targets proven
+00c2d910	EQUAL	10 bytes in 1 sections, all targets proven
+00c312c0	EQUAL	384 bytes in 8 sections, all targets proven
+00c31d80	EQUAL	11 bytes in 1 sections, all targets proven
+00c31d90	EQUAL	12 bytes in 1 sections, all targets proven
+00c31db0	EQUAL	296 bytes in 8 sections, all targets proven
+00c34410	EQUAL	40 bytes in 1 sections, all targets proven
+00c34440	EQUAL	142 bytes in 2 sections, all targets proven
+00c351b0	EQUAL	215 bytes in 2 sections, all targets proven
+00c356f0	EQUAL	123 bytes in 1 sections, all targets proven
+00c35770	EQUAL	325 bytes in 5 sections, all targets proven
+00c35d50	EQUAL	39 bytes in 1 sections, all targets proven
+00c377e0	EQUAL	11 bytes in 1 sections, all targets proven
+00c4b270	EQUAL	229 bytes in 3 sections, all targets proven
+00c4b300	EQUAL	1102 bytes in 12 sections, all targets proven
+00c885c0	EQUAL	169 bytes in 3 sections, all targets proven
+00c88780	EQUAL	310 bytes in 3 sections, all targets proven
+00c88870	EQUAL	30 bytes in 1 sections, all targets proven
+01210a00	EQUAL	unwind block of ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c088d0
+01210a12	EQUAL	unwind block of ?DeleteBank@CSoundSystem@@QAEXPAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c08940
+01210a24	EQUAL	unwind block of ?DeleteAllBanks@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08a00
+01210a36	EQUAL	unwind block of ?StopMusic@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08a80
+01210a48	EQUAL	unwind block of ?WaitForMusic@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c08ae0
+01210a5a	EQUAL	unwind block of ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08b80
+01210a62	EQUAL	unwind block of ?EnableAtmosSystem@CSoundSystem@@UAEXABVCInitialiseAtmosOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08b80
+01210a77	EQUAL	unwind block of ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08c50
+01210a7f	EQUAL	unwind block of ?EnableMusicSystem@CSoundSystem@@UAEXABVCInitialiseMusicOptions@LHA@@@Z, 29 bytes, reached from its function at 00c08c50
+01210a94	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210a9f	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210aad	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ab8	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ac3	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210ace	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210af0	EQUAL	unwind block of ?LoadBank@CSoundSystem@@UAEPAVCBank@LHA@@PBGABVCLoadBankOptions@3@@Z, 136 bytes, reached from its function at 00c08d40
+01210b1c	EQUAL	unwind block of ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z, 26 bytes, reached from its function at 00c09110
+01210b24	EQUAL	unwind block of ?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z, 26 bytes, reached from its function at 00c09110
+01210b36	EQUAL	unwind block of ?PurgeUnreferencedOwners@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c091a0
+01210b48	EQUAL	unwind block of ?Update@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c091f0
+01210b5a	EQUAL	unwind block of ?Process@CSoundSystem@@UAEXXZ, 18 bytes, reached from its function at 00c09270
+01210b6c	EQUAL	unwind block of ?TimerUpdate@CSoundSystem@@QAEXXZ, 18 bytes, reached from its function at 00c092d0
+01210b7e	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b86	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b91	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210b9c	EQUAL	unwind block of ??1CSoundSystem@@UAE@XZ, 48 bytes, reached from its function at 00c09380
+01210bae	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bb6	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bbe	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bc9	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bd4	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bdc	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210be7	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bf2	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210bfd	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210c08	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210c13	EQUAL	unwind block of ??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z, 122 bytes, reached from its function at 00c094a0
+01210ce0	EQUAL	unwind block of ??1CSoundSystemList@@UAE@XZ, 18 bytes, reached from its function at 00c0a160
+01210da0	EQUAL	unwind block of ??0CSoundSystemList@@QAE@PAUPKCTRAllocator@@@Z, 18 bytes, reached from its function at 00c0a660
+01210e3e	EQUAL	unwind block of ?SetPitchSendFader@CAudioParamBlock@@UAEXIM@Z, 18 bytes, reached from its function at 00c0ab60
+01210f03	EQUAL	unwind block of ?SetGainSendFader@CAudioParamBlock@@UAEXIMM@Z, 18 bytes, reached from its function at 00c0b380
+01210fe0	EQUAL	unwind block of ?SetBinaryLocation@CStreamSoundBank@@UAE_NPBG@Z, 18 bytes, reached from its function at 00c0e600
+01211091	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+01211099	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110a4	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110af	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110ba	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110c5	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110d0	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110db	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110e3	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110eb	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+012110f3	EQUAL	unwind block of ??1CStreamSoundBank@@UAE@XZ, 116 bytes, reached from its function at 00c0ece0
+01211105	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121110d	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211118	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211123	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121112b	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211136	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121113e	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211149	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211151	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121115c	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+01211164	EQUAL	unwind block of ??0CStreamSoundBank@@QAE@PAUCSoundSystem@@@Z, 116 bytes, reached from its function at 00c0edf0
+0121149a	EQUAL	unwind block of ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z, 18 bytes, reached from its function at 00c10dd0
+01211506	EQUAL	unwind block of ?EventStop@CSoundEventManager@@UAEXI@Z, 18 bytes, reached from its function at 00c11330
+0121162e	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211639	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211647	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211652	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+0121165d	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211668	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+0121168f	EQUAL	unwind block of ?StopEventsWithField18@CSoundEventManager@@QAEXPAX@Z, 18 bytes, reached from its function at 00c120a0
+012116a1	EQUAL	unwind block of ?ReleaseBank@CSoundEventManager@@QAEXPAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c12140
+012116b3	EQUAL	unwind block of ?DetachBuffer@CSoundEventManager@@QAEXPAUCStreamBuffer@@@Z, 18 bytes, reached from its function at 00c12270
+012116c5	EQUAL	unwind block of ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z, 18 bytes, reached from its function at 00c12300
+01211731	EQUAL	unwind block of ?TraceEvents@CSoundEventManager@@QAEXXZ, 18 bytes, reached from its function at 00c12720
+0121175d	EQUAL	unwind block of ?Update@CSoundEventManager@@QAEXXZ, 18 bytes, reached from its function at 00c12880
+012119e5	EQUAL	unwind block of ?Advance@PKCDeferredBank@@QAEXXZ, 18 bytes, reached from its function at 00c14dd0
+01211bd0	EQUAL	unwind block of ?StopAll@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15aa0
+01211be2	EQUAL	unwind block of ?IsFinished@CSoundPlayer@@QAE_NXZ, 18 bytes, reached from its function at 00c15b00
+01211c06	EQUAL	unwind block of ?UpdatePitch@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15c00
+01211c18	EQUAL	unwind block of ?Update@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15c70
+01211c3c	EQUAL	unwind block of ?GetEngineStatus@CSoundPlayer@@UAE?AW4EStatus@CMusicSystem@LHA@@AAM@Z, 18 bytes, reached from its function at 00c15d50
+01211c60	EQUAL	unwind block of ?SetGlobalPitch@CSoundPlayer@@UAEXM@Z, 18 bytes, reached from its function at 00c15ea0
+01211c72	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211c7a	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211d70	EQUAL	unwind block of ?HasBankSegments@@YAJPAVCSegmentFile@@@Z, 60 bytes, reached from its function at 00c16c10
+01211d89	EQUAL	unwind block of ?HasBankSegments@@YAJPAVCSegmentFile@@@Z, 60 bytes, reached from its function at 00c16c10
+01211dac	EQUAL	unwind block of ?RunBankProcessor@@YGXPAVCStreamSoundBank@@PAUCBankData@@PAVCLoadLog@@PBUSBankRequest@@@Z, 21 bytes, reached from its function at 00c16ce0
+01211dc1	EQUAL	unwind block of ?ProcessBankEntry@@YGXPBUSBankRequest@@PAXPAVCLoadLog@@PAVCStreamSoundBank@@@Z, 18 bytes, reached from its function at 00c16d90
+01211de8	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211df3	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211dfe	EQUAL	unwind block of ?ReadDeferredBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c16f00
+01211e25	EQUAL	unwind block of ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z, 32 bytes, reached from its function at 00c172f0
+01211e30	EQUAL	unwind block of ?ExtractBankMetaData@@YI_NPAVPKCFileManager@@PBGIPAVPKSerialiseCWriter@@@Z, 32 bytes, reached from its function at 00c172f0
+01211e45	EQUAL	unwind block of ?ReadMetadataBank@@YGXPAVCLoadLog@@PAXPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 18 bytes, reached from its function at 00c17400
+01211e57	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e62	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e6d	EQUAL	unwind block of ?LoadBankByFormat@@YGXPAVPKCFileManager@@PAVCLoadLog@@PAVCStreamSoundBank@@PBGPBUSBankRequest@@@Z, 43 bytes, reached from its function at 00c174a0
+01211e82	EQUAL	unwind block of ?OpenBankFile@@YI_NPAVPKCFileManager@@PBGPAVCStreamSoundBank@@PBUSBankRequest@@@Z, 21 bytes, reached from its function at 00c17640
+01211ea0	EQUAL	unwind block of ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ, 18 bytes, reached from its function at 00c17740
+01212100	EQUAL	unwind block of ?Find@PKCEventTriggers@@QAEPAVCNamedEntry@@ABVCET@LHA@@@Z, 18 bytes, reached from its function at 00c196a0
+01212313	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121231b	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+01212323	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121232b	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+01212333	EQUAL	unwind block of ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z, 50 bytes, reached from its function at 00c1a510
+0121238e	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+01212396	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123a1	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123a9	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123b4	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+012123bf	EQUAL	unwind block of ??0PKCDefaultFileManager@@QAE@K@Z, 67 bytes, reached from its function at 00c1ac40
+01212460	EQUAL	unwind block of ?Tick@CAudioResources@@UAEXXZ, 18 bytes, reached from its function at 00c1c110
+01212a43	EQUAL	unwind block of ?Play@CSoundEvent@@QAEXPAUCSoundEventManager@@@Z, 21 bytes, reached from its function at 00c21780
+01213280	EQUAL	unwind block of ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z, 29 bytes, reached from its function at 00c267e0
+01213288	EQUAL	unwind block of ?Process@CStreamLoadHandler@@UAEXPAVCPooledResource@@@Z, 29 bytes, reached from its function at 00c267e0
+012133c0	EQUAL	unwind block of ?Play@CPhysicalPlayer@@QAEXPAUCSoundEventManager@@PAUSPlayDesc@@PAUCSoundEvent@@PAUSSamplePlaybackPosition@@MM@Z, 18 bytes, reached from its function at 00c271f0
+012139b7	EQUAL	unwind block of ?Play@CSoundAtmos@@UAEHIMABVCVector@LHA@@_N1@Z, 18 bytes, reached from its function at 00c2cad0
+01214090	EQUAL	unwind block of ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z, 29 bytes, reached from its function at 00c312c0
+0121409b	EQUAL	unwind block of ?CreateEntry@CWaveEntryMap@@QAEPAUSWaveEntry@@PBQAX@Z, 29 bytes, reached from its function at 00c312c0
+01214170	EQUAL	unwind block of ?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ, 18 bytes, reached from its function at 00c31db0
+01215db0	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dbb	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dc6	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dd8	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215de3	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dee	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215df6	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dfe	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01215e06	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 64 bytes, reached from its function at 00c4b300
+01216840	EQUAL	unwind block of ??1COggVorbisStream@@UAE@XZ, 29 bytes, reached from its function at 00c885c0
+01216848	EQUAL	unwind block of ??1COggVorbisStream@@UAE@XZ, 29 bytes, reached from its function at 00c885c0
+0121685d	EQUAL	unwind block of ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 29 bytes, reached from its function at 00c88780
+01216865	EQUAL	unwind block of ??0COggVorbisStream@@QAE@PAXABUPKCBufferedReaderParams@@@Z, 29 bytes, reached from its function at 00c88780
+RETAIL rows 298 {'EQUAL': 298}
+rc 0 stage 4eef0ff5bd5b90b2c1490065265c3f52ae8b6502

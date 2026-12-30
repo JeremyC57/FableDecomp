@@ -1,4 +1,0 @@
-# remake.sh: n3/st = st.orig (texts merged on 57bc23204b + C_NSOUND_2) + edit3.py; headers by mkhdr3.py; then the lane's lists and the trees
-S=SCRATCH; L=$S/lanes/CD2; cd $L; rm -rf ${L:?}/n3/st; cp -r n3/st.orig n3/st; python3 n3/mkhdr3.py || exit 1; python3 n3/edit3.py || exit 1; rm -rf ${L:?}/n3/src ${L:?}/n3/tests
-mkdir -p n3/keep; for f in names6.py fill.sh fin.sh build1.sh short.sh rdm.py; do [ -f n3/$f ] && cp n3/$f n3/keep/; done; bash d4/mklane.sh n3 C_NSOUND_3 "the sound system, its events and its Ogg stream stand on shared classes" nsound3 2>&1 | grep ^rows; for f in names6.py fill.sh fin.sh build1.sh short.sh rdm.py; do [ -f n3/keep/$f ] && cp n3/keep/$f n3/; done
-sed -i 's#^\(00c0a6b0\|00c1b720\|00c88870\)\t.*#\1\t/O2 /Oy /W3 /EHsc#' n3/flags.tsv; python3 n3/gent.py; cp n3/keep/run7.sh n3/run7.sh; bash n3/setup.sh
