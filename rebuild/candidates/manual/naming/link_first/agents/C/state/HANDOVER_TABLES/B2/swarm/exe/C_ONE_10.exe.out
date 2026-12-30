@@ -205,6 +205,7 @@ EQUAL 00569c30 thin 32 bytes 3 relocations ??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
 EQUAL 00663490 own  115 bytes 4 relocations ?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z
 EQUAL 00698470 own  33 bytes 1 relocations ?SetProjectileWeaponFired@CGameCameraManager@@QAEXXZ
 EQUAL 006b55a0 own  36 bytes 2 relocations ??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z
+EQUAL 00749810 own  79 bytes 6 relocations ??0CTCNoise@@QAE@AAVCThing@@@Z
 EQUAL 0081ed90 own  98 bytes 2 relocations ?InitHeightMap@CMap@@IAEXXZ
 EQUAL 00833ba0 own  92 bytes 3 relocations ?OnLevelUnload@CThingAICreature@@UAEXXZ
 EQUAL 0084d270 own  49 bytes 1 relocations ?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDe
@@ -379,7 +380,7 @@ EQUAL 00bbdcb0 own  132 bytes 5 relocations ?resize@?$list@VCEnginePrimitiveHand
 EQUAL 00f37390 own  162 bytes 6 relocations ?AllocateDepthBufferSurface@CGPUScratchBufferTextureManager@@QAEJJABVC2DExtentsI
 EQUAL 009b9270 thin 30 bytes 2 relocations ??_GCDefinitionManager@@UAEPAXI@Z
 EQUAL 009e3560 thin 30 bytes 2 relocations ??_GCFontManager@@UAEPAXI@Z
-EXE C_ONE_10 rows 198 equal to Fable.exe 198 other bytes 0 other target 0
+EXE C_ONE_10 rows 199 equal to Fable.exe 199 other bytes 0 other target 0
 0044f71b	EQUAL	34 bytes in 1 sections, all targets proven
 00472b63	EQUAL	58 bytes in 1 sections, all targets proven
 0055e040	EQUAL	312 bytes in 1 sections, all targets proven
@@ -404,6 +405,7 @@ EXE C_ONE_10 rows 198 equal to Fable.exe 198 other bytes 0 other target 0
 00663490	EQUAL	115 bytes in 1 sections, all targets proven
 00698470	EQUAL	33 bytes in 1 sections, all targets proven
 006b55a0	EQUAL	36 bytes in 1 sections, all targets proven
+00749810	EQUAL	79 bytes in 1 sections, all targets proven
 0081ed90	EQUAL	98 bytes in 1 sections, all targets proven
 00833ba0	EQUAL	92 bytes in 1 sections, all targets proven
 0084d270	EQUAL	49 bytes in 1 sections, all targets proven
@@ -578,5 +580,5 @@ EXE C_ONE_10 rows 198 equal to Fable.exe 198 other bytes 0 other target 0
 00f37390	EQUAL	162 bytes in 1 sections, all targets proven
 009b9270	EQUAL	30 bytes in 1 sections, all targets proven
 009e3560	EQUAL	30 bytes in 1 sections, all targets proven
-RETAIL rows 198 {'EQUAL': 198}
-rc 0 stage f52d17af8af86b592bcf0469b784bed4aa8c7c93
+RETAIL rows 199 {'EQUAL': 199}
+rc 0 stage 18a5dd94790310eb84bdd46bcedfca5b8b452e49

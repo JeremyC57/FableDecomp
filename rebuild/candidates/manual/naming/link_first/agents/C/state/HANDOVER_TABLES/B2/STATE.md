@@ -7,7 +7,7 @@
 
 | Kit | State |
 |---|---|
-| C_ONE_10 | HANDED OVER in `kits/C_ONE_10`: 177 rows + 21 thin, 204 addresses, stage f52d17af8af86b592bcf0469b784bed4aa8c7c93, base 91c1920314, BUILDER_PASS at 6731e92a0b, 198 of 198 equal to Fable.exe | KIT_C_ONE_10_BUILDER_PASS at 5fb2c709ad, sha 18a5dd9479, in `kits/C_ONE_10`; C stores it, A lands it |
+| C_ONE_10 | HANDED OVER again in `kits/C_ONE_10`: 178 rows + 21 thin (0x00749810 joined on the word of account A), 204 addresses, stage 18a5dd94790310eb84bdd46bcedfca5b8b452e49, base 23234c3989, BUILDER_PASS at 5fb2c709ad, 199 of 199 equal to Fable.exe |
 
 ## Prepared, not built
 | What | Where | Laid on | What it needs |
@@ -34,6 +34,9 @@
 - A check that read 0 objects also says 0: look at the number of things read.
 - `Leaf:` lines that end in `?A0x` without the number: `home_change.py` says "function not found"; give it the whole name (008686e0).
 - The builder's trial does not know TEXT_SITE.tsv in `eqdry.py`: one STOP there is no fault when `leafeq.py --text-site` passes (008d87c0).
+
+- A pass that deletes the HEAD objects first and makes its lists before they are compiled again writes wrong lists without a stop (MODEL_TESTS, copies without a home of C_ONE_10, 30 December): compare every list with the one before.
+- An inline switch taken anew: compile the row without it and compare all functions of the object; if nothing changes, the line goes (009b02e0).
 
 ## Where things lie
 | Folder | What |
