@@ -1,4 +1,0 @@
-# move.sh : lays the kit on the present head of wt_census and repeats everything up to the pre-check; log w/move.log, last line MOVEDONE
-source ./e4.sh; export PYTHONPATH=$PWD; L="bash lk1.sh"; { git -C $W diff --name-only $(cat base_head.txt) HEAD > w/moved.txt; git -C $W rev-parse HEAD > base_head.txt; cat base_head.txt; $L python3 -B movehead.py; $L python3 -B headobj.py
-$L bash setup.sh 2>&1 | tail -1; umount ov/t; rm -rf ov/up ov/wk; $L bash ahead/tree.sh; $L bash ahead/base.sh | tail -2; bash steps.sh; tail -4 w/steps.log; (export EQTMP=$S/swarm/tmp; env -u PYTHONPATH bash lk1.sh python3 $S/swarm/eqdry.py $PWD/in/$K $PWD/w/$K/headobj/obj $PWD/w/$K/one/obj > chk/eqdry.txt 2>&1); tail -1 chk/eqdry.txt
-bash ahead/two4.sh $K; cat ahead/log/TWO; $L bash pk5t.sh; echo MOVEDONE; } > w/move.log 2>&1
