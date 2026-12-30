@@ -262,3 +262,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0138e074	C_ONE_10	binder	binder	hand_port	?g_PendingLoadedGlyphsHead@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	009a60d0	
 013ca608	C_ONE_10	binder	binder	hand_port	?NoInstances@CSystemManager@@0EA	009a60d0,009a6610	
 013ca824	C_ONE_10	binder	binder	hand_port	?GDefStringDebug@@3PBDB	009d4ab0,009d4f90	
+0083fb20	C_ONE_10	binder	binder	hand_port	?Open@LHHttp2@LHNetworkLib@@QAE?AW4LH_RETURN@2@ABV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@G@Z	0055f710	

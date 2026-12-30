@@ -1,4 +1,4 @@
-# C_ONE_10: 203 addresses get one name each
+# C_ONE_10: 204 addresses get one name each
 
 Account C kit. 177 rows (and 21 thin rows whose text does not change), 2 respelled tests, 19 shared headers (17 with new text, two new) behind 22 switches that are off by default. No own function changes a byte. No new row, no flag change, no new `_<address>` name. Texts, objects and tests are measured on 91c1920314.
 
@@ -11,7 +11,7 @@ Account C kit. 177 rows (and 21 thin rows whose text does not change), 2 respell
 - **Thin rows of a unit that writes them out:** 0x0044F71B 0x0085ECF0 0x00884BE0 0x008CC260 0x008CC280 0x00927DD0 0x009AC7A0 0x009F0040 0x009F99C0 0x00A0A8A0.
 - **Two files as in retail (lib_bank_file.cpp in FableWin.pdb), so that the strong homes stay strong and no pick-any copy stands beside them:** 0x009CC640 (lines 2167-2169, the call operator of `CBankFile::CompareDataOffset`) holds the six sort functions that expand it, and 0x009D2ED0 0x009D2FC0 0x009D3040 0x009D3750 0x009D3B90 0x009D4620 include it; 0x009CC350 with `EntryExists` 0x009CC190 (lines 274-284) holds `GetTotalDataSize` too, and 0x009CC450 includes it. 0x009D3040 and 0x009D3750 keep their flag /Gr; their own functions equal Fable.exe with it.
 - **Rows that joined (claimed):** 0x009CC350 0x009CC190 0x009F99C0 0x008B27D0 0x008B2860 0x008B28F0 0x009A60D0 0x00560D00 0x009CC640 0x009D2E40 0x009D1F90 0x009D23A0. Each used or carried an old name of an address of this kit, is an instance over the same type, or stands in one file with a row of the kit.
-- **21 thin rows** change nothing of their own; they include a row of the kit, and their objects differ with it. They stand on the builder's `--model` list (model.tsv): 0x0055E040 0x0055E180 0x0055E2C0 0x0055ECB0 0x0055F090 0x0055F140 0x0055F710 0x0055FB80 0x00560920 0x00560BB0 0x00561450 0x005615C0 0x00561980 0x00561DC0 0x005621B0 0x00562E70 0x00563480 0x00569C30 include 0x00560D00; 0x009B9270 includes 0x009B02E0; 0x009CC190 includes 0x009CC350; 0x009E3560 includes 0x009E2E30. The test of 0x00560BB0 names a function of LHHttp2 that has its PDB name now (`Open`) and is respelled. The tests of all 21 pass with the kit's sources.
+- **21 thin rows** keep their text; they include a row of the kit, and their objects differ with it. They stand on the builder's `--model` list (model.tsv): 0x0055E040 0x0055E180 0x0055E2C0 0x0055ECB0 0x0055F090 0x0055F140 0x0055F710 0x0055FB80 0x00560920 0x00560BB0 0x00561450 0x005615C0 0x00561980 0x00561DC0 0x005621B0 0x00562E70 0x00563480 0x00569C30 include 0x00560D00; 0x009B9270 includes 0x009B02E0; 0x009CC190 includes 0x009CC350; 0x009E3560 includes 0x009E2E30. In 0x0055F710 the function itself changes one name: it calls `LHHttp2::Open(const std::string&, unsigned short)` 0x0083FB20 by its PDB name (HEAD: `SetConnectionDetails`), a pair of its own in logs/HAND.tsv. The test of 0x00560BB0 names a function of LHHttp2 that has its PDB name now (`Open`) and is respelled. The tests of all 21 pass with the kit's sources.
 - **0x008B27D0, 0x008B2860 and 0x008B28F0** joined: `~_Rb_tree` of the three combat sequence maps (HEAD: classes named by an address). Their twins `~map` 0x008B2C60, 0x008B2CF0 and 0x008B2D80 stand in the kit.
 - **0x0086D0C0** declares `sort_heap` only; HEAD wrote out a copy under another name that differs from the home 0x0086C890.
 - **Used copies that differ from their home, 9 in 4 rows (USED_OK.txt), new ones 0:** each is HEAD's copy, bytes and relocations, and was used at HEAD already (logs/usedeq.txt): 0x009ABDB0 0x009B54E0 0x009D4380 0x009E2E30.
@@ -215,5 +215,5 @@ Every block stands in the class that owns the member (hdrclass.py). Declarations
 
 ## Landing
 
-- Queue subject: `land: 203 functions with several names or a stand-in name have one name each now (C_ONE_10)`
+- Queue subject: `land: 204 functions with several names or a stand-in name have one name each now (C_ONE_10)`
 - No line of DIFFCOPY_OK.txt, so no pair for order_link.py.

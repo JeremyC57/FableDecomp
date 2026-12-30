@@ -254,3 +254,5 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 
 - **RESIDUAL_OK and delete lines (30 Dec, made exact):** respell_batch.py writes both for most retired names and that is fine (landed kits have it). It stops step 3d only when landed rows OUTSIDE the kit still carry the name: then the delete line needs a NOHOME_BOOK line, or the delete line goes. The dry pass of orphan3d.sh on the BUILT tables decides.
 - **Before the hand-back, read the new text for leftovers of scripts:** a lone `#`, an empty private:/public: pair, a comment line that lost its declaration, words like "label unverified" on a name that the kit proves.
+
+- **Thin rows of a changed unit (C_ONE_10, 0055f710):** when the unit changes a callee name INSIDE the function of a thin row, that row needs its own HAND.tsv line and a KIT.tsv binder line (owner = the thin row), although its text does not change. The trial does not see it; the build says "do not prove". Before the hand-back: for every line of model.tsv compare the relocation names of its OWN function in the HEAD object and the trial object.
