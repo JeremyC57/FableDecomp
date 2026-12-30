@@ -810,7 +810,7 @@ def build(a):
         # 4. second-target refusal and one-target X
         bad = ''
         for x, p, ln in mp:
-            xt = {t for s, t in P_.get(o, []) if s == x}
+            xt = {t for s, t in P_.get(o, []) if NUM.N(s) == NUM.N(x)}   # without the ?A0x digits, which every file has anew: a HAND line cannot know the census's
             if len(xt) > 1: bad = '%s is bound at %d targets in this row (the rename would move all)' % (x[:60], len(xt)); break
             if ln.get('maponly') or ln.get('unit'): continue
             far = tgt_of.get(p, set()) - {ln['target']}

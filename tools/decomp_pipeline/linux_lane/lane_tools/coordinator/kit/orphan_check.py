@@ -131,7 +131,7 @@ PC = ppcache.Cache()   # rows whose sources, headers and flags are unchanged are
 def pptext(a, again=False):   # equiv_check.py's pp(): gcc cpp text of the source, whitespace collapsed, the tree path neutralised (memoised; `again`: read once more, nothing remembered)
     if a in PPT and not again: return PPT[a]
     f = 'rebuild/src/compiled/' + ent[a]['Source']
-    args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-I', STUB, '-idirafter', INC, f]
+    args = ['cpp', '-P', '-nostdinc', '-undef', '-D_MSC_VER=1310', '-D_M_IX86=600', '-D_WIN32', '-x', 'c++', '-I', INC, '-idirafter', INC, '-idirafter', STUB, f]   # the stubs last: an old empty one must not hide a header (equiv_check.py, 2026-12-30)
     fd, dep = tempfile.mkstemp(suffix='.d'); os.close(fd); args += ['-MD', '-MF', dep]
     for _ in range(60):
         r = subprocess.run(args, capture_output=True, text=True, errors='replace'); m = re.search(r"fatal error: ([^:\n]+): No such file", r.stderr)
