@@ -1,0 +1,4 @@
+??0random_access_iterator_tag@@QAE@XZ
+?begin@?$CSmallVector@UCEntry@@$07@@QBEPAUCEntry@@XZ
+?end@?$CSmallVector@UCEntry@@$07@@QBEPAUCEntry@@XZ
+?find_if@@YAPAUCEntry@@PAU1@0UCIsDriverEntry@@@Z

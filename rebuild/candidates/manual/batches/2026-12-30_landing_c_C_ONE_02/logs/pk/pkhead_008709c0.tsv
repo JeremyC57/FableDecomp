@@ -1,0 +1,5 @@
+# leaf ?GetDriverInfo@CThingComponentSet@@QBEABVCEntry@1@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetNoComponents@CThingComponentSet@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetAsCArray@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEPBVCEntry@CThingComponentSet@@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find_if@PBVCEntry@CThingComponentSet@@VCPred_EntryIsDriver@@@std@@YAPBVCEntry@CThingComponentSet@@PBV12@0VCPred_EntryIsDriver@@@Z

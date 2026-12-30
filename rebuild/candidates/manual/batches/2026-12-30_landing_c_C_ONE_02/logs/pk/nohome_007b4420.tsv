@@ -1,0 +1,8 @@
+??$max@I@std@@YAABIABI0@Z
+?_M_create_nodes@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@0@Z
+?_M_set_node@?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@QAEXPAPAVCCrimeWaitingForBribe@@@Z
+?_S_buffer_size@?$_Deque_iterator@VCCrimeWaitingForBribe@@@std@@SAIXZ
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$allocator@PAVCCrimeWaitingForBribe@@@std@@QAEPAPAVCCrimeWaitingForBribe@@I@Z
+?allocate@?$allocator@VCCrimeWaitingForBribe@@@std@@QAEPAVCCrimeWaitingForBribe@@I@Z
+?buffer_size@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@SAIXZ

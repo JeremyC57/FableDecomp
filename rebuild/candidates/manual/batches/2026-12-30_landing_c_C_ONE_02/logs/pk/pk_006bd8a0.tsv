@@ -1,0 +1,5 @@
+# leaf ?UpdateCurrentMusicOffset@CMusicManager@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ
+EQ	EQ	006be5e0	a,b	pickany	83	83	y	y	?LowerBound@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?Find@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z

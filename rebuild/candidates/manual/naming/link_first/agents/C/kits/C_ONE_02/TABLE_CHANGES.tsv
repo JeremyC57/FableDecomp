@@ -1,0 +1,138 @@
+action	symbol	target	witness	note
+delete	??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z	007719c0	007713c0	respell_batch C_ONE_02: every binder of this spelling is respelt (007713c0)
+delete	??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap_00828dc0@@UCKeyPairCompareLess@2@@FableHeap_00828dc0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@0@HHU10@UCKeyPairCompareLess@0@@Z	00828160	00828dc0	respell_batch C_ONE_02: every binder of this spelling is respelt (00828dc0)
+delete	??$__pop_heap_aux@PAUCTargetPoint@NPlayerTargeting@N0080b9f0@@U123@UCThingCompare_BestForTargeting2@3@@N0080b9f0@@YIXPAUCTargetPoint@NPlayerTargeting@0@00UCThingCompare_BestForTargeting2@0@@Z	0080b430	0080b9f0	respell_batch C_ONE_02: every binder of this spelling is respelt (0080b9f0)
+delete	??$__push_heap@UElement@N006bebf0@@UCKeyPairCompareLess@2@@N006bebf0@@YIXPAUElement@0@HHU10@UCKeyPairCompareLess@0@@Z	006be9d0	006bebf0	respell_batch C_ONE_02: every binder of this spelling is respelt (006bebf0)
+delete	??$__sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081c7d0	0081d580	respell_batch C_ONE_02: every binder of this spelling is respelt (0081d580)
+delete	??$find_if@PBVCEntry@CThingComponentSet@@VCPred_EntryIsDriver@@@std@@YIPBVCEntry@CThingComponentSet@@PBV12@0VCPred_EntryIsDriver@@ABUrandom_access_iterator_tag@0@@Z	00870530	008709c0	respell_batch C_ONE_02: every binder of this spelling is respelt (008709c0)
+delete	??0CRandomAppearanceMorphMember@@QAE@XZ	0086c4d0	00675be0	respell_batch C_ONE_02: every binder of this spelling is respelt (00675be0)
+delete	??0CRetailVectorBase_CScriptThing_Retail@@QAE@KABUCRetailAllocator@@@Z	00dfde90	00dfde30	respell_batch C_ONE_02: every binder of this spelling is respelt (00dfde30)
+delete	??1CCreatureAction_HeroLoadRangedWeapon@@QAE@XZ	0078ab20	0078a2c0	respell_batch C_ONE_02: every binder of this spelling is respelt (0078a2c0)
+delete	??4?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap_00828dc0@@QAEAAU01@ABU01@@Z	00827f80	00828dc0	respell_batch C_ONE_02: every binder of this spelling is respelt (00828dc0)
+delete	?Activate@CLightningBeam@@QAEXXZ	007a1380	007a16f0	respell_batch C_ONE_02: every binder of this spelling is respelt (007a16f0)
+delete	?Align@CBankFileAsync@@QBEKK@Z	009cbb90	009d5970	respell_batch C_ONE_02: every binder of this spelling is respelt (009d5970,009d6100)
+delete	?ConstructCopy_CScriptThing_Retail@@YIXPAUCScriptThing_Retail@@ABU1@@Z	008ac120	00dfde30	respell_batch C_ONE_02: every binder of this spelling is respelt (00dfde30)
+delete	?CopyBackBufferToTexture@CDisplayManager@@QAEPAVCTexture@@XZ	009bf5e0	00406cc0	respell_batch C_ONE_02: every binder of this spelling is respelt (00406cc0)
+delete	?CreateResource@CShaderRenderManager@@QAE?AUCShaderResourcePointer@@XZ	0098b860	00b3b5d0	respell_batch C_ONE_02: every binder of this spelling is respelt (00b3b5d0,00b3b6d0)
+delete	?Destroy@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00dc8c80	respell_batch C_ONE_02: every binder of this spelling is respelt (00dc8c80,00e0ad40,00e1cfd0)
+delete	?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	007e74d0	00dc8c80	respell_batch C_ONE_02: every binder of this spelling is respelt (00dc8c80,00e0ad40,00e1cfd0)
+delete	?EndStrikeAction@CTCObjectAugmentations@@QAEXXZ	00765d40	008597a0	respell_batch C_ONE_02: every binder of this spelling is respelt (008597a0)
+delete	?Erase@CLightGlobalArray@@QAEXPAVC4DVector@@0@Z	0098cf70	0098b2c0	respell_batch C_ONE_02: every binder of this spelling is respelt (0098b2c0)
+delete	?Erase@CRetailTree_erase007acc50@@QAEXPAUnode@1@@Z	007acc50	007adb50	respell_batch C_ONE_02: every binder of this spelling is respelt (007adb50)
+delete	?ErasePoint@CPointVector@@QAEXPAVC3DVector@@@Z	0075f4e0	00762010	respell_batch C_ONE_02: every binder of this spelling is respelt (00762010)
+delete	?FadeOrKillEffect@@YIXAAVCBaseIntelligentPointer@@@Z	0072abd0	00794c10	respell_batch C_ONE_02: every binder of this spelling is respelt (0078f6e0,00794c10)
+delete	?FillInsert@CLightGlobalArray@@QAEXPAVC4DVector@@KABV2@@Z	0098d360	0098b2c0	respell_batch C_ONE_02: every binder of this spelling is respelt (0098b2c0)
+delete	?FinalInsertionSort_006fce50@@YIXPAUSElement12@@0USCompare@@@Z	006fce50	006fd380	respell_batch C_ONE_02: every binder of this spelling is respelt (006fd380)
+delete	?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_HasExtraData@@@@@Z	00939c60	00939d00	respell_batch C_ONE_02: every binder of this spelling is respelt (00939d00)
+delete	?FindMostRecentMessage_00939cb0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00939cb0	00939d70	respell_batch C_ONE_02: every binder of this spelling is respelt (00939d70)
+delete	?GetAlignment@CBankFileAsync@@QBEKXZ	009cbb80	009d6100	respell_batch C_ONE_02: every binder of this spelling is respelt (009d6100)
+delete	?GetBuildupTime@HitEventBase@@QBEMXZ	00810f30	008d15b0	respell_batch C_ONE_02: every binder of this spelling is respelt (008d15b0)
+delete	?GetFollowers@CTCFollowed_Retail@@QAEXAAUCThingVector@@@Z	006d5850	008a80f0	respell_batch C_ONE_02: every binder of this spelling is respelt (008a80f0)
+delete	?GetSubDef@CThingDef@@QBE_NPAV?$CDefPointer@VCExplosionDef@@@@@Z	00751190	0080c3c0	respell_batch C_ONE_02: every binder of this spelling is respelt (0080c3c0)
+delete	?GetTargets@CTCWillLightning@@QAE_NPAU?$CRetailList@V?$CCountedPointer@UCLightningBeam@@@@@@JPAVCThing@@PAUCThingPtrList@@MMM_N@Z	007a0d90	007a16f0	respell_batch C_ONE_02: every binder of this spelling is respelt (007a16f0)
+delete	?HasMode@CTCModeHolder@@QAE_NK@Z	00811340	0091e700	respell_batch C_ONE_02: every binder of this spelling is respelt (0091e700)
+delete	?HasMode_00811340@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00938960	respell_batch C_ONE_02: every binder of this spelling is respelt (00938960)
+delete	?HasRoute@CTCPreCalculatedNavigationRoute@@QAE_NXZ	00800500	0097f5b0	respell_batch C_ONE_02: every binder of this spelling is respelt (0097f5b0)
+delete	?Helper_006cb2d0@CPair_Retail@@QAEPAXPAX0@Z	006cb2d0	006ca8b0	respell_batch C_ONE_02: every binder of this spelling is respelt (006ca8b0)
+delete	?InsertGrow_00916d50@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z	00916d50	00916ef0	respell_batch C_ONE_02: every binder of this spelling is respelt (00916ef0)
+delete	?InsertN@CRetailVector_0098d870@@QAEXPAJKABJ@Z	0098d000	0098d870	respell_batch C_ONE_02: every binder of this spelling is respelt (0098d870)
+delete	?InsertRadialBlurEntry@CScreenEffectPriorityStack@@QAEXMPBUCRadialBlurParams@@PBUCRadialBlurPositionParams@@W4ScreenEffectPriority@@@Z	00881690	006b84e0	respell_batch C_ONE_02: every binder of this spelling is respelt (006b84e0)
+delete	?InsertionSort_006fcb30@@YIXPAUSElement12@@0USCompare@@@Z	006fcb30	006fce50	respell_batch C_ONE_02: every binder of this spelling is respelt (006fce50)
+delete	?InsertionSort_009278c0@@YIXPAUSElement8@@0USCompare@@@Z	009278c0	00927b60	respell_batch C_ONE_02: every binder of this spelling is respelt (00927b60)
+delete	?InstantiateSubDef@CDefinitionManager@@QAE?AUCDefPointer@@ABVCCharString@@K@Z	009adae0	009ae150	respell_batch C_ONE_02: every binder of this spelling is respelt (009ae150)
+delete	?IntrosortLoop_006fd1e0@@YIXPAUSElement12@@00JUSCompare@@@Z	006fd1e0	006fd380	respell_batch C_ONE_02: every binder of this spelling is respelt (006fd380)
+delete	?IntrosortLoop_00927aa0@@YIXPAUSElement8@@00JUSCompare@@@Z	00927aa0	00927b60	respell_batch C_ONE_02: every binder of this spelling is respelt (00927b60)
+delete	?IsInMode@CTCCreatureModeQuery@@QBE_NJ@Z	00811340	00664c60	respell_batch C_ONE_02: every binder of this spelling is respelt (00664c60)
+delete	?IsModeActive@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00963810	respell_batch C_ONE_02: every binder of this spelling is respelt (00963810)
+delete	?LowerBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$SVectorMapPair@JVCSkeletalMorph@CRandomAppearanceMorph@@@@ABJ@Z	0086a930	0086a9d0	respell_batch C_ONE_02: every binder of this spelling is respelt (0086a9d0)
+delete	?LowerBound@CEntryMap@@QAEPAUSEntry@@ABK@Z	006faf80	006f9560	respell_batch C_ONE_02: every binder of this spelling is respelt (006f9560)
+delete	?LowerBound@CRegisteredMusicMap@CMusicManager@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z	006be5e0	006bd8a0	respell_batch C_ONE_02: every binder of this spelling is respelt (006bd8a0)
+delete	?LowerBound@CSkeletalMorphs@@QAEPAUSMorphPair@@ABK@Z	00819f70	0081ae50	respell_batch C_ONE_02: every binder of this spelling is respelt (0081ae50)
+delete	?LowerBound@EventMap@NAnimationEvents@@QBEPBUEntry@2@ABK@Z	006faf80	006f9430	respell_batch C_ONE_02: every binder of this spelling is respelt (006f9430)
+delete	?M_00881860@Sub@@QAEXPAX0@Z	00881860	006b8390	respell_batch C_ONE_02: every binder of this spelling is respelt (006b8390)
+delete	?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@@ABUCRadialBlurParams@@@Z	006b84e0	006b8550	respell_batch C_ONE_02: every binder of this spelling is respelt (006b8550)
+delete	?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEXJJABUC3DVector_006b8730@@J0JJJ@Z	006b8550	006b8730	respell_batch C_ONE_02: every binder of this spelling is respelt (006b8730)
+delete	?ReadC2DVector@CMemoryDataInputStream@@QAE?AVC2DVector@@XZ	00995030	005dbda0	respell_batch C_ONE_02: every binder of this spelling is respelt (005dbda0)
+delete	?ReadData@CBankFileAsync@@QAEXKPAXK@Z	009cbf60	009d5970	respell_batch C_ONE_02: every binder of this spelling is respelt (009d5970)
+delete	?ReadFromDataStream@CGroupEntry@NGameText@@QAEXPAVCMemoryDataInputStream@@@Z	009c8470	009c8700	respell_batch C_ONE_02: every binder of this spelling is respelt (009c8700)
+delete	?SetFlag_00863260@CThingBodyReorienter@@QAEX_N@Z	00863260	006622d0	respell_batch C_ONE_02: every binder of this spelling is respelt (006622d0,00836260)
+delete	?SetVSMatrixConstantTransposed@CShaderRenderManager@@QAEXJABVCMatrix3x4@@K@Z	009887b0	009899b0	respell_batch C_ONE_02: every binder of this spelling is respelt (009899b0)
+delete	?Sizeof@BankFileData@@QBEKXZ	009d5620	009c8470	respell_batch C_ONE_02: every binder of this spelling is respelt (009c8470)
+delete	?Smash@CTCBase@@UAEXXZ	007eed20	007eeb20	respell_batch C_ONE_02: every binder of this spelling is respelt (007eeb20,007f4e10)
+delete	?TransitionToDefaultTheme@CEnvironmentThemePriorityStackEntry_006b3950@@QAEXM@Z	00886400	006b3950	respell_batch C_ONE_02: every binder of this spelling is respelt (006b3950)
+delete	?UnguardedInsertionSortAux_006fbd10@@YIXPAUSElement12@@00USCompare@@@Z	006fbd10	006fce50	respell_batch C_ONE_02: every binder of this spelling is respelt (006fce50)
+delete	?UnguardedInsertionSortAux_009267a0@@YIXPAUSElement8@@00USCompare@@@Z	009267a0	00927b60	respell_batch C_ONE_02: every binder of this spelling is respelt (00927b60)
+delete	?UpperBound@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEPBU?$SVectorMapPair@JVCSkeletalMorph@CRandomAppearanceMorph@@@@ABJ@Z	0086a980	0086a9d0	respell_batch C_ONE_02: every binder of this spelling is respelt (0086a9d0)
+delete	?UpperBound@CSkeletalMorphs@@QAEPAUSMorphPair@@ABK@Z	00819fd0	0081ae50	respell_batch C_ONE_02: every binder of this spelling is respelt (0081ae50)
+delete	?WriteFill@CDataOutputStream_Methods@@QAEXJJ@Z	00994230	009942d0	respell_batch C_ONE_02: every binder of this spelling is respelt (009942d0)
+delete	?WritePixelFormat@CDataOutputStream@@QAEXPAUSPixelFormat_009fd1e0@@@Z	00993f60	009fd1e0	respell_batch C_ONE_02: every binder of this spelling is respelt (009fd1e0)
+delete	?_Adjust_heap@@YIXPAU?$pair@JUCSkeletalMorph@@@@JJU1@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@Z	0086b070	0086c950	respell_batch C_ONE_02: every binder of this spelling is respelt (0086b070,0086c950)
+delete	?_M_fill_insert@?$vector@VCTextTag@NGameText@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z	009caf60	009cb7d0	respell_batch C_ONE_02: every binder of this spelling is respelt (009cb7d0)
+delete	?_M_initialize_map@?$CRetailDeque@VCCrimeWaitingForBribe@@@@QAEXI@Z	007b4420	007b2db0	respell_batch C_ONE_02: every binder of this spelling is respelt (007b2db0)
+delete	?_M_insert_overflow@?$vector@PAVCCard@@@std@@QAEXPAPAVCCard@@ABQAV3@ABU__true_type@2@I_N@Z	007d5d60	007d78a0	respell_batch C_ONE_02: every binder of this spelling is respelt (007d78a0)
+delete	?_Push_heap@@YIXPAU?$pair@JUCSkeletalMorph@@@@JJU1@V?$CKeyPairCompareLess@JUCSkeletalMorph@@@@@Z	0086a7f0	0086b070	respell_batch C_ONE_02: every binder of this spelling is respelt (0086b070)
+delete	?__linear_insert@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0U1@UCKeyPairCompareLess@@@Z	006fc3e0	006fcb30	respell_batch C_ONE_02: every binder of this spelling is respelt (006fcb30)
+delete	?__pop_heap@@YIXPAUSDefClassInfoEntry@@00U1@UCKeyPairCompareLess@@PAH@Z	009b8770	009b8ca0	respell_batch C_ONE_02: every binder of this spelling is respelt (009b8ca0)
+delete	?__pop_heap@@YIXPAUSMusicEntryPair@@00U1@UCKeyPairCompareLess@@PAH@Z	006bedc0	006bf0e0	respell_batch C_ONE_02: every binder of this spelling is respelt (006bf0e0)
+delete	?__pop_heap_aux@@YIXPAPAVCThing@@00VCThingCompare_BestForTargeting2@@@Z	007fa7b0	007fa980	respell_batch C_ONE_02: every binder of this spelling is respelt (007fa980)
+delete	?__unguarded_linear_insert@std@@YIXPAPAVCThing@@PAV2@VCThingCompare_BestForTargeting2@@@Z	007fa0e0	007fa290	respell_batch C_ONE_02: every binder of this spelling is respelt (007fa290)
+delete	?__unguarded_linear_insert@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@V2@P6I_N11@Z@Z	009265c0	009267a0	respell_batch C_ONE_02: every binder of this spelling is respelt (009267a0)
+delete	?clear@list_T_0072d510@std@@QAEXXZ	0072d4d0	0072d510	respell_batch C_ONE_02: every binder of this spelling is respelt (0072d510)
+delete	?clear@list_T_0072d910@std@@QAEXXZ	0072d4d0	0072d910	respell_batch C_ONE_02: every binder of this spelling is respelt (0072d910)
+delete	?clear@list_T_007c4f20@std@@QAEXXZ	007c4e80	007c4f20	respell_batch C_ONE_02: every binder of this spelling is respelt (007c4f20)
+delete	?clear@list_T_007c5010@std@@QAEXXZ	007c4e80	007c5010	respell_batch C_ONE_02: every binder of this spelling is respelt (007c5010)
+delete	?dv_h2_00859a20@@YIXPAX@Z	00859a20	008c52b0	respell_batch C_ONE_02: every binder of this spelling is respelt (008c52b0)
+delete	?erase@?$vector@VCTextTag@NGameText@@@std@@QAEPAVCTextTag@NGameText@@PAV34@0@Z	009cacd0	009cb7d0	respell_batch C_ONE_02: every binder of this spelling is respelt (009cb7d0)
+delete	?erase@CKeySet@CScreenEffectPriorityStack@NScreenEffect@@QAEKABQAUCStackEntry@23@@Z	00884710	00881820	respell_batch C_ONE_02: every binder of this spelling is respelt (00881820,00881860)
+delete	?erase_range@ListImpl@@QAEXHPAPAUListNode@@@Z	0098d870	0098b280	respell_batch C_ONE_02: every binder of this spelling is respelt (0098b280)
+delete	?find_if_entries@@YIPAUCEntry@@PAU1@0UCIsDriverEntry@@ABUrandom_access_iterator_tag@@@Z	00870530	00870980	respell_batch C_ONE_02: every binder of this spelling is respelt (00870980)
+delete	?pop_front@?$list@UCSubTitle@@@std@@QAEXXZ	009be100	009bd910	respell_batch C_ONE_02: every binder of this spelling is respelt (009bd910)
+delete	?push_back@SEntryVector@@QAEXABUSEntry@@@Z	0086e880	0086bde0	respell_batch C_ONE_02: every binder of this spelling is respelt (0086bde0)
+delete	?remove_if@CMarkerList_0082c6e0@@QAEXUCIsMarkerBoundToThing@@@Z	0082c6e0	0082b750	respell_batch C_ONE_02: every binder of this spelling is respelt (0082b750)
+delete	?remove_if@CModeList@@QAEXUCIsType@CModeBase@@@Z	0073e790	0073aba0	respell_batch C_ONE_02: every binder of this spelling is respelt (0073aba0)
+delete	?resize@?$vector@U?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@std@@@std@@QAEXIABU?$pair@KVCTextureMorph@CRandomAppearanceMorph@@@2@@Z	0086d900	0086deb0	respell_batch C_ONE_02: every binder of this spelling is respelt (0086deb0)
+delete	?resize@CEntryVector@@QAEXK@Z	0081df50	0081ae50	respell_batch C_ONE_02: every binder of this spelling is respelt (0081ae50)
+delete	?resize@CVertexShaderConstantLayoutVectorView@@QAEXIABQAVCVertexShaderConstantLayout@@@Z	0098d870	0098b230	respell_batch C_ONE_02: every binder of this spelling is respelt (0098b230)
+delete	@Act_940bd0_A@0	008fcfa0	00940bd0	respell_batch C_ONE_02: every binder of this spelling is respelt (00940bd0)
+add	?SetStillCheckingForReorientationAngle@CThingBodyReorienter@@QAEX_N@Z	00863260	006622d0	respell_batch C_ONE_02: the PDB spelling, bound by 006622d0
+add	?DeleteDisplacementEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEXPAXM@Z	00881860	006b8390	respell_batch C_ONE_02: the PDB spelling, bound by 006b8390
+add	?RadialBlurFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABUCRadialBlurParams@CEnvironmentSpellEffectInterface@@@Z	006b84e0	006b84e0	respell_batch C_ONE_02: the PDB spelling, bound by 006b84e0
+add	?InsertRadialBlurEntry@CScreenEffectPriorityStack@NScreenEffect@@QAEPAXMABUCRadialBlurParams@CEnvironmentSpellEffectInterface@@ABUCRadialBlurPositionParams@4@W4ScreenEffectPriority@2@@Z	00881690	006b84e0	respell_batch C_ONE_02: the PDB spelling, bound by 006b84e0
+add	??$__push_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z	006be9d0	006be9d0	respell_batch C_ONE_02: the PDB spelling, bound by 006be9d0
+add	?erase@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEPAVCEngineTextureMorph@@PAV3@0@Z	006cb2d0	006ca8b0	respell_batch C_ONE_02: the PDB spelling, bound by 006ca8b0
+add	??$__insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fcb30	006fcb30	respell_batch C_ONE_02: the PDB spelling, bound by 006fcb30
+add	??$__linear_insert@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0U10@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fc3e0	006fcb30	respell_batch C_ONE_02: the PDB spelling, bound by 006fcb30
+add	??$__final_insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fce50	006fce50	respell_batch C_ONE_02: the PDB spelling, bound by 006fce50
+add	??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@00V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	006fbd10	006fce50	respell_batch C_ONE_02: the PDB spelling, bound by 006fce50
+add	??$remove_if@VCIsType@CModeBase@CTCCreatureModeManager@@@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEXVCIsType@CModeBase@CTCCreatureModeManager@@@Z	0073e790	0073aba0	respell_batch C_ONE_02: the PDB spelling, bound by 0073aba0
+add	?erase@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@PAV3@@Z	0075f4e0	0075f4e0	respell_batch C_ONE_02: the PDB spelling, bound by 0075f4e0
+add	?StopCombatAugEffect@CTCObjectAugmentations@@QAEXXZ	00765d40	00765d40	respell_batch C_ONE_02: the PDB spelling, bound by 00765d40
+add	??$GetDef@VCOpinionSourceDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCOpinionSourceDef@@@@@Z	007719c0	007713c0	respell_batch C_ONE_02: the PDB spelling, bound by 007713c0
+add	??1CCreatureAction_HeroLoadRangedWeapon@@UAE@XZ	0078ab20	0078a2c0	respell_batch C_ONE_02: the PDB spelling, bound by 0078a2c0
+add	?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@JPAVCThing@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@3@MMM_N@Z	007a0d90	007a16f0	respell_batch C_ONE_02: the PDB spelling, bound by 007a16f0
+add	?_M_initialize_map@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI@Z	007b4420	007b2db0	respell_batch C_ONE_02: the PDB spelling, bound by 007b2db0
+add	?Smash@CTCSmashableBase@@MAEXXZ	007eed20	007eeb20	respell_batch C_ONE_02: the PDB spelling, bound by 007eeb20
+add	?GetBuildupTime@CEventHitBase@NEntityEvents@@QBEMXZ	00810f30	00810f30	respell_batch C_ONE_02: the PDB spelling, bound by 00810f30
+add	?LowerBound@?$CVectorMap@KVCEntry@CSkeletalMorphs@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@@QBEPBU?$pair@KVCEntry@CSkeletalMorphs@@@std@@ABK@Z	00819f70	0081ae50	respell_batch C_ONE_02: the PDB spelling, bound by 0081ae50
+add	?resize@?$vector@VCEntry@CSkeletalMorphs@@V?$allocator@VCEntry@CSkeletalMorphs@@@std@@@std@@QAEXI@Z	0081df50	0081ae50	respell_batch C_ONE_02: the PDB spelling, bound by 0081ae50
+add	??$sort_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@@Z	0081c7d0	0081d580	respell_batch C_ONE_02: the PDB spelling, bound by 0081d580
+add	??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	00828160	00828160	respell_batch C_ONE_02: the PDB spelling, bound by 00828160
+add	??$remove_if@VCIsMarkerAutoMarker@CMiniMapDisplay@@@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAEXVCIsMarkerAutoMarker@CMiniMapDisplay@@@Z	0082c6e0	0082b750	respell_batch C_ONE_02: the PDB spelling, bound by 0082b750
+add	??$__push_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@HU12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YIXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@HHU10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	0086a7f0	0086a7f0	respell_batch C_ONE_02: the PDB spelling, bound by 0086a7f0
+add	??$__find_if@PBVCEntry@CThingComponentSet@@VCPred_EntryIsDriver@@@std@@YIPBVCEntry@CThingComponentSet@@PBV12@0VCPred_EntryIsDriver@@ABUrandom_access_iterator_tag@0@@Z	00870530	00870980	respell_batch C_ONE_02: the PDB spelling, bound by 00870980
+add	??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@00P6I_NV1@1@Z@Z	009267a0	009267a0	respell_batch C_ONE_02: the PDB spelling, bound by 009267a0
+add	??$__insertion_sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z	009278c0	00927b60	respell_batch C_ONE_02: the PDB spelling, bound by 00927b60
+add	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@@Z	00939c60	00939d00	respell_batch C_ONE_02: the PDB spelling, bound by 00939d00
+add	??$FindMostRecentMessage@V?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_MessageIDGreaterThan@@@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_MessageIDGreaterThan@@@@@Z	00939cb0	00939d70	respell_batch C_ONE_02: the PDB spelling, bound by 00939d70
+add	?SetVSMatrixConstantTransposed@CShaderRenderManager@@AAEXJABVCMatrix3x4@@K@Z	009887b0	009887b0	respell_batch C_ONE_02: the PDB spelling, bound by 009887b0
+add	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z	0098d000	0098d870	respell_batch C_ONE_02: the PDB spelling, bound by 0098d870
+add	?WritePixelFormat@CDataOutputStream@@QAEXABVCPixelFormat@@@Z	00993f60	00993f60	respell_batch C_ONE_02: the PDB spelling, bound by 00993f60
+add	?InstantiateSubDef@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@ABVCCharString@@K@Z	009adae0	009ae150	respell_batch C_ONE_02: the PDB spelling, bound by 009ae150
+add	?pop_front@?$list@UCSubTitle@@V?$allocator@UCSubTitle@@@std@@@std@@QAEXXZ	009be100	009bd910	respell_batch C_ONE_02: the PDB spelling, bound by 009bd910
+add	?ReadFromDataStream@CGroupEntry@NGameText@@QAEXAAVCDataInputStream@@@Z	009c8470	009c8470	respell_batch C_ONE_02: the PDB spelling, bound by 009c8470
+add	?erase@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@PAV34@0@Z	009cacd0	009cb7d0	respell_batch C_ONE_02: the PDB spelling, bound by 009cb7d0
+add	?ReadData@CBankFile@@IBEXKPAXK@Z	009cbf60	009cbf60	respell_batch C_ONE_02: the PDB spelling, bound by 009cbf60
+add	??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@IABV?$allocator@VCScriptThing@@@1@@Z	00dfde90	00dfde30	respell_batch C_ONE_02: the PDB spelling, bound by 00dfde30
+delete	?h1@FableEndCut_007f81c0@@QAIXXZ	007f76e0	007f81c0	C_ONE_02: dead line; the row 0x007F81C0 binds the real name ?Activate@CTCActivationReceptorBase@@UAEXXZ now, and no landed object uses the stand-in (census of all rows)
+delete	?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00efc500	C_ONE_02: dead line; the row 0x00EFC500 binds the real name ??1CScriptGameResourceObjectMovieBase@@UAE@XZ now, and no landed object uses the stand-in (census of all rows)
+delete	??1CScriptGameResourceObjectScriptedThingBase@@QAE@XZ	007e74d0	00cbf679	C_ONE_02: dead line; the row 0x00CBF679 binds the virtual destructor ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ now, and no landed object uses the non-virtual spelling (census of all rows)

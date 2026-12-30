@@ -1,5 +1,5 @@
 // CShaderRenderManager::SetShadowSpotLightFallloffParameters(matrix,float,float,colour) -- upload spotlight transform, attenuation and colour
-// Leaf: SetShadowSpotLightFallloffParameters
+// Leaf: ?SetShadowSpotLightFallloffParameters@CShaderRenderManager@@QAEXABVCMatrix3x4@@MMABVCRGBFloatColour@@@Z
 // Retail009899B0,164 bytes ending ret16 at00989A51,12 trailing int3 bytes excluded.
 // Reuses canonical neighbouring upload helper00989960; shared layout offsets104/110/11c
 // plus range Offset4 supply registers108/114/120. D3DDevice+1d4 COM slot94 stdcall.
@@ -36,7 +36,7 @@ class CShaderRenderManager { public:
     IDirect3DDevice9*            D3DDevice;                 // +0x1d4
 
     void SetShadowSpotLightFallloffParameters(const CMatrix3x4& transform,float a,float b,const CRGBFloatColour& colour);
-    void SetVSMatrixConstantTransposed(long,const CMatrix3x4&,unsigned long); //009887B0
+    private: void SetVSMatrixConstantTransposed(long, const CMatrix3x4&, unsigned long); public: //009887B0
 
     // inline upload of one vector: the four components arrive by value (right-to-left argument
     // evaluation puts the register expression last, which is what fixes retail's push schedule)
@@ -52,7 +52,7 @@ class CShaderRenderManager { public:
 };
 
 void CShaderRenderManager::SetShadowSpotLightFallloffParameters(const CMatrix3x4& transform,float a,float b,const CRGBFloatColour& colour) {
-    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightFalloffTransform).Offset,transform,3);
+    SetVSMatrixConstantTransposed(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightFalloffTransform).Offset, transform, 3);
     SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightAttenuation).Offset,a,b,0.0f,0.0f);
     SetVertexShaderConstant(ConstantRange(CurrentVSConstantLayout->ShadowedSpotlightColour).Offset,colour.R,colour.G,colour.B,colour.A);
 }

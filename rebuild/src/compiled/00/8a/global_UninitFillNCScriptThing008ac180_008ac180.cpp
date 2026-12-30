@@ -1,5 +1,5 @@
-// _global::UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&) -- STLport __uninitialized_fill_n<CScriptThing*>: copy-construct n script-thing handles (share the implementation, add a reference), return first + n
-// Leaf: ?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z
+// std::__uninitialized_fill_n(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&) -- copy-construct n script-thing handles (share the implementation, bump its count)
+// Leaf: ??$__uninitialized_fill_n@PAVCScriptThing@@IV1@@std@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AC180, length 54 bytes, `ret 8`.
 // Callers: one site, 0x008AD69A in the vector<CScriptThing> insert-range helper 0x008AD5F0.
 // Identity: the catalog label `_Uninit_fill_n<pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>>*, ...>` is
@@ -13,7 +13,7 @@
 //   placement-new null test; /O2 loop-head pad.
 inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
 
-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
+namespace std { struct __false_type { __false_type() { } }; }     // STLport empty tag; passed by const reference (one stack slot)
 
 class CCPPointerInfo { public:
     long m_references;                          // +0 reference count
@@ -46,10 +46,14 @@ public:
 #include "engine/CScriptThingSlots.h"
 };
 
-CScriptThing* __fastcall UninitFillN_CScriptThing_008ac180(CScriptThing* first, unsigned int n, const CScriptThing& x, const __false_type&)
+namespace std {
+template <class ForwardIter, class Size, class T>
+ForwardIter __fastcall __uninitialized_fill_n(ForwardIter first, Size n, const T& x, const __false_type&)
 {
-    CScriptThing* cur = first;
+    ForwardIter cur = first;
     for (; n > 0; --n, ++cur)
-        new (cur) CScriptThing(x);
+        new (cur) T(x);
     return cur;
+}
+template CScriptThing* __fastcall __uninitialized_fill_n(CScriptThing*, unsigned int, const CScriptThing&, const __false_type&);
 }

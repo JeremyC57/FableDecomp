@@ -121,6 +121,9 @@ public:
     virtual bool IsFlourish() const;                     // slot 5, 0x00810EF0
 #endif
     CCountedPointer<CHitParameters> PHitParams;          // +0x08
+#ifdef FABLE_RETAIL_NENTITYEVENTS_CEVENTHITBASE_GETBUILDUPTIME_ONE
+    float GetBuildupTime() const;        // opt-in (row 0x00810F30): both PDBs, 0x00810F30. Declaration only.
+#endif
 };
 } // namespace NEntityEvents
 #endif // FABLE_ENGINE_NENTITYEVENTS_CEVENTHITBASE_H

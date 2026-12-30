@@ -1,0 +1,9 @@
+selection	2	2	same
+size	58	58	same
+value	0	0	same
+bytes	039f4bd0520bb0f45df3c5195b951458b2e1eeea	039f4bd0520bb0f45df3c5195b951458b2e1eeea	same
+relocs	3	3	same
+  reloc	+25	type 20	??1C3DAnimationInterpolator@@UAE@XZ
+  reloc	+2d	type 20	??1CBaseClass@@UAE@XZ
+  reloc	+36	type 20	??1CBaseClass@@UAE@XZ
+IDENTICAL

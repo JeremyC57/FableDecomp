@@ -1,0 +1,7 @@
+??0CTextTag@NGameText@@QAE@XZ
+??1CTextTag@NGameText@@QAE@XZ
+?begin@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@XZ
+?end@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@XZ
+?insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z
+?resize@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXIABVCTextTag@NGameText@@@Z
+?size@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QBEIXZ

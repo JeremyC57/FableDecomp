@@ -1,31 +1,19 @@
-// std::fill(CTextureManagerPoolInfo* first, CTextureManagerPoolInfo* last, const CTextureManagerPoolInfo& val) -- STLport fill of a range of 20-byte texture-pool descriptors with copies of val
-// Leaf: ??$fill@
+// std::fill(CTextureMorphEntry* first, CTextureMorphEntry* last, const CTextureMorphEntry& val) -- STLport fill of a range of 20-byte entries with copies of val
+// Leaf: ??$fill@PAVCTextureMorphEntry@@V1@@std@@YIXPAVCTextureMorphEntry@@0ABV1@@Z
 // Retail: Fable.exe @ 0x00819320, 64 bytes, `ret 4`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx,
 // the value reference on the stack.
 // Callers: 0x0081D16A and 0x0081D1C7, the vector fill-insert 0x0081D0B0 of the 20-byte element.
-// Identity: the catalog label `fill<CTextureManagerPoolInfo*,CTextureManagerPoolInfo>` fits the stride: Ego_r.pdb
-// CTextureManagerPoolInfo is 20 bytes (ulong Width, ulong Height, CPixelFormat PixelFormat, bool UseMipmaps, ulong
-// Count); a byte-identical fill of any 20-byte POD would carry the same bytes, so the type is plausible, not proven.
-// Shape: STLport `fill` -- `for (; first != last; ++first) *first = val;` -- the implicit trivial assignment is a
-// five-dword block copy through esi/edi (the bool slot copied as a whole dword with its padding).
-class CPixelFormat {
-public:
-    long FormatIndex;                             // +0x0
-};
-class CTextureManagerPoolInfo {
-public:
-    unsigned long Width;                          // +0x00
-    unsigned long Height;                         // +0x04
-    CPixelFormat  PixelFormat;                    // +0x08
-    bool          UseMipmaps;                     // +0x0C
-    unsigned long Count;                          // +0x10
-};
-namespace std {
-template <class ForwardIter, class Tp>
-void __fastcall fill(ForwardIter first, ForwardIter last, const Tp& val)
-{
-    for (; first != last; ++first)
-        *first = val;
-}
-template void __fastcall fill(CTextureManagerPoolInfo*, CTextureManagerPoolInfo*, const CTextureManagerPoolInfo&);
-}
+// Identity: the only calls stand in vector<CTextureMorphEntry>::_M_fill_insert 0x0081D0B0; the five dwords are the members of engine/CTCHeroMorph.h (Ego_r.pdb).
+// Shape: STLport `fill` -- `for (; first != last; ++first) *first = val;` -- the implicit assignment is a five-dword block copy through esi/edi.
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+template void __fastcall std::fill(CTextureMorphEntry*, CTextureMorphEntry*, const CTextureMorphEntry&);

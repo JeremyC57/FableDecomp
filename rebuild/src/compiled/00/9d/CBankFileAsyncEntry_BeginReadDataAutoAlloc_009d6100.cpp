@@ -49,15 +49,17 @@ public:
     unsigned char _body[0x48];
     private: CBankFileAsyncData(unsigned long length, unsigned long skipBytes, CMovableResourceMemoryPool* pool, CBankFileAsync& bank); friend class CBankFileAsyncEntry; public:   // 0x009D5DF0
 };
-class CBankFileAsync {
+// GetAlignment and Align are CBankFile's (Ego_r.pdb + FableWin.pdb), inherited by the async bank: the calls name their homes.
+#define FABLE_RETAIL_CBANKFILE_ALIGN
+#define FABLE_RETAIL_CBANKFILE_READDATA_DECL
+#include "engine/CBankFile.h"
+class CBankFileAsync : public CBankFile {
 public:
-    unsigned char _pad[0x118];
+    unsigned char _pad110[8];                      // +0x110 ThreadedFile
     CCountedPointer<CMovableResourceMemoryPool> LoadingMemoryPool;   // +0x118
     unsigned char _pad120[0x28];                   // +0x120 .. +0x147
     bool NonCached;                                // +0x148
     bool DisableAsync;                             // +0x149
-    unsigned long GetAlignment() const;            // 0x009CBB80 (CBankFile)
-    unsigned long Align(unsigned long size) const; // 0x009CBB90 (CBankFile)
 };
 
 class CBankFileAsyncEntry {

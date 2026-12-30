@@ -1,0 +1,6 @@
+# leaf ?SetupVertexShaderResource@CEngineResourceManager@@AAEXW4EShaderBankNo@@ABVCCharString@@PBU_D3DVERTEXELEMENT9@@W4EVertexType@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShaderResource@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCShaderResource@@@@QAEXPAVCShaderResource@@PAVCCPPointerInfo@@@Z
+EQ	EQ	009de7c0	b	pickany	72	72	n	n	??4?$CCountedPointer@VCShaderResource@@@@QAEAAV0@ABV0@@Z

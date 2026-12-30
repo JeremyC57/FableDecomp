@@ -1,19 +1,26 @@
-// std::list<T_0072d910>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0072D4D0) then free the sentinel node
-// Leaf: ??1list_T_0072d910@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/72/CActiveFile_OnReadFinished_0072d910.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0072D4D0) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
+// std::list_T_0072d910::~list_T_0072d910() -- STLport list destructor: clear the nodes (_List_base<CTCSpecialAbilities::CUndeadFollower>::clear @ 0x0072D4D0) then free the sentinel node
+// Leaf: ??1list_T_0072d910@std@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0072D910, 25 bytes.
-
+// The class of the destructor is not identified; its name is descriptive.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+#define FABLE_RETAIL_CTCSPECIALABILITIES_CUNDEADFOLLOWER_ONE
+#include "fable_string.h"
+#include "engine/CTCSpecialAbilities.h"
 extern "C" void __cdecl free(void*);
+
 namespace std {
 struct list_T_0072d910 {
     void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x0072D4D0 (_List_base::clear, out of line)
     ~list_T_0072d910();
 };
 }
+
 std::list_T_0072d910::~list_T_0072d910()
 {
-    clear();
+    reinterpret_cast<std::_List_base<CTCSpecialAbilities::CUndeadFollower, std::allocator<CTCSpecialAbilities::CUndeadFollower> >*>(this)->clear();   // 0x0072D4D0
     if (_M_node)
         free(_M_node);
 }

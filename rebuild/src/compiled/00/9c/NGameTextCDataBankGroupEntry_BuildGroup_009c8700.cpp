@@ -78,7 +78,7 @@ class CGroupEntry : public CResource { public:
     void* Entries[3];                                // +0x1c retail CArray<long> (12 bytes)
     CCountedPointer<CBankFileAsyncData> PFileData;   // +0x28
     void* Owner;                                     // +0x30
-    void ReadFromDataStream(CMemoryDataInputStream* stream);   // 0x009C8470
+    void ReadFromDataStream(CDataInputStream& stream);   // 0x009C8470
 };
 }
 
@@ -97,7 +97,7 @@ void NGameText::CDataBankGroupEntry::BuildGroup() const
         if (!PGroup->PFileData->IsFinished())
             PGroup->PFileData->WaitUntilFinished();
         CMemoryDataInputStream stream(PGroup->PFileData->GetData(), PGroup->PFileData->GetDataSize());
-        PGroup->ReadFromDataStream(&stream);
+        PGroup->ReadFromDataStream(stream);
         PGroup->PFileData.Clear();
     }
 }

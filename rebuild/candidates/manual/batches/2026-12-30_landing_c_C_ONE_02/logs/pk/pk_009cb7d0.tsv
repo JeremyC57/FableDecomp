@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CTextTag@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CTextTag@NGameText@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEPAVCTextTag@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?insert@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXPAVCTextTag@NGameText@@IABV34@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?resize@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXIABVCTextTag@NGameText@@@Z

@@ -1,0 +1,5 @@
+# leaf ??0CRetailVector_CScriptThing_Retail_00dfde30@@QAE@ABU0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@CRetailVector_CScriptThing_Retail_00dfde30@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@CRetailVector_CScriptThing_Retail_00dfde30@@QBE?AUCRetailAllocator@@XZ
+NOADDR	NOADDR	-	-	static	40	-	n	n	?UninitializedCopy_CScriptThing_Retail@@YAPAUCScriptThing_Retail@@PBU1@0PAU1@@Z

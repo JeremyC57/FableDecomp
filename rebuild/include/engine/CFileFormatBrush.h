@@ -75,6 +75,9 @@ class CFileFormatBrushHeader:public CBaseSerialise<CFileFormatBrushHeader,1>{pub
 class CFileFormatBrush:public CReplaceSerialise<CFileFormatBrush,COldFileFormatBrush>{public:
  C2DBoxI GameArea;char ScriptName[32];float CreationTimeSeconds;long CreationPattern;
  long NumberOfThingsToMove,NumberOfThingsToDelete,NumberOfThingsToAdd;
+#ifdef FABLE_RETAIL_CFILEFORMATBRUSH_CONVERTFROMOLD_ONE
+ void ConvertFromOld(const COldFileFormatBrush* old_thing);   // opt-in (row 0x0081E4F0): FableWin.pdb and Ego_d.pdb, 0x0081E4F0. Declaration only.
+#endif
 };
 class CFileFormatBrushCell:public CBaseSerialise<CFileFormatBrushCell,1>{public:float Height;unsigned char Theme[3],ThemeBlend[2];};
 class CFileFormatBrushThingToMove:public CBaseSerialise<CFileFormatBrushThingToMove,1>{public:unsigned __int64 UniqueID;C3DVector Position;C3DAngles FacingAngles;};

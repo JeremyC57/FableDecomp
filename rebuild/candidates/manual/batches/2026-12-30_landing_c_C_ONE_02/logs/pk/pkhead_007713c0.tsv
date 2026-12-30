@@ -1,0 +1,9 @@
+# leaf ?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@M@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefSlot@$$CBVCOpinionSourceDef@@@@QAE@XZ
+NEQ	NEQ	007719c0	a	pickany	51	108	y	y	??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$ReleaseDef@$$CBVCOpinionSourceDef@@@@YAXPBVCOpinionSourceDef@@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4COpinionSet@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefHolder@$$CBVCOpinionSourceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	131	-	n	n	?CopyFromDef@CTCOpinionSource@@QAEXPBVCOpinionSourceDef@@@Z

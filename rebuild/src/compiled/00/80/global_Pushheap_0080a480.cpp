@@ -1,5 +1,5 @@
-// _global::_Push_heap(NPlayerTargeting::CTargetPoint*, long, long, NPlayerTargeting::CTargetPoint, CThingCompare_BestForTargeting2) -- heap sift-up of targeting candidates under the best-for-targeting comparator
-// Leaf: _Push_heap
+// std::__push_heap(NPlayerTargeting::CTargetPoint*, int, int, NPlayerTargeting::CTargetPoint, CThingCompare_BestForTargeting2) -- heap sift-up of targeting candidates under the best-for-targeting comparator
+// Leaf: ??$__push_heap@PAVCTargetPoint@NPlayerTargeting@@HV12@VCThingCompare_BestForTargeting2@@@std@@YIXPAVCTargetPoint@NPlayerTargeting@@HHV12@VCThingCompare_BestForTargeting2@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080A480, 206 bytes, `ret 0x54`.
 // Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the 0x1C-byte target
@@ -73,13 +73,17 @@ class CThingCompare_BestForTargeting2 { public:
     bool operator()(const CTargetPoint& a, const CTargetPoint& b) const;             // 0x008098B0
 };
 
-void __fastcall _Push_heap(CTargetPoint* first, long hole, long top, CTargetPoint value, CThingCompare_BestForTargeting2 comp)
+namespace std {
+template <class Iter, class Distance, class Tp, class Compare>
+void __fastcall __push_heap(Iter first, Distance hole, Distance top, Tp value, Compare comp)
 {
-    long parent = (hole - 1) / 2;
+    Distance parent = (hole - 1) / 2;
     while (hole > top && comp(first[parent], value)) {
         first[hole] = first[parent];
         hole = parent;
         parent = (hole - 1) / 2;
     }
     first[hole] = value;
+}
+template void __fastcall __push_heap<CTargetPoint*, int, CTargetPoint, CThingCompare_BestForTargeting2>(CTargetPoint*, int, int, CTargetPoint, CThingCompare_BestForTargeting2);
 }

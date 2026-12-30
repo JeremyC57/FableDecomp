@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+007ea580.obj : error LNK2005: "class C3DVector __fastcall NTargeting::GetTargetingPositionOnThing(class CWorld const &,class CThing const &,float)" (?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z) already defined in 007ea2f0.obj
+007ea580.obj : error LNK2005: "public: class C3DVector __thiscall CTCTargeted::GetTargetPoint(long,float)const " (?GetTargetPoint@CTCTargeted@@QBE?AVC3DVector@@JM@Z) already defined in 007ea490.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_02\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

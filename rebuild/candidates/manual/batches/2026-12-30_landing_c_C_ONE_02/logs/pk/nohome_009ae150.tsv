@@ -1,0 +1,10 @@
+??0CParentDefPointer@@QAE@PAVCDefClassBase@@@Z
+??0CParentDefPointer@@QAE@XZ
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+??1CParentDefPointer@@QAE@XZ
+??4CParentDefPointer@@QAEAAU0@ABU0@@Z
+??4CParentDefPointer@@QAEAAU0@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+??CCParentDefPointer@@QBEPAVCDefClassBase@@XZ
+?AddRef@CRefCounted@@QAEXXZ
+?GetPParentDefFromGlobalIndex@CDefinitionManager@@QAE?AUCParentDefPointer@@J@Z
+?Release@CDefClassBase@@QAEXXZ

@@ -147,6 +147,9 @@ private:
     void SetLevel(long level);                               // 0x0079F810 (typed), called by the constructor
 public:
     long             WeaponState;                            // +0x0c (CTCSpecialAbilities::EWEAPON_STATE)
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_SETWEAPONSTATE_ONE
+    void SetWeaponState(CTCSpecialAbilities::EWEAPON_STATE state);   // opt-in (row 0x0079F680, with engine/CTCSpecialAbilities.h before): both PDBs. Declaration only.
+#endif
 #else
     unsigned char    WeaponState[0x4];                       // +0x0c EWEAPON_STATE (CTCSpecialAbilities)
 #endif

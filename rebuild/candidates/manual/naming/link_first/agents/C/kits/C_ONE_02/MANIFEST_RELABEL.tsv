@@ -1,0 +1,74 @@
+address	module	name	manifest_name_now	manifest_module_now
+006b8390	CEnvironmentSpellEffectInterpolator	DisplacementMonochromeEffectColourFadeOut	_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	std
+006be9d0	std	__push_heap	_Push_heap	std
+006beaa0	std	__copy_backward	CopyBackward_PairLongMusicEntry_006beaa0	_global
+006bebf0	std	__adjust_heap	_Adjust_heap<std::pair<long,CMusicManager::CRegisteredMusicEntry>*,int,std::pair<long,class_CMusicManager::CRegisteredMusicEntry>,CKeyPairCompareLess<long,CMusicManager::_Adjust_heap<std::pair<long,CMusicManager::CRegisteredMusicEntry>*,int,std::pair<long,class_CMusicManager::CRegisteredMusicEntry>,CKeyPairCompareLess<long,CMusicManager::CRegisteredMusicEntry>_>	_global
+006ca8b0	CEngineTextureMorphSet	ClearAll	CComponent_	SetStaticCast_NUISystem
+006e8790	CDefendingCombatantInfo::CCombatRing	GetAttackerProng	GetAttackerProng	CCombatRing
+006f2110	std::_Rb_tree<CCharString, std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>	_M_insert	_M_insert	std::_Rb_tree<CCharString, std::pair<CCharString const, CUnprovenMapped_006f2110>, std::_Select1st<std::pair<CCharString const, CUnprovenMapped_006f2110>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CUnprovenMapped_006f2110>>>
+006fce50	std	__final_insertion_sort	FinalInsertionSort_SElement12_006fce50	_global
+006fd380	std	sort	Sort_SElement12_006fd380	_global
+0075f4e0	std::vector<C3DVector, std::allocator<C3DVector>>	erase	erase	std::vector<C3DVector>
+00765d40	CTCObjectAugmentations	StopCombatAugEffect	SetMemberConst_00765d40	_global
+00769e20	std	__push_heap	_Push_heap	std
+007719c0	CDefinitionManager	GetDef	GetDef<COpinionSourceDef>	CDefinitionManager
+00777080	std	random_shuffle	Vector_RandomShuffle	_global
+007770c0	std	__uninitialized_copy	UninitCopy_KeyCameraRecord36_007770c0	_global
+00786e40	std	__uninitialized_copy	UninitCopy_NamedRecord12_00786e40	_global
+00787120	std	_Destroy	ForEachElem0xc__CCharString_00787120	_global
+00787c23	CTCTrapBase	IsClosed	CanRelocateData	C3DAnimation2
+0078ab20	CCreatureAction_HeroLoadRangedWeapon	~CCreatureAction_HeroLoadRangedWeapon	~CAggregate_0078ab20	_unattributed
+0078bec0	CTCBerserk	IncreaseBerserkDamageToMeMultiplier	IncreaseBerserkDamageToMeMultiplier	_global
+0078e4a0	CTCDivineWrath::PerCreatureInfo	PerCreatureInfo	SIcicleRecord_0078e4a0	SIcicleRecord_0078e4a0
+0079f680	CTCWillLightning	SetWeaponState	SetMember_dword0xc_0079f680	_global
+007adb50	std::_Rb_tree<CCharString, std::pair<CCharString const, bool>, std::_Select1st<std::pair<CCharString const, bool>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool>>>	~_Rb_tree	~CRetailTree_erase007acc50	CRetailTree_erase007acc50
+007b3b80	_global	GFSerialiseVectorBinaryOut	GFSerialiseVectorBinaryOut<CCrimeWaitingForBribe>	_global
+007b4b00	std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>	clear	clear	std::deque<CCrimeWaitingForBribe>
+007c4e80	std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase>>>	clear	clear_CRetailList_007c4e80	_unattributed
+007c5440	CTCGhostSword	SetAICast	SetMember_dword0x3c_007c5440	_global
+007c7720	CDefinitionManager	GetDef	GetDef_007c7720	CDefinitionManager
+007cca80	CTCMultiStrike	GetPerHitDamageMultiplier	GetDamageMultiplier	CTCDivineWrath
+007d78a0	std::vector<CCard *, std::allocator<CCard *>>	insert	insert	std::vector<CCard*>
+007ea280	CTCTargeted	IsTargetable	IsActiveThreadTerminating	CScriptBase
+0080a480	std	__push_heap	_Push_heap	_global
+00810f30	NEntityEvents::CEventHitBase	GetBuildupTime	GetFloatThrough_0x08_0x2c_00810f30	_unattributed
+00810f90	NEntityEvents::CIsHitEventHasHitByThing	operator()	operator	CIsHitEventHasHitByThing
+00812840	std::pair<unsigned __int64 const, CGroupMemberData>	pair	SGroupMemberPair_00812840	SGroupMemberPair_00812840
+00819db0	CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry>>	UpperBound	UpperBound_CVectorMap_00819db0	_unattributed
+0081c4f0	std	__insertion_sort	InsertionSort_KeyPayload9_0081c4f0	SGI
+00828160	std	__push_heap	CCountedPointer_Dtor_00828160	_global
+00828dc0	std	__adjust_heap	_Adjust_heap<FableHeap_00828dc0::pair<int, FableHeap_00828dc0::CCountedPointer<FableHeap_00828dc0::CNavConnectorNode>>, FableHeap_00828dc0::CKeyPairCompareLess>	FableHeap_00828dc0
+0082dd90	CThingBuilding	IsLockable	HasOccupants	CThingBuilding
+0082de20	CThingBuilding	IsLocked	HasBusyOccupants	CThingBuilding
+008300f0	CThingAICreature	GetWaveWithInformation	CanCollideWithLandscape	CTCPhysicsStandard
+0083b120	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>>	find	find	std::_Rb_tree<CUnprovenKey_0083b120,CUnprovenValue_0083b120,CUnprovenKeyOfValue_0083b120,std::less<CUnprovenKey_0083b120>,std::allocator<CUnprovenValue_0083b120> >
+00863030	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>	UpperBound	CVectorMap<unsigned_long::UpperBound	_global
+00863260	CThingBodyReorienter	SetStillCheckingForReorientationAngle	SetMember_byte0x8_00863260	_global
+0086a7f0	std	__push_heap	_Push_heap	std
+0086b070	std	__adjust_heap	_Adjust_heap	_global
+0086c950	std	sort_heap	_Sort_heap	std
+0086f100	std	__push_heap	_Push_heap	std
+008709f0	CSmallVector<CThingComponentSet::CEntry, 8>	erase	erase	CSmallVector<CThingComponentSet::CEntry,8>
+00877160	NCameraModes::CTools	CTools	CGameflowAssistanceScript	CGameflowAssistanceScript
+00885ed0	std	__copy	Copy_SElement12_00885ed0	_global
+00886400	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry	TransitionToDefaultTheme	TransitionToDefaultTheme	CEnvironmentThemePriorityStackEntry
+0088c7c0	std	__push_heap	_Push_heap	_global
+008ac180	std	__uninitialized_fill_n	UninitFillN_CScriptThing_008ac180	_global
+008ac5a0	std::vector<CScriptThing, std::allocator<CScriptThing>>	vector	CIndexBuffer	CIndexBuffer
+008aca50	std::vector<CScriptThing, std::allocator<CScriptThing>>	_M_clear	~CRetailVector_poly0xc	CRetailVector_poly0xc
+008e7e10	NCreatureMode::CModeBriarRoseConcentrate	IsAllowedToHitBriarRose	HasEnoughIcons	CIconText
+008fa7e0	NCameraModes::CPhysicsForceModelBase	DoVelocityDamping	GetVelocity	CPhysicsForceModelBase
+00916ef0	std::vector<CCharString const *, std::allocator<CCharString const *>>	push_back	PushBack_dword_00916ef0	_global
+00927b60	std	sort	Sort_SElement8_00927b60	_global
+00963810	CAIStateGroup_VersusScorpionKing	FindChargeEvent	operator	CIsImposterHit
+00984b40	CAIStateGroup_OpinionReactionRoot	CommentToSelfIsRunnable	IsOverrideableByActionOfSamePriority	CCombatAction_GenericStrikeResponseBase
+0098d870	std::vector<CVertexShaderConstantLayout const *, std::allocator<CVertexShaderConstantLayout const *>>	resize	Resize_CRetailVector_0098d870	_global
+00991e10	CCountedPointer<CLipSyncDataBank>	DeleteData	sub_00991e10	_global
+009b1ff0	CVectorMap<unsigned long, unsigned long, CKeyPairCompareLess<unsigned long, unsigned long>>	UpperBound	CVectorMap<unsigned_long::UpperBound	_global
+009b5160	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CDefPointer<CDefClassBase>>, std::_Select1st<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>>	_M_insert	_M_insert	std::_Rb_tree<unsigned long, pair<const unsigned long, CIVCountedPointer<T> >, _Select1st<...>, less<unsigned long> >
+009b77b0	std	__push_heap	_Push_heap	std
+009c8470	NGameText::CGroupEntry	ReadFromDataStream	ReadFromDataStream	_global
+009cb7d0	std::vector<NGameText::CTextTag, std::allocator<NGameText::CTextTag>>	resize	resize	std::vector<NGameText::CTextTag>
+009cbf60	CBankFile	ReadData	OpenMapDialog	CMapsAndRegionsDialog
+009fd1e0	CGraphicDataBank::CGraphicHeader	Save	Save	CGraphicHeader
+00dfde30	std::vector<CScriptThing, std::allocator<CScriptThing>>	vector	CRetailVector_CScriptThing_Retail_00dfde30	CRetailVector_CScriptThing_Retail_00dfde30

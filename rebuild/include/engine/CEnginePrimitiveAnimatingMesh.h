@@ -22,7 +22,9 @@ public:
         const C3DPositionInterpolator& pos, const C3DOrientationInterpolator& orientation, float size, bool lit, unsigned char alpha,
         CRGBColour tint, float fade, EEngineInterpolationSet interpolation_set, const CEnginePrimitiveThemeChannelDesc& theme,
         bool bullet_time_affects_cloth);                    // 0x007088F0
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEANIMATINGMESH_IMPLICIT_DTOR_ONE   // opt-in (row 0x00708A30): the PDBs mark it compiler-generated
     ~CEnginePrimitiveAnimatingMesh();                       // 0x00708A30
+#endif
     unsigned long MeshIndex;                                // +0x0C
     float Size;                                             // +0x10
     float FadeStart;                                        // +0x14

@@ -1,5 +1,5 @@
 // std::vector::resize(unsigned int new_size) -- STLport one-argument resize of a text entry's tag vector: resize(n, CTextTag()) with the default tag destroyed on both exits
-// Leaf: ?resize@?$vector@VCTextTag@NGameText@@@std@@QAEXI@Z
+// Leaf: ?resize@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009CB7D0, 108 bytes (+ int3 padding), `__fastcall` (this -> esi), `ret 4`.
 // Identity: Ego_r.pdb `?resize@?$vector@VCTextTag@NGameText@@...@@QAEXI@Z` (NGameText::CTextEntry::Tags is
 //   CArray<NGameText::CTextTag>); the one caller 0x009C8EDD is CTextEntry::ReadFromDataStream 0x009C8DE0. The 8-byte
@@ -27,7 +27,8 @@ public:
 }
 
 namespace std {
-template <class _Tp>
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> >
 class vector {
 public:
     _Tp* _M_start;                                      // +0x00

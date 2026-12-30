@@ -1,0 +1,7 @@
+??$GFFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@YI?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatorAlive@@@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatorAlive@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@W4EMessageEventType@@@Z
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetMessageEventManager@CWorld@@QBEABVCMessageEventManager@@XZ
+?GetUniqueID@CThing@@QBE_KXZ

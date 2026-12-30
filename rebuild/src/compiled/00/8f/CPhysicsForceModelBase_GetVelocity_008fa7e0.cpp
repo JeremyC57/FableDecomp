@@ -1,5 +1,6 @@
-// CPhysicsForceModelBase::GetVelocity() const -- returns a copy of the linked physics state's Velocity (C3DVector by hidden pointer)
-// Leaf: GetVelocity
+// Leaf: ?DoVelocityDamping@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+// CPhysicsForceModelBase::DoVelocityDamping() -- returns a copy of the linked physics state's Velocity (C3DVector by hidden pointer)
+// Naming (R1, 2026-12-24): the self was ?GetVelocity@CPhysicsForceModelBase@@QBE?AVC3DVector@@XZ.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008FA7E0, 30 bytes (+2 int3 padding). No callees.
 //
@@ -22,13 +23,14 @@ struct CPhysicsState {
     const C3DVector& GetVelocity() const { return Velocity; }
 };
 
-struct CPhysicsForceModelBase {
-    virtual void Slot00();
+namespace NCameraModes {
+class CPhysicsForceModelBase { public:
+    virtual C3DVector DoVelocityDamping();
     CPhysicsState* LinkedState;            // +0x04
-    C3DVector GetVelocity() const;
 };
 
-C3DVector CPhysicsForceModelBase::GetVelocity() const
+C3DVector CPhysicsForceModelBase::DoVelocityDamping()
 {
     return LinkedState->GetVelocity();
+}
 }

@@ -1,0 +1,5 @@
+# leaf ??RCIsHitEventHasHitByThing@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPThingHitting@CHitParameters@@QBEPAVCThing@@XZ

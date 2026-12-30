@@ -1,5 +1,5 @@
-// std::deque<CCrimeWaitingForBribe>::clear() -- STLport deque clear for 8-byte POD bribe records: free every interior node buffer, free the finish buffer when the deque spans more than one node, then collapse the finish iterator onto the start
-// Leaf: ?clear@?$deque@
+// public: void __thiscall std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>::clear(void)
+// Leaf: ?clear@?$deque@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B4B00, 94 bytes, thiscall, plain `ret`.
 // Callees: free 0x00BFEA14 (STLport allocator deallocate: null-tested).
 // Identity: Ego_r.pdb CTCGuard::PendingCrimes (+0x14) is a deque<CCrimeWaitingForBribe>; the only caller (0x007B2FBE, in
@@ -11,6 +11,7 @@
 //   the start and finish nodes differ the two partial ranges are destroyed and the finish buffer freed, else the single
 //   range is destroyed (all no-ops for a POD), and `_M_finish = _M_start` (a four-word iterator copy through `lea`).
 //   Retail STLport deque layout: _M_start {cur, first, last, node} +0, _M_finish +0x10, _M_map +0x20, _M_map_size +0x24.
+// Name: as in the PDB name sets; the class is the one of the shared header.
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 
 class CCrimeWaitingForBribe {                               // 8 bytes, POD
@@ -36,7 +37,7 @@ template <class T> struct _Deque_iterator {
     T** _M_node;                                            // +0x0c
 };
 
-template <class T> class deque {
+template <class T, class A1 = allocator<T > > class deque {
 public:
     _Deque_iterator<T> _M_start;                            // +0x00
     _Deque_iterator<T> _M_finish;                           // +0x10
@@ -47,7 +48,7 @@ public:
     void clear();
 };
 
-template <class T> void deque<T>::clear()
+template <class T, class A1> void deque<T, A1>::clear()
 {
     for (T** __node = this->_M_start._M_node + 1; __node < this->_M_finish._M_node; ++__node) {
         _Destroy(*__node, *__node + buffer_size());

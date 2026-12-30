@@ -1,33 +1,14 @@
-// Reconstruction of CShaderRenderManager::UnregisterVertexShaderConstantLayouts @ 0x0098b280
-// Resets an intrusive std::list-like member: count = -1, erase node range via helper,
-// then splice the embedded sentinel node (self+0x18) as the list's terminator.
+// CShaderRenderManager::UnregisterVertexShaderConstantLayouts() -- keep only the null layout, and make it the current one
+// Leaf: ?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0098B280.
+// Callees: std::vector<const CVertexShaderConstantLayout*>::resize @ 0x0098D870.
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#include "engine/CShaderRenderManager.h"
 
-struct ListNode {
-    ListNode* next;   // +0
-    ListNode* prev;   // +4
-};
-
-struct ListImpl {
-    ListNode* head;   // +0  ([edi] -> first node / _Myhead)
-    // __fastcall erase helper at 0x98d870: ecx=this, stack args (one, local)
-    void erase_range(int one, ListNode** local);
-};
-
-struct Self {
-    char pad0[4];        // +0
-    ListNode* tail;      // +4   ([esi+4])
-    int        count;    // +8   ([esi+8] = -1)
-    char pad_c[4];       // +0xc placeholder (ListImpl occupies +0xc)
-    char sentinel[16];   // +0x18 embedded sentinel node
-};
-
-void __fastcall UnregisterVertexShaderConstantLayouts(Self* manager)
+void CShaderRenderManager::UnregisterVertexShaderConstantLayouts()
 {
-    ListImpl* impl = (ListImpl*)((char*)manager + 0xc);
-    manager->count = -1;
-    ListNode* local = 0;
-    impl->erase_range(1, &local);
-    ListNode* sentinel = (ListNode*)((char*)manager + 0x18);
-    impl->head->next = sentinel;
-    manager->tail = sentinel;
+    CurrentVSConstantLayoutIndex = -1;
+    VertexShaderConstantLayouts.resize(1, 0);
+    VertexShaderConstantLayouts[0] = &NullConstantLayout;
+    CurrentVSConstantLayout = &NullConstantLayout;
 }

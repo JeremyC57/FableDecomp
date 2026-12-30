@@ -1,5 +1,5 @@
 // CUserProfileManager::CaptureBackBufferForUIBackground() -- when the UI background capture is enabled, render one 3D-only frame twice from the last interpolation info and copy the back buffer into PBackBufferTexture (0 otherwise)
-// Leaf: CaptureBackBufferForUIBackground
+// Leaf: ?CaptureBackBufferForUIBackground@CUserProfileManager@@QAEXXZ
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -44,7 +44,7 @@ private: public:
     CInterpolationInfo LastInterpolationInfo;               // +0x70
 };
 class CDisplayManager { public:
-    CTexture* CopyBackBufferToTexture();                    // 0x009BF5E0
+    CTexture& CopyBackBufferToTexture();                    // 0x009BF5E0 ?CopyBackBufferToTexture@CDisplayManager@@QAEAAVCTexture@@XZ (Ego_r + FableWin)
 };
 extern bool                g_bCaptureUIBackground;         // 0x013750A7
 extern CDisplayManager* GPDisplayManager;              // 0x013B8390
@@ -65,7 +65,7 @@ void CUserProfileManager::CaptureBackBufferForUIBackground()
         CMainGameComponent::Get()->PDisplayEngine->Render(&info, false, false);
         CMainGameComponent::Get()->PDisplayEngine->Engine3D->Enable3DSceneRendering(false);
         CMainGameComponent::Get()->PDisplayEngine->Engine3D->Enable2DSceneRendering(true);
-        PBackBufferTexture = GPDisplayManager->CopyBackBufferToTexture();
+        PBackBufferTexture = &GPDisplayManager->CopyBackBufferToTexture();
     }
     else
         PBackBufferTexture = 0;

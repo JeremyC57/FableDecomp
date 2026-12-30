@@ -13,28 +13,21 @@
 // Layout: CTCDExplosion (Ego_r.pdb) to +0x3c; Emitters is a 12-byte STLport vector in retail (PDB 16), so
 // ExplosionEvolutionTimer/CurrentExplosionRing sit at +0x4c/+0x50. CExplosionDef offsets are the PDB's. Local model (no
 // engine header for CTCDExplosion).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CEXPLOSIONDEF_MEMBERS
+#define FABLE_RETAIL_DYNAMIC_EXPLOSION_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
-
-template <class T> class CDefPointer { public:
-    T* Object;
-    T* operator->() const { return Object; }
-};
-
-class CExplosionDef { public:
-    unsigned char _pad00[0x28];
-    float Damage;                           // +0x28
-    float ExplosionRadius;                  // +0x2c
-    long FireDamage;                        // +0x30
-    float ExplosionLifeTime;                // +0x34
-};
-
-struct CThingDef {
-    bool GetSubDef(CDefPointer<CExplosionDef>* out) const;   // GetSubDef<CExplosionDef> @ 0x00751190
-};
+#include "engine/CThingBaseDef.h"   // CDefClassBase::GetSubDef<T> (0x00751190 for T = CExplosionDef, both PDBs)
+#include "engine/CDefPointer.h"
+#include "engine/CExplosionDef.h"
 
 class CThing { public:
     unsigned char _pad00[0x70];
-    CDefPointer<CThingDef> PDef;            // +0x70
+    CDefPointer<const CThingBaseDef> PDef;            // +0x70
 };
 
 class CMainGameComponent {
@@ -55,7 +48,7 @@ class CTCDExplosion { public:
     long ExplosionLifeTimer;                // +0x1c
     C3DVector StartPos;                     // +0x20
     C3DVector EndPos;                       // +0x2c
-    CDefPointer<CExplosionDef> PExplosionDef;       // +0x38
+    CDefPointer<const CExplosionDef> PExplosionDef;       // +0x38
     bool CreatedEmitter;                    // +0x3c
     bool NeedToTriggerExplosion;            // +0x3d
     void* Emitters[3];                      // +0x40 vector<pair<CIntelligentPointer<CThing>,long> > (12 bytes)

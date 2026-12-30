@@ -1,0 +1,7 @@
+selection	2	2	same
+size	64	64	same
+value	0	0	same
+bytes	47dea5ffce8ba165636cc25d34dd3a0eb45cc361	47dea5ffce8ba165636cc25d34dd3a0eb45cc361	same
+relocs	1	1	same
+  reloc	+18	type 20	_rand
+IDENTICAL

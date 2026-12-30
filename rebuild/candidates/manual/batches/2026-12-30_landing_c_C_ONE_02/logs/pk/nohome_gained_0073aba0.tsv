@@ -1,0 +1,7 @@
+??0?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CIsType@CModeBase@CTCCreatureModeManager@@QAE@K@Z
+??C?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QBEPAVCModeBase@CTCCreatureModeManager@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@XZ
+?begin@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@2@XZ
+?empty@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QBE_NXZ
+?front@?$list@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@V?$allocator@V?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@XZ

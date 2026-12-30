@@ -1,23 +1,16 @@
-// CMusicManager_006bd870::ResetMusicEntriesOffsets() -- clear the offset (+0x10) of every entry of the vector at +0x1c (0x18-byte entries)
+// CMusicManager::ResetMusicEntriesOffsets() -- clear the start offset of every registered music entry
+// Leaf: ?ResetMusicEntriesOffsets@CMusicManager@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BD870, length 32 bytes.
-// Leaf: ResetMusicEntriesOffsets
-// The chunk label is propagated; named by address. Shape: no frame, the last pointer re-read into esi each iteration, the loop head aligned, `ret`.
-struct SMusicEntry_006bd870 {
-    unsigned char _pad00[0x10];
-    long          m_offset;                        // +0x10
-    unsigned char _pad[0x18 - 0x10 - 4];
-};
+// Shape: no frame, the last pointer re-read into esi each iteration, the loop head aligned, `ret`.
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "stlport/fable_containers.h"
+#include "engine/CMusicManager.h"
 
-struct CMusicManager_006bd870 {
-    unsigned char      _pad00[0x1c];
-    SMusicEntry_006bd870* m_first;                    // +0x1c
-    SMusicEntry_006bd870* m_last;
-    SMusicEntry_006bd870* m_end;
-    void ResetMusicEntriesOffsets();
-};
-
-void CMusicManager_006bd870::ResetMusicEntriesOffsets()
+void CMusicManager::ResetMusicEntriesOffsets()
 {
-    for (SMusicEntry_006bd870* entry = m_first; entry != m_last; ++entry)
-        entry->m_offset = 0;
+    for (CVectorMap<long, CRegisteredMusicEntry>::iterator it = RegisteredMusic.begin(); it != RegisteredMusic.end(); ++it)
+        it->second.Offset = 0.0f;
 }

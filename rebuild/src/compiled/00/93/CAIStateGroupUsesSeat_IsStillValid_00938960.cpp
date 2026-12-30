@@ -2,21 +2,23 @@
 // Leaf: ?IsStillValid@CAIStateGroup_UsesSeat@@UBE_NXZ
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
-// within sqrt(0.1) of its seat position and its mode component (interface 0x42) is in neither mode 1 nor mode 6.
+// within sqrt(0.1) of its seat position and has neither a HIT_BY nor a DIED event.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00938960, length 168 bytes (+ int3 padding).
 // Callees: CThing::GetPos @ 0x004C73D0 (manifest "CVertexBufferWin32::DoSizeof" is propagated),
 // CVectorMap::LowerBound @ 0x004365B0 (inlined out-parameter GetInterface, 0x42 = bit 2 of +0x28; the miss path
-// reads the never-written slot), the component's HasMode(long) @ 0x00811340 (twice). Float 0.1f @ 0x0122EE58.
+// reads the never-written slot), CTCEntityEvents::HasEventOfType @ 0x00811340 (twice). Float 0.1f @ 0x0122EE58.
 // Shape: the seat delta stays on the x87 stack; the squared length is accumulated in retail's order
 // (`s = z*z; s += y*y; s += x*x`, chunk-177 lesson) and compared against the literal; shared `xor al,al` tail.
-// No engine header for this class; members named descriptively (+0x1d seated flag, +0x24 seat position).
+// Members named descriptively (+0x1d seated flag, +0x24 seat position).
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-class CTCBase;
 #include "engine/C3DVector.h"
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+#include "engine/CTCEntityEvents.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CAIBrain { public:
@@ -33,10 +35,6 @@ class CAIStateGroupBase { public:
     unsigned char Priority;                     // +0x11
     unsigned char Enabled;                      // +0x12
     unsigned char _pad_0x13;
-};
-
-class CTCCreatureModeManager { public:                 // interface 0x42
-    bool HasMode_00811340(long mode) const;                    // 0x00811340 (manifest "CPlayer::HasMode", propagated)
 };
 
 struct CAIStateGroup_UsesSeat : CAIStateGroupBase {
@@ -60,9 +58,9 @@ bool CAIStateGroup_UsesSeat::IsStillValid() const
         if (s > 0.1f)
             return false;
     }
-    const CTCCreatureModeManager* modes;
-    PBrain->PCreature->PeekTC(TCI_ENTITY_EVENTS, &modes);
-    if (modes->HasMode_00811340(1) || modes->HasMode_00811340(6))
+    const CTCEntityEvents* events;
+    PBrain->PCreature->PeekTC(TCI_ENTITY_EVENTS, &events);
+    if (events->HasEventOfType(NEntityEvents::EVENT_HIT_BY) || events->HasEventOfType(NEntityEvents::EVENT_DIED))
         return false;
     return true;
 }

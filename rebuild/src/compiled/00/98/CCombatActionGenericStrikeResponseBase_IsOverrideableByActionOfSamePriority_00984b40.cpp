@@ -1,70 +1,41 @@
-// CCombatAction_GenericStrikeResponseBase::IsOverrideableByActionOfSamePriority() -- (label propagated) opinion-reaction condition: the reaction's target exists, is alive, has interface 81 and stands more than 3 m from the owner's creature
-// Leaf: IsTargetValidAndDistant
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00984B40, 158 bytes. Not a combat-action method: the address is only referenced by the
-// static initialiser of the opinion-reaction type table (`mov esi,984B40h` at 0x01222924, stored into the
-// OPINION_REACTION_TYPE_COMMENT_TO_SELF row @ 0x013BBC30), so it is a condition callback on a reaction record; the
-// record and method are named descriptively.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the target pointer at the unaligned +0x6b, four times through
-//          one `lea esi,[edi+6Bh]`), CThingPhysical::GetPos @ 0x004C73D0 (twice).
-// Global: the float 3.0f @ 0x0122DED4.
-// Shape: the three guards are NESTED ifs so they share the trailing `xor al,al` (early `return false`s put a tail
-//          inline); the owner's creature (record +4 -> +0x18) is read before the target is fetched; the difference
-//          `target - owner` is built in a named local by an inline operator- and returned through a memberwise user copy
-//          constructor, which keeps the three differences on the FPU stack (a POD vector spills two 12-byte frame
-//          temporaries); its length is an inline sqrt of x*x + y*y + z*z (the FPU top squared first) and the
-//          `> 3.0f` result comes back as `mov eax,1` / `xor eax,eax`.
-#include <math.h>
-#pragma intrinsic(sqrt)
-
-class C3DVector { public:
-    float X;
-    float Y;
-    float Z;
-    C3DVector() { }
-    C3DVector(const C3DVector& other) : X(other.X), Y(other.Y), Z(other.Z) { }
-    float Length() const { return (float)sqrt(X * X + Y * Y + Z * Z); }
-};
-
-inline C3DVector operator-(const C3DVector& a, const C3DVector& b)
-{
-    C3DVector result;
-    result.X = a.X - b.X;
-    result.Y = a.Y - b.Y;
-    result.Z = a.Z - b.Z;
-    return result;
-}
-
-#include "engine/CThing.h"
-
-class CBaseObject;
-class CBaseObjectPointer;
+// CAIStateGroup_OpinionReactionRoot::CommentToSelfIsRunnable() -- the thing reacted to is a live hero more than 3 m away
+// Leaf: ?CommentToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00984B40, 158 bytes. The address is only referenced by the static initialiser of the opinion-reaction type table
+// (`mov esi,984B40h` at 0x01222924, stored into the OPINION_REACTION_TYPE_COMMENT_TO_SELF row @ 0x013BBC30).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (ThingReactingTo at the unaligned +0x6b, four times through one `lea esi,[edi+6Bh]`), CThing::GetPos @ 0x004C73D0 (twice).
+// Shape: the three guards are nested ifs so they share the trailing `xor al,al`; the creature is read before the target is fetched; the three differences stay
+// on the FPU stack; the length is an inline sqrt and the `> 3.0f` result comes back as `mov eax,1` / `xor eax,eax`.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_WIFEUPDATE
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_THINGREACTINGTO
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_COMMENTTOSELFISRUNNABLE_ONE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_OpinionReactionRoot.h"
 
-
-struct CReactionOwner {
-    unsigned char _pad00[0x18];
-    CThing* m_pCreature;                        // +0x18
-};
-
-#pragma pack(push, 1)
-struct COpinionReactionRecord {
-    void* m_pVtable;                            // +0x00
-    CReactionOwner* m_pOwner;                   // +0x04
-    unsigned char _pad08[0x6b - 8];
-    CIntelligentPointer<CThing> m_target;           // +0x6b CIntelligentPointer<CThing>
-    bool IsTargetValidAndDistant();
-};
-#pragma pack(pop)
-
-bool COpinionReactionRecord::IsTargetValidAndDistant()
+bool CAIStateGroup_OpinionReactionRoot::CommentToSelfIsRunnable()
 {
-    if (m_target.Get() != 0) {
-        if (!m_target.Get()->IsDead()) {
-            if (m_target.Get()->HasTC(TCI_HERO_OPINION_DEED_LOG)) {
-                CThing* creature = m_pOwner->m_pCreature;
-                CThing* target = m_target.Get();
-                return (target->GetPos() - creature->GetPos()).Length() > 3.0f;
+    if (ThingReactingTo.Get() != 0) {
+        if (!ThingReactingTo.Get()->IsDead()) {
+            if (ThingReactingTo.Get()->HasTC(TCI_HERO_OPINION_DEED_LOG)) {
+                const CThing* creature = PBrain->Creature;
+                CThing* target = ThingReactingTo.Get();
+                return (target->GetPos() - creature->GetPos()).GetMagnitude() > 3.0f;
             }
         }
     }

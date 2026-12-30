@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetBulletTimeManager@CWorld@@QBEABVCBulletTimeManager@@XZ
+?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+?GetTCGraphicAppearance@CThing@@QBEPBVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?empty@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QBE_NXZ
+?empty@?$map@PAXVCBulletTimeInfo@CBulletTimeManager@@U?$less@PAX@std@@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@4@@std@@QBE_NXZ

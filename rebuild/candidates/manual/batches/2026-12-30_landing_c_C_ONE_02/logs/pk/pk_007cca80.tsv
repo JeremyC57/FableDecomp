@@ -1,0 +1,5 @@
+# leaf ?GetPerHitDamageMultiplier@CTCMultiStrike@@QBEMXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QBEPBVCSpecialAbilitiesMultiStrikeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSpecialAbilitiesMultiStrikeDef@@@@QBEPBVCSpecialAbilitiesMultiStrikeDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z

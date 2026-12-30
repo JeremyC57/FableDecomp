@@ -1,0 +1,9 @@
+# leaf ?Play@CMovieSubtitles@@QAEXM_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DBoxF@@QAE@XZ
+EQ	EQ	004371a0	b	pickany	34	34	n	n	??0C2DBoxF@@QAE@ABVC2DVector@@0@Z
+EQ	EQ	0041c930	b	pickany	45	45	n	n	??0CSoundInit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$list@UCSubTitle@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@?$list@UCSubTitle@@@std@@QAEAAUCSubTitle@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ

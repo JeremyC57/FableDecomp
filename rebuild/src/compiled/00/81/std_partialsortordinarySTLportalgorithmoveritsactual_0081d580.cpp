@@ -28,8 +28,8 @@ template<class Iter,class T,class Compare> inline void __linear_insert(Iter firs
 template<class Iter,class Compare> void __fastcall __insertion_sort(Iter first,Iter last,Compare comp) { if(first==last) return; for(Iter i=first+1;i!=last;++i) __linear_insert(first,i,(typename IterValue<Iter>::type*)0,comp); }
 }
 namespace std {
-template<class Iter,class Compare> NOINLINE void __fastcall __sort_heap(Iter first,Iter last,Compare comp) { while(last-first>1) { __pop_heap_aux(first,last,(typename IterValue<Iter>::type*)0,comp); --last; } }
-template<class Iter,class T,class Compare> void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(int*)0,(T*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { typename IterValue<Iter>::type value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } __sort_heap(first,middle,comp); }
+template<class Iter,class Compare> void __fastcall sort_heap(Iter first,Iter last,Compare comp);   // 0x0081C7D0, called out of line
+template<class Iter,class T,class Compare> void __fastcall __partial_sort(Iter first,Iter middle,Iter last,T*,Compare comp) { __make_heap(first,middle,comp,(int*)0,(T*)0); for(Iter i=middle;i<last;++i) if(comp(*i,*first)) { typename IterValue<Iter>::type value=*i; *i=*first; __adjust_heap(first,0,int(middle-first),value,comp); } sort_heap(first,middle,comp); }
 }
 
 typedef std::pair<unsigned long,CSkeletalMorphs::CEntry> Element; typedef CKeyPairCompareLess<unsigned long,CSkeletalMorphs::CEntry> Compare;

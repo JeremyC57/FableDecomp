@@ -1,0 +1,171 @@
+addr       parity           behav  name
+00675be0   WARN STANDIN_LEAF ??0CStringOwner_00675be0@@QAE@XZ (catalog _unattributed::CStringOwner_00675be0; address-only name)
+00675be0   RELOCATION_MATCH PASS   CStringOwner_00675be0
+006be9d0   RELOCATION_MATCH PASS   __push_heap
+006ca8b0   RELOCATION_MATCH PASS   ClearAll
+006f9560   WARN STANDIN_LEAF ?FindMapValueAt2C@CUnattributed_006f9560@@QAEPAXK@Z (catalog _unattributed::FindMapValueAt2C; address-only name)
+006f9560   RELOCATION_MATCH PASS   FindMapValueAt2C
+0072d510   WARN STANDIN_LEAF ??1list_T_0072d510@std@@QAE@XZ (catalog std::list<T_0072d510>::~list; address-only name)
+0072d510   RELOCATION_MATCH PASS   ~list
+007588a0   MATCH            PASS   __unguarded_insertion_sort_aux
+00762010   RELOCATION_MATCH PASS   UpdateDeletePoint
+00777080   RELOCATION_MATCH PASS   random_shuffle
+00787120   RELOCATION_MATCH PASS   _Destroy
+0078e4a0   RELOCATION_MATCH PASS   PerCreatureInfo
+0079f680   MATCH            PASS   SetWeaponState
+007adb50   RELOCATION_MATCH PASS   ~_Rb_tree
+007c5010   WARN STANDIN_LEAF ??1list_T_007c5010@std@@QAE@XZ (catalog std::list<T_007c5010>::~list; address-only name)
+007c5010   RELOCATION_MATCH PASS   ~list
+007d78a0   RELOCATION_MATCH PASS   insert
+00810f30   MATCH            PASS   GetBuildupTime
+0081a940   MATCH            PASS   __unguarded_insertion_sort_aux
+0081e4f0   RELOCATION_MATCH PASS   ConvertFromOld
+0083b120   MATCH            PASS   find
+008709f0   RELOCATION_MATCH PASS   erase
+008aca50   RELOCATION_MATCH PASS   _M_clear
+008d15b0   RELOCATION_MATCH PASS   MsgIsHitByWithProjectileWeapon
+00916ef0   RELOCATION_MATCH PASS   push_back
+0098d870   RELOCATION_MATCH PASS   resize
+009b77b0   RELOCATION_MATCH PASS   __push_heap
+009cbf60   MATCH            PASS   ReadData
+0081bbd0   RELOCATION_MATCH PASS   __make_heap
+
+WINS: 26
+  00675be0 RELOCATION_MATCH _unattributed::??0CStringOwner_00675be0@@QAE@XZ
+  006be9d0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  006ca8b0 RELOCATION_MATCH CEngineTextureMorphSet::?ClearAll@CEngineTextureMorphSet@@QAEXXZ
+  006f9560 RELOCATION_MATCH _unattributed::?FindMapValueAt2C@CUnattributed_006f9560@@QAEPAXK@Z
+  0072d510 RELOCATION_MATCH std::??1list_T_0072d510@std@@QAE@XZ
+  007588a0 MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@00V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+  00762010 RELOCATION_MATCH NShape::CShape::?UpdateDeletePoint@CShape@NShape@@QAE_NXZ
+  00777080 RELOCATION_MATCH std::??$random_shuffle@PAJ@std@@YIXPAJ0@Z
+  00787120 RELOCATION_MATCH std::??$_Destroy@PAVCSkeletalMorph@CTCSkeletalMorph@@@std@@YIXPAVCSkeletalMorph@CTCSkeletalMorph@@0@Z
+  0078e4a0 RELOCATION_MATCH CTCDivineWrath::PerCreatureInfo::??0PerCreatureInfo@CTCDivineWrath@@QAE@ABU01@@Z
+  0079f680 MATCH CTCWillLightning::?SetWeaponState@CTCWillLightning@@QAEXW4EWEAPON_STATE@CTCSpecialAbilities@@@Z
+  007adb50 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, bool>, std::_Select1st<std::pair<CCharString const, bool>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool>>>::??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@_N@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@_N@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@QAE@XZ
+  007c5010 RELOCATION_MATCH std::??1list_T_007c5010@std@@QAE@XZ
+  007d78a0 RELOCATION_MATCH std::vector<CCard *, std::allocator<CCard *>>::?insert@?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAEPAPAVCCard@@PAPAV3@ABQAV3@@Z
+  00810f30 MATCH NEntityEvents::CEventHitBase::?GetBuildupTime@CEventHitBase@NEntityEvents@@QBEMXZ
+  0081a940 MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+  0081e4f0 RELOCATION_MATCH CFileFormatBrush::?ConvertFromOld@CFileFormatBrush@@QAEXPBVCOldFileFormatBrush@@@Z
+  0083b120 MATCH std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>>::??$find@W4EDamageAttribute@@@?$_Rb_tree@W4EDamageAttribute@@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Select1st@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@U?$less@W4EDamageAttribute@@@3@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@U?$_Const_traits@U?$pair@$$CBW4EDamageAttribute@@VCHeroStatIncreaseData@@@std@@@2@@1@ABW4EDamageAttribute@@@Z
+  008709f0 RELOCATION_MATCH CSmallVector<CThingComponentSet::CEntry, 8>::?erase@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QAEPAVCEntry@CThingComponentSet@@PAV23@@Z
+  008aca50 RELOCATION_MATCH std::vector<CScriptThing, std::allocator<CScriptThing>>::?_M_clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXXZ
+  008d15b0 RELOCATION_MATCH CGameScriptThing::?MsgIsHitByWithProjectileWeapon@CGameScriptThing@@UBE_NABVCCharString@@AAM@Z
+  00916ef0 RELOCATION_MATCH std::vector<CCharString const *, std::allocator<CCharString const *>>::?push_back@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAEXABQBVCCharString@@@Z
+  0098d870 RELOCATION_MATCH std::vector<CVertexShaderConstantLayout const *, std::allocator<CVertexShaderConstantLayout const *>>::?resize@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXIABQBVCVertexShaderConstantLayout@@@Z
+  009b77b0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@HU12@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@std@@YIXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@0@HHU10@V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z
+  009cbf60 MATCH CBankFile::?ReadData@CBankFile@@IBEXKPAXK@Z
+  0081bbd0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@KVCEntry@CSkeletalMorphs@@@std@@V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@HU12@@std@@YIXPAU?$pair@KVCEntry@CSkeletalMorphs@@@0@0V?$CKeyPairCompareLess@KVCEntry@CSkeletalMorphs@@@@PAH0@Z
+addr       parity           behav  name
+006b8390   RELOCATION_MATCH PASS   DisplacementMonochromeEffectColourFadeOut
+006beaa0   RELOCATION_MATCH PASS   __copy_backward
+006f1360   RELOCATION_MATCH PASS   _M_find
+006fce50   RELOCATION_MATCH PASS   __final_insertion_sort
+0072d910   WARN STANDIN_LEAF ??1list_T_0072d910@std@@QAE@XZ (catalog std::list<T_0072d910>::~list; address-only name)
+0072d910   RELOCATION_MATCH PASS   ~list
+00758b70   MATCH            PASS   __unguarded_partition
+00765d40   MATCH            PASS   StopCombatAugEffect
+007770c0   MATCH            PASS   __uninitialized_copy
+00787c23   MATCH            PASS   IsClosed
+00793a80   RELOCATION_MATCH PASS   PerCreatureInfo
+007a0d90   RELOCATION_MATCH PASS   GetTargets
+007c4e80   RELOCATION_MATCH PASS   clear
+007c5440   MATCH            PASS   SetAICast
+007ea2f0   RELOCATION_MATCH PASS   GetTargetingPositionOnThing
+00810f50   MATCH            PASS   operator()
+0081b800   MATCH            PASS   __unguarded_partition
+00828160   RELOCATION_MATCH PASS   __push_heap
+0086bde0   RELOCATION_MATCH PASS   PushEntry
+00885ed0   MATCH            PASS   __copy
+008b0640   MATCH            PASS   Stop
+008e7e10   RELOCATION_MATCH PASS   IsAllowedToHitBriarRose
+00927b60   RELOCATION_MATCH PASS   sort
+00991e10   MATCH            PASS   DeleteData
+009c8470   RELOCATION_MATCH PASS   ReadFromDataStream
+009cc190   RELOCATION_MATCH PASS   EntryExists
+007ea2d0   RELOCATION_MATCH PASS   GetNumTargetPoints
+
+WINS: 26
+  006b8390 RELOCATION_MATCH CEnvironmentSpellEffectInterpolator::?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z
+  006beaa0 RELOCATION_MATCH std::??$__copy_backward@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@PAU12@H@std@@YIPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z
+  006f1360 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@1@ABVCCharString@@@Z
+  006fce50 RELOCATION_MATCH std::??$__final_insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
+  0072d910 RELOCATION_MATCH std::??1list_T_0072d910@std@@QAE@XZ
+  00758b70 MATCH std::??$__unguarded_partition@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+  00765d40 MATCH CTCObjectAugmentations::?StopCombatAugEffect@CTCObjectAugmentations@@QAEXXZ
+  007770c0 MATCH std::??$__uninitialized_copy@PBUGoodsPlace@CTCShop@@PAU12@@std@@YIPAUGoodsPlace@CTCShop@@PBU12@0PAU12@ABU__false_type@0@@Z
+  00787c23 MATCH CTCTrapBase::?IsClosed@CTCTrapBase@@QBE_NXZ
+  00793a80 RELOCATION_MATCH CTCUnholyPower::PerCreatureInfo::??0PerCreatureInfo@CTCUnholyPower@@QAE@ABU01@@Z
+  007a0d90 RELOCATION_MATCH CTCWillLightning::?GetTargets@CTCWillLightning@@AAE_NAAV?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@JPAVCThing@@AAV?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@3@MMM_N@Z
+  007c4e80 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase>>>::?clear@?$_List_base@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXXZ
+  007c5440 MATCH CTCGhostSword::?SetAICast@CTCGhostSword@@QAEXJ@Z
+  007ea2f0 RELOCATION_MATCH NTargeting::?GetTargetingPositionOnThing@NTargeting@@YI?AVC3DVector@@ABVCWorld@@ABVCThing@@M@Z
+  00810f50 MATCH NEntityEvents::CIsHitEventBlocked::??RCIsHitEventBlocked@NEntityEvents@@QBE_NPBVCEventHitBase@1@@Z
+  0081b800 MATCH std::??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+  00828160 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
+  0086bde0 RELOCATION_MATCH CEntryLayers_0086bde0::?PushEntry@CEntryLayers_0086bde0@@QAEXJJJ@Z
+  00885ed0 MATCH std::??$__copy@PBUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PAU123@H@std@@YIPAUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@PBU123@0PAU123@ABUrandom_access_iterator_tag@0@PAH@Z
+  008b0640 MATCH CCombatSequenceBase::?Stop@CCombatSequenceBase@@QAEXXZ
+  008e7e10 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::?IsAllowedToHitBriarRose@CModeBriarRoseConcentrate@NCreatureMode@@QBEJXZ
+  00927b60 RELOCATION_MATCH std::??$sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z
+  00991e10 MATCH CCountedPointer<CLipSyncDataBank>::?DeleteData@?$CCountedPointer@VCLipSyncDataBank@@@@SIXPAX@Z
+  009c8470 RELOCATION_MATCH NGameText::CGroupEntry::?ReadFromDataStream@CGroupEntry@NGameText@@QAEXAAVCDataInputStream@@@Z
+  009cc190 RELOCATION_MATCH CBankFile::?EntryExists@CBankFile@@QBE_NK@Z
+  007ea2d0 RELOCATION_MATCH CTCTargeted::?GetNumTargetPoints@CTCTargeted@@QBEJXZ
+addr       parity           behav  name
+006bd870   MATCH            PASS   ResetMusicEntriesOffsets
+006bebf0   RELOCATION_MATCH PASS   __adjust_heap
+006f2110   RELOCATION_MATCH PASS   _M_insert
+006fd380   RELOCATION_MATCH PASS   sort
+00756540   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+0075f4e0   RELOCATION_MATCH PASS   erase
+00769e20   RELOCATION_MATCH PASS   __push_heap
+00786e40   RELOCATION_MATCH PASS   __uninitialized_copy
+0078bec0   MATCH            PASS   IncreaseBerserkDamageToMeMultiplier
+0079c660   RELOCATION_MATCH PASS   CancelForCutscene
+007ad270   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+007c4f20   WARN STANDIN_LEAF ??1list_T_007c4f20@std@@QAE@XZ (catalog std::list<T_007c4f20>::~list; address-only name)
+007c4f20   RELOCATION_MATCH PASS   ~list
+007d22f0   RELOCATION_MATCH PASS   __uninitialized_copy
+007ea580   RELOCATION_MATCH PASS   GetAllTargetPoints
+00819db0   MATCH            PASS   UpperBound
+0081c4f0   MATCH            PASS   __insertion_sort
+00828dc0   RELOCATION_MATCH PASS   __adjust_heap
+0086f100   MATCH            PASS   __push_heap
+0088c7c0   MATCH            PASS   __push_heap
+008c52b0   RELOCATION_MATCH PASS   FinishAction
+008fa7e0   MATCH            PASS   DoVelocityDamping
+0098b230   RELOCATION_MATCH PASS   RegisterVertexShaderConstantLayout
+009942d0   RELOCATION_MATCH PASS   AlignData
+009cb7d0   RELOCATION_MATCH PASS   resize
+00dfde30   RELOCATION_MATCH PASS   vector
+007ea490   RELOCATION_MATCH PASS   GetTargetPoint
+
+WINS: 26
+  006bd870 MATCH CMusicManager::?ResetMusicEntriesOffsets@CMusicManager@@QAEXXZ
+  006bebf0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@HU12@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@HHU10@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+  006f2110 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>::?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@2@0@Z
+  006fd380 RELOCATION_MATCH std::??$sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
+  00756540 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCharString@@@2@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@@Z
+  0075f4e0 RELOCATION_MATCH std::vector<C3DVector, std::allocator<C3DVector>>::?erase@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEPAVC3DVector@@PAV3@@Z
+  00769e20 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@std@@HU12@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KV?$CParticleUpdateParamDesc@KK@NParticleEngine@@@0@HHU10@V?$CParticleUpdateCCompareParamDesc@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+  00786e40 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABU__false_type@0@@Z
+  0078bec0 MATCH CTCBerserk::?IncreaseBerserkDamageToMeMultiplier@CTCBerserk@@QAEXXZ
+  0079c660 RELOCATION_MATCH CTCBulletTime::?CancelForCutscene@CTCBulletTime@@QAEXXZ
+  007ad270 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@_NVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@@Z
+  007c4f20 RELOCATION_MATCH std::??1list_T_007c4f20@std@@QAE@XZ
+  007d22f0 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
+  007ea580 RELOCATION_MATCH CTCTargeted::?GetAllTargetPoints@CTCTargeted@@QBEXAAV?$vector@U?$pair@VC3DVector@@J@std@@V?$allocator@U?$pair@VC3DVector@@J@std@@@2@@std@@M@Z
+  00819db0 MATCH CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry>>::?UpperBound@?$CVectorMap@W4EHeroMorphType@@VCTextureMorphEntry@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@@QBEPBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@ABW4EHeroMorphType@@@Z
+  0081c4f0 MATCH std::??$__insertion_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+  00828dc0 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
+  0086f100 MATCH std::??$__push_heap@PAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@std@@HU12@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@std@@YIXPAU?$pair@W4EExpressionType@@VCEntry@CExpressionSet@@@0@HHU10@V?$CKeyPairCompareLess@W4EExpressionType@@VCEntry@CExpressionSet@@@@@Z
+  0088c7c0 MATCH std::??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z
+  008c52b0 RELOCATION_MATCH CCreatureAction_ScorpionSummon::?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
+  008fa7e0 MATCH NCameraModes::CPhysicsForceModelBase::?DoVelocityDamping@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ
+  0098b230 RELOCATION_MATCH CShaderRenderManager::?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVertexShaderConstantLayout@@@Z
+  009942d0 RELOCATION_MATCH CDataOutputStream::?AlignData@CDataOutputStream_Methods@@QAEXJ@Z
+  009cb7d0 RELOCATION_MATCH std::vector<NGameText::CTextTag, std::allocator<NGameText::CTextTag>>::?resize@?$vector@VCTextTag@NGameText@@V?$allocator@VCTextTag@NGameText@@@std@@@std@@QAEXI@Z
+  00dfde30 RELOCATION_MATCH std::vector<CScriptThing, std::allocator<CScriptThing>>::??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV01@@Z
+  007ea490 RELOCATION_MATCH CTCTargeted::?GetTargetPoint@CTCTargeted@@QBE?AVC3DVector@@JM@Z

@@ -1,50 +1,41 @@
-// CIsImposterHit::operator()() const -- true when the watched thing is alive, has creature mode 0x25 active in its mode manager (component kind 0x42) (the imposter has been hit)
-// Leaf: ??RCIsImposterHit
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00963810, length 108 bytes.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three calls on the pointer at +0x14), CVectorMap<ETCInterfaceType,
-// CTCBase*>::LowerBound @ 0x0040F020 (the inlined component lookup), CTCCreatureModeManager::IsModeActive @ 0x00811340 (landed;
-// manifest label "CPlayer::HasMode" is propagated).
-// Model: the out-parameter GetInterface template of the landed CCreatureAction_JackFall::FinishAction 0x008C2490 (the
-// component stays in eax: `mov eax,[eax+4] ; push ; mov ecx,eax`); kind 0x42 is bit 2 of the presence word at +0x28.
-// Shape: `P.GetPItem() && !P.GetPItem()->IsDead()` re-calls the getter; the third call's thing serves both the presence test
-// and the lookup; the two-exit `mov al,1` / `xor al,al` tail.
-class CTCBase;
+// CAIStateGroup_VersusScorpionKing::FindChargeEvent() -- true while the live target has a CREATURE_CHARGING event
+// Leaf: ?FindChargeEvent@CAIStateGroup_VersusScorpionKing@@AAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00963810, length 108 bytes. Its only caller is IsScorpionChargingAtMe 0x00963880.
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three calls on PTargetThing, +0x14), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020
+// (inside the expanded GetTC), CTCEntityEvents::HasEventOfType @ 0x00811340.
+// Shape: the two-exit `mov al,1` / `xor al,al` tail.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_HASEVENTOFTYPE
+#include "fable_string.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIStateGroup_VersusEnemyBase.h"
+#include "engine/CAIStateGroup_VersusScorpionKing.h"
 
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CTCCreatureModeManager { public:                    // component kind 0x42 here
-    bool IsModeActive(long mode) const;            // 0x00811340 (landed)
-};
-struct CIsImposterHit {
-    unsigned char           _pad00[0x14];
-    CIntelligentPointer<CThing> PImposter;             // +0x14 CIntelligentPointer<CThing>
-    bool operator()() const;
-};
-
-bool CIsImposterHit::operator()() const
+bool CAIStateGroup_VersusScorpionKing::FindChargeEvent()
 {
-    if (PImposter.GetPItem() && !PImposter.GetPItem()->IsDead()) {
-        CTCCreatureModeManager* modes;
-        if (PImposter.GetPItem()->GetTC(TCI_ENTITY_EVENTS, &modes) && modes->IsModeActive(0x25))
+    if (PTargetThing.Get() && !PTargetThing.Get()->IsDead()) {
+        CTCEntityEvents* events;
+        if (PTargetThing.Get()->GetTC(TCI_ENTITY_EVENTS, &events) && events->HasEventOfType(NEntityEvents::EVENT_CREATURE_CHARGING))
             return true;
     }
     return false;

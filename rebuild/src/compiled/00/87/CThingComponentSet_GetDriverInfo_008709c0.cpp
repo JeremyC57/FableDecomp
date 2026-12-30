@@ -22,13 +22,13 @@ namespace std {
 struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
 template <class _RandomAccessIter, class _Predicate>
-_RandomAccessIter __fastcall find_if(_RandomAccessIter __first, _RandomAccessIter __last, _Predicate __pred,
+_RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last, _Predicate __pred,
     const random_access_iterator_tag&);                                                         // 0x00870530
 
 template <class _InputIter, class _Predicate>
 inline _InputIter find_if(_InputIter __first, _InputIter __last, _Predicate __pred)
 {
-    return find_if(__first, __last, __pred, random_access_iterator_tag());
+    return __find_if(__first, __last, __pred, random_access_iterator_tag());
 }
 }
 

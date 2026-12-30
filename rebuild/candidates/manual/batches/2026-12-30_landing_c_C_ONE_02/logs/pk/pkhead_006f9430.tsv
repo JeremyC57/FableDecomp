@@ -1,0 +1,5 @@
+# leaf ?EventExists@CManager@NAnimationEvents@@QBE_NJABVCEvent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??8CEvent@NAnimationEvents@@QBE_NABV01@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Find@EventMap@NAnimationEvents@@QBEPBUEntry@2@K@Z

@@ -1,5 +1,5 @@
 // CVectorMap::Count(const long&) const -- number of elements with the key in the skeletal-morph vector map: UpperBound(key) - LowerBound(key)
-// Leaf: ?Count@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@
+// Leaf: ?Count@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEJABJ@Z
 // Retail 0x0086A9D0, 0x26 bytes, thiscall `ret 4`. Manifest label "CVectorMap_FindEqualRange" is a descriptive auto label;
 // Ego_r/FableWin name ?Count@?$CVectorMap@JVCSkeletalMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@@QBEJABJ@Z
 // and the two callees are this map's UpperBound @ 0x0086A980 and LowerBound @ 0x0086A930 (manifest labels; 16-byte
@@ -19,16 +19,12 @@ public:
 
 template <class K, class V> class CKeyPairCompareLess { };
 
-template <class K, class V> struct SVectorMapPair    // std::pair<K, V>
-{
-    K first;
-    V second;
-};
+#include "stlport/fable_containers.h"
 
 template <class K, class V, class C> class CVectorMap
 {
 public:
-    typedef SVectorMapPair<K, V> value_type;
+    typedef std::pair<K, V> value_type;
     value_type* _M_start;                            // +0x00
     value_type* _M_finish;                           // +0x04
     value_type* _M_end_of_storage;                   // +0x08
@@ -36,7 +32,7 @@ public:
     bool        Dirty;                               // +0x0D
 
     const value_type* LowerBound(const K& key) const;    // 0x0086A930
-    const value_type* UpperBound(const K& key) const;    // 0x0086A980
+    std::pair<long, CRandomAppearanceMorph::CSkeletalMorph> const* UpperBound(long const&) const;    // 0x0086A980
     long Count(const K& key) const;
 };
 

@@ -1,0 +1,57 @@
+// CTCPreCalculatedNavigationRoute::HasRoute() -- TRUE when the target thing is alive (non-null, dead bit clear) and the route is not empty
+// Leaf: ?HasRoute@CTCPreCalculatedNavigationRoute@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00800500, length 55 bytes.
+// Callees: CBaseIntelligentPointer::GetPItem() @ 0x00A01B50 (twice, on the +0x0c pointer addressed once in esi).
+// Shape: the inlined IS_THING_DEAD intelligent-pointer predicate (the landed 0x00836BE0 shape: GetPItem null test, GetPItem
+// again and `test byte [eax+91h],1`) negated, then the vector's empty test (`mov eax,[edi+20h] ; cmp eax,[edi+24h] ; je`);
+// a `long` (BOOL) result: `mov eax,1` / `xor eax,eax` on two duplicated exits.
+// Layout = Ego_r.pdb CTCPreCalculatedNavigationRoute with the 12-byte retail vector: PThingToCalculateRouteTo +0x0c,
+// ThingToCalculateRouteToUID +0x18, Route (vector<pair<C2DVector, unsigned char>>) +0x20. CThing's dead flag is bit 0 of +0x91
+// (as the landed IS_THING_DEAD bodies model it; the PDB CThing layout does not match retail there).
+#include "engine/CThing.h"
+
+#pragma pack(push, 1)
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
+#pragma pack(pop)
+
+inline bool IS_THING_DEAD(const CIntelligentPointer<CThing>& pointer)
+{
+    if (pointer.Get() != 0) {
+        if (!pointer.Get()->IsDead())
+            return false;
+    }
+    return true;
+}
+
+struct SRouteNode;
+struct CRetailVector_RouteNode {                            // retail std::vector, 12 bytes
+    SRouteNode* _Myfirst;
+    SRouteNode* _Mylast;
+    SRouteNode* _Myend;
+    bool empty() const { return _Myfirst == _Mylast; }
+};
+
+struct CTCBase_Layout {                                     // engine/CTCBase.h layout (0xc bytes)
+    virtual void v00();
+    CThing* ParentThing;                                    // +0x04
+    bool    ToBeRemoved;                                    // +0x08
+    bool    IsInGlobalUpdateTCs;                            // +0x09
+};
+
+class CTCPreCalculatedNavigationRoute : public CTCBase_Layout { public:
+    CIntelligentPointer<CThing> PThingToCalculateRouteTo;       // +0x0c CIntelligentPointer<const CThing>
+    unsigned __int64        ThingToCalculateRouteToUID;     // +0x18
+    CRetailVector_RouteNode Route;                          // +0x20
+    bool HasRoute() const;
+};
+
+bool CTCPreCalculatedNavigationRoute::HasRoute() const
+{
+    return !IS_THING_DEAD(PThingToCalculateRouteTo) && !Route.empty();
+        // (one bool expression: mov eax,1 / xor eax,eax)
+    //
+}

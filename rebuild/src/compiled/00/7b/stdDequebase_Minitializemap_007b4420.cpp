@@ -1,5 +1,5 @@
 // std::_Deque_base::_M_initialize_map(size_t num_elements) -- (deque<CCrimeWaitingForBribe>) size and allocate the node map, allocate the centred run of 0x80-byte nodes, point start/finish at them
-// Leaf: ?_M_initialize_map@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@QAEXI@Z
+// Leaf: ?_M_initialize_map@?$_Deque_base@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@IAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B4420, 187 bytes, thiscall, `ret 4`.
 // Identity (proven): 8-byte element (shift 4, mask 0xF: 16 per node); called by the CTCGuard constructor 0x007B2DB0 (0x007B2DEA) on its PendingCrimes member -- Ego_r.pdb CTCGuard::PendingCrimes is deque<CCrimeWaitingForBribe> (8 bytes: DeedHandle, Type); the catalog binds it under the stand-in ?_M_initialize_map@?$CRetailDeque@VCCrimeWaitingForBribe@@@@QAEXI@Z (review at landing: one address, one name -- this row uses the STLport _Deque_base spelling).
 // Callees: malloc 0x00BFEA0E (the map, behind its n != 0 test, and every node: allocate(buffer_size())).
@@ -41,7 +41,7 @@ public:
     _Deque_iterator<_Tp> _M_finish;                       // +0x10
     _STLP_alloc_proxy<_Tp**, _Tp*, allocator<_Tp*> > _M_map;            // +0x20
     _STLP_alloc_proxy<unsigned int, _Tp, _Alloc> _M_map_size;          // +0x24
-    void _M_initialize_map(unsigned int __num_elements);
+    protected: void _M_initialize_map(unsigned int __num_elements); public:
     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish)
     {
         _Tp** __cur;

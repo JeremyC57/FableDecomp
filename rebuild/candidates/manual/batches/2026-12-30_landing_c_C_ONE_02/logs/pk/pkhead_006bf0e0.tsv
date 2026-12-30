@@ -1,0 +1,7 @@
+# leaf ?sort_heap@@YIXPAUSMusicEntryPair@@0UCKeyPairCompareLess@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0SMusicEntryPair@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1SMusicEntryPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?__pop_heap_aux@@YAXPAUSMusicEntryPair@@00UCKeyPairCompareLess@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?pop_heap@@YAXPAUSMusicEntryPair@@0UCKeyPairCompareLess@@@Z

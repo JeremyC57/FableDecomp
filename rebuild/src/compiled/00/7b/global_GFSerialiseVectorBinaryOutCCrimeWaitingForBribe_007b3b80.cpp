@@ -1,5 +1,5 @@
-// GFSerialiseVectorBinaryOut<CCrimeWaitingForBribe>(CDataOutputStream& stream, vector<CCrimeWaitingForBribe>& value) -- write the element count, then each bribe record's deed handle and deed type through CPersistTraits<CCrimeWaitingForBribe>
-// Leaf: ??$GFSerialiseVectorBinaryOut@
+// void GFSerialiseVectorBinaryOut<CCrimeWaitingForBribe>(CDataOutputStream &, std::vector<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>> &)
+// Leaf: ??$GFSerialiseVectorBinaryOut@VCCrimeWaitingForBribe@@@@YIXAAVCDataOutputStream@@AAV?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007B3B80, 77 bytes, __fastcall (stream in ecx, vector in edx), plain `ret`; speed TU.
 // Callees: CDataOutputStream::WriteLong(long) 0x00993EB0 (the count and both members).
 // Identity: the landed CPersistContext::TransferVector<CCrimeWaitingForBribe> 0x007B5470 calls it in mode 3 (binary
@@ -9,6 +9,7 @@
 //   is `*(begin() + n)`, so the element address is re-formed from the start pointer (`mov eax,[ebx] ; lea ebx,
 //   [eax+edi*8]`) and the vector pointer is spilled to the `push ecx` word. The traits' DefaultVal is a POD with no
 //   constructor, so the traits object needs no frame.
+// Name: as in the PDB name sets; the class is the one of the shared header.
 #define CDataOutputStream CDataOutputStreamLayout
 #include "engine/CDataOutputStream.h"
 #undef CDataOutputStream
@@ -19,8 +20,6 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-struct CDataOutputStreamWriter : CDataOutputStream {
-};
 
 class CCrimeWaitingForBribe {                               // 8 bytes
 public:
@@ -29,7 +28,8 @@ public:
 };
 
 namespace std {
-template <class _Tp> class vector {
+template <class T> class allocator;
+template <class _Tp, class A = allocator<_Tp> > class vector {
 public:
     typedef unsigned int size_type;
     _Tp* _M_start;
@@ -44,7 +44,7 @@ public:
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CCrimeWaitingForBribe> {
     CCrimeWaitingForBribe DefaultVal;
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const CCrimeWaitingForBribe* value) const
+    void TransferBinaryOut(CDataOutputStream& stream, const CCrimeWaitingForBribe* value) const
     {
         stream.WriteSLONG(value->DeedHandle);
         stream.WriteSLONG(value->Type);
@@ -52,7 +52,7 @@ template <> struct CPersistTraits<CCrimeWaitingForBribe> {
 };
 
 template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
+void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& value)
 {
     CPersistTraits<T> traits;
     long count = value.size();
@@ -61,4 +61,4 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
         traits.TransferBinaryOut(stream, &value[i]);
 }
 
-template void __fastcall GFSerialiseVectorBinaryOut<CCrimeWaitingForBribe>(CDataOutputStreamWriter& stream, std::vector<CCrimeWaitingForBribe>& value);
+template void __fastcall GFSerialiseVectorBinaryOut<CCrimeWaitingForBribe>(CDataOutputStream& stream, std::vector<CCrimeWaitingForBribe>& value);

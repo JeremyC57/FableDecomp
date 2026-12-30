@@ -4,8 +4,7 @@
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007A16F0, length 375 bytes (plain `ret`).
 // Callees: the CRT `malloc` / `free` import thunks @ 0x00BFEA0E / 0x00BFEA14 (the local STLport list<CThing*> head node
-//   and its nodes), CTCWillLightning::GetTargets @ 0x007A0D90 (manifest signature: beam list, max beams, origin thing,
-//   target list, damage, decapitation time, delay, bool), CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
+//   and its nodes), CTCWillLightning::GetTargets @ 0x007A0D90 (Ego_r.pdb / FableWin.pdb, private; std::list by reference), CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
 //   CTCWillLightning::CLightningBeam::Activate @ 0x007A1380, operator delete @ 0x00BFE9BC (the counted-pointer info block),
 //   CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetTC on interface 8),
 //   CTCTargetingPlayer::SetAsPickUpNewLockTarget @ 0x008023A0.
@@ -13,163 +12,215 @@
 //   the landed Deactivate 0x007A0310 / ResumeForCutscene 0x007A0400): WeaponState +0x0C, LeftHandAnim +0x10,
 //   m_lbBeams +0x68, BeamsInitialised +0x95, m_fDamagePerHit +0xA0, m_fSubBeamDamagePerHit +0xA4, m_nMaxMainBeams +0xB4,
 //   m_nMaxSubBeams +0xBC, m_fMainBeamDecapitationTime +0xCC, m_fSubBeamDecapitationTime +0xD0, m_fSubBeamDelay +0xD4.
-//   CLightningBeam (landed ctor 0x007A0630): Target +0x14, Children +0x4C, MainBeam +0x51, RightHand +0x52. CThing m_type
+//   CLightningBeam (landed ctor 0x007A0630): m_tcpTarget +0x14, m_lChildren +0x4C, m_bMainBeam +0x51, m_bRightHand +0x52. CThing type
 //   byte +0x10 (2 tested here), interface bitset +0x20, CVectorMap +0x44.
 // Shape: the local target list is built by its inline ctor (malloc'd sentinel); the beam is a by-value
 //   CCountedPointer copy (add-ref on the info block, inline release); the hand is a switch on WeaponState. GetTargets
-//   (0x007A0D90, same TU) gets a same-TU `auto_inline(off)` stand-in that writes through the beam list and only reads
-//   the target list: VC7.1 then keeps the target list's head word in edi/[esp+14h] and re-reads m_lbBeams after the
-//   call, as retail. The caster pointer and the beam target are named locals (retail loads them before the other
+//   (0x007A0D90, same TU) has its genuine body in sight: VC7.1 then keeps the target list's head word in edi/[esp+14h] and
+//   re-reads m_lbBeams after the call, as retail. The caster pointer and the beam target are named locals (retail loads them before the other
 //   argument loads).
-#include <stdlib.h>
-class CTCBase;
-
+// Inline-budget: inline_depth(0) round three places of the new-beam arm of GetTargets, as in its
+//   own row 007a0d90 (GFRandom, push_back and the closing brace are calls in retail).
+// GetTargets 0x007A0D90 stands here, once: same source file (tc_will_lightning.cpp 1081-1268, this function 1457-1490); its row includes this file.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCTargetingPlayer { public:
-    void SetAsPickUpNewLockTarget();            // 0x008023A0
-};
-
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_C2DBOXI_RADIUS_INITIALIZERS
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_CTCMAPWHO_STATTYPE
+#define FABLE_RETAIL_CCOUNTEDPOINTER_VISIBLE_CALLED_CTOR
+#define FABLE_RETAIL_FIRE_RANGED_WEAPON
+#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
+#define FABLE_RETAIL_CTCENEMY_QUERIES
+#define FABLE_RETAIL_NCREATUREMODE_QUERIES
+#define FABLE_RETAIL_NCREATUREMODE_LIGHTNINGABLE
+#define FABLE_RETAIL_NTARGETING_MELEE
+#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL
+#define FABLE_RETAIL_CTCWILLLIGHTNING_FRAMEUPDATE
+#define FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_FRAMEUPDATE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_SETASPICKUPNEWLOCKTARGET
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CWorld.h"
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_IsNot.h"
+#include "engine/CThingFilter_IsTargetable.h"
+#include "engine/CThingFilter_In2DRange.h"
+#include "engine/CFilter_Bind4.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CTCWillLightning.h"
+#include "engine/CTCTargetingPlayer.h"
+#include "engine/ThingAlive.h"
+#include "engine/GFRandom.h"
+#include "engine/GFFloatRandom.h"
+#include "engine/CTCEnemy.h"
+#include "engine/NCreatureMode.h"
+#include "engine/NTargeting.h"
+#include "engine/CThingCompare_NearestToPos.h"
 
-
-void operator delete(void* p);                  // 0x00BFE9BC
-
-#include "engine/CCountedPointer.h"
-
-template <class T> struct CRetailList {          // STLport list: the sentinel node pointer only (4 bytes; PDB 12)
-    struct Node { Node* Next; Node* Prev; T Value; };
-    Node* Head;
-};
-
-struct CThingPtrList {                          // the local list<CThing*>
-    struct Node { Node* Next; Node* Prev; CThing* Value; };
-    Node* Head;
-    CThingPtrList()
-    {
-        Node* node = (Node*)malloc(sizeof(Node));
-        node->Next = node;
-        node->Prev = node;
-        Head = node;
-    }
-    ~CThingPtrList()
-    {
-        Node* cur = Head->Next;
-        while (cur != Head) {
-            Node* tmp = cur;
-            cur = cur->Next;
-            free(tmp);
-        }
-        Head->Next = Head;
-        Head->Prev = Head;
-        free(Head);
-    }
-};
-
-struct CLightningBeam;
-typedef CRetailList<CCountedPointer<CLightningBeam> > CBeamList;
-
-struct CLightningBeam {
-    long State;                                 // +0x00
-    CIntelligentPointer<CThing> ParticleHandle;     // +0x04
-    CIntelligentPointer<CThing> Home;               // +0x0c
-    CIntelligentPointer<CThing> Target;             // +0x14
-    float Start[3], End[3], Destination[3];     // +0x1c
-    float DamagePerHit, Time, TimeBase;         // +0x40
-    CBeamList Children;                         // +0x4c
-    bool Temporary;                             // +0x50
-    bool MainBeam;                              // +0x51
-    bool RightHand;                             // +0x52
-    void Activate();                            // 0x007A1380
-};
-
-class CTCBase {
-public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04
-    unsigned char _pad_0x08[0x4];
-};
-
-class CTCWillLightning : public CTCBase { public:             // vtable 0x0126C724
-    long  WeaponState;                          // +0x0c
-    bool  LeftHandAnim;                         // +0x10
-    unsigned char _pad_0x11[0x68 - 0x11];
-    CBeamList m_lbBeams;                        // +0x68
-    unsigned char _pad_0x6c[0x95 - 0x6c];
-    bool  BeamsInitialised;                     // +0x95
-    unsigned char _pad_0x96[0xa0 - 0x96];
-    float m_fDamagePerHit;                      // +0xa0
-    float m_fSubBeamDamagePerHit;               // +0xa4
-    float m_fActivationTime;                    // +0xa8
-    float m_fDeActivationTime;                  // +0xac
-    long  m_nMinMainBeams;                      // +0xb0
-    long  m_nMaxMainBeams;                      // +0xb4
-    long  m_nMinSubBeams;                       // +0xb8
-    long  m_nMaxSubBeams;                       // +0xbc
-    float m_fTemporaryBeamLife;                 // +0xc0
-    float m_fTargettingFOV;                     // +0xc4
-    float m_fStaminaPerSecond;                  // +0xc8
-    float m_fMainBeamDecapitationTime;          // +0xcc
-    float m_fSubBeamDecapitationTime;           // +0xd0
-    float m_fSubBeamDelay;                      // +0xd4
-
-    bool GetTargets(CBeamList* beams, long maxBeams, CThing* origin, CThingPtrList* targets,
-                    float damagePerHit, float decapitationTime, float delay, bool subBeams);   // 0x007A0D90
-    bool IsRightHanded() const
-    {
-        switch (WeaponState) {
-        case 0:
-            return !LeftHandAnim;
-        case 1:
+bool CTCWillLightning::GetTargets(std::list<CCountedPointer<CLightningBeam> >& beams, long max_beams, CThing* source,
+                                  std::list<CThing*>& targets, float damage_per_hit, float decapitation_time, float delay,
+                                  bool retarget_beams)
+{
+    float area = m_fAreaEffect;
+    C2DBoxI box(source->GetPos().ToC2DCoordI(), (long)area);
+    std::vector<CThing*> things;
+    CThing* target = 0;
+    if (ParentThing->GetType() == 2 && source == m_cbpPlayer.Get()) {
+        CTCTargetingBase* targeting;
+        m_cbpPlayer->GetTC(&targeting);
+        CThing* targeted = targeting->GetPTargetedThing();
+        if (!IS_THING_ALIVE(targeted))
             return false;
-        case 2:
-            return true;
-        }
-        return true;
+        if ((targeted->GetTypeFlags() & 8) && !NTargeting::IsThingVulnerableToMeleeStrikesFromThing(*targeted, *m_cbpPlayer.Get()))
+            return false;
+        if (!NCreatureMode::IsLightningable(*targeted))
+            return false;
+        target = targeted;
     }
-    private:
-    void InitialiseBeams();
-    public:
-};
-
-// Same-TU stand-in for GetTargets (0x007A0D90 sits in this TU): only its visibility matters -- VC7.1 then knows the
-// target list's head word does not escape and keeps it in a register across the calls, as retail's compiler did.
-#pragma auto_inline(off)
-bool CTCWillLightning::GetTargets(CBeamList* beams, long maxBeams, CThing* origin, CThingPtrList* targets,
-                                  float damagePerHit, float decapitationTime, float delay, bool subBeams)
-{
-    if (maxBeams <= 0 || origin == 0 || damagePerHit + decapitationTime + delay < 0.0f)
-        return false;
-    CBeamList::Node* head = beams->Head;
-    head->Prev->Next = head;
-    return subBeams || (targets->Head->Next != targets->Head);
+    if (source == m_cbpPlayer.Get()) {
+        if (IS_THING_ALIVE(PTargetOverride))
+            things.push_back(PTargetOverride.Get());
+        else if (IS_THING_ALIVE(target))
+            things.push_back(target);
+        else
+            return false;
+    } else {
+        GetThingSearchTools().GetAllThingsInRoughArea<CThingCreatureBase>(box,
+            GFFilter_Bind4(CThingFilter_IsNot(*source), CThingFilter_IsNot(*m_cbpPlayer.Get()), CThingFilter_IsTargetable(false, true),
+                           CThingFilter_In2DRange(source->GetPos(), area)), things);
+    }
+    std::sort(things.begin(), things.end(), CThingCompare_NearestToPos(source->GetPos()));
+    bool result = false;
+    for (std::vector<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
+        CThing* thing = *it;
+        bool already_targeted = false;
+        for (std::list<CThing*>::iterator t = targets.begin(); t != targets.end(); ++t) {
+            if (*t == thing) {
+                already_targeted = true;
+                break;
+            }
+        }
+        if (NCreatureMode::IsUnderground(*thing))
+            continue;
+        if (!NCreatureMode::IsLightningable(*thing))
+            continue;
+        if (thing != target && !CTCEnemy::AreThingsEnemies(*ParentThing, *thing))
+            continue;
+        if (IS_THING_ALIVE(target) && target != thing && CTCEnemy::AreThingsEnemies(*target, *thing))
+            continue;
+        if (already_targeted)
+            continue;
+        if (retarget_beams) {
+            for (std::list<CCountedPointer<CLightningBeam> >::iterator b = beams.begin(), end = beams.end(); b != end; ++b) {
+                result = true;
+                (*b)->m_tcpTarget = thing;
+                (*b)->m_tcpHome = source;
+                (*b)->m_fDamagePerHit = damage_per_hit;
+                (*b)->m_fDecapitationTime = GFFloatRandom(1.0f, GetWorld().GetWorldSeed()) + decapitation_time;
+                (*b)->m_fDelay = delay;
+                (*b)->m_fActivationTime = m_fActivationTime;
+                (*b)->m_fDeActivationTime = m_fDeActivationTime;
+                (*b)->PDef = m_lspDef;
+                (*b)->m_OnhitEveryFrame = m_OnhitEveryFrame + GFRandom(m_OnhitEveryFrame, GetWorld().GetWorldSeed());
+                (*b)->m_bTemporary = false;
+                (*b)->m_nFrameCount = -1;
+                targets.push_back(thing);
+            }
+        } else if (beams.size() < (unsigned long)max_beams) {
+            CCountedPointer<CLightningBeam> beam(new CLightningBeam(source, thing));
+            beam->m_fDamagePerHit = damage_per_hit;
+            beam->m_fDecapitationTime = GFFloatRandom(1.0f, GetWorld().GetWorldSeed()) + decapitation_time;
+            beam->m_fDelay = delay;
+            beam->m_fActivationTime = m_fActivationTime;
+            beam->m_fDeActivationTime = m_fDeActivationTime;
+            beam->PDef = m_lspDef;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            long onhit_every_frame = GFRandom(m_OnhitEveryFrame, GetWorld().GetWorldSeed()) + m_OnhitEveryFrame;
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            beam->m_OnhitEveryFrame = onhit_every_frame;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+            beams.push_back(beam);
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+            targets.push_back(thing);
+            result = true;
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+        }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+    }
+    return result;
 }
-#pragma auto_inline(on)
 
-void CTCWillLightning::InitialiseBeams()
+static inline bool IsRightHanded(long weapon_state, bool left_hand_anim)
 {
-    CThingPtrList targets;
+    switch (weapon_state) {
+    case 0: return !left_hand_anim;
+    case 1: return false;
+    case 2: return true;
+    }
+    return true;
+}
+
+void CTCWillLightning::InitialiseBeams()                               // 0x007A16F0
+{
+    std::list<CThing*> targets;
     CThing* parent = ParentThing;
-    if (GetTargets(&m_lbBeams, m_nMaxMainBeams, parent, &targets, m_fDamagePerHit,
-                   m_fMainBeamDecapitationTime, 0.0f, m_lbBeams.Head->Next != m_lbBeams.Head)) {
-        for (CBeamList::Node* it = m_lbBeams.Head->Next; it != m_lbBeams.Head; it = it->Next) {
-            CCountedPointer<CLightningBeam> beam = it->Value;
-            beam->MainBeam = true;
-            beam->RightHand = IsRightHanded();
-            CThing* target = beam->Target.Get();
-            GetTargets(&beam->Children, m_nMaxSubBeams, target, &targets, m_fSubBeamDamagePerHit,
-                       m_fSubBeamDecapitationTime, m_fSubBeamDelay, false);
+    if (GetTargets(m_lbBeams, m_nMaxMainBeams, parent, targets, m_fDamagePerHit, m_fMainBeamDecapitationTime, 0.0f, !m_lbBeams.empty())) {
+        for (std::list<CCountedPointer<CLightningBeam> >::iterator it = m_lbBeams.begin(); it != m_lbBeams.end(); ++it) {
+            CCountedPointer<CLightningBeam> beam = *it;
+            beam->m_bMainBeam = true;
+            beam->m_bRightHand = IsRightHanded(*(long*)WeaponState, LeftHandAnim);
+            CThing* target = beam->m_tcpTarget.Get();
+            GetTargets(beam->m_lChildren, m_nMaxSubBeams, target, targets, m_fSubBeamDamagePerHit, m_fSubBeamDecapitationTime, m_fSubBeamDelay, false);
             beam->Activate();
         }
         BeamsInitialised = true;
-        CThing* caster = ParentThing;
-        if (caster->GetType() == 2 && caster->HasTC(TCI_TARGETING))
-            ((CTCTargetingPlayer*)&caster->GetTC(TCI_TARGETING))->SetAsPickUpNewLockTarget();
+        CTCTargetingPlayer* targeting;
+        if (ParentThing->GetType() == 2 && ParentThing->GetTC(&targeting))
+            targeting->SetAsPickUpNewLockTarget();
     }
 }

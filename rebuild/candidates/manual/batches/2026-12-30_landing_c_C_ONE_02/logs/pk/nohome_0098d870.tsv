@@ -1,0 +1,10 @@
+??$_Destroy@PAPBVCVertexShaderConstantLayout@@@std@@YAXPAPBVCVertexShaderConstantLayout@@0@Z
+??$__copy_ptrs@PAPBVCVertexShaderConstantLayout@@PAPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@00ABU__true_type@0@@Z
+??$__destroy@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YAXPAPBVCVertexShaderConstantLayout@@00@Z
+??$__destroy_aux@PAPBVCVertexShaderConstantLayout@@@std@@YAXPAPBVCVertexShaderConstantLayout@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?begin@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@XZ
+?end@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@XZ
+?erase@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@PAPBV3@0@Z
+?size@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QBEIXZ

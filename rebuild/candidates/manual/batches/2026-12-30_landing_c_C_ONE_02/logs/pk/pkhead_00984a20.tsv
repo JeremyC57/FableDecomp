@@ -1,0 +1,5 @@
+# leaf ?WatchUpdate@CAIStateGroup_OpinionReactionRoot@@QAEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?RandomFrames@CAIStateGroupBaseL@@QAEKABK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThing@@@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z

@@ -1,5 +1,5 @@
 // std::sort_heap(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp) -- heap sort of targeting candidates under the 52-byte best-for-targeting comparator: pop the root to the back until one element remains
-// Leaf: sort_heap
+// Leaf: ??$sort_heap@PAPAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YIXPAPAVCThing@@0VCThingCompare_BestForTargeting2@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007FA980, length 157 bytes (+ int3 padding), `ret 34h`.
 // Identity: the catalog label `_Sort_heap<pair<long,CDefPointer<CContextSensitiveItemDef const>>*,
@@ -32,15 +32,18 @@ class CThingCompare_BestForTargeting2 { public:        // Ego_r.pdb, 52 bytes
     float EnemyPreferenceFactor;                // +0x30
 };
 
-void __fastcall __pop_heap_aux(CThing** first, CThing** last, CThing**, CThingCompare_BestForTargeting2 comp);   // 0x007FA7B0
+namespace std {
+template <class Iter, class Tp, class Compare> void __fastcall __pop_heap_aux(Iter first, Iter last, Tp*, Compare comp);   // 0x007FA7B0
 
-inline void pop_heap(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp)
+template <class Iter, class Compare> inline void pop_heap(Iter first, Iter last, Compare comp)
 {
     __pop_heap_aux(first, last, (CThing**)0, comp);
 }
 
-void __fastcall sort_heap(CThing** first, CThing** last, CThingCompare_BestForTargeting2 comp)
+template <class Iter, class Compare> void __fastcall sort_heap(Iter first, Iter last, Compare comp)
 {
     while (last - first > 1)
         pop_heap(first, last--, comp);
 }
+template void __fastcall sort_heap<CThing**, CThingCompare_BestForTargeting2>(CThing**, CThing**, CThingCompare_BestForTargeting2);
+}   // namespace std

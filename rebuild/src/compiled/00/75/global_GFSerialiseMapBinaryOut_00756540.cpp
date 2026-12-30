@@ -1,5 +1,5 @@
 // GFSerialiseMapBinaryOut(CDataOutputStream& stream, const map<CCharString,pair<long,long>>& value) -- write the element count, then every region name (null terminated) and its crime duration and fine in key order
-// Leaf: GFSerialiseMapBinaryOut
+// Leaf: ??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCharString@@@2@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00756540, 149 bytes (+11 int3), `ret` (__fastcall: the stream in ecx, the map in edx).
 // Caller: 0x00756D64, the binary-save arm (mode 3, stream = PSaveStream +0x28) of CPersistContext::TransferMap
 //   (0x00756D00) for CTCHeroRememberCrimes::RegionNamesToCrimeDurationAndFine (landed OnSerialise 0x007556B0).
@@ -63,7 +63,8 @@ template <class V> struct _Rb_tree_iterator {
     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
 };
-template <class K, class V, class C> class map {
+template <class T> class allocator;
+template <class K, class V, class C = less<K>, class A_ = allocator<pair<const K, V> > > class map {
 public:
     typedef pair<const K, V> value_type;
     typedef _Rb_tree_iterator<value_type> const_iterator;

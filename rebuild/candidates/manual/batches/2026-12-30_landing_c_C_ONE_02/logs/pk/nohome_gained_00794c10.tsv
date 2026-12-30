@@ -1,0 +1,15 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??$GetTC@VCTCSoundPlayer@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSoundPlayer@@@Z
+??$GetTC@VCTCSpecialAbilities@@@CThing@@QAE_NPAPAVCTCSpecialAbilities@@@Z
+??$GetTC@VCTCSpecialAbilities@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCSpecialAbilities@@@Z
+??A?$vector@MV?$allocator@M@std@@@std@@QBEABMI@Z
+??C?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@QBEPBVCSpecialAbilitiesUnholyPowerDef@@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CDefPointer@$$CBVCSpecialAbilitiesUnholyPowerDef@@@@QBEPBVCSpecialAbilitiesUnholyPowerDef@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetEnvironment@CWorld@@QAEAAVCEnvironment@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?StatGetInterfaceType@CTCSpecialAbilities@@SI?AW4ETCInterfaceType@@XZ
+?UnLockAbilitiyMutex@CTCSpecialAbilities@@QAEXXZ
+?begin@?$vector@MV?$allocator@M@std@@@std@@QBEPBMXZ

@@ -97,6 +97,11 @@ private:
     long ThemeTransitionTargetIndex;                                     // +0x8c
     NScreenEffect::CScreenEffectPriorityStack ScreenEffectPriorityStack; // +0x90
     friend struct CEnvironmentSpellEffectInterpolatorLayout;
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_RADIALBLURFADETO_ONE
+public:
+    // Opt-in (rows 0x006B84E0, 0x006B8550): the parameter-block overload of both PDBs, 0x006B84E0. Declaration only.
+    void* RadialBlurFadeTo(float time, NScreenEffect::ScreenEffectPriority priority, const CEnvironmentSpellEffectInterface::CRadialBlurParams& params);
+#endif
 };
 struct CEnvironmentSpellEffectInterpolatorLayout {
     enum { StackOffset = offsetof(CEnvironmentSpellEffectInterpolator, ScreenEffectPriorityStack) };

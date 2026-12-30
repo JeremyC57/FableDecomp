@@ -15,6 +15,14 @@
 #include "fable_compiler.h"
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCFOLLOWED
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
@@ -33,39 +41,9 @@ inline CScriptThing::CScriptThing() {}
 inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
-class CThing;
-struct CThingVector {                                   // STLport vector<CThing*> (malloc allocator)
-    CThing** _M_start;
-    CThing** _M_finish;
-    CThing** _M_end_of_storage;
-    CThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~CThingVector() { if (_M_start) free(_M_start); }
-    bool empty() const { return _M_start == _M_finish; }
-    unsigned long size() const { return _M_finish - _M_start; }
-};
-struct CTCBase_Retail;
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap_Retail;
-class CThing { public:
-    unsigned char         _pad00[0x20];
-    unsigned long         m_presentBits[9];         // +0x20
-    CInterfaceMap_Retail  m_interfaces;             // +0x44
-    unsigned char         _pad54[0x3d];
-    unsigned char         m_dead : 1;               // +0x91 bit 0
-    unsigned char         m_91_1 : 7;
-    unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
-    FABLE_FORCEINLINE CTCBase_Retail* GetInterface(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap_Retail* map = &m_interfaces;
-        CInterfaceMap_Retail::value_type* it = map->LowerBound(type);
-        return ((CTCBase_Retail*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second);
-    }
-    CScriptThing GetScriptThing() const;                      // 0x004C7E50
-};
-struct CTCFollowed_Retail { void GetFollowers(CThingVector& out); };   // 0x006D5850
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCFollowed.h"
 class CGameScriptInterface { public:
     virtual bool GetFollowingEntityList(const CScriptThing& leader, std::vector<CScriptThing>& followers) const;
 };
@@ -74,11 +52,11 @@ bool CGameScriptInterface::GetFollowingEntityList(const CScriptThing& leader, st
 {
     bool added = false;
     CThing* thing = leader.GetPThing();
-    if (thing && !thing->m_dead && thing->HasInterface(0xbc)) {
-        CTCFollowed_Retail* followed = (CTCFollowed_Retail*)thing->GetInterface(0xbc);
-        CThingVector found;
+    if (thing && !thing->IsDead() && thing->HasTC(TCI_FOLLOWED)) {
+        CTCFollowed* followed = (CTCFollowed*)&thing->GetTC(TCI_FOLLOWED);
+        std::vector<CThing*> found;
         followed->GetFollowers(found);
-        for (CThing** it = found._M_start; it != found._M_finish; ++it) {
+        for (std::vector<CThing*>::iterator it = found.begin(); it != found.end(); ++it) {
             CThing* follower = *it;
             if (std::find(followers.begin(), followers.end(), follower->GetScriptThing()) == followers.end()) {
                 followers.push_back(follower->GetScriptThing());

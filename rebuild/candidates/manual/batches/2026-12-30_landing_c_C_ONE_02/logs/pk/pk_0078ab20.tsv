@@ -1,0 +1,4 @@
+# leaf ??1CCreatureAction_HeroLoadRangedWeapon@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	35	-	n	n	?DestroyOne@?A0x8cce54d6@@YAXPAVCCreatureAction_HeroLoadRangedWeapon@@@Z

@@ -1,0 +1,13 @@
+??$_Destroy@PAK@std@@YIXPAK0@Z
+??$__destroy@PAKK@std@@YIXPAK00@Z
+??$__destroy_aux@PAK@std@@YIXPAK0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CArray@K@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ
+??1?$allocator@K@std@@QAE@XZ
+??1?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@XZ
+??4?$CArray@K@@QAEAAV0@ABV0@@Z
+??4?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAEAAU01@ABU01@@Z
+??4CDefClassInfo@CDefinitionManager@@QAEAAV01@ABV01@@Z
+??R?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@QBE_NABU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@0@Z
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z

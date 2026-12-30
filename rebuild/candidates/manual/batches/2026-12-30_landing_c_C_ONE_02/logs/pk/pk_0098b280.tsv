@@ -1,0 +1,13 @@
+# leaf ?UnregisterVertexShaderConstantLayouts@CShaderRenderManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@PBVCVertexShaderConstantLayout@@@@QAEAAPBVCVertexShaderConstantLayout@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPBVCVertexShaderConstantLayout@@PAPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCVertexShaderConstantLayout@@@std@@YAXPAPBVCVertexShaderConstantLayout@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YAXPAPBVCVertexShaderConstantLayout@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCVertexShaderConstantLayout@@@std@@YAXPAPBVCVertexShaderConstantLayout@@0@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?erase@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEPAPBVCVertexShaderConstantLayout@@PAPBV3@0@Z
+EQ	EQ	0098d870	a,b,c	pickany	87	87	y	y	?resize@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXIABQBVCVertexShaderConstantLayout@@@Z

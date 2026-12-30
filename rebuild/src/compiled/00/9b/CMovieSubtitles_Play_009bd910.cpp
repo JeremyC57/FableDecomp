@@ -102,7 +102,7 @@ template <class T> struct _List_node {
     _List_node* _M_prev;
     T           _M_data;
 };
-template <class T> class list {
+template <class _Tp> class allocator; template <class T, class _Alloc = allocator<T> > class list {
 public:
     _List_node<T>* _M_node;
     unsigned int size() const

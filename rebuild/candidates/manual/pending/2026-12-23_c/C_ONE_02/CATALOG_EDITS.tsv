@@ -1,0 +1,65 @@
+address	field	old	new
+006b8390	Module	_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std	CEnvironmentSpellEffectInterpolator
+006beaa0	Module	_global	std
+006bebf0	Module	_Adjust_heap<std::pair<long,CMusicManager::CRegisteredMusicEntry>*,int,std::pair<long,class_CMusicManager::CRegisteredMusicEntry>,CKeyPairCompareLess<long,CMusicManager	std
+006ca8b0	Module	_unattributed	CEngineTextureMorphSet
+006e8790	Module	CCombatRing	CDefendingCombatantInfo::CCombatRing
+006f1360	Module	std::_Rb_tree	std::_Rb_tree<CCharString, std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>
+006f2110	Module	std::_Rb_tree	std::_Rb_tree<CCharString, std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>, std::_Select1st<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCombatSequenceBase * (__fastcall *)(CThingCreatureBase &, CThingCreatureBase &)>>>
+006fce50	Module	_global	std
+006fd380	Module	_global	std
+0075f4e0	Module	std::vector<C3DVector>	std::vector<C3DVector, std::allocator<C3DVector>>
+00765d40	Module	_global	CTCObjectAugmentations
+007770c0	Module	_global	std
+00786e40	Module	_global	std
+00787120	Module	_global	std
+00787c23	Module	C3DAnimation2	CTCTrapBase
+0078ab20	Module	_unattributed	CCreatureAction_HeroLoadRangedWeapon
+0078e4a0	Module	SIcicleRecord_0078e4a0	CTCDivineWrath::PerCreatureInfo
+0079f680	Module	_global	CTCWillLightning
+007adb50	Module	CRetailTree_erase007acc50	std::_Rb_tree<CCharString, std::pair<CCharString const, bool>, std::_Select1st<std::pair<CCharString const, bool>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, bool>>>
+007b4420	Module	std::_Deque_base	std::_Deque_base<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>
+007b4b00	Module	std::deque<CCrimeWaitingForBribe>	std::deque<CCrimeWaitingForBribe, std::allocator<CCrimeWaitingForBribe>>
+007c4e80	Module	_unattributed	std::_List_base<CIntelligentPointer<CThingCreatureBase>, std::allocator<CIntelligentPointer<CThingCreatureBase>>>
+007c5440	Module	_global	CTCGhostSword
+007cca80	Module	CTCDivineWrath	CTCMultiStrike
+007d78a0	Module	std::vector<CCard*>	std::vector<CCard *, std::allocator<CCard *>>
+007ea280	Module	CScriptBase	CTCTargeted
+0080a480	Module	_global	std
+00810f30	Module	_unattributed	NEntityEvents::CEventHitBase
+00810f50	Module	CIsHitEventBlocked	NEntityEvents::CIsHitEventBlocked
+00810f90	Module	CIsHitEventHasHitByThing	NEntityEvents::CIsHitEventHasHitByThing
+00812840	Module	SGroupMemberPair_00812840	std::pair<unsigned __int64 const, CGroupMemberData>
+00819db0	Module	_unattributed	CVectorMap<EHeroMorphType, CTextureMorphEntry, CKeyPairCompareLess<EHeroMorphType, CTextureMorphEntry>>
+0081c4f0	Module	SGI	std
+00828160	Module	_global	std
+00828dc0	Module	_global	std
+008300f0	Module	CTCPhysicsStandard	CThingAICreature
+0083b120	Module	std::_Rb_tree<CUnprovenKey_0083b120,CUnprovenValue_0083b120,CUnprovenKeyOfValue_0083b120,std::less<CUnprovenKey_0083b120>,std::allocator<CUnprovenValue_0083b120> >	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>>
+00863030	Module	CVectorMap<unsigned_long	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>
+00863260	Module	_global	CThingBodyReorienter
+0086b070	Module	_global	std
+008709f0	Module	CSmallVector<CThingComponentSet::CEntry,8>	CSmallVector<CThingComponentSet::CEntry, 8>
+00877160	Module	CGameflowAssistanceScript	NCameraModes::CTools
+00885ed0	Module	_global	std
+00886400	Module	CEnvironmentThemePriorityStackEntry	NEnvironmentInternal::CEnvironmentThemePriorityStackEntry
+0088c7c0	Module	_global	std
+008ac180	Module	_global	std
+008ac5a0	Module	CIndexBuffer	std::vector<CScriptThing, std::allocator<CScriptThing>>
+008aca50	Module	CRetailVector_poly0xc	std::vector<CScriptThing, std::allocator<CScriptThing>>
+008e7e10	Module	CIconText	NCreatureMode::CModeBriarRoseConcentrate
+008fa7e0	Module	CPhysicsForceModelBase	NCameraModes::CPhysicsForceModelBase
+00913a80	Module	std::deque	std::deque<CBezierCurve, std::allocator<CBezierCurve>>
+00916ef0	Module	_global	std::vector<CCharString const *, std::allocator<CCharString const *>>
+00927b60	Module	_global	std
+00963810	Module	CIsImposterHit	CAIStateGroup_VersusScorpionKing
+00984b40	Module	CCombatAction_GenericStrikeResponseBase	CAIStateGroup_OpinionReactionRoot
+0098d870	Module	_global	std::vector<CVertexShaderConstantLayout const *, std::allocator<CVertexShaderConstantLayout const *>>
+00991e10	Module	_gapscan	CCountedPointer<CLipSyncDataBank>
+009b1ff0	Module	CVectorMap<unsigned_long	CVectorMap<unsigned long, unsigned long, CKeyPairCompareLess<unsigned long, unsigned long>>
+009b5160	Module	std::_Rb_tree<unsigned long, pair<const unsigned long, CIVCountedPointer<T> >, _Select1st<...>, less<unsigned long> >	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CDefPointer<CDefClassBase>>, std::_Select1st<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CDefPointer<CDefClassBase>>>>
+009c8470	Module	NGameText_CGroupEntry	NGameText::CGroupEntry
+009cb7d0	Module	std::vector	std::vector<NGameText::CTextTag, std::allocator<NGameText::CTextTag>>
+009cbf60	Module	CMapsAndRegionsDialog	CBankFile
+009fd1e0	Module	CGraphicHeader	CGraphicDataBank::CGraphicHeader
+00dfde30	Module	CRetailVector_CScriptThing_Retail_00dfde30	std::vector<CScriptThing, std::allocator<CScriptThing>>

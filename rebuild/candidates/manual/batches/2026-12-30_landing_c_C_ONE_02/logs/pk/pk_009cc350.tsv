@@ -1,0 +1,4 @@
+# leaf ?GetMaxEntryIndex@CBankFile@@QBEJXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSize@CPackedUIntArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z
+EQ	EQ	009cc190	b,c	strong	57	57	n	n	?EntryExists@CBankFile@@QBE_NK@Z

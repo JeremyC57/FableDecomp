@@ -1,20 +1,21 @@
-class CTCPhysicsStandard
-{
-public:
-    unsigned char pad0[0x1c8];
-    unsigned char bit0 : 1;
-    unsigned char bit1 : 1;
-    unsigned char bit2 : 1;
-    unsigned char bit3 : 1;
-    unsigned char bit4 : 1;
-    unsigned char bit5 : 1;
-    unsigned char bit6 : 1;
-    unsigned char bit7 : 1;
+// CThingAICreature::GetWaveWithInformation() const
+// Leaf: ?GetWaveWithInformation@CThingAICreature@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008300F0: bit 4 of the byte at +0x1C8.
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_GETWAVEWITHINFORMATION_DECL
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
 
-    bool __fastcall CanCollideWithLandscape(void* /*edx*/);
-};
-
-bool __fastcall CTCPhysicsStandard::CanCollideWithLandscape(void* /*edx*/)
+bool CThingAICreature::GetWaveWithInformation() const
 {
-    return bit4;
+    return WaveWithInformation;
 }

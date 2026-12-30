@@ -1,0 +1,3 @@
+# leaf ??RCIsHitEventHasHitByThing@@QAE_NPBUSHitEvent_00810f90@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing_Retail@@@@QBEPAVCThing_Retail@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetHitBy@SHitRecord_00810f90@@QBEPAVCThing_Retail@@XZ

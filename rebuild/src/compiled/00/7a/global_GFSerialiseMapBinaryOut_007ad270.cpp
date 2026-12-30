@@ -1,5 +1,5 @@
 // GFSerialiseMapBinaryOut(CDataOutputStream& stream, const map<CCharString,bool>& value) -- write the element count, then every string key (null terminated) and its bool in key order
-// Leaf: GFSerialiseMapBinaryOut
+// Leaf: ??$GFSerialiseMapBinaryOut@_NVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007AD270, 136 bytes (+8 int3), `ret` (__fastcall: the stream in ecx, the map in edx).
 // Identity: the only caller is the landed CPersistContext::TransferMap<CCharString,bool> 0x007AE3D0 (mode 3, "the binary
 //   map writer 0x007AD270"), the CTCAIScratchpad map<CCharString,bool>. The catalog label "LTextBinTree_SerializeNode" is
@@ -19,12 +19,12 @@ class CCharString;
 //   Ego_r.pdb ?WriteSLONG@CDataOutputStream@@QAEXJ@Z 0x00993EB0 / ?WriteEBOOL@ 0x00993E30 / ?WriteNullTerminatedString@ 0x00995AE0).
 
 namespace std {
-template <class T1, class T2> class pair {
-public:
+template <class T1, class T2> struct pair {
     T1 first;
     T2 second;
 };
-template <class T> class less { };
+template <class T> struct less { };
+template <class T> class allocator;
 struct _Rb_tree_node_base {
     bool                _M_color;                           // +0x00
     _Rb_tree_node_base* _M_parent;                          // +0x04
@@ -62,7 +62,7 @@ template <class V> struct _Rb_tree_iterator {
     _Rb_tree_iterator& operator++() { _M_node = _Rb_global<bool>::_M_increment(_M_node); return *this; }
     bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
 };
-template <class K, class V, class C> class map {
+template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
 public:
     typedef pair<const K, V> value_type;
     typedef _Rb_tree_iterator<value_type> const_iterator;
