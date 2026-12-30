@@ -24,6 +24,10 @@ class C2DExtentsI; class CPixelFormat; class CTexture; class CSurface;
 #include "engine/ESurfaceMultisampleType.h"
 #include "engine/CSurface.h"
 class CGPUScratchBufferTextureManager : public CBaseClassNonCopyable {
+#elif defined(FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_DTOR_DECL)
+// Opt-in (row 0x00B3B8E0): the base class of its type descriptor in Fable.exe, and the destructor. Declaration only, same size.
+#include "engine/CBaseClassNonCopyable.h"
+class CGPUScratchBufferTextureManager : public CBaseClassNonCopyable {
 #else
 class CGPUScratchBufferTextureManager {
 #endif
@@ -32,6 +36,9 @@ public:
     // Retail opt-in (wfE7, row 0x00B3CB30): Ego_r.pdb / FableWin.pdb ??0CGPUScratchBufferTextureManager@@QAE@XZ (retail 0x00F37520) and
     // ?AddScratchPool@CGPUScratchBufferTextureManager@@QAEJJ@Z (retail 0x00F370C0), called by the CEngineResourceManager ctor. Declarations only.
     CGPUScratchBufferTextureManager();                                   // 0x00F37520
+#ifdef FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_DTOR_DECL
+    virtual ~CGPUScratchBufferTextureManager();                          // 0x00F37570
+#endif
     long AddScratchPool(long size);                                      // 0x00F370C0
 #endif
     bool BeginShutdown();                                    // 0x00F37170
@@ -98,6 +105,8 @@ private:
     CArray<CScratchPool> ScratchPools;
     CArray<long> FreeTexturePageSlots, FreeTextureSlots;
     bool ShutdownFlag;
+#elif defined(FABLE_RETAIL_CGPUSCRATCHBUFFERTEXTUREMANAGER_DTOR_DECL)
+    unsigned char Unmodeled_0x04[0x40];
 #else
     unsigned char Unmodeled_0x00[0x44];
 #endif

@@ -1,0 +1,7 @@
+??0?$pair@VCCharString@@K@std@@QAE@XZ
+??1?$pair@VCCharString@@K@std@@QAE@XZ
+?begin@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEPAU?$pair@VCCharString@@K@2@XZ
+?end@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEPAU?$pair@VCCharString@@K@2@XZ
+?insert@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXPAU?$pair@VCCharString@@K@2@IABU32@@Z
+?resize@?$vector@U?$pair@VCCharString@@K@std@@@std@@QAEXIABU?$pair@VCCharString@@K@2@@Z
+?size@?$vector@U?$pair@VCCharString@@K@std@@@std@@QBEIXZ

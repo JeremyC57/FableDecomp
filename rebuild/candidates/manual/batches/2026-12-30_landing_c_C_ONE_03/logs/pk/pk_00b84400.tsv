@@ -1,0 +1,17 @@
+# leaf ?DeleteList@CEngineSubPrimitiveRenderer@@AAEXAAV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__copy@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@H@std@@YIPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@QAEAAVCSortElement@CEngineSubPrimitiveRenderer@@I@Z
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??$__copy_ptrs@PAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@@std@@YAPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCSortElement@CEngineSubPrimitiveRenderer@@@std@@YAXPAVCSortElement@CEngineSubPrimitiveRenderer@@0@Z
+EQ	EQ	00b85ae0	b,c	pickany	59	59	n	n	?erase@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEPAVCSortElement@CEngineSubPrimitiveRenderer@@PAV34@0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?clear@?$vector@VCSortElement@CEngineSubPrimitiveRenderer@@V?$allocator@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@QAEXXZ

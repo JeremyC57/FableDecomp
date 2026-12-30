@@ -1,5 +1,5 @@
 // std::vector<CInputEvent>::erase(CInputEvent* first, CInputEvent* last) -- STLport range erase: assign the tail [last, end) down onto first (13-dword block copies), run the (empty, out-of-line) destructor over the vacated tail, pull _M_finish back and return first
-// Leaf: ?erase@?$vector@
+// Leaf: ?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@PAV3@0@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F67E0, length 112 bytes, thiscall, `ret 8`.
 // Callees: CInputEvent::~CInputEvent @ 0x00A03B30 (an empty body folded by /OPT:ICF; the landed _Destroy_Record34 0x009F6720
 //   calls the same address).
@@ -40,7 +40,7 @@ template <class ForwardIter> FABLE_FORCEINLINE void _Destroy(ForwardIter first, 
         _Destroy(&*first);
 }
 
-template <class T> class vector {
+template <class _Tp> class allocator; template <class T, class _Alloc = allocator<T> > class vector {
 public:
     T* _M_start;
     T* _M_finish;
@@ -48,7 +48,7 @@ public:
     T* erase(T* first, T* last);
 };
 
-template <class T> T* vector<T>::erase(T* first, T* last)
+template <class T, class _Alloc> T* vector<T, _Alloc>::erase(T* first, T* last)
 {
     T* i = __copy_ptrs(last, this->_M_finish, first, __false_type());
     _Destroy(i, this->_M_finish);

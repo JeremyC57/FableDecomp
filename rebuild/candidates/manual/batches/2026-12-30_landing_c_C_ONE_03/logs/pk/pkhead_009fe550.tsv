@@ -1,0 +1,9 @@
+# leaf ?InitialiseFrame@CGraphicInfoFrame@@QAEXABUSharedFrame@@ABVCManagedTexture@@C@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Release@CountedTexture@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CountedTexture@@QAE@XZ
+EQ	EQ	0041bdb0	b,c	pickany	60	60	n	n	??1CGraphicFrameData@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Delete@CIVCalls@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?IVRelease@@YAXPAVCIVCountedPointeeBase@@@Z
+EQ	EQ	0041bdf0	b	pickany	85	85	n	n	??_GCGraphicFrameData@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?Assign@?$ResourcePointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z
+NOADDR	NOADDR	-	-	pickany	104	-	n	n	?Assign@SharedFrame@@QAEXABU1@@Z

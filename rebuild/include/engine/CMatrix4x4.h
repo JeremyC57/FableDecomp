@@ -47,7 +47,9 @@ public:
 #ifndef FABLE_RETAIL_CMATRIX4X4_FROMMATRIX3X4
     CMatrix4x4() { }
 #endif
+#ifndef FABLE_RETAIL_CMATRIX4X4_SETINVERSE_ONE
     void SetInverse(const CMatrix4x4&);
+#endif
     void PerspectiveTransformPoint(C3DVector& point) {
         float x=point.X*E11+point.Y*E21+point.Z*E31+E41;
         float y=point.X*E12+point.Y*E22+point.Z*E32+E42;
@@ -261,6 +263,14 @@ public:
         E12=0.0f; E13=0.0f; E14=0.0f; E21=0.0f; E23=0.0f; E24=0.0f; E31=0.0f; E32=0.0f; E34=0.0f; E41=0.0f; E42=0.0f; E43=0.0f;
 #endif
     }
+#ifdef FABLE_RETAIL_CMATRIX4X4_SETINVERSE_ONE
+public:
+    void SetInverse(CMatrix4x4 const&);
+#endif
+#ifdef FABLE_RETAIL_CMATRIX4X4_TRANSPOSE_ONE
+public:
+    void Transpose();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(86, sizeof(CMatrix4x4)==64);
 #ifdef FABLE_RETAIL_CMATRIX4X4_OBB_INPLACE_PASS32

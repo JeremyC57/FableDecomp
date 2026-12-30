@@ -71,7 +71,9 @@ private: public:
     float         Transparency;      // +0x48
     CCharString   Name;              // +0x4c (PDB +0x54)   sizeof == 0x50
     C3DMeshFileMaterialChunk();
-    void Reset();                    // 0x00AC0250 -- fills the colour/shininess defaults
+private:
+    void ResetParams();
+public:                    // 0x00AC0250 -- fills the colour/shininess defaults
     CCharString GetName() const { return Name; }
     
 };
@@ -79,5 +81,5 @@ private: public:
 C3DMeshFileMaterialChunk::C3DMeshFileMaterialChunk()
     : CChunkedFileSuperChunk("MTRL"), MaterialIndex(-1)
 {
-    Reset();
+    ResetParams();
 }

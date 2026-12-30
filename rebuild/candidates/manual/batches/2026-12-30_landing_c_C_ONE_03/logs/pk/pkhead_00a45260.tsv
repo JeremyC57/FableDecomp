@@ -1,0 +1,13 @@
+# leaf ?PeekCombinedMorph@C3DSkeletalMorph@@QAE?AV?$CCountedPointer@VC3DSkeletalMorphTarget@@@@XZ  source_a=yes  
+EQ	EQ	00a44e60	b	pickany	23	23	n	n	??0C3DSkeletalMorphTarget@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CMorphParameterArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CMorphParameterArray@@QBEPAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACMorphParameterArray@@QBEAAV?$CCountedPointer@VC3DSkeletalMorphParameter@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QBEPAVCShared@C3DSkeletalMorphParameter@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QBEPAVC3DSkeletalMorphTarget@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXXZ
+NEQ	NEQ	006c3a70	a2	pickany	8	69	n	y	?DeleteData@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@SIXPAX@Z
+EQ	EQ	006c3ac0	a,b	pickany	103	103	y	y	?Reset@?$CCountedPointer@VC3DSkeletalMorphTarget@@@@QAEXPAVC3DSkeletalMorphTarget@@@Z

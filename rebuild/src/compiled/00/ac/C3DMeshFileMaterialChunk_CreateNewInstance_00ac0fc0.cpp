@@ -54,8 +54,10 @@ class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
     float         ShinyStrength;     // +0x44
     float         Transparency;      // +0x48
     CCharString   Name;              // +0x4c (PDB +0x54)   sizeof == 0x50
-    C3DMeshFileMaterialChunk() : CChunkedFileSuperChunk("MTRL"), MaterialIndex(-1) { Reset(); }
-    void Reset();                    // 0x00AC0250 -- fills the colour/shininess defaults
+    C3DMeshFileMaterialChunk() : CChunkedFileSuperChunk("MTRL"), MaterialIndex(-1) { ResetParams(); }
+private:
+    void ResetParams();
+public:                    // 0x00AC0250 -- fills the colour/shininess defaults
     CCharString GetName() const { return Name; }
     virtual const CCharString GetChunkDescription() const;                                  // slot 1 0x00AC1E70
     virtual const CCharString GetChunkInfo() const;                                         // slot 2 0x00ABFBF0

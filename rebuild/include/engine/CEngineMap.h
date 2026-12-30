@@ -69,6 +69,13 @@ public:
     CEngineLandscapeMap* GetLandscapeMap() const { return LandscapeMap; }
     void SetLandscapeMap(CEngineLandscapeMap* map) { LandscapeMap = map; }
 #endif
+#ifdef FABLE_RETAIL_CENGINEMAP_SETLOCALDETAILCACHEMAP_ONE
+    // Opt-in (row 0x00B59800, which expands both): Ego_d.pdb and FableWin.pdb, public. No layout change.
+#ifndef FABLE_RETAIL_CENGINEMAP_LOCALDETAILCACHEMAP
+    CLocalDetailCacheMap* GetLocalDetailCacheMap() const { return LocalDetailCacheMap; }
+#endif
+    void SetLocalDetailCacheMap(CLocalDetailCacheMap* cache_map) { LocalDetailCacheMap = cache_map; }
+#endif
 #ifdef FABLE_RETAIL_CENGINEMAP_LOCALDETAILCACHEMAP
     // Opt-in (kit C_NHEAD_3, rows 0x00B599C0 / 0x00B59A30, which expand it): Ego_d.pdb and FableWin.pdb ?GetLocalDetailCacheMap@CEngineMap@@QBEPAVCLocalDetailCacheMap@@XZ.
     CLocalDetailCacheMap* GetLocalDetailCacheMap() const { return LocalDetailCacheMap; }

@@ -1,0 +1,6 @@
+??A?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEAAVCPlane@@K@Z
+?begin@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@XZ
+?end@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@XZ
+?resize@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXK@Z
+?resize@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXKABVCPlane@@@Z
+?size@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QBEKXZ

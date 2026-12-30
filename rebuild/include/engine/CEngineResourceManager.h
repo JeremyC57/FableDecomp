@@ -282,6 +282,10 @@ private:
 #endif
 #endif
     void BuildAlphaStippleTexture(long,CArray<unsigned char>&);
+#ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_UNINITIALISESHADERS
+    // Opt-in (row 0x00B3B8E0): FableWin.pdb ?UninitialiseShaders@CEngineResourceManager@@AAEXXZ. Declaration only.
+    void UninitialiseShaders();                                          // 0x00B3B0C0
+#endif
 #ifdef FABLE_RETAIL_CENGINERESOURCEMANAGER_STIPPLE
     // Ego_r.pdb / FableWin.pdb ?BuildHWStipplePatterns@CEngineResourceManager@@AAEXABV?$CArray@E@@@Z (0x00B3C4B0, landed) and
     // ?SetupAlphaStippleTexture@CEngineResourceManager@@AAEX_N@Z (0x00B3C5D0), both private; the PDBs list them in this order.

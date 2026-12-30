@@ -1,3 +1,4 @@
+// Leaf: ?PeekCombinedMorph@C3DSkeletalMorph@@QBE?AV?$CCountedPointer@$$CBVC3DSkeletalMorphTarget@@@@XZ
 // C3DSkeletalMorph::PeekCombinedMorph() -- build the combined morph target on first use (every parameter's positive or negative shared target, weighted by its current value) and return a counted reference to it
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members Object->Data, Block->Info are the header CCountedPointer's (same offsets); the local CCountBlock (= CCPPointerInfo) members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A45260, length 200 bytes (`ret 4`, CCountedPointer by hidden pointer).
@@ -59,11 +60,11 @@ class C3DSkeletalMorph
 { public:
     virtual void v00();
     CMorphParameterArray MorphParameters;           // +0x04
-    CCountedPointer<C3DSkeletalMorphTarget> CombinedMorph;   // +0x10
-    CCountedPointer<C3DSkeletalMorphTarget> PeekCombinedMorph();
+    mutable CCountedPointer<C3DSkeletalMorphTarget> CombinedMorph;   // +0x10
+    CCountedPointer<const C3DSkeletalMorphTarget> PeekCombinedMorph() const;
 };
 
-CCountedPointer<C3DSkeletalMorphTarget> C3DSkeletalMorph::PeekCombinedMorph()
+CCountedPointer<const C3DSkeletalMorphTarget> C3DSkeletalMorph::PeekCombinedMorph() const
 {
     if (!CombinedMorph.Data)
     {

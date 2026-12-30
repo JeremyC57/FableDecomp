@@ -1,0 +1,8 @@
+# leaf ?resize@CComponentInstanceVector@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af5fd0	c	pickany	53	53	n	n	??1?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af6550	c	pickany	30	30	n	n	??0CComponentInstance@NParticleEngine@@QAE@XZ
+EQ	EQ	00af6570	c	pickany	60	60	n	n	??1CComponentInstance@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??0SComponentPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??1SComponentPair@@QAE@XZ
+EQ	EQ	00af6b90	c	pickany	81	81	n	y	??_GCComponentInstance@NParticleEngine@@UAEPAXI@Z

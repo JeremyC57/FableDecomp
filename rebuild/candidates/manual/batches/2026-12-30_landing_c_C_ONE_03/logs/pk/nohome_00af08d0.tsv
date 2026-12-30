@@ -1,0 +1,13 @@
+??0C2DVector@@QAE@ABV0@@Z
+??0C2DVector@@QAE@MM@Z
+??0C3DBoundingSphere@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0CEnginePrimitive@@QAE@W4EEnginePrimitiveType@@W4EEngineInterpolationSet@@@Z
+??0CEnginePrimitiveThemeChannelDesc@@QAE@XZ
+??0CMatrix3x4@@QAE@XZ
+?Get@?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@QBEPAVCParticleSystem@NParticleEngine@@XZ
+?Is2DEmitter@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ
+?SetInverse@CMatrix3x4@@QAEXABV1@@Z
+?begin@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ
+?end@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@XZ

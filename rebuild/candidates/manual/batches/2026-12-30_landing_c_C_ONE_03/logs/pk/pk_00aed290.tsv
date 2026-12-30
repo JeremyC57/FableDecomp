@@ -1,0 +1,3 @@
+# leaf ?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleStats@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CParticleSystemPtrVector@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsSleeping@CParticleEmitter@NParticleEngine@@QBE_NXZ

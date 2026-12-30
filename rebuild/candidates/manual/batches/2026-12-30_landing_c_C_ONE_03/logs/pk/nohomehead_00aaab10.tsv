@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@XZ
+??ACPlaneArray@@QAEAAVCPlane@@K@Z
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadFloat@CDataInputStream@@QAEMXZ
+?ReadULong@CDataInputStream@@QAEKXZ
+?begin@CPlaneArray@@QAEPAVCPlane@@XZ
+?end@CPlaneArray@@QAEPAVCPlane@@XZ
+?resize@CPlaneArray@@QAEXK@Z
+?resize@CPlaneArray@@QAEXKABVCPlane@@@Z
+?size@CPlaneArray@@QBEKXZ

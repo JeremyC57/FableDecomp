@@ -45,11 +45,11 @@ template <class T> class CIVCountedPointer { public:
     T* operator->() const { return m_pObject; }
 };
 
-struct CScaleElements {
+struct CRescaleBy {
     float m_scale;
-    CScaleElements(float scale) : m_scale(scale) { }
+    CRescaleBy(float scale) : m_scale(scale) { }
 };
-CScaleElements __fastcall ForEach_ScaleElements(C3DVector* first, C3DVector* last, CScaleElements f);   // 0x00A13440
+class C3DVector; namespace std { template <class _A0, class _A1> _A1 __fastcall for_each(_A0, _A0, _A1); }   // 0x00A13440
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
 
@@ -67,5 +67,5 @@ void CPhysicsMeshObject::GetRigidBodyBoundingPoints(std::vector<C3DVector>& poin
         CIVCountedPointer<CPhysicsMesh> mesh(Mesh);
         mesh->GetRigidBodyBoundingPoints(points);
     }
-    ForEach_ScaleElements(points.begin(), points.end(), CScaleElements(Scale));
+    std::for_each<class C3DVector *, struct CRescaleBy >(points.begin(), points.end(), CRescaleBy(Scale));
 }

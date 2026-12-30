@@ -42,6 +42,10 @@ private:
 public:
     void SetGlobalComponentPointer(void **);   // 0x00B59750 Ego_r.pdb / FableWin.pdb
 #endif
+#ifdef FABLE_RETAIL_CENGINECOMPONENT_SETUPENABLECONSOLEVARIABLE_ONE
+public:
+    void SetupEnableConsoleVariable();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(42, sizeof(CEngineComponent)==0xc);
 #endif // FABLE_ENGINE_CENGINECOMPONENT_H
@@ -67,6 +71,10 @@ public:
 #ifdef FABLE_RETAIL_CENGINECOMPONENT_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
 public:
     void SetGlobalComponentPointer(void **);   // 0x00B59750 Ego_r.pdb / FableWin.pdb
+#endif
+#ifdef FABLE_RETAIL_CENGINECOMPONENT_SETUPENABLECONSOLEVARIABLE_ONE
+public:
+    void SetupEnableConsoleVariable();
 #endif
 };
 #pragma pack(pop)

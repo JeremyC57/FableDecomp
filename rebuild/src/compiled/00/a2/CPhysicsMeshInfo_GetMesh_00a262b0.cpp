@@ -23,7 +23,7 @@ class CCharString { public:
     CCharString(const char* text, long length = -1);   // 0x0099EBF0
     ~CCharString();                                    // 0x0099EAE0
 };
-void __fastcall DisplayProgress(const CCharString& text, bool flag, float fraction, bool flag2);   // 0x009E9F40
+namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b); }   // 0x009E9F40
 
 class CResourceList;
 class CResource { public:
@@ -98,7 +98,7 @@ CIVCountedPointer<const CPhysicsMesh> CPhysicsMeshInfo::GetMesh() const
         if (MeshData == 0 || MeshData->FileData.Data == 0)
             BeginLoading();
         if (!MeshData->FileData->IsFinished()) {
-            DisplayProgress("Asset Wait: Physics Mesh", false, -1.0f, false);
+            NProgressDisplay::DisplayProgress("Asset Wait: Physics Mesh", -1.0f, false, false);
             MeshData->FileData->WaitUntilFinished();
         }
         MeshData->BuildMesh();

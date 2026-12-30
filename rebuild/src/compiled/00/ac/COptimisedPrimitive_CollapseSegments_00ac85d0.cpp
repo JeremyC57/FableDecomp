@@ -1,5 +1,5 @@
 // COptimisedPrimitive::CollapseSegments(float) -- mark every segment no longer than the threshold and, when any is marked, retire the faces that belong to a marked segment
-// Leaf: ?CollapseSegments@COptimisedPrimitive@@QAEXM@Z
+// Leaf: ?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AC85D0, 163 bytes (+ int3 padding; `ret 4`).
@@ -33,7 +33,7 @@ class COptimisedFace { public:                              // 72 bytes
 };
 }
 using namespace QuadricOptimiserInternals;
-class COptimisedPrimitive {
+namespace QuadricOptimiserInternals { class COptimisedPrimitive {
 public:
     long                   MaterialIndex;            // +0x00
     unsigned char          UniqueVertices[0xc];      // +0x04
@@ -44,9 +44,9 @@ public:
     long                   SegmentCount;             // +0x40
     CArray<float>          SegmentSizes;             // +0x44
     void CollapseSegments(float threshold);
-};
+}; }
 
-void COptimisedPrimitive::CollapseSegments(float threshold)
+void QuadricOptimiserInternals::COptimisedPrimitive::CollapseSegments(float threshold)
 {
     unsigned long removed = 0;
     CByteArray collapse(SegmentCount, 0);

@@ -1,3 +1,4 @@
+// Leaf: ?Sizeof@C3DMesh2@@QBEKXZ
 // C3DMesh2::Sizeof() const -- the object, its three pooled blocks and every primitive's extra bytes
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A893C0, 144 bytes. Callees: CMovableResourceMemoryPool::GetAllocatedSize
 // 0x00A026D0 (the manifest label "CDefinitionManager::GetDefClassIndexFromGlobalIndex" is propagated),
@@ -6,10 +7,10 @@
 // (C3DMeshStats), MemoryHandle +0x7C, PrimMemoryHandle +0x80, PrimitiveCount +0x90, Primitives +0x94 (0xA0-byte
 // elements); sizeof(C3DMesh2) = 0xEC. Each primitive adds its own Sizeof() minus the part already counted in
 // the primitive array (`lea edi,[edi+eax-0A0h]`); the count is re-read after every call.
-class CMovableResourceMemoryPool { public:
-    unsigned long GetAllocatedSize(long handle);    // 0x00A026D0
-    void* GetPointerFromHandle(long handle);         // 0x00A026B0
-};
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_DEFRAG
+#define FABLE_RETAIL_CHANDLEBASEDMEMORYPOOL_FREELISTS
+#include "engine/CHandleBasedMemoryPool.h"
+class CMovableResourceMemoryPool : public CHandleBasedMemoryPool { };
 
 class C3DMeshStats { public:
     virtual ~C3DMeshStats();
@@ -58,11 +59,11 @@ unsigned long C3DMesh2::Sizeof() const
 {
     unsigned long size = sizeof(C3DMesh2);
     if (MemoryHandle != -1)
-        size += MemoryPool->GetAllocatedSize(MemoryHandle);
+        size += MemoryPool->GetSizeFromHandle(MemoryHandle);
     if (StatsMemoryHandle != -1)
-        size += MemoryPool->GetAllocatedSize(StatsMemoryHandle);
+        size += MemoryPool->GetSizeFromHandle(StatsMemoryHandle);
     if (PrimMemoryHandle != -1)
-        size += MemoryPool->GetAllocatedSize(PrimMemoryHandle);
+        size += MemoryPool->GetSizeFromHandle(PrimMemoryHandle);
     for (unsigned long i = 0; i < PrimitiveCount; ++i)
         size += Primitives[i].Sizeof() - sizeof(C3DPrimitive2);
     return size;

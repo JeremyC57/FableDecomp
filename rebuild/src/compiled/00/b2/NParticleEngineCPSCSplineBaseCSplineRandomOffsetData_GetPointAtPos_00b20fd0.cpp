@@ -1,6 +1,8 @@
+// public: void __thiscall NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(class C3DVector &, float, float)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B20FD0.
 // NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(out,position,time) -- evaluate current point or previous-frame point, synchronizing changed spline counts
 // Naming wave 35c (queue land0411j 0x00A567A0): calls 0x00A567A0 as CCardinalSpline::GetSplinePosition(C3DVector&, float) const (Ego_r.pdb ?GetSplinePosition@CCardinalSpline@@QBEXAAVC3DVector@@M@Z; the out vector by reference).
-// Leaf: ?GetPointAtPos@CSplineRandomOffsetData@@QAEXPAVC3DVector@@MM@Z
+// Leaf: ?GetPointAtPos@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXAAVC3DVector@@MM@Z
 // Retail00B20FD0,177 bytes through ret12 at00B2107E;15 trailing int3 bytes excluded.
 // Same PDB/native20-byte CCardinalSpline model as canonical Update00B21160. No shared
 // spline/vector headers exist. Array assignment0075B8D0; spline evaluator00A567A0.
@@ -14,6 +16,10 @@
 // Shape (NF126, 2026-11-20): the previous spline's count is read into a local first and compared on the left
 //   (`prevCount != ThisSpline.GetControlPointCount()`): retail spills This into ebx, Prev into eax and emits `cmp eax,ebx`; the 0x00B211B0
 //   order (`This != prevCount`) gives `cmp ebx,eax` here (NF124 work/: DIFFER 177v177, the only difference).
+#define FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATPOS_ONE
+#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
+#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
+#define FABLE_RETAIL_CPSCSPLINEBASE_SERIAL_PASS29
 #define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
 #include "rebuild_abi.h"
@@ -24,19 +30,13 @@
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CCARDINALSPLINE_GETSPLINEPOSITION
 #include "engine/CCardinalSpline.h"
-struct CSplineRandomOffsetData {
-    CCardinalSpline* InitialSpline;
-    CCardinalSpline ThisSpline;
-    CCardinalSpline PreviousSpline;
-    bool OffsetOnlyAtStartup;
-    bool ResetEachFrame;
-    CArray<C3DVector> SplinePosOffsetLimits;
-    CArray<C3DVector> SplinePosOffsetSpeed;
-    void GetPointAtPos(C3DVector* out,float position,float time);
-};
-void CSplineRandomOffsetData::GetPointAtPos(C3DVector* out,float position,float time) {
-    if(OffsetOnlyAtStartup) {ThisSpline.GetSplinePosition(*out,position);return;}
+class C3DVector;
+#include "engine/CPSCSplineBase.h"
+namespace NParticleEngine {
+}
+void NParticleEngine::CPSCSplineBase::CSplineRandomOffsetData::GetPointAtPos(C3DVector& out, float position, float time) {
+    if(OffsetOnlyAtStartup) {ThisSpline.GetSplinePosition(out,position);return;}
     long prevCount=PreviousSpline.GetControlPointCount();
-    if(prevCount!=ThisSpline.GetControlPointCount()) {PreviousSpline=ThisSpline;ThisSpline.GetSplinePosition(*out,position);}
-    else {C3DVector current;ThisSpline.GetSplinePosition(current,position);PreviousSpline.GetSplinePosition(*out,position);}
+    if(prevCount!=ThisSpline.GetControlPointCount()) {PreviousSpline=ThisSpline;ThisSpline.GetSplinePosition(out,position);}
+    else {C3DVector current;ThisSpline.GetSplinePosition(current,position);PreviousSpline.GetSplinePosition(out,position);}
 }

@@ -1,0 +1,6 @@
+??1CountedTexture@@QAE@XZ
+?Assign@?$ResourcePointer@VCFrameData@CGraphicInfoFrame@@@@QAEXPAVCFrameData@CGraphicInfoFrame@@@Z
+?Assign@SharedFrame@@QAEXABU1@@Z
+?Delete@CIVCalls@@QBEXXZ
+?IVRelease@@YAXPAVCIVCountedPointeeBase@@@Z
+?Release@CountedTexture@@QAEXXZ

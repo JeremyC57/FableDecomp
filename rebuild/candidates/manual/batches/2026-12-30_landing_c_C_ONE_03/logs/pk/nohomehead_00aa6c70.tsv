@@ -1,0 +1,12 @@
+??0C3DIndexedBoneWeight@@QAE@XZ
+??ACBoneWeightVector@@QAEAAVC3DIndexedBoneWeight@@K@Z
+?GetData@CULongVector@@QAEPAKXZ
+?IsValidPosition@CDataInputStream@@SA_N_J@Z
+?Read@CDataInputStream@@QAEXPAXJ@Z
+?ReadULong@CDataInputStream@@QAEKXZ
+?erase@CBoneWeightVector@@QAEXPAVC3DIndexedBoneWeight@@0@Z
+?erase@CULongVector@@QAEXPAK0@Z
+?resize@CBoneWeightVector@@QAEXKABVC3DIndexedBoneWeight@@@Z
+?resize@CULongVector@@QAEXKK@Z
+?size@CBoneWeightVector@@QBEKXZ
+?size@CULongVector@@QBEKXZ

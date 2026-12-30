@@ -1,11 +1,11 @@
 // C3DMeshFileConvexVolumeChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- skip a version word, read Name, resize Planes to the stored count and read each plane
-// Leaf: ReadFromFile@C3DMeshFileConvexVolumeChunk
+// Leaf: ?ReadFromFile@C3DMeshFileConvexVolumeChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail @ 0x00AAAB10, 448 bytes (virtual, slot 7, ret 0Ch).
 // Callees: CDataInputStream::ReadNullTerminatedString (vtable slot 6, hidden CCharString result),
 //   CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, CDataInputStream::Read3DVector 0x009950F0 (C3DVector by
 //   hidden pointer), CCharString::operator= 0x0099EFB0, ~CCharString 0x0099EAE0, and the CArray<CPlane> (STLport
-//   vector) members erase(first, last) 0x00AAB500 and insert(pos, n, const CPlane&) 0x00AAB570.
+//   vector) members erase(first, last) 0x00AAB500 and _M_fill_insert(pos, n, const CPlane&) 0x00AAB570.
 // Shape: the first 4-byte read is a by-value ReadULong() whose result is dropped (only the stream advance stays);
 // the count is the STLport resize(n, CPlane()) inlined (erase the tail when shrinking, else insert the default
 // plane at end()); then one Read3DVector + ReadFloat per plane. No sub-chunk call: the chunk is a leaf.
@@ -62,7 +62,13 @@ private:
 };
 
 // CArray<CPlane>: an STLport vector (begin, end, end-of-storage).
-struct CPlaneArray {
+namespace std {
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc> class vector;
+}
+namespace std {
+template <> class vector<CPlane, allocator<CPlane> > {
+    public:
     CPlane* _M_start;
     CPlane* _M_finish;
     CPlane* _M_end_of_storage;
@@ -71,16 +77,18 @@ struct CPlaneArray {
     CPlane* end() { return _M_finish; }
     CPlane& operator[](unsigned long n) { return _M_start[n]; }
     CPlane* erase(CPlane* first, CPlane* last);                      // 0x00AAB500
-    void insert(CPlane* position, unsigned long n, const CPlane& x); // 0x00AAB570
+    void _M_fill_insert(CPlane* position, unsigned int n, const CPlane& x); // 0x00AAB570
     void resize(unsigned long newSize, const CPlane& x)
     {
         if (newSize < size())
             erase(begin() + newSize, end());
         else
-            insert(end(), newSize - size(), x);
+            _M_fill_insert(end(), newSize - size(), x);
     }
     void resize(unsigned long newSize) { resize(newSize, CPlane()); }
 };
+}
+typedef std::vector<CPlane, std::allocator<CPlane> > CPlaneArray;
 
 struct C3DMeshFileChunk {
     virtual void v0();

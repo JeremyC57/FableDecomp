@@ -1,0 +1,10 @@
+??0?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE@ABU01@@Z
+??0?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??D?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QBEAAUCPendingQuery@CBusyResourceManager@@XZ
+??F?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAEAAU01@XZ
+?back@?$list@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAEAAUCPendingQuery@CBusyResourceManager@@XZ
+?deallocate@?$allocator@U?$_List_node@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAEXPAU?$_List_node@UCPendingQuery@CBusyResourceManager@@@2@I@Z
+?end@?$list@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@2@XZ
+?erase@?$list@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAE?AU?$_List_iterator@UCPendingQuery@CBusyResourceManager@@U?$_Nonconst_traits@UCPendingQuery@CBusyResourceManager@@@std@@@2@U32@@Z
+?pop_back@?$list@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QAEXXZ
+?size@?$list@UCPendingQuery@CBusyResourceManager@@V?$allocator@UCPendingQuery@CBusyResourceManager@@@std@@@std@@QBEIXZ

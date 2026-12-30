@@ -17,6 +17,8 @@
 //   ?Reset@?$CCountedPointer@VCPSCBase@NParticleEngine@@@@QAEXPAVCPSCBase@NParticleEngine@@@Z for 0x00AF6010, storing
 //   DeleteData<NParticleEngine::CPSCBase> 0x00AF5CD0): the shared header is included at file scope here, so the later include inside
 //   namespace NParticleEngine is a no-op (it had declared NParticleEngine::CCountedPointer, ?Reset@?$CCountedPointer@...@NParticleEngine@@).
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // vector<SComponentEntry>::resize(unsigned int) 0x00AF7A10
+#include "stlport/fable_containers.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY   // the deleter is the landed row (NParticleEngine::CPSCBase 0x00AF5CD0): only declared here
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the release copy equals the landed row (NParticleEngine::CPSCBase 0x00AF5E10)
 #include "engine/CCountedPointer.h"
@@ -58,29 +60,18 @@ public:
     unsigned long             InstanceName;        // +0x10
 };
 
-struct SComponentEntry {                           // pair<EPSCType, CComponentInstance>, 0x18 bytes
-    unsigned long      first;
-    CComponentInstance second;
-};
+}
+namespace NParticleEngine {
+enum EPSCType { };
+typedef std::pair<EPSCType, CComponentInstance> SComponentEntry;   // CVectorMap<EPSCType, CComponentInstance> entry
 
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    T* begin() const { return _M_start; }
-    T* end() const { return _M_finish; }
-    unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long n) { return *(begin() + n); }
-    const T& operator[](unsigned long n) const { return *(begin() + n); }
-    void resize(unsigned long n);                  // 0x00AF7A10 for this T
-};
 
 class CParticleSystem {
 public:
     virtual ~CParticleSystem();
     void*                    PParentEmitter;       // +0x04
     void*                    PEngine;              // +0x08
-    vector<SComponentEntry>  Components;           // +0x0c CVectorMap<EPSCType, CComponentInstance>
+    std::vector<SComponentEntry> Components;           // +0x0c CVectorMap<EPSCType, CComponentInstance>
     bool                     ComponentsDirty;      // +0x18
     void*                    Particles;            // +0x1c STLport list
     void*                    Decals;               // +0x20 STLport list

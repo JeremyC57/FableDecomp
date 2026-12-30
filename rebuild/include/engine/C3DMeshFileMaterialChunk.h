@@ -78,6 +78,10 @@ private:
 public:
     bool HasExtendedProperties() const;   // 0x00ABFCD0
 #endif
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_RESETPARAMS_ONE
+private:
+    void ResetParams();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(46, sizeof(C3DMeshFileMaterialChunk) == 0x50);
 #endif // FABLE_ENGINE_C3DMESHFILEMATERIALCHUNK_H
@@ -118,6 +122,10 @@ public:
     // Retail opt-in (row 0x00ABFCD0): declaration of 0x00ABFCD0 only, under its decided name and types; off by default, no layout change.
 public:
     bool HasExtendedProperties() const;   // 0x00ABFCD0
+#endif
+#ifdef FABLE_RETAIL_C3DMESHFILEMATERIALCHUNK_RESETPARAMS_ONE
+private:
+    void ResetParams();
 #endif
 };
 #pragma pack(pop)

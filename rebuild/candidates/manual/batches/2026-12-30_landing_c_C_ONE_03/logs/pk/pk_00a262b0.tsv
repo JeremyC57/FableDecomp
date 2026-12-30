@@ -1,0 +1,4 @@
+# leaf ?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?Touch@CResource@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBankFileAsyncData@@@@QBEPAVCBankFileAsyncData@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@QAE@ABV0@@Z

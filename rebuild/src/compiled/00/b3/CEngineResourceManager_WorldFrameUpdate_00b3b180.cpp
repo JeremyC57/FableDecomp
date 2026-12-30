@@ -1,11 +1,8 @@
 // Leaf: ?WorldFrameUpdate@CEngineResourceManager@@UAEX_N@Z
-struct Sub { char pad[4]; };
-
-void __fastcall Sub_Update(Sub* self);
-
+#include "engine/CResourceBank.h"
 struct Inner {
     char pad[0x1ec];
-    Sub sub;
+    CResourceBank sub;
 };
 
 class CEngineResourceManager { public:
@@ -19,7 +16,7 @@ void CEngineResourceManager::WorldFrameUpdate(bool b)
     CEngineResourceManager* self = this;
     Inner* p = self->field10;
     if (p) {
-        Sub_Update(&p->sub);
+        p->sub.FrameEnd();
     }
 }
 // Flatten route (flatten_pilot v4, NF324): CEngineResourceManager_WorldFrameUpdate -> CEngineResourceManager::WorldFrameUpdate, the RTTI-placed PDB member; class model: the row's local class model.

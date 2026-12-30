@@ -1,5 +1,5 @@
 // CVideoSys::AttemptToPlay  0x00a3b1a0
-// Leaf: ?CVideoSys_AttemptToPlay@@YI_NPAUCVideoSys@@@Z
+// Leaf: ?AttemptToPlay@CVideoSys@@QAE_NXZ
 struct IPlayer;
 struct IPlayerVtbl {
     // slots 0..6 unknown
@@ -21,10 +21,13 @@ struct CVideoSys {
     IPlayer* MControl;      // +0x04
     char pad[0x28-0x08];
     int  State;         // +0x28
+public:
+    bool AttemptToPlay();   // 0x00A3B1A0
 };
 
-bool __fastcall CVideoSys_AttemptToPlay(CVideoSys* sys)
+bool CVideoSys::AttemptToPlay()
 {
+    CVideoSys* sys = (CVideoSys*)this;
     IPlayer* p = sys->MControl;
     if (p->vtbl->slot7(p) == 0) {
         sys->State = 1;

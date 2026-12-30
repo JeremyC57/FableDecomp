@@ -1,6 +1,6 @@
 // CParticleProgram::PrepareForRendering(C4DVector*, CParticleSimulation*, float, float, ..., CMatrix4x4*, C3DMesh2*) -- the skinned variant: transform the fixed positions by the matrix into the render vertices, interpolate the simulated ones, and when the blend is significant blend them towards the transformed initial simulation (built in the group vector buffer)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE1260, length 192 bytes (`ret 2Ch`; the 11-argument overload).
-// Leaf: ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@PAVCParticleSimulation@@MMPAVC3DAnimationBlendState
+// Leaf: ?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MMABVC3DAnimationBlendState@@2MAAVC3DAnimationManager@@PBVC3DVector@@PBVCMatrix4x4@@ABVC3DMesh2@@@Z
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Callees: CParticleProgram::TransformVertices(C4DVector*, const C4DVector*, ulong, const CMatrix4x4*, const
 //          CArray<C3DGroup2>&) const @ 0x00AE0E60 (x2, the Ego_r.pdb spelling), CParticleProgram::GetVectorBuffer(ulong) @ 0x00AE0540 (private static __fastcall), the 8-argument
@@ -79,25 +79,21 @@ public:
     float               AveragePatchSize;          // +0xf8
     CArray<C3DGroup2>   SimGroups;                 // +0xfc
     CArray<C3DGroup2>   NonSimGroups;              // +0x108
-    void PrepareForRendering(C4DVector* vertices, CParticleSimulation* simulation, float simulationInterpolate, float initialBlend,
-                             C3DAnimationBlendState* blendState, C3DAnimationBlendState* lastBlendState, float animationInterpolate,
-                             C3DAnimationManager* animationManager, C3DVector* position, CMatrix4x4* matrix, C3DMesh2* mesh);
+    void PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulationInterpolate, float initialBlend, const C3DAnimationBlendState& blendState, const C3DAnimationBlendState& lastBlendState, float animationInterpolate, C3DAnimationManager& animationManager, const C3DVector* position, const CMatrix4x4* matrix, const C3DMesh2& mesh);
 private:
     void TransformVertices(C4DVector* out, const C4DVector* in, unsigned long count, const CMatrix4x4* matrix,
                            const CArray<C3DGroup2>& groups) const;                                                   // 0x00AE0E60
     static C4DVector* __fastcall GetVectorBuffer(unsigned long count);   // 0x00AE0540 (FableWin.pdb + Ego_r.pdb private static)
 };
 
-void CParticleProgram::PrepareForRendering(C4DVector* vertices, CParticleSimulation* simulation, float simulationInterpolate, float initialBlend,
-                                           C3DAnimationBlendState* blendState, C3DAnimationBlendState* lastBlendState, float animationInterpolate,
-                                           C3DAnimationManager* animationManager, C3DVector* position, CMatrix4x4* matrix, C3DMesh2* mesh)
+void CParticleProgram::PrepareForRendering(C4DVector* vertices, CParticleSimulation& simulation, float simulationInterpolate, float initialBlend, const C3DAnimationBlendState& blendState, const C3DAnimationBlendState& lastBlendState, float animationInterpolate, C3DAnimationManager& animationManager, const C3DVector* position, const CMatrix4x4* matrix, const C3DMesh2& mesh)
 {
     TransformVertices(vertices, NonSimPositions, NonSimCount, matrix, NonSimGroups);
-    NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), simulation->SavedPositions, sizeof(C4DVector),
-                                  simulation->Positions, sizeof(C4DVector), simulation->Size, simulationInterpolate);
+    NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), simulation.SavedPositions, sizeof(C4DVector),
+                                  simulation.Positions, sizeof(C4DVector), simulation.Size, simulationInterpolate);
     if (initialBlend > DELTA_NOTIONAL_ZERO) {
-        C4DVector* initial = GetVectorBuffer(simulation->Size);
-        TransformVertices(initial, InitialSimulation.Positions, simulation->Size, matrix, SimGroups);
-        NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), initial, sizeof(C4DVector), simulation->Size, initialBlend);
+        C4DVector* initial = GetVectorBuffer(simulation.Size);
+        TransformVertices(initial, InitialSimulation.Positions, simulation.Size, matrix, SimGroups);
+        NVectorMath::GFInterpolateVectors(vertices + NonSimCount, sizeof(C4DVector), initial, sizeof(C4DVector), simulation.Size, initialBlend);
     }
 }

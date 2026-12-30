@@ -1,3 +1,4 @@
+// Leaf: ?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z
 // CAnimationData_00a4cd70::RelocateData(void* oldBase, void* newBase) -- rebases the five data pointers at +0x00/+0x14/+0x20/+0x24/+0x28 from oldBase to newBase, leaving null pointers alone
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A4CD70, 81 bytes (`ret 8`: two stack arguments).
 // Callees: none. Shape: argument 1 is the old base (subtracted, esi), argument 2 the new base (added, edx); each
@@ -7,22 +8,13 @@
 // (+0x1c..+0x2c, see 0x00ADFC60) and the only caller is C3DAnimation2::RelocateData (0x00A4E960), which runs it on
 // the record its +0x1c points to (when non-null) before rebasing its own pointers. The record's class is not
 // established, so it is named by address and the members by role.
-struct CAnimationData_00a4cd70 {
-    char* m_pData;                                   // +0x00
-    unsigned char m_pad04[0x10];
-    char* m_pBlock14;                                // +0x14
-    unsigned char m_pad18[0x08];
-    char* m_pBlock20;                                // +0x20
-    char* m_pBlock24;                                // +0x24
-    char* m_pBlock28;                                // +0x28
-    void RelocateData(void* oldBase, void* newBase);
-};
-
-void CAnimationData_00a4cd70::RelocateData(void* oldBase, void* newBase)
+#define FABLE_RETAIL_C3DANIMATIONSEQUENCEDATA_RELOCATEDATA_ONE
+#include "engine/C3DAnimationSequenceData.h"
+void C3DAnimationSequenceData::RelocateData(void* oldBase, void* newBase)
 {
-    if (m_pData != 0)    m_pData    = m_pData    - (long)oldBase + (long)newBase;
-    if (m_pBlock14 != 0) m_pBlock14 = m_pBlock14 - (long)oldBase + (long)newBase;
-    if (m_pBlock20 != 0) m_pBlock20 = m_pBlock20 - (long)oldBase + (long)newBase;
-    if (m_pBlock24 != 0) m_pBlock24 = m_pBlock24 - (long)oldBase + (long)newBase;
-    if (m_pBlock28 != 0) m_pBlock28 = m_pBlock28 - (long)oldBase + (long)newBase;
+    if (BoneName != 0) BoneName = BoneName - (long)oldBase + (long)newBase;
+    if (RotationTrack != 0) RotationTrack = (CQuaternion*)((char*)RotationTrack - (long)oldBase + (long)newBase);
+    if (PositionTrack != 0) PositionTrack = (C3DVectorWord*)((char*)PositionTrack - (long)oldBase + (long)newBase);
+    if (PalettedRotationTrack != 0) PalettedRotationTrack = PalettedRotationTrack - (long)oldBase + (long)newBase;
+    if (PalettedPositionTrack != 0) PalettedPositionTrack = PalettedPositionTrack - (long)oldBase + (long)newBase;
 }

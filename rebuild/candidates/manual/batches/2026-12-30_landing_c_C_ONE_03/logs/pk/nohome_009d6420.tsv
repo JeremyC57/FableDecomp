@@ -1,0 +1,11 @@
+??$_Construct@PAVCBankFileAsync@@PAV1@@std@@YAXPAPAVCBankFileAsync@@ABQAV1@@Z
+??$fill_n@PAPAVCBankFileAsync@@IPAV1@@std@@YAPAPAVCBankFileAsync@@PAPAV1@IABQAV1@@Z
+??$max@I@std@@YAABIABI0@Z
+??0__true_type@std@@QAE@XZ
+?_M_clear@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXPAPAVCBankFileAsync@@00@Z
+?__copy_trivial@std@@YAPAXPBX0PAX@Z
+?allocate@?$allocator@PAVCBankFileAsync@@@std@@QAEPAPAVCBankFileAsync@@I@Z
+?deallocate@?$allocator@PAVCBankFileAsync@@@std@@QAEXPAPAVCBankFileAsync@@I@Z
+?push_back@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QAEXABQAVCBankFileAsync@@@Z
+?size@?$vector@PAVCBankFileAsync@@V?$allocator@PAVCBankFileAsync@@@std@@@std@@QBEIXZ

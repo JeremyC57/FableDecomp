@@ -1,4 +1,5 @@
 // CPersistTraits<CRGBColour>::TransferOut(CPersistContext*, CCharString*, const CRGBColour*) -- append "CRGBColour(R,G,B,A)" to the text save
+// Leaf: ?TransferOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCRGBColour@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009E8110, 194 bytes (+ int3 padding), `ret 0Ch` (__fastcall, the empty traits `this` is unused).
 // Callees: CCharString::operator+=(const char*) @ 0x0099F100, GFIntToCharString(long) @ 0x0099F830 (__fastcall,
 //   hidden result in ecx, value in edx), CCharString::operator+=(const CCharString&) @ 0x0099F0A0, ~CCharString
@@ -23,18 +24,18 @@ class CRGBColour { public:                                     // the union's ch
 
 template<class T> struct CPersistTraits;
 template<> struct CPersistTraits<CRGBColour> {
-    void TransferOut(CPersistContext* context, CCharString* out, const CRGBColour* value);
+    void TransferOut(CPersistContext& context, CCharString& out, CRGBColour& value);
 };
 
-void CPersistTraits<CRGBColour>::TransferOut(CPersistContext* context, CCharString* out, const CRGBColour* value)
+void CPersistTraits<CRGBColour>::TransferOut(CPersistContext& context, CCharString& out, CRGBColour& value)
 {
-    *out += "CRGBColour(";
-    *out += GFIntToCharString(value->R);
-    *out += ",";
-    *out += GFIntToCharString(value->G);
-    *out += ",";
-    *out += GFIntToCharString(value->B);
-    *out += ",";
-    *out += GFIntToCharString(value->A);
-    *out += ")";
+    out += "CRGBColour(";
+    out += GFIntToCharString(value.R);
+    out += ",";
+    out += GFIntToCharString(value.G);
+    out += ",";
+    out += GFIntToCharString(value.B);
+    out += ",";
+    out += GFIntToCharString(value.A);
+    out += ")";
 }

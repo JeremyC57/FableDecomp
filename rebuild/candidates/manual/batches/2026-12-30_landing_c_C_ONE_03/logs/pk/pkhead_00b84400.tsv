@@ -1,0 +1,4 @@
+# leaf ?DeleteList@CEngineSubPrimitiveRenderer@@SGXPAUCRetailEntryVector_00b84400@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?GetCount@CRetailEntryVector_00b84400@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Copy@CRetailEntryVector_00b84400@@SAPAUSRenderEntry_00b84400@@PAU2@00@Z
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	?Erase@CRetailEntryVector_00b84400@@QAEXPAUSRenderEntry_00b84400@@0@Z

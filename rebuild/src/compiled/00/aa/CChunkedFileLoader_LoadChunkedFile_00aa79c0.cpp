@@ -25,11 +25,6 @@ class CCharString { public:
     const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
     ~CCharString();                                    // 0x0099EAE0
 };
-class CCPPointerInfo { public:
-    long RefCount;
-    void (__fastcall* DeleteFunc)(void* data);
-    void* Data;
-};
 class CChunkedFileLoader;
 class CDataInputStream { public:
     unsigned long StreamPos;                            // +0x04
@@ -56,12 +51,9 @@ class CChunkedFileSuperChunk { public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual void ReadFromFile(CDataInputStream& stream, unsigned long size, CChunkedFileLoader& loader);   // slot 7 (+0x1c)
 };
-struct CRootPointer {
-    CChunkedFileSuperChunk* Data;
-    CCPPointerInfo*         Info;
-    ~CRootPointer();                                   // 0x00A9A350
-    CChunkedFileSuperChunk* operator->() const { return Data; }
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+#include "engine/CCountedPointer.h"
+typedef CCountedPointer<CChunkedFileSuperChunk> CRootPointer;
 struct CRootView {
     CChunkedFileSuperChunk* Data;
     CCPPointerInfo*         Info;
@@ -100,7 +92,9 @@ void CChunkedFileLoader::LoadChunkedFile(CChunkedFile& chunk, CDataInputStream& 
     if (!SameID(&rootType, CRootView(chunk.RootChunk)->ChunkType))
         throw CChunkedFileException();
     unsigned long rootSize = stream.ReadULong();
-    CRootPointer root = chunk.RootChunk;
+    CRootPointer root;
+    root.Data = chunk.RootChunk.Data;
+    root.Info = chunk.RootChunk.Info;
     CChunkedFileSuperChunk* rootChunk = root.Data;
     if (root.Info) ++root.Info->RefCount;
     rootChunk->ReadFromFile(stream, rootSize, *this);

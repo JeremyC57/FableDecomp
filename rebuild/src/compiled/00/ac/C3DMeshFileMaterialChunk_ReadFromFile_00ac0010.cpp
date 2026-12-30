@@ -9,7 +9,7 @@
 // Shiny/ShinyStrength/Transparency floats; then the base reader with chunkSize - (GetPosition() - start).
 // Layout: retail C3DMeshFileChunk base is 0x2c bytes (PDB 0x34, landed 0x00AA9BA0 / 0x00ABA170 model), so every
 // member sits 8 bytes below the PDB header (MaterialIndex +0x2c .. Name +0x4c); the engine header is not used.
-// Leaf: ReadFromFile@C3DMeshFileMaterialChunk
+// Leaf: ?ReadFromFile@C3DMeshFileMaterialChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -62,7 +62,7 @@ private:
 class CChunkedFileSuperChunk { public:
     virtual void v0();
     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
 };
 class C3DMeshFileMaterialChunk : public CChunkedFileSuperChunk { public:
     long MaterialIndex;                    // +0x2c (PDB +0x34)

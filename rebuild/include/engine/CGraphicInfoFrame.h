@@ -25,6 +25,10 @@
 #ifndef FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
 #define FABLE_RETAIL_CGRAPHICFRAME_GETTEXTURE
 #endif
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_INITIALISEFRAME_ONE
+class CGraphicFrame;
+class CManagedTexture;
+#endif
 #include "fable_compiler.h"
 #include "engine/CBaseClass.h"
 #include "engine/CManagedTextureOwner.h"
@@ -67,6 +71,10 @@ private:
     signed char SmallMipmapLevel;                            // +0x06
     mutable CIVCountedPointer<CFrameData> Data;              // +0x08
     CGraphicInfo* GraphicInfo;                               // +0x0C
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_INITIALISEFRAME_ONE
+private:
+    void InitialiseFrame(CGraphicFrame&, CManagedTexture&, signed char);
+#endif
 };
 class CGraphicInfoFrame::CFrameData : public CManagedTextureOwner {
 public:
@@ -220,6 +228,10 @@ private:
     signed char SmallMipmapLevel;
     mutable CIVCountedPointer<CFrameData> Data;
     CGraphicInfo* GraphicInfo;
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_INITIALISEFRAME_ONE
+private:
+    void InitialiseFrame(CGraphicFrame&, CManagedTexture&, signed char);
+#endif
 };
 class CGraphicInfoFrame::CFrameData : public CManagedTextureOwner {
 public:
@@ -310,6 +322,10 @@ private:
     signed char    SmallMipmapLevel;                         // +0x06
     unsigned char  Data[0x4];                                // +0x08 CIVCountedPointer<CGraphicInfoFrame::CFrameData>
     CGraphicInfo*  GraphicInfo;                              // +0x0c
+#ifdef FABLE_RETAIL_CGRAPHICINFOFRAME_INITIALISEFRAME_ONE
+private:
+    void InitialiseFrame(CGraphicFrame&, CManagedTexture&, signed char);
+#endif
 };
 class CGraphicInfoFrame::CFrameData : public CManagedTextureOwner {
 public:

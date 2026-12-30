@@ -1,5 +1,5 @@
 // CEngineLandscapeMap::ReleaseDefaultPoolSurfaces  0x00bdc040
-// Leaf: ?CEngineLandscapeMap_ReleaseDefaultPoolSurfaces@@YIXPAVCEngineLandscapeMap@@@Z
+// Leaf: ?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ
 // this-call void(CEngineLandscapeMap*)
 
 struct ISurface {
@@ -7,15 +7,15 @@ struct ISurface {
     virtual void Slot0(int a) = 0;
 };
 
-class CEngineLandscapeMap { public:
+class CEngineLandscapeMap { public: void ReleaseDefaultPoolSurfaces(); public:  public:
     char pad0[4];
     ISurface* surface;   // +0x04
     char pad1[0x5d - 0x08];
     unsigned char flag;  // +0x5d
 };
 
-void __fastcall CEngineLandscapeMap_ReleaseDefaultPoolSurfaces(CEngineLandscapeMap* self)
-{
+void CEngineLandscapeMap::ReleaseDefaultPoolSurfaces()
+{ CEngineLandscapeMap* self = this;
     if (self->flag) {
         ISurface* s = self->surface;
         if (s) {

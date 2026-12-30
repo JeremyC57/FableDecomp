@@ -1,0 +1,3 @@
+00af7a10.obj ??_7CComponentInstance@NParticleEngine@@6B@ retail 0129f478 slots 1 OK notes 0
+  0 OK 00af6b90 ??_ECComponentInstance@NParticleEngine@@UAEPAXI@Z ??_G bytes EQ (81)
+GATE2 OK

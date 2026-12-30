@@ -14,7 +14,7 @@
 //   0x00AA41C0 (4; manifest "C3DAnimationUtil"), C3DMeshStripifier() 0x00A8DF70 (0x1C; manifest
 //   "CAIStateGroup_HoverHornetQueen"), C3DAnimationManager() 0x00AA0F60 (0x4C), CCountedPointer<T>::Reset 0x00A29F50 /
 //   0x00A29FC0 / 0x00A29800 (manifest "CCountedPointer<CIPhysicsFacesSegmentBase const>::Reset", per-type twins),
-//   vector<unsigned long>::_M_insert_overflow 0x00464ACE, CObservable::AddExclusiveObserver 0x00A9D730,
+//   vector<unsigned long>::_M_insert_overflow 0x00464ACE, C3DAnimationManager::Initialise 0x00A9D730,
 //   CBankFileAsync::SetNonCached(bool) 0x009D5230.
 // Layout (retail, 0x468 bytes): CBankFileAsync is 0x164 (PDB 0x174) and the PDB's 0x64 bytes before MeshLoader are absent, so the
 //   members start at +0x164 (PDB MeshLoader +0x1D8); 12-byte STLport CArrays and a 12-byte map shift the tail further
@@ -82,7 +82,7 @@ class C3DMeshStripifier { public:
 };
 class C3DAnimationManager { public:
     C3DAnimationManager();                          // 0x00AA0F60
-    void AddExclusiveObserver(CMeshDataBank* observer);   // 0x00A9D730 (CObservable base)
+    void Initialise(CMeshDataBank* observer);   // 0x00A9D730 (CObservable base)
     unsigned char _pad[0x4c];
 };
 class CMovableResourceMemoryPool;
@@ -210,7 +210,7 @@ CMeshDataBank::CMeshDataBank()
     MaxBonesPerVertex = 3;
     DP3BumpEnable = false;
     AnimationManager.Reset(new C3DAnimationManager);
-    AnimationManager->AddExclusiveObserver(this);
+    AnimationManager->Initialise(this);
     AnimationResourceBank.SetUnloadDelay(0);
     PhysicsMeshResourceBank.SetUnloadDelay(0);
     MeshStatsResourceBank.SetUnloadDelay(0);

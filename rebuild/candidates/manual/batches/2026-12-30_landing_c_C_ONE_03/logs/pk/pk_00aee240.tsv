@@ -1,0 +1,4 @@
+# leaf ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CMatrix3x4@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	305	-	n	n	?SetInverse@CMatrix3x4@@QAEXABV1@@Z

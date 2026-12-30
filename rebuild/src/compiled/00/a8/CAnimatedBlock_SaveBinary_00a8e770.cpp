@@ -1,5 +1,5 @@
 // CAnimatedBlock::SaveBinary(CDataOutputStream* stream) const -- writes the skinned mesh block: the base block (two words, two flags, a byte), the vertex count, bones per vertex, the paletted flag, the group count and the raw group bytes
-// Leaf: ?SaveBinary@CAnimatedBlock@@QBEXPAVCDataOutputStream@@@Z
+// Leaf: ?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z
 // NF552 (2026-11-30; F548-5 / item 2, binder respell, R522-7 rename inside the row-local model): the CDataOutputStream model's 1-byte writer
 //   0x00993E50 is WriteUBYTE, the landed self ?WriteUBYTE@CDataOutputStream@@QAEXE@Z (Ego_r.pdb / FableWin.pdb; was the stand-in
 //   ?WriteUChar@CDataOutputStream@@QAEXE@Z, in no PDB set). Bytes unchanged.
@@ -26,7 +26,7 @@ public:
     void WriteULONG(unsigned long);   // 0x00993EA0
 };
 
-struct CAnimatedBlock {
+namespace N3DPrimitive { struct CAnimatedBlock {
     unsigned long  m_firstIndex;                // +0x00 (base block)
     unsigned long  m_count;                     // +0x04
     bool           m_flagA;                     // +0x08
@@ -38,11 +38,11 @@ struct CAnimatedBlock {
     bool           PalettedFlag;                // +0x16
     unsigned char  GroupCount;                  // +0x17
     unsigned char  Groups[18];                  // +0x18
-    void SaveBinary(CDataOutputStream* stream) const;
-};
+    void SaveBinary(class CDataOutputStream & stream);
+}; } using N3DPrimitive::CAnimatedBlock;
 
-void CAnimatedBlock::SaveBinary(CDataOutputStream* stream) const
-{
+void CAnimatedBlock::SaveBinary(class CDataOutputStream & stream_)
+{ class CDataOutputStream * stream = &stream_;
     stream->WriteULONG(m_firstIndex);
     stream->WriteULONG(m_count);
     stream->WriteEBOOL(m_flagA);

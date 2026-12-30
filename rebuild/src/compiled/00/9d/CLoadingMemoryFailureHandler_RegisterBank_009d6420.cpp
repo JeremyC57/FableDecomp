@@ -18,11 +18,11 @@ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
 
-struct SCriticalSection { unsigned char _body[0x18]; };   // RTL_CRITICAL_SECTION
+#include "engine/Win32Types.h"
 struct CCriticalSectionLock {                      // 8 bytes on the stack
-    SCriticalSection* m_pSection;
+    _RTL_CRITICAL_SECTION* m_pSection;
     bool              m_locked;
-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);   // 0x00A62920
+    CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly);   // 0x00A62920
     ~CCriticalSectionLock();                       // 0x00A629A0
 };
 class CBankFileAsync;
@@ -121,7 +121,7 @@ public:
 class CLoadingMemoryFailureHandler : public CFailedAllocationHandler {   // vtable 0x0129B8C4
 public:
     CArray<CBankFileAsync*> Banks;                 // +0x04
-    SCriticalSection        CriticalSection;       // +0x10
+    _RTL_CRITICAL_SECTION        CriticalSection;       // +0x10
     virtual bool HandleFailedAllocation(unsigned long size);
     void RegisterBank(CBankFileAsync* bank);
     void UnregisterBank(CBankFileAsync* bank);     // 0x009D5A30
@@ -129,6 +129,6 @@ public:
 
 void CLoadingMemoryFailureHandler::RegisterBank(CBankFileAsync* bank)
 {
-    CCriticalSectionLock lock(&CriticalSection, false);
+    CCriticalSectionLock lock(CriticalSection, false);
     Banks.push_back(bank);
 }

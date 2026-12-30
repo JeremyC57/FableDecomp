@@ -1,6 +1,12 @@
 #ifndef FABLE_ENGINE_CPSCSPLINEBASE_H
 #define FABLE_ENGINE_CPSCSPLINEBASE_H
 #if defined(FABLE_RETAIL_CPSCSPLINEBASE_PASS23) && !defined(FABLE_RETAIL_CPSCSPLINEBASE_NO_CONTAINERS)
+#ifdef FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATINDEX_ONE
+class C3DVector;
+#endif
+#ifdef FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATPOS_ONE
+class C3DVector;
+#endif
 #include "engine/CPSCBase.h"
 #include "engine/CCardinalSpline.h"
 #include "engine/CCountedPointer.h"
@@ -33,6 +39,18 @@ public:
   CCardinalSpline ThisSpline, PreviousSpline;
   bool OffsetOnlyAtStartup, ResetEachFrame;
   CArray<C3DVector> SplinePosOffsetLimits, SplinePosOffsetSpeed;
+#ifdef FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATINDEX_ONE
+public:
+    void GetPointAtIndex(C3DVector&, long, float);
+#endif
+#ifdef FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_GETPOINTATPOS_ONE
+public:
+    void GetPointAtPos(C3DVector&, float, float);
+#endif
+#ifdef FABLE_RETAIL_NPARTICLEENGINE_CPSCSPLINEBASE_CSPLINERANDOMOFFSETDATA_UPDATE_ONE
+public:
+    void Update();
+#endif
  };
 #else
  class CSplineRandomOffsetData;

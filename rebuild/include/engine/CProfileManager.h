@@ -5,5 +5,8 @@
 class CProfileManager {
 public:
     void Update();                                                       // 0x009F8C10
+#ifdef FABLE_RETAIL_CPROFILEMANAGER_DRAWPROFILES_ONE
+    void DrawProfiles(const class C2DBoxF&, const class CFontBank&);     // 0x009F8D60
+#endif
 };
 #endif // FABLE_ENGINE_CPROFILEMANAGER_H

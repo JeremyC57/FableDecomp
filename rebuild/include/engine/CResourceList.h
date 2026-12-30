@@ -61,6 +61,10 @@ private:
     unsigned long ResourceCount;
     long AllocatedMemory,MaximumMemory;
     unsigned long CurrentFrame,DebugStatsFrame,UnloadDelay,UnloadedThisFrame;
+#ifdef FABLE_RETAIL_CRESOURCELIST_INCREMENTFRAMECOUNTER_ONE
+public:
+    void IncrementFrameCounter(unsigned long);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(41, sizeof(CResourceList)==0x3c);
 #ifdef FABLE_RETAIL_CRESOURCE_TOUCHRESOURCE
@@ -103,6 +107,10 @@ public:
     // Add-only opt-in (naming agent NF302, 2026-11-23, binder 0x009FC210 CResourceList::ShrinkResources): Ego_r.pdb / FableWin.pdb
     // ?UnloadNextResource@CResourceList@@QAE_NK@Z (retail 0x009FC170, landed). Declaration only: no layout change.
     bool UnloadNextResource(unsigned long frames);           // 0x009FC170
+#endif
+#ifdef FABLE_RETAIL_CRESOURCELIST_INCREMENTFRAMECOUNTER_ONE
+public:
+    void IncrementFrameCounter(unsigned long);
 #endif
 };
 #pragma pack(pop)

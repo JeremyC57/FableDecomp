@@ -1,0 +1,8 @@
+# leaf ??$uninitialized_fill_n@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@IV12@@std@@YIPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@IABV12@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@VCEnginePrimitiveHandle@@U?$_Nonconst_traits@VCEnginePrimitiveHandle@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??$_Construct@VCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@V12@@std@@YAXPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_fill_n@PAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@IV12@@std@@YAPAVCPrimitiveIterator@CEngineInternalPrimitiveParticleGroup@@PAV12@IABV12@ABU__false_type@0@@Z

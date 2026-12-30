@@ -1,5 +1,5 @@
 // C3DMeshFileBoneChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read the bone indices and matrix, the name only if bytes remain, then the sub-chunks
-// Leaf: ReadFromFile@C3DMeshFileBoneChunk
+// Leaf: ?ReadFromFile@C3DMeshFileBoneChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
 // Retail @ 0x00ABA170, 480 bytes (virtual, slot 7, ret 0Ch).
 // Callees: CDataInputStream::GetPosition (vtable slot 2), CDataInputStream::ReadNullTerminatedString (vtable slot 6,
 //   hidden CCharString result), CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0, CDataInputStream::ReadMatrix3x4
@@ -57,7 +57,7 @@ private:
 class CChunkedFileSuperChunk { public:
     virtual void v0();
     unsigned char _base_body[0x28];        // +0x04 .. +0x2b (retail C3DMeshFileChunk size 0x2c)
-    void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
+    virtual void ReadFromFile(CDataInputStream& in, unsigned long chunkSize, CChunkedFileLoader& loader);   // 0x00AA8830
 };
 
 class C3DMeshFileBoneChunk : public CChunkedFileSuperChunk { public:

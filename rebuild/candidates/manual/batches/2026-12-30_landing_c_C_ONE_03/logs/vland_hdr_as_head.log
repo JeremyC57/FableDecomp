@@ -1,0 +1,580 @@
+addr       parity           behav  name
+0047eee4   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0047eee4   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+0047eee4   RELOCATION_MATCH PASS   ConstructSaveGameFileDescription
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingCreatureDef (engine/CThingCreatureDef.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorExternalInterface (engine/CNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CGroundNavigatorExternalInterface (engine/CGroundNavigatorExternalInterface.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorAStar (engine/CNavigatorAStar.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CNavigatorFlyer (engine/CNavigatorFlyer.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cc6b0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+006cc6b0   RELOCATION_MATCH PASS   OnCreate
+009ce5e0   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+009ce5e0   WARN SHARED_HEADER_AVAILABLE CBankCreatorException (engine/CBankCreatorException.h)
+009ce5e0   RELOCATION_MATCH PASS   AddEntryMultipleFiles
+009f1650   WARN SHARED_HEADER_AVAILABLE CGameEventPackage (engine/CGameEventPackage.h)
+009f1650   MATCH            PASS   AddEvent
+009f67e0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f67e0   RELOCATION_MATCH PASS   erase
+009fd0c0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009fd0c0   RELOCATION_MATCH PASS   ChangeScene
+00a00e60   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00a00e60   MATCH            PASS   erase
+00a032f0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00a032f0   RELOCATION_MATCH PASS   Allocate
+00a150a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a150a0   WARN SHARED_HEADER_AVAILABLE CNavQuadTree (engine/CNavQuadTree.h)
+00a150a0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+00a150a0   RELOCATION_MATCH PASS   IsActionPoint
+00a27030   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXLoader (engine/C3DMeshFileXLoader.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DAnimFileXLoader (engine/C3DAnimFileXLoader.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DQuadricBasedMeshOptimiser (engine/C3DQuadricBasedMeshOptimiser.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE C3DAnimationManager (engine/C3DAnimationManager.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CMeshBankStateBlock (engine/CMeshBankStateBlock.h)
+00a27030   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a27030   RELOCATION_MATCH PASS   CMeshDataBank
+00a2e960   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a2e960   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a2e960   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a2e960   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2e960   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2e960   RELOCATION_MATCH PASS   FindDummyObjectsBegin
+00a349b0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a349b0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a349b0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a349b0   RELOCATION_MATCH PASS   Insert
+00a3b330   WARN SHARED_HEADER_AVAILABLE CVideoSys (engine/CVideoSys.h)
+00a3b330   RELOCATION_MATCH PASS   IsFinished
+00a42af0   RELOCATION_MATCH PASS   Sizeof
+00a470e0   WARN SHARED_HEADER_AVAILABLE CSteeringAgent (engine/CSteeringAgent.h)
+00a470e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00a5d7c0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a5d7c0   WARN SHARED_HEADER_AVAILABLE CShaderDataBank (engine/CShaderDataBank.h)
+00a5d7c0   WARN SHARED_HEADER_AVAILABLE CShaderResource (engine/CShaderResource.h)
+00a5d7c0   RELOCATION_MATCH PASS   OpenShaderBank
+00a6c890   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a6c890   RELOCATION_MATCH PASS   CalculateCentreOfGravity
+00a83fd0   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00a83fd0   RELOCATION_MATCH PASS   DeallocateMemory
+00a8fd40   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00a8fd40   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a8fd40   RELOCATION_MATCH PASS   SaveBinary
+00aa5370   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa5370   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa5370   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXAnimatedPrimitiveChunk (engine/C3DMeshFileXAnimatedPrimitiveChunk.h)
+00aa5370   RELOCATION_MATCH PASS   ReadFromFile
+00aa98b0   RELOCATION_MATCH PASS   WriteToFile
+00ab0130   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ab0130   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ab0130   WARN SHARED_HEADER_AVAILABLE C3DAnimFileObjectChunk (engine/C3DAnimFileObjectChunk.h)
+00ab0130   RELOCATION_MATCH PASS   ReadFromFile
+00ab9cb0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab9cb0   RELOCATION_MATCH PASS   WriteToFile
+00aba170   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aba170   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aba170   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aba170   WARN SHARED_HEADER_AVAILABLE C3DMeshFileBoneChunk (engine/C3DMeshFileBoneChunk.h)
+00aba170   RELOCATION_MATCH PASS   ReadFromFile
+00abcc80   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00abcc80   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00abcc80   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00abcc80   WARN SHARED_HEADER_AVAILABLE C3DMeshFileGroupChunk (engine/C3DMeshFileGroupChunk.h)
+00abcc80   RELOCATION_MATCH PASS   ReadFromFile
+00ac0250   MATCH            PASS   ResetParams
+00ac0fc0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ac0fc0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ac0fc0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00ac0fc0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialChunk (engine/C3DMeshFileMaterialChunk.h)
+00ac0fc0   RELOCATION_MATCH PASS   CreateNewInstance
+00ac4150   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00ac4150   WARN SHARED_HEADER_AVAILABLE C3DMeshFileGroupChunk (engine/C3DMeshFileGroupChunk.h)
+00ac4150   WARN SHARED_HEADER_AVAILABLE C3DGroup2 (engine/C3DGroup2.h)
+00ac4150   RELOCATION_MATCH PASS   C3DGroup2
+00adbff0   RELOCATION_MATCH PASS   operator[]
+00ae3330   RELOCATION_MATCH PASS   ReserveGroups
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed1e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed1e0   RELOCATION_MATCH PASS   ClearAllDecals
+00aee240   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitive (engine/CEnginePrimitive.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveParticleGroup (engine/CEnginePrimitiveParticleGroup.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE C3DPositionInterpolator (engine/C3DPositionInterpolator.h)
+00aee240   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aee240   RELOCATION_MATCH PASS   Initialise
+00af40b0   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af40b0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af40b0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af40b0   MATCH            PASS   PreparePrimitives
+00af7a10   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af7a10   RELOCATION_MATCH PASS   resize
+00b393d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveAttachmentInfo (engine/CEnginePrimitiveAttachmentInfo.h)
+00b393d0   WARN SHARED_HEADER_AVAILABLE CEngineInternalAttachedPrimitive (engine/CEngineInternalAttachedPrimitive.h)
+00b393d0   RELOCATION_MATCH PASS   GetChildInverseTransformStaticMesh
+00b59760   RELOCATION_MATCH PASS   SetupEnableConsoleVariable
+00b71fb0   WARN SHARED_HEADER_AVAILABLE C3DBoundingBox (engine/C3DBoundingBox.h)
+00b71fb0   WARN SHARED_HEADER_AVAILABLE CPtrArray (libpk/CPtrArray.h)
+00b71fb0   WARN SHARED_HEADER_AVAILABLE CEngineWaterRenderer (engine/CEngineWaterRenderer.h)
+00b71fb0   RELOCATION_MATCH PASS   FrameStart
+00b81180   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveStaticMesh (engine/CEngineInternalPrimitiveStaticMesh.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81180   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationStaticMesh (engine/CEngineClothSimulationStaticMesh.h)
+00b81180   RELOCATION_MATCH PASS   CalcAndSetRunState
+00b84320   MATCH            PASS   RenderListTwoPass
+00b919c0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b919c0   RELOCATION_MATCH PASS   GetCellBoundingBoxAndDrawDistance
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CGraphicInfoFrame (engine/CGraphicInfoFrame.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveRepeatedStaticMesh (engine/CEngineInternalPrimitiveRepeatedStaticMesh.h)
+00b9bcc0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedStaticMeshes (engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h)
+00b9bcc0   RELOCATION_MATCH PASS   PreloadPrimitive
+00bd9ac0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bd9ac0   MATCH            PASS   FrameStart
+009fc430   MATCH            PASS   FrameEnd
+
+WINS: 43
+  0047eee4 RELOCATION_MATCH CTCInGameMenu::?ConstructSaveGameFileDescription@CTCInGameMenu@@QAEXAAVCWideString@@J@Z
+  006cc6b0 RELOCATION_MATCH CTCCreatureNavigation::?OnCreate@CTCCreatureNavigation@@UAEXXZ
+  009ce5e0 RELOCATION_MATCH CBankFile::?AddEntryMultipleFiles@CBankFile@@UAEXABVCCharString@@KABV?$CArray@VCCharString@@@@V?$CCountedPointer@VCBankStateBlock@@@@@Z
+  009f1650 MATCH CGameEventPackage::?AddEvent@CGameEventPackage@@QAEXPBVCGameEvent@@@Z
+  009f67e0 RELOCATION_MATCH std::vector<CInputEvent, std::allocator<CInputEvent>>::?erase@?$vector@VCInputEvent@@V?$allocator@VCInputEvent@@@std@@@std@@QAEPAVCInputEvent@@PAV3@0@Z
+  009fd0c0 RELOCATION_MATCH CGraphicDataBank::?ChangeScene@CGraphicDataBank@@QAEXXZ
+  00a00e60 MATCH std::vector<CGraphicInfo, std::allocator<CGraphicInfo>>::?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
+  00a032f0 RELOCATION_MATCH CHandleBasedMemoryPool::?Allocate@CHandleBasedMemoryPool@@QAE_NAAVCScopedMemoryHandle@@KK@Z
+  00a150a0 RELOCATION_MATCH CNavigatorManager::?IsActionPoint@CNavigatorManager@@QBE_NABVC2DVector@@@Z
+  00a27030 RELOCATION_MATCH CMeshDataBank::??0CMeshDataBank@@QAE@XZ
+  00a2e960 RELOCATION_MATCH C3DMeshStats::?FindDummyObjectsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z
+  00a349b0 RELOCATION_MATCH CVectorMap<unsigned long,C3DDummyObject>::?Insert@?$CVectorMap@KVC3DDummyObject@@V?$CKeyPairCompareLess@KVC3DDummyObject@@@@@@QAEXABU?$pair@KVC3DDummyObject@@@std@@@Z
+  00a3b330 RELOCATION_MATCH CVideoSys::?IsFinished@CVideoSys@@QAE_NXZ
+  00a42af0 RELOCATION_MATCH CLipSyncDataBankEntry::CData::?Sizeof@CData@CLipSyncDataBankEntry@@QBEKXZ
+  00a470e0 RELOCATION_MATCH CSteeringAgent::?CSteeringAgent_scalar_deleting_destructor@@YIPAXPAVCSteeringAgent@@HI@Z
+  00a5d7c0 RELOCATION_MATCH CShaderResource::?OpenShaderBank@CShaderResource@@QAEXPBVCShaderDataBank@@@Z
+  00a6c890 RELOCATION_MATCH CPhysicsMesh::?CalculateCentreOfGravity@CPhysicsMesh@@AAEXXZ
+  00a83fd0 RELOCATION_MATCH CVectorMap::?DeallocateMemory@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ
+  00a8fd40 RELOCATION_MATCH C3DPrimitive2::?SaveBinary@C3DPrimitive2@@QAEXAAVCDataOutputStream@@@Z
+  00aa5370 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveChunk::?ReadFromFile@C3DMeshFileXAnimatedPrimitiveChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00aa98b0 RELOCATION_MATCH C3DMeshFileHelperPointChunk::?WriteToFile@C3DMeshFileHelperPointChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00ab0130 RELOCATION_MATCH C3DAnimFileObjectChunk::?ReadFromFile@C3DAnimFileObjectChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ab9cb0 RELOCATION_MATCH C3DMeshFileTransformationChunk::?WriteToFile@C3DMeshFileTransformationChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00aba170 RELOCATION_MATCH C3DMeshFileBoneChunk::?ReadFromFile@C3DMeshFileBoneChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00abcc80 RELOCATION_MATCH C3DMeshFileGroupChunk::?ReadFromFile@C3DMeshFileGroupChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ac0250 MATCH C3DMeshFileMaterialChunk::?ResetParams@C3DMeshFileMaterialChunk@@AAEXXZ
+  00ac0fc0 RELOCATION_MATCH C3DMeshFileMaterialChunk::?CreateNewInstance@C3DMeshFileMaterialChunk@@UBEPAVCChunkedFileChunk@@XZ
+  00ac4150 RELOCATION_MATCH C3DGroup2::??0C3DGroup2@@QAE@ABVC3DMeshFileGroupChunk@@@Z
+  00adbff0 RELOCATION_MATCH std::map<unsigned long, CVertexGroupBlockOptimiser::CGroupInfo, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>::??A?$map@KVCGroupInfo@CVertexGroupBlockOptimiser@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@4@@std@@QAEAAVCGroupInfo@CVertexGroupBlockOptimiser@@ABK@Z
+  00ae3330 RELOCATION_MATCH CParticleProgram::?ReserveGroups@CParticleProgram@@QAEXK@Z
+  00aed1e0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?ClearAllDecals@CParticleEmitter@NParticleEngine@@QAEXPAVCIEngine@@@Z
+  00aee240 RELOCATION_MATCH CParticleEmitter::?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z
+  00af40b0 MATCH NParticleEngine::CParticleSystem::?PreparePrimitives@CParticleSystem@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@AAVCEnginePrimitiveHandle@@@Z
+  00af7a10 RELOCATION_MATCH std::vector<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>, std::allocator<std::pair<NParticleEngine::EPSCType, NParticleEngine::CComponentInstance>>>::?resize@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEXI@Z
+  00b393d0 RELOCATION_MATCH CEngineInternalAttachedPrimitive::?GetChildInverseTransformStaticMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVCMatrix3x4@@@Z
+  00b59760 RELOCATION_MATCH CEngineComponent::?SetupEnableConsoleVariable@CEngineComponent@@QAEXXZ
+  00b71fb0 RELOCATION_MATCH CEngineWaterRenderer::?FrameStart@CEngineWaterRenderer@@UAEXABVCEngineComponentParams@@@Z
+  00b81180 RELOCATION_MATCH CEngineClothSimulationStaticMesh::?CalcAndSetRunState@CEngineClothSimulationStaticMesh@@MAE_NXZ
+  00b84320 MATCH CEngineSubPrimitiveRenderer::?RenderListTwoPass@CEngineSubPrimitiveRenderer@@AAEXABV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@W4ERenderPassType@@1@Z
+  00b919c0 RELOCATION_MATCH CEngineSceneGrid::?GetCellBoundingBoxAndDrawDistance@CEngineSceneGrid@@QAE_NAAVC3DBoundingBox@@AAMKK@Z
+  00b9bcc0 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?PreloadPrimitive@CEnginePrimitiveManagerRepeatedStaticMeshes@@UAE_NAAVCEngineInternalPrimitiveBase@@ABVC3DVector@@K@Z
+  00bd9ac0 MATCH CEngineLandscapeMemoryManager::?FrameStart@CEngineLandscapeMemoryManager@@QAEXXZ
+  009fc430 MATCH CResourceBank::?FrameEnd@CResourceBank@@QAEXXZ
+addr       parity           behav  name
+00547b70   WARN SHARED_HEADER_AVAILABLE CVideoSys (engine/CVideoSys.h)
+00547b70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00856dd0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00856dd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00856dd0   RELOCATION_MATCH PASS   GetTotalTimeSeconds
+009d6420   WARN SHARED_HEADER_AVAILABLE CCriticalSectionLock (engine/CCriticalSectionLock.h)
+009d6420   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009d6420   WARN SHARED_HEADER_AVAILABLE CFailedAllocationHandler (engine/CFailedAllocationHandler.h)
+009d6420   RELOCATION_MATCH PASS   RegisterBank
+009f52a0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f52a0   WARN SHARED_HEADER_AVAILABLE CChecksum (engine/CChecksum.h)
+009f52a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+009f52a0   WARN SHARED_HEADER_AVAILABLE CInputEventPackage (engine/CInputEventPackage.h)
+009f52a0   RELOCATION_MATCH PASS   Save
+009fc150   MATCH            PASS   FrameEnd
+009fe550   RELOCATION_MATCH PASS   InitialiseFrame
+00a01950   WARN SHARED_HEADER_AVAILABLE CCRCSymbolMap (engine/CCRCSymbolMap.h)
+00a01950   WARN SHARED_HEADER_AVAILABLE CASoundBank (engine/CASoundBank.h)
+00a01950   RELOCATION_MATCH PASS   InitSymbols
+00a0d780   WARN SHARED_HEADER_AVAILABLE CInputProcessManager (engine/CInputProcessManager.h)
+00a0d780   MATCH            PASS   RemoveInputProcess
+00a1c950   WARN SHARED_HEADER_AVAILABLE CSB (engine/CSB.h)
+00a1c950   WARN SHARED_HEADER_AVAILABLE CSBConstraint (engine/CSBConstraint.h)
+00a1c950   WARN SHARED_HEADER_AVAILABLE CSteeringAgent (engine/CSteeringAgent.h)
+00a1c950   RELOCATION_MATCH PASS   ~CSteeringAgent
+00a2e900   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a2e900   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a2e900   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a2e900   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2e900   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2e900   RELOCATION_MATCH PASS   FindHelperPointsBegin
+00a2e970   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a2e970   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a2e970   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a2e970   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2e970   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2e970   RELOCATION_MATCH PASS   FindDummyObjectsEnd
+00a37300   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00a37300   RELOCATION_MATCH PASS   MoveAllocatedClassInLists
+00a3c330   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a3c330   RELOCATION_MATCH PASS   ClearCombinationBlends
+00a44840   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+00a44840   WARN SHARED_HEADER_AVAILABLE CSuspendableProcessMicrothread (engine/CSuspendableProcessMicrothread.h)
+00a44840   RELOCATION_MATCH PASS   SuspendSuspendableProcess
+00a4b220   WARN SHARED_HEADER_AVAILABLE CASuspendableProcess (engine/CASuspendableProcess.h)
+00a4b220   MATCH            PASS   CheckTermination
+00a5dee0   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00a755c0   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00a755c0   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00a755c0   RELOCATION_MATCH PASS   Initialise
+00a893c0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DMeshMaterial (engine/C3DMeshMaterial.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DBone2 (engine/C3DBone2.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DKeyframe (engine/C3DKeyframe.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE CMatrix4x4 (engine/CMatrix4x4.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a893c0   WARN SHARED_HEADER_AVAILABLE C3DMesh2 (engine/C3DMesh2.h)
+00a893c0   RELOCATION_MATCH PASS   Sizeof
+00a98af0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00a98af0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00a98af0   WARN SHARED_HEADER_AVAILABLE C3DAnimFileRootChunk (engine/C3DAnimFileRootChunk.h)
+00a98af0   RELOCATION_MATCH PASS   ReadFromFile
+00aa6c70   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa6c70   WARN SHARED_HEADER_AVAILABLE C3DIndexedBoneWeight (engine/C3DIndexedBoneWeight.h)
+00aa6c70   WARN SHARED_HEADER_AVAILABLE CVertexGroupBlock (engine/CVertexGroupBlock.h)
+00aa6c70   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa6c70   WARN SHARED_HEADER_AVAILABLE C3DMeshFileXAnimatedPrimitiveBlockChunk (engine/C3DMeshFileXAnimatedPrimitiveBlockChunk.h)
+00aa6c70   RELOCATION_MATCH PASS   ReadFromFile
+00aa9ba0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa9ba0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa9ba0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileHelperPointChunk (engine/C3DMeshFileHelperPointChunk.h)
+00aa9ba0   RELOCATION_MATCH PASS   ReadFromFile
+00ab9af0   RELOCATION_MATCH PASS   WriteToFile
+00ab9ea0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ab9ea0   RELOCATION_MATCH PASS   WriteToFile
+00abbf30   RELOCATION_MATCH PASS   WriteToFile
+00abff70   RELOCATION_MATCH PASS   WriteToFile
+00ac03f0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ac03f0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ac03f0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMapChunk (engine/C3DMeshFileMapChunk.h)
+00ac03f0   RELOCATION_MATCH PASS   ReadFromFile
+00ac1f30   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00ac1f30   MATCH            PASS   Sizeof
+00ac85d0   WARN SHARED_HEADER_AVAILABLE COptimisedPrimitive (engine/COptimisedPrimitive.h)
+00ac85d0   RELOCATION_MATCH PASS   CollapseSegments
+00adf760   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00adf760   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00adf760   RELOCATION_MATCH PASS   ApplyForces
+00aeb000   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aeb000   WARN SHARED_HEADER_AVAILABLE CParticleEmitterList (engine/CParticleEmitterList.h)
+00aeb000   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+00aeb000   RELOCATION_MATCH PASS   GetParticleStats
+00aed290   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed290   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed290   RELOCATION_MATCH PASS   GetParticleStats
+00af3000   RELOCATION_MATCH PASS   LowerBound
+00af4240   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00af4240   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af4240   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af4240   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af4240   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4240   RELOCATION_MATCH PASS   WriteBinary
+00b21c90   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00b21c90   RELOCATION_MATCH PASS   ReadBinary
+00b3b180   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b180   WARN GENERIC_STRUCT module=CEngineResourceManager (use engine/CEngineResourceManager.h)
+00b3b180   RELOCATION_MATCH PASS   WorldFrameUpdate
+00b59800   WARN SHARED_HEADER_AVAILABLE CEngineLocalDetailGenerator (engine/CEngineLocalDetailGenerator.h)
+00b59800   RELOCATION_MATCH PASS   CreateMap
+00b7fce0   WARN SHARED_HEADER_AVAILABLE CTVertexWaterBackground (engine/CTVertexWaterBackground.h)
+00b7fce0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b7fce0   WARN SHARED_HEADER_AVAILABLE CWaterPatchTesselatorBase (engine/CWaterPatchTesselatorBase.h)
+00b7fce0   RELOCATION_MATCH PASS   SetBridgeVertexBufferSize
+00b81230   WARN SHARED_HEADER_AVAILABLE C3DBoundingSphere (engine/C3DBoundingSphere.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE C3DMeshInfo (engine/C3DMeshInfo.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveMeshBase (engine/CEngineInternalPrimitiveMeshBase.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE CEngineSimulationBase (engine/CEngineSimulationBase.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationMeshBase (engine/CEngineClothSimulationMeshBase.h)
+00b81230   WARN SHARED_HEADER_AVAILABLE CEngineClothSimulationAnimatedMesh (engine/CEngineClothSimulationAnimatedMesh.h)
+00b81230   RELOCATION_MATCH PASS   CalcAndSetRunState
+00b84400   MATCH            PASS   DeleteList
+00b92250   WARN SHARED_HEADER_AVAILABLE CEngineSceneGridCell (engine/CEngineSceneGridCell.h)
+00b92250   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00b92250   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00b92250   RELOCATION_MATCH PASS   EnumeratePrimitives
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionInfo (engine/CEnginePrimitiveOcclusionInfo.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveOcclusionManager (engine/CEnginePrimitiveOcclusionManager.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineInternalPrimitiveBase (engine/CEngineInternalPrimitiveBase.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveRenderer (engine/CEngineSubPrimitiveRenderer.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00babf70   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedZSprites (engine/CEnginePrimitiveManagerRepeatedZSprites.h)
+00babf70   RELOCATION_MATCH PASS   RenderPrimitive
+00bda470   WARN SHARED_HEADER_AVAILABLE CTexture (engine/CTexture.h)
+00bda470   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00bda470   RELOCATION_MATCH PASS   AllocateTexture
+00ac1e90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 43
+  00547b70 RELOCATION_MATCH CVideoSys::?CVideoSys_scalar_deleting_destructor@@YIPAXPAUCVideoSys@@HI@Z
+  00856dd0 RELOCATION_MATCH CCombatActionBase::?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
+  009d6420 RELOCATION_MATCH CLoadingMemoryFailureHandler::?RegisterBank@CLoadingMemoryFailureHandler@@QAEXPAVCBankFileAsync@@@Z
+  009f52a0 RELOCATION_MATCH CInputEventPackage::?Save@CInputEventPackage@@QAEXAAVCAFile@@@Z
+  009fc150 MATCH CResourceList::?FrameEnd@CResourceList@@QAEXXZ
+  009fe550 RELOCATION_MATCH CGraphicInfoFrame::?InitialiseFrame@CGraphicInfoFrame@@AAEXAAVCGraphicFrame@@AAVCManagedTexture@@C@Z
+  00a01950 RELOCATION_MATCH CASoundBank::?InitSymbols@CASoundBank@@QAEXABVCWideString@@@Z
+  00a0d780 MATCH CInputProcessManager::?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z
+  00a1c950 RELOCATION_MATCH CSteeringAgent::??1CSteeringAgent@@QAE@XZ
+  00a2e900 RELOCATION_MATCH C3DMeshStats::?FindHelperPointsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@K@Z
+  00a2e970 RELOCATION_MATCH C3DMeshStats::?FindDummyObjectsEnd@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z
+  00a37300 RELOCATION_MATCH CClassFactory::?MoveAllocatedClassInLists@CClassFactory@@QAEXAAVCClass@@J_N@Z
+  00a3c330 RELOCATION_MATCH C3DAnimationBlendState::?ClearCombinationBlends@C3DAnimationBlendState@@QAEXXZ
+  00a44840 RELOCATION_MATCH CSuspendableProcessMicrothread::?SuspendSuspendableProcess@CSuspendableProcessMicrothread@@UAE_NXZ
+  00a4b220 MATCH CASuspendableProcess::?CheckTermination@CASuspendableProcess@@QAE_NXZ
+  00a5dee0 RELOCATION_MATCH std::vector<CVertexStreamFormat::CDataElement, std::allocator<CVertexStreamFormat::CDataElement>>::??$_M_allocate_and_copy@PBVCDataElement@CVertexStreamFormat@@@?$vector@VCDataElement@CVertexStreamFormat@@V?$allocator@VCDataElement@CVertexStreamFormat@@@std@@@std@@IAEPAVCDataElement@CVertexStreamFormat@@IPBV23@0@Z
+  00a755c0 RELOCATION_MATCH CContainmentVolume::?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z
+  00a893c0 RELOCATION_MATCH C3DMesh2::?Sizeof@C3DMesh2@@QBEKXZ
+  00a98af0 RELOCATION_MATCH C3DAnimFileRootChunk::?ReadFromFile@C3DAnimFileRootChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00aa6c70 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveBlockChunk::?ReadFromFile@C3DMeshFileXAnimatedPrimitiveBlockChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00aa9ba0 RELOCATION_MATCH C3DMeshFileHelperPointChunk::?ReadFromFile@C3DMeshFileHelperPointChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ab9af0 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?WriteToFile@C3DMeshFileSubMeshChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00ab9ea0 RELOCATION_MATCH C3DMeshFileBoneChunk::?WriteToFile@C3DMeshFileBoneChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00abbf30 RELOCATION_MATCH C3DMeshFileTrianglesChunk::?WriteToFile@C3DMeshFileTrianglesChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00abff70 RELOCATION_MATCH C3DMeshFileMapChunk::?WriteToFile@C3DMeshFileMapChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00ac03f0 RELOCATION_MATCH C3DMeshFileMapChunk::?ReadFromFile@C3DMeshFileMapChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ac1f30 MATCH CIndexBuffer::?Sizeof@CIndexBuffer@@QBEKXZ
+  00ac85d0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedPrimitive::?CollapseSegments@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXM@Z
+  00adf760 RELOCATION_MATCH CParticleSimulation::?ApplyForces@CParticleSimulation@@AAEXABVCParticleContext@@@Z
+  00aeb000 RELOCATION_MATCH CParticleEmitterManager::?GetParticleStats@CParticleEmitterManager@@QAEXPAUCParticleStats@@@Z
+  00aed290 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleStats@2@@Z
+  00af3000 RELOCATION_MATCH CVectorMap<CCharString, NParticleEngine::CRegisteredPSCInfo, CKeyPairCompareLess<CCharString, NParticleEngine::CRegisteredPSCInfo>>::?LowerBound@?$CVectorMap@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@@@@QAEPAU?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@ABVCCharString@@@Z
+  00af4240 RELOCATION_MATCH NParticleEngine::CParticleSystem::?WriteBinary@CParticleSystem@NParticleEngine@@QBEXAAVCDataOutputStream@@@Z
+  00b21c90 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::?ReadBinary@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCDataInputStream@@@Z
+  00b3b180 RELOCATION_MATCH CEngineResourceManager::?WorldFrameUpdate@CEngineResourceManager@@UAEX_N@Z
+  00b59800 RELOCATION_MATCH CEngineLocalDetailGenerator::?CreateMap@CEngineLocalDetailGenerator@@QAEXPAVCEngineMap@@@Z
+  00b7fce0 RELOCATION_MATCH CWaterPatchTesselatorBase::?SetBridgeVertexBufferSize@?$CWaterPatchTesselatorBase@VCTVertexWaterBackground@@@@EAEXJ@Z
+  00b81230 RELOCATION_MATCH CEngineClothSimulationAnimatedMesh::?CalcAndSetRunState@CEngineClothSimulationAnimatedMesh@@MAE_NXZ
+  00b84400 MATCH CEngineSubPrimitiveRenderer::?DeleteList@CEngineSubPrimitiveRenderer@@AAEXAAV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@@Z
+  00b92250 RELOCATION_MATCH CEngineSceneGrid::?EnumeratePrimitives@CEngineSceneGrid@@QAEXKKAAVCEngineSceneEnumerator@@@Z
+  00babf70 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?RenderPrimitive@CEnginePrimitiveManagerRepeatedZSprites@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z
+  00bda470 RELOCATION_MATCH CEngineLandscapeMemoryManager::?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@PAVCMovableResource@@ABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z
+  00ac1e90 RELOCATION_MATCH C3DMeshFileMaterialChunk::??_GC3DMeshFileMaterialChunk@@UAEPAXI@Z
+addr       parity           behav  name
+006421f0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+006421f0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+006421f0   RELOCATION_MATCH PASS   TransferOut
+009c4120   WARN SHARED_HEADER_AVAILABLE CCriticalSectionLock (engine/CCriticalSectionLock.h)
+009c4120   WARN SHARED_HEADER_AVAILABLE CFileInstaller (engine/CFileInstaller.h)
+009c4120   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+009c4120   RELOCATION_MATCH PASS   PostFileReadCompletion
+009e8110   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+009e8110   RELOCATION_MATCH PASS   TransferOut
+009f5540   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+009f5540   WARN SHARED_HEADER_AVAILABLE CJoystick (engine/CJoystick.h)
+009f5540   WARN SHARED_HEADER_AVAILABLE CMouse (engine/CMouse.h)
+009f5540   WARN SHARED_HEADER_AVAILABLE CKeyboard (engine/CKeyboard.h)
+009f5540   WARN SHARED_HEADER_AVAILABLE CInputManager (engine/CInputManager.h)
+009f5540   RELOCATION_MATCH PASS   ClearEvents
+009fc160   MATCH            PASS   IncrementFrameCounter
+009ff440   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CDateAndTime (engine/CDateAndTime.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CResourceBank (engine/CResourceBank.h)
+009ff440   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+009ff440   RELOCATION_MATCH PASS   InitFrames
+00a026d0   MATCH            PASS   GetSizeFromHandle
+00a12840   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a12840   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a12840   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshObject (engine/CPhysicsMeshObject.h)
+00a12840   RELOCATION_MATCH PASS   GetRigidBodyBoundingPoints
+00a262b0   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00a262b0   WARN SHARED_HEADER_AVAILABLE CResourceList (engine/CResourceList.h)
+00a262b0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncData (engine/CBankFileAsyncData.h)
+00a262b0   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a262b0   WARN SHARED_HEADER_AVAILABLE CPhysicsMesh (engine/CPhysicsMesh.h)
+00a262b0   WARN SHARED_HEADER_AVAILABLE CPhysicsMeshInfo (engine/CPhysicsMeshInfo.h)
+00a262b0   RELOCATION_MATCH PASS   GetMesh
+00a2e910   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a2e910   WARN SHARED_HEADER_AVAILABLE C3DHelperPoint (engine/C3DHelperPoint.h)
+00a2e910   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a2e910   WARN SHARED_HEADER_AVAILABLE CPreAllocVectorMap (engine/CPreAllocVectorMap.h)
+00a2e910   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2e910   RELOCATION_MATCH PASS   FindHelperPointsEnd
+00a2e9a0   WARN SHARED_HEADER_AVAILABLE C3DMeshVolume (engine/C3DMeshVolume.h)
+00a2e9a0   RELOCATION_MATCH PASS   C3DMeshVolume
+00a3b1a0   WARN SHARED_HEADER_AVAILABLE CVideoSys (engine/CVideoSys.h)
+00a3b1a0   MATCH            PASS   AttemptToPlay
+00a3d330   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+00a3d330   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+00a3d330   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00a3d330   WARN SHARED_HEADER_AVAILABLE C3DAnimationBlendState (engine/C3DAnimationBlendState.h)
+00a3d330   RELOCATION_MATCH PASS   CSharedData
+00a45260   WARN SHARED_HEADER_AVAILABLE C3DSkeletalMorph (engine/C3DSkeletalMorph.h)
+00a45260   RELOCATION_MATCH PASS   PeekCombinedMorph
+00a53650   RELOCATION_MATCH PASS   _M_allocate_and_copy
+00a6b000   MATCH            PASS   fill
+00a792e0   RELOCATION_MATCH PASS   ClearNodes
+00a8e770   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00a8e770   RELOCATION_MATCH PASS   SaveBinary
+00aa4ca0   RELOCATION_MATCH PASS   WriteToFile
+00aa79c0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aa79c0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00aa79c0   WARN SHARED_HEADER_AVAILABLE CChunkedFile (engine/CChunkedFile.h)
+00aa79c0   RELOCATION_MATCH PASS   LoadChunkedFile
+00aaab10   WARN SHARED_HEADER_AVAILABLE CPlane (engine/CPlane.h)
+00aaab10   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00aaab10   WARN SHARED_HEADER_AVAILABLE C3DMeshFileConvexVolumeChunk (engine/C3DMeshFileConvexVolumeChunk.h)
+00aaab10   RELOCATION_MATCH PASS   ReadFromFile
+00ab9c50   RELOCATION_MATCH PASS   ReadFromFile
+00ab9fc0   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ab9fc0   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ab9fc0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileSubMeshChunk (engine/C3DMeshFileSubMeshChunk.h)
+00ab9fc0   RELOCATION_MATCH PASS   ReadFromFile
+00abcc20   WARN SHARED_HEADER_AVAILABLE C3DVertexBlend2 (engine/C3DVertexBlend2.h)
+00abcc20   WARN SHARED_HEADER_AVAILABLE C3DMeshFileGroupChunk (engine/C3DMeshFileGroupChunk.h)
+00abcc20   RELOCATION_MATCH PASS   AddVertex
+00ac0010   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00ac0010   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+00ac0010   WARN SHARED_HEADER_AVAILABLE CChunkedFileSuperChunk (engine/CChunkedFileSuperChunk.h)
+00ac0010   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialChunk (engine/C3DMeshFileMaterialChunk.h)
+00ac0010   RELOCATION_MATCH PASS   ReadFromFile
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00ac0ab0   WARN SHARED_HEADER_AVAILABLE C3DMeshFileMaterialChunk (engine/C3DMeshFileMaterialChunk.h)
+00ac0ab0   RELOCATION_MATCH PASS   C3DMeshFileMaterialChunk
+00ac3bd0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00ac3bd0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00ac3bd0   WARN SHARED_HEADER_AVAILABLE CMovableResourceMemoryPool (engine/CMovableResourceMemoryPool.h)
+00ac3bd0   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ac3bd0   WARN SHARED_HEADER_AVAILABLE C3DClothPrimitive (engine/C3DClothPrimitive.h)
+00ac3bd0   RELOCATION_MATCH PASS   LoadBinary
+00adb670   RELOCATION_MATCH PASS   _M_insert
+00ae1260   WARN SHARED_HEADER_AVAILABLE C4DVector (engine/C4DVector.h)
+00ae1260   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00ae1260   WARN SHARED_HEADER_AVAILABLE CParticleSimulation (engine/CParticleSimulation.h)
+00ae1260   WARN SHARED_HEADER_AVAILABLE CParticleProgram (engine/CParticleProgram.h)
+00ae1260   RELOCATION_MATCH PASS   PrepareForRendering
+00aed020   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aed020   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aed020   RELOCATION_MATCH PASS   GetEmitterCost
+00aedaf0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00aedaf0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+00aedaf0   RELOCATION_MATCH PASS   WriteBinary
+00af4010   WARN SHARED_HEADER_AVAILABLE CParticleUpdateParameters (engine/CParticleUpdateParameters.h)
+00af4010   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af4010   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4010   MATCH            PASS   Initialise
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CPSCBase (engine/CPSCBase.h)
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CComponentInstance (engine/CComponentInstance.h)
+00af4ee0   WARN SHARED_HEADER_AVAILABLE CParticleSystem (engine/CParticleSystem.h)
+00af4ee0   RELOCATION_MATCH PASS   DatabaseCopy
+00b2efb0   WARN SHARED_HEADER_AVAILABLE CGraphicFrame (engine/CGraphicFrame.h)
+00b2efb0   RELOCATION_MATCH PASS   __destroy_aux
+00b3b8e0   WARN SHARED_HEADER_AVAILABLE CAsyncLoadingMemoryPool (engine/CAsyncLoadingMemoryPool.h)
+00b3b8e0   RELOCATION_MATCH PASS   ~CEngineResourceManager
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CSurface (engine/CSurface.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CRenderTarget (engine/CRenderTarget.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CRGBFloatColour (engine/CRGBFloatColour.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CEngineColourFilterSettings (engine/CEngineColourFilterSettings.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CTVertexColTex1 (engine/CTVertexColTex1.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00b5a1d0   WARN SHARED_HEADER_AVAILABLE CEngineScreenEffectColourFilter (engine/CEngineScreenEffectColourFilter.h)
+00b5a1d0   RELOCATION_MATCH PASS   CEngineScreenEffectColourFilter
+00b80100   WARN SHARED_HEADER_AVAILABLE CTVertexSeaBackground (engine/CTVertexSeaBackground.h)
+00b80100   WARN SHARED_HEADER_AVAILABLE CWaterPatchTesselatorBase (engine/CWaterPatchTesselatorBase.h)
+00b80100   RELOCATION_MATCH PASS   SetBridgeVertexBufferSize
+00b842d0   MATCH            PASS   RenderList
+00b849f0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager (engine/CEnginePrimitiveManager.h)
+00b849f0   WARN SHARED_HEADER_AVAILABLE CEngineSubPrimitiveBase (engine/CEngineSubPrimitiveBase.h)
+00b849f0   RELOCATION_MATCH PASS   RenderType
+00b99710   WARN SHARED_HEADER_AVAILABLE CEngineCamera (engine/CEngineCamera.h)
+00b99710   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedStaticMeshes (engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h)
+00b99710   RELOCATION_MATCH PASS   ClipSubSections
+00bac320   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerRepeatedZSprites (engine/CEnginePrimitiveManagerRepeatedZSprites.h)
+00bac320   RELOCATION_MATCH PASS   FrameEnd
+00bdc040   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMap (engine/CEngineLandscapeMap.h)
+00bdc040   MATCH            PASS   ReleaseDefaultPoolSurfaces
+
+WINS: 42
+  006421f0 RELOCATION_MATCH CPersistContext_TransferableComponent<CRGBColour>::?TransferOut@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  009c4120 RELOCATION_MATCH CFileInstaller::?PostFileReadCompletion@CFileInstaller@@IAEXPAVCActiveRead@1@@Z
+  009e8110 RELOCATION_MATCH CPersistTraits<CRGBColour>::?TransferOut@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAVCRGBColour@@@Z
+  009f5540 RELOCATION_MATCH CInputManager::?ClearEvents@CInputManager@@QAEXXZ
+  009fc160 MATCH CResourceList::?IncrementFrameCounter@CResourceList@@QAEXK@Z
+  009ff440 RELOCATION_MATCH CGraphicDataBank::?InitFrames@CGraphicDataBank@@AAEXXZ
+  00a026d0 MATCH CHandleBasedMemoryPool::?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z
+  00a12840 RELOCATION_MATCH CPhysicsMeshObject::?GetRigidBodyBoundingPoints@CPhysicsMeshObject@@QBEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+  00a262b0 RELOCATION_MATCH CPhysicsMeshInfo::?GetMesh@CPhysicsMeshInfo@@QBE?AV?$CIVCountedPointer@$$CBVCPhysicsMesh@@@@XZ
+  00a2e910 RELOCATION_MATCH C3DMeshStats::?FindHelperPointsEnd@C3DMeshStats@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@K@Z
+  00a2e9a0 RELOCATION_MATCH C3DMeshVolume::??0C3DMeshVolume@@QAE@ABVC3DMeshFileConvexVolumeChunk@@PAVCMovableResourceMemoryPool@@@Z
+  00a3b1a0 MATCH CVideoSys::?AttemptToPlay@CVideoSys@@QAE_NXZ
+  00a3d330 RELOCATION_MATCH C3DAnimationBlendState::CSharedData::??0CSharedData@C3DAnimationBlendState@@QAE@ABV01@@Z
+  00a45260 RELOCATION_MATCH C3DSkeletalMorph::?PeekCombinedMorph@C3DSkeletalMorph@@QBE?AV?$CCountedPointer@$$CBVC3DSkeletalMorphTarget@@@@XZ
+  00a53650 RELOCATION_MATCH std::vector<C3DAnimationSequenceData::C3DVectorWord, std::allocator<C3DAnimationSequenceData::C3DVectorWord>>::??$_M_allocate_and_copy@PBVC3DVectorWord@C3DAnimationSequenceData@@@?$vector@VC3DVectorWord@C3DAnimationSequenceData@@V?$allocator@VC3DVectorWord@C3DAnimationSequenceData@@@std@@@std@@IAEPAVC3DVectorWord@C3DAnimationSequenceData@@IPBV23@0@Z
+  00a6b000 MATCH std::??$fill@PAV?$CIVCountedPointer@VCManagedTextureData@@@@V1@@std@@YIXPAV?$CIVCountedPointer@VCManagedTextureData@@@@0ABV1@@Z
+  00a792e0 RELOCATION_MATCH CNavQuadTree::?ClearNodes@CNavQuadTree@@AAEXXZ
+  00a8e770 RELOCATION_MATCH N3DPrimitive::CAnimatedBlock::?SaveBinary@CAnimatedBlock@N3DPrimitive@@QAEXAAVCDataOutputStream@@@Z
+  00aa4ca0 RELOCATION_MATCH C3DMeshFileXAnimatedPrimitiveChunk::?WriteToFile@C3DMeshFileXAnimatedPrimitiveChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
+  00aa79c0 RELOCATION_MATCH CChunkedFileLoader::?LoadChunkedFile@CChunkedFileLoader@@IAEXAAVCChunkedFile@@AAVCDataInputStream@@@Z
+  00aaab10 RELOCATION_MATCH C3DMeshFileConvexVolumeChunk::?ReadFromFile@C3DMeshFileConvexVolumeChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ab9c50 RELOCATION_MATCH C3DMeshFileTransformationChunk::?ReadFromFile@C3DMeshFileTransformationChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ab9fc0 RELOCATION_MATCH C3DMeshFileSubMeshChunk::?ReadFromFile@C3DMeshFileSubMeshChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00abcc20 RELOCATION_MATCH C3DMeshFileGroupChunk::?AddVertex@C3DMeshFileGroupChunk@@QAEXABVC3DVertexBlend2@@@Z
+  00ac0010 RELOCATION_MATCH C3DMeshFileMaterialChunk::?ReadFromFile@C3DMeshFileMaterialChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z
+  00ac0ab0 RELOCATION_MATCH C3DMeshFileMaterialChunk::??0C3DMeshFileMaterialChunk@@QAE@XZ
+  00ac3bd0 RELOCATION_MATCH C3DClothPrimitive::?LoadBinary@C3DClothPrimitive@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z
+  00adb670 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>, std::_Select1st<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo>>>::?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Select1st@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@0@Z
+  00ae1260 RELOCATION_MATCH CParticleProgram::?PrepareForRendering@CParticleProgram@@QAEXPAVC4DVector@@AAVCParticleSimulation@@MMABVC3DAnimationBlendState@@2MAAVC3DAnimationManager@@PBVC3DVector@@PBVCMatrix4x4@@ABVC3DMesh2@@@Z
+  00aed020 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?GetEmitterCost@CParticleEmitter@NParticleEngine@@QAEXAAVCParticleSystemCost@2@@Z
+  00aedaf0 RELOCATION_MATCH NParticleEngine::CParticleEmitter::?WriteBinary@CParticleEmitter@NParticleEngine@@QAEXPAVCDataOutputStream@@@Z
+  00af4010 MATCH NParticleEngine::CParticleSystem::?Initialise@CParticleSystem@NParticleEngine@@QAE_NPAVCIEngine@@ABV?$CParticleUpdateParameters@KK@2@AAVCEnginePrimitiveHandle@@@Z
+  00af4ee0 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DatabaseCopy@CParticleSystem@NParticleEngine@@QAEXABV12@@Z
+  00b2efb0 RELOCATION_MATCH std::??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
+  00b3b8e0 RELOCATION_MATCH CEngineResourceManager::??1CEngineResourceManager@@UAE@XZ
+  00b5a1d0 RELOCATION_MATCH CEngineScreenEffectColourFilter::??0CEngineScreenEffectColourFilter@@QAE@ABVCEngineInit@@@Z
+  00b80100 RELOCATION_MATCH CWaterPatchTesselatorBase::?SetBridgeVertexBufferSize@?$CWaterPatchTesselatorBase@VCTVertexSeaBackground@@@@EAEXJ@Z
+  00b842d0 MATCH CEngineSubPrimitiveRenderer::?RenderList@CEngineSubPrimitiveRenderer@@AAEXABV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@W4ERenderPassType@@@Z
+  00b849f0 RELOCATION_MATCH CEngineSubPrimitiveRenderer::?RenderType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@_N@Z
+  00b99710 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedStaticMeshes::?ClipSubSections@CEnginePrimitiveManagerRepeatedStaticMeshes@@AAEXPBUCSubsectionElement@NEnginePrimitiveManagerRepeatedStaticMeshes@@KM_NAAPAUCClipListElement@1@@Z
+  00bac320 RELOCATION_MATCH CEnginePrimitiveManagerRepeatedZSprites::?FrameEnd@CEnginePrimitiveManagerRepeatedZSprites@@EAEXXZ
+  00bdc040 MATCH CEngineLandscapeMap::?ReleaseDefaultPoolSurfaces@CEngineLandscapeMap@@QAEXXZ

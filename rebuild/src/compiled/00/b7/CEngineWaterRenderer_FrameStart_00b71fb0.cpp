@@ -1,5 +1,5 @@
 // CEngineWaterRenderer::FrameStart(const CEngineComponentParams& params) -- empty the ten per-frame water render lists (STLport clear() as erase(begin, end)), then advance the sea loading
-// Leaf: FrameStart
+// Leaf: ?FrameStart@CEngineWaterRenderer@@UAEXABVCEngineComponentParams@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B71FB0, length 464 bytes (body 0x1c5 + int3 padding), `ret 4` (virtual; params unused).
 // Callees: memmove @ 0x00BFEAE6 (the trivial-copy erase of the pointer lists), the `__fastcall` copy loop for the 28-byte
@@ -30,17 +30,9 @@ class CWaterPatchMesh;
 class CEngineWaterBackgroundSubPatch;
 class CEngineComponentParams;
 
-struct SIcePatchEntry {                            // std::pair<C3DBoundingBox, CWaterPatchMesh*>, 28 bytes
-    C3DBoundingBox   first;
-    CWaterPatchMesh* second;
-    SIcePatchEntry& operator=(const SIcePatchEntry& other);
-};
-
-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
-
-SIcePatchEntry* __fastcall CopyIcePatchEntries(SIcePatchEntry* first, SIcePatchEntry* last, SIcePatchEntry* result,
-                                               const SRandomAccessIteratorTag& category, long* distance);   // 0x00B7AC20
-
+#define FABLE_RETAIL_STLP_COPY_NOINLINE   // std::__copy 0x00B7AC20
+#include "stlport/fable_containers.h"
+typedef std::pair<C3DBoundingBox, CWaterPatchMesh*> SIcePatchEntry;   // CEngineWaterRenderer::IceForegroundRenderList, 28 bytes
 template <class T> struct CPtrArray {              // retail STLport vector<T*>, 12 bytes
     T** m_pFirst;
     T** m_pLast;
@@ -55,7 +47,7 @@ struct CIcePatchArray {                            // retail STLport vector<pair
     SIcePatchEntry* m_pEnd;
     void erase(SIcePatchEntry* first, SIcePatchEntry* last)
     {
-        m_pLast = CopyIcePatchEntries(last, m_pLast, first, SRandomAccessIteratorTag(), (long*)0);
+        m_pLast = std::__copy(last, m_pLast, first, std::random_access_iterator_tag(), (int*)0);
     }
     void clear() { erase(m_pFirst, m_pLast); }
 };

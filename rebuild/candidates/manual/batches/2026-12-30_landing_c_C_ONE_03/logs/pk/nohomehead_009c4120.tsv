@@ -1,0 +1,14 @@
+??$_Construct@PAVCActiveRead@CFileInstaller@@PAV12@@std@@YAXPAPAVCActiveRead@CFileInstaller@@ABQAV12@@Z
+??$_Construct@VCPendingWrite@CFileInstaller@@V12@@std@@YAXPAVCPendingWrite@CFileInstaller@@ABV12@@Z
+??0?$_List_iterator@PAVCActiveRead@CFileInstaller@@@std@@QAE@PAU_List_node_base@1@@Z
+??0?$_List_iterator@VCPendingWrite@CFileInstaller@@@std@@QAE@PAU_List_node_base@1@@Z
+??0CPendingWrite@CFileInstaller@@QAE@PAVCBufferChunk@1@KK@Z
+?_M_create_node@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@ABQAVCActiveRead@CFileInstaller@@@Z
+?_M_create_node@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@ABVCPendingWrite@CFileInstaller@@@Z
+?allocate@?$allocator@U?$_List_node@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@PAVCActiveRead@CFileInstaller@@@2@I@Z
+?allocate@?$allocator@U?$_List_node@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEPAU?$_List_node@VCPendingWrite@CFileInstaller@@@2@I@Z
+?end@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@@2@XZ
+?end@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@@2@XZ
+?insert@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActiveRead@CFileInstaller@@@2@U32@ABQAVCActiveRead@CFileInstaller@@@Z
+?insert@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAE?AU?$_List_iterator@VCPendingWrite@CFileInstaller@@@2@U32@ABVCPendingWrite@CFileInstaller@@@Z
+?push_back@?$list@PAVCActiveRead@CFileInstaller@@V?$allocator@PAVCActiveRead@CFileInstaller@@@std@@@std@@QAEXABQAVCActiveRead@CFileInstaller@@@Z

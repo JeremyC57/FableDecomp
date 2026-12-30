@@ -1,0 +1,7 @@
+??0CRenderStateScopedCaptureBlock@@QAE@XZ
+??1CRenderStateScopedCaptureBlock@@QAE@XZ
+?AddStateToUpdateList@CRenderStateManager@@AAEXAAUCStateInfo@1@@Z
+?SetAlphaTestFunc@CRenderStateManager@@QAEXW4ALPHA_TEST_FUNC@@@Z
+?SetRenderState@CRenderStateManager@@AAEXKAAUCStateInfo@1@@Z
+?Size@CSubList@@QBEIXZ
+?StartCaptureBlock@CRenderStateManager@@QAEXPAX@Z

@@ -1,5 +1,5 @@
 // CEngineInternalAttachedPrimitive::GetChildInverseTransformStaticMesh(CMatrix3x4& inverse) -- for a static-mesh child: start loading the mesh stats and fail if they are not loaded yet, else invert the child dummy object's transform (identity when the child has no such dummy) into *inverse
-// Leaf: GetChildInverseTransformStaticMesh
+// Leaf: ?GetChildInverseTransformStaticMesh@CEngineInternalAttachedPrimitive@@QAE_NAAVCMatrix3x4@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B393D0, length 519 bytes (`ret 4`).
 // Callees: C3DMeshInfo::IsLoadedStats 0x00A23E80, BeginLoadingStats(bool) 0x00A24A80, GetMeshStats() const 0x00A25530
@@ -22,7 +22,9 @@ class CCharStringData { public:
 class CCharString { public:
     CCharStringData* m_pStringData;
     unsigned long GetLength() const { return m_pStringData == 0 ? 0 : m_pStringData->m_length; }
-    const char* GetPString() const { return m_pStringData == 0 ? "" : m_pStringData->m_pData; }
+    const char* GetPString() const { return m_pStringData == 0 ? &NullChar : m_pStringData->m_pData; }
+protected:
+    static const char NullChar;                             // 0x0129AAF4
 };
 class CCRC {
 public:
@@ -68,7 +70,7 @@ class C3DMeshStats { public:
 };
 class C3DMeshInfo { public:
     bool IsLoadedStats() const;                             // 0x00A23E80
-    void BeginLoadingStats(bool high);                      // 0x00A24A80
+    void BeginLoadingStats(bool high) const;                      // 0x00A24A80
     CCountedPointer<const C3DMeshStats> GetMeshStats() const;   // 0x00A25530
 };
 

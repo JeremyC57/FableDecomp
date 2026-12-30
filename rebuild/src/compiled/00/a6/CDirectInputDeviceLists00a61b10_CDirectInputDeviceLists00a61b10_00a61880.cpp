@@ -1,5 +1,5 @@
 // CDirectInputDeviceLists_00a61b10::CDirectInputDeviceLists_00a61b10() -- descriptive name: construct the two empty STLport lists of DirectInput interfaces (0x10-byte sentinels) and set the two trailing words to 1 and 0
-// Leaf: ??0CDirectInputDeviceLists_00a61b10@@QAE@XZ
+// Leaf: ??0CBusyResourceManager@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A61880, 66 bytes (+14 int3).
 // Caller: the CInputManagerDX constructor @ 0x009C0935 on its member at +0x2B0 (the landed destructor @ 0x00A61B10 names the
 //   same member class). Callees: malloc @ 0x00BFEA0E twice (the _List_base ctors are inline).
@@ -11,10 +11,6 @@ struct IUnknown {                                      // COM: Release is vtable
     virtual long __stdcall QueryInterface(const void* iid, void** out) = 0;
     virtual unsigned long __stdcall AddRef() = 0;
     virtual unsigned long __stdcall Release() = 0;
-};
-struct SDirectInputInterfaceEntry {                    // 8-byte list element (node 0x10): the interface first
-    IUnknown*     Interface;                           // +0x00
-    unsigned long Data;                                // +0x04
 };
 
 namespace std {
@@ -123,17 +119,8 @@ public:
 
 }   // namespace std
 
-class CDirectInputDeviceLists_00a61b10 {               // CInputManagerDX member at +0x2B0 (0x10 bytes)
-public:
-    std::list<SDirectInputInterfaceEntry> m_devices;   // +0x00
-    std::list<SDirectInputInterfaceEntry> m_effects;   // +0x04
-    long          m_enabled;                            // +0x08 (1 after construction)
-    long          m_count;                              // +0x0c (0 after construction)
-    CDirectInputDeviceLists_00a61b10();
-    void ReleaseAll();
-};
-
-CDirectInputDeviceLists_00a61b10::CDirectInputDeviceLists_00a61b10()
-    : m_enabled(1), m_count(0)
+#include "engine/CBusyResourceManager.h"
+CBusyResourceManager::CBusyResourceManager()
+    : PendingFrame(1), FinishedFrame(0)
 {
 }

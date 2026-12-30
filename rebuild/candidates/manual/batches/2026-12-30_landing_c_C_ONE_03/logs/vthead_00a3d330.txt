@@ -1,0 +1,7 @@
+00a3d330.obj ??_7CIVCountedPointeeBase@@6B@ retail 012354d0 slots 2 BAD notes 0
+  0 BAD 004664e0 ?Destroy@CIVCountedPointeeBase@@UAEXH@Z want ??_ECIVCountedPointeeBase@@UAEPAXI@Z;??_GCIVCountedPointeeBase@@UAEPAXI@Z
+  1 BAD 0042d930 ?Delete@CIVCountedPointeeBase@@UAEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+00a3d330.obj ??_7CSharedData@C3DAnimationBlendState@@6B@ retail 0129d1f8 slots 2 BAD notes 0
+  0 BAD 00a3d440 ?Destroy@CSharedData@C3DAnimationBlendState@@UAEXH@Z want ??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+  1 BAD 0042d930 ?Delete@CIVCountedPointeeBase@@UAEXXZ want ?Delete@CIVCountedPointeeBase@@UBEXXZ
+GATE2 BAD

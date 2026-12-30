@@ -82,13 +82,13 @@ public:
 
 }
 
-struct SCriticalSection { unsigned char _body[0x18]; };            // RTL_CRITICAL_SECTION
+#include "engine/Win32Types.h"
 
 class CCriticalSectionLock {                        // 8 bytes on the stack
 public:
-    SCriticalSection* CriticalSection;
+    _RTL_CRITICAL_SECTION* CriticalSection;
     bool Locked;
-    CCriticalSectionLock(SCriticalSection* section, bool tryOnly);  // 0x00A62920
+    CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly);  // 0x00A62920
     ~CCriticalSectionLock();                        // 0x00A629A0
 };
 
@@ -148,7 +148,7 @@ protected:
 public:
 
     void* __vftable;                                // +0x00
-    SCriticalSection CriticalSection;               // +0x04
+    _RTL_CRITICAL_SECTION CriticalSection;               // +0x04
     unsigned char BufferChunks[0x0C];               // +0x1C CArray<CBufferChunk>
     unsigned char* PReadBuffer;                     // +0x28
     unsigned char* PWriteBuffer;                    // +0x2C
@@ -181,7 +181,7 @@ public:
 
 void CFileInstaller::PostFileReadCompletion(CActiveRead* read)
 {
-    CCriticalSectionLock lock(&CriticalSection, false);
+    CCriticalSectionLock lock(CriticalSection, false);
     long transferSize = read->TransferSize;
     read->PActiveFile->NoBytesRead += transferSize;
     --read->PFileInstaller->NoActiveReads;

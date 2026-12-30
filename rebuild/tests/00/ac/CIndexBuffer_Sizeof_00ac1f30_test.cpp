@@ -33,11 +33,10 @@ struct IDescObj {
 };
 
 class CIndexBuffer { public:
+    unsigned long Sizeof() const;
     int m_pad0;
     IDescObj* m_desc;
 };
-
-unsigned long __fastcall CIndexBuffer_Sizeof(CIndexBuffer* self);
 
 static int g_arg = 0;
 static void __stdcall fakeGetInfo(IDescObj* self, Desc20* out)
@@ -60,7 +59,7 @@ int main()
     ib.m_pad0 = 0;
     ib.m_desc = &obj;
 
-    unsigned long r = CIndexBuffer_Sizeof(&ib);
+    unsigned long r = ib.Sizeof();
     // expect 100 + 0x18 = 124
     if (r == 124 && g_arg == 1) {
         printf("SIZEOF_OK r=%lu\n", r);

@@ -10,5 +10,9 @@ private:
  std::list<CPendingQuery> PendingQueories;
  long PendingFrame,FinishedFrame;
  IDirect3DDevice9* D3DDevice;
+#ifdef FABLE_RETAIL_CBUSYRESOURCEMANAGER_CLEARALLQUERIES_ONE
+public:
+    void ClearAllQueries();
+#endif
 };
 #endif

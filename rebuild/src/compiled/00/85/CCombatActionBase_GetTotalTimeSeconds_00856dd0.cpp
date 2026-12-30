@@ -8,14 +8,31 @@
 // The index is the first long of the entry PAnimEntry (+0x74, Ego_r.pdb name) points at; it is read into esi
 // BEFORE the owner call and pushed only after it: named locals (index, bank); the float result goes through a
 // named local too, which keeps the last getter a `call ; pop esi ; ret` instead of a tail `jmp`.
-struct CAnimation {
-    float GetTotalTimeSeconds() const;          // 0x00A23CE0
-};
-
-class C3DAnimationInfo;
-class CMeshDataBank { public:
-    C3DAnimationInfo const* PeekAnimation(unsigned long a0) const;   // 0x00A242C0 (Ego_r.pdb ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z)
-};
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CBANKFILE_ENTRYDATASIZE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CCOUNTEDPOINTER_ASSIGN_DECL_ONLY
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILEASYNC_GETASYNCENTRY
+#define FABLE_RETAIL_CBANKFILEASYNCENTRY_WATER
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CMeshDataBank.h"
 struct CAnimationBank {
 };
 
@@ -46,6 +63,6 @@ float CCombatActionBase::GetTotalTimeSeconds() const
 {
     long index = PAnimEntry->AnimationIndex;
     CAnimationBank* bank = ((CAnimationOwner*)(&reinterpret_cast<const CCreatureActionBase*>(this)->PeekWorld()))->m_pBank;
-    float totalTime = ((CAnimation*)((CMeshDataBank*)bank)->PeekAnimation(index))->GetTotalTimeSeconds();   // a named float local blocks the tail jmp
+    float totalTime = ((CMeshDataBank*)bank)->PeekAnimation(index)->GetNonLoopingDuration();   // a named float local blocks the tail jmp
     return totalTime;
 }

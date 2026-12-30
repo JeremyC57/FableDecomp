@@ -1,6 +1,6 @@
 // std::__destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&) -- run the inlined ~CGraphicFrame over [first, last): drop each shared frame-data reference, deleting the data on the last one
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B2EFB0, length 104 bytes (padded to 112).
-// Leaf: __destroy_aux
+// Leaf: ??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z
 // Label: the catalog "_Destroy_range<std::allocator<CGraphicFrame>>" names the element correctly (4-byte stride, the
 // landed ~CGraphicFrame chain of 0x00B2ED60 inline); as an STLport out-of-line body it is `__destroy_aux(first, last,
 // const __false_type&)` (callers 0x00B2D98B CEngineSurfaceCompositionManager::UpdateDiskCacheTexture and five more).
@@ -63,9 +63,10 @@ class CGraphicFrame { public:
 namespace std {
 struct __false_type { };
 template <class T> inline void _Destroy(T* p) { p->~T(); }
-void __fastcall __destroy_aux(CGraphicFrame* first, CGraphicFrame* last, const __false_type&)
+template <class It> void __fastcall __destroy_aux(It first, It last, const __false_type&)
 {
     for (; first != last; ++first)
         _Destroy(&*first);
 }
+template void __fastcall __destroy_aux(CGraphicFrame*, CGraphicFrame*, const __false_type&);
 }

@@ -1,0 +1,17 @@
+# leaf ??A?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAEAAUCSectionDesc@@ABK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_key@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@SAABKPAU_Rb_tree_node_base@2@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?key_comp@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QBE?AU?$less@K@2@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CSectionDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??1?$pair@$$CBKUCSectionDesc@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??R?$less@K@std@@QBE_NABK0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@std@@QAE@PAU_Rb_tree_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@std@@QBEAAU?$pair@$$CBKUCSectionDesc@@@1@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??8?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??0CSectionDesc@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0CSectionDesc@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	?lower_bound@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@ABK@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?insert@?$map@KUCSectionDesc@@U?$less@K@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKUCSectionDesc@@@std@@@2@U32@ABU?$pair@$$CBKUCSectionDesc@@@2@@Z
+NOADDR	NOADDR	-	-	pickany	60	-	n	n	??0?$pair@$$CBKUCSectionDesc@@@std@@QAE@ABKABUCSectionDesc@@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??$__default_constructed@UCSectionDesc@@@std@@YA?AUCSectionDesc@@PAU1@@Z

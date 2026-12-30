@@ -1,5 +1,5 @@
 // CVectorMap::DeallocateMemory() -- empty the navigation quad-tree's connector-node map and give its storage back: erase every (id, counted node) entry, swap the array with an empty one, clear Dirty and free the detached block
-// Leaf: ?DeallocateMemory@
+// Leaf: ?DeallocateMemory@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@@QAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A83FD0, 103 bytes, thiscall `ret`.
 // Identity: Ego_r.pdb `?DeallocateMemory@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@J
@@ -28,7 +28,7 @@ struct random_access_iterator_tag { random_access_iterator_tag() { } };
 
 template <class _Tp> inline void swap(_Tp& __a, _Tp& __b) { _Tp __tmp = __a; __a = __b; __b = __tmp; }
 
-template <class _T1, class _T2> class pair {
+template <class _T1, class _T2> struct pair {
 public:
     _T1 first;                                          // +0x00
     _T2 second;                                         // +0x04

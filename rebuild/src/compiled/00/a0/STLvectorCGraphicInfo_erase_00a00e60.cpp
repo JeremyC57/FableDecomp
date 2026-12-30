@@ -1,5 +1,5 @@
 // std::vector<CGraphicInfo>::erase(CGraphicInfo* first, CGraphicInfo* last) -- remove the graphic records [first, last): move the tail down over them, destroy the vacated tail records, return first
-// Leaf: ?erase@?$vector@
+// Leaf: ?erase@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEPAVCGraphicInfo@@PAV3@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A00E60, 109 bytes (+ int3 padding), `__fastcall` (this -> ebp, first and last
 //   on the stack), `ret 8`, returns first.
 // Identity: CGraphicDataBank::Close (0x009FEB97) calls it as `GraphicList.erase(First, Last)` on the bank's
@@ -70,7 +70,8 @@ inline void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __las
     __destroy_aux(__first, __last, __false_type());
 }
 
-template <class _Tp>
+template <class _Tp> class allocator;
+template <class _Tp, class _Alloc = allocator<_Tp> >
 class vector {
 public:
     _Tp* _M_start;                                      // +0x00
@@ -85,5 +86,5 @@ public:
     }
 };
 
-template class vector<CGraphicInfo>;
+template class vector<CGraphicInfo, allocator<CGraphicInfo> >;
 }

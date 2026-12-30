@@ -1,5 +1,5 @@
-// _global::InsertionSort_SNamedRecord14_00a46680(SNamedRecord14* first, SNamedRecord14* last, bool (__fastcall* comp)(const SNamedRecord14&, const SNamedRecord14&)) -- SGI/STLport __insertion_sort over 20-byte {CCharString, word, 12-byte record} records with a function-pointer comparator
-// Leaf: InsertionSort_SNamedRecord14_00a46680
+// std::__insertion_sort<C3DSkeletalBoneMorph*, bool (__fastcall*)(const C3DSkeletalBoneMorph&, const C3DSkeletalBoneMorph&)>(first, last, comp) -- STLport, over 20-byte {CCharString, word, 12-byte record} records with a function-pointer comparator
+// Leaf: ??$__insertion_sort@PAVC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@std@@YIXPAVC3DSkeletalBoneMorph@@0P6I_NABV1@1@Z@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A46680, length 102 bytes (+ int3 padding), `ret 4`.
 // Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30; __linear_insert(first, last, value, comp) @ 0x00A46530
 // (catalog "Vector_InsertConditionalShift_Decal"; it calls `comp` through a register as `__fastcall`(&value, first), then
@@ -11,30 +11,13 @@
 // copy through the strength-reduced i+0x10 pointer); the callee destroys it. The same element layout as this chunk's
 // __uninitialized_copy 0x00A458B0 (same TU).
 // Label correction: the catalog's `_Copy_impl<NPlayerTargeting::CTargetPoint*,...>` is propagated.
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);       // 0x0099EC30
-};
-
-struct SValue0C {                                // 12-byte value with a memberwise user copy constructor
-    long m_word0, m_word4, m_word8;
-    SValue0C(const SValue0C& other) : m_word0(other.m_word0), m_word4(other.m_word4), m_word8(other.m_word8) { }
-};
-
-struct SNamedRecord14 {                          // 20 bytes
-    CCharString m_name;                          // +0x00
-    long        m_value;                         // +0x04
-    SValue0C    m_record;                        // +0x08
-};
-
-typedef bool (__fastcall* SNamedRecordCompare)(const SNamedRecord14& a, const SNamedRecord14& b);
-
-void __fastcall __linear_insert(SNamedRecord14* first, SNamedRecord14* last, SNamedRecord14 value, SNamedRecordCompare comp);   // 0x00A46530
-
-void __fastcall InsertionSort_SNamedRecord14_00a46680(SNamedRecord14* first, SNamedRecord14* last, SNamedRecordCompare comp)
-{
-    if (first == last)
-        return;
-    for (SNamedRecord14* i = first + 1; i != last; ++i)
-        __linear_insert(first, i, *i, comp);
-}
+#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#include <new>
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DSkeletalMorph.h"
+template void __fastcall std::__insertion_sort<C3DSkeletalBoneMorph*, bool (__fastcall*)(C3DSkeletalBoneMorph const&, C3DSkeletalBoneMorph const&)>(C3DSkeletalBoneMorph*, C3DSkeletalBoneMorph*, bool (__fastcall*)(C3DSkeletalBoneMorph const&, C3DSkeletalBoneMorph const&));

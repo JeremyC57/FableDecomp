@@ -1,0 +1,5 @@
+# leaf ?Add@CVectorMap_NamedEntry@@QAEXABVCCharString@@ABUSNamedEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0SNamedEntry@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1SNamedEntry@@QAE@XZ
+EQ	EQ	00aec550	b,c	pickany	19	19	n	n	??1?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@QAE@ABVCCharString@@ABUSNamedEntry@@@Z

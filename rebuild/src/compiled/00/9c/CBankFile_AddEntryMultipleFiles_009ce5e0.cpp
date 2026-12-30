@@ -18,9 +18,14 @@
 //   take different frame slots and VC7.1 cross-jumps only the ~CCharString call (two InitEntry calls stay). EntryExists 0x009CC190
 //   and the CBankFileEntryUpdateData ctor 0x009CC6A0 are expanded inline (same TU, bodies visible); STLport resize(n, x) bodies are
 //   visible but called out of line (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE), vector<CCharString>::resize(n) is declared only.
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27           // needed by the next line
+#define FABLE_RETAIL_STLP_VECTOR_ULONG_RESIZE_ERASE_SIZE_OWNERS   // size bodies as in Fable.exe: resize 0x00464931, erase 0x0046496F
+#include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR   // CRuntimeData is a class: the names of 0x009D4010, 0x009D3A20 and 0x009D1C30
 #define FABLE_RETAIL_CBANKFILE_FILENAMEINDICES
+#define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR   // CBankFile::CRuntimeData is a class (Ego_r.pdb): the resize 0x009D4010 takes its V spelling
 #define FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
 #define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
 #define FABLE_RETAIL_CBANKFILEENTRYUPDATEDATA_RETAIL
@@ -35,6 +40,8 @@ template<> void std::vector<CCharString, std::allocator<CCharString> >::resize(u
 #include "engine/CCountedPointer.h"
 #include "engine/CBankFileEntryUpdateData.h"
 #include "engine/CBankFile.h"
+// The copy of this resize would name _M_fill_insert as a public member, its home 0x009D4010 has it protected (Ego_r.pdb): only declared here.
+template <> void std::vector<CBankFile::CRuntimeData, std::allocator<CBankFile::CRuntimeData> >::resize(size_type, const CBankFile::CRuntimeData&);   // 0x009D4010
 
 class CBankStateBlock {                            // no shared header; vtable 0x0129C82C (FableWin.pdb names, CWADBankStateBlock slots)
 public:
@@ -80,10 +87,6 @@ void CBankFile::AddEntryMultipleFiles(const CCharString& symbol, unsigned long t
             break;
     if (index >= Size) {
         CRuntimeData blank;
-        blank.DataOffset = 0;
-        blank.DataSize = 0;
-        blank.DataType = 0;
-        blank.Valid = false;
         RuntimeData.resize(index + 1, blank);
         UpdateData.resize(index + 1, 0);
         Symbols.resize(index + 1);

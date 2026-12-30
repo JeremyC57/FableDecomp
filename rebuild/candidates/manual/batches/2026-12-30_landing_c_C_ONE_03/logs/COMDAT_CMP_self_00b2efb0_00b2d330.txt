@@ -1,0 +1,9 @@
+selection	2	2	same
+size	104	104	same
+value	0	0	same
+bytes	b08d317c9a804205c440c0bbeecb3a3f0892ffb4	b08d317c9a804205c440c0bbeecb3a3f0892ffb4	same
+relocs	3	3	same
+  reloc	+23	type 20	?Uninitialise@CGraphicFrameData@@QAEXXZ
+  reloc	+42	type 20	??3@YAXPAX@Z
+  reloc	+51	type 20	??3@YAXPAX@Z
+IDENTICAL

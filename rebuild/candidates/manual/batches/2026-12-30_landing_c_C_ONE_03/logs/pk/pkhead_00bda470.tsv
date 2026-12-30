@@ -1,0 +1,4 @@
+# leaf ?AllocateTexture@CEngineLandscapeMemoryManager@@QAEPAVCTexture@@KABVC2DExtentsI@@JABVCPixelFormat@@K_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?Allocate@CMemoryAllocator@@SIPAXKK@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CTexture@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??2CTexture@@SAPAXI@Z

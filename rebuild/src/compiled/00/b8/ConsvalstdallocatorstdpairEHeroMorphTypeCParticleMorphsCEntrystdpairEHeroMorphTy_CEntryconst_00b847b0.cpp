@@ -1,12 +1,15 @@
-#include "rebuild_abi.h"
-// _Cons_val<...> @ 0x00b847b0
-// ecx=this; eax=[esp+4]=n; lea eax,[eax*3+3]; edx=this+eax*8; [esp+4]=edx; jmp helper
-struct Pair24 { char raw[24]; };
-struct ConsAlloc {
-    void Helper(Pair24 *last);   // __fastcall(this, last)
-    void ConsVal(unsigned n);    // __fastcall(this, n)
-};
-void ConsAlloc::ConsVal(unsigned n)
+// public: void __thiscall CEngineSubPrimitiveRenderer::ClearType(enum ESubPrimitiveType)
+// Leaf: ?ClearType@CEngineSubPrimitiveRenderer@@QAEXW4ESubPrimitiveType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B847B0.
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_ADD
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_GETCOUNT_CLEARTYPE
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_CTOR
+#define FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_DELETELIST_ONE
+#define FABLE_RETAIL_CARRAY
+#include "engine/CArray.h"
+class CEngineSubPrimitiveBase;
+#include "engine/CEngineSubPrimitiveRenderer.h"
+void CEngineSubPrimitiveRenderer::ClearType(ESubPrimitiveType type)
 {
-    Helper((Pair24*)this + (n + 1));
+    DeleteList(SubPrimitiveLists[type].Elements);
 }

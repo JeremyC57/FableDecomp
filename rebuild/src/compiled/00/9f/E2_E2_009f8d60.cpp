@@ -1,3 +1,7 @@
-struct C009f8d60 { int x; void M(int p0, int p1); };
-// Leaf: ?M@C009f8d60@@QAEXHH@Z
-void C009f8d60::M(int p0, int p1){ }
+// Leaf: ?DrawProfiles@CProfileManager@@QAEXABVC2DBoxF@@ABVCFontBank@@@Z
+
+#define FABLE_RETAIL_CPROFILEMANAGER_DRAWPROFILES_ONE
+#include "engine/CProfileManager.h"
+void CProfileManager::DrawProfiles(class C2DBoxF const & p0_, class CFontBank const & p1_)
+{
+ }

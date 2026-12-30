@@ -71,7 +71,7 @@ class CGroundNavigatorExternalInterface : public CNavigatorExternalInterface { p
 };
 class CNavigatorBase;
 class CNavigatorAStar { public:
-    static CNavigatorBase* __fastcall Create(CNavigatorManager* manager, CNavigatorExternalInterface* external);   // 0x00A1CBF0
+    static CNavigatorAStar* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external);   // 0x00A1CBF0
 };
 class CNavigatorFlyer { public:
     static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external);   // 0x00A18F70, Ego_r.pdb and FableWin.pdb
@@ -103,7 +103,7 @@ void CTCCreatureNavigation::OnCreate()
         case NAVIGATOR_TYPE_ASTAR: {
             CThingCreatureBase* creature = (CThingCreatureBase*)ParentThing;
             CNavigatorManager* manager = GetThingManager().NavigatorManager;
-            PossibleNavigators.push_back(CNavigatorAStar::Create(manager, &CGroundNavigatorExternalInterface(*creature)));
+            PossibleNavigators.push_back((CNavigatorBase*)CNavigatorAStar::Create(*manager, CGroundNavigatorExternalInterface(*creature)));
             break;
         }
         case NAVIGATOR_TYPE_FLYER: {
