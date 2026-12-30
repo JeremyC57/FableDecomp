@@ -25,3 +25,11 @@ _a='// Fidelity: scaffolding, not retail. In Fable.exe\'s object other scripts u
 whole('00d701c0',_s.replace(_a,_a[:-1]+' Without it the compiler\n//   expands the handle\'s destructor in Main (it calls ~CCountedPointer and ~CBaseObject); Fable.exe calls the destructor 0x007E74D0.\n'))
 _s=text(ST+src('00cff9a0')).replace('\r',''); _a='    FABLE_FORCEINLINE void clear() { _M_t.clear(); }'; assert _s.count(_a)==1 and 'Inline-budget' not in _s
 whole('00cff9a0',_s.replace(_a,'    // Inline-budget: forceinline -- Fable.exe calls _Rb_tree::clear 0x00CD3699 directly at the clear() of this map.\n'+_a))
+_s=text(ST+src('00c40f50')).replace('\r',''); _i=_s.index('#include "libpk/FtoL.h"')
+whole('00c40f50',_s[:_i]+'''#include "engine/SalMath.h"
+
+// Fidelity: scaffolding, not retail. sal_gainToLevel is a static function of the SDK's SalMath.h; this helper takes its address, so that the compiler writes it.
+namespace {
+int (__cdecl* GainToLevelAddress())(float) { return &sal_gainToLevel; }
+}
+''')
