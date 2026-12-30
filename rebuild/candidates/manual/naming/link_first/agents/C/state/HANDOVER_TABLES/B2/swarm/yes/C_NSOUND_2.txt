@@ -52,3 +52,9 @@ main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm
 3) 00c259c0 joins. (a) HEAD's comment "class not determinable" is no longer true: the body calls the destructor of PKCThreadManager; correct it. (b) ONE try with the real name ??_GPKCThreadManager@@QAEPAXI@Z (a plain delete of a PKCThreadManager* that makes the compiler write it; nothing in Fable.exe points to it, no caller, no table: the destructor is not virtual). If EQUAL and no check stops: take it, its descriptive line goes, and a real test of about ten lines (flag 0 and 1, destructor then delete, the pointer comes back) in place of the MODEL_TESTS line. If the try fails: the text as proposed with the MODEL_TESTS line; no more time on it.
 4) 012143c0 012157f0 01215850 join; their comment lines naming the old parents get the new names if a check reads them, else unedited.
 22:15 main: test of 00c47f10, 9 -> 6 in all[16]: yes, if every planted error that the text with 9 catches is still caught (run the list of errors with both texts; result into the logs). If one is lost, keep 9 and add a run with 6 beside it. Name it in the hand-back as a difference to the text C read.
+
+01:30 (30 Dec, real clock) COORDINATOR: YES to all 38 texts of build2 (33 sources, 5 tests). BUILD AGAIN.
+1. The five rows 00c628a0 00c628d0 00c62780 00c628c0 00c628f0 JOIN for the one word; tests kept; README names them "comment only".
+2. Class tables: both lines YES (??_7CASyncDecoderWorker@@6B@ 012b8034, witness 00c485e0; ??_7?$PKCStaticQueue@K@@6B@ 012b8364, witness 00c4be80); the coordinator looks into Fable.exe himself and writes only if it does not agree.
+3. README: one line that the tests of the five thin rows of 00c39130 link two stand-ins that must not run.
+4. Claims for the 33 rows and five tests: the coordinator writes them.
