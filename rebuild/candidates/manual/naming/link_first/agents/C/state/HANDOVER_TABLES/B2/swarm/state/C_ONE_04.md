@@ -3,3 +3,7 @@
 - 04:32 hand texts: n1.py (order n1, n2 ..), own switches ownhdr.py; bash go.sh ROWS compiles and grades; 12 of 34 right
 - 04:36 all 34 written texts right; running g1.sh (one try for grade 1 of the 49, w/C_ONE_04.g1)
 - 04:38 n3.py = whole stage w/C_ONE_04 again from texts/ and the hand texts (python3 n3.py; then leaf.py); g1 try: 0 of 49 to grade 1. Now: real tries with shared headers for 27 local definitions that stood at HEAD under other names (n4.py)
+- 04:40 `python3 n4.py` (runs n1..n3) then `python3 leaf.py w/C_ONE_04 @kits/C_ONE_04.rows` = the stage from nothing. 34 hand texts and 24 more texts with shared headers in place of local classes; own switches in ownhdr.py. Next: redo.sh (grades, trial objects, tests, tables, copies, input folder)
+- 04:47 own tree for sim/pre-check/6b: names1b/ov/t = OVERLAY MOUNT over wt_census (mount -t overlay, lowerdir wt_census, upperdir ov/up, workdir ov/wk; own .git with alternates, shallow, index copied). Writes go to ov/up only; hold census.lock shared while using it; umount ov/t at the end, then remove ov. Scripts ahead/*.sh as in names1/ahead
+- 04:49 all 171 rows grade 1 (112) or 2 (59); tables.py TABLES ok; copyhome 59 of 59 hold; tests 171 pass (166 alone, 5 with the object, respelt by fixtests.py). steps.sh = all of that again
+- 05:03 first pre-check ran (only the tracker list was missing). Joined: 00ed4420 (inline member respelt), 00becba0 (switch of a copy out) in n5.py; dead table lines w/TABLE_ADD.keep; steps.sh now ends with the input folder in/C_ONE_04 and the Fable.exe proof

@@ -6,6 +6,17 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 006bd8a0	?end@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ	4	too short	-	0	0	-
 006bd8a0	?begin@?$vector@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$allocator@U?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@@2@@std@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@2@XZ	3	too short	-	0	0	-
 006bd8a0	?Find@?$CVectorMap@JVCRegisteredMusicEntry@CMusicManager@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@@QAEPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@ABJ@Z	34	found	006beb30	0	0	-
+006bebf0	??1CRegisteredMusicEntry@CMusicManager@@QAE@XZ	19	found	004a8fb0 004a9140 004abc00 009c5be0	1	0	-
+006bebf0	??4CRegisteredMusicEntry@CMusicManager@@QAEAAV01@ABV01@@Z	51	found	006be540	0	0	-
+006bebf0	??R?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@QBE_NABU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@0@Z	24	found	00406180 00447630 00447970 0047b060 and 62 more	0	0	-
+006bebf0	??0CRegisteredMusicEntry@CMusicManager@@QAE@ABV01@@Z	51	found	006be430	1	0	-
+006bebf0	??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ	20	found	004aa790 004ac760	0	0	-
+006bebf0	??4?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAEAAU01@ABU01@@Z	65	found	006be820	0	0	-
+006bebf0	??0?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@ABU01@@Z	65	found	006be4d0	0	0	-
+006bf0e0	??0?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@ABU01@@Z	65	found	006be4d0	0	0	-
+006bf0e0	??1?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@QAE@XZ	20	found	004aa790 004ac760	0	0	-
+006bf0e0	?__pop_heap_aux@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@00V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z	87	not found	-	0	0	-
+006bf0e0	?pop_heap@@YAXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z	26	not found	-	0	0	-
 006ca8b0	?begin@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEPAVCEngineTextureMorph@@XZ	3	too short	-	0	0	-
 006ca8b0	?end@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAEPAVCEngineTextureMorph@@XZ	4	too short	-	0	0	-
 006e8790	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ	5	too short	-	1	0	-
@@ -39,7 +50,10 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 006f9560	?end@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ	4	too short	-	0	0	-
 006f9560	?begin@?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@2@@std@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@2@XZ	3	too short	-	0	0	-
 006f9560	?Find@?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QBEPBU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@ABK@Z	34	found	006fb500	0	0	-
+006fcb30	??0?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@ABU01@@Z	42	not found	-	0	0	-
+006fcb30	??1?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@XZ	25	found	006faf00 006fb710	0	0	-
 006fce50	??$__unguarded_insertion_sort@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@std@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z	21	not found	-	0	0	-
+006fd380	??$__lg@H@std@@YAHH@Z	25	not found	-	0	0	-
 00708a30	?Release@CIVCountedPointeeBase@@QBEJXZ	8	not found	-	0	0	-
 00708a30	??1C3DPositionInterpolator@@UAE@XZ	5	too short	-	0	0	-
 00708a30	??1C3DOrientationInterpolator@@UAE@XZ	5	too short	-	0	0	-
@@ -337,6 +351,7 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 007ea490	??$_Destroy@PAU?$pair@VC3DVector@@J@std@@@std@@YIXPAU?$pair@VC3DVector@@J@0@0@Z	1	too short	-	1	0	-
 007ea490	?_M_clear@?$vector@U?$pair@VC3DVector@@J@std@@V?$allocator@U?$pair@VC3DVector@@J@std@@@2@@std@@IAEXXZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	1	0	-
 007ea490	?push_back@?$vector@U?$pair@VC3DVector@@J@std@@V?$allocator@U?$pair@VC3DVector@@J@std@@@2@@std@@QAEXABU?$pair@VC3DVector@@J@2@@Z	70	found	007eab20	1	0	-
+007fa980	??$pop_heap@PAPAVCThing@@VCThingCompare_BestForTargeting2@@@std@@YAXPAPAVCThing@@0VCThingCompare_BestForTargeting2@@@Z	111	not found	-	0	0	-
 0080b9f0	??0C3DVector@@QAE@ABV0@@Z	25	found	004346b0 00487000 004c6370 0050dd90 and 22 more	9	0	-
 0080b9f0	??0CVectorCompare_BestForTargeting@@QAE@ABV0@@Z	73	found	007f9570 00805e00	2	0	-
 0080b9f0	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ	5	too short	-	5	0	-
@@ -350,6 +365,10 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 00810f30	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ	3	too short	-	0	0	-
 00810f50	?IsBlocked@CHitParameters@@QBE_NXZ	4	too short	-	0	0	-
 00810f50	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ	3	too short	-	0	0	-
+00810f90	?IsDead@CThing@@QBE_NXZ	12	not found	-	8	0	-
+00810f90	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	5	too short	-	6	0	-
+00810f90	??C?$CCountedPointer@VCHitParameters@@@@QBEPAVCHitParameters@@XZ	3	too short	-	0	0	-
+00810f90	?GetPThingHitting@CHitParameters@@QBEPAVCThing@@XZ	8	found (few fixed bytes: 4)	006693d0	0	0	-
 00819db0	?begin@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QBEPBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@XZ	3	too short	-	0	0	-
 00819db0	?end@?$vector@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$allocator@U?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@@2@@std@@QBEPBU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@2@XZ	4	too short	-	0	0	-
 0081ae50	??0__false_type@std@@QAE@XZ	3	too short	-	2	0	-
@@ -387,6 +406,7 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 00828dc0	??4?$CCountedPointer@VCRegionConnectionNode@@@@QAEAAV0@ABV0@@Z	72	found	00447ff0 004a9870 004c2500 0050f500 and 102 more	0	0	-
 00828dc0	??1?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAE@XZ	49	found	00447e00 00448410 004abe10 004ad310 and 33 more	0	0	-
 00828dc0	??0?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAE@ABU01@@Z	31	found	00447fd0 00553430 005668e0 0069c840 and 12 more	0	0	-
+0082b750	??0CIsMarkerAutoMarker@CMiniMapDisplay@@QAE@XZ	3	too short	-	0	0	-
 0082dd90	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	found	00405c30 0055df30	12	0	-
 0082dd90	?IsDead@CThing@@QBE_NXZ	12	not found	-	8	0	-
 0082dd90	?GetObjectList@CTCThingOwner@@QBEABV?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@XZ	4	too short	-	0	0	-
@@ -459,6 +479,19 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 0086c950	??$__pop_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@H@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@00U10@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@PAH@Z	91	not found	-	0	0	-
 0086c950	??$__pop_heap_aux@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@U12@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@00V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	64	not found	-	0	0	-
 0086c950	??$pop_heap@PAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@std@@V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@std@@YAXPAU?$pair@JVCSkeletalMorph@CRandomAppearanceMorph@@@0@0V?$CKeyPairCompareLess@JVCSkeletalMorph@CRandomAppearanceMorph@@@@@Z	64	not found	-	0	0	-
+00870980	??0random_access_iterator_tag@std@@QAE@XZ	3	too short	-	3	0	-
+00870980	?begin@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEPBVCEntry@CThingComponentSet@@XZ	3	too short	-	0	0	-
+00870980	?end@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEPBVCEntry@CThingComponentSet@@XZ	12	found	008704e0 008704f0	0	0	-
+00870980	??$find_if@PBVCEntry@CThingComponentSet@@VCPred_EntryIsDriver@@@std@@YAPBVCEntry@CThingComponentSet@@PBV12@0VCPred_EntryIsDriver@@@Z	26	not found	-	0	1	other bytes at HEAD: 1 object(s), e.g. 008709c0: not found 
+00877160	??0?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ	3	too short	-	0	0	-
+00877160	??1?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ	1	too short	-	0	0	-
+00877160	??1?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	1	too short	-	0	0	-
+00877160	?deallocate@?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAEXPAV?$CIntelligentPointer@$$CBVCThing@@@@I@Z	18	found	00404260 0040d7a0 0040d9b0 0040da20 and 662 more	0	0	-
+00877160	??0?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@ABV01@@Z	5	too short	-	0	0	-
+00877160	??1?$_Vector_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	14	found	0040e050 0040f2c0 0040f2d0 0040f340 and 1113 more	0	0	-
+00877160	??0?$_STLP_alloc_proxy@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@PAV?$CIntelligentPointer@$$CBVCThing@@@@@Z	11	found	00404230 0040da40 0040dc30 0040f3f0 and 652 more	0	0	-
+00877160	??0?$_Vector_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z	15	found	0040f2f0 00410450 00410530 00410540 and 752 more	0	0	-
+00877160	??0?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z	15	found	0040f2f0 00410450 00410530 00410540 and 752 more	0	0	-
 008a80f0	??0__true_type@std@@QAE@XZ	3	too short	-	5	0	-
 008a80f0	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	found	00405c30 0055df30	12	0	-
 008a80f0	?IsDead@CThing@@QBE_NXZ	12	not found	-	8	0	-
@@ -497,6 +530,27 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 008aca50	??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z	34	not found	-	1	0	-
 008aca50	??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z	34	not found	-	1	0	-
 008aca50	??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z	34	not found	-	1	0	-
+008d15b0	?__stl_throw_out_of_range@std@@YAXPBD@Z	18	found	00405c30 0055df30	12	0	-
+008d15b0	?IsDead@CThing@@QBE_NXZ	12	not found	-	8	0	-
+008d15b0	?GetLastScriptFrame@CSpawnedFuncBase@@QBEJXZ	4	too short	-	0	0	-
+008d15b0	?GetCurrentScriptFrame@CSpawnedFuncBase@@QBEJXZ	4	too short	-	0	0	-
+008d15b0	?GetPActiveThread@CScriptBase@@QAEPAVCSpawnedFuncBase@@XZ	4	too short	-	0	0	-
+008d15b0	?HasScript@CActiveQuest@CQuestManager@@QBE_NXZ	11	found	004b7950 006bd7b0 00a39de0 00c34270 and 2 more	0	0	-
+008d15b0	?GetPActiveQuest@CQuestManager@@QBEPAVCActiveQuest@1@XZ	7	too short	-	0	0	-
+008d15b0	??D?$CCountedPointer@VCScriptBase@@@@QBEAAVCScriptBase@@XZ	3	too short	-	0	0	-
+008d15b0	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z	8	found	004061c0	12	0	-
+008d15b0	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z	8	found	004061d0	12	0	-
+008d15b0	?GetScript@CActiveQuest@CQuestManager@@QBEAAVCScriptBase@@XZ	4	too short	-	0	0	-
+008d15b0	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z	15	found	0040f070	12	0	-
+008d15b0	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z	13	found	0040f080	12	0	-
+008d15b0	??$GFFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@YI?AV?$CFilter_Bind4@VCIsHitEventHitByShot@NEntityEvents@@VCIsHitEventHitByThingWithScriptName@2@VCIsEventCreatedBeforeOrOn@2@VCIsEventCreatedAfter@2@@@ABVCIsHitEventHitByShot@NEntityEvents@@ABVCIsHitEventHitByThingWithScriptName@2@ABVCIsEventCreatedBeforeOrOn@2@ABVCIsEventCreatedAfter@2@@Z	28	found	007a32b0 007f6b10 0080de30 008d4430 and 11 more	0	0	-
+008d15b0	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z	37	found	00410410	12	0	-
+008d15b0	??$PeekTC@$$CBVCTCEntityEvents@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCEntityEvents@@@Z	112	found	0052a670 00835890	0	0	-
+008e7e10	?begin@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ	3	too short	-	0	0	-
+008e7e10	?end@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEPBV?$CIntelligentPointer@VCThing@@@@XZ	4	too short	-	0	0	-
+008e7e10	?IsNull@?$CDefPointer@$$CBVCBriarRoseDef@@@@QBE_NXZ	10	found	00403570 004035d0 0040d660 0040d6b0 and 109 more	0	0	-
+008e7e10	?Get@?$CDefPointer@$$CBVCBriarRoseDef@@@@QBEPBVCBriarRoseDef@@XZ	3	too short	-	0	0	-
+008e7e10	??C?$CDefPointer@$$CBVCBriarRoseDef@@@@QBEPBVCBriarRoseDef@@XZ	3	too short	-	0	0	-
 00916ef0	??0__true_type@std@@QAE@XZ	3	too short	-	5	0	-
 00916ef0	?__copy_trivial@std@@YAPAXPBX0PAX@Z	40	not found	-	4	0	-
 00916ef0	??$_Construct@PBVCCharString@@PBV1@@std@@YAXPAPBVCCharString@@ABQBV1@@Z	17	not found	-	0	0	-
@@ -513,6 +567,12 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 00927b60	??$__lg@H@std@@YAHH@Z	25	not found	-	0	0	-
 00927b60	??$__unguarded_insertion_sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z	21	not found	-	0	0	-
 00927b60	??$__final_insertion_sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YAXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z	73	not found	-	0	0	-
+00939d00	??0CMessageEventFilter_IsOriginatorAlive@@QAE@XZ	3	too short	-	0	0	-
+00939d00	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatorAlive@@@Z	18	found	00404880 00405c50 00405cb0 004a8ad0 and 100 more	0	0	-
+00939d00	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatorAlive@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_IsOriginatorAlive@@@Z	18	not found	-	0	0	-
+00939d70	??0CMessageEventFilter_MessageIDGreaterThan@@QAE@J@Z	11	found	004035a0 0041c780 0043ca80 0043ccd0 and 733 more	0	0	-
+00939d70	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_MessageIDGreaterThan@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_MessageIDGreaterThan@@@Z	18	found	00404880 00405c50 00405cb0 004a8ad0 and 100 more	0	0	-
+00939d70	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_MessageIDGreaterThan@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_MessageIDGreaterThan@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_MessageIDGreaterThan@@@Z	18	not found	-	0	0	-
 00968230	?IsDead@CThing@@QBE_NXZ	12	not found	-	8	0	-
 00968230	?GetForward@CRightHandedSet@@QBEABVC3DVector@@XZ	4	too short	-	0	0	-
 00968230	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	4	too short	-	0	0	-
@@ -588,9 +648,17 @@ address	symbol	length	in_Fable.exe	at	same_bytes_in_objects_at_HEAD	other_bytes_
 009b5160	??0?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@QAE@ABU01@@Z	26	found	00592dfb 005e0460 005f8578 009b2aa0	0	0	-
 009b5160	??$_Construct@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U12@@std@@YAXPAU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@0@ABU10@@Z	30	not found	-	0	0	-
 009b5160	?_M_create_node@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@ABU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@2@@Z	43	found	009b4210	0	0	-
+009b8ca0	??0?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@ABU01@@Z	53	found	009b67d0	0	0	-
+009b8ca0	??1?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@QAE@XZ	15	found	004ad1c0 0070aba0 0070ad10 00aade70 and 1 more	0	0	-
+009b8ca0	?__pop_heap_aux@@YAXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@00V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	75	not found	-	0	0	-
+009b8ca0	?pop_heap@@YAXPAU?$pair@KVCDefClassInfo@CDefinitionManager@@@std@@0V?$CKeyPairCompareLess@KVCDefClassInfo@CDefinitionManager@@@@@Z	75	not found	-	0	0	-
 009cc350	?GetSize@CPackedUIntArray@@QBEKXZ	4	too short	-	1	0	-
 009cc350	??A?$CArray@UCRuntimeData@CBankFile@@@@QBEABUCRuntimeData@CBankFile@@I@Z	15	found	00436680 0047b3b0 004b7e60 004b8830 and 80 more	1	0	-
 00b3b6d0	??1?$CCountedPointer@VCShaderResource@@@@QAE@XZ	53	found	00403700 00403750 00403790 00403cb0 and 728 more	0	0	-
 00b3b6d0	??C?$CCountedPointer@VCShaderResource@@@@QBEPAVCShaderResource@@XZ	3	too short	-	0	0	-
 00b3b6d0	?ReleaseData@?$CCountedPointer@VCShaderResource@@@@QAEXXZ	53	not found	-	0	0	-
 00b3b6d0	?ShareData@?$CCountedPointer@VCShaderResource@@@@QAEXPAVCShaderResource@@PAVCCPPointerInfo@@@Z	67	found	00447920 004a88a0 004c1b60 0050d340 and 145 more	0	0	-
+00dfde30	?CopyThings@std@@YAPAVCScriptThing@@PBV2@0PAV2@@Z	40	not found	-	0	0	-
+00dfde30	?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ	24	found	00447610 0047b0c0 0047b170 004b6890 and 55 more	0	0	-
+00dfde30	??0?$allocator@VCScriptThing@@@std@@QAE@XZ	3	too short	-	1	0	-
+00dfde30	?get_allocator@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBE?AV?$allocator@VCScriptThing@@@2@XZ	7	too short	-	0	0	-

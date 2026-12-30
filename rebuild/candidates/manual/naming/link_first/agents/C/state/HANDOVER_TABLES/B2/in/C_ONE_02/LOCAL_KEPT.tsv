@@ -22,7 +22,6 @@
 006bf0e0	pair	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
 006f9430	CEvent	stood at HEAD in this row; the names of the kit change, the class does not
 006f9430	CManager	stood at HEAD in this row; the names of the kit change, the class does not
-006f9560	CEvent	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
 006fcb30	CEvent	stood at HEAD in this row; the names of the kit change, the class does not
 006fcb30	CKeyPairCompareLess	stood at HEAD in this row; the names of the kit change, the class does not
 006fcb30	CSmallVector	stood at HEAD in this row; the names of the kit change, the class does not
@@ -121,10 +120,6 @@
 0080c3c0	CMainGameComponent	stood at HEAD in this row; the names of the kit change, the class does not
 0080c3c0	CTCDExplosion	stood at HEAD in this row; the names of the kit change, the class does not
 0080c3c0	CThing	stood at HEAD in this row; the names of the kit change, the class does not
-00810f90	CBaseIntelligentPointer	stood at HEAD in this row; the names of the kit change, the class does not
-00810f90	CEventHitBase	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
-00810f90	CIntelligentPointer	stood at HEAD in this row; the names of the kit change, the class does not
-00810f90	CIsHitEventHasHitByThing	stood at HEAD in this row; the names of the kit change, the class does not
 00813c50	CBoast	stood at HEAD in this row; the names of the kit change, the class does not
 00813c50	CQuestManager	stood at HEAD in this row; the names of the kit change, the class does not
 00813c50	CTBaseSingletonNoDefaultAlloc	stood at HEAD in this row; the names of the kit change, the class does not
@@ -179,7 +174,6 @@
 008709c0	CSmallVector	stood at HEAD in this row; the names of the kit change, the class does not
 008709c0	CThingComponentSet	stood at HEAD in this row; the names of the kit change, the class does not
 008709c0	random_access_iterator_tag	stood at HEAD in this row; the names of the kit change, the class does not
-00877160	CTools	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
 00881820	CDisplacementMonochromeEffectColourEntry	stood at HEAD in this row; the names of the kit change, the class does not
 00881820	CMainGameComponent	stood at HEAD in this row; the names of the kit change, the class does not
 00881820	CRGBFloatColour	stood at HEAD in this row; the names of the kit change, the class does not
@@ -208,9 +202,6 @@
 008ac180	CCPPointerInfo	stood at HEAD in this row; the names of the kit change, the class does not
 008ac180	CScriptThing	stood at HEAD in this row; the names of the kit change, the class does not
 008ac180	__false_type	stood at HEAD in this row; the names of the kit change, the class does not
-008d15b0	CCharString	stood at HEAD in this row; the names of the kit change, the class does not
-008d15b0	CEventHitBase	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
-008e7e10	CModeBriarRoseConcentrate	the local model stood at HEAD under another name; it takes the name that Fable.exe's callers use, its members do not change
 008fa7e0	CPhysicsForceModelBase	stood at HEAD in this row; the names of the kit change, the class does not
 008fa7e0	CPhysicsState	stood at HEAD in this row; the names of the kit change, the class does not
 00913a80	CBezierCurve	stood at HEAD in this row; the names of the kit change, the class does not

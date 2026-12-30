@@ -1,4 +1,5 @@
 # C_ONE_02: waits_for_main (30 Dec 04:55): prepared, all trials good, nothing built
+- 30 Dec 05:06 (newest): local_models.py 0 STOP after n14.py (5 texts); eqdry.py 184 leaf pass, 16 rows in w/C_ONE_02/leafonly; redo.sh run; pre-check + 6b to be repeated on the head after C_NCURE_6.
 - Kit: names1/in/C_ONE_02 (README.md, logs/). Base 24ab061a2d. 187 addresses, 184 rows + thin 0081bbd0, 4 tests, 20 headers (22 switches), diffs in swarm/hdr/C_ONE_02.
 - Needs a yes: 2 MAY lines (00708a30 0078ab20), header diffs, 81 descriptive names (27 one-source), 5 --model rows, 3 claims (007ea2f0 007ea490 009cc190), names_here for 008e7e10.
 - Before the build: C_NCURE_6 lands first; its CTCSpecialAbilities.h and CThingBodyReorienter.h must be laid under ours (merge without conflict tested). HOME_CHANGE.tsv stops until account A has the two MAY lines.
