@@ -1,0 +1,12 @@
+00626110
+copy 20 bytes 568bf18b0650e8b59242f0890683c4048bc65ec3 sha1 865b4df870811476a71447c68b928b76edb0153e
+trees 60 runs 291 differ 0 blocks run in the home 2 ['59299d', '5929a7'] copy 2
+one bit changed: found 126 of 128 ['+e bit 3', '+13 bit 0']
+006d1e30
+copy 62 bytes 8bc18b108b4a0c85c974138b510885d274098bca8b510885d275f78908c3568b72043b560c750a8bd68b76043b560c74f639720c740489305ec389105ec3 sha1 57df60668cb1efb7935007ac1da383f3cafae48c
+trees 60 runs 291 differ 0 blocks run in the home 2 ['59299d', '5929a7'] copy 9
+one bit changed: found 481 of 496 ['+3 bit 0', '+9 bit 1', '+e bit 2', '+10 bit 1', '+19 bit 1', '+1a bit 1', '+1a bit 2', '+22 bit 1', '+26 bit 1', '+2a bit 2', '+2c bit 1', '+30 bit 1', '+31 bit 1', '+3a bit 0', '+3d bit 0']
+006d2bd0
+copy 62 bytes 8bc18b108b4a0c85c974138b510885d274098bca8b510885d275f78908c3568b72043b560c750a8bd68b76043b560c74f639720c740489305ec389105ec3 sha1 57df60668cb1efb7935007ac1da383f3cafae48c
+trees 60 runs 291 differ 0 blocks run in the home 2 ['59299d', '5929a7'] copy 9
+one bit changed: found 481 of 496 ['+3 bit 0', '+9 bit 1', '+e bit 2', '+10 bit 1', '+19 bit 1', '+1a bit 1', '+1a bit 2', '+22 bit 1', '+26 bit 1', '+2a bit 2', '+2c bit 1', '+30 bit 1', '+31 bit 1', '+3a bit 0', '+3d bit 0']
