@@ -2,6 +2,8 @@
 // Leaf: ?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z
 // Flags:
 // Same-TU: both reserved members and the two category builders are owned by tc_quick_access_menu.obj.
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: ??_GCActionParam is size code, this unit is speed code
+#define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER   // 0x0047CEBD: ??_GCActionParamSLONG is size code
 #define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_STLP_NUISYSTEM_LIST_SIZE_OWNERS_PASS27
 #define FABLE_RETAIL_STLP_ACTION_PARAM_LIST_SIZE_OWNERS_PASS26

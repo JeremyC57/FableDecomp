@@ -1,31 +1,11 @@
-#pragma optimize("s",on)
-// RBTree_FindNode_Dup @ 0x005bacec
-// __fastcall (this=ecx) lower_bound-style walk over an STL red-black tree keyed by int.
-// [this] -> head/nil node; head->_Parent (+0x4) = root.
-// Node: +0x8 = left, +0xc = right, +0x10 = int key.  arg: const int* pKey (deref once), ret 4.
-struct Node {
-    Node* pad0;   // +0x0
-    Node* parent; // +0x4
-    Node* left;   // +0x8
-    Node* right;  // +0xc
-    int   key;    // +0x10
-};
-struct Tree { Node* head; };
-
-Node* __fastcall RBTree_FindNode_Dup(Tree* self, int /*edx*/, const int* pKey)
-{
-    Node* result = self->head;      // mov eax,[ecx]
-    Node* node   = result->parent;  // mov ecx,[eax+4]
-    if (node != 0) {                // test ecx,ecx ; je
-        int k = *pKey;              // mov edx,[esp+4] ; mov edx,[edx]
-        do {
-            if (node->key >= k) {   // cmp [ecx+0x10],edx ; jl -> else(right)
-                result = node;      // mov eax,ecx
-                node = node->left;  // mov ecx,[ecx+0x8]
-            } else {
-                node = node->right; // mov ecx,[ecx+0xc]
-            }
-        } while (node != 0);        // test ecx,ecx ; jne
-    }
-    return result;                  // eax
-}
+// std::map<EClothingSuitPart, bool>: _Rb_tree::_M_lower_bound(const EClothingSuitPart& k) const -- the first node whose key is not less than k, else the header node
+// Leaf: ?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BACEC, 37 bytes, size TU, thiscall `ret 4`. Called by map<EClothingSuitPart, bool>::operator[] 0x005BBC4E.
+// STLport 4.6 _tree.h; the tree is CTCInventoryClothing's map of a bool per suit part, whose operator[] and _M_create_node 0x005BAF06 stand under their full names. No PDB lists this instance:
+//   the name is the library's, as for the tree of longs 0x005BAC73.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#include "engine/EClothingSuitPart.h"
+#include "stlport/fable_map.h"
+template std::_Rb_tree_node<std::pair<const EClothingSuitPart, bool> >* std::_Rb_tree<EClothingSuitPart, std::pair<const EClothingSuitPart, bool>, std::_Select1st<std::pair<const EClothingSuitPart, bool> >, std::less<EClothingSuitPart>, std::allocator<std::pair<const EClothingSuitPart, bool> > >::_M_lower_bound(const EClothingSuitPart&) const;

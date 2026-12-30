@@ -9,6 +9,7 @@
 //   propagated) binding stand-in iterator / _M_insert spellings; now the explicit instantiation of stlport/fable_map.h's hinted
 //   body (FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY, the 0x00A495F0 TU's opt-ins). It binds insert_unique(const V&) 0x00632C90,
 //   _M_insert 0x00632D30 and the iterator operator++ / operator-- COMDATs 0x00A48580 / 0x00A48750 by their STLport names.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC   // 0x004294E2: _M_decrement is size code, this unit is speed code
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_MAP

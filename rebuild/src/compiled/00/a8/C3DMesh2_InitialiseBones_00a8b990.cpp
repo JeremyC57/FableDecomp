@@ -11,6 +11,12 @@
 #define FABLE_RETAIL_C3DMESHFILEBONECHUNK_GETBONE
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_MAP
+// The copy of map<unsigned long, unsigned long>::operator[] 0x00553E60 in this object has the bytes of its home with the next four switches: they show the tree's functions,
+//   insert_unique 0x005537F0 among them, in the form of their homes.
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CMOVABLERESOURCE
 #define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS

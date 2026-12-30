@@ -47,5 +47,21 @@ template<> inline vector<FableCountedComponent>::~vector() { _Destroy(this->_M_s
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif
+#ifdef FABLE_RETAIL_STLP_SUIT_PART_FILL_N_SIZE_BODY
+// Opt-in (rows 0x005B76D1 and 0x005B8743): __uninitialized_fill_n for EClothingSuitPart, size code, plain inline: vector<EClothingSuitPart>::_M_insert_overflow
+// 0x005BB4E6 expands it, while FABLE_STLP_OUTOFLINE_UNINIT_FILL_N keeps the general one out of line for the other vectors of the two screens.
+#include "engine/EClothingSuitPart.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template<> inline EClothingSuitPart* FABLE_FASTCALL __uninitialized_fill_n(EClothingSuitPart* first,unsigned int n,const EClothingSuitPart& x,const __false_type&) {
+    EClothingSuitPart* cur=first;for(;n>0;--n,++cur) _Construct(&*cur,x);return cur;
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 #undef FABLE_COUNTED_COMPONENT_FASTCALL
 #endif

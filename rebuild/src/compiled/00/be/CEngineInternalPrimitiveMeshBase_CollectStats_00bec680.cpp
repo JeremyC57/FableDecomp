@@ -19,7 +19,16 @@
 //   (`mov [esp+30h],edi ; lea edx,[esp+30h]`, 0x00BEC744 / 0x00BEC753), and the vertex / triangle keys are stored before the
 //   count calls (0x00BEC843 / 0x00BEC859). The material loop walks a cached `const C3DMesh2*` (its &MaterialCount / &Materials
 //   spilled, 0x00BEC717 / 0x00BEC72A).
+#include "fable_compiler.h"
 #define FABLE_RETAIL_STLP_MAP
+// The copies of the map<unsigned long, unsigned long> chain get the size code of their homes (0x00431363, 0x004313E9, 0x00431471, 0x004292C0, 0x004294E2) and operator[] the text of 0x00553E60:
+// Inline-budget: FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER + FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27 (shared headers: allocate and _Construct forced inline) -- without them the _M_create_node copy differs from its home 0x00431471
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_HINT_BODY
+#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26
+#define FABLE_RETAIL_STLP_TREE_ULONG_ULONG_INSERT_SIZE_OWNER
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+#define FABLE_RETAIL_QUICK_MENU_PAIR_CONSTRUCT_PASS27
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER

@@ -8,6 +8,7 @@
 //   _M_insert call without STLport's _Nonconst_traits<V> argument; now the explicit instantiation of stlport/fable_map.h's insert_unique
 //   (FABLE_RETAIL_STLP_MAP body; FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ: out-of-line _M_decrement), the landed 0x0042CEE3 pattern, so
 //   it binds the _M_insert 0x00632A30 defines. STLport 4.6.2 source, descriptive-by-library.
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY_LIP_SYNC   // 0x004294E2: _M_decrement is size code, this unit is speed code
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
 #include "stlport/fable_map.h"

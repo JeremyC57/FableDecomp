@@ -70,8 +70,13 @@
 #define FABLE_RETAIL_CTCINVENTORYABILITIES_EXPRESSIONS
 #define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE   // 0x0043336A as in Fable.exe
+// Inline-budget: FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE (shared header) -- the copy of 0x0043336A has the bytes of its home with it
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26   // vector<EHeroAbility>::_M_insert_overflow 0x005F9495 calls the __fastcall copy 0x005F79BD ..
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE           // .. and expands the fill
+#include "stlport/fable_vector_long_speed.h"               // 0x00440990: speed code
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // 0x00414EA0, 0x00433040, 0x00433530, 0x0044BFF0: speed code
 #ifdef _MSC_VER
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #endif
 #include "engine/CWorld.h"

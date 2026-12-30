@@ -1,0 +1,8 @@
+selection	2	2	same
+size	65	65	same
+value	0	0	same
+bytes	a954e23ebf133f1614d0c5ce7d1bd691a8898b40	a954e23ebf133f1614d0c5ce7d1bd691a8898b40	same
+relocs	2	2	same
+  reloc	+5	type 6	??_7CSkeletalMorphResourceManager@@6B@
+  reloc	+13	type 20	_malloc
+IDENTICAL

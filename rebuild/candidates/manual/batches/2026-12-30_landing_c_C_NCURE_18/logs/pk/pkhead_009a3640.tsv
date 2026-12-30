@@ -1,0 +1,27 @@
+# leaf ?InitializeStreamingFontTextureCache@?A0x3a6eae5a@@YIXPAVCStreamingFontDataBank@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+EQ	EQ	00405ba0	b,c	pickany	30	30	n	n	?__copy_trivial@std@@YIPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPixelFormat@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetNoABits@CPixelFormat@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?GetAPosShift@CPixelFormat@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	?GetAMask@CPixelFormat@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	?Allocate@CMemoryAllocator@@SIPAXKK@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCDisplayManager@@@@QBEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@E@@QAEAAEI@Z
+EQ	EQ	009a4400	b	pickany	53	53	n	n	??1?$CCountedPointer@VCBankFileAsyncData@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@E@@AAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@EV?$allocator@E@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@EV?$allocator@E@std@@@std@@QAEAAEXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@EV?$allocator@E@std@@@std@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??$__copy_ptrs@PAEPAE@std@@YIPAEPAE00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy_aux@PAE@std@@YIXPAE0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayManager@CSystemManager@@QAEPAVCDisplayManager@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@E@@QAEPAEXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??$__destroy@PAEE@std@@YIXPAE00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAE@std@@YIXPAE0@Z
+NEQ	NEQ	00485b18	b,c	pickany	58	30	n	n	?erase@?$vector@EV?$allocator@E@std@@@std@@QAEPAEPAE0@Z
+NEQ	NEQ	00486189	b,c	pickany	85	53	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z
+NEQ	NEQ	004861df	b	pickany	25	24	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z

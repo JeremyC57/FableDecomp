@@ -1,0 +1,6 @@
+0041c88f	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00429b72	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+00429f43	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+0042aa29	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+0042b646	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+0054a2a0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z

@@ -19,6 +19,8 @@
 // Shape: GetOriginalExperience (landed 0x0056EA9A, same TU) is compiled above and VC7.1 inlines it for all four
 //   animators (the `mov eax,[esi+1B0h] ; mov [ebp+58h],eax ; fild [ebp+58h]` eax round trip); `screen` is a CList* (push_back(screen) then binds a converted CComponent* temporary); the dialog position is
 //   a named C2DVector built from Width/2 - scale.X*104 and Height/2 - scale.Y*52 (y first).
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // 0x0041C88F: ??_GCActionParam is size code, this unit is speed code
+#define FABLE_RETAIL_CACTIONPARAMSLONG_SIZE_OWNER   // 0x0047CEBD: ??_GCActionParamSLONG is size code
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CSLIDERANIMATOR_ORIGINAL_SETPLAY_PASS22

@@ -1,0 +1,5 @@
+0054db10.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 OK notes 0
+  0 OK 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z ??_G bytes EQ (29)
+0054db10.obj ??_7CActionParamString@NUISystem@@6B@ retail 01249520 slots 1 OK notes 0
+  0 OK 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z ??_G bytes EQ (45)
+GATE2 OK

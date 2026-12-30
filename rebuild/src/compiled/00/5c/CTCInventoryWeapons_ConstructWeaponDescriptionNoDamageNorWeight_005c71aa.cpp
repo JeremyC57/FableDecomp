@@ -23,7 +23,7 @@
 //   not-owned early return jumps straight past the vector's free (0x005C72C3 `je 0x5C740F`: the vector is still empty there).
 //   Declaration-only _M_fill_insert re-reads the size every pass and frees through the `cmp [ebp-38h],ebx` test. The "none" text is
 //   written in both elses and VC7.1 cross-jumps the two copies (0x005C73A1), as in 0x005C6B26.
-#pragma optimize("s", on)
+
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -51,6 +51,11 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_DETAILS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
+// Inline-budget: noinline by the header below (fill<long*, long> 0x0043DF80, resize 0x004428F0) -- the called speed copies hold and get these calls.
+#include "stlport/fable_vector_long_speed.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)      // below the vector<long> members, which are speed code
+#endif
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CTCInventoryWeapons.h"

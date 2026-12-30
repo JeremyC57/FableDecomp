@@ -23,8 +23,12 @@
 //   CComponent::FlagsSetTwo (+0x12e: bit 3 IsWrapping, bit 4 IsScrolling, bit 5 IsInverted, the landed 0x0053CE32/41/50). The
 //   same-TU STLport bodies come from FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE (push_back<CComponent*> 0x00486024,
 //   push_back<bool> 0x0053CB4F) and FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER (find 0x0053C8F8 -> __find 0x00535F5A).
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26   // fill_n 0x0048514C, its body visible: the pushed pointer does not escape
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (noinline in fable_containers.h) -- _M_insert_overflow 0x00485DBC calls __copy_trivial
+//   0x00405BA0; without it the copy is 143 bytes and differs at 0x37.
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY   // _M_insert_overflow 0x00485DBC (frame-pointer size body)
 #include "fable_compiler.h"
-#pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -35,10 +39,16 @@
 #define FABLE_RETAIL_CLIST_GETDATAFROMDEF
 #define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY_FORWARDER
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 #include "engine/CDefPointer.h"
 #include "engine/NUISystem_CUIDef.h"
 #include "engine/NUISystem_CList.h"
 #include "stlport/fable_algorithm.h"
+#include "stlport/fable_vector_bool_overflow_size.h"   // _M_insert_overflow<bool> 0x00467831
+#ifdef _MSC_VER
+#pragma optimize("s", on)   // below the includes: the size switches above end in optimize("", on)
+#endif
 
 namespace NUISystem {
 

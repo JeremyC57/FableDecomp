@@ -6,17 +6,6 @@
 //   0x0C / 0x10, set header 0x14), NUISystem::CComponent::GetDataFromDef 0x005331A0.
 // Vtables: CUIInterface 0x01246044, CActionParam 0x0122F83C, then CComponent's own 0x0124608C (+0), 0x01246064 (+4, the
 //   CObserver base), 0x0124605C (+0x18, the CActionParam base) -- RTTI base offsets 0 / 4 / 0x18.
-// Layout: local model -- NUISystem::CComponent has no engine header (engine/_quarantine/CComponent.h is another class);
-//   retail is 0x134 bytes, Ego_r.pdb 0x15c: the STLport map/set/vector are 12 bytes and the lists 4 (PDB 16/16/12), so
-//   Name +0x20, States +0x24, Time +0x30, Position..RenderZoom +0x34..+0x80, colours +0x84..+0x94, timers +0x98..+0xac,
-//   Children +0xb0, ChildrenToDelete +0xbc, PParent +0xc8, Size +0xcc, Deletion {Method +0xd4, list +0xd8},
-//   PParentViewport +0xdc, ActionsIAmParamOf +0xe0, ShapeChildren +0xe4, the relative vectors +0xf0..+0x114,
-//   PPositionParent +0x118, PositionChildren +0x11c, PActionsOnDestruction +0x128, Flags/Type/FlagsSetTwo/Layer
-//   +0x12c..+0x12f, DefIndex +0x130 (the same offsets as the landed CComponent::Initialise 0x005339B0).
-// Shape: members zeroed in the mem-initializer list (Time, Size, Type and Deletion.Method are not); PParent, Deletion.Method
-//   and PParentViewport are cleared in the body (stored after DefIndex). CRGBColour's ctor assigns in its BODY in R, G, B, A
-//   order (mem-initializers run in B,G,R,A declaration order); the STLport list ctor links a LOCAL node before storing it
-//   (retail stores the member after next/prev, no reload), while the _Rb_tree header goes through the member (reloaded).
 // Layout: the shared engine/NUISystem_CComponent.h (retail 0x134 bytes; Ego_r.pdb member names and types), with the add-only opt-ins
 //   FABLE_RETAIL_NUISYSTEM_CCOMPONENT_STATES (States: the STLport map), _MEMBERS (Deletion, PositionChildren), _ACTIONSIAMPARAMOF,
 //   _GETDATAFROMDEF (Ego_r + FableWin ?GetDataFromDef@CComponent@NUISystem@@QAEXXZ), _CUIINTERFACE_INLINE_DTOR (FABLE_RETAIL_COBSERVER_DESTRUCTOR is not defined: CObserver() is called out of line, so no ??_7CObserver is emitted here)
@@ -41,6 +30,18 @@
 #define FABLE_RETAIL_CRGBCOLOUR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // CActionParam's deleting destructor as its home 0x0041C88F (size code)
+// The members of map<unsigned long, CUIState>, list<CComponent*>, CDeletion and the two counted pointers have size code at their homes; this unit is speed code and
+// expands them, so the switches and headers below give their copies the bytes of the homes.
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CDELETION_SIZE_BODIES
+#include "stlport/fable_component_list_size.h"
+#include "stlport/fable_cuistate_map_size.h"
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 #include "engine/NUISystem_CComponent.h"
 using namespace NUISystem;
 

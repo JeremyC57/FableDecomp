@@ -1,121 +1,53 @@
-// Behaviour test for 0x00BEC680: CEngineInternalPrimitiveMeshBase::CollectStats (host model: the row's body over stub mesh info,
-// mesh, materials and texture bank; std::map for the stats)
-#include <cstdio>
-#include <map>
+// Behaviour test for 0x00BEC680 CEngineInternalPrimitiveMeshBase::CollectStats(const C3DMeshInfo&, map&, EEnginePrimitiveStatIndex, unsigned long), linked with the row's object: vertices and triangles go in under
+// the mesh, texture sizes under each texture's index (four maps a material, 0 is no map); any other index and a mesh that is not there add nothing.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
-enum EEnginePrimitiveStatIndex { ENGINE_PRIM_STAT_VERTICES, ENGINE_PRIM_STAT_TRIANGLES, ENGINE_PRIM_STAT_TEXTURES };
-
-class C3DMeshMaterial { public:
-    unsigned long DiffuseMapBankIndex, BumpMapBankIndex, ReflectionMapBankIndex, IlluminationMapBankIndex;
-    unsigned long GetDiffuseMapBankIndex() const { return DiffuseMapBankIndex; }
-    unsigned long GetBumpMapBankIndex() const { return BumpMapBankIndex; }
-    unsigned long GetReflectionMapBankIndex() const { return ReflectionMapBankIndex; }
-    unsigned long GetIlluminationMapBankIndex() const { return IlluminationMapBankIndex; }
-};
-class C3DMesh2 { public:
-    unsigned long Vertices, Triangles, MaterialCount;
-    C3DMeshMaterial* Materials;
-    unsigned long GetVertexCount() const { return Vertices; }
-    unsigned long GetTriangleCount() const { return Triangles; }
-    unsigned long GetMaterialCount() const { return MaterialCount; }
-    const C3DMeshMaterial* GetMaterial(unsigned long i) const { return &Materials[i]; }
-};
-class CGraphicDataBank { public:
-    unsigned long GetEntryDataSize(unsigned long index) const { return index * 100; }
-};
-template <class T> class CCountedPointer { public:
-    T* Data;
-    CCountedPointer() : Data(0) { }
-    T* operator->() const { return Data; }
-    T* Get() const { return Data; }
-};
-static int g_releases = 0;
-class C3DMeshInfo { public:
-    C3DMesh2* Mesh;                             // 0 = GetMesh fails
-    CGraphicDataBank* Textures;
-    bool GetMesh(CCountedPointer<const C3DMesh2>& mesh, unsigned long lod, unsigned long flags) const {
-        if (lod != 0 || flags != 4 || Mesh == 0) return false;
-        mesh.Data = Mesh;
-        return true;
-    }
-    const CGraphicDataBank* PeekTextureBank() const { return Textures; }
-};
-typedef std::map<unsigned long, unsigned long> StatMap;
-class CEngineInternalPrimitiveMeshBase { public:
-    static void CollectStats(const C3DMeshInfo& mesh_info, StatMap& stats, EEnginePrimitiveStatIndex stat_index, unsigned long);
-};
-
-// the row's body
-void CEngineInternalPrimitiveMeshBase::CollectStats(const C3DMeshInfo& mesh_info, StatMap& stats,
-                                                    EEnginePrimitiveStatIndex stat_index, unsigned long)
-{
-    CCountedPointer<const C3DMesh2> mesh;
-    if (!mesh_info.GetMesh(mesh, 0, 4))
-        return;
-    unsigned long key;
-    switch (stat_index) {
-    case ENGINE_PRIM_STAT_VERTICES: {
-        key = (unsigned long)(size_t)&mesh_info;
-        unsigned long vertex_count = mesh->GetVertexCount();
-        stats[key] = vertex_count;
-        break;
-    }
-    case ENGINE_PRIM_STAT_TRIANGLES: {
-        key = (unsigned long)(size_t)&mesh_info;
-        unsigned long triangle_count = mesh->GetTriangleCount();
-        stats[key] = triangle_count;
-        break;
-    }
-    case ENGINE_PRIM_STAT_TEXTURES: {
-        const C3DMesh2* p_mesh = mesh.Get();
-        for (unsigned long i = 0; i < p_mesh->GetMaterialCount(); ++i) {
-            const C3DMeshMaterial* material = p_mesh->GetMaterial(i);
-            key = material->GetDiffuseMapBankIndex();
-            if (key)
-                stats[key] = mesh_info.PeekTextureBank()->GetEntryDataSize(key);
-            key = material->GetBumpMapBankIndex();
-            if (key)
-                stats[key] = mesh_info.PeekTextureBank()->GetEntryDataSize(key);
-            key = material->GetReflectionMapBankIndex();
-            if (key)
-                stats[key] = mesh_info.PeekTextureBank()->GetEntryDataSize(key);
-            key = material->GetIlluminationMapBankIndex();
-            if (key)
-                stats[key] = mesh_info.PeekTextureBank()->GetEntryDataSize(key);
-        }
-        break;
-    }
-    default:
-        return;
-    }
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+namespace std {
+struct _Rb_tree_node_base { bool Red; _Rb_tree_node_base* Parent; _Rb_tree_node_base* Left; _Rb_tree_node_base* Right; };
+template <class T> struct _Rb_global { static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root); };
+template <> void __cdecl _Rb_global<bool>::_Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root) { x->Red = false; root->Red = false; }   // links stay as inserted
 }
-
-static int g_fail = 0;
-static void Check(bool c) { if (!c) g_fail = 1; }
+typedef std::_Rb_tree_node_base Node;
+struct Entry : Node { unsigned long Key, Value; };
+struct Map { Node* Header; long Count; long Compare; };
+template <class T> class CCountedPointer { public: T* Data; long* Info; };
+class C3DMesh2 { public: unsigned long GetVertexCount() const; unsigned long GetTriangleCount() const; char Raw[0xec]; };
+class C3DMeshInfo { public: bool GetMesh(CCountedPointer<const C3DMesh2>& mesh, unsigned long lod, unsigned long flags) const; char Raw[8]; };
+class CBankFile { public: unsigned long GetEntryDataSize(unsigned long index) const; char Raw[0x3e0]; };
+static C3DMesh2 g_mesh; static C3DMeshInfo g_info; static CBankFile g_bank, g_textures; static long g_counted[3]; static bool g_there = true;
+bool C3DMeshInfo::GetMesh(CCountedPointer<const C3DMesh2>& mesh, unsigned long lod, unsigned long flags) const                                                                   // 0x00A25E70
+{
+    Word(this == &g_info && lod == 0 && flags == 4 && !mesh.Data ? "mesh; " : "mesh? "); if (g_there) { mesh.Data = &g_mesh; mesh.Info = g_counted; ++g_counted[0]; } return g_there;
+}
+unsigned long C3DMesh2::GetVertexCount() const { Word(this == &g_mesh ? "vertices; " : "vertices? "); return 111; }
+unsigned long C3DMesh2::GetTriangleCount() const { Word(this == &g_mesh ? "triangles; " : "triangles? "); return 222; }
+unsigned long CBankFile::GetEntryDataSize(unsigned long index) const { Word(this == &g_textures ? "size " : "size? "); Number((long)index); Word("; "); return index * 10; }     // 0x009CC240
+void __cdecl operator delete(void*) { Word("delete? "); }
+extern "C" void __fastcall Collect(const C3DMeshInfo& info, Map& stats, long index, unsigned long);
+#pragma comment(linker, "/alternatename:@Collect@16=?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z")
+static Node g_header; static Map g_map;
+static void Run(long index) { g_header.Red = false; g_header.Parent = 0; g_header.Left = g_header.Right = &g_header; g_map.Header = &g_header; g_map.Count = 0; g_words[0] = 0; Collect(g_info, g_map, index, 5); }
+static unsigned long Find(unsigned long key) { Node* n = g_header.Parent; while (n && ((Entry*)n)->Key != key) n = key < ((Entry*)n)->Key ? n->Left : n->Right; return n ? ((Entry*)n)->Value : 0xffffffff; }
 
 int main()
 {
-    C3DMeshMaterial materials[2] = { { 3, 0, 7, 0 }, { 3, 5, 0, 9 } };
-    C3DMesh2 mesh = { 120, 40, 2, materials };
-    CGraphicDataBank bank;
-    C3DMeshInfo info = { &mesh, &bank };
-    unsigned long self = (unsigned long)(size_t)&info;
-
-    StatMap v;
-    CEngineInternalPrimitiveMeshBase::CollectStats(info, v, ENGINE_PRIM_STAT_VERTICES, 0);
-    Check(v.size() == 1 && v[self] == 120);
-    StatMap t;
-    CEngineInternalPrimitiveMeshBase::CollectStats(info, t, ENGINE_PRIM_STAT_TRIANGLES, 0);
-    Check(t.size() == 1 && t[self] == 40);
-    StatMap x;
-    CEngineInternalPrimitiveMeshBase::CollectStats(info, x, ENGINE_PRIM_STAT_TEXTURES, 0);
-    Check(x.size() == 4 && x[3] == 300 && x[5] == 500 && x[7] == 700 && x[9] == 900 && x.find(0) == x.end());
-    StatMap none;                                   // unknown index, or no mesh: nothing recorded
-    CEngineInternalPrimitiveMeshBase::CollectStats(info, none, (EEnginePrimitiveStatIndex)3, 0);
-    info.Mesh = 0;
-    CEngineInternalPrimitiveMeshBase::CollectStats(info, none, ENGINE_PRIM_STAT_VERTICES, 0);
-    Check(none.empty());
-    if (g_fail) { std::printf("00bec680_TEST FAIL\n"); return 1; }
-    std::printf("00bec680_TEST PASS\n");
+    static long materials[3][12]; Put(&g_mesh, 0x88, 3L); Put(&g_mesh, 0x8c, (void*)materials); g_counted[0] = 7;
+    materials[0][4] = 5; materials[0][5] = 6; materials[0][7] = 8; materials[2][4] = 6; materials[2][6] = 1;  // material 1 has no map at all, map 6 is used twice
+    Put(&g_info, 4, &g_bank); Put(&g_bank, 0x3d4, &g_textures);
+    Run(0); CHECK(strcmp(g_words, "mesh; vertices; ") == 0 && g_map.Count == 1 && Find((unsigned long)&g_info) == 111 && g_counted[0] == 7);
+    Run(1); CHECK(strcmp(g_words, "mesh; triangles; ") == 0 && g_map.Count == 1 && Find((unsigned long)&g_info) == 222 && g_counted[0] == 7);
+    Run(2); CHECK(strcmp(g_words, "mesh; size 5; size 6; size 8; size 6; size 1; ") == 0 && g_map.Count == 4 && Find(5) == 50 && Find(6) == 60 && Find(8) == 80 && Find(1) == 10 && g_counted[0] == 7);
+    Run(3); CHECK(strcmp(g_words, "mesh; ") == 0 && g_map.Count == 0 && g_counted[0] == 7);
+    g_there = false; Run(0); CHECK(strcmp(g_words, "mesh; ") == 0 && g_map.Count == 0 && g_counted[0] == 7);
+    puts("00bec680_TEST PASS");
     return 0;
 }

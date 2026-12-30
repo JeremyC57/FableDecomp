@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_CPIXELFORMAT
 #define FABLE_RETAIL_CSTREAMINGFONTDATABANK
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
 #include "stlport/fable_containers.h"
 #include "engine/CDisplayManager.h"
 #include "engine/CMemoryAllocator.h"
@@ -12,6 +13,7 @@
 #include "engine/CStreamingFontDataBank.h"
 #include "engine/CStreamingGlyphData.h"
 #include "engine/CStreamingGlyphAdjustment.h"
+#include "stlport/fable_vector_byte_size.h"   // the copies of vector<unsigned char>::resize 0x00486189 and of its callees are their size-built homes
 void* __cdecl operator new[](unsigned int);
 void __cdecl operator delete[](void*);
 namespace {

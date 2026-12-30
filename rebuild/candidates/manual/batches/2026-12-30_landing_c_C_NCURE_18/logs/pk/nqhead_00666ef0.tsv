@@ -1,0 +1,4 @@
+0048bc40	?IsIncludedInThingScans@CThing@@QBE_NXZ
+00669110	??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
+00669850	??$random_shuffle@PAPAVCThing@@VRandFunc@?A0xdd2cdb66@@@std@@YIXPAPAVCThing@@0AAVRandFunc@?A0xdd2cdb66@@@Z
+006698d0	??$GetPFirstLeafThing@V?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@VCThingBuilding@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@PAPAVCThingBuilding@@@Z

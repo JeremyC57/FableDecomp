@@ -1,0 +1,22 @@
+# leaf ??_GCTCLightningNode@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	004d6bc0	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCLightningDef@@@@QAEXXZ
+EQ	EQ	004d9b57	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCLightningDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCLightningDef@@@@QAE@W4ENullDef@@@Z
+EQ_AMBIG	EQ	004b6830	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	b,c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V1@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V1@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@PAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@V?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@1@@Z
+EQ	EQ	004e6d17	b,c	strong	90	90	n	n	??0CTCLightningNode@@QAE@AAVCThing@@@Z
+EQ	EQ	004e769f	a,b,c	pickany	64	64	y	y	??1CTCLightningNode@@UAE@XZ

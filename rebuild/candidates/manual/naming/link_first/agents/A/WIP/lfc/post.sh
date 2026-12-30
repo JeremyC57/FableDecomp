@@ -16,7 +16,7 @@ p='docs/HANDOFF.md'; b=open(p,'rb').read()
 m=re.search(rb'\): 1,\d+ of the 2,000 faulty class tables are right, \d+ partly, \d+ rows left\. In the queue: [^.]*\.',b); assert m and b.count(m[0])==1
 b=b.replace(m[0],(', %s): 1,%03d of the 2,000 faulty class tables are right, %d partly, %d rows left. In the queue: %s.'%(k,d-1000,pa,r,q or 'nothing')).encode())
 m=re.search(rb'entry below (\d+) kits',b); assert m; b=b.replace(m[0],b'entry below %d kits'%(int(m[1])+1))
-m=re.search(rb'\*\*2026-12-(?:2[789]|3[01]) \d\d:\d\d \(Account A\)',b); assert m; b=b.replace(m[0],time.strftime('**%Y-%m-%d %H:%M (Account A)',time.gmtime()).encode())
+m=re.search(rb'\*\*20\d\d-\d\d-\d\d \d\d:\d\d \(Account A\)',b); assert m; b=b.replace(m[0],time.strftime('**%Y-%m-%d %H:%M (Account A)',time.gmtime()).encode())
 for x in drop.split():
     n=re.search(rb'Next from C:[^;.]*[;.]',b); assert n; w=n[0]; v=w.replace((x+', ').encode(),b'') if (x+', ').encode() in w else re.sub((', '+x).encode()+rb'(?=[;.])',b'',w)
     assert v!=w,x; b=b.replace(w,v)

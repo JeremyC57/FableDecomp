@@ -1,6 +1,6 @@
 // CRegionMinimap::PopulateRegionMinimap(const CWorldMap& worldMap) -- fill every minimap cell with the region-minimap theme of the strongest engine theme under it (lit or not by the theme's lighting flag), then mark the cells under each building's physics mesh as theme 8
 // Match: RELOCATION_MATCH (wfD4 successor 7), behaviour test PASS. Closing step: opt-in FABLE_RETAIL_CREGIONMINIMAP_WORLDCOORDS_PAREN (the inline GetWorldCoordinatesFromTGAPosition text with the X quotient parenthesised: `topLeft.X + ((float)tga.X / (float)size) * squareSize.X`; the same text still compiles out of line to 0x0066C810 byte for byte). FITTED: those parentheses (EVIDENCED only by the bytes: the kept no-code PAREN tuple orders the fdiv after the square-extent subtraction at 0x0066CFA3 / 0x0066DA11; a DAG replay showed exactly that one edge missing), the `buildings` declaration order and the parentheses round the two `+ boundsRadius` arguments (see Levers).
-// Levers: TGACOORDS_LANDED_TEXT, WORLDCOORDS_INITIALISE + WORLDCOORDS_REGIONEXTENTS, CTHINGSEARCHTOOLS_ALLTHINGSBODY(+TYPEMASK), second nest on `long x, y`, `corners[i].X` at each use; successor 3: `buildings` declared before regionBox (FITTED order), same-TU C2DBoxF::ClipTo body (landed 0x0066C560 text) above the row. Successor 4: FITTED parentheses round the two `+ boundsRadius` arguments of buildingBox (two no-code PAREN tuples move c2's 81-tuple scheduling cut of the building block by two: closes (D2) 0x0066D95B).
+// Levers: TGACOORDS_LANDED_TEXT, WORLDCOORDS_INITIALISE + WORLDCOORDS_REGIONEXTENTS, CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD, second nest on `long x, y`, `corners[i].X` at each use; successor 3: `buildings` declared before regionBox (FITTED order), same-TU C2DBoxF::ClipTo body (landed 0x0066C560 text) above the row. Successor 4: FITTED parentheses round the two `+ boundsRadius` arguments of buildingBox (two no-code PAREN tuples move c2's 81-tuple scheduling cut of the building block by two: closes (D2) 0x0066D95B).
 // Leaf: ?PopulateRegionMinimap@CRegionMinimap@@QAEXABVCWorldMap@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0066CF00, 3248 bytes, thiscall `ret 4`; switch table 0x0066DB90 (8 cases). Ego_r.pdb
 //   ?PopulateRegionMinimap@CRegionMinimap@@QAEXABVCWorldMap@@@Z (donor 0x006A1B80); caller CreateRegionMinimap 0x0066DC50.
@@ -14,6 +14,11 @@
 //   __ftol2 0x00BFEA70, free 0x00BFEA14.
 // Data: the RegionMinimapLightingMap table 0x0137E9D8 ({eTheme, useLighting}, 8 bytes; Ego_r.pdb struct RegionMinimapLightingMap,
 //   the array's own name is in neither PDB name list: descriptive), 0.0f 0x0122DEDC, 100.0f 0x01230A08.
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+// Inline-budget: noinline by FABLE_STLP_OUTOFLINE_UNINIT_COPY -- vector<C3DVector>::_M_insert_overflow 0x0066E370 calls 0x0066DDF0 for its tail copy
+//   (0x0066E451); without it the copy is 275 bytes, retail 270.
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -38,7 +43,6 @@
 #define FABLE_RETAIL_CWORLDMAP_STRONGESTTHEME
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_TYPEMASK
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_C2DBOXF_CLIPTO
@@ -67,14 +71,11 @@
 #include "engine/CThingSearchTools.h"
 #include "engine/CThingFilter_None.h"
 #include "engine/CRegionMinimap.h"
+#include "stlport/fable_vector_c3dvector_grow.h"   // the grow function 0x0066E370
 
-enum EMinimapThemeType { };
-
-class CEngineThemeDef : public CDefClassBase {                       // Ego_r.pdb CEngineThemeDef (168 bytes); retail +0x90 = PDB +0x94
-public:
-    unsigned char _pad_0x25[0x90 - 0x25];
-    EMinimapThemeType MinimapTheme;                                  // +0x90
-};
+#define FABLE_RETAIL_PASS22_WATER_PATCH_LOAD   // EWaterType
+#define FABLE_RETAIL_MINIMAP_THEME_GRID_PASS31
+#include "engine/CEngineThemeDef.h"
 
 struct RegionMinimapLightingMap { CRegionMinimap::RegionMinimapTheme eTheme; bool useLighting; };
 extern RegionMinimapLightingMap g_RegionMinimapLightingMap[];       // 0x0137E9D8 (descriptive name)

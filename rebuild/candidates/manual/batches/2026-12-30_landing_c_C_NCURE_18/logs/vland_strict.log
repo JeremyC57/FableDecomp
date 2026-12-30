@@ -1,0 +1,139 @@
+addr       parity           behav  name
+0045709b   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004a21f0   RELOCATION_MATCH PASS   LoadGameStateInternal
+004b4260   RELOCATION_MATCH PASS   ActivateMultipleQuests
+00531ec0   RELOCATION_MATCH PASS   Update
+00533720   RELOCATION_MATCH PASS   CComponent
+00535c10   WARN STANDIN_LEAF ??_GCComponent@NUISystem@@UAEPAXI@Z (catalog NUISystem::CComponent::`scalar_deleting_destructor'; names another function)
+00535c10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0054dae0   RELOCATION_MATCH PASS   CActionParamString
+00553e60   RELOCATION_MATCH PASS   operator[]
+005785b3   WARN RELOC_NAME: ??$?0W4EHeroAbility@@USExpSpendUndo@@@?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroAbility@@USExpSpendUndo@@@1@@Z -> 00579e1b labelled 'std::pair<EHeroAbility const, SExpSpendUndo>::pair<EHeroAbility,SExpSpendUndo>'
+005785b3   RELOCATION_MATCH PASS   BuyAbility
+00592495   WARN STANDIN_LEAF ??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z (catalog std::pair<const CCharString, CCharString>::pair; names another function)
+00592495   RELOCATION_MATCH PASS   pair
+005a6ca1   RELOCATION_MATCH PASS   AddBuyItemToListPC
+005bacec   WARN STANDIN_LEAF ?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z (catalog RBTree_FindNode_Dup; names another function)
+005bacec   MATCH            PASS   RBTree_FindNode_Dup
+005c71aa   RELOCATION_MATCH PASS   ConstructWeaponDescriptionNoDamageNorWeight
+00627be0   RELOCATION_MATCH PASS   GetExpressionsListUI
+00632c90   RELOCATION_MATCH PASS   insert_unique
+006e11f0   RELOCATION_MATCH PASS   Create
+009a3640   RELOCATION_MATCH PASS   InitializeStreamingFontTextureCache
+00a4a670   RELOCATION_MATCH PASS   operator[]
+00bec680   RELOCATION_MATCH PASS   CollectStats
+
+WINS: 19
+  0045709b RELOCATION_MATCH CSpecialAbilitiesAssassinRushDef::??_GCSpecialAbilitiesAssassinRushDef@@UAEPAXI@Z
+  004a21f0 RELOCATION_MATCH CWorld::?LoadGameStateInternal@CWorld@@IAE_NABVCWideString@@_N@Z
+  004b4260 RELOCATION_MATCH CQuestManager::?ActivateMultipleQuests@CQuestManager@@QAE_NABV?$CArray@VCCharString@@@@_N1@Z
+  00531ec0 RELOCATION_MATCH NUISystem::CComponent::?Update@CComponent@NUISystem@@UAEXM@Z
+  00533720 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@ABV01@@Z
+  00535c10 RELOCATION_MATCH NUISystem::CComponent::??_GCComponent@NUISystem@@UAEPAXI@Z
+  0054dae0 RELOCATION_MATCH NUISystem::CActionParamString::??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z
+  00553e60 RELOCATION_MATCH std::map<unsigned long, unsigned long, std::less<unsigned long >, std::allocator<std::pair<const unsigned long, unsigned long > > >::??A?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAEAAKABK@Z
+  005785b3 RELOCATION_MATCH CTCInventoryExperience::?BuyAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@J@Z
+  00592495 RELOCATION_MATCH std::pair<const CCharString, CCharString>::??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z
+  005a6ca1 RELOCATION_MATCH CTCInventoryTrade::?AddBuyItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJPAVCList@3@PAVCViewport@3@_N@Z
+  005bacec MATCH _global::?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z
+  005c71aa RELOCATION_MATCH CTCInventoryWeapons::?ConstructWeaponDescriptionNoDamageNorWeight@CTCInventoryWeapons@@QBEXAAVCWideString@@JM_N@Z
+  00627be0 RELOCATION_MATCH CTCQuickAccessMenu::?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+  00632c90 RELOCATION_MATCH std::_Rb_tree<unsigned long,pair<const unsigned long,CCharString>,_Select1st<..>,less<unsigned long>,allocator<..> >::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVCCharString@@@2@@Z
+  006e11f0 RELOCATION_MATCH CTCDParticleEmitter::?Create@CTCDParticleEmitter@@SIPAVCThing@@JJMABVC3DVector@@_N@Z
+  009a3640 RELOCATION_MATCH _global (anon namespace)::?InitializeStreamingFontTextureCache@?A0xfe46a155@@YIXPAVCStreamingFontDataBank@@@Z
+  00a4a670 RELOCATION_MATCH std::map<unsigned long, CCharString>::??A?$map@KVCCharString@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@3@@std@@QAEAAVCCharString@@ABK@Z
+  00bec680 RELOCATION_MATCH CEngineInternalPrimitiveMeshBase::?CollectStats@CEngineInternalPrimitiveMeshBase@@SIXABVC3DMeshInfo@@AAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@K@Z
+addr       parity           behav  name
+0045773e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004b2510   RELOCATION_MATCH PASS   LoadResourcesForQuests
+004b4a10   RELOCATION_MATCH PASS   ActivateQuest
+00532d90   RELOCATION_MATCH PASS   ~CComponent
+00535ab0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ab0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0053822b   RELOCATION_MATCH PASS   GetDataFromDef
+0054db10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005542f0   RELOCATION_MATCH PASS   GetDataFromDef
+005786b5   WARN RELOC_NAME: ??$?0W4EHeroTrainableStatType@@USExpSpendUndo@@@?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAE@ABU?$pair@W4EHeroTrainableStatType@@USExpSpendUndo@@@1@@Z -> 00579e4e labelled 'std::pair<EHeroTrainableStatType const, SExpSpendUndo>::pair<EHeroTrainableStatType,SExpSpendUndo>'
+005786b5   RELOCATION_MATCH PASS   BuyStat
+00597228   RELOCATION_MATCH PASS   AddRegionAndTimeInfo
+005b76d1   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ -> 005bb090 labelled '_global::StdList_Dtor_005bb090'
+005b76d1   RELOCATION_MATCH PASS   ConstructScreen
+005bbb7d   WARN RELOC_NAME: ?insert_unique@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z -> 005bb85a labelled '_global::CMemoryAllocatorVariableSize_InsertOrFind_24Byte'
+005bbb7d   RELOCATION_MATCH PASS   insert
+005f6793   RELOCATION_MATCH PASS   CycleAssignedExpressions
+00628000   RELOCATION_MATCH PASS   Activate
+00666ef0   RELOCATION_MATCH PASS   AutoPlaceNearBuilding
+006e13e0   RELOCATION_MATCH PASS   OnCreate
+009fed30   RELOCATION_MATCH PASS   LoadGraphicFrame
+00a8b990   RELOCATION_MATCH PASS   InitialiseBones
+
+WINS: 18
+  0045773e RELOCATION_MATCH CSpecialAbilitiesEnflameDef::??_GCSpecialAbilitiesEnflameDef@@UAEPAXI@Z
+  004b2510 RELOCATION_MATCH CQuestManager::?LoadResourcesForQuests@CQuestManager@@AAEXABV?$CArray@VCCharString@@@@@Z
+  004b4a10 RELOCATION_MATCH CQuestManager::?ActivateQuest@CQuestManager@@QAE_NABVCCharString@@_N1@Z
+  00532d90 RELOCATION_MATCH NUISystem::CComponent::??1CComponent@NUISystem@@UAE@XZ
+  00535ab0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@W3AEPAXI@Z
+  0053822b RELOCATION_MATCH NUISystem::CList::?GetDataFromDef@CList@NUISystem@@QAEXXZ
+  0054db10 RELOCATION_MATCH NUISystem::CActionParamString::??_GCActionParamString@NUISystem@@UAEPAXI@Z
+  005542f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?GetDataFromDef@CMorphingSprite@NUISystem@@QAEXXZ
+  005786b5 RELOCATION_MATCH CTCInventoryExperience::?BuyStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@J@Z
+  00597228 RELOCATION_MATCH NUISystem::CFrontEndManager::?AddRegionAndTimeInfo@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z
+  005b76d1 RELOCATION_MATCH CTCInventoryClothing::?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005bbb7d RELOCATION_MATCH std::map<EClothingSuitPart,bool,std::less<EClothingSuitPart> >::?insert@?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@@2@U32@ABU?$pair@$$CBW4EClothingSuitPart@@_N@2@@Z
+  005f6793 RELOCATION_MATCH CTCInventoryAbilities::?CycleAssignedExpressions@CTCInventoryAbilities@@QAEX_N@Z
+  00628000 RELOCATION_MATCH CTCQuickAccessMenu::?Activate@CTCQuickAccessMenu@@QAEXXZ
+  00666ef0 RELOCATION_MATCH CThingCreatureBase::?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z
+  006e13e0 RELOCATION_MATCH CTCDParticleEmitter::?OnCreate@CTCDParticleEmitter@@UAEXXZ
+  009fed30 RELOCATION_MATCH CGraphicDataBank::?LoadGraphicFrame@CGraphicDataBank@@AAE_NAAVCGraphicFrame@@AAVCManagedTexture@@AAVCBankFileAsyncData@@PAVCGraphicInfo@@_NKW4ETextureType@1@4@Z
+  00a8b990 RELOCATION_MATCH C3DMesh2::?InitialiseBones@C3DMesh2@@AAE_NABVC3DMeshFileSubMeshChunk@@@Z
+addr       parity           behav  name
+0047fe83   WARN RELOC_NAME: ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z -> 00407360 labelled 'NInventory::CTCInventoryBase::GetCategoryWithIndex'
+0047fe83   RELOCATION_MATCH PASS   GetFileNameList
+004b3ce0   RELOCATION_MATCH PASS   ActivateQuests
+004b5500   RELOCATION_MATCH PASS   LoadGameState
+005334a0   RELOCATION_MATCH PASS   CComponent
+00535ac0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ac0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00544d20   RELOCATION_MATCH PASS   ProcessEvent
+00550dc0   RELOCATION_MATCH PASS   Draw
+00577ac0   RELOCATION_MATCH PASS   OpenInventoryInternalPC
+0058af10   WARN RELOC_NAME: ??0?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCCharString@@V1@@std@@@1@@Z -> 0059326d labelled '_global::StdList_Ctor_0059326d'
+0058af10   WARN RELOC_NAME: ??$?0PBDPBD@?$pair@VCCharString@@V1@@std@@QAE@ABU?$pair@PBDPBD@1@@Z -> 00592495 labelled 'std::pair<const CCharString, CCharString>::pair'
+0058af10   WARN RELOC_NAME: ??0?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@1@@Z -> 00593288 labelled '_global::StdList_Ctor_00593288'
+0058af10   WARN RELOC_NAME: ?insert@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@2@U32@ABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z -> 00593b1a labelled 'ListNode_Create'
+0058af10   WARN RELOC_NAME: ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ -> 00406880 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+0058af10   WARN RELOC_NAME: ??1?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAE@XZ -> 005932a3 labelled 'std::list<T_005932a3>::~list'
+0058af10   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAE@XZ -> 00593b03 labelled 'std::list<T_00593b03>::~list'
+0058af10   RELOCATION_MATCH PASS   OpenPCOptionsMenu
+00597df7   WARN RELOC_NAME: ?GetSaveSlotFileName@CUserProfileManager@@QBEABVCWideString@@J@Z -> 00407360 labelled 'NInventory::CTCInventoryBase::GetCategoryWithIndex'
+00597df7   RELOCATION_MATCH PASS   GetSavedGameNames
+005b8743   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ -> 005bb090 labelled '_global::StdList_Dtor_005bb090'
+005b8743   RELOCATION_MATCH PASS   ConstructScreenPC
+005bbc4e   WARN RELOC_NAME: ?_M_lower_bound@?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@2@ABW4EClothingSuitPart@@@Z -> 005bacec labelled 'RBTree_FindNode_Dup'
+005bbc4e   RELOCATION_MATCH PASS   operator[]
+005f6e40   RELOCATION_MATCH PASS   OnSerialise
+00632990   RELOCATION_MATCH PASS   insert_unique
+00678760   RELOCATION_MATCH PASS   TransferIn
+00785620   RELOCATION_MATCH PASS   Update
+00a49f60   RELOCATION_MATCH PASS   insert_unique
+00ae3920   RELOCATION_MATCH PASS   RemapBoneIndices
+
+WINS: 18
+  0047fe83 RELOCATION_MATCH CTCInGameMenu::?GetFileNameList@CTCInGameMenu@@AAEXXZ
+  004b3ce0 RELOCATION_MATCH CQuestManager::?ActivateQuests@CQuestManager@@AAEXABV?$CArray@VCActivateQuestInfo@CQuestManager@@@@@Z
+  004b5500 RELOCATION_MATCH CQuestManager::?LoadGameState@CQuestManager@@QAEXAAVCStringParser@@@Z
+  005334a0 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@J@Z
+  00535ac0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@WBI@AEPAXI@Z
+  00544d20 RELOCATION_MATCH NUISystem::CSpellContainerList::?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z
+  00550dc0 RELOCATION_MATCH NUISystem::CTable::?Draw@CTable@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  00577ac0 RELOCATION_MATCH CTCInventoryExperience::?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z
+  0058af10 RELOCATION_MATCH CTCInventory::?OpenPCOptionsMenu@CTCInventory@@QAEXXZ
+  00597df7 RELOCATION_MATCH NUISystem::CFrontEndManager::?GetSavedGameNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  005b8743 RELOCATION_MATCH CTCInventoryClothing::?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  005bbc4e RELOCATION_MATCH std::map::??A?$map@W4EClothingSuitPart@@_NU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAEAA_NABW4EClothingSuitPart@@@Z
+  005f6e40 RELOCATION_MATCH CTCInventoryAbilities::?OnSerialise@CTCInventoryAbilities@@UAEXAAVCPersistContext@@_N@Z
+  00632990 RELOCATION_MATCH std::_Rb_tree<NUISystem::ETableSprites, std::pair<NUISystem::ETableSprites const, long>, std::_Select1st<std::pair<NUISystem::ETableSprites const, long> >, std::less<NUISystem::ETableSprites >, std::allocator<std::pair<NUISystem::ETableSprites const, long> > >::?insert_unique@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4ETableSprites@NUISystem@@J@2@@Z
+  00678760 RELOCATION_MATCH CPersistTraits<std::list<CReactionMatch*> >::?TransferIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+  00785620 RELOCATION_MATCH CTCVolumeContainmentTracker::?Update@CTCVolumeContainmentTracker@@QAEXXZ
+  00a49f60 RELOCATION_MATCH std::_Rb_tree<unsigned long, pair<const unsigned long, CCharString>, ..>::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCCharString@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCCharString@@@2@@Z
+  00ae3920 RELOCATION_MATCH CParticleProgram::?RemapBoneIndices@CParticleProgram@@CIXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@AAV?$CArray@VC3DGroup2@@@@@Z

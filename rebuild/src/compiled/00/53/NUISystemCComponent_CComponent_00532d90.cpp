@@ -33,6 +33,17 @@
 #define FABLE_RETAIL_CRGBCOLOUR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CACTIONPARAM_SIZE_OWNER   // CActionParam's deleting destructor as its home 0x0041C88F (size code)
+// The members of map<unsigned long, CUIState>, list<CComponent*>, CDeletion and the two counted pointers have size code at their homes; this unit is speed code and
+// expands them, so the switches and headers below give their copies the bytes of the homes.
+#define FABLE_RETAIL_STLP_ALLOC_PROXY_REBIND
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_COMPONENT_COUNTED_POINTER_OWNERS_PASS32
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
+#define FABLE_RETAIL_CDELETION
+#include "stlport/fable_component_list_size.h"
+#include "stlport/fable_cuistate_map_size.h"
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 #include "engine/NUISystem_CComponent.h"
 #include "engine/NUISystem_CAction.h"
 #include "engine/NUISystem_CManager.h"

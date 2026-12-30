@@ -9,7 +9,7 @@
 //   0x00AEB6D0, SetPEmitter @ 0x006E1080, __ftol2 @ 0x00BFEA70, operator new @ 0x00BFEA1A, CTCDParticleEmitter::CParticleCreationParameters(
 //   long, const CRightHandedSet&) @ 0x006E25C0, CCountedPointer<CTCDParticleEmitter::CParticleCreationParameters>::Reset @ 0x006E2710.
 // Globals: the particles-enabled flag @ 0x01375754, CMainGameComponent::GetConstantFPS() @ 0x01375550, `anonymous namespace'::DEFAULT_RHSET @
-//   0x01380104 (file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)), 0.9f @ 0x0125FEDC.
+//   0x01380104 (file static of tcd_particle_emitter.obj (Ego_r.pdb, FableWin.pdb, Ego_d.pdb)), NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE (0.9f) @ 0x0125FEDC.
 // Layout = Ego_r.pdb CTCDParticleEmitter (matches retail): ParentThing +0x04, ParticleTypeID +0x10,
 //   FramesLeftToWaitForParticleToCreate +0x38, PCreationParameters +0x3c, the flag bits of +0x44
 //   (WaitingForParticleToLoad 0, ForceParticleToLoad 1, IndependantObject 2).
@@ -85,6 +85,7 @@
 
 namespace { extern const CRightHandedSet DEFAULT_RHSET; }   // 0x01380104
 extern bool g_bParticlesEnabled;
+static const float NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE = 0.9f;   // 0x0125FEDC, constant of tcd_particle_emitter.cpp (FableWin.pdb)
 
 void CTCDParticleEmitter::OnCreate()
 {
@@ -102,7 +103,7 @@ void CTCDParticleEmitter::OnCreate()
             return;
         }
         WaitingForParticleToLoad = true;
-        FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * 0.9f);
+        FramesLeftToWaitForParticleToCreate = long(CMainGameComponent::GetConstantFPS() * NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE);
         PCreationParameters.Reset(new CParticleCreationParameters(ParticleTypeID, DEFAULT_RHSET));
     }
 }

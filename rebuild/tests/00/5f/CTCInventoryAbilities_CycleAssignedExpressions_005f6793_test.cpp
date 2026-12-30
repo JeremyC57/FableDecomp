@@ -1,134 +1,59 @@
-// Behaviour test for 0x005F6793 CTCInventoryAbilities::CycleAssignedExpressions: the paging logic on a copy of the model.
-#include <cstdio>
-#include <vector>
+// Behaviour test for 0x005F6793 CTCInventoryAbilities::CycleAssignedExpressions(bool), linked with the row's object: the buttons are cleared, the window of expressions moves by the number of buttons until it holds one,
+// the buttons get that window and the menu sound is played.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
-static const long& MaxRef(const long& a, const long& b) { return a < b ? b : a; }
-static const long& MinRef(const long& a, const long& b) { return b < a ? b : a; }
-
-struct Model {
-    long CurrentAssignedExpressionLevel;
-    long NumButtons;
-    std::vector<long> Order;       // prioritised expression defs
-    long Buttons[8];               // expression per button
-    int  SoundsPlayed;
-    int  SetCalls;
-    bool HasSoundManager;
-
-    long GetNumAssignableSpecialMoveButtons() const { return NumButtons; }
-    void GetPrioritisedExpressionDefs(std::vector<long>& defs) const
-    {
-        for (unsigned long i = 0; i < Order.size(); ++i)
-            defs.push_back(Order[i]);
-    }
-    void SetExpressionToButton(long expression, long button) { Buttons[button] = expression; ++SetCalls; }
-
-    void CycleAssignedExpressions(bool forward)
-    {
-        std::vector<long> expressions;
-        GetPrioritisedExpressionDefs(expressions);
-        if (expressions.empty()) return;
-        for (long button_index = 0; button_index < GetNumAssignableSpecialMoveButtons(); ++button_index)
-            SetExpressionToButton(0, button_index);
-        std::vector<long>::const_iterator it = expressions.begin();
-        long neg = -GetNumAssignableSpecialMoveButtons();
-        long original_level = MaxRef(CurrentAssignedExpressionLevel, neg);
-        bool valid_set = false;
-        do {
-            if (forward) CurrentAssignedExpressionLevel += GetNumAssignableSpecialMoveButtons();
-            else CurrentAssignedExpressionLevel -= GetNumAssignableSpecialMoveButtons();
-            if (CurrentAssignedExpressionLevel >= (long)expressions.size())
-                CurrentAssignedExpressionLevel = MinRef(original_level, 0L);
-            else if (CurrentAssignedExpressionLevel < 0)
-                CurrentAssignedExpressionLevel = (long)expressions.size() - GetNumAssignableSpecialMoveButtons();
-            it = expressions.begin();
-            if (CurrentAssignedExpressionLevel > 0) it += CurrentAssignedExpressionLevel;
-            long c1 = 0;
-            if (c1 < GetNumAssignableSpecialMoveButtons()) {
-                std::vector<long>::const_iterator expression_it = it;
-                do {
-                    if (expression_it != expressions.end()) {
-                        if (*expression_it > 0) { valid_set = true; break; }
-                    }
-                    ++c1; ++expression_it;
-                } while (c1 < GetNumAssignableSpecialMoveButtons());
-            }
-        } while (!valid_set && CurrentAssignedExpressionLevel != original_level);
-        if (valid_set) {
-            for (long button_index = 0; it != expressions.end(); ++it) {
-                if (*it > 0) SetExpressionToButton(*it, button_index);
-                else SetExpressionToButton(0, button_index);
-                if (++button_index == GetNumAssignableSpecialMoveButtons()) break;
-            }
-            if (HasSoundManager) ++SoundsPlayed;
-        }
-    }
-};
-
-static void Reset(Model& m, long level, long buttons)
+static char g_words[2048];                                              // what the function did, in its order
+static void Word(const char* s) { if (strlen(g_words) + strlen(s) < 2040) strcat(g_words, s); }
+static void Number(long n) { char b[16]; sprintf(b, "%ld", n); Word(b); }
+#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s (%s)\n", __LINE__, #c, g_words); return 1; } } while (0)
+template <class T> static void Put(void* object, int at, T value) { memcpy((char*)object + at, &value, sizeof value); }
+template <class T> static T At(const void* object, int at, T*) { T value; memcpy(&value, (const char*)object + at, sizeof value); return value; }
+#define AT(type, object, at) At((object), (at), (type*)0)
+class CCharString { public: CCharString(const char* text, long length); ~CCharString(); const char* Data; };
+CCharString::CCharString(const char* text, long length) : Data(text) { if (length != -1) Word("length? "); }
+CCharString::~CCharString() { }
+class CSoundInit { public: CSoundInit(); long Raw[8]; };
+CSoundInit::CSoundInit() { memset(Raw, 0, sizeof Raw); }                                                                                                                             // 0x0041C930
+class CASoundBank { public: long GetSoundIndexFromSymbol(const CCharString& symbol) const; }; static CASoundBank g_sounds;
+long CASoundBank::GetSoundIndexFromSymbol(const CCharString& symbol) const { Word(this == &g_sounds ? "" : "bank? "); Word(symbol.Data); Word(" "); return 77; }                   // 0x00A01920
+class CThing { public: CASoundBank& GetSampleBank() const; }; static CThing g_thing;
+CASoundBank& CThing::GetSampleBank() const { Word(this == &g_thing ? "sound " : "sound? "); return g_sounds; }                                                                      // 0x004C7A80
+class CASoundManager { public: void* Table; };
+CASoundManager* PSoundManager = 0; static CASoundManager g_manager, g_emitter;
+static CASoundManager* __fastcall Get2DEmitter(CASoundManager* self) { return self == &g_manager ? &g_emitter : 0; }
+static void __fastcall PlaySample(CASoundManager* self, int, CASoundBank& bank, long sample, bool a, const CSoundInit& init, bool b)
 {
-    m.CurrentAssignedExpressionLevel = level;
-    m.NumButtons = buttons;
-    m.Order.clear();
-    for (int i = 0; i < 8; ++i) m.Buttons[i] = -99;
-    m.SoundsPlayed = 0;
-    m.SetCalls = 0;
-    m.HasSoundManager = true;
+    Word(self == &g_emitter && &bank == &g_sounds && a && !b && init.Raw[5] == 0x20 ? "play " : "play? "); Number(sample); Word("; ");
+}
+class CTCInventoryAbilities { public: void CycleAssignedExpressions(bool forward); long GetNumAssignableSpecialMoveButtons() const; void SetExpressionToButton(long expression, long button); };
+static char g_component[0x1d8]; static long g_buttons = 3;
+long CTCInventoryAbilities::GetNumAssignableSpecialMoveButtons() const { return g_buttons; }                                                                                         // 0x005EDCF0
+void CTCInventoryAbilities::SetExpressionToButton(long expression, long button) { Word((char*)this == g_component ? "" : "this? "); Number(button); Word("="); Number(expression); Word(" "); }
+static bool Is(bool forward, long level, const char* words)
+{
+    g_words[0] = 0; ((CTCInventoryAbilities*)g_component)->CycleAssignedExpressions(forward);
+    if (AT(long, g_component, 0x1b8) == level && strcmp(g_words, words) == 0) return true;
+    printf("level %ld, wanted %ld, wanted: %s\n", AT(long, g_component, 0x1b8), level, words); return false;
 }
 
 int main()
 {
-    bool ok = true;
-    Model m;
-
-    // 1. empty list: nothing touched, not even the reset loop.
-    Reset(m, 0, 4);
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.SetCalls == 0 && m.Buttons[0] == -99 && m.SoundsPlayed == 0 && m.CurrentAssignedExpressionLevel == 0;
-
-    // 2. forward one row: 8 expressions, 4 buttons, level 0 -> 4.
-    Reset(m, 0, 4);
-    for (long i = 1; i <= 8; ++i) m.Order.push_back(i * 10);
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 4 && m.Buttons[0] == 50 && m.Buttons[1] == 60 && m.Buttons[2] == 70
-            && m.Buttons[3] == 80 && m.SoundsPlayed == 1 && m.SetCalls == 8;
-
-    // 3. forward again wraps to MinRef(original_level, 0) = 0.
-    m.SoundsPlayed = 0;
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 0 && m.Buttons[0] == 10 && m.Buttons[3] == 40 && m.SoundsPlayed == 1;
-
-    // 4. backward from 0 goes to size - buttons = 4.
-    m.CycleAssignedExpressions(false);
-    ok = ok && m.CurrentAssignedExpressionLevel == 4 && m.Buttons[0] == 50 && m.Buttons[3] == 80;
-
-    // 5. a row of non-positive entries is skipped: rows {1,2},{0,-1},{5,0}; forward from 0 lands on row 2 (level 4);
-    //    the non-positive entry of that row clears its button.
-    Reset(m, 0, 2);
-    { long v[6] = { 1, 2, 0, -1, 5, 0 }; for (int i = 0; i < 6; ++i) m.Order.push_back(v[i]); }
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 4 && m.Buttons[0] == 5 && m.Buttons[1] == 0 && m.SoundsPlayed == 1;
-
-    // 6. no valid row anywhere: buttons reset to 0, level comes back to the original, no sound.
-    Reset(m, 0, 2);
-    { long v[4] = { 0, 0, -3, 0 }; for (int i = 0; i < 4; ++i) m.Order.push_back(v[i]); }
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 0 && m.Buttons[0] == 0 && m.Buttons[1] == 0 && m.SoundsPlayed == 0
-            && m.SetCalls == 2;
-
-    // 7. short last row: 3 expressions, 2 buttons, forward from 0 -> level 2, only button 0 assigned (iterator hits end()).
-    Reset(m, 0, 2);
-    { long v[3] = { 7, 8, 9 }; for (int i = 0; i < 3; ++i) m.Order.push_back(v[i]); }
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 2 && m.Buttons[0] == 9 && m.Buttons[1] == 0 && m.SetCalls == 3;
-
-    // 8. no sound manager: buttons still assigned, no sample played.
-    Reset(m, 0, 2);
-    { long v[4] = { 1, 2, 3, 4 }; for (int i = 0; i < 4; ++i) m.Order.push_back(v[i]); }
-    m.HasSoundManager = false;
-    m.CycleAssignedExpressions(true);
-    ok = ok && m.CurrentAssignedExpressionLevel == 2 && m.Buttons[0] == 3 && m.Buttons[1] == 4 && m.SoundsPlayed == 0;
-
-    if (!ok) { std::printf("005f6793_TEST FAIL\n"); return 1; }
-    std::printf("005f6793_TEST PASS\n");
+    static long order[7] = { 11, 0, 13, 0, 0, 16, 17 }; static void* table[10]; table[9] = (void*)Get2DEmitter; static void* emitter[4]; emitter[3] = (void*)PlaySample; g_manager.Table = table; g_emitter.Table = emitter;
+    Put(g_component, 4, &g_thing); Put(g_component, 0x1bc, order); Put(g_component, 0x1c0, order);
+    CHECK(Is(true, 0, ""));                                                                                        // no expressions: nothing happens
+    Put(g_component, 0x1c0, order + 7); PSoundManager = &g_manager;
+#define SOUND "sound SND_MENU_04 play 77; "
+    CHECK(Is(true, 3, "0=0 1=0 2=0 0=0 1=0 2=16 " SOUND));
+    CHECK(Is(true, 6, "0=0 1=0 2=0 0=17 " SOUND));                                                                 // the last window is short
+    CHECK(Is(true, 0, "0=0 1=0 2=0 0=11 1=0 2=13 " SOUND));                                                        // round again
+    CHECK(Is(false, 4, "0=0 1=0 2=0 0=0 1=16 2=17 " SOUND));                                                       // backwards from the front: the last three
+    PSoundManager = 0; CHECK(Is(false, 1, "0=0 1=0 2=0 0=0 1=13 2=0 "));                                          // no sound manager
+    static long gap[9] = { 21, 0, 0, 0, 0, 0, 27, 0, 0 }; Put(g_component, 0x1bc, gap); Put(g_component, 0x1c0, gap + 9); Put(g_component, 0x1b8, 0L);
+    CHECK(Is(true, 6, "0=0 1=0 2=0 0=27 1=0 2=0 "));                                                               // an empty window is passed over
+    static long none[4]; Put(g_component, 0x1bc, none); Put(g_component, 0x1c0, none + 4); Put(g_component, 0x1b8, 0L); PSoundManager = &g_manager;
+    CHECK(Is(true, 0, "0=0 1=0 2=0 "));                                                                            // none to be had: once round, no sound
+    puts("005f6793_TEST PASS");
     return 0;
 }

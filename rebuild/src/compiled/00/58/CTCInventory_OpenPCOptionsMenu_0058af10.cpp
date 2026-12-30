@@ -36,7 +36,6 @@
 // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CWIDESTRING
@@ -69,7 +68,36 @@
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CMAINGAMECOMPONENT
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
-#include "stlport/fable_containers.h"
+// Inline-budget: FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE (stlport/fable_containers.h) -- vector<CComponent*>::_M_insert_overflow 0x00485DBC calls
+//   __copy_trivial; without it that copy differs.
+#define FABLE_RETAIL_STLP_COMPONENT_FILL_N_VISIBLE_PASS26              // these three: vector<CComponent*>::_M_insert_overflow 0x00485DBC
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_NUISYSTEM_CCOMPONENT_SIZE_BODY
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER                // 0x0040F020: speed code in Fable.exe, this unit is size code
+#include "rebuild_abi.h"
+#include "engine/CVectorMap.h"
+#include "stlport/fable_vector_ccharstring_grow_speed.h"   // ~vector 0x00414EA0, push_back 0x0044BFF0 and their callees: speed code
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template<> void FABLE_FASTCALL _Destroy(CCharString* first, CCharString* last);   // 0x00414E00
+// vector<CCharString>::erase(first, last) 0x0043336A, size code: the text of its landed row, with the copy loop of STLport's __copy written out. Its body stays
+// visible: with a declaration only the frame of this function grows (0xEC for 0xE4).
+template<> inline CCharString* vector<CCharString>::erase(CCharString* first, CCharString* last)
+{
+    CCharString* source = last;
+    CCharString* result = first;
+    for (ptrdiff_t count = this->_M_finish - source; count > 0; --count) {
+        *result = *source;
+        ++source;
+        ++result;
+    }
+    _Destroy(result, this->_M_finish);
+    this->_M_finish = result;
+    return first;
+}
+}
 #include "engine/CDisplayManager.h"
 #include "engine/CUserProfileManager.h"
 #include "engine/ETCInterfaceType.h"

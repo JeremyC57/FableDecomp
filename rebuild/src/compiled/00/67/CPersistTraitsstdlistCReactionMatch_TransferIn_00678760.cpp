@@ -16,6 +16,14 @@
 // FITTED: the float traits as one named function-scope object (as landed sibling 0x006C9490 names its traits objects): with the
 //   temporary spelling the Sphere loop restores edi before esi after the inline strcmp (0x00678A06); EOpinion / reaction-type traits
 //   stay temporaries (naming them too flips it back).
+// Inline-budget: noinline / forced inline by switches -- COpinionSet() 0x004538EB expands CArray<float>(n) and calls vector<float>(n, x, a) 0x004516E7, which
+//   calls _Vector_base<float> 0x00450E3A with malloc expanded; without the switches these copies are not those of Fable.exe.
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_FORCEINLINE
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_N_FASTCALL                // fill_n 0x0043E060
+#define FABLE_RETAIL_STLP_VECTOR_FLOAT_FILL_SIZE_BODY    // 0x004516E7
+#define FABLE_RETAIL_COPINIONSET_CTOR_SIZE_BODY          // 0x004538EB
+#define FABLE_RETAIL_STLP_VECTOR_FLOAT_COPY_CALLED       // 0x00477428: called
 #define FABLE_RETAIL_CPARSEDITEM
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
@@ -38,6 +46,7 @@
 #define FABLE_RETAIL_CREACTIONMATCH_SECONDARYAXISCENTREDMRSHIFTED_CLASS
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #include <string.h>
+#include "stlport/fable_vector_float_copy_size.h"   // 0x00477428: size code
 #include "engine/CStringParser.h"
 #include "engine/CPersistContext.h"
 #include "engine/CDataOutputStream.h"
