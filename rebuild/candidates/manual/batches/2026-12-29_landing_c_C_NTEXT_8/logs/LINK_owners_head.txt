@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+0043e420.obj : error LNK2005: "public: void __thiscall CPlayerGui::ClearGui(void)" (?ClearGui@CPlayerGui@@QAEXXZ) already defined in 00438230.obj
+0051cdf0.obj : error LNK2005: "public: __thiscall CWorldMap::CWorldMap(class CMainGameComponent const &,class CWorld &,class C2DBoxI const &,unsigned long)" (??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z) already defined in 005066e0.obj
+0051d1e0.obj : error LNK2005: "public: __thiscall CWorldMap::CWorldMap(class CMainGameComponent const &,class CWorld &,class C2DBoxI const &,unsigned long)" (??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z) already defined in 005066e0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_NTEXT_8\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,6 +1,6 @@
 // std::vector<NGraphicAppearance::CMeshInfo>::reserve(unsigned int n) -- STLport: grow the mesh-info storage to n slots when the capacity is smaller (copy into a fresh block, free the old one)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C46C0, length 209 bytes, `ret 4` (thiscall: n).
-// Callees: malloc @ 0x00BFEA0E, free @ 0x00BFEA14, __uninitialized_copy(const CMeshInfo*, const CMeshInfo*, CMeshInfo*,
+// Callees: malloc @ 0x00BFEA0E, free @ 0x00BFEA14, __uninitialized_copy(CMeshInfo*, CMeshInfo*, CMeshInfo*,
 // const __false_type&) @ 0x004C2AD0 (__fastcall /Gr; the catalog "_Uninit_copy<...unsigned_int...>").
 // Label: the catalog "VectorReserve" is behavioural; the landed CTCGraphicAppearance::GetAllMeshes 0x004BD420 /
 // GetAllHelperPointNames 0x004BDA30 / HasDummyObject 0x004BE2C0 call it as vector<CMeshInfo>::reserve (16 callers).
@@ -22,7 +22,6 @@
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE
 #define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
-#define FABLE_RETAIL_STLP_VECTOR_RESERVE_CONST_SOURCE_PASS33
 #define FABLE_STLP_OUTOFLINE_UNINIT_COPY
 #include "engine/NGraphicAppearance_CMeshInfo.h"
 #include "stlport/fable_containers.h"

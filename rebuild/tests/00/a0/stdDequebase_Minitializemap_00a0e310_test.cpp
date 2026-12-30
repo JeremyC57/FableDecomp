@@ -1,25 +1,39 @@
-// behaviour test for 0x00A0E310: _M_initialize_map sizes the map to max(8, nodes + 2) and centres the nodes
-#include <cstdio>
-#include <cstdlib>
-static const unsigned int BUF = 128 / 8;
-struct It { char* cur; char* first; char* last; char** node; };
-struct D { It start, finish; char** map; unsigned int map_size;
-    void Init(unsigned int n) {
-        unsigned int nodes = n / BUF + 1;
-        map_size = nodes + 2 > 8 ? nodes + 2 : 8;
-        map = (char**)std::malloc(map_size * sizeof(char*));
-        char** ns = map + (map_size - nodes) / 2; char** nf = ns + nodes;
-        for (char** c = ns; c < nf; ++c) *c = (char*)std::malloc(128);
-        start.node = ns; start.first = *ns; start.last = start.first + BUF * 8;
-        finish.node = nf - 1; finish.first = *(nf - 1); finish.last = finish.first + BUF * 8;
-        start.cur = start.first; finish.cur = finish.first + (n % BUF) * 8; } };
+// Behaviour test of 0x00A0E310, run on the object of the row: the map has room for the nodes and one more on both sides, 8 at least; the nodes stand in the middle, the two ends point into the first and the last
+#define ROW "00a0e310"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+#include <malloc.h>
+class C2DVector;
+namespace std { template <class> class allocator; }
+namespace std { template <class, class> class _Deque_base; }
+namespace std { template<> class _Deque_base<C2DVector, std::allocator<C2DVector> > { protected: void _M_initialize_map(unsigned int a0);  friend int __cdecl ::main(); }; }
+static void Stack() { char room[0x400]; memset(room, 0x5A, sizeof room); }
 int main()
 {
-    D d; d.Init(0);
-    int ok = d.map_size == 8 && d.start.node == d.map + 3 && d.finish.node == d.start.node && d.finish.cur == d.start.cur;
-    D e; e.Init(BUF * 9 + 1);
-    ok = ok && e.map_size == 12 && e.start.node == e.map + 1 && e.finish.node == e.map + 10 && e.finish.cur == e.finish.first + 8;
-    if (!ok) { std::printf("00a0e310_TEST FAIL\n"); return 1; }
-    std::printf("00a0e310_TEST PASS\n");
+    typedef std::_Deque_base<C2DVector, std::allocator<C2DVector > > B; static const unsigned sizes[8] = { 0, 1, 15, 16, 17, 96, 112, 643 };
+    for (int i = 0; i < 8; ++i) {
+        long m[11]; memset(m, 0x55, sizeof m); unsigned n = sizes[i], nodes = n / 16 + 1, room = nodes + 2 > 8 ? nodes + 2 : 8; Stack(); ((B*)m)->_M_initialize_map(n); long** map = (long**)m[8]; long** first = map + (room - nodes) / 2; long** last = first + nodes - 1;
+        CHECK((unsigned)m[9] == room && _msize(map) == room * 4); for (long** p = first; p <= last; ++p) { CHECK(_msize(*p) == 128); for (long** q = first; q < p; ++q) CHECK(*q != *p); }
+        CHECK(m[0] == (long)*first && m[1] == (long)*first && m[2] == (long)*first + 128 && m[3] == (long)first); CHECK(m[4] == (long)*last + (long)(n % 16) * 8 && m[5] == (long)*last && m[6] == (long)*last + 128 && m[7] == (long)last); CHECK(m[10] == 0x55555555);
+    }
+    if (g_bad) { printf("00a0e310 FAIL\n"); return 1; }
+    printf("00a0e310_TEST PASS\n");
     return 0;
 }

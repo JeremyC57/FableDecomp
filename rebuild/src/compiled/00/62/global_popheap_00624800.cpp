@@ -1,5 +1,5 @@
-// _global::__pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value, CTestQuestNameCompare comp, long*) -- SGI pop_heap core for the test-quest list: *result = *first, then sift `value` down from the root
-// Leaf: __pop_heap
+// std::__pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value, CTestQuestNameCompare comp, int*) -- SGI pop_heap core for the test-quest list: *result = *first, then sift `value` down from the root
+// Leaf: ??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00624800, length 126 bytes (+ int3 padding).
 // Identity: the catalog label "~CAIStateGroup_JackDragon" is propagated over the byte-identical skeleton and
 // wrong; this is the SGI
@@ -18,34 +18,19 @@
 // by this callee at the end: CTestQuest's implicit destructor runs the six CCharString destructors in
 // reverse member order (+0x18 .. +0x00, skipping ColourIndex at +8). Layout from the landed CTestQuest
 // sources (PDB names).
-class CCharString { public:
-    void* m_pData;
-    CCharString(const CCharString& other);             // 0x0099EC30
-    ~CCharString();                                    // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);  // 0x0099EFB0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTESTQUEST_NAMECOMPARE
+#include "engine/CTestQuest.h"
 
-class CTestQuest {
-public:
-    CCharString QuestName;                         // +0x00
-    CCharString HSPName;                           // +0x04
-    long        ColourIndex;                       // +0x08
-    CCharString DisplayName;                       // +0x0c
-    CCharString IniFile;                           // +0x10
-    CCharString OutiFile;                          // +0x14
-    CCharString QuestCardDefName;                  // +0x18
-    CTestQuest(const CTestQuest& other);           // 0x004A89D0
-    CTestQuest& operator=(const CTestQuest& other);   // 0x004A8F50
-};
+namespace std {
+template <class _RandomAccessIter, class _Distance, class _Tp, class _Compare>
+void __fastcall __adjust_heap(_RandomAccessIter __first, _Distance __holeIndex, _Distance __len, _Tp __value, _Compare __comp);   // 0x006243D0
 
-class CTestQuestNameCompare { public: };
-
-void __fastcall __adjust_heap(CTestQuest* first, long holeIndex, long len, CTestQuest value,
-                              CTestQuestNameCompare comp);   // 0x006243D0
-
-void __fastcall __pop_heap(CTestQuest* first, CTestQuest* last, CTestQuest* result, CTestQuest value,
-                           CTestQuestNameCompare comp, long*)
+template <class _RandomAccessIter, class _Tp, class _Compare, class _Distance>
+void __fastcall __pop_heap(_RandomAccessIter __first, _RandomAccessIter __last, _RandomAccessIter __result, _Tp __value, _Compare __comp, _Distance*)
 {
-    *result = *first;
-    __adjust_heap(first, 0, long(last - first), value, comp);
+    *__result = *__first;
+    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __value, __comp);
+}
+template void __fastcall __pop_heap(CTestQuest*, CTestQuest*, CTestQuest*, CTestQuest, CTestQuestNameCompare, int*);
 }

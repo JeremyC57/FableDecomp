@@ -1,0 +1,10 @@
+??$find_if@PAU?$pair@KM@std@@VCIsStateSwapping@@@std@@YAPAU?$pair@KM@0@PAU10@0VCIsStateSwapping@@@Z
+??0CIsStateSwapping@@QAE@K@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??A?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAEAAU?$pair@KM@1@I@Z
+?begin@?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAEPAU?$pair@KM@2@XZ
+?empty@?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QBE_NXZ
+?end@?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QAEPAU?$pair@KM@2@XZ
+?size@?$vector@U?$pair@KM@std@@V?$allocator@U?$pair@KM@std@@@2@@std@@QBEIXZ

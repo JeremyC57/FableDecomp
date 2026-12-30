@@ -1,0 +1,2 @@
+OUTSIDE	0x004D76B8 new self (pickany) v 0x004DB4D7 (pickany): ??1?$CCountedPointer@VCLinearSpline@NBBBMaths@@@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x004DB4D7's own copy at HEAD: pre-existing, listed; unreferenced]
+OUTSIDE	0x004D76B8 new self (pickany) v 0x007F3FB0 (pickany): ??1?$CCountedPointer@VCLinearSpline@NBBBMaths@@@@QAE@XZ [comdat_cmp DIFFERENT from the home; IDENTICAL to 0x007F3FB0's own copy at HEAD: pre-existing, listed; unreferenced]

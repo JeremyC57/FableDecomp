@@ -94,7 +94,12 @@ struct __false_type { };
 struct __false_type { __false_type() { } };
 #endif
 #endif // Host libstdc++ already supplies these two empty dispatch tags.
+#ifdef FABLE_RETAIL_STLP_INPUT_TAG_CTOR
+// Opt-in (row 0x0066124B): the empty constructor that the other tags have. Fable.exe passes the address of a tag that it does not fill.
+struct input_iterator_tag { input_iterator_tag() { } };
+#else
 struct input_iterator_tag { };
+#endif
 struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
 struct bidirectional_iterator_tag : public forward_iterator_tag { };
 struct random_access_iterator_tag : public bidirectional_iterator_tag { random_access_iterator_tag() { } };
@@ -3129,6 +3134,11 @@ FABLE_STLP_NOINLINE _BidirectionalIter FABLE_STLP_FASTCALL __copy_backward(_Rand
 // NF82 opt-in (row 0x005E1A40, the /O2 CCharString sort TU): the same STLport copy_backward, kept out of line as the __fastcall COMDAT that
 // TU's __linear_insert calls (0x005E0FE0: first / last in ecx / edx, result pushed).
 template<class _BI1,class _BI2> __declspec(noinline) _BI2 __fastcall copy_backward(_BI1 first,_BI1 last,_BI2 result) {
+    return __copy_backward(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
+}
+#elif defined(FABLE_RETAIL_STLP_SORT_COPY_BACKWARD_FORCEINLINE)
+// Opt-in, inline budget (row 0x00594946): Fable.exe expands copy_backward in __linear_insert and calls __copy_backward (0x005930C4); a plain inline is called in a size unit.
+template<class _BI1,class _BI2> FABLE_FORCEINLINE _BI2 copy_backward(_BI1 first,_BI1 last,_BI2 result) {
     return __copy_backward(first,last,result,random_access_iterator_tag(),(ptrdiff_t*)0);
 }
 #else

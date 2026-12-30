@@ -1,0 +1,9 @@
+# leaf ??0CJoystickPositionTracker@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAVC2DVector@@PAV1@V?$allocator@PAVC2DVector@@@std@@@std@@QAE@ABV?$allocator@PAVC2DVector@@@1@PAPAVC2DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAVC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator_base@VC2DVector@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV?$allocator@VC2DVector@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$deque@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV?$allocator@VC2DVector@@@1@@Z

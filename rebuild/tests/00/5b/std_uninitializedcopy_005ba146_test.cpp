@@ -1,38 +1,33 @@
-#include <cstdio>
-#include <new>
-struct __false_type { __false_type() { } };
-struct SValue04 { unsigned long m_value; SValue04() : m_value(0) { } };
-typedef SValue04 TElem;
-static void Fill(TElem& e, int i)
+// Behaviour test of 0x005BA146, run on the object of the row: the parts go over one by one, the end comes back
+#define ROW "005ba146"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    e.m_value = 0x1000u * i + 7;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static bool Check(const TElem& e, int i)
-{
-    return e.m_value == 0x1000u * i + 7;
-}
-static TElem* UninitCopy(const TElem* first, const TElem* last, TElem* result, const __false_type&)
-{
-    TElem* cur = result;
-    for (; first != last; ++first, ++cur)
-        new ((void*)cur) TElem(*first);
-    return cur;
-}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+enum EClothingSuitPart { };
+namespace std { struct __false_type; }
+namespace std { template <class A0, class A1> EClothingSuitPart * __fastcall __uninitialized_copy(EClothingSuitPart * a0, EClothingSuitPart * a1, EClothingSuitPart * a2, std::__false_type const & a3); }
 int main()
 {
-    static double srcStorage[4 * sizeof(TElem) / sizeof(double) + 2];
-    static double dstStorage[4 * sizeof(TElem) / sizeof(double) + 2];
-    TElem* src = (TElem*)srcStorage;
-    TElem* dst = (TElem*)dstStorage;
-    int i;
-    for (i = 0; i < 3; ++i) { new ((void*)(src + i)) TElem(); Fill(src[i], i + 1); }
-    __false_type tag;
-    TElem* end = UninitCopy(src, src + 3, dst, tag);
-    bool ok = end == dst + 3;
-    for (i = 0; i < 3; ++i) if (!Check(dst[i], i + 1)) ok = false;
-    if (UninitCopy(src, src, dst + 3, tag) != dst + 3) ok = false;
-    
-    if (!ok) { std::printf("005ba146_TEST FAIL\n"); return 1; }
-    std::printf("005ba146_TEST PASS\n");
+    const std::__false_type& tag = *(std::__false_type*)0; long from[3] = { 5, 6, 7 }, to[3] = { 0, 0, 0 };
+#define COPY(a, b, c) (void*)std::__uninitialized_copy<EClothingSuitPart*, EClothingSuitPart*>((EClothingSuitPart*)(a), (EClothingSuitPart*)(b), (EClothingSuitPart*)(c), tag)
+    CHECK(COPY(from, from, to) == to && to[0] == 0); CHECK(COPY(from, from + 2, to) == to + 2 && to[0] == 5 && to[1] == 6 && to[2] == 0);
+    if (g_bad) { printf("005ba146 FAIL\n"); return 1; }
+    printf("005ba146_TEST PASS\n");
     return 0;
 }

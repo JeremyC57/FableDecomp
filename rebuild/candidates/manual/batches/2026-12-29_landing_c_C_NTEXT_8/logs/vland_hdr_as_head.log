@@ -1,0 +1,170 @@
+addr       parity           behav  name
+00434ad0   MATCH            PASS   PrepareForLoad
+00439ab0   RELOCATION_MATCH PASS   GetButtonAlpha
+0045f7a9   RELOCATION_MATCH PASS   Alloc
+0049d550   RELOCATION_MATCH PASS   ConvertWorldToStaticMapPath
+0049dec0   RELOCATION_MATCH PASS   ConvertWorldToISMThingyPath
+004add30   RELOCATION_MATCH PASS   checked_delete<CGameTimeManager>
+005066e0   RELOCATION_MATCH PASS   CWorldMap
+0052b5e0   RELOCATION_MATCH PASS   CEntityScriptInfo *,int>
+005486d0   MATCH            PASS   GetRefreshRate
+0055bf10   RELOCATION_MATCH PASS   UpdateHovering
+0056eccb   RELOCATION_MATCH PASS   ProcessInventoryInputDown
+0058301a   RELOCATION_MATCH PASS   CreateEditBoxActions
+00594946   RELOCATION_MATCH PASS   __linear_insert<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>
+005b6881   RELOCATION_MATCH PASS   ConstructTitleString
+005ec5c0   RELOCATION_MATCH PASS   ClearBox
+005fa461   WARN STANDIN_LEAF ??_GCTCInventoryAbilities@@UAEPAXI@Z (catalog CTCInventoryAbilities::`scalar_deleting_destructor'; names another function)
+005fa461   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00624880   RELOCATION_MATCH PASS   __make_heap<CTestQuest *,CTestQuestNameCompare,CTestQuest,int>
+00628610   WARN STANDIN_LEAF ??_GCTCQuickAccessMenu@@UAEPAXI@Z (catalog CTCQuickAccessMenu::`scalar_deleting_destructor'; names another function)
+00628610   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00643e2e   MATCH            PASS   SetAsActive
+0065d7d6   RELOCATION_MATCH PASS   CIntelligentPointer
+008f8cc0   RELOCATION_MATCH PASS   Listen
+00a0e0a0   RELOCATION_MATCH PASS   CJoystickPositionTracker
+00d34fd0   RELOCATION_MATCH PASS   __copy_ptrs
+0051d1e0   WARN STANDIN_LEAF ??_GCWorldMap@@UAEPAXI@Z (catalog CWorldMap::`scalar_deleting_destructor'; names another function)
+0051d1e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 24
+  00434ad0 MATCH CDisplayEngine::?PrepareForLoad@CDisplayEngine@@QAEXXZ
+  00439ab0 RELOCATION_MATCH CPlayerGui::?GetButtonAlpha@CPlayerGui@@QBEMJ_N00@Z
+  0045f7a9 RELOCATION_MATCH CSpecialAbilitiesMultiStrikeDef::?Alloc@CSpecialAbilitiesMultiStrikeDef@@SIPAVCDefClassBase@@XZ
+  0049d550 RELOCATION_MATCH CWorld::?ConvertWorldToStaticMapPath@CWorld@@QBE?AVCWideString@@ABV2@_N1@Z
+  0049dec0 RELOCATION_MATCH CWorld::?ConvertWorldToISMThingyPath@CWorld@@QBE?AVCWideString@@ABV2@@Z
+  004add30 RELOCATION_MATCH boost::??$checked_delete@VCGameTimeManager@@@boost@@YIXPAVCGameTimeManager@@@Z
+  005066e0 RELOCATION_MATCH CWorldMap::??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z
+  0052b5e0 RELOCATION_MATCH std::??$__copy@PBVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@H@std@@YIPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PBV123@0PAV123@ABUrandom_access_iterator_tag@0@PAH@Z
+  005486d0 MATCH CUserProfileManager::?GetRefreshRate@CUserProfileManager@@QBEKXZ
+  0055bf10 RELOCATION_MATCH NUISystem::CHoverable::?UpdateHovering@CHoverable@NUISystem@@MAEXXZ
+  0056eccb RELOCATION_MATCH CTCInventoryExperience::?ProcessInventoryInputDown@CTCInventoryExperience@@UAEXXZ
+  0058301a RELOCATION_MATCH CTCInventory::?CreateEditBoxActions@CTCInventory@@QAEXPAVCComponent@NUISystem@@ABVCCharString@@1ABVCWideString@@_N2@Z
+  00594946 RELOCATION_MATCH std::??$__linear_insert@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0U10@VCContextSensitivePriorityCompare@@@Z
+  005b6881 RELOCATION_MATCH CTCInventoryClothing::?ConstructTitleString@CTCInventoryClothing@@QAEXAAVCWideString@@@Z
+  005ec5c0 RELOCATION_MATCH CTCTavernGame::?ClearBox@CTCTavernGame@@IAEXXZ
+  005fa461 RELOCATION_MATCH CTCInventoryAbilities::??_GCTCInventoryAbilities@@UAEPAXI@Z
+  00624880 RELOCATION_MATCH std::??$__make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@V1@H@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@0PAH@Z
+  00628610 RELOCATION_MATCH CTCQuickAccessMenu::??_GCTCQuickAccessMenu@@UAEPAXI@Z
+  00643e2e MATCH NPlayerGui::CDrawMiniMap::?SetAsActive@CDrawMiniMap@NPlayerGui@@QAEX_N@Z
+  0065d7d6 RELOCATION_MATCH CIntelligentPointer<CThingBuilding>::??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z
+  008f8cc0 RELOCATION_MATCH LHNetworkLib::LSocket::?Listen@LSocket@LHNetworkLib@@QAE_NAAULAddress@2@@Z
+  00a0e0a0 RELOCATION_MATCH CJoystickPositionTracker::??0CJoystickPositionTracker@@QAE@XZ
+  00d34fd0 RELOCATION_MATCH _global::??$__copy_ptrs@PBVCFireHeartPatternDef@@PAV1@@std@@YIPAVCFireHeartPatternDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  0051d1e0 RELOCATION_MATCH CWorldMap::??_GCWorldMap@@UAEPAXI@Z
+addr       parity           behav  name
+00438230   WARN RELOC_NAME: ??_9@$BA@AE -> 0043e420 labelled 'NPlayerGui::CDrawBase::vcall{0}'
+00438230   RELOCATION_MATCH PASS   ClearGui
+0044c030   WARN STANDIN_LEAF ??_GCPlayerManager@@UAEPAXI@Z (catalog CPlayerManager::`scalar_deleting_destructor'; names another function)
+0044c030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00476dc3   RELOCATION_MATCH PASS   Transfer
+0049d6b0   RELOCATION_MATCH PASS   ConvertWorldToISMThingyPath
+0049ffd0   RELOCATION_MATCH PASS   SetKickPos
+004dcedd   RELOCATION_MATCH PASS   ~CTCLightningOrb
+0050f380   RELOCATION_MATCH PASS   CIntelligentPointer
+00548570   MATCH            PASS   IsVibrationEnabled
+00557940   MATCH            PASS   IsUndefined
+0056e5ca   MATCH            PASS   IncrementStatIndicator
+00581a14   RELOCATION_MATCH PASS   SetQuickAccessAssign
+00593e10   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>
+00594c77   WARN RELOC_NAME: ??$sort_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z -> 00594b8d labelled '_Sort_heap<std::_Sort_heap<std::pair<long,CDefPointer<CContextSensitiveItemDef_const_>_>*,CContextSensitivePriorityCompare>'
+00594c77   RELOCATION_MATCH PASS   __partial_sort<CPriorityDefPair*, CPriorityDefPair, CContextSensitivePriorityCompare>
+005bec40   RELOCATION_MATCH PASS   CItem
+005eda30   WARN STANDIN_LEAF ??_GCTCTavernGame@@UAEPAXI@Z (catalog CTCTavernGame::`scalar_deleting_destructor'; names another function)
+005eda30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00623f80   RELOCATION_MATCH PASS   __push_heap<CTestQuest *,int,CTestQuest,CTestQuestNameCompare>
+00624fc0   RELOCATION_MATCH PASS   sort_heap<CTestQuest *,CTestQuestNameCompare>
+006359c0   RELOCATION_MATCH PASS   InitModeYesNoQuestion
+0064401c   WARN RELOC_NAME: ?IsPerformingRegionLoad@CWorld@@QBE_NXZ -> 0048db13 labelled 'CWorld::Query_48db13'
+0064401c   RELOCATION_MATCH PASS   Update
+00730360   RELOCATION_MATCH PASS   CIntelligentPointer
+00932990   WARN RELOC_NAME: ??$?8VCThingPlayerCreature@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z -> 00933250 labelled '_global::operator==<CThingPlayerCreature>'
+00932990   WARN RELOC_NAME: ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ -> 00661600 labelled 'CTCPerceiveThing::CanSeeOrSmellPerceivedThing'
+00932990   RELOCATION_MATCH PASS   IsRunnable
+00a0e310   RELOCATION_MATCH PASS   _M_initialize_map
+0043e420   WARN STANDIN_LEAF ??_9@$BA@AE (catalog NPlayerGui::CDrawBase::vcall{0}; names another function)
+0043e420   MATCH            PASS   vcall{0}
+
+WINS: 23
+  00438230 RELOCATION_MATCH CPlayerGui::?ClearGui@CPlayerGui@@QAEXXZ
+  0044c030 RELOCATION_MATCH CPlayerManager::??_GCPlayerManager@@UAEPAXI@Z
+  00476dc3 RELOCATION_MATCH CEnvironmentThemeDaySetDef::?Transfer@CEnvironmentThemeDaySetDef@@UAEXAAVCPersistContext@@@Z
+  0049d6b0 RELOCATION_MATCH CWorld::?ConvertWorldToISMThingyPath@CWorld@@QBE?AVCWideString@@ABV2@_N1@Z
+  0049ffd0 RELOCATION_MATCH CWorld::?SetKickPos@CWorld@@QAEXXZ
+  004dcedd RELOCATION_MATCH CTCLightningOrb::??1CTCLightningOrb@@UAE@XZ
+  0050f380 RELOCATION_MATCH CIntelligentPointer<CThingBuilding>::??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z
+  00548570 MATCH CUserProfileManager::?IsVibrationEnabled@CUserProfileManager@@QBE_NXZ
+  00557940 MATCH NUISystem::CKeyRedefiner::?IsUndefined@CKeyRedefiner@NUISystem@@QBE_NXZ
+  0056e5ca MATCH CTCInventoryExperience::?IncrementStatIndicator@CTCInventoryExperience@@QAEXXZ
+  00581a14 RELOCATION_MATCH CTCInventory::?SetQuickAccessAssign@CTCInventory@@QAEX_N@Z
+  00593e10 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z
+  00594c77 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@000VCContextSensitivePriorityCompare@@@Z
+  005bec40 RELOCATION_MATCH NInventory::CItem::??0CItem@NInventory@@QAE@JJPBVCPerItemData@1@J@Z
+  005eda30 RELOCATION_MATCH CTCTavernGame::??_GCTCTavernGame@@UAEPAXI@Z
+  00623f80 RELOCATION_MATCH std::??$__push_heap@PAVCTestQuest@@HV1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@HHV1@VCTestQuestNameCompare@@@Z
+  00624fc0 RELOCATION_MATCH std::??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+  006359c0 RELOCATION_MATCH CPlayer::?InitModeYesNoQuestion@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0064401c RELOCATION_MATCH NPlayerGui::CDrawMiniMap::?Update@CDrawMiniMap@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00730360 RELOCATION_MATCH CIntelligentPointer<CThingBuilding>::??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@XZ
+  00932990 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?IsRunnable@CAIStateGroup_MinionGuardReactToCriminal@@UAE_NXZ
+  00a0e310 RELOCATION_MATCH std::_Deque_base<C2DVector,std::allocator<C2DVector>>::?_M_initialize_map@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXI@Z
+  0043e420 MATCH NPlayerGui::CDrawBase::??_9@$BA@AE
+addr       parity           behav  name
+00438460   WARN RELOC_NAME: ??_9@$B3AE -> 0043e430 labelled 'CThingFilter_IsValid::operator()'
+00438460   RELOCATION_MATCH PASS   PrepareForLoad
+0045c5ab   RELOCATION_MATCH PASS   Alloc
+004940ac   RELOCATION_MATCH PASS   erase
+0049ddd0   RELOCATION_MATCH PASS   ConvertWorldToStaticMapPath
+004ac2c0   WARN RELOC_NAME: ??$?RVCThing@@@CThingCompare_Nearest@@QBEPAVCThing@@PAV1@0@Z -> 004a8d80 labelled 'CThingCompare_Nearest::operator()<CThing>'
+004ac2c0   RELOCATION_MATCH PASS   logical_or<bool>,CThingFilter_HasTC,CThingFilter_HasTC>,CThingFilter_In2DRange>,CThingCompare_Nearest,CThing>
+004edcc2   RELOCATION_MATCH PASS   __copy_backward_ptrs<CPrizeScoreDef *,CPrizeScoreDef *>
+0051cdf0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0051cdf0   WARN RELOC_NAME: ??_ECWorldMap@@UAEPAXI@Z -> 0051d1e0 labelled 'CWorldMap::`scalar_deleting_destructor''
+0051cdf0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+005486b0   MATCH            PASS   GetResolution
+0055bb40   RELOCATION_MATCH PASS   GIsAnyAlreadyHovered
+0056ec8c   RELOCATION_MATCH PASS   ProcessInventoryInputUp
+00581d2a   RELOCATION_MATCH PASS   GetContextSensitiveFadeAlpha
+00594706   RELOCATION_MATCH PASS   __make_heap<CPriorityDefPair*, CContextSensitivePriorityCompare, CPriorityDefPair, int>
+00594fdb   RELOCATION_MATCH PASS   GenerateAboutMessage
+005d92d0   MATCH            PASS   GetEngineGraphic
+005edeeb   MATCH            PASS   GetAbilityStatType
+00624800   RELOCATION_MATCH PASS   __pop_heap<CTestQuest *,CTestQuest,CTestQuestNameCompare,int>
+00625a20   RELOCATION_MATCH PASS   ~CTCQuickAccessMenu
+00636e50   RELOCATION_MATCH PASS   InitModes
+0065ce9b   RELOCATION_MATCH PASS   OnSerialise
+0083c690   RELOCATION_MATCH PASS   SwitchTriggerPlayerOnlyMultipleTimesInArea
+00933310   RELOCATION_MATCH PASS   IsRunnable
+00b424d0   RELOCATION_MATCH PASS   FrameStart
+004936ec   RELOCATION_MATCH PASS   operator=
+
+WINS: 23
+  00438460 RELOCATION_MATCH CPlayerGui::?PrepareForLoad@CPlayerGui@@QAEXXZ
+  0045c5ab RELOCATION_MATCH CSoundThemeDef::?Alloc@CSoundThemeDef@@SIPAVCDefClassBase@@XZ
+  004940ac RELOCATION_MATCH std::vector::?erase@?$vector@VCEmbeddedHighlight@CSubtitleRenderer@@V?$allocator@VCEmbeddedHighlight@CSubtitleRenderer@@@std@@@std@@QAEPAVCEmbeddedHighlight@CSubtitleRenderer@@PAV34@0@Z
+  0049ddd0 RELOCATION_MATCH CWorld::?ConvertWorldToStaticMapPath@CWorld@@QBE?AVCWideString@@ABV2@@Z
+  004ac2c0 RELOCATION_MATCH CThingSearchTools::??$GetPBestThing@V?$CFilter_Bind2@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingFilter_In2DRange@@@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@V?$binary_compose@U?$logical_or@_N@std@@VCThingFilter_HasTC@@V3@@std@@VCThingFilter_In2DRange@@@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z
+  004edcc2 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScoreDef@@PAV1@00ABU__false_type@0@@Z
+  0051cdf0 RELOCATION_MATCH CWorldMap::??_ECWorldMap@@W3AEPAXI@Z
+  005486b0 MATCH CUserProfileManager::?GetResolution@CUserProfileManager@@QBEKXZ
+  0055bb40 RELOCATION_MATCH NUISystem::CHoverable::?GIsAnyAlreadyHovered@CHoverable@NUISystem@@KI_NAAVC2DBoxI@@PAVCComponent@2@@Z
+  0056ec8c RELOCATION_MATCH CTCInventoryExperience::?ProcessInventoryInputUp@CTCInventoryExperience@@UAEXXZ
+  00581d2a RELOCATION_MATCH CTCInventory::?GetContextSensitiveFadeAlpha@CTCInventory@@QBEMJ@Z
+  00594706 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@U12@H@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@0PAH@Z
+  00594fdb RELOCATION_MATCH NUISystem::CFrontEndManager::?GenerateAboutMessage@CFrontEndManager@NUISystem@@IBE?AVCWideString@@XZ
+  005d92d0 MATCH CTCInventoryItem::?GetEngineGraphic@CTCInventoryItem@@QBEABVCEngineGraphic@@XZ
+  005edeeb MATCH CTCInventoryAbilities::?GetAbilityStatType@CTCInventoryAbilities@@QBE?AW4EHeroExperienceStatCategory@@W4EHeroAbility@@@Z
+  00624800 RELOCATION_MATCH std::??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z
+  00625a20 RELOCATION_MATCH CTCQuickAccessMenu::??1CTCQuickAccessMenu@@UAE@XZ
+  00636e50 RELOCATION_MATCH CPlayer::?InitModes@CPlayer@@AAEXXZ
+  0065ce9b RELOCATION_MATCH CTCVillage::?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z
+  0083c690 RELOCATION_MATCH CThingSwitch::?SwitchTriggerPlayerOnlyMultipleTimesInArea@CThingSwitch@@IAEXXZ
+  00933310 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ
+  00b424d0 RELOCATION_MATCH CEngineWorldMap::?FrameStart@CEngineWorldMap@@UAEXABVCEngineComponentParams@@@Z
+  004936ec RELOCATION_MATCH CSubtitleRenderer::CEmbeddedHighlight::??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z

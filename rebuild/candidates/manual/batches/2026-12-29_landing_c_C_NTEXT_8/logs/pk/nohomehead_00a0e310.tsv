@@ -1,0 +1,8 @@
+??$max@I@std@@YAABIABI0@Z
+?_M_create_nodes@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAPAVC2DVector@@0@Z
+?_M_set_node@?$_Deque_iterator@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
+?_S_buffer_size@?$_Deque_iterator@VC2DVector@@@std@@SAIXZ
+?__deque_buf_size@std@@YAII@Z
+?allocate@?$allocator@PAVC2DVector@@@std@@QAEPAPAVC2DVector@@I@Z
+?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@I@Z
+?buffer_size@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@SAIXZ

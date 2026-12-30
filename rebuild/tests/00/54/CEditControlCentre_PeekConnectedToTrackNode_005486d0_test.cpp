@@ -1,40 +1,30 @@
-#include <cstdio>
-
-class CThingTrackNode;
-class CEditControlCentre { public:
-    char pad0[0xc];
-    char m_flag;
-    char pad1[0x108 - 0xd];
-    CThingTrackNode* m_connectedNode;
-};
-
-CThingTrackNode* __fastcall CEditControlCentre_PeekConnectedToTrackNode(const CEditControlCentre* self)
+// Behaviour test of 0x005486D0, run on the object of the row: the value of the new profile while new values are in use, else the present one
+#define ROW "005486d0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (self->m_flag)
-        return self->m_connectedNode;
-    return *(CThingTrackNode* const*)((const char*)self + 0x4c);
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CUserProfileManager;
+class CUserProfileManager { public: unsigned long GetRefreshRate() const;  friend int __cdecl ::main(); };
 int main()
 {
-    char buf[0x200];
-    for (int i = 0; i < 0x200; ++i) buf[i] = 0;
-    CEditControlCentre* obj = (CEditControlCentre*)buf;
-    CThingTrackNode* connNode = (CThingTrackNode*)0x11112222;
-    CThingTrackNode* node4c = (CThingTrackNode*)0x33334444;
-    obj->m_connectedNode = connNode;
-    *(CThingTrackNode**)(buf + 0x4c) = node4c;
-
-    obj->m_flag = 1;
-    if (CEditControlCentre_PeekConnectedToTrackNode(obj) != connNode) {
-        std::printf("FAIL flag-set\n");
-        return 1;
-    }
-    obj->m_flag = 0;
-    if (CEditControlCentre_PeekConnectedToTrackNode(obj) != node4c) {
-        std::printf("FAIL flag-clear\n");
-        return 1;
-    }
-    std::printf("CEditControlCentre_005486d0_TEST PASS\n");
+    static long m[0x140 / 4]; char* b = (char*)m; const CUserProfileManager* p = (CUserProfileManager*)m; W(m, 76) = 0x12345; W(m, 264) = 0x54321; CHECK(p->GetRefreshRate() == 0x12345); b[0x0c] = 1; CHECK(p->GetRefreshRate() == 0x54321);
+    if (g_bad) { printf("005486d0 FAIL\n"); return 1; }
+    printf("CEditControlCentre_005486d0_TEST PASS\n");
     return 0;
 }

@@ -14,9 +14,15 @@ public:
     CSystemRegistry(const CWideString& key, long root);     // 0x0099CF10
     ~CSystemRegistry();                                     // 0x0099CF70
     void WriteBOOL(const CWideString& value_name, int value) const;   // 0x0099D100
+#ifdef FABLE_RETAIL_CSYSTEMREGISTRY_GETSTRING_DECL
+    // Opt-in (row 0x00594FDB): ?GetString@CSystemRegistry@@QBE?AVCWideString@@ABV2@0@Z and the two key names, in all three PDBs. Declarations only.
+    CWideString GetString(const CWideString& value_name, const CWideString& default_value) const;   // 0x0099D000
+    static const CWideString PID_KEY_NAME;
+    static const CWideString GAME_LOCAL_MACHINE_REG_KEY;
+#endif
 protected:
     HKEY hRoot;                                             // +0x00
     HKEY hKey;                                              // +0x04
 };
-FABLE_STATIC_ASSERT(sizeof(CSystemRegistry) == 8);
+FABLE_STATIC_ASSERT_AT(21, sizeof(CSystemRegistry) == 8);
 #endif

@@ -1,58 +1,40 @@
-// behaviour test for 0x004940AC vector<CSubtitleRenderer::CEmbeddedHighlight >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through its destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // stands for CSubtitleRenderer::CEmbeddedHighlight (non-trivial assignment and destructor)
-public:
-    explicit Elem(int v) : Id(v) { }
-    ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
+// Behaviour test of 0x004940AC, run on the object of the row: the elements behind the range move down, the ones that are left over are destroyed, the place comes back
+#define ROW "004940ac"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CSubtitleRenderer;
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+class CWideString;
+class CSubtitleRenderer { public: class CEmbeddedHighlight;  friend int __cdecl ::main(); };
+namespace std { template<> class vector<CSubtitleRenderer::CEmbeddedHighlight, std::allocator<CSubtitleRenderer::CEmbeddedHighlight> > { public: CSubtitleRenderer::CEmbeddedHighlight * erase(CSubtitleRenderer::CEmbeddedHighlight * a0, CSubtitleRenderer::CEmbeddedHighlight * a1);  friend int __cdecl ::main(); }; }
+class CWideString { public: ~CWideString(); public: CWideString const & operator=(CWideString const & a0);  friend int __cdecl ::main(); };
+CWideString::~CWideString() { Did('~', (long)this); }
+CWideString const & CWideString::operator=(CWideString const & a0) { Did('=', (long)this, (long)&a0); *(long*)this = *(const long*)&a0; return *this; }
+void __cdecl operator delete(void * a0) { }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("004940ac_TEST FAIL %d\n", fails); return 1; }
-    std::printf("004940ac_TEST PASS\n");
+    typedef CSubtitleRenderer::CEmbeddedHighlight E; long e[5][5]; int i, k; for (i = 0; i < 5; ++i) for (k = 0; k < 5; ++k) e[i][k] = k < 4 ? 10 * i + k : 0x55555500 | (i & 1); long v[3] = { (long)e, (long)(e + 5), 0x77 }; std::vector<E>* p = (std::vector<E>*)v;
+    CHECK((void*)p->erase((E*)(e + 1), (E*)(e + 3)) == e + 1); WAS '=', (long)e[1], (long)e[3]); WAS '=', (long)e[2], (long)e[4]); WAS '~', (long)e[3]); WAS '~', (long)e[4]); END; CHECK(v[0] == (long)e && v[1] == (long)(e + 3) && v[2] == 0x77);
+    for (k = 0; k < 4; ++k) CHECK(e[1][k] == 30 + k && e[2][k] == 40 + k && e[0][k] == k); CHECK((e[1][4] & 1) == 1 && (e[2][4] & 1) == 0); CHECK((void*)p->erase((E*)(e + 3), (E*)(e + 3)) == e + 3); END; CHECK(v[1] == (long)(e + 3));
+    if (g_bad) { printf("004940ac FAIL\n"); return 1; }
+    printf("004940ac_TEST PASS\n");
     return 0;
 }

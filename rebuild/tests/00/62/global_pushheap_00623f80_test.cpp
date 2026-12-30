@@ -1,86 +1,46 @@
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
-// Test model: CTestQuest with CCharString members reduced to C strings; the comparator orders by QuestName
-// (CTestQuestNameCompare 0x006238A0 compares the quest names).
-class CCharString { public: const char* Text; };
-class CTestQuest {
-public:
-    CCharString QuestName;
-    CCharString HSPName;
-    long        ColourIndex;
-    CCharString DisplayName;
-    CCharString IniFile;
-    CCharString OutiFile;
-    CCharString QuestCardDefName;
-};
-class CTestQuestNameCompare { public:
-    bool operator()(const CTestQuest& a, const CTestQuest& b) const { return std::strcmp(a.QuestName.Text, b.QuestName.Text) < 0; }
-};
-static CTestQuest Q(const char* name, long colour)
+// Behaviour test of 0x00623F80, run on the object of the row: the hole moves up past every smaller parent, not above the top, and takes the value
+#define ROW "00623f80"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    CTestQuest q;
-    q.QuestName.Text = name; q.HSPName.Text = name; q.ColourIndex = colour; q.DisplayName.Text = name;
-    q.IniFile.Text = name; q.OutiFile.Text = name; q.QuestCardDefName.Text = name;
-    return q;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-static bool Sorted(const CTestQuest* q, int n)
-{
-    for (int i = 1; i < n; ++i)
-        if (std::strcmp(q[i - 1].QuestName.Text, q[i].QuestName.Text) > 0) return false;
-    for (int j = 0; j < n; ++j)
-        if (q[j].HSPName.Text != q[j].QuestName.Text || q[j].QuestCardDefName.Text != q[j].QuestName.Text) return false;
-    return true;
-}
-
-static void __fastcall __push_heap(CTestQuest* first, int holeIndex, int topIndex, CTestQuest val, CTestQuestNameCompare comp)
-{
-    int parent = (holeIndex - 1) / 2;
-    while (holeIndex > topIndex && comp(*(first + parent), val)) {
-        *(first + holeIndex) = *(first + parent);
-        holeIndex = parent;
-        parent = (holeIndex - 1) / 2;
-    }
-    *(first + holeIndex) = val;
-}
-static void __fastcall __adjust_heap(CTestQuest* first, int holeIndex, int len, CTestQuest val, CTestQuestNameCompare comp)
-{
-    int topIndex = holeIndex;
-    int secondChild = 2 * holeIndex + 2;
-    while (secondChild < len) {
-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
-            secondChild--;
-        *(first + holeIndex) = *(first + secondChild);
-        holeIndex = secondChild;
-        secondChild = 2 * (secondChild + 1);
-    }
-    if (secondChild == len) {
-        *(first + holeIndex) = *(first + (secondChild - 1));
-        holeIndex = secondChild - 1;
-    }
-    __push_heap(first, holeIndex, topIndex, val, comp);
-}
-static bool IsHeap(const CTestQuest* q, int n)
-{
-    CTestQuestNameCompare c;
-    for (int i = 1; i < n; ++i)
-        if (c(q[(i - 1) / 2], q[i])) return false;
-    return true;
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+class CTestQuest;
+class CTestQuestNameCompare;
+class CCharString;
+class CCharString { public: ~CCharString(); public: CCharString const & operator=(CCharString const & a0);  public: long Id; CCharString() { ++g_live; } CCharString(const CCharString& other) : Id(other.Id) { ++g_live; } friend int __cdecl ::main(); };
+class CTestQuest {  public: CCharString QuestName; CCharString HSPName; long ColourIndex; CCharString DisplayName; CCharString IniFile; CCharString OutiFile; CCharString QuestCardDefName; CTestQuest(long id = 0) { for (int i = 0; i < 7; ++i) ((long*)this)[i] = id * 10 + i; } long Id() const { return QuestName.Id / 10; } bool Whole() const { for (int i = 1; i < 7; ++i) if (((const long*)this)[i] != QuestName.Id + i) return false; return true; } friend int __cdecl ::main(); };
+class CTestQuestNameCompare { public: bool operator()(CTestQuest const & a0, CTestQuest const & a1) const;  friend int __cdecl ::main(); };
+namespace std { template <class A0, class A1, class A2, class A3> void __fastcall __push_heap(CTestQuest * a0, int a1, int a2, CTestQuest a3, CTestQuestNameCompare a4); }
+CCharString::~CCharString() { --g_live; }
+CCharString const & CCharString::operator=(CCharString const & a0) { Id = a0.Id; return *this; }
+bool CTestQuestNameCompare::operator()(CTestQuest const & a0, CTestQuest const & a1) const { return a0.QuestName.Id < a1.QuestName.Id; }
 int main()
 {
-    CTestQuest q[10];
-    const char* names[10] = { "a","b","c","d","e","f","g","h","i","j" };
-    CTestQuestNameCompare cmp;
-    for (int k = 0; k < 10; ++k) {
-        q[k] = Q(names[k], k);
-        __push_heap(q, k, 0, q[k], cmp);
-        if (!IsHeap(q, k + 1)) { std::printf("00623f80_TEST FAIL\n"); return 1; }
+    { static CTestQuestNameCompare cmp;
+    CTestQuest v[7]; static const long id[7] = { 90, 70, 80, 30, 40, 50, 0 }; int i;
+#define SET for (i = 0; i < 7; ++i) v[i] = CTestQuest(id[i])
+#define PUSH std::__push_heap<CTestQuest*, int, CTestQuest, CTestQuestNameCompare>
+    SET; PUSH(v, 6, 0, CTestQuest(99), cmp); CHECK(v[0].Id() == 99 && v[2].Id() == 90 && v[6].Id() == 80 && v[1].Id() == 70 && v[5].Id() == 50); for (i = 0; i < 7; ++i) CHECK(v[i].Whole());
+    SET; PUSH(v, 6, 2, CTestQuest(99), cmp); CHECK(v[0].Id() == 90 && v[2].Id() == 99 && v[6].Id() == 80); SET; PUSH(v, 6, 0, CTestQuest(80), cmp); CHECK(v[2].Id() == 80 && v[6].Id() == 80 && v[6].Whole());
+    SET; PUSH(v, 5, 0, CTestQuest(85), cmp); CHECK(v[0].Id() == 90 && v[2].Id() == 85 && v[5].Id() == 80 && v[6].Id() == 0); SET; PUSH(v, 0, 0, CTestQuest(5), cmp); CHECK(v[0].Id() == 5 && v[1].Id() == 70); CHECK(g_live == 42);
     }
-    if (std::strcmp(q[0].QuestName.Text, "j") != 0 || q[0].ColourIndex != 9) { std::printf("00623f80_TEST FAIL\n"); return 1; }
-    std::printf("00623f80_TEST PASS\n");
+    CHECK(g_live == 0);
+    if (g_bad) { printf("00623f80 FAIL\n"); return 1; }
+    printf("00623f80_TEST PASS\n");
     return 0;
 }

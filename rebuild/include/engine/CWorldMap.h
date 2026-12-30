@@ -267,6 +267,10 @@ protected:
     public:
         bool Set;
         C3DVector Pos;
+#ifdef FABLE_RETAIL_CWORLDMAP_PLAYERPOSITION_CTOR
+        // Opt-in (row 0x005066E0; with _PLAYERPOSITION_PASS27): ??0CPlayerPositionInfo@CWorldMap@@QAE@XZ, in FableWin.pdb and Ego_d.pdb. The row expands it.
+        CPlayerPositionInfo() : Set(false) { }
+#endif
     };
 #pragma pack(pop)
 #else

@@ -1,21 +1,15 @@
-// CPlayerGui::ForceOpen  @ 0x00434ad0  (__fastcall, this=ecx, no stack args)
-// Leaf: ?CPlayerGui_ForceOpen@@YIXPAVCPlayerGui@@@Z
-class CPlayerGui { public:
-    char pad_c8[0xc8];
-    unsigned char b_c8;   // +0xc8
-    unsigned char b_c9;   // +0xc9
-    char pad_ca[0xd8-0xc9-1];
-    unsigned char b_d8;   // +0xd8
-    char pad_d9[0xf0-0xd8-1];
-    unsigned int  d_f0;   // +0xf0
-    unsigned int  d_f4;   // +0xf4
-};
+// CDisplayEngine::PrepareForLoad() -- before a game is loaded: the screen fade-out counts as closing and no longer as opening, it is not locked, and the fade times are cleared
+// Leaf: ?PrepareForLoad@CDisplayEngine@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00434AD0, thiscall, no arguments. Name: Ego_r.pdb / FableWin.pdb.
+#define FABLE_RETAIL_CDISPLAYENGINE_SCREENFADEOUT
+#define FABLE_RETAIL_CDISPLAYENGINE_PREPAREFORLOAD_DECL
+#include "engine/CDisplayEngine.h"
 
-void __fastcall CPlayerGui_ForceOpen(CPlayerGui *this_)
+void CDisplayEngine::PrepareForLoad()
 {
-    this_->b_c9 = 0;
-    this_->b_c8 = 1;
-    this_->b_d8 = 0;
-    this_->d_f0 = 0;
-    this_->d_f4 = 0;
+    ScreenFadeOutInfo.Opening = false;
+    ScreenFadeOutInfo.Closing = true;
+    ScreenFadeOutLocked = false;
+    ScreenFadeDuration = 0.0f;
+    TimeSinceFadeStarted = 0.0f;
 }

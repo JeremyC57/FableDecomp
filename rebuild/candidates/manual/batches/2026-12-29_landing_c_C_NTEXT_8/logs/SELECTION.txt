@@ -1,0 +1,28 @@
+SELECTION_CHANGE 0044c030 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPlayerManager@@UAEPAXI@Z
+SELECTION_CHANGE 00478ebc NODUPLICATES -> ANY NOT STATED (template) ??$uninitialized_fill_n@PAVCAbilityTrackLevelDef@@IV1@@std@@YIPAVCAbilityTrackLevelDef@@PAV1@IABV1@@Z
+SELECTION_CHANGE 004936ec NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z
+SELECTION_CHANGE 00496fd0 NODUPLICATES -> ANY NOT STATED (template) ??$__unguarded_linear_insert@PAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@std@@YIXPAVCWideString@@V1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z
+SELECTION_CHANGE 0051d2d0 NODUPLICATES -> ANY NOT STATED (template) ?insert@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXPAVCRegion@@IABV3@@Z
+SELECTION_CHANGE 005659d0 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward@PAVCActivity@CTCHeroOnlineScoreboard@@PAV12@H@std@@YIPAVCActivity@CTCHeroOnlineScoreboard@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00579044 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005790e7 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_backward_ptrs@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 0057f62d NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@PAU12@@std@@YIPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00592ad3 NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCEditBox@NUISystem@@@2@ABQAVCEditBox@NUISystem@@@Z
+SELECTION_CHANGE 00592d22 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAU?$pair@JJ@std@@PAU12@@std@@YIPAU?$pair@JJ@0@PAU10@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005931b5 NODUPLICATES -> ANY NOT STATED (template) ?insert@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEditBox@NUISystem@@U?$_Nonconst_traits@PAVCEditBox@NUISystem@@@std@@@2@U32@ABQAVCEditBox@NUISystem@@@Z
+SELECTION_CHANGE 005939ee NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXABQAVCEditBox@NUISystem@@@Z
+SELECTION_CHANGE 00593f00 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$list@U?$pair@VCCharString@@V1@@std@@V?$allocator@U?$pair@VCCharString@@V1@@std@@@2@@std@@QAEXABU?$pair@VCCharString@@V1@@2@@Z
+SELECTION_CHANGE 00593f1f NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$list@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEXABU?$pair@PAVCComponent@NUISystem@@PAV12@@2@@Z
+SELECTION_CHANGE 005949a5 NODUPLICATES -> ANY NOT STATED (template) ??$make_heap@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0VCContextSensitivePriorityCompare@@@Z
+SELECTION_CHANGE 005ba146 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAW4EClothingSuitPart@@PAW41@@std@@YIPAW4EClothingSuitPart@@PAW41@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005c13f9 NODUPLICATES -> ANY NOT STATED (template) ??$__copy_ptrs@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+SELECTION_CHANGE 005eda30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTavernGame@@UAEPAXI@Z
+SELECTION_CHANGE 005f9e36 NODUPLICATES -> ANY NOT STATED (template) ?Insert@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXABJABW4EHeroAbility@@@Z
+SELECTION_CHANGE 005fa461 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCInventoryAbilities@@UAEPAXI@Z
+SELECTION_CHANGE 00623f80 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAVCTestQuest@@HV1@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@HHV1@VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 00624800 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAVCTestQuest@@V1@VCTestQuestNameCompare@@H@std@@YIXPAVCTestQuest@@00V1@VCTestQuestNameCompare@@PAH@Z
+SELECTION_CHANGE 00624880 NODUPLICATES -> ANY NOT STATED (template) ??$__make_heap@PAVCTestQuest@@VCTestQuestNameCompare@@V1@H@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@0PAH@Z
+SELECTION_CHANGE 00624fc0 NODUPLICATES -> ANY NOT STATED (template) ??$sort_heap@PAVCTestQuest@@VCTestQuestNameCompare@@@std@@YIXPAVCTestQuest@@0VCTestQuestNameCompare@@@Z
+SELECTION_CHANGE 00628610 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCQuickAccessMenu@@UAEPAXI@Z
+SELECTION_CHANGE 009b58b0 NODUPLICATES -> ANY NOT STATED (template) ??$__linear_insert@PAVCWideString@@V1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0V1@U?$less@VCWideString@@@0@@Z
+SELECTION_CHANGE summary: 119 rows measured, 92 unchanged, 27 changed, 0 not measured

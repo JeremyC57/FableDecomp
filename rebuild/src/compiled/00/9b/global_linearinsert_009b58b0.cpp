@@ -1,5 +1,5 @@
-// _global::__linear_insert(CWideString* first, CWideString* last, CWideString value, less<CWideString> comp) -- SGI insertion-sort step over wide strings: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
-// Leaf: __linear_insert
+// std::__linear_insert(CWideString* first, CWideString* last, CWideString value, less<CWideString> comp) -- SGI insertion-sort step over wide strings: if `value` sorts before the first element, shift [first, last) up one slot and put it first, otherwise sink it from `last` with __unguarded_linear_insert
+// Leaf: ??$__linear_insert@PAVCWideString@@V1@U?$less@VCWideString@@@std@@@std@@YIXPAVCWideString@@0V1@U?$less@VCWideString@@@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B58B0, length 98 bytes (`ret 8`: the 4-byte CWideString value and the empty comparator
 // on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr, as the landed 0x00A70FF0 / 0x009D2FC0).
 // Label correction: the catalog's "CTCOpinionSource::PushNewSourceDef" is propagated and wrong (the body sits among the STL sort
@@ -10,25 +10,13 @@
 // CWideString::~CWideString @ 0x0099B510 (the by-value parameter, destroyed on both paths).
 // Shape: the landed 0x00A70FF0 template with a 4-byte class element: the else branch pushes the comparator and rebuilds the value in
 // the argument area with the copy constructor.
-class CWideString { public:
-    void* PStringData;
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
-    bool operator<(const CWideString& other) const;     // 0x0099AF70
-};
-struct CWideStringLess {                                // std::less<CWideString>
-    bool operator()(const CWideString& a, const CWideString& b) const { return a < b; }
-};
-CWideString* __fastcall copy_backward(CWideString* first, CWideString* last, CWideString* result);   // 0x00497460
-void __fastcall __unguarded_linear_insert(CWideString* last, CWideString value, CWideStringLess comp);   // 0x009B1870
-
-void __fastcall __linear_insert(CWideString* first, CWideString* last, CWideString value, CWideStringLess comp)
-{
-    if (comp(value, *first)) {
-        copy_backward(first, last, last + 1);
-        *first = value;
-    }
-    else
-        __unguarded_linear_insert(last, value, comp);
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CWIDESTRING_RELATIONAL_PASS32
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_SORT_COPY_BACKWARD_NOINLINE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+namespace std { template <> CWideString* FABLE_FASTCALL copy_backward(CWideString* first, CWideString* last, CWideString* result); }   // 0x00497460
+template void FABLE_FASTCALL std::__linear_insert(CWideString*, CWideString*, CWideString, std::less<CWideString>);

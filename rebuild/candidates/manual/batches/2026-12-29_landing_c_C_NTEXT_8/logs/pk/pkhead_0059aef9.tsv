@@ -1,0 +1,6 @@
+# leaf ??0?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@I@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPAPAVCComponent@NUISystem@@PAPAV12@V?$allocator@PAPAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAPAVCComponent@NUISystem@@@1@PAPAPAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PAPAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@IPAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ

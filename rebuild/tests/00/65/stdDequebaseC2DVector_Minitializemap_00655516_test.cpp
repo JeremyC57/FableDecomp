@@ -1,42 +1,41 @@
-// Behaviour test for 0x00655516 std::_Deque_base<C2DVector>::_M_initialize_map (model copy, 8-byte elements)
-#include <cstdio>
-#include <cstdlib>
-#include <stddef.h>
-struct Vec2 { float X, Y; };
-inline size_t buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
-template <class T> inline const T& tmax(const T& a, const T& b) { return a < b ? b : a; }
-struct Iter {
-    Vec2* cur; Vec2* first; Vec2* last; Vec2** node;
-    void set_node(Vec2** n) { last = (first = *(node = n)) + ptrdiff_t(buf_size(sizeof(Vec2))); }
-};
-struct DequeBase {
-    Iter start; Iter finish; Vec2** map; size_t map_size; int created;
-    void create_nodes(Vec2** s, Vec2** f) { for (Vec2** c = s; c < f; ++c) { *c = (Vec2*)malloc(128); ++created; } }
-    void initialize_map(size_t n)
-    {
-        size_t num_nodes = n / buf_size(sizeof(Vec2)) + 1;
-        map_size = tmax((size_t)8, num_nodes + 2);
-        map = map_size != 0 ? (Vec2**)malloc(map_size * sizeof(Vec2*)) : 0;
-        Vec2** nstart = map + (map_size - num_nodes) / 2;
-        Vec2** nfinish = nstart + num_nodes;
-        create_nodes(nstart, nfinish);
-        start.set_node(nstart);
-        finish.set_node(nfinish - 1);
-        start.cur = start.first;
-        finish.cur = finish.first + n % buf_size(sizeof(Vec2));
-    }
-};
+// Behaviour test of 0x00655516, run on the object of the row: the map has room for the nodes and one more on both sides, 8 at least; the nodes stand in the middle, the two ends point into the first and the last
+#define ROW "00655516"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+#include <malloc.h>
+class CCharString;
+namespace std { template <class, class> struct pair; }
+namespace std { template <class> class allocator; }
+namespace std { template <class, class> class _Deque_base; }
+namespace std { template<> class _Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long> > > { protected: void _M_initialize_map(unsigned int a0); protected: void _M_create_nodes(std::pair<CCharString, long> ** a0, std::pair<CCharString, long> ** a1);  friend int __cdecl ::main(); }; }
+void std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long> > >::_M_create_nodes(std::pair<CCharString, long> ** a0, std::pair<CCharString, long> ** a1) { Did('n', (long)a0, (long)a1); long node = 0x10000; for (; a0 != a1; ++a0, node += 0x1000) *(long*)a0 = node; }
+static void Stack() { char room[0x400]; memset(room, 0x5A, sizeof room); }
 int main()
 {
-    if (buf_size(sizeof(Vec2)) != 16) { std::printf("00655516_TEST FAIL\n"); return 1; }
-    DequeBase d; d.created = 0;
-    d.initialize_map(5);            // 5 / 16 + 1 = 1 node, map 8
-    if (d.map_size != 8 || d.created != 1 || d.start.node != d.map + 3 || d.finish.node != d.map + 3 ||
-        d.start.cur != d.start.first || d.finish.cur != d.finish.first + 5 || d.start.last != d.start.first + 16) { std::printf("00655516_TEST FAIL\n"); return 1; }
-    DequeBase e; e.created = 0;
-    e.initialize_map(200);          // 200 / 16 + 1 = 13 nodes, map 15
-    if (e.map_size != 15 || e.created != 13 || e.start.node != e.map + 1 || e.finish.node != e.map + 13 ||
-        e.finish.cur != e.finish.first + (200 % 16)) { std::printf("00655516_TEST FAIL\n"); return 1; }
-    std::printf("00655516_TEST PASS\n");
+    typedef std::_Deque_base<std::pair<CCharString, long>, std::allocator<std::pair<CCharString, long> > > B; static const unsigned sizes[8] = { 0, 1, 15, 16, 17, 96, 112, 643 };
+    for (int i = 0; i < 8; ++i) {
+        long m[11]; memset(m, 0x55, sizeof m); unsigned n = sizes[i], nodes = n / 16 + 1, room = nodes + 2 > 8 ? nodes + 2 : 8; Stack(); ((B*)m)->_M_initialize_map(n); long** map = (long**)m[8]; long** first = map + (room - nodes) / 2; long** last = first + nodes - 1;
+        CHECK((unsigned)m[9] == room && _msize(map) == room * 4); WAS 'n', (long)first, (long)(first + nodes)); END;
+        CHECK(m[0] == (long)*first && m[1] == (long)*first && m[2] == (long)*first + 128 && m[3] == (long)first); CHECK(m[4] == (long)*last + (long)(n % 16) * 8 && m[5] == (long)*last && m[6] == (long)*last + 128 && m[7] == (long)last); CHECK(m[10] == 0x55555555);
+    }
+    if (g_bad) { printf("00655516 FAIL\n"); return 1; }
+    printf("00655516_TEST PASS\n");
     return 0;
 }

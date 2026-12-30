@@ -1,25 +1,20 @@
-#pragma optimize("s",on)
-// CForwarder_005790e7::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x00578CF7 with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005790E7, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x00578CF7 together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_005790e7 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x00578CF7
-    void* Forward_CForwarder_005790e7(void* first, void* unused);
-};
-
-void* CForwarder_005790e7::Forward_CForwarder_005790e7(void* first, void* unused)
+// std::__copy_backward_ptrs<CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: hand the range to __copy_backward with the random-access tag
+// Leaf: ??$__copy_backward_ptrs@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005790E7, 21 bytes, __fastcall, `ret 8`; size-optimised unit, the tag temporary is homed at `[ebp+0Bh]`.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. Same body as the landed 0x00433D75; it calls __copy_backward<CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo*, int> 0x00578CF7 (landed).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
+#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
+#include "engine/CTCInventoryExperience.h"
+#include "stlport/fable_containers.h"   // __false_type, random_access_iterator_tag
+#pragma optimize("s", on)
+namespace std {
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+_OutputIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result, const random_access_iterator_tag&, _Distance*);   // 0x00578CF7
+template <class _InputIter, class _OutputIter>
+_OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
 {
-    return Helper(first, SScalarTag(), 0);
+    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template CTCInventoryExperience::ExperienceSpendInfo* __fastcall __copy_backward_ptrs<CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo*>(CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo*, CTCInventoryExperience::ExperienceSpendInfo*, const __false_type&);
 }

@@ -33,6 +33,10 @@
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST   // as the home 0x004AC2C0
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE                // as the home 0x004AC2C0
+// Inline-budget: the home 0x004AC2C0 expands CFilter_Bind2::operator().
+#define FABLE_RETAIL_BOUND_SCAN_FILTER_INLINE
 #define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
 #define FABLE_RETAIL_STLP_BINARY_COMPOSE
 #define FABLE_RETAIL_CTCHEROSTATS
@@ -55,16 +59,7 @@
 #include "engine/CThingFilter_HasTC.h"
 #include "engine/CThingCompare_Nearest.h"
 #include "engine/CWorld.h"
-
-// Ego_r.pdb CThingFilter_In2DRange {Pos, Range}; call operator ??RCThingFilter_In2DRange@@QBE_NABVCThing@@@Z out of line (0x006A76B0).
-class CThingFilter_In2DRange : public std::unary_function<CThing, bool> {
-public:
-    CThingFilter_In2DRange(const C3DVector& pos, float range) : Pos(pos), Range(range) { }
-    bool operator()(const CThing& thing) const;                 // 0x006A76B0
-private:
-    C3DVector Pos;
-    float     Range;
-};
+#include "engine/CThingFilter_In2DRange.h"
 
 void CWorld::SetKickPos()
 {

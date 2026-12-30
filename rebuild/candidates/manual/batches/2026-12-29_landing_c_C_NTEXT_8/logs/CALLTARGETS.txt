@@ -1,0 +1,6 @@
+stand-in 0051cdf0 -> 0051d1e0 ??_ECWorldMap@@UAEPAXI@Z | home self ??_GCWorldMap@@UAEPAXI@Z
+stand-in 00580b2f -> 0057feb1 ?_M_lower_bound@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@ | home self ?UInt_RBTreeFindGreaterOrEqual@@YIPAURBNode@@PAURBTree@@HPAI@Z
+stand-in 00594946 -> 005928a8 ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$ | home self ??RCContextSensitivePriorityCompare@@QBE_NABUSContextEntry_Retail@@0@Z
+stand-in 00594c77 -> 005928a8 ??RCContextSensitivePriorityCompare@@QBE_NABU?$pair@JV?$CDefPointer@$$ | home self ??RCContextSensitivePriorityCompare@@QBE_NABUSContextEntry_Retail@@0@Z
+stand-in 00932990 -> 00661600 ?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ | home self ?CanSeeOrSmellPerceivedThing@CTCPerceiveThing_Methods@@QBE_NXZ
+CALLTARGETS C_NTEXT_8: 559 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

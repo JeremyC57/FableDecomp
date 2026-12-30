@@ -1,25 +1,13 @@
-#pragma optimize("s",on)
-// CForwarder_00592d22::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x0059269B with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00592D22, oracle length 21 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
-// A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
-// are passed to the __fastcall helper @ 0x0059269B together with a 1-byte empty tag
-// temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
-// result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
-// One of 46 bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CForwarder_00592d22 {
-    void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x0059269B
-    void* Forward_CForwarder_00592d22(void* first, void* unused);
-};
-
-void* CForwarder_00592d22::Forward_CForwarder_00592d22(void* first, void* unused)
-{
-    return Helper(first, SScalarTag(), 0);
+// std::__copy_ptrs<std::pair<long, long>*, std::pair<long, long>*>(first, last, result, const __false_type&) -- STLport 4.6 _algobase.h: hand the range to __copy with the random-access tag
+// Leaf: ??$__copy_ptrs@PAU?$pair@JJ@std@@PAU12@@std@@YIPAU?$pair@JJ@0@PAU10@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00592D22, 21 bytes, __fastcall, `ret 8`; size-optimised unit, the tag temporary is homed at `[ebp+0Bh]`.
+// Name: no PDB lists it, because the PDB builds use another STL; STLport 4.6 source. Same body as the landed 0x00433D75; it calls __copy<std::pair<long, long>*, std::pair<long, long>*, int> 0x0059269B (landed).
+#define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+typedef std::pair<long, long> CLongPair;
+#pragma optimize("s", on)
+namespace std {
+template <> CLongPair* FABLE_FASTCALL __copy(CLongPair* first, CLongPair* last, CLongPair* result, const random_access_iterator_tag&, ptrdiff_t*);   // 0x0059269B
 }
+template CLongPair* FABLE_FASTCALL std::__copy_ptrs<CLongPair*, CLongPair*>(CLongPair*, CLongPair*, CLongPair*, const std::__false_type&);

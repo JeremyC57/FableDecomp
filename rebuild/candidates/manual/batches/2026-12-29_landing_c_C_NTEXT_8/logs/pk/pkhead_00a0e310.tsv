@@ -1,0 +1,9 @@
+# leaf ?_M_initialize_map@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?__deque_buf_size@std@@YAII@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?buffer_size@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@PAVC2DVector@@@std@@QAEPAPAVC2DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?_S_buffer_size@?$_Deque_iterator@VC2DVector@@@std@@SAIXZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?_M_create_nodes@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAPAVC2DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set_node@?$_Deque_iterator@VC2DVector@@@std@@QAEXPAPAVC2DVector@@@Z
