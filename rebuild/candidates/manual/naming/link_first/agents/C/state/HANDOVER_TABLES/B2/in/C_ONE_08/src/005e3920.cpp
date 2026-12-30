@@ -49,9 +49,6 @@ template <> inline std::vector<CEntryPair>::~vector() { std::__destroy_aux(this-
 #ifdef _MSC_VER
 #pragma optimize("", on)
 #endif
-#ifdef _MSC_VER
-#pragma auto_inline(off)
-#endif
 template<class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
 {
     if (this->capacity() > 0) {
@@ -60,9 +57,6 @@ template<class T> __declspec(noinline) void CArray<T>::DeallocateMemory()
         this->swap(empty);
     }
 }
-#ifdef _MSC_VER
-#pragma auto_inline(on)
-#endif
 template<class T> void CArray<T>::DeallocateUnusedMemory()
 {
     if (this->capacity() > this->size()) {

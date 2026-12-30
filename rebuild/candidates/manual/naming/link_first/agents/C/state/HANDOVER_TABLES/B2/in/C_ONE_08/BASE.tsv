@@ -9,7 +9,7 @@
 /rebuild/include/engine/CTCHeroExperience.h	0614412388b7d445fd040ffd99179b297595afe2
 /rebuild/include/engine/CTCInventoryItem.h	702aa66b25afa0766ce16b15f28647585b5f997b
 /rebuild/include/engine/CTCPhysicsBase.h	7591f02f0ca1a3444fcef298317dfade8a716a5f
-/rebuild/include/engine/CTCVillage.h	2752177bd2787795f0f2c425d5d22a5715dfeaae
+/rebuild/include/engine/CTCVillage.h	69f8e901494f7191c6618fb859835324fe703682
 /rebuild/include/engine/CThingCreatureBase.h	b5b51306bc2cb9af6d29d6191c92b4fbc022a77f
 /rebuild/include/engine/NInventory_CTCInventoryBase.h	b757146cab805ed863644b320f8d4b949227ae3f
 /rebuild/include/engine/NScreenEffect_CScreenEffectPriorityStack.h	ba794aabf8bf420fcbacb88cc2ed9cce46ca55fc

@@ -1,6 +1,6 @@
 # C_ONE_08: 174 addresses get one name each
 
-Account C kit. 172 rows (and one thin row whose text does not change: 0x007ED420 includes 0x007ED560), 12 respelled tests, 17 shared headers (16 with new text, one new) behind 21 switches that are off by default. No own function changes a byte. No new row, no flag change, no new `_<address>` name. Texts and tables are made and measured at b96a3f6e28.
+Account C kit. 172 rows (and one thin row whose text does not change: 0x007ED420 includes 0x007ED560), 12 respelled tests, 17 shared headers (16 with new text, one new) behind 21 switches that are off by default. No own function changes a byte. No new row, no flag change, no new `_<address>` name. Texts and tables are made and measured at 06a2017d4c.
 
 **On top: open work and what needs reading**
 
@@ -183,10 +183,10 @@ Every block stands in the class that owns the member (hdrclass.py). All blocks a
 - pk5.py on the trial objects, with the kit's table changes: 0 findings (no NEQ-CHANGED).
 - usednow.py: 0 copies that differ from their home are used now and were not at HEAD. align.py: no own function changes its section alignment. Class tables (vtgate2.py): every object with a table GATE2 OK.
 - oldcallee.py against C_ONE_02 and C_NHARD_4: 0; against C_ONE_01, C_ONE_03 and C_ONE_07: only the literal "" of 0x006327A0 0x00632AF0 0x0065C781, which goes to 0x0122D70E in 0x0065C781 and is not `CCharString::NullChar` 0x0129AAF4.
-- Pre-check (LAND_PRE=1) at b96a3f6e28: KIT_C_ONE_08_PRECHECK_PASS; 174 measured moves, all in EXPECTED_ADD.tsv, 0 addresses gain a spelling outside; 0x00A2D6C0 has its PDB name already. The census entries of the newest landed rows were made for this run in a folder of its own with the unchanged census program.
+- Pre-check (LAND_PRE=1) at 06a2017d4c: KIT_C_ONE_08_PRECHECK_PASS; 174 measured moves, all in EXPECTED_ADD.tsv, 0 addresses gain a spelling outside; 0x00A2D6C0 has its PDB name already. The census entries of the newest landed rows were made for this run in a folder of its own with the unchanged census program.
 - Gate step 3d (orphan_check.py, unchanged, with the kit's texts and tables laid in): rc 0; the 7 objects that still define a name that goes are the booked copy, EQ at 0x00675750.
 - No landed test includes a source that the kit changes (inctests.sh: 0).
-- Gate step 6b, in a tree of real files. The official reader (strongdef_check.py, unchanged) on the trial objects at b96a3f6e28: 173 row objects, 0 clashes, 4 pairs that stand at HEAD already, 64 identical pick-any copies outside, 0 debt.
+- Gate step 6b, in a tree of real files. The official reader (strongdef_check.py, unchanged) on the trial objects at 06a2017d4c: 173 row objects, 0 clashes, 4 pairs that stand at HEAD already, 64 identical pick-any copies outside, 0 debt.
 - Header proof at b96a3f6e28: equiv_check.py compared the preprocessed text of 6,471 rows that read one of the changed headers, HEAD's headers against the kit's: 0 lines differ.
 
 ## Not checked
