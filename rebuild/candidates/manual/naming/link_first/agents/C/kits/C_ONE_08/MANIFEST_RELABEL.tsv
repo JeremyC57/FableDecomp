@@ -1,0 +1,70 @@
+address	module	name	manifest_name_now	manifest_module_now
+005bc7a6	NInventory::CCategory	SetQuestPersistentFlagForItems	SetQuestPersistentFlagForItems	CCategory
+005bf97d	NInventory::CCategory	GetAllNonEmptyInventoryItemsInCategory	GetAllNonEmptyInventoryItemsInCategory	CCategory
+005db6b0	`anonymous namespace'	GetRotationInAnimationBetweenTimes	GetRotationInAnimationBetweenTimes	_global
+005dc000	CAnimationEntry	GetRotationInAnimationBetweenTimes	_Cons_val<std::allocator<std::pair<unsigned_long,CAnimationEntry>_>,std::pair<unsigned_long,CAnimationEntry>,std::pair<unsigned_long,class_CAnimationEntry>&>	std
+005e1310	std	__push_heap	_Push_heap	std
+005e1e60	std::vector<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>, std::allocator<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>>	erase	erase	CRetailVector_pairDefPointer
+005e3170	CArray<std::pair<unsigned long, CAnimationEntry>>	DeallocateMemory	DeallocateMemory	CArray<std::pair<unsigned long, CAnimationEntry> >
+005e3920	CArray<std::pair<unsigned long, CAnimationEntry>>	DeallocateUnusedMemory	DeallocateUnusedMemory	CArray<std::pair<unsigned long, CAnimationEntry> >
+005e3d50	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>	Sort	CVectorMap_Sort_005e3d50	_global
+005e3d70	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>	Update	CVectorMap_SortIfDirty_005e3d70	_global
+005f823b	std	__copy_ptrs	Forward_CForwarder_005f823b	_unattributed
+005f8250	std	__copy_ptrs	Forward_CForwarder_005f8250	_unattributed
+005f8310	std	__copy_ptrs	Forward_CForwarder_005f8310	_unattributed
+005f870c	std	__copy_backward_ptrs	Forward_CForwarder_005f870c	_unattributed
+005f8721	std	__copy_backward_ptrs	Forward_CForwarder_005f8721	_unattributed
+005f8dfd	std	__copy_backward_aux	Forward_CForwarder_005f8dfd	_unattributed
+005f8e58	std	__copy_backward_aux	Forward_CForwarder_005f8e58	_unattributed
+005f8f50	std::list<EHeroAbility, std::allocator<EHeroAbility>>	push_back	LinkedList_PushBack	_global
+00617d30	CThing	PeekTCDriver	GetTCDriver<CTCDExperienceOrb>	CThing
+00618ca0	std::vector<CTCInventoryMap::CUIMiniMapMarker, std::allocator<CTCInventoryMap::CUIMiniMapMarker>>	push_back	push_back	std::vector<CTCInventoryMap::CUIMiniMapMarker>
+0062e2b0	std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>	clear	clear	CRetailList_CountedPointer
+0062e820	std::_List_base<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>	~_List_base	StdList_Dtor_0062e820	_global
+0062e8e0	std::list<CCountedPointer<CCombatActionBase::CStrikeEvent>, std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent>>>	~list	StdList_Dtor_0062e8e0	_global
+006327a0	CPersistContext	TransferMap	TransferMapBinary<ETableSprites,long>	CPersistContext
+00632af0	CPersistContext	TransferMap	TransferMapBinary<unsigned long,CCharString>	CPersistContext
+00640040	CDisplayViewManager	CDisplayViewManager	CBaseIntelligentPointer	CBaseIntelligentPointer
+00655705	std	__copy_backward_ptrs	Forward_CForwarder_00655705	_unattributed
+0065571a	std	uninitialized_fill_n	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>
+00655a52	std::list<NPlayerGui::CStatBar::CChangeText, std::allocator<NPlayerGui::CStatBar::CChangeText>>	erase	erase	std::list<NPlayerGui::CStatBar::CChangeText>
+00655b84	std::list<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>	insert	std_list_insert_node_before_2	_global
+00655bc4	std::list<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>	insert	std_list_insert_node_before_3	_global
+00655df6	std	__copy_ptrs	Forward_CForwarder_00655df6	_unattributed
+00655e0b	std	__copy_ptrs	Forward_CForwarder_00655e0b	_unattributed
+00655e2b	std	__copy_backward_ptrs	Forward_CForwarder_00655e2b	_unattributed
+00655f36	std::list<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate>>	push_back	push_back	std::list<NPlayerGui::CMultiStatBar::CStatUpdate>
+00655f62	std::list<NPlayerGui::CAutoPickupBar::CAutoPickup, std::allocator<NPlayerGui::CAutoPickupBar::CAutoPickup>>	push_back	CChangeLog_AddObject_Thunk	_global
+0065600a	std::list<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText>>	insert	StdList_Insert_0065600a	_global
+0065605f	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>	_M_clear	_M_clear	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >
+006561c8	std::list<CEnginePrimitive2DText, std::allocator<CEnginePrimitive2DText>>	push_back	Lua_Closure_Factory	_global
+006566c3	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>	_M_insert_overflow	_M_insert_overflow	std::vector<CIntelligentPointer<CParticleEmitter> >
+006568f2	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>, std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>>>	_M_fill_insert	_M_fill_insert	std::vector<CIntelligentPointer<CParticleEmitter> >
+0065bfbc	CTCVillage	SetStanceToHero	AddToInterface	CInputProcessGameBase
+0065e8b8	std	__advance	__advance<_List_iterator<CIntelligentPointer<CThingBuilding> >,int>	std
+0065f8b2	std	advance	advance<std::_List_iterator<CIntelligentPointer<CThingBuilding> >,int>	std
+0065fefc	std::_List_base<CCountedPointer<CVillageTaskSecuritySweep>, std::allocator<CCountedPointer<CVillageTaskSecuritySweep>>>	clear	clear	CRetailList_CValue_0065d5cc
+00662190	CThingCreatureBase	GetDamageMeleeUnarmed	GetAirResistance	CTCPhysicsBase
+00668ab0	`anonymous namespace'::CThingFindHeightZBelowAt	operator()	operator	CThingFindHeightZBelowAt
+00672530	_global	GFSerialiseVectorBinaryIn	GFSerialiseVectorBinaryIn<ENavigatorType>	_global
+00674a80	std	_Construct	_Cons_val<std::allocator<std::pair<CCharString_const_,bool>_>,std::pair<CCharString_const_,bool>,std::pair<class_CCharString_const_,bool>_>	std
+00674ce0	std	__uninitialized_copy	UninitCopy_CVectorMap12_00674ce0	_global
+0069d300	std::vector<CGameCameraManager::CQuake, std::allocator<CGameCameraManager::CQuake>>	_M_insert_overflow	_M_insert_overflow	vector<CQuake>
+006a2eb0	std	__copy_backward	CopyBackward_PairLongThing_006a2eb0	_global
+006a3d30	std	__final_insertion_sort	FinalInsertionSort_SElement12_006a3d30	_global
+006a3f20	std	sort	Sort_SElement12_006a3f20	_global
+006a3f80	CVectorMap<long, CIntelligentPointer<CThing>, CKeyPairCompareLess<long, CIntelligentPointer<CThing>>>	Sort	CVectorMap_Sort_006a3f80	_global
+006b63c0	CEnvironment::CEnvironmentGameTickState	operator=	operator=	_global
+006b7f70	std::vector<CGameMapCell, std::allocator<CGameMapCell>>	_M_insert_overflow	_M_insert_overflow	std::vector<CGameMapCell>
+006b8300	CEnvironmentSpellEffectInterpolator	CancelRadialBlurFade	SetMemberConst_006b8300	_global
+006b8350	CEnvironmentSpellEffectInterpolator	GetRadialBlurParam	GFPredicateAnd<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive>	NScript
+006baf40	std	__final_insertion_sort	FinalInsertionSort_SElement12_006baf40	_global
+006bb140	std	sort	Sort_SElement12_006bb140	_global
+006c78f0	CPersistTraits<std::pair<long, COpinionDeed *>>	TransferOut	TransferOut	CPersistTraits<std::pair<long,COpinionDeed*> >
+006c7960	CPersistTraits<COpinionDeed *>	TransferOut	TransferOut	CPersistTraits<COpinionDeed*>
+006cd7f0	CTCCreatureNavigation	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCCreatureNavigation
+006d4730	CTCWife	`scalar deleting dtor'	`scalar_deleting_destructor'	CTCWife
+007898f0	CTCMoneyReceiver	GetDefaultAmountOfMoneyWanted	ReturnConst_50_007898f0	_global
+00789900	CTCMoneyReceiver	GetAmountOfMoneyWanted	GetBribeAmount	CTCBribable_00789900
+0078be50	CTCBerserk	GetBerserkDamageToEnemyMultiplier	GetMember_float0x28_0078be50	_global
+0086d5e0	std	__copy_backward	CopyBackward_SPairWithVectorMap18_0086d5e0	_global
