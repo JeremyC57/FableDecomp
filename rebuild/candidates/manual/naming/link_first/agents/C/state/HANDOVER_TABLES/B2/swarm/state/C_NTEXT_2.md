@@ -1,3 +1,7 @@
+# C_NTEXT_2 (lane 3), 30 December 00:19: lane moved to 76e5c3fcfb (C_NTEXT_8 landed), trials run again there, no ticket held
+- On 270b81125b: 94 EQUAL to Fable.exe, 94 tests PASS, readers 5,485 with 0 different, tracker 91 moves = EXPECTED_ADD.tsv, all function copies of the 94 objects the same as in the preparation (nt2/*_270b*, cmp_prep.txt).
+- All 24 headers have exactly the accepted added lines on the landed texts; BASE.tsv new; HDROLD 0, NEWCOMMITS 0. Logs nt2/chk.log, readers.log, trk.out. Next: ticket, nt2/after.sh, nt2/end2.sh.
+
 # C_NTEXT_2 (lane 3 now), 30 December 00:10: INPUT MADE in lanes/CB3/in/C_NTEXT_2, trials run, no ticket held
 - Base 270b81125b (PIN; C_NTEXT_8 has not landed, so the four joint headers of swarm/cv/nt2 lie on the lane's head). Sources, tests, tables, DIFFCOPY_OK.txt, README = the accepted ones; the 20 other headers have exactly the accepted added lines.
 - Work folder lanes/CB3/nt2: line6.sh, chain_hdr.sh, aphdr.py, basesame.py = lane 3's scripts, the only change is that hdr/ may have the folder _quarantine (engine/_quarantine/CSpecialAbilitiesMultiArrowDef.h).
