@@ -1,0 +1,8 @@
+SELECTION_CHANGE 0065f317 NODUPLICATES -> ANY NOT STATED (template) ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@2@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+SELECTION_CHANGE 0065fcca NODUPLICATES -> ANY NOT STATED (template) ?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+SELECTION_CHANGE 006604d1 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
+SELECTION_CHANGE 008686e0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008687a0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00868a80 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00ae8490 NODUPLICATES -> ANY NOT STATED (template) ?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ
+SELECTION_CHANGE summary: 77 rows measured, 73 unchanged, 4 changed, 3 not measured

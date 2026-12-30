@@ -1,11 +1,10 @@
+// std::vector<CEnvironmentThemeSetDay>::resize(unsigned int) -- STLport 4.6 _vector.h: erases the last days or appends empty ones
 // Leaf: ?resize@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QAEXI@Z
 // Flags: /O2 /Oy /W3
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE
 #define FABLE_RETAIL_PALETTE_BUILD_PASS30
 #define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
 #define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
-#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
-#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
 #define FABLE_RETAIL_STLP_FILL_NOINLINE
 #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
 #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
@@ -31,6 +30,7 @@
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_VECTOR
 
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_COPY_CTOR_DECL
 #include "fable_string.h"
 #include "engine/CEnvironmentThemeDaySetDef.h"
 #include "engine/CEnvironmentThemeResourcePallette.h"

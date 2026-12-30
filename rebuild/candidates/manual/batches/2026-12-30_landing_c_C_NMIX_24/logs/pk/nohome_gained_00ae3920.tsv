@@ -1,0 +1,11 @@
+??$_Destroy@PAVC3DVertexBlend2@@@std@@YIXPAVC3DVertexBlend2@@0@Z
+??$_Destroy@VC3DGroup2@@@std@@YIXPAVC3DGroup2@@@Z
+??$_Destroy@VC3DVertexBlend2@@@std@@YIXPAVC3DVertexBlend2@@@Z
+??$_M_allocate_and_copy@PAVC3DGroup2@@@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEPAVC3DGroup2@@IPAV2@0@Z
+??$_M_allocate_and_copy@PBVC3DGroup2@@@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEPAVC3DGroup2@@IPBV2@0@Z
+??$__copy_ptrs@PBVC3DGroup2@@PAV1@@std@@YIPAVC3DGroup2@@PBV1@0PAV1@ABU__false_type@0@@Z
+??$__destroy@PAVC3DGroup2@@V1@@std@@YIXPAVC3DGroup2@@00@Z
+??$__destroy@PAVC3DVertexBlend2@@V1@@std@@YIXPAVC3DVertexBlend2@@00@Z
+??$__destroy_aux@PAVC3DGroup2@@@std@@YIXPAVC3DGroup2@@0ABU__false_type@0@@Z
+??$__destroy_aux@PAVC3DVertexBlend2@@@std@@YIXPAVC3DVertexBlend2@@0ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z

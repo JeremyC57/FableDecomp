@@ -1,0 +1,3 @@
+00859a70	CGetMatchingStrikeEndEventName	12	no header:	-
+0085afd0	CThingFilter_IsValidCombatSpline	8	no header:	-
+0088bac0	CAIBrain	176	engine/CAIBrain.h:43	-

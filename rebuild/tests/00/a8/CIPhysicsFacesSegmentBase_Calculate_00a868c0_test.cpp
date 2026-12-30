@@ -59,9 +59,10 @@ class Any { };
 static void __fastcall Release(void* data) { CHECK(data == g_blob); strcat(g_log, "Release "); }
 static void* Info(long references) { void** p = (void**)malloc(12); p[0] = (void*)references; p[1] = (void*)Release; p[2] = g_blob; return p; }   // the count block of a counted pointer
 extern const float DELTA_NOTIONAL_ZERO; const float DELTA_NOTIONAL_ZERO = 0.0001f;
+static void FillStack() { char room[0x1800]; memset(room, 0x5A, sizeof room); } static void (*Dirty)() = FillStack;   // so that a start value which is lost shows
 struct Probe : CIPhysicsFacesSegmentBase {                                       // reaches the protected functions; never constructed
     static CPlane Plane(const CArray<C3DVector>& p, const CArray<C3DTriangle2>& f, const CArray<unsigned short>& i, long level) { return CalculateDividingPlane(p, f, i, level); }
-    static bool Split(const CArray<C3DTriangle2>& f, const CArray<C3DVector>& p, const CArray<unsigned short>& i, long level, CPlane& plane, CArray<unsigned short>& a, CArray<unsigned short>& b) { return Calculate(f, p, i, level, plane, a, b); }
+    static bool Split(const CArray<C3DTriangle2>& f, const CArray<C3DVector>& p, const CArray<unsigned short>& i, long level, CPlane& plane, CArray<unsigned short>& a, CArray<unsigned short>& b) { Dirty(); return Calculate(f, p, i, level, plane, a, b); }
 };
 static CArray<C3DVector> g_points; static CArray<C3DTriangle2> g_faces;
 static void Face(float az, float bz, float cz)                                    // a face whose corners have these heights; x and y are twice and three times as large
@@ -106,6 +107,20 @@ static void TestSplit()                                                         
     CHECK(Probe::Split(g_faces, g_points, All(), 0, plane, up, down));
     CHECK(Is(up, 20, 41, -1) && Is(down, 0, 20, 40)); float* f = (float*)&plane; CHECK(f[2] == 1 && f[3] > 4 && f[3] < 6);           // the face across the plane is in both lists
 }
+// Faces whose corners lie anywhere, also exactly on the plane: every face goes into the list of each side that it touches, and the plane is the one of CalculateDividingPlane.
+static unsigned long g_seed = 7; static int Rnd(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)(g_seed >> 16 & 0x7fff) % n; }
+static void TestSides()
+{
+    int both = 0, one = 0; for (int k = 0; k < 60; ++k) {
+        g_points.clear(); g_faces.clear(); int n = 41 + Rnd(20), i; for (i = 0; i < n * 3; ++i) { C3DVector v; v.X = (float)(Rnd(9) - 4); v.Y = (float)(Rnd(7) - 3); v.Z = (float)(Rnd(5) - 2); g_points.push_back(v); }
+        for (i = 0; i < n; ++i) { unsigned short corner[3]; for (int j = 0; j < 3; ++j) corner[j] = (unsigned short)Rnd(n * 3); C3DTriangle2 face; memcpy(&face, corner, 6); g_faces.push_back(face); }
+        CArray<unsigned short> part, up, down; for (i = n; i--; ) part.push_back((unsigned short)i); CPlane plane, want = Probe::Plane(g_points, g_faces, part, k % 3); memset(&plane, 0x5A, sizeof plane); CHECK(Probe::Split(g_faces, g_points, part, k % 3, plane, up, down)); CHECK(!memcmp(&plane, &want, sizeof plane));
+        float* f = (float*)&want; unsigned u = 0, d = 0; for (i = n; i--; ) { bool above = true, below = true; for (int j = 0; j < 3; ++j) { const C3DVector& p = g_points[g_faces[i].GetVertexIndex(j)]; float at = p.X * f[0] + p.Y * f[1] + p.Z * f[2] - f[3]; if (!(at > -0.0001f)) above = false; if (!(at < 0.0001f)) below = false; }
+            if (above || !below) { CHECK(u < up.size() && up[u] == i); ++u; } if (!above) { CHECK(d < down.size() && down[d] == i); ++d; } if (!above && !below) ++both; else ++one; }
+        CHECK(u == up.size() && d == down.size());
+    }
+    CHECK(both > 100 && one > 100);
+}
 struct List { unsigned short* first; unsigned short* last; unsigned short* end; };
 static void TestCreate()                                                         // 0x00A86CD0
 {
@@ -115,7 +130,7 @@ static void TestCreate()                                                        
     List& list = At<List>(leaf, 4); CHECK(list.last - list.first == 40); for (int i = 0; i < 40 && i < list.last - list.first; ++i) CHECK(list.first[i] == i);
     Mesh(20, 20, 1); void* branch = (void*)CIPhysicsFacesSegmentBase::Create(g_faces, g_points); CHECK(branch && g_branches == 1 && *(void***)branch != table);   // 41 faces: the stand-in looks at the lists
 }
-static void Test() { TestPlane(); TestSplit(); TestCreate(); }
+static void Test() { TestPlane(); TestSplit(); TestSides(); TestCreate(); }
 
 int main()
 {

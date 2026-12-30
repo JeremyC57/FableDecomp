@@ -1,135 +1,55 @@
-#include "fable_compiler.h"
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#endif
-class CTCBase { public: int m_dummy; };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* end;
-    SEntry* LowerBound(const long* type) { SEntry* p = first; while (p != last && p->type < *type) ++p; return p; }
-    SEntry* LowerBound(const long* type) const { SEntry* p = first; while (p != last && p->type < *type) ++p; return p; }
-};
-class CThing { public:
-    unsigned long m_stateFlags;
-    unsigned char m_thingType;
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char m_flags91;
-    CInterfaceMap::SEntry m_entries[6];
-    CThing() : m_stateFlags(0), m_thingType(5), m_flags91(0)
-    {
-        for (int i = 0; i < 9; ++i) m_presentBits[i] = 0;
-        for (int i = 0; i < 6; ++i) { m_entries[i].type = 0x7fffffff; m_entries[i].component = 0; }
-        m_interfaces.first = m_interfaces.last = m_interfaces.end = m_entries;
-    }
-    virtual ~CThing() {}
-    virtual unsigned long GetStateFlags() { return m_stateFlags; }
-    void AddTC(long type, CTCBase* component)     // test helper: add in ascending type order
-    {
-        m_presentBits[type >> 5] |= 1UL << (type & 31);
-        m_interfaces.last->type = type; m_interfaces.last->component = component;
-        ++m_interfaces.last; m_interfaces.end = m_interfaces.last;
-    }
-    unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(long type, T** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&key);
-            if (it == map->last || type < it->type)
-                it = map->last;
-            *out = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetInterfaceConst(long type, T** out) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            const CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&key);
-            if (it == map->last || type < it->type)
-                it = map->last;
-            *out = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseIntelligentPointer {
-public:
-    CThing* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) {}
-    virtual ~CBaseIntelligentPointer() {}
-    CThing* GetPItem() const { return m_pItem; }
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer() {}
-    CIntelligentPointer(CThing* thing) { m_pItem = thing; }
-    CIntelligentPointer(const CIntelligentPointer& o) : CBaseIntelligentPointer() { m_pItem = o.m_pItem; }
-};
-struct CTCUserActionPointBase : CTCBase {
-    bool m_free;
-    long m_inUse;
-    bool IsActionPointFree() { return m_free; }
-    long GetNumberOfActionPointsInUse() { return m_inUse; }
-};
-class CAIStateGroup_LightHomeCandle {
-public:
-    CThing* m_pNeedsChanging;
-    bool IsCandleInNeedOfChanging(CThing* candle) { return candle == m_pNeedsChanging; }
-};
-class CIsCandleNeedingChanging {
-public:
-    CAIStateGroup_LightHomeCandle* m_pStateGroup;
-    bool operator()(const CIntelligentPointer<CThing>& thing) const;
-    static FABLE_FORCEINLINE bool IsCandle(CThing* candle, const CIntelligentPointer<CThing>& thing)
-    {
-        return ((unsigned char)(candle->GetStateFlags() >> 8) & 1)
-            || (((unsigned char)(candle->GetStateFlags() >> 9) & 1) && thing.GetPItem()->HasTC(0x27));
-    }
-};
-bool CIsCandleNeedingChanging::operator()(const CIntelligentPointer<CThing>& thing) const
+// Behaviour test of 0x00946C60, run on the object of the row: an object with property bit 8, or with bit 9 and a light, not in limbo, whose action point is free and not used: then what the state group says about it
+#define ROW "00946c60"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    if (thing.GetPItem() && thing.GetPItem()->m_thingType == 5 && IsCandle(thing.GetPItem(), thing)
-        && !(thing.GetPItem()->m_flags91 & 0x20)) {
-        CTCUserActionPointBase* actionPoint;
-        if (thing.GetPItem()->GetInterfaceConst(0x2d, &actionPoint) && actionPoint->IsActionPointFree()
-            && actionPoint->GetNumberOfActionPointsInUse() == 0)
-            return m_pStateGroup->IsCandleInNeedOfChanging(thing.GetPItem());
-    }
-    return false;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void Component(long* thing, int key, void* component) { static long pairs[8][6]; static int n; long* p = pairs[n++ & 7]; p[0] = key - 1; p[1] = 0x661; p[2] = key; p[3] = (long)component; p[4] = key + 1; p[5] = 0x662; thing[8 + key / 32] |= 1L << key % 32; thing[0x11] = (long)p; thing[0x12] = (long)(p + 6); }
+static bool g_free, g_need; static long g_used, g_properties; static long __fastcall Properties(void* self, int) { Did('P', (long)self); return g_properties; }
+class CIsCandleNeedingChanging;
+class CThing;
+template <class> class CIntelligentPointer;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CAIStateGroup_LightHomeCandle;
+class CTCUserActionPointBase;
+class CIsCandleNeedingChanging { public: bool operator()(CIntelligentPointer<CThing> const & a0) const;  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CAIStateGroup_LightHomeCandle { public: bool IsCandleInNeedOfChanging(CThing const & a0) const;  friend int __cdecl ::main(); };
+class CTCUserActionPointBase { public: long GetNumberOfActionPointsInUse() const; public: bool IsActionPointFree() const;  friend int __cdecl ::main(); };
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+bool CAIStateGroup_LightHomeCandle::IsCandleInNeedOfChanging(CThing const & a0) const { Did('n', (long)this, (long)&a0); return g_need; }
+long CTCUserActionPointBase::GetNumberOfActionPointsInUse() const { Did('u', (long)this); return g_used; }
+bool CTCUserActionPointBase::IsActionPointFree() const { Did('f', (long)this); return g_free; }
 int main()
 {
-    CTCBase lampTc;
-    CTCUserActionPointBase ap; ap.m_free = true; ap.m_inUse = 0;
-    CThing c8; c8.m_stateFlags = 1UL << 8; c8.AddTC(0x2d, &ap);
-    CThing c9; c9.m_stateFlags = 1UL << 9; c9.AddTC(0x27, &lampTc); c9.AddTC(0x2d, &ap);
-    CThing c9bare; c9bare.m_stateFlags = 1UL << 9; c9bare.AddTC(0x2d, &ap);
-    CAIStateGroup_LightHomeCandle group; group.m_pNeedsChanging = &c8;
-    CIsCandleNeedingChanging pred; pred.m_pStateGroup = &group;
-    if (!pred(CIntelligentPointer<CThing>(&c8)) || pred(CIntelligentPointer<CThing>(&c9))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    group.m_pNeedsChanging = &c9;
-    if (!pred(CIntelligentPointer<CThing>(&c9))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    group.m_pNeedsChanging = &c9bare;
-    if (pred(CIntelligentPointer<CThing>(&c9bare))) { std::printf("00946c60_TEST FAIL\n"); return 1; }                  // bit 9 without interface 0x27
-    group.m_pNeedsChanging = &c9;
-    ap.m_inUse = 1;
-    if (pred(CIntelligentPointer<CThing>(&c9))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    ap.m_inUse = 0; ap.m_free = false;
-    if (pred(CIntelligentPointer<CThing>(&c9))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    ap.m_free = true; c9.m_flags91 = 0x20;
-    if (pred(CIntelligentPointer<CThing>(&c9))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    c9.m_flags91 = 0; c9.m_thingType = 3;
-    if (pred(CIntelligentPointer<CThing>(&c9)) || pred(CIntelligentPointer<CThing>(0))) { std::printf("00946c60_TEST FAIL\n"); return 1; }
-    std::printf("00946c60_TEST PASS\n");
+    static long thing[0x40], points[4]; static void* table[60]; table[48] = (void*)Properties; long group = 0x700, it[2] = { 0, (long)thing }; Component(thing, 0x2d, points); thing[0] = (long)table; ((char*)thing)[0x10] = 5; long t = (long)thing, p = (long)points; ((unsigned char*)thing)[0x91] = 0xdf;
+    const CIsCandleNeedingChanging& f = *(const CIsCandleNeedingChanging*)&group; const CIntelligentPointer<CThing>& c = *(const CIntelligentPointer<CThing>*)it; g_free = g_need = true; long present = thing[9];
+    #define RUN (Dirty(), f)(c)
+    g_properties = 0x100; CHECK(RUN); WAS 'P', t); WAS 'f', p); WAS 'u', p); WAS 'n', 0x700, t); END; g_need = false; CHECK(!RUN); CHECK(g_did == 4); g_did = 0; g_need = true;
+    g_properties = ~0x100L; CHECK(!RUN); WAS 'P', t); WAS 'P', t); END; thing[9] = present | 0x80; CHECK(RUN); WAS 'P', t); WAS 'P', t); WAS 'f', p); WAS 'u', p); WAS 'n', 0x700, t); END; g_properties = ~0x300L; CHECK(!RUN); WAS 'P', t); WAS 'P', t); END; g_properties = 0x100;
+    g_used = 1; CHECK(!RUN); WAS 'P', t); WAS 'f', p); WAS 'u', p); END; g_used = 0; g_free = false; CHECK(!RUN); WAS 'P', t); WAS 'f', p); END; g_free = true; thing[9] = ~0x2000L; CHECK(!RUN); WAS 'P', t); END; thing[9] = present;
+    ((unsigned char*)thing)[0x91] = 0x20; CHECK(!RUN); WAS 'P', t); END; ((unsigned char*)thing)[0x91] = 0; ((char*)thing)[0x10] = 4; CHECK(!RUN); END; ((char*)thing)[0x10] = 6; CHECK(!RUN); END; ((char*)thing)[0x10] = 5; it[1] = 0; CHECK(!RUN); END;
+    if (g_bad) { printf("00946c60 FAIL\n"); return 1; }
+    printf("00946c60_TEST PASS\n");
     return 0;
 }

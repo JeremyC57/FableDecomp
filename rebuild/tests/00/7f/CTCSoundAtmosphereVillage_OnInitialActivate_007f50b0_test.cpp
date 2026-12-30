@@ -1,159 +1,54 @@
-// Behaviour test for 007f50b0: body copied from src/007f50b0.cpp (CTCSoundAtmosphereVillage::OnInitialActivate), callees stubbed.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);
-};
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+// Behaviour test of 0x007F50B0, run on the object of the row: the base first, then the living spaces of the buildings of the village are added up
+#define ROW "007f50b0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-struct CRefCounted {
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-static int g_destroyed = 0;
-struct CRefVirtual {
-    virtual void v00() {}
-    virtual void Destroy() { ++g_destroyed; }
-};
-struct CBuildingDef : CRefVirtual, CRefCounted {
-    unsigned char _pad08[0x44 - 0x08];
-    long LivingSpaces;
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) {}
-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->m_count; }
-    ~CDefPointer()
-    {
-        if (Object) {
-            Object->ReleaseTemporary();
-            Object = 0;
-        }
-    }
-};
-static int g_getDef = 0;
-class CThingBuilding { public:
-    CBuildingDef* m_pDef;
-    CDefPointer<CBuildingDef> GetPBuildingDef() const
-    {
-        ++g_getDef;
-        CDefPointer<CBuildingDef> r; r.Object = m_pDef; if (m_pDef) ++m_pDef->m_count;
-        return r;
-    }
-};
-struct CBaseIntelligentPointer {
-    void* m_vfptr;
-    void* m_pItem;
-    CThingBuilding* GetPItem() const { return (CThingBuilding*)m_pItem; }
-};
-struct CBuildingList {
-    struct node { node* next; node* prev; CBaseIntelligentPointer value; };
-    node* head;
-};
-class CTCVillage { public:
-    unsigned char _pad00[0x28];
-    CBuildingList VillageBuildings;
-};
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    bool HasTC(long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
-    {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        if (it == map->last || interfaceType < it->type)
-            it = map->last;
-        return it->component;
-    }
-};
-static int g_baseActivate = 0;
-struct CTCSoundAtmosphere {
-    CThing* ParentThing;
-    unsigned char _base08[4];
-    float TimeUntilNextUpdate;
-    void* PDef;
-    virtual void OnInitialActivate() { ++g_baseActivate; }
-};
-struct CTCSoundAtmosphereVillage : CTCSoundAtmosphere {
-    long NumLivingSpaces;
-    long NumVillageMembers;
-    FABLE_FORCEINLINE CTCVillage* GetVillage()
-    {
-        CTCVillage* village;
-        if (ParentThing->HasTC(0x22))
-            village = (CTCVillage*)ParentThing->GetTC(0x22);
-        return village;
-    }
-    virtual void OnInitialActivate();
-};
-void CTCSoundAtmosphereVillage::OnInitialActivate()
-{
-    CTCSoundAtmosphere::OnInitialActivate();
-    CTCVillage* village = GetVillage();
-    NumLivingSpaces = 0;
-    for (CBuildingList::node* n = village->VillageBuildings.head->next; n != village->VillageBuildings.head; n = n->next) {
-        CDefPointer<CBuildingDef> def = n->value.GetPItem()->GetPBuildingDef();
-        if (def.Object)
-            NumLivingSpaces += def.Object->LivingSpaces;
-    }
-}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void Component(long* thing, int key, void* component) { static long pairs[8][6]; static int n; long* p = pairs[n++ & 7]; p[0] = key - 1; p[1] = 0x661; p[2] = key; p[3] = (long)component; p[4] = key + 1; p[5] = 0x662; thing[8 + key / 32] |= 1L << key % 32; thing[0x11] = (long)p; thing[0x12] = (long)(p + 6); }
+static void __fastcall DeleteDef(void* self, int) { Did('D', (long)self); }
+static void* g_deftable[2] = { 0, (void*)DeleteDef };
+class CTCSoundAtmosphereVillage;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CThingBuilding;
+class CSimBuildingDef;
+template <class> class CDefPointer;
+class CTCSoundAtmosphere;
+class CTCSoundAtmosphereVillage { public: virtual void OnInitialActivate();  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CThingBuilding { public: CDefPointer<CSimBuildingDef const> PeekPSimDefinition() const;  friend int __cdecl ::main(); };
+template<> class CDefPointer<CSimBuildingDef const> {  public: const CSimBuildingDef* Object; CDefPointer(void* p) : Object((const CSimBuildingDef*)p) { } CDefPointer(const CDefPointer& other) : Object(other.Object) { } friend int __cdecl ::main(); };
+class CTCSoundAtmosphere { public: virtual void OnInitialActivate();  friend int __cdecl ::main(); };
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+CDefPointer<CSimBuildingDef const> CThingBuilding::PeekPSimDefinition() const { long* def = (long*)((long*)this)[1]; Did('p', (long)this); if (def) ++def[1]; return CDefPointer<const CSimBuildingDef>(def); }
+void CTCSoundAtmosphere::OnInitialActivate() { Did('o', (long)this, ((long*)this)[5]); }
 int main()
 {
-    static CThing thing; static CTCVillage village; static CInterfaceMap::SEntry entries[2]; static CBuildingDef defA, defB;
-    static CThingBuilding bA, bB, bNone; static CBuildingList::node head, n[3];
-    memset(&thing, 0, sizeof(thing)); memset(&village, 0, sizeof(village));
-    entries[0].type = 0x22; entries[0].component = (CTCBase*)&village; entries[1].type = 0x30;
-    thing.m_interfaces.first = entries; thing.m_interfaces.last = entries + 2; thing.m_presentBits[1] |= 1UL << (0x22 & 31);
-    defA.m_count = 1; defA.LivingSpaces = 3; defB.m_count = 1; defB.LivingSpaces = 4;
-    bA.m_pDef = &defA; bB.m_pDef = &defB; bNone.m_pDef = 0;
-    village.VillageBuildings.head = &head; head.next = &n[0]; n[0].next = &n[1]; n[1].next = &n[2]; n[2].next = &head;
-    n[0].value.m_pItem = &bA; n[1].value.m_pItem = &bNone; n[2].value.m_pItem = &bB;
-    CTCSoundAtmosphereVillage tc; memset(&tc, 0, sizeof(tc)); tc.ParentThing = &thing; tc.NumLivingSpaces = 99;
-    tc.OnInitialActivate();
-    CHECK(g_baseActivate == 1); CHECK(g_getDef == 3); CHECK(tc.NumLivingSpaces == 7);
-    CHECK(defA.m_count == 1 && defB.m_count == 1); CHECK(g_destroyed == 0);
-    // a def held only by the temporary is destroyed when it is released
-    defA.m_count = 0; g_getDef = 0; head.next = &n[0]; n[0].next = &head;
-    tc.OnInitialActivate();
-    CHECK(tc.NumLivingSpaces == 3); CHECK(g_destroyed == 1); CHECK(g_baseActivate == 2);
-    // empty village
-    head.next = &head; tc.OnInitialActivate(); CHECK(tc.NumLivingSpaces == 0);
-    if (fails == 0) printf("007f50b0_TEST PASS\n"); else printf("007f50b0_TEST FAIL\n");
-    return fails;
+    static long thing[0x40], village[0x20], defs[2][0x12]; long a[2] = { 0, (long)defs[0] }, b[2] = { 0, 0 }, e[2] = { 0, (long)defs[1] }; long head[4], n[3][4]; Component(thing, 0x22, village); thing[8 + 1] &= 0x7fffffff; village[10] = (long)head;
+    head[0] = (long)n[0]; n[0][0] = (long)n[1]; n[1][0] = (long)n[2]; n[2][0] = (long)head; n[0][3] = (long)a; n[1][3] = (long)b; n[2][3] = (long)e; defs[0][0] = defs[1][0] = (long)g_deftable; defs[0][1] = 1; defs[1][1] = 0; defs[0][0x11] = 3; defs[1][0x11] = 5;
+    long self[8]; memset(self, 0, sizeof self); self[1] = (long)thing; self[5] = 77; self[6] = 88; CTCSoundAtmosphereVillage* s = (CTCSoundAtmosphereVillage*)self;
+    (Dirty(), s)->CTCSoundAtmosphereVillage::OnInitialActivate(); WAS 'o', (long)self, 77); WAS 'p', (long)a); WAS 'p', (long)b); WAS 'p', (long)e); WAS 'D', (long)defs[1]); END; CHECK(self[5] == 8 && self[6] == 88 && defs[0][1] == 1);
+    head[0] = (long)head; (Dirty(), s)->CTCSoundAtmosphereVillage::OnInitialActivate(); WAS 'o', (long)self, 8); END; CHECK(self[5] == 0);
+    if (g_bad) { printf("007f50b0 FAIL\n"); return 1; }
+    printf("007f50b0_TEST PASS\n");
+    return 0;
 }

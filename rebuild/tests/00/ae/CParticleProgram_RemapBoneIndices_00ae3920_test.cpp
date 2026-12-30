@@ -22,6 +22,10 @@ static std::_Rb_tree_node_base* Tree(const unsigned long* keys, int from, int to
 {
     if (from >= to) return 0; int m = (from + to) / 2; Map::Node& n = g_nodes[m]; n.Red = false; n.Parent = parent; n.Key = keys[m]; n.Value = keys[m] * 7 % 50; n.Left = Tree(keys, from, m, &n); n.Right = Tree(keys, m + 1, to, &n); return &n;
 }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillRoom() { static void* p[24][16]; char room[0x1800]; int i, k; memset(room, g_fill, sizeof room); for (i = 0; i < 24; ++i) for (k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (i = 0; i < 24; ++i) for (k = 0; k < 16; ++k) free(p[i][k]); }
+static void (*Dirty)() = FillRoom;
 int main()
 {
     static const unsigned long keys[7] = { 0, 2, 5, 7, 11, 40, 0xFFFFFFFF }; static const long bones[10] = { 1, 2, 5, 6, 7, 2, -1, 0, 40, 41 }; int count, groups, i, k;
@@ -30,7 +34,7 @@ int main()
         Map map; g_header.Red = true; map.Header = &g_header; map.Count = count; g_header.Parent = Tree(keys, 0, count, &g_header); g_header.Left = count ? (std::_Rb_tree_node_base*)&g_nodes[0] : &g_header; g_header.Right = count ? (std::_Rb_tree_node_base*)&g_nodes[count - 1] : &g_header;
         CArray<C3DGroup2> list; list.First = (C3DGroup2*)malloc(groups * sizeof(C3DGroup2) + 1); list.Last = list.End = list.First + groups; char* was[10]; g_sets = 0;
         for (i = 0; i < groups; ++i) { int size = i % 4 * blend; C3DGroup2& g = list.First[i]; g.BoneIndex = bones[i]; was[i] = g.First = (char*)malloc(size + 1); g.Last = g.End = g.First + size; memset(g.First, i + 1, size); }
-        CParticleProgram::Run(map, list);
+        static Map::Node nodes[8]; memcpy(nodes, g_nodes, sizeof nodes); Dirty(); CParticleProgram::Run(map, list); CHECK(!memcmp(nodes, g_nodes, sizeof nodes));     // the table does not change
         for (i = k = 0; i < groups; ++i) {
             int at = 0; while (at < count && keys[at] != (unsigned long)bones[i]) ++at; if (at == count) continue;
             CHECK(k < list.Last - list.First); const C3DGroup2& g = list.First[k++]; int size = i % 4 * blend, b; CHECK((unsigned long)g.BoneIndex == keys[at] * 7 % 50 && g.Last - g.First == size && g.End >= g.Last); for (b = 0; b < size; ++b) CHECK(g.First[b] == i + 1);

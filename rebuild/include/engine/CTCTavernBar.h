@@ -24,6 +24,11 @@ public:
     // Ego_r.pdb / FableWin.pdb ?FreeSlot@CTCTavernBar@@QAEXJ@Z (public). Declaration only.
     void FreeSlot(long index);                                              // 0x007BA4F0
 #endif
+#ifdef FABLE_RETAIL_CTCTAVERNBAR_JUGS
+    // Opt-in (rows 0x007B9F60 0x00969470): both public in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
+    CIntelligentPointer<CThingObject> GetJug(long slot);                 // 0x007B9F60
+    bool GetEmptyJugSlot(CThing& creature, class C3DVector& pos, class CRightHandedSet& rh_set, long& action_point, long& slot);   // 0x007BA1D0
+#endif
 private:
     std::vector<CIntelligentPointer<CThingObject> > Jugs;
     CIntelligentPointer<CThingAICreature> Barman;

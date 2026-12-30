@@ -22,6 +22,11 @@ class C3DAnimationStats:public CBaseObject{public:
 #ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
  bool HasEvent(const class CCharString& name) const;
 #endif
+#ifdef FABLE_RETAIL_C3DANIMATIONSTATS_EVENTTIME
+ // Opt-in (rows 0x006F9130 0x006F9790 0x00A36DF0): GetEventTime Ego_r.pdb, FableWin.pdb, Ego_d.pdb, out of line; GetDuration FableWin.pdb, Ego_d.pdb, inline.
+ float GetEventTime(const class CCharString& name) const;   // 0x00A4EAE0
+ float GetDuration() const { return Duration; }
+#endif
 C3DAnimationStats(const C3DAnimationStats&);
 C3DAnimationStats();
 virtual ~C3DAnimationStats();

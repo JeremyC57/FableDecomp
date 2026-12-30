@@ -1,269 +1,78 @@
-// Behaviour test for 0x00858A20 CCombatActionBase::SetupCombatInterrupts: runs the reconstructed body over a stub animation
-// event manager; checks every event-driven member (interrupt time scaled by the creature's stats speed, reset-combo time,
-// movement-interrupt frame plus the anim delay, speed-variation start/end and the -1 fallback), the stats def release and the
-// fetched event list being freed.
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <new>
-
-long g_FramesPerSecond = 15;
-
-static int g_strings = 0;
-class CCharString { public:
-    char m_text[64];
-    CCharString(const char* text, long = -1) { std::strcpy(m_text, text); ++g_strings; }
-    CCharString(const CCharString& o) { std::strcpy(m_text, o.m_text); ++g_strings; }
-    ~CCharString() { --g_strings; }
-};
-CCharString g_combtActionFinishedEventName("COMBT_ACTION_FINISHED");
-CCharString g_strikeEventResetComboEventName("STRIKE_EVENT_RESET_COMBO");
-CCharString g_allowMovementInterruptEventName("ALLOW_MOVEMENT_INTERRUPT");
-
-struct CAnimEvent {
-    CCharString Name;
-    float       Time;
-};
-struct CAnimEventVector {
-    CAnimEvent* First;
-    CAnimEvent* Last;
-    CAnimEvent* End;
-    CAnimEventVector() : First(0), Last(0), End(0) { }
-    static void Destroy(CAnimEvent* first, CAnimEvent* last)
-    {
-        for (; first != last; ++first)
-            first->~CAnimEvent();
-    }
-    ~CAnimEventVector()
-    {
-        Destroy(First, Last);
-        if (First)
-            free(First);
-    }
-};
-
-struct SEventEntry { const char* name; float time; };
-static SEventEntry g_events[8];
-static int g_eventCount = 0;
-static unsigned long g_lastAnimID = 0;
-static int g_getEventsCalls = 0;
-namespace NAnimationEvents {
-class CManager { public:
-    virtual ~CManager() { }
-    virtual void GetEvents(unsigned long animID, CAnimEventVector& events) const
-    {
-        ++g_getEventsCalls; g_lastAnimID = animID;
-        events.First = (CAnimEvent*)std::malloc(sizeof(CAnimEvent) * 2);
-        for (int i = 0; i < 2; ++i) {
-            CAnimEvent* e = &events.First[i];
-            new (&e->Name) CCharString(i == 0 ? "A" : "B");
-            e->Time = (float)i;
-        }
-        events.Last = events.End = events.First + 2;
-    }
-    bool AnimHasEvent(unsigned long animID, const CCharString& eventName) const
-    {
-        if (animID != 42) return false;
-        for (int i = 0; i < g_eventCount; ++i)
-            if (std::strcmp(g_events[i].name, eventName.m_text) == 0) return true;
-        return false;
-    }
-    float GetEventTimeInSeconds(unsigned long animID, const CCharString& eventName) const
-    {
-        if (animID != 42) return -100.0f;
-        for (int i = 0; i < g_eventCount; ++i)
-            if (std::strcmp(g_events[i].name, eventName.m_text) == 0) return g_events[i].time;
-        return -50.0f;
-    }
-};
-}
-static NAnimationEvents::CManager g_manager;
-NAnimationEvents::CManager* GetAnimManager() { return &g_manager; }
-
-static int g_destroyed = 0;
-struct CDefBase {
-    virtual void v00() { }
-    virtual void Destroy() { ++g_destroyed; }
-    long RefCount;
-    void Release() { if (--RefCount == 0) Destroy(); }
-};
-class CCreatureStatsDef : public CDefBase { public:
-    float Speed;
-};
-template <class T> class CDefPointer { public:
-    T* m_p;
-    CDefPointer() : m_p(0) { }
-    ~CDefPointer() { if (m_p) m_p->Release(); }
-    T* operator->() const { return m_p; }
-};
-static CCreatureStatsDef* g_stats = 0;
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer<CCreatureStatsDef>& out)
-    {
-        if (!g_stats) return false;
-        ++g_stats->RefCount; out.m_p = g_stats; return true;
-    }
-};
-class CThing { public:
-    CDefClassBase* PDef;
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { return m_pItem; }
-};
-class CAnimationEntry { public:
-    unsigned long AnimID;
-};
-
-class CCombatActionBase { public:
-    long m_delay;
-    virtual ~CCombatActionBase() { }
-    virtual long GetAnimDelayTime() const { return m_delay; }
-    CBaseIntelligentPointer PCreature;
-    long                    TotalTime;
-    CAnimationEntry*        PAnimEntry;
-    float StrikeEventInterruptTime;
-    float StrikeEventResetComboTime;
-    long  MovementEventInterruptFrame;
-    float StrikeSpeedVariationStartTime;
-    float StrikeSpeedVariationEndTime;
-    bool  HasStrikeEventInterrupt;
-    bool  HasStrikeEventResetCombo;
-    bool  HasMovementEventInterrupt;
-    void SetupCombatInterrupts();
-};
-
-void CCombatActionBase::SetupCombatInterrupts()
+// Behaviour test of 0x00858A20, run on the object of the row: the times of the combat events of an animation: the end of the strike comes earlier for a quick creature, the combo, the movement and the stretch with a changed speed
+#define ROW "00858a20"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
 {
-    float framesPerSecond = (float)g_FramesPerSecond;
-    float timeScale = 1.0f;
-    unsigned long animID = PAnimEntry->AnimID;
-    NAnimationEvents::CManager* manager = GetAnimManager();
-    CAnimEventVector events;
-    manager->GetEvents(animID, events);
-    if (manager->AnimHasEvent(animID, g_combtActionFinishedEventName)) {
-        HasStrikeEventInterrupt = true;
-        float eventTime = manager->GetEventTimeInSeconds(animID, g_combtActionFinishedEventName);
-        float totalTime = (TotalTime - GetAnimDelayTime()) / framesPerSecond;
-        float speed = 1.0f;
-        CDefPointer<CCreatureStatsDef> stats;
-        CDefClassBase* creatureDef = PCreature.GetPItem()->PDef;
-        if (creatureDef->GetSubDef(stats))
-            speed = stats->Speed;
-        StrikeEventInterruptTime = eventTime + (totalTime - eventTime) * (1.0f - speed) * 0.5f;
-    }
-    if (manager->AnimHasEvent(animID, g_strikeEventResetComboEventName)) {
-        HasStrikeEventResetCombo = true;
-        StrikeEventResetComboTime = manager->GetEventTimeInSeconds(animID, g_strikeEventResetComboEventName);
-    }
-    if (manager->AnimHasEvent(animID, g_allowMovementInterruptEventName)) {
-        HasMovementEventInterrupt = true;
-        MovementEventInterruptFrame = (long)(manager->GetEventTimeInSeconds(animID, g_allowMovementInterruptEventName) * framesPerSecond);
-    }
-    bool hasStart;
-    {
-        CCharString name("STRIKE_SPEED_VARIATION_START");
-        hasStart = manager->AnimHasEvent(animID, name);
-    }
-    if (hasStart) {
-        {
-            CCharString name("STRIKE_SPEED_VARIATION_START");
-            StrikeSpeedVariationStartTime = manager->GetEventTimeInSeconds(animID, name);
-        }
-        bool hasEnd;
-        {
-            CCharString name("STRIKE_SPEED_VARIATION_END");
-            hasEnd = manager->AnimHasEvent(animID, name);
-        }
-        if (hasEnd) {
-            CCharString name("STRIKE_SPEED_VARIATION_END");
-            StrikeSpeedVariationEndTime = manager->GetEventTimeInSeconds(animID, name);
-        } else {
-            StrikeSpeedVariationStartTime = -1.0f;
-            StrikeSpeedVariationEndTime = -1.0f;
-        }
-    }
-    StrikeEventInterruptTime *= timeScale;
-    StrikeEventResetComboTime *= timeScale;
-    StrikeSpeedVariationStartTime *= timeScale;
-    StrikeSpeedVariationEndTime *= timeScale;
-    if (HasMovementEventInterrupt) {
-        MovementEventInterruptFrame = (long)(MovementEventInterruptFrame * timeScale);
-        MovementEventInterruptFrame += GetAnimDelayTime();
-    }
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
 }
-
-static void SetEvent(int i, const char* name, float time) { g_events[i].name = name; g_events[i].time = time; }
-
-static void Reset(CCombatActionBase& a)
-{
-    a.StrikeEventInterruptTime = 9.0f; a.StrikeEventResetComboTime = 9.0f; a.MovementEventInterruptFrame = 99;
-    a.StrikeSpeedVariationStartTime = 9.0f; a.StrikeSpeedVariationEndTime = 9.0f;
-    a.HasStrikeEventInterrupt = false; a.HasStrikeEventResetCombo = false; a.HasMovementEventInterrupt = false;
-}
-
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+static void __fastcall DeleteDef(void* self, int) { Did('D', (long)self); }
+static void* g_deftable[2] = { 0, (void*)DeleteDef };
+static long g_delay;
+static long __fastcall Delay(void* self, int) { Did('6', (long)self); return g_delay; }
+class CCharString; extern const CCharString STRIKE_ACTION_FINISHED; extern const CCharString STRIKE_EVENT_RESET_COMBO; extern const CCharString COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT;
+static int g_has; static const float* g_times; static void* g_man; static void* g_stats; static bool g_none, g_empty; static long g_info[1] = { 77 };
+template <class S> static int Which(const S& name) { if (&name == &STRIKE_ACTION_FINISHED) return 0; if (&name == &STRIKE_EVENT_RESET_COMBO) return 1; if (&name == &COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT) return 2; return !strcmp(name.Text, "STRIKE_SPEED_VARIATION_START") ? 3 : !strcmp(name.Text, "STRIKE_SPEED_VARIATION_END") ? 4 : 5; }
+static void __fastcall Events(void* self, int, unsigned long animation, long* out) { Did('E', (long)self, animation); if (out[0] || out[1] || out[2]) ++g_bad; if (g_empty) return; out[0] = (long)calloc(2, 8); out[1] = out[2] = out[0] + 16; }
+static void* __fastcall SubDef(void* self, int, const char* const* name) { Did('b', (long)self, !strcmp(*name, "CCreatureStatsDef")); return g_none ? 0 : g_info; }
+class CCombatActionBase;
+class CCharString;
+class CMainGameComponent;
+class CBaseIntelligentPointer;
+class CBaseObject;
+class CDefinitionManager;
+class CDefClassBase;
+template <class> class CDefPointer;
+namespace NAnimationEvents { class CManager; }
+class CCombatActionBase { protected: void SetupCombatInterrupts();  friend int __cdecl ::main(); };
+class CCharString { public: CCharString(char const * a0, long a1); public: ~CCharString();  public: const char* Text; CCharString() : Text(0) { } friend int __cdecl ::main(); };
+class CMainGameComponent { protected: static long ConstantFPS;  friend int __cdecl ::main(); };
+class CBaseIntelligentPointer { public: CBaseObject * GetPItem() const;  friend int __cdecl ::main(); };
+class CDefinitionManager { protected: CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long a0);  friend int __cdecl ::main(); };
+template<> class CDefPointer<CDefClassBase> {  public: void* Object; CDefPointer(void* p) : Object(p) { } CDefPointer(const CDefPointer& o) : Object(o.Object) { } friend int __cdecl ::main(); };
+namespace NAnimationEvents { class CManager { public: float GetEventTimeInSeconds(unsigned long a0, CCharString const & a1) const; public: bool AnimHasEvent(unsigned long a0, CCharString const & a1) const;  friend int __cdecl ::main(); }; }
+CCharString::CCharString(char const * a0, long a1) { Text = a0; if (a1 != -1) ++g_bad; ++g_live; }
+long CMainGameComponent::ConstantFPS;
+CBaseObject * CBaseIntelligentPointer::GetPItem() const { return (CBaseObject*)((long*)this)[1]; }
+CCharString::~CCharString() { --g_live; }
+void __cdecl operator delete(void * a0) { }
+CDefPointer<CDefClassBase> CDefinitionManager::GetPDefFromGlobalIndex(long a0) { Did('x', (long)this, a0); ++((long*)g_stats)[1]; return CDefPointer<CDefClassBase>(g_stats); }
+CCharString const COMBAT_ACTION_EVENT_ALLOW_MOVEMENT_INTERRUPT;
+CCharString const STRIKE_EVENT_RESET_COMBO;
+float NAnimationEvents::CManager::GetEventTimeInSeconds(unsigned long a0, CCharString const & a1) const { int k = Which(a1); Did('t', (long)this, a0, k); return g_times[k]; }
+bool NAnimationEvents::CManager::AnimHasEvent(unsigned long a0, CCharString const & a1) const { int k = Which(a1); Did('h', (long)this, a0, k); return (g_has >> k & 1) != 0; }
+CCharString const STRIKE_ACTION_FINISHED;
+namespace NAnimationEvents { NAnimationEvents::CManager & __fastcall GetGameEventManager() { Did('m'); return *(NAnimationEvents::CManager*)g_man; } }
 int main()
 {
-    bool ok = true;
-    int baseStrings = g_strings;
-    CDefClassBase creatureDef; CThing creature; creature.PDef = &creatureDef;
-    CAnimationEntry entry; entry.AnimID = 42;
-    CCreatureStatsDef stats; stats.RefCount = 1; stats.Speed = 0.5f;
-
-    CCombatActionBase action;
-    action.m_delay = 10; action.PCreature.m_pItem = &creature; action.TotalTime = 40; action.PAnimEntry = &entry;
-
-    // every event, stats speed 0.5: interrupt = 0.5 + (2.0 - 0.5) * 0.5 * 0.5 = 0.875
-    g_eventCount = 5;
-    SetEvent(0, "COMBT_ACTION_FINISHED", 0.5f);
-    SetEvent(1, "STRIKE_EVENT_RESET_COMBO", 1.25f);
-    SetEvent(2, "ALLOW_MOVEMENT_INTERRUPT", 0.5f);
-    SetEvent(3, "STRIKE_SPEED_VARIATION_START", 0.25f);
-    SetEvent(4, "STRIKE_SPEED_VARIATION_END", 0.75f);
-    g_stats = &stats;
-    Reset(action);
-    action.SetupCombatInterrupts();
-    ok = ok && g_getEventsCalls == 1 && g_lastAnimID == 42 && g_strings == baseStrings;
-    ok = ok && action.HasStrikeEventInterrupt && action.StrikeEventInterruptTime == 0.875f;
-    ok = ok && action.HasStrikeEventResetCombo && action.StrikeEventResetComboTime == 1.25f;
-    ok = ok && action.HasMovementEventInterrupt && action.MovementEventInterruptFrame == 7 + 10;
-    ok = ok && action.StrikeSpeedVariationStartTime == 0.25f && action.StrikeSpeedVariationEndTime == 0.75f;
-    ok = ok && stats.RefCount == 1 && g_destroyed == 0;
-
-    // no stats def: speed 1.0 leaves the event time; start without end: both -1
-    g_stats = 0;
-    g_eventCount = 4;
-    Reset(action);
-    action.SetupCombatInterrupts();
-    ok = ok && action.StrikeEventInterruptTime == 0.5f && action.StrikeSpeedVariationStartTime == -1.0f;
-    ok = ok && action.StrikeSpeedVariationEndTime == -1.0f && g_strings == baseStrings;
-
-    // only reset combo: others untouched, movement frame not re-based
-    g_eventCount = 1;
-    SetEvent(0, "STRIKE_EVENT_RESET_COMBO", 2.0f);
-    Reset(action);
-    action.SetupCombatInterrupts();
-    ok = ok && !action.HasStrikeEventInterrupt && action.StrikeEventInterruptTime == 9.0f;
-    ok = ok && action.HasStrikeEventResetCombo && action.StrikeEventResetComboTime == 2.0f;
-    ok = ok && !action.HasMovementEventInterrupt && action.MovementEventInterruptFrame == 99;
-    ok = ok && action.StrikeSpeedVariationStartTime == 9.0f && action.StrikeSpeedVariationEndTime == 9.0f;
-
-    // a Has flag already set keeps re-basing the old frame
-    g_eventCount = 0;
-    Reset(action);
-    action.HasMovementEventInterrupt = true; action.MovementEventInterruptFrame = 5;
-    action.SetupCombatInterrupts();
-    ok = ok && action.MovementEventInterruptFrame == 15;
-
-    // the last stats reference is destroyed by the local def pointer
-    g_eventCount = 1;
-    SetEvent(0, "COMBT_ACTION_FINISHED", 0.5f);
-    g_stats = &stats; stats.RefCount = 0;
-    Reset(action);
-    action.SetupCombatInterrupts();
-    ok = ok && g_destroyed == 1 && g_strings == baseStrings && g_getEventsCalls == 5;
-
-    if (!ok) { std::printf("00858a20_TEST FAIL\n"); return 1; }
-    std::printf("00858a20_TEST PASS\n");
+    static long self[0x40], entry[1] = { 12 }, creature[0x20], base[8], stats[0x10], man[1]; static void* bt[20]; static void* mt[1]; static void* st[8]; bt[14] = (void*)SubDef; mt[0] = (void*)Events; st[6] = (void*)Delay; self[0] = (long)st; self[0x1d] = (long)entry; self[3] = (long)creature; creature[0x1c] = (long)base; base[0] = (long)bt; base[7] = 0x660; man[0] = (long)mt; g_man = man; stats[0] = (long)g_deftable; stats[1] = 1; F(stats, 0x3c) = 0.5f; g_stats = stats; g_delay = 10; CMainGameComponent::ConstantFPS = 20;
+    long me = (long)self, m = (long)man; CCombatActionBase* s = (CCombatActionBase*)self; char* flag = (char*)self + 0xd8; static const float times[5] = { 2, 3, 1.5f, 4, 5 }; g_times = times;
+    #define SET self[4] = 90; F(self, 0xc4) = 11; F(self, 0xc8) = 12; self[0x33] = 13; F(self, 0xd0) = 14; F(self, 0xd4) = 15; flag[0] = flag[1] = flag[2] = 0; g_live = 2
+    #define RUN (Dirty(), s)->SetupCombatInterrupts(); CHECK(g_live == 0); WAS 'm'); WAS 'E', m, 12)
+    #define IS(a, b, c, d, e) CHECK((F(self, 0xc4) == a && F(self, 0xc8) == b && self[0x33] == c && F(self, 0xd0) == d && F(self, 0xd4) == e && !self[0x30]))
+    SET; g_has = 0; RUN; WAS 'h', m, 12, 0); WAS 'h', m, 12, 1); WAS 'h', m, 12, 2); WAS 'h', m, 12, 3); END; IS(11, 12, 13, 14, 15); CHECK(!flag[0] && !flag[1] && !flag[2]);
+    SET; g_has = 31; RUN; WAS 'h', m, 12, 0); WAS 't', m, 12, 0); WAS '6', me); WAS 'b', (long)base, 1); WAS 'x', 0x660, 77); WAS 'h', m, 12, 1); WAS 't', m, 12, 1); WAS 'h', m, 12, 2); WAS 't', m, 12, 2); WAS 'h', m, 12, 3); WAS 't', m, 12, 3); WAS 'h', m, 12, 4); WAS 't', m, 12, 4); WAS '6', me); END; IS(2.5f, 3, 40, 4, 5); CHECK(flag[0] == 1 && flag[1] == 1 && flag[2] == 1 && stats[1] == 1);
+    SET; g_has = 8; RUN; WAS 'h', m, 12, 0); WAS 'h', m, 12, 1); WAS 'h', m, 12, 2); WAS 'h', m, 12, 3); WAS 't', m, 12, 3); WAS 'h', m, 12, 4); END; IS(11, 12, 13, -1, -1); SET; g_has = 16; RUN; CHECK(g_did == 6); g_did = g_read = 0; IS(11, 12, 13, 14, 15);
+    SET; g_has = 1; g_none = true; RUN; WAS 'h', m, 12, 0); WAS 't', m, 12, 0); WAS '6', me); WAS 'b', (long)base, 1); WAS 'h', m, 12, 1); WAS 'h', m, 12, 2); WAS 'h', m, 12, 3); END; IS(2, 12, 13, 14, 15); CHECK(flag[0] && !flag[1] && !flag[2]); g_none = false; stats[1] = 0; SET; RUN; CHECK(stats[1] == 0 && g_calls[g_did - 4].What == 'D'); g_did = g_read = 0; stats[1] = 1;
+    SET; g_has = 2; RUN; CHECK(!flag[0] && flag[1] && !flag[2]); g_did = g_read = 0; IS(11, 3, 13, 14, 15); SET; g_has = 4; RUN; CHECK(!flag[0] && !flag[1] && flag[2]); IS(11, 12, 40, 14, 15); g_did = g_read = 0; g_empty = true; SET; g_live = 0; RUN;
+    if (g_bad) { printf("00858a20 FAIL\n"); return 1; }
+    printf("00858a20_TEST PASS\n");
     return 0;
 }

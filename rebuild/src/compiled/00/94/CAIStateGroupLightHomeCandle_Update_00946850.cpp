@@ -1,155 +1,106 @@
+// CAIStateGroup_LightHomeCandle::Update() -- takes a free action point of the candle, walks to it, looks at the candle, uses it, gives the point back, forgets the candle and ends; stops early as soon as the candle needs no change any more
 // Leaf: ?Update@CAIStateGroup_LightHomeCandle@@MAEXXZ
-// CAIStateGroup_LightHomeCandle::Update() -- reserve a free action point on the candle, walk to it and look at the candle while it still needs changing, then use the candle, release the point, clear the candle and terminate
-// Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00946850, length 653 bytes (+ int3 padding).
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 / dtor @ 0x00A01C10, CVectorMap::LowerBound @ 0x0040F020,
-// CTCUserActionPointBase::GetNumberOfActionPointsInUse @ 0x007FEC10 / GetFreeActionPoint @ 0x007FEDE0 / FreeActionPoint
-// @ 0x007FEF40, IsCandleInNeedOfChanging @ 0x00946730, AIAction_MoveToPos @ 0x0097EC00, CThing::GetPos @ 0x004C73D0,
-// AIAction_LookAtPos @ 0x0097D580, CCreatureAction_UseObject ctor @ 0x0069F230 / dtor @ 0x006290E0,
-// AIAction_PerformActionAndWait @ 0x0097DB70, CIntelligentPointer<CThing> ctor @ 0x004A96F0 / operator= @ 0x004A9760,
-// Terminate @ 0x008FCF40.
-// Shape: the HasTC result is stored in the bool that later receives the arrival flag (frame byte shared); the action-point
-// component is the uninitialised out-parameter GetTC (the absent branch reads the key slot); the candle position is a
-// frame C3DVector (user copy ctor); the pointer clear goes through a named null CIntelligentPointer.
-// Layout: Ego_r.pdb CAIStateGroup_LightHomeCandle (0x1c): PCandle +0x14; retail CCreatureAction_UseObject is 0xe0 bytes.
-// Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
-// Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_MoveToPos 0x0097EC00 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, bool&, EMovementType, bool, bool, const CThing*, bool, float) (Ego_r.pdb / FableWin.pdb).
-enum EMovementType;                           // MS forward enum
-enum EAIActionRepeat;                         // MS forward enum
-#include "fable_compiler.h"
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00946850, 653 bytes (+ int3 padding), slot 12 of the class table 0x0128BDBC.
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 and its destructor 0x00A01C10, CVectorMap::LowerBound 0x0040F020 (GetTC expanded, 0x2D), CTCUserActionPointBase::GetNumberOfActionPointsInUse 0x007FEC10, GetFreeActionPoint 0x007FEDE0 and
+//   SetActionPointAsFree 0x007FEF40, IsCandleInNeedOfChanging 0x00946730, AIAction_MoveToPos 0x0097EC00, AIAction_LookAtPos 0x0097D580 and AIAction_PerformActionAndWait 0x0097DB70, CThing::GetPos 0x004C73D0, CCreatureAction_UseObject's
+//   constructor 0x0069F230 and destructor 0x006290E0, CIntelligentPointer<CThing>(CThing*) 0x004A96F0 and operator= 0x004A9760, Terminate 0x008FCF40.
+// Shape: without the component the out word is read as it stands. The mark of arrival belongs to one round of the walk; nobody reads it.
+// Classes: the shared headers.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_HASTC_MATERIALISED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_USEOBJECT
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
+#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE_POINTSINUSE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE
+#define FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_CANDLECALLS
+#include "engine/fable_ai_action_enums.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up, Forward; };
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    const C3DVector& GetPos() const;       // 0x004C73D0
-    bool HasTC(long t) const { return (m_presentBits[t >> 5] >> (t & 31)) & 1; }
-    template<class T> FABLE_FORCEINLINE void GetTC(T** ppOut, long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-    }
-};
-class CThingCreatureBase : public CThing { public: };
-struct CTCUserActionPointBase {
-public:
-    void SetActionPointAsFree(long a0);   // 0x007FEF40 (Ego_r.pdb ?SetActionPointAsFree@CTCUserActionPointBase@@QAEXJ@Z)
-public:                 // interface 0x2d
-    long GetNumberOfActionPointsInUse() const;        // 0x007FEC10
-    bool GetFreeActionPoint(CThing& user, C3DVector& position, CRightHandedSet& orientation, long& index);   // 0x007FEDE0 (NF35: Ego_r + FableWin ..QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ@Z)
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(T* item);               // 0x004A96F0
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _pad04[0xa4];
-};
-class CCreatureAction_UseObject : public CCreatureActionBase { public:
-    unsigned char _padA8[0x38];
-    CCreatureAction_UseObject(CThingCreatureBase& creature, CThing& usedThing, bool allowTurn);   // 0x0069F230
-    virtual ~CCreatureAction_UseObject();               // 0x006290E0
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* PCreature;              // +0x18
-};
-enum EAIActionReturn { };
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    unsigned char _pad08[0x0c];
-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
-    protected:
-    EAIActionReturn AIAction_MoveToPos(EAIActionRepeat repeat, C3DVector pos, bool& arrived, EMovementType movement, bool a, bool b, const CThing* avoid, bool c, float speed);   // 0x0097EC00
-    public:
-    protected:
-    EAIActionReturn AIAction_LookAtPos(EAIActionRepeat repeat, C3DVector pos, long lookFlags, float tolerance);   protected: // 0x0097D580
-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
-    void Terminate();                           // 0x008FCF40
-};
-class CAIStateGroup_LightHomeCandle : public CAIStateGroupBase { public:
-    CIntelligentPointer<CThing> PCandle;        // +0x14
-    bool IsCandleInNeedOfChanging(CThing* candle);   // 0x00946730
-    protected:
-    virtual void Update();
-    public:
-};
+#include "engine/CRightHandedSet.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCUserActionPointBase.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_LightHomeCandle.h"
+#include "engine/CCreatureAction_UseObject.h"
 
 void CAIStateGroup_LightHomeCandle::Update()
 {
-    if (PCandle.GetPItem() == 0) {
+    if (PCandle.Get() == 0) {
         Terminate();
         return;
     }
-    CTCUserActionPointBase* points;
-    CThing* candle = PCandle.GetPItem();
-    bool arrived = candle->HasTC(0x2d);
-    if (arrived)
-        candle->GetTC(&points, 0x2d);
-    if (points->GetNumberOfActionPointsInUse() != 0 || !IsCandleInNeedOfChanging(PCandle.GetPItem())) {
+    CTCSingleUserActionPoints* points;
+    PCandle->GetTC(TCI_SINGLE_USER_ACTION_POINTS, &points);
+    if (points->GetNumberOfActionPointsInUse() != 0 || !IsCandleInNeedOfChanging(*PCandle)) {
         Terminate();
         return;
     }
     long index;
     C3DVector pos;
     CRightHandedSet orientation;
-    if (!points->GetFreeActionPoint(*(CThing*)(GetCreature()), pos, orientation, index)) {
+    if (!points->GetFreeActionPoint(GetCreature(), pos, orientation, index)) {
         Terminate();
         return;
     }
-    long result;
+    EAIActionReturn result;
     do {
-        if (PCandle.GetPItem() == 0 || !IsCandleInNeedOfChanging(PCandle.GetPItem())) {
-            ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+        if (PCandle.Get() == 0 || !IsCandleInNeedOfChanging(*PCandle)) {
+            points->SetActionPointAsFree(index);
             Terminate();
             return;
         }
-        result = AIAction_MoveToPos((EAIActionRepeat)(2), pos, arrived, (EMovementType)(3), true, true, 0, true, 0.0f);
-    } while (result == 4);
-    if (result != 2 || PCandle.GetPItem() == 0 || !IsCandleInNeedOfChanging(PCandle.GetPItem())) {
-        ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+        bool arrived;
+        result = AIAction_MoveToPos(ACTION_REPEAT_CALLBACK, pos, arrived, AI_MOVEMENT_WALKING, true, true, 0, true, 0.0f);
+    } while (result == AI_ACTION_IN_PROGRESS);
+    if (result != AI_ACTION_FINISHED || PCandle.Get() == 0 || !IsCandleInNeedOfChanging(*PCandle)) {
+        points->SetActionPointAsFree(index);
         Terminate();
         return;
     }
-    C3DVector candlePos = PCandle.GetPItem()->GetPos();
+    C3DVector candle_pos = PCandle->GetPos();
     do {
-        if (PCandle.GetPItem() == 0 || !IsCandleInNeedOfChanging(PCandle.GetPItem())) {
-            ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+        if (PCandle.Get() == 0 || !IsCandleInNeedOfChanging(*PCandle)) {
+            points->SetActionPointAsFree(index);
             Terminate();
             return;
         }
-        result = AIAction_LookAtPos((EAIActionRepeat)(2), candlePos, 0x11, 0.0027777f);
-    } while (result == 4);
-    if (result != 2 || PCandle.GetPItem() == 0 || !IsCandleInNeedOfChanging(PCandle.GetPItem())) {
-        ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+        result = AIAction_LookAtPos(ACTION_REPEAT_CALLBACK, candle_pos, 0x11, 0.0027777f);
+    } while (result == AI_ACTION_IN_PROGRESS);
+    if (result != AI_ACTION_FINISHED || PCandle.Get() == 0 || !IsCandleInNeedOfChanging(*PCandle)) {
+        points->SetActionPointAsFree(index);
         return;
     }
-    AIAction_PerformActionAndWait(CCreatureAction_UseObject(*GetCreature(), *PCandle.GetPItem(), false), false);
-    ((CTCUserActionPointBase*)points)->SetActionPointAsFree(index);
+    AIAction_PerformActionAndWait(CCreatureAction_UseObject(GetCreature(), *PCandle, false), false);
+    points->SetActionPointAsFree(index);
     {
         CIntelligentPointer<CThing> none(0);
         PCandle = none;

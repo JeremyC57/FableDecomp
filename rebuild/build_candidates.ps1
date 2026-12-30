@@ -68395,7 +68395,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008fcf50'
-        Module = '_global'
+        Module = 'CAIStateGroupBase'
         Source = '00/8f/CXMVPlaybackInfo_CXMVPlaybackInfo_008fcf50.cpp'
         TestSource = '00/8f/CXMVPlaybackInfo_CXMVPlaybackInfo_008fcf50_test.cpp'
         PassPattern = 'OK_008fcf50'
@@ -125984,7 +125984,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065fcca'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>'
         Source = '00/65/global_ListNodeInsertBefore0065fcca_0065fcca.cpp'
         TestSource = '00/65/global_ListNodeInsertBefore0065fcca_0065fcca_test.cpp'
         PassPattern = 'LISTINSERT_0065fcca_PASS'
@@ -126278,7 +126278,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006604d1'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>'
         Source = '00/66/global_ListPushFrontWrapper006604d1_006604d1.cpp'
         TestSource = '00/66/global_ListPushFrontWrapper006604d1_006604d1_test.cpp'
         PassPattern = 'LISTPUSH_006604d1_PASS'
@@ -154015,7 +154015,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0056d130'
-        Module = 'std::_Rb_tree<long, std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> > >, std::_Select1st<std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> > > >, std::less<long>, std::allocator<std::pair<long const, std::vector<NUISystem::CMenuEntry*, std::allocator<NUISystem::CMenuEntry*> > > > >'
+        Module = 'std::_Rb_tree<long,std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>,std::_Select1st<std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>>,std::less<long>,std::allocator<std::pair<long const,std::vector<NUISystem::CMenuEntry *,std::allocator<NUISystem::CMenuEntry *>>>>>'
         Source = '00/56/stdRbtree_find_0056d130.cpp'
         TestSource = '00/56/stdRbtree_find_0056d130_test.cpp'
         PassPattern = '0056d130_TEST PASS'
@@ -158883,7 +158883,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0065f317'
-        Module = '_global'
+        Module = 'std::list<CIntelligentPointer<CThingBuilding>,std::allocator<CIntelligentPointer<CThingBuilding>>>'
         Source = '00/65/CRetailListnode0x10_Buynode_0065f317.cpp'
         TestSource = '00/65/CRetailListnode0x10_Buynode_0065f317_test.cpp'
         PassPattern = '0065f317_TEST PASS'
@@ -180723,7 +180723,7 @@ $catalog = @(
         Module = 'std::vector<CArray<unsigned short>>'
         Source = '00/f3/stdvectorCArrayunsignedshort_Mclear_00f3f820.cpp'
         TestSource = '00/f3/stdvectorCArrayunsignedshort_Mclear_00f3f820_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3f820_TEST PASS'
     }
     [pscustomobject]@{
@@ -206243,7 +206243,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f9720'
-        Module = 'CAnimationEventQuery_006f9720'
+        Module = 'NAnimationEvents::CManager'
         Source = '00/6f/CAnimationEventQuery006f9720_AnimHasEvent_006f9720.cpp'
         TestSource = '00/6f/CAnimationEventQuery006f9720_AnimHasEvent_006f9720_test.cpp'
         PassPattern = '006f9720_TEST PASS'
@@ -219231,7 +219231,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0085afd0'
-        Module = 'CThingFilter_IsValidCombatSpline'
+        Module = '`anonymous namespace'::CThingFilter_IsValidCombatSpline'
         Source = '00/85/CThingFilterIsValidCombatSpline_operator_0085afd0.cpp'
         TestSource = '00/85/CThingFilterIsValidCombatSpline_operator_0085afd0_test.cpp'
         PassPattern = '0085afd0_TEST PASS'
@@ -226670,7 +226670,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0088b910'
-        Module = 'CKeyedRecordOwner0088b910'
+        Module = 'CAIBrain'
         Source = '00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910.cpp'
         TestSource = '00/88/CKeyedRecordOwner0088b910_FindLastRecordBelow_0088b910_test.cpp'
         PassPattern = '0088b910_TEST PASS'
@@ -238383,7 +238383,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f9130'
-        Module = 'NAnimationEvents_CManager'
+        Module = 'NAnimationEvents::CManager'
         Source = '00/6f/NAnimationEventsCManager_GetEmbeddedEventTime_006f9130.cpp'
         TestSource = '00/6f/NAnimationEventsCManager_GetEmbeddedEventTime_006f9130_test.cpp'
         PassPattern = '006f9130_TEST PASS'
@@ -254658,7 +254658,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_ReorderTriangleListInPlace_00f3f5a0.cpp'
         TestSource = '00/f3/CTriangleStripifier2_ReorderTriangleListInPlace_00f3f5a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3f5a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -257404,7 +257404,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_CalcSectionScore_00f3d830.cpp'
         TestSource = '00/f3/CTriangleStripifier2_CalcSectionScore_00f3d830_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3d830_TEST PASS'
     }
     [pscustomobject]@{
@@ -264904,7 +264904,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3f3a0.cpp'
         TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3f3a0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3f3a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -267987,7 +267987,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_StripUnusedVerts_00f3b970.cpp'
         TestSource = '00/f3/CTriangleStripifier2_StripUnusedVerts_00f3b970_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3b970_TEST PASS'
     }
     [pscustomobject]@{
@@ -297963,21 +297963,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008686e0'
-        Module = '_global'
+        Module = '`anonymous namespace''
         Source = '00/86/global_GetArmourThresholdValueFromArmourWeights_008686e0.cpp'
         TestSource = '00/86/global_GetArmourThresholdValueFromArmourWeights_008686e0_test.cpp'
         PassPattern = '008686e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008687a0'
-        Module = '_global'
+        Module = '`anonymous namespace''
         Source = '00/86/global_GetArmourResponseDamageAttributeDamageMultiplier_008687a0.cpp'
         TestSource = '00/86/global_GetArmourResponseDamageAttributeDamageMultiplier_008687a0_test.cpp'
         PassPattern = '008687a0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00868a80'
-        Module = '_global'
+        Module = '`anonymous namespace''
         Source = '00/86/global_GetArmourResponseAugmentationDamageMultiplier_00868a80.cpp'
         TestSource = '00/86/global_GetArmourResponseAugmentationDamageMultiplier_00868a80_test.cpp'
         PassPattern = '00868a80_TEST PASS'
@@ -299910,7 +299910,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009b4a20'
-        Module = 'std::vector<unsigned short>'
+        Module = 'CArray<unsigned short>'
         Source = '00/9b/STLvectorunsignedshort_pushback_009b4a20.cpp'
         TestSource = '00/9b/STLvectorunsignedshort_pushback_009b4a20_test.cpp'
         PassPattern = '009b4a20_TEST PASS'
@@ -343431,7 +343431,7 @@ $catalog = @(
         Module = 'std::vector<CArray<unsigned short>>'
         Source = '00/f3/stdvectorCArrayunsignedshort_Minsertoverflow_00f3f890.cpp'
         TestSource = '00/f3/stdvectorCArrayunsignedshort_Minsertoverflow_00f3f890_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3f890_TEST PASS'
     }
     [pscustomobject]@{
@@ -393750,6 +393750,7 @@ $catalog = @(
         Module = 'CParticleProgram'
         Source = '00/ae/CParticleProgram_RemapBoneIndices_00ae3920.cpp'
         TestSource = '00/ae/CParticleProgram_RemapBoneIndices_00ae3920_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00ae3920_TEST PASS'
     }
     [pscustomobject]@{
@@ -404129,7 +404130,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_CalcSectionPolyMask_00f3cf50.cpp'
         TestSource = '00/f3/CTriangleStripifier2_CalcSectionPolyMask_00f3cf50_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3cf50_TEST PASS'
     }
     [pscustomobject]@{
@@ -406865,7 +406866,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_BuildCacheOptimizedVertexList_00f3ba70.cpp'
         TestSource = '00/f3/CTriangleStripifier2_BuildCacheOptimizedVertexList_00f3ba70_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3ba70_TEST PASS'
     }
     [pscustomobject]@{
@@ -408216,7 +408217,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_FindBestStartVertex_00f3e120.cpp'
         TestSource = '00/f3/CTriangleStripifier2_FindBestStartVertex_00f3e120_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3e120_TEST PASS'
     }
     [pscustomobject]@{
@@ -408224,7 +408225,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_CheckForReshadedVerts_00f3d200.cpp'
         TestSource = '00/f3/CTriangleStripifier2_CheckForReshadedVerts_00f3d200_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3d200_TEST PASS'
     }
     [pscustomobject]@{
@@ -408239,7 +408240,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_BuildRings_00f3d980.cpp'
         TestSource = '00/f3/CTriangleStripifier2_BuildRings_00f3d980_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3e120_TEST PASS'
     }
     [pscustomobject]@{
@@ -413354,7 +413355,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50.cpp'
         TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /GS /d2inlT70'
         PassPattern = '00f3ea50_TEST PASS'
     }
     [pscustomobject]@{

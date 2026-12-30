@@ -1,0 +1,6 @@
+# leaf ??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ

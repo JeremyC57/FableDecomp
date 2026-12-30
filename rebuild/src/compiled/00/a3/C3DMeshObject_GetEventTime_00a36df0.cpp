@@ -1,63 +1,45 @@
-// C3DMeshObject::GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source) -- looks the animation up (its id from the animation's playing object, the info from the source's bank), takes the info's counted animation stats and returns the stats' time for the event
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retry 10b: the bank comes from an inline getter (`source->GetBank()`, FIXES B-15) and the animation info is a named local, so GetInfo runs before the hidden result pointer of GetAnimationStats is pushed (retail order).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A36DF0, length 113 bytes.
-// Callees: the playing object's virtual slot 3 (+0x0c, returns the record whose +8 is the animation id),
-// 0x00A242C0 the bank's info lookup (`m_infos[index]` at +0x380; propagated label
-// CTCInventoryAbilities::GetAbilityLevel), 0x00A269C0 C3DAnimationInfo::GetAnimationStats() (counted pointer by
-// hidden pointer into the 8-byte frame), 0x00A4EAE0 C3DAnimationStats::GetEventTime (propagated label
-// CRegion::SetMiniMapRegionExitTextOffsetY: a find on +0x20 and the entry's float at +0x14), then the
-// counted block's destroy thunk / 0x00BFE9BC operator delete when the temporary releases the last reference.
-// `this` is never read (`ret 0Ch` with ecx overwritten first) and no direct caller exists, so the owner class is
-// the manifest's; the argument types are descriptive models of the pointer chains the body walks.
-// Shape: the float result is a named local (homed in the dead `animation` argument slot by `fst`, popped around
-// the release and reloaded); the counted temporary's inline destructor runs after it.
-#include "engine/CCountedPointer.h"
-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
-
-
-class C3DAnimationStats { public:
-    float GetEventTime(long event) const;                // 0x00A4EAE0
-};
-class C3DAnimationInfo { public:
-    CCountedPointer<const C3DAnimationStats> GetAnimationStats();   // 0x00A269C0
-};
-class CMeshDataBank { public:
-    C3DAnimationInfo const* PeekAnimation(unsigned long a0) const;   // 0x00A242C0 (Ego_r.pdb ?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z)
-};
-struct C3DAnimationBank {
-};
-struct SAnimationRecord {
-    unsigned char _pad00[8];
-    long          AnimationID;                           // +0x08
-};
-struct CAnimationPlayer {
-    virtual void v00(); virtual void v01(); virtual void v02();
-    virtual SAnimationRecord* GetRecord();               // slot 3 (+0x0c)
-};
-struct SAnimationHolder {
-    unsigned char     _pad00[8];
-    CAnimationPlayer* Player;                            // +0x08
-};
-struct SAnimationRef {
-    void*             _vt;
-    SAnimationHolder* Holder;                            // +0x04
-};
-struct SAnimationSource {
-    void*             _vt;
-    C3DAnimationBank* Bank;                              // +0x04
-    C3DAnimationBank* GetBank() const { return Bank; }
-};
-
-class C3DMeshObject { public:
-    virtual void v00();
-    float GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source);
-};
-
-float C3DMeshObject::GetEventTime(long event, const SAnimationRef* animation, const SAnimationSource* source)
+// C3DMeshObject::GetEventTime(const CCharString& name, const C3DAnimationBlendState& blend_state, const C3DAnimationManager& manager) const -- the time of the event in the first animation of the blend state's base animation
+// Leaf: ?GetEventTime@C3DMeshObject@@QBEMABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A36DF0, 113 bytes. No caller in Fable.exe.
+// Callees: the base animation's FindFirstAnimation (virtual slot 3), CMeshDataBank::PeekAnimation 0x00A242C0, C3DAnimationInfo::GetAnimationStats 0x00A269C0, C3DAnimationStats::GetEventTime 0x00A4EAE0, operator delete 0x00BFE9BC.
+// Classes: the shared headers.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CBASECLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DANIMATIONSTATE
+#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
+#define FABLE_RETAIL_C3DANIMATIONSTATE_ACCESSORS
+#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_ACCESSORS
+#define FABLE_RETAIL_C3DANIMATIONMANAGER_PEEKMESHBANK
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_PEEKANIMATION
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_C3DANIMATIONSTATS_EVENTTIME
+#define FABLE_RETAIL_C3DMESHOBJECT_GETEVENTTIME
+#include "fable_compiler.h"
+#include "fable_string.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/C3DAnimationStats.h"
+#include "engine/C3DMeshObject.h"
+#include "engine/C3DAnimationState.h"
+#include "engine/C3DAnimationBlendState.h"
+#include "engine/C3DAnimationManager.h"
+#include "engine/CMeshDataBank.h"
+float C3DMeshObject::GetEventTime(const CCharString& name, const C3DAnimationBlendState& blend_state, const C3DAnimationManager& manager) const
 {
-    long animationID = animation->Holder->Player->GetRecord()->AnimationID;
-    C3DAnimationInfo* info = ((C3DAnimationInfo*)((CMeshDataBank*)(source->GetBank()))->PeekAnimation(animationID));
-    float time = info->GetAnimationStats()->GetEventTime(event);
-    return time;
+    const C3DAnimationState& first = blend_state.PeekBaseAnimation().FindFirstAnimation();
+    const C3DAnimationInfo* info = manager.PeekMeshBank()->PeekAnimation(first.GetAnimationIndex());
+    return info->GetAnimationStats()->GetEventTime(name);
 }

@@ -1,0 +1,8 @@
+??$_Construct@VC3DGroup2@@V1@@std@@YAXPAVC3DGroup2@@ABV1@@Z
+??0C3DGroup2@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_allocate_and_copy@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEPAVC3DGroup2@@IPAV3@0@Z
+?_M_set@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@IAEXPAVC3DGroup2@@00@Z
+?allocate@?$allocator@VC3DGroup2@@@std@@QAEPAVC3DGroup2@@IPBX@Z
+?capacity@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QBEIXZ
+?size@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QBEIXZ

@@ -1,0 +1,11 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetForward@CRightHandedSet@@QAEXABVC3DVector@@@Z
+?SetUp@CRightHandedSet@@QAEXABVC3DVector@@@Z

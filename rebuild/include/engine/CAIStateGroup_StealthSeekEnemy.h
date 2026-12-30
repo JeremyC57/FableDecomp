@@ -18,6 +18,10 @@ enum EAIStateGroupType;
 class CThing;
 #include "engine/CIntelligentPointer.h"
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_SEEK
+#include "engine/C3DVector.h"
+class CTCPerceiveThing;
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -40,9 +44,18 @@ public:
 #else
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThing>
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_SEEK
+    // Opt-in (rows 0x0093C4E0 0x0093C6D0 0x0093C7B0): the vector with its type (the same bytes) and three private members of Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
+    C3DVector     DetectedPos;                               // +0x1c
+private:
+    bool IsStillRunnable(const CTCPerceiveThing& perceive) const;         // 0x0093C4E0
+    void SetWhatsThatAnimation(const CTCPerceiveThing* perceive);         // 0x0093C6D0
+    void MoveTowardsEnemy(const CTCPerceiveThing* perceive);              // 0x0093C7B0
+#else
     float         DetectedPos_X;                             // +0x1c C3DVector::X
     float         DetectedPos_Y;                             // +0x20 C3DVector::Y
     float         DetectedPos_Z;                             // +0x24 C3DVector::Z
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x009022EC CAIStateGroup_StealthSeekEnemy::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x008FF588 ??0CAIStateGroup_StealthSeekEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
@@ -56,9 +69,13 @@ public:
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_StealthSeekEnemy) == 0x28);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_StealthSeekEnemy, PEnemy) == 0x14);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_SEEK
+FABLE_STATIC_ASSERT_AT(42, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos) == 0x1c);
+#else
 FABLE_STATIC_ASSERT_AT(42, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_X) == 0x1c);
 FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Y) == 0x20);
 FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Z) == 0x24);
+#endif
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

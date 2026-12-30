@@ -1,0 +1,35 @@
+== noni_0056ad40
+  differs 4284 -> 4289 ?Activate@CTCBoastUI@@QAEXXZ
+compared 247 247
+== noauto_00859a70
+compared 80 80
+== noeq_00859a70
+  differs 553 -> 476 ?IsValidStrikeEventName@?A0x@@YI_NABVCCharString@@AA_N111@Z
+compared 80 80
+== noforce_00f3e120
+  differs 276 -> 280 ?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+compared 297 297
+== nospec_00f3e120
+  differs 276 -> 280 ?_M_fill_insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z
+compared 297 297
+== for_00f3e120
+  differs 115 -> 46 ??$__uninitialized_copy@PAV?$CArray@J@@PAV1@@std@@YIPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z
+  differs 127 -> 42 ??$__uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@ABU__false_type@0@@Z
+  differs 18 -> 42 ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+  differs 308 -> 308 ?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+  differs 203 -> 263 ?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z
+compared 297 297
+== noloops_00f3e120
+  differs 115 -> 46 ??$__uninitialized_copy@PAV?$CArray@J@@PAV1@@std@@YIPAV?$CArray@J@@PAV1@00ABU__false_type@0@@Z
+  differs 127 -> 42 ??$__uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@ABU__false_type@0@@Z
+  differs 18 -> 42 ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+  differs 308 -> 308 ?_M_fill_insert@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@QAEXPAV?$CArray@J@@IABV3@@Z
+  differs 203 -> 263 ?_M_insert_overflow@?$vector@V?$CArray@J@@V?$allocator@V?$CArray@J@@@std@@@std@@IAEXPAV?$CArray@J@@ABV3@ABU__false_type@2@I_N@Z
+compared 297 297
+== nof1_00783380
+  differs 768 -> 753 ?SpawnCrowdMember@CTCBoastingCrowdControl@@AAE_NABVCThing@@ABVCThingMarker@@AAVCThingVillage@@@Z
+compared 45 45
+== nof2_00783380
+  differs 768 -> 727 ?SpawnCrowdMember@CTCBoastingCrowdControl@@AAE_NABVCThing@@ABVCThingMarker@@AAVCThingVillage@@@Z
+compared 45 45
+MARKSDONE

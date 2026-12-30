@@ -1,94 +1,51 @@
-// behaviour test for 0x00AE81F0 std::vector<C3DGroup2>::_M_insert_overflow: reallocate to size + max(size, n), copy the prefix, construct n copies of x, copy the suffix unless at the end, free the old block
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gLive = 0;                                    // live heap blocks
-static void* Alloc(unsigned int n) { if (n == 0) return 0; ++gLive; return std::malloc(n); }
-static void Free(void* p) { if (p) { --gLive; std::free(p); } }
-struct SGroup {                                          // C3DGroup2 model: bone index + an owned blend array
-    long BoneIndex; long* Blends; unsigned int NoBlends;
-    SGroup() : BoneIndex(-1), Blends(0), NoBlends(0) { }
-    SGroup(long bone, unsigned int n) : BoneIndex(bone), Blends((long*)Alloc(n * sizeof(long))), NoBlends(n)
-    { for (unsigned int i = 0; i < n; ++i) Blends[i] = bone * 10 + (long)i; }
-    SGroup(const SGroup& o) : BoneIndex(o.BoneIndex), Blends((long*)Alloc(o.NoBlends * sizeof(long))), NoBlends(o.NoBlends)
-    { for (unsigned int i = 0; i < NoBlends; ++i) Blends[i] = o.Blends[i]; }
-    SGroup& operator=(const SGroup& o)
-    {
-        if (this != &o) { Free(Blends); BoneIndex = o.BoneIndex; NoBlends = o.NoBlends; Blends = (long*)Alloc(NoBlends * sizeof(long));
-            for (unsigned int i = 0; i < NoBlends; ++i) Blends[i] = o.Blends[i]; }
-        return *this;
-    }
-    ~SGroup() { Free(Blends); }
-    bool Check(long bone, unsigned int n) const
-    {
-        if (BoneIndex != bone || NoBlends != n) return false;
-        for (unsigned int i = 0; i < n; ++i) if (Blends[i] != bone * 10 + (long)i) return false;
-        return true;
-    }
-};
-template <class T> struct TVec {                         // STLport vector model
-    T* Start; T* Finish; T* EndOfStorage;
-    TVec() : Start(0), Finish(0), EndOfStorage(0) { }
-    unsigned int size() const { return (unsigned int)(Finish - Start); }
-    unsigned int capacity() const { return (unsigned int)(EndOfStorage - Start); }
-    static T* UninitCopy(T* first, T* last, T* result) { for (; first != last; ++first, ++result) new (result) T(*first); return result; }
-    static T* UninitFillN(T* first, unsigned int n, const T& x) { for (; n > 0; --n, ++first) new (first) T(x); return first; }
-    void Clear() { for (T* p = Start; p != Finish; ++p) p->~T(); Free(Start); }
-    void Set(T* s, T* f, T* e) { Start = s; Finish = f; EndOfStorage = e; }
-    void reserve(unsigned int n)
-    {
-        if (capacity() < n) {
-            unsigned int old = size();
-            T* tmp;
-            if (Start) { tmp = (T*)Alloc(n * sizeof(T)); UninitCopy(Start, Finish, tmp); Clear(); }
-            else tmp = (T*)Alloc(n * sizeof(T));
-            Set(tmp, tmp + old, tmp + n);
-        }
-    }
-    void InsertOverflow(T* pos, const T& x, unsigned int fill, bool atend)
-    {
-        unsigned int old = size();
-        unsigned int len = old + (old > fill ? old : fill);
-        T* ns = (T*)Alloc(len * sizeof(T));
-        T* nf = UninitCopy(Start, pos, ns);
-        if (fill == 1) { new (nf) T(x); ++nf; } else nf = UninitFillN(nf, fill, x);
-        if (!atend) nf = UninitCopy(pos, Finish, nf);
-        Clear();
-        Set(ns, nf, ns + len);
-    }
-    void push_back(const T& x) { if (Finish != EndOfStorage) { new (Finish) T(x); ++Finish; } else InsertOverflow(Finish, x, 1, true); }
-    void erase(T* first, T* last)
-    {
-        T* d = first;
-        for (T* s = last; s != Finish; ++s, ++d) *d = *s;
-        for (T* p = d; p != Finish; ++p) p->~T();
-        Finish = d;
-    }
-    void insert(T* pos, unsigned int n, const T& x)
-    {
-        if (n == 0) return;
-        if (pos == Finish && (unsigned int)(EndOfStorage - Finish) >= n) { Finish = UninitFillN(Finish, n, x); return; }
-        InsertOverflow(pos, x, n, pos == Finish);
-    }
-    void resize(unsigned int n, const T& x) { if (n < size()) erase(Start + n, Finish); else insert(Finish, n - size(), x); }
-    void resize(unsigned int n) { resize(n, T()); }
-};
+// Behaviour test of 0x00AE81F0, run on the object of the row: a list of groups grows: what stands before the place, the copies of the new group, what stood behind it; every group is a copy of its own
+#define ROW "00ae81f0"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static int g_bad, g_live;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+// The calls are written down with Did and read back in their order with WAS; END says that none is left.
+struct SCall { char What; long A[4]; }; static SCall g_calls[256]; static int g_did, g_read;
+static void Did(char what, long a = 0, long b = 0, long c = 0, long d = 0) { SCall x; x.What = what; x.A[0] = a; x.A[1] = b; x.A[2] = c; x.A[3] = d; if (g_did < 256) g_calls[g_did++] = x; }
+static void Was(int line, char what, long a = 0, long b = 0, long c = 0, long d = 0)
+{
+    SCall x = { 0 }; if (g_read < g_did) x = g_calls[g_read]; ++g_read;
+    if (x.What != what || x.A[0] != a || x.A[1] != b || x.A[2] != c || x.A[3] != d) { ++g_bad; printf("%s line %d: call %c %lx %lx %lx %lx, not %c %lx %lx %lx %lx\n", ROW, line, x.What ? x.What : '-', x.A[0], x.A[1], x.A[2], x.A[3], what, a, b, c, d); }
+}
+#define END do { CHECK(g_read == g_did); g_read = g_did = 0; } while (0)
+#define WAS Was(__LINE__,
+static long& W(void* p, unsigned offset) { return *(long*)((char*)p + offset); }
+static float& F(void* p, unsigned offset) { return *(float*)((char*)p + offset); }
+// Dirty fills the stack, and heap blocks that it gives back again, with 0x5A before each call of the row's function, so that a start value which is lost shows.
+static int g_fill = 0x5A;
+static void FillHeap() { static void* p[24][16]; for (int i = 0; i < 24; ++i) for (int k = 0; k < 16; ++k) memset(p[i][k] = malloc(4 * i + 4), 0x5A, 4 * i + 4); for (int n = 0; n < 24 * 16; ++n) free(p[0][n]); }
+static void FillRoom() { char room[0x1800]; memset(room, g_fill, sizeof room); FillHeap(); } static void (*Dirty)() = FillRoom;
+inline void* __cdecl operator new(unsigned int, void* where) { return where; }
+int __cdecl main();
+// a skinning group: its bone, then the list of its blends as {first, end, end of the block}
+struct SGroup { long Bone; char* First; char* End; char* Cap; };
+static SGroup Group(long bone, int blends) { SGroup g; g.Bone = bone; g.First = blends ? (char*)malloc(blends * 8) : 0; g.End = g.Cap = g.First + blends * 8; for (int i = 0; i < blends * 8; ++i) g.First[i] = (char)(bone * 16 + i); return g; }
+static bool Same(const SGroup& a, long bone, int blends) { if (a.Bone != bone || a.End - a.First != blends * 8) return false; for (int i = 0; i < blends * 8; ++i) if (a.First[i] != (char)(bone * 16 + i)) return false; return true; }
+struct SGroups { SGroup* First; SGroup* End; SGroup* Cap; };
+class C3DGroup2;
+namespace std { template <class> class allocator; }
+namespace std { template <class> class allocator; template <class T, class A = allocator<T> > class vector; }
+namespace std { struct __false_type; }
+class C3DVertexBlend2;
+namespace std { template<> class vector<C3DGroup2, std::allocator<C3DGroup2> > { protected: void _M_insert_overflow(C3DGroup2 * a0, C3DGroup2 const & a1, std::__false_type const & a2, unsigned int a3, bool a4);  friend int __cdecl ::main(); }; }
+namespace std { struct __false_type {  public: long v; friend int __cdecl ::main(); }; }
+namespace std { template<> class vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> > { public: vector(std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> > const & a0);  friend int __cdecl ::main(); }; }
+std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> >::vector(std::vector<C3DVertexBlend2, std::allocator<C3DVertexBlend2> > const & a0) { const SGroup* o = (const SGroup*)((const char*)&a0 - 4); SGroup* t = (SGroup*)((char*)this - 4); int n = o->End - o->First; Did('v', n / 8); t->First = n ? (char*)malloc(n) : 0; memcpy(t->First, o->First, n); t->End = t->Cap = t->First + n; }
+void __cdecl operator delete(void * a0) { free(a0); }
 int main()
 {
-
-    {
-        TVec<SGroup> v;
-        v.reserve(3);
-        v.push_back(SGroup(1, 1)); v.push_back(SGroup(2, 2)); v.push_back(SGroup(3, 3));
-        SGroup x(9, 2);
-        v.InsertOverflow(v.Start + 1, x, 2, false);               // two copies in the middle
-        if (v.size() != 5 || v.capacity() != 6) { std::printf("00ae81f0_TEST FAIL\n"); return 1; }
-        if (!v.Start[0].Check(1, 1) || !v.Start[1].Check(9, 2) || !v.Start[2].Check(9, 2) || !v.Start[3].Check(2, 2) || !v.Start[4].Check(3, 3)) { std::printf("00ae81f0_TEST FAIL\n"); return 1; }
-        v.InsertOverflow(v.Finish, x, 1, true);                   // at the end: len = 5 + 5
-        if (v.size() != 6 || v.capacity() != 10 || !v.Start[5].Check(9, 2)) { std::printf("00ae81f0_TEST FAIL\n"); return 1; }
-        v.Clear();
+    for (int at = 0; at < 4; ++at) for (int fill = 1; fill < 5; ++fill) for (int end = 0; end < 2; ++end) {
+        if (end && at != 3) continue; SGroups v; v.First = (SGroup*)malloc(48); for (int i = 0; i < 3; ++i) v.First[i] = Group(i + 1, i + 1); v.End = v.Cap = v.First + 3; SGroup n = Group(6, 5); std::__false_type f; (Dirty(), ((std::vector<C3DGroup2, std::allocator<C3DGroup2> >*)&v))->_M_insert_overflow((C3DGroup2*)(v.First + at), *(C3DGroup2*)&n, f, fill, end != 0); int calls = 0; while (g_read < g_did) ++calls, ++g_read; CHECK(calls == 3 + fill); g_did = g_read = 0;
+        SGroup* r = v.First; CHECK(r != 0 && v.End == r + 3 + fill && v.Cap == r + 3 + (fill > 3 ? fill : 3)); for (int i = 0; i < 3 + fill; ++i) { int w = i < at ? i : i < at + fill ? 3 : i - fill; CHECK(w == 3 ? Same(r[i], 6, 5) : Same(r[i], w + 1, w + 1)); for (int j = 0; j < i; ++j) CHECK(r[j].First != r[i].First); CHECK(r[i].First != n.First); } CHECK(Same(n, 6, 5));
     }
-    if (gLive != 0) { std::printf("00ae81f0_TEST FAIL\n"); return 1; }
-    std::printf("00ae81f0_TEST PASS\n");
+    { SGroups v = { 0, 0, 0 }; SGroup n = Group(6, 5); std::__false_type f; (Dirty(), ((std::vector<C3DGroup2, std::allocator<C3DGroup2> >*)&v))->_M_insert_overflow(0, *(C3DGroup2*)&n, f, 1, true); CHECK(v.First != 0 && v.End == v.First + 1 && v.Cap == v.End && Same(v.First[0], 6, 5)); }
+    if (g_bad) { printf("00ae81f0 FAIL\n"); return 1; }
+    printf("00ae81f0_TEST PASS\n");
     return 0;
 }

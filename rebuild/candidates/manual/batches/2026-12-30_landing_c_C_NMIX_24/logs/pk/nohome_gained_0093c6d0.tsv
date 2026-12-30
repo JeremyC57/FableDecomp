@@ -1,0 +1,4 @@
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GetAwarenessPosition@CTCPerceiveThing@@QBEABVC3DVector@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ

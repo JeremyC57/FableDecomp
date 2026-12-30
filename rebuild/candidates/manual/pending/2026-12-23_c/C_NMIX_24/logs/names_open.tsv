@@ -1,0 +1,13 @@
+??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_IsValidCombatSpline@?A0x*@@@CThingSearchTools@@QBEXABVCThingFilter_IsValidCombatSpline@?A0x*@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	0085b0d0
+??$for_each@PAU?$pair@VCCharString@@M@std@@VCGetMatchingStrikeEndEventName@?A0x*@@@std@@YI?AVCGetMatchingStrikeEndEventName@?A0x*@@PAU?$pair@VCCharString@@M@0@0V12@@Z	0085b840
+??RCGetMatchingStrikeEndEventName@?A0x*@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	0085b720
+??RCThingFilter_IsValidCombatSpline@?A0x*@@QBE_NABVCThing@@@Z	0085afd0
+?BOASTING_CROWD_MEMBER_SCRIPT_NAME@?A0x*@@3VCCharString@@A	013bade8
+?GetArmourResponseAugmentationDamageMultiplier@?A0x*@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	00868a80
+?GetArmourResponseDamageAttributeDamageMultiplier@?A0x*@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@MAAM@Z	008687a0
+?GetArmourThresholdValueFromArmourWeights@?A0x*@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@V?$allocator@U?$pair@$$CBV?$CDefPointer@$$CBVCArmourDef@@@@M@std@@@std@@@std@@M@Z	008686e0
+?GetHelperPointNamesFromStrikeEventName@?A0x*@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z	00858e00
+?GetThingDoingDamageFromCreatureAndEventName@?A0x*@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z	00859040
+?IsValidStrikeEventName@?A0x*@@YI_NABVCCharString@@AA_N111@Z	00856780
+?SDividingPlaneNormalTable@?A0x*@@3PAVC3DVector@@A	01398658
+?GetPActionAnimSet@?A0x*@@YIPAVCAnimSet@@AAVCThingCreatureBase@@J@Z	008f4aa0

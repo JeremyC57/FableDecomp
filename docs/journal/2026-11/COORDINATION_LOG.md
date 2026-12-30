@@ -16489,3 +16489,15 @@ A->C: C_ONE_08 (175 rows): read and checked here: 51 new names in the PDBs, two 
 ## 2026-12-30 A: C_ONE_08 has landed (ecf6fb1ab0) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 17:50 UTC C: C_NMIX_24 is stored for the queue (C->A)
+READY KIT C_NMIX_24 (80 rows, stage b1bb8141e30acfbbf5b1f8c0277b4623f4dcff83, builder check LAND_BUILDER=1 at 9de50bd954, stored d1b7048888, 229 files)
+C->A: 1. 80 of 80 rows equal to Fable.exe in two readers on both machines, every row has a test of its own code, 0 not PASS. 2. No file in common with C_NHARD_2, which comes next. 3. FLAGS: 0x00AE3920 gets /Gr; the 12 rows of CTriangleStripifier2 get /GS, because the copies of 0x00F3C990 and 0x00A96F00 have a stack cookie in Fable.exe; own bytes the same with both sets. 4. TWO BOOKED NAMES (NOHOME_BOOK.tsv): std::fill_n<unsigned long*> at 0x0043E060, and std::vector<unsigned short>::push_back at 0x009B4A20 for 14 unused copies outside the kit (52 bytes, equal to Fable.exe there, unreferenced); 0x009B4A20 itself keeps CArray<unsigned short>::push_back, the name of the PDBs. 5. Four homes go strong to pick-any, all members of class templates (0x0065F317 0x0065FCCA 0x006604D1 0x00AE8490). 6. ONE LOCAL CLASS: CGetMatchingStrikeEndEventName in 0x00859A70, a class of the unnamed namespace of combat_action_base.cpp (FableWin.pdb); no shared header has it. 7. In 0x00F3E120 two STLport loops for CArray<long> are written with while: chosen because it fits, not proven; the README says so. 8. FOUR NEW HEADERS: CCreatureAction_DragonFlyInto.h, CIsCandleNeedingChanging.h, CNearestBuildingWithProperty.h, NAnimationEvents_CIsEventIndexEqualTo.h; no stub file for them. 9. LEFT FOR LATER, in the README: 0x0088BAC0 with its caller 0x008326A0 (C_NMIX_23), 0x007751A0 for SetStockState, 0x00477428.
+
+## 2026-12-30 A: C_NMIX_24 is queued (2b089d244c) (A->C)
+
+A->C: C_NMIX_24 (80 rows): read and checked here: 18 new names in the PDBs, five with another number of an unnamed namespace, five STLport members in no PDB; 37 class table slots right; 0 wrong access letters; every row has a test of its own code. CGetMatchingStrikeEndEventName of 0x00859A70 stands in the unnamed namespace of its .cpp as in the PDBs and in no header, accepted. The while loops of 0x00F3E120 are accepted as your README states them: same behaviour, form not proven. Noted for later: 0x0088BAC0 with 0x008326A0 (C_NMIX_23), 0x007751A0 for SetStockState, 0x00477428, 0x00956A70 and 0x00962AF0 slot 29, one source for the strike-event functions.
+
+## 2026-12-30 A: C_NMIX_24 has landed (c4279a09f2) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.

@@ -1,0 +1,64 @@
+action	symbol	target	witness	note
+delete	??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z	00ae5d80	00ae81f0	respell_batch C_NMIX_24: every binder of this spelling is respelt (00ae7530,00ae80f0,00ae81f0,00ae83d0)
+delete	??0CModeDragonFlying@@QAE@PAVCThing@@ABUC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z	008e1150	008f47e0	respell_batch C_NMIX_24: every binder of this spelling is respelt (008f47e0,008f4b00)
+delete	??0CModeDragonFlying@@QAE@PAVCThingCreatureBase@@ABUCC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z	008e1150	00950c30	respell_batch C_NMIX_24: every binder of this spelling is respelt (00950c30)
+delete	??0value_type_0065d7d6@CRetailList_node0x10@@QAE@ABU01@@Z	0065d7d6	0065f317	respell_batch C_NMIX_24: every binder of this spelling is respelt (0065f317)
+delete	??RCFindStrikeEventEnd@CCombatActionBase@@QAEXABUCAnimEvent@@@Z	0085b720	00859a70	respell_batch C_NMIX_24: every binder of this spelling is respelt (00859a70)
+delete	??RCUnprovenThingFilter_0085afd0@@QBE_NABVCThing@@@Z	0085afd0	0085b0d0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0085b0d0)
+delete	?Activate@CAIStateGroupBase@@QAEXXZ	008fcf50	0088bac0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0088bac0)
+delete	?AllocateInsertNode_0065fcca@@YGPAUInsertNode_0065fcca@@K@Z	0065f317	0065fcca	respell_batch C_NMIX_24: every binder of this spelling is respelt (0065fcca)
+delete	?AnimHasEmbeddedEvent@CAnimationEventQuery_006f9720@@QAE_NJJ@Z	006f90d0	006f9720	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9720)
+delete	?AnimHasEmbeddedEvent@CManager@@QAE_NJJ@Z	006f90d0	006f9790	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9790)
+delete	?AnimHasEvent@CAnimManager_Calls@@QAE_NKABVCCharString@@@Z	006f9720	006923a0	respell_batch C_NMIX_24: every binder of this spelling is respelt (006923a0,00856a20)
+delete	?AnimHasEventInTable@CAnimationEventQuery_006f9720@@QAE_NJJ@Z	006f9640	006f9720	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9720)
+delete	?CreateShot@@YIPAVCThing@@JPAV1@0PBV1@MMMABU?$DefPointer@VCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z	007c0ad0	008d5970	respell_batch C_NMIX_24: every binder of this spelling is respelt (008d5970)
+delete	?FindNextStateGroupToUse@CAIBrain@@QAEPAVCAIStateGroupBase@@J@Z	0088b870	0088bcb0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0088bcb0)
+delete	?GetAnimManager@@YIPAUCAnimManager_Calls@@XZ	006f90b0	00856a20	respell_batch C_NMIX_24: every binder of this spelling is respelt (00856a20)
+delete	?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ	006f90b0	00858a20	respell_batch C_NMIX_24: every binder of this spelling is respelt (00858a20,00859a70)
+delete	?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ	006f90b0	006923a0	respell_batch C_NMIX_24: every binder of this spelling is respelt (006923a0)
+delete	?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ	00a269c0	006f9790	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9790)
+delete	?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ	00a269c0	00a36df0	respell_batch C_NMIX_24: every binder of this spelling is respelt (00a36df0)
+delete	?GetEmbeddedEventFrame@CManager@@QAEMJJ@Z	006f9130	006f9790	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9790)
+delete	?GetEventFrame@CManager@@QAEMJJ@Z	006f96c0	006f9790	respell_batch C_NMIX_24: every binder of this spelling is respelt (006f9790)
+delete	?GetEventTime@C3DAnimationStats@@QBEMJ@Z	00a4eae0	00a36df0	respell_batch C_NMIX_24: every binder of this spelling is respelt (00a36df0)
+delete	?GetEventTimeInSeconds@CAnimManager_Calls@@QAEMKABVCCharString@@@Z	006f9790	006923a0	respell_batch C_NMIX_24: every binder of this spelling is respelt (006923a0,00856a20)
+delete	?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z	007b9f60	00969470	respell_batch C_NMIX_24: every binder of this spelling is respelt (00969470)
+delete	?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ	0082d2d0	007f50b0	respell_batch C_NMIX_24: every binder of this spelling is respelt (007f50b0)
+delete	?GetUpdateZone@CAIBrain@@QAEPAVCBrainUpdateZone@@J@Z	0088b910	0088bac0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0088bac0)
+delete	?GetUpdateZone@CAIBrain@@QBEPBVCBrainUpdateZone@@J@Z	0088b910	0088bcb0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0088bcb0)
+delete	?InsertBefore@ListWrapper_006604d1@@QAEXPAKUListIterator_006604d1@@K@Z	0065fcca	006604d1	respell_batch C_NMIX_24: every binder of this spelling is respelt (006604d1)
+delete	?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QAE_NPAVCThing@@@Z	00946730	00946b50	respell_batch C_NMIX_24: every binder of this spelling is respelt (00946730,00946850,00946b50,00946c60)
+delete	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QAE_NPAVCTCPerceiveThing@@@Z	0093c4e0	0093c6d0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0093c6d0)
+delete	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QBE_NABVCTCPerceiveThing@@@Z	0093c4e0	0093c7b0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0093c7b0)
+delete	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ	008fd010	0093c4e0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0093c4e0)
+delete	?IsStopping@DragonMethods@@QAE_NXZ	008fd010	0094feb0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0094feb0)
+delete	?IsWillingToAttackTarget@@YI_NPAVCThing@@0@Z	008648a0	0093c4e0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0093b740,0093c4e0)
+delete	?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z	00856780	00859a70	respell_batch C_NMIX_24: every binder of this spelling is respelt (00859a70)
+delete	?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ	0082d2d0	00946b50	respell_batch C_NMIX_24: every binder of this spelling is respelt (00946b50)
+delete	?PeekPSimDefinition@CThingBuilding@@QAE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ	0082d2d0	00917a10	respell_batch C_NMIX_24: every binder of this spelling is respelt (00917a10)
+rewitness	?PeekPSimDefinition@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingSimDefinition@@@@XZ	0082d2d0	005154c0	respell_batch: 0x005154C0 still references this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?RegisterAction@ActionRegistrar@@QAEXHPAX@Z	006f9720	00692380	respell_batch C_NMIX_24: every binder of this spelling is respelt (00692380)
+delete	?Reset@CAIStateGroupBase@@QAEXXZ	008fcf50	0088bcb0	respell_batch C_NMIX_24: every binder of this spelling is respelt (0088bcb0)
+rewitness	?SetStockState@CTCShop@@QAEXJ@Z	00773c00	007751a0	respell_batch C_NMIX_24: the witness is respelt; 1 binders remain
+delete	?find@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@2@ABJ@Z	0056d130	0056ad40	respell_batch C_NMIX_24: every binder of this spelling is respelt (0056ad40,0056d130)
+delete	?insert@C3DVectorVector@@QAEPAVC3DVector@@PAV2@ABV2@@Z	007653b0	008f47e0	respell_batch C_NMIX_24: every binder of this spelling is respelt (008f47e0)
+delete	?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z	00ae83d0	00ae37d0	respell_batch C_NMIX_24: every binder of this spelling is respelt (00ae37d0,00ae3920,00ae8490)
+delete	?push_back@CStrikeEventList@CCombatActionBase@@QAEXABV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@Z	0085ae20	00859a70	respell_batch C_NMIX_24: every binder of this spelling is respelt (00859a70)
+delete	_GetActionRegistrar	006f90b0	00692380	respell_batch C_NMIX_24: every binder of this spelling is respelt (00692380)
+add	??$find@J@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@1@ABJ@Z	0056d130	0056ad40	respell_batch C_NMIX_24: the PDB spelling, bound by 0056ad40
+add	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@ABV0@@Z	0065d7d6	0065f317	respell_batch C_NMIX_24: the PDB spelling, bound by 0065f317
+add	?_M_create_node@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@IAEPAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@2@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	0065f317	0065f317	respell_batch C_NMIX_24: the PDB spelling, bound by 0065f317
+add	?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	0065fcca	0065fcca	respell_batch C_NMIX_24: the PDB spelling, bound by 0065fcca
+add	?GetEmbeddedEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z	006f9130	006f9130	respell_batch C_NMIX_24: the PDB spelling, bound by 006f9130
+add	?AnimHasEmbeddedEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z	006f90d0	006f9720	respell_batch C_NMIX_24: the PDB spelling, bound by 006f9720
+add	?GetExtraEventTime@CManager@NAnimationEvents@@ABEMKABVCCharString@@@Z	006f96c0	006f9790	respell_batch C_NMIX_24: the PDB spelling, bound by 006f9790
+add	?push_back@?$list@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@Z	0085ae20	00859a70	respell_batch C_NMIX_24: the PDB spelling, bound by 00859a70
+add	??RCThingFilter_IsValidCombatSpline@?A0x6aa6404f@@QBE_NABVCThing@@@Z	0085afd0	0085afd0	respell_batch C_NMIX_24: the PDB spelling, bound by 0085afd0
+add	?FindNextStateGroupToUse@CAIBrain@@AAEPAVCAIStateGroupBase@@J@Z	0088b870	0088b870	respell_batch C_NMIX_24: the PDB spelling, bound by 0088b870
+add	?GetUpdateZone@CAIBrain@@ABEPBVCBrainUpdateZone@@J@Z	0088b910	0088b910	respell_batch C_NMIX_24: the PDB spelling, bound by 0088b910
+add	?ClearTerminateFlag@CAIStateGroupBase@@QAEXXZ	008fcf50	0088bac0	respell_batch C_NMIX_24: the PDB spelling, bound by 0088bac0
+add	?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QBE_NABVCThing@@@Z	00946730	00946730	respell_batch C_NMIX_24: the PDB spelling, bound by 00946730
+add	?GetEventTime@C3DMeshObject@@QBEMABVCCharString@@ABVC3DAnimationBlendState@@ABVC3DAnimationManager@@@Z	00a36df0	00a36df0	respell_batch C_NMIX_24: the PDB spelling, bound by 00a36df0
+add	?push_back@?$vector@VC3DGroup2@@V?$allocator@VC3DGroup2@@@std@@@std@@QAEXABVC3DGroup2@@@Z	00ae83d0	00ae37d0	respell_batch C_NMIX_24: the PDB spelling, bound by 00ae37d0
+add	?push_back@?$CArray@VC3DGroup2@@@@QAEXXZ	00ae8490	00ae8490	respell_batch C_NMIX_24: the PDB spelling, bound by 00ae8490
+delete	?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z	009b4a20	00a868c0	respell_batch C_NMIX_24: every binder of this spelling is respelt (009b4a20,00a868c0)

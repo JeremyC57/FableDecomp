@@ -1,0 +1,15 @@
+??$GetInterface@UCTCBuildingGuarded@@@CThing@@QAE_NPAPAUCTCBuildingGuarded@@J@Z
+??$GetInterface@UCTCPlayerBuilding@@@CThing@@QAE_NPAPAUCTCPlayerBuilding@@J@Z
+??$GetInterface@UCTCShopSign@@@CThing@@QAE_NPAPAUCTCShopSign@@J@Z
+??$GetInterface@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@J@Z
+??1?$CDefPointer@UCBuildingSimDefinition@@@@QAE@XZ
+??C?$CDefPointer@UCBuildingSimDefinition@@@@QBEPAUCBuildingSimDefinition@@XZ
+?DecRef@CRefCounted@@QAEXXZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThing@@XZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?HasTC@CThing@@QBEKJ@Z
+?IsAlive@@YA_NPBVCThing@@@Z
+?ReleaseTemporary@CBuildingSimDefinition@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

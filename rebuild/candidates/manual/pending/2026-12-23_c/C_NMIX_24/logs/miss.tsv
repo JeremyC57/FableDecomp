@@ -1,0 +1,266 @@
+row	place	what was changed	why no test notices it
+00512410	+5	mov dword ptr [esp + 0xc], 0, store taken out	an empty start value of the first pointer; the call at +1E fills the place before anybody reads it
+00512410	+70	mov dword ptr [esp + 0xc], 0, store taken out	the second pointer is set empty after its release; nobody reads it again
+00512410	+e8	mov dword ptr [esp + 0x18], 0, store taken out	the pointer of the second comparison is set empty after its release; nobody reads it again
+00512410	+9	mov dword ptr [esp + 0xc], 0, constant	an empty start value of the first pointer; the call at +1E fills the place before anybody reads it
+00512410	+ec	mov dword ptr [esp + 0x18], 0, constant	the pointer of the second comparison is set empty after its release; nobody reads it again
+0056ad40	+ea	mov dword ptr [esp + 0x18], ebp, store taken out	an empty start value; the block that `malloc` gives is written over it at once
+0056ad40	+12c	je turned round	a local array is not given back to the heap
+0056ad40	+280	mov dword ptr [esp + 0x1c], 0, store taken out	an empty start value; the block that `malloc` gives is written over it at once
+0056ad40	+2c5	je turned round	a local array is not given back to the heap
+0056ad40	+bdd	mov dword ptr [eax], esi, store taken out	the link to the next parameter; the second parameter is put behind this one and writes the link again
+0056ad40	+cdf	mov dword ptr [esp + 0x108], esi, store taken out	the number of the group for the search; when the search finds nothing the group is offered to the map once more, which keeps the entry it has, and the list of that entry is read by nobody
+0056ad40	+e0c	je turned round	a local array is not given back to the heap
+0056ad40	+e20	je turned round	a local array is not given back to the heap
+0056ad40	+f3a	je turned round	a local array is not given back to the heap
+0056ad40	+fce	mov dword ptr [esp + 0x20], esi, store taken out	the same value stands there since +1CE
+0056ad40	+5	and esp, 0xfffffff8, constant	the lowest bit of the mask for the stack; it is clear in every address of the stack
+0056ad40	+366	push 0x10, constant	the size asked of `operator new`: one byte more is given
+0056ad40	+b8f	push 0xc, constant	the size asked of `operator new`: one byte more is given
+0065f317	+2	push 0x10, constant	the size asked of `malloc`: one byte more is given
+006f9640	+16	mov dword ptr [esp + 0x18], ebp, store taken out	writes the argument back to where it stands already
+00773c00	+57	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00773c00	+5e	cmp dword ptr [eax], 0x90, constant	the thing's bit for the component is set, so the search has found its key; the key is compared once more
+007f50b0	+88	mov dword ptr [esp + 0xc], 0, store taken out	an empty pointer that is written again before it is read
+007f50b0	+34	cmp dword ptr [eax], 0x22, constant	the thing's bit for the component is set, so the search has found its key; the key is compared once more
+00858a20	+220	mov dword ptr [esi + 0xc8], eax, store taken out	writes a value back to where it was read
+00858a20	+22e	mov dword ptr [esi + 0xc4], edx, store taken out	writes a value back to where it was read
+00858a20	+23a	mov dword ptr [esi + 0xd0], ecx, store taken out	writes a value back to where it was read
+00858a20	+240	mov dword ptr [esi + 0xd4], edx, store taken out	writes a value back to where it was read
+00858a20	+253	mov dword ptr [esi + 0xcc], eax, store taken out	the same, through a whole number that fits the float exactly
+00858a20	+286	je turned round	a local array is not given back to the heap
+0088a5e0	+12	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+0088aa30	+10	mov dword ptr [esp + 8], eax, store taken out	the capacity of an empty array that nobody reads
+0088b910	+1e	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+0088b910	+51	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+008d5970	+a2	mov edi, dword ptr [edi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+0090c2d0	+4	mov dword ptr [esp + 0xc], 0, store taken out	an empty start value; the call that comes next fills the place before anybody reads it
+0090c2d0	+1b2	mov dword ptr [esp + 0x14], 0, store taken out	the pointer is set empty after its release; nobody reads it again
+0090c2d0	+8	mov dword ptr [esp + 0xc], 0, constant	an empty start value; the call that comes next fills the place before anybody reads it
+0090c2d0	+cd	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+0090c2d0	+229	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00927df0	+31	cmp dword ptr [eax], 0x90, constant	the thing's bit for the component is set, so the search has found its key; the key is compared once more
+00927ea0	+2a	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00927ea0	+31	cmp dword ptr [eax], 0x90, constant	the thing's bit for the component is set, so the search has found its key; the key is compared once more
+0093b740	+9f	mov edi, dword ptr [edi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+0093c4e0	+9f	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+0093c7b0	+f	lea ecx, [ecx], displacement, 1 byte	filling between two parts of the code that nothing runs
+00946730	+2a	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00946730	+6e	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00946850	+2e	mov byte ptr [esp + 0x13], cl, store taken out	the answer of the component test as a byte; the jump behind it takes the flags, and the call that gets the byte writes it
+00946850	+4d	mov edi, dword ptr [edi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00946c60	+9e	mov esi, dword ptr [esi + 4], displacement, 1 byte	the end of the list; the thing's bit for the component is set, so the search does not reach it
+00969470	+5	and esp, 0xfffffff8, constant	the lowest bit of the mask for the stack; it is clear in every address of the stack
+00969470	+118	test dword ptr [eax + 0x34], 0x2000000, constant	the bar of the test has its component; without it the function reads a word that nobody has written
+00969470	+14f	lea ecx, [ecx], displacement, 1 byte	filling between two parts of the code that nothing runs
+009b4a20	+1e	push 1, constant	the mark "at the end"; with nothing behind the place both ways do the same
+00ae37d0	+29	je turned round	the passing group is empty; there is nothing to give back
+00ae37d0	+4f	je turned round	the passing group is empty; there is nothing to give back
+00ae37d0	+5	and esp, 0xfffffff8, constant	the lowest bit of the mask for the stack; it is clear in every address of the stack
+00ae3920	+e4	je turned round	the lists of the copied groups are not given back to the heap
+00ae3920	+f7	jne turned round	the lists of the copied groups are not given back to the heap
+00ae3920	+fb	je turned round	a local array is not given back to the heap
+00ae3920	+a	mov eax, dword ptr [ebx + 4], displacement, 1 byte	how much room the new array gets in advance
+00ae3920	+12	sar eax, 4, constant	how much room the new array gets in advance
+00ae3920	+df	lea ecx, [ecx], displacement, 1 byte	filling between two parts of the code that nothing runs
+00ae81f0	+2f	shl eax, 4, constant	the size asked of `malloc`: twice the room is given
+00ae81f0	+56	cmp edx, 1, constant	the short way for one entry; the way for many entries does the same with one
+00ae83d0	+61	shl edx, 4, constant	the size asked of `malloc`: twice the room is given
+00f3b970	+df	je turned round	a local array is not given back to the heap
+00f3b970	+5f	lea ecx, [ecx], displacement, 1 byte	filling between two parts of the code that nothing runs
+00f3b970	+95	push 1, constant	the mark "at the end"; with nothing behind the place both ways do the same
+00f3ba70	+2a	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3ba70	+53	mov byte ptr [esp + 0x64], 0, store taken out	the start value of the marks for finished vertices, which nobody reads
+00f3ba70	+204	mov byte ptr [eax + ecx], 1, store taken out	the mark for a finished vertex, which nobody reads
+00f3ba70	+290	je turned round	a local array is not given back to the heap
+00f3ba70	+333	je turned round	a local array is not given back to the heap
+00f3ba70	+344	je turned round	a local array is not given back to the heap
+00f3ba70	+24	shr esi, 0x1f, constant	the sign bit of a length that is never negative
+00f3cf50	+60	mov byte ptr [esp + 0x1f], 0, store taken out	the same place holds 0 already, since +2C
+00f3cf50	+90	mov dword ptr [esp + 0x28], 0xc0000000, store taken out	the start value of the stamps; a stamp is only read for a vertex that is in the section, and that one has been written
+00f3cf50	+e3	je turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3cf50	+115	mov byte ptr [esp + 0x13], 0, store taken out	the same place holds 0 already, since +2C
+00f3cf50	+11e	mov dword ptr [edi + 4], edx, store taken out	the list has just been emptied, so it never has to be made shorter here
+00f3cf50	+23f	mov dword ptr [esp + 0x18], ecx, store taken out	without the store a triangle is looked at once more; its mark says then that it is done
+00f3cf50	+272	je turned round	a local array is not given back to the heap
+00f3cf50	+283	je turned round	a local array is not given back to the heap
+00f3cf50	+294	je turned round	a local array is not given back to the heap
+00f3cf50	+58	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+00f3d200	+36	mov dword ptr [esp + 0x14], ecx, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+3a	mov dword ptr [esp + 0x18], esi, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+3e	jbe turned round	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+55	mov byte ptr [esp + 0x13], 0, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+5f	mov dword ptr [esp + 0x24], eax, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+90	mov dword ptr [esp + 0x1c], 0xc0000000, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+9e	mov dword ptr [esp + 0x30], ecx, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+cf	jl turned round	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+d2	mov dword ptr [ebp + edi*4], eax, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+d6	mov dword ptr [esp + 0x14], eax, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+da	mov byte ptr [edi + ebx], 1, store taken out	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+f2	jb turned round	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+fa	je turned round	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+107	je turned round	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+f	mov edi, dword ptr [edx + 4], displacement, 1 byte	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+52	lea esi, [edi + 1], displacement, 1 byte	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+59	mov byte ptr [esp + 0x13], 0, constant	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+8d	sar eax, 2, constant	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+94	mov dword ptr [esp + 0x1c], 0xc0000000, constant	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+ce	cmp esi, 0x10, constant	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+dd	mov byte ptr [edi + ebx], 1, constant	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d200	+e2	mov edi, dword ptr [edx + 4], displacement, 1 byte	the function counts in lists of its own and gives nothing back (a check of a debug build whose outcome Fable.exe throws away); nothing of it can be seen from outside
+00f3d830	+25	mov dword ptr [esp + 0x24], ebx, store taken out	the end of the block of an empty list; the first call sets it before anybody reads it
+00f3d830	+40	je turned round	a local array is not given back to the heap
+00f3d830	+f1	je turned round	a local array is not given back to the heap
+00f3d830	+fe	je turned round	a local array is not given back to the heap
+00f3d830	+127	je turned round	a local array is not given back to the heap
+00f3d830	+134	je turned round	a local array is not given back to the heap
+00f3d830	+b7	sar edi, 2, constant	it changes something only for a vertex with a single triangle; that triangle is a chosen one, else StripUnusedVerts would have taken the vertex out
+00f3d980	+36	mov dword ptr [esp + 0x40], 0xffffffff, store taken out	the list `vertex_to_prev_ring_vert_map`, which is written and never read
+00f3d980	+51	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3d980	+73	mov dword ptr [esp + 0x3c], 0xffff, store taken out	the place still holds the -1 of +36, whose low half is the same number
+00f3d980	+8e	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3d980	+b0	mov dword ptr [esp + 0x3c], 0xffff, store taken out	the same number stands there since +73
+00f3d980	+fc	mov dword ptr [esp + 0x68], eax, store taken out	the end of the block of an empty list; the call sets it before anybody reads it
+00f3d980	+100	mov dword ptr [esp + 0x94], ebp, store taken out	writes the argument back to where it stands already
+00f3d980	+1d7	mov dword ptr [esp + 0x2c], edx, store taken out	the list `vertex_to_prev_ring_vert_map`, which is written and never read
+00f3d980	+21a	mov dword ptr [eax + ebx*4], edx, store taken out	the list `vertex_to_prev_ring_vert_map`, which is written and never read
+00f3d980	+225	je turned round	of this list only the length and the first entry are read, and the first entry is written in another place
+00f3d980	+227	mov word ptr [esi], bx, store taken out	of this list only the length and the first entry are read, and the first entry is written in another place
+00f3d980	+29c	je turned round	a local array is not given back to the heap
+00f3d980	+2dd	mov dword ptr [esp + 0x1c], ecx, store taken out	without the store a neighbour is looked at once more; it has its ring already
+00f3d980	+445	mov dword ptr [esp + 0x64], ebx, store taken out	only for a mesh without vertices, which has no start
+00f3d980	+682	mov dword ptr [esp + 0x80], 1, store taken out	the list holds the first ring already, so its length is never below 1
+00f3d980	+698	jb turned round	the list holds the first ring already, so its length is never below 1
+00f3d980	+722	je turned round	a local array is not given back to the heap
+00f3d980	+72f	je turned round	a local array is not given back to the heap
+00f3d980	+764	je turned round	a local array is not given back to the heap
+00f3d980	+779	je turned round	a local array is not given back to the heap
+00f3d980	+78a	je turned round	a local array is not given back to the heap
+00f3d980	+89	mov eax, dword ptr [edi + 4], displacement, 1 byte	the end of the list is read here only for `cmp eax,eax`
+00f3e120	+28	mov dword ptr [esp + 0x24], ebx, store taken out	`this`: the class has no data
+00f3e120	+1a1	mov dword ptr [esp + 0x7c], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+1b3	mov dword ptr [esp + 0x88], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+1f1	mov dword ptr [esp + 0x6c], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+244	je turned round	a local array is not given back to the heap
+00f3e120	+25b	je turned round	the rings are not given back to the heap
+00f3e120	+264	je turned round	a local array is not given back to the heap
+00f3e120	+278	je turned round	a local array is not given back to the heap
+00f3e120	+289	je turned round	a local array is not given back to the heap
+00f3e120	+29a	je turned round	a local array is not given back to the heap
+00f3e120	+2d1	je turned round	a local array is not given back to the heap
+00f3e120	+2e6	je turned round	the rings are not given back to the heap
+00f3e120	+2ec	je turned round	a local array is not given back to the heap
+00f3e120	+2fc	jne turned round	the rings are not given back to the heap
+00f3e120	+304	je turned round	a local array is not given back to the heap
+00f3e120	+319	je turned round	a local array is not given back to the heap
+00f3e120	+32a	je turned round	a local array is not given back to the heap
+00f3e120	+3b1	mov dword ptr [esp + 0x70], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+3c0	mov dword ptr [esp + 0x88], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+3de	mov dword ptr [esp + 0x7c], ebp, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3e120	+454	je turned round	a local array is not given back to the heap
+00f3e120	+46b	je turned round	the rings are not given back to the heap
+00f3e120	+474	je turned round	a local array is not given back to the heap
+00f3e120	+488	je turned round	a local array is not given back to the heap
+00f3e120	+499	je turned round	a local array is not given back to the heap
+00f3e120	+4aa	je turned round	a local array is not given back to the heap
+00f3e120	+4dd	je turned round	a local array is not given back to the heap
+00f3e120	+4f2	je turned round	the rings are not given back to the heap
+00f3e120	+4f8	je turned round	a local array is not given back to the heap
+00f3e120	+508	jne turned round	the rings are not given back to the heap
+00f3e120	+510	je turned round	a local array is not given back to the heap
+00f3e120	+525	je turned round	a local array is not given back to the heap
+00f3e120	+536	je turned round	a local array is not given back to the heap
+00f3e120	+5f	test esi, 0xfffffffc, constant	the lowest bit of the mask for the length of a list of four-byte numbers, which is a multiple of four
+00f3e120	+b2	sar edx, 2, constant	it changes something only for a vertex with a single triangle; one triangle does not go round a vertex, so the search finds nothing either way
+00f3e120	+ed	cmp eax, 3, constant	the search for the vertex in its triangle; when it is not the first or the second corner it is the third
+00f3e120	+46f	lea ecx, [ecx], displacement, 1 byte	filling between two parts of the code that nothing runs
+00f3ea50	+f	mov dword ptr [esp + 0x80], ecx, store taken out	`this`: the class has no data
+00f3ea50	+69	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3ea50	+91	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3ea50	+15b	mov dword ptr [esp + 0x3c], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+1e9	mov dword ptr [esp + 0xd4], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+1fe	mov dword ptr [esp + 0xf8], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+250	mov dword ptr [esp + 0x74], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+27a	mov dword ptr [esp + 0x64], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+282	mov byte ptr [esp + 0x9c], 0, store taken out	the argument that says "all triangles"; neither FillInPolygons nor FillInTriStrip reads it
+00f3ea50	+2e5	mov dword ptr [esp + 0x5c], ecx, store taken out	the way for a section without a triangle; it needs lists of neighbours that do not lead round a triangle, and here the function makes these lists itself
+00f3ea50	+2ee	mov byte ptr [esp + 0x1f], 1, store taken out	the way for a section without a triangle; it needs lists of neighbours that do not lead round a triangle, and here the function makes these lists itself
+00f3ea50	+2f8	mov byte ptr [esp + 0x8c], 1, store taken out	the way for a section without a triangle; it needs lists of neighbours that do not lead round a triangle, and here the function makes these lists itself
+00f3ea50	+335	mov dword ptr [esp + 0xbc], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+34a	mov dword ptr [esp + 0xec], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+35f	mov dword ptr [esp + 0x88], ebx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3ea50	+4eb	mov dword ptr [esp + 0x18], eax, store taken out	this append finds the list full only when it is empty: its length is a multiple of three there, the block a power of two
+00f3ea50	+515	jne turned round	the list is empty here; both ways move no word
+00f3ea50	+542	je turned round	a local array is not given back to the heap
+00f3ea50	+58a	mov dword ptr [esp + 0x18], 1, store taken out	the list is not empty here, so the lower limit of 1 changes nothing
+00f3ea50	+59a	jb turned round	the list is not empty here, so the lower limit of 1 changes nothing
+00f3ea50	+5e3	je turned round	a local array is not given back to the heap
+00f3ea50	+606	je turned round	with room left the list is made anew with the same content; without room one word goes behind the block, which only the heap would show, and the next append makes the list anew
+00f3ea50	+62a	mov dword ptr [esp + 0x18], 1, store taken out	the list is not empty here, so the lower limit of 1 changes nothing
+00f3ea50	+632	mov dword ptr [esp + 0x20], eax, store taken out	how much room the list gets
+00f3ea50	+63a	jb turned round	the list is not empty here, so the lower limit of 1 changes nothing
+00f3ea50	+682	je turned round	a local array is not given back to the heap
+00f3ea50	+6cf	je turned round	a local array is not given back to the heap
+00f3ea50	+6de	je turned round	a local array is not given back to the heap
+00f3ea50	+6eb	je turned round	a local array is not given back to the heap
+00f3ea50	+6fc	je turned round	a local array is not given back to the heap
+00f3ea50	+70d	je turned round	a local array is not given back to the heap
+00f3ea50	+72a	je turned round	the inner lists are not given back to the heap
+00f3ea50	+734	je turned round	a local array is not given back to the heap
+00f3ea50	+74b	jne turned round	the inner lists are not given back to the heap
+00f3ea50	+74f	je turned round	a local array is not given back to the heap
+00f3ea50	+763	je turned round	a local array is not given back to the heap
+00f3ea50	+777	je turned round	a local array is not given back to the heap
+00f3ea50	+78e	je turned round	the inner lists are not given back to the heap
+00f3ea50	+794	je turned round	a local array is not given back to the heap
+00f3ea50	+7a8	jne turned round	the inner lists are not given back to the heap
+00f3ea50	+7ac	je turned round	a local array is not given back to the heap
+00f3ea50	+7c1	je turned round	the inner lists are not given back to the heap
+00f3ea50	+7c7	je turned round	a local array is not given back to the heap
+00f3ea50	+7d7	jne turned round	the inner lists are not given back to the heap
+00f3ea50	+7df	je turned round	a local array is not given back to the heap
+00f3ea50	+7f4	je turned round	a local array is not given back to the heap
+00f3ea50	+805	je turned round	a local array is not given back to the heap
+00f3ea50	+841	mov dword ptr [esp + 0x18], eax, store taken out	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+845	jle turned round	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+862	mov byte ptr [esp + 0x12], 0, store taken out	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+86c	mov dword ptr [esp + 0x44], edi, store taken out	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+89b	jne turned round	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+89d	mov byte ptr [eax], 1, store taken out	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+8a7	jl turned round	the last loop only makes a count of the used vertices that nobody reads
+00f3ea50	+8ab	je turned round	a local array is not given back to the heap
+00f3ea50	+8c8	je turned round	the inner lists are not given back to the heap
+00f3ea50	+8d4	je turned round	a local array is not given back to the heap
+00f3ea50	+8e4	jne turned round	the inner lists are not given back to the heap
+00f3ea50	+8e8	je turned round	a local array is not given back to the heap
+00f3ea50	+905	je turned round	the inner lists are not given back to the heap
+00f3ea50	+90b	je turned round	a local array is not given back to the heap
+00f3ea50	+91b	jne turned round	the inner lists are not given back to the heap
+00f3ea50	+920	je turned round	a local array is not given back to the heap
+00f3ea50	+934	je turned round	a local array is not given back to the heap
+00f3ea50	+2f2	mov byte ptr [esp + 0x1f], 1, constant	the way for a section without a triangle; it needs lists of neighbours that do not lead round a triangle, and here the function makes these lists itself
+00f3ea50	+439	push 1, constant	the mark "at the end"; with nothing behind the place both ways do the same
+00f3ea50	+589	cmp eax, 1, constant	the list is not empty here, so the lower limit of 1 changes nothing
+00f3f3a0	+b	mov dword ptr [esp + 8], ecx, store taken out	`this`: the class has no data
+00f3f3a0	+4b	jne turned round	stands behind `cmp eax,eax`; the way that never runs moves no word and ends at the same place
+00f3f3a0	+6c	mov dword ptr [edi + 4], eax, store taken out	stands behind `cmp eax,eax` and `jne`, which never jumps
+00f3f3a0	+a3	mov dword ptr [esp + 0x1c], ecx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3f3a0	+1d6	je turned round	a local array is not given back to the heap
+00f3f3a0	+1e7	je turned round	a local array is not given back to the heap
+00f3f3a0	+2b	mov ecx, dword ptr [esi + 4], displacement, 1 byte	the list is empty here, so its end and its start are one number
+00f3f3a0	+9a	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+00f3f3a0	+e3	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+00f3f3a0	+136	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+00f3f5a0	+9	mov dword ptr [esp + 8], ecx, store taken out	`this`: the class has no data
+00f3f5a0	+77	mov dword ptr [esp + 0x24], edx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3f5a0	+83	mov dword ptr [esp + 0x30], edx, store taken out	the end of an empty list; the function that gets the list next empties it first and writes this word itself
+00f3f5a0	+c3	je turned round	a local array is not given back to the heap
+00f3f5a0	+d0	je turned round	a local array is not given back to the heap
+00f3f5a0	+e4	je turned round	a local array is not given back to the heap
+00f3f5a0	+4a	push 1, constant	the mark "at the end"; with nothing behind the place both ways do the same
+00f3f5a0	+ac	lea ebx, [ebx], displacement, 4 byte	filling between two parts of the code that nothing runs
+00f3f890	+1e	shr eax, 0x1f, constant	the sign bit of a length that is never negative
+00f3f890	+3d	shl eax, 2, constant	the size asked of `malloc`: more room is given
+00f3f890	+64	cmp edx, 1, constant	the short way for one entry; the way for many entries does the same with one
+00ae80f0	+4b	mov dword ptr [esp + 0x18], 0, store taken out	the tag that says how the elements are copied; no function reads it
+00ae80f0	+4f	mov dword ptr [esp + 0x18], 0, constant	the tag that says how the elements are copied; no function reads it

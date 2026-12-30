@@ -1,15 +1,21 @@
-#define FABLE_RETAIL_TRIANGLE_BOOL_INSERT
-#define FABLE_RETAIL_TRIANGLE_BOOL_FILL
-#define FABLE_RETAIL_STLP_BOOL_FILL_OWNER_PASS26
-#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
 // Leaf: ?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z
-// Flags: /Gr /d2inlT70
+// Flags: /Gr /GS /d2inlT70
 // Retail: 0x00F3E120, 1411 bytes.
 // The whole original stripifier compiland (Codex next-50 rank 7). Its other members land as include-only rows of this file
 // (0x00F3B970, 0x00F3BA70, 0x00F3CF50, 0x00F3D200, 0x00F3D830, 0x00F3D980, 0x00F3EA50, 0x00F3F3A0, 0x00F3F5A0, 0x00F3F820, 0x00F3F890).
-// Not yet: FillInTriStrip 0x00F3BDD0, GetMeshIslandSubsection 0x00F3D320 and BuildVertexAndPolyMaps 0x00F3E6B0 keep their own
-// sources (the bodies or header switches here grade DIFFER). The index-list GenerateTriangleListAndStrip 0x00F3EA50 matched
-// (B12B 2026-12-08): polys_done counts per polygon inside the poly_order loop, and the vertex_used loop re-reads poly_buffer[i].
+// FillInTriStrip 0x00F3BDD0, FillInPolygons 0x00F3C990, GetMeshIslandSubsection 0x00F3D320 and BuildVertexAndPolyMaps 0x00F3E6B0
+// have own rows; since H04 (2026-12-28) their copies here equal retail too (/GS: the cookies of FillInPolygons and of vector<C3DTriangle2>::_M_fill_insert 0x00A96F00), and so do the unit's
+// STLport copies (vector<bool> growth 0x004676EF / 0x00467831, vector<long> 0x00440F00, vector<CArray<long> > 0x00AFE4B0 / 0x00AFE5C0).
+// The index-list GenerateTriangleListAndStrip 0x00F3EA50 matched (B12B 2026-12-08): polys_done counts per polygon inside the poly_order loop, and the vertex_used loop re-reads poly_buffer[i].
+#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_SIZE_OWNERS_PASS26
+#define FABLE_RETAIL_STLP_TRUE_TAG_POD
+#define FABLE_RETAIL_STLP_BOOL_VECTOR_GROW_SIZE_OWNERS
+#define FABLE_RETAIL_VERTEX_BLOCK_BOOL_FILL_PASS30
+#define FABLE_RETAIL_STRIPIFIER_BOOL_FILL_CALL_PASS33
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_VECTOR_LONG_PUSHBACK_OWNER_PASS26
+#define FABLE_RETAIL_STLP_VECTOR_LONG_CLEAR_OWNER_PASS32
 #define FABLE_RETAIL_CBASECLASSNONCOPYABLE_ORIGINAL_ASSIGNMENT_RESULT_PASS22
 #define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
 #define FABLE_RETAIL_STLP_VECTOR
@@ -27,13 +33,47 @@
 #define FABLE_RETAIL_PASS22_TRIANGLE_BEST_START
 #define FABLE_RETAIL_PASS22_TRIANGLE_ORIGINAL_COMPLETE_DECLARATIONS
 #include "engine/CTriangleStripifier2.h"
+#include <limits.h>
 
 static const float MAX_SECTION_SCORE = 1.0e30f;
 
-#define FABLE_RETAIL_ASSERT_DEAD_ARM
 #include "fable_assert.h"
 #define FABLE_RETAIL_C3DTRIANGLE2_SETVERTEXINDEX
 #include "engine/C3DTriangle2.h"
+
+namespace std {
+// Homes called by this unit and kept elsewhere; the callers do not depend on their bodies.
+template<> vector<long>& vector<long>::operator=(const vector<long>&);                                        // 0x00454886
+template<> void vector<C3DTriangle2>::_M_insert_overflow(C3DTriangle2*, const C3DTriangle2&, const __false_type&, size_type, bool);   // 0x00A71550
+// Inline-budget: FABLE_FORCEINLINE uninitialized_fill_n<long*, size_t, long> -- vector<long>::_M_fill_insert 0x00440F00 expands it (276 bytes; with plain `inline` it has 280).
+template<> FABLE_FORCEINLINE long* uninitialized_fill_n<long*, size_t, long>(long* first, size_t n, const long& x)
+{
+    return __uninitialized_fill_n(first, n, x, __true_type());
+}
+// FITTED (chosen by grading, not proven to be retail's spelling): STLport writes these two __false_type loops with `for`, as the home rows
+// 0x00AFE5C0 / 0x00AFE4B0 do. With `for` at this unit's /d2inlT70 VC7.1 calls CArray<long>'s copy constructor in them (46 and 42 bytes);
+// with `while` it expands it as retail does (115 and 127 bytes), and still calls 0x00514160 from 0x00AFE6F0 and 0x00AFE7C0.
+template<> inline CArray<long>* __uninitialized_copy<CArray<long>*, CArray<long>*>(CArray<long>* first, CArray<long>* last, CArray<long>* result, const __false_type&)
+{
+    CArray<long>* cur = result;
+    while (first != last) {
+        _Construct(&*cur, *first);
+        ++first;
+        ++cur;
+    }
+    return cur;
+}
+template<> inline CArray<long>* __uninitialized_fill_n<CArray<long>*, size_t, CArray<long> >(CArray<long>* first, size_t n, const CArray<long>& x, const __false_type&)
+{
+    CArray<long>* cur = first;
+    while (n > 0) {
+        _Construct(&*cur, x);
+        --n;
+        ++cur;
+    }
+    return cur;
+}
+} // namespace std
 
 void CTriangleStripifier2::GenerateTriangleListAndStrip(const CArray<C3DTriangle2>& triangles, CArray<C3DTriangle2>& triangleList,
                                                         CArray<unsigned short>& strip)
@@ -369,8 +409,8 @@ void CTriangleStripifier2::FillInTriStrip(const CArray<unsigned short>& poly_buf
     for (unsigned long i = 0; i < vertex_list.size(); ++i)
         vertex_list_position[vertex_list[i]] = i;
     strip.clear();
-    CArray<bool> poly_used(num_indices, false);
-    CArray<bool> vertex_in_strip(num_verts, false);
+    CArray<bool> poly_used(num_indices);
+    CArray<bool> vertex_in_strip(num_verts);
     CArray<long> vertex_strip_index(num_verts, 0xc0000000);
     vertex_in_strip[vertex_list[0]] = true;
     vertex_in_strip[vertex_list[1]] = true;
@@ -541,103 +581,121 @@ void CTriangleStripifier2::FillInTriStrip(const CArray<unsigned short>& poly_buf
     }
 }
 
-void CTriangleStripifier2::FillInPolygons(const CArray<unsigned short>& poly_buffer,const CArray<CArray<long> >& vertex_to_poly_map,const CArray<unsigned short>& vertex_list,const CArray<bool>& poly_mask,CArray<long>& dest_poly_ids,CArray<unsigned short>& dest_polys,bool ignore_cache_checking)
+void CTriangleStripifier2::FillInPolygons(
+    const CArray<unsigned short>& poly_buffer, const CArray<CArray<long> >& vertex_to_poly_map,
+    const CArray<unsigned short>& vertex_list, const CArray<bool>& poly_mask,
+    CArray<long>& dest_poly_ids, CArray<unsigned short>& dest_polys, bool ignore_cache_checking)
 {
- long poly_count=poly_buffer.size();
- long vertex_count=vertex_to_poly_map.size();
- dest_poly_ids.clear();
- dest_polys.clear();
- CArray<bool> polys_added(poly_count,false);
- CArray<bool> verts_cached(vertex_count,false);
- CArray<long> vert_to_list_pos(vertex_count,(-2147483647L-1));
- for(long vt=0;vt<vertex_list.size();++vt)
-  vert_to_list_pos[vertex_list[vt]]=vt;
- for(long vt=0;vt<vertex_list.size();++vt){
-  long vert=vertex_list[vt];
-  for(;;){
-   long best_poly=-1;
-   long best_poly_score=(-2147483647L-1);
-   for(long pl=0;pl<vertex_to_poly_map[vert].size();++pl){
-    long poly=vertex_to_poly_map[vert][pl];
-    if(poly_mask[poly]&&!polys_added[poly]){
-     long score=0;
-     for(long i=0;i<3;++i){
-      long vert2=poly_buffer[poly*3+i];
-      if(!verts_cached[vert2]&&vert_to_list_pos[vert2]>vt){score=-1;break;}
-     }
-     if(score<0)continue;
-     for(long i=0;i<3;++i){
-      long this_vert=poly_buffer[poly*3+i];
-      if(verts_cached[this_vert]||this_vert==vert)++score;
-     }
-     unsigned short new_vert_ids[3];
-     new_vert_ids[0]=poly_buffer[poly*3];
-     new_vert_ids[1]=poly_buffer[poly*3+1];
-     new_vert_ids[2]=poly_buffer[poly*3+2];
+    long poly_count = poly_buffer.size();
+    long vertex_count = vertex_to_poly_map.size();
+    dest_poly_ids.clear();
+    dest_polys.clear();
 
-   long times_rotated=0;
-   while(times_rotated<2){
-    bool rotated=false;
-    for(long t1=1;t1>=0;--t1){
-     for(long t2=t1;t2>=0;--t2){
-      long cache_order1=vert_to_list_pos[new_vert_ids[t2]];
-      long cache_order2=vert_to_list_pos[new_vert_ids[t1+1]];
-      if(!verts_cached[new_vert_ids[t2]]&&!verts_cached[new_vert_ids[t1+1]]&&cache_order1>cache_order2){
-       unsigned short temp=new_vert_ids[0];
-       new_vert_ids[0]=new_vert_ids[2];
-       new_vert_ids[2]=new_vert_ids[1];
-       new_vert_ids[1]=temp;
-       ++times_rotated;
-       rotated=true;
-       break;
-      }
-     }
-     if(rotated)break;
+    CArray<bool> polys_added(poly_count, false);
+    CArray<bool> verts_cached(vertex_count, false);
+    CArray<long> vert_to_list_pos(vertex_count, LONG_MIN);
+    for (long vt = 0; vt < vertex_list.size(); ++vt)
+        vert_to_list_pos[vertex_list[vt]] = vt;
+
+    for (long vt = 0; vt < vertex_list.size(); ++vt) {
+        long vert = vertex_list[vt];
+        for (;;) {
+            long best_poly = -1;
+            long best_poly_score = LONG_MIN;
+            for (long pl = 0; pl < vertex_to_poly_map[vert].size(); ++pl) {
+                long poly = vertex_to_poly_map[vert][pl];
+                if (poly_mask[poly] && !polys_added[poly]) {
+                    long score = 0;
+                    for (long i = 0; i < 3; ++i) {
+                        long vert2 = poly_buffer[poly * 3 + i];
+                        if (!verts_cached[vert2] && vert_to_list_pos[vert2] > vt)
+                            goto next_polygon;
+                    }
+                    for (long i = 0; i < 3; ++i) {
+                        long this_vert = poly_buffer[poly * 3 + i];
+                        if (verts_cached[this_vert] || this_vert == vert)
+                            ++score;
+                    }
+                    unsigned short new_vert_ids[3];
+                    new_vert_ids[0] = poly_buffer[poly * 3];
+                    new_vert_ids[1] = poly_buffer[poly * 3 + 1];
+                    new_vert_ids[2] = poly_buffer[poly * 3 + 2];
+
+                    long times_rotated = 0;
+                    for (; times_rotated < 2; ++times_rotated) {
+                        bool rotated = false;
+                        for (long t1 = 2; t1 >= 1; --t1) {
+                            for (long t2 = t1 - 1; t2 >= 0; --t2) {
+                                long cache_order1 = vert_to_list_pos[new_vert_ids[t1]];
+                                long cache_order2 = vert_to_list_pos[new_vert_ids[t2]];
+                                if (!verts_cached[new_vert_ids[t2]] && !verts_cached[new_vert_ids[t1]]
+                                    && cache_order2 > cache_order1) {
+                                    unsigned short temp = new_vert_ids[2];
+                                    new_vert_ids[2] = new_vert_ids[1];
+                                    new_vert_ids[1] = new_vert_ids[0];
+                                    new_vert_ids[0] = temp;
+                                    rotated = true;
+                                    break;
+                                }
+                            }
+                            if (rotated)
+                                break;
+                        }
+                        if (!rotated)
+                            break;
+                    }
+                    if (times_rotated < 2)
+                        score += 100;
+                    if (score > best_poly_score) {
+                        best_poly_score = score;
+                        best_poly = poly;
+                    }
+                }
+            next_polygon:
+                continue;
+            }
+            if (best_poly >= 0) {
+                unsigned short new_vert_ids[3];
+                new_vert_ids[0] = poly_buffer[best_poly * 3];
+                new_vert_ids[1] = poly_buffer[best_poly * 3 + 1];
+                new_vert_ids[2] = poly_buffer[best_poly * 3 + 2];
+
+                long times_rotated = 0;
+                for (; times_rotated < 2; ++times_rotated) {
+                    bool rotated = false;
+                    for (long t1 = 2; t1 >= 1; --t1) {
+                        for (long t2 = t1 - 1; t2 >= 0; --t2) {
+                            long cache_order1 = vert_to_list_pos[new_vert_ids[t1]];
+                            long cache_order2 = vert_to_list_pos[new_vert_ids[t2]];
+                            if (!verts_cached[new_vert_ids[t2]] && !verts_cached[new_vert_ids[t1]]
+                                && cache_order2 > cache_order1) {
+                                unsigned short temp = new_vert_ids[2];
+                                new_vert_ids[2] = new_vert_ids[1];
+                                new_vert_ids[1] = new_vert_ids[0];
+                                new_vert_ids[0] = temp;
+                                rotated = true;
+                                break;
+                            }
+                        }
+                        if (rotated)
+                            break;
+                    }
+                    if (!rotated)
+                        break;
+                }
+                dest_poly_ids.push_back(best_poly);
+                for (long i = 0; i < 3; ++i) {
+                    dest_polys.push_back(new_vert_ids[i]);
+                    if (!verts_cached[new_vert_ids[i]])
+                        verts_cached[new_vert_ids[i]] = true;
+                }
+                polys_added[best_poly] = true;
+            } else {
+                break;
+            }
+        }
     }
-    if(!rotated)break;
-   }
 
-     if(times_rotated<2)score+=100;
-     if(score>best_poly_score){best_poly_score=score;best_poly=poly;}
-    }
-   }
-   if(best_poly>=0){
-   unsigned short new_vert_ids[3];
-   new_vert_ids[0]=poly_buffer[best_poly*3];
-   new_vert_ids[1]=poly_buffer[best_poly*3+1];
-   new_vert_ids[2]=poly_buffer[best_poly*3+2];
-
-   long times_rotated=0;
-   while(times_rotated<2){
-    bool rotated=false;
-    for(long t1=1;t1>=0;--t1){
-     for(long t2=t1;t2>=0;--t2){
-      long cache_order1=vert_to_list_pos[new_vert_ids[t2]];
-      long cache_order2=vert_to_list_pos[new_vert_ids[t1+1]];
-      if(!verts_cached[new_vert_ids[t2]]&&!verts_cached[new_vert_ids[t1+1]]&&cache_order1>cache_order2){
-       unsigned short temp=new_vert_ids[0];
-       new_vert_ids[0]=new_vert_ids[2];
-       new_vert_ids[2]=new_vert_ids[1];
-       new_vert_ids[1]=temp;
-       ++times_rotated;
-       rotated=true;
-       break;
-      }
-     }
-     if(rotated)break;
-    }
-    if(!rotated)break;
-   }
-
-   dest_poly_ids.push_back(best_poly);
-   for(long i=0;i<3;++i){
-    dest_polys.push_back(new_vert_ids[i]);
-    if(!verts_cached[new_vert_ids[i]])verts_cached[new_vert_ids[i]]=true;
-   }
-   polys_added[best_poly]=true;
-   }else break;
-  }
- }
 }
 
 long CTriangleStripifier2::FindBestStartVertex(const CArray<unsigned short>& poly_buffer,
@@ -745,8 +803,8 @@ void CTriangleStripifier2::GetMeshIslandSubsection(const CArray<unsigned short>&
   if(poly_mask[start_poly])break;
  CArray<long> poly_stack;
  CArray<unsigned short> vertex_stack;
- CArray<bool> polys_processed(num_polys,false);
- CArray<bool> verts_processed(vertex_to_poly_map.size(),false);
+ CArray<bool> polys_processed(num_polys);
+ CArray<bool> verts_processed(vertex_to_poly_map.size());
  poly_stack.push_back(start_poly);
  polys_processed[start_poly]=true;
  while(poly_stack.size()||vertex_stack.size()){

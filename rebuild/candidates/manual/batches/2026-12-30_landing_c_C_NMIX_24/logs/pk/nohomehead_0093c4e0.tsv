@@ -1,0 +1,5 @@
+??$GetInterface@VCTCTargetingAI@@@CThing@@QAE_NPAPAVCTCTargetingAI@@J@Z
+?AreEnemies@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ
+?Brain@CAIStateGroup_StealthSeekEnemy_Adapter@@QAEPAVCAIBrain@@XZ
+?Enemy@CAIStateGroup_StealthSeekEnemy_Adapter@@QAEAAVCBaseIntelligentPointer@@XZ
+?WillAttack@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ

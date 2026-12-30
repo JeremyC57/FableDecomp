@@ -1,0 +1,5 @@
+??$GetInterfaceConst@UCTCUserActionPointBase@@@CThing@@QBE_NJPAPAUCTCUserActionPointBase@@@Z
+?HasTC@CThing@@QBEKJ@Z
+?IsCandle@CIsCandleNeedingChanging@@SA_NPAVCThing@@ABV?$CIntelligentPointer@VCThing@@@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

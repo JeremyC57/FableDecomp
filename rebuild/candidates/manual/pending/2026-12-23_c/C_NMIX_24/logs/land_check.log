@@ -1,0 +1,342 @@
+[step 0] 17:27:21 +1s
+[step 0b] 17:27:37 +17s
+[step 0e] 17:27:54 +34s
+header snapshot: 156 staged sources / tests (0 new); HDR_AS_HEAD 51 rows
+[step 1] 17:27:56 +36s
+include_gate: 156 changed path(s), 22 includer line(s) (0 not carried, 0 flags_differ); 22 src/compiled include(s) checked in 176 file(s)
+placeholder_gate: 172 staged files, 0 new placeholder identifiers
+[step 1e] 17:28:12 +52s
+header policy: 156 staged sources / tests, 0 gained warnings, 272 notes (HDR_GATE.txt)
+[step 1b] 17:28:12 +52s
+catalog edits 26
+oracle edits 16
+rows: 0; owners: 80
+[step 2] 17:28:13 +53s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 17:28:17 +57s
+strict headers: 80 rows, 51 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 80 owners, 0 the regrade refuses
+[step 3] 17:28:20 +60s
+table lines 63 to apply; 0 adds already in the table
+{'delete': 45, 'rewitness': 2, 'add': 16} misses 0
+multi-target before 13 after 13 new []
+self_symbols lines added 6 replaced (in-place rows) 22
+descriptive lines added/replaced 5 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 752, now 752; widened or new 0
+respelt selves 28; descriptive lines left on an old spelling 0
+no-home bookings added 3 (already present 0 )
+names with several addresses: 13 (HEAD 13)
+[step 3d] 17:28:21 +61s
+orphan check: 65 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13287 live self addresses added)
+orphan check: 65 symbols lose their last address
+orphan check: operator ??RCThingFilter_IsValidCombatSpline@@QBE_NPAVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 40181 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: _GetActionRegistrar
+orphan check: preprocessor cache 44716 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40181 hits (4535 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCUnprovenThingFilter_0085afd0@@@CThingSearchToolsMethods@@QAEXABVCUnprovenThingFilter_0085afd0@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z: 2 landed objects define or reference it, 0 not cleared
+  ??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z: 4 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonFlying@@QAE@PAVCThing@@ABUC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonFlying@@QAE@PAVCThingCreatureBase@@ABUCC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0value_type_0065d7d6@CRetailList_node0x10@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCFindStrikeEventEnd@CCombatActionBase@@QAEXABUCAnimEvent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCThingFilter_IsValidCombatSpline@@QBE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCUnprovenThingFilter_0085afd0@@QBE_NABVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Activate@CAIStateGroupBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddDefault@CArrayGroup2@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?AllocateInsertNode_0065fcca@@YGPAUInsertNode_0065fcca@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimHasEmbeddedEvent@CAnimationEventQuery_006f9720@@QAE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimHasEmbeddedEvent@CManager@@QAE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimHasEvent@CAnimManager_Calls@@QAE_NKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimHasEvent@CAnimationEventQuery_006f9720@@QAE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AnimHasEventInTable@CAnimationEventQuery_006f9720@@QAE_NJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABUvalue_type_0065d7d6@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CreateShot@@YIPAVCThing@@JPAV1@0PBV1@MMMABU?$DefPointer@VCMeleeCombatAbilityDef@@@@PBVC3DVector@@PBVCRightHandedSet@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindLastRecordBelow@CKeyedRecordOwner0088b910@@QBEPBUSKeyedRecord@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindNextStateGroupToUse@CAIBrain@@QAEPAVCAIStateGroupBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindNextStateGroupToUse@CAIBrain_Methods@@QAEPAUCAIStateGroupBaseCalls@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimManager@@YIPAUCAnimManager_Calls@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimManager@@YIPAVCManager@NAnimationEvents@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimManager_006f90b0@@YIPAUCAnimManager_Calls@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimationStats@C3DAnimationInfo@@QAE?AUCCountedPointer_C3DAnimationStats@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetAnimationStats@C3DAnimationInfo@@QAE?AV?$CCountedPointer@$$CBVC3DAnimationStats@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetArmourResponseAugmentationDamageMultiplier@?A0x@@YI_NW4EObjectAugmentationType@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetArmourResponseDamageAttributeDamageMultiplier@?A0x@@YI_NW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@MAAM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetArmourThresholdValueFromArmourWeights@?A0x@@YIMW4EDamageAttribute@@ABV?$multimap@V?$CDefPointer@$$CBVCArmourDef@@@@MV?$CCompareDefPointer@$$CBVCArmourDef@@M@@@std@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmbeddedEventFrame@CManager@@QAEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEmbeddedEventTime@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventFrame@CManager@@QAEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTime@C3DAnimationStats@@QBEMJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTime@C3DMeshObject@@QAEMJPBUSAnimationRef@@PBUSAnimationSource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTimeInSeconds@CAnimManager_Calls@@QAEMKABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetEventTimeInSeconds@CManager@@QAEMJJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetJug@CTCTavernBar@@QAE?AUCIntelligentPointerObject@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPBuildingDef@CThingBuilding@@QBE?AV?$CDefPointer@UCBuildingDef@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetUpdateZone@CAIBrain@@QAEPAVCBrainUpdateZone@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetUpdateZone@CAIBrain@@QBEPBVCBrainUpdateZone@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?InsertBefore@ListWrapper_006604d1@@QAEXPAKUListIterator_006604d1@@K@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCandleInNeedOfChanging@CAIStateGroup_LightHomeCandle@@QAE_NPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QAE_NPAVCTCPerceiveThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy@@QBE_NABVCTCPerceiveThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsStopping@DragonMethods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsWillingToAttackTarget@@YI_NPAVCThing@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListPushFrontWrapper_006604d1@ListWrapper_006604d1@@QAEXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ParseStrikeEventName@@YI_NABVCCharString@@AA_N111@Z: 0 landed objects define or reference it, 0 not cleared
+  ?PeekPMaterial@CThingBuilding@@QAE?AV?$CDefPointer@VCMaterialDef@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekPSimDefinition@CThingBuilding@@QAE?AV?$CDefPointer@VCSimBuildingDef@@@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterAction@ActionRegistrar@@QAEXHPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderRainBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RenderSnowBox@CEngineWeatherRendererMethods@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Reset@CAIStateGroupBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SpawnCrowdMember@CTCBoastingCrowdControl@@QAE_NPAVCThing@@00@Z: 0 landed objects define or reference it, 0 not cleared
+  ?StayIdleAndTurnToFace@DragonMethods@@QAEXMABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?find@?$_Rb_tree@JU?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@2@ABJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert@C3DVectorVector@@QAEPAVC3DVector@@PAV2@ABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$CArray@VC3DGroup2@@@@QAEXABVC3DGroup2@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?push_back@?$vector@GV?$allocator@G@std@@@std@@QAEXABG@Z: 14 landed objects define or reference it, 0 not cleared
+  ?push_back@CStrikeEventList@CCombatActionBase@@QAEXABV?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  _GetActionRegistrar: 0 landed objects define or reference it, 0 not cleared
+[step 3b] 17:29:05 +105s
+# residual binders: 0
+[step 4] 17:29:07 +107s
+regrade 80 / 80 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 17:30:32 +192s
+CALLTARGETS C_NMIX_24: 1003 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 17:30:33 +193s
+ROWDATA C_NMIX_24: 80 rows read, 100 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 17:30:33 +193s
+header includers to check 3280 via 478 headers
+header equivalence: 3280 includers, 21 differ (kit rows only: yes)
+[step 4w] 17:31:50 +270s
+datum witnesses: none
+[step 4p] 17:31:50 +270s
+einit proc anchors: none; einit thunks: none
+[step 5] 17:31:50 +270s
+0043e060 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00512410 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0056ad40 no-home debt copy changed: ?allocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEPAPAVCComponent@NUISystem@@IPBX@Z
+0056ad40 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0056d130 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0065d795 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0065e133 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f056 no-home debt copy changed: ??0C3DVector@@QAE@MMM@Z
+0065f056 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+0065f317 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0065fcca no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006604d1 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00692380 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006923a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006f9130 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+006f9640 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+006f9720 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+006f9790 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00717f90 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00773c00 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00783380 no-home pick-any copies gained 16: booked and graded EQ 0, listed (unbooked, unreached) 16, stopping 0 (static / strong copies with no address, not graded: 0)
+007b9f60 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+007f50b0 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00856a20 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00858a20 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+00859a70 no-home pick-any copies gained 44: booked and graded EQ 0, listed (unbooked, unreached) 44, stopping 0 (static / strong copies with no address, not graded: 0)
+0085afd0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 0)
+0085b0d0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 0)
+008686e0 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+008687a0 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+00868a80 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 0)
+0088a5e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0088aa30 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0088b870 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+0088b910 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+0088bac0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+0088bcb0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+008d5970 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+008f47e0 no-home pick-any copies gained 17: booked and graded EQ 0, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 0)
+008f4b00 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+008fcf50 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0090c2d0 no-home pick-any copies gained 26: booked and graded EQ 0, listed (unbooked, unreached) 26, stopping 0 (static / strong copies with no address, not graded: 0)
+00917a10 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00927df0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00927ea0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+0093b740 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+0093c4e0 no-home pick-any copies gained 14: booked and graded EQ 0, listed (unbooked, unreached) 14, stopping 0 (static / strong copies with no address, not graded: 0)
+0093c6d0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+0093c7b0 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00946730 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00946850 no-home pick-any copies gained 13: booked and graded EQ 0, listed (unbooked, unreached) 13, stopping 0 (static / strong copies with no address, not graded: 0)
+00946b50 no-home debt copy changed: ?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+00946b50 no-home pick-any copies gained 10: booked and graded EQ 0, listed (unbooked, unreached) 10, stopping 0 (static / strong copies with no address, not graded: 0)
+00946c60 no-home pick-any copies gained 15: booked and graded EQ 0, listed (unbooked, unreached) 15, stopping 0 (static / strong copies with no address, not graded: 0)
+0094feb0 no-home pick-any copies gained 8: booked and graded EQ 0, listed (unbooked, unreached) 8, stopping 0 (static / strong copies with no address, not graded: 0)
+00950c30 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 0)
+00969470 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+009b4a20 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a36df0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 0)
+00a868c0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae37d0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae3920 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae7530 no-home pick-any copies gained 12: booked and graded EQ 1, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae80f0 no-home pick-any copies gained 19: booked and graded EQ 1, listed (unbooked, unreached) 18, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae81f0 no-home pick-any copies gained 18: booked and graded EQ 1, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae83d0 no-home pick-any copies gained 18: booked and graded EQ 1, listed (unbooked, unreached) 17, stopping 0 (static / strong copies with no address, not graded: 0)
+00ae8490 no-home pick-any copies gained 11: booked and graded EQ 0, listed (unbooked, unreached) 11, stopping 0 (static / strong copies with no address, not graded: 0)
+00b54100 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00b54210 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3b970 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3b970 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3b970 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3b970 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3b970 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3b970 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3ba70 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3ba70 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3ba70 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3ba70 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3ba70 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3ba70 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3cf50 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3cf50 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3cf50 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3cf50 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3cf50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3cf50 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3d200 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3d200 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d200 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3d200 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d200 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3d200 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3d830 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3d830 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d830 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3d830 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d830 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3d830 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3d980 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3d980 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d980 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3d980 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3d980 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3d980 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3e120 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3e120 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3e120 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3e120 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3e120 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3e120 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3ea50 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3ea50 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3ea50 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3ea50 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3ea50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3ea50 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3f3a0 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3f3a0 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f3a0 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3f3a0 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3f3a0 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3f5a0 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3f5a0 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f5a0 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3f5a0 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3f5a0 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3f820 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3f820 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f820 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3f820 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f820 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3f820 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00f3f890 no-home debt copy changed: ??$__uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_NABU__true_type@0@@Z
+00f3f890 no-home debt copy changed: ??$fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f890 no-home debt copy changed: ??$uninitialized_fill_n@PAV?$CArray@J@@IV1@@std@@YIPAV?$CArray@J@@PAV1@IABV1@@Z
+00f3f890 no-home debt copy changed: ??$uninitialized_fill_n@PA_NI_N@std@@YIPA_NPA_NIAB_N@Z
+00f3f890 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAGPAG@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home debt copy changed: ?_Ret@?$_BothPtrType@PAJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBGPAG@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home debt copy changed: ?_Ret@?$_BothPtrType@PBJPAJ@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@GG@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home debt copy changed: ?_Ret@?$_OKToMemCpy@JJ@std@@SI?AU__true_type@2@XZ
+00f3f890 no-home pick-any copies gained 20: booked and graded EQ 0, listed (unbooked, unreached) 20, stopping 0 (static / strong copies with no address, not graded: 0)
+00a86110 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00a86cd0 no-home pick-any copies gained 1: booked and graded EQ 1, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 1249 NOADDR 3926 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 18; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 789 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 797 lines in 296 (copies of one unit grouped)
+[step 6] 17:35:57 +517s
+vtgate2: 9 objects with a vftable, 9 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 17:36:09 +529s
+new-self definers (N4_TOOLS3): 28 landed objects outside the kit define 4 of the 28 new selves (orphan cache census)
+strong-definition pre-check: 80 row objects, 1098 self hits compiled, 0 clashes, 49 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 28 new selves (0 homes define no copy, 5 anonymous-namespace), 1862 candidate objects read (45 landed compiled, 0 not compilable), 45 define the self: 45 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 8] 17:37:47 +627s
+moves 45 expected 45
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 10] 17:38:03 +643s
+[step end] 17:38:03 +643s
+KIT_C_NMIX_24_BUILDER_PASS 7fe514bb44b18c1f9cc805b059b17d7b1404c868
