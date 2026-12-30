@@ -1,0 +1,30 @@
+// Leaf: ?GetContinueAIWithInformation@CThingAICreature@@QBE_NXZ
+// CTCPhysicsStandard::CanCollideWithLandscape — bit 5 of the byte at this+0x1c8.
+// Keep the arithmetic 8-bit (unsigned char in AND out): promoting to int makes VC7.1
+// emit `shr eax,5 / and eax,1` instead of retail's byte-width `shr al,5 / and al,1`.
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_CREATURETYPE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSEX
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMQUERY
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_INFORMATION
+#define FABLE_RETAIL_CTHINGAICREATURE_CONTINUEAIWITHINFORMATION_ONE
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
+
+bool CThingAICreature::GetContinueAIWithInformation() const
+{
+    return ContinueAIWithInformation;
+}

@@ -1,0 +1,3 @@
+home	row	symbol	reason
+0059422b	00733750	??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NPAPBVCTCCarrying@@@Z	the bitset test is expanded, the home calls it at 0x00410DE0; nothing in the object refers to the copy; the unit 0x00734C60 has the same copy at HEAD. Cures tried: README
+005c155b	00733750	??$PeekTC@$$CBVCTCWeapon@@@CThing@@QBE_NPAPBVCTCWeapon@@@Z	the bitset test is expanded, the home calls it at 0x00410DE0; nothing in the object refers to the copy; the unit 0x00734C60 has the same copy at HEAD. Cures tried: README
