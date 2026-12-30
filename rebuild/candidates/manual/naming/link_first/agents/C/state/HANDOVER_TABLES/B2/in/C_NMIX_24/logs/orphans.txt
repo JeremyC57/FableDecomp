@@ -1,13 +1,13 @@
-orphan check: 64 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13314 live self addresses added)
+orphan check: 64 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13305 live self addresses added)
 orphan check: 64 symbols lose their last address
 orphan check: operator ??RCThingFilter_IsValidCombatSpline@@QBE_NPAVCThing@@@Z: 3 class-token rows, 3 define, reference or spell it (symbol cache, else preprocessed text)
-orphan check: 39431 landed candidate objects
+orphan check: 39754 landed candidate objects
 orphan check: 1 names no text rule can read, candidates from the symbol cache only: _GetActionRegistrar
-orphan check: preprocessor cache 43836 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
-orphan check: symbol cache 39431 hits (4405 of them thin rows read from their unit), 0 compiled (orphan_cache)
+orphan check: preprocessor cache 44267 hits, 8 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39754 hits (4520 of them thin rows read from their unit), 0 compiled (orphan_cache)
   ??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCUnprovenThingFilter_0085afd0@@@CThingSearchToolsMethods@@QAEXABVCUnprovenThingFilter_0085afd0@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??$fill_n@PAKIK@std@@YIPAKPAKIABK@Z: 2 landed objects define or reference it, 0 not cleared
-  ??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z: 6 landed objects define or reference it, 0 not cleared
+  ??0?$CArray@VC3DVertexBlend2@@@@QAE@ABV0@@Z: 4 landed objects define or reference it, 0 not cleared
   ??0CModeDragonFlying@@QAE@PAVCThing@@ABUC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??0CModeDragonFlying@@QAE@PAVCThingCreatureBase@@ABUCC3DVectorVector@@ABVC3DVector@@MUCCountedActionPointer@@@Z: 0 landed objects define or reference it, 0 not cleared
   ??0value_type_0065d7d6@CRetailList_node0x10@@QAE@ABU01@@Z: 0 landed objects define or reference it, 0 not cleared

@@ -10,8 +10,10 @@ CCombatActionBase.h	engine/CCombatActionBase.h
 CCreatureAction_DragonFlyInto.h	engine/CCreatureAction_DragonFlyInto.h
 CIsCandleNeedingChanging.h	engine/CIsCandleNeedingChanging.h
 CNearestBuildingWithProperty.h	engine/CNearestBuildingWithProperty.h
+CParticleProgram.h	engine/CParticleProgram.h
 CTCShopKeeper.h	engine/CTCShopKeeper.h
 CTCSoundAtmosphere.h	engine/CTCSoundAtmosphere.h
 CTCTavernBar.h	engine/CTCTavernBar.h
 CTCWeaponTrail.h	engine/CTCWeaponTrail.h
+CThingAICreature.h	engine/CThingAICreature.h
 NAnimationEvents_CIsEventIndexEqualTo.h	engine/NAnimationEvents_CIsEventIndexEqualTo.h

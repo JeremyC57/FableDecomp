@@ -1,7 +1,7 @@
 /rebuild/include/engine/C3DAnimationStats.h	9b02e67d759a47198546d4350f6c8cf6dbc69a72
 /rebuild/include/engine/C3DGroup2.h	cdb81de9d38ba1e28461026ddd25bfd0e7959e40
 /rebuild/include/engine/C3DMeshObject.h	3354e9eae3b28d65f37c974fe931d445be30e0d3
-/rebuild/include/engine/CAIBrain.h	0edfcfcc71d654c5d0fb4bb92bd9d41fa9d4268e
+/rebuild/include/engine/CAIBrain.h	e78ba03dbc46c22f5d623f0ad4797b63ff916bee
 /rebuild/include/engine/CAIStateGroupBase.h	2893a3f5b34a99ffd6a534077f583900bd521cd3
 /rebuild/include/engine/CAIStateGroup_LightHomeCandle.h	0e23654c51e180303ec966c1f5371eb32c8657c2
 /rebuild/include/engine/CAIStateGroup_StealthSeekEnemy.h	66e7094bb209d5875e8779fbd3f1db81667f505b

@@ -84,6 +84,9 @@ public:
     // Ego_r.pdb / FableWin.pdb ?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z (public). Declaration only.
     bool ForceReset(CBrainOutput& output);                               // 0x0088BA40
 #endif
+#ifdef FABLE_RETAIL_CAIBRAIN_UPDATE_ONE
+    bool Update(long zone, class CBrainOutput& output);                  // 0x0088BCB0 ?Update@CAIBrain@@QAE_NJAAVCBrainOutput@@@Z (both PDBs)
+#endif
 #ifdef FABLE_RETAIL_CAIBRAIN_INITCREATUREPOSITION
 // agentFAM04 (2026-11-11): Ego_r.pdb / FableWin.pdb ?InitCreaturePosition@CAIBrain@@QAEXXZ, out of line at 0x0088BBB0
 // (CThingAICreature::SetPositionUsingBrain 0x00830350 tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.
@@ -217,9 +220,7 @@ public:
     void InitCreaturePosition();
 #endif
 #ifdef FABLE_RETAIL_CAIBRAIN_UPDATE
-    // Opt-in (rows 0x0088B910 0x0088BCB0): Update public, GetUpdateZone private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
-public:
-    bool Update(long distance, class CBrainOutput& output);              // 0x0088BCB0
+    // Opt-in (rows 0x0088B910 0x0088BCB0): private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only; Update has its own switch, _UPDATE_ONE.
 private:
     const CBrainUpdateZone* GetUpdateZone(long distance) const;          // 0x0088B910
 #endif
