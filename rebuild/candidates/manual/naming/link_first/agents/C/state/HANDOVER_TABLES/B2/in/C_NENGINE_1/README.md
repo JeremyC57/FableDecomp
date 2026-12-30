@@ -214,5 +214,7 @@ Three of the names that go are right names of functions that no landed row has a
 - **LATER_ROWS: engine/CAppearanceModifierDef.h, member `AppearanceType`.** The header has `long`; the PDB layout (ghidra_out/struct_layouts_egor.tsv, +88) has `EHeroAttachableAppearanceModifierType`. 0x00706950 needs a cast because of it. The type changes the text of every reader of the header, so it is a step of its own.
 
 ## Landing
+- **Link order, one pair:** the copy in 0x00BECDE0 stands before its home 0x00BEFBC0 in link_order.txt (lines 40489 and 40542), and both are pick-any after the kit; link.exe would keep the copy. The landing writes the pair:
+  `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/order_link.py --write 00befbc0:00becde0`
 - Queue subject: `land: 106 rows of the ability, village, appearance, camera and decal code use the shared classes (C_NENGINE_1)`
 - Body: `They were written on local models under stand-in names. They are instances of the shared STLport headers or use the shared classes now. No own function changes a byte.`
