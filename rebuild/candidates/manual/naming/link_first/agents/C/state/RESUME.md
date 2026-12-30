@@ -1377,3 +1377,5 @@ Owner's words: "stop kit work until all preparation is done, then do kit work so
 
 ## OWNER DECISION 26
 26. (30 Dec 21:08) "Once second machine finishes current kit, end work on that machine, making sure in progress work is saved": C_ONE_10 is B2's LAST kit; no new kit or agent there; everything in progress saved on FullDecomp-B under B2/** and checked by main from here; then its agent and processes stop. All of its later kits (C_ONE_12, C_ONE_06 and the LATER list) move to this machine. This machine stays at 2 agents.
+
+- 30 Dec 22:40 UTC: C_ONE_15 LANDED fce5cc8bf9, follow-up done; names left 743 (461 split_unknown, 273 split_fixable, 9 split_pdb_multi). C_ONE_10 went back once (A, 21:52): 00749810 joins (A's patch agents/A/for_c/00749810_2026-12-30.diff), 009b02e0 loses FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR; second build on B2, new sha about 23:55; the stored f52d17af8a is void. C_ONE_11 waits for its packing (lane 1), C_ONE_13 in its dry pass (lane 2; 0049c9b0 needs a MAY line; 00477428 leaves it). RULE from A: a differing outside copy must be UNUSED (also not reached by a class table), else its row joins the kit.
