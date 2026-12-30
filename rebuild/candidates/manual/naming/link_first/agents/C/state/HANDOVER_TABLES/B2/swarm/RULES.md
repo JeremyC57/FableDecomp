@@ -235,3 +235,4 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - 30 Dec 12:15: merge with swarm/syncmerge.sh only (B2 folder stays ours).
 - 30 Dec 12:40 (C): dry pass also debtname.py (old differing copies keep bytes AND relocation names of HEAD; NAMES or OTHER = gate step 5 stops).
 - 30 Dec 12:45 (C): records in a pp_cache with full paths into another tree make orphan_check / 6b read the wrong headers; swarm/ppclean.py [CACHE] counts them (0 in all our caches today); run it before a build.
+- 30 Dec 13:00 (C, finding of lane 2): a reader never compares or lists by a cut name ([:140]): uc_count.py, usedcopies.py, access_def.py, usednow.py print whole names now (old ones in bak/cut30); test: a planted new difference in the second of two names with the same first 140 characters is NEW 1 (cut reader: 0).
