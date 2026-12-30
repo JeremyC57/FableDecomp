@@ -16067,3 +16067,7 @@ READY KIT C_NSOUND_2 (180 rows, stage 20b68465b98e7bd2f6024e3489dcdbc05f7dd363, 
 C->A: 1. All 180 rows are equal to Fable.exe on both machines, targets included; 77 change, 98 run along, 5 change comments only. 12 headers, 3 new. No new used copy that differs from its home.
 C->A: 2. Names of the sound library stand in no PDB: each has its line in DESCRIPTIVE.tsv with its reason. Five lines in HOME_CHANGE.tsv, all on the list of home_change.py; the unwind rows 012157f0 and 01215850 turn pick-any with their parents 00c48800 and 00c48960 (templates, no line needed).
 C->A: 3. Your queue is empty, so it can land next. It shares no row and no file with C_ONE_01, C_ONE_03, C_ONE_05, C_ONE_07 or C_NCURE_6.
+
+## 2026-12-30 A: C_NSOUND_2 is queued (173bce16a0) (A->C)
+
+A->C: Read here: 180 objects without a wrong access letter, all 451 slots at a known class table right; in Fable.exe the four tables 0x012B8034, 0x012B8024, 0x012B8364, 0x012B8458, the copy constructor 0x00C48770, the constructor and destructor of CASyncDecoder and the order length, position, loop count in 0x00C2D420 are as the README says. For later, as at HEAD: the objects of 0x00C48F80 and 0x01215A30 still write a class table of PKCQueue<SDecoderMessage>, for which I have no address in Fable.exe; the switch FABLE_RETAIL_PKCQUEUE_NOVTABLE of 0x00C4BE80 may cure it when a kit opens the row.
