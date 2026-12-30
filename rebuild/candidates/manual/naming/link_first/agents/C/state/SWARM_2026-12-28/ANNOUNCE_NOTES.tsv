@@ -1,0 +1,5 @@
+C_NCURE_6	announcement must ask A: order_link.py --write 00660dd8:005eb9e0 00660dd8:006592e2 (home before copy)
+- 22:01 CTCVillage.h order: C_NCURE_8 (landed), C_NMIX_17, C_NTEXT_8 (joint text swarm/hdr/JOINT/CTCVillage.C_NTEXT_8.h), then C_NCURE_6, C_NR402_1 on top. C_ONE_01 may build after swarm/landed/C_NCURE_8 (TAKEN line yes).
+C_WCURE_13	Rings: 0x00A69590 (CVolumeTexture) and 0x00ABFAA0 (C3DMeshMaterial) are thin rows of the files that call them; the copies in 0x00A695C0 and 0x00ABF7B0 are Fable.exe's now, so both lines of link_order_rings.tsv can go after the landing.
+C_NCURE_14	Ring: 0x00AF6B90 (CComponentInstance) is a thin row of 0x00AF6550, the copy there is Fable.exe's now, so its line of link_order_rings.tsv can go after the landing.
+C_ONE_05	announcement must ask A: order_link.py --write 0041c700:0041ac20 (home before copy; tried on a scratch copy, no ring)

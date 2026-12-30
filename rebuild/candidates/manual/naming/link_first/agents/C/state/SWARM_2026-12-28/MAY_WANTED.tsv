@@ -50,3 +50,10 @@
 00661600	strong -> pick-any	?IsThingPerceived@CTCPerceiveThing@@QBE_NXZ on tc_perceive_thing.hpp line 41 (C_ONE_01)
 00661720	?IsInterruptable@CAnimateThing@@QBE_NXZ	C_ONE_15	animate_thing.hpp line 281 (FableWin.pdb 01d9fc00); asked A 29 Dec 23:5x
 00668a80	?IsMainAnimFinished@CAnimateThing@@QBE_NXZ	C_ONE_15	animate_thing.hpp line 305 (FableWin.pdb 01d92820); asked A 29 Dec 23:5x
+0041c700	??1CGraphicFrame@@QAE@XZ	C_ONE_05	strong -> pick-any; lib_graphic_frame.hpp line 102 (FableWin.pdb 01d2d2f0); stands in A's MAY list since long (home_change.py line 54)
+004347d0	?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ	C_ONE_05	strong -> pick-any; lib_coord.hpp 387-389 (FableWin.pdb 01addc10); asked from A 30 Dec
+00a8d190	??1CScopedMemoryHandle@@QAE@XZ	C_ONE_05	strong -> pick-any; lib_handle_based_memory_pool.hpp line 221 (FableWin.pdb 03369910); asked from A 30 Dec
+00a03870	?Clear@CScopedMemoryHandle@@QAEXXZ	C_ONE_05	strong -> pick-any; lib_handle_based_memory_pool.hpp line 224 (FableWin.pdb 0319b0b0); a strong home clashes with the inline copy in the new thin row 00a8d190; asked from A 30 Dec
+00a0a610	?Sizeof@CMeshDataBankInfo@CMeshBankManager@@QBEKXZ	C_ONE_05	strong -> pick-any; lib_mesh_bank_manager.hpp line 35 (FableWin.pdb 0317b010); asked from A 30 Dec
+004e786c	??0CTextureMorphs@@QAE@XZ	C_ONE_07	COMPGEN Ego_r+FableWin, asked 30 Dec
+005199e0	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@ABV01@@Z	C_ONE_07	COMPGEN Ego_r+FableWin, asked 30 Dec

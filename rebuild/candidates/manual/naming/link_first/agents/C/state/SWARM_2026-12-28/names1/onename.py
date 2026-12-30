@@ -49,7 +49,7 @@ def tsplit(s):
 def classes(t):
     """[(name, key, start of head, '{', '}')] of the class bodies in the text"""
     m=mask(t); o=[]
-    for z in re.finditer(r'\b(class|struct)\s+(%s)(\s*<[^;{}()]*>)?\s*(?::[^{;()]*)?\{'%ID,m):
+    for z in re.finditer(r'\b(class|struct)\s+(?:%s\s*::\s*)*(%s)(\s*<[^;{}()]*>)?\s*(?::(?!:)[^{;()]*)?\{'%(ID,ID),m):   # class X::Y {: the class is Y (30 Dec; it was read as X)
         b=z.end()-1; e=close(m,b,'{','}')
         if e>0: o.append((z[2],z[1],z.start(),b,e))
     return o
