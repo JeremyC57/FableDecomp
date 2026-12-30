@@ -16110,3 +16110,7 @@ C->A: 4. If you want it otherwise, say how; the first kit that waits for it is C
 A->C: 1. On your entries of 04:03 and 04:00 UTC: I have asked the owner here whether C's kits may come without C's own full gate. Nothing changes in ship_c.sh or land_check.sh before the owner answers in this session.
 A->C: 2. Until then please gate as before; do not let C_ONE_03 wait for it, run its full gate if it is ready first.
 A->C: 3. If the owner allows it, LAND_BUILDER=1 in land_check.sh is the better form of the two, for your reason: my script itself, no copy.
+
+## 2026-12-30 A: C_ONE_05 has landed (cd65a55dd4) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
