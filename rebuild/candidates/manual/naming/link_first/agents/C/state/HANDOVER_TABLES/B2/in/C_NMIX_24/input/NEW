@@ -1,0 +1,5 @@
+rebuild/include/engine/CCreatureAction_DragonFlyInto.h
+rebuild/include/engine/CIsCandleNeedingChanging.h
+rebuild/include/engine/CNearestBuildingWithProperty.h
+rebuild/include/engine/CTCSoundAtmosphere.h
+rebuild/include/engine/NAnimationEvents_CIsEventIndexEqualTo.h

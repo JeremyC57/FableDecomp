@@ -1,0 +1,8 @@
+# short.sh: C_NMIX_24 on the base of commit.txt: objects, tests, all copy checks, lists, header readers, clash check; then (unless HOLD) the build chain
+S=SCRATCH; L=$S/lanes/CD2; source $L/ht.sh>/dev/null; S=SCRATCH; L=$S/lanes/CD2; export S L FABLE_EXE; cd $L/x24; K=C_NMIX_24
+bash $L/tools/ovsrc.sh $L/x24; echo "== compile"; python3 all.py | grep -v " EQUAL "; bash hobj.sh; echo "== tests"; bash run7.sh $(cd tests; ls | sed 's/.cpp//') | cut -c1-300; NPL=6 python3 objmut.py $(cd tests; ls | sed 's/.cpp//') > k1.log; tail -3 k1.log
+bash chkall.sh > chkall.log 2>&1; sed '/== copies HEAD/,/== gained/d' chkall.log | grep -v unused | cut -c1-220
+echo "== lists"; bash fill.sh | tail -3 | cut -c1-150; bash $L/tools/homechk.sh $K x24 $L/in/$K $L/x24/obj/n 2>&1 | tail -12 | cut -c1-250; python3 $L/tools/units.py x24 | tail -1; bash $L/tools/homes/run.sh x24 $K 2>&1 | grep -v "^known" | cut -c1-200; (cd $L; python3 tools/localmodel.py $L/tree x24/src/*.cpp | tail -4); bash $L/tools/unwpar.sh $K
+echo "== kitchk"; bash $L/x24/kitchk0.sh 2>&1 | tee kitchk.log | cut -c1-300
+bash $L/tools/vt6.sh $K x24 | tee vt6.log; python3 $L/tools/unwck.py $K; python3 $L/tools/goneuse.py $K | cut -c1-200; python3 $L/tools/callers3.py $K | grep -v "^TABLE" | cut -c1-200 | tail -8
+if [ -e HOLD ]; then echo HOLD; elif grep -q "6B VERDICT $K PASS rc 0, 0 clashes" kitchk.log && grep -q "^VT6 $K PASS" vt6.log; then nice -n 10 bash build1.sh > build1.log 2>&1; tail -20 build1.log | cut -c1-250; grep -q PRECHECK_PASS $L/$K.pb.log && ! grep -q CHAIN_STOP $L/$K.pb.log && grep -q "^PREBDONE" build1.log && ! grep -q "^STOP" build1.log && { nice -n 10 bash fin.sh > fin.log 2>&1; tail -60 fin.log | cut -c1-220; }; else echo "NOT CLEAN, no build"; fi; echo SHORTDONE

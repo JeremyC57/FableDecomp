@@ -1,0 +1,72 @@
+--- a/rebuild/include/libpk/CSoundSystemOwner.h
++++ b/rebuild/include/libpk/CSoundSystemOwner.h
+@@ -71,35 +71,25 @@
+ };
+ #endif
+ 
+-struct CProcessor_00c09110 {
+-    virtual void* Open(const unsigned short*);
+-    virtual ~CProcessor_00c09110();
+-};
+-struct CSoundSystemSetup {
+-    long   A0;              // +0x00
+-    long   A4;              // +0x04
+-    long   A8;              // +0x08
+-    int    LimitB;          // +0x0c
+-    int    LimitA;          // +0x10
+-    int    AgentCount;      // +0x14
+-    float  TimeStep;        // +0x18
+-    int    RangeMin;        // +0x1c
+-    int    RangeMax;        // +0x20
+-    void*  WorldKey;        // +0x24
+-    void*  World;           // +0x28
++class PKCFileManager;                                                // libpk/PKCFileManager.h
++struct CSoundSystemSetup {                                           // LHA::CInitialiseOptions of FableWin.pdb and Ego_r.pdb: its members, 0x30 bytes
++    unsigned int    PhysicalPlayers;                                 // +0x00
++    unsigned int    VirtualPlayers;                                  // +0x04
++    unsigned int    HeapSize;                                        // +0x08
++    int             InternalProcess;                                 // +0x0C set: the timer updates the system, else Process does
++    float           GameTurnFreq;                                    // +0x10 updates per second
++    PKCFileManager* FileManager;                                     // +0x14 the file manager of the game (LHA::CFileManager), or none
++    float           RolloffCurve;                                    // +0x18
++    float           DefaultMinDist;                                  // +0x1C
++    float           DefaultMaxDist;                                  // +0x20
++    void*           DSWindow;                                        // +0x24
++    void*           DebugInterface;                                  // +0x28
++    const char*     XBoxDSPPath;                                     // +0x2C
+ };
+ struct CSteeringWorldEntry;
+ struct CSoundSystem;
+ 
+ 
+-struct CSBAgents : CProcessor_00c09110 {
+-    CSBAgents(int count);
+-    unsigned char Data[4];
+-};
+-struct CSBDefaultAgents : CProcessor_00c09110 {
+-    CSBDefaultAgents(int n);
+-    unsigned char Data[0x84];
+-};
+ #include "libpk/PKCEventTriggers.h"
+ 
+ struct CSoundSystem : LHA::CSystem {
+@@ -119,8 +109,8 @@
+     virtual void DeleteMe();
+     virtual ~CSoundSystem();
+     CSoundSystem(CSoundSystemSetup*, CSteeringWorldEntry*);
+-    void FrameUpdate();
+-    void WaitForSprite();
++    void StopMusic();                                                // 0x00C08A80 (descriptive, libpk has no PDB)
++    void WaitForMusic();                                             // 0x00C08AE0 (descriptive, libpk has no PDB)
+     void DeleteBank(CStreamSoundBank* bank);                         // 0x00C08940 (descriptive, libpk has no PDB)
+     void DeleteAllBanks();                                           // 0x00C08A00 (descriptive, libpk has no PDB)
+     void DeleteAtmosSystem();                                        // 0x00C088D0 (descriptive, libpk has no PDB)
+@@ -135,7 +125,7 @@
+     CAudioParamBlock* Params;
+     CSoundEventManager* EventManager;
+     CItemDispatcher m_items;                                         // +0x3C the event triggers of all banks
+-    CProcessor_00c09110* Loader;
++    PKCFileManager* Loader;
+     CSoundPlayer* Player;
+     LHA::CAtmosSystem* Atmos;
+     PKCEventTriggers* Triggers;

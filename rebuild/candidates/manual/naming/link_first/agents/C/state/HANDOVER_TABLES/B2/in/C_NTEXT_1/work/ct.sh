@@ -1,0 +1,2 @@
+S=SCRATCH; L=$S/lanes/CB3; I=$L/in/C_NTEXT_1; sed -n 's/^\([0-9a-f]\{8\}\) .*PASS.*/\1 PASS/p; s/^.*\b\([0-9a-f]\{8\}\)\b.*PASS.*/\1 PASS/p' $L/d1/pt_C_NTEXT_1.log | sort -u > $L/nx1/tests.txt
+python3 $S/swarm/copiesonly.py $I/rows.txt $S/wt_cb3_t $I/src $L/nv/vtp/C_NTEXT_1/h $L/nv/vtp/C_NTEXT_1/n $I/CATALOG_EDITS.tsv $L/nx1/tests.txt --hand $I/HAND.tsv > $I/logs/copiesonly.tsv 2> $L/nx1/co.err; tail -1 $L/nx1/co.err

@@ -1,0 +1,13 @@
+The 33 unused copies of CThing::GetTC<CTCVillageMember> (compiled from HEAD's text) against the home 0x00660DD8 in Fable.exe, both run in an emulator on the same random memory: result, output, saved registers, stack and all memory compared.
+Cases, 50 runs each: component present; absent; key not found, LowerBound at the end of the map; LowerBound at a greater key.
+home 0x00660DD8 calls 0x00410DE0 (bitset test) and 0x0040F020 (LowerBound)
+home: 31 of 31 instructions run; results per case: {'present': {(True, 1): 50}, 'absent': {(True, 0): 50}, 'end': {(True, 1): 50}, 'greater': {(True, 1): 50}}
+copy 67 bytes, 31 objects (005eb9e0 006592e2 006c6040 006d18a0 0072fb70 00744fb0 00773950 00775b40 007b3120 00839940 0090c1a0 0090c540 0090c670 00919ae0 0091a6f0 0091ea70 0092c5a0 0092ee10 0092f310 009331e0 009334f0 00939ed0 00942d40 00943c20 00944940 00945060 009478a0 00949580 0094b8b0 00967d40 0097fea0): same 200 of 200 runs, 26 of 26 instructions run
+  errors planted 42, noticed 41; not noticed: +24 je copy+0x2b (NOP)
+copy 68 bytes, 1 objects (0091b190): same 200 of 200 runs, 27 of 27 instructions run
+  errors planted 42, noticed 41; not noticed: +2a je copy+0x31 (NOP)
+copy 81 bytes, 1 objects (00922860): same 200 of 200 runs, 29 of 29 instructions run
+  errors planted 50, noticed 46; not noticed: +b mov byte ptr [esp + 3], al (NOP); +b mov byte ptr [esp + 3], al (bit); +2e je copy+0x35 (NOP); +49 xor al, al (NOP)
+objects 33 shapes that differ 0
+Why the errors that were not noticed cannot matter: the je behind the comparison with the end of the map: eax is the end already, so both ways go on with the same value;
+0x00922860 +b: the byte is stored and never read; +49: al is 0 already, because the test that jumps there found it 0.

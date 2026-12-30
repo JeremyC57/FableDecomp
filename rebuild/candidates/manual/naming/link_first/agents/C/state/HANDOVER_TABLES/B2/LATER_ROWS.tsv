@@ -13,3 +13,4 @@ rows	stopped_by	what	texts
 0065b598	-	unused 5-byte copy of ~set<long> (home 004ac8a0, 66)	-
 0061b610 0061e6d0 00622a00	-	CBasicString::Compare written out three times: once into a shared header	-
 00c4aa30 00c4aa40 004dcec1 007751a0 00477428 004773f1	-	names, see STATE.md	-
+see in/LATER_DRAFTS	-	drafts of other work folders (hn nc6 ne1 ws2 mo nc17 sa sb so t8 x24); not sorted, some rows may have landed since: compare with the head first	in/LATER_DRAFTS

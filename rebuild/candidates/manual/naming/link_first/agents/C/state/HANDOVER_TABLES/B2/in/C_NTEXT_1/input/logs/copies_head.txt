@@ -1,0 +1,88 @@
+EQUAL 0040d350 ?IsOpen@CDiskFileWin32@@UBE_NXZ USED
+EQUAL 0040d350 ??1CAFile@@UAE@XZ unused
+EQUAL 0040d350 ??1CDiskFileWin32@@UAE@XZ unused
+EQUAL 0040d350 ?GetLength@CDiskFileWin32@@UBEJXZ USED
+EQUAL 0040d350 ??_GCDiskFileWin32@@UAEPAXI@Z USED
+EQUAL 00440b40 ??1CSetTextInfo@CSubtitleRenderer@@QAE@XZ unused
+0046b30c	00405c10	8	bytes	unused	DIFF at 0	??2@YAPAXIPAX@Z
+0046c5f8	00405c10	8	bytes	unused	DIFF at 0	??2@YAPAXIPAX@Z
+EQUAL 0047616e ??$__destroy_aux@VCQuickAccessItemButtonGuiDef@@@std@@YIXPAV USED
+EQUAL 00479c94 ??2@YAPAXIPAX@Z unused
+0047d6f2	0041c780	14	bytes	unused	DIFF at 0	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0047d6f2	0041c7a0	7	bytes	unused	DIFF at 3	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0047d6f2	0041c7c0	21	bytes	unused	DIFF at 0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+EQUAL 0047d6f2 ??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCCo USED
+EQUAL 0047d6f2 ??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCCo USED
+004aa610	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQUAL 004aa610 ??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z unused
+004ac0f0	004a9760	15	bytes	unused	DIFF at 0	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+004ac0f0	004aa610	35	bytes	USED by ??$__copy_ptrs@V?$CIntelligentPointer@VCThing@@@@@std@@YAPAV, ?erase@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocat	DIFF at 0	??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQUAL 004c0240 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 004dce57 ??_GCTCSoundAtmosphereVillage@@UAEPAXI@Z USED
+EQUAL 004dce88 ??0CTCSoundAtmosphereVillage@@QAE@AAVCThing@@@Z USED
+EQUAL 00518850 ??2@YAPAXIPAX@Z unused
+00518850	0048bc40	33	bytes	unused	DIFF at 9	?IsIncludedInThingScans@CThing@@QBE_NXZ
+EQUAL 00518850 ?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThi USED
+EQUAL 00518850 ?push_back@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@ unused
+EQUAL 005191e0 ??0CLongSet@@QAE@XZ unused
+EQUAL 00523540 ??0?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@N unused
+EQUAL 00523540 ??0?$map@_KPAVCThing@@U?$less@_K@std@@V?$allocator@U?$pair@$ unused
+EQUAL 00523540 ??0?$map@_KU?$pair@VCCharString@@VCWideString@@@std@@U?$less unused
+EQUAL 00523540 ??_GCThingManager@@UAEPAXI@Z USED
+EQUAL 0052c610 ??0?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@N unused
+EQUAL 0052c610 ??0?$map@_KPAVCThing@@U?$less@_K@std@@V?$allocator@U?$pair@$ unused
+EQUAL 0052c610 ??0?$map@_KU?$pair@VCCharString@@VCWideString@@@std@@U?$less unused
+EQUAL 0052c610 ??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinit unused
+EQUAL 0056d4f0 ??2@YAPAXIPAX@Z unused
+EQUAL 0056d5c0 ??2@YAPAXIPAX@Z unused
+EQUAL 0058044a ??2@YAPAXIPAX@Z unused
+EQUAL 0058044a ??$__uninitialized_copy@PAVCHeroMarriageInfo@@PAV1@@std@@YIP USED
+EQUAL 0058044a ??$__uninitialized_fill_n@PAVCHeroMarriageInfo@@IV1@@std@@YI USED
+0061a2c0	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+0065f744	0041c780	14	bytes	unused	DIFF at 0	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+0065f744	0041c7a0	7	bytes	unused	DIFF at 3	?_M_incr@_List_iterator_base@std@@QAEXXZ
+0065f744	0041c7c0	21	bytes	unused	DIFF at 0	??9_List_iterator_base@std@@QBE_NABU01@@Z
+0065f744	0048bc40	25	bytes	USED by ??$GetPBestThing@VCThingFilter_HasTC@@VCThingCompare_Nearest	DIFF at 9	?IsIncludedInThingScans@CThing@@QBE_NXZ
+EQUAL 0065f744 ??$?RVCThingAICreature@@@CThingCompare_Nearest@@QBEPAVCThing USED
+00663c40	004118c0	51	bytes	unused	DIFF at 4	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+EQUAL 00663c40 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 00663c40 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 00690480 ??0CGameEvent@@QAE@J@Z unused
+EQUAL 00690480 ??$IS_THING_ALIVE@PAVCThingPlayerCreature@@@@YI_NABQAVCThing USED
+EQUAL 006edc50 ??R?$less@_K@std@@QBE_NAB_K0@Z unused
+EQUAL 006edc50 ??$_M_find@_K@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@s USED
+EQUAL 00703590 ??0C3DPositionInterpolator@@QAE@XZ unused
+EQUAL 00703590 ??_GC3DPositionInterpolator@@UAEPAXI@Z USED
+EQUAL 00703590 ??0C3DOrientationInterpolator@@QAE@XZ unused
+EQUAL 00703590 ??_GC3DOrientationInterpolator@@UAEPAXI@Z USED
+EQUAL 00703590 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 00703590 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+0077d400	00a01b50	5	bytes	unused	DIFF at 0 CALL ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObje not 4f2c0ce0	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQUAL 0082a460 ??0CRGBColour@@QAE@XZ unused
+EQUAL 0082a460 ??0CFadeInFadeOutBase@@QAE@XZ unused
+EQUAL 0082a460 ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ unused
+EQUAL 0082a460 ??_GCMarkerInfo@CMiniMapDisplay@@QAEPAXI@Z unused
+EQUAL 0082a460 ?clear@?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocat USED
+EQUAL 0082a460 ??1?$_List_base@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@V unused
+EQUAL 0082a460 ??1?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarke unused
+EQUAL 0082a460 ??_GCMiniMapDisplay@@UAEPAXI@Z USED
+EQUAL 0082a500 ??2@YAPAXIPAX@Z unused
+EQUAL 0082a500 ??1CMarkerInfo@CMiniMapDisplay@@QAE@XZ unused
+EQUAL 0082a500 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z unused
+EQUAL 0082a500 ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z USED
+EQUAL 0082a500 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z unused
+EQUAL 0082a500 ??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z unused
+EQUAL 0082a500 ?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VC USED
+EQUAL 0082c4c0 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z unused
+EQUAL 0082c4c0 ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z USED
+EQUAL 0082c920 ??2@YAPAXIPAX@Z unused
+EQUAL 0082c920 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z unused
+EQUAL 0082c920 ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z USED
+EQUAL 0082c920 ??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z unused
+EQUAL 008970f0 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$ USED
+EQUAL 00a5b260 ??1CAFile@@UAE@XZ unused
+EQUAL 00a5b260 ??0CBBBFileException@@QAE@VCCharString@@W4EFileExceptionType unused
+EQUAL 00a5b260 ??1CDiskFileWin32@@UAE@XZ unused
+EQUAL 00a5b260 ?GetLength@CDiskFileWin32@@UBEJXZ USED
+EQUAL 00a5b260 ??_GCDiskFileWin32@@UAEPAXI@Z USED
+READ ALL 111

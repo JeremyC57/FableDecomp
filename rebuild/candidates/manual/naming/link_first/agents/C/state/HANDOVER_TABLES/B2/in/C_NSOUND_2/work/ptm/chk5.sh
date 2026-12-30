@@ -1,0 +1,1 @@
+S=SCRATCH; L=$S/lanes/CD2; cd $L/n2; mkdir -p ptm/tn ptm/on; cp ptm/tests/00c35510.cpp ptm/tests/00c11d00.cpp ptm/tn/; cp $1 ptm/tn/00c47f10.cpp; for r in 00c35510 00c11d00 00c47f10; do TD=$L/n2/ptm/tn OBJD=$L/n2/obj/n timeout 120 bash ptm/run7p.sh $r; done

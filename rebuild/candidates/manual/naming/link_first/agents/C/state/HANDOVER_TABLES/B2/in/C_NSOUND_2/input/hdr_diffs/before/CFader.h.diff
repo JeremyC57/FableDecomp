@@ -1,0 +1,41 @@
+--- a/CFader.h
++++ b/CFader.h
+@@ -12,22 +12,17 @@
+ // (libpk has no PDB or RTTI). WrapAngle is the landed 0x00C0B4C0 (`float __stdcall`, `ret 4`; this inline text compiles to that copy,
+ // cmpcomdat SAME); GetValue / GetTarget compile to the retail out-of-line copies 0x00C0B730 / 0x00C0B770 (SAME), and expanded they give
+ // the TU-mates 0x00C3A8F0 / 0x00C38510 their retail bytes. Constants: pi 0x0128F604, 2*pi 0x0128F608, -pi 0x012B1EB8.
+-static const float kPi = 3.14159265f;           // 0x0128F604
+-// 2*pi 0x0128F608 is the compiler literal __real@40c90fdb, written as 6.28318531f (P5C_RD_1, PLAN5 ruling 2)
+-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
++// 2*pi 0x0128F608 is the compiler literal __real@40c90fdb, written as 6.28318531f (P5C_RD_1, PLAN5 ruling 2); so are pi 0x0128F604, __real@40490fdb,
++// and -pi 0x012B1EB8, __real@c0490fdb: Fable.exe has one of each for all its libraries.
+ inline float __stdcall WrapAngle(float angle)   // 0x00C0B4C0
+ {
+-    if (angle >= kPi)
++    if (angle >= 3.14159265f)
+         return angle - 6.28318531f;
+-    if (angle < kMinusPi)
++    if (angle < -3.14159265f)
+         return angle + 6.28318531f;
+     return angle;
+ }
+ #endif
+-#ifdef FABLE_RETAIL_CRAMPEDPARAM_GETVALUE_WRAPPED
+-static const float kPi = 3.14159265f;           // 0x0128F604
+-static const float kMinusPi = -3.14159265f;     // 0x012B1EB8
+-#endif
+ #ifdef FABLE_RETAIL_CRAMPEDPARAM_APPLYGAINTOFRAME
+ class CCodaFrame;                               // libpk/CCodaFrameStreamer.h
+ #endif
+@@ -66,9 +61,9 @@
+     {
+         float value = m_value;
+         if (m_bAngle) {
+-            if (value >= kPi)
++            if (value >= 3.14159265f)
+                 value -= 6.28318531f;
+-            else if (value < kMinusPi)
++            else if (value < -3.14159265f)
+                 value += 6.28318531f;
+         }
+         return value;

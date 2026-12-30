@@ -1,0 +1,1 @@
+S=SCRATCH; L=$S/lanes/CD2; cd $L/n2; mkdir -p ptm/rt; sed "s#T=Path(B+'rt')#T=Path(B+'ptm/rt')#" run7.sh > ptm/run7p.sh; for r in $*; do TD=$L/n2/ptm/tests OBJD=${OBJD:-$L/n2/ptm/obj} timeout 120 bash ptm/run7p.sh $r; done

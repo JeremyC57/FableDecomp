@@ -1,0 +1,15 @@
+_FM='''template <class K, class V, class F, class C, class A> class _Rb_tree { private: template <class Q> _Rb_tree_node<V>* _M_find(const Q& key) const; };
+'''
+SPEC['0065cb6b']=dict(say='a reported crime is told to the log, costs its fine and counts; a murder makes the village an enemy and swallows the lesser crimes against the same victim, and a lesser crime after the murder is not kept',args=1,ret='void',templates=1,
+ pre='''namespace std { template <class T> struct _Rb_tree_node; template <class T> struct _Identity; template <class T> struct less; template <class T> class allocator; '''+_FM+'''}
+typedef std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > CLongTree;
+template <> template <> std::_Rb_tree_node<long>* CLongTree::_M_find<long>(const long& key) const { Look(); Put("find(%ld) ", key); D* h = *(D**)this; for (D* n = (D*)h[1]; n; n = (D*)n[key < (long)n[4] ? 2 : 3]) if ((long)n[4] == key) return (std::_Rb_tree_node<long>*)n; return (std::_Rb_tree_node<long>*)h; }''',
+ special='if (!strcmp(s.name, "insert_unique")) { ((D*)hidden)[0] = 0; ((D*)hidden)[1] = 0; return; }',
+ init='''Object* game = Make("game", 0x200); Through(game); g_PMainGameComponent[0] = (D)game->at; FIELD(self, 4, D) = (D)Make("village thing", 0x240)->at; TreeHead(self + 0x64); TreeAdd(self + 0x64, 41, 20); TreeAdd(self + 0x64, 43, 20);''',
+ fill='''if (!strcmp(name, "GetPControlledCreature")) { Has(o, 81, "log"); D s = Has(o, 4, "stats", Answer("stats", 1) != 0); if (s) Numbers(Find(s), 0); Has(o, 269, "board"); }
+    if (!strcmp(o->name, "GetMainPlayer")) { Object* c = Make("character", 0x240); Has(c, 269, "board of the character"); for (int k = 0; k < o->size; k += 4) FIELD(o->at, k, D) = (D)c->at; }
+    if (!strcmp(name, "GetDeedFromHandle")) { FIELD(o->at, 0, long) = strstr(o->name, "(9)") || strstr(o->name, "(41)") ? 9 : (long)Answer("deed", 8); Object* v = Make("victim", 0x100); FIELD(o->at, 0x1c, D) = (D)v->at; }
+    if (o->counted) { Numbers(o, 1000); FIELD(o->at, 0x74, long) = (long)Answer("fine", 300); }''',
+ call='{ A1 a = { { 7 } }; Subject(self, 0, a); }',after='EndTree(self + 0x64, "crimes", 0);',
+ cases=[('deed=8;FindCriminalDeed=-1',0,'bodily harm'),('deed=7;FindCriminalDeed=-1',0,'an assault'),('deed=6;FindCriminalDeed=-1',0,'something else'),('deed=9;FindCriminalDeed=-1',0,'a murder'),('deed=9;FindCriminalDeed=43,44',0,'a murder after an assault and after bodily harm'),('deed=7;FindCriminalDeed=43,-1',0,'an assault after a murder that the village knows'),
+  ('deed=7;FindCriminalDeed=41',0,'the same with another handle'),('deed=8;FindCriminalDeed=9,-1',0,'bodily harm after a murder that the village does not know yet'),('deed=8;fine=-1;FindCriminalDeed=-1',0,'a deed without a fine'),('deed=8;fine=0;FindCriminalDeed=-1',0,'a fine of nothing'),('deed=8;stats=0;FindCriminalDeed=-1',0,'a hero without the crime statistics'),('GetDeedFromHandle=0',0,'the log has forgotten the deed'),('GetPControlledCreature=0',0,'there is no hero')])

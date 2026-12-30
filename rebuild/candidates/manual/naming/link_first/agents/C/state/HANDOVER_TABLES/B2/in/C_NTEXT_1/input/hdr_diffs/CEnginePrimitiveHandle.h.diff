@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/CEnginePrimitiveHandle.h
++++ b/rebuild/include/engine/CEnginePrimitiveHandle.h
+@@ -58,6 +58,10 @@
+         if (!Data.IsNull() && Data->GetRefCount() == 1) Data->NotifyReleased(*this);
+     }
+ #endif
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_WASRENDERED
++    // Opt-in (row 0x004BC620): FableWin.pdb and Ego_d.pdb, public, expanded in Fable.exe (0x004BC63C). No layout change.
++    bool WasRendered() const { return !Data.IsNull() && Data->WasRendered(); }
++#endif
+ #ifdef FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_SETDATA_FORCEINLINE
+     // Nested opt-in (rows 0x00B3A180 CEnginePrimitiveAttachmentManager::SetAttachedPrimitive and 0x00BBCF70 CEngineInternalPrimitiveParticleGroup::

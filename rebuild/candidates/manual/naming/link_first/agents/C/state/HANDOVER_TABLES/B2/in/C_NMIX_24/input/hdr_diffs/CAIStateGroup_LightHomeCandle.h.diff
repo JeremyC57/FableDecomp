@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h
++++ b/rebuild/include/engine/CAIStateGroup_LightHomeCandle.h
+@@ -45,6 +45,13 @@
+     virtual CThingBuilding* GetBuilding();                                // slot 14 0x00946650 ?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ
+     virtual bool ShouldBeLit() const;                                     // slot 15 0x00946690 ?ShouldBeLit@CAIStateGroup_LightHomeCandle@@MBE_NXZ
+     virtual bool IsWorkCandle();                                          // slot 16 0x0090002C ?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ
++#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_CANDLECALLS
++    // Opt-in (rows 0x00946730 0x00946850 0x00946B50 0x00946C60): public and private in Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declarations only.
++public:
++    bool IsCandleInNeedOfChanging(const CThing& candle) const;            // 0x00946730
++private:
++    CThing* GetCandleInBuildingNeedingChanging(CThingBuilding& building) const;   // 0x00946AE0
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE   // agent BEH12 (LightWorkCandle Alloc 0x00902532): the real member, so the compiler-generated base ctor (Ego_r + FableWin) stays out of line as retail 0x00900008 does
+     CIntelligentPointer<CThing> PCandle;                      // +0x14 (Ego_r.pdb)

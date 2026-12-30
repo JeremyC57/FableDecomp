@@ -1,0 +1,2 @@
+S=SCRATCH; L=$S/lanes/CD2; source $L/ht.sh >/dev/null; S=SCRATCH; L=$S/lanes/CD2; export S L FABLE_EXE; cd $L/n3/w
+for r in ${*:-00c1b200 00c1b250 00c1b470 00c1a510 00c1ac40 00c4b270 00c4b300}; do F="/O2 /Oy"; grep -q "^// Flags:.*EHsc" src/$r.cpp && F="/O2 /Oy /EHsc"; timeout 100 bash $L/n2/cc.sh $L/n3/w/src/$r.cpp $L/n3/w/obj/$r.obj $F | grep -v built; python3 $L/x5/fn.py $L/n3/w/obj/$r.obj $r "$(sed -n 's/^\/\/ Leaf: *//p' src/$r.cpp)" 2>&1 | tail -1; done

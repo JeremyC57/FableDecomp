@@ -1,0 +1,2 @@
+source SCRATCH/lanes/CB3/ht.sh; cd $L/ht; X=$L/ne1
+for r in 004a9710 0050f3a0 004d6931 0065d7ba 0065e17c 0065d863 00a01c50 0065b1df 0065ed59 0065eebc 0065ef51; do f=$(ls rebuild/src/compiled/*/*/*_$r.cpp); W=$L/ht FABLE_ROOT=$L/ht python3 -I $LT/c32x/fx/cc.py $f $X/em/$r.obj >/dev/null 2>&1; W=$S/wt_cb3_t FABLE_ROOT=$S/wt_cb3_t python3 -B $LT/coordinator/vtgate2.py $X/em/$r.obj > $X/em/$r.vt 2>&1; echo "$r $(grep -oP '\?\?_7\S+ retail.*' $X/em/$r.vt | cut -c1-120 | tr '\n' ';') $(tail -1 $X/em/$r.vt)"; done

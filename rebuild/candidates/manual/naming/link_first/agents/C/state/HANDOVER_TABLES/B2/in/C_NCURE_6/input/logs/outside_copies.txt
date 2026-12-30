@@ -1,0 +1,12 @@
+Step 6b on the trial objects: 33 outside copies; the check of the build line reads DIFFCOPY_OK.txt
+the list of the kit: passes
+    6b outside copies: 33, listed 33, 0 not right
+one letter wrong: STOPS
+    6b outside copies: 33, listed 33, 2 not right
+      listed, not there: - home 0x00660DD8 ??$GetTC@VCTCVillageMembar@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z: 0x00775B40, 67 bytes
+      there, not listed: - home 0x00660DD8 ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z: 0x00775B40, 67 bytes
+    STOP step 6b: outside copies are not exactly those of DIFFCOPY_OK.txt (brief point 11)
+one line missing: STOPS
+    6b outside copies: 33, listed 32, 1 not right
+      there, not listed: - home 0x00660DD8 ??$GetTC@VCTCVillageMember@@@CThing@@QAE_NPAPAVCTCVillageMember@@@Z: 0x0092C5A0, 67 bytes
+    STOP step 6b: outside copies are not exactly those of DIFFCOPY_OK.txt (brief point 11)

@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h
++++ b/rebuild/include/engine/CTCHeroAttachableAppearanceModifiers.h
+@@ -112,6 +112,11 @@
+     void GetMeshesAndMorphSets(std::vector<std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> >&) const;
+ #endif   // 0x00706860
+ #endif
++#if defined(FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_GETMESHES) && !defined(FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW)
++    // Opt-in (row 0x00707B10): ?GetMeshesAndMorphSets@CTCHeroAttachableAppearanceModifiers@@QBEXAAV?$vector@U?$pair@VCMeshInfo@NGraphicAppearance@@
++    // VCEngineTextureMorphSet@@@std@@.. (public). Declaration only: no layout change.
++    void GetMeshesAndMorphSets(std::vector<std::pair<NGraphicAppearance::CMeshInfo, CEngineTextureMorphSet> >&) const;   // 0x00707B10
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+     void GetAppearanceModifierList(std::list<long>&,EHeroAttachableAppearanceModifierType)const;
+ #ifdef FABLE_RETAIL_HERO_APPEARANCE_UPDATE_PASS30

@@ -1,0 +1,3 @@
+# remake.sh: n3/st from the prepared texts (st.orig), the headers (hdr) and the hand work (edit1.py ..); then src again. Own files of the lane are kept
+S=SCRATCH; L=$S/lanes/CD2; cd $L; rm -rf $L/n3/st; cp -r n3/st.orig n3/st; for e in n3/edit*.py; do python3 $e || exit 1; done; rm -rf $L/n3/src
+mkdir -p $L/n3/keep; cp n3/names6.py n3/fill.sh n3/fin.sh n3/keep/; bash d4/mklane.sh n3 C_NSOUND_3 "the sound system, its events and its Ogg stream stand on shared classes" nsound3 2>&1 | grep ^rows; cp n3/keep/* n3/; sed -i 's#^00c0a6b0\t.*#00c0a6b0\t/O2 /Oy /W3 /EHsc#' n3/flags.tsv; python3 n3/gent.py; bash tools/refresh.sh n3 > n3/refresh.log 2>&1; tail -3 n3/refresh.log

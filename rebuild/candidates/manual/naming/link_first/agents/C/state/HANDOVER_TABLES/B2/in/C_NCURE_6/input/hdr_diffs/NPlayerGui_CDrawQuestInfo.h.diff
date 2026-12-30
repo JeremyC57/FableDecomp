@@ -1,0 +1,38 @@
+--- a/rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawQuestInfo.h
+@@ -18,6 +18,9 @@
+ class CCounter;
+ #endif
+ class C2DVector; class CEnginePrimitivePrepareInfo;
++#ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADD_ELEMENTS
++class CTimer;
++#endif
+ #ifdef FABLE_RETAIL_CDRAWQUESTINFO_DRAWMINIGAMEINFO
+ class C2DBoxF;
+ #endif
+@@ -240,6 +243,16 @@
+     long AddMiniGameBar(EMiniGameType type, long data);
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADD_ELEMENTS
++    // Opt-in (rows 0x0064F93F, 0x0064FA77, 0x0064FADF): ?AddTimer@CDrawQuestInfo@NPlayerGui@@QAEJABVCTimer@@ABVCCharString@@M@Z,
++    // ?AddCounterList@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z and ?AddTick@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@_NM@Z, public.
++    // Declarations only: no layout change.
++public:
++    long AddTimer(const CTimer& timer, const CCharString& symbol, float scale);          // 0x0064F93F
++    long AddCounterList(const CCharString& symbol, long maximum, float scale);           // 0x0064FA77
++    long AddTick(const CCharString& symbol, bool ticked, float scale);                   // 0x0064FADF
++private:
++#endif
+ #ifdef FABLE_RETAIL_CDRAWQUESTINFO_ADDCOUNTER_SPRITE
+     // Opt-in (row 0x0064FA0F, kit LF2_QUESTCOUNTER_1): the sprite-symbol AddCounter overload, Ego_r.pdb + FableWin.pdb
+     // ?AddCounter@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@JM@Z (public), and the element constructor it calls, ??0CQuestInfoElementCounter@
+@@ -295,7 +308,7 @@
+ FABLE_STATIC_ASSERT_AT(132, sizeof(CDrawQuestInfo::CQuestInfoElementBar)==0x58);
+ FABLE_STATIC_ASSERT_AT(133, sizeof(CDrawQuestInfo)==0x5c);
+ }
+-#if defined(FABLE_RETAIL_QUEST_INFO_ADD_PASS33) || defined(FABLE_RETAIL_CDRAWQUESTINFO_ADDCOUNTER_SPRITE)
++#if defined(FABLE_RETAIL_QUEST_INFO_ADD_PASS33) || defined(FABLE_RETAIL_CDRAWQUESTINFO_ADDCOUNTER_SPRITE) || defined(FABLE_RETAIL_CDRAWQUESTINFO_ADD_ELEMENTS)
+ // Base-element counted copies share the out-of-line destructor 0043e1c0.
+ template<> CCountedPointer<NPlayerGui::CDrawQuestInfo::CQuestInfoElement>::~CCountedPointer();
+ #endif

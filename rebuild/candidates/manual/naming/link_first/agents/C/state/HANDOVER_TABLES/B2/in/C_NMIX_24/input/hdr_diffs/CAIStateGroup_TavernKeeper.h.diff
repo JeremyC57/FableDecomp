@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
++++ b/rebuild/include/engine/CAIStateGroup_TavernKeeper.h
+@@ -30,6 +30,13 @@
+  void FreeBarPoint();                                         // 0x00968950 ?FreeBarPoint@CAIStateGroup_TavernKeeper@@QAEXXZ
+  bool ReceivePayment();                                       // 0x009692C0 ?ReceivePayment@CAIStateGroup_TavernKeeper@@QAE_NXZ
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_UPDATE
++ // Opt-in (row 0x00969470): Ego_r.pdb, FableWin.pdb and Ego_d.pdb; Update is slot 12 and protected. Declarations only.
++ bool GetPaymentPoint();                                      // 0x00968860
++ bool LeanOnBar();                                            // 0x009689C0
++protected:
++ virtual void Update();                                       // 0x00969470
++#endif
+ private:
+  CIntelligentPointer<CThingObject> PJug,PBar;
+  CIntelligentPointer<CThingBuilding> PPub;

@@ -1,0 +1,3 @@
+# noobj.sh: every test linked without the object of its row (an empty object in its place): none may link
+S=SCRATCH;L=$S/lanes/CD2; source $L/ht.sh >/dev/null; L=$S/lanes/CD2; cd $L/n2; mkdir -p mut/e; echo 'static int g_nothing;' > mut/e/none.cpp; bash cc.sh mut/e/none.cpp mut/e/none.obj; for r in $(cat rows.txt); do cp mut/e/none.obj mut/e/$r.obj; done
+OBJD=$L/n2/mut/e bash run7.sh $(cat rows.txt) | grep '^00......' > out/noobj.txt; grep PASS out/noobj.txt; awk "{print \$2}" out/noobj.txt | sort | uniq -c; echo NOOBJDONE

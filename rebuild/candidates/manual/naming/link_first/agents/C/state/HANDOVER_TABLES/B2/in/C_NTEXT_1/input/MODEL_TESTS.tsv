@@ -1,0 +1,2 @@
+address	test	why
+00663c40	rebuild/tests/00/66/CThingCreatureBase_DrawPreparePrimitivesForRendering_00663c40_test.cpp	name only: g_ShowWeaponTrails is GDrawWeaponTrails (order of the coordinator); the own function has the bytes of Fable.exe

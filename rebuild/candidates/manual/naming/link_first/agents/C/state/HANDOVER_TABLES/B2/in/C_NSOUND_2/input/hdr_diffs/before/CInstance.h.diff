@@ -1,0 +1,44 @@
+--- a/CInstance.h
++++ b/CInstance.h
+@@ -6,6 +6,7 @@
+ #define FABLE_RETAIL_CINSTANCEMAILBOX_CTOR
+ #include "libpk/PKCOneShotQueue.h"
+ #include "libpk/CInstanceMailboxes.h"
++#include "libpk/CASyncDecoder.h"
+ struct CInstanceFinalChannel {   // 0x2C
+     PKCOneShotQueue<CInstanceFinalMessage> m_head;                       // +0x00
+     CInstanceFinalMailbox m_entry;                       // +0x0C
+@@ -36,14 +37,6 @@
+     CInstanceStopChannel() : m_entry(reinterpret_cast<CMessageQueue*>(this), 1) {}
+     ~CInstanceStopChannel();                                 // 0x00C39CE0
+ };
+-struct CASyncDecoder {                          // +0xFC registry, 0x3C bytes
+-    unsigned char _body[0x3c];
+-    CASyncDecoder();                                     // 0x00C48640
+-    ~CASyncDecoder();                                    // 0x00C48290
+-    void RequestRead(class CCodaFrame* frame, struct CDecoderReadReplyMailbox* reply);   // 0x00C483A0
+-    void RequestClose(struct CDecoderCloseReplyMailbox* reply);   // 0x00C48560
+-    void RequestExit(struct CDecoderExitReplyMailbox* reply);     // 0x00C48430
+-};
+ class CCodaFrame;
+ struct CInterpolatedFloat {                              // +0x138, 0x34 bytes
+     float m_current;
+@@ -52,7 +45,7 @@
+     bool m_isAngle;
+     CInterpolatedFloat(float target, float time);        // 0x00C3A970
+     ~CInterpolatedFloat();                               // 0x00C3A7A0
+-    bool IsSettledAtZero();                              // 0x00C3A8F0
++    long IsSettledAtZero() const;                        // 0x00C3A8F0
+     void ApplyGainToFrame(CCodaFrame& frame, unsigned long sampleRate);   // 0x00C3A7D0
+ };
+ struct SStreamFormat { unsigned long m_channels; long m_rate; };
+@@ -79,6 +72,9 @@
+     bool Query(bool* stop, SStreamFormat* format);   // 0x00C38A40
+     CCodaFrame* Current();                               // 0x00C38AC0, the frame of the next message
+     void Stop();                                         // 0x00C38AF0
++#ifdef FABLE_RETAIL_CINSTANCE_GETPOSITION
++    long GetPosition() const;                            // 0x00C38890
++#endif
+     void Final();                                        // 0x00C38B10
+     void Update(unsigned long frames, unsigned long samples, unsigned long prime);   // 0x00C38D60
+ };

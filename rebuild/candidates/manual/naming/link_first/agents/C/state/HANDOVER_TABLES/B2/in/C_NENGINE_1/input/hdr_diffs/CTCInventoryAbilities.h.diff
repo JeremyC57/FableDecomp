@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCInventoryAbilities.h
++++ b/rebuild/include/engine/CTCInventoryAbilities.h
+@@ -177,6 +177,11 @@
+     void GetPrioritisedExpressionDefs(std::vector<long>& defs) const;                                            // 0x005EED8C
+     void SetExpressionToButton(long expression, long button);                                                    // 0x005F66D9
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_AVAILABLEDEFS
++    // Opt-in (rows 0x005F4C45 and 0x005EE0E7): both members stand in Ego_r.pdb, Ego_d.pdb and FableWin.pdb, public. Declarations only: no layout change.
++    void GetAvailableAbilityDefs(std::vector<CDefPointer<const CHeroAbilityDef> >& defs) const;                 // 0x005F4C45
++    void SetAllAbilitiesAsAvailable(bool available);                                                             // 0x005EE0E7
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_HUDLEVEL
+     // NF51 opt-in (2026-11-17, row 0x0064DB2B NPlayerGui::CDrawAbilityButtons::DrawAbilityList): FableWin.pdb
+     // ?GetHUDAssignedAbilityLevel@CTCInventoryAbilities@@QBEJXZ (public const; no Ego_r.pdb copy: inline in the release build). Retail

@@ -1,0 +1,6 @@
+address	slot	name	basis	length game / SDK	further
+00c5edf0	0	??_GCSalOutputKS@@UAEPAXI@Z	SDK symbol of the class itself (CODAApi.lib, SalOutputKS.obj)	30 / 30	many classes have the same body; the table slot decides
+00c5e630	2	?Release@CSalOutputKS@@UAEXXZ	SDK symbol of the class itself	32 / 32	
+00c5ead0	5	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	SDK symbol of the class itself	241 / 241	bytes equal with relocations masked
+00c5e2a0	6	?FrameIsReady@CSalOutputKS@@UAE_NXZ	SDK symbol of the class itself	11 / 11	short body; stands in the SDK order between two proven ones
+00c5ed80	9	?GetMinBufferSamples@CSalOutputKS@@UBEIXZ	SDK symbol of the class itself	6 / 6	short body

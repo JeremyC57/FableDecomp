@@ -1,0 +1,2 @@
+# cc.sh FILE.cpp OUT.obj [flags]: one compile against x5/t (HEAD tree + stage headers of C_BANKFILE_1 + own)
+f=$(realpath $1); o=$(realpath -m $2); shift 2; FL="$*"; source SCRATCH/lanes/CD2/ht.sh; T=$L/nt2/z; export W=$T FABLE_ROOT=$T; cd $T; rm -f $o; nice -n 12 python3 -I $S/wt_gen/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py $f $o ${FL:-/O2 /Oy} 2>&1 | grep -E "error|warning" | head -8; [ -f $o ] && echo "$(basename $o) built"

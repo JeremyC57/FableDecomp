@@ -1,0 +1,3 @@
+rebuild/include/libpk/PKCBufferedReaderParams.h
+rebuild/include/libpk/PKCThreadManager.h
+rebuild/include/libpk/PKCTimerManager.h

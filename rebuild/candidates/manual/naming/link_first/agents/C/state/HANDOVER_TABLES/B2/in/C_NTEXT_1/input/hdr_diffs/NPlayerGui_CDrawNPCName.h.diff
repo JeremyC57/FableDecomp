@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/NPlayerGui_CDrawNPCName.h
++++ b/rebuild/include/engine/NPlayerGui_CDrawNPCName.h
+@@ -30,6 +30,10 @@
+     // Declaration only: no layout change.
+     void ShowScreenshotMessage();                                        // 0x00657280
+ #endif
++#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_HIDESCREENSHOTMESSAGE
++    // Opt-in (row 0x004379F0): FableWin.pdb and Ego_d.pdb, public, expanded in Fable.exe (0x004379F6). No layout change.
++    void HideScreenshotMessage() { ScreenShotMessageCounter = -1; }
++#endif
+ #ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWNPCNAME_DRAW
+     // Retail opt-in (wfA2, row 0x00439070 CPlayerGui::DrawPreparePrimitivesForEngine): Ego_r.pdb / FableWin.pdb
+     // ?Draw@CDrawNPCName@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z (retail 0x006572A0, landed; Ego_r order SetName / ... / Draw,

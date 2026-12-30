@@ -1,0 +1,16 @@
+CAudioFormat.h	libpk/CAudioFormat.h
+CInstanceManager.h	libpk/CInstanceManager.h
+CResourceVisitors.h	libpk/CResourceVisitors.h
+CSampleRef.h	libpk/CSampleRef.h
+CSoundEventGroup.h	libpk/CSoundEventGroup.h
+CSoundEventManager.h	libpk/CSoundEventManager.h
+CSoundEventSet.h	libpk/CSoundEventSet.h
+CSoundPlayer.h	libpk/CSoundPlayer.h
+CSoundSystemOwner.h	libpk/CSoundSystemOwner.h
+CStreamBuffer.h	libpk/CStreamBuffer.h
+CString.h	engine/CString.h
+PKCAutoFile.h	libpk/PKCAutoFile.h
+PKCBufferedReader.h	libpk/PKCBufferedReader.h
+PKCDefaultFileManager.h	libpk/PKCDefaultFileManager.h
+PKCHandleBasedMemoryPool.h	libpk/PKCHandleBasedMemoryPool.h
+PKCTRRedblackMap.h	libpk/PKCTRRedblackMap.h

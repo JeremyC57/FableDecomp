@@ -1,0 +1,864 @@
+0047b330	CWideString	4	fable_string.h:471	-
+0047b330	CWideString	4	candidates/build_number_compiled.h:9	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0047b330	CObject_0047b330	-	no header:	-
+005ee0e7	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:35	#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE)
+005ee0e7	CThingPlayerCreature	560	engine/CThingPlayerCreature.h:297	NOT(#if defined(FABLE_RETAIL_CTHINGPLAYERCREATURE) && defined(FABLE_RETAIL_CTHINGCREATUREBASE))
+005ee0e7	SAbilityEntry	-	no header:	-
+005ee0e7	CAbilityEntryVector	-	no header:	-
+005ee0e7	CTCInventoryAbilities_Retail	-	no header:	-
+005f4c45	CHeroAbilityDef	172	engine/CHeroAbilityDef.h:13	-
+005f4c45	CHeroAbilityDef	172	engine/_quarantine/CHeroAbilityDef.h:13	-
+005f4c45	CHeroAbilityDefPointer	-	no header:	-
+005f4c45	CHeroAbilityDefPointerVector	-	no header:	-
+005f4c45	SAbilityEntry	-	no header:	-
+005f4c45	CAbilityEntryVector	-	no header:	-
+005f4c45	CTCInventoryAbilities_Retail	-	no header:	-
+005f83d7	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+005f83d7	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+005f83d7	__true_type	-	stlport/fable_containers.h:85	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #if defined(FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33) || defined(FABLE_RETAIL_STLP_TRUE_TAG_POD)
+005f83d7	__true_type	-	stlport/fable_containers.h:87	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#if defined(FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33) || defined(FABLE_RETAIL_STLP_TRUE_TAG_POD))
+005f83d7	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+005f83d7	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+005f83d7	pair	-	stlport/fable_containers.h:1908	-
+005f83d7	allocator	-	stlport/fable_containers.h:828	-
+005f83d7	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+005f83d7	allocator	-	libpk/DinkumwareVector.h:7	-
+005f83d7	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+005f83d7	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+005f83d7	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+005f83d7	_Vector_base	-	stlport/fable_containers.h:926	-
+005f847f	CDefPointeeBase	-	engine/CDefPointeeBase.h:11	-
+005f847f	CHeroAbilityDef	172	engine/CHeroAbilityDef.h:13	-
+005f847f	CHeroAbilityDef	172	engine/_quarantine/CHeroAbilityDef.h:13	-
+005f847f	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+005f847f	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+005f847f	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+005f8c0a	SScalarTag	-	no header:	-
+005f8c0a	CForwarder_005f8c0a	-	no header:	-
+005f9f37	AutoTinyActiveFile	-	no header:	-
+005f9f5a	CDefPointeeBase	-	engine/CDefPointeeBase.h:11	-
+005f9f5a	CHeroAbilityDef	172	engine/CHeroAbilityDef.h:13	-
+005f9f5a	CHeroAbilityDef	172	engine/_quarantine/CHeroAbilityDef.h:13	-
+005f9f5a	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+005f9f5a	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+005f9f5a	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+005f9f5a	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+005f9f5a	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+005f9f5a	vector	-	stlport/fable_containers.h:991	-
+005fa10a	CDefPointeeBase	-	engine/CDefPointeeBase.h:11	-
+005fa10a	CHeroAbilityDef	172	engine/CHeroAbilityDef.h:13	-
+005fa10a	CHeroAbilityDef	172	engine/_quarantine/CHeroAbilityDef.h:13	-
+005fa10a	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+005fa10a	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+005fa10a	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+005fa10a	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+005fa10a	allocator	-	stlport/fable_containers.h:828	-
+005fa10a	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+005fa10a	allocator	-	libpk/DinkumwareVector.h:7	-
+005fa10a	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+005fa10a	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+005fa10a	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+005fa10a	vector	-	stlport/fable_containers.h:991	-
+005fa3a5	CDefPointeeBase	-	engine/CDefPointeeBase.h:11	-
+005fa3a5	CHeroAbilityDef	172	engine/CHeroAbilityDef.h:13	-
+005fa3a5	CHeroAbilityDef	172	engine/_quarantine/CHeroAbilityDef.h:13	-
+005fa3a5	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+005fa3a5	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+005fa3a5	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+005fa3a5	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+005fa3a5	allocator	-	stlport/fable_containers.h:828	-
+005fa3a5	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+005fa3a5	allocator	-	libpk/DinkumwareVector.h:7	-
+005fa3a5	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+005fa3a5	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+005fa3a5	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+005fa3a5	vector	-	stlport/fable_containers.h:991	-
+0065b854	CGameTimeManager	64	engine/CGameTimeManager.h:11	#ifdef FABLE_RETAIL_CGAMETIMEMANAGER_FULL
+0065b854	CGameTimeManager	64	engine/CGameTimeManager.h:83	NOT(#ifdef FABLE_RETAIL_CGAMETIMEMANAGER_FULL) && #ifdef FABLE_RETAIL_CGAMETIMEMANAGER
+0065b854	CTCLight	76	engine/CTCLight.h:12	-
+0065b854	CVillageDef	300	engine/CVillageDef.h:16	-
+0065b854	CVillageDef	300	engine/_quarantine/CVillageDef.h:15	-
+0065b854	CThingObject	248	engine/CThingObject.h:18	-
+0065b854	CThingTrackNode	264	engine/CThingTrackNode.h:6	-
+0065ea75	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+0065ea75	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:15	#ifdef FABLE_RETAIL_CVILLAGETASKTORCH
+0065ea75	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:57	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKTORCH)
+0065ea75	CIsThingInvolvedWithTask	4	no header:	-
+0065ea75	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065ea75	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ea75	_List_node	-	stlport/fable_containers.h:1968	-
+0065ea75	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ead6	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065ead6	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065ead6	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065ead6	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065ead6	CIsTask	4	engine/CIsTask.h:7	-
+0065ead6	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ead6	_List_node	-	stlport/fable_containers.h:1968	-
+0065ead6	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065ead6	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065ead6	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ead6	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065eb30	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065eb30	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065eb30	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065eb30	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065eb30	CIsTask	4	engine/CIsTask.h:7	-
+0065eb30	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065eb30	_List_node	-	stlport/fable_containers.h:1968	-
+0065eb30	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065eb30	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065eb30	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065eb30	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065eb8a	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065eb8a	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065eb8a	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065eb8a	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065eb8a	CIsTask	4	engine/CIsTask.h:7	-
+0065eb8a	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065eb8a	_List_node	-	stlport/fable_containers.h:1968	-
+0065eb8a	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065eb8a	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065eb8a	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065eb8a	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065ebe4	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065ebe4	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065ebe4	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065ebe4	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065ebe4	CIsTask	4	engine/CIsTask.h:7	-
+0065ebe4	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ebe4	_List_node	-	stlport/fable_containers.h:1968	-
+0065ebe4	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065ebe4	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065ebe4	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ebe4	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065ec3e	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065ec3e	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065ec3e	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065ec3e	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065ec3e	CIsTask	4	engine/CIsTask.h:7	-
+0065ec3e	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ec3e	_List_node	-	stlport/fable_containers.h:1968	-
+0065ec3e	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065ec3e	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065ec3e	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ec3e	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065ec98	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065ec98	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065ec98	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065ec98	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065ec98	CIsTask	4	engine/CIsTask.h:7	-
+0065ec98	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ec98	_List_node	-	stlport/fable_containers.h:1968	-
+0065ec98	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0065ec98	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0065ec98	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ec98	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065f116	CCountedPointer	-	fable_threaded_file.h:102	NOT(#ifdef FABLE_RETAIL_CTHREADEDFILE)
+0065f116	CCountedPointer	-	engine/CCountedPointer.h:70	#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+0065f116	CCountedPointer	-	engine/CCountedPointer.h:103	NOT(#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+0065f116	CCountedPointer	-	candidates/landscape_patch_update_foreground_compiled.h:28	#ifndef FABLETLC_LANDSCAPE_PATCH_UPDATE_FOREGROUND_COMPILED_H
+0065f116	CIsHornTaskWithThisHorn	8	engine/CIsHornTaskWithThisHorn.h:8	-
+0065f943	CIsThingInvolvedWithTask	4	no header:	-
+0065f943	input_iterator_tag	-	stlport/fable_containers.h:97	-
+0065f943	forward_iterator_tag	-	stlport/fable_containers.h:98	-
+0065f943	bidirectional_iterator_tag	-	stlport/fable_containers.h:99	-
+0065f943	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065f943	_List_node	-	stlport/fable_containers.h:1968	-
+0065f943	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065fe9a	CRetailList_CValue_0065d507	-	no header:	-
+0065fe9a	node	-	no header:	-
+0065ff5e	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+0065ff5e	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:15	#ifdef FABLE_RETAIL_CVILLAGETASKTORCH
+0065ff5e	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:57	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKTORCH)
+0065ff5e	CIsThingInvolvedWithTask	4	no header:	-
+0065ff5e	_List_node_base	-	stlport/fable_containers.h:1964	-
+0065ff5e	_List_node	-	stlport/fable_containers.h:1968	-
+0065ff5e	_List_iterator	-	stlport/fable_containers.h:2006	-
+0065ff5e	list	-	no header:	-
+0065ff5e	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+0065ff5e	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+0065ff8e	CActiveObject	-	no header:	-
+0065ff8e	CListNode	-	no header:	-
+0065ff8e	CListIterator	-	no header:	-
+0065ff8e	CNodeList	-	no header:	-
+0065ff8e	CNodeRef	-	no header:	-
+00660141	allocator	-	stlport/fable_containers.h:828	-
+00660141	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660141	allocator	-	libpk/DinkumwareVector.h:7	-
+00660141	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660141	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660141	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660141	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660141	_List_node	-	stlport/fable_containers.h:1968	-
+00660141	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660141	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660141	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660141	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660141	_List_base	-	stlport/fable_containers.h:2104	-
+00660141	list	-	no header:	-
+0066016b	allocator	-	stlport/fable_containers.h:828	-
+0066016b	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0066016b	allocator	-	libpk/DinkumwareVector.h:7	-
+0066016b	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0066016b	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0066016b	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0066016b	_List_node_base	-	stlport/fable_containers.h:1964	-
+0066016b	_List_node	-	stlport/fable_containers.h:1968	-
+0066016b	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0066016b	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0066016b	_List_iterator	-	stlport/fable_containers.h:2006	-
+0066016b	_List_base	-	stlport/fable_list_base_decl.h:8	-
+0066016b	_List_base	-	stlport/fable_containers.h:2104	-
+0066016b	list	-	no header:	-
+00660195	allocator	-	stlport/fable_containers.h:828	-
+00660195	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660195	allocator	-	libpk/DinkumwareVector.h:7	-
+00660195	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660195	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660195	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660195	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660195	_List_node	-	stlport/fable_containers.h:1968	-
+00660195	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660195	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660195	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660195	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660195	_List_base	-	stlport/fable_containers.h:2104	-
+00660195	list	-	no header:	-
+00660240	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660240	CIsTask	4	engine/CIsTask.h:7	-
+00660240	allocator	-	stlport/fable_containers.h:828	-
+00660240	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660240	allocator	-	libpk/DinkumwareVector.h:7	-
+00660240	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660240	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660240	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660240	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660240	_List_node	-	stlport/fable_containers.h:1968	-
+00660240	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660240	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660240	list	-	no header:	-
+00660240	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:15	#ifdef FABLE_RETAIL_CVILLAGETASKTORCH
+00660240	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:57	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKTORCH)
+00660298	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660298	CIsTask	4	engine/CIsTask.h:7	-
+00660298	allocator	-	stlport/fable_containers.h:828	-
+00660298	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660298	allocator	-	libpk/DinkumwareVector.h:7	-
+00660298	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660298	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660298	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660298	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660298	_List_node	-	stlport/fable_containers.h:1968	-
+00660298	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660298	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660298	list	-	no header:	-
+00660298	CVillageTaskHorn	24	engine/CVillageTaskHorn.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKHORN
+00660298	CVillageTaskHorn	24	engine/CVillageTaskHorn.h:58	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKHORN)
+006602f0	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+006602f0	CIsTask	4	engine/CIsTask.h:7	-
+006602f0	allocator	-	stlport/fable_containers.h:828	-
+006602f0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+006602f0	allocator	-	libpk/DinkumwareVector.h:7	-
+006602f0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+006602f0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+006602f0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+006602f0	_List_node_base	-	stlport/fable_containers.h:1964	-
+006602f0	_List_node	-	stlport/fable_containers.h:1968	-
+006602f0	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+006602f0	_List_iterator	-	stlport/fable_containers.h:2006	-
+006602f0	list	-	no header:	-
+006602f0	CVillageTaskSecuritySweep	52	engine/CVillageTaskSecuritySweep.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
+006602f0	CVillageTaskSecuritySweep	52	engine/CVillageTaskSecuritySweep.h:66	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP)
+00660348	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660348	CIsTask	4	engine/CIsTask.h:7	-
+00660348	allocator	-	stlport/fable_containers.h:828	-
+00660348	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660348	allocator	-	libpk/DinkumwareVector.h:7	-
+00660348	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660348	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660348	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660348	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660348	_List_node	-	stlport/fable_containers.h:1968	-
+00660348	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660348	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660348	list	-	no header:	-
+00660348	CVillageTaskCarryCrate	32	engine/CVillageTaskCarryCrate.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKCARRYCRATE
+00660348	CVillageTaskCarryCrate	32	engine/CVillageTaskCarryCrate.h:52	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKCARRYCRATE)
+00660787	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660787	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:15	#ifdef FABLE_RETAIL_CVILLAGETASKTORCH
+00660787	CVillageTaskTorch	24	engine/CVillageTaskTorch.h:57	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKTORCH)
+00660787	allocator	-	stlport/fable_containers.h:828	-
+00660787	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660787	allocator	-	libpk/DinkumwareVector.h:7	-
+00660787	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660787	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660787	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660787	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660787	_List_node	-	stlport/fable_containers.h:1968	-
+00660787	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660787	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660787	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660787	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660787	_List_base	-	stlport/fable_containers.h:2104	-
+00660787	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+00660787	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+00660894	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660894	CVillageTaskHorn	24	engine/CVillageTaskHorn.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKHORN
+00660894	CVillageTaskHorn	24	engine/CVillageTaskHorn.h:58	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKHORN)
+00660894	allocator	-	stlport/fable_containers.h:828	-
+00660894	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660894	allocator	-	libpk/DinkumwareVector.h:7	-
+00660894	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660894	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660894	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660894	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660894	_List_node	-	stlport/fable_containers.h:1968	-
+00660894	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660894	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660894	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660894	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660894	_List_base	-	stlport/fable_containers.h:2104	-
+00660894	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+00660894	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+0066090a	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+0066090a	CVillageTaskPatrol	28	engine/CVillageTaskPatrol.h:20	#ifdef FABLE_RETAIL_CVILLAGETASKPATROL
+0066090a	CVillageTaskPatrol	28	engine/CVillageTaskPatrol.h:67	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKPATROL)
+0066090a	allocator	-	stlport/fable_containers.h:828	-
+0066090a	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0066090a	allocator	-	libpk/DinkumwareVector.h:7	-
+0066090a	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0066090a	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0066090a	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0066090a	_List_node_base	-	stlport/fable_containers.h:1964	-
+0066090a	_List_node	-	stlport/fable_containers.h:1968	-
+0066090a	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+0066090a	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+0066090a	_List_iterator	-	stlport/fable_containers.h:2006	-
+0066090a	_List_base	-	stlport/fable_list_base_decl.h:8	-
+0066090a	_List_base	-	stlport/fable_containers.h:2104	-
+0066090a	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+0066090a	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+00660980	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660980	CVillageTaskPickCrops	24	engine/CVillageTaskPickCrops.h:20	#ifdef FABLE_RETAIL_CVILLAGETASKPICKCROPS
+00660980	CVillageTaskPickCrops	24	engine/CVillageTaskPickCrops.h:56	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKPICKCROPS)
+00660980	allocator	-	stlport/fable_containers.h:828	-
+00660980	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660980	allocator	-	libpk/DinkumwareVector.h:7	-
+00660980	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660980	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660980	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660980	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660980	_List_node	-	stlport/fable_containers.h:1968	-
+00660980	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660980	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660980	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660980	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660980	_List_base	-	stlport/fable_containers.h:2104	-
+00660980	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+00660980	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+006609f6	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+006609f6	CVillageTaskSecuritySweep	52	engine/CVillageTaskSecuritySweep.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
+006609f6	CVillageTaskSecuritySweep	52	engine/CVillageTaskSecuritySweep.h:66	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP)
+006609f6	allocator	-	stlport/fable_containers.h:828	-
+006609f6	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+006609f6	allocator	-	libpk/DinkumwareVector.h:7	-
+006609f6	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+006609f6	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+006609f6	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+006609f6	_List_node_base	-	stlport/fable_containers.h:1964	-
+006609f6	_List_node	-	stlport/fable_containers.h:1968	-
+006609f6	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+006609f6	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+006609f6	_List_iterator	-	stlport/fable_containers.h:2006	-
+006609f6	_List_base	-	stlport/fable_list_base_decl.h:8	-
+006609f6	_List_base	-	stlport/fable_containers.h:2104	-
+006609f6	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+006609f6	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+00660a6c	CVillageTaskBase	-	engine/CVillageTaskBase.h:8	-
+00660a6c	CVillageTaskCarryCrate	32	engine/CVillageTaskCarryCrate.h:17	#ifdef FABLE_RETAIL_CVILLAGETASKCARRYCRATE
+00660a6c	CVillageTaskCarryCrate	32	engine/CVillageTaskCarryCrate.h:52	NOT(#ifdef FABLE_RETAIL_CVILLAGETASKCARRYCRATE)
+00660a6c	allocator	-	stlport/fable_containers.h:828	-
+00660a6c	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00660a6c	allocator	-	libpk/DinkumwareVector.h:7	-
+00660a6c	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00660a6c	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00660a6c	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00660a6c	_List_node_base	-	stlport/fable_containers.h:1964	-
+00660a6c	_List_node	-	stlport/fable_containers.h:1968	-
+00660a6c	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00660a6c	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00660a6c	_List_iterator	-	stlport/fable_containers.h:2006	-
+00660a6c	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00660a6c	_List_base	-	stlport/fable_containers.h:2104	-
+00660a6c	CTCVillage	372	engine/CTCVillage.h:38	#ifdef FABLE_RETAIL_CTCVILLAGE
+00660a6c	CTCVillage	372	engine/CTCVillage.h:554	NOT(#ifdef FABLE_RETAIL_CTCVILLAGE)
+006cb010	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+006cb010	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+006cb010	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+006cb010	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+006cb010	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+006cb010	allocator	-	stlport/fable_containers.h:828	-
+006cb010	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+006cb010	allocator	-	libpk/DinkumwareVector.h:7	-
+006cb010	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+006e54d0	CCharString	4	fable_string.h:734	-
+006e54d0	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+006e54d0	__true_type	-	stlport/fable_containers.h:85	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #if defined(FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33) || defined(FABLE_RETAIL_STLP_TRUE_TAG_POD)
+006e54d0	__true_type	-	stlport/fable_containers.h:87	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#if defined(FABLE_RETAIL_CAMERA_ROOT_ASSIGN_PASS33) || defined(FABLE_RETAIL_STLP_TRUE_TAG_POD))
+006e54d0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+006e54d0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+006e54d0	__type_traits	-	stlport/fable_containers.h:130	-
+006e54d0	__type_traits	-	stlport/fable_containers.h:163	-
+006e54d0	allocator	-	stlport/fable_containers.h:828	-
+006e54d0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+006e54d0	allocator	-	libpk/DinkumwareVector.h:7	-
+006e54d0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+006e54d0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+006e54d0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+006e54d0	_Vector_base	-	stlport/fable_containers.h:926	-
+006e54d0	CLipSyncPhoneme	12	engine/CLipSyncPhoneme.h:8	#ifdef FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+00706370	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00706370	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00706370	CDefClassBase	37	engine/CDefClassBase.h:44	#ifdef FABLE_RETAIL_DEF_CLASS_BASE
+00706370	CDefClassBase	37	engine/CDefClassBase.h:167	NOT(#ifdef FABLE_RETAIL_DEF_CLASS_BASE)
+00706370	CAppearanceModifierDef	120	engine/CAppearanceModifierDef.h:13	-
+00706370	CAppearanceModifierDef	120	engine/_quarantine/CAppearanceModifierDef.h:13	-
+00706370	CThingObjectDef	160	engine/CThingObjectDef.h:6	#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+00706370	CThingObjectDef	160	engine/CThingObjectDef.h:40	NOT(#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE)
+00706370	CThingObjectDef	160	engine/_quarantine/CThingObjectDef.h:13	-
+00706370	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+00706370	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+00706370	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+00706370	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+00706370	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00706370	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00706370	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706370	CRetailVector	-	no header:	-
+00706370	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00706370	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00706370	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706370	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+007066a0	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+007066a0	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+007066a0	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+007066a0	CModifierVector	-	no header:	-
+007066a0	CModifierVectorVector	-	no header:	-
+007066a0	SLongNode	-	no header:	-
+007066a0	CLongList	-	no header:	-
+007066a0	CDefClassBase	37	engine/CDefClassBase.h:44	#ifdef FABLE_RETAIL_DEF_CLASS_BASE
+007066a0	CDefClassBase	37	engine/CDefClassBase.h:167	NOT(#ifdef FABLE_RETAIL_DEF_CLASS_BASE)
+007066a0	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+007066a0	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+007066a0	CThingObjectDef	160	engine/CThingObjectDef.h:6	#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+007066a0	CThingObjectDef	160	engine/CThingObjectDef.h:40	NOT(#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE)
+007066a0	CThingObjectDef	160	engine/_quarantine/CThingObjectDef.h:13	-
+007066a0	CAppearanceModifierDef	120	engine/CAppearanceModifierDef.h:13	-
+007066a0	CAppearanceModifierDef	120	engine/_quarantine/CAppearanceModifierDef.h:13	-
+007066a0	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+007066a0	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+007066a0	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+007066a0	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+007066a0	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+007066a0	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+007066a0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+007066a0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706880	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00706880	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00706880	CDefClassBase	37	engine/CDefClassBase.h:44	#ifdef FABLE_RETAIL_DEF_CLASS_BASE
+00706880	CDefClassBase	37	engine/CDefClassBase.h:167	NOT(#ifdef FABLE_RETAIL_DEF_CLASS_BASE)
+00706880	CAppearanceModifierDef	120	engine/CAppearanceModifierDef.h:13	-
+00706880	CAppearanceModifierDef	120	engine/_quarantine/CAppearanceModifierDef.h:13	-
+00706880	CThingObjectDef	160	engine/CThingObjectDef.h:6	#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+00706880	CThingObjectDef	160	engine/CThingObjectDef.h:40	NOT(#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE)
+00706880	CThingObjectDef	160	engine/_quarantine/CThingObjectDef.h:13	-
+00706880	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+00706880	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+00706880	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+00706880	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+00706880	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00706880	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00706880	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00706880	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00706880	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706880	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706880	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706950	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00706950	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00706950	CDefClassBase	37	engine/CDefClassBase.h:44	#ifdef FABLE_RETAIL_DEF_CLASS_BASE
+00706950	CDefClassBase	37	engine/CDefClassBase.h:167	NOT(#ifdef FABLE_RETAIL_DEF_CLASS_BASE)
+00706950	CAppearanceModifierDef	120	engine/CAppearanceModifierDef.h:13	-
+00706950	CAppearanceModifierDef	120	engine/_quarantine/CAppearanceModifierDef.h:13	-
+00706950	CThingObjectDef	160	engine/CThingObjectDef.h:6	#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+00706950	CThingObjectDef	160	engine/CThingObjectDef.h:40	NOT(#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE)
+00706950	CThingObjectDef	160	engine/_quarantine/CThingObjectDef.h:13	-
+00706950	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+00706950	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+00706950	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+00706950	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+00706950	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00706950	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00706950	CMainGameComponent	90608	fable_game.h:70	#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT
+00706950	CMainGameComponent	90608	fable_game.h:157	NOT(#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT)
+00706950	CMainGameComponent	90608	engine/CMainGameComponent.h:97	-
+00706950	CMainGameComponent	90608	candidates/object_family_compiled.h:13	#ifndef FABLETLC_OBJECT_FAMILY_COMPILED_H
+00706950	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00706950	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00706950	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706950	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706950	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706b50	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00706b50	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00706b50	allocator	-	stlport/fable_containers.h:828	-
+00706b50	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00706b50	allocator	-	libpk/DinkumwareVector.h:7	-
+00706b50	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00706b50	_List_node_base	-	stlport/fable_containers.h:1964	-
+00706b50	_List_node	-	stlport/fable_containers.h:1968	-
+00706b50	_List_iterator_base	-	stlport/fable_containers.h:1971	-
+00706b50	_Nonconst_traits	-	stlport/fable_containers.h:1969	-
+00706b50	_Const_traits	-	stlport/fable_containers.h:1970	-
+00706b50	_List_iterator	-	stlport/fable_containers.h:2006	-
+00706b50	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00706b50	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00706b50	_List_base	-	stlport/fable_list_base_decl.h:8	-
+00706b50	_List_base	-	stlport/fable_containers.h:2104	-
+00706b50	CDefBase	-	no header:	-
+00706b50	CAppearanceModifierDef	120	engine/CAppearanceModifierDef.h:13	-
+00706b50	CAppearanceModifierDef	120	engine/_quarantine/CAppearanceModifierDef.h:13	-
+00706b50	CDefPointer	-	engine/CDefPointer.h:50	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && #ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22
+00706b50	CDefPointer	-	engine/CDefPointer.h:72	NOT(#ifndef FABLE_RETAIL_DEF_CLASS_BASE) && NOT(#ifdef FABLE_RETAIL_CDEFPOINTER_ORIGINAL_COMPLETE_MEMBERS_PASS22)
+00706b50	CDefClassBase	37	engine/CDefClassBase.h:44	#ifdef FABLE_RETAIL_DEF_CLASS_BASE
+00706b50	CDefClassBase	37	engine/CDefClassBase.h:167	NOT(#ifdef FABLE_RETAIL_DEF_CLASS_BASE)
+00706b50	CThingObjectDef	160	engine/CThingObjectDef.h:6	#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+00706b50	CThingObjectDef	160	engine/CThingObjectDef.h:40	NOT(#ifdef FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE)
+00706b50	CThingObjectDef	160	engine/_quarantine/CThingObjectDef.h:13	-
+00706b50	CDefinitionManager	240	engine/CDefinitionManager.h:34	#ifdef FABLE_RETAIL_CDEFINITIONMANAGER
+00706b50	CDefinitionManager	240	engine/CDefinitionManager.h:1033	NOT(#ifdef FABLE_RETAIL_CDEFINITIONMANAGER)
+00706b50	CGameDefinitionManager	-	engine/CGameDefinitionManager.h:26	-
+00706b50	CGameDefinitionManager	-	engine/_quarantine/CGameDefinitionManager.h:12	-
+00706b50	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706b50	CRetailVector	-	no header:	-
+00706b50	EHeroAttachableAppearanceModifierType	-	engine/CTCHeroAttachableAppearanceModifiers.h:21	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+00706b50	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00706b50	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00706b50	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706b50	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706d10	CTCGraphicAppearance	116	engine/NGraphicAppearance_CTCGraphicAppearance.h:96	-
+00706d10	CTCGraphicAppearance	116	engine/_quarantine/CTCGraphicAppearance.h:19	-
+00706d10	CThing	168	engine/CThing.h:79	-
+00706d10	CThing	168	engine/_quarantine/CThing.h:22	-
+00706d10	CRetailVector	-	no header:	-
+00706d10	SNameNode	-	no header:	-
+00706d10	CNameTreeBase	-	no header:	-
+00706d10	CNameSet	-	no header:	-
+00706d10	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706d10	CModifierEntryList	-	no header:	-
+00706d10	SModifierListAllocProxy	-	no header:	-
+00706d10	CModifierListVector	-	no header:	-
+00706d10	CModifierGraphic	12	engine/CTCHeroAttachableAppearanceModifiers.h:71	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706d10	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706d10	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706e00	CTCGraphicAppearance	116	engine/NGraphicAppearance_CTCGraphicAppearance.h:96	-
+00706e00	CTCGraphicAppearance	116	engine/_quarantine/CTCGraphicAppearance.h:19	-
+00706e00	CPtrVector	-	no header:	-
+00706e00	CNonTrivialDestructorTag	-	no header:	-
+00706e00	CModifierGraphicVector	-	no header:	-
+00706e00	CModifierEntryVectorVector	-	no header:	-
+00706e00	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706e00	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00706ec0	CTCGraphicAppearance	116	engine/NGraphicAppearance_CTCGraphicAppearance.h:96	-
+00706ec0	CTCGraphicAppearance	116	engine/_quarantine/CTCGraphicAppearance.h:19	-
+00706ec0	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+00706ec0	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+00706ec0	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00706ec0	CModifierVector	-	no header:	-
+00706ec0	CModifierVectorVector	-	no header:	-
+00706ec0	CTCBase	12	engine/CTCBase.h:65	#ifdef FABLE_RETAIL_CTCBASE
+00706ec0	CTCBase	12	engine/CTCBase.h:270	NOT(#ifdef FABLE_RETAIL_CTCBASE)
+00706ec0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00706ec0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00708600	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00708600	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00708600	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00708600	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+00708600	CRetailVector	-	no header:	-
+00709030	CElement12_00708830	-	no header:	-
+00709030	CRetailAllocator	-	no header:	-
+00709090	CElement12_00708ca0	-	no header:	-
+00709090	SRandomAccessIteratorTag	-	no header:	-
+007092b0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+007092b0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+007092b0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+007092b0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+007092b0	allocator	-	stlport/fable_containers.h:828	-
+007092b0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+007092b0	allocator	-	libpk/DinkumwareVector.h:7	-
+007092b0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+007092b0	vector	-	stlport/fable_containers.h:991	-
+007093c0	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+007093c0	CModifierEntryList	-	no header:	-
+007093c0	SModifierListAllocator	-	no header:	-
+007093c0	SModifierListAllocProxy	-	no header:	-
+007093c0	SModifierListVectorBase	-	no header:	-
+007093c0	CModifierListVector	-	no header:	-
+007094d0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+007094d0	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+007094d0	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+007094d0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+007094d0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+007094d0	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+007094d0	allocator	-	stlport/fable_containers.h:828	-
+007094d0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+007094d0	allocator	-	libpk/DinkumwareVector.h:7	-
+007094d0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+007094d0	vector	-	stlport/fable_containers.h:991	-
+00709510	SElement	-	no header:	-
+00709510	CRetailVector_00709510	-	no header:	-
+00709580	SElement	-	no header:	-
+00709580	CRetailVector_00709580	-	no header:	-
+00709660	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:42	#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+00709660	CTCHeroAttachableAppearanceModifiers	88	engine/CTCHeroAttachableAppearanceModifiers.h:65	NOT(#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE)
+00709660	CModifierEntry	8	engine/CTCHeroAttachableAppearanceModifiers.h:211	#ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+00709660	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00709660	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00709660	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+00709660	allocator	-	stlport/fable_containers.h:828	-
+00709660	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00709660	allocator	-	libpk/DinkumwareVector.h:7	-
+00709660	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00709660	vector	-	stlport/fable_containers.h:991	-
+0070a570	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+0070a570	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+0070a570	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+0070a570	CCompositeBlendDescVector	-	no header:	-
+0070a570	CEngineTextureDecal	24	engine/CEngineTextureDecal.h:6	-
+0070a570	CEngineTextureDecal	24	candidates/preload_bump_texture_compiled.h:148	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0070a570	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0070a570	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0070a570	less	-	stlport/fable_containers.h:2827	-
+0070a570	pair	-	stlport/fable_containers.h:1908	-
+0070a570	allocator	-	stlport/fable_containers.h:828	-
+0070a570	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0070a570	allocator	-	libpk/DinkumwareVector.h:7	-
+0070a570	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0070a570	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0070a570	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0070a570	_List_node_base	-	stlport/fable_containers.h:1964	-
+0070a570	_List_node	-	stlport/fable_containers.h:1968	-
+0070a570	_List_iterator	-	stlport/fable_containers.h:2006	-
+0070a570	_Vector_base	-	stlport/fable_containers.h:926	-
+0070a570	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+0070a570	_Rb_tree_node	-	stlport/fable_map.h:56	-
+0070a570	_Rb_global	-	stlport/fable_map.h:57	-
+0070a570	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a570	_Rb_tree_base	-	stlport/fable_map.h:326	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a570	map	-	stlport/fable_map.h:1117	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a570	CTCTextureDecal	48	engine/CTCTextureDecal.h:14	#ifdef FABLE_RETAIL_CTCTEXTUREDECAL
+0070a570	CEntry	9	engine/CChecksumCacheFile.h:20	#ifdef FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+0070a570	CEntry	9	engine/CSkeletalMorphs.h:11	-
+0070a570	CEntry	9	engine/CExpressionSet.h:22	-
+0070a570	CEntry	9	engine/CTCHeroMorph.h:60	#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+0070a570	CEntry	9	engine/CTCHeroMorph.h:250	NOT(#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS) #elif defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES) && #ifdef FABLE_RETAIL_HERO_PARTICLE_MORPHS_PASS33
+0070a570	CEntry	9	engine/CTCTextureDecal.h:24	#ifdef FABLE_RETAIL_CTCTEXTUREDECAL
+0070a860	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+0070a860	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+0070a860	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+0070a860	CCompositeBlendDescVector	-	no header:	-
+0070a860	CEngineTextureDecal	24	engine/CEngineTextureDecal.h:6	-
+0070a860	CEngineTextureDecal	24	candidates/preload_bump_texture_compiled.h:148	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0070a860	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0070a860	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0070a860	less	-	stlport/fable_containers.h:2827	-
+0070a860	pair	-	stlport/fable_containers.h:1908	-
+0070a860	allocator	-	stlport/fable_containers.h:828	-
+0070a860	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0070a860	allocator	-	libpk/DinkumwareVector.h:7	-
+0070a860	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0070a860	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0070a860	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0070a860	_List_node_base	-	stlport/fable_containers.h:1964	-
+0070a860	_List_node	-	stlport/fable_containers.h:1968	-
+0070a860	_List_iterator	-	stlport/fable_containers.h:2006	-
+0070a860	_Vector_base	-	stlport/fable_containers.h:926	-
+0070a860	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+0070a860	_Rb_tree_node	-	stlport/fable_map.h:56	-
+0070a860	_Rb_global	-	stlport/fable_map.h:57	-
+0070a860	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a860	_Rb_tree_base	-	stlport/fable_map.h:326	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a860	map	-	stlport/fable_map.h:1117	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+0070a860	CTCTextureDecal	48	engine/CTCTextureDecal.h:14	#ifdef FABLE_RETAIL_CTCTEXTUREDECAL
+0070a860	CEntry	9	engine/CChecksumCacheFile.h:20	#ifdef FABLE_RETAIL_CBANKFILE_UPDATE_PASS27
+0070a860	CEntry	9	engine/CSkeletalMorphs.h:11	-
+0070a860	CEntry	9	engine/CExpressionSet.h:22	-
+0070a860	CEntry	9	engine/CTCHeroMorph.h:60	#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+0070a860	CEntry	9	engine/CTCHeroMorph.h:250	NOT(#ifdef FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS) #elif defined(FABLE_RETAIL_CTCHEROMORPH) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOOTHINGS) || defined(FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES) && #ifdef FABLE_RETAIL_HERO_PARTICLE_MORPHS_PASS33
+0070a860	CEntry	9	engine/CTCTextureDecal.h:24	#ifdef FABLE_RETAIL_CTCTEXTUREDECAL
+0070aaf0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0070aaf0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0070aaf0	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+0070aaf0	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+0070aaf0	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+0070aaf0	allocator	-	stlport/fable_containers.h:828	-
+0070aaf0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0070aaf0	allocator	-	libpk/DinkumwareVector.h:7	-
+0070aaf0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0070aaf0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0070aaf0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0070aaf0	_Vector_base	-	stlport/fable_containers.h:926	-
+0070aaf0	vector	-	stlport/fable_containers.h:991	-
+0070aaf0	CEngineTextureDecal	24	engine/CEngineTextureDecal.h:6	-
+0070aaf0	CEngineTextureDecal	24	candidates/preload_bump_texture_compiled.h:148	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0070b240	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0070b240	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0070b240	CCompositeBlendDescVector	-	no header:	-
+0070b240	CEngineTextureDecal	24	engine/CEngineTextureDecal.h:6	-
+0070b240	CEngineTextureDecal	24	candidates/preload_bump_texture_compiled.h:148	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0070b240	allocator	-	stlport/fable_containers.h:828	-
+0070b240	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0070b240	allocator	-	libpk/DinkumwareVector.h:7	-
+0070b240	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0070b240	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0070b240	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0070b240	vector	-	stlport/fable_containers.h:991	-
+0070b350	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+0070b350	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+0070b350	ECompositeBlendType	-	engine/CCompositeBlendDesc.h:5	-
+0070b350	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+0070b350	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0070b350	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0070b350	pair	-	stlport/fable_containers.h:1908	-
+0070b350	allocator	-	stlport/fable_containers.h:828	-
+0070b350	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0070b350	allocator	-	libpk/DinkumwareVector.h:7	-
+0070b350	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0070b350	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0070b350	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0070b350	_Vector_base	-	stlport/fable_containers.h:926	-
+0070b350	CEngineTextureDecal	24	engine/CEngineTextureDecal.h:6	-
+0070b350	CEngineTextureDecal	24	candidates/preload_bump_texture_compiled.h:148	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+0075e460	CCharString	4	fable_string.h:734	-
+0075e460	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075e460	SSampleSource_0075e460	-	no header:	-
+0075e460	SLipSyncSample_0075e460	-	no header:	-
+0075e460	CRetailVector_0075e460	-	no header:	-
+0075e460	CLipSyncDataBank_0075e460	-	no header:	-
+0075e4c0	CBankFile	372	engine/CBankFile.h:90	#ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+0075e4c0	CBankFile	372	engine/CBankFile.h:92	NOT(#ifdef FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS)
+0075e4c0	CMeshDataBank	1272	engine/CMeshDataBank.h:100	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && #ifdef FABLE_RETAIL_CMESHDATABANK_CTOR
+0075e4c0	CMeshDataBank	1272	engine/CMeshDataBank.h:180	#ifdef FABLE_RETAIL_CMESHDATABANK_BASES && NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_CTOR)
+0075e4c0	CMeshDataBank	1272	engine/CMeshDataBank.h:189	NOT(#ifdef FABLE_RETAIL_CMESHDATABANK_BASES)
+0075e4c0	CWorld	440	engine/CWorld.h:117	#ifdef FABLE_RETAIL_CWORLD
+0075e4c0	CWorld	440	engine/CWorld.h:911	NOT(#ifdef FABLE_RETAIL_CWORLD)
+0075e4c0	CTCCameraPointDefinitionBase	64	engine/CTCCameraPointGeneralCase.h:36	-
+0075e4c0	CTCCameraPointScriptedSpline	220	engine/CTCCameraPointScriptedSpline.h:25	-
+0075e4c0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075ef00	CCharString	4	fable_string.h:734	-
+0075ef00	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075ef00	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f0e0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f130	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f130	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+0075f180	CCharString	4	fable_string.h:734	-
+0075f180	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075f180	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f1f0	CCharString	4	fable_string.h:734	-
+0075f1f0	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075f1f0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f3e0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f860	CCharString	4	fable_string.h:734	-
+0075f860	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075f860	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075f860	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0075f860	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0075f860	allocator	-	stlport/fable_containers.h:828	-
+0075f860	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+0075f860	allocator	-	libpk/DinkumwareVector.h:7	-
+0075f860	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+0075faa0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075faa0	SScalarTag	-	no header:	-
+0075faa0	CRetailVector_CKeyCamera	-	no header:	-
+0075fae0	CCharString	4	fable_string.h:734	-
+0075fae0	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+0075fae0	CKeyCamera	56	engine/CTCCameraPointScriptedSpline.h:65	-
+0075fae0	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+0075fae0	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+0075fae0	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+0075fae0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+0075fae0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+0075fae0	vector	-	stlport/fable_containers.h:991	-
+00a4b020	__false_type	-	stlport/fable_containers.h:92	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && #ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD
+00a4b020	__false_type	-	stlport/fable_containers.h:94	#if !(defined(FABLE_RETAIL_STLP_HOST_TAGS_PASS23) && defined(_CPP_TYPE_TRAITS_H) && !defined(_MSC_VER)) && NOT(#ifdef FABLE_RETAIL_STLP_FALSE_TAG_POD)
+00a4b020	input_iterator_tag	-	stlport/fable_containers.h:97	-
+00a4b020	forward_iterator_tag	-	stlport/fable_containers.h:98	-
+00a4b020	bidirectional_iterator_tag	-	stlport/fable_containers.h:99	-
+00a4b020	random_access_iterator_tag	-	stlport/fable_containers.h:100	-
+00a4b020	allocator	-	stlport/fable_containers.h:828	-
+00a4b020	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00a4b020	allocator	-	libpk/DinkumwareVector.h:7	-
+00a4b020	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00a4b020	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00a4b020	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00a4b020	_Vector_base	-	stlport/fable_containers.h:926	-
+00a4b020	vector	-	stlport/fable_containers.h:991	-
+00a4b020	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00a4b020	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00a4b020	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00a4b020	CLipSyncFrameData	16	engine/CLipSyncFrameData.h:7	#ifdef FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+00a4b1d0	CCharString	4	fable_string.h:734	-
+00a4b1d0	CCharString	4	candidates/build_number_compiled.h:16	#ifndef FABLETLC_BUILD_NUMBER_COMPILED_H
+00a4b1d0	CLipSyncPhoneme	12	engine/CLipSyncPhoneme.h:8	#ifdef FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+00a4b1d0	pair	-	stlport/fable_containers.h:1908	-
+00a4b1d0	allocator	-	stlport/fable_containers.h:828	-
+00a4b1d0	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00a4b1d0	allocator	-	libpk/DinkumwareVector.h:7	-
+00a4b1d0	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00a4b1d0	_STLP_alloc_proxy	-	stlport/fable_containers.h:905	-
+00a4b1d0	_STLP_alloc_proxy	-	stl/_alloc.h:488	-
+00a4b1d0	_Vector_base	-	stlport/fable_containers.h:926	-
+00a4b1d0	CArray	-	engine/CArray.h:24	#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00a4b1d0	CArray	-	engine/CArray.h:108	NOT(#ifdef FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00a4b1d0	CArray	-	candidates/preload_bump_texture_compiled.h:157	#ifndef FABLETLC_PRELOAD_BUMP_TEXTURE_COMPILED_H
+00a4b1d0	CLipSyncFrameData	16	engine/CLipSyncFrameData.h:7	#ifdef FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
+00b2e830	pair	-	stlport/fable_containers.h:1908	-
+00b2e830	less	-	stlport/fable_containers.h:2827	-
+00b2e830	allocator	-	stlport/fable_containers.h:828	-
+00b2e830	allocator	-	stl/_alloc.h:337	#ifndef _STLP_INTERNAL_ALLOC_H
+00b2e830	allocator	-	libpk/DinkumwareVector.h:7	-
+00b2e830	allocator	-	libpk/PKCHandleBasedMemoryPool.h:43	NOT(#ifdef FABLE_RETAIL_LIBPK_HANDLEINFO_DINKUMWARE)
+00b2e830	_Select1st	-	stlport/fable_map.h:37	#ifndef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
+00b2e830	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+00b2e830	_Rb_tree_node	-	stlport/fable_map.h:56	-
+00b2e830	_Rb_tree	-	stlport/fable_map.h:341	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+00b2e830	CCompositeBlendDescVector	-	no header:	-
+00b2e830	CEngineTextureMorph	24	engine/CEngineTextureMorph.h:11	-
+00b2ef70	CRetailVector_00b2ef70	-	no header:	-
+00b2ef70	SValue_00b2ef70	-	no header:	-
+00b2ef70	SNode_00b2ef70	-	no header:	-
+00b2ef70	CRetailTree_00b2ef70	-	no header:	-
+00b2f5e0	CRGBColour	4	engine/CRGBColour.h:16	#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+00b2f5e0	CRGBColour	4	engine/CRGBColour.h:53	NOT(#ifdef FABLE_RETAIL_CRGBCOLOUR_ORIGINAL_COMPLETE_DECLARATIONS_PASS22)
+00b2f5e0	ECompositeBlendType	-	engine/CCompositeBlendDesc.h:5	-
+00b2f5e0	CCompositeBlendDesc	16	engine/CCompositeBlendDesc.h:7	-
+00b2f5e0	pair	-	stlport/fable_containers.h:1908	-
+00b2f5e0	less	-	stlport/fable_containers.h:2827	-
+00b2f5e0	vector	-	stlport/fable_containers.h:991	-
+00b2f5e0	CEngineTextureMorph	24	engine/CEngineTextureMorph.h:11	-
+00b2f5e0	_Rb_tree_node_base	16	stlport/fable_map.h:43	-
+00b2f5e0	_Rb_tree_node	-	stlport/fable_map.h:56	-
+00b2f5e0	_Rb_tree_iterator	-	stlport/fable_map.h:274	NOT(#ifdef FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32)
+00bef9c0	SScalarTag	-	no header:	-
+00bef9c0	CRetailVector_00befbc0	-	no header:	-
+00bef9c0	SKey_00befbc0	-	no header:	-
+00bef9c0	SValue_00befbc0	-	no header:	-
+00bef9c0	SEntry_00befbc0	-	no header:	-
+00bef9c0	CEntryVector_00bef9c0	-	no header:	-
+00befbc0	CRetailVector_00befbc0	-	no header:	-
+00befbc0	SKey_00befbc0	-	no header:	-
+00befbc0	SValue_00befbc0	-	no header:	-
+00befbc0	SEntry_00befbc0	-	no header:	-
+00befbc0	CEntryTable_00befbc0	-	no header:	-
+files 105, local definitions {'with a header': 465, 'no header': 89}
+
+The kit's 105 texts:
+files 105, local definitions {}

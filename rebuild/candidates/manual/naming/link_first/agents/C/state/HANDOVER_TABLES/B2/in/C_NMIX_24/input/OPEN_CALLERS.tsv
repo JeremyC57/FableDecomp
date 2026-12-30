@@ -1,0 +1,4 @@
+caller	home	name used	name of the home	later kit
+00859a70	0085b720	??RCGetMatchingStrikeEndEventName@?A0x5d98601f@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	??RCGetMatchingStrikeEndEventName@?A0xaa87b4cc@@QAEXAAU?$pair@VCCharString@@M@std@@@Z	none yet
+00859a70	00856780	?IsValidStrikeEventName@?A0x5d98601f@@YI_NABVCCharString@@AA_N111@Z	?IsValidStrikeEventName@?A0x4a7cbaaa@@YI_NABVCCharString@@AA_N111@Z	none yet
+0085b0d0	0085afd0	??RCThingFilter_IsValidCombatSpline@?A0x262ebfc6@@QBE_NABVCThing@@@Z	??RCThingFilter_IsValidCombatSpline@@QBE_NPAVCThing@@@Z	none yet

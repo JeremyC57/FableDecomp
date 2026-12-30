@@ -1,0 +1,13 @@
+--- a/rebuild/include/engine/C3DMeshObject.h
++++ b/rebuild/include/engine/C3DMeshObject.h
+@@ -44,6 +44,10 @@
+ #ifdef FABLE_RETAIL_MESH_HAS_EVENT_PASS33
+  bool HasEvent(const CCharString&, const C3DAnimationBlendState&, const C3DAnimationManager&) const;
+ #endif
++#ifdef FABLE_RETAIL_C3DMESHOBJECT_GETEVENTTIME
++ // Opt-in (row 0x00A36DF0): Ego_r.pdb, FableWin.pdb and Ego_d.pdb. Declaration only.
++ float GetEventTime(const CCharString& name, const C3DAnimationBlendState& blend_state, const C3DAnimationManager& manager) const;   // 0x00A36DF0
++#endif
+ #ifdef FABLE_RETAIL_C3DMESHOBJECT_SETPOSITIONMATRIX_PASS32
+  void SetPositionMatrix(const C3DVector& position,const class CRightHandedSet& axes,float scale);
+ #endif

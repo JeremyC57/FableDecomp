@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CCombatManager.h
++++ b/rebuild/include/engine/CCombatManager.h
+@@ -177,6 +177,14 @@
+  // Opt-in: Ego_r.pdb + FableWin.pdb ?IsCreatureOnRotatingCombatRing@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z. Declaration only.
+  bool IsCreatureOnRotatingCombatRing(const CThingCreatureBase& creature) const;                                       // 0x006E93C0
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATANT
++ // Opt-in (row 0x006EDC50): private; GetWorld stands in FableWin.pdb (combat_manager.hpp, line 259) and Ego_d.pdb, UpdateAttackingCombatantsList in all three PDBs. No layout change.
++ // Not together with FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL, which has GetWorld too.
++private:
++ CWorld& GetWorld() const { return World; }
++ void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force);                                                // 0x006ED030
++public:
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATMANAGER_SETUPPLACEMENTWHEEL
+  // Opt-in (hand4a, row 0x006ECEA0): Ego_r.pdb (0x007167A0) + FableWin.pdb (0x0241AD40) private
+  // ?SetupDefenderPlacementWheel@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z, with the two private inlines it expands: FableWin

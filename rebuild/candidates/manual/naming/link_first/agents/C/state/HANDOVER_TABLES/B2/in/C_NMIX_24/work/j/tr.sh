@@ -1,0 +1,4 @@
+cd $L/x24
+for sw in PUSHBACK PUSHBACK_NOINLINE; do sed "s/^#define FABLE_RETAIL_STLP_VECTOR\$/#define FABLE_RETAIL_CARRAY_$sw\n&/" $1 > j/a/$sw.cpp
+for T in 40 45 48 50 52 55 58 60 62 65 70 75; do bash cc.sh j/a/$sw.cpp $L/x24/j/a/$sw.$T.obj /O2 /Oy /W3 /d2inlT$T </dev/null | grep -v built; 
+for x in "00a868c0 ?Calculate@CIPhysicsFacesSegmentBase@@KI_NABV?\$CArray@VC3DTriangle2@@@@ABV?\$CArray@VC3DVector@@@@ABV?\$CArray@G@@JAAVCPlane@@AAV4@4@Z" "00a86cd0 ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?\$CArray@VC3DTriangle2@@@@ABV?\$CArray@VC3DVector@@@@@Z" "00a86110 ?CalculateDividingPlane@CIPhysicsFacesSegmentBase@@KI?AVCPlane@@ABV?\$CArray@VC3DVector@@@@ABV?\$CArray@VC3DTriangle2@@@@ABV?\$CArray@G@@J@Z"; do set -- $x; echo "$sw $T $1 $(python3 $L/x5/fn.py $L/x24/j/a/$sw.$T.obj $1 "$2" 2>&1 | tail -1 | cut -c1-150)"; done; set -- $P0; done; done

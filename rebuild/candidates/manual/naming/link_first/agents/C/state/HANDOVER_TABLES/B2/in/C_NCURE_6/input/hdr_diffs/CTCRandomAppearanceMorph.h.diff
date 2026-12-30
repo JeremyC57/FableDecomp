@@ -1,0 +1,14 @@
+--- a/rebuild/include/engine/CTCRandomAppearanceMorph.h
++++ b/rebuild/include/engine/CTCRandomAppearanceMorph.h
+@@ -24,6 +24,11 @@
+  virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance&, const NGraphicAppearance::CGraphicAppearanceDrawInfo&);   // 0 0x00727D00
+  virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo>&) const;             // 2 0x00727C20
+ #endif
++#ifdef FABLE_RETAIL_CTCRANDOMAPPEARANCEMORPH_SETAPPEARANCESEED
++public:
++ // Opt-in (row 0x008BC1A0): ?SetAppearanceSeed@CTCRandomAppearanceMorph@@QAEXK@Z. Declaration only: no layout change.
++ void SetAppearanceSeed(unsigned long seed);                                 // 0x00728460
++#endif
+ #ifdef FABLE_RETAIL_DECAPITATE_PASS29
+ public:
+  static CCharString FABLE_FASTCALL StatGetClassTypeName(){return CCharString("CTCRandomAppearanceMorph");}

@@ -1,0 +1,51 @@
+--- a/libpk/PKCBufferedReader.h
++++ b/libpk/PKCBufferedReader.h
+@@ -12,6 +12,43 @@
+ #if defined(FABLE_RETAIL_CSEGMENTFILE_PASS23) || defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23)
+ #include "libpk/PKCBufferedReaderParams.h"
+ #endif
++#ifdef FABLE_RETAIL_PKCBUFFEREDREADER_MEMBERS
++// Opt-in (the constructor 0x00C4B300 and the destructor 0x00C4B270): the whole class, 0x70 bytes, class table 0x012B8458. The constructor proves which
++// block is which: +0x04 gets one byte per buffer, all 0xFF, +0x1C the memory, block size times number of buffers. Descriptive names.
++#include "libpk/PKCStaticQueue.h"
++#include "libpk/PKCBufferedReaderParams.h"
++class PKCReadSource {                                    // where the data comes from
++public:
++ virtual bool GetSize(unsigned long* size) = 0;          // slot 0
++};
++class PKCBufferedReader {
++public:
++ PKCBufferedReader(void* source,const PKCBufferedReaderParams& params);   // 0x00C4B300
++ ~PKCBufferedReader();                                   // 0x00C4B270
++ virtual void OnReadComplete(bool success,unsigned char* pRequestId);     // slot 0: 0x00C4AB90
++ void ReturnAllBuffers();                                // 0x00C4B010
++ unsigned char* m_pBufferStates;                         // +0x04 one byte per buffer: 0xFF free or read, 0xFE claimed, else the first buffer of its read
++ unsigned long m_blockSize;                              // +0x08
++ unsigned long m_lookAhead;                              // +0x0C blocks
++ unsigned long m_lookBehind;                             // +0x10 blocks
++ unsigned long m_bufferCount;                            // +0x14
++ PKCReadSource* m_pSource;                               // +0x18
++ unsigned char* m_pBufferMemory;                         // +0x1C
++ unsigned long m_size;                                   // +0x20 of the source, in bytes
++ unsigned long m_firstBlock;                             // +0x24 of the window
++ unsigned long m_firstBuffer;                            // +0x28 the buffer of that block
++ unsigned long m_blockCount;                             // +0x2C in the window
++ unsigned long m_position;                               // +0x30 in the window, in bytes
++ PKCStaticQueue<unsigned long> m_requests;               // +0x34 the ids of the finished reads
++#ifdef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
++ PKCMailbox<unsigned long> m_mailbox;                    // +0x48
++#else
++ PKCMailbox m_mailbox;                                   // +0x48
++#endif
++ long m_outstanding;                                     // +0x68 reads that are under way
++ long m_completedReadOffset;                             // +0x6C
++};
++#else
+ class PKCBufferedReader {
+ public:
+ #if defined(FABLE_RETAIL_CSEGMENTFILE_PASS23) || defined(FABLE_RETAIL_LIBPK_DECODER_FACTORY_PASS23)
+@@ -60,3 +97,4 @@
+ };
+ #endif
+ #endif
++#endif

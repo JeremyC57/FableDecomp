@@ -1,0 +1,2 @@
+cd SCRATCH/lanes/CB3/ne1; X=$PWD
+for f in $1; do printf "address\tfield\told\tnew\n0070b240\tCompilerFlags\tnone\t/O2 /Oy /W3 /d2inl$f\n" > ce.tsv; bash c.sh 0070b240 | cut -c1-200; echo 0070b240 > r1; bash retail.sh n r1 | grep -o "byte .*\|EQUAL.*"; cp obj/n/0070b240.obj tmp1/; bash uk2.sh $X/tmp1 $X/u1.txt; echo "$f $(cut -f2,3,5 u1.txt | grep -v "^00405c10" | cut -c1-40 | tr '\n\t' '; ')"; done

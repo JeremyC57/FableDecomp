@@ -1,0 +1,12 @@
+--- a/rebuild/include/libpk/PKCDefaultFileManager.h
++++ b/rebuild/include/libpk/PKCDefaultFileManager.h
+@@ -9,6 +9,9 @@
+ public:
+     virtual CAudioFile* Open(const unsigned short* name);              // slot 0: 0x00C1ABB0
+     virtual ~PKCDefaultFileManager();
++#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CTOR
++    PKCDefaultFileManager(unsigned long unitSize);                     // 0x00C1AC40
++#endif
+ private:
+     unsigned char _pad04[0x80];                     // members not modelled here
+     unsigned long m_unitSize;                        // +0x84

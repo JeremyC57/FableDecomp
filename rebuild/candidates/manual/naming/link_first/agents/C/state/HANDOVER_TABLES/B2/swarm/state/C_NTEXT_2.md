@@ -1,3 +1,7 @@
+# C_NTEXT_2 (lane 3 now), 30 December 00:10: INPUT MADE in lanes/CB3/in/C_NTEXT_2, trials run, no ticket held
+- Base 270b81125b (PIN; C_NTEXT_8 has not landed, so the four joint headers of swarm/cv/nt2 lie on the lane's head). Sources, tests, tables, DIFFCOPY_OK.txt, README = the accepted ones; the 20 other headers have exactly the accepted added lines.
+- Work folder lanes/CB3/nt2: line6.sh, chain_hdr.sh, aphdr.py, basesame.py = lane 3's scripts, the only change is that hdr/ may have the folder _quarantine (engine/_quarantine/CSpecialAbilitiesMultiArrowDef.h).
+
 # C_NTEXT_2, 29 December 23:36: REFRESHED on e63c4b20fd, every check before the build good, NOT BUILT, no ticket held, no process
 - Waits for two things: (1) C_NSOUND_2 (holds the ticket of lane 4 since 22:56); (2) the answer of main on DIFFCOPY_OK.txt, see below.
 - 94 rows, 24 headers. Changed against the texts accepted at 14:37 (copy: nt2/bk2300): src/005f7dd4.cpp has the line `// Flags: /Gr`; src/0094c900.cpp is new (yes of 17:29, one line: IsRegionFollower(const CThing*) const), its landed test stays (MODEL_TESTS.tsv); CInputEvent.h: `#elif defined(..ALL_EVENTTYPES)` behind the landed _KEYBOARD_SETTERS, enum text as accepted; CTCHeroAttachableAppearanceModifiers.h: hunk _ISNAKED dropped, C_NCURE_8 landed the same declaration; the other 22 headers have exactly the accepted added lines. README: nt2/rdedit.py makes readme_ntext2.md from the accepted one; main and the coordinator have not read it yet.

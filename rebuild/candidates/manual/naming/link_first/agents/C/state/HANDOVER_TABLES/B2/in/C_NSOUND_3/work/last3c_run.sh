@@ -1,0 +1,1 @@
+S=SCRATCH; L=$S/lanes/CD2; cd $L/n3; bash last3b.sh; for r in $(cat rows.txt); do python3 ../n2/cmpo.py obj/n/$r.obj w/obj_n/$r.obj || echo "$r other object" >> last3.log; done; echo C3DONE >> last3.log

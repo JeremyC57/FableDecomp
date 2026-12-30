@@ -1,0 +1,13 @@
+exec(open('b4.py').read().split("W('00771230'")[0])
+t=open('s0/00690480.cpp',encoding='latin1').read(); b=t[t.index('void CInputProcessInGameMenu::ProcessInput'):].rstrip()
+import re
+b=b.replace('CurrentSubPage','SaveGameIndex').replace('CProcessedInput& processed)','CProcessedInput& processed_input)').replace('processed.','processed_input.')
+EV={'0':'UI_EVENT_UP','1':'UI_EVENT_DOWN','4':'UI_EVENT_SELECT','5':'UI_EVENT_BACK','6':'UI_EVENT_RIGHT_STICK_UP','7':'UI_EVENT_RIGHT_STICK_DOWN','0x14':'UI_EVENT_SLIDER_LEFT','0x15':'UI_EVENT_SLIDER_RIGHT'}
+b=re.sub(r'SendEvent\((\w+)\)',lambda m:'SetEvent(NUISystem::%s)'%EV[m[1]],b)
+b=b.replace('== 0x11)','== IE_JOYSTICK_POSITION)').replace('== 0x12)','== IE_JOYSTICK_POSITION2)')
+b=b.replace('CMainGameComponent::Get()->PlayerManager->GetMainPlayer()','CMainGameComponent::Get()->GetPlayerManager().GetMainPlayer()')
+b=b.replace('CGameEvent gameEvent(0x1a);','CGameEvent game_event(GAME_EVENT_OPEN_HERO_INFO_SCREEN);').replace('gameEvent.Player = hero->GetPlayerNumber();','game_event.SetPlayer(hero->GetPlayerNumber());').replace('gameEvent.AddLong(4);','game_event.AddSLONG(4);').replace('gameEvent','game_event')
+W('00690480','CInputProcessInGameMenu::ProcessInput(const CInputEvent& event, CProcessedInput& processed_input) -- sticks and keys while the in-game menu is open: up, down, left, right, choose, back, close, and from the menu to the inventory','?ProcessInput@CInputProcessInGameMenu@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z',848,
+'BASE_OBJECT CCHARSTRING CWIDESTRING CCLASS DEF_CLASS_BASE CENGINEPERSISTENTPRIMITIVEBASE CTCBASE CTHING C2DVECTOR INPUTPROCESS CAINPUTPROCESS_ADDTOINTERFACE CAINPUTPROCESS_INIT INPUTPROCESS_VTABLE INPUTPROCESS_ZTARGET INPUTPROCESS_MOVEMENT CINPUTEVENT_ACCESSORS CINPUTEVENT_ALL_EVENTTYPES CONTROL_CREATURE_INPUT_PASS27 CPROCESSEDINPUT_PERFORMED CGAMEEVENT_INLINE CGAMEEVENT_INLINE_ADDMORE CMAINGAMECOMPONENT CMAINGAMECOMPONENT_ADDGAMEEVENT CMAINGAMECOMPONENT_PLAYERMANAGER CMAINGAMECOMPONENT_GETPLAYERMANAGER PLAYER CTHINGPHYSICAL CTHINGGAMEOBJECT CTHINGCREATUREBASE CTHINGPLAYERCREATURE CTCINGAMEMENU CTCINGAMEMENU_LIFETIME CTCINGAMEMENU_RECEIVINGINPUT IS_THING_ALIVE IS_THING_ALIVE_PLAYERCREATURE_SPEED_OWNER','fable_string.h engine/C2DVector.h engine/EGameAction.h engine/EGameEventType.h engine/CInputEvent.h engine/CInputProcessGameBase.h engine/CInputProcessInGameMenu.h engine/CProcessedInput.h engine/CGameEvent.h engine/NUISystem_enums.h engine/NUISystem_CManager.h engine/CThingPlayerCreature.h engine/ThingAlive.h engine/CPlayer.h engine/CPlayerManager.h engine/CMainGameComponent.h engine/CTCInGameMenu.h',b,
+'Slot 4 of the class table 0x01237CC0.')
+f='v/00690480.cpp'; t=open(f).read(); open(f,'w').write(t.replace('// Leaf','// Flags: /GS\n// Leaf',1))

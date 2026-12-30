@@ -1,0 +1,1 @@
+source SCRATCH/lanes/CD2/ht.sh >/dev/null; cd SCRATCH/lanes/CD2/n3; for f in hc/0*.cpp; do r=$(basename $f .cpp); fl=$(awk -F'\t' -v r=$r '$1==r{print $2}' flags.tsv); echo "== $r"; timeout 60 bash cc.sh $f hc/$r.obj $fl | grep -v C4355 | sed 's/.*n3.hc.//;s/.*include.//' | cut -c1-200 | head -4; done; echo HCDONE

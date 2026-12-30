@@ -1,0 +1,1 @@
+cd SCRATCH/lanes/CD2; rm -rf n3/st; cp -r n3/st.orig n3/st; python3 n3/edit1.py && python3 n3/edit2.py && timeout 110 python3 d4/trymy.py C_NSOUND_3 $PWD/n3/st --thin --rows $1  --keep 2>&1 | cut -c1-900
