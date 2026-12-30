@@ -49,3 +49,5 @@ MAY list: 00c17740 is asked of account A.
 18:03 ahead (class tables, no build): gate step 6 on the trial objects: 9 rows with tables, GATE2 OK for all, vtbetter 0 STOP, 4 cured (00c0a6b0 00c885c0 00c88780 00c88870). No ??_G or slot home with another name.
 
 main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm/hdrold.sh KIT lists them). Lay the accepted hunks on the landed texts before the build; HDROLD must be 0.
+
+main, 30 Dec 02:02 (C): run the 6b trial once more with REAL files before the build (the earlier trials may have run in a tree of symbolic links and count too few copies).
