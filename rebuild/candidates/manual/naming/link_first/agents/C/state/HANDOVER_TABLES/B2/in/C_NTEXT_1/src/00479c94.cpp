@@ -1,5 +1,6 @@
 // std::uninitialized_fill_n<CEngineLocalDetailLayerDef*> -- copies one definition into n raw places
 // Leaf: ??$uninitialized_fill_n@PAVCEngineLocalDetailLayerDef@@IV1@@std@@YIPAVCEngineLocalDetailLayerDef@@PAV1@IABV1@@Z
+// Inline-budget: __uninitialized_fill_n is __forceinline (switch of the shared header) -- Fable.exe has it expanded; with plain inline the size unit calls it: 19 bytes instead of 38.
 // Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x00479C94, 38 bytes.
 // Flags: /Gr
 // Callee: the copy constructor 0x004773F1.

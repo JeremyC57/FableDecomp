@@ -4,7 +4,6 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005BA81B, 21 bytes.
 // Body: the shared template of stlport/fable_containers.h, instantiated on the proven types. The callee is only declared.
 #pragma optimize("s", on)
-#pragma optimize("y", off)
 #include "engine/EClothingSuitPart.h"
 namespace NUISystem { class CComponent; }
 #include "rebuild_abi.h"

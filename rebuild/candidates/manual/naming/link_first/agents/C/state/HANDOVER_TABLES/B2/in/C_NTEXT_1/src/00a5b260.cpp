@@ -17,7 +17,7 @@
 #include "engine/CCachedFile.h"
 
 inline CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type)
-    : CExceptionBase(static_cast<const char*>(message)), Type(type)
+    : CExceptionBase(message), Type(type)
 {
 }
 

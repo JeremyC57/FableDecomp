@@ -5,7 +5,6 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004E8BFF, 27 bytes.
 // Body: the shared template of stlport/fable_containers.h, instantiated on the proven types.
 #pragma optimize("s", on)
-#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #include "fable_string.h"

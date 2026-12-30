@@ -13,7 +13,9 @@
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 #include "engine/CTCHeroStats.h"
+#ifdef _MSC_VER
 #pragma optimize("s", on)
+#endif
 
 namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }   // 0x013B8B0C
 

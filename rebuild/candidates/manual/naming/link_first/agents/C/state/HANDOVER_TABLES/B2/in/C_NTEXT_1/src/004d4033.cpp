@@ -5,7 +5,9 @@
 #define FABLE_RETAIL_CSHOPITEM_INLINE_CTOR
 #pragma optimize("s", on)
 #include "engine/CShopItem.h"
+#ifdef _MSC_VER
 #pragma optimize("", on)
+#endif
 
 namespace {
 // Fidelity: scaffolding, not retail (never called): an array takes the address of the constructor, so the unit writes it.

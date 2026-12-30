@@ -1,0 +1,118 @@
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046b30c.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046b30c.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046b30c.cpp	2026-12-29 10:42:31.286641203 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046b30c.cpp	2026-12-30 12:41:50.025875144 +0000
+@@ -1,5 +1,6 @@
+ // std::vector<CAtmosBankEntry>::_M_insert_overflow(..) -- the growth path: a new block, the old entries and the new ones copied into it
+ // Leaf: ?_M_insert_overflow@?$vector@VCAtmosBankEntry@@V?$allocator@VCAtmosBankEntry@@@std@@@std@@IAEXPAVCAtmosBankEntry@@ABV3@ABU__false_type@2@I_N@Z
++// Inline-budget: __uninitialized_copy and __uninitialized_fill_n are __forceinline (switches of the shared header) -- Fable.exe has both expanded at every site; with plain inline the size unit calls them: 198 bytes without the first switch, 221 without the second, 232 in Fable.exe.
+ // Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x0046B30C, 232 bytes.
+ // The only caller is _M_fill_insert 0x0046B1B8 of the same vector.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046bd11.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046bd11.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046bd11.cpp	2026-12-29 10:42:31.286803889 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046bd11.cpp	2026-12-30 12:41:50.026031022 +0000
+@@ -1,5 +1,6 @@
+ // std::uninitialized_fill_n<CMusicSetEntry*> -- copies one entry into n raw places
+ // Leaf: ??$uninitialized_fill_n@PAVCMusicSetEntry@@IV1@@std@@YIPAVCMusicSetEntry@@PAV1@IABV1@@Z
++// Inline-budget: __uninitialized_fill_n is __forceinline (switch of the shared header) -- Fable.exe has it expanded; with plain inline the size unit calls it: 19 bytes instead of 32.
+ // Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x0046BD11, 32 bytes.
+ // Flags: /Gr
+ #define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046c5f8.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046c5f8.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0046c5f8.cpp	2026-12-29 10:42:31.286910874 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0046c5f8.cpp	2026-12-30 12:41:50.025952589 +0000
+@@ -1,5 +1,6 @@
+ // std::vector<CObjectFamilyEntry>::_M_insert_overflow(..) -- the growth path: a new block, the old entries and the new ones copied into it
+ // Leaf: ?_M_insert_overflow@?$vector@VCObjectFamilyEntry@@V?$allocator@VCObjectFamilyEntry@@@std@@@std@@IAEXPAVCObjectFamilyEntry@@ABV3@ABU__false_type@2@I_N@Z
++// Inline-budget: __uninitialized_copy and __uninitialized_fill_n are __forceinline (switches of the shared header) -- Fable.exe has both expanded at every site; with plain inline the size unit calls them: 198 bytes without the first switch, 221 without the second, 232 in Fable.exe.
+ // Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x0046C5F8, 232 bytes.
+ // The only caller is _M_fill_insert 0x0046C4A4 of the same vector.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/00479c94.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/00479c94.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/00479c94.cpp	2026-12-29 10:42:31.287382031 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/00479c94.cpp	2026-12-30 12:41:50.026104347 +0000
+@@ -1,5 +1,6 @@
+ // std::uninitialized_fill_n<CEngineLocalDetailLayerDef*> -- copies one definition into n raw places
+ // Leaf: ??$uninitialized_fill_n@PAVCEngineLocalDetailLayerDef@@IV1@@std@@YIPAVCEngineLocalDetailLayerDef@@PAV1@IABV1@@Z
++// Inline-budget: __uninitialized_fill_n is __forceinline (switch of the shared header) -- Fable.exe has it expanded; with plain inline the size unit calls it: 19 bytes instead of 38.
+ // Name: no PDB lists this instance; the STLport 4.6 name on the proven types. Retail: Fable.exe (TLC, VC7.1) @ 0x00479C94, 38 bytes.
+ // Flags: /Gr
+ // Callee: the copy constructor 0x004773F1.
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0048bc40.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0048bc40.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0048bc40.cpp	2026-12-29 10:42:31.287579814 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0048bc40.cpp	2026-12-30 12:41:50.026253660 +0000
+@@ -10,5 +10,4 @@
+ // Fidelity: scaffolding, not retail: takes the member's address, so the compiler emits the inline body.
+ typedef bool (CThing::*TScanTest)() const;
+ TScanTest GetScanTest() { return &CThing::IsIncludedInThingScans; }
+-TScanTest (*const s_emit)() = GetScanTest;
+ }
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004aa610.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004aa610.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004aa610.cpp	2026-12-29 10:42:31.290653946 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004aa610.cpp	2026-12-30 12:41:50.025699518 +0000
+@@ -1,4 +1,5 @@
+ // std::__copy(CIntelligentPointer<CThing>* first, last, result, random access) -- copies the pointers one by one
++// Flags: /Gr
+ // Leaf: ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+ // Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004AA610, 60 bytes.
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004d4033.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004d4033.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004d4033.cpp	2026-12-29 10:42:31.293580869 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004d4033.cpp	2026-12-30 12:41:50.025427949 +0000
+@@ -5,7 +5,9 @@
+ #define FABLE_RETAIL_CSHOPITEM_INLINE_CTOR
+ #pragma optimize("s", on)
+ #include "engine/CShopItem.h"
++#ifdef _MSC_VER
+ #pragma optimize("", on)
++#endif
+ 
+ namespace {
+ // Fidelity: scaffolding, not retail (never called): an array takes the address of the constructor, so the unit writes it.
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004e8bff.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004e8bff.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/004e8bff.cpp	2026-12-29 10:42:31.310633874 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/004e8bff.cpp	2026-12-30 12:41:50.025783914 +0000
+@@ -5,7 +5,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E8BFF, 27 bytes.
+ // Body: the shared template of stlport/fable_containers.h, instantiated on the proven types.
+ #pragma optimize("s", on)
+-#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #include "fable_string.h"
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0057a5a5.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0057a5a5.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/0057a5a5.cpp	2026-12-29 10:42:31.322983867 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/0057a5a5.cpp	2026-12-30 12:41:50.025506960 +0000
+@@ -13,7 +13,9 @@
+ #include "fable_string.h"
+ #include "stlport/fable_map.h"
+ #include "engine/CTCHeroStats.h"
++#ifdef _MSC_VER
+ #pragma optimize("s", on)
++#endif
+ 
+ namespace { extern CCharString DEFAULT_DEATH_RECOVERY_MARKER_NAME; }   // 0x013B8B0C
+ 
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/005ba81b.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/005ba81b.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/005ba81b.cpp	2026-12-29 10:42:31.342806623 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/005ba81b.cpp	2026-12-30 12:41:50.025604169 +0000
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005BA81B, 21 bytes.
+ // Body: the shared template of stlport/fable_containers.h, instantiated on the proven types. The callee is only declared.
+ #pragma optimize("s", on)
+-#pragma optimize("y", off)
+ #include "engine/EClothingSuitPart.h"
+ namespace NUISystem { class CComponent; }
+ #include "rebuild_abi.h"
+diff -urN SCRATCH/lanes/CB3/in/C_NTEXT_1/src/00a5b260.cpp SCRATCH/lanes/CD2/in/C_NTEXT_1/src/00a5b260.cpp
+--- SCRATCH/lanes/CB3/in/C_NTEXT_1/src/00a5b260.cpp	2026-12-29 10:42:31.366976292 +0000
++++ SCRATCH/lanes/CD2/in/C_NTEXT_1/src/00a5b260.cpp	2026-12-30 12:41:50.026174487 +0000
+@@ -17,7 +17,7 @@
+ #include "engine/CCachedFile.h"
+ 
+ inline CBBBFileException::CBBBFileException(CCharString message, EFileExceptionType type)
+-    : CExceptionBase(static_cast<const char*>(message)), Type(type)
++    : CExceptionBase(message), Type(type)
+ {
+ }
+ 

@@ -10,5 +10,4 @@ namespace {
 // Fidelity: scaffolding, not retail: takes the member's address, so the compiler emits the inline body.
 typedef bool (CThing::*TScanTest)() const;
 TScanTest GetScanTest() { return &CThing::IsIncludedInThingScans; }
-TScanTest (*const s_emit)() = GetScanTest;
 }

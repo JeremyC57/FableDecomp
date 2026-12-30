@@ -1,4 +1,5 @@
 // std::__copy(CIntelligentPointer<CThing>* first, last, result, random access) -- copies the pointers one by one
+// Flags: /Gr
 // Leaf: ??$__copy@PAV?$CIntelligentPointer@VCThing@@@@PAV1@H@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
 // Name: no PDB lists this instance; the STLport 4.6 name on the proven types.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004AA610, 60 bytes.

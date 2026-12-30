@@ -1,169 +1,29 @@
-== CBlendedParticleEffectSet.h
-engine/CBlendedParticleEffectSet.h: seen by 5 rows (1 of them through another row's source) and 0 other headers
-5
-equiv rc 0
-rows checked 5
-rows that differ: 0
-== CChestDef.h
-engine/CChestDef.h: seen by 5 rows (1 of them through another row's source) and 0 other headers
-5
-equiv rc 0
-rows checked 5
-rows that differ: 0
-== CCombatManager.h
-engine/CCombatManager.h: seen by 88 rows (23 of them through another row's source) and 0 other headers
-88
-equiv rc 0
-rows checked 88
-rows that differ: 0
-== CDisplayEngine.h
-engine/CDisplayEngine.h: seen by 147 rows (35 of them through another row's source) and 0 other headers
-147
-equiv rc 0
-rows checked 147
-rows that differ: 0
-== CEngineLocalDetailLayerDef.h
-engine/CEngineLocalDetailLayerDef.h: seen by 10 rows (1 of them through another row's source) and 0 other headers
-10
-equiv rc 0
-rows checked 10
-rows that differ: 0
-== CEnginePrimitiveHandle.h
-engine/CEnginePrimitiveHandle.h: seen by 10115 rows (1125 of them through another row's source) and 223 other headers
-10115
-equiv rc 0
-rows checked 10115
-rows that differ: 0
-== CFrontendGameComponent.h
-engine/CFrontendGameComponent.h: seen by 15 rows (1 of them through another row's source) and 0 other headers
-15
-equiv rc 0
-rows checked 15
-rows that differ: 0
-== CInputEvent.h
-engine/CInputEvent.h: seen by 306 rows (38 of them through another row's source) and 11 other headers
-306
-equiv rc 0
-rows checked 306
-rows that differ: 0
-== CNewFrontendGameComponent.h
-engine/CNewFrontendGameComponent.h: seen by 52 rows (5 of them through another row's source) and 0 other headers
-52
-equiv rc 0
-rows checked 52
-rows that differ: 0
-== CPersistTraits.h
-engine/CPersistTraits.h: seen by 902 rows (27 of them through another row's source) and 6 other headers
-902
-equiv rc 0
-rows checked 902
-rows that differ: 0
-== CQuestManager.h
-engine/CQuestManager.h: seen by 311 rows (43 of them through another row's source) and 7 other headers
-311
-equiv rc 0
-rows checked 311
-rows that differ: 0
-== CSoundThemeDef.h
-engine/CSoundThemeDef.h: seen by 8 rows (0 of them through another row's source) and 0 other headers
-8
-equiv rc 0
-rows checked 8
-rows that differ: 0
-== CSubtitleRenderer.h
-engine/CSubtitleRenderer.h: seen by 401 rows (51 of them through another row's source) and 6 other headers
-401
-equiv rc 0
-rows checked 401
-rows that differ: 0
-== CTCCarryable.h
-engine/CTCCarryable.h: seen by 41 rows (4 of them through another row's source) and 0 other headers
-41
-equiv rc 0
-rows checked 41
-rows that differ: 0
-== CTCHeroStats.h
-engine/CTCHeroStats.h: seen by 225 rows (16 of them through another row's source) and 0 other headers
-225
-equiv rc 0
-rows checked 225
-rows that differ: 0
-== CTCInGameMenu.h
-engine/CTCInGameMenu.h: seen by 39 rows (2 of them through another row's source) and 0 other headers
-39
-equiv rc 0
-rows checked 39
-rows that differ: 0
-== CTCInventoryQuests.h
-engine/CTCInventoryQuests.h: seen by 40 rows (6 of them through another row's source) and 0 other headers
-40
-equiv rc 0
-rows checked 40
-rows that differ: 0
-== CTCParticleAttachmentTracker.h
-engine/CTCParticleAttachmentTracker.h: seen by 3 rows (1 of them through another row's source) and 0 other headers
-3
-equiv rc 0
-rows checked 3
-rows that differ: 0
-== CTCPhysicsBase.h
-engine/CTCPhysicsBase.h: seen by 1606 rows (170 of them through another row's source) and 14 other headers
-1606
-equiv rc 0
-rows checked 1606
-rows that differ: 0
-== CTCTavernGameCardBlackjack.h
-engine/CTCTavernGameCardBlackjack.h: seen by 16 rows (1 of them through another row's source) and 0 other headers
-16
-equiv rc 0
-rows checked 16
-rows that differ: 0
-== CThingManager.h
-engine/CThingManager.h: seen by 183 rows (30 of them through another row's source) and 0 other headers
-183
-equiv rc 0
-rows checked 183
-rows that differ: 0
-== CThingMapManager.h
-engine/CThingMapManager.h: seen by 29 rows (5 of them through another row's source) and 0 other headers
-29
-equiv rc 0
-rows checked 29
-rows that differ: 0
-== CUserProfileManager.h
-engine/CUserProfileManager.h: seen by 197 rows (40 of them through another row's source) and 1 other headers
-197
-equiv rc 0
-rows checked 197
-rows that differ: 0
-== CWorld.h
-engine/CWorld.h: seen by 2264 rows (285 of them through another row's source) and 17 other headers
-2264
-equiv rc 0
-rows checked 2264
-rows that differ: 0
-== NGraphicAppearance_CTCGraphicAppearance.h
-engine/NGraphicAppearance_CTCGraphicAppearance.h: seen by 307 rows (36 of them through another row's source) and 0 other headers
-307
-equiv rc 0
-rows checked 307
-rows that differ: 0
-== NPlayerGui_CDrawNPCName.h
-engine/NPlayerGui_CDrawNPCName.h: seen by 9 rows (0 of them through another row's source) and 0 other headers
-9
-equiv rc 0
-rows checked 9
-rows that differ: 0
-== NUISystem_CKeyRedefiner.h
-engine/NUISystem_CKeyRedefiner.h: seen by 12 rows (4 of them through another row's source) and 0 other headers
-12
-equiv rc 0
-rows checked 12
-rows that differ: 0
-== NUISystem_CManager.h
-engine/NUISystem_CManager.h: seen by 444 rows (44 of them through another row's source) and 0 other headers
-444
-equiv rc 0
-rows checked 444
-rows that differ: 0
-OFFDONE
+Rows whose source or test sees a changed header, by header; preprocessed text with the head's headers against the kit's (equiv_check.py): 0 rows differ.
+11847 of 58980
+engine/CEnginePrimitiveHandle.h 10530
+engine/CWorld.h 2383
+engine/CTCPhysicsBase.h 1659
+engine/CPersistTraits.h 932
+engine/NUISystem_CManager.h 471
+engine/CSubtitleRenderer.h 439
+engine/CQuestManager.h 339
+engine/NGraphicAppearance_CTCGraphicAppearance.h 322
+engine/CTCHeroStats.h 238
+engine/CUserProfileManager.h 220
+engine/CThingManager.h 197
+engine/CDisplayEngine.h 153
+engine/CCombatManager.h 95
+engine/CNewFrontendGameComponent.h 53
+engine/CTCCarryable.h 42
+engine/CTCInGameMenu.h 42
+engine/CTCInventoryQuests.h 42
+engine/CThingMapManager.h 34
+engine/CTCTavernGameCardBlackjack.h 16
+engine/CFrontendGameComponent.h 15
+engine/NUISystem_CKeyRedefiner.h 14
+engine/CEngineLocalDetailLayerDef.h 11
+engine/NPlayerGui_CDrawNPCName.h 9
+engine/CSoundThemeDef.h 9
+engine/CBlendedParticleEffectSet.h 7
+engine/CChestDef.h 6
+engine/CTCParticleAttachmentTracker.h 3
