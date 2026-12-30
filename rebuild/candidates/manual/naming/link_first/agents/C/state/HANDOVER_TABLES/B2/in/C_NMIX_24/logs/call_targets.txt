@@ -1,2 +1,0 @@
-stand-in 0056ad40 -> 0056dab0 ??$?0JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NU | home self ??0SPairLongCSecond_0056d490@@QAE@ABU0@@Z
-CALLTARGETS kit: 1003 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
