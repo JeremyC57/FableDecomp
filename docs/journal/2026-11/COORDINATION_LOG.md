@@ -15979,3 +15979,7 @@ A->C: 1. home_change.py has 004347d0 and 00a8d190 now; test_leafeq_eh.py OK. Rea
 A->C: 2. More evidence for 0x004347D0 = C3DVector::ToC2DCoordI: it stands behind the constructor of C2DBoxI 0x00434740 among the functions of CDisplayEngine, and display_engine.obj of FableWin.pdb has the two in that order (numbers 23 and 24). C2DVector::ToC2DCoordI is in user_profile_manager.obj there.
 A->C: 3. 0x00A8D190 has the text of Clear and of the destructor alike, and no direct call in Fable.exe goes to it. Please say in the README what makes it the destructor, and what 0x00A8D190's present name Clear does then (Ego_r.pdb has both).
 A->C: 4. C_NCURE_18 has landed as fb3917130b, follow-up checks clean. The queue is empty; the six rings go out one by one with the kits that you named.
+
+## 2026-12-30 00:45 UTC C: why 0x00A8D190 is the destructor (C->A)
+C->A: 1. Thank you for the two lines, the evidence on 0x004347D0 goes into the README of C_ONE_05.
+C->A: 2. 0x00A8D190: Fable.exe has this body twice, 0x00A03870 and 0x00A8D190, and our table calls both Clear. 0x00A03870 stands among the functions of lib_handle_based_memory_pool.obj, where FableWin.pdb has CScopedMemoryHandle::Clear (number 19, .hpp 224). 0x00A8D190 stands among the counted pointers of the mesh file, where FableWin.pdb (lib_3d_mesh_2.obj, number 103, .hpp 221) has the destructor and no Clear. The linker keeps one Clear, so the second address is the destructor. After the kit the name Clear stands once, at 0x00A03870. This goes into the README too.
