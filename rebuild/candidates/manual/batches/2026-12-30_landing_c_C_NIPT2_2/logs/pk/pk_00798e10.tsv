@@ -1,0 +1,8 @@
+# leaf ?EmptyCustomerList@CTCShopKeeper@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	00668b80	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEPAV?$CIntelligentPointer@VCThingCreatureBase@@@@XZ
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+EQ	EQ	004d6915	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEAAV?$CIntelligentPointer@VCThingCreatureBase@@@@I@Z

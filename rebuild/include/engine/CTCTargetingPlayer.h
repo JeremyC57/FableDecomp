@@ -150,7 +150,11 @@ private:
     CIntelligentPointer<CThing> PProjectileTargetedThing;       // +0xdc
     CIntelligentPointer<CThing> PTargetLockedThing;             // +0xe4
 #endif // FABLE_RETAIL_CTCTARGETINGPLAYER_VSLOTS3
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETPTARGETONLYTHING
+    CIntelligentPointer<CThing> PTargetOnlyThing;               // +0xec
+#else
     unsigned char PTargetOnlyThing[0x8];                        // +0xec CIntelligentPointer<CThing>
+#endif
 #endif
     bool          LockedOntoEnemy;                              // +0xf4
 public:
@@ -188,6 +192,12 @@ public:
 // slot 30 of the vtable 0x0124280C. Declaration only (an override of the CTCTargetingBase virtual); no layout change.
 public:
     virtual CThing* GetPBestThingForProjectileTargetingLock() const;   // slot 30, 0x00802640
+#endif
+#ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_SETPTARGETONLYTHING
+public:
+    // Opt-in (row 0x008ABC90): Ego_r.pdb and FableWin.pdb ?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z. Declaration only; types the
+    // member PTargetOnlyThing. Needs engine/CIntelligentPointer.h with FABLE_RETAIL_CINTELLIGENTPOINTER before this header.
+    void SetPTargetOnlyThing(CThing* target);                    // 0x008ABC90
 #endif
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_MAXDISTANCE
 // Retail opt-in (agentC25, row 0x007C0690 NThingShot::CTCShotDefinitionBase::Init): Ego_r.pdb / FableWin.pdb ?GetMaxTargetingDistance@CTCTargetingPlayer@@QBEMXZ

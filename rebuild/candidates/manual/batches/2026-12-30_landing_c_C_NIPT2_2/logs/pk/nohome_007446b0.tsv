@@ -1,0 +1,5 @@
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z

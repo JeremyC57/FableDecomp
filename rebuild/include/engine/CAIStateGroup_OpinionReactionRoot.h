@@ -97,6 +97,12 @@ private:
     bool HideUpdate();                                                  // 0x00982DF0
     bool CommentAtHeroIsRunnable();                                     // 0x00984B00
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_HEROTITLEUPDATES
+    // Nested opt-in (rows 0x009857D0 / 0x009859A0; with _WIFEUPDATE): two private handlers of the Behaviours table, Ego_r.pdb + FableWin.pdb
+    // ?<Name>@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (the flattened _BEHAVIOURS branch declares the same). Declarations only, no layout change.
+    bool HeroTitleAtHeroUpdate();                                       // 0x009857D0
+    bool HeroTitleToSelfUpdate();                                       // 0x009859A0
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_REACTIONHANDLERS
     // Nested opt-in (agent BEH3, 2026-12-06, tier-1b rows; with _WIFEUPDATE): the remaining private reaction handlers of the Behaviours
     // table (row 0x01221D20), Ego_r.pdb + FableWin.pdb ?<Name>@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (private bool, thiscall; the

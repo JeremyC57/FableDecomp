@@ -1,157 +1,126 @@
-// Behaviour test for 0094dac0: the model below is a copy of src/0094dac0.cpp (compiled separately), driven by test doubles.
-#include "fable_compiler.h"
+// Links the row's object: CAIStateGroup_RockTroll::IsRunnable(). The best enemy (component 8, slot 29), alive and nearer on the ground than the range (+24), becomes the target (+14); the world's frame goes to +1C.
 #include <cstdio>
 #include <cstring>
-#include <cmath>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
-using std::sqrt;
-static int g_ctors = 0, g_dtors = 0, g_sets = 0, g_gets = 0, g_lowerBounds = 0, g_frames = 0;
-class CTCBase;
-class CWorld;
-class C3DVector { public: float x, y, z; };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const { ++g_lowerBounds; SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-};
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    unsigned char _pad1[0x60 - 0x4c];
-    void* m_pSub60;
-    unsigned char _pad2[0x91 - 0x64];
-    unsigned char m_flags91;
-    unsigned char m_flags92;
-    C3DVector m_pos;
-    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-struct CBaseIntelligentPointer {
-    CThing* m_pItem;
-    CThing* GetPItem() const { ++g_gets; return m_pItem; }
-    CBaseIntelligentPointer() : m_pItem(0) { ++g_ctors; }
-    ~CBaseIntelligentPointer() { ++g_dtors; }
-    void SetPItem(CThing* item) { ++g_sets; m_pItem = item; }
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase() {}
-    virtual void Cleanup() {}
-    virtual void OnReplace() {}
-    virtual bool IsRunnable() { return false; }
-    virtual void Update() {}
-    virtual long GetTimeToInitiate() { return 0; }
-    CAIBrain* PBrain;
-    long ScriptAIPriority;
-    void* Name_PStringData;
-    unsigned char Terminated;
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-};
-class C2DVector { public:
-    float x, y;
-    float GetLength() const { return (float)sqrt(x * x + y * y); }
-};
-struct CWorldF {
-    static long GetWorldFrame() { return g_frames; }
-};
-static CThing* g_enemy = 0;
-struct CTCEnemyTracker {
-    virtual CThing* GetEnemy() { return g_enemy; }
-};
-inline CTCEnemyTracker* GetEnemyTracker(CThing* thing)
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    CTCEnemyTracker* tracker;
-    thing->GetInterfaceX(&tracker, 8);
-    return tracker;
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-class CThingPhysical : public CThing { public:
-    const C3DVector& GetPhysicsPosition() { return m_pos; }
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {
-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { CThing* item = other.GetPItem(); SetPItem(item); return *this; }
-};
-struct CAIStateGroup_TrollBase : CAIStateGroupBase {
-    CIntelligentPointerCreature PEnemy;
-    long EnemyKnockDownFrame;
-    long ShotCounter;
-    float TROLL_MAX_THROWING_DISTANCE;
-    float TROLL_MIN_THROWING_DISTANCE;
-    float TROLL_STOP_POUNDING_DISTANCE;
-    float TROLL_STOP_THROWING_DISTANCE;
-    CWorldF* GetPWorld() { return 0; }
-    CAIStateGroup_TrollBase() : PEnemy(0) {}
-};
-struct CAIStateGroup_RockTroll : CAIStateGroup_TrollBase {
-    virtual bool IsRunnable();
-};
-
-bool CAIStateGroup_RockTroll::IsRunnable()
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
 {
-    CThing* enemy = GetEnemyTracker(PBrain->PCreature)->GetEnemy();
-    if (enemy && !(enemy->m_flags91 & 1)) {
-        CThingPhysical* creature = (CThingPhysical*)PBrain->PCreature;
-        const C3DVector& enemyPos = ((CThingPhysical*)enemy)->GetPhysicsPosition();
-        const C3DVector& creaturePos = creature->GetPhysicsPosition();
-        C2DVector delta;
-        delta.x = creaturePos.x - enemyPos.x;
-        delta.y = creaturePos.y - enemyPos.y;
-        if (delta.GetLength() < TROLL_MAX_THROWING_DISTANCE) {
-            PEnemy = CIntelligentPointerCreature(enemy);
-            EnemyKnockDownFrame = GetPWorld()->GetWorldFrame();
-            return true;
-        }
-    }
-    return false;
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
 }
-
-static bool Run(bool hasEnemy, bool dead, float ex, float ey, float range, bool expect)
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PtrMake@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@PtrSet@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PtrEnd@4")
+// the components of a thing: bit set at +20, sorted table {type, component} from +44 to +48
+enum { FIND_TOLD = 0 };                                                             // 1: the search is a function outside the row's object and writes its line
+struct Entry { long Type; void* Component; };
+extern "C" Entry* __fastcall Find(Entry** map, int, const long* type) { Entry* e = map[0]; if (FIND_TOLD) Say("find %s in %s\n", Val(*type), Val((long)map)); while (e != map[1] && e->Type < *type) ++e; return e; }
+static void NoComponents(Byte* thing) { std::memset(thing + 0x20, 0, 0x24); W(thing, 0x44) = W(thing, 0x48) = (long)(thing + 0x380); }
+static void Component(Byte* thing, long type, void* component)
 {
-    static CThingPhysical creature, enemy; static CTCEnemyTracker tracker; static CInterfaceMap::SEntry entries[2];
-    std::memset((void*)&creature, 0, sizeof(creature)); std::memset((void*)&enemy, 0, sizeof(enemy));
-    entries[0].type = 2; entries[0].component = 0; entries[1].type = 8; entries[1].component = (CTCBase*)&tracker;
-    creature.m_interfaces.first = entries; creature.m_interfaces.last = entries + 2; creature.m_presentBits[0] |= 1UL << 8;
-    creature.m_pos.x = 10.0f; creature.m_pos.y = 20.0f; creature.m_pos.z = 5.0f;
-    enemy.m_pos.x = ex; enemy.m_pos.y = ey; enemy.m_pos.z = 99.0f; enemy.m_flags91 = dead ? 1 : 0;
-    g_enemy = hasEnemy ? &enemy : 0; g_frames = 777;
-    CAIBrain brain; std::memset(&brain, 0, sizeof(brain)); brain.PCreature = &creature;
-    CAIStateGroup_RockTroll s; s.PBrain = &brain; s.TROLL_MAX_THROWING_DISTANCE = range; s.EnemyKnockDownFrame = -1;
-    g_ctors = g_dtors = g_sets = g_gets = g_lowerBounds = 0;
-    bool r = s.IsRunnable();
-    if (r != expect || g_lowerBounds != 1) return false;
-    if (expect) {
-        if (s.PEnemy.m_pItem != &enemy || s.EnemyKnockDownFrame != 777) return false;
-        if (g_ctors != 1 || g_dtors != 1 || g_sets != 2 || g_gets != 1) return false;
-    } else if (s.PEnemy.m_pItem != 0 || s.EnemyKnockDownFrame != -1 || g_ctors != 0) return false;
-    return true;
+    Entry* e = (Entry*)W(thing, 0x48); e[1] = e[0]; while (e != (Entry*)W(thing, 0x44) && e[-1].Type > type) { *e = e[-1]; --e; } e->Type = type; e->Component = component; W(thing, 0x48) += 8; W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32;
 }
+static bool Get(Byte* thing, long type, void* to)
+{
+    if (!(W(thing, 0x20 + type / 32 * 4) & 1 << type % 32)) return false;
+    Entry* e = Find((Entry**)(thing + 0x44), 0, &type); if (e == (Entry*)W(thing, 0x48) || type < e->Type) e = (Entry*)W(thing, 0x48); *(void**)to = e->Component; return true;
+}
+static void Lost(Byte* thing, long type, void* component)                                 // the bit is set, the table has no entry of the type (a neighbour stands there): the search answers with the place behind the last entry
+{
+    if (Any(2)) Component(thing, type + 1 + Any(3), At(15)); W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32; Entry* e = (Entry*)W(thing, 0x48); e->Type = Any(200); e->Component = component;
+}
+static bool Crowd(Byte* thing, long wanted, void* component)                              // some components, the wanted one among them when it is given (now and then only its bit: true)
+{
+    bool lost = component && !Any(5);
+    int i; NoComponents(thing); for (i = 0; i < 6; ++i) { long type = i * 45 + Any(45); if (type != wanted && Any(3)) Component(thing, type, At(15)); } if (lost) Lost(thing, wanted, component); else if (component) Component(thing, wanted, component); return lost;
+}
+static void Brain() { W(At(0), 4) = (long)At(1); W(At(1), 0x18) = (long)At(2); }          // the state group, its brain (+4), the creature (+18)
+static Byte* Me() { return (Byte*)W(W(At(0), 4), 0x18); }
+static const void* g_aim[160];
+extern "C" long __fastcall BestEnemy(long self) { Say("BestEnemy %s\n", Val(self)); return (long)(Reply(8) ? At(5) : 0); }
+extern "C" long __fastcall PeekPos(long self) { Say("PeekPos %s\n", Val(self)); return (long)(self + 0x100); }
+#pragma comment(linker, "/alternatename:?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ=@PeekPos@4")
+extern "C" long __fastcall GetWorld(long self) { Say("GetWorld %s\n", Val(self)); return (long)(At(6)); }
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+extern "C" long __fastcall GetFrame() { Say("GetFrame \n"); return (long)(Reply(30000)); }
+#pragma comment(linker, "/alternatename:?GetFrame@CWorld@@SIJXZ=@GetFrame@0")
+static void __fastcall NoSlot() { std::printf("a slot that this row does not call\nFAIL\n"); std::exit(1); }
+static void Tables()
+{
+    int i;
+    for (i = 0; i < 160; ++i) g_aim[i] = NoSlot;
+    g_aim[29] = BestEnemy;
+}
+extern "C" Byte __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?IsRunnable@CAIStateGroup_RockTroll@@MAE_NXZ")
+static void Setup()
+{
+    int x = Any(3) * 3, y = Any(3) * 4; Tables(); Brain(); Crowd(At(2), 8, At(3)); W(At(3), 0) = (long)g_aim; if (Any(6)) B(At(5), 0x91) &= ~1; F(At(0), 0x24) = (float)(Any(3) ? x + y : 5 * Any(4));
+    F(At(2), 0x100) = 7; F(At(2), 0x104) = 9; F(At(5), 0x100) = (float)(Any(2) ? 7 + x : 7 - x); F(At(5), 0x104) = (float)(Any(2) ? 9 + y : 9 - y); F(At(5), 0x108) = 500;
+}
+static long Own() { return Row(At(0)); }
+static long Told()
+{
+    long aim, enemy; float *me, *it, x, y, r = F(At(0), 0x24); Get(Me(), 8, &aim); enemy = BestEnemy(aim); if (!enemy || B(enemy, 0x91) & 1) return 0;
+    it = (float*)PeekPos(enemy); me = (float*)PeekPos((long)Me()); x = me[0] - it[0]; y = me[1] - it[1]; if (!(r > 0 && x * x + y * y < r * r)) return 0;
+    Assign(At(0) + 0x14, (void*)enemy); GetWorld((long)At(0)); W(At(0), 0x1c) = GetFrame(); return 1;
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z=_Never")
+enum { CASES = 150 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    bool ok = true;
-    ok = ok && Run(true, false, 13.0f, 24.0f, 6.0f, true);     // 5 away, range 6
-    ok = ok && Run(true, false, 13.0f, 24.0f, 5.0f, false);    // exactly the range: not less
-    ok = ok && Run(true, true, 13.0f, 24.0f, 6.0f, false);     // dead enemy
-    ok = ok && Run(false, false, 0.0f, 0.0f, 6.0f, false);     // no enemy
-    if (!ok) { std::printf("0094dac0_TEST FAIL\n"); return 1; }
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(answers[1] > 1 && answers[0] > 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("0094dac0_TEST PASS\n");
     return 0;
 }

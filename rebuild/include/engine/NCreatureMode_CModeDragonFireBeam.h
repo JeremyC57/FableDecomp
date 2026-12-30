@@ -38,11 +38,15 @@ public:
     virtual void OnActivate();                                           // slot 5, 0x008D6A50
     virtual void OnDeactivate();                                         // slot 6, 0x008DBB00
 private:
+#ifdef FABLE_RETAIL_CMODEDRAGONFIREBEAM_STARTBEAMEFFECT
+    // Opt-in (row 0x008DB620): Ego_r.pdb + FableWin.pdb ?StartBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ. Declaration only.
+    void StartBeamEffect();                                              // 0x008DB620
+#endif
     long Timer;                                                          // +0x80
     CIntelligentPointer<CThing> PBeamWeaponEffect;                       // +0x84
     long LastExplodeFrame;                                               // +0x8c
     bool BeamActive;                                                     // +0x90
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NCreatureMode::CModeDragonFireBeam) == 0x94);
+FABLE_STATIC_ASSERT_AT(47, sizeof(NCreatureMode::CModeDragonFireBeam) == 0x94);
 #endif

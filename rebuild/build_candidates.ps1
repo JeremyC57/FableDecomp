@@ -156604,7 +156604,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008abc90'
-        Module = '_unattributed'
+        Module = 'CTCTargetingPlayer'
         Source = '00/8a/unattributed_AssignTarget008abc90_008abc90.cpp'
         TestSource = '00/8a/unattributed_AssignTarget008abc90_008abc90_test.cpp'
         PassPattern = '008abc90_TEST PASS'
@@ -171124,9 +171124,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0080b4f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_SortSElement80080b4f0_0080b4f0.cpp'
         TestSource = '00/80/global_SortSElement80080b4f0_0080b4f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0080b4f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -174695,14 +174696,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0079f910'
-        Module = '_unattributed'
+        Module = 'CTCWillLightning'
         Source = '00/79/unattributed_AssignTarget0079f910_0079f910.cpp'
         TestSource = '00/79/unattributed_AssignTarget0079f910_0079f910_test.cpp'
         PassPattern = '0079f910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0084b1c0'
-        Module = '_unattributed'
+        Module = 'CQuestManager'
         Source = '00/84/unattributed_AssignTarget0084b1c0_0084b1c0.cpp'
         TestSource = '00/84/unattributed_AssignTarget0084b1c0_0084b1c0_test.cpp'
         PassPattern = '0084b1c0_TEST PASS'
@@ -195538,7 +195539,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e8bd0'
-        Module = 'CCombatWheel'
+        Module = 'CDefendingCombatantInfo::CCombatWheel'
         Source = '00/6e/CCombatWheel_ResetRings_006e8bd0.cpp'
         TestSource = '00/6e/CCombatWheel_ResetRings_006e8bd0_test.cpp'
         PassPattern = '006e8bd0_TEST PASS'
@@ -215536,9 +215537,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008081b0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_popheap_008081b0.cpp'
         TestSource = '00/80/global_popheap_008081b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '008081b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -223954,7 +223956,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e8b60'
-        Module = 'CCombatRing'
+        Module = 'CDefendingCombatantInfo::CCombatRing'
         Source = '00/6e/CCombatRing_Reset_006e8b60.cpp'
         TestSource = '00/6e/CCombatRing_Reset_006e8b60_test.cpp'
         PassPattern = '006e8b60_TEST PASS'
@@ -223975,7 +223977,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006ebee0'
-        Module = 'CCombatRing'
+        Module = 'CDefendingCombatantInfo::CCombatRing'
         Source = '00/6e/CCombatRing_AssignAttackerToProng_006ebee0.cpp'
         TestSource = '00/6e/CCombatRing_AssignAttackerToProng_006ebee0_test.cpp'
         PassPattern = '006ebee0_TEST PASS'
@@ -230348,7 +230350,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e9140'
-        Module = 'CProng'
+        Module = 'CDefendingCombatantInfo::CProng'
         Source = '00/6e/CProng_SetBlocked_006e9140.cpp'
         TestSource = '00/6e/CProng_SetBlocked_006e9140_test.cpp'
         PassPattern = '006e9140_TEST PASS'
@@ -248443,7 +248445,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f17a0'
-        Module = 'CProng'
+        Module = 'CDefendingCombatantInfo::CProng'
         Source = '00/6f/CProng_SetPOccupyingAttacker_006f17a0.cpp'
         TestSource = '00/6f/CProng_SetPOccupyingAttacker_006f17a0_test.cpp'
         PassPattern = '006f17a0_TEST PASS'
@@ -283562,7 +283564,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00807520'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_Adjustheap_00807520.cpp'
         TestSource = '00/80/global_Adjustheap_00807520_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -285297,6 +285299,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_unguardedinsertionsortaux_00807320.cpp'
         TestSource = '00/80/std_unguardedinsertionsortaux_00807320_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00807320_TEST PASS'
     }
     [pscustomobject]@{
@@ -286164,13 +286167,15 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_unguardedlinearinsert_00806910.cpp'
         TestSource = '00/80/std_unguardedlinearinsert_00806910_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00806910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00806990'
-        Module = '_global'
+        Module = 'std'
         Source = '00/80/global_Pushheap_00806990.cpp'
         TestSource = '00/80/global_Pushheap_00806990_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00806990_TEST PASS'
     }
     [pscustomobject]@{
@@ -286408,6 +286413,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/STL_median_00805fe0.cpp'
         TestSource = '00/80/STL_median_00805fe0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00805fe0_TEST PASS'
     }
     [pscustomobject]@{
@@ -296710,6 +296716,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/STL_makeheap_00808230.cpp'
         TestSource = '00/80/STL_makeheap_00808230_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00808230_TEST PASS'
     }
     [pscustomobject]@{
@@ -296724,6 +296731,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/STL_unguardedpartition_00808950.cpp'
         TestSource = '00/80/STL_unguardedpartition_00808950_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00808950_TEST PASS'
     }
     [pscustomobject]@{
@@ -296745,6 +296753,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/STL_sortheap_00809700.cpp'
         TestSource = '00/80/STL_sortheap_00809700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00809700_TEST PASS'
     }
     [pscustomobject]@{
@@ -296787,6 +296796,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/STL_introsortloop_0080af70.cpp'
         TestSource = '00/80/STL_introsortloop_0080af70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0080af70_TEST PASS'
     }
     [pscustomobject]@{
@@ -321906,6 +321916,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_partialsort_0080a240.cpp'
         TestSource = '00/80/std_partialsort_0080a240_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0080a240_TEST PASS'
     }
     [pscustomobject]@{
@@ -348887,6 +348898,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_insertionsort_00809f30.cpp'
         TestSource = '00/80/std_insertionsort_00809f30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00809f30_TEST PASS'
     }
     [pscustomobject]@{
@@ -352389,6 +352401,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/80/std_linearinsert_00809650.cpp'
         TestSource = '00/80/std_linearinsert_00809650_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00809650_TEST PASS'
     }
     [pscustomobject]@{

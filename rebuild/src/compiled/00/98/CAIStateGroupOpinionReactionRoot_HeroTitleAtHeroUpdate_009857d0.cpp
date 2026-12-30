@@ -1,7 +1,5 @@
 // CAIStateGroup_OpinionReactionRoot::HeroTitleAtHeroUpdate() -- say the hero title's "comment at hero" line to the thing being reacted to; true when the speech action completed
 // Leaf: ?HeroTitleAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009857D0, length 186 bytes, plain `ret`.
 // PDB (Ego_r, donor 0x009A5A80): ?HeroTitleAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ. Only reference is the
 // opinion-reaction table initializer @ 0x01222D8C (record 0x013BBDD8, "OPINION_REACTION_TYPE_HEROTITLE_AT_HERO",
@@ -12,85 +10,52 @@
 // 0x01237F1C, CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8), CAIStateGroupBase::
 // AIAction_SpeakAISpeechToTarget six-argument @ 0x009812C0.
 // Shape: the bitset::test form of GetInterface (its bool materialised to a frame byte, result unused; the miss arm
-// reads the never-written out pointer, which shares the lookup key's word); CTCHero::PHeroTitleSubDef (+0x18) is a
-// named local loaded before the second GetPItem (the named target), the tag (+0x34 HeroTitleCommentAtHeroTag) read
-// at the push. Result `== 2` (EAIActionReturn completed).
-class CTCBase;
-
+// reads the never-written out pointer, which shares the lookup key's word); CTCHero::PHeroTitleSubDef (+0x18) is
+// read through PeekHeroTitleSubDef(), its tag (+0x34 HeroTitleCommentAtHeroTag) at the push. Result `== 2` (EAIActionReturn completed).
+#define FABLE_RETAIL_GREETING_PASS23
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CHeroTitleDef {
-public:
-    unsigned char _pad0[0x28];
-    long Title;                                 // +0x28
-    long HeroTitleGuiTag;                       // +0x2c
-    long HeroTitleGreetToHeroTag;               // +0x30
-    long HeroTitleCommentAtHeroTag;             // +0x34
-    long HeroTitleCommentToSelfTag;             // +0x38
-};
-
-class CTCHero {                                 // interface type 0x29
-public:
-    unsigned char _pad0[0x18];
-    const CHeroTitleDef* PHeroTitleSubDef;      // +0x18 CDefPointer<const CHeroTitleDef>
-};
-
-class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+#define FABLE_RETAIL_CHEROTITLEDEF
+#define FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_WIFEUPDATE
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_THINGREACTINGTO
+#define FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_HEROTITLEUPDATES
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/EAIAction.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
-
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointer<const CThing>
-    virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // CIntelligentPointer<CThingCreatureBase>
-    virtual void v00();
-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_ONCE };
-enum EAIActionReturn { AI_ACTION_RETURN_NONE, AI_ACTION_RETURN_IN_PROGRESS, AI_ACTION_RETURN_COMPLETED };
-
-class CAIStateGroupBase {
-public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
-        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
-};
-
-#pragma pack(push, 1)
-class CAIStateGroup_OpinionReactionRoot : public CAIStateGroupBase {
-public:
-    void* PTCTalk;                              // +0x14
-    long CurrentReactionType;                   // +0x18
-    bool ReactionFlags[79];                     // +0x1c
-    CBaseIntelligentPointer ThingReactingTo;    // +0x6b CIntelligentPointer<CThing>
-private:
-    bool HeroTitleAtHeroUpdate();
-};
-#pragma pack(pop)
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingCreatureBase
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"   // the deleting destructor 0x004D6915 is size-mode code
+#include "engine/CDefPointer.h"
+#include "engine/CHeroTitleDef.h"
+#include "engine/CTCHero.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_OpinionReactionRoot.h"
 
 bool CAIStateGroup_OpinionReactionRoot::HeroTitleAtHeroUpdate()
 {
     const CTCHero* hero;
-    ((CThing*)ThingReactingTo.GetPItem())->PeekTC(TCI_HERO, &hero);
-    const CHeroTitleDef* title = hero->PHeroTitleSubDef;
-    CThing* target = ((CThing*)ThingReactingTo.GetPItem());
-    return AIAction_SpeakAISpeechToTarget(AI_ACTION_REPEAT_ONCE, PBrain->PCreature, target,
-        title->HeroTitleCommentAtHeroTag, true, 0x93) == AI_ACTION_RETURN_COMPLETED;
+    ThingReactingTo->PeekTC(TCI_HERO, &hero);
+    return AIAction_SpeakAISpeechToTarget(ACTION_REPEAT_UNTIL_FINISHED, &GetCreature(), ThingReactingTo.Get(),
+        hero->PeekHeroTitleSubDef().HeroTitleCommentAtHeroTag, true, 0x93) == AI_ACTION_FINISHED;
 }

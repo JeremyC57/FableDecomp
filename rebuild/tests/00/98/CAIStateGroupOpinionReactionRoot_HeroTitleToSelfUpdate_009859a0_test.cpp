@@ -1,118 +1,108 @@
-// Behaviour test for 0x009859A0 CAIStateGroup_OpinionReactionRoot::HeroTitleToSelfUpdate: the reacted-to thing's hero
-// component (interface 0x29) title def supplies the "comment to self" tag, spoken by the brain's creature to that thing
-// with interrupt=true, priority 0x93; the result is true only when the action returns 2 (completed).
+// Links the row's object: CAIStateGroup_OpinionReactionRoot::HeroTitleToSelfUpdate(). The creature (brain +4, +18) says the speech that the title component (29) of the hero (pointer at +6B) names (+18, +38)
+// to the hero, once, interrupting, with priority 93 hex; the answer is whether the speech is still playing (2).
 #include <cstdio>
-class CTCBase { public: int id; };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const
-    {
-        SEntry* it = first;
-        while (it != last && it->type < *type) ++it;
-        return it;
-    }
-};
-class CThing {
-public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    bool TestTC(long t) const { return ((m_presentBits[t >> 5] >> (t & 31)) & 1) != 0; }
-    template<class T> bool GetInterfaceT(T** ppOut, long interfaceType) const
-    {
-        bool has = TestTC(interfaceType);
-        if (has) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-        }
-        return has;
-    }
-};
-class CHeroTitleDef {
-public:
-    unsigned char _pad0[0x28];
-    long Title, HeroTitleGuiTag, HeroTitleGreetToHeroTag, HeroTitleCommentAtHeroTag, HeroTitleCommentToSelfTag;
-};
-class CTCHero {
-public:
-    CTCBase base;
-    const CHeroTitleDef* PHeroTitleSubDef;
-};
-class CBaseIntelligentPointer {
-public:
-    CThing* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) {}
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* item) { m_pItem = item; }
-};
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {
-    CIntelligentPointerConstThing(const CThing* item) { SetPItem((CThing*)item); }
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {
-    CIntelligentPointerCreature(CThing* item) { SetPItem(item); }
-};
-class CAIBrain { public: CThing* PCreature; };
-static CThing* g_speaker; static CThing* g_target; static unsigned long g_speech; static bool g_interrupt;
-static long g_priority; static int g_repeat; static int g_result;
-class CAIStateGroupBase {
-public:
-    CAIBrain* PBrain;
-    int AIAction_SpeakAISpeechToTarget(int repeat, CIntelligentPointerCreature speaker,
-        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority)
-    {
-        g_repeat = repeat; g_speaker = speaker.GetPItem(); g_target = target.GetPItem(); g_speech = speech;
-        g_interrupt = interrupt; g_priority = priority; return g_result;
-    }
-};
-class CAIStateGroup_OpinionReactionRoot : public CAIStateGroupBase {
-public:
-    CBaseIntelligentPointer ThingReactingTo;
-    bool HeroTitleToSelfUpdate();
-};
-bool CAIStateGroup_OpinionReactionRoot::HeroTitleToSelfUpdate()
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    CTCHero* hero;
-    ThingReactingTo.GetPItem()->GetInterfaceT(&hero, 0x29);
-    const CHeroTitleDef* title = hero->PHeroTitleSubDef;
-    CThing* target = ThingReactingTo.GetPItem();
-    return AIAction_SpeakAISpeechToTarget(1, PBrain->PCreature, target,
-        title->HeroTitleCommentToSelfTag, true, 0x93) == 2;
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
+{
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
+}
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PtrMake@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@PtrSet@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PtrEnd@4")
+// the components of a thing: bit set at +20, sorted table {type, component} from +44 to +48
+enum { FIND_TOLD = 0 };                                                             // 1: the search is a function outside the row's object and writes its line
+struct Entry { long Type; void* Component; };
+extern "C" Entry* __fastcall Find(Entry** map, int, const long* type) { Entry* e = map[0]; if (FIND_TOLD) Say("find %s in %s\n", Val(*type), Val((long)map)); while (e != map[1] && e->Type < *type) ++e; return e; }
+static void NoComponents(Byte* thing) { std::memset(thing + 0x20, 0, 0x24); W(thing, 0x44) = W(thing, 0x48) = (long)(thing + 0x380); }
+static void Component(Byte* thing, long type, void* component)
+{
+    Entry* e = (Entry*)W(thing, 0x48); e[1] = e[0]; while (e != (Entry*)W(thing, 0x44) && e[-1].Type > type) { *e = e[-1]; --e; } e->Type = type; e->Component = component; W(thing, 0x48) += 8; W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32;
+}
+static bool Get(Byte* thing, long type, void* to)
+{
+    if (!(W(thing, 0x20 + type / 32 * 4) & 1 << type % 32)) return false;
+    Entry* e = Find((Entry**)(thing + 0x44), 0, &type); if (e == (Entry*)W(thing, 0x48) || type < e->Type) e = (Entry*)W(thing, 0x48); *(void**)to = e->Component; return true;
+}
+static void Lost(Byte* thing, long type, void* component)                                 // the bit is set, the table has no entry of the type (a neighbour stands there): the search answers with the place behind the last entry
+{
+    if (Any(2)) Component(thing, type + 1 + Any(3), At(15)); W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32; Entry* e = (Entry*)W(thing, 0x48); e->Type = Any(200); e->Component = component;
+}
+static bool Crowd(Byte* thing, long wanted, void* component)                              // some components, the wanted one among them when it is given (now and then only its bit: true)
+{
+    bool lost = component && !Any(5);
+    int i; NoComponents(thing); for (i = 0; i < 6; ++i) { long type = i * 45 + Any(45); if (type != wanted && Any(3)) Component(thing, type, At(15)); } if (lost) Lost(thing, wanted, component); else if (component) Component(thing, wanted, component); return lost;
+}
+extern "C" long __fastcall Speak(long self, int, long a1, Ptr a2, Ptr a3, long a4, Byte a5, long a6) { Say("Speak %s %s {%s} {%s} %s %d %s\n", Val(self), Val(a1), Val((long)a2.Item), Val((long)a3.Item), Val(a4), a5, Val(a6)); long r = Reply(5); PtrGone(&a2); PtrGone(&a3); return r; }
+#pragma comment(linker, "/alternatename:?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z=@Speak@40")
+extern "C" Byte __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?HeroTitleToSelfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ")
+static void Setup() { int i; W(At(0), 4) = (long)At(1); W(At(1), 0x18) = (long)At(2); W(At(0), 0x6f) = (long)At(3); NoComponents(At(3)); for (i = 0; i < 5; ++i) if (Any(2)) Component(At(3), 0x10 + 9 * i, At(4)); if (Any(4)) Component(At(3), 0x29, At(5)); else Lost(At(3), 0x29, At(5)); W(At(5), 0x18) = (long)At(6); }
+static long Own() { return Row(At(0)); }
+static long Told()
+{
+    Byte *s = At(0), *title, *def, *hero; Ptr target, me, t, m; Get((Byte*)PtrGet((Ptr*)(s + 0x6b)), 0x29, &title); def = (Byte*)W(title, 0x18); hero = (Byte*)PtrGet((Ptr*)(s + 0x6b));
+    t = Copy(hero, &target); m = Copy((void*)W(W(s, 4), 0x18), &me); return Speak((long)s, 0, 1, m, t, W(def, 0x38), 1, 0x93) == 2;
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Never")
+enum { CASES = 40 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    CHeroTitleDef def;
-    def.HeroTitleCommentAtHeroTag = 0x1234; def.HeroTitleCommentToSelfTag = 0x5678;
-    CTCHero heroTC; heroTC.PHeroTitleSubDef = &def;
-    CTCHero other; other.PHeroTitleSubDef = 0;
-    CInterfaceMap::SEntry entries[3];
-    entries[0].type = 4; entries[0].component = &other.base;
-    entries[1].type = 0x29; entries[1].component = &heroTC.base;
-    entries[2].type = 0x31; entries[2].component = &other.base;
-    CThing hero;
-    for (int i = 0; i < 9; ++i) hero.m_presentBits[i] = 0;
-    hero.m_presentBits[0] = 1UL << 4;
-    hero.m_presentBits[1] = (1UL << (0x29 - 32)) | (1UL << (0x31 - 32));
-    hero.m_interfaces.first = entries; hero.m_interfaces.last = entries + 3;
-    CThing self;
-    CAIBrain brain; brain.PCreature = &self;
-    CAIStateGroup_OpinionReactionRoot group;
-    group.PBrain = &brain;
-    group.ThingReactingTo.SetPItem(&hero);
-    int fails = 0;
-    g_result = 2;
-    if (!group.HeroTitleToSelfUpdate()) ++fails;
-    if (g_repeat != 1 || g_speaker != &self || g_target != &hero || g_speech != 0x5678 || !g_interrupt || g_priority != 0x93) ++fails;
-    g_result = 1;
-    if (group.HeroTitleToSelfUpdate()) ++fails;
-    g_result = 3;
-    if (group.HeroTitleToSelfUpdate()) ++fails;
-    std::printf(fails ? "009859a0_TEST FAIL\n" : "009859a0_TEST PASS\n");
-    return fails ? 1 : 0;
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(answers[1] > 1 && answers[0] > 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("009859a0_TEST PASS\n");
+    return 0;
 }

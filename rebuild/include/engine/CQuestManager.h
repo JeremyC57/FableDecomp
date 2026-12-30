@@ -129,6 +129,14 @@ private:
 }
 #endif
 class CQuestManager : public CTBaseSingletonNoDefaultAlloc<CQuestManager> {
+#ifdef FABLE_RETAIL_CQUESTMANAGER_SETMOSTRECENTVALIDUSEDTARGET
+public:
+    // Opt-in (row 0x0084B1C0): FableWin.pdb ?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z. Declaration only; types the member
+    // PMostRecentValidUsedTarget of the plain branch below, no layout change.
+    void SetMostRecentValidUsedTarget(CThing* target);                  // 0x0084B1C0
+    CThing* GetMostRecentValidUsedTarget() const { return PMostRecentValidUsedTarget.Get(); }   // FableWin.pdb; retail has it in place (row 0x00891610)
+private:
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_DAYORNIGHTONLYSTRING
 public:
     // Opt-in (row 0x00702B10): public const in Ego_r.pdb and FableWin.pdb. Declaration only, no layout change.
@@ -817,7 +825,13 @@ private:
     CActiveQuest* PQuestCurrentlyRunning;
     unsigned char _pad_0x8c[0xb4-0x8c];
 #else
+#ifdef FABLE_RETAIL_CQUESTMANAGER_SETMOSTRECENTVALIDUSEDTARGET
+    unsigned char _pad_0x74[0xa8 - 0x74];                    // +0x74 Objectives .. QuestsWithResourcesLoadedThatAreNotActivated
+    CIntelligentPointer<CThing> PMostRecentValidUsedTarget;  // +0xa8
+    unsigned char _pad_0xb0[0xb4 - 0xb0];                    // +0xb0 PMostRecentValidUsedTargetName
+#else
     unsigned char _pad_0x74[0xb4 - 0x74];                    // +0x74 Objectives .. PMostRecentValidUsedTargetName
+#endif
 #endif
 #endif
 #endif

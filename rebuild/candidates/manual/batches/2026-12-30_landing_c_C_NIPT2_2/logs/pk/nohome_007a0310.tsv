@@ -1,0 +1,8 @@
+??0?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@ABV0@@Z
+??0?$_List_iterator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??C?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QBEPAVCLightningBeam@CTCWillLightning@@XZ
+??D?$_List_iterator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QBEAAV?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@XZ
+??E?$_List_iterator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@2@XZ
+?end@?$list@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@V?$allocator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@@std@@@2@XZ

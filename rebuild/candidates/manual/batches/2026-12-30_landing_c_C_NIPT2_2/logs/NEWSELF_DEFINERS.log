@@ -1,0 +1,49 @@
+orphan check: 45 symbols to census (--symbols)
+orphan check: 39343 landed candidate objects
+orphan check: preprocessor cache 43191 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 39343 hits (3849 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z: 4 landed objects define or reference it, 4 not cleared
+  ?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?CreateObject@CTCMeshAutomaticEntityCreator@@AAEXABVCCharString@@0PAVCTCGraphicAppearance@NGraphicAppearance@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetThingPointIntersectionFromTo@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2PAPBVCThing@@_NW4ELOSTest@12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HeroTitleAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?HeroTitleToSelfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z: 10 landed objects define or reference it, 10 not cleared
+  ?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z: 11 landed objects define or reference it, 11 not cleared
+  ?IsRunnable@CAIStateGroup_HoverHornetQueenTakeDamage@@UAE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ: 3 landed objects define or reference it, 3 not cleared
+  ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Reset@CCombatRing@CDefendingCombatantInfo@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ResetPlayerCreatureOnlyTarget@CGameScriptInterface@@UBEXXZ: 4 landed objects define or reference it, 4 not cleared
+  ?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z: 5 landed objects define or reference it, 5 not cleared
+  ?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetPlayerCreatureOnlyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?SetTarget@CTCCreatureItemLevitationNymph@@QAEXPAVCThing@@MM@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z: 6 landed objects define or reference it, 6 not cleared
+  ?StandAndTeach@CAIStateGroup_WorkAtSchool@@IAE_NM@Z: 0 landed objects define or reference it, 0 not cleared

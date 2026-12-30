@@ -1,7 +1,5 @@
 // CTCMeshAutomaticEntityCreator::CreateObject(const CCharString& dummyName, const CCharString& objectName, CTCGraphicAppearance* appearance) -- create the named object at every dummy of that name
 // Leaf: ?CreateObject@CTCMeshAutomaticEntityCreator@@AAEXABVCCharString@@0PAVCTCGraphicAppearance@NGraphicAppearance@@@Z
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0072DDB0, length 403 bytes (+ int3 padding), esp frame, `ret 0Ch`.
 // Callees: CTCGraphicAppearance::GetNoDummyObjects @ 0x004BE000 (re-evaluated per pass) / GetDummyObject @ 0x004C08C0 /
 // SetScale @ 0x004BFA50, the CTCBase accessors GetWorldMap @ 0x00686D20 and GetDefinitionManager @ 0x006869D0 (manifest
@@ -16,110 +14,70 @@
 // argument pushes the ctor's eax and lands in another frame slot); the creator's scale is copied through an inline
 // by-value getter (integer move into a frame float, then `fld`); the created-entity lookup is the out-pointer GetInterface
 // whose key slot doubles as the result (no zero store when the interface is absent).
-// Layout (local model): CThing bitset +0x20, interface map +0x44, PGraphicAppearance +0x64, flags +0x91 (bit 1 = created
-// by owner); CTCGraphicAppearance scale +0x34; the component's owning thing +0x04.
-// Name fix (agentNF6 2026-11-10): NGraphicAppearance::CTCGraphicAppearance::GetDummyObject 0x004C08C0 is ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z (Ego_r.pdb / FableWin.pdb): namespace NGraphicAppearance, const, position and orientation by reference.
-#include "fable_compiler.h"
-class CTCBase;
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_CREATEDBYOWNER
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_NODUMMYOBJECTS
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_DUMMYOBJECT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SCALE
+#define FABLE_RETAIL_CTCCREATEDENTITY_SETPCREATOR_ROW
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT_CREATE
+#include "fable_string.h"
 #include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector First; C3DVector Second; };
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-class CTCParamsBase;
-namespace NGraphicAppearance {
-class CTCGraphicAppearance { public:
-    unsigned char _pad00[0x34];
-    float         m_scale;                            // +0x34
-    float GetScale() const { return m_scale; }
-    long GetNoDummyObjects(const CCharString& name, float scale) const;   // 0x004BE000
-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position, CRightHandedSet& orientation, float scale) const;   // 0x004C08C0
-    void SetScale(float scale);                       // 0x004BFA50
-};
-}
-using NGraphicAppearance::CTCGraphicAppearance;
-class CThing {
-public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];                  // +0x20 interface-present bitset
-    CInterfaceMap  m_interfaces;                      // +0x44
-    unsigned char  _pad54[0x10];
-    CTCGraphicAppearance* PGraphicAppearance;         // +0x64
-    unsigned char  _pad68[0x91 - 0x68];
-    unsigned char  m_flags91;                         // +0x91 bit 0: dead, bit 1: created by owner
-    CTCBase* AddTC(const CCharString& name, bool activate, const CTCParamsBase* params);   // 0x004C9D60
-    template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingObject;
-class CThingObject { public:
-    static CThingObject* __fastcall Create(long a0, C3DVector const&a1, long a2, CRightHandedSet const*a3, unsigned long a4, CCharString const&a5);   // 0x00703210 (Ego_r.pdb ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z)
-};
-class CTCCreatedEntity { public:                             // interface 0x32
-    void SetPCreator(CThing* creator);                // 0x005ED440
-};
-class CWorldMap { public:
-    bool IsPosInMap(const C3DVector& pos) const;            // 0x004FC600
-};
-class CDefinitionManager { public:
-    long GetDefGlobalIndexFromName(const CCharString& name) const;   // 0x009AD410
-};
-class CGameDefinitionManager : public CDefinitionManager
-{
-};
-class CTCBase { public:
-    void*   __vftable;                                // +0x00
-    CThing* ParentThing;                              // +0x04
-protected:
-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0
-    const CWorldMap& PeekWorldMap() const;   // 0x00686D20
-};
-struct CTCMeshAutomaticEntityCreator : CTCBase {
-private:   // both private in Ego_r.pdb (NF70 q10749): ?AddThingToOwnerTC@CTCMeshAutomaticEntityCreator@@AAEXAAVCThing@@@Z, ?CreateObject@...@@AAEX...
-    void AddThingToOwnerTC(CThing& thing);           // 0x0072DD60
-    void CreateObject(const CCharString& dummyName, const CCharString& objectName, CTCGraphicAppearance* appearance);
-};
+#include "stlport/fable_containers.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/CTCCreatedEntity.h"
+#include "engine/CWorldMap.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCMeshAutomaticEntityCreator.h"
 
-void CTCMeshAutomaticEntityCreator::CreateObject(const CCharString& dummyName, const CCharString& objectName,
-                                                 CTCGraphicAppearance* appearance)
+void CTCMeshAutomaticEntityCreator::CreateObject(const CCharString& dummy_name, const CCharString& def_name,
+                                                 NGraphicAppearance::CTCGraphicAppearance* appearance)
 {
-    for (long i = 0; i < appearance->GetNoDummyObjects(dummyName, 1.0f); ++i) {
+    for (long i = 0; i < appearance->GetNoDummyObjects(dummy_name, 1.0f); ++i) {
         C3DVector position;
         CRightHandedSet orientation;
-        appearance->GetDummyObject(dummyName, i, 0, position, orientation, 1.0f);
+        appearance->GetDummyObject(dummy_name, i, 0, position, orientation, 1.0f);
         if (PeekWorldMap().IsPosInMap(position)) {
-            long defIndex = GetDefinitionManager().GetDefGlobalIndexFromName(objectName);
-            if (defIndex) {
-                CThing* object;
+            long def_index = GetDefinitionManager().GetDefGlobalIndexFromName(def_name);
+            if (def_index) {
+                CThingObject* object;
                 {
-                    CCharString scriptName("");
-                    object = ((CThing*)CThingObject::Create(defIndex, *(&position), -1, &orientation, 0, scriptName));
+                    CCharString script_name("");
+                    object = CThingObject::Create(def_index, position, -1, &orientation, 0, script_name);
                 }
                 if (object) {
-                    float scale = ParentThing->PGraphicAppearance->GetScale();
+                    float scale = ParentThing->GetTCGraphicAppearance()->GetScale();
                     if (scale != 1.0f)
-                        object->PGraphicAppearance->SetScale(scale);
-                    object->m_flags91 |= 2;
+                        object->GetTCGraphicAppearance()->SetScale(scale);
+                    object->SetAsCreatedByOwnerThingCreation(true);
                     object->AddTC("CTCCreatedEntity", false, 0);
-                    CTCCreatedEntity* created;
-                    object->GetInterface(&created, 0x32);
-                    created->SetPCreator(ParentThing);
+                    CTCCreatedEntity* created_entity;
+                    object->GetTC(&created_entity);
+                    created_entity->SetPCreator(*ParentThing);
                     AddThingToOwnerTC(*object);
                 }
             }

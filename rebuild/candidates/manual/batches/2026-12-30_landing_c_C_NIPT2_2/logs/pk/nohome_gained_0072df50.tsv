@@ -1,0 +1,14 @@
+??$GetTC@VCTCCreatedEntity@@@CThing@@QAE_NPAPAVCTCCreatedEntity@@@Z
+??$GetTC@VCTCCreatedEntity@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatedEntity@@@Z
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetAsCreatedByOwnerThingCreation@CThing@@QAEX_N@Z
+?SetErrorFlag@CThingManager@@QAEX_N@Z
+?StatGetInterfaceType@CTCCreatedEntity@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

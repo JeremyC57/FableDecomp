@@ -32,6 +32,21 @@ enum ELightningState;                                                    // MS f
 class CCharString; enum ETCInterfaceType;
 #endif
 class CTCWillLightning : public CTCBase {
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_SETTARGETOVERRIDE
+public:
+    // Opt-in (row 0x0079F910): Ego_r.pdb and FableWin.pdb ?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z. Declaration only.
+    void SetTargetOverride(CThing& target);                  // 0x0079F910
+private:
+#endif
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_CAST_SETTERS
+public:
+    // Opt-in (row 0x008B9C90): three members in the spellings of the original PDBs. SetPItemRemoved stands in place in that row (and
+    // out of line at 0x008BD610); the other two are declarations only. No layout change. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN and _COPY.
+    void SetTimeToCastLightning(float secs);                 // 0x0079F5F0
+    void SetAICasting(long level);                           // 0x0079F960
+    void SetPItemRemoved(CIntelligentPointer<CThing> item) { PItemRemoved = item; }
+private:
+#endif
 #ifdef FABLE_RETAIL_VT_CTCWILLLIGHTNING
 // Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:

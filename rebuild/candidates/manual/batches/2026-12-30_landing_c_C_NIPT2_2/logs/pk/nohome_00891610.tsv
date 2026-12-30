@@ -1,0 +1,7 @@
+??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??D?$CCountedPointer@VCQuestManager@@@@QBEAAVCQuestManager@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@SIAAVCQuestManager@@XZ
+?GetMostRecentValidUsedTarget@CQuestManager@@QBEPAVCThing@@XZ
+?IsDead@CThing@@QBE_NXZ

@@ -1,0 +1,4 @@
+# leaf ?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRadius@CTCPhysicsBase@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetDiameter@CTCPhysicsBase@@QBEMXZ

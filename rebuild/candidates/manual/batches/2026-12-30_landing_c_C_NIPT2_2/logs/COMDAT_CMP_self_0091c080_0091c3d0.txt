@@ -1,0 +1,12 @@
+selection	2	2	same
+size	74	74	same
+value	0	0	same
+bytes	d811b6ce1bd4584c56170deca977f6a63b9ef794	d811b6ce1bd4584c56170deca977f6a63b9ef794	same
+relocs	6	6	same
+  reloc	+13	type 20	??0CBaseIntelligentPointer@@QAE@XZ
+  reloc	+21	type 6	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+  reloc	+26	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+  reloc	+2f	type 20	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+  reloc	+38	type 20	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z
+  reloc	+41	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+IDENTICAL

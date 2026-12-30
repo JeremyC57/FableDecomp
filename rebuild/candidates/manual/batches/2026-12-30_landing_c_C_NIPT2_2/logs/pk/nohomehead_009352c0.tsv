@@ -1,0 +1,12 @@
+??$GetInterface@VCTCAIScratchpad@@@CThing@@QAE_NPAPAVCTCAIScratchpad@@J@Z
+??$GetInterface@VCTCPerceiveThing@@@CThing@@QBE_NPAPAVCTCPerceiveThing@@J@Z
+??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z
+??0CIntelligentPointerCreature@@QAE@PAVCThingCreatureBase@@@Z
+??1CCreatureAction_PlayCombatAnimation@@UAE@XZ
+?GetCreature@CAIStateGroupBase@@QBEPAVCThingCreatureBase@@XZ
+?HasTC@CThing@@QBEEJ@Z
+?IsAlive@@YA_NPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

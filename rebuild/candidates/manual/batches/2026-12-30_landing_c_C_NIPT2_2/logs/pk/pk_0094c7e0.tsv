@@ -1,0 +1,6 @@
+# leaf ?InitStateGroup@CAIStateGroup_GameMaster@@MAEXABVCWorld@@AAVCThingAICreature@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+EQ	EQ	0050f3d0	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingBuilding@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+EQ	EQ	0050f380	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingBuilding@@@@QAE@PAVCThingBuilding@@@Z
+EQ	EQ	0050f3a0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThingBuilding@@@@UAEPAXI@Z

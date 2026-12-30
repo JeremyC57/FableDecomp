@@ -1,0 +1,55 @@
+addr       parity           behav  name
+006e8bd0   RELOCATION_MATCH PASS   ResetRings
+008081b0   RELOCATION_MATCH PASS   __pop_heap
+008771a0   RELOCATION_MATCH PASS   GetThingPointIntersectionFromTo
+00942820   RELOCATION_MATCH PASS   CrouchAndTalk
+00806910   RELOCATION_MATCH PASS   __unguarded_linear_insert
+00807520   RELOCATION_MATCH PASS   __adjust_heap
+00809650   RELOCATION_MATCH PASS   __linear_insert
+0080a240   RELOCATION_MATCH PASS   __partial_sort
+
+WINS: 8
+  006e8bd0 RELOCATION_MATCH CDefendingCombatantInfo::CCombatWheel::?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+  008081b0 RELOCATION_MATCH std::??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x17850148@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x17850148@@PAH@Z
+  008771a0 RELOCATION_MATCH NCameraModes::CTools::?GetThingPointIntersectionFromTo@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2PAPBVCThing@@_NW4ELOSTest@12@@Z
+  00942820 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+  00806910 RELOCATION_MATCH std::??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@Z
+  00807520 RELOCATION_MATCH std::??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@Z
+  00809650 RELOCATION_MATCH std::??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@Z
+  0080a240 RELOCATION_MATCH std::??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@Z
+addr       parity           behav  name
+0079f910   RELOCATION_MATCH PASS   SetTargetOverride
+0080b4f0   RELOCATION_MATCH PASS   sort
+00877840   RELOCATION_MATCH PASS   IsLineOfSight
+009428a0   RELOCATION_MATCH PASS   StandAndTeach
+00806990   RELOCATION_MATCH PASS   __push_heap
+00808230   RELOCATION_MATCH PASS   __make_heap
+00809700   RELOCATION_MATCH PASS   sort_heap
+0080af70   RELOCATION_MATCH PASS   __introsort_loop
+
+WINS: 8
+  0079f910 RELOCATION_MATCH CTCWillLightning::?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z
+  0080b4f0 RELOCATION_MATCH std::??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@Z
+  00877840 RELOCATION_MATCH NCameraModes::CTools::?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+  009428a0 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?StandAndTeach@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+  00806990 RELOCATION_MATCH std::??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@Z
+  00808230 RELOCATION_MATCH std::??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@0PAH@Z
+  00809700 RELOCATION_MATCH std::??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x72dbe412@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x72dbe412@@@Z
+  0080af70 RELOCATION_MATCH std::??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@Z
+addr       parity           behav  name
+007a1b20   RELOCATION_MATCH PASS   FrameUpdate
+0084b1c0   RELOCATION_MATCH PASS   SetMostRecentValidUsedTarget
+008abc90   RELOCATION_MATCH PASS   SetPTargetOnlyThing
+00805fe0   RELOCATION_MATCH PASS   __median
+00807320   RELOCATION_MATCH PASS   __unguarded_insertion_sort_aux
+00808950   RELOCATION_MATCH PASS   __unguarded_partition
+00809f30   RELOCATION_MATCH PASS   __insertion_sort
+
+WINS: 7
+  007a1b20 RELOCATION_MATCH CTCWillLightning::CLightningBeam::?FrameUpdate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@PAK@Z
+  0084b1c0 RELOCATION_MATCH CQuestManager::?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z
+  008abc90 RELOCATION_MATCH CTCTargetingPlayer::?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z
+  00805fe0 RELOCATION_MATCH std::??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@Z
+  00807320 RELOCATION_MATCH std::??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@Z
+  00808950 RELOCATION_MATCH std::??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@Z
+  00809f30 RELOCATION_MATCH std::??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@Z

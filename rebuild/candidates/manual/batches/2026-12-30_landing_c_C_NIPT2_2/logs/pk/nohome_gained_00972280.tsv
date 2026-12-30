@@ -1,0 +1,6 @@
+??$GetTC@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@@Z
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@AAEXPBVCThingCreatureBase@@@Z
+?StatGetInterfaceType@CTCBoss@@SI?AW4ETCInterfaceType@@XZ

@@ -1,0 +1,6 @@
+# leaf ??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HUCDoNotUseBinaryPredicate@?A0xbbef0f44@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HUCDoNotUseBinaryPredicate@?A0xbbef0f44@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$partial_sort@PAV?$CIntelligentPointer@VCThing@@@@UCDoNotUseBinaryPredicate@?A0xbbef0f44@@@std@@YAXPAV?$CIntelligentPointer@VCThing@@@@00UCDoNotUseBinaryPredicate@?A0xbbef0f44@@@Z
