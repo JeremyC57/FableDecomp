@@ -1,0 +1,11 @@
+# leaf ?WaitForSlot@PKCBufferedReader@@QAE_NK@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c16750	a,b	strong	13	13	y	y	??0CDebugBreak@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NEQ	NEQ	00c4ac70	a,b,c	strong	564	568	y	y	?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L523
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L524
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L525
+NOADDR	NOADDR	-	-	static	10	-	n	y	__ehhandler$?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L568
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?WaitForSlot@PKCBufferedReader@@QAE_NK@Z

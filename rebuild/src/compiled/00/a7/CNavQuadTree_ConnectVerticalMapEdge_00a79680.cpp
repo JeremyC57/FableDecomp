@@ -1,6 +1,6 @@
 // CNavQuadTree::ConnectVerticalMapEdge(float this_map_x, float adjacent_map_x, const CNavigatorManager& nav_manager) -- walk this map's vertical edge on every navigation layer: where a free node of this map faces a free node of the neighbouring map, record a connector between them under the neighbour's map index; the walk steps by the smaller (both free) / larger (both blocked) node size, the blocked side's size, or half a unit where the neighbour has no node
 // Leaf: ?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
-// Flags: none
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A79680, 678 bytes (the horizontal twin 0x00A793D0 with the axes swapped), `ret 0Ch`.
 // Identity: Ego_r.pdb / FableWin.pdb ?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z (private). Locals and scopes: Ego_d.pdb (debug length 1793): quad_tree_area; { nav_layer { current_y { neighbour_map_node
 //   { neighbour_size, my_map_node { neighbour_map_index } } } } }.

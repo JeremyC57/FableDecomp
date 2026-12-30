@@ -1,59 +1,29 @@
-// behaviour test for 0x00AD7C20 std::vector::erase(first, last) [vector<QuadricOptimiserInternals::CUniqueVertex >]: the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the element destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+// Links the row's object: std::vector<QuadricOptimiserInternals::CUniqueVertex>::erase(first, last). The elements behind the range move down (the flag by value, both index sets through their assignment), the ones left over at the end are
+// ended in order, `first` comes back. The set's assignment and the vertex's destructor are bound here.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // 28 bytes like QuadricOptimiserInternals::CUniqueVertex (non-virtual destructor)
-public:
-    explicit Elem(int v) : Id(v) { }
-    ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-    int Pad[6];
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
-{
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Set { unsigned long Words[3]; }; struct Vertex { unsigned char Exists, Rest[3]; Set Indices, Faces; }; struct Vector { Vertex *first, *last, *end; };
+static Vertex g_room[9]; static int g_ended = 0, g_sets = 0; static Vertex* g_next = 0;
+extern "C" Set* __fastcall AssignSet(Set* self, int, const Set* other) { size_t at = ((char*)self - (char*)g_room) % sizeof(Vertex); ++g_sets; CHECK((at == 4 || at == 0x10) && ((char*)other - (char*)g_room) % sizeof(Vertex) == at); *self = *other; return self; }
+extern "C" void __fastcall VertexGone(Vertex* self, int) { CHECK(self == g_next); ++g_next; ++g_ended; }
+extern "C" Vertex* __fastcall Row(Vector* self, int, Vertex* first, Vertex* last);
+#pragma comment(linker, "/alternatename:@Row@16=?erase@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCUniqueVertex@QuadricOptimiserInternals@@PAV34@0@Z")
+#pragma comment(linker, "/alternatename:??4?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z=@AssignSet@12")
+#pragma comment(linker, "/alternatename:??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ=@VertexGone@8")
+static void Make(Vertex* v, int s) { int k; v->Exists = (unsigned char)(s * 31 + 1); v->Rest[0] = v->Rest[1] = v->Rest[2] = 0x5A; for (k = 0; k < 3; ++k) { v->Indices.Words[k] = 1000 * s + k; v->Faces.Words[k] = 1000 * s + 500 + k; } }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("00ad7c20_TEST FAIL %d\n", fails); return 1; }
+    int n, a, b, i;
+    for (n = 0; n <= 7; ++n) for (a = 0; a <= n; ++a) for (b = a; b <= n; ++b) {
+        Vector v = { g_room, g_room + n, g_room + 8 }; Vertex want[9]; std::memset(g_room, 0x5A, sizeof(g_room)); for (i = 0; i < n; ++i) Make(g_room + i, i); std::memcpy(want, g_room, sizeof(want));
+        for (i = b; i < n; ++i) Make(want + i - (b - a), i); g_ended = g_sets = 0; g_next = g_room + n - (b - a);
+        CHECK(Row(&v, 0, g_room + a, g_room + b) == g_room + a); CHECK(v.first == g_room && v.last == g_room + n - (b - a) && v.end == g_room + 8 && g_ended == b - a && g_sets == 2 * (n - b) && std::memcmp(want, g_room, sizeof(want)) == 0);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00ad7c20_TEST PASS\n");
     return 0;
 }

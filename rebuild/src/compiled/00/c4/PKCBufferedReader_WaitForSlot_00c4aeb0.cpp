@@ -9,19 +9,6 @@
 #define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
 #include "libpk/PKCBufferedReader.h"
 #include "engine/CString.h"
-// Inline-budget: native00c4af85 calls the actual13-byte CDebugBreak constructor.
-// Its real imported DebugBreak body stays visible but is not expanded here.
-#if defined(_MSC_VER)
-extern "C" __declspec(dllimport) void __stdcall DebugBreak();
-#pragma auto_inline(off)
-#else
-extern "C" void DebugBreak();
-#endif
-CDebugBreak::CDebugBreak(){DebugBreak();}
-#if defined(_MSC_VER)
-#pragma auto_inline(on)
-#endif
-
 // Complete genuine native C4AC70 context: assertion traces, optional ready out-flag,
 // blocking mailbox result, modulo slot-owner clearing and outstanding decrement.
 // This existing helper is context only; it is not an additional reserved row.
@@ -45,8 +32,8 @@ void PKCBufferedReader::ReturnBuffer(bool* more)
   CDebugBreak();
  }
  for(unsigned long i=0;i<m_slotCount;++i){
-  unsigned char& owner=m_slotOwners[(i+request)%m_slotCount];
-  if(owner==request)owner=0xff;else i=m_slotCount;
+  unsigned long slot=(i+request)%m_slotCount;
+  if(m_slotOwners[slot]==request)m_slotOwners[slot]=0xff;else i=m_slotCount;
  }
  --m_outstanding;
 }

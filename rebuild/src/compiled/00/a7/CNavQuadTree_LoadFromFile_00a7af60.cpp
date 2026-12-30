@@ -81,6 +81,10 @@
 #define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
 #define FABLE_RETAIL_CVECTORMAP_SORT
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_CARRAY   // 0x00516180 as in Fable.exe
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // 0x00A85CC0 as in Fable.exe
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22   // 0x00A81890 as in Fable.exe
+#define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY   // 0x004294E2 as in Fable.exe
 #include "engine/CCachedFile.h"
 #include "engine/CNavQuadTree.h"
 #include "engine/CNavBlockedQuadTreeNode.h"

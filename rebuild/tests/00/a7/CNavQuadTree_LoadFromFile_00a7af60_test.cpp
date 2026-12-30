@@ -1,364 +1,121 @@
-// Behaviour test for 0x00A7AF60 CNavQuadTree::LoadFromFile: a standalone model of the navigation map loader checked on four
-// files (versions 7, 6, 5 and a refused version 4). The model follows the row statement for statement: header (file size, version,
-// map size), the region list (ids (map << 16) ^ (index & 0xFFFF), indices from 1), the map-relative action points, the index table
-// seeded with 0 -> the shared blocked node, the layer tables sized (width / 32) * (height / 32), the node records (switchable flag
-// from version 6, top-level and blocked flags, the shared blocked node for a plain blocked record, otherwise leaf flag, level, layer,
-// position, index and the node's own data, with the preferability byte from version 7), the end marker, the index -> pointer pass
-// over the top-level nodes, the sorted switchable table opened entry by entry, and the breath checks in between. The payload each
-// node constructor reads is the model's own (the constructors are other rows). Fourteen single-statement mutations must each
-// change the result signature.
+// Links the row's object: CNavQuadTree::LoadFromFile(file, map index, area, process). Files of 1500 random maps (versions 5, 6 and 7): size of the map, regions, action points (moved by the map's place), layers with their tables of nodes, the node
+// records (a switch from version 6 on, top level, blocked: the shared blocked node, else kind, level, layer, place, index and what the node's constructor reads), the end marker; the nodes of the tables get the table of indexes (the first node of
+// an index stays, 0 is the blocked node), the switches are sorted and opened one by one. The clock is asked at fixed places, and the process may rest when 0.005 have gone by; it runs down, as the row wants it. A file of version 4 is refused.
+// The file's members, the clock, the nodes' constructors, the tree's insert (it leaves the tree as it grows) and the sort are bound here.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
 #include <cstring>
-
-#ifdef _MSC_VER
-typedef unsigned __int64 u64;
-#else
-typedef unsigned long long u64;
-#endif
-
-struct File {
-    unsigned char data[2048];
-    int len, pos;
-    bool overrun;
-    File() : len(0), pos(0), overrun(false) { std::memset(data, 0, sizeof(data)); }
-    void Put(const void* p, int n) { std::memcpy(data + len, p, n); len += n; }
-    void P1(unsigned char v) { Put(&v, 1); }
-    void P4(int v) { Put(&v, 4); }
-    void PF(float v) { Put(&v, 4); }
-    void P8(u64 v) { Put(&v, 8); }
-    void Read(void* p, int n)
-    {
-        if (pos + n > len) { overrun = true; std::memset(p, 0, n); pos = len; return; }
-        std::memcpy(p, data + pos, n); pos += n;
-    }
-};
-
-static double g_clock;
-static int g_time_calls;
-static double GetTime() { ++g_time_calls; g_clock -= 0.003; return g_clock; }   // a clock that runs down: every second check breathes
-
-enum { BLOCKED, QUAD, LEAF, SWITCHABLE };
-struct Node {
-    int kind;
-    float x, y;
-    unsigned char level, layer;
-    int index;
-    int child_index[4];
-    Node* child[4];
-    int region_index;
-    unsigned char preferability;
-    u64 ids[4];
-    int no_ids;
-    int converted;
-    int opened, closed;
-    unsigned char nav_layer;                         // the blocked node's NavLayer
-};
-struct ActionPoint { float x, y; int layer; };
-struct IndexEntry { int index; Node* node; };
-struct SwitchEntry { u64 id; Node* node; };
-
-struct Tree {
-    bool Initialised;
-    float MapPosX, MapPosY, MapWidth, MapHeight;
-    int MapIndex;
-    int Regions[16]; int NoRegions;
-    ActionPoint ActionPoints[16]; int NoActionPoints;
-    Node* Layers[4][16]; int NoLayers, NodesPerLayer;
-    SwitchEntry Switchable[16]; int NoSwitchable; bool Dirty;
-    Node Pool[32]; int NoPool;
-    Node Blocked;
-    IndexEntry Index[40]; int NoIndex;
-    int suspends;
-    bool bad;
-    u64 open_log[16]; int no_open_log;
-
-    Tree() { std::memset(this, 0, sizeof(*this)); Blocked.kind = BLOCKED; Blocked.nav_layer = 0xEE; }
-
-    void Breath(double& last, int m)
-    {
-        double now = GetTime();
-        double d = m == 10 ? now - last : last - now;
-        if (d >= 0.005) { ++suspends; last = now; }
-    }
-    void IndexInsert(int index, Node* node)          // insert_unique: the first entry of a key stays
-    {
-        for (int i = 0; i < NoIndex; ++i) if (Index[i].index == index) return;
-        if (NoIndex >= 40) { bad = true; return; }
-        Index[NoIndex].index = index; Index[NoIndex].node = node; ++NoIndex;
-    }
-    Node* IndexFind(int index) const
-    {
-        for (int i = 0; i < NoIndex; ++i) if (Index[i].index == index) return Index[i].node;
-        return 0;
-    }
-    Node* New(int kind, float x, float y, unsigned char level, unsigned char layer)
-    {
-        if (NoPool >= 32) { bad = true; return 0; }
-        Node* n = &Pool[NoPool++];
-        n->kind = kind; n->x = x; n->y = y; n->level = level; n->layer = layer;
-        return n;
-    }
-    void ReadLeaf(Node* n, File& f, bool read_preferability)
-    {
-        f.Read(&n->region_index, 4);
-        if (read_preferability) f.Read(&n->preferability, 1);
-    }
-    void Convert(Node* n)
-    {
-        ++n->converted;
-        if (n->kind == QUAD)
-            for (int k = 0; k < 4; ++k) n->child[k] = IndexFind(n->child_index[k]);
-    }
-    void Update(int m)
-    {
-        if (!Dirty) return;
-        if (m != 13)
-            for (int i = 1; i < NoSwitchable; ++i) {
-                SwitchEntry e = Switchable[i]; int j = i;
-                for (; j > 0 && e.id < Switchable[j - 1].id; --j) Switchable[j] = Switchable[j - 1];
-                Switchable[j] = e;
-            }
-        Dirty = false;
-    }
-
-    bool LoadFromFile(File& file, int mapIndex, int tlx, int tly, int m)
-    {
-        MapIndex = mapIndex;
-        MapPosX = (float)tlx; MapPosY = (float)tly;
-        int file_size; file.Read(&file_size, 4);
-        int version; file.Read(&version, 4);
-        if (version < (m == 1 ? 4 : 5))
-            return false;
-        double last_breath_time = GetTime();
-        file.Read(&MapWidth, 4);
-        file.Read(&MapHeight, 4);
-        unsigned int no_regions; file.Read(&no_regions, 4);
-        for (unsigned int i = 0; i < no_regions && i < 16; ++i)
-            Regions[NoRegions++] = (MapIndex << 16) ^ ((m == 2 ? i : i + 1) & 0xFFFF);
-        unsigned int no_action_points; file.Read(&no_action_points, 4);
-        for (unsigned int i = 0; i < no_action_points && i < 16; ++i) {
-            Breath(last_breath_time, m);
-            ActionPoint action_point; file.Read(&action_point, 12);
-            if (m != 3) { action_point.x += MapPosX; action_point.y += MapPosY; }
-            ActionPoints[NoActionPoints++] = action_point;
-        }
-        if (m != 11) IndexInsert(0, &Blocked);
-        unsigned int no_layers; file.Read(&no_layers, 4);
-        if (no_layers > 4) { bad = true; return true; }
-        NoLayers = (int)no_layers;
-        NodesPerLayer = (int)((MapWidth / (m == 8 ? 16.0f : 32.0f)) * (MapHeight / 32.0f));
-        if (NodesPerLayer > 16) { bad = true; return true; }
-        for (unsigned int i = 0; i < no_layers; ++i)
-            Breath(last_breath_time, m);
-        int no_nodes; file.Read(&no_nodes, 4);
-        int layer = 0, node_in_layer = 0;
-        for (int i = 0; i < no_nodes && !file.overrun && !bad; ++i) {
-            Breath(last_breath_time, m);
-            unsigned char flag = 0;
-            if (version >= 6 || m == 5) file.Read(&flag, 1);
-            bool switchable = flag != 0;
-            file.Read(&flag, 1); bool top_level = flag != 0;
-            file.Read(&flag, 1); bool blocked = flag != 0;
-            Node* node;
-            if ((m == 4 || !switchable) && blocked) {
-                if (m != 14) Blocked.nav_layer = (unsigned char)layer;
-                node = &Blocked;
-            } else {
-                file.Read(&flag, 1); bool leaf_node = flag != 0;
-                unsigned char quad_tree_level; file.Read(&quad_tree_level, 1);
-                unsigned char nav_layer; file.Read(&nav_layer, 1);
-                float position[2]; file.Read(position, 8);
-                float x = position[0] + MapPosX, y = position[1] + MapPosY;
-                int index; file.Read(&index, 4);
-                if (leaf_node) {
-                    bool read_preferability = version >= (m == 6 ? 6 : 7);
-                    if (switchable) {
-                        node = New(SWITCHABLE, x, y, quad_tree_level, nav_layer);
-                        if (!node) return true;
-                        ReadLeaf(node, file, read_preferability);
-                        file.Read(&node->no_ids, 4);
-                        if (node->no_ids < 0 || node->no_ids > 4) { bad = true; return true; }
-                        for (int k = 0; k < node->no_ids; ++k) file.Read(&node->ids[k], 8);
-                        for (int j = 0; j < node->no_ids; ++j) {
-                            if (NoSwitchable >= 16) { bad = true; return true; }
-                            Switchable[NoSwitchable].id = node->ids[j]; Switchable[NoSwitchable].node = node; ++NoSwitchable;
-                            Dirty = true;
-                        }
-                    } else {
-                        node = New(LEAF, x, y, quad_tree_level, nav_layer);
-                        if (!node) return true;
-                        ReadLeaf(node, file, read_preferability);
-                    }
-                } else {
-                    node = New(QUAD, x, y, quad_tree_level, nav_layer);
-                    if (!node) return true;
-                    file.Read(node->child_index, 16);
-                }
-                node->index = index;
-                IndexInsert(index, node);
-            }
-            if (top_level) {
-                if (layer >= NoLayers || node_in_layer >= NodesPerLayer) { bad = true; return true; }
-                Layers[layer][node_in_layer] = node;
-                if (m == 7 ? ++node_in_layer > NodesPerLayer : ++node_in_layer >= NodesPerLayer) {
-                    ++layer;
-                    node_in_layer = 0;
-                }
-            }
-        }
-        int end_marker; file.Read(&end_marker, 4);
-        for (int l = 0; l < NoLayers; ++l) {
-            Breath(last_breath_time, m);
-            for (int k = 0; k < NodesPerLayer; ++k)
-                if (Layers[l][k]) Convert(Layers[l][k]); else bad = true;
-        }
-        Breath(last_breath_time, m);
-        Update(m);
-        for (int i = 0; i < NoSwitchable; ++i) {
-            Node* n = Switchable[i].node;
-            if (m == 9) ++n->closed; else ++n->opened;
-            open_log[no_open_log++] = Switchable[i].id;
-        }
-        Initialised = m != 12;
-        return true;
-    }
-};
-
-static unsigned long g_sig;
-static void Mix(unsigned long v) { g_sig = g_sig * 16777619UL ^ (v & 0xFFFFFFFFUL); }
-static void MixF(float f) { unsigned int u; std::memcpy(&u, &f, 4); Mix(u); }
-static int Ident(const Tree& t, const Node* n)       // a pointer-free identity of a node
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if (n == 0) return -1;
-    if (n == &t.Blocked) return 1000;
-    return 2000 + n->index * 4 + n->kind;
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-static void MixTree(const Tree& t, bool result, const File& f)
+extern "C" void __cdecl free(void* p)
 {
-    Mix(result); Mix(t.Initialised); Mix(t.bad); Mix(f.overrun); Mix(f.pos); Mix(t.MapIndex);
-    MixF(t.MapPosX); MixF(t.MapPosY); MixF(t.MapWidth); MixF(t.MapHeight);
-    Mix(t.NoRegions); for (int i = 0; i < t.NoRegions; ++i) Mix(t.Regions[i]);
-    Mix(t.NoActionPoints);
-    for (int i = 0; i < t.NoActionPoints; ++i) { MixF(t.ActionPoints[i].x); MixF(t.ActionPoints[i].y); Mix(t.ActionPoints[i].layer); }
-    Mix(t.NoLayers); Mix(t.NodesPerLayer);
-    for (int l = 0; l < t.NoLayers; ++l) for (int k = 0; k < t.NodesPerLayer; ++k) Mix(Ident(t, t.Layers[l][k]));
-    Mix(t.Blocked.nav_layer); Mix(t.Blocked.converted);
-    Mix(t.NoPool);
-    for (int i = 0; i < t.NoPool; ++i) {
-        const Node& n = t.Pool[i];
-        Mix(n.kind); MixF(n.x); MixF(n.y); Mix(n.level); Mix(n.layer); Mix(n.index); Mix(n.region_index); Mix(n.preferability);
-        Mix(n.converted); Mix(n.opened); Mix(n.closed);
-        for (int k = 0; k < 4; ++k) Mix(Ident(t, n.child[k]));
-    }
-    Mix(t.NoSwitchable); Mix(t.Dirty);
-    for (int i = 0; i < t.no_open_log; ++i) { Mix((unsigned long)(t.open_log[i] & 0xFFFFFFFFUL)); Mix((unsigned long)(t.open_log[i] >> 32)); }
-    Mix(t.suspends); Mix(g_time_calls);
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-
-// record writers (the test's file format mirrors the model's reads)
-static void Header(File& f, int version, float w, float h, int regions)
-{
-    f.P4(1234); f.P4(version); f.PF(w); f.PF(h); f.P4(regions);
-}
-static void Flags(File& f, int version, bool sw, bool top, bool blocked)
-{
-    if (version >= 6) f.P1(sw);
-    f.P1(top); f.P1(blocked);
-}
-static void Common(File& f, bool leaf, unsigned char level, unsigned char layer, float x, float y, int index)
-{
-    f.P1(leaf); f.P1(level); f.P1(layer); f.PF(x); f.PF(y); f.P4(index);
-}
-static void LeafData(File& f, int version, int region, unsigned char pref)
-{
-    f.P4(region); if (version >= 7) f.P1(pref);
-}
-static void Build(File& f, int version)
-{
-    Header(f, version, 64.0f, 64.0f, 3);
-    f.P4(2);                                               // action points
-    f.PF(1.0f); f.PF(2.0f); f.P4(0);
-    f.PF(3.5f); f.PF(4.5f); f.P4(1);
-    f.P4(2);                                               // layers (4 nodes each)
-    f.P4(10);                                              // node records
-    Flags(f, version, false, true, true);                                              // layer 0 slot 0: blocked
-    Flags(f, version, false, true, false); Common(f, false, 1, 0, 10.0f, 20.0f, 5);    // layer 0 slot 1: quad 5
-    f.P4(0); f.P4(7); f.P4(8); f.P4(0);
-    Flags(f, version, false, false, false); Common(f, true, 0, 0, 11.0f, 21.0f, 7);    // child leaf 7
-    LeafData(f, version, 1, 9);
-    Flags(f, version, true, false, version >= 6); Common(f, true, 0, 0, 12.0f, 22.0f, 8);   // child 8: switchable AND blocked (version 6+)
-    LeafData(f, version, 2, 3);
-    if (version >= 6) { f.P4(2); f.P8(((u64)5 << 32) | 2); f.P8(((u64)1 << 32) | 1); }
-    Flags(f, version, true, true, false); Common(f, true, 0, 0, 13.0f, 23.0f, 9);      // layer 0 slot 2: switchable 9 (a leaf before 6)
-    LeafData(f, version, 3, 4);
-    if (version >= 6) { f.P4(1); f.P8(((u64)3 << 32) | 3); }
-    Flags(f, version, false, true, true);                                              // layer 0 slot 3: blocked -> wraps
-    Flags(f, version, false, true, true);                                              // layer 1 slot 0: blocked (NavLayer 1)
-    Flags(f, version, false, true, false); Common(f, true, 2, 1, 14.0f, 24.0f, 11);    // layer 1 slot 1: leaf 11
-    LeafData(f, version, 1, 6);
-    Flags(f, version, false, true, false); Common(f, true, 2, 1, 15.0f, 25.0f, 5);     // layer 1 slot 2: leaf with the taken index 5
-    LeafData(f, version, 2, 7);
-    Flags(f, version, false, true, false); Common(f, false, 3, 1, 16.0f, 26.0f, 12);   // layer 1 slot 3: quad 12
-    f.P4(11); f.P4(9); f.P4(0); f.P4(5);
-    f.P4(-1);                                              // end marker
-}
-
-static unsigned long Run(int m, bool check, bool& ok)
-{
-    g_sig = 2166136261UL;
-    static const int versions[4] = { 7, 6, 5, 4 };
-    for (int c = 0; c < 4; ++c) {
-        int version = versions[c];
-        File f; Build(f, version);
-        static Tree t;
-        t = Tree();
-        g_clock = 100.0; g_time_calls = 0;
-        bool result = t.LoadFromFile(f, 3, 100, 200, m);
-        MixTree(t, result, f);
-        if (!check) continue;
-        if (version == 4) {
-            if (result || t.Initialised || f.pos != 8 || g_time_calls != 0 || t.NoRegions != 0) ok = false;
-            if (t.MapIndex != 3 || t.MapPosX != 100.0f || t.MapPosY != 200.0f) ok = false;   // stored before the version test
-            continue;
-        }
-        if (!result || !t.Initialised || t.bad || f.overrun || f.pos != f.len) ok = false;
-        if (t.NoRegions != 3 || t.Regions[0] != 0x30001 || t.Regions[2] != 0x30003) ok = false;
-        if (t.NoActionPoints != 2 || t.ActionPoints[0].x != 101.0f || t.ActionPoints[0].y != 202.0f || t.ActionPoints[1].x != 103.5f ||
-            t.ActionPoints[1].y != 204.5f || t.ActionPoints[1].layer != 1) ok = false;
-        if (t.NoLayers != 2 || t.NodesPerLayer != 4) ok = false;
-        if (t.Layers[0][0] != &t.Blocked || t.Layers[0][3] != &t.Blocked || t.Layers[1][0] != &t.Blocked) ok = false;
-        if (t.Blocked.nav_layer != 1 || t.Blocked.converted != 3) ok = false;
-        Node* quad5 = t.Layers[0][1]; Node* quad12 = t.Layers[1][3];
-        if (!quad5 || quad5->kind != QUAD || quad5->index != 5 || quad5->x != 110.0f || quad5->y != 220.0f || quad5->converted != 1) ok = false;
-        if (!quad12 || quad12->kind != QUAD || quad12->index != 12) ok = false;
-        if (ok) {
-            // index 0 resolves to the shared blocked node; the second record with index 5 does not replace the first
-            if (quad5->child[0] != &t.Blocked || quad5->child[3] != &t.Blocked || quad12->child[2] != &t.Blocked) ok = false;
-            if (!quad5->child[1] || quad5->child[1]->index != 7 || quad5->child[1]->kind != LEAF || quad5->child[1]->converted != 0) ok = false;
-            if (quad12->child[3] != quad5 || quad12->child[0] != t.Layers[1][1] || quad12->child[1] != t.Layers[0][2]) ok = false;
-            if (!quad5->child[2] || quad5->child[2]->kind != (version >= 6 ? SWITCHABLE : LEAF)) ok = false;
-            if (quad5->child[1]->preferability != (version >= 7 ? 9 : 0)) ok = false;
-        }
-        // breath checks: 2 action points + 2 layers + 10 records + 2 layers + 1, after the initial time read; every second one breathes
-        if (g_time_calls != 18 || t.suspends != 8) ok = false;
-        if (version >= 6) {
-            if (t.NoSwitchable != 3 || t.Dirty) ok = false;
-            if (t.open_log[0] != (((u64)1 << 32) | 1) || t.open_log[1] != (((u64)3 << 32) | 3) || t.open_log[2] != (((u64)5 << 32) | 2)) ok = false;
-            if (ok && (quad5->child[2]->opened != 2 || quad5->child[2]->closed != 0 || t.Layers[0][2]->opened != 1)) ok = false;
-        } else if (t.NoSwitchable != 0 || t.Layers[0][2]->kind != LEAF) ok = false;
-    }
-    return g_sig;
-}
-
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+typedef unsigned __int64 Id; struct Array { char *first, *last, *end; }; struct Place { float X, Y; }; struct Point { float X, Y; long Layer; }; struct Entry { Id Key; struct Node* At; long Pad; }; struct Link { Link *Next, *Prev; unsigned long Region; Link* Joined; long C; };
+struct Tree; struct Leaf { long Color; Leaf *Parent, *Left, *Right; long Key; Node* At; }; struct Tree { Leaf* Header; long Count; }; struct Node { void* const* Table; int Kind, Record; unsigned char A, Layer, B[2]; long Pad[4]; Entry *first, *last, *end; };
+struct Count { long Refs; void (__fastcall* Gone)(void*); void* Object; }; struct Cached { void* const* Table; long A[2]; void* Buffer; long B[2]; long Name; void* Object; Count* Info; long C[4]; };
+struct Record { bool Top, Blocked, Leafy, Switch; unsigned char Level, Layer; float X, Y; long Index; int Ids; Id Keys[3]; unsigned char Data; };
+void* __cdecl operator new(size_t size) { return malloc(size); } void __cdecl operator delete(void* p) { free(p); }
+static unsigned char g_mem[0xA0], g_want[0xA0], g_data[4096]; static unsigned char* const g_self = g_mem + 8; static int g_size = 0, g_at = 0, g_version = 0, g_closed = 0, g_rest = 0, g_gone = 0, g_sorts = 0, g_file_ends = 0; static Record g_records[32]; static Node* g_nodes[32]; static int g_made = 0, g_order[32], g_converted = 0; static Node* g_convert[64]; static int g_opened = 0; static Id g_open[64];
+static double g_times[128]; static int g_time = 0, g_time_at[128]; static char g_source; static Cached* g_file = 0;
+struct Process { void* const* Table; }; static void __fastcall Wrong(void*, int) { CHECK(!"table entry"); std::exit(1); } static int g_rest_time[128]; static void __fastcall Rest(Process* self, int); static void* const g_process_table[6] = { (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Rest, (void*)Wrong }; static Process g_process = { g_process_table };
+static void __fastcall Rest(Process* self, int) { CHECK(self == &g_process); g_rest_time[g_rest++] = g_time - 1; }
+static void __fastcall Convert(Node* self, int, const Tree* tree); extern "C" Node Blocked;
+static void* const g_node_table[24] = { (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Wrong, (void*)Convert, (void*)Wrong };
+Node Blocked = { g_node_table };
+static Node* Find(const Tree* tree, long key) { const Leaf* l = tree->Header->Parent; while (l) { if (l->Key == key) return l->At; l = key < l->Key ? l->Left : l->Right; } return 0; }
+static Node* First(long key) { if (key == 0) return &Blocked; int i; for (i = 0; i < g_made; ++i) if (g_records[g_order[i]].Index == key) return g_nodes[i]; return 0; }
+static void __fastcall Convert(Node* self, int, const Tree* tree) { long k; for (k = -2; k < 12; ++k) CHECK(Find(tree, k) == First(k)); g_convert[g_converted++] = self; }
+extern "C" void* const CachedTable[]; static void __fastcall InfoGone(void* object) { ++g_gone; CHECK(object == &g_closed); }
+extern "C" void* __fastcall FileMake(Cached* self, int, long size) { CHECK(size == 307200); g_file = self; self->Table = CachedTable; self->Buffer = malloc(8); self->Name = 0x99; Count* c = (Count*)malloc(12); c->Refs = 1; c->Gone = InfoGone; c->Object = &g_closed; self->Object = &g_closed; self->Info = c; return self; }
+extern "C" void __fastcall OpenFrom(Cached* self, int, void* file, void* process) { CHECK(self == g_file && file == &g_source && process == &g_process && g_at == 0); }
+extern "C" long __fastcall Alignment(Cached* self, int) { CHECK(self == g_file); return 1; }
+static void Take(void* to, long n) { CHECK(g_at + n <= g_size); if (g_at + n > g_size) { std::printf("past the end\n"); std::exit(1); } std::memcpy(to, g_data + g_at, n); g_at += n; }
+extern "C" void __fastcall Read(Cached* self, int, void* to, long n, void* process) { CHECK(self == g_file && process == (g_at == 0 ? &g_process : 0)); Take(to, n); }
+extern "C" void __fastcall Close(Cached* self, int) { CHECK(self == g_file); ++g_closed; } extern "C" void __fastcall NameGone(long* self, int) { CHECK(self == &g_file->Name && *self == 0x99); ++g_file_ends; } extern "C" void __fastcall BaseGone(void* self, int) { CHECK(self == g_file); ++g_file_ends; }
+extern "C" double __cdecl GetTime() { g_time_at[g_time] = g_at; return g_times[g_time++]; }
+extern "C" void __fastcall Reserve(Array* self, int, unsigned long n) { CHECK((void*)self == g_self + 0x50 && self->first == 0); if (n % 2 == 0 && n) { self->first = self->last = (char*)malloc(12 * n); self->end = self->first + 12 * n; } }
+static Node* Make(Node* self, int kind, const Place* at, int level, int layer, Cached* file) { int i; const Record* r = 0; CHECK(file == g_file); for (i = 0; i < 32; ++i) if (g_order[g_made] == i) r = &g_records[i]; const float* map = (const float*)(g_self + 7); CHECK(r && at->X == r->X + map[0] && at->Y == r->Y + map[1] && (level & 255) == r->Level && (layer & 255) == r->Layer && kind == (r->Leafy ? r->Switch ? 2 : 1 : 0)); self->Table = g_node_table; self->Kind = kind; self->Record = g_order[g_made]; g_nodes[g_made++] = self; unsigned char c; Take(&c, 1); CHECK(c == r->Data); return self; }
+extern "C" Node* __fastcall SwitchMake(Node* self, int, const Place* at, int level, int layer, Cached* file, const void* regions, int cost) { static Entry ids[32][3]; int i; CHECK(SizeOf(self) == 0x30 && regions == g_self + 0x74 && (cost & 255) == (g_version >= 7)); Make(self, 2, at, level, layer, file); const Record& r = g_records[self->Record]; self->first = ids[self->Record]; self->last = self->end = self->first + r.Ids; for (i = 0; i < r.Ids; ++i) { self->first[i].Key = r.Keys[i]; self->first[i].At = 0; } return self; }
+extern "C" Node* __fastcall LeafMake(Node* self, int, const Place* at, int level, int layer, Cached* file, const void* regions, int cost) { CHECK(SizeOf(self) == 0x20 && regions == g_self + 0x74 && (cost & 255) == (g_version >= 7)); return Make(self, 1, at, level, layer, file); }
+extern "C" Node* __fastcall QuadMake(Node* self, int, const Place* at, int level, int layer, Cached* file) { CHECK(SizeOf(self) == 0x20); return Make(self, 0, at, level, layer, file); }
+extern "C" Leaf** __fastcall Insert(Tree* self, int, Leaf** result, Leaf* x, Leaf* y, const long* value, Leaf* w) { Leaf *h = self->Header, *z = (Leaf*)malloc(0x18); CHECK(w == 0); z->Color = 1; z->Parent = y; z->Left = z->Right = 0; z->Key = value[0]; z->At = (Node*)value[1]; if (y == h) h->Parent = h->Left = h->Right = z; else if (x || z->Key < y->Key) { y->Left = z; if (y == h->Left) h->Left = z; } else { y->Right = z; if (y == h->Right) h->Right = z; } ++self->Count; *result = z; return result; }
+extern "C" void __fastcall Sort(Entry* first, Entry* last, int flag) { Array* a = (Array*)(g_self + 0x40); Entry *p, *q, e; ++g_sorts; CHECK((char*)first == a->first && (char*)last == a->last && (flag & 255) == 0x5A); for (p = first; p != last; ++p) for (q = p; q != first && q->Key < (q - 1)->Key; --q) { e = *q; *q = *(q - 1); *(q - 1) = e; } }
+extern "C" void __fastcall Open(Node* self, int, Id id, int blocked) { const Record& r = g_records[self->Record]; int i; bool own = false; for (i = 0; i < r.Ids; ++i) own = own || r.Keys[i] == id; CHECK(self->Kind == 2 && own && (blocked & 255) == 0); g_open[g_opened++] = id; }
+extern "C" bool __fastcall Row(void* self, int, void* file, long index, const long* area, void* process);
+#pragma comment(linker, "/alternatename:@Row@24=?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z")
+#pragma comment(linker, "/alternatename:_CachedTable=??_7CCachedFile@@6B@")
+#pragma comment(linker, "/alternatename:?BlockedNode@CNavQuadTree@@0VCNavBlockedQuadTreeNode@@A=_Blocked")
+#pragma comment(linker, "/alternatename:??0CCachedFile@@QAE@J@Z=@FileMake@12")
+#pragma comment(linker, "/alternatename:?OpenFromFile@CCachedFile@@QAEXAAVCAFile@@PAVCASuspendableProcess@@@Z=@OpenFrom@16")
+#pragma comment(linker, "/alternatename:?GetAlignment@CAFile@@UBEJXZ=@Alignment@8")
+#pragma comment(linker, "/alternatename:?Read@CCachedFile@@UAEXPAXJPAVCASuspendableProcess@@@Z=@Read@20")
+#pragma comment(linker, "/alternatename:?Close@CCachedFile@@UAEXXZ=@Close@8")
+#pragma comment(linker, "/alternatename:??1CWideString@@QAE@XZ=@NameGone@8")
+#pragma comment(linker, "/alternatename:??1CBaseClassNonCopyable@@MAE@XZ=@BaseGone@8")
+#pragma comment(linker, "/alternatename:?GFGetTime@@YINXZ=_GetTime")
+#pragma comment(linker, "/alternatename:?reserve@?$vector@VCNavigationPosition@@V?$allocator@VCNavigationPosition@@@std@@@std@@QAEXI@Z=@Reserve@12")
+#pragma comment(linker, "/alternatename:??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z=@SwitchMake@32")
+#pragma comment(linker, "/alternatename:??0CNavNavigableLeafNode@@QAE@ABVC2DVector@@EEAAVCAFile@@ABV?$list@VCNavRegion@@V?$allocator@VCNavRegion@@@std@@@std@@_N@Z=@LeafMake@32")
+#pragma comment(linker, "/alternatename:??0CNavQuadTreeNode@@QAE@ABVC2DVector@@EEAAVCAFile@@@Z=@QuadMake@24")
+#pragma comment(linker, "/alternatename:?_M_insert@?$_Rb_tree@JU?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCANavQuadTreeNode@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJPAVCANavQuadTreeNode@@@2@0@Z=@Insert@28")
+#pragma comment(linker, "/alternatename:?sort@std@@YIXPAU?$pair@_KPAVCANavQuadTreeNode@@@1@0V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z=@Sort@12")
+#pragma comment(linker, "/alternatename:?SetAsBlocked@CNavSwitchableLeafNode@@QAEX_K_N@Z=@Open@20")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z=_Never")
+#pragma comment(linker, "/alternatename:??4?$vector@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@V?$allocator@U?$pair@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z=_Never")
+#pragma comment(linker, "/alternatename:??4?$vector@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$allocator@V?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@2@@std@@QAEAAV01@ABV01@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?Clone@CCachedFile@@UBEPAVCAFile@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?IsIOFinished@CAFile@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetPathname@CCachedFile@@UBE?AVCWideString@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?IsOpen@CCachedFile@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetLength@CCachedFile@@UBEJXZ=_Never")
+#pragma comment(linker, "/alternatename:?SetLength@CCachedFile@@UAEXJ@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetPosition@CCachedFile@@UBEJXZ=_Never")
+#pragma comment(linker, "/alternatename:?MovePosition@CCachedFile@@UAEXJ@Z=_Never")
+#pragma comment(linker, "/alternatename:?SetPosition@CCachedFile@@UAEXJ@Z=_Never")
+#pragma comment(linker, "/alternatename:?Write@CCachedFile@@UAEXPBXJPAVCASuspendableProcess@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?Open@CCachedFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z=_Never")
+#pragma comment(linker, "/alternatename:??_GCCachedFile@@UAEPAXI@Z=_Never")
+static unsigned long g_seed = 1; static int Next(int n) { g_seed = g_seed * 1103515245 + 12345; return (int)(g_seed >> 16 & 0x7FFF) % n; }
+static void Put(const void* p, int n) { std::memcpy(g_data + g_size, p, n); g_size += n; } static void PutLong(long v) { Put(&v, 4); } static void PutFloat(float v) { Put(&v, 4); } static void PutByte(int v) { g_data[g_size++] = (unsigned char)v; }
 int main()
 {
-    bool ok = true;
-    unsigned long base = Run(0, true, ok);
-    if (!ok) { std::printf("00a7af60_TEST FAIL\n"); return 1; }
-    bool dummy = true;
-    if (Run(0, false, dummy) != base) { std::printf("00a7af60_TEST FAIL\n"); return 1; }   // the signature is deterministic
-    for (int m = 1; m <= 14; ++m)
-        if (Run(m, false, dummy) == base) { std::printf("00a7af60_TEST FAIL\n"); return 1; }
+    int run, i, k; CHECK(sizeof(Entry) == 16 && sizeof(Link) == 0x14 && sizeof(Node) == 0x2C && (char*)&Blocked.Layer - (char*)&Blocked == 0xD);
+    for (run = 0; run < 1500; ++run) {
+        NewHeap(); std::memset(g_mem, 0x5A, sizeof(g_mem)); std::memset(g_records, 0, sizeof(g_records)); g_size = g_at = g_closed = g_rest = g_gone = g_sorts = g_file_ends = g_made = g_converted = g_opened = g_time = 0; g_version = run % 10 == 9 ? 4 : 5 + run % 3; static const float sizes[4] = { 32, 64, 40, 96 }; float wide = sizes[Next(4)], high = sizes[Next(3)]; int per = (int)(wide / 32 * (high / 32)), layers = Next(4), regions = Next(4), points = Next(5), tops = per * layers, records = 0, times[128], nt = 0;
+        long area[4] = { Next(1000) - 500, Next(1000) - 500, 7, 8 }; float mx = (float)area[0], my = (float)area[1]; PutLong(123456); PutLong(g_version); times[nt++] = g_size; PutFloat(wide); PutFloat(high); PutLong(regions); PutLong(points); Point want[8]; for (i = 0; i < points; ++i) { times[nt++] = g_size; float x = Next(100) / 4.0f, y = Next(100) / 8.0f; PutFloat(x); PutFloat(y); PutLong(i * 3); want[i].X = x + mx; want[i].Y = y + my; want[i].Layer = i * 3; }
+        PutLong(layers); for (i = 0; i < layers; ++i) times[nt++] = g_size; int at = g_size, done = 0; PutLong(0); int slot[32], top = 0, made = 0; int last_blocked = -1;
+        while (done < tops || Next(3)) { if (records >= 30) { if (done >= tops) break; } Record& r = g_records[records]; r.Top = done < tops && Next(4) != 0 || records >= 30 - tops && done < tops; if (records >= 30 && !r.Top) break; r.Switch = g_version >= 6 && Next(3) == 0; r.Blocked = Next(3) == 0; r.Leafy = Next(3) != 0; r.Level = (unsigned char)Next(256); r.Layer = (unsigned char)Next(256); r.X = Next(64) * 0.5f; r.Y = Next(64) * 0.25f; r.Index = Next(9); r.Data = (unsigned char)Next(256); r.Ids = r.Switch && r.Leafy ? Next(4) : 0; for (k = 0; k < r.Ids; ++k) r.Keys[k] = ((Id)Next(3) << 32) + (Id)(records * 8 + k) * 0x11111111u % 0xFFFFFFFFu;
+            times[nt++] = g_size; if (g_version >= 6) PutByte(r.Switch ? 1 : 0); PutByte(r.Top ? 0x80 : 0); PutByte(r.Blocked ? 1 : 0); if (r.Blocked && !r.Switch) { slot[top] = -1; last_blocked = per ? done / per : 0; } else { PutByte(r.Leafy ? 1 : 0); PutByte(r.Level); PutByte(r.Layer); PutFloat(r.X); PutFloat(r.Y); PutLong(r.Index); PutByte(r.Data); g_order[made] = records; slot[top] = made++; } if (r.Top) { ++top; ++done; } ++records; if (records >= 31) break; }
+        if (done < tops) continue; long count = records; std::memcpy(g_data + at, &count, 4); PutLong(-1); for (i = 0; i <= layers; ++i) times[nt++] = g_size; double now = 100; for (i = 0; i < nt; ++i) { g_times[i] = now; now -= Next(3) * 0.00390625 - 0.0009765625; }
+        for (i = 0x1C; i < 0x28; ++i) g_self[i] = 0; for (i = 0x40; i < 0x4C; ++i) g_self[i] = 0; g_self[0x4D] = 0; for (i = 0x50; i < 0x5C; ++i) g_self[i] = 0; Link* head = (Link*)malloc(12); head->Next = head->Prev = head; *(Link**)(g_self + 0x74) = head; Blocked.Layer = 0xEE; std::memcpy(g_want, g_mem, sizeof(g_mem));
+        bool said = Row(g_self, 0, &g_source, 3, area, &g_process); unsigned char* e = g_want + 8; *(long*)(e + 0x18) = 3; std::memcpy(e + 7, &mx, 4); std::memcpy(e + 0xB, &my, 4); CHECK(g_closed == 1 && g_gone == 1 && g_file_ends == 2 && g_wrong == 0 && said == (g_version > 4));
+        if (g_version == 4) { CHECK(std::memcmp(g_mem, g_want, sizeof(g_mem)) == 0 && g_at == 8 && g_time == 0 && Live() == 1); continue; }
+        CHECK(g_at == g_size && g_made == made && g_time == nt); for (i = 0; i < nt; ++i) CHECK(g_time_at[i] == times[i]); double last = g_times[0]; int rests = 0; for (i = 1; i < nt; ++i) if (last - g_times[i] >= 0.005) { CHECK(rests < g_rest && g_rest_time[rests] == i); ++rests; last = g_times[i]; } CHECK(rests == g_rest); CHECK(Blocked.Layer == (last_blocked < 0 ? 0xEE : last_blocked));
+        Array *la = (Array*)(g_self + 0x1C), *sw = (Array*)(g_self + 0x40), *po = (Array*)(g_self + 0x50); Link* l = head; for (i = 0; i < regions; ++i) { Link* p = l; l = l->Next; CHECK(l->Prev == p && l->Region == (0x30000u ^ (unsigned)(i + 1)) && l->C == 0 && l->Joined->Next == l->Joined && l->Joined->Prev == l->Joined && SizeOf(l) == 0x14); } CHECK(l->Next == head && head->Prev == l);
+        CHECK(po->last - po->first == 12 * points && (points == 0 || std::memcmp(po->first, want, 12 * points) == 0)); CHECK(la->last - la->first == 0x28 * layers && g_converted == tops); int blocks = 1 + 2 * regions + made + (points != 0) + (layers != 0), ids = 0;
+        for (i = 0; i < layers; ++i) { Array* n = (Array*)(la->first + 0x28 * i); CHECK(n->last - n->first == 4 * per); blocks += n->first != 0; for (k = 3; k < 9; ++k) CHECK(((long*)n)[k] == 0); for (k = 0; k < per; ++k) { Node* x = slot[i * per + k] < 0 ? &Blocked : g_nodes[slot[i * per + k]]; CHECK(((Node**)n->first)[k] == x && g_convert[i * per + k] == x); } }
+        for (i = 0; i < made; ++i) if (g_nodes[i]->Kind == 2) ids += g_records[g_order[i]].Ids; CHECK(sw->last - sw->first == 16 * ids && g_opened == ids && g_sorts == (ids != 0)); for (i = 0; i < ids; ++i) { Entry* x = (Entry*)sw->first + i; CHECK(x->Key == g_open[i] && x->At->Kind == 2 && (i == 0 || g_open[i - 1] <= g_open[i])); } blocks += sw->first != 0;
+        std::memcpy(e + 0x1C, la, 12); std::memcpy(e + 0x40, sw, 12); std::memcpy(e + 0x50, po, 12); std::memcpy(e + 0x10, &wide, 4); std::memcpy(e + 0x14, &high, 4); e[4] = 1; CHECK(std::memcmp(g_mem, g_want, sizeof(g_mem)) == 0 && Live() == blocks);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a7af60_TEST PASS\n");
     return 0;
 }

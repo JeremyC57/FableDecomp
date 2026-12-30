@@ -1,103 +1,57 @@
-// Behaviour test for 0x00A01290 vector<CGraphicInfo>::_M_fill_insert (STLport fill insert, non-POD element).
+// Links the row's object: std::vector<CGraphicInfo>::_M_fill_insert(place, n, value). Every length, room and place, a value outside and one that stands in the vector itself: with enough room the copies stand at the
+// place and the others keep their order, else _M_insert_overflow is asked with the same place, value and number (bound here). No block is lost or freed twice.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-
-static int g_live = 0;
-struct Frame {                                   // stands in for CGraphicInfo (counted copies)
-    unsigned int FrameNum;
-    Frame(unsigned int n) : FrameNum(n) { ++g_live; }
-    Frame(const Frame& o) : FrameNum(o.FrameNum) { ++g_live; }
-    Frame& operator=(const Frame& o) { FrameNum = o.FrameNum; return *this; }
-    virtual ~Frame() { --g_live; }
-};
-
-static Frame* UninitCopy(Frame* first, Frame* last, Frame* result)
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    for (; first != last; ++first, ++result) new (result) Frame(*first);
-    return result;
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-static Frame* UninitFillN(Frame* first, unsigned int n, const Frame& x)
+extern "C" void __cdecl free(void* p)
 {
-    for (; n > 0; --n, ++first) new (first) Frame(x);
-    return first;
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
 }
-static Frame* CopyBackward(Frame* first, Frame* last, Frame* result)
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct T { unsigned long Words[11]; };
+static T Make(int seed) { T e; int i; for (i = 0; i < 11; ++i) e.Words[i] = 0x1000 * (seed + 1) + i; return e; }
+static bool Is(const T& e, int seed) { int i; for (i = 0; i < 11; ++i) if (e.Words[i] != 0x1000u * (seed + 1) + i) return false; return true; }
+static int Owned(const T&) { return 0; }
+static void End(T&) {}
+struct Vec { T *first, *last, *end; };
+static Vec Fill(int n, int cap) { Vec v; int i; v.first = cap ? (T*)malloc(cap * sizeof(T)) : 0; for (i = 0; i < n; ++i) v.first[i] = Make(i); v.last = v.first + n; v.end = v.first + cap; return v; }
+static int Blocks(const Vec& v) { int n = v.first != 0; for (T* e = v.first; e != v.last; ++e) n += Owned(*e); return n; }
+static bool Holds(const Vec& v, int n, int at, int add, int what)                     // elements 0 .. n - 1 with `add` copies of element `what` at place `at`
 {
-    for (int n = (int)(last - first); n > 0; --n) *--result = *--last;
-    return result;
+    int i; if (v.last - v.first != n + add) return false;
+    for (i = 0; i < n + add; ++i) if (!Is(v.first[i], i < at ? i : i < at + add ? what : i - add)) return false; return true;
 }
-static void Fill(Frame* first, Frame* last, const Frame& v) { for (; first != last; ++first) *first = v; }
-
-struct Vec {
-    Frame* _M_start; Frame* _M_finish; Frame* _M_end_of_storage;
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    void _M_insert_overflow(Frame* pos, const Frame& x, unsigned int fill_len)
-    {
-        const unsigned int old_size = size();
-        const unsigned int len = old_size + (old_size < fill_len ? fill_len : old_size);
-        Frame* new_start = (Frame*)std::malloc(len * sizeof(Frame));
-        Frame* new_finish = UninitCopy(_M_start, pos, new_start);
-        new_finish = UninitFillN(new_finish, fill_len, x);
-        new_finish = UninitCopy(pos, _M_finish, new_finish);
-        for (Frame* d = _M_start; d != _M_finish; ++d) d->~Frame();
-        std::free(_M_start);
-        _M_start = new_start; _M_finish = new_finish; _M_end_of_storage = new_start + len;
-    }
-    void _M_fill_insert(Frame* pos, unsigned int n, const Frame& x)
-    {
-        if (n != 0) {
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= n) {
-                Frame x_copy = x;
-                const unsigned int elems_after = (unsigned int)(_M_finish - pos);
-                Frame* old_finish = _M_finish;
-                if (elems_after > n) {
-                    UninitCopy(_M_finish - n, _M_finish, _M_finish);
-                    _M_finish += n;
-                    CopyBackward(pos, old_finish - n, old_finish);
-                    Fill(pos, pos + n, x_copy);
-                } else {
-                    UninitFillN(_M_finish, n - elems_after, x_copy);
-                    _M_finish += n - elems_after;
-                    UninitCopy(pos, old_finish, _M_finish);
-                    _M_finish += elems_after;
-                    Fill(pos, old_finish, x_copy);
-                }
-            } else
-                _M_insert_overflow(pos, x, n);
-        }
-    }
-};
-
-static int Check(const Vec& v, const unsigned int* want, unsigned int n, unsigned int cap)
-{
-    if (v.size() != n || (unsigned int)(v._M_end_of_storage - v._M_start) != cap) return 0;
-    for (unsigned int i = 0; i < n; ++i) if (v._M_start[i].FrameNum != want[i]) return 0;
-    return 1;
-}
-static void Make(Vec& v, unsigned int n, unsigned int cap)
-{
-    v._M_start = (Frame*)std::malloc(cap * sizeof(Frame));
-    for (unsigned int i = 0; i < n; ++i) new (v._M_start + i) Frame(i + 1);
-    v._M_finish = v._M_start + n; v._M_end_of_storage = v._M_start + cap;
-}
-static void Free(Vec& v) { for (Frame* d = v._M_start; d != v._M_finish; ++d) d->~Frame(); std::free(v._M_start); }
-
+static int g_asked = 0; static const Vec* g_self; static T* g_place; static const T* g_value; static unsigned int g_n; static int g_end;
+extern "C" void __fastcall Overflow(Vec* self, int, T* place, const T* value, const void*, unsigned int n, int at_end) { ++g_asked; g_self = self; g_place = place; g_value = value; g_n = n; g_end = at_end & 255; }
+extern "C" void __fastcall Row(Vec* self, int, T* place, unsigned int n, const T* value);
+#pragma comment(linker, "/alternatename:@Row@20=?_M_fill_insert@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@QAEXPAVCGraphicInfo@@IABV3@@Z")
+#pragma comment(linker, "/alternatename:?_M_insert_overflow@?$vector@VCGraphicInfo@@V?$allocator@VCGraphicInfo@@@std@@@std@@IAEXPAVCGraphicInfo@@ABV3@ABU__false_type@2@I_N@Z=@Overflow@28")
 int main()
 {
-    int ok = 1;
-    Frame x(9);
-    Vec v;
-    Make(v, 4, 8); v._M_fill_insert(v._M_start + 1, 2, x);          // elems_after 3 > 2
-    { unsigned int w[] = { 1, 9, 9, 2, 3, 4 }; ok &= Check(v, w, 6, 8); } Free(v);
-    Make(v, 4, 8); v._M_fill_insert(v._M_start + 3, 3, x);          // elems_after 1 <= 3
-    { unsigned int w[] = { 1, 2, 3, 9, 9, 9, 4 }; ok &= Check(v, w, 7, 8); } Free(v);
-    Make(v, 2, 2); v._M_fill_insert(v._M_start + 1, 3, x);          // overflow: 2 + max(2, 3)
-    { unsigned int w[] = { 1, 9, 9, 9, 2 }; ok &= Check(v, w, 5, 5); }
-    v._M_fill_insert(v._M_start, 0, x);                              // n == 0: untouched
-    { unsigned int w[] = { 1, 9, 9, 9, 2 }; ok &= Check(v, w, 5, 5); } Free(v);
-    if (g_live != 1) ok = 0;                                         // only x is alive
-    if (!ok) { std::printf("00a01290_TEST FAIL\n"); return 1; }
+    int n, room, at, add, own;
+    for (n = 0; n <= 5; ++n) for (room = 0; room < 5; ++room) for (at = 0; at <= n; ++at) for (add = 0; add < 5; ++add) for (own = -1; own < n; ++own) {
+        NewHeap(); Vec v = Fill(n, n + room), was = v; T x = Make(9); const T* value = own < 0 ? &x : v.first + own; g_asked = 0;
+        Row(&v, 0, v.first + at, add, value); CHECK(v.first == was.first && v.end == was.end);
+        if (add <= room) { CHECK(g_asked == 0); CHECK(Holds(v, n, at, add, own < 0 ? 9 : own)); }
+        else { CHECK(g_asked == 1 && g_self == &v && g_place == v.first + at && g_value == value && g_n == (unsigned)add && g_end == 0); CHECK(Holds(v, n, 0, 0, 0)); }
+        CHECK(Is(x, 9) && g_wrong == 0 && Live() == Blocks(v) + Owned(x));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a01290_TEST PASS\n");
     return 0;
 }

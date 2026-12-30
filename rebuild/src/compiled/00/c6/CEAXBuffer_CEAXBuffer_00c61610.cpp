@@ -2,6 +2,7 @@
 // Leaf: ??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
 // Flags: /EHsc
 #define FABLE_RETAIL_CEAXBUFFER_CTOR_PASS23
+#define FABLE_RETAIL_CCODAOBJECTBASE_INLINE_DTOR   // ??_GCCodaObjectBase 0x00C3C840 has the destructor expanded
 #include "engine/CEAXBuffer.h"
 
 CEAXBuffer::CEAXBuffer(CEAXListener* lpEAXListener,long BufferID,long Volume,EAXVERSION eaxVersion,_CHANGES** lplpChanges)

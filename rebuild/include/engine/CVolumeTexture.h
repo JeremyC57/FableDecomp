@@ -5,6 +5,17 @@
 // AttachVolumeTextureToStage (0x00B54926 `mov eax,[eax+4]`). Members only; the methods (Ego_r.pdb ?PreLoad@ / ?Unlock@ / ...) are not declared.
 #include "rebuild_abi.h"
 struct IDirect3DVolumeTexture9;
+#if defined(FABLE_RETAIL_CVOLUMETEXTURE_CTORS_DECL) && !defined(FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE)
+// Opt-in (rows 0x00A67DD0 / 0x00A695C0, the two constructors): the RTTI base as below, ??0CVolumeTexture@@QAE@XZ and
+// ??0CVolumeTexture@@QAE@ABV0@@Z declared, and the destructor's call of Uninitialise in place (expanded in the deleting destructor 0x00A69590).
+#include "engine/CBaseClass.h"
+class CVolumeTexture : public CBaseClass {
+public:
+    CVolumeTexture();                                                    // 0x00A695C0
+    CVolumeTexture(const CVolumeTexture& other);                         // 0x00A67DD0
+    virtual ~CVolumeTexture() { Uninitialise(); }
+    void Uninitialise();                                                 // 0x00A68060
+#else
 #ifdef FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE
 // Re-port opt-in (audit h3c2b, 2026-11-20, row 0x00A699D0 CManagedTextureData::CreateVolumeTexture): the real primary base (Fable.exe RTTI
 // .?AVCVolumeTexture@@ : CBaseClass@0; the row's inline constructor calls CBaseClass() 0x0099A2D0 before the vtable 0x0129DC18 store),
@@ -22,6 +33,7 @@ class CVolumeTexture {
 public:
 #endif
     virtual ~CVolumeTexture();
+#endif
 #ifdef FABLE_RETAIL_CVOLUMETEXTURE_INITIALISE_SLICES
     // Ego_r and FableWin lib_volume_texture.obj, retail 00A68060, 00A68690 and 00A68250.
     void Uninitialise();

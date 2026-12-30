@@ -10,17 +10,11 @@
 //   __destroy_aux).
 //   _M_clear is protected in STLport 4.6; it is public here as every landed binding spells it (the bytes are the same).
 extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+#define FABLE_RETAIL_C3DGROUP2
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL   // only declared here: vector::resize 0x00AE8540
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY   // only declared here: vector::_M_insert_overflow 0x00AE81F0
 #include "engine/CArray.h"
-class C3DVertexBlend2 {                                       // 8 bytes (Ego_r.pdb)
-public:
-    unsigned long VertexIndex;
-    float BlendValue;
-};
-class C3DGroup2 {                                             // 16 bytes (Ego_r.pdb 20)
-public:
-    long BoneIndex;                                           // +0x00
-    CArray<C3DVertexBlend2> VertexBlends;                     // +0x04
-};
-template class std::vector<C3DGroup2 >;
+#include "engine/C3DVertexBlend2.h"
+#include "engine/C3DGroup2.h"
+
+template void std::vector<C3DGroup2 >::_M_clear();

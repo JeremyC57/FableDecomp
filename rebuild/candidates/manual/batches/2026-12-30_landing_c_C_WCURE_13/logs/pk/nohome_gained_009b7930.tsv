@@ -1,0 +1,5 @@
+??$__destroy@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@U12@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@00@Z
+??$__destroy_aux@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@YAXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@0ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAU?$pair@KVCSubDefInfo@CDefClassBase@@@std@@IU12@@std@@YAPAU?$pair@KVCSubDefInfo@CDefClassBase@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+?_M_set@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@IAEXPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@00@Z
+?allocate@?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@IPBX@Z

@@ -9,6 +9,7 @@
 // Callees out of line as in retail: vector<C3DQuad2> / vector<C2DVector> / vector<pair<CCharString, unsigned long> >::resize(n)
 //   (the other arrays expand STLport's resize).
 // Leaf: ?ReadFromFile@CParticleProgram@@QAE_NAAVCDataInputStream@@AAVCMovableResourceMemoryPool@@@Z
+// Flags: /Gr /GS
 // Retail: 0x00AE3C30, 2310 bytes, thiscall `ret 8`.
 #define FABLE_RETAIL_CPARTICLEPROGRAM_READ_PASS24
 #define FABLE_RETAIL_CPARTICLEPROGRAM_TEXCOORDACCESS
@@ -31,6 +32,7 @@
 #define FABLE_RETAIL_CVECTORMAP_SORT
 #define FABLE_RETAIL_STLP_SORT_FASTCALL
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD   // vector<C3DTriangle2>::_M_fill_insert 0x00A96F00
 #define FABLE_RETAIL_STLP_VECTOR                      // EVIDENCED: retail TUs see STLport _M_fill_insert (frame 0x10, temp at [esp+10h])
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
@@ -38,6 +40,8 @@
 #include "engine/CParticleProgram.h"
 
 // Retail calls these resize(n) instances out of line (the default value built inside them); the others expand resize(n).
+// vector<long>::_M_fill_insert 0x00440F00 (speed code) is only called in retail, through resize(n, x): declared, so this object carries no copy of it.
+template<> void std::vector<long>::_M_fill_insert(iterator position, size_type n, const long& x);
 template<> void std::vector<C3DQuad2>::resize(size_type n);
 template<> void std::vector<C2DVector>::resize(size_type n);
 template<> void std::vector<std::pair<CCharString,unsigned long> >::resize(size_type n);

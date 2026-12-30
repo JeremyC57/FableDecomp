@@ -1,189 +1,61 @@
+// Links the row's object: std::vector<pair<long, C3DMeshVolume> >::_M_insert_overflow(place, value, tag, n, at_end). The new block has room for size + max(size, n) elements: the ones before the place, n copies of the value, the ones
+// behind it (none at the end of the vector); the old elements are ended and their block is freed. No block is lost or freed twice.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-
-// Test model of the STLport 4.6 vector growth/insert algorithms the row compiles (same statement order),
-// over a plain element so it runs under g++ (64-bit) and VC7.1 alike.
-struct SMeshVolumeEntry { int Key; int NameId; int Data; int Info; };   // pair<long, C3DMeshVolume>, 16 bytes
-static SMeshVolumeEntry MakeElem(int k) { SMeshVolumeEntry m; m.Key = k; m.NameId = -k; m.Data = 0; m.Info = 0; return m; }
-static int KeyOf(const SMeshVolumeEntry& m) { return m.NameId == -m.Key ? m.Key : -1; }
-
-template <class T> struct TestVector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    TestVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
-    static T* ucopy(const T* first, const T* last, T* result)
-    {
-        for (; first != last; ++first, ++result)
-            new (result) T(*first);
-        return result;
-    }
-    static T* ufill(T* first, unsigned int n, const T& x)
-    {
-        for (; n > 0; --n, ++first)
-            new (first) T(x);
-        return first;
-    }
-    static T* copy_backward(T* first, T* last, T* result)
-    {
-        for (int n = (int)(last - first); n > 0; --n)
-            *--result = *--last;
-        return result;
-    }
-    static void fill(T* first, T* last, const T& v)
-    {
-        for (; first != last; ++first)
-            *first = v;
-    }
-    static T* copy(const T* first, const T* last, T* result)
-    {
-        for (int n = (int)(last - first); n > 0; --n) {
-            *result = *first;
-            ++first;
-            ++result;
-        }
-        return result;
-    }
-    void _M_insert_overflow(T* position, const T& x, unsigned int fill_len, bool atend)
-    {
-        const unsigned int old_size = size();
-        const unsigned int len = old_size + (old_size < fill_len ? fill_len : old_size);
-        T* new_start = len != 0 ? (T*)std::malloc(len * sizeof(T)) : 0;
-        T* new_finish = ucopy(_M_start, position, new_start);
-        if (fill_len == 1) {
-            new (new_finish) T(x);
-            ++new_finish;
-        } else
-            new_finish = ufill(new_finish, fill_len, x);
-        if (!atend)
-            new_finish = ucopy(position, _M_finish, new_finish);
-        for (T* p = _M_start; p != _M_finish; ++p)
-            p->~T();
-        if (_M_start)
-            std::free(_M_start);
-        _M_start = new_start;
-        _M_finish = new_finish;
-        _M_end_of_storage = new_start + len;
-    }
-    void _M_fill_insert(T* position, unsigned int n, const T& x)
-    {
-        if (n != 0) {
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= n) {
-                T x_copy = x;
-                const unsigned int elems_after = (unsigned int)(_M_finish - position);
-                T* old_finish = _M_finish;
-                if (elems_after > n) {
-                    ucopy(_M_finish - n, _M_finish, _M_finish);
-                    _M_finish += n;
-                    copy_backward(position, old_finish - n, old_finish);
-                    fill(position, position + n, x_copy);
-                } else {
-                    ufill(_M_finish, n - elems_after, x_copy);
-                    _M_finish += n - elems_after;
-                    ucopy(position, old_finish, _M_finish);
-                    _M_finish += elems_after;
-                    fill(position, old_finish, x_copy);
-                }
-            } else
-                _M_insert_overflow(position, x, n, false);
-        }
-    }
-    void _M_range_insert(T* position, const T* first, const T* last)
-    {
-        if (first != last) {
-            unsigned int n = (unsigned int)(last - first);
-            if ((unsigned int)(_M_end_of_storage - _M_finish) >= n) {
-                const unsigned int elems_after = (unsigned int)(_M_finish - position);
-                T* old_finish = _M_finish;
-                if (elems_after > n) {
-                    ucopy(_M_finish - n, _M_finish, _M_finish);
-                    _M_finish += n;
-                    copy_backward(position, old_finish - n, old_finish);
-                    copy(first, last, position);
-                } else {
-                    const T* mid = first + elems_after;
-                    ucopy(mid, last, _M_finish);
-                    _M_finish += n - elems_after;
-                    ucopy(position, old_finish, _M_finish);
-                    _M_finish += elems_after;
-                    copy(first, mid, position);
-                }
-            } else {
-                const unsigned int old_size = size();
-                const unsigned int len = old_size + (old_size < n ? n : old_size);
-                T* new_start = len != 0 ? (T*)std::malloc(len * sizeof(T)) : 0;
-                T* new_finish = ucopy(_M_start, position, new_start);
-                new_finish = ucopy(first, last, new_finish);
-                new_finish = ucopy(position, _M_finish, new_finish);
-                for (T* p = _M_start; p != _M_finish; ++p)
-                    p->~T();
-                if (_M_start)
-                    std::free(_M_start);
-                _M_start = new_start;
-                _M_finish = new_finish;
-                _M_end_of_storage = new_start + len;
-            }
-        }
-    }
-    void reserve_exact(unsigned int n)   // test setup only
-    {
-        T* p = (T*)std::malloc(n * sizeof(T));
-        T* f = ucopy(_M_start, _M_finish, p);
-        for (T* q = _M_start; q != _M_finish; ++q)
-            q->~T();
-        if (_M_start)
-            std::free(_M_start);
-        _M_start = p;
-        _M_finish = f;
-        _M_end_of_storage = p + n;
-    }
-    void push(int k) { if (_M_finish == _M_end_of_storage) reserve_exact(size() * 2 + 1); new (_M_finish) T(MakeElem(k)); ++_M_finish; }
-    void clear() { for (T* q = _M_start; q != _M_finish; ++q) q->~T(); if (_M_start) std::free(_M_start); _M_start = _M_finish = _M_end_of_storage = 0; }
-};
-
-static int check(TestVector<SMeshVolumeEntry>& v, const int* expect, int n)
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if ((int)v.size() != n)
-        return 0;
-    for (int i = 0; i < n; ++i)
-        if (KeyOf(v._M_start[i]) != expect[i])
-            return 0;
-    return 1;
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
-
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Count { long Refs; void (__fastcall* Gone)(void*); void* Object; };
+struct T { long Key; unsigned long Name; void* Volume; Count* Info; };                // pair<long, C3DMeshVolume>; the string is one word, the pointer two
+static int g_strings = 0, g_gone = 0; static Count g_counts[32]; static void __fastcall Gone(void*) { ++g_gone; }
+extern "C" unsigned long* __fastcall StringCopy(unsigned long* self, int, const unsigned long* other) { ++g_strings; CHECK((*other & 0xFF000000) == 0x77000000); *self = *other; return self; }
+extern "C" void __fastcall StringGone(unsigned long* self, int) { --g_strings; CHECK((*self & 0xFF000000) == 0x77000000); *self = 0xDEAD; }
+static T Make(int seed) { T e; int i = seed % 32; ++g_strings; e.Key = seed * 3 - 5; e.Name = 0x77000000 + seed; e.Volume = seed % 3 == 1 ? 0 : &g_counts[i]; e.Info = seed % 3 == 1 ? 0 : &g_counts[i]; g_counts[i].Gone = Gone; g_counts[i].Object = &g_counts[i]; if (e.Info) ++e.Info->Refs; return e; }
+static bool Is(const T& e, int seed) { return e.Key == seed * 3 - 5 && e.Name == 0x77000000u + seed && e.Volume == (seed % 3 == 1 ? 0 : &g_counts[seed % 32]) && e.Info == (void*)e.Volume; }
+static int Owned(const T&) { return 0; }
+static void End(T& e) { --g_strings; if (e.Info) --e.Info->Refs; }
+struct Vec { T *first, *last, *end; };
+static Vec Fill(int n, int cap) { Vec v; int i; v.first = cap ? (T*)malloc(cap * sizeof(T)) : 0; for (i = 0; i < n; ++i) v.first[i] = Make(i); v.last = v.first + n; v.end = v.first + cap; return v; }
+static int Blocks(const Vec& v) { int n = v.first != 0; for (T* e = v.first; e != v.last; ++e) n += Owned(*e); return n; }
+static bool Holds(const Vec& v, int n, int at, int add, int what)                     // elements 0 .. n - 1 with `add` copies of element `what` at place `at`
+{
+    int i; if (v.last - v.first != n + add) return false;
+    for (i = 0; i < n + add; ++i) if (!Is(v.first[i], i < at ? i : i < at + add ? what : i - add)) return false; return true;
+}
+extern "C" void __fastcall Row(Vec* self, int, T* place, const T* value, const void* tag, unsigned int n, int at_end);
+#pragma comment(linker, "/alternatename:@Row@28=?_M_insert_overflow@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@std@@IAEXPAU?$pair@JVC3DMeshVolume@@@2@ABU32@ABU__false_type@2@I_N@Z")
+#pragma comment(linker, "/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopy@12")
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@StringGone@8")
 int main()
 {
-    int ok = 1;
-    {   // single insert in the middle (fill_len == 1, copy the remainder)
-        TestVector<SMeshVolumeEntry> v; v.reserve_exact(3);
-        for (int i = 0; i < 3; ++i) v.push(i);
-        v._M_insert_overflow(v._M_start + 1, MakeElem(8), 1, false);
-        static const int e[] = { 0, 8, 1, 2 };
-        ok &= check(v, e, 4);
-        ok &= v._M_end_of_storage - v._M_start == 6;
-        v.clear();
+    int n, at, add, end, own;
+    for (n = 0; n <= 5; ++n) for (at = 0; at <= n; ++at) for (add = 1; add < 8; ++add) for (end = 0; end < 2; ++end) for (own = -1; own < n; ++own) {
+        if (end && at != n) continue;
+        NewHeap(); std::memset(g_counts, 0, sizeof(g_counts)); g_strings = g_gone = 0; Vec v = Fill(n, n + 1), was = v; T x = Make(9); char tag = 0; Row(&v, 0, v.first + at, own < 0 ? &x : v.first + own, &tag, add, 0x7A00 + end);
+        CHECK(Holds(v, n, at, add, own < 0 ? 9 : own) && v.end - v.first == n + (n > add ? n : add) && SizeOf(v.first) == (size_t)((char*)v.end - (char*)v.first));
+        CHECK(Is(x, 9) && g_wrong == 0 && SizeOf(was.first) == 0 && Live() == Blocks(v) + Owned(x)); CHECK(g_strings == n + add + 1 && g_gone == 0); { int i, k; for (i = 0; i < 32; ++i) { long refs = x.Info == &g_counts[i]; for (k = 0; k < n + add; ++k) refs += v.first[k].Info == &g_counts[i]; CHECK(g_counts[i].Refs == refs); } }
     }
-    {   // fill_len > old size: len = old + fill_len
-        TestVector<SMeshVolumeEntry> v; v.reserve_exact(2);
-        for (int i = 0; i < 2; ++i) v.push(i);
-        v._M_insert_overflow(v._M_start + 2, MakeElem(6), 3, false);
-        static const int e[] = { 0, 1, 6, 6, 6 };
-        ok &= check(v, e, 5);
-        ok &= v._M_end_of_storage - v._M_start == 5;
-        v.clear();
-    }
-    {   // push_back style (atend = true) on an empty vector
-        TestVector<SMeshVolumeEntry> v;
-        v._M_insert_overflow(v._M_finish, MakeElem(3), 1, true);
-        static const int e[] = { 3 };
-        ok &= check(v, e, 1);
-        ok &= v._M_end_of_storage - v._M_start == 1;
-        v.clear();
-    }
-
-    if (!ok) { std::printf("00a72cc0_TEST FAIL\n"); return 1; }
+    NewHeap(); { Vec v = Fill(3, 3); T x = Make(9); char tag = 0; Row(&v, 0, v.first + 1, &x, &tag, 1, 1); CHECK(v.last - v.first == 2 && Is(v.first[0], 0) && Is(v.first[1], 9) && v.end - v.first == 6 && Live() == Blocks(v) + Owned(x)); }   // at_end: nothing behind the place is copied
+    NewHeap(); { Vec v = { 0, 0, 0 }; T x = Make(9); char tag = 0; Row(&v, 0, 0, &x, &tag, 0, 1); CHECK(v.first == 0 && v.last == 0 && v.end == 0 && Live() == Owned(x)); }   // nothing to make: no block
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a72cc0_TEST PASS\n");
     return 0;
 }

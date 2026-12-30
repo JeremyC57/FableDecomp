@@ -1,164 +1,60 @@
-// Behaviour test for N3DPrimitive::CDeviceIndependent::AddTriangleList(const C3DMeshFileTrianglesChunk&) @ 0x00A90900:
-// a copy of the model (counted list, counted strip sub-chunk, growable arrays) and the same statement sequence.
+// Links the row's object: N3DPrimitive::CDeviceIndependent::AddTriangleList(chunk). A new triangle list (0x20 bytes) takes the chunk's triangles and, when the chunk holds a part "XTST", that part's strip indices; it becomes the last of the lists at
+// +0x10 (a full vector grows to twice its size) with that one user; the found part's count block is given up again. The chunk's three functions are bound here.
+// malloc and free of this program: every block is written down, a wrong free is counted
 #include <cstdio>
 #include <cstring>
 #include <cstdlib>
-template <class T> class CArray {
-public:
-    T* Start; T* Finish; T* End;
-    CArray() : Start(0), Finish(0), End(0) { }
-    ~CArray() { for (T* p = Start; p != Finish; ++p) p->~T(); std::free(Start); }
-    unsigned long size() const { return (unsigned long)(Finish - Start); }
-    void reserve_more(unsigned long need) {
-        unsigned long old = size(); if ((unsigned long)(End - Start) >= need) return;
-        unsigned long cap = need > old * 2 ? need : old * 2;
-        T* mem = (T*)std::malloc(cap * sizeof(T));
-        for (unsigned long i = 0; i < old; ++i) { new (mem + i) T(Start[i]); Start[i].~T(); }
-        std::free(Start); Start = mem; Finish = mem + old; End = mem + cap;
-    }
-    void resize(unsigned long n, const T& x) {
-        if (n < size()) { for (T* p = Start + n; p != Finish; ++p) p->~T(); Finish = Start + n; }
-        else { reserve_more(n); while (size() < n) { new (Finish) T(x); ++Finish; } }
-    }
-    void resize(unsigned long n) { resize(n, T()); }
-    void push_back(const T& x) { reserve_more(size() + 1); new (Finish) T(x); ++Finish; }
-    T& operator[](unsigned long i) { return Start[i]; }
-    const T& operator[](unsigned long i) const { return Start[i]; }
-private:
-    void* operator new(size_t, void* p);
-};
-inline void* operator new(size_t, void* p) { return p; }
-class C3DTriangle2 { public: unsigned short VertexIndex[3]; };
-static int g_deletedLists = 0, g_deletedStrips = 0;
-class CIVCountedPointeeBase {
-public:
-    CIVCountedPointeeBase() : IVRefCount(1) { }
-    virtual ~CIVCountedPointeeBase() { }
-    virtual void Delete() const { ++g_deletedLists; delete this; }
-    void AddRef() const { ++IVRefCount; }
-    long Release() const { return --IVRefCount; }
-    mutable unsigned long IVRefCount;
-};
-template <class T> class CIVCountedPointer {
-public:
-    CIVCountedPointer() : Object(0) { }
-    CIVCountedPointer(T* object) : Object(object) { }                 // adopts: no add-ref
-    CIVCountedPointer(const CIVCountedPointer& o) : Object(o.Object) { if (Object) Object->AddRef(); }
-    ~CIVCountedPointer() { if (Object) { if (Object->Release() == 0) Object->Delete(); Object = 0; } }
-    T* operator->() const { return static_cast<T*>(Object); }
-    CIVCountedPointeeBase* Object;
-};
-class CCPPointerInfo { public: unsigned long RefCount; void (*DeleteFunc)(void*); void* Data; };
-template <class T> class CCountedPointer {
-public:
-    T* Data; CCPPointerInfo* Info;
-    CCountedPointer() : Data(0), Info(0) { }
-    CCountedPointer(const CCountedPointer& o) : Data(o.Data), Info(o.Info) { if (Info) ++Info->RefCount; }
-    ~CCountedPointer() { ReleaseData(); }
-    void ReleaseData() { if (Info) { --Info->RefCount; if (Info->RefCount == 0) { Info->DeleteFunc(Info->Data); delete Info; } } Info = 0; Data = 0; }
-    void ShareData(T* data, CCPPointerInfo* info) { if (Info != info) { ReleaseData(); Data = data; Info = info; if (info) ++info->RefCount; } }
-    template <class U> void SetStaticCast(const CCountedPointer<U>& o) { ShareData(static_cast<T*>(o.Data), o.Info); }
-    T* Get() const { return Data; }
-    T* operator->() const { return Data; }
-};
-class CChunkedFileChunk { public: const char* Type; CChunkedFileChunk(const char* t) : Type(t) { } virtual ~CChunkedFileChunk() { } };
-class C3DMeshFileXTriangleStripChunk : public CChunkedFileChunk {
-public:
-    C3DMeshFileXTriangleStripChunk() : CChunkedFileChunk("XTST") { }
-    static const char* GetStaticChunkType() { return "XTST"; }
-    unsigned long GetCount() const { return StripVertices.size(); }
-    unsigned long GetStripVertex(unsigned long i) const { return StripVertices[i]; }
-    CArray<unsigned short> StripVertices;
-};
-static void DeleteStrip(void* p) { ++g_deletedStrips; delete (C3DMeshFileXTriangleStripChunk*)p; }
-class C3DMeshFileTrianglesChunk {
-public:
-    CCountedPointer<CChunkedFileChunk> Sub;      // the one sub-chunk of this model (may be empty)
-    CArray<C3DTriangle2> TriangleList;
-    const C3DTriangle2* GetList() const { return TriangleList.Start; }
-    unsigned long GetCount() const { return TriangleList.size(); }
-    const CCountedPointer<CChunkedFileChunk> FindFirstSubChunkOfType(const char* type) const {
-        if (Sub.Data && std::strcmp(Sub.Data->Type, type) == 0) return Sub;
-        return CCountedPointer<CChunkedFileChunk>();
-    }
-};
-class CTriangleList : public CIVCountedPointeeBase {
-public:
-    void ResizeTriangleList(unsigned long n) { Triangles.resize(n); }
-    void SetTriangle(unsigned long i, const C3DTriangle2& t) { Triangles[i] = t; }
-    void ResizeStrip(unsigned long n) { StripIndices.resize(n); }
-    void SetStripIndex(unsigned long i, unsigned short v) { StripIndices[i] = v; }
-    CArray<C3DTriangle2> Triangles;
-    CArray<unsigned short> StripIndices;
-};
-class CDeviceIndependent {
-public:
-    void AddTriangleList(const CIVCountedPointer<CTriangleList>& triangle_list) { TriangleLists.push_back(triangle_list); }
-    void AddTriangleList(const C3DMeshFileTrianglesChunk& chunk)
-    {
-        CIVCountedPointer<CTriangleList> triangle_list(new CTriangleList);
-        const C3DTriangle2* triangles = chunk.GetList();
-        unsigned long count = chunk.GetCount();
-        triangle_list->ResizeTriangleList(count);
-        for (unsigned long i = 0; i < count; ++i)
-            triangle_list->SetTriangle(i, triangles[i]);
-        CCountedPointer<C3DMeshFileXTriangleStripChunk> strip;
-        strip.SetStaticCast(chunk.FindFirstSubChunkOfType(C3DMeshFileXTriangleStripChunk::GetStaticChunkType()));
-        if (strip.Get()) {
-            unsigned long strip_count = strip->GetCount();
-            triangle_list->ResizeStrip(strip_count);
-            for (unsigned long j = 0; j < strip_count; ++j)
-                triangle_list->SetStripIndex(j, (unsigned short)strip->GetStripVertex(j));
-        }
-        AddTriangleList(triangle_list);
-    }
-    CArray<CIVCountedPointer<CTriangleList> > TriangleLists;
-};
-static int Fail(int code) { std::printf("00a90900_TEST FAIL (%d)\n", code); return 1; }
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_first[65536]; static size_t g_used = 0, g_first_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_first + g_first_used; g_first_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+struct Triangle { unsigned short V[3]; }; struct Shorts { unsigned short *first, *last, *end; }; struct Triangles { Triangle *first, *last, *end; };
+struct List { const void* Table; long Refs; Triangles Faces; Shorts Strip; }; struct Device { unsigned char A[0x10]; List **first, **last, **end; unsigned long After; };
+struct Count { long Refs; void (__fastcall* Gone)(void*); void* Object; }; struct Pointer { void* Object; Count* Info; }; struct Strip { unsigned char A[0x10]; unsigned short *first, *last; };
+extern "C" void* const OwnTable[]; void* __cdecl operator new(size_t size) { return malloc(size); } void __cdecl operator delete(void* p) { free(p); }
+static Triangle g_triangles[8]; static unsigned long g_n = 0; static char g_chunk; static int g_found = 0, g_gone = 0; static Pointer g_part; static void __fastcall Gone(void* object) { ++g_gone; CHECK(object == g_part.Object); }
+extern "C" const Triangle* __fastcall GetList(const void* self, int) { CHECK(self == &g_chunk); return g_triangles; }
+extern "C" unsigned long __fastcall GetCount(const void* self, int) { CHECK(self == &g_chunk); return g_n; }
+extern "C" Pointer* __fastcall FindPart(const void* self, int, Pointer* result, const char* type) { ++g_found; CHECK(self == &g_chunk && std::strcmp(type, "XTST") == 0); *result = g_part; if (g_part.Info) ++g_part.Info->Refs; return result; }
+extern "C" void __fastcall Row(Device* self, int, const void* chunk);
+#pragma comment(linker, "/alternatename:@Row@12=?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z")
+#pragma comment(linker, "/alternatename:_OwnTable=??_7CTriangleList@N3DPrimitive@@6B@")
+#pragma comment(linker, "/alternatename:?GetList@C3DMeshFileTrianglesChunk@@QBEPBVC3DTriangle2@@XZ=@GetList@8")
+#pragma comment(linker, "/alternatename:?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ=@GetCount@8")
+#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=@FindPart@16")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_Never")
+#pragma comment(linker, "/alternatename:??_GCIVCountedPointeeBase@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??1CTriangleList@N3DPrimitive@@UAE@XZ=_Never")
 int main()
 {
-    {
-        CDeviceIndependent device;
-        // chunk A: four triangles and a five-vertex strip sub-chunk
-        C3DMeshFileTrianglesChunk a;
-        for (unsigned short t = 0; t < 4; ++t) { C3DTriangle2 tri; tri.VertexIndex[0] = t; tri.VertexIndex[1] = (unsigned short)(t + 100); tri.VertexIndex[2] = (unsigned short)(t * 7 + 3); a.TriangleList.push_back(tri); }
-        C3DMeshFileXTriangleStripChunk* stripChunk = new C3DMeshFileXTriangleStripChunk;
-        for (unsigned short v = 0; v < 5; ++v) stripChunk->StripVertices.push_back((unsigned short)(v * 11 + 1));
-        CCPPointerInfo* info = new CCPPointerInfo; info->RefCount = 1; info->DeleteFunc = DeleteStrip; info->Data = stripChunk;
-        a.Sub.Data = stripChunk; a.Sub.Info = info;
-        // chunk B: two triangles, no sub-chunk
-        C3DMeshFileTrianglesChunk b;
-        for (unsigned short t = 0; t < 2; ++t) { C3DTriangle2 tri; tri.VertexIndex[0] = (unsigned short)(t + 50); tri.VertexIndex[1] = 9; tri.VertexIndex[2] = (unsigned short)(60 - t); b.TriangleList.push_back(tri); }
-        // chunk C: empty, sub-chunk of another type
-        C3DMeshFileTrianglesChunk c;
-        CChunkedFileChunk other("XBSP");
-        CCPPointerInfo otherInfo; otherInfo.RefCount = 5; otherInfo.DeleteFunc = 0; otherInfo.Data = &other;
-        c.Sub.Data = &other; c.Sub.Info = &otherInfo;
-
-        device.AddTriangleList(a);
-        device.AddTriangleList(b);
-        device.AddTriangleList(c);
-        if (device.TriangleLists.size() != 3) return Fail(1);
-        CTriangleList* la = device.TriangleLists[0].operator->();
-        CTriangleList* lb = device.TriangleLists[1].operator->();
-        CTriangleList* lc = device.TriangleLists[2].operator->();
-        // each list is owned by the array alone once the local pointer is gone
-        if (la->IVRefCount != 1 || lb->IVRefCount != 1 || lc->IVRefCount != 1) return Fail(2);
-        if (la->Triangles.size() != 4 || lb->Triangles.size() != 2 || lc->Triangles.size() != 0) return Fail(3);
-        for (unsigned long i = 0; i < 4; ++i)
-            if (std::memcmp(&la->Triangles[i], &a.TriangleList[i], sizeof(C3DTriangle2)) != 0) return Fail(4);
-        for (unsigned long i = 0; i < 2; ++i)
-            if (std::memcmp(&lb->Triangles[i], &b.TriangleList[i], sizeof(C3DTriangle2)) != 0) return Fail(5);
-        if (la->StripIndices.size() != 5) return Fail(6);
-        for (unsigned long j = 0; j < 5; ++j)
-            if (la->StripIndices[j] != (unsigned short)(j * 11 + 1)) return Fail(7);
-        if (lb->StripIndices.size() != 0 || lc->StripIndices.size() != 0) return Fail(8);
-        // the strip sub-chunk's count is back where it was, nothing deleted yet
-        if (info->RefCount != 1 || otherInfo.RefCount != 5 || g_deletedStrips != 0 || g_deletedLists != 0) return Fail(9);
-        c.Sub.Data = 0; c.Sub.Info = 0;      // the stack-owned count block is not released by the model
+    int have, room, part, users, i, k; unsigned long n; static unsigned short strip[9]; for (i = 0; i < 9; ++i) strip[i] = (unsigned short)(0xF000 + i); for (i = 0; i < 8; ++i) for (k = 0; k < 3; ++k) g_triangles[i].V[k] = (unsigned short)(i * 100 + k);
+    for (have = 0; have < 4; ++have) for (room = 0; room < 2; ++room) for (n = 0; n < 7; n += 1 + n / 3) for (part = -1; part < 9; part += 1 + part / 2) for (users = 0; users < 2; ++users) {      // part -1: no strip in the chunk; users 0: the chunk's pointer is the only user
+        NewHeap(); Device d; std::memset(&d, 0x5A, sizeof(d)); List old[4]; Strip s; s.first = strip; s.last = strip + (part < 0 ? 0 : part); g_n = n; g_found = g_gone = 0; g_part.Object = part < 0 ? 0 : &s; g_part.Info = 0; Count* c = 0;
+        if (part >= 0) { c = (Count*)malloc(12); c->Refs = users; c->Gone = Gone; c->Object = &s; g_part.Info = c; } d.first = have + room ? (List**)malloc((have + room) * 4) : 0; d.last = d.first + have; d.end = d.last + room; for (i = 0; i < have; ++i) { d.first[i] = &old[i]; old[i].Refs = 5; } Device was = d;
+        Row(&d, 0, &g_chunk); CHECK(d.last - d.first == have + 1 && g_found == 1); for (i = 0; i < have; ++i) CHECK(d.first[i] == &old[i] && old[i].Refs == 5); if (room) CHECK(d.first == was.first && d.end == was.end); else CHECK(d.end - d.first == (have ? 2 * have : 1) && SizeOf(was.first) == 0);
+        List* l = d.first[have]; CHECK(SizeOf(l) == 0x20 && l->Table == OwnTable && l->Refs == 1 && l->Faces.last - l->Faces.first == (int)n && l->Strip.last - l->Strip.first == (part < 0 ? 0 : part)); CHECK(n == 0 || std::memcmp(l->Faces.first, g_triangles, n * 6) == 0); CHECK(part <= 0 || std::memcmp(l->Strip.first, strip, part * 2) == 0);
+        CHECK(l->Faces.end >= l->Faces.last && l->Strip.end >= l->Strip.last); if (n == 0) CHECK(l->Faces.first == 0 && l->Faces.end == 0); if (part <= 0) CHECK(l->Strip.first == 0 && l->Strip.end == 0);
+        if (part >= 0) { CHECK(users ? c->Refs == 1 && g_gone == 0 : g_gone == 1 && SizeOf(c) == 0); } CHECK(g_wrong == 0 && Live() == 2 + (l->Faces.first != 0) + (l->Strip.first != 0) + (part >= 0 && users)); for (i = 0; i < 0x10; ++i) CHECK(d.A[i] == 0x5A); CHECK(d.After == 0x5A5A5A5A);
     }
-    // the device's array released the three lists; chunk A released its strip
-    if (g_deletedLists != 3 || g_deletedStrips != 1) return Fail(10);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a90900_TEST PASS\n");
     return 0;
 }

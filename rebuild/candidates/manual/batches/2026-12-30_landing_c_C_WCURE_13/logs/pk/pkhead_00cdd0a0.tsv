@@ -1,0 +1,3 @@
+# leaf ?Resize@?$CPersistContext_TransferableVector@_N@@EAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NEQ	NEQ	00467686	a,b,c	pickany	57	53	y	y	?resize@?$vector@_NV?$allocator@_N@std@@@std@@QAEXIAB_N@Z

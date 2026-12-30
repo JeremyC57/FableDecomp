@@ -1,0 +1,6 @@
+??$_Construct@VCBufferChunk@CFileInstaller@@V12@@std@@YIXPAVCBufferChunk@CFileInstaller@@ABV12@@Z
+??$__copy_backward@PAVCBufferChunk@CFileInstaller@@PAV12@H@std@@YIPAVCBufferChunk@CFileInstaller@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__uninitialized_fill_n@PAVCBufferChunk@CFileInstaller@@IV12@@std@@YIPAVCBufferChunk@CFileInstaller@@PAV12@IABV12@ABU__false_type@0@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ

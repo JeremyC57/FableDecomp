@@ -34,6 +34,10 @@
 #define FABLE_RETAIL_CBANKFILE_CRUNTIMEDATA_CTOR
 #define FABLE_RETAIL_CBANKFILE_ALLOCATEBUFFERS
 #include "engine/CBankFile.h"
+namespace std {
+typedef pair<const CCharString,unsigned long> TNameIndex;
+template<> void _Rb_tree<CCharString,TNameIndex,_Select1st<TNameIndex>,less<CCharString>,allocator<TNameIndex> >::_M_erase(_Rb_tree_node<TNameIndex>*);   // 0x00579435, declared only
+}
 
 template<class T> FABLE_FORCEINLINE void CArray<T>::DeallocateMemory()
 {

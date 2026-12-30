@@ -1,0 +1,8 @@
+??$_Destroy@VC2DVector@@@std@@YIXPAVC2DVector@@@Z
+??$__destroy@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@VC2DVector@@@std@@YIXU?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@0@0PAVC2DVector@@@Z
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??8?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBE_NABU01@@Z
+??9?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@QBE_NABU01@@Z
+?buffer_size@?$_Deque_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@SIIXZ
+?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z

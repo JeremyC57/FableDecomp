@@ -1,0 +1,14 @@
+??$_Destroy@PAVCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@0@Z
+??$_Destroy@VCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@@Z
+??$__copy_ptrs@PAVCPhysicsMeshInfo@@PAV1@@std@@YAPAVCPhysicsMeshInfo@@PAV1@00ABU__false_type@0@@Z
+??$__destroy@PAVCPhysicsMeshInfo@@V1@@std@@YAXPAVCPhysicsMeshInfo@@00@Z
+??$__destroy_aux@PAVCPhysicsMeshInfo@@@std@@YAXPAVCPhysicsMeshInfo@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??4?$CIVCountedPointer@VCMeshData@CPhysicsMeshInfo@@@@QAEAAV0@ABV0@@Z
+??4CMeshDataBankEntry@@QAEAAV0@ABV0@@Z
+??4CPhysicsMeshInfo@@QAEAAV0@ABV0@@Z
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ

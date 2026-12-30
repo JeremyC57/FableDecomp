@@ -1,0 +1,7 @@
+00a9d2c0.obj ??_7C3DMeshFileLoader@@6B@ retail 0129e0d0 slots 1 OK notes 0
+  0 OK 00a9d2c0 ??_EC3DMeshFileLoader@@UAEPAXI@Z ??_G bytes EQ (30)
+00a9d2c0.obj ??_7C3DMeshFileRootChunk@@6B@ retail 0129e090 slots 11 OK notes 0
+  0 OK 00a9ce20 ??_EC3DMeshFileRootChunk@@UAEPAXI@Z ??_G bytes EQ (30)
+00a9d2c0.obj ??_7CMirroredTextureHighlightsChunk@@6B@ retail 0129e0e0 slots 11 OK notes 0
+  0 OK 00a9d360 ??_ECMirroredTextureHighlightsChunk@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

@@ -28,6 +28,10 @@ public:
     // Opt-in (kit NE3_BODY_1, test of row 0x00A5E650): the compiler-generated destructor, declared so that a caller calls the row's body instead of its own copy.
     virtual ~CVertexStreamFormat();                                      // 0x00A5E650
 #endif
+#ifdef FABLE_RETAIL_CVERTEXSTREAMFORMAT_CTOR_DECL
+    // Opt-in (row 0x00AB37F0): ??0CVertexStreamFormat@@QAE@XZ, declared so that the row gives its body.
+    CVertexStreamFormat();                                               // 0x00AB37F0
+#endif
     void AddDataElement(unsigned long reg, EVertexStreamDataType type);  // 0x00AB3810
     unsigned long GetElementCount() const { return DataElements.size(); }
     unsigned long GetElementRegister(unsigned long index) const { return DataElements[index].Register; }

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	2c46922e3deec07d62aff0eab03c1a569f3ed4b4	2c46922e3deec07d62aff0eab03c1a569f3ed4b4	same
+relocs	2	2	same
+  reloc	+1a	type 20	??$__copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  reloc	+33	type 20	??1CUniqueVertex@QuadricOptimiserInternals@@QAE@XZ
+IDENTICAL

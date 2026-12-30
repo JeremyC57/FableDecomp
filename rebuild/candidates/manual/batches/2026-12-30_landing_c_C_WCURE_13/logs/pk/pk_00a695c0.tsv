@@ -1,0 +1,10 @@
+# leaf ??0CVolumeTexture@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DExtentsI@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DExtentsI@@QAE@JJJ@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCVolumeTexture@@@@QBEPAVCVolumeTexture@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCVolumeTexture@@@@QAEXXZ
+EQ	EQ	00a6acb0	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VCVolumeTexture@@@@SIXPAX@Z
+EQ	EQ	00a69590	b,c	pickany	43	43	n	y	??_GCVolumeTexture@@UAEPAXI@Z
+EQ	EQ	00a6ae60	a2,b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VCVolumeTexture@@@@QAEXPAVCVolumeTexture@@@Z
+EQ	EQ	00a699d0	b,c	strong	169	169	n	n	?CreateVolumeTexture@CManagedTextureData@@QAE_NKKKJABVCPixelFormat@@@Z

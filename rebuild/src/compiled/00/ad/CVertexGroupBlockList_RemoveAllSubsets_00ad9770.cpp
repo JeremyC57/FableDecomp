@@ -11,21 +11,31 @@
 //   defined first), so the block array's start is not re-read inside the inner loop (ebp walks it); operator= and _M_insert_overflow
 //   are STLport header bodies the TU sees (called out of line), so the local array never escapes: its finish pointer lives in ebp
 //   across the element copies and its start / finish survive the assignment into the destructor (0x00AD9855 / 0x00AD986A).
-//   The inner loop's bound is a local copy of the count; the subset flag folds into the two exits.
-#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+//   FableWin.exe 0x034F9740 (debug code of this function) has `xor eax, eax ; je ; jmp` in front of both loops: the unit was compiled with
+//   `#define for if (0) { } else for`, the VC6 scope of the loop variable. With a bare `for` VC7.1 expands the vector<unsigned long> copy
+//   constructor in push_back (362 bytes), which retail calls (0x00535470). Both loops test Blocks.size() there, as here.
+#define FABLE_RETAIL_STLP_ULONG_LONG_MFIND_SIZE_PASS28   // size body as in Fable.exe: _M_find 0x005D83B3
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_CHUNK_READER_PASS29   // __uninitialized_fill_n is __fastcall
 #define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
 #define FABLE_RETAIL_STLP_MAP_COPY_OUTOFLINE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY   // NF270 (q12744, NF268 form): mirrors 0x00ADCE10 / 0x00ADC310 (NF178b opt-in: ~_Rb_tree declared only)
-#define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
+#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_PASS30
+#define FABLE_RETAIL_CVERTEXGROUPBLOCKOPTIMISER_COUNTREMAININGGROUPS
+#define FABLE_RETAIL_CVERTEXGROUPBLOCKLIST_SUBSETS
 #include "engine/CArray.h"
 #include "stlport/fable_map.h"
+namespace std { template<> vector<unsigned long>& vector<unsigned long>::operator=(const vector<unsigned long>&); }   // 0x0045BC09, size code of another unit
 #include "engine/CVertexGroupBlock.h"
-// The landed 0x00AD8CA0 body (same retail source file, defined before this function): visible to the compiler but out of line, so
+#include "engine/CVertexGroupBlockOptimiser.h"
+#if defined(_MSC_VER) && _MSC_VER < 1400
+#define for if (0) { } else for
+#endif
+// The landed 0x00AD8CA0 body (same retail source file, defined before this function): visible to the compiler, which keeps the call, so
 // it knows the call does not write the block array.
-#pragma auto_inline(off)
 bool CVertexGroupBlock::IsProperSubsetOf(const CVertexGroupBlock& other) const
 {
     unsigned long count = GetGroupCount();
@@ -38,24 +48,13 @@ bool CVertexGroupBlock::IsProperSubsetOf(const CVertexGroupBlock& other) const
     }
     return false;
 }
-#pragma auto_inline(on)
-// No shared header: FableWin.pdb / Ego_r.pdb CVertexGroupBlockList (AddBlock, Clear, GetBlock, GetBlockCount, HasBlock, RemoveAllSubsets),
-// one CArray<CVertexGroupBlock> (the landed HasBlock 0x00AD8D10 / push_back 0x00AD9720 rows).
-class CVertexGroupBlockList {
-public:
-    unsigned long GetBlockCount() const { return Blocks.size(); }
-    void RemoveAllSubsets();
-private:
-    CArray<CVertexGroupBlock> Blocks;              // +0x00
-};
 void CVertexGroupBlockList::RemoveAllSubsets()
 {
     CArray<CVertexGroupBlock> new_blocks;
-    for (unsigned long i = 0; i < GetBlockCount(); ++i) {
+    for (unsigned long i = 0; i < Blocks.size(); ++i) {
         const CVertexGroupBlock& block = Blocks[i];
         bool is_subset = false;
-        unsigned long count = GetBlockCount();
-        for (unsigned long j = 0; j < count; ++j) {
+        for (unsigned long j = 0; j < Blocks.size(); ++j) {
             if (block.IsProperSubsetOf(Blocks[j])) {
                 is_subset = true;
                 break;

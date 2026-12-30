@@ -1,55 +1,28 @@
+// Links the row's object: the scalar deleting destructor of N3DPrimitive::CTriangleList. The destructor first (bound here), then operator delete when bit 0 of the flags is set; the object comes back.
 #include <cstdio>
-
-struct CTriangleList {
-    void* vftable;
-    int destroyed;
-};
-
-static int g_freed = 0;
-static CTriangleList* g_last_dtor = 0;
-
-void __fastcall CTriangleList_dtor(CTriangleList* list)
-{
-    g_last_dtor = list;
-    list->destroyed = 1;
-}
-
-void operator delete(void* p)
-{
-    g_freed = 1;
-    (void)p;
-}
-
-void* __fastcall CTriangleList_scalar_deleting_destructor(CTriangleList* list, int edx_unused, unsigned int flags)
-{
-    CTriangleList_dtor(list);
-    if (flags & 1)
-        operator delete(list);
-    return list;
-}
-
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static int g_ended = 0, g_deleted = 0; static void *g_what = 0; static char g_log[4]; static int g_logs = 0;
+extern "C" void __fastcall End(void* self, int) { ++g_ended; g_what = self; g_log[g_logs++] = 'E'; }
+void __cdecl operator delete(void* p) { ++g_deleted; CHECK(p == g_what); g_log[g_logs++] = 'D'; }
+extern "C" void* __fastcall Row(void* self, int, unsigned int flags);
+#pragma comment(linker, "/alternatename:@Row@12=??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z")
+#pragma comment(linker, "/alternatename:??1CTriangleList@N3DPrimitive@@UAE@XZ=@End@8")
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:?Delete@CIVCountedPointeeBase@@UBEXXZ=_Never")
+#pragma comment(linker, "/alternatename:??_GCIVCountedPointeeBase@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:?FindFirstSubChunkOfType@CChunkedFileSuperChunk@@QBE?BV?$CCountedPointer@VCChunkedFileChunk@@@@PBD@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetCount@C3DMeshFileTrianglesChunk@@QBEKXZ=_Never")
+#pragma comment(linker, "/alternatename:?GetList@C3DMeshFileTrianglesChunk@@QBEPBVC3DTriangle2@@XZ=_Never")
 int main()
 {
-    CTriangleList a;
-    a.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r = CTriangleList_scalar_deleting_destructor(&a, 0, 0);
-    if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
-        std::printf("FAIL no-free path\n");
-        return 1;
-    }
-
-    CTriangleList b;
-    b.destroyed = 0;
-    g_freed = 0;
-    g_last_dtor = 0;
-    void* r2 = CTriangleList_scalar_deleting_destructor(&b, 0, 1);
-    if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
-        std::printf("FAIL free path\n");
-        return 1;
-    }
-
+    static const unsigned int flags[6] = { 0, 1, 2, 3, 0x100, 0x101 }; int i; char object[8];
+    for (i = 0; i < 6; ++i) { g_ended = g_deleted = g_logs = 0; g_log[0] = g_log[1] = 0; CHECK(Row(object, 0, flags[i]) == object && g_ended == 1 && g_what == object && g_deleted == (int)(flags[i] & 1) && g_log[0] == 'E'); }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("CLandscapeBackgroundPatch_00a97830_TEST PASS\n");
     return 0;
 }

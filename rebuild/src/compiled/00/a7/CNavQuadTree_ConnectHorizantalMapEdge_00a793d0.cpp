@@ -1,6 +1,6 @@
 // CNavQuadTree::ConnectHorizantalMapEdge(float this_map_y, float adjacent_map_y, const CNavigatorManager& nav_manager) -- walk this map's horizontal edge on every navigation layer: where a free node of this map faces a free node of the neighbouring map, record a connector between them under the neighbour's map index; the walk steps by the smaller (both free) / larger (both blocked) node size, the blocked side's size, or half a unit where the neighbour has no node
 // Leaf: ?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
-// Flags: none
+// Flags: /Gr
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00A793D0, 678 bytes, `ret 0Ch`.
 // Identity: Ego_r.pdb / FableWin.pdb ?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z (private; "Horizantal" is the
 //   PDB spelling). Locals and scopes: Ego_d.pdb (debug length 1793): quad_tree_area; { nav_layer { current_x { neighbour_map_node

@@ -1,0 +1,7 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+?front@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEAAVC3DVector@@XZ
+??$__uninitialized_fill_n@PAVC3DVector@@IV1@@std@@YAPAVC3DVector@@PAV1@IABV1@ABU__false_type@0@@Z
+??$uninitialized_fill_n@PAVC3DVector@@IV1@@std@@YAPAVC3DVector@@PAV1@IABV1@@Z
+?ToC3DVector@C4DVector@@QBE?AVC3DVector@@XZ

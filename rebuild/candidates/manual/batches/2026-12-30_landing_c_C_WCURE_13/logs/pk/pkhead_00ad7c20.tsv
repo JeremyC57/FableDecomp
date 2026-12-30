@@ -1,0 +1,9 @@
+# leaf ?erase@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCUniqueVertex@QuadricOptimiserInternals@@PAV34@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NEQ	NEQ	00ad6ff0	a,b,c	pickany	71	91	y	y	??$__copy@PAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	00ad5c30	b,c	pickany	30	30	n	n	??_GCUniqueVertex@QuadricOptimiserInternals@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@VCUniqueVertex@QuadricOptimiserInternals@@@std@@YAPAVCUniqueVertex@QuadricOptimiserInternals@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__destroy_aux@PAVCUniqueVertex@QuadricOptimiserInternals@@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$_Destroy@VCUniqueVertex@QuadricOptimiserInternals@@@std@@YAXPAVCUniqueVertex@QuadricOptimiserInternals@@0@Z

@@ -405,7 +405,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00778280	00774d20	??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z	same	True
 00781280	00780d20	?Reset@?$CDefPointer@$$CBVCFlammableDef@@@@QAEXPBVCFlammableDef@@@Z	differs	False
 00786140	00785620	??$GetPBestThingInRoughArea@VCThingFilter_HasTC@@VCThingCompare_Nearest@@VCThing@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_HasTC@@ABVCThingCompare_Nearest@@PAPAVCThing@@@Z	not decided	True
-007874c0	007865e0	??_GCTCSkeletalMorph@@UAEPAXI@Z	differs	False
 007a3200	007a1870	??1?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@QAE@XZ	same	True
 007a31d0	007a0630	?Reset@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXPBVCSpecialAbilitiesLightningSpellDef@@@Z	differs	False
 007a3ca0	007a16f0	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@V?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind4@VCThingFilter_IsNot@@V1@VCThingFilter_IsTargetable@@VCThingFilter_In2DRange@@@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	not decided	True
@@ -491,7 +490,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a4a710	00a48f10	?_M_insert_overflow@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@IAEXPAVCLipSyncPhoneme@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a4b020	00a495f0	?_M_fill_insert@?$vector@VCLipSyncFrameData@@V?$allocator@VCLipSyncFrameData@@@std@@@std@@QAEXPAVCLipSyncFrameData@@IABV3@@Z	same	True
 00a5a910	00a593f0	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	same	False
-00a69590	00a67dd0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
 00a6af40	00a69ad0	?Reset@?$CIVCountedPointer@VCManagedTextureData@@@@QAEXPAVCManagedTextureData@@@Z	differs	False
 00a838f0	00a793d0	?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
 00a838f0	00a79680	?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@@2@@std@@IAEXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@2@ABU32@ABU__false_type@2@I_N@Z	same	True
@@ -517,9 +515,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a98760	00a931f0	??_GCVertexShaderInputStatic@N3DPrimitive@@UAEPAXI@Z	same	False
 00a96a90	00a91640	?erase@?$vector@VC3DVertex2@@V?$allocator@VC3DVertex2@@@std@@@std@@QAEPAVC3DVertex2@@PAV3@0@Z	differs	True
 00a97ab0	00a91640	?_M_insert_overflow@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VC3DClothPrimitive@@@@ABV3@ABU__false_type@2@I_N@Z	same	True
-00aa8d10	00a9d2c0	??_GCChunkedFileLoader@@UAEPAXI@Z	same	False
+00aa8d10	00a9bbe0	??_GCChunkedFileLoader@@UAEPAXI@Z	same	False
 00ab4640	00ab3b40	?push_back@?$vector@VCStreamInfo@CVertexShaderInput@@V?$allocator@VCStreamInfo@CVertexShaderInput@@@std@@@std@@QAEXABVCStreamInfo@CVertexShaderInput@@@Z	same	False
-00abfaa0	00abf7b0	??_GC3DMeshMaterial@@UAEPAXI@Z	differs	False
 00ad4a00	00acd0e0	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	same	True
 00ad3440	00ac8720	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKM@2@0@Z	differs	True
 00ad1850	00ac8720	??F?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@XZ	same	True
@@ -7801,8 +7798,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 00a5e670	00ab4540	??_GCVertexStreamFormat@@UAEPAXI@Z	same	False
 00a5e670	00ab4640	??_GCVertexStreamFormat@@UAEPAXI@Z	same	False
 00a5e830	00a5e9c0	??$__copy@PBVCStreamInfo@CVertexShaderInput@@PAV12@H@std@@YIPAVCStreamInfo@CVertexShaderInput@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	not decided	True
-00a69590	00a695c0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
-00a69590	00a699d0	??_GCVolumeTexture@@UAEPAXI@Z	differs	False
 00a71550	00a90900	?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a71550	00ae3c30	?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z	same	True
 00a71550	00f3e120	?_M_insert_overflow@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEXPAVC3DTriangle2@@ABV3@ABU__false_type@2@I_N@Z	same	True
@@ -8457,7 +8452,6 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 005cc6c0	0057f78f	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	not decided	False
 006255b0	00621a20	??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	not decided	True
 006622a0	006621c0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	not decided	False
-007865e0	007874c0	??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z	not decided	False
 007a43a0	007a50f0	??0CTCWillEnflame@@QAE@AAVCThing@@@Z	not decided	False
 007e0b50	007e0db0	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	not decided	False
 007ea290	006aabe0	?IsZTargetable@CTCTargeted@@QBE_NXZ	not decided	False
@@ -8466,10 +8460,8 @@ row_object	must_stand_before	function	behaviour_of_the_copy	name_used
 009c6de0	009c53a0	??1CActiveFile@CFileInstaller@@QAE@XZ	not decided	False
 009de6f0	009d9c80	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
 009de6f0	009da9f0	??4CQuickDrawTriInfo@@QAEAAV0@ABV0@@Z	not decided	True
-00a695c0	00a69590	??0CVolumeTexture@@QAE@XZ	not decided	False
 00ab3b10	00a98760	??0CVertexShaderInput@@QAE@XZ	not decided	False
 00ab3b10	00a987b0	??0CVertexShaderInput@@QAE@XZ	not decided	False
-00abf7b0	00abfaa0	??0C3DMeshMaterial@@QAE@XZ	not decided	False
 00af6550	00af6b90	??0CComponentInstance@NParticleEngine@@QAE@XZ	not decided	False
 00b443b0	00b429e0	??1CEngineStaticMapFileBlockManager@@QAE@XZ	not decided	False
 00b49810	00b46280	?CalcShortestDistanceToPointSquared@C3DBoundingBox@@QBEMABVC3DVector@@@Z	not decided	False

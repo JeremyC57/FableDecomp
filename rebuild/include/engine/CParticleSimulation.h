@@ -64,6 +64,13 @@ protected:
     static void __fastcall ReadVectorArray(C4DVector* vectors, unsigned long count, CDataInputStream& in, float w);
 public:
 #endif
+#ifdef FABLE_RETAIL_CPARTICLESIMULATION_WRITEVECTORARRAY
+    // Opt-in (row 0x00AE18C0): Ego_r.pdb / FableWin.pdb ?WriteVectorArray@CParticleSimulation@@KIXPBVC4DVector@@KAAVCDataOutputStream@@@Z
+    // (protected static). Declaration only.
+protected:
+    static void FABLE_FASTCALL WriteVectorArray(const C4DVector* vectors, unsigned long count, class CDataOutputStream& out);   // 0x00AE18C0
+public:
+#endif
 #ifdef FABLE_RETAIL_CPARTICLESIMULATION_MUTABLE_RENDERDATA
     // Overlay opt-in (wfA4, row 0x00BB2540): the renderer's cache, created / released through a const CParticleSimulation&
     // (CEngineClothRenderer::RenderPolygons calls Reset 0x00BB64A0 and the inline ReleaseData on it). No layout change.

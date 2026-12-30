@@ -1,0 +1,81 @@
+addr       parity           behav  name
+009c0880   RELOCATION_MATCH PASS   CDisplayManager
+009e8c10   RELOCATION_MATCH PASS   TransferIn
+00a4efc0   RELOCATION_MATCH PASS   InitialiseFromFileData
+00a793d0   RELOCATION_MATCH PASS   ConnectHorizantalMapEdge
+00a7af60   WARN RELOC_NAME: ??$__destroy_aux@PAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@@std@@YIXPAV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@0@0ABU__false_type@0@@Z -> 00a827d0 labelled 'std::__destroy_aux<class_std::list<class_C2DLineF,_class_std::allocator<class_C2DLineF>>_*>'
+00a7af60   RELOCATION_MATCH PASS   LoadFromFile
+00a9d2c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ad28e0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@QAEAAU01@XZ -> 00ad07f0 labelled 'CRetailTreeIterator::Increment'
+00ad28e0   RELOCATION_MATCH PASS   insert_unique
+00ad7c20   RELOCATION_MATCH PASS   erase
+00b891b0   RELOCATION_MATCH PASS   CEngineScreenEffectOutlineGlow
+00c5ff50   RELOCATION_MATCH PASS   CEAXBufferList
+01216410   RELOCATION_MATCH PASS   Unwind@01216410
+00c60a00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 12
+  009c0880 RELOCATION_MATCH CDisplayManager::??0CDisplayManager@@QAE@AAVCSystemManager@@@Z
+  009e8c10 RELOCATION_MATCH CPersistTraits<CRGBColour>::?TransferIn@?$CPersistTraits@VCRGBColour@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCRGBColour@@@Z
+  00a4efc0 RELOCATION_MATCH C3DAnimationSequenceData::?InitialiseFromFileData@C3DAnimationSequenceData@@QAE_NABVC3DAnimFileSequenceChunk@@AAVCSimpleMemoryPool@@@Z
+  00a793d0 RELOCATION_MATCH CNavQuadTree::?ConnectHorizantalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
+  00a7af60 RELOCATION_MATCH CNavQuadTree::?LoadFromFile@CNavQuadTree@@QAE_NAAVCAFile@@JABVC2DBoxI@@AAVCASuspendableProcess@@@Z
+  00a9d2c0 RELOCATION_MATCH C3DMeshFileLoader::??_GC3DMeshFileLoader@@UAEPAXI@Z
+  00ad28e0 RELOCATION_MATCH std::_Rb_tree::?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@2@U32@ABK@Z
+  00ad7c20 RELOCATION_MATCH std::vector::?erase@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEPAVCUniqueVertex@QuadricOptimiserInternals@@PAV34@0@Z
+  00b891b0 RELOCATION_MATCH CEngineScreenEffectOutlineGlow::??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z
+  00c5ff50 RELOCATION_MATCH CEAXBufferList::??0CEAXBufferList@@QAE@XZ
+  01216410 RELOCATION_MATCH _global::??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+  00c60a00 RELOCATION_MATCH CEAXBufferList::??_GCEAXBufferList@@UAEPAXI@Z
+addr       parity           behav  name
+009c30b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+009f7890   RELOCATION_MATCH PASS   CPendingQuery>
+00a593f0   RELOCATION_MATCH PASS   GetFirstIntersectionWithTriangle
+00a79680   RELOCATION_MATCH PASS   ConnectVerticalMapEdge
+00a90900   RELOCATION_MATCH PASS   AddTriangleList
+00ac8720   RELOCATION_MATCH PASS   InterpolateGroups
+00ad5030   RELOCATION_MATCH PASS   insert_unique
+00ad9770   RELOCATION_MATCH PASS   RemoveAllSubsets
+00b8b5b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c61610   RELOCATION_MATCH PASS   CEAXBuffer
+00a69590   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 11
+  009c30b0 RELOCATION_MATCH CDisplayManager::??_GCDisplayManager@@UAEPAXI@Z
+  009f7890 RELOCATION_MATCH std::??$_Construct@UCPendingQuery@CVsyncCallbackTimer@@U12@@std@@YIXPAUCPendingQuery@CVsyncCallbackTimer@@ABU12@@Z
+  00a593f0 RELOCATION_MATCH NBBBMaths::CCylinder::?GetFirstIntersectionWithTriangle@CCylinder@NBBBMaths@@QBE_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@1@Z
+  00a79680 RELOCATION_MATCH CNavQuadTree::?ConnectVerticalMapEdge@CNavQuadTree@@AAEXMMABVCNavigatorManager@@@Z
+  00a90900 RELOCATION_MATCH N3DPrimitive::CDeviceIndependent::?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z
+  00ac8720 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?InterpolateGroups@COptimisedVertex@QuadricOptimiserInternals@@QAEXABV12@M@Z
+  00ad5030 RELOCATION_MATCH std::_Rb_tree<unsigned long,std::pair<const unsigned long,float>,std::_Select1st<std::pair<const unsigned long,float> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,float> > >::?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@U?$_Nonconst_traits@U?$pair@$$CBKM@std@@@2@@2@U32@ABU?$pair@$$CBKM@2@@Z
+  00ad9770 RELOCATION_MATCH CVertexGroupBlockList::?RemoveAllSubsets@CVertexGroupBlockList@@QAEXXZ
+  00b8b5b0 RELOCATION_MATCH CEngineScreenEffectOutlineGlow::??_GCEngineScreenEffectOutlineGlow@@UAEPAXI@Z
+  00c61610 RELOCATION_MATCH CEAXBuffer::??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z
+  00a69590 RELOCATION_MATCH CVolumeTexture::??_GCVolumeTexture@@UAEPAXI@Z
+addr       parity           behav  name
+009ceae0   RELOCATION_MATCH PASS   AllocateBuffers
+00a48f10   WARN RELOC_NAME: ?erase@?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAEPAVCLipSyncPhoneme@@PAV3@0@Z -> 00a4a320 labelled '_global::Vector_Move_Destructive'
+00a48f10   RELOCATION_MATCH PASS   GetFrameInterpolate
+00a699d0   RELOCATION_MATCH PASS   CreateVolumeTexture
+00a7a7f0   RELOCATION_MATCH PASS   ~CNavQuadTree
+00a97830   WARN STANDIN_LEAF ??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z (catalog N3DPrimitive::CTriangleList::`scalar_deleting_destructor'; names another function)
+00a97830   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00ac97d0   RELOCATION_MATCH PASS   RemapGroups
+00ad7120   RELOCATION_MATCH PASS   COptimisedVertex*,int>
+00ae3c30   RELOCATION_MATCH PASS   ReadFromFile
+00c4aeb0   RELOCATION_MATCH PASS   WaitForSlot
+01215d7a   RELOCATION_MATCH PASS   Unwind@01215d7a
+00a695c0   RELOCATION_MATCH PASS   CVolumeTexture
+
+WINS: 11
+  009ceae0 RELOCATION_MATCH CBankFile::?AllocateBuffers@CBankFile@@AAEXK@Z
+  00a48f10 RELOCATION_MATCH CLipSyncSampleData::?GetFrameInterpolate@CLipSyncSampleData@@QBEXAAVCLipSyncFrameData@@M@Z
+  00a699d0 RELOCATION_MATCH CManagedTextureData::?CreateVolumeTexture@CManagedTextureData@@QAE_NKKKJABVCPixelFormat@@@Z
+  00a7a7f0 RELOCATION_MATCH CNavQuadTree::??1CNavQuadTree@@UAE@XZ
+  00a97830 RELOCATION_MATCH N3DPrimitive::CTriangleList::??_GCTriangleList@N3DPrimitive@@UAEPAXI@Z
+  00ac97d0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?RemapGroups@COptimisedVertex@QuadricOptimiserInternals@@QAEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z
+  00ad7120 RELOCATION_MATCH std::??$__copy_backward@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00ae3c30 RELOCATION_MATCH CParticleProgram::?ReadFromFile@CParticleProgram@@QAE_NAAVCDataInputStream@@AAVCMovableResourceMemoryPool@@@Z
+  00c4aeb0 RELOCATION_MATCH PKCBufferedReader::?WaitForSlot@PKCBufferedReader@@QAE_NK@Z
+  01215d7a RELOCATION_MATCH _global::?WaitForSlot@PKCBufferedReader@@QAE_NK@Z
+  00a695c0 RELOCATION_MATCH CVolumeTexture::??0CVolumeTexture@@QAE@XZ

@@ -1,0 +1,3 @@
+00a695c0.obj ??_7CVolumeTexture@@6B@ retail 0129dc18 slots 1 OK notes 0
+  0 OK 00a69590 ??_ECVolumeTexture@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

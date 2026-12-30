@@ -8,17 +8,16 @@
 // Shape: retail's PC body holds no buffer release (the PDBs' private FreeBuffers leaves no code here): an empty user
 //   destructor stores the class vtable and tail-jumps to the base destructor. Layout as the landed constructor 0x0042DB40
 //   (Ego_r.pdb): vptr +0, InputBuffer +4, PlaybackBuffer +8, CurrentSize +0xC; size 0x10.
-#include "engine/CBaseClassNonCopyable.h"   // ??1CBaseClassNonCopyable@@MAE@XZ 0x0099A300
+#define FABLE_RETAIL_CXMVPLAYERBUFFERS_BASE
+#include "engine/CXMVPlayerBuffers.h"   // ??1CBaseClassNonCopyable@@MAE@XZ 0x0099A300
 
-class CXMVPlayerBuffers : public CBaseClassNonCopyable {
-public:
-    char* InputBuffer;                      // +0x04
-    char* PlaybackBuffer;                   // +0x08
-    unsigned long CurrentSize;              // +0x0C
-    CXMVPlayerBuffers();                    // 0x0042DB40
-    virtual ~CXMVPlayerBuffers();
-};
-
+// Inline-budget: auto_inline(off) -- the destructor; the deleting destructor in Fable.exe calls it (0x0042DB63: call 0x009BC8F0). Without it this unit's ??_G expands the empty body.
+#ifdef _MSC_VER
+#pragma auto_inline(off)
+#endif
 CXMVPlayerBuffers::~CXMVPlayerBuffers()
 {
 }
+#ifdef _MSC_VER
+#pragma auto_inline(on)
+#endif

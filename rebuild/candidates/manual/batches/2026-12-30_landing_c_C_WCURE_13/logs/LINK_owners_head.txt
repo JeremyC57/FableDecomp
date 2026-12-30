@@ -1,0 +1,12 @@
+rc=145 LNK2005/LNK1169 lines=11
+009c30b0.obj : error LNK2005: "public: __thiscall CDisplayManager::CDisplayManager(class CSystemManager &)" (??0CDisplayManager@@QAE@AAVCSystemManager@@@Z) already defined in 009c0880.obj
+00a695c0.obj : error LNK2005: "public: __thiscall CVolumeTexture::CVolumeTexture(void)" (??0CVolumeTexture@@QAE@XZ) already defined in 00a69590.obj
+00a97830.obj : error LNK2005: "private: void __thiscall N3DPrimitive::CDeviceIndependent::AddTriangleList(class C3DMeshFileTrianglesChunk const &)" (?AddTriangleList@CDeviceIndependent@N3DPrimitive@@AAEXABVC3DMeshFileTrianglesChunk@@@Z) already defined in 00a90900.obj
+00abfaa0.obj : error LNK2005: "public: __thiscall C3DMeshMaterial::C3DMeshMaterial(void)" (??0C3DMeshMaterial@@QAE@XZ) already defined in 00abf7b0.obj
+00b8b5b0.obj : error LNK2005: "public: __thiscall CEngineScreenEffectOutlineGlow::CEngineScreenEffectOutlineGlow(class CEngineInit const &)" (??0CEngineScreenEffectOutlineGlow@@QAE@ABVCEngineInit@@@Z) already defined in 00b891b0.obj
+00c60a00.obj : error LNK2005: "public: __thiscall CEAXBufferList::CEAXBufferList(void)" (??0CEAXBufferList@@QAE@XZ) already defined in 00c5ff50.obj
+01215d7a.obj : error LNK2005: "public: __thiscall CDebugBreak::CDebugBreak(void)" (??0CDebugBreak@@QAE@XZ) already defined in 00c4aeb0.obj
+01215d7a.obj : error LNK2005: "public: void __thiscall PKCBufferedReader::ReturnBuffer(bool *)" (?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z) already defined in 00c4aeb0.obj
+01215d7a.obj : error LNK2005: "public: bool __thiscall PKCBufferedReader::WaitForSlot(unsigned long)" (?WaitForSlot@PKCBufferedReader@@QAE_NK@Z) already defined in 00c4aeb0.obj
+01216410.obj : error LNK2005: "public: __thiscall CEAXBuffer::CEAXBuffer(class CEAXListener *,long,long,enum EAXVERSION,struct _CHANGES * *)" (??0CEAXBuffer@@QAE@PAVCEAXListener@@JJW4EAXVERSION@@PAPAU_CHANGES@@@Z) already defined in 00c61610.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_WCURE_13\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

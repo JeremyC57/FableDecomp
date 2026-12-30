@@ -49,6 +49,26 @@
 #include "engine/C3DAnimFileSequenceChunk.h"
 #include "engine/C3DAnimationSequenceData.h"
 
+// The range erase 0x00485B18 is size-built in retail and calls __copy_trivial 0x00405BA0.
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+namespace std {
+template<> inline unsigned char* __copy_ptrs<unsigned char*, unsigned char*>(unsigned char* first, unsigned char* last, unsigned char* result, const __true_type&)
+{
+    return (unsigned char*)__copy_trivial(first, last, result);
+}
+template<> inline unsigned char* vector<unsigned char>::erase(unsigned char* first, unsigned char* last)
+{
+    unsigned char* result = __copy_ptrs(last, this->_M_finish, first, _IsPODType());
+    _Destroy(result, this->_M_finish);
+    this->_M_finish = result;
+    return first;
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
 #define FABLE_RETAIL_STLP_ANIMATION_BYTE_VECTOR_OWNERS
 #include "stlport/fable_animation_byte_vector_owners.h"
 

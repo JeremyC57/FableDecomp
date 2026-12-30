@@ -1,0 +1,47 @@
+SAME	0x009B7930 new self (pickany) v 0x009AED70 (pickany): ?Insert@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEX [comdat_cmp IDENTICAL]
+SAME	0x009B7930 new self (pickany) v 0x009B00D0 (pickany): ?Insert@?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEX [comdat_cmp IDENTICAL]
+SAME	0x009B7AB0 new self (pickany) v 0x009AE390 (pickany): ?Insert@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXABK0@Z [comdat_cmp IDENTICAL]
+SAME	0x009B7AB0 new self (pickany) v 0x009AF7A0 (pickany): ?Insert@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXABK0@Z [comdat_cmp IDENTICAL]
+SAME	0x009B7AB0 new self (pickany) v 0x009CE050 (pickany): ?Insert@?$CVectorMap@KKV?$CKeyPairCompareLess@KK@@@@QAEXABK0@Z [comdat_cmp IDENTICAL]
+SAME	0x00A0EF90 new self (pickany) v 0x00A0F040 (pickany): ??$copy_backward@U?$_Deque_iterator@VC2DVector@@U?$_Nonconst_traits@VC2DVector@@@std@@@std@@U12@@std@@YI?AU?$_ [comdat_cmp IDENTICAL]
+SAME	0x00A13AF0 new self (pickany) v 0x00A12EE0 (pickany): ?Insert@?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCC [comdat_cmp IDENTICAL]
+SAME	0x00A69590 new self (pickany) v 0x00A67DD0 (pickany): ??_GCVolumeTexture@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A72CC0 new self (pickany) v 0x00A6D670 (pickany): ?_M_insert_overflow@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@st [comdat_cmp IDENTICAL]
+SAME	0x00A72CC0 new self (pickany) v 0x00A734D0 (pickany): ?_M_insert_overflow@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@st [comdat_cmp IDENTICAL]
+SAME	0x00A72CC0 new self (pickany) v 0x00A737B0 (pickany): ?_M_insert_overflow@?$vector@U?$pair@JVC3DMeshVolume@@@std@@V?$allocator@U?$pair@JVC3DMeshVolume@@@std@@@2@@st [comdat_cmp IDENTICAL]
+SAME	0x00A75010 new self (pickany) v 0x00A74360 (pickany): ?_M_insert_overflow@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXPAV?$C [comdat_cmp IDENTICAL]
+SAME	0x00A75010 new self (pickany) v 0x00A752A0 (pickany): ?_M_insert_overflow@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@IAEXPAV?$C [comdat_cmp IDENTICAL]
+SAME	0x00A750E0 new self (pickany) v 0x00A74360 (pickany): ?_M_fill_insert@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QAEXPAV?$CArra [comdat_cmp IDENTICAL]
+SAME	0x00A750E0 new self (pickany) v 0x00A752A0 (pickany): ?_M_fill_insert@?$vector@V?$CArray@VC2DLineF@@@@V?$allocator@V?$CArray@VC2DLineF@@@@@std@@@std@@QAEXPAV?$CArra [comdat_cmp IDENTICAL]
+SAME	0x00A84500 new self (pickany) v 0x00A793D0 (pickany): ?Insert@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNa [comdat_cmp IDENTICAL]
+SAME	0x00A84500 new self (pickany) v 0x00A79680 (pickany): ?Insert@?$CVectorMap@JV?$CCountedPointer@VCNavConnectorNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNa [comdat_cmp IDENTICAL]
+SAME	0x00A852B0 new self (pickany) v 0x00A7A8D0 (pickany): ?Insert@?$CVectorMap@_KV?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@V?$CKeyPairCompareLess@_KV?$list [comdat_cmp IDENTICAL]
+SAME	0x00AD5030 new self (pickany) v 0x00AC97D0 (pickany): ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U [comdat_cmp IDENTICAL]
+SAME	0x00AD5030 new self (pickany) v 0x00ACA5F0 (pickany): ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U [comdat_cmp IDENTICAL]
+SAME	0x00AD5030 new self (pickany) v 0x00ACDB80 (pickany): ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U [comdat_cmp IDENTICAL]
+SAME	0x00AD5030 new self (pickany) v 0x00AD6420 (pickany): ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$_Select1st@U?$pair@$$CBKM@std@@@2@U?$less@K@2@V?$allocator@U [comdat_cmp IDENTICAL]
+SAME	0x00AD7120 new self (pickany) v 0x00AD85D0 (pickany): ??$__copy_backward@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCOptimisedVertex@QuadricOp [comdat_cmp IDENTICAL]
+SAME	0x00AD7C20 new self (pickany) v 0x00ACDB80 (pickany): ?erase@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternal [comdat_cmp IDENTICAL]
+HEAD	00a593f0 (strong) v 0x00A58A60 (strong): ?IsPointInsideTriangleInThePlane@NBBBMaths@@YI_NABV?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@A
+HEAD	00a793d0 (pickany) v 0x00A75B30 (strong): ?GetSize@CANavQuadTreeNode@@QBEMXZ
+HEAD	00a79680 (pickany) v 0x00A75B30 (strong): ?GetSize@CANavQuadTreeNode@@QBEMXZ
+HEAD	00a7af60 (pickany) v 0x00826380 (strong): ??1CCachedFile@@UAE@XZ
+HEAD	00a7af60 (strong) v 0x00A762A0 (strong): ?GFProcessBreath@@YIXAAVCASuspendableProcess@@AAN@Z
+HEAD	00a9d2c0 (pickany) v 0x00A9BA40 (strong): ?RegisterHelpersSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileC [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00a9d2c0 (pickany) v 0x00A9B9B0 (strong): ?RegisterMaterialListSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunked [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00a9d2c0 (pickany) v 0x00A9B9E0 (strong): ?RegisterMaterialSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFile [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00a9d2c0 (pickany) v 0x00A9B8A0 (strong): ?RegisterPrimitiveSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFil [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00a9d2c0 (pickany) v 0x00A9B840 (strong): ?RegisterRootSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileChun [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00a9d2c0 (pickany) v 0x00A9B870 (strong): ?RegisterSubMeshSubChunkType@C3DMeshFileLoader@@QAE?AV?$CCountedPointer@VCChunkedFileChunk@@@@ABVCChunkedFileC [the landed parent unit 0x00A9BBE0 carries it]
+HEAD	00ad9770 (strong) v 0x00AD8CA0 (strong): ?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z
+HEAD	00ad9980 (strong) v 0x00AD8C30 (strong): ?IsSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z
+HEAD	00b891b0 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ
+HEAD	00b8b5b0 (pickany) v 0x009F9CD0 (strong): ??0CRenderTarget@@QAE@XZ
+HEAD	00c4aeb0 (strong) v 0x00C4AC70 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	00c4aeb0 (strong) v 0x01215D58 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	00c4aeb0 (strong) v 0x01215D60 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	00c4aeb0 (strong) v 0x01215D68 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	01215d7a (strong) v 0x00C4AC70 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	01215d7a (strong) v 0x01215D58 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	01215d7a (strong) v 0x01215D60 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z
+HEAD	01215d7a (strong) v 0x01215D68 (strong): ?ReturnBuffer@PKCBufferedReader@@QAEXPA_N@Z

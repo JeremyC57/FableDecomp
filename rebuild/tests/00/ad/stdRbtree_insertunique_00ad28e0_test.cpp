@@ -1,129 +1,53 @@
-// behaviour test for 0x00AD28E0 _Rb_tree<unsigned long, unsigned long, _Identity<unsigned long >, less<unsigned long >, allocator<unsigned long > >::insert_unique(iterator position, const value_type& v): a hint that brackets v inserts next to it (begin / end / interior), an equal key at the hint returns the hint without inserting, a hint that does not bracket v falls back on the unhinted insert, and the tree stays ordered
+// Links the row's object: std::_Rb_tree<unsigned long, unsigned long, _Identity, ..>::insert_unique(hint, value). Trees of 0 to 7 nodes in five shapes, every hint and every key around and on the present ones: the value goes in at the hint when the
+// hint's neighbours bracket it (a free link of the right node), a key that is there gives its node back, else the unhinted insert_unique (in the row's object too) finds the place. _M_insert is bound here and tells by its return address which of the two called it.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-
-typedef unsigned long Key;
-static char gBuf[128];
-#define KEY(n) ((Key)(n))
-struct NodeBase { bool color; NodeBase* parent; NodeBase* left; NodeBase* right; };
-struct Node : NodeBase { Key first; int second; };
-struct Iter {
-    NodeBase* node;
-    explicit Iter(NodeBase* n) : node(n) { }
-    Iter& operator++()
-    {
-        if (node->right != 0) { node = node->right; while (node->left != 0) node = node->left; }
-        else {
-            NodeBase* y = node->parent;
-            while (node == y->right) { node = y; y = y->parent; }
-            if (node->right != y) node = y;
-        }
-        return *this;
-    }
-    Iter& operator--()
-    {
-        if (node->color == false && node->parent->parent == node) node = node->right;
-        else if (node->left != 0) { NodeBase* y = node->left; while (y->right != 0) y = y->right; node = y; }
-        else { NodeBase* y = node->parent; while (node == y->left) { node = y; y = y->parent; } node = y; }
-        return *this;
-    }
-    bool operator==(const Iter& o) const { return node == o.node; }
-    bool operator!=(const Iter& o) const { return node != o.node; }
-};
-struct Tree {
-    NodeBase* header; unsigned int count;
-    static const Key& KeyOf(NodeBase* x) { return ((Node*)x)->first; }
-    Iter begin() { return Iter(header->left); }
-    Iter end() { return Iter(header); }
-    Iter Insert(NodeBase* x, NodeBase* y, Key k, int v, NodeBase* w)        // _M_insert (no rebalance: stays a search tree)
-    {
-        Node* z = (Node*)std::malloc(sizeof(Node)); z->first = k; z->second = v; z->color = true;
-        if (y == header || (w == 0 && (x != 0 || k < KeyOf(y)))) {
-            y->left = z;
-            if (y == header) { header->parent = z; header->right = z; }
-            else if (y == header->left) header->left = z;
-        } else {
-            y->right = z;
-            if (y == header->right) header->right = z;
-        }
-        z->parent = y; z->left = 0; z->right = 0;
-        ++count;
-        return Iter(z);
-    }
-    Iter InsertUnique(Key k, int v)                                        // unhinted insert_unique(v).first
-    {
-        NodeBase* y = header; NodeBase* x = header->parent; bool comp = true;
-        while (x != 0) { y = x; comp = k < KeyOf(x); x = comp ? x->left : x->right; }
-        Iter j(y);
-        if (comp) { if (j == begin()) return Insert(y, y, k, v, 0); --j; }
-        if (KeyOf(j.node) < k) return Insert(x, y, k, v, 0);
-        return j;
-    }
-    Iter InsertHint(Iter pos, Key k, int v)                               // the function under test (STLport 4.6 shape)
-    {
-        if (pos.node == header->left) {
-            if (count <= 0) return InsertUnique(k, v);
-            if (k < KeyOf(pos.node)) return Insert(pos.node, pos.node, k, v, 0);
-            if (!(KeyOf(pos.node) < k)) return pos;
-            Iter after = pos; ++after;
-            if (after.node == header) return Insert(0, pos.node, k, v, pos.node);
-            if (k < KeyOf(after.node)) {
-                if (pos.node->right == 0) return Insert(0, pos.node, k, v, pos.node);
-                return Insert(after.node, after.node, k, v, 0);
-            }
-            return InsertUnique(k, v);
-        }
-        if (pos.node == header) {
-            if (KeyOf(header->right) < k) return Insert(0, header->right, k, v, pos.node);
-            return InsertUnique(k, v);
-        }
-        Iter before = pos; --before;
-        bool compVPos = k < KeyOf(pos.node);
-        if (compVPos && KeyOf(before.node) < k) {
-            if (before.node->right == 0) return Insert(0, before.node, k, v, before.node);
-            return Insert(pos.node, pos.node, k, v, 0);
-        }
-        Iter after = pos; ++after;
-        bool compPosV = !compVPos;
-        if (!compVPos) compPosV = KeyOf(pos.node) < k;
-        if (!compVPos && compPosV && (after.node == header || k < KeyOf(after.node))) {
-            if (pos.node->right == 0) return Insert(0, pos.node, k, v, pos.node);
-            return Insert(after.node, after.node, k, v, 0);
-        }
-        if (compVPos == compPosV) return pos;
-        return InsertUnique(k, v);
-    }
-};
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Node { long Color; Node *Parent, *Left, *Right; unsigned long Key; long After; };     // the header's Parent is the root, Left the first node, Right the last
+struct Tree { Node* Header; unsigned long Count; };
+static Tree g_tree; static Node g_head, g_nodes[16]; static int g_n = 0, g_plain = 0, g_hinted = 0; static const unsigned long* g_value;
+static inline bool Less(const unsigned long& a, const unsigned long& b) { return a < b; }
+static unsigned long KeyOf(int rank) { return 0x80000000 + (rank - 6) * 0x1000; }        // on both sides of the sign bit
+static Node* Build(int lo, int hi, int shape, Node* parent)
+{
+    if (lo >= hi) return 0;
+    int mid = lo + (hi - lo - 1) * shape / 4; Node* n = &g_nodes[mid]; n->Color = 1; n->After = 0x7FFFFFFF; n->Parent = parent; n->Key = KeyOf(2 * mid + 1); n->Left = Build(lo, mid, shape, n); n->Right = Build(mid + 1, hi, shape, n); return n;
+}
+static void Fill(int n, int shape)
+{
+    g_n = n; g_head.Color = 0; g_head.Parent = Build(0, n, shape, &g_head); g_head.Left = n ? &g_nodes[0] : &g_head; g_head.Right = n ? &g_nodes[n - 1] : &g_head; g_tree.Header = &g_head; g_tree.Count = n;
+}
+static Node* Put(Node* at, bool left, const unsigned long* value)                             // the link must be free
+{
+    Node* n = &g_nodes[g_n++]; n->Color = 1; n->Parent = at; n->Left = n->Right = 0; n->Key = *value; ++g_tree.Count;
+    if (at == &g_head) { CHECK(g_head.Parent == 0); g_head.Parent = n; } else if (left) { CHECK(at->Left == 0); at->Left = n; } else { CHECK(at->Right == 0); at->Right = n; } return n;
+}
+extern "C" void* _ReturnAddress(void);
+#pragma intrinsic(_ReturnAddress)
+extern "C" Node** __fastcall Row(Tree* self, int, Node** result, Node* hint, const unsigned long* value);
+extern "C" Node** __fastcall Insert(Tree* self, int, Node** result, Node* x, Node* y, const unsigned long* value, Node* w)
+{
+    unsigned long from = (unsigned long)_ReturnAddress() - (unsigned long)&Row; if (from < 518) ++g_hinted; else ++g_plain;       // the row has 518 bytes
+    CHECK(self == &g_tree && value == g_value && (w == 0 || w == y || w == &g_head) && (x == 0 || x == y)); *result = Put(y, y == &g_head || (w == 0 && (x != 0 || Less(*value, y->Key))), value); return result;
+}
+#pragma comment(linker, "/alternatename:@Row@20=?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@2@U32@ABK@Z")
+#pragma comment(linker, "/alternatename:?_M_insert@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAE?AU?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@2@PAU_Rb_tree_node_base@2@0ABK0@Z=@Insert@28")
+static int g_last, g_seen; static void Walk(const Node* n) { if (!n) return; Walk(n->Left); int r = 0; while (r < 20 && (Less(KeyOf(r), n->Key) || Less(n->Key, KeyOf(r)))) ++r; CHECK(r > g_last); g_last = r; ++g_seen; Walk(n->Right); }
 int main()
 {
-    int fail = 0;
-    Tree t;
-    NodeBase* h = (NodeBase*)std::malloc(sizeof(Node));
-    h->color = false; h->parent = 0; h->left = h; h->right = h;
-    t.header = h; t.count = 0;
-    Iter r = t.InsertHint(t.begin(), KEY(50), 5);                 // empty tree: falls back
-    if (Tree::KeyOf(r.node) != KEY(50) || t.count != 1) fail |= 1;
-    r = t.InsertHint(t.begin(), KEY(10), 1);                      // begin hint, smaller key
-    if (Tree::KeyOf(r.node) != KEY(10) || t.count != 2) fail |= 2;
-    r = t.InsertHint(t.end(), KEY(90), 9);                        // end hint, larger key
-    if (Tree::KeyOf(r.node) != KEY(90) || t.count != 3) fail |= 4;
-    Iter p = t.begin(); ++p;                                      // 50
-    r = t.InsertHint(p, KEY(30), 3);                              // interior hint bracketing 30
-    if (Tree::KeyOf(r.node) != KEY(30) || t.count != 4) fail |= 8;
-    p = t.begin(); ++p;                                           // 30
-    r = t.InsertHint(p, KEY(30), 7);                              // equal key: the hint comes back
-    if (r != p || ((Node*)r.node)->second != 3 || t.count != 4) fail |= 16;
-    r = t.InsertHint(t.begin(), KEY(70), 7);                      // wrong hint: falls back
-    if (Tree::KeyOf(r.node) != KEY(70) || t.count != 5) fail |= 32;
-    p = t.begin(); ++p; ++p; ++p;                                 // 70
-    r = t.InsertHint(p, KEY(80), 8);                              // hint just before v: inserted after it
-    if (Tree::KeyOf(r.node) != KEY(80) || t.count != 6) fail |= 64;
-    static const int want[6] = { 10, 30, 50, 70, 80, 90 };
-    int n = 0;
-    for (Iter it = t.begin(); it != t.end(); ++it, ++n)
-        if (n >= 6 || Tree::KeyOf(it.node) != KEY(want[n]) || ((Node*)it.node)->second != want[n] / 10) fail |= 128;
-    if (n != 6) fail |= 256;
-    if (fail) { std::printf("00ad28e0_TEST FAIL %d\n", fail); return 1; }
+    int n, shape, hint, rank;
+    for (n = 0; n < 8; ++n) for (shape = 0; shape < 5; ++shape) for (hint = 0; hint <= n; ++hint) for (rank = 0; rank <= 2 * n; ++rank) {
+        Fill(n, shape); unsigned long key = KeyOf(rank); g_value = &key; g_plain = g_hinted = 0; Node* got[3] = { 0, 0, 0 }; Node* at = hint < n ? &g_nodes[hint] : &g_head;
+        CHECK(Row(&g_tree, 0, &got[1], at, &key) == &got[1]); CHECK(got[0] == 0 && got[2] == 0);
+        bool there = rank % 2 == 1, same = there && rank / 2 == hint, near = n > 0 && !there && (rank / 2 == hint || (hint < n && rank / 2 == hint + 1));   // the free place `rank / 2` is before or behind the hint
+        CHECK(g_plain == (there || near ? 0 : 1) && g_hinted == (near ? 1 : 0)); if (same) CHECK(got[1] == at);
+        CHECK(got[1] && !Less(got[1]->Key, key) && !Less(key, got[1]->Key) && got[1] == &g_nodes[there ? rank / 2 : n] && g_n == n + !there);
+        g_last = -1; g_seen = 0; Walk(g_head.Parent); CHECK(g_seen == g_n);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00ad28e0_TEST PASS\n");
     return 0;
 }

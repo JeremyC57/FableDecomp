@@ -1,0 +1,7 @@
+??$_Construct@VC2DVector@@V1@@std@@YIXPAVC2DVector@@ABV1@@Z
+??$__uninitialized_copy@PAVC2DVector@@PAV1@@std@@YIPAVC2DVector@@PAV1@00ABU__false_type@0@@Z
+??$__uninitialized_fill_n@PAVC2DVector@@IV1@@std@@YIPAVC2DVector@@PAV1@IABV1@ABU__false_type@0@@Z
+??$max@I@std@@YIABIABI0@Z
+?_M_set@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@00@Z
+?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z
+?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ

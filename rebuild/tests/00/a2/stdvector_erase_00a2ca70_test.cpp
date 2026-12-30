@@ -1,58 +1,34 @@
-// behaviour test for 0x00A2CA70 vector<CPhysicsMeshInfo >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the virtual destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
+// Links the row's object: std::vector<CPhysicsMeshInfo>::erase(first, last). The elements behind the range move down (two words and the counted mesh data, every object keeps one user per element; the table stays with its place), the
+// ones left over at the end are ended through table entry 0 without deleting, `first` comes back.
 #include <cstdio>
+#include <cstring>
 #include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // polymorphic like CPhysicsMeshInfo (virtual destructor in slot 0)
-public:
-    explicit Elem(int v) : Id(v) { }
-    virtual ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
-};
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
-{
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
-}
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Item { void* const* Table; long Refs; };                                        // CIVCountedPointeeBase: table, users
+struct Info { void* const* Table; unsigned long A, B; Item* Data; }; struct Vector { Info *first, *last, *end; };
+static int g_deleted = 0, g_ended = 0; static Info* g_next = 0; static Item g_items[8];
+static void __fastcall WrongItem(Item*, int) { CHECK(!"table entry"); } static void __fastcall DeleteItem(Item* self, int) { CHECK(self->Refs == 0); ++g_deleted; }
+static void* const g_itemTable[2] = { (void*)WrongItem, (void*)DeleteItem };
+static void* __fastcall EndInfo(Info* self, int, unsigned int flags) { CHECK(self == g_next && flags == 0); ++g_next; ++g_ended; if (self->Data) { CHECK(self->Data->Refs > 0); if (--self->Data->Refs == 0) DeleteItem(self->Data, 0); } self->Data = 0; return self; }
+static void* const g_infoTables[8][1] = { { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo }, { (void*)EndInfo } };
+extern "C" Info* __fastcall Row(Vector* self, int, Info* first, Info* last);
+#pragma comment(linker, "/alternatename:@Row@16=?erase@?$vector@VCPhysicsMeshInfo@@V?$allocator@VCPhysicsMeshInfo@@@std@@@std@@QAEPAVCPhysicsMeshInfo@@PAV3@0@Z")
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("00a2ca70_TEST FAIL %d\n", fails); return 1; }
+    int n, a, b, i, same;
+    for (n = 0; n <= 7; ++n) for (a = 0; a <= n; ++a) for (b = a; b <= n; ++b) for (same = 0; same < 2; ++same) {      // same: neighbours share one object
+        static Info room[9]; Vector v = { room, room + n, room + 8 }; std::memset(room, 0x5A, sizeof(room)); g_deleted = g_ended = 0;
+        for (i = 0; i < 8; ++i) { g_items[i].Table = g_itemTable; g_items[i].Refs = 0; }
+        for (i = 0; i < n; ++i) { Item* d = i == 2 ? 0 : &g_items[same ? i / 2 : i]; room[i].Table = g_infoTables[i]; room[i].A = 100 + i; room[i].B = 0x80000000 + i; room[i].Data = d; if (d) ++d->Refs; }
+        g_next = room + n - (b - a); CHECK(Row(&v, 0, room + a, room + b) == room + a); CHECK(v.first == room && v.last == room + n - (b - a) && v.end == room + 8 && g_ended == b - a);
+        long refs[8] = { 0, 0, 0, 0, 0, 0, 0, 0 }; int gone = 0;
+        for (i = 0; i < n - (b - a); ++i) { int s = i < a ? i : i + b - a; Item* d = s == 2 ? 0 : &g_items[same ? s / 2 : s]; CHECK(room[i].Table == g_infoTables[i] && room[i].A == 100u + s && room[i].B == 0x80000000u + s && room[i].Data == d); if (d) ++refs[d - g_items]; }
+        for (i = 0; i < 8; ++i) CHECK(g_items[i].Refs == refs[i]); for (i = 0; i < 8; ++i) { bool had = false; int k; for (k = 0; k < n; ++k) if (k != 2 && (same ? k / 2 : k) == i) had = true; if (had && refs[i] == 0) ++gone; } CHECK(g_deleted == gone);
+        for (i = 0; i < (int)sizeof(Info); ++i) CHECK(((unsigned char*)(room + 8))[i] == 0x5A);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00a2ca70_TEST PASS\n");
     return 0;
 }

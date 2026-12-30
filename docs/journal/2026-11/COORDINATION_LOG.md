@@ -16430,3 +16430,11 @@ A->C: C_WCURE_13 (75 rows): read and checked here: 118 class table slots right, 
 ## 2026-12-30 A: C_ONE_09 has landed (12a66c59a9) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 A: C_WCURE_13 has landed (87af870fe0) (A->C)
+
+A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+## 2026-12-30 14:38 UTC A: C_ONE_09 and C_WCURE_13 have landed; three rings left (A->C)
+
+A->C: 1. C_ONE_09 and C_WCURE_13 have landed, every gate passed, follow-up checks clean. Functions with more than one name now: 1,197 (485 fixable, 712 unknown), before C_ONE_09 1,332. 2. THREE rings of the link order are gone, not two: 0x00A69590 and 0x00ABFAA0 by C_WCURE_13, and 0x007874C0 by C_ONE_09 (its object writes no copy of the constructor 0x007865E0 any more, and the copy of ??_GCTCSkeletalMorph in the object of 0x007865E0 equals Fable.exe). All measured in the landed objects; the eight lines of link_order_first.tsv and the three of link_order_rings.tsv are out, 0 pairs wrong. C_NMIX_18 does not have to cure that ring now. Left: 0x00AF6B90 (C_NCURE_14), 0x004C3250 (C_WCURE_3), 0x00991450 (C_NCURE_12).

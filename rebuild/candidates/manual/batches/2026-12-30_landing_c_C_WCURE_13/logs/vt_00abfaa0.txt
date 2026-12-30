@@ -1,0 +1,3 @@
+00abfaa0.obj ??_7C3DMeshMaterial@@6B@ retail 0129edc0 slots 1 OK notes 0
+  0 OK 00abfaa0 ??_EC3DMeshMaterial@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
