@@ -4,9 +4,25 @@
 // the result is count > 4. Out-of-line callee: C2DLineF::IntersectsWith (0x00A56C80, thiscall, 3 stack args) = a segment-crossing
 // stub that also counts its calls (the equal-edge path must not call it). Fixtures: C2DLineF {P1 X,Y; P2 X,Y}, the STLport vector
 // {start, finish, end_of_storage} of C3DVector. Expected values come from an independent model of the same rule.
-#include <stdio.h>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+
 #pragma comment(linker, "/alternatename:@CallRow@8=?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z")
 #pragma comment(linker, "/alternatename:?IntersectsWith@C2DLineF@@QBE_NABV1@AAVC2DVector@@M@Z=@StubIntersects@20")
+#pragma comment(linker, "/alternatename:??RCIsPointFinalLinkInTriangleWithMatchingCirculation@NShape@@QBE_NABVC3DVector@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?UpdateSubdivisions@CShape@NShape@@UAEXXZ=_Unexpected")
+#pragma comment(linker, "/alternatename:?OnSerialise@CShape@NShape@@UAEXAAVCPersistContext@@JABVC2DCoordI@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCShape@NShape@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?EditorDrawPreparePrimitivesForRendering@CClosedShapeBase@NShape@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCWorldMap@@ABVC3DVector@@ABVCRGBColour@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetType@CClosedShapeBase@NShape@@UBE?AW4EShape@2@XZ=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCClosedShapeBase@NShape@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?IsPosInShape@CSubdivisionTriangle@NShape@@UBE_NABVC3DVector@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:??_GCSubdivisionTriangle@NShape@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?GetUpDirection@CSubdivisionTriangle@NShape@@AAEXXZ=_Unexpected")
+
+extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
+void operator delete(void*) { Unexpected(); }
 extern const float DELTA_NOTIONAL_ZERO = 1e-4f;
 struct V3 { float X, Y, Z; };
 struct V2 { float X, Y; };

@@ -1,0 +1,9 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 515 landed candidate objects
+orphan check: preprocessor cache 198 hits, 349 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 513 hits (32 of them thin rows read from their unit), 2 compiled ($S/orphan_cache)
+  ?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z: 0 landed objects define or reference it, 0 not cleared

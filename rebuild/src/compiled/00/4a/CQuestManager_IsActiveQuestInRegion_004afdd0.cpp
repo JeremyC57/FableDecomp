@@ -1,26 +1,5 @@
+// CQuestManager::IsActiveQuestInRegion(const CRegion&) const -- true when one of the active quests has the region in its list
 // Leaf: ?IsActiveQuestInRegion@CQuestManager@@QBE_NABVCRegion@@@Z
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CQUESTMANAGER_CONTAINSREGION_BOOL_ARMS
-#define FABLE_RETAIL_CQUESTMANAGER
-#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK
-#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_ADDPREGION
-#define FABLE_RETAIL_CQUESTMANAGER_ISACTIVEQUESTINREGION
-#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
-#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
-#define FABLE_RETAIL_STLP_FIND_NOINLINE_BODY
-class CRegion;
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "stlport/fable_algorithm.h"
-#include "engine/CQuestManager.h"
-bool CQuestManager::IsActiveQuestInRegion(const CRegion& region) const
-{
-    for (std::list<CCountedPointer<CActiveQuest> >::const_iterator it = ActiveQuests.begin(); it != ActiveQuests.end(); ++it) {
-        if (it->Data->ContainsRegion(region))
-            return true;
-    }
-    return false;
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004AFDD0, 72 bytes. Callee: std::__find 0x004B74E0, from the expanded ContainsRegion 0x004AFD80.
+// The file of 0x004B01B0 holds the code: the functions of quest_manager.cpp that expand ContainsRegion stand there with it.
+#include "../src/compiled/00/4b/CQuestManager_IsRegionValidInRegionLockingMode_004b01b0.cpp"

@@ -1,0 +1,10 @@
+??0C2DLineF@@QAE@ABVC3DVector@@0@Z
+??0C2DVector@@QAE@ABVC3DVector@@@Z
+??0C2DVector@@QAE@MM@Z
+??0C2DVector@@QAE@XZ
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@XZ
+??GC2DVector@@QBE?AV0@ABV0@@Z
+?GetSquaredMagnitude@C2DVector@@QBEMXZ
+?begin@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEPBVC3DVector@@XZ
+?end@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QBEPBVC3DVector@@XZ

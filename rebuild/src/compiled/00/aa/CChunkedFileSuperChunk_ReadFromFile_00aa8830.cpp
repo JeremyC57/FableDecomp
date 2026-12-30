@@ -18,24 +18,36 @@
 #define FABLE_RETAIL_CCHUNKEDFILERAWDATACHUNK
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATASTREAM
+#define FABLE_RETAIL_CCHUNKEDFILESUPERCHUNK_REMOVEALLSUBCHUNKS
 #include "engine/CDataInputStream.h"
 #include "engine/CChunkedFileSuperChunk.h"
 #include "engine/CChunkedFileLoader.h"
 #include "engine/CChunkedFileRawDataChunk.h"
 
 void __cdecl operator delete[](void*);
-// Kind: the three bodies 0x00AA75C0, 0x00AA7590 and 0x00AA76D0 are inline, so pick-any: the rows 0x00AA83B0 and 0x00AA8490 of the same retail TU expand them
-// too and carry equal copies. Beside a strong home those copies would stop the link.
-inline CChunkedFileChunk::~CChunkedFileChunk() {}
-CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk() { delete[] Data; }
-inline CChunkedFileChunk::CChunkedFileChunk(const char* chunktype) : Parent(0)
+// One unit for the functions of lib_chunked_file.cpp that expand each other, in the order of their addresses in Fable.exe.
+// 0x00AA7590
+CChunkedFileChunk::CChunkedFileChunk(const char* chunktype) : Parent(0)
 {
     memset(ChunkType, 0, sizeof(ChunkType));
     memcpy(ChunkType, chunktype, 4);
 }
-inline CChunkedFileRawDataChunk::CChunkedFileRawDataChunk(const char* chunktype)
+
+// 0x00AA75C0
+CChunkedFileChunk::~CChunkedFileChunk()
+{
+}
+
+// 0x00AA76D0
+CChunkedFileRawDataChunk::CChunkedFileRawDataChunk(const char* chunktype)
     : CChunkedFileChunk(chunktype), Data(0), ByteSize(0)
 {
+}
+
+// 0x00AA7710
+CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk()
+{
+    delete[] Data;
 }
 
 // 0x00AA7850, slot 9 of the class table 0x0129E4B8: a new raw data chunk of the same chunk type.
@@ -47,6 +59,24 @@ CChunkedFileChunk* CChunkedFileRawDataChunk::CreateNewInstance() const
 // FindRegisteredSubChunkType (NF538): declared by engine/CChunkedFileSuperChunk.h and called out of line; its body is the landed row
 // 0x00AA7950 (retail's same TU), which now defines ?FindRegisteredSubChunkType@CChunkedFileSuperChunk@@ABEPBVCChunkedFileChunk@@PBD@Z.
 // This TU no longer carries a second (strong) definition of it.
+
+// 0x00AA8360
+CChunkedFileSuperChunk::CChunkedFileSuperChunk(const char* chunktype)
+    : CChunkedFileChunk(chunktype), CurrentChunkIndex(0)
+{
+}
+
+// 0x00AA83B0: an empty super chunk of the same chunk type; the sub-chunks and registered types of the source are not copied
+CChunkedFileSuperChunk::CChunkedFileSuperChunk(const CChunkedFileSuperChunk& src)
+    : CChunkedFileChunk(src.GetChunkType())
+{
+}
+
+// 0x00AA8490
+CChunkedFileSuperChunk::~CChunkedFileSuperChunk()
+{
+    RemoveAllSubChunks();
+}
 
 void CChunkedFileSuperChunk::AddSubChunk(const CCountedPointer<CChunkedFileChunk>& subchunk)
 {

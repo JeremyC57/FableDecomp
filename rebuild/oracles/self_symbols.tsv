@@ -19775,7 +19775,7 @@ address	symbol	status	leaf_given
 00aa8fc0	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBV?$CCountedPointer@VCChunkedFileChunk@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCChunkedFileChunk@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
 00aa9190	??_GCChunkedFile@@UAEPAXI@Z	RELOCATION_MATCH	??_GCChunkedFile@@UAEPAXI@Z
 00aa94e0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCChunkedFileChunk@@@@V?$allocator@V?$CCountedPointer@VCChunkedFileChunk@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCChunkedFileChunk@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@
-00aa9600	??_GCChunkedFileSuperChunk@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00aa9600	??_GCChunkedFileSuperChunk@@UAEPAXI@Z	RELOCATION_MATCH	??_GCChunkedFileSuperChunk@@UAEPAXI@Z
 00aa9650	??0C3DMeshFileHelpersChunk@@QAE@XZ	RELOCATION_MATCH	??0C3DMeshFileHelpersChunk@@QAE@XZ
 00aa96b0	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ	RELOCATION_MATCH	?GetChunkInfo@C3DMeshFileHelperPointChunk@@UBE?BVCCharString@@XZ
 00aa98b0	?WriteToFile@C3DMeshFileHelperPointChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	RELOCATION_MATCH	?WriteToFile@C3DMeshFileHelperPointChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z
@@ -36703,3 +36703,8 @@ address	symbol	status	leaf_given
 00e9a270	?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForHeroEnteringCave@CV_HeroDuelScript@NScript@@QAEXXZ
 00f35a00	?TestPredicate@CSpawnedFuncBase@@QBE_NXZ	RELOCATION_MATCH	?TestPredicate@CSpawnedFuncBase@@QBE_NXZ
 00f37d30	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_backward_ptrs@PAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@@std@@YIPAUCResourceEntry@CGPUScratchBufferTextureManager@@PAU12@00ABU__false_type@0@@Z
+004af5b0	?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z	RELOCATION_MATCH	?GetActiveQuestFromScriptName@CQuestManager@@QBEPAVCActiveQuest@1@ABVCCharString@@@Z
+004afd80	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z	RELOCATION_MATCH	?ContainsRegion@CActiveQuest@CQuestManager@@QBE_NABVCRegion@@@Z
+004b01b0	?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z	RELOCATION_MATCH	?IsRegionValidInRegionLockingMode@CQuestManager@@QBE_NABVCRegion@@@Z
+00760020	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	RELOCATION_MATCH	?IsLineIntersectingWithOthersInList@NShape@@YI_NABVC2DLineF@@ABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z
+00760190	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z	RELOCATION_MATCH	?IsTriangleWithPointsInside@NShape@@YI_NABV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@0W4ECirculationOrder@1@@Z

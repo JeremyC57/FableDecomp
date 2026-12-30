@@ -81445,6 +81445,7 @@ $catalog = @(
         Module = 'CChunkedFileSuperChunk'
         Source = '00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600.cpp'
         TestSource = '00/aa/CChunkedFileSuperChunk_scalardeletingdestructor_00aa9600_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = 'PASS_00aa9600'
     }
     [pscustomobject]@{
@@ -194741,6 +194742,7 @@ $catalog = @(
         Module = 'CChunkedFileSuperChunk'
         Source = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa83b0.cpp'
         TestSource = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa83b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa83b0_TEST PASS'
     }
     [pscustomobject]@{
@@ -196060,6 +196062,7 @@ $catalog = @(
         Module = 'CChunkedFileSuperChunk'
         Source = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490.cpp'
         TestSource = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8490_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa8490_TEST PASS'
     }
     [pscustomobject]@{
@@ -201298,6 +201301,7 @@ $catalog = @(
         Module = 'NShape::CShape'
         Source = '00/76/NShapeCShape_CShape_00761bd0.cpp'
         TestSource = '00/76/NShapeCShape_CShape_00761bd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00761bd0_TEST PASS'
     }
     [pscustomobject]@{
@@ -208441,6 +208445,7 @@ $catalog = @(
         Module = 'NShape::CSubdivisionTriangle'
         Source = '00/76/NShapeCSubdivisionTriangle_scalardeletingdestructor_00765370.cpp'
         TestSource = '00/76/NShapeCSubdivisionTriangle_scalardeletingdestructor_00765370_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00765370_TEST PASS'
     }
     [pscustomobject]@{
@@ -211075,6 +211080,7 @@ $catalog = @(
         Module = 'CChunkedFileSuperChunk'
         Source = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8360.cpp'
         TestSource = '00/aa/CChunkedFileSuperChunk_CChunkedFileSuperChunk_00aa8360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00aa8360_TEST PASS'
     }
     [pscustomobject]@{
@@ -418079,6 +418085,7 @@ $catalog = @(
         Module = 'NShape::CSubdivisionTriangle'
         Source = '00/76/NShapeCSubdivisionTriangle_CSubdivisionTriangle_00761b90.cpp'
         TestSource = '00/76/NShapeCSubdivisionTriangle_CSubdivisionTriangle_00761b90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00761b90_TEST PASS'
     }
     [pscustomobject]@{
