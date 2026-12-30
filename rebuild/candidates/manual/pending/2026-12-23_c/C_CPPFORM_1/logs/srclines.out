@@ -1,0 +1,113 @@
+quest_manager.obj 228 01c5efa0 NQuestManager::CRuntimeQuestPersistence::SetQuestMasterDataPersistScript | quest_manager.cpp 2748-2761
+quest_manager.obj 229 01c5f0d0 NQuestManager::CRuntimeQuestPersistence::GetQuestMasterDataPersistScript | quest_manager.cpp 2765-2772
+quest_manager.obj 230 01c5f1d0 NQuestManager::CRuntimeQuestPersistence::LoadFromGameStateScript | quest_manager.cpp 2776-2810
+quest_manager.obj 231 01c5f6f0 NQuestManager::CRuntimeQuestPersistence::CPersistInfo::CPersistInfo | quest_manager.hpp 24-24
+quest_manager.obj 232 01c5f760 NQuestManager::CRuntimeQuestPersistence::SaveToGameStateScript | quest_manager.cpp 2814-2828
+quest_manager.obj 233 01c5fa60 NQuestManager::CRuntimeQuestPersistence::Clear | quest_manager.cpp 2832-2838
+quest_manager.obj 234 01c5faa0 CQuestManager::CActiveQuest::CActiveQuest | quest_manager.cpp 2850-2851
+quest_manager.obj 235 01c5fb80 C2DCoordI::C2DCoordI | lib_coord.hpp 34-34
+quest_manager.obj 236 01c5fba0 CQuestManager::CActiveQuest::CActiveQuest | quest_manager.cpp 2862-2863
+quest_manager.obj 237 01c5fc70 CQuestManager::CActiveQuest::ContainsRegion | quest_manager.cpp 2867-2874
+quest_manager.obj 238 01c5fda0 std::_Vector_const_iterator<std::_Vector_val<CRegion const *,std::allocator<CRegion const *> > >::~_Vector_con | no lines
+quest_manager.obj 239 01c5fdc0 std::_Iterator012<std::random_access_iterator_tag,CRegion const *,int,CRegion const * const *,CRegion const *  | no lines
+quest_manager.obj 240 01c5fde0 CQuestManager::CActiveQuest::AddPRegion | quest_manager.cpp 2878-2890
+quest_manager.obj 241 01c5ff30 std::_Vector_iterator<std::_Vector_val<CRegion const *,std::allocator<CRegion const *> > >::~_Vector_iterator< | no lines
+quest_manager.obj 242 01c5ff50 CQuestManager::CActiveQuest::LoadFromGameState | quest_manager.cpp 2894-2899
+quest_manager.obj 243 01c5ffa0 CQuestManager::CActiveQuest::SaveToGameState | quest_manager.cpp 2903-2908
+quest_manager.obj 244 01c5fff0 CArray<char>::operator[] | lib_array.hpp 28-28
+quest_manager.obj 245 01c60380 std::vector<CCharString,std::allocator<CCharString> >::push_back | vector 631-653
+quest_manager.obj 246 01c604c0 std::vector<CCharString,std::allocator<CCharString> >::begin | vector 786-788
+quest_manager.obj 86 01c50c90 CQuestManager::RemoveActiveQuestCardAndMakeAvailableAgain | quest_manager.cpp 826-873
+quest_manager.obj 87 01c512b0 CQuestManager::GetActiveQuestCardFromScriptName | quest_manager.cpp 877-895
+quest_manager.obj 88 01c516e0 CQuestManager::GetActiveQuestFromScriptName | quest_manager.cpp 899-910
+quest_manager.obj 89 01c51810 CQuestManager::SetQuestCardObjective | quest_manager.cpp 914-942
+quest_manager.obj 90 01c51b90 CTCQuestCard::SetQuestObjective | tc_quest_card.hpp 48-48
+quest_manager.obj 119 01c54540 CQuestManager::OnQuestStartScreenDisplayed | quest_manager.cpp 1251-1263
+quest_manager.obj 120 01c546a0 CQuestManager::OnQuestFinishScreenDisplayed | quest_manager.cpp 1267-1284
+quest_manager.obj 121 01c54940 CQuestManager::IsRegionValidInRegionLockingMode | quest_manager.cpp 1288-1339
+quest_manager.obj 122 01c54f70 CQuestManager::CActiveQuest::ContainsAnyRegions | quest_manager.hpp 71-71
+quest_manager.obj 123 01c54fa0 CQuestManager::CActiveQuest::GetRegions | quest_manager.hpp 74-74
+quest_manager.obj 124 01c54fe0 CQuestManager::IsRegionStartOfRegionLockingMode | quest_manager.cpp 1343-1375
+quest_manager.obj 125 01c55710 CQuestManager::IsActiveQuestInRegion | quest_manager.cpp 1379-1390
+quest_manager.obj 126 01c55840 CQuestManager::IsActiveQuestStartedInRegion | quest_manager.cpp 1394-1419
+quest_manager.obj 127 01c55cf0 CQuestManager::IsActiveQuestBetweenQuestStartAndFinishScreensInRegion | quest_manager.cpp 1423-1448
+lib_chunked_file.obj 12 034693b0 CChunkedFile::CChunkedFile | lib_chunked_file.cpp 144-145
+lib_chunked_file.obj 13 03469450 CChunkedFile::`scalar deleting destructor' | no lines
+lib_chunked_file.obj 14 03469490 CChunkedFile::~CChunkedFile | lib_chunked_file.cpp 149-150
+lib_chunked_file.obj 15 03469510 CChunkedFileChunk::CChunkedFileChunk | lib_chunked_file.cpp 161-164
+lib_chunked_file.obj 16 03469580 CChunkedFileChunk::`scalar deleting destructor' | no lines
+lib_chunked_file.obj 17 034695c0 CChunkedFileChunk::~CChunkedFileChunk | lib_chunked_file.cpp 170-171
+lib_chunked_file.obj 18 034695f0 CChunkedFileChunk::GetChunkDescription | lib_chunked_file.cpp 177-179
+lib_chunked_file.obj 19 03469630 CChunkedFileChunk::GetChunkInfo | lib_chunked_file.cpp 185-187
+lib_chunked_file.obj 20 03469670 CChunkedFileChunk::IsUnknownType | lib_chunked_file.cpp 193-195
+lib_chunked_file.obj 21 03469680 CChunkedFileChunk::IsSuperChunk | lib_chunked_file.cpp 201-203
+lib_chunked_file.obj 22 03469690 CChunkedFileChunk::GetAsSuperChunk | lib_chunked_file.cpp 209-212
+lib_chunked_file.obj 23 03469820 CChunkedFileChunk::GetAsSuperChunk | lib_chunked_file.cpp 218-221
+lib_chunked_file.obj 24 034699b0 CChunkedFileChunk::IsParentRecursive | lib_chunked_file.cpp 227-237
+lib_chunked_file.obj 25 03469a00 CChunkedFileChunk::SetParent | lib_chunked_file.cpp 252-255
+lib_chunked_file.obj 26 03469bd0 CChunkedFileChunk::InitNewInstance | lib_chunked_file.cpp 261-263
+lib_chunked_file.obj 27 03469bf0 CChunkedFileSuperChunk::CChunkedFileSuperChunk | lib_chunked_file.cpp 276-277
+lib_chunked_file.obj 28 03469c90 CChunkedFileSuperChunk::`scalar deleting destructor' | no lines
+lib_chunked_file.obj 29 03469cd0 CChunkedFileSuperChunk::CChunkedFileSuperChunk | lib_chunked_file.cpp 283-284
+lib_chunked_file.obj 30 03469d60 CChunkedFileSuperChunk::~CChunkedFileSuperChunk | lib_chunked_file.cpp 290-292
+lib_chunked_file.obj 31 03469df0 CChunkedFileSuperChunk::IsSuperChunk | lib_chunked_file.cpp 298-300
+lib_chunked_file.obj 32 03469e10 CChunkedFileSuperChunk::GetAsSuperChunk | lib_chunked_file.cpp 306-308
+lib_chunked_file.obj 33 03469e30 CChunkedFileSuperChunk::GetAsSuperChunk | lib_chunked_file.cpp 314-316
+lib_chunked_file.obj 34 03469e50 CChunkedFileSuperChunk::AddSubChunk | lib_chunked_file.cpp 322-327
+lib_chunked_file.obj 35 0346a040 CChunkedFileSuperChunk::RemoveSubChunk | lib_chunked_file.cpp 333-344
+lib_chunked_file.obj 36 0346a1e0 std::_Vector_iterator<std::_Vector_val<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer<CChun | no lines
+lib_chunked_file.obj 37 0346a200 std::_Vector_iterator<std::_Vector_val<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer<CChun | no lines
+lib_chunked_file.obj 38 0346a230 std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer | no lines
+lib_chunked_file.obj 39 0346a270 std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer | no lines
+lib_chunked_file.obj 40 0346a290 std::_Vector_const_iterator<std::_Vector_val<CCountedPointer<CChunkedFileChunk>,std::allocator<CCountedPointer | no lines
+lib_chunked_file.obj 41 0346a2d0 std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<CChunkedFileChunk>,int,CCountedPointer<CChun | no lines
+lib_chunked_file.obj 42 0346a300 std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<CChunkedFileChunk>,int,CCountedPointer<CChun | no lines
+lib_chunked_file.obj 43 0346a320 std::_Iterator012<std::random_access_iterator_tag,CCountedPointer<CChunkedFileChunk>,int,CCountedPointer<CChun | no lines
+lib_chunked_file.obj 44 0346a350 CChunkedFileSuperChunk::RemoveSubChunksOfType | lib_chunked_file.cpp 350-361
+lib_chunked_file.obj 45 0346a4d0 CChunkedFileSuperChunk::RemoveAllSubChunks | lib_chunked_file.cpp 367-373
+lib_chunked_file.obj 46 0346a550 CChunkedFileSuperChunk::GetNoSubChunks | lib_chunked_file.cpp 379-381
+lib_chunked_file.obj 47 0346a570 CChunkedFileSuperChunk::GetSubChunkAt | lib_chunked_file.cpp 387-389
+lib_chunked_file.obj 48 0346a5c0 CChunkedFileSuperChunk::GetSubChunkAt | lib_chunked_file.cpp 395-397
+lib_chunked_file.obj 49 0346a610 CChunkedFileSuperChunk::CountSubChunksOfType | lib_chunked_file.cpp 403-414
+lib_chunked_file.obj 50 0346a790 CChunkedFileSuperChunk::FindFirstSubChunkOfType | lib_chunked_file.cpp 420-431
+lib_chunked_file.obj 51 0346a890 CChunkedFileSuperChunk::FindNextSubChunkOfType | lib_chunked_file.cpp 437-465
+lib_chunked_file.obj 52 0346aa50 CChunkedFileSuperChunk::FindFirstSubChunkOfType | lib_chunked_file.cpp 471-482
+lib_chunked_file.obj 53 0346ab50 CChunkedFileSuperChunk::FindNextSubChunkOfType | lib_chunked_file.cpp 488-516
+lib_chunked_file.obj 54 0346ad10 CChunkedFileSuperChunk::CloneSubChunksOfType | lib_chunked_file.cpp 522-534
+lib_chunked_file.obj 55 0346aef0 CChunkedFileSuperChunk::RegisterSubChunkType | lib_chunked_file.cpp 540-543
+lib_chunked_file.obj 56 0346b0c0 CChunkedFileSuperChunk::ReadFromFile | lib_chunked_file.cpp 549-593
+lib_chunked_file.obj 57 0346ba20 CChunkedFileLoader::GetReadUnknownChunkTypes | lib_chunked_file.hpp 250-252
+lib_chunked_file.obj 58 0346ba40 CChunkedFileSuperChunk::WriteToFile | lib_chunked_file.cpp 599-621
+lib_chunked_file.obj 59 0346bc10 CChunkedFileSuperChunk::InitNewInstance | lib_chunked_file.cpp 627-630
+lib_chunked_file.obj 60 0346bc50 CArray<CCountedPointer<CChunkedFileChunk> >::operator= | no lines
+lib_chunked_file.obj 61 0346bc80 CChunkedFileSuperChunk::FindRegisteredSubChunkType | lib_chunked_file.cpp 636-646
+lib_chunked_file.obj 62 0346bdd0 CChunkedFileRawDataChunk::CChunkedFileRawDataChunk | lib_chunked_file.cpp 655-658
+lib_chunked_file.obj 63 0346be20 CChunkedFileRawDataChunk::`scalar deleting destructor' | no lines
+lib_chunked_file.obj 64 0346be60 CChunkedFileRawDataChunk::~CChunkedFileRawDataChunk | lib_chunked_file.cpp 664-666
+lib_chunked_file.obj 65 0346bea0 CChunkedFileRawDataChunk::IsUnknownType | lib_chunked_file.cpp 673-675
+lib_chunked_file.obj 66 0346bec0 CChunkedFileRawDataChunk::GetData | lib_chunked_file.cpp 682-684
+lib_chunked_file.obj 67 0346bee0 CChunkedFileRawDataChunk::SetData | lib_chunked_file.cpp 690-695
+lib_chunked_file.obj 68 0346bf60 CChunkedFileRawDataChunk::ReadFromFile | lib_chunked_file.cpp 701-706
+lib_chunked_file.obj 69 0346bfd0 CChunkedFileRawDataChunk::WriteToFile | lib_chunked_file.cpp 712-714
+lib_chunked_file.obj 70 0346c010 CChunkedFileRawDataChunk::CreateNewInstance | lib_chunked_file.cpp 720-722
+lib_chunked_file.obj 71 0346c0a0 CCountedPointer<CChunkedFileSuperChunk>::operator-> | lib_counted_pointer.hpp 74-74
+lib_chunked_file.obj 72 0346c0f0 CArray<CCountedPointer<CChunkedFileChunk> >::CArray<CCountedPointer<CChunkedFileChunk> > | lib_array.hpp 14-14
+tc_geometric_shapes.obj 1 025d3e30 NShape::IsLineIntersectingWithOthersInList | tc_geometric_shapes.cpp 82-128
+tc_geometric_shapes.obj 2 025d4180 NShape::IsTriangleWithPointsInside | tc_geometric_shapes.cpp 132-185
+tc_geometric_shapes.obj 3 025d4510 NShape::FractureShape | tc_geometric_shapes.cpp 189-293
+tc_geometric_shapes.obj 4 025d5010 NShape::CIsPointFinalLinkInTriangleWithMatchingCirculation::CIsPointFinalLinkInTriangleWithMatchingCirculation | tc_geometric_shapes.cpp 61-61
+tc_geometric_shapes.obj 60 025d84a0 NShape::CClosedShapeBase::`scalar deleting destructor' | no lines
+tc_geometric_shapes.obj 61 025d84e0 NShape::CBasicShape::`scalar deleting destructor' | no lines
+tc_geometric_shapes.obj 62 025d8520 NShape::CBasicShape::~CBasicShape | tc_geometric_shapes.cpp 839-841
+tc_geometric_shapes.obj 63 025d8660 NShape::CBasicShape::UpdateSubdivisions | tc_geometric_shapes.cpp 845-882
+tc_geometric_shapes.obj 64 025d8b80 std::_Vector_iterator<std::_Vector_val<std::vector<C3DVector,std::allocator<C3DVector> >,std::allocator<std::v | no lines
+tc_geometric_shapes.obj 65 025d8ba0 std::_Vector_const_iterator<std::_Vector_val<std::vector<C3DVector,std::allocator<C3DVector> >,std::allocator< | no lines
+tc_geometric_shapes.obj 66 025d8be0 std::_Vector_const_iterator<std::_Vector_val<std::vector<C3DVector,std::allocator<C3DVector> >,std::allocator< | no lines
+tc_geometric_shapes.obj 67 025d8c00 std::_Iterator012<std::random_access_iterator_tag,std::vector<C3DVector,std::allocator<C3DVector> >,int,std::v | no lines
+tc_geometric_shapes.obj 68 025d8c30 std::_Iterator012<std::random_access_iterator_tag,std::vector<C3DVector,std::allocator<C3DVector> >,int,std::v | no lines
+tc_geometric_shapes.obj 69 025d8c50 NShape::CSubdivisionTriangle::CSubdivisionTriangle | tc_geometric_shapes.cpp 887-890
+tc_geometric_shapes.obj 70 025d8ce0 NShape::CSubdivisionTriangle::`scalar deleting destructor' | no lines
+tc_geometric_shapes.obj 71 025d8d20 NShape::CSubdivisionTriangle::~CSubdivisionTriangle | tc_geometric_shapes.cpp 894-896
+tc_geometric_shapes.obj 72 025d8d50 NShape::CSubdivisionTriangle::GetUpDirection | tc_geometric_shapes.cpp 900-920
+tc_geometric_shapes.obj 73 025d8fc0 NShape::CShape::GetBounds | tc_geometric_shapes.cpp 925-952
+tc_geometric_shapes.obj 74 025d91c0 NShape::CShape::OnSerialise | tc_geometric_shapes.cpp 956-994
