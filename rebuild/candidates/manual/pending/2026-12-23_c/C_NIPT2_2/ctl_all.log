@@ -1,0 +1,69 @@
+005ed440 8 changed objects, 8 fail, 0 pass
+006624f0 8 changed objects, 8 fail, 0 pass
+00688eb0 62 changed objects, 62 fail, 0 pass
+006e8b60 17 changed objects, 16 fail, 1 pass | 1c lea esp, [esp] stack+4
+006e8bd0 5 changed objects, 5 fail, 0 pass
+006e9140 22 changed objects, 22 fail, 0 pass
+006ebee0 26 changed objects, 24 fail, 2 pass | 30 test ah, 0x41 bit 6 off | 4f test ah, 0x41 bit 6 off
+006f17a0 14 changed objects, 14 fail, 0 pass
+0072ddb0 60 changed objects, 55 fail, 5 pass | f push 0x3f800000 constant+4 | 30 push 0x3f800000 constant+4 | 84 push 0 address+4 | d9 test ah, 0x44 bit 2 off | 173 push 0x3f800000 constant+4
+0072df50 67 changed objects, 62 fail, 5 pass | f push 0x3f800000 constant+4 | 30 push 0x3f800000 constant+4 | 84 push 0 address+4 | df test ah, 0x44 bit 2 off | 1b7 push 0x3f800000 constant+4
+007446b0 14 changed objects, 14 fail, 0 pass
+0074ac80 14 changed objects, 13 fail, 1 pass | 2c lea eax, [esp + 0x14] stack+4
+0074d0d0 8 changed objects, 8 fail, 0 pass
+007509d0 13 changed objects, 13 fail, 0 pass
+00773dc0 8 changed objects, 8 fail, 0 pass
+0078839a 1 changed objects, 1 fail, 0 pass
+007898a3 1 changed objects, 1 fail, 0 pass
+0078e820 39 changed objects, 39 fail, 0 pass
+00793d20 39 changed objects, 39 fail, 0 pass
+007949f0 24 changed objects, 23 fail, 1 pass | 48 mov ebp, dword ptr [esp + 0x10] stack+4
+00798e10 10 changed objects, 10 fail, 0 pass
+0079f910 7 changed objects, 7 fail, 0 pass
+0079fe90 112 changed objects, 111 fail, 1 pass | b9 jne 0xb4 turned round
+007a0310 32 changed objects, 31 fail, 1 pass | b mov dword ptr [esp + 0x10], ecx removed
+007cdd10 156 changed objects, 148 fail, 8 pass | a mov dword ptr [esp + 0x18], ebx stack+4 | a mov dword ptr [esp + 0x18], ebx removed | 51 mov dword ptr [esp + 0x18], ebp stack+4 | 51 mov dword ptr [esp + 0x18], ebp removed | 9f mov ebx, 1 constant+4 | b1 mov byte ptr [esp + 0x13], bl removed | b7 mov edi, dword ptr [esp + 0x14] stack+4 | 230 mov edi, 0 address+4
+007e3490 11 changed objects, 11 fail, 0 pass
+007f83f0 29 changed objects, 29 fail, 0 pass
+0080f5e0 133 changed objects, 126 fail, 7 pass | 9 mov dword ptr [esp + 0x14], ebx stack+4 | 9 mov dword ptr [esp + 0x14], ebx removed | 27 mov dword ptr [esp + 0x18], ebx stack+4 | 27 mov dword ptr [esp + 0x18], ebx removed | 52 mov ebx, 1 constant+4 | 81 push 0x3f800000 constant+4 | 253 mov eax, dword ptr [esi + 0x60] offset+4
+0084b1c0 7 changed objects, 7 fail, 0 pass
+0085ab00 8 changed objects, 8 fail, 0 pass
+00860a00 11 changed objects, 11 fail, 0 pass
+00860e70 13 changed objects, 13 fail, 0 pass
+008771a0 196 changed objects, 191 fail, 5 pass | 1a7 mov bl, 1 constant+4 | 22c push 0x3e800000 constant+4 | 28f push 0x3e800000 constant+4 | 3cb test ah, 5 bit 2 off | 440 push 0x3e800000 constant+4
+00877840 245 changed objects, 231 fail, 14 pass | 46 test ah, 5 bit 2 off | 65 mov dword ptr [esp + 0x18], 0 stack+4 | 65 mov dword ptr [esp + 0x18], 0 removed | 65 mov dword ptr [esp + 0x18], 0 constant+4 | ec mov byte ptr [esp + 0x13], 1 constant+4 | f3 mov edi, dword ptr [esp + 0x24] stack+4 | f7 mov ebp, dword ptr [esp + 0x28] stack+4 | fb mov esi, dword ptr [esp + 0x20] stack+4 | ff mov ebx, dword ptr [esp + 0x2c] stack+4 | 1a8 test ah, 0x41 bit 6 off | 1e3 mov byte ptr [esp + 0x13], 1 constant+4 | 28f test ah, 0x41 bit 6 off | 2ca mov byte ptr [esp + 0x13], 1 constant+4 | 37a test ah, 0x41 bit 6 off
+00877c40 38 changed objects, 37 fail, 1 pass | 62 lea eax, [esp + 0x48] stack+4
+00891610 13 changed objects, 13 fail, 0 pass
+00899e10 20 changed objects, 20 fail, 0 pass
+00899e90 19 changed objects, 19 fail, 0 pass
+008abc90 7 changed objects, 7 fail, 0 pass
+008b9c90 35 changed objects, 34 fail, 1 pass | b7 mov edi, 0 address+4
+008bd610 3 changed objects, 2 fail, 1 pass | 15 lea ecx, [esp + 8] stack+4
+008db620 104 changed objects, 86 fail, 18 pass | 6 mov dword ptr [esp + 0x10], 0 stack+4 | 6 mov dword ptr [esp + 0x10], 0 removed | 6 mov dword ptr [esp + 0x10], 0 constant+4 | 31 mov dword ptr [esp + 0x20], 0 stack+4 | 31 mov dword ptr [esp + 0x20], 0 removed | 31 mov dword ptr [esp + 0x20], 0 constant+4 | 3e push 0x3f800000 constant+4 | 72 mov ebx, 1 constant+4 | aa mov ebx, 3 constant+4 | b6 mov byte ptr [esp + 0xf], 1 removed | b6 mov byte ptr [esp + 0xf], 1 constant+4 | cb and ebx, 0xfffffffd bit 2 off | cb and ebx, 0xfffffffd bit 3 off | cb and ebx, 0xfffffffd bit 4 off | cb and ebx, 0xfffffffd bit 5 off | cb and ebx, 0xfffffffd bit 6 off | cb and ebx, 0xfffffffd bit 7 off | cb and ebx, 0xfffffffd constant+4
+008e9460 136 changed objects, 104 fail, 32 pass | 18 push 0x3f800000 constant+4 | 1d lea eax, [esp + 0x24] stack+4 | 79 mov esi, dword ptr [esp + 0x54] stack+4 | a9 push 0x42340000 constant+4 | c4 mov bl, 1 constant+4 | ed push 0x3f800000 constant+4 | 18f fld dword ptr [0] address+4 | 195 fmul dword ptr [0] address+4 | 1a1 test ah, 0x41 bit 6 off | 1c2 test ah, 5 bit 0 off | 1c2 test ah, 5 bit 2 off | 1c7 mov dword ptr [esp + 0xc], 0xbf800000 stack+4 | 1c7 mov dword ptr [esp + 0xc], 0xbf800000 removed | 1c7 mov dword ptr [esp + 0xc], 0xbf800000 constant+4 | 1d5 fcomp dword ptr [0] address+4 | 1dd test ah, 0x41 bit 6 off | 1e2 mov dword ptr [esp + 0xc], 0x3f800000 stack+4 | 1e2 mov dword ptr [esp + 0xc], 0x3f800000 removed | 1e2 mov dword ptr [esp + 0xc], 0x3f800000 constant+4 | 210 test ah, 5 bit 0 off | 210 test ah, 5 bit 2 off | 227 test ah, 0x41 bit 6 off | 24e fdiv dword ptr [esp + 0xc] stack+4 | 25a test ah, 5 bit 0 off | 25a test ah, 5 bit 2 off | 25f mov edx, dword ptr [esp + 0x54] stack+4 | 265 fld dword ptr [0] address+4 | 26f mov al, 1 constant+4 | 272 add esp, 0x44 constant+4 | 278 fcom dword ptr [0] address+4 | 280 test ah, 0x41 bit 6 off | 287 fld dword ptr [0] address+4
+00911630 32 changed objects, 29 fail, 3 pass | 40 push 0x3b360a13 constant+4 | 84 lea ecx, [esp + 0x23] stack+4 | 89 push 0x40000000 constant+4
+0091c080 14 changed objects, 14 fail, 0 pass
+00929820 117 changed objects, 106 fail, 11 pass | 40 and dl, 1 constant+4 | 43 mov byte ptr [esp + 0x13], dl stack+4 | 43 mov byte ptr [esp + 0x13], dl removed | 73 mov ebp, dword ptr [esp + 0x18] stack+4 | ac mov byte ptr [esp + 0x13], cl stack+4 | ac mov byte ptr [esp + 0x13], cl removed | 14c test ah, 5 bit 2 off | 192 and cl, 1 constant+4 | 195 mov byte ptr [esp + 0x13], cl stack+4 | 195 mov byte ptr [esp + 0x13], cl removed | 1c5 mov eax, dword ptr [esp + 0x18] stack+4
+0092e890 39 changed objects, 36 fail, 3 pass | 2d test ah, 0x41 bit 6 off | 42 test ah, 0x41 bit 6 off | 57 test ah, 0x41 bit 6 off
+0092e950 51 changed objects, 49 fail, 2 pass | ad cmp ebx, dword ptr [esp + 0x20] stack+4 | c3 mov eax, dword ptr [esp + 0x20] stack+4
+009352c0 90 changed objects, 80 fail, 10 pass | 2f and cl, 1 constant+4 | 32 mov byte ptr [esp + 0x13], cl stack+4 | 32 mov byte ptr [esp + 0x13], cl removed | 62 mov ebx, dword ptr [esp + 0x20] stack+4 | 6c and al, 1 constant+4 | 6e mov byte ptr [esp + 0x13], al stack+4 | 6e mov byte ptr [esp + 0x13], al removed | a5 mov ebp, dword ptr [esp + 0x18] stack+4 | db push 0x3c638e39 constant+4 | 21d je 0x160 turned round
+00942820 17 changed objects, 17 fail, 0 pass
+009428a0 17 changed objects, 17 fail, 0 pass
+009432c0 221 changed objects, 206 fail, 15 pass | 60 and cl, 1 constant+4 | 63 mov byte ptr [esp + 0x1f], cl stack+4 | 63 mov byte ptr [esp + 0x1f], cl removed | 93 mov ecx, dword ptr [esp + 0x20] stack+4 | 9c lea edx, [esp + 0x58] stack+4 | da push 0x3f800000 constant+4 | 1a8 mov dword ptr [edi], ecx removed | 239 and cl, 1 constant+4 | 23c mov byte ptr [esp + 0x1f], cl stack+4 | 23c mov byte ptr [esp + 0x1f], cl removed | 312 test ah, 5 bit 2 off | 340 push 0x3b360a13 constant+4 | 419 push 0x3f800000 constant+4 | 45c mov dword ptr [edi], ecx removed | 47d fadd dword ptr [0] address+4
+0094bad0 10 changed objects, 10 fail, 0 pass
+0094c7e0 14 changed objects, 14 fail, 0 pass
+0094c850 18 changed objects, 18 fail, 0 pass
+0094ce60 63 changed objects, 59 fail, 4 pass | 60 and cl, 1 constant+4 | 63 mov byte ptr [esp + 0x17], cl removed | 96 mov ecx, dword ptr [esp + 0x18] stack+4 | 17b mov dword ptr [esi], ecx removed
+0094dac0 38 changed objects, 36 fail, 2 pass | 40 mov ecx, dword ptr [esp + 0xc] stack+4 | 97 test ah, 5 bit 2 off
+00952e80 44 changed objects, 43 fail, 1 pass | 56 mov esi, dword ptr [esp + 0x10] stack+4
+0095aa60 34 changed objects, 33 fail, 1 pass | 8d mov eax, dword ptr [esp + 8] stack+4
+0095b5a0 31 changed objects, 30 fail, 1 pass | 3f mov ecx, dword ptr [esp + 8] stack+4
+00961e80 33 changed objects, 32 fail, 1 pass | 62 lea ecx, [esp + 0xc] stack+4
+00961fb0 89 changed objects, 74 fail, 15 pass | b mov dword ptr [esp + 0x10], ebx stack+4 | b mov dword ptr [esp + 0x10], ebx removed | 105 fcomp dword ptr [0] address+4 | 112 mov bl, 1 constant+4 | 167 test ah, 5 bit 0 off | 167 test ah, 5 bit 2 off | 16f lea ecx, [esp + 0x18] stack+4 | 178 lea ecx, [esp + 0x14] stack+4 | 182 lea ecx, [ebx + 0x14] offset+4 | 18a lea ecx, [esp + 0x14] stack+4 | 193 dec dword ptr [edi + 4] removed | 193 dec dword ptr [edi + 4] offset+4 | 196 jne 0x19f turned round | 1a2 mov al, 1 constant+4 | 1a5 add esp, 0xc constant+4
+00967650 46 changed objects, 46 fail, 0 pass
+00972280 27 changed objects, 26 fail, 1 pass | 42 mov eax, dword ptr [esp + 8] stack+4
+009723d0 28 changed objects, 27 fail, 1 pass | 42 mov eax, dword ptr [esp + 8] stack+4
+009725b0 28 changed objects, 27 fail, 1 pass | 42 mov eax, dword ptr [esp + 8] stack+4
+009812c0 11 changed objects, 9 fail, 2 pass | 67 lea ecx, [esp + 0x10] stack+4 | 72 lea ecx, [esp + 0x18] stack+4
+009857d0 30 changed objects, 26 fail, 4 pass | 18 and cl, 1 constant+4 | 1b mov byte ptr [esp + 0xf], cl stack+4 | 1b mov byte ptr [esp + 0xf], cl removed | 4b mov eax, dword ptr [esp + 0x10] stack+4
+009859a0 30 changed objects, 26 fail, 4 pass | 18 and cl, 1 constant+4 | 1b mov byte ptr [esp + 0xf], cl stack+4 | 1b mov byte ptr [esp + 0xf], cl removed | 4b mov eax, dword ptr [esp + 0x10] stack+4

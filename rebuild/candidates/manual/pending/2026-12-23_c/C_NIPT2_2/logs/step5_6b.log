@@ -1,0 +1,21 @@
+SAME	0x005ED440 new self (pickany) v 0x0072E130 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x00772BB0 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x007B90F0 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x007BA550 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x00923510 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008BD610 new self (pickany) v 0x008B9C90 (pickany): ?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0091C080 new self (pickany) v 0x0091C3D0 (pickany): ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ [comdat_cmp IDENTICAL]
+ANON	0x00805FE0: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00806910: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00806990: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00807320: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00807520: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x008081B0: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00808230: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00808950: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00809650: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00809700: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x00809F30: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x0080A240: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x0080AF70: an anonymous-namespace self, unique to its unit (no other unit can define it)
+ANON	0x0080B4F0: an anonymous-namespace self, unique to its unit (no other unit can define it)

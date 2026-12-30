@@ -1,0 +1,77 @@
+step6 C_NIPT2_2: 65 objects with class tables, exit 0
+vtleft 0
+sd cache 0 head_c2bdb36b74
+sd compiled 107
+== C_NIPT2_2 83 objects, rc 0
+strong-definition pre-check: 83 row objects, 431 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 45 new selves (0 homes define no copy, 14 anonymous-namespace), 2577 candidate objects read (41 landed compiled, 0 not compilable), 7 define the self: 7 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+T6BDONE
+lanes/CB1/v12/nip/kt/head_c2bdb36b74 lanes/CB1/v12/nip/kt/C_NIPT2_2
+ktrial C_NIPT2_2 done, failed 0
+== clash
+== C_NIPT2_2 83 objects, 0 pairs
+== callkit
+C_NIPT2_2 00807320 ??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryP 
+      NO PAIR <- 00807b70 0080a550
+C_NIPT2_2 008081b0 ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1785014 
+      NO PAIR <- 008082c0 00808bd0
+C_NIPT2_2 00808230 ??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@ 
+      NO PAIR <- 00808aa0
+C_NIPT2_2 00809f30 ??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0xdabf 
+      NO PAIR <- 0080a550x2
+C_NIPT2_2 0080a240 ??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x07f 
+      NO PAIR <- 0080a850
+C_NIPT2_2 0080b4f0 ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@ 
+      NO PAIR <- 00803b20
+C_NIPT2_2 renamed homes 44 call sites 88 groups to look at 6
+== tables
+01237f1c ['??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@'] 0 16 before - wrong - now 1 bad 0
+0123e7d8 ['??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@'] 2 28 before 1 wrong 0 now 1 bad 0
+01238c6c ['??_7?$CIntelligentPointer@VCThing@@@@6B@'] 17 22 before 1 wrong 0 to 1 now 1 bad 0
+0125ffdc ['??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@'] 1 1 before 1 wrong 0 now 1 bad 0
+01238c8c ['??_7CScriptThing@@6B@'] 1 1 before 79 wrong 1 now 79 bad 0
+01244344 ['??_7?$CIntelligentPointer@VCThingBuilding@@@@6B@'] 0 4 before - wrong - now 1 bad 0
+0125a858 ['??_7?$CIntelligentPointer@VCThingObject@@@@6B@'] 0 1 before - wrong - now 1 bad 0
+== slot0
+7 tables, 0 homes in slot 0 that are not ??_G / ??_E
+== kchecks C_NIPT2_2 done
+C_NIPT2_2 tables gone 47 without a line 0
+kit names 68 hits 0
+anontab: 0 tables of scaffolding classes, wanted 0
+ACCESS names 1111 wrong 0
+sd cache 107 head_c2bdb36b74
+sd compiled 0
+== C_NIPT2_2 83 objects, rc 0
+strong-definition pre-check: 83 row objects, 431 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 1 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 45 new selves (0 homes define no copy, 14 anonymous-namespace), 2577 candidate objects read (41 landed compiled, 0 not compilable), 7 define the self: 7 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+T6BDONE
+may 005ed440 ('comdat', 1) ('comdat', 2) ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z
+may 006f17a0 ('comdat', 1) ('comdat', 2) ?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z
+may 0074d0d0 ('comdat', 1) ('comdat', 2) ?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z
+may 007898a3 ('comdat', 1) ('comdat', 2) ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z
+OTHER 00805fe0 ('comdat', 1) None ?__median@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00UCDoNotUseBinaryPredicate@?A0xbbe0dbc4@@@Z
+OTHER 00806910 ('comdat', 1) None ?__unguarded_linear_insert@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V2@UCDoNotUseBinaryPredicate@?A0xdf2dab
+OTHER 00806990 ('comdat', 1) None ?_Push_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@?A0xc9f9022e@@@Z
+OTHER 00807320 ('comdat', 1) None ?__unguarded_insertion_sort_aux@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00UCDoNotUseBinaryPredicate@?A0x82
+OTHER 00807520 ('comdat', 1) None ?_Adjust_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@?A0x49484475@@@Z
+ok  008081b0 ('comdat', 1) None ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x17850148@@H@std@@YIXPAV?$CI
+ok  0080b4f0 ('comdat', 1) None ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligent
+may 0084b1c0 ('comdat', 1) ('comdat', 2) ?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z
+may 0085ab00 ('comdat', 1) ('comdat', 2) ?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z
+OTHER 00877c40 ('comdat', 1) None ?_M_insert_overflow@CThingConstVector@@QAEXPAPBVCThing@@ABQBV2@ABU__true_type@@K_N@Z
+OTHER 00877c40 ('comdat', 1) None ?IsLineOfSight@CTools@NCameraModes@@QBE_NABUCThingConstVector@@ABVC3DVector@@1AAV4@2AAMPAPBVCThing@@W4ELOSTest
+may 008abc90 ('comdat', 1) ('comdat', 2) ?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z
+may 008bd610 ('comdat', 1) ('comdat', 2) ?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
+may 0091c080 ('comdat', 1) ('comdat', 2) ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ
+OTHER 0092e950 ('comdat', 1) None ?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z
+C_NIPT2_2 addresses named 0
+Traceback (most recent call last):
+  File "lanes/CB1/v12/nip/t/descunw.py", line 8, in <module>
+    pt=[l.strip() for l in open(L+'/pm/pt_%s.lst'%k) if l.strip()]; D=L+'/k/%s/DESCRIPTIVE.tsv'%k; have={(q[1]) for q in (l.split('\t') for l in open(D)) if len(q)>2}
+                           ~~~~^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'lanes/CB1/pm/pt_C_NIPT2_2.lst'
+C_NIPT2_2 gain 0
+PRETRIAL END C_NIPT2_2
+PTEND

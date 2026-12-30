@@ -1,0 +1,10 @@
+address	from	to	rule
+005ed440	NODUPLICATES	ANY	inline member CTCCreatedEntity::SetPCreator: FableWin.pdb has its line 18 in the header tc_created_entity.hpp (tc_tavern_game.obj)
+006f17a0	NODUPLICATES	ANY	inline member CDefendingCombatantInfo::CProng::SetPOccupyingAttacker: FableWin.pdb has its line 59 in the header combat_manager.hpp (combat_manager.obj)
+0074d0d0	NODUPLICATES	ANY	inline member CTCGeneratedCreature::SetGenerator: FableWin.pdb has its line 27 in the header tc_creature_generator.hpp (tc_creature_generator.obj)
+007898a3	NODUPLICATES	ANY	inline member CTCDPhysicalObstruction::SetThingToIgnoreObstruction: FableWin.pdb has its line 29 in the header tcd_physical_obstruction.hpp (tc_trap.obj)
+0084b1c0	NODUPLICATES	ANY	inline member CQuestManager::SetMostRecentValidUsedTarget: FableWin.pdb has its line 333 in the header quest_manager.hpp (creature_action.obj)
+0085ab00	NODUPLICATES	ANY	inline member CTCFlourishTarget::SetAttacker: FableWin.pdb has its line 15 in the header tc_flourish_target.hpp (combat_action_base.obj)
+008abc90	NODUPLICATES	ANY	inline member CTCTargetingPlayer::SetPTargetOnlyThing: FableWin.pdb has its line 68 in the header tc_targeting_player.hpp (game_script_interface_actions.obj)
+0091c080	NODUPLICATES	ANY	inline member CTCNymph::ClearReadyToAttackFlags: FableWin.pdb has its line 71 in the header tc_nymph.hpp (ai_state_group_nymph_attacks.obj)
+008bd610	NODUPLICATES	ANY	inline member CTCWillLightning::SetPItemRemoved: FableWin.pdb has its line 32 in the header tc_will_lightning.hpp (creature_action_will.obj)
