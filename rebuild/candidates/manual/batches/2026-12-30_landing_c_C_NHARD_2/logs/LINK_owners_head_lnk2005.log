@@ -1,0 +1,2 @@
+006f2350.obj : error LNK2005: "public: __thiscall CRetailTree_erase006efc30::~CRetailTree_erase006efc30(void)" (??1CRetailTree_erase006efc30@@QAE@XZ) already defined in 006f19a0.obj
+00738d10.obj : error LNK2005: "public: struct _Rb_tree_iterator __thiscall CCombatAbilityMap::lower_bound(long const &)" (?lower_bound@CCombatAbilityMap@@QAE?AU_Rb_tree_iterator@@ABJ@Z) already defined in 00733f70.obj

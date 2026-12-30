@@ -1,0 +1,5 @@
+??0CWeaponDefPointer@@QAE@PAVCDefPointeeBase@@@Z
+??1CWeaponDefPointer@@QAE@XZ
+??CCWeaponDefPointer@@QBEPAVCWeaponDef@@XZ
+?AddRef@CDefPointeeBase@@QAEXXZ
+?Release@CDefPointeeBase@@QAEXXZ

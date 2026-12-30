@@ -1,509 +1,112 @@
-// Behaviour test for 0x006ED510 CCombatManager::DeregisterAttackingCombatant: the source's model and body, with working
-// bodies for the out-of-line callees (map find/erase, intelligent pointer, string building, components) that record
-// what the body does. Scenarios: melee and ranged pattern bumps, both attacker-count branches, the non-combatant cleanup
-// (live and dead weapon item, unsheathe flag) and the stealth reset; every string temporary must be released.
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#define __int64 long long
-#endif
-
-static int g_liveStrings = 0;
-class CCharString { public:
-    char* m_pData;
-    explicit CCharString(const char* text) { m_pData = (char*)malloc(strlen(text) + 1); strcpy(m_pData, text); ++g_liveStrings; }
-    CCharString(const CCharString& other) { m_pData = (char*)malloc(strlen(other.m_pData) + 1); strcpy(m_pData, other.m_pData); ++g_liveStrings; }
-    ~CCharString() { free(m_pData); --g_liveStrings; }
-private:
-    CCharString& operator=(const CCharString&);
-};
-static CCharString Concat(const char* left, const char* right)
+// Links the row's object: CCombatManager::DeregisterAttackingCombatant(attacker). Expected, for 6000 fights: the attacked creature forgets the attacker (also as the last one, then its attack pattern moves on after a melee sequence), leaves the fight or gets its list anew; the attacker loses its sequences and its target; when nobody attacks it either, it leaves the combatants, a bow is reset (not when the item is going away) and the weapon put away; a sneaking victim is out of danger.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+struct Pair { long Id; void* Tc; };
+struct Thing { char Data[0x240]; Pair Map[12]; };                    // the parts of CThing the row reads: the component bits (+0x20) and the sorted component map (+0x44)
+static void Init(Thing& t) { std::memset(&t, 0, sizeof t); At<Pair*>(&t, 0x44) = At<Pair*>(&t, 0x48) = t.Map; At<Pair*>(&t, 0x4C) = t.Map + 12; }
+static void Give(Thing& t, long id, void* tc)
 {
-    char* buffer = (char*)malloc(strlen(left) + strlen(right) + 1);
-    strcpy(buffer, left);
-    strcat(buffer, right);
-    CCharString result(buffer);
-    free(buffer);
-    return result;
+    Pair* p = At<Pair*>(&t, 0x48); for (; p > t.Map && p[-1].Id > id; --p) *p = p[-1];
+    p->Id = id; p->Tc = tc; ++At<Pair*>(&t, 0x48); At<long>(&t, 0x20 + id / 32 * 4) |= 1L << id % 32;
 }
-CCharString operator+(const char* left, const CCharString& right) { return Concat(left, right.m_pData); }
-CCharString operator+(const CCharString& left, const char* right) { return Concat(left.m_pData, right); }
-CCharString operator+(const CCharString& left, const CCharString& right) { return Concat(left.m_pData, right.m_pData); }
-CCharString GFIntToCharString(long value) { char text[32]; sprintf(text, "%ld", value); return CCharString(text); }
-class CDefString { public:
-    long m_index;
-};
-static const char* g_defNames[] = { "NONE", "CREATURE_ARCHER", "CREATURE_BANDIT", "CREATURE_HOBBE", "CREATURE_BALVERINE" };
-struct CDefStringTable {
-    CCharString GetString(CDefString name) { return CCharString(g_defNames[name.m_index]); }
-};
-CDefStringTable g_DefStringTable;
-static char g_traces[8][160];
-static int g_traceCount = 0;
-inline void CombatTrace(const CCharString& text) { strcpy(g_traces[g_traceCount++], text.m_pData); }
-
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-    const SEntry* LowerBound(const long* type) const { const SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-};
-static int g_defDestroyed = 0;
-struct CDefVirtual {
-    virtual void v00() {}
-    virtual void Destroy() { ++g_defDestroyed; }
-};
-class CCreatureDef : public CDefVirtual { public:
-    long          RefCount;
-    void Release() { if (--RefCount == 0) Destroy(); }
-    unsigned char _pad08[0x148 - 0x08];
-    unsigned char Flags148;
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer(T* object) : Object(object) { if (Object) ++Object->RefCount; }
-    ~CDefPointer() { if (Object) Object->Release(); }
-    T* Get() const { return Object; }
-};
-class CThing { public:
-    unsigned char    _pad0[0x18];
-    unsigned __int64 UniqueID;
-    unsigned long    m_presentBits[9];
-    CInterfaceMap    m_interfaces;
-    unsigned char    _pad4c[0x70 - 0x4c];
-    CCreatureDef*    m_pDef;
-    unsigned char    _pad74[0x91 - 0x74];
-    unsigned char    m_flags91;
-    unsigned char    _pad92[0x15c - 0x92];
-    unsigned char    CombatFlags0 : 2;
-    unsigned char    IsAttackingCombatant : 1;
-    unsigned char    IsAttackedCombatant : 1;
-    unsigned char    CombatFlags4 : 4;
-    long             m_defNameIndex;               // test: the def name
-    CDefString GetDefName() const { CDefString name; name.m_index = m_defNameIndex; return name; }
-    unsigned __int64 GetUID() const { return UniqueID; }
-    FABLE_FORCEINLINE bool HasTC(long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
-    {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        return (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetConstInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase : public CThing { public:
-    bool m_isCombatant;                            // test: IsCombatant's answer
-    bool IsCombatant() { return m_isCombatant; }
-};
-class CTCCarrying { public:
-    CThing* m_primary;
-    CThing* GetThingInPrimarySlot() { return m_primary; }
-};
-class CTCWeapon { public:
-    bool m_projectile;
-    int  m_resets;
-    bool IsProjectileWeapon() { return m_projectile; }
-    void ResetAiming() { ++m_resets; }
-};
-enum EDangerStatus { DANGER_NONE = 0 };
-class CTCStealth { public:
-    CThing* m_source;
-    long    m_status;
-    int     m_calls;
-    void SetAsInDanger(CThing* source, EDangerStatus status) { m_source = source; m_status = status; ++m_calls; }
-};
-
-struct CBaseIntelligentPointer {
-    virtual void v00() {}
-    CThing* m_pItem;
-    CBaseIntelligentPointer() : m_pItem(0) {}
-    ~CBaseIntelligentPointer() {}
-    CThing* GetPItem() const { return m_pItem; }
-    void SetPItem(CThing* item) { m_pItem = item; }
-};
-struct CIntelligentPointerThing : CBaseIntelligentPointer {
-    virtual void v00() {}
-    CIntelligentPointerThing() : CBaseIntelligentPointer() {}
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = other.GetPItem(); SetPItem(item); return *this; }
-};
-
-class CCombatSequenceBase { public:
-    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {}
-    virtual void v05() {} virtual void v06() {}
-    virtual bool IsMeleeSequence() { return false; }
-    virtual bool IsRangedSequence() { return false; }
-};
-struct CMeleeSequence : CCombatSequenceBase { bool IsMeleeSequence() { return true; } };
-struct CRangedSequence : CCombatSequenceBase { bool IsRangedSequence() { return true; } };
-struct SCountBlock;
-struct CSequencePointer {
-    CCombatSequenceBase* Object;
-    SCountBlock*         Count;
-};
-struct random_access_iterator_tag {
-    random_access_iterator_tag() { }
-};
-struct CRetailAllocator {
-    CRetailAllocator() { }
-};
-static int g_destroyedSequences = 0;
-CSequencePointer* CopyRange(CSequencePointer* first, CSequencePointer* last, CSequencePointer* result,
-                            const random_access_iterator_tag&, int*)
+static void Hole(Thing& t, long id, void* next, void* behind)        // the bit of id is set, the map has only id + 1: the search ends behind the last pair
+{ Give(t, id + 1, next); At<long>(&t, 0x20 + id / 32 * 4) |= 1L << id % 32; At<Pair*>(&t, 0x48)->Tc = behind; }
+struct Node { long Color; Node *Parent, *Left, *Right; unsigned __int64 Id; char Info[0x68]; }; struct Tree { Node* Header; long Count; };
+static Node g_nodes[6], g_header; static char g_manager[0x40]; static Thing g_attacker, g_attacked, g_item, g_third; static char *g_mine, *g_theirs; static int g_skew, g_at; static char g_log[40], g_want[40]; static void Step(char c) { if (g_at < 38) g_log[g_at++] = c; }
+static int Skew(int n) { return g_skew == 0 ? n / 2 : g_skew == 1 ? 0 : g_skew == 2 ? n - 1 : (n * 7 + 3) % n; }
+static Node* Build(int first, int last, Node* up) { if (first >= last) return 0; int m = first + Skew(last - first); Node* n = &g_nodes[m]; n->Color = 1; n->Parent = up; n->Left = Build(first, m, n); n->Right = Build(m + 1, last, n); return n; }
+// Strings: real texts in a ring, so that the texts of the empty trace can be read.
+struct Str { char* Text; }; static char g_texts[64][200]; static int g_text, g_strings; static char* g_newest;
+static Str* Put(Str* s, const char* a, const char* b) { char* t = g_texts[g_text++ % 64]; std::strcpy(t, a); std::strcat(t, b); s->Text = g_newest = t; ++g_strings; return s; }
+#pragma comment(linker, "/alternatename:??1CCharString@@QAE@XZ=@EndString@4")
+extern "C" void __fastcall EndString(Str* self) { CHECK(self->Text != 0); self->Text = 0; --g_strings; }
+#pragma comment(linker, "/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=@Number@8")
+extern "C" Str* __fastcall Number(Str* result, long value) { char t[20]; std::sprintf(t, "%d", (int)value); return Put(result, t, ""); }
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=@Join1@12")
+extern "C" Str* __fastcall Join1(Str* result, const char* a, const Str* b) { return Put(result, a, b->Text); }
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=@Join2@12")
+extern "C" Str* __fastcall Join2(Str* result, const Str* a, const char* b) { return Put(result, a->Text, b); }
+#pragma comment(linker, "/alternatename:??H@YI?AVCCharString@@ABV0@0@Z=@Join3@12")
+extern "C" Str* __fastcall Join3(Str* result, const Str* a, const Str* b) { return Put(result, a->Text, b->Text); }
+extern "C" { char Names[16]; }
+#pragma comment(linker, "/alternatename:?GDefStringTable@@3VCDefStringTable@@A=_Names")
+#pragma comment(linker, "/alternatename:?GetDefName@CThing@@QBE?AVCDefString@@XZ=@DefName@12")
+extern "C" long* __fastcall DefName(void* self, int, long* result) { *result = self == &g_attacker ? 5 : self == &g_attacked ? 6 : 7; return result; }
+#pragma comment(linker, "/alternatename:?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z=@NameOf@16")
+extern "C" Str* __fastcall NameOf(void* self, int, Str* result, long id) { CHECK(self == Names); return Put(result, id == 5 ? "Bandit" : id == 6 ? "Hero" : "?", ""); }
+// The pointer that forgets a thing that goes: only its target counts here.
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@MakePointer@4")
+extern "C" void* __fastcall MakePointer(void** self) { self[1] = 0; return self; }
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@EndPointer@4")
+extern "C" void __fastcall EndPointer(void** self) { }
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@Target@4")
+extern "C" void* __fastcall Target(void** self) { return self[1]; }
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@SetTarget@12")
+extern "C" void __fastcall SetTarget(void** self, int, void* item) { self[1] = item; }
+#pragma comment(linker, "/alternatename:?IncrementDefenderAttackPattern@CCombatManager@@AAEXAAUCCombatantInfo@@@Z=@Pattern@12")
+extern "C" void __fastcall Pattern(void* self, int, void* info) { CHECK(self == g_manager && info == g_theirs && At<void*>(g_theirs, 0x60) == 0); Step('I'); }
+static int g_attackers;
+#pragma comment(linker, "/alternatename:?erase@?$_Rb_tree@_KU?$pair@$$CB_KPAVCThingCreatureBase@@@std@@U?$_Select1st@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KPAVCThingCreatureBase@@@std@@@2@@std@@QAEIAB_K@Z=@EraseAttacker@12")
+extern "C" unsigned int __fastcall EraseAttacker(void* self, int, const unsigned __int64& id)
 {
-    for (; first != last; ++first, ++result)
-        *result = *first;
-    return result;
+    char want[200]; CHECK(self == g_theirs + 0x34 && id == At<unsigned __int64>(&g_attacker, 0x18)); std::sprintf(want, "Deregistering combatant Bandit was attacking Hero (who has %d things still attacking)", g_attackers - 1); CHECK(std::strcmp(g_newest, want) == 0); Step('E'); --At<long>(self, 4); return 1;
 }
-void DestroyRange(CSequencePointer* first, CSequencePointer* last, const CRetailAllocator&)
-{
-    for (; first != last; ++first) {
-        first->Object = 0;
-        ++g_destroyedSequences;
-    }
-}
-struct CSequenceVector {
-    CSequencePointer* _M_start;
-    CSequencePointer* _M_finish;
-    CSequencePointer* _M_end_of_storage;
-    CSequencePointer& operator[](unsigned long n) { return _M_start[n]; }
-    CSequencePointer* begin() { return _M_start; }
-    CSequencePointer* end() { return _M_finish; }
-    CSequencePointer* erase(CSequencePointer* first, CSequencePointer* last)
-    {
-        CSequencePointer* i = CopyRange(last, _M_finish, first, random_access_iterator_tag(), (int*)0);
-        DestroyRange(i, _M_finish, CRetailAllocator());
-        _M_finish = i;
-        return first;
-    }
-    void clear() { erase(begin(), end()); }
-};
-static unsigned __int64 g_erasedAttackerKey = 0;
-struct CAttackerMap {
-    void*         _M_header;
-    unsigned long _M_node_count;
-    unsigned long _M_compare;
-    unsigned long size() const { return _M_node_count; }
-    unsigned long erase(const unsigned __int64& key) { g_erasedAttackerKey = key; if (_M_node_count) { --_M_node_count; return 1; } return 0; }
-};
-class CAttackingCombatantInfo { public:
-    CThingCreatureBase* Attacked;
-    long  AttackerNumber;
-    long  CombatWheelRingIndex;
-    bool  PreferredAttackDollySet;
-    long  PreferredAttackDollyTimer;
-    float PreferredAttackDollyVector[2];
-    bool  UsingCombatWheel;
-    long  CurrentSequence;
-    CSequenceVector CombatSequences;
-};
-class CDefendingCombatantInfo { public:
-    CAttackerMap  Attackers;
-    unsigned char CombatWheel[0x0c];
-    float         LastVictimWheelUpdatePos[3];
-    long          LastWheelUpdateWorldFrame;
-    CIntelligentPointerThing PLastAttacker;
-    void*         PAttackPattern;
-    long          AttackPatternIndex;
-    long          FrameForNextInstruction;
-};
-struct CCombatantInfo {
-    CThingCreatureBase*     Parent;
-    CAttackingCombatantInfo AttackerInfo;
-    CDefendingCombatantInfo DefenderInfo;
-};
-struct SCombatantNode {
-    char             _M_color;
-    SCombatantNode*  _M_parent;
-    SCombatantNode*  _M_left;
-    SCombatantNode*  _M_right;
-    unsigned __int64 first;
-    CCombatantInfo   second;
-};
-static int g_combatantErases = 0;
-static unsigned __int64 g_erasedCombatantKey = 0;
-struct CCombatantMap {
-    SCombatantNode* _M_header;                     // test: a flat node array
-    unsigned long   _M_node_count;
-    unsigned long   _M_key_compare;
-    SCombatantNode* find(const unsigned __int64& key)
-    {
-        for (unsigned long i = 0; i < _M_node_count; ++i)
-            if (_M_header[i].first == key)
-                return &_M_header[i];
-        return 0;
-    }
-    void erase(const unsigned __int64& key) { ++g_combatantErases; g_erasedCombatantKey = key; }
-};
-
-FABLE_FORCEINLINE void TraceDeregister(CCharString attackerName, const CCharString& attackedName, const CCombatantInfo& attackedInfo)
-{
-    CombatTrace("Deregistering combatant " + attackerName + " was attacking " + attackedName + " (who has " +
-                GFIntToCharString(attackedInfo.DefenderInfo.Attackers.size() - 1) + " things still attacking)");
-}
-FABLE_FORCEINLINE void TraceDeregister(const CThing* attacker, CCharString attackedName, const CCombatantInfo& attackedInfo)
-{
-    TraceDeregister(g_DefStringTable.GetString(attacker->GetDefName()), attackedName, attackedInfo);
-}
-class CCombatManager {
-public:
-    virtual void v00() {}
-    unsigned char _sequences[0x0c];
-    CCombatantMap Combatants;
-    // test recorders
-    int                 m_patternCalls;
-    CCombatantInfo*     m_patternInfo;
-    CThingCreatureBase* m_unsheathCreature;
-    long                m_unsheathWeapon;
-    int                 m_updateCalls;
-    CCombatantInfo*     m_updateInfo;
-    bool                m_updateForce;
-    CThingCreatureBase* m_deregisteredDefender;
-    void IncrementDefenderAttackPattern(CCombatantInfo& info) { ++m_patternCalls; m_patternInfo = &info; }
-    void CreatureUnsheathWeapon(CThingCreatureBase* creature, long weapon) { m_unsheathCreature = creature; m_unsheathWeapon = weapon; }
-    void UpdateAttackingCombatantsList(CCombatantInfo& info, bool force) { ++m_updateCalls; m_updateInfo = &info; m_updateForce = force; }
-    void DeregisterAttackedCombatant(CThingCreatureBase* attacked) { m_deregisteredDefender = attacked; }
-    void DeregisterAttackingCombatant(CThingCreatureBase* attacker);
-};
-
-void CCombatManager::DeregisterAttackingCombatant(CThingCreatureBase* attacker)
-{
-    CCombatantInfo& info = Combatants.find(attacker->GetUID())->second;
-    CThingCreatureBase* attacked = info.AttackerInfo.Attacked;
-    CCombatantInfo& attackedInfo = Combatants.find(attacked->GetUID())->second;
-    if (attackedInfo.DefenderInfo.PLastAttacker.GetPItem() == attacker) {
-        attackedInfo.DefenderInfo.PLastAttacker = 0;
-        if (info.AttackerInfo.CurrentSequence >= 0) {
-            CCombatSequenceBase* sequence = info.AttackerInfo.CombatSequences[info.AttackerInfo.CurrentSequence].Object;
-            if (sequence->IsMeleeSequence() || sequence->IsRangedSequence())
-                IncrementDefenderAttackPattern(attackedInfo);
-        }
-    }
-    TraceDeregister(attacker, g_DefStringTable.GetString(info.AttackerInfo.Attacked->GetDefName()), attackedInfo);
-    attackedInfo.DefenderInfo.Attackers.erase(attacker->GetUID());
-    if (attackedInfo.DefenderInfo.Attackers.size() == 0) {
-        DeregisterAttackedCombatant(attacked);
-    } else {
-        CombatTrace("deregistered guy but defender is still has " + GFIntToCharString(attackedInfo.DefenderInfo.Attackers.size()) +
-                    " attackers");
-        UpdateAttackingCombatantsList(attackedInfo, true);
-    }
-    info.AttackerInfo.CombatSequences.clear();
-    info.AttackerInfo.Attacked = 0;
-    attacker->IsAttackingCombatant = 0;
-    if (!attacker->IsCombatant()) {
-        Combatants.erase(attacker->GetUID());
-        CTCCarrying* carrying;
-        if (attacker->GetConstInterface(&carrying, 0x46)) {
-            CThing* item = carrying->GetThingInPrimarySlot();
-            CTCWeapon* weapon;
-            if (item && !(item->m_flags91 & 1) && item->GetInterface(&weapon, 0x48)) {
-                if (weapon->IsProjectileWeapon())
-                    weapon->ResetAiming();
-            }
-        }
-        CCreatureDef* def = CDefPointer<CCreatureDef>(attacker->m_pDef).Get();
-        if (def->Flags148 & 0x20)
-            CreatureUnsheathWeapon(attacker, 3);
-    }
-    if (attacked->HasTC(0x36))
-        attacked->GetTC<CTCStealth>(0x36)->SetAsInDanger(attacker, DANGER_NONE);
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
-static void ClearThing(CThing& thing, unsigned __int64 uid, long defName, CCreatureDef* def)
-{
-    memset(&thing, 0, sizeof(CThing));
-    thing.UniqueID = uid;
-    thing.m_defNameIndex = defName;
-    thing.m_pDef = def;
-}
-static void AddInterface(CThing& thing, CInterfaceMap::SEntry* storage, long type, void* component)
-{
-    storage[0].type = type;
-    storage[0].component = (CTCBase*)component;
-    storage[1].type = 0x7fffffff;                  // sentinel past the end
-    storage[1].component = 0;
-    thing.m_interfaces.first = storage;
-    thing.m_interfaces.last = storage + 1;
-    thing.m_presentBits[type >> 5] |= 1UL << (type & 31);
-}
-static void SetupAttacker(SCombatantNode& node, CThingCreatureBase& attacker, CThingCreatureBase* attacked,
-                          CSequencePointer* sequences, int sequenceCount, long current)
-{
-    node.first = attacker.UniqueID;
-    node.second.Parent = &attacker;
-    node.second.AttackerInfo.Attacked = attacked;
-    node.second.AttackerInfo.CurrentSequence = current;
-    node.second.AttackerInfo.CombatSequences._M_start = sequences;
-    node.second.AttackerInfo.CombatSequences._M_finish = sequences + sequenceCount;
-    node.second.AttackerInfo.CombatSequences._M_end_of_storage = sequences + sequenceCount;
-    node.second.DefenderInfo.Attackers._M_node_count = 0;
-    attacker.IsAttackingCombatant = 1;
-}
-static int Fail(int line)
-{
-    printf("006ed510_TEST FAIL\n");
-    fprintf(stderr, "check failed at line %d\n", line);
-    return 1;
-}
-#define CHECK(c) do { if (!(c)) return Fail(__LINE__); } while (0)
-
+#pragma comment(linker, "/alternatename:?DeregisterAttackedCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z=@LeaveFight@12")
+extern "C" void __fastcall LeaveFight(void* self, int, void* thing) { CHECK(self == g_manager && thing == &g_attacked); Step('D'); }
+#pragma comment(linker, "/alternatename:?UpdateAttackingCombatantsList@CCombatManager@@AAEXAAUCCombatantInfo@@_N@Z=@Update@16")
+extern "C" void __fastcall Update(void* self, int, void* info, int all) { CHECK((char)all == 1); char want[200]; std::sprintf(want, "deregistered guy but defender is still has %d attackers", g_attackers - 1); CHECK(std::strcmp(g_newest, want) == 0); CHECK(self == g_manager && info == g_theirs); Step('U'); }
+#pragma comment(linker, "/alternatename:?IsInMeleeAsAttacked@CThingCreatureBase@@QBE_NXZ=@InMelee@4")
+extern "C" bool __fastcall InMelee(void* self) { CHECK(self == &g_attacker && (At<unsigned char>(self, 0x15C) & 4) == 0); Step('M'); return g_nodes[5].Info[0] != 0; }
+#pragma comment(linker, "/alternatename:?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEIAB_K@Z=@EraseCombatant@12")
+extern "C" unsigned int __fastcall EraseCombatant(void* self, int, const unsigned __int64& id) { CHECK(self == g_manager + 0x10 && id == At<unsigned __int64>(&g_attacker, 0x18)); Step('C'); return 1; }
+static char g_carrying, g_weapon, g_stealth; static Thing* g_held; static bool g_bow;
+#pragma comment(linker, "/alternatename:?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ=@Held@4")
+extern "C" void* __fastcall Held(void* self) { CHECK(self == &g_carrying); Step('P'); return g_held; }
+#pragma comment(linker, "/alternatename:?IsProjectileWeapon@CTCWeapon@@QBE_NXZ=@IsBow@4")
+extern "C" bool __fastcall IsBow(void* self) { CHECK(self == &g_weapon); Step('J'); return g_bow; }
+#pragma comment(linker, "/alternatename:?ResetAiming@CTCWeapon@@QAEXXZ=@ResetAiming@4")
+extern "C" void __fastcall ResetAiming(void* self) { CHECK(self == &g_weapon); Step('R'); }
+#pragma comment(linker, "/alternatename:?CreatureUnsheathWeapon@CCombatManager@@QAEXAAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z=@Unsheath@16")
+extern "C" void __fastcall Unsheath(void* self, int, void* thing, int type) { CHECK(self == g_manager && thing == &g_attacker && type == 3); Step('W'); }
+#pragma comment(linker, "/alternatename:?SetAsInDanger@CTCStealth@@QAEXABVCThing@@W4EDangerStatus@NStealth@@@Z=@InDanger@16")
+extern "C" void __fastcall InDanger(void* self, int, const void* thing, int status) { CHECK(self == &g_stealth && thing == &g_attacker && status == 0); Step('S'); }
+struct Sequence { void** Table; bool Melee, Breaks; }; struct Counted { Sequence* What; void* Refs; }; static Sequence g_sequences[3]; static Counted g_list[4];
+extern "C" bool __fastcall IsMelee(Sequence* self) { return self->Melee; }
+extern "C" bool __fastcall IsBreak(Sequence* self) { return self->Breaks; }
+static void* g_table[9]; static void* g_defTable[2]; static int g_destroyed;
+class CCombatSequenceBase; template <class T> class CCountedPointer { T* What; void* Refs; };
+namespace std { struct __false_type { }; template <class I> void __fastcall __destroy_aux(I first, I last, const __false_type&) { CHECK((void*)last == At<void*>(g_mine, 0x2C)); g_destroyed = last - first; Step('X'); } template void __fastcall __destroy_aux(CCountedPointer<CCombatSequenceBase>*, CCountedPointer<CCombatSequenceBase>*, const __false_type&); }
+static int g_next = 7; static int Next(int limit) { g_next = g_next * 1103 + 12345 & 0x7FFFFFF; return (g_next >> 7) % limit; }
+static void Put(Thing& t, long id, void* tc, int how) { if (how == 1) Give(t, id, tc); else if (how == 2) Hole(t, id, &g_third, tc); }
+// Every other component bit is set: only the right one may count.
+static void Mask(Thing& t, long id, bool has) { std::memset(&t.Data[0x20], 0xFF, 0x14); if (!has) At<long>(&t, 0x20 + id / 32 * 4) &= ~(1L << id % 32); }
+extern "C" void __fastcall Row(void* self, int, void* attacker);
+#pragma comment(linker, "/alternatename:@Row@12=?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z")
 int main()
 {
-    CCreatureDef defA, defB, defC, defD;
-    defA.RefCount = 1; defA.Flags148 = 0;
-    defB.RefCount = 1; defB.Flags148 = 0x20;
-    defC.RefCount = 1; defC.Flags148 = 0x00;
-    defD.RefCount = 1; defD.Flags148 = 0;
-    CThingCreatureBase archer, bandit, hobbe, balverine;
-    ClearThing(archer, 100, 1, &defA);
-    ClearThing(bandit, 200, 2, &defD);
-    ClearThing(hobbe, 300, 3, &defB);
-    ClearThing(balverine, 400, 4, &defC);
-    archer.m_isCombatant = true;
-    bandit.m_isCombatant = true;
-    hobbe.m_isCombatant = false;
-    balverine.m_isCombatant = false;
-
-    CTCStealth stealth;
-    stealth.m_source = 0; stealth.m_status = -1; stealth.m_calls = 0;
-    CInterfaceMap::SEntry banditInterfaces[2];
-    AddInterface(bandit, banditInterfaces, 0x36, &stealth);
-
-    CThing bow, rustyBow;
-    ClearThing(bow, 900, 0, 0);
-    ClearThing(rustyBow, 901, 0, 0);
-    rustyBow.m_flags91 = 1;                        // dead item
-    CTCWeapon bowWeapon, rustyWeapon;
-    bowWeapon.m_projectile = true; bowWeapon.m_resets = 0;
-    rustyWeapon.m_projectile = true; rustyWeapon.m_resets = 0;
-    CInterfaceMap::SEntry bowInterfaces[2], rustyInterfaces[2];
-    AddInterface(bow, bowInterfaces, 0x48, &bowWeapon);
-    AddInterface(rustyBow, rustyInterfaces, 0x48, &rustyWeapon);
-    CTCCarrying hobbeCarrying, balverineCarrying;
-    hobbeCarrying.m_primary = &bow;
-    balverineCarrying.m_primary = &rustyBow;
-    CInterfaceMap::SEntry hobbeInterfaces[2], balverineInterfaces[2];
-    AddInterface(hobbe, hobbeInterfaces, 0x46, &hobbeCarrying);
-    AddInterface(balverine, balverineInterfaces, 0x46, &balverineCarrying);
-
-    CMeleeSequence melee;
-    CRangedSequence ranged;
-    CSequencePointer archerSequences[2], hobbeSequences[1], balverineSequences[2];
-    archerSequences[0].Object = &ranged; archerSequences[0].Count = 0;
-    archerSequences[1].Object = &melee;  archerSequences[1].Count = 0;
-    hobbeSequences[0].Object = &melee;   hobbeSequences[0].Count = 0;
-    balverineSequences[0].Object = &ranged; balverineSequences[0].Count = 0;
-    balverineSequences[1].Object = &melee;  balverineSequences[1].Count = 0;
-
-    SCombatantNode nodes[4];
-    SetupAttacker(nodes[0], archer, &bandit, archerSequences, 2, 1);
-    SetupAttacker(nodes[1], bandit, 0, 0, 0, -1);
-    nodes[1].second.AttackerInfo.CombatSequences._M_start = 0;
-    nodes[1].second.DefenderInfo.Attackers._M_node_count = 3;
-    nodes[1].second.DefenderInfo.PLastAttacker.SetPItem(&archer);
-    SetupAttacker(nodes[2], hobbe, &bandit, hobbeSequences, 1, -1);
-    SetupAttacker(nodes[3], balverine, &bandit, balverineSequences, 2, 0);
-
-    CCombatManager manager;
-    manager.Combatants._M_header = nodes;
-    manager.Combatants._M_node_count = 4;
-    manager.m_patternCalls = 0; manager.m_patternInfo = 0;
-    manager.m_unsheathCreature = 0; manager.m_unsheathWeapon = 0;
-    manager.m_updateCalls = 0; manager.m_updateInfo = 0; manager.m_updateForce = false;
-    manager.m_deregisteredDefender = 0;
-    CCombatantInfo& defender = nodes[1].second;
-
-    // 1. the archer (a combatant, current sequence melee, the defender's last attacker) leaves; 2 attackers stay
-    manager.DeregisterAttackingCombatant(&archer);
-    CHECK(manager.m_patternCalls == 1 && manager.m_patternInfo == &defender);
-    CHECK(defender.DefenderInfo.PLastAttacker.GetPItem() == 0);
-    CHECK(g_traceCount == 2);
-    CHECK(strcmp(g_traces[0], "Deregistering combatant CREATURE_ARCHER was attacking CREATURE_BANDIT (who has 2 things still attacking)") == 0);
-    CHECK(strcmp(g_traces[1], "deregistered guy but defender is still has 2 attackers") == 0);
-    CHECK(defender.DefenderInfo.Attackers.size() == 2 && g_erasedAttackerKey == 100);
-    CHECK(manager.m_updateCalls == 1 && manager.m_updateInfo == &defender && manager.m_updateForce);
-    CHECK(manager.m_deregisteredDefender == 0);
-    CHECK(nodes[0].second.AttackerInfo.CombatSequences._M_finish == archerSequences && g_destroyedSequences == 2);
-    CHECK(nodes[0].second.AttackerInfo.Attacked == 0 && archer.IsAttackingCombatant == 0);
-    CHECK(g_combatantErases == 0 && manager.m_unsheathCreature == 0);
-    CHECK(stealth.m_calls == 1 && stealth.m_source == &archer && stealth.m_status == DANGER_NONE);
-    CHECK(defA.RefCount == 1);
-
-    // 2. the hobbe (not a combatant, no current sequence, not the last attacker) leaves; its live bow is reset and the
-    //    def asks for an unsheathe
-    defender.DefenderInfo.PLastAttacker.SetPItem(&archer);
-    manager.DeregisterAttackingCombatant(&hobbe);
-    CHECK(manager.m_patternCalls == 1);
-    CHECK(defender.DefenderInfo.PLastAttacker.GetPItem() == &archer);
-    CHECK(g_traceCount == 4);
-    CHECK(strcmp(g_traces[2], "Deregistering combatant CREATURE_HOBBE was attacking CREATURE_BANDIT (who has 1 things still attacking)") == 0);
-    CHECK(strcmp(g_traces[3], "deregistered guy but defender is still has 1 attackers") == 0);
-    CHECK(manager.m_updateCalls == 2 && manager.m_deregisteredDefender == 0);
-    CHECK(g_combatantErases == 1 && g_erasedCombatantKey == 300);
-    CHECK(bowWeapon.m_resets == 1);
-    CHECK(manager.m_unsheathCreature == &hobbe && manager.m_unsheathWeapon == 3);
-    CHECK(defB.RefCount == 1 && g_defDestroyed == 0);
-    CHECK(hobbe.IsAttackingCombatant == 0 && g_destroyedSequences == 3);
-    CHECK(stealth.m_calls == 2 && stealth.m_source == &hobbe);
-
-    // 3. the balverine (not a combatant, current sequence ranged, the last attacker) leaves the defender with nobody;
-    //    its bow is dead, the def has no unsheathe flag, and the defender has lost its stealth component
-    defender.DefenderInfo.PLastAttacker.SetPItem(&balverine);
-    bandit.m_presentBits[0x36 >> 5] = 0;
-    manager.m_unsheathCreature = 0;
-    manager.DeregisterAttackingCombatant(&balverine);
-    CHECK(manager.m_patternCalls == 2 && defender.DefenderInfo.PLastAttacker.GetPItem() == 0);
-    CHECK(g_traceCount == 5);
-    CHECK(strcmp(g_traces[4], "Deregistering combatant CREATURE_BALVERINE was attacking CREATURE_BANDIT (who has 0 things still attacking)") == 0);
-    CHECK(defender.DefenderInfo.Attackers.size() == 0 && manager.m_deregisteredDefender == &bandit);
-    CHECK(manager.m_updateCalls == 2);
-    CHECK(g_combatantErases == 2 && g_erasedCombatantKey == 400);
-    CHECK(rustyWeapon.m_resets == 0 && manager.m_unsheathCreature == 0);
-    CHECK(defC.RefCount == 1 && g_defDestroyed == 0);
-    CHECK(stealth.m_calls == 2);
-    CHECK(g_destroyedSequences == 5);
-
-    CHECK(g_liveStrings == 0);
-    printf("006ed510_TEST PASS\n");
+    static const unsigned __int64 ids[5] = { 1, 0x7FFFFFFF00000005ui64, 0x8000000000000000ui64, 0x8000000000000001ui64, 0xFFFFFFFF00000000ui64 }; int round, i; g_table[7] = (void*)IsMelee; g_table[8] = (void*)IsBreak;
+    for (round = 0; round < 6000; ++round) {
+        int n = 2 + Next(4), a = Next(n), b = (a + 1 + Next(n - 1)) % n; g_skew = Next(4); std::memset(g_nodes, 0x5A, sizeof g_nodes); for (i = 0; i < 5; ++i) g_nodes[i].Id = ids[i]; g_header.Parent = Build(0, n, &g_header); g_header.Left = g_nodes; g_header.Right = g_nodes + n - 1; At<void*>(g_manager, 0x10) = &g_header; At<long>(g_manager, 0x14) = n;
+        Init(g_attacker); Init(g_attacked); Init(g_item); At<unsigned __int64>(&g_attacker, 0x18) = ids[a]; At<unsigned __int64>(&g_attacked, 0x18) = ids[b]; g_mine = g_nodes[a].Info; g_theirs = g_nodes[b].Info; g_attackers = 1 + Next(3);
+        int last = Next(3), current = Next(4) - 1, melee = Next(2), carry = Next(3), stealth = Next(3), item = Next(5); bool dying = item == 1 || item > 2 && Next(4) == 0, attacked = Next(3) == 0, puts = Next(2) != 0; long tree[2]; g_bow = Next(2) != 0; g_nodes[5].Info[0] = attacked; (void)tree;
+        for (i = 0; i < 3; ++i) { g_sequences[i].Table = g_table; g_sequences[i].Melee = i == current && melee; g_sequences[i].Breaks = i == current && Next(2); g_list[i].What = &g_sequences[i]; } bool moves = current >= 0 && (g_sequences[current].Melee || g_sequences[current].Breaks);
+        At<void*>(g_mine, 4) = &g_attacked; At<int>(g_mine, 0x24) = current; At<void*>(g_mine, 0x28) = g_list; At<void*>(g_mine, 0x2C) = g_list + 3; At<long>(g_theirs, 0x38) = g_attackers; At<void*>(g_theirs, 0x60) = last == 0 ? &g_attacker : last == 1 ? &g_third : 0;
+        At<unsigned char>(&g_attacker, 0x15C) = 0xFF; Put(g_attacker, 0x46, &g_carrying, carry); Put(g_attacked, 0x36, &g_stealth, stealth); g_held = item ? &g_item : 0; At<unsigned char>(&g_item, 0x91) = dying ? 1 : 0xFE; if (item > 2) Put(g_item, 0x48, &g_weapon, item - 2);
+        if (Next(2)) { Mask(g_attacker, 0x46, carry != 0); Mask(g_attacked, 0x36, stealth != 0); Mask(g_item, 0x48, item > 2); }
+        static long def[0x60]; def[0] = (long)g_defTable; def[1] = 9; At<unsigned char>(def, 0x148) = puts ? 0x20 : 0xDF; At<void*>(&g_attacker, 0x70) = def;
+        char* w = g_want; std::memset(g_want, 0, sizeof g_want); std::memset(g_log, 0, sizeof g_log); g_at = g_strings = 0; g_destroyed = -1; if (last == 0 && moves) *w++ = 'I'; *w++ = 'E'; *w++ = g_attackers == 1 ? 'D' : 'U'; *w++ = 'X'; *w++ = 'M';
+        if (!attacked) { *w++ = 'C'; if (carry) { *w++ = 'P'; if (item > 2 && !dying) { *w++ = 'J'; if (g_bow) *w++ = 'R'; } } if (puts) *w++ = 'W'; } if (stealth) *w++ = 'S';
+        Row(g_manager, 0, &g_attacker); CHECK(std::strcmp(g_log, g_want) == 0); CHECK(g_strings == 0); CHECK(g_destroyed == 3 && At<void*>(g_mine, 0x28) == g_list && At<void*>(g_mine, 0x2C) == g_list); CHECK(At<void*>(g_mine, 4) == 0 && At<int>(g_mine, 0x24) == current);
+        CHECK(At<void*>(g_theirs, 0x60) == (last == 1 ? &g_third : 0)); CHECK(def[1] == 9); CHECK(At<unsigned char>(&g_attacker, 0x15C) == 0xFB); CHECK(At<long>(g_theirs, 0x38) == g_attackers - 1); CHECK(At<unsigned __int64>(&g_attacker, 0x18) == ids[a]);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("006ed510_TEST PASS\n");
     return 0;
 }
+// Everything else that the object names: never reached.

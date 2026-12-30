@@ -19,13 +19,15 @@
 #define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 #define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
 #define FABLE_RETAIL_STLP_MAP
-#include <new>
-#include "stlport/fable_map.h"
+#define FABLE_RETAIL_CTHREADEDFILE
+#define FABLE_RETAIL_CTHREADEDFILE_PROCESS_PASS27
+#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
+#define FABLE_RETAIL_CTHREADEDFILE_PENDING_BASE_LOOKUPS
+#define FABLE_RETAIL_CTHREADEDFILE_FIND_TEMPLATES   // _Rb_tree::find 0x009902D0 is a member template
+#define FABLE_RETAIL_CTHREADEDFILE_REMOVE_FROM_PENDING_DECL
+#define FABLE_RETAIL_CTHREADEDFILEMANAGER_CFILEOBJECT_PUBLIC
+#define FABLE_RETAIL_WIN32_OVERLAPPED_FILE_API_PASS27
+#include "engine/CThreadedFileManager.h"
 
-class CThreadedFileManager {
-public:
-    class CFileObject;
-};
-
-
-template class std::map<unsigned long, CThreadedFileManager::CFileObject*>;
+// Only operator[] is instantiated: with the whole class the object also held an unused copy of find (0x009902D0) under its former name.
+template CThreadedFileManager::CFileObject*& std::map<unsigned long, CThreadedFileManager::CFileObject*>::operator[](const unsigned long&);

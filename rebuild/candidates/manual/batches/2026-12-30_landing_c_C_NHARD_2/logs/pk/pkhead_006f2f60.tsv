@@ -1,0 +1,5 @@
+# leaf ??1CombatDialogueManager@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CCombatDialogueDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?Clear@CSpeechGroupInfoMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CSpeechGroupInfoMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ

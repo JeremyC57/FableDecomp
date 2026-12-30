@@ -28,7 +28,13 @@ public:
  bool IsValid(const class CCombatAbilityData& combat_ability, unsigned long* prandom_seed) const;   // 0x007332F0
  void SetAsActive(const class CCombatAbilityData& combat_ability);      // 0x007330A0
  void SetAsFinished(const class CCombatAbilityData& combat_ability);    // 0x007330C0
+#ifdef FABLE_RETAIL_CCOMBATABILITY_RESET_BODY
+ // Nested opt-in (rows 0x00733F70 SetBlockBroken and 0x007340B0 OnKnockDown): retail expands Reset (home 0x007330E0) there; Ego_d.pdb puts all three functions in
+ // tc_combat.cpp (lines 230-233, 1263-1279, 1551-1566). Body only: no layout change.
+ void Reset() { ActiveTimer=-1; RepeatTimer=-1; }
+#else
  void Reset();                                                           // 0x007330E0
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(11, sizeof(CCombatAbility)==8);

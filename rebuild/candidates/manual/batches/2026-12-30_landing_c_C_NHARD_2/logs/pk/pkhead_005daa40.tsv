@@ -1,0 +1,7 @@
+# leaf ?IsProjectileWeapon@CTCWeapon@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointeeBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?IsProjectileWeaponClass@CTCWeapon@@SA_NW4EWeaponClass@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCWeaponDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@VCWeaponDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCWeaponDef@@@@QBEPAVCWeaponDef@@XZ
+EQ	EQ	005da7f0	b,c	pickany	32	32	n	n	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ

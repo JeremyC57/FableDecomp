@@ -270,11 +270,24 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
 public:
-    void SetNextComboChainPos(CCombatActionBase const&);
+    void SetNextComboChainPos(const class CCombatActionBase& action);              // 0x00734570, all three PDBs: ?SetNextComboChainPos@CTCCombat@@QAEXABVCCombatActionBase@@@Z
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
 public:
-    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
+    bool HasAppropriateFollowingCombo(const class CAnimationEntry& entry) const;   // 0x00733950, all three PDBs: ?HasAppropriateFollowingCombo@CTCCombat@@QBE_NABVCAnimationEntry@@@Z
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_GETBLOCKINGANIMATIONENTRY_DECL
+public:
+    const class CAnimationEntry& GetBlockingAnimationEntry() const;                // 0x00733690, all three PDBs: ?GetBlockingAnimationEntry@CTCCombat@@QBEABVCAnimationEntry@@XZ
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_SETBLOCKBROKEN_ONKNOCKDOWN_DECL
+public:
+    void SetBlockBroken(CThing& attacker);                                         // 0x00733F70, all three PDBs: ?SetBlockBroken@CTCCombat@@QAEXAAVCThing@@@Z
+    void OnKnockDown();                                                            // 0x007340B0, all three PDBs: ?OnKnockDown@CTCCombat@@QAEXXZ
+#endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_GETCOMBOMAXSTAGE_DECL
+private:
+    long GetComboMaxStage() const;                                                 // 0x00733910, all three PDBs: ?GetComboMaxStage@CTCCombat@@ABEJXZ (private)
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
 public:
@@ -384,11 +397,11 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
 public:
-    void SetNextComboChainPos(CCombatActionBase const&);
+    void SetNextComboChainPos(const class CCombatActionBase& action);
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_HASAPPROPRIATEFOLLOWINGCOMBO_DECL
 public:
-    bool HasAppropriateFollowingCombo(CAnimationEntry const*);
+    bool HasAppropriateFollowingCombo(const class CAnimationEntry& entry) const;
 #endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_ISBLOCKING_DECL
 public:

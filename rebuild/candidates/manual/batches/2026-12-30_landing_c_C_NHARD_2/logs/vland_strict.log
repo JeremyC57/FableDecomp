@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00401c00   RELOCATION_MATCH PASS   GFHandleSystemInitError
+006d6540   MATCH            PASS   GetMeleeStrikeAnimationSpeedMultiplierLimitHigh
+006ec7d0   RELOCATION_MATCH PASS   AddRing
+006f2350   RELOCATION_MATCH PASS   ~map
+0098e770   RELOCATION_MATCH PASS   RemoveObjectFromPendingMap
+0098eff0   RELOCATION_MATCH PASS   SetObjectPriority
+009cae40   WARN STANDIN_LEAF ??_GCGroupEntry@NGameText@@UAEPAXI@Z (catalog NGameText::CGroupEntry::`scalar_deleting_destructor'; names another function)
+009cae40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0098fe70   MATCH            PASS   _M_find
+
+WINS: 8
+  00401c00 RELOCATION_MATCH _global::?GFHandleSystemInitError@@YGXK@Z
+  006d6540 MATCH CTCHeroExperience::?GetMeleeStrikeAnimationSpeedMultiplierLimitHigh@CTCHeroExperience@@QBEMXZ
+  006ec7d0 RELOCATION_MATCH CDefendingCombatantInfo::CCombatWheel::?AddRing@CCombatWheel@CDefendingCombatantInfo@@QAEAAVCCombatRing@2@ABVCCombatTypeDef@@@Z
+  006f2350 RELOCATION_MATCH std::map::??1?$map@KVTSpeechGroupInfo@CombatDialogueManager@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@4@@std@@QAE@XZ
+  0098e770 RELOCATION_MATCH CThreadedFileManager::?RemoveObjectFromPendingMap@CThreadedFileManager@@AAEXPAVCFileObject@1@@Z
+  0098eff0 RELOCATION_MATCH CThreadedFileManager::?SetObjectPriority@CThreadedFileManager@@QAEXKW4EThreadedFilePriority@@@Z
+  009cae40 RELOCATION_MATCH NGameText::CGroupEntry::??_GCGroupEntry@NGameText@@UAEPAXI@Z
+  0098fe70 MATCH std::_Rb_tree::??$_M_find@VCPendingObjectSortKey@CThreadedFileManager@@@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@1@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z
+addr       parity           behav  name
+006a98d0   MATCH            PASS   GetHeroCombatDef
+006e7c40   MATCH            PASS   find
+006efc30   RELOCATION_MATCH PASS   _M_erase
+00751b70   MATCH            PASS   GetAnimationTurningSpeedMultiplier
+0098e7d0   RELOCATION_MATCH PASS   CloseAllStreamsForFile
+0098f0e0   RELOCATION_MATCH PASS   SetObjectPriority
+009e6270   RELOCATION_MATCH PASS   __uninitialized_copy
+
+WINS: 7
+  006a98d0 MATCH CThingPlayerCreature::?GetHeroCombatDef@CThingPlayerCreature@@QBEABVCHeroCombatDef@@XZ
+  006e7c40 MATCH std::_Rb_tree::??$find@J@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Const_traits@U?$pair@$$CBJJ@std@@@2@@1@ABJ@Z
+  006efc30 RELOCATION_MATCH std::_Rb_tree::?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@Z
+  00751b70 MATCH CTCLook::?GetAnimationTurningSpeedMultiplier@CTCLook@@QBEMXZ
+  0098e7d0 RELOCATION_MATCH CThreadedFileManager::?CloseAllStreamsForFile@CThreadedFileManager@@QAEXPAVCThreadedFile@@@Z
+  0098f0e0 RELOCATION_MATCH CThreadedFile::?SetObjectPriority@CThreadedFile@@QAEXKW4EThreadedFilePriority@@@Z
+  009e6270 RELOCATION_MATCH std::??$__uninitialized_copy@PAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@0@PAU10@00ABU__false_type@0@@Z
+addr       parity           behav  name
+006d6530   MATCH            PASS   GetMeleeStrikeAnimationSpeedMultiplierLimitLow
+006eab60   RELOCATION_MATCH PASS   RegisterSequence
+006f19a0   RELOCATION_MATCH PASS   ~_Rb_tree
+008b0d10   RELOCATION_MATCH PASS   RegisterCombatSequences
+0098eb20   RELOCATION_MATCH PASS   RemoveObject
+0098f370   RELOCATION_MATCH PASS   WaitForObjectToFinish
+00d3a9b0   RELOCATION_MATCH PASS   MakeRoundStartComment
+
+WINS: 7
+  006d6530 MATCH CTCHeroExperience::?GetMeleeStrikeAnimationSpeedMultiplierLimitLow@CTCHeroExperience@@QBEMXZ
+  006eab60 RELOCATION_MATCH CCombatManager::?RegisterSequence@CCombatManager@@AAEXP6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZVCCharString@@@Z
+  006f19a0 RELOCATION_MATCH std::_Rb_tree::??1?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAE@XZ
+  008b0d10 RELOCATION_MATCH CCombatManager::?RegisterCombatSequences@CCombatManager@@AAEXXZ
+  0098eb20 RELOCATION_MATCH CThreadedFileManager::?RemoveObject@CThreadedFileManager@@QAE_NK@Z
+  0098f370 RELOCATION_MATCH CThreadedFile::?WaitForObjectToFinish@CThreadedFile@@QAEXK@Z
+  00d3a9b0 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::?MakeRoundStartComment@CFH_Prisoner@CQ_FireHeartScript@NScript@@AAEXXZ

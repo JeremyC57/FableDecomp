@@ -1,0 +1,8 @@
+??0?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@QAE@PAU?$_Rb_tree_node@PAVCBankFileAsyncData@@@1@@Z
+??C?$CCountedPointer@VCThreadedFile@@@@QBEPAVCThreadedFile@@XZ
+??D?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@QBEABQAVCBankFileAsyncData@@XZ
+??E?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@std@@QAEAAU01@XZ
+?begin@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@2@XZ
+?begin@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@2@XZ
+?end@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@2@XZ
+?end@?$set@PAVCBankFileAsyncData@@U?$less@PAVCBankFileAsyncData@@@std@@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@QBE?AU?$_Rb_tree_iterator@PAVCBankFileAsyncData@@U?$_Const_traits@PAVCBankFileAsyncData@@@std@@@2@XZ

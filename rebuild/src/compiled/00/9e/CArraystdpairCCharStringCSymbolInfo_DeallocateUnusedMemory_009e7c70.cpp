@@ -1,54 +1,36 @@
-// CArray<std::pair<CCharString, CSymbolInfo> >::DeallocateUnusedMemory() -- shrink the array to fit: when it has spare capacity, copy the elements into an exactly reserved temporary, release the old storage and adopt the temporary's
-// Leaf: ?DeallocateUnusedMemory@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7C70, length 152 bytes (+ int3 padding); reached from the landed CSymbolMap::RemoveUnusedMemory 0x009E5350 (`add ecx,4 ; jmp`, the
-// CVectorMap<CCharString, CSymbolInfo> Data array) and two other CSymbolMap rows (0x009E5C52, 0x009E5DB5).
-// Callees: vector::reserve 0x009E72C0 (on the temporary), vector::_M_range_insert(pos, first, last, forward_iterator_tag)
-// 0x009E73F0, CArray::DeallocateMemory 0x009E7680, the range destroy 0x006FBCC0 (__fastcall first, last, tag), free 0x00BFEA14.
-// Shape: the CArray<CMapInfo>::DeallocateUnusedMemory 0x0051B560 form: `capacity() > size()` computes the size first (ecx) and
-// compares unsigned (`jbe`); the temporary's inline constructor zeroes its three words (immediate stores) after the size push;
-// the hand-over detaches the old start/finish through `Exchange(slot, new)` and destroys + frees the old range (a real
-// `swap(temp)` + inline temporary destructor keeps dead stores into the escaped temporary). Both empty tags share frame byte 3.
-extern "C" void __cdecl free(void* p);                                           // 0x00BFEA14
-
-class CCharString { public: void* PStringData; };
-struct CSymbolInfo { unsigned long words[3]; };
-struct SSymbolPair {                            // std::pair<CCharString, CSymbolInfo>, 0x10 bytes (`sar 4`)
-    CCharString first;
-    CSymbolInfo second;
-};
-struct forward_iterator_tag { forward_iterator_tag() { } };
-struct __false_type { __false_type() { } };
-
-void __fastcall DestroyRange(SSymbolPair* first, SSymbolPair* last, const __false_type& tag);   // 0x006FBCC0
-
-template<class T> class CArray { public:
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    CArray() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    unsigned long size() const { return (unsigned long)(_M_finish - _M_start); }
-    unsigned long capacity() const { return (unsigned long)(_M_end_of_storage - _M_start); }
-    T* begin() { return _M_start; }
-    T* end() { return _M_finish; }
-    void reserve(unsigned long n);                                                         // 0x009E72C0
-    void _M_range_insert(T* pos, T* first, T* last, const forward_iterator_tag& tag);      // 0x009E73F0
-    void insert(T* pos, T* first, T* last) { _M_range_insert(pos, first, last, forward_iterator_tag()); }
-    void DeallocateMemory();                                                               // 0x009E7680
-    void DeallocateUnusedMemory();
-};
-
-template<class P> P Exchange(P& slot, P value) { P old = slot; slot = value; return old; }
-
-template<> void CArray<SSymbolPair>::DeallocateUnusedMemory()
+// CArray<std::pair<CCharString, CSymbolMap::CSymbolInfo> >::DeallocateUnusedMemory(): shrink the array to fit. With spare capacity, the elements go into
+// an exactly reserved temporary, the old storage is released and the temporary's storage is taken over.
+// Leaf: ?DeallocateUnusedMemory@?$CArray@U?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009E7C70, length 152 bytes. Callers: CSymbolMap rows 0x009E5290, 0x009E5C30, 0x009E5C90.
+// Callees: vector::reserve 0x009E72C0, vector::_M_range_insert 0x009E73F0, CArray::DeallocateMemory 0x009E7680, __destroy_aux 0x006FBCC0, free 0x00BFEA14.
+// Shape: the body of the sibling rows 0x006FD0B0 and 0x009B6EB0 on the shared vector: `insert` of the whole range, then `swap(temp)`; the temporary is
+//   destroyed at the end of the block.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CARRAY_ORIGINAL_COMPLETE_DECLARATIONS_PASS22
+#define FABLE_RETAIL_CARRAY_ORIGINAL_INDEX_BASE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_SWAP
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT
+#define FABLE_RETAIL_STLP_VECTOR_RANGE_INSERT_POINTER_RANGE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#include "stlport/fable_containers.h"
+#include "engine/CSymbolMap.h"
+#include "engine/CArray.h"
+template<class T> void CArray<T>::DeallocateUnusedMemory()
 {
-    if (capacity() > size()) {
-        CArray<SSymbolPair> temp;
-        temp.reserve(size());
-        temp.insert(temp.begin(), begin(), end());
+    if (this->capacity() > this->size()) {
+        CArray<T> temp;
+        temp.reserve(this->size());
+        temp.insert(temp.begin(), this->begin(), this->end());
         DeallocateMemory();
-        SSymbolPair* p = Exchange(_M_start, temp._M_start);
-        SSymbolPair* l = Exchange(_M_finish, temp._M_finish);
-        _M_end_of_storage = temp._M_end_of_storage;
-        DestroyRange(p, l, __false_type());
-        if (p)
-            free(p);
+        this->swap(temp);
     }
 }
+template void CArray<std::pair<CCharString, CSymbolMap::CSymbolInfo> >::DeallocateUnusedMemory();

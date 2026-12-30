@@ -1,0 +1,20 @@
+# leaf ?GetBlockingAnimationEntry@CTCCombat@@QBEABVCAnimationEntry@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+EQ	EQ	004cdae0	b,c	pickany	47	47	n	n	?GFRandom@@YIKKPAK@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PBVCAnimationEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@PBVCAnimationEntry@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEPAPBVCAnimationEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAPBVCAnimationEntry@@PBV1@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PBVCAnimationEntry@@@std@@QAEXPAPBVCAnimationEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@PBVCAnimationEntry@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAEAAPBVCAnimationEntry@@I@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPBVCAnimationEntry@@PBV1@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@ABV?$allocator@PBVCAnimationEntry@@@1@PAPBVCAnimationEntry@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPBVCAnimationEntry@@PBV1@@std@@YAXPAPBVCAnimationEntry@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@ABV?$allocator@PBVCAnimationEntry@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPBVCAnimationEntry@@@std@@YAXPAPBVCAnimationEntry@@0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@ABV?$allocator@PBVCAnimationEntry@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@XZ

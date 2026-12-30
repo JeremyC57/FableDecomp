@@ -1,198 +1,61 @@
-// Behaviour test for 0x007340B0 CTCCombat::OnKnockDown().
-#include <stdio.h>
-// ---- test model: STLport-shaped tree of combat abilities ----
-class CCombatAbilityData { public:
-    virtual ~CCombatAbilityData() {}
-    virtual long GetDataType() const { return DataType; }
-    long DataType;
-    long InterfaceType;
-    long WeaponClass;
-};
-template <class T> class CCountedPointer { public:
-    T*    Object;
-    long* Count;
-    T* operator->() const { return Object; }
-};
-class CCombatAbility { public:
-    long RepeatTimer;
-    long ActiveTimer;
-    void Reset()
-    {
-        ActiveTimer = -1;
-        RepeatTimer = -1;
-    }
-};
-struct SCombatAbilityPair { CCountedPointer<CCombatAbilityData> first; CCombatAbility second; };
-struct SCombatAbilityValue { long first; SCombatAbilityPair second; };
-struct _Rb_tree_node_base {
-    long                _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-struct _Rb_tree_node : _Rb_tree_node_base { SCombatAbilityValue _M_value_field; };
-struct _Rb_global {
-    static _Rb_tree_node_base* _M_increment(_Rb_tree_node_base* _M_node)
-    {
-        if (_M_node->_M_right != 0) {
-            _M_node = _M_node->_M_right;
-            while (_M_node->_M_left != 0)
-                _M_node = _M_node->_M_left;
-        }
-        else {
-            _Rb_tree_node_base* y = _M_node->_M_parent;
-            while (_M_node == y->_M_right) {
-                _M_node = y;
-                y = y->_M_parent;
-            }
-            if (_M_node->_M_right != y)
-                _M_node = y;
-        }
-        return _M_node;
-    }
-};
-struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_iterator() {}
-    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
-    SCombatAbilityValue& operator*() const { return ((_Rb_tree_node*)_M_node)->_M_value_field; }
-    SCombatAbilityValue* operator->() const { return &(operator*()); }
-    _Rb_tree_iterator& operator++() { _M_node = _Rb_global::_M_increment(_M_node); return *this; }
-    bool operator==(const _Rb_tree_iterator& o) const { return _M_node == o._M_node; }
-    bool operator!=(const _Rb_tree_iterator& o) const { return _M_node != o._M_node; }
-};
-struct CCombatAbilityMap {
-    typedef _Rb_tree_iterator iterator;
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    iterator begin() { return iterator(_M_header->_M_left); }
-    iterator end() { return iterator(_M_header); }
-    static const long& _S_key(_Rb_tree_node_base* x) { return ((_Rb_tree_node*)x)->_M_value_field.first; }
-    _Rb_tree_node_base* _M_lower_bound(const long& k) const
-    {
-        _Rb_tree_node_base* y = _M_header;
-        _Rb_tree_node_base* x = _M_header->_M_parent;
-        while (x != 0)
-            if (!(_S_key(x) < k)) y = x, x = x->_M_left; else x = x->_M_right;
-        return y;
-    }
-    _Rb_tree_node_base* _M_upper_bound(const long& k) const
-    {
-        _Rb_tree_node_base* y = _M_header;
-        _Rb_tree_node_base* x = _M_header->_M_parent;
-        while (x != 0)
-            if (k < _S_key(x)) y = x, x = x->_M_left; else x = x->_M_right;
-        return y;
-    }
-    iterator lower_bound(const long& k) { return iterator(_M_lower_bound(k)); }
-    iterator upper_bound(const long& k) { return iterator(_M_upper_bound(k)); }
-};
-// plain (unbalanced) BST insert for building fixtures: equal keys go right, header bookkeeping as STLport
-static void TestInsert(CCombatAbilityMap& m, _Rb_tree_node* z)
+// Links the row's object: CTCCombat::OnKnockDown. Expected: both timers of every ability of type 1 in CombatAbilities (+0x70) are -1 and no other ability changes; then the body reorienter of ParentCreature (+0x24) is set to true, and the creature's CTCSpecialAbilities, if it has one, cancels its mutex ability.
+#include <cstdio>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+struct Node { long color; Node* parent; Node* left; Node* right; long type; void* data; void* info; long repeat; long active; };
+struct Entry { long type; void* component; };
+struct Thing { char head[0x20]; unsigned long bits[9]; Entry* first; Entry* last; Entry* end; long rest[4]; };
+struct Combat { long l[0x98 / 4]; };
+static Node g_header, g_node[16]; static int g_used;
+static void Insert(Combat& c, long type)
 {
-    _Rb_tree_node_base* h = m._M_header;
-    _Rb_tree_node_base* y = h;
-    _Rb_tree_node_base* x = h->_M_parent;
-    while (x) { y = x; x = (z->_M_value_field.first < CCombatAbilityMap::_S_key(x)) ? x->_M_left : x->_M_right; }
-    z->_M_parent = y; z->_M_left = 0; z->_M_right = 0;
-    if (y == h) { h->_M_parent = z; h->_M_left = z; h->_M_right = z; }
-    else if (z->_M_value_field.first < CCombatAbilityMap::_S_key(y)) { y->_M_left = z; if (y == h->_M_left) h->_M_left = z; }
-    else { y->_M_right = z; if (y == h->_M_right) h->_M_right = z; }
-    ++m._M_node_count;
+    Node* z = &g_node[g_used++]; Node* h = &g_header; Node* y = h; Node* x = h->parent;
+    std::memset(z, 0, sizeof *z); z->type = type; z->data = (void*)0x11; z->info = (void*)0x22; z->repeat = 100 + g_used; z->active = 200 + g_used;
+    while (x) { y = x; x = type < x->type ? x->left : x->right; }
+    z->parent = y;
+    if (y == h) h->parent = h->left = h->right = z;
+    else if (type < y->type) { y->left = z; if (h->left == y) h->left = z; }
+    else { y->right = z; if (h->right == y) h->right = z; }
+    ++c.l[0x74 / 4];
 }
-static void TestInitMap(CCombatAbilityMap& m, _Rb_tree_node_base* header)
+static void Clear(Combat& c)
 {
-    header->_M_color = 0; header->_M_parent = 0; header->_M_left = header; header->_M_right = header;
-    m._M_header = header; m._M_node_count = 0;
+    std::memset(&c, 0x5A, sizeof c); std::memset(&g_header, 0, sizeof g_header); g_header.left = g_header.right = &g_header; g_used = 0;
+    c.l[0x70 / 4] = (long)&g_header; c.l[0x74 / 4] = 0;
 }
-static void TestInitNode(_Rb_tree_node* n, long key, CCombatAbilityData* data)
+static void SetThing(Thing& t, Entry* e, int n)
 {
-    n->_M_color = 0;
-    n->_M_value_field.first = key;
-    n->_M_value_field.second.first.Object = data;
-    n->_M_value_field.second.first.Count = 0;
-    n->_M_value_field.second.second.RepeatTimer = 5;
-    n->_M_value_field.second.second.ActiveTimer = 6;
+    int i; std::memset(&t, 0, sizeof t); t.first = e; t.last = e + n; t.end = e + n; for (i = 0; i < n; ++i) t.bits[e[i].type >> 5] |= 1UL << (e[i].type & 31);
 }
-// ---- end test model ----
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) { SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-};
-class CThing {
-public:
-    unsigned int  m_presentBits[9];
-    CInterfaceMap m_interfaces;
-    template <class T> bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1U << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)(it == map->last || interfaceType < it->type ? map->last : it)->component;
-            return true;
-        }
-        return false;
+// Only the abilities of type 1 (COMBAT_ABILITY_DATA_BLOCK) are reset, and nothing else in a node changes.
+static void CheckAbilities()
+{
+    for (int i = 0; i < g_used; ++i) {
+        const Node& n = g_node[i]; bool block = n.type == 1;
+        CHECK(n.repeat == (block ? -1 : 101 + i) && n.active == (block ? -1 : 201 + i) && n.data == (void*)0x11 && n.info == (void*)0x22);
     }
-    void TestSet(CInterfaceMap::SEntry* entries, int n)
-    {
-        for (int i = 0; i < 9; ++i) m_presentBits[i] = 0;
-        for (int i = 0; i < n; ++i) m_presentBits[entries[i].type >> 5] |= 1U << (entries[i].type & 31);
-        m_interfaces.first = entries; m_interfaces.last = entries + n;
-    }
-};
-class CTCSpecialAbilities {
-public:
-    int cancelled;
-    void CancelCurrentMutexAbility() { ++cancelled; }
-};
-class CThingCreatureBase : public CThing {
-public:
-    int reorienter;
-    void SetBodyReorienterActive(bool active) { reorienter = active ? 1 : 2; }
-};
-class CTCCombat {
-public:
-    CThingCreatureBase* ParentCreature;
-    CCombatAbilityMap CombatAbilities;
-    void OnKnockDown();
-};
-void CTCCombat::OnKnockDown()
-{
-    CCombatAbilityMap::iterator last = CombatAbilities.upper_bound(1);
-    for (CCombatAbilityMap::iterator it = CombatAbilities.lower_bound(1); it != last; ++it)
-        it->second.second.Reset();
-    ParentCreature->SetBodyReorienterActive(true);
-    CTCSpecialAbilities* abilities;
-    if (ParentCreature->GetInterface(&abilities, 0xA7))
-        abilities->CancelCurrentMutexAbility();
 }
+static const long g_sets[][8] = { { 2, 1, 1, 0, 3, 1, 1, 2 }, { 1, 0, 2, 1, 0, 1, 3, 1 }, { 0, 2, 3, 0, 2, 0, 3, 2 }, { 1, 1, 1, 1, 1, 1, 1, 1 }, { 3, 2, 1, 0, 1, 2, 3, 1 }, { 0, 0, 0, 0, 1, 0, 0, 0 } };
+static const int g_all = sizeof g_sets / sizeof g_sets[0];
+extern "C" void __fastcall Row(Combat* self);
+#pragma comment(linker, "/alternatename:@Row@4=?OnKnockDown@CTCCombat@@QAEXXZ")
+static int g_step, g_cancel; static Thing* g_creature; static void* g_abilities;
+extern "C" void __fastcall Reorient(Thing* self, void*, long active) { CHECK(self == g_creature && (active & 0xFF) == 1 && g_step == 0); g_step = 1; CheckAbilities(); }
+#pragma comment(linker, "/alternatename:?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z=@Reorient@12")
+extern "C" void __fastcall Cancel(void* self) { CHECK(self == g_abilities && g_step == 1); ++g_cancel; }
+#pragma comment(linker, "/alternatename:?CancelCurrentMutexAbility@CTCSpecialAbilities@@QAEXXZ=@Cancel@4")
 int main()
 {
-    int fail = 0;
-    _Rb_tree_node_base header; _Rb_tree_node nodes[4];
-    CTCCombat c; TestInitMap(c.CombatAbilities, &header);
-    long keys[4] = { 2, 1, 1, 0 };
-    for (int i = 0; i < 4; ++i) { TestInitNode(&nodes[i], keys[i], 0); TestInsert(c.CombatAbilities, &nodes[i]); }
-    CTCSpecialAbilities sa; sa.cancelled = 0;
-    CInterfaceMap::SEntry entries[2]; entries[0].type = 0x30; entries[0].component = 0;
-    entries[1].type = 0xA7; entries[1].component = (CTCBase*)&sa;
-    CThingCreatureBase creature; creature.TestSet(entries, 2); creature.reorienter = 0;
-    c.ParentCreature = &creature;
-    c.OnKnockDown();
-    if (creature.reorienter != 1 || sa.cancelled != 1) fail |= 1;
-    for (int i = 0; i < 4; ++i) {
-        const CCombatAbility& a = nodes[i]._M_value_field.second.second;
-        bool reset = a.RepeatTimer == -1 && a.ActiveTimer == -1;
-        if (keys[i] == 1 ? !reset : reset) fail |= 2;
+    Combat self, copy; Thing creature; int s, k, m; char near_miss[8], abilities[8]; g_creature = &creature; g_abilities = abilities;
+    for (s = 0; s < g_all; ++s) for (k = 0; k <= 8; ++k) for (m = 0; m < 3; ++m) {
+        Entry entries[4]; int n = 0; entries[n].type = 0x30; entries[n++].component = near_miss; if (m == 1) { entries[n].type = 0xA7; entries[n++].component = abilities; } entries[n].type = 0xA8; entries[n++].component = near_miss;
+        SetThing(creature, entries, m == 2 ? 1 : n); Clear(self); self.l[0x24 / 4] = (long)&creature; for (int i = 0; i < k; ++i) Insert(self, g_sets[s][i]);
+        copy = self; g_step = 0; g_cancel = 0;
+        Row(&self);
+        CHECK(g_step == 1 && g_cancel == (m == 1) && !std::memcmp(&self, &copy, sizeof self)); CheckAbilities();
     }
-    creature.TestSet(entries, 1);                 // no special abilities: nothing cancelled
-    c.OnKnockDown();
-    if (sa.cancelled != 1) fail |= 4;
-    if (fail) { printf("007340b0_TEST FAIL %d\n", fail); return 1; }
-    printf("007340b0_TEST PASS\n");
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("007340b0_TEST PASS\n");
     return 0;
 }

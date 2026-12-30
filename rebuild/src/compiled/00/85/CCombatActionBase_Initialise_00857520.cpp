@@ -1,73 +1,67 @@
-// CCombatActionBase::Initialise() -- resets the combat state, plays the combat animation the creature picks from the candidates, runs the base Initialise and, for a strike action, advances the creature's combo chain
+// CCombatActionBase::Initialise() -- clears the values of the last strike, plays the animation that the creature picks from the candidates, runs the base Initialise and, for a strike action, moves the creature's combo chain on
 // Leaf: ?Initialise@CCombatActionBase@@UAEXXZ
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Naming wave 28 (family d4): 0x00666B50 is ?GetAppropriateCombatAnimationFromList@CThingCreatureBase@@QBEJABV?$vector@PBVCAnimationEntry@@..@Z
-//   (Ego_r.pdb / FableWin.pdb const member, DECISIONS_W27 D4) over the STLport vector<const CAnimationEntry*>. Was CThing::..(const CAnimationEntryVector&) (QAE); PCreature is the Ego_r
-//   CIntelligentPointer<CThingCreatureBase>.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00857520, 145 bytes of code (virtual slot 12).
-// Callees: ClearCombatActionVariables @ 0x008561C0 (clears the strike-event flags/times; manifest "CV_ChickenKickingScript::Init"
-//          is propagated), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice through one
-//          `lea ebx,[esi+8]`), CThingCreatureBase::GetAppropriateCombatAnimationFromList(const vector&) @ 0x00666B50,
-//          CCreatureActionBase::SetAnimation(const CAnimationEntry&, float, float) @ 0x00693030,
-//          CCreatureActionBase::Initialise @ 0x00694D10 (direct base call), virtual IsStrikeAction (slot 15, +0x3c),
-//          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface for type 0x30 = bit 16 of the bitset dword at +0x24),
-//          CTCCombat::SetNextComboChainPos(CCombatActionBase*) @ 0x00734570.
-// Shape: the candidate vector's address (edi) is pushed before the creature is fetched (an inline object expression);
-//          the chosen entry is read the STLport way, `*(begin() + index)`; SetAnimation gets -1.0 / 1.0; the landed
-//          out-parameter GetInterface template (0x008CB4A0 family) feeds the combat component.
-// Members (retail layout, Ego_r.pdb names): CombatAnimations +0xf0 (PDB +0x104), so `this` is modelled locally.
-class CTCBase;
-class CAnimationEntry;
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00857520, 145 bytes; virtual slot 12.
+// Name: Ego_r.pdb and FableWin.pdb. The debug build (FableWin 0x02827A90) calls SetupCombatAnimation; the compiler expanded it here (it is a member of the same file).
+// Every class but the ones named here comes from the shared headers.
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PRIORITYCTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_CLEARCOMBATACTIONVARIABLES
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThingCreatureBase : public CThing { public:
-    long GetAppropriateCombatAnimationFromList(const std::vector<const CAnimationEntry*>& animations) const;   // 0x00666B50
-};
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_SETNEXTCOMBOCHAINPOS_DECL
+#define FABLE_RETAIL_CCOMBATABILITY
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_POSSIBLECOMBATANIMS
+#define FABLE_RETAIL_CTHINGCREATUREBASE_COMBATANIM
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SETANIMATION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
-
-
-class CCombatActionBase;
-class CTCCombat { public:
-    void SetNextComboChainPos(CCombatActionBase* action);   // 0x00734570
-};
-
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void Initialise();              // slot 12: 0x00694D10
-    virtual void v13(); virtual void v14();
-    virtual bool IsStrikeAction();          // slot 15 (+0x3c)
-    unsigned char _pad04[4];                // +0x04
-    CIntelligentPointer<CThingCreatureBase> PCreature;   // +0x08
-    unsigned char _pad10[0xa8 - 0x10];
-protected:
-    void SetAnimation(const CAnimationEntry& entry, float blendIn, float speed);   // 0x00693030
-};
-
-class CCombatActionBase : public CCreatureActionBase { public:
-    unsigned char _pada8[0xf0 - 0xa8];
-    std::vector<const CAnimationEntry*> CombatAnimations; // +0xf0
-    unsigned char _padfc[0x114 - 0xfc];
-    virtual void Initialise();
-protected:
-    void ClearCombatActionVariables();      // 0x008561C0
-};
+#include "engine/CCountedPointer.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCCombat.h"
 
 void CCombatActionBase::Initialise()
 {
     ClearCombatActionVariables();
-    long index = PCreature.Get()->GetAppropriateCombatAnimationFromList(CombatAnimations);
+    long index = PCreature->GetAppropriateCombatAnimationFromList(CombatAnimations);   // SetupCombatAnimation, expanded by the compiler
     SetAnimation(*CombatAnimations[index], -1.0f, 1.0f);
     CCreatureActionBase::Initialise();
     if (IsStrikeAction()) {
-        CTCCombat* pCombat;
-        if (PCreature.Get()->GetTC(TCI_COMBAT, &pCombat))
-            pCombat->SetNextComboChainPos(this);
+        CTCCombat* combat;
+        if (PCreature->GetTC(TCI_COMBAT, &combat))
+            combat->SetNextComboChainPos(*this);
     }
 }

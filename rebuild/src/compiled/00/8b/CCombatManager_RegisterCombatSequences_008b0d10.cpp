@@ -1,8 +1,8 @@
 // CCombatManager::RegisterCombatSequences() -- registers the 63 combat-sequence factory functions by name in RegisteredCombatSequences, then runs the follow-up registration on the map member
 // Leaf: ?RegisterCombatSequences@CCombatManager@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B0D10, length 1713 bytes. Called once from the CCombatManager ctor
-// (0x006ED474). Callees: RegisterCombatSequence(fn, CCharString name) @ 0x006EAB60 (the map insert; its manifest label
-// CAttachingThingsDialog::SetAttachingThingTypeName is propagated from a byte-identical body), CCharString(const char*,
+// (0x006ED474). Callees: RegisterSequence(fn, CCharString name) @ 0x006EAB60 (the map insert,
+// private, all three PDBs), CCharString(const char*,
 // long) @ 0x0099EBF0 (each by-value name is built in its argument slot: `push ecx ; mov ecx,esp`), the 63 `__fastcall`
 // factories 0x008B56D0.. (each news a sequence and runs its ctor), and the tail `jmp 0x008B08B0` (CCombatSequenceBase::StatRegisterClass) with the member at +4.
 // Layout: engine/CCombatManager.h (CBaseClassNonCopyable vptr at +0, RegisteredCombatSequences
@@ -225,68 +225,68 @@ class CThingCreatureBase;
 #include "engine/CCombatManager.h"
 void CCombatManager::RegisterCombatSequences()
 {
-    RegisterCombatSequence(CCombatSequence_BanditAttackMiddle::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
-    RegisterCombatSequence(CCombatSequence_BanditAttackSide::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
-    RegisterCombatSequence(CCombatSequence_BanditAttackNear::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
-    RegisterCombatSequence(CCombatSequence_BanditAdvanceFar::Create, "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
-    RegisterCombatSequence(CCombatSequence_NonInterruptableBoxStrafe::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
-    RegisterCombatSequence(CCombatSequence_BanditAttackFar::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
-    RegisterCombatSequence(CCombatSequence_BanditIdleNear::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
-    RegisterCombatSequence(CCombatSequence_BanditUnblockableAttack::Create, "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
-    RegisterCombatSequence(CCombatSequence_BanditIdleMiddle::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
-    RegisterCombatSequence(CCombatSequence_BanditBoast::Create, "COMBAT_SEQUENCE_BANDIT_BOAST");
-    RegisterCombatSequence(CCombatSequence_GenericLeader::Create, "COMBAT_SEQUENCE_GENERIC_LEADER");
-    RegisterCombatSequence(CCombatSequence_GenericRangedAttack::Create, "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
-    RegisterCombatSequence(CCombatSequence_BanditKingAdvance::Create, "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
-    RegisterCombatSequence(CCombatSequence_BanditKingBackOff::Create, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
-    RegisterCombatSequence(CCombatSequence_BanditKingAttack::Create, "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
-    RegisterCombatSequence(CCombatSequence_BanditKingSpinAround::Create, "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
-    RegisterCombatSequence(CCombatSequence_FodderMainAttack::Create, "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
-    RegisterCombatSequence(CCombatSequence_FodderUnblockableMainAttack::Create, "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
-    RegisterCombatSequence(CCombatSequence_FodderSecondaryAttack::Create, "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
-    RegisterCombatSequence(CCombatSequence_FodderCombatIdle::Create, "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
-    RegisterCombatSequence(CCombatSequence_ScorpionLungeAttack::Create, "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
-    RegisterCombatSequence(CCombatSequence_KingScorpionTailPlunge::Create, "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
-    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipe::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
-    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipeNonMelee::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
-    RegisterCombatSequence(CCombatSequence_TrollOpeningGroundPound::Create, "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
-    RegisterCombatSequence(CCombatSequence_TrollProjectileAttack::Create, "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
-    RegisterCombatSequence(CCombatSequence_TrollBurrowPursue::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
-    RegisterCombatSequence(CCombatSequence_TrollBurrowPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
-    RegisterCombatSequence(CCombatSequence_TrollRockPursue::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
-    RegisterCombatSequence(CCombatSequence_TrollRockPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
-    RegisterCombatSequence(CCombatSequence_TrollRockAdvance::Create, "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
-    RegisterCombatSequence(CCombatSequence_TrollRockThrowRock::Create, "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
-    RegisterCombatSequence(CCombatSequence_TrollRockIdle::Create, "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
-    RegisterCombatSequence(CCombatSequence_TrollRockShuffleBack::Create, "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
-    RegisterCombatSequence(CCombatSequence_VillagerAttack::Create, "COMBAT_SEQUENCE_VILLAGER_ATTACK");
-    RegisterCombatSequence(CCombatSequence_VillagerBackOff::Create, "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
-    RegisterCombatSequence(CCombatSequence_VillagerStepIn::Create, "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
-    RegisterCombatSequence(CCombatSequence_VillagerAdvance::Create, "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
-    RegisterCombatSequence(CCombatSequence_VillagerCombo::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
-    RegisterCombatSequence(CCombatSequence_VillagerComboUnblockable::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
-    RegisterCombatSequence(CCombatSequence_VillagerNearAttack::Create, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
-    RegisterCombatSequence(CCombatSequence_WillLightning::Create, "COMBAT_SEQUENCE_WILL_LIGHTNING");
-    RegisterCombatSequence(CCombatSequence_WillForcePush::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
-    RegisterCombatSequence(CCombatSequence_WillForcePushLongRange::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
-    RegisterCombatSequence(CCombatSequence_WillEnflame::Create, "COMBAT_SEQUENCE_WILL_ENFLAME");
-    RegisterCombatSequence(CCombatSequence_WillPhysicalShield::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
-    RegisterCombatSequence(CCombatSequence_WillPhysicalShieldNonMelee::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
-    RegisterCombatSequence(CCombatSequence_BattleCharge::Create, "COMBAT_SEQUENCE_BATTLE_CHARGE");
-    RegisterCombatSequence(CCombatSequenceWhisperLunge::Create, "COMBAT_SEQUENCE_WHISPER_LUNGE");
-    RegisterCombatSequence(CCombatSequenceWhisperAdvance::Create, "COMBAT_SEQUENCE_WHISPER_ADVANCE");
-    RegisterCombatSequence(CCombatSequenceWhisperAttackCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
-    RegisterCombatSequence(CCombatSequenceWhisperAttackBigCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
-    RegisterCombatSequence(CCombatSequenceWhisperAttack360::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
-    RegisterCombatSequence(CCombatSequenceWhisperStrikeStrafeBack::Create, "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
-    RegisterCombatSequence(CCombatSequenceWhisperTooCloseLeapBack::Create, "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
-    RegisterCombatSequence(CCombatSequenceWhisperBoast::Create, "COMBAT_SEQUENCE_WHISPER_BOAST");
-    RegisterCombatSequence(CCombatSequenceWhisperStrafeAround::Create, "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
-    RegisterCombatSequence(CCombatSequenceWhisperIdles::Create, "COMBAT_SEQUENCE_WHISPER_IDLES");
-    RegisterCombatSequence(CCombatSequenceJacksCombo::Create, "COMBAT_SEQUENCE_JACKS_COMBO");
-    RegisterCombatSequence(CCombatSequence2StrikeCombo::Create, "COMBAT_SEQUENCE_TWO_STRIKE");
-    RegisterCombatSequence(CCombatSequenceUnblockableFacing::Create, "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
-    RegisterCombatSequence(CCombatSequenceNonInterruptable2StrikeCombo::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
-    RegisterCombatSequence(CCombatSequenceWhisperSortYourselfOut::Create, "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
+    RegisterSequence(CCombatSequence_BanditAttackMiddle::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
+    RegisterSequence(CCombatSequence_BanditAttackSide::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
+    RegisterSequence(CCombatSequence_BanditAttackNear::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
+    RegisterSequence(CCombatSequence_BanditAdvanceFar::Create, "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
+    RegisterSequence(CCombatSequence_NonInterruptableBoxStrafe::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
+    RegisterSequence(CCombatSequence_BanditAttackFar::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
+    RegisterSequence(CCombatSequence_BanditIdleNear::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
+    RegisterSequence(CCombatSequence_BanditUnblockableAttack::Create, "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
+    RegisterSequence(CCombatSequence_BanditIdleMiddle::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
+    RegisterSequence(CCombatSequence_BanditBoast::Create, "COMBAT_SEQUENCE_BANDIT_BOAST");
+    RegisterSequence(CCombatSequence_GenericLeader::Create, "COMBAT_SEQUENCE_GENERIC_LEADER");
+    RegisterSequence(CCombatSequence_GenericRangedAttack::Create, "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
+    RegisterSequence(CCombatSequence_BanditKingAdvance::Create, "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
+    RegisterSequence(CCombatSequence_BanditKingBackOff::Create, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
+    RegisterSequence(CCombatSequence_BanditKingAttack::Create, "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
+    RegisterSequence(CCombatSequence_BanditKingSpinAround::Create, "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
+    RegisterSequence(CCombatSequence_FodderMainAttack::Create, "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
+    RegisterSequence(CCombatSequence_FodderUnblockableMainAttack::Create, "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
+    RegisterSequence(CCombatSequence_FodderSecondaryAttack::Create, "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
+    RegisterSequence(CCombatSequence_FodderCombatIdle::Create, "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
+    RegisterSequence(CCombatSequence_ScorpionLungeAttack::Create, "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
+    RegisterSequence(CCombatSequence_KingScorpionTailPlunge::Create, "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
+    RegisterSequence(CCombatSequence_TrollDoubleSwipe::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
+    RegisterSequence(CCombatSequence_TrollDoubleSwipeNonMelee::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
+    RegisterSequence(CCombatSequence_TrollOpeningGroundPound::Create, "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
+    RegisterSequence(CCombatSequence_TrollProjectileAttack::Create, "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
+    RegisterSequence(CCombatSequence_TrollBurrowPursue::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
+    RegisterSequence(CCombatSequence_TrollBurrowPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
+    RegisterSequence(CCombatSequence_TrollRockPursue::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
+    RegisterSequence(CCombatSequence_TrollRockPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
+    RegisterSequence(CCombatSequence_TrollRockAdvance::Create, "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
+    RegisterSequence(CCombatSequence_TrollRockThrowRock::Create, "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
+    RegisterSequence(CCombatSequence_TrollRockIdle::Create, "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
+    RegisterSequence(CCombatSequence_TrollRockShuffleBack::Create, "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
+    RegisterSequence(CCombatSequence_VillagerAttack::Create, "COMBAT_SEQUENCE_VILLAGER_ATTACK");
+    RegisterSequence(CCombatSequence_VillagerBackOff::Create, "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
+    RegisterSequence(CCombatSequence_VillagerStepIn::Create, "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
+    RegisterSequence(CCombatSequence_VillagerAdvance::Create, "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
+    RegisterSequence(CCombatSequence_VillagerCombo::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
+    RegisterSequence(CCombatSequence_VillagerComboUnblockable::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
+    RegisterSequence(CCombatSequence_VillagerNearAttack::Create, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
+    RegisterSequence(CCombatSequence_WillLightning::Create, "COMBAT_SEQUENCE_WILL_LIGHTNING");
+    RegisterSequence(CCombatSequence_WillForcePush::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
+    RegisterSequence(CCombatSequence_WillForcePushLongRange::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
+    RegisterSequence(CCombatSequence_WillEnflame::Create, "COMBAT_SEQUENCE_WILL_ENFLAME");
+    RegisterSequence(CCombatSequence_WillPhysicalShield::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
+    RegisterSequence(CCombatSequence_WillPhysicalShieldNonMelee::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
+    RegisterSequence(CCombatSequence_BattleCharge::Create, "COMBAT_SEQUENCE_BATTLE_CHARGE");
+    RegisterSequence(CCombatSequenceWhisperLunge::Create, "COMBAT_SEQUENCE_WHISPER_LUNGE");
+    RegisterSequence(CCombatSequenceWhisperAdvance::Create, "COMBAT_SEQUENCE_WHISPER_ADVANCE");
+    RegisterSequence(CCombatSequenceWhisperAttackCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+    RegisterSequence(CCombatSequenceWhisperAttackBigCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+    RegisterSequence(CCombatSequenceWhisperAttack360::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
+    RegisterSequence(CCombatSequenceWhisperStrikeStrafeBack::Create, "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
+    RegisterSequence(CCombatSequenceWhisperTooCloseLeapBack::Create, "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
+    RegisterSequence(CCombatSequenceWhisperBoast::Create, "COMBAT_SEQUENCE_WHISPER_BOAST");
+    RegisterSequence(CCombatSequenceWhisperStrafeAround::Create, "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
+    RegisterSequence(CCombatSequenceWhisperIdles::Create, "COMBAT_SEQUENCE_WHISPER_IDLES");
+    RegisterSequence(CCombatSequenceJacksCombo::Create, "COMBAT_SEQUENCE_JACKS_COMBO");
+    RegisterSequence(CCombatSequence2StrikeCombo::Create, "COMBAT_SEQUENCE_TWO_STRIKE");
+    RegisterSequence(CCombatSequenceUnblockableFacing::Create, "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
+    RegisterSequence(CCombatSequenceNonInterruptable2StrikeCombo::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
+    RegisterSequence(CCombatSequenceWhisperSortYourselfOut::Create, "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
     CCombatSequenceBase::StatRegisterClass(RegisteredCombatSequences);
 }

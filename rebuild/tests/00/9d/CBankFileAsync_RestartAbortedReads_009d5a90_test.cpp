@@ -1,153 +1,39 @@
+// Links the row's object: CBankFileAsync::RestartAbortedReads(). Expected for trees of 0 to 7 nodes in four forms: under the lock every aborted read is handed to the threaded file of its own bank, in the order of the set, and keeps the number it gets; then the set is empty.
 #include <cstdio>
-// Behaviour test for 009d5a90 CBankFileAsync::RestartReads: the lock is held around the walk, every set element (in order)
-// gets a fresh UID from its bank's threaded file for its own load descriptor, and the set is cleared afterwards.
-struct RTL_CRITICAL_SECTION_ { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
-struct CCriticalSectionLock {                      // 8 bytes on the stack
-    RTL_CRITICAL_SECTION_* Section;
-    bool Locked;
-    CCriticalSectionLock(RTL_CRITICAL_SECTION_* section, bool tryOnly);   // 0x00A62920
-    ~CCriticalSectionLock();                                              // 0x00A629A0
-};
-class CThreadedFileObjectDesc { public: unsigned char _body[0x18]; };
-class CThreadedFile { public:
-    unsigned long AddObject(CThreadedFileObjectDesc* desc);              // 0x0098F350
-};
-template <class T> class CCountedPointer { public:
-    T* Data;
-    void* Info;
-    T* operator->() const { return Data; }
-};
-struct SRbTreeNode {                               // STLport _Rb_tree_node<CBankFileAsyncData*>, 0x14 bytes
-    unsigned char m_color;                         // +0x00
-    SRbTreeNode*  m_pParent;                       // +0x04
-    SRbTreeNode*  m_pLeft;                         // +0x08
-    SRbTreeNode*  m_pRight;                        // +0x0c
-    class CBankFileAsyncData* m_value;            // +0x10
-};
-struct CPointerSetIterator {
-    SRbTreeNode* m_pNode;
-    CPointerSetIterator(SRbTreeNode* node) : m_pNode(node) {}
-    CBankFileAsyncData* operator*() const { return m_pNode->m_value; }
-    bool operator!=(const CPointerSetIterator& other) const { return m_pNode != other.m_pNode; }
-    static SRbTreeNode* Increment(SRbTreeNode* node)   // STLport _Rb_global::_M_increment
-    {
-        if (node->m_pRight != 0) {
-            node = node->m_pRight;
-            while (node->m_pLeft != 0)
-                node = node->m_pLeft;
-        } else {
-            SRbTreeNode* y = node->m_pParent;
-            while (node == y->m_pRight) {
-                node = y;
-                y = y->m_pParent;
-            }
-            if (node->m_pRight != y)
-                node = y;
-        }
-        return node;
-    }
-    void operator++() { m_pNode = Increment(m_pNode); }
-};
-struct CPointerSet {                               // set<CBankFileAsyncData*> (STLport, 12 bytes)
-    SRbTreeNode*  m_pHeader;
-    unsigned long m_nodeCount;
-    unsigned char m_compare;
-    CPointerSetIterator begin() { return CPointerSetIterator(m_pHeader->m_pLeft); }
-    CPointerSetIterator end() { return CPointerSetIterator(m_pHeader); }
-    void _M_erase(SRbTreeNode* node);              // 0x009D7430
-    void clear()
-    {
-        if (m_nodeCount != 0) {
-            _M_erase(m_pHeader->m_pParent);
-            m_pHeader->m_pLeft = m_pHeader;
-            m_pHeader->m_pParent = 0;
-            m_pHeader->m_pRight = m_pHeader;
-            m_nodeCount = 0;
-        }
-    }
-};
-class CBankFileAsync;
-class CMovableResourceMemoryPool;
-class CBankFileAsyncData { public:                        // Ego_r.pdb layout (72 bytes)
-    void*                   Vtbl;
-    void*                   Allocation;            // +0x04
-    void*                   Data;                  // +0x08
-    void*                   Buffer;                // +0x0c
-    unsigned long           Length;                // +0x10
-    unsigned long           SkipBytes;             // +0x14
-    unsigned long           ThreadedFileUID;       // +0x18
-    CMovableResourceMemoryPool* MemoryPool;        // +0x1c
-    long                    MemoryHandle;          // +0x20
-    unsigned long           InternalAllocatedBufferSize;   // +0x24
-    CBankFileAsync*         BankFile;              // +0x28
-    CThreadedFileObjectDesc LoadDesc;              // +0x2c
-    bool                    Finished;              // +0x44
-    bool                    BufferLocked;          // +0x45
-    bool                    AllowRestart;          // +0x46
-    bool                    Aborted;               // +0x47
-};
-class CBankFileAsync { public:                            // retail layout (PDB - 0x64; CBankFile base is 0x110 bytes)
-    unsigned char _base[0x110];                    // CBankFile
-    CCountedPointer<CThreadedFile> ThreadedFile;   // +0x110
-    unsigned char _pad118[0x10];                   // LoadingMemoryPool, MemoryFailureHandler
-    CPointerSet AsyncDataInstances;                // +0x128
-    CPointerSet ReadsToRestart;                    // +0x134
-    CBankFileAsyncData* LastRestartingData;        // +0x140
-    void* DisposalList;                            // +0x144
-    bool NonCached;                                // +0x148
-    bool DisableAsync;                             // +0x149
-    RTL_CRITICAL_SECTION_ CriticalSection;         // +0x14c
-    void RestartReads();
-};
-
-void CBankFileAsync::RestartReads()
-{
-    CCriticalSectionLock lock(&CriticalSection, false);
-    for (CPointerSetIterator it = ReadsToRestart.begin(); it != ReadsToRestart.end(); ++it) {
-        CBankFileAsyncData* data = *it;
-        data->ThreadedFileUID = data->BankFile->ThreadedFile->AddObject(&data->LoadDesc);
-    }
-    ReadsToRestart.clear();
-}
-
-static int g_locked = 0, g_lockCalls = 0, g_erased = 0, g_order[8], g_nOrder = 0;
-static SRbTreeNode* g_erasedRoot = 0;
-CCriticalSectionLock::CCriticalSectionLock(RTL_CRITICAL_SECTION_* section, bool tryOnly) : Section(section), Locked(true) { ++g_locked; ++g_lockCalls; }
-CCriticalSectionLock::~CCriticalSectionLock() { --g_locked; }
-static unsigned long g_nextUid = 100;
-static CThreadedFileObjectDesc* g_descs[8];
-unsigned long CThreadedFile::AddObject(CThreadedFileObjectDesc* desc)
-{
-    if (g_locked != 1) return 0;
-    g_descs[g_nextUid - 100] = desc;
-    return g_nextUid++;
-}
-void CPointerSet::_M_erase(SRbTreeNode* node) { ++g_erased; g_erasedRoot = node; }
-
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?RestartAbortedReads@CBankFileAsync@@AAEXXZ")
+struct Node { long Color; Node *Parent, *Left, *Right; char* Data; };
+static char g_bank[0x200], g_other[0x200], g_files[2], g_data[7][0x60]; static Node g_nodes[7], g_header; static int g_added, g_erased, g_skew, g_count; static Node* g_root; static void* g_lock;
+static int g_locks, g_held;
+#pragma comment(linker, "/alternatename:??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z=@Lock@16")
+extern "C" void* __fastcall Lock(void* self, int, void* section, int wait) { CHECK((char)wait == 0); ++g_locks; ++g_held; CHECK(section == g_bank + 0x14C); At<void*>(self, 0) = section; At<int>(self, 4) = 1; g_lock = self; return self; }
+#pragma comment(linker, "/alternatename:??1CCriticalSectionLock@@QAE@XZ=@Unlock@4")
+extern "C" void __fastcall Unlock(void* self) { CHECK(self == g_lock); if (At<int>(self, 4)) --g_held; At<int>(self, 4) = 0; g_lock = 0; }
+#pragma comment(linker, "/alternatename:?AddObject@CThreadedFile@@QAEKABVCThreadedFileObjectDesc@@@Z=@AddObject@12")
+extern "C" unsigned long __fastcall AddObject(void* self, int, const void* desc) { CHECK(g_held == 1 && !g_erased); CHECK(g_added < g_count && desc == g_data[g_added] + 0x2C); CHECK(self == &g_files[g_added % 3 == 1]); return 0x80000000u + g_added++; }
+#pragma comment(linker, "/alternatename:?_M_erase@?$_Rb_tree@PAVCBankFileAsyncData@@PAV1@U?$_Identity@PAVCBankFileAsyncData@@@std@@U?$less@PAVCBankFileAsyncData@@@3@V?$allocator@PAVCBankFileAsyncData@@@3@@std@@AAEXPAU?$_Rb_tree_node@PAVCBankFileAsyncData@@@2@@Z=@Erase@12")
+extern "C" void __fastcall Erase(void* self, int, Node* node) { CHECK(g_held == 1); CHECK(self == g_bank + 0x134 && node == g_root); ++g_erased; }
+static int Skew(int n) { return g_skew == 0 ? n / 2 : g_skew == 1 ? 0 : g_skew == 2 ? n - 1 : (n * 7 + 3) % n; }
+static Node* Build(int first, int last, Node* up) { if (first >= last) return 0; int m = first + Skew(last - first); Node* n = &g_nodes[m]; n->Color = 1; n->Data = g_data[m]; n->Parent = up; n->Left = Build(first, m, n); n->Right = Build(m + 1, last, n); return n; }
 int main()
 {
-    static CBankFileAsync bank;
-    CThreadedFile file;
-    bank.ThreadedFile.Data = &file;
-    CBankFileAsyncData d[3];
-    for (int i = 0; i < 3; ++i) { d[i].BankFile = &bank; d[i].ThreadedFileUID = 0; }
-    // header + balanced tree: n1 (root) with children n0 (left) and n2 (right)
-    SRbTreeNode header, n[3];
-    for (int i = 0; i < 3; ++i) { n[i].m_pLeft = 0; n[i].m_pRight = 0; n[i].m_value = &d[i]; }
-    n[1].m_pParent = &header; n[1].m_pLeft = &n[0]; n[1].m_pRight = &n[2];
-    n[0].m_pParent = &n[1]; n[2].m_pParent = &n[1];
-    header.m_pParent = &n[1]; header.m_pLeft = &n[0]; header.m_pRight = &n[2];
-    bank.ReadsToRestart.m_pHeader = &header; bank.ReadsToRestart.m_nodeCount = 3;
-    bank.RestartReads();
-    bool ok = g_lockCalls == 1 && g_locked == 0;
-    ok = ok && d[0].ThreadedFileUID == 100 && d[1].ThreadedFileUID == 101 && d[2].ThreadedFileUID == 102;
-    ok = ok && g_descs[0] == &d[0].LoadDesc && g_descs[1] == &d[1].LoadDesc && g_descs[2] == &d[2].LoadDesc;
-    ok = ok && g_erased == 1 && g_erasedRoot == &n[1];
-    ok = ok && header.m_pLeft == &header && header.m_pRight == &header && header.m_pParent == 0 && bank.ReadsToRestart.m_nodeCount == 0;
-    // empty set: no AddObject, no erase
-    bank.RestartReads();
-    ok = ok && g_lockCalls == 2 && g_erased == 1 && g_nextUid == 103;
-    if (!ok) { std::printf("009d5a90_TEST FAIL\n"); return 1; }
+    int n, i;
+    for (g_skew = 0; g_skew < 4; ++g_skew) for (n = 0; n <= 7; ++n) {
+        std::memset(g_bank, 0x22, sizeof g_bank); std::memset(g_data, 7, sizeof g_data); g_count = n; g_header.Color = 0; g_header.Data = (char*)5; g_root = g_header.Parent = Build(0, n, &g_header); g_header.Left = n ? g_nodes : &g_header; g_header.Right = n ? g_nodes + n - 1 : &g_header;
+        At<void*>(g_bank, 0x134) = &g_header; At<long>(g_bank, 0x138) = n; At<void*>(g_bank, 0x110) = &g_files[0]; At<void*>(g_other, 0x110) = &g_files[1]; for (i = 0; i < 7; ++i) At<void*>(g_data[i], 0x28) = i % 3 == 1 ? g_other : g_bank;
+        g_added = g_erased = g_locks = g_held = 0; Row(g_bank);
+        CHECK(g_added == n && g_erased == (n != 0)); CHECK(g_locks == 1 && g_held == 0 && g_lock == 0); CHECK(At<void*>(g_bank, 0x134) == &g_header && At<long>(g_bank, 0x138) == 0); CHECK(At<long>(g_bank, 0x13C) == 0x22222222);
+        CHECK(g_header.Parent == 0 && g_header.Left == &g_header && g_header.Right == &g_header && g_header.Color == 0 && g_header.Data == (char*)5);
+        for (i = 0; i < 7; ++i) CHECK(At<unsigned long>(g_data[i], 0x18) == (i < n ? 0x80000000u + i : 0x07070707u));
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("009d5a90_TEST PASS\n");
     return 0;
 }

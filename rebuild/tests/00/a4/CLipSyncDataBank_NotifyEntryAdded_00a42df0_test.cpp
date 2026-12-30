@@ -1,140 +1,57 @@
-// Behaviour test for 00a42df0: final.cpp copied verbatim, resize and the base NotifyEntryAdded stubbed so the growth
-// request, the recorded length and the forwarded arguments are observable.
+// Links the row's object: CLipSyncDataBank::NotifyEntryAdded(uid, index, data). Expected: the table of the entries grows until it holds the index; the entry keeps the length that stands at the start of the data; then the base class hears of the entry.
 #include <cstdio>
-#include <cstring>
 #include <cstdlib>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
-#define _snprintf snprintf
-#endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-#define CHECKLOG(e) do { if (strcmp(g_log, e) != 0) { ++fails; printf("FAIL %d: log=%s\n  expected=%s\n", __LINE__, g_log, e); } } while (0)
-static char g_log[4096];
-static void note(const char* s) { if (strlen(g_log) + strlen(s) + 2 < sizeof(g_log)) { strcat(g_log, s); strcat(g_log, "; "); } }
-// ---- source (verbatim) ----
-// CLipSyncDataBank::NotifyEntryAdded(unsigned long, unsigned long index, const CArray<char>& data) -- grow the per-entry table (+0x164) to cover the new entry (zero-filled), record the entry's leading float (the sample length stored in the first four data bytes) and forward to CBankFile
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A42DF0, length 128 bytes.
-// Leaf: ?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z
-// Callees: the entry vector's resize(size, value) @ 0x00A43F20 (as in the landed NotifyBankSize 0x00A42E70),
-//          CBankFile::NotifyEntryAdded @ 0x009CBC20 (direct base call).
-// Shape: size() is the signed `(last - first) >> 3` compared unsigned; the zero value is an 8-byte frame
-// temporary stored after the pushes; the data pointer is the inline `size() ? first : (char*)this` and its
-// first four bytes are memcpy'd (intrinsic dword copy) into a float local the compiler homes in the dead `index` slot;
-// the memcpy form is what lets the x87 store of that float schedule between the index and id pushes.
-#include <string.h>
-template <class T> class CArray {
-public:
-    T* m_first;
-    T* m_last;
-    T* m_end;
-    const T* GetData() const { return (m_last - m_first) ? m_first : (const T*)this; }
-};
-struct SLipSyncEntry {                             // two floats, zeroed by the inline constructor
-    float m_0;
-    float m_length;                                // +0x04
-    SLipSyncEntry() : m_0(0.0f), m_length(0.0f) { }
-};
-struct CLipSyncEntryVector {
-    SLipSyncEntry* m_first;
-    SLipSyncEntry* m_last;
-    SLipSyncEntry* m_end;
-    unsigned long size() const { return m_last - m_first; }
-    SLipSyncEntry* begin() { return m_first; }
-    void resize(unsigned long size, const SLipSyncEntry& value);   // 0x00A43F20
-};
-class CBankFile {
-public:
-    virtual void v00();
-protected:
-    virtual void NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data);   // 0x009CBC20
-    unsigned char _pad04[0x160];
-};
-class CLipSyncDataBank : public CBankFile {
-protected:
-    CLipSyncEntryVector m_entries;                 // +0x164
-    virtual void NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data);
-};
-
-void CLipSyncDataBank::NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data)
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+// The test's own heap: slots of 256 bytes, taken in turn, so that a block given back is not used again soon; it is filled, and it must not come back twice.
+static char g_arena[4096 * 256], g_last[256]; static int g_slots[4096], g_sizes[4096]; static int g_turn, g_mallocs, g_frees; static bool g_full;       // g_last: what the block held that was given back last
+extern "C" void* __cdecl malloc(size_t size)
 {
-    if (index >= m_entries.size())
-        m_entries.resize(index + 1, SLipSyncEntry());
-    float length;
-    memcpy(&length, data.GetData(), sizeof(float));
-    (m_entries.begin() + index)->m_length = length;
-    CBankFile::NotifyEntryAdded(id, index, data);
+    if (g_full) return 0; int need = (int)((size + 255) / 256) + (size == 0), tried, k; ++g_mallocs;
+    for (tried = 0; tried < 4096; ++tried, g_turn = (g_turn + 1) % 4096) {
+        if (g_turn + need > 4096) continue; for (k = 0; k < need && !g_slots[g_turn + k]; ++k) ; if (k < need) continue;
+        for (k = 0; k < need; ++k) g_slots[g_turn + k] = -1; char* p = g_arena + 256 * g_turn; g_slots[g_turn] = need; g_sizes[g_turn] = (int)size; g_turn = (g_turn + need) % 4096; for (size_t i = 0; i < size; ++i) p[i] = (char)0xCD; return p;
+    }
+    std::exit(3); return 0;
 }
-
-// ---- stubs ----
-static char g_buf[256];
-static SLipSyncEntry g_storage[16];
-void CLipSyncEntryVector::resize(unsigned long size, const SLipSyncEntry& value)
+static int Find(const void* p) { int at = (int)((const char*)p - g_arena); return at >= 0 && at < 4096 * 256 && at % 256 == 0 && g_slots[at / 256] > 0 ? at / 256 : -1; }
+static bool Live(const void* p) { return Find(p) >= 0; }
+static size_t Size(const void* p) { int i = Find(p); return i < 0 ? 0 : g_sizes[i]; }
+extern "C" void __cdecl free(void* p)
 {
-    _snprintf(g_buf, sizeof(g_buf), "resize(%lu,{%g,%g})", size, value.m_0, value.m_length);
-    note(g_buf);
-    unsigned long old = m_last - m_first;
-    for (unsigned long i = old; i < size; ++i) m_first[i] = value;
-    m_last = m_first + size;
+    if (!p) return; int i = Find(p), k; CHECK(i >= 0); if (i < 0) return; std::memcpy(g_last, p, 256); int slots = g_slots[i]; for (k = 0; k < slots; ++k) g_slots[i + k] = 0; ++g_frees; std::memset(p, 0xDD, 256 * slots);
 }
-void CBankFile::v00() { }
-void CBankFile::NotifyEntryAdded(unsigned long id, unsigned long index, const CArray<char>& data)
-{
-    _snprintf(g_buf, sizeof(g_buf), "CBankFile::NotifyEntryAdded(%lu,%lu,%lu bytes)", id, index, (unsigned long)(data.m_last - data.m_first));
-    note(g_buf);
-}
-class CTestBank : public CLipSyncDataBank {
-public:
-    CTestBank() { m_entries.m_first = g_storage; m_entries.m_last = g_storage; m_entries.m_end = g_storage + 16; }
-    void Add(unsigned long id, unsigned long index, const CArray<char>& data) { NotifyEntryAdded(id, index, data); }
-    unsigned long Count() const { return m_entries.size(); }
-    float Length(unsigned long i) const { return m_entries.m_first[i].m_length; }
-};
-
+void* __cdecl operator new(size_t size) { return malloc(size); }
+void __cdecl operator delete(void* p) { free(p); }
+void* __cdecl operator new[](size_t size) { return malloc(size); }
+void __cdecl operator delete[](void* p) { free(p); }
+static int LiveBlocks() { int n = 0; for (int i = 0; i < 4096; ++i) n += g_slots[i] > 0; return n; }
+static void Reset() { g_mallocs = g_frees = 0; }
+struct Counted { void** Table; long Refs; }; static Counted g_counted[8]; static int g_deleted[8];
+extern "C" void __fastcall DeleteData(void* self) { ++g_deleted[(Counted*)self - g_counted]; } static void* g_table[2] = { 0, (void*)DeleteData };
+struct Entry { Counted* Data; float Length; }; struct Vector { Entry *Start, *Finish, *End; };
+static char g_bank[0x180];
+static void Make(int size, int capacity) { Vector& v = At<Vector>(g_bank, 0x164); v.Start = capacity ? (Entry*)malloc(capacity * sizeof(Entry)) : 0; v.Finish = v.Start + size; v.End = v.Start + capacity; for (int i = 0; i < size; ++i) { v.Start[i].Data = i & 1 ? &g_counted[i] : 0; g_counted[i].Table = g_table; g_counted[i].Refs = 1; g_deleted[i] = 0; v.Start[i].Length = 0.5f + i; } }
+extern "C" void __fastcall Row(void* self, int, unsigned long uid, unsigned long index, const void* data);
+#pragma comment(linker, "/alternatename:@Row@20=?NotifyEntryAdded@CLipSyncDataBank@@MAEXKKABV?$CArray@D@@@Z")
+static int g_base; static const void* g_data; static unsigned long g_index;
+#pragma comment(linker, "/alternatename:?NotifyEntryAdded@CBankFile@@MAEXKKABV?$CArray@D@@@Z=@Base@20")
+extern "C" void __fastcall Base(void* self, int, unsigned long uid, unsigned long index, const void* data) { ++g_base; CHECK(self == g_bank && uid == 0x80000001u && index == g_index && data == g_data); }
 int main()
 {
-    CTestBank bank;
-    char bytes[8];
-    float f = 1.5f;
-    memcpy(bytes, &f, 4);
-    CArray<char> data; data.m_first = bytes; data.m_last = bytes + 8; data.m_end = bytes + 8;
-    for (int i = 0; i < 16; ++i) { g_storage[i].m_0 = 9.0f; g_storage[i].m_length = 9.0f; }
-
-    // 1. index beyond the table: grow to index+1 with zeroed entries, record the length, forward
-    g_log[0] = 0;
-    bank.Add(7, 2, data);
-    CHECKLOG("resize(3,{0,0}); CBankFile::NotifyEntryAdded(7,2,8 bytes); ");
-    CHECK(bank.Count() == 3);
-    CHECK(bank.Length(0) == 0.0f && bank.Length(1) == 0.0f && bank.Length(2) == 1.5f);
-    CHECK(g_storage[2].m_0 == 0.0f);
-
-    // 2. index inside the table: no resize, length overwritten
-    f = -2.25f; memcpy(bytes, &f, 4);
-    g_log[0] = 0;
-    bank.Add(8, 1, data);
-    CHECKLOG("CBankFile::NotifyEntryAdded(8,1,8 bytes); ");
-    CHECK(bank.Count() == 3);
-    CHECK(bank.Length(1) == -2.25f && bank.Length(2) == 1.5f);
-
-    // 3. index == size: grows by one
-    f = 4.0f; memcpy(bytes, &f, 4);
-    g_log[0] = 0;
-    bank.Add(9, 3, data);
-    CHECKLOG("resize(4,{0,0}); CBankFile::NotifyEntryAdded(9,3,8 bytes); ");
-    CHECK(bank.Count() == 4 && bank.Length(3) == 4.0f);
-
-    // 4. empty data array: GetData() yields the array object itself (its first dword is m_first)
-    CArray<char> empty; empty.m_first = bytes; empty.m_last = bytes; empty.m_end = bytes;
-    g_log[0] = 0;
-    bank.Add(10, 0, empty);
-    CHECKLOG("CBankFile::NotifyEntryAdded(10,0,0 bytes); ");
-    float expect; memcpy(&expect, &empty.m_first, 4);
-    CHECK(memcmp(&g_storage[0].m_length, &expect, 4) == 0);
-
-    if (fails == 0) printf("00a42df0_TEST PASS\n");
-    else printf("00a42df0_TEST FAIL (%d)\n", fails);
-    return fails ? 1 : 0;
+    int size, capacity, n, i, start = LiveBlocks(); Vector& v = At<Vector>(g_bank, 0x164); float bytes[3] = { 12.25f, 7.0f, 8.0f };
+    for (capacity = 0; capacity < 6; ++capacity) for (size = 0; size <= capacity; ++size) for (n = 0; n < 16; ++n) {
+        std::memset(g_bank, 0x44, sizeof g_bank); Make(size, capacity); char* data[3]; bool empty = n >= 8; int index = n % 8; data[0] = empty ? 0 : (char*)bytes; data[1] = data[2] = empty ? 0 : (char*)bytes + 4 + index; g_data = data; g_index = index; g_base = 0;
+        Row(g_bank, 0, 0x80000001u, index, data); CHECK(g_base == 1); int now = index < size ? size : index + 1; CHECK(v.Finish - v.Start == now && v.End - v.Finish >= 0);
+        for (i = 0; i < now; ++i) CHECK(v.Start[i].Data == (i < size && i & 1 ? &g_counted[i] : 0) && v.Start[i].Length == (i == index ? empty ? 0.0f : 12.25f : i < size ? 0.5f + i : 0.0f)); for (i = 0; i < 0x180; ++i) if (i < 0x164 || i >= 0x170) CHECK(g_bank[i] == 0x44);
+        for (i = 0; i < size; ++i) CHECK(g_counted[i].Refs == (i & 1 && i >= now ? 0 : 1) && g_deleted[i] == (i & 1 && i >= now));
+        free(v.Start); CHECK(LiveBlocks() == start);
+    }
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00a42df0_TEST PASS\n");
+    return 0;
 }

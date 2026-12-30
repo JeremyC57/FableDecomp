@@ -1,94 +1,49 @@
+// GFHandleSystemInitError(unsigned long errorCode) -- tells the player why the start of the system failed
+// Leaf: ?GFHandleSystemInitError@@YGXK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00401C00, 744 bytes and the table of the switch.
+// Name: as before (reloc bindings).
+// The local struct of string slots and the casts of the earlier text are gone: the plain statements give the same bytes.
 #include "fable_gfuninitialise.h"
-
-#include <new>
-
-extern "C" CCharString* __fastcall
-FableCharStringAppendCString_0099F600(
-    CCharString* result,
-    const CCharString* left,
-    const char* right);
-
-struct FableSystemInitErrorStorage
-{
-    CCharStringData* slots[11];
-};
-
-FABLE_STATIC_ASSERT(sizeof(FableSystemInitErrorStorage) == 0x2C);
-
-#define FABLE_DISPLAY_INIT_ERROR(result_pointer, suffix_text) \
-    do \
-    { \
-        GFGetSystemManager()->DisplayCriticalMessage( \
-            static_cast<const char*>( \
-                *FableCharStringAppendCString_0099F600( \
-                    result_pointer, \
-                    reinterpret_cast<const CCharString*>( \
-                        &storage.slots[0]), \
-                    suffix_text))); \
-        (result_pointer)->~CCharString(); \
-        reinterpret_cast<CCharString*>( \
-            &storage.slots[0])->~CCharString(); \
-        return; \
-    } while (0)
 
 void FABLE_STDCALL GFHandleSystemInitError(unsigned long errorCode)
 {
-    FableSystemInitErrorStorage storage;
-    new (&storage.slots[0]) CCharString("Fable", -1);
-
-    switch (errorCode)
-    {
+    CCharString app_name("Fable", -1);
+    switch (errorCode) {
     case 2:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&errorCode),
-            " was unable to initialise the display. If you are running in a window, make sure the pixel depth is correct, and that your 3D card can run in a window. Use the -fullscreen option to force fullscreen, and/or -forceprimary if you have a secondary 3D accelerator you wish to ignore. Otherwise, make sure you have closed down all other applications and try again.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + " was unable to initialise the display. If you are running in a window, make sure the pixel depth is correct, and that your 3D card can run in a window. Use the -fullscreen option to force fullscreen, and/or -forceprimary if you have a secondary 3D accelerator you wish to ignore. Otherwise, make sure you have closed down all other applications and try again.");
+        break;
     case 4:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[1]),
-            "  was unable to initialise a window. You may need to reboot your machine.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise a window. You may need to reboot your machine.");
+        break;
     case 16:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[2]),
-            "  was unable to initialise DirectX. You may need to reboot your machine.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise DirectX. You may need to reboot your machine.");
+        break;
     case 5:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[3]),
-            "  was unable to access the hard disc. Lord knows why.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to access the hard disc. Lord knows why.");
+        break;
     case 17:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[4]),
-            "  was unable to initialise the network manager.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise the network manager.");
+        break;
     case 12:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[5]),
-            "  was unable to initialise the input manager.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise the input manager.");
+        break;
     case 6:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[6]),
-            "  was unable to initialise a joystick. Please make sure you have one connected.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise a joystick. Please make sure you have one connected.");
+        break;
     case 10:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[7]),
-            "  was unable to initialise a mouse. Please make sure you have one connected.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise a mouse. Please make sure you have one connected.");
+        break;
     case 13:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[8]),
-            "  was unable to initialise a your 3D card. If you are running in a window, make sure the pixel depth is correct, and that your 3D card can run in a window. Otherwise, make sure you have closed down all other applications and try again.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise a your 3D card. If you are running in a window, make sure the pixel depth is correct, and that your 3D card can run in a window. Otherwise, make sure you have closed down all other applications and try again.");
+        break;
     case 14:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[9]),
-            "  was unable to initialise debugging information. Lord knows why.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise debugging information. Lord knows why.");
+        break;
     case 15:
-        FABLE_DISPLAY_INIT_ERROR(
-            reinterpret_cast<CCharString*>(&storage.slots[10]),
-            "  was unable to initialise. Lord knows why.");
+        GFGetSystemManager()->DisplayCriticalMessage(app_name + "  was unable to initialise. Lord knows why.");
+        break;
     default:
-        GFGetSystemManager()->DisplayCriticalMessage(
-            "Unknown initialisation error. Bugger.");
-        reinterpret_cast<CCharString*>(
-            &storage.slots[0])->~CCharString();
-        return;
+        GFGetSystemManager()->DisplayCriticalMessage("Unknown initialisation error. Bugger.");
+        break;
     }
 }
-
-#undef FABLE_DISPLAY_INIT_ERROR

@@ -1,0 +1,4 @@
+??CCCreaturePointer@@QBEPAVCThingCreatureBase@@XZ
+?CopyDown@CAnimationEntryVector@@SAPAPBVCAnimationEntry@@PAPBV2@00@Z
+?Erase@CAnimationEntryVector@@QAEXPAPBVCAnimationEntry@@0@Z
+?clear@CAnimationEntryVector@@QAEXXZ

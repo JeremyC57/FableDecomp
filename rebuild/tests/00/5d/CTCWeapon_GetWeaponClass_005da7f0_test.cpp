@@ -1,53 +1,24 @@
+// Links the row's object: CTCWeapon::GetWeaponClass gives the class of the weapon's definition; the counted reference that it takes goes back, and the last one destroys.
 #include <cstdio>
-
-typedef int EInventoryCategoryIdentifier;
-
-struct CCounted;
-struct CCountedVtbl {
-    void (__fastcall *dtor)(CCounted*);
-    void (__fastcall *release)(CCounted*);
-};
-struct CCounted {
-    CCountedVtbl* vtbl;
-    int refcount;
-    char pad[0x24];
-    int identifier;
-};
-struct CCategory {
-    char pad[0xc];
-    CCounted* counted;
-};
-
-static int g_released = 0;
-static void __fastcall my_release(CCounted* p) { g_released = 1; }
-
-EInventoryCategoryIdentifier __fastcall GetWeaponClass(CCategory* self)
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" long __fastcall Row(const void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ")
+static char g_self[0x10];
+static long g_def[0x20]; static void* g_defTable[2]; static int g_destroyed;
+static void __fastcall Destroy(void* self) { CHECK(self == g_def); ++g_destroyed; }
+static void SetDef(void* self, long count) { std::memset(g_def, 0x55, sizeof g_def); g_def[0] = (long)g_defTable; g_def[1] = count; g_defTable[1] = (void*)Destroy; g_destroyed = 0; At<void*>(self, 0xC) = g_def; }
+int main()
 {
-    CCounted* p = self->counted;
-    if (p) { ++p->refcount; }
-    EInventoryCategoryIdentifier result = p->identifier;
-    if (--p->refcount == 0) { p->vtbl->release(p); }
-    return result;
-}
-
-int main() {
-    CCountedVtbl vt; vt.dtor = 0; vt.release = my_release;
-    CCounted c; c.vtbl = &vt; c.refcount = 5; c.identifier = 42;
-    CCategory cat; cat.counted = &c;
-
-    // refcount 5 -> inc 6 -> dec 5, not zero, no release; return 42
-    int r = GetWeaponClass(&cat);
-    if (r != 42) { printf("FAIL r=%d\n", r); return 1; }
-    if (g_released != 0) { printf("FAIL released early\n"); return 1; }
-    if (c.refcount != 5) { printf("FAIL rc=%d\n", c.refcount); return 1; }
-
-    // refcount 0 -> inc 1 -> dec 0 -> release; return identifier
-    g_released = 0;
-    c.refcount = 0; c.identifier = 99;
-    r = GetWeaponClass(&cat);
-    if (r != 99) { printf("FAIL r2=%d\n", r); return 1; }
-    if (g_released != 1) { printf("FAIL not released\n"); return 1; }
-
-    printf("PARITY_OK\n");
+    long i;
+    for (i = 0; i < 9; ++i) { SetDef(g_self, 3); g_def[0x2C / 4] = i; CHECK(Row(g_self) == i); CHECK(g_def[1] == 3); CHECK(g_destroyed == 0); }
+    SetDef(g_self, 0); g_def[0x2C / 4] = 7; CHECK(Row(g_self) == 7); CHECK(g_def[1] == 0); CHECK(g_destroyed == 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("PARITY_OK\n");
     return 0;
 }

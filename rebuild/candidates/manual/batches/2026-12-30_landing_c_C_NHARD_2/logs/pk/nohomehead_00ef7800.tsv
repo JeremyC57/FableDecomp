@@ -1,0 +1,12 @@
+??0CHeldThing@NScript@@QAE@ABVCScriptThing@@@Z
+??0CIsThing@NScript@@QAE@ABVCScriptThing@@@Z
+??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+??0CPredicateBase@NScript@@QAE@XZ
+??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+??1CHeldThing@NScript@@QAE@XZ
+??1CIsThing@NScript@@UAE@XZ
+??1CPredicateBase@NScript@@UAE@XZ
+??1CPredicate_And@NScript@@UAE@XZ
+??_GCIsThing@NScript@@UAEPAXI@Z
+??_GCPredicate_And@NScript@@UAEPAXI@Z
+?And@@YA?AUCPredicate_And@NScript@@ABUCIsThing@2@ABVCIsThingAlive@2@@Z

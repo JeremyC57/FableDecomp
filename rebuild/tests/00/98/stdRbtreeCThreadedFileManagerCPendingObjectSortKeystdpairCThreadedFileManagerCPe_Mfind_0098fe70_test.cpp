@@ -1,143 +1,31 @@
-// Behaviour test for 0x0098FE70 STLport _Rb_tree::_M_find over CThreadedFileManager's pending-object map: returns the
-// node whose key equals k (ordered by physical sort key, then file position, then object address), else the header.
-#include <stdio.h>
-#include <string.h>
-class CThreadedFile { public:
-    unsigned char _pad00[0x14];
-    unsigned long PhysicalSortKey;             // +0x14
-};
-class CThreadedFileObjectDesc { public:
-    void*         PDst;                        // +0x00
-    unsigned long FilePos;                     // +0x04
-    unsigned char _pad08[0x10];
-};
-class CThreadedFileManager {
-public:
-    class CFileObject { public:
-        CThreadedFileObjectDesc Desc;          // +0x00
-        unsigned long  UID;                    // +0x18
-        long           LoadingStatus;          // +0x1C
-        void*          Overlapped;             // +0x20
-        CThreadedFileManager* PManager;        // +0x24
-        CThreadedFile* PFile;                  // +0x28
-    };
-    class CPendingObjectSortKey {
-    public:
-        CFileObject* Object;
-        bool operator<(const CPendingObjectSortKey& o) const
-        {
-            unsigned long key = Object->PFile->PhysicalSortKey;
-            unsigned long otherKey = o.Object->PFile->PhysicalSortKey;
-            if (key < otherKey)
-                return true;
-            if (key > otherKey)
-                return false;
-            if (Object->Desc.FilePos < o.Object->Desc.FilePos)
-                return true;
-            if (Object->Desc.FilePos > o.Object->Desc.FilePos)
-                return false;
-            return Object < o.Object;
-        }
-    };
-};
-typedef CThreadedFileManager::CPendingObjectSortKey CPendingObjectSortKey;
-
-namespace std {
-template <class T> struct less {
-    bool operator()(const T& x, const T& y) const { return x < y; }
-};
-template <class T1, class T2> struct pair {
-    typedef T1 first_type;
-    T1 first;
-    T2 second;
-};
-template <class _Pair> struct _Select1st {
-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
-};
-}
-
-struct _Rb_tree_node_base {
-    bool                _M_color;              // +0x0
-    _Rb_tree_node_base* _M_parent;             // +0x4
-    _Rb_tree_node_base* _M_left;               // +0x8
-    _Rb_tree_node_base* _M_right;              // +0xC
-};
-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
-    V _M_value_field;                          // +0x10
-};
-
-class CPendingObjectTree_0098fe70 {            // STLport _Rb_tree<CPendingObjectSortKey, pair<const key, CFileObject*>, ...>
-public:
-    typedef std::pair<const CPendingObjectSortKey, CThreadedFileManager::CFileObject*> value_type;
-    typedef _Rb_tree_node<value_type> _Node;
-    _Node*                           _M_header;        // +0x0
-    std::less<CPendingObjectSortKey> _M_key_compare;
-    unsigned long                    _M_node_count;
-    static _Node* _S_left(_Rb_tree_node_base* x) { return (_Node*)x->_M_left; }
-    static _Node* _S_right(_Rb_tree_node_base* x) { return (_Node*)x->_M_right; }
-    static value_type& _S_value(_Rb_tree_node_base* x) { return ((_Node*)x)->_M_value_field; }
-    static const CPendingObjectSortKey& _S_key(_Rb_tree_node_base* x) { return std::_Select1st<value_type>()(_S_value(x)); }
-    _Node* _M_root() const { return (_Node*)_M_header->_M_parent; }
-    _Node* _M_find(const CPendingObjectSortKey& k) const;
-};
-
-CPendingObjectTree_0098fe70::_Node* CPendingObjectTree_0098fe70::_M_find(const CPendingObjectSortKey& k) const
-{
-    _Node* y = _M_header;                      // last node which is not less than k
-    _Node* x = _M_root();                      // current node
-    while (x != 0)
-        if (!_M_key_compare(_S_key(x), k))
-            y = x, x = _S_left(x);
-        else
-            x = _S_right(x);
-    if (y == _M_header || _M_key_compare(k, _S_key(y)))
-        y = _M_header;
-    return y;
-}
-
-
-typedef CPendingObjectTree_0098fe70 TTree;
-typedef TTree::_Node TNode;
-
+// Links the row's object: the tree of the pending file objects, _M_find(key). Expected for every set of 12 objects, in four forms of the tree: the node of the object, else the header. The order is: place of the file on the disc, number of the object, address of the object, all unsigned.
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { if (++g_bad < 20) std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+template <class T> static T& At(const void* base, int offset) { return *(T*)((char*)base + offset); }
+extern "C" void __cdecl Unexpected() { std::printf("unexpected call\n"); std::exit(1); }
+extern "C" { long Blank[256]; }
+extern "C" void* __fastcall Row(const void* self, int, void* const& key);
+#pragma comment(linker, "/alternatename:@Row@12=??$_M_find@VCPendingObjectSortKey@CThreadedFileManager@@@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@1@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z")
+struct Node { long Color; Node *Parent, *Left, *Right; void* Object; void* Value; };
+static char g_files[3][0x20], g_objects[12][0x30]; static int g_skew; static Node g_nodes[12], g_header; static int g_in[12];
+static int Skew(int n) { return g_skew == 0 ? n / 2 : g_skew == 1 ? 0 : g_skew == 2 ? n - 1 : (n * 7 + 3) % n; }
+static Node* Build(int first, int last) { if (first >= last) return 0; int m = first + Skew(last - first); Node* n = &g_nodes[m]; n->Object = g_objects[g_in[m]]; n->Value = 0; n->Left = Build(first, m); n->Right = Build(m + 1, last); return n; }
 int main()
 {
-    static CThreadedFile files[2];
-    files[0].PhysicalSortKey = 10;
-    files[1].PhysicalSortKey = 20;
-    static CThreadedFileManager::CFileObject objs[6];
-    memset(objs, 0, sizeof(objs));
-    // ascending keys: (10,100) (10,200) (20,50) (20,60) (20,60 but a higher address)
-    objs[0].PFile = &files[0]; objs[0].Desc.FilePos = 100;
-    objs[1].PFile = &files[0]; objs[1].Desc.FilePos = 200;
-    objs[2].PFile = &files[1]; objs[2].Desc.FilePos = 50;
-    objs[3].PFile = &files[1]; objs[3].Desc.FilePos = 60;
-    objs[4].PFile = &files[1]; objs[4].Desc.FilePos = 60;
-    objs[5].PFile = &files[1]; objs[5].Desc.FilePos = 55;          // not in the tree
-    static unsigned char raw[6][sizeof(TNode)];
-    TNode* n[6];
-    for (unsigned int i = 0; i < 6; ++i) { memset(raw[i], 0, sizeof(TNode)); n[i] = (TNode*)raw[i]; }
-    TNode* header = n[5];
-    for (unsigned int i = 0; i < 5; ++i)
-        const_cast<CPendingObjectSortKey&>(n[i]->_M_value_field.first).Object = &objs[i];
-    header->_M_parent = n[2];
-    n[2]->_M_left = n[1]; n[2]->_M_right = n[3];
-    n[1]->_M_left = n[0];
-    n[3]->_M_right = n[4];
-    TTree tree;
-    tree._M_header = header;
-    tree._M_node_count = 5;
-
-    int ok = 1;
-    for (unsigned int i = 0; i < 5; ++i) {
-        CPendingObjectSortKey k; k.Object = &objs[i];
-        if (tree._M_find(k) != n[i]) ok = 0;
+    int bits, i, n; for (i = 0; i < 3; ++i) At<unsigned long>(g_files[i], 0x14) = i < 2 ? 5 : 0x80000005u;                 // two files at the same place
+    for (i = 0; i < 12; ++i) { At<void*>(g_objects[i], 0x28) = g_files[i < 6 ? i % 2 : 2]; At<unsigned long>(g_objects[i], 4) = i % 6 < 2 ? 0 : i % 6 < 4 ? 9 : 0x80000009u; }
+    for (g_skew = 0; g_skew < 4; ++g_skew) for (bits = 0; bits < 4096; bits += g_skew ? 5 : 1) {
+        for (n = i = 0; i < 12; ++i) if (bits >> i & 1) g_in[n++] = i; std::memset(g_nodes, 0, sizeof g_nodes); g_header.Object = (void*)1; g_header.Parent = Build(0, n); struct { Node* Header; long Count; } tree = { &g_header, n };
+        for (i = 0; i < 12; ++i) { void* want = &g_header; for (int k = 0; k < n; ++k) if (g_in[k] == i) want = &g_nodes[k]; void* key = g_objects[i]; CHECK(Row(&tree, 0, key) == want); }
     }
-    CPendingObjectSortKey missing; missing.Object = &objs[5];
-    if (tree._M_find(missing) != header) ok = 0;
-    header->_M_parent = 0;                              // empty tree
-    CPendingObjectSortKey k0; k0.Object = &objs[0];
-    if (tree._M_find(k0) != header) ok = 0;
-
-    printf(ok ? "0098fe70_TEST PASS\n" : "0098fe70_TEST FAIL\n");
-    return ok ? 0 : 1;
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0098fe70_TEST PASS\n");
+    return 0;
 }
+// Everything else that the object names: never reached.
+#pragma comment(linker, "/alternatename:?_M_lower_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?_M_upper_bound@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@ABVCPendingObjectSortKey@CThreadedFileManager@@@Z=_Unexpected")
+#pragma comment(linker, "/alternatename:?erase@?$_Rb_tree@VCPendingObjectSortKey@CThreadedFileManager@@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Select1st@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@U?$less@VCPendingObjectSortKey@CThreadedFileManager@@@4@V?$allocator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCPendingObjectSortKey@CThreadedFileManager@@PAVCFileObject@2@@std@@@2@@2@0@Z=_Unexpected")
