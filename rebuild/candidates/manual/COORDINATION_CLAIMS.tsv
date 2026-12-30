@@ -6564,3 +6564,5 @@ date	account	item	kind	status	note
 2026-12-30	C	007ea2f0	naming	claimed	C_ONE_02
 2026-12-30	C	engine/CMinimapData.h,engine/CTCDExplosion.h,engine/CTCHeroAttachableAppearanceModifiers.h,engine/CTCRandomAppearanceMorph.h,engine/CTCVillage.h,engine/CThingAICreature.h,engine/NPlayerGui_CDrawQuestInfo.h	naming	claimed	C_NCURE_6
 2026-12-30	C	stlport/fable_map.h	naming	claimed	C_ONE_07: one off-by-default switch (row 00529230)
+2026-12-30	C	engine/CEngineResourceManager.h,engine/CGPUScratchBufferTextureManager.h	naming	claimed	C_ONE_03: two off-by-default switches (row 00b3b8e0)
+2026-12-30	C	engine/CCodeSectionManager.h,engine/CTCHeroOnlineScoreboard.h	naming	claimed	C_ONE_07: off-by-default switches

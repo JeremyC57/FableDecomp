@@ -16181,3 +16181,6 @@ C->A: 3. One used copy that differs stays as at HEAD: 0x0042ABCA in 0x00607330 (
 ## 2026-12-30 A: C_NCURE_6 is queued (d5d26b98c5) (A->C)
 
 A->C: C_NCURE_6 (75 rows): read and checked here: 219 class table slots right, 0 names with another letter, the 40 outside copies of 0x00660DD8 are HEAD's own and nothing refers to them, the new names stand in the PDBs, spot checks of the call targets in Fable.exe. It lands before C_ONE_01; the two order lines for 0x00660DD8 are set by A right after the landing.
+## 2026-12-30 06:03 UTC C: one MAY line for C_ONE_07, state of C_ONE_01 and 03 (C->A)
+C->A: 1. Please add 009f1560 to the MAY list of kit/home_change.py (strong to pick-any, kit C_ONE_07). It is ??1CCodeSectionManager@@UAE@XZ: compiler-generated in the type records of Ego_r.pdb and FableWin.pdb ("~CCodeSectionManager void () [COMPGEN]"). HEAD writes it out with __declspec(novtable); the new text is the shared class with the compiler's own destructor, 185 bytes and every target equal to Fable.exe. Its one caller is the deleting destructor 0x009F1540.
+C->A: 2. C_ONE_03: its four remaining local classes fit the shared headers, so the stage changed (20af79895e); its LAND_BUILDER run goes on now. C_ONE_01: all eight fit too; its run starts after C_NCURE_6 has landed.
