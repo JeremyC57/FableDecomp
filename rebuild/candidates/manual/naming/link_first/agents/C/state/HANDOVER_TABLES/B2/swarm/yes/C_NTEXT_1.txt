@@ -21,3 +21,5 @@ main, 29 Dec 21:08: whole headers of this kit are OLDER than the head now (swarm
 main, 29 Dec 22:03: C_NCURE_8 landed (32d9fa8267) and changed headers of this kit; swarm/hdrold.sh KIT lists them.
 
 main, 30 Dec 02:02 (C): run the 6b trial once more with REAL files before the build (the earlier trials may have run in a tree of symbolic links and count too few copies).
+
+main, 30 Dec 02:36: C_NCURE_2 landed (c531c9b1e1): engine/CSubtitleRenderer.h and engine/CWorld.h of this kit changed there: lay the hunks on the landed texts. Waits now only for C_NCURE_6.

@@ -1,3 +1,12 @@
+## 30 Dec 02:36 (newest) prepared up to the pre-check
+- Input folder: names1/in/C_ONE_02 (made by mkinput.py from stage names1/w/C_ONE_02; spec.py wrote CATALOG_EDITS 64, ORACLE_EDITS 76, MANIFEST_RELABEL 73, LABELS 124). ALWAYS `source ./e2.sh` in names1 first.
+- Tests: 4 respelt (007ea2d0 008023a0 0098b230 009bd910); testchk 179 of 179 pass (175 alone, 4 with the row's object).
+- copyhome.py: 67 grade 2 rows, all 67 hold; 508 copies without a home (240 too short, 217 found, 51 not found), 4 with other bytes at HEAD.
+- Coordinator's note 02:33 (header blocks in a wrong class): names1/hdrclass.py; 21 blocks in 19 headers, all 21 in the right class, nothing changed.
+- Thin row that joins: 0081bbd0 (includes the file of 0081d580).
+- Pre-check tools: names1/ahead (copies of lanes/ahead, only paths/tree differ; tree = wt_cd2_t, checkout never touches candidates/manual/pending). Running: `bash ahead/two.sh C_ONE_02`; logs ahead/log.
+- To do after it: TABLE_ADD, EXPECTED_ADD, 6b, class tables, header readers, namepairs/outpairs/twicebody/volat/localdefs, README.
+
 # C_ONE_02 (30 Dec, 02:05): preparation started. Work folder swarm/names1 (copy of the pack), W = wt_cd2_t (310a0949a2, read only for me), drafts in names1/w/C_ONE_02
 - Setup ran: SETUP OK (changed since the plan: 11 addresses).
 - TODO, additions from C (coordinator's message): (1) every line for DIFFCOPY_OK.txt: compare the place of the copy (thin row: of its parent) in rebuild/oracles/link_order.txt with the home's; copy before its home = a pair in one order_link.py line for account A in README "## Landing"; the kit touches no link_order file; list the thin rows that include a listed file too. (2) 6b trial on real files only, never a tree of symbolic links.
