@@ -1,0 +1,6 @@
+# leaf ?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetAllocatedSize@PKCHandleBasedMemoryPool@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetNumEvents@CSoundEventManager@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetEvent@CSoundEventManager@@QAEPAUCSoundEvent@@K@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L2334
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?GetEventStatistics@CSoundEventManager@@QAEXPAUCSoundEventStats@@@Z

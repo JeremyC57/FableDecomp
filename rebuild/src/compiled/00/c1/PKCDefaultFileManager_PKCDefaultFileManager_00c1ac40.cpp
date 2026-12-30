@@ -1,6 +1,6 @@
-// PKCDefaultFileManager::PKCDefaultFileManager(void* owner) -- EH-framed constructor mirroring the landed destructor 0x00C1A230 (vtable 0x012B30E4; the manifest's "FileManager_CreateHandler"): the +4 critical section (@ 0x00C1C810; state 1), the node allocator at +0x1c (vtable 0x012B30EC) handed to the +0x20 PKCTRRedblackMap (@ 0x00C1AE20), the request queue at +0x44 (root @ 0x00C1B340 with capacity 0x28, its address homed on the frame for the root unwind @ 0x00C1AEA0 (state 2), the node @ 0x00C1AFD0 over the root; state 3), the PKCSemaphore at +0x78 (@ 0x00C29FC0 with (0, 1); state 4), +0x80 cleared and the owner at +0x84; the body creates the worker thread (`CreateThread`, 0x3000-byte stack, procedure 0x00C1AC30 over `this`) into +0x7c, raising the "Could not create thread" warning (PKCDefaultFileManager.cpp line 234, assert hook at 0x0143BB2C, CDebugBreak on the string's slot; state 5) when it fails, and sleeps 20 ms
-// Leaf: ??0PKCDefaultFileManager@@QAE@PAX@Z
-// Vendor naming V2 (plan phase 1, header-first): PKCSemaphore comes from the shared libpk/PKCSemaphore.h (was a local copy).
+// PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize) -- EH-framed constructor mirroring the landed destructor 0x00C1A230 (vtable 0x012B30E4; the manifest's "FileManager_CreateHandler"): the +4 critical section (@ 0x00C1C810; state 1), the node allocator at +0x1c (vtable 0x012B30EC) handed to the +0x20 PKCTRRedblackMap (@ 0x00C1AE20), the request queue at +0x44 (root @ 0x00C1B340 with capacity 0x28, its address homed on the frame for the root unwind @ 0x00C1AEA0 (state 2), the node @ 0x00C1AFD0 over the root; state 3), the PKCSemaphore at +0x78 (@ 0x00C29FC0 with (0, 1); state 4), +0x80 cleared and the unit size at +0x84; the body creates the worker thread (`CreateThread`, 0x3000-byte stack, procedure 0x00C1AC30 over `this`) into +0x7c, raising the "Could not create thread" warning (PKCDefaultFileManager.cpp line 234, assert hook at 0x0143BB2C, CDebugBreak on the string's slot; state 5) when it fails, and sleeps 20 ms
+// Leaf: ??0PKCDefaultFileManager@@QAE@K@Z
+// The class comes from libpk/PKCDefaultFileManager.h, its map from libpk/PKCTRRedblackMap.h, its queue, mailbox, semaphore and critical section from libpk/PKCMailbox.h.
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1AC40, oracle length 337 bytes. Built under /EHsc.
@@ -17,134 +17,30 @@
 //   slots) is named descriptively PKCFileManager; no PDB covers libpk.
 // Label correction: the landed row was CFileManager_00c1ac40 over address-named members; the catalog's
 //   "FileManager_CreateHandler" is descriptive.
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_ALLOCCOPY
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include "engine/CString.h"
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void* attributes, unsigned long stackSize, unsigned long (__stdcall* procedure)(void*), void* parameter, unsigned long flags, unsigned long* threadId);
-extern char* _afxPchNil;                        // 0x0139C900
-typedef void (__fastcall* PFNASSERTHOOK)(const char* message);
-extern PFNASSERTHOOK g_pfnAssertHook;           // 0x0143BB2C
-
-class CString {                                 // the libpk MFC-style string: one word
-public:
-    char* m_pchData;
-    CString() : m_pchData(_afxPchNil) { }
-    ~CString();                                 // 0x00C0BA40
-    CString& __fastcall operator<<(const char* text);   // 0x00C0DEC0
-    CString& __fastcall operator<<(long value);         // 0x00C0DF00
-};
-
-struct CDebugBreak {                            // empty temporary whose constructor breaks into the debugger
-    CDebugBreak();                              // 0x00C16750
-};
-
-struct SFileRequest {                           // seven words: handle, key and five qualifiers
-    void* m_hFile;
-    void* m_pKey;
-    long m_a;
-    long m_b;
-    long m_c;
-    long m_d;
-    long m_e;
-};
-
-#include "libpk/PKCProtectionInstance.h"
-
-
-#include "libpk/PKCSemaphore.h"
-
-template<class T> class PKCQueue {              // the queue interface PKCMailbox drives (4 pure slots, no destructor slot)
-public:
-    virtual void Pop(T* item) = 0;              // slot 0
-    virtual long Push(const T* item) = 0;       // slot 1
-    virtual unsigned long GetCount() = 0;       // slot 2
-    virtual long IsFull() = 0;                  // slot 3
-};
-
-template<class T> class PKCStaticQueue : public PKCQueue<T> {   // 0x14 bytes (libpk PKCStaticQueue.h); vtable 0x012B2FC8 for SFileRequest
-public:
-    PKCStaticQueue(long capacity);              // 0x00C1B340
-    virtual void Pop(T* item);                  // slot 0 (0x00C1B370)
-    virtual long Push(const T* item);           // slot 1 (0x00C1AEC0)
-    virtual unsigned long GetCount();           // slot 2 (0x00C1AFB0)
-    virtual long IsFull();                      // slot 3 (0x00C1AFC0)
-    long m_capacity;                            // +0x04
-    T*   m_pRecords;                            // +0x08
-    long m_count;                               // +0x0c
-    long m_head;                                // +0x10
-    ~PKCStaticQueue();                          // 0x00C1AEA0 (non-virtual: no destructor slot)
-};
-
-template<class T> class PKCMailbox {            // 0x20 bytes: a thread-safe front of a queue (libpk PKCMailbox.h)
-public:
-    PKCCriticalSection m_lock;                  // +0x00
-    PKCQueue<T>*       m_pQueue;                // +0x18
-    PKCSemaphore       m_available;             // +0x1c: counts the queued items
-    PKCMailbox(PKCQueue<T>* queue, long capacity);          // 0x00C1AFD0
-    T* Receive(T* item);                        // 0x00C1B030
-    long Send(const T* item);                   // 0x00C1B130: 1 when the queue is full (the caller retries)
-};
-
-class CRequestQueue {                           // 0x34 bytes: the static queue and its mailbox
-public:
-    PKCStaticQueue<SFileRequest> m_queue;           // +0x00
-    PKCMailbox<SFileRequest> m_mailbox;         // +0x14
-    CRequestQueue(long capacity);               // 0x00C1B6D0
-    ~CRequestQueue();                           // 0x00C1B2A0
-};
-
-class CMapNodeAllocator {                       // vtable 0x012B30EC: the map's heap node allocator
-public:
-    virtual void Free(void* node);              // slot 0 (0x00C1B320: operator delete)
-    virtual void* Allocate();                   // slot 1 (0x00C1B330: operator new(0x18))
-};
-
-struct PKCTRRedblackNode {                      // 0x18 bytes
-    PKCTRRedblackNode* Left;                    // +0x00
-    PKCTRRedblackNode* Right;                   // +0x04
-    PKCTRRedblackNode* Parent;                  // +0x08
-    long               Colour;                  // +0x0c
-    unsigned long      Key;                     // +0x10
-    void*              Value;                   // +0x14
-};
-
-class PKCTRRedblackMap {                        // 0x24 bytes
-public:
-    CMapNodeAllocator* PAllocator;              // +0x00
-    PKCTRRedblackNode  Sentinel;                // +0x04
-    PKCTRRedblackNode* Root;                    // +0x1c
-    PKCTRRedblackNode* LastFound;               // +0x20
-    PKCTRRedblackMap(CMapNodeAllocator* allocator);   // 0x00C1AE20
-};
 
 // Table (kit C_PKTABLES_1, 2026-12-25): the interface 0x012B2FB8 and this class 0x012B30E4 have two slots, Open and the deleting destructor; the row had only
 //   the destructor, in slot 0. The interface comes from the shared header now.
 #define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
 #define FABLE_RETAIL_PKCFILEMANAGER_INLINE_DTOR
-#include "libpk/PKCFileManager.h"
-
-class PKCDefaultFileManager : public PKCFileManager {   // vtable 0x012B30E4
-public:
-    virtual CAudioFile* Open(const unsigned short* name);   // slot 0 (0x00C1ABB0)
-    virtual ~PKCDefaultFileManager();           // slot 1 (deleting: 0x00C1B6B0)
-    PKCCriticalSection m_lock;                  // +0x04
-    CMapNodeAllocator  m_allocator;             // +0x1c
-    PKCTRRedblackMap   m_files;                 // +0x20
-    CRequestQueue      m_requests;              // +0x44 (its mailbox at +0x58)
-    PKCSemaphore       m_done;                  // +0x78
-    void*              m_hThread;               // +0x7c
-    long               m_80;
-    void*              m_pOwner;                // +0x84
-    static unsigned long __stdcall ThreadProc(void* manager);   // 0x00C1AC30
-    PKCDefaultFileManager(void* owner);
-};
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CTOR
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+#include "libpk/PKCDefaultFileManager.h"
 
 inline CRequestQueue::CRequestQueue(long capacity)  // out-of-line copy 0x00C1B6D0; inlined here
     : m_queue(capacity), m_mailbox(&m_queue, capacity)
 {
 }
 
-PKCDefaultFileManager::PKCDefaultFileManager(void* owner)
-    : m_lock(), m_allocator(), m_files(&m_allocator), m_requests(0x28), m_done(0, 1), m_80(0), m_pOwner(owner)
+PKCDefaultFileManager::PKCDefaultFileManager(unsigned long unitSize)
+    : m_lock(), m_allocator(), m_files(&m_allocator), m_requests(0x28), m_done(0, 1), m_nextKey(0), m_unitSize(unitSize)
 {
     m_hThread = CreateThread(0, 0x3000, ThreadProc, this, 0, 0);
     if (!m_hThread) {

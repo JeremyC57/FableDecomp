@@ -1,0 +1,23 @@
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be20 ?SetSteeringOption@@YIXH_N@Z | home self ?M@C00c1be20@@QAEXXZ
+stand-in 00c094a0 -> 00c1be00 ?SetSteeringMode@@YIXHHH@Z | home self ?M@C00c1be00@@QAEXH@Z
+stand-in 00c11330 -> 00c21e20 ?FindInChildThenSelf@CSoundEventSet@@QAEPAUCSoundEvent@@J@Z | home self ?FindInChildThenSelf@CLookupOwner_00c21e20@@QAEPAUCObject@@J@Z
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c16f00 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c17400 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c174a0 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c174a0 -> 00c30840 ?AddError@CLoadLog@@QAEAAVCString@@XZ | home self ?CreateNewInstance@CInstanceOwner_00c30840@@QAEPAUSInstanceEntry@@XZ
+stand-in 00c196a0 -> 00c101d0 ?Find@CNamedSet@@QAEPAUCItem@@ABVCString@@PAJ@Z | home self ?Find@CNamedSet@@QAEPAUCNamedEntry@@ABUCString@@PAJ@Z
+stand-in 00c22080 -> 00c26280 ?Covers@CStreamBuffer@@QAE_NJ@Z | home self ?DrawGetEnvironment@CWorld@@QAEHI@Z
+stand-in 00c271f0 -> 00c21e90 ?Add@CPlayerList@@QAEXPAUCPhysicalPlayer@@@Z | home self ?ForwardToMemberVirtual_00c21e90@C@@QAEXXZ
+stand-in 00c271f0 -> 00c33f20 _CODA_SetSourceRangeCallback@12 | home self ?SetRangeOnAcceptingObject@@YGXPAUCRangedObject@@JJ@Z
+stand-in 00c271f0 -> 00c35f20 _CODA_SetSourcePropertyFCUnlessAccepted@8 | home self ?Enable2DSceneRenderingOnRejectingObject@@YGXPAVCRenderTarget@@_N@Z
+stand-in 00c271f0 -> 00c35b10 _CODA_SetSourcePitch@8 | home self _New_c35b10@8
+CALLTARGETS C_NSOUND_3: 1337 references, 0 BAD, 0 BAD VALUE, 22 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 136 funclet rows left out

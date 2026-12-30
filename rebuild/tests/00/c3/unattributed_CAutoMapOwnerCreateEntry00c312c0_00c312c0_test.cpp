@@ -1,17 +1,49 @@
-#include <cstdio>
-#include <new>
-#include <cstring>
-static char g_nil[1] = { 0 }; static char* g_pchNil = g_nil; static char g_buf[256]; static int g_lines = 0, g_trace = 0; static const char* g_sunk = 0;
-struct Ln { char* p; Ln() : p(g_pchNil) { g_buf[0] = 0; ++g_lines; } ~Ln() {} Ln* Append(const char* t) { std::strcat(g_buf, t); p = g_buf; return this; } Ln* AppendNumber(long v) { char n[16]; std::sprintf(n, "%ld", v); std::strcat(g_buf, n); p = g_buf; return this; } }; typedef void (*Sink)(const char*); static void Sk(const char* t) { g_sunk = t; } static Sink g_sink = Sk; struct Tr { Tr() { ++g_trace; } };
-#define WARN(FILE, LINE, TEXT) { { Ln line; line.Append(FILE)->Append("(")->AppendNumber((long)(LINE))->Append(") : ")->Append(TEXT)->Append("\n"); if (g_sink) g_sink(line.p); } Tr(); }
-#include <cstdlib>
-static int g_ctor = 0, g_reg = 0; static bool g_fail = false; static void* g_key = 0; static void* g_regd = 0; struct En { unsigned char b[0x20]; En(void* k) { ++g_ctor; g_key = k; } static void* operator new(size_t n) throw() { return g_fail ? 0 : std::malloc(n); } static void operator delete(void* p) { std::free(p); } };
-struct X { virtual void v0() {} virtual void v1() {} virtual void v2() {} virtual void v3() {} virtual void v4() {} virtual void v5() {} virtual void v6() {} virtual void v7() {} virtual void v8() {} virtual void Reg(En* e) { ++g_reg; g_regd = e; } En* Create(void* const* k) { En* e = new En(*k); if (!e) WARN("d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoMap.h", 40, "EMEM"); Reg(e); return e; } };
-static bool Check() { X x; int k; void* kp = &k; En* e = x.Create(&kp); if (!e || g_ctor != 1 || g_key != &k || g_reg != 1 || g_regd != e || g_lines) return false; delete e; g_fail = true; return x.Create(&kp) == 0 && g_reg == 2 && g_regd == 0 && g_lines == 1 && g_trace == 1 && std::strstr(g_buf, "(40) : EMEM") != 0; }
-
+// Behaviour test of 0x00C312C0, run on the object of the row: a new entry of 0x20 bytes from the key behind the pointer goes to slot 9 and is the answer; without memory a report, then slot 9 with none
+#define ROW "00c312c0"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
+static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } static void (*Fill)() = FillStack; template <class P> static P Dirty(P p) { Fill(); return p; }
+static int g_fuse, g_text; static void Fuse() { if (g_fuse && !--g_fuse) throw 2; }   // the callee at which the fuse has burnt down throws
+static int Cnt(char c) { int n = 0; for (const char* p = g_log; *p; ++p) n += *p == c; return n; }
+#define SWEEP(call, gone, most) do { int k = 1; for (; k <= most; ++k) { int caught = 0; g_log[0] = 0; g_fuse = k; try { call; } catch (int) { caught = 1; } if (g_fuse) { g_fuse = 0; break; } if (!caught || !(gone)) printf("throw at callee %d, log %s\n", k, g_log); CHECK(caught && (gone)); } CHECK(k > 2); g_log[0] = 0; } while (0)
+// the first, second .. destructor of a lock or a text on the way throws when it is through: nothing is destroyed twice, everything else goes
+static int g_late; static void Late() { if (g_late && !--g_late) throw 3; }
+#define LATE(call, gone) do { int k = 1; for (;; ++k) { int caught = 0; g_log[0] = 0; g_late = k; try { call; } catch (int) { caught = 1; } if (g_late) { g_late = 0; break; } if (!caught || !(gone)) printf("throw in destructor %d, log %s\n", k, g_log); CHECK(caught && (gone)); } CHECK(k > 1); g_log[0] = 0; } while (0)
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+static char g_empty[1]; char* _afxPchNil = g_empty; static char g_line[400]; static int g_hooks, g_breaks, g_freed;
+class CString { public: char* m_pchData; CString() : m_pchData(_afxPchNil) { } ~CString(); CString& __fastcall operator<<(const char* text); CString& __fastcall operator<<(long value); CString& __fastcall operator<<(unsigned long value); };
+static void Add(CString* s, const char* t) { g_text = 1; if (s->m_pchData == _afxPchNil) { g_line[0] = 0; s->m_pchData = g_line; } strcat(g_line, t); }
+CString::~CString() { ++g_freed; CHECK(g_text == 1 && m_pchData == g_line); g_text = 0; Late(); }
+CString& __fastcall CString::operator<<(const char* text) { Add(this, text); Fuse(); return *this; }
+CString& __fastcall CString::operator<<(long value) { char b[16]; sprintf(b, "%ld", value); Add(this, b); Fuse(); return *this; }
+CString& __fastcall CString::operator<<(unsigned long value) { char b[16]; sprintf(b, "%lu", value); Add(this, b); Fuse(); return *this; }
+struct CDebugBreak { CDebugBreak(); }; CDebugBreak::CDebugBreak() { ++g_breaks; Fuse(); }
+static void __fastcall Hook(const char* text) { ++g_hooks; CHECK(text == g_line); CHECK(!g_breaks); Fuse(); }
+void (__fastcall* g_pfnAssertHook)(const char* text) = Hook;
+#define UNW(call, order) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(order); } while (0)   // an exception on the way: what lives is destroyed
+static int g_early;
+#define EARLY(call, order) do { int caught = 0; g_log[0] = 0; g_early = 1; try { call; } catch (int) { caught = 1; } g_early = 0; CHECK(caught); ORDER(order); } while (0)   // the first call throws: nothing lives yet
+typedef void* (__fastcall* SLOT)(void* self, int, void* argument); static void* __fastcall Wrong(void*, int, void*) { CHECK(!"another slot of the class table"); return 0; }
+struct Table { SLOT slot[24]; Table() { for (int i = 0; i < 24; ++i) slot[i] = Wrong; } };
+struct SWaveEntry { SWaveEntry(void* key); }; struct CWaveEntryMap { SWaveEntry* CreateEntry(void* const* key); }; static char g_e[0x20]; static bool g_none; static Table g_t; static void* g_self = &g_t; void* __cdecl operator new(unsigned int size) { Fuse(); CHECK(size == 0x20); Step("n"); if (g_early) throw 1; return g_none ? 0 : g_e; } void __cdecl operator delete(void* p) { CHECK(p == g_e); Step("d"); }
+SWaveEntry::SWaveEntry(void* key) { Fuse(); CHECK((void*)this == g_e && key == (void*)0x77); Step("c"); Throw(); } static void* __fastcall Register(void* self, int, void* e) { Fuse(); CHECK(self == &g_self && e == (g_none ? 0 : g_e)); Step("r"); return 0; }
 int main()
 {
-    if (!Check()) { std::printf("00c312c0_TEST FAIL\n"); return 1; }
-    std::printf("00c312c0_TEST PASS\n");
+    g_t.slot[9] = Register; CWaveEntryMap* m = (CWaveEntryMap*)&g_self; void* key = (void*)0x77; CHECK((void*)Dirty(m)->CreateEntry(&key) == g_e && !g_breaks && !g_hooks); ORDER("ncr"); UNW(Dirty(m)->CreateEntry(&key), "ncd"); EARLY(Dirty(m)->CreateEntry(&key), "n"); g_none = true; CHECK(Dirty(m)->CreateEntry(&key) == 0 && g_breaks == 1 && g_hooks == 1 && g_freed == 1); ORDER("nr");
+    CHECK(!strcmp(g_line, "d:\\dev\\audio\\ver_fable_1.5_b\\libpk\\PKCAutoMap.h(40) : EMEM\n")); g_breaks = 0; g_pfnAssertHook = 0; CHECK(Dirty(m)->CreateEntry(&key) == 0 && g_breaks == 1 && g_hooks == 1);
+    g_pfnAssertHook = Hook; SWEEP((g_breaks = 0, Dirty(m)->CreateEntry(&key)), !g_text && !Cnt('d'), 40); LATE((g_breaks = 0, Dirty(m)->CreateEntry(&key)), !g_text && !Cnt('d')); g_none = false; SWEEP(Dirty(m)->CreateEntry(&key), Cnt('n') == Cnt('c') + Cnt('d'), 39);
+    { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
+    if (g_bad) { printf("00c312c0_TEST FAIL\n"); return 1; }
+    printf("00c312c0_TEST PASS\n");
     return 0;
 }

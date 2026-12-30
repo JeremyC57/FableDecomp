@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+static char g_dirt; static void Fill() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; }   // the stack below the call is filled with 0x5A: a start value that the function does not store is noticed
 #define FABLE_RETAIL_CSOUNDSYSTEM_ATMOS_CLASS
 #define FABLE_RETAIL_SOUND_SYSTEM_OWNER_PASS33
 #include "libpk/CSoundSystem.h"
@@ -142,14 +144,14 @@ int main()
         owner.Atmos=0;
         owner.LimitA=(int)i-2048;
         config.GameMap=0;
-        api->EnableAtmosSystem(config);
+        (Fill(), api)->EnableAtmosSystem(config);
         assert(!owner.Atmos && !made && !entered);
         config.GameMap=reinterpret_cast<LHA::CGameMap*>(&config);
-        api->EnableAtmosSystem(config);
+        (Fill(), api)->EnableAtmosSystem(config);
         LHA::CAtmosSystem* created=owner.Atmos;
         assert(created && made==1 && !entered);
         config.GameMap=(i&1) ? reinterpret_cast<LHA::CGameMap*>(&owner) : 0;
-        api->EnableAtmosSystem(config);
+        (Fill(), api)->EnableAtmosSystem(config);
         assert(made==1 && owner.Atmos==created && mapOwner.GameMap==config.GameMap);
         delete reinterpret_cast<PKCDeferredBank*>(created);
         assert(!entered);

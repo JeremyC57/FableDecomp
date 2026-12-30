@@ -183,6 +183,9 @@ public:
 #ifdef FABLE_RETAIL_LIBPK_STREAM_BUFFER_PASS22
     void* GetPointerFromHandle(long handle); // Existing binding and native00C28380.
 #endif
+#ifdef FABLE_RETAIL_LIBPK_POOL_ALLOCATEDSIZE
+    long GetAllocatedSize() const { return AllocatedSize; }          // opt-in (row 0x00C12300), inline; FableWin.pdb and Ego_d.pdb: ?GetAllocatedSize@CHandleBasedMemoryPool@@QBEJXZ of the engine twin
+#endif
     void*                 Buffer;               // +0x04
     void*                 UnalignedBuffer;      // +0x08
     long                  PoolSize;             // +0x0c

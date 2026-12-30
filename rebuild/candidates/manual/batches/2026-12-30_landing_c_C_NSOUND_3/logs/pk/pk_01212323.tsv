@@ -1,0 +1,10 @@
+# leaf ?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c1b720	b,c	strong	167	167	y	y	?Insert@PKCTRRedblackMap@@QAEJPBKPBQAX@Z
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L809
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L810
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L811
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L812
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L813
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OpenFile@PKCDefaultFileManager@@QAE_NPBGPAK@Z

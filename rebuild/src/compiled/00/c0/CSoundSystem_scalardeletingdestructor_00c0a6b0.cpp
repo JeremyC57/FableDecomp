@@ -10,21 +10,6 @@
 //   constructor 0x00C094A0 and destructor 0x00C09380 (chunk 431's CSoundSystem, renamed this pass); slot 0 is the owner's
 //   pump 0x00C09270, and the interface base vtable 0x012B1A64 has `_purecall` in slots 0-13 and its own deleting
 //   destructor 0x00C09780 in slot 14.
-// Shape: the genuine compiler-generated ??_G (the stand-in's dummy edx is gone): a class whose virtual destructor
-//   (declared out of line, 0x00C09380) is slot 14, and an inline constructor used by a `new`, so that the vtable and
-//   with it ??_G are emitted in this object.
-void __cdecl operator delete(void* block);       // 0x00BFE9BC
-
-struct CSoundSystem {                             // vtable 0x012B1E24
-    virtual void v00();                          // slot 0: 0x00C09270
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13();
-    virtual ~CSoundSystem();                      // slot 14 (0x00C09380)
-    CSoundSystem() { }
-};
-
-CSoundSystem* NewSoundSystem_00c0a6b0()
-{
-    return new CSoundSystem;
-}
+// Shape: a thin row of the constructor 0x00C094A0, which stores the class table 0x012B1E24: its object holds this function with the other slots' real names.
+// Flags: /EHsc
+#include "../src/compiled/00/c0/CSoundSystem_CSoundSystem_00c094a0.cpp"

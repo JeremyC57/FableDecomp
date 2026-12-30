@@ -1,0 +1,7 @@
+# leaf ?HasBankSegments@@YAJPAVCSegmentFile@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L866
+NOADDR	NOADDR	-	-	static	25	-	n	n	$L868
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?HasBankSegments@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	strong	119	-	n	n	?ReadBankStandIn@@YAJPAVCSegmentFile@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L888
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?ReadBankStandIn@@YAJPAVCSegmentFile@@@Z

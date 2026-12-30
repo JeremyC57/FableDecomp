@@ -1,115 +1,47 @@
-// Behaviour test for CSoundEvent::Play (0x00C21780): the source's logic over stub callees that log each step, run through
-// every exit (status 0 / 2, cached buffer with and without a free player, no memory, streamed ok / failed, loaded ok / failed).
-#include <cstdio>
-#include <cstring>
-static int g_fail = 0;
-static void Check(bool ok, int line) { if (!ok) { g_fail = 1; std::printf("check failed at line %d\n", line); } }
-#define CHECK(c) Check((c) ? true : false, __LINE__)
-static char g_log[1024];
-static void Log(const char* s) { std::strcat(g_log, s); std::strcat(g_log, ";"); }
-static int g_buffers = 0;
-
-struct CSoundEventManager;
-struct CStreamBuffer;
-struct CPhysicalPlayer { };
-static CPhysicalPlayer g_player;
-struct CSoundSample {
-    unsigned short m_status;
-    long streamed, streamResult, loadResult;
-    long StartStreaming(CSoundEventManager*, CStreamBuffer*) { Log("stream"); return streamResult; }
-    long IsStreamed() { return streamed; }
-    long GetSize() { return 100; }
-    long LoadData(CSoundEventManager*, CStreamBuffer*) { Log("load"); return loadResult; }
-};
-struct CSampleRef { CSoundSample* m_pSample; CSoundSample* GetSample() { return m_pSample; } };
-struct CStreamBuffer {
-    CStreamBuffer() { ++g_buffers; }
-    ~CStreamBuffer() { --g_buffers; }
-    void Attach(CSoundEventManager*, CSoundSample*, long, long) { Log("attach"); }
-    long FinishLoading(CSoundEventManager*, long success) { Log(success ? "finish1" : "finish0"); return success ? 0 : -1; }
-    void Release(CSoundEventManager*) { Log("release"); }
-};
-static CStreamBuffer g_cached;
-struct CSoundEventManager {
-    bool haveCached, havePlayer; long handle;
-    CStreamBuffer* Find(CSoundSample**) { return haveCached ? &g_cached : 0; }
-    void* GetPhysicalPlayer(unsigned long) { return havePlayer ? &g_player : 0; }
-    long AllocateHandle(CSoundEventManager*, long, long) { return handle; }
-};
-struct CSoundEvent {
-    long m_priority;
-    CSampleRef m_sample;
-    void CheckState(long) { }
-    void WaitForData(CSoundEventManager*) { Log("waitdata"); }
-    void WaitForMemory(CSoundEventManager*) { Log("waitmem"); }
-    void WaitForPhysicalPlayer(CSoundEventManager*, CStreamBuffer*) { Log("waitplayer"); }
-    void PlayPhysical(CSoundEventManager*, CStreamBuffer*, CPhysicalPlayer*) { Log("play"); }
-    void Stop(CSoundEventManager*) { Log("stop"); }
-    void Play(CSoundEventManager* manager)
-    {
-        CheckState(1);
-        if (m_sample.GetSample()->m_status == 0) { Stop(manager); return; }
-        if (m_sample.GetSample()->m_status == 2) { WaitForData(manager); return; }
-        CSoundSample* sample = m_sample.GetSample();
-        CStreamBuffer* cached = manager->Find(&sample);
-        if (cached) {
-            CPhysicalPlayer* player = (CPhysicalPlayer*)manager->GetPhysicalPlayer(m_priority);
-            if (player) PlayPhysical(manager, cached, player); else WaitForPhysicalPlayer(manager, cached);
-            return;
-        }
-        CSoundSample* toSize = m_sample.GetSample();
-        long handle = manager->AllocateHandle(manager, toSize->GetSize(), m_priority);
-        if (handle < 0) { WaitForMemory(manager); return; }
-        CStreamBuffer* buffer = new CStreamBuffer;
-        CSoundSample* toAttach = m_sample.GetSample();
-        buffer->Attach(manager, toAttach, handle, m_priority);
-        if (m_sample.GetSample()->IsStreamed()) {
-            if (m_sample.GetSample()->StartStreaming(manager, buffer) < 0) {
-                buffer->FinishLoading(manager, 0);
-                buffer->Release(manager); delete buffer; Stop(manager); return;
-            }
-            m_sample.GetSample()->m_status = 2;
-            WaitForData(manager);
-            return;
-        }
-        if (buffer->FinishLoading(manager, m_sample.GetSample()->LoadData(manager, buffer) >= 0) < 0) {
-            m_sample.GetSample()->m_status = 0;
-            buffer->Release(manager); delete buffer; Stop(manager); return;
-        }
-        CPhysicalPlayer* player = (CPhysicalPlayer*)manager->GetPhysicalPlayer(m_priority);
-        if (player) PlayPhysical(manager, buffer, player); else WaitForPhysicalPlayer(manager, buffer);
-    }
-};
-static const char* Run(unsigned short status, bool cached, bool player, long handle, long streamed, long streamResult, long loadResult, unsigned short* after)
-{
-    g_log[0] = 0;
-    CSoundSample s = { status, streamed, streamResult, loadResult };
-    CSoundEventManager m = { cached, player, handle };
-    CSoundEvent e; e.m_priority = 3; e.m_sample.m_pSample = &s;
-    e.Play(&m);
-    if (after) *after = s.m_status;
-    return g_log;
-}
-static void RunTest()
-{
-    unsigned short st = 0;
-    g_buffers = 0;                                               // the static cached buffer counted itself at start-up
-    CHECK(std::strcmp(Run(0, false, false, 0, 0, 0, 0, 0), "stop;") == 0);
-    CHECK(std::strcmp(Run(2, false, false, 0, 0, 0, 0, 0), "waitdata;") == 0);
-    CHECK(std::strcmp(Run(1, true, true, 0, 0, 0, 0, 0), "play;") == 0);
-    CHECK(std::strcmp(Run(1, true, false, 0, 0, 0, 0, 0), "waitplayer;") == 0);
-    CHECK(std::strcmp(Run(1, false, false, -1, 0, 0, 0, 0), "waitmem;") == 0);
-    CHECK(std::strcmp(Run(1, false, false, 5, 1, 0, 0, &st), "attach;stream;waitdata;") == 0 && st == 2 && g_buffers == 0 + 1);
-    g_buffers = 0;
-    CHECK(std::strcmp(Run(1, false, false, 5, 1, -1, 0, &st), "attach;stream;finish0;release;stop;") == 0 && st == 1 && g_buffers == 0);
-    CHECK(std::strcmp(Run(1, false, true, 5, 0, 0, 0, &st), "attach;load;finish1;play;") == 0 && st == 1);
-    g_buffers = 0;
-    CHECK(std::strcmp(Run(1, false, true, 5, 0, 0, -1, &st), "attach;load;finish0;release;stop;") == 0 && st == 0 && g_buffers == 0);
-}
+// Behaviour test of 0x00C21780, run on the object of the row: every way of the start: no sample, still loading, a cached buffer, no memory, streaming, loading, their failures, with and without a free player
+#define ROW "00c21780"
+#include <stdio.h>
+#include <string.h>
+#include <stddef.h>
+static int g_bad;
+#define CHECK(c) do { if (!(c)) { ++g_bad; printf("%s line %d: %s\n", ROW, __LINE__, #c); } } while (0)
+static char g_log[256]; static void Step(const char* s) { strcat(g_log, s); }
+#define ORDER(s) do { CHECK(strcmp(g_log, s) == 0); if (strcmp(g_log, s)) printf("order %s\n", g_log); g_log[0] = 0; } while (0)
+static long W(const void* p, unsigned offset) { return *(const long*)((const char*)p + offset); }
+static float F(const void* p, unsigned offset) { return *(const float*)((const char*)p + offset); }
+// the stack below every call of the row's function is filled with 0x5A: a start value that it does not store is noticed
+static char g_dirt; static void FillStack() { char b[4096]; memset(b, 0x5a, sizeof b); g_dirt = b[77]; } static void (*Fill)() = FillStack; template <class P> static P Dirty(P p) { Fill(); return p; }
+static int g_fuse, g_text; static void Fuse() { if (g_fuse && !--g_fuse) throw 2; }   // the callee at which the fuse has burnt down throws
+static int Cnt(char c) { int n = 0; for (const char* p = g_log; *p; ++p) n += *p == c; return n; }
+#define SWEEP(call, gone, most) do { int k = 1; for (; k <= most; ++k) { int caught = 0; g_log[0] = 0; g_fuse = k; try { call; } catch (int) { caught = 1; } if (g_fuse) { g_fuse = 0; break; } if (!caught || !(gone)) printf("throw at callee %d, log %s\n", k, g_log); CHECK(caught && (gone)); } CHECK(k > 2); g_log[0] = 0; } while (0)
+// a callee that throws before the function has set its first exception state: the exception has to come through and nothing may be destroyed
+static int g_throw; static void Throw() { if (g_throw) { g_throw = 0; throw 1; } }
+#define THROWS(call) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(""); } while (0)
+typedef void* (__fastcall* SLOT)(void* self, int, void* argument); static void* __fastcall Wrong(void*, int, void*) { CHECK(!"another slot of the class table"); return 0; }
+struct Table { SLOT slot[24]; Table() { for (int i = 0; i < 24; ++i) slot[i] = Wrong; } };
+#define UNW(call, order) do { int caught = 0; g_log[0] = 0; g_throw = 1; try { call; } catch (int) { caught = 1; } CHECK(caught && !g_throw); ORDER(order); } while (0)   // an exception on the way: what lives is destroyed
+static int g_early;
+#define EARLY(call, order) do { int caught = 0; g_log[0] = 0; g_early = 1; try { call; } catch (int) { caught = 1; } g_early = 0; CHECK(caught); ORDER(order); } while (0)   // the first call throws: nothing lives yet
+struct CSoundEventManager; struct CStreamBuffer; struct CPhysicalPlayer; struct CSample { long GetPaddedSize(); long LoadData(CSoundEventManager*, CStreamBuffer*); }; static long g_e[0xb4 / 4], g_m[0x890 / 4], g_buf[11], g_cached[4], g_player[4]; static struct { Table* table; long w[7]; } g_smp; static Table g_t, g_st; static int g_streamed, g_read, g_load, g_finish, g_free, g_handle, g_hit; static bool g_nobuf;
+struct CSoundEvent { void CheckState(long); void Stop(CSoundEventManager*); void WaitForData(CSoundEventManager*); void WaitForMemory(CSoundEventManager*); void WaitForPhysicalPlayer(CSoundEventManager*, CStreamBuffer*); void PlayPhysical(CSoundEventManager*, CStreamBuffer*, CPhysicalPlayer*); void Play(CSoundEventManager*); };
+class CSampleRef { public: CSample* GetSample() const; }; struct CSoundEventSet { long AllocateHandle(CSoundEventManager*, long, long); }; struct CSoundEventManager { CPhysicalPlayer* GetPhysicalPlayer(unsigned long); }; struct CStreamBuffer { CStreamBuffer(); ~CStreamBuffer(); void Attach(CSoundEventManager*, CSample*, long, long); long FinishLoading(CSoundEventManager*, long); void Release(CSoundEventManager*); };
+#define EM CHECK((void*)this == g_e && (void*)m == g_m)
+void CSoundEvent::CheckState(long s) { Fuse(); CHECK((void*)this == g_e && s == 1); Step("c"); if (g_early) throw 1; } void CSoundEvent::Stop(CSoundEventManager* m) { Fuse(); EM; Step("X"); } void CSoundEvent::WaitForData(CSoundEventManager* m) { Fuse(); EM; Step("D"); } void CSoundEvent::WaitForMemory(CSoundEventManager* m) { Fuse(); EM; Step("M"); } void CSoundEvent::WaitForPhysicalPlayer(CSoundEventManager* m, CStreamBuffer* b) { Fuse(); EM; CHECK(b == (void*)(g_hit ? g_cached : g_buf)); Step("W"); } void CSoundEvent::PlayPhysical(CSoundEventManager* m, CStreamBuffer* b, CPhysicalPlayer* p) { Fuse(); EM; CHECK(b == (void*)(g_hit ? g_cached : g_buf) && p == (void*)g_player); Step("P"); }
+CSample* CSampleRef::GetSample() const { CHECK((void*)this == g_e + 6); return (CSample*)&g_smp; } long CSample::GetPaddedSize() { CHECK(this == (void*)&g_smp); return 5000; } long CSample::LoadData(CSoundEventManager* m, CStreamBuffer* b) { Fuse(); CHECK(this == (void*)&g_smp && (void*)m == g_m && b == (void*)g_buf); Step("l"); return g_load; }
+long CSoundEventSet::AllocateHandle(CSoundEventManager* m, long size, long priority) { Fuse(); CHECK((void*)this == g_m + 11 && (void*)m == g_m && size == 5000 && priority == 33); Step("h"); return g_handle; } CPhysicalPlayer* CSoundEventManager::GetPhysicalPlayer(unsigned long priority) { Fuse(); CHECK((void*)this == g_m && priority == 33); Step("g"); return g_free ? (CPhysicalPlayer*)g_player : 0; }
+CStreamBuffer::CStreamBuffer() { Fuse(); CHECK((void*)this == g_buf); Step("b"); Throw(); } CStreamBuffer::~CStreamBuffer() { CHECK((void*)this == g_buf); Step("~"); } void CStreamBuffer::Attach(CSoundEventManager* m, CSample* s, long handle, long users) { Fuse(); CHECK((void*)this == g_buf && (void*)m == g_m && s == (void*)&g_smp && handle == g_handle && users == 33); Step("A"); } static long g_ok; long CStreamBuffer::FinishLoading(CSoundEventManager* m, long ok) { Fuse(); CHECK((void*)this == g_buf && (void*)m == g_m); g_ok = ok; Step("F"); return g_finish; } void CStreamBuffer::Release(CSoundEventManager* m) { Fuse(); CHECK((void*)this == g_buf && (void*)m == g_m); Step("R"); }
+void* __cdecl operator new(unsigned int size) { Fuse(); CHECK(size == 0x2c); Step("n"); return g_buf; } void __cdecl operator delete(void* p) { CHECK(p == g_buf); Step("d"); }
+static void* __fastcall Find(void* self, int, void* s) { Fuse(); CHECK(self == g_m + 0x284 / 4 && *(void**)s == &g_smp); Step("f"); return g_hit ? g_cached : 0; } static void* __fastcall Streamed(void* self) { Fuse(); CHECK(self == &g_smp); Step("s"); return (void*)g_streamed; } static void* __fastcall Read(void* self, int, void* m, void* b) { Fuse(); CHECK(self == &g_smp && m == g_m && b == g_buf); Step("r"); return (void*)g_read; }
+static void Run(unsigned short status) { *(unsigned short*)((char*)&g_smp + 0x1c) = status; Dirty((CSoundEvent*)g_e)->Play((CSoundEventManager*)g_m); } static int Status() { return *(unsigned short*)((char*)&g_smp + 0x1c); }
 int main()
 {
-    RunTest();
-    if (g_fail) { std::printf("00c21780_TEST FAIL\n"); return 1; }
-    std::printf("00c21780_TEST PASS\n");
+    g_e[5] = 33; *(void**)(g_m + 0x284 / 4) = &g_t; g_t.slot[17] = Find; g_smp.table = &g_st; g_st.slot[3] = (SLOT)Streamed; g_st.slot[1] = (SLOT)Read;
+    EARLY(Run(1), "c"); Run(0); ORDER("cX"); Run(2); ORDER("cD"); g_hit = 1; g_free = 1; Run(1); ORDER("cfgP"); g_free = 0; Run(1); ORDER("cfgW"); g_hit = 0; g_handle = -1; Run(1); ORDER("cfhM"); g_handle = 0;
+    g_streamed = 1; Run(1); ORDER("cfhnbAsrD"); CHECK(Status() == 2); g_read = -1; Run(1); ORDER("cfhnbAsrFR~dX"); CHECK(Status() == 1 && g_ok == 0); g_streamed = 0;
+    g_free = 1; Run(1); ORDER("cfhnbAslFgP"); CHECK(g_ok == 1 && Status() == 1); g_free = 0; g_load = -1; Run(1); ORDER("cfhnbAslFgW"); CHECK(g_ok == 0); g_load = 5; g_finish = -1; Run(1); ORDER("cfhnbAslFR~dX"); CHECK(g_ok == 1 && Status() == 0); UNW(Run(1), "cfhnbd");
+    g_finish = 0; g_load = 0; g_free = 1; SWEEP(Run(1), Cnt('n') == Cnt('b') + Cnt('d') - Cnt('~'), 40);
+    { int last = 0; Fill(); try { throw 7; } catch (int) { last = 1; } CHECK(last); }   // the function has put the chain of exception frames back
+    if (g_bad) { printf("00c21780_TEST FAIL\n"); return 1; }
+    printf("00c21780_TEST PASS\n");
     return 0;
 }

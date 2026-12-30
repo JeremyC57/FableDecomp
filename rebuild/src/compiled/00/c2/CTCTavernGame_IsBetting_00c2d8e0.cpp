@@ -1,18 +1,11 @@
-// Leaf: ?IsAnyMemberNonZero_00c2d8e0@@YI_NPAVCTCTavernGame@@@Z
-// Name: IsAnyMemberNonZero_00c2d8e0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (IsAnyMemberNonZero) says what the body does. descriptive_names.tsv basis generated:link-only:self-only; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?IsBetting@@YI_NPAVCTCTavernGame@@@Z was a shared catalog label, also
-//   defined at 0x00C3C980. Callers resolve through the alias table: they keep their spelling (?HasLoop@CAudioFormat@@QAEJXZ), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): no PDB / map name and no binder spelling in a PDB set or STLport: cheaper edit. Evidence seen: real name possible ?IsBetting@CTCTavernGame@@QAE_NXZ on ?IsBetting@@YI_NPAVCTCTavernGame@@@Z.
-class CTCTavernGame { public:
-    unsigned int pad0;   // +0
-    unsigned int a;      // +4
-    unsigned int b;      // +8
-};
+// CAudioFormat::HasLoop() -- 1 when the sample has a loop start or a loop end, else 0
+// Leaf: ?HasLoop@CAudioFormat@@QAEJXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D8E0, 23 bytes.
+// Name: descriptive (libpk is in no PDB name set and has no RTTI); the caller 0x00C271F0 calls it so.
+#define FABLE_RETAIL_CAUDIOFORMAT_LOOP
+#include "libpk/CAudioFormat.h"
 
-bool __fastcall IsAnyMemberNonZero_00c2d8e0(CTCTavernGame *self)
+long CAudioFormat::HasLoop()
 {
-    return self->a > 0 || self->b > 0;
+    return m_loopStart > 0 || m_loopEnd > 0;
 }

@@ -9,6 +9,8 @@
 #include "libpk/PKCProtectionInstance.h"
 #include "libpk/CAudioFile.h"
 #include "libpk/CSoundSystemOwner.h"
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23           // the class of the file manager
+#include "libpk/PKCFileManager.h"
 
 extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
 bool CStreamSoundBank::SetBinaryLocation(const unsigned short* path)
@@ -20,7 +22,7 @@ bool CStreamSoundBank::SetBinaryLocation(const unsigned short* path)
         reinterpret_cast<CAudioFile*>(m_pStream)->Close();
         m_pStream = 0;
     }
-    m_pStream = static_cast<CStreamBlockReader*>(m_pSystem->Loader->Open(path));
+    m_pStream = reinterpret_cast<CStreamBlockReader*>(m_pSystem->Loader->Open(path));
     if (!m_pStream)
         return false;
     return true;

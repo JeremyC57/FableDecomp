@@ -1,0 +1,7 @@
+LEAFEQ_EH funclet: label $L406 in HEAD, $L2364 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Get@CSoundEventPool@@QAEPAUCSoundEvent@@K@Z -> ?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z
+LEAFEQ_EH map line used: ?IsActive@CSoundEvent@@QAEJXZ -> ?IsActive@CSoundEvent@@QBEJXZ
+LEAFEQ_EH map line used: ?Update@CSoundEventManager@@QAEXXZ -> ?Update@CSoundEventManager@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$?Update@CSoundEventManager@@QAEXXZ -> __ehhandler$?Update@CSoundEventManager@@QAEXXZ
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 2 in new
+LEAFEQ PASS (--eh: leaf 179 bytes, 2 tied and 0 named sections, 54 bytes, 18 relocations, 4 map lines used)

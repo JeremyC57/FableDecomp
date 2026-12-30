@@ -1,0 +1,6 @@
+LEAFEQ_EH funclet: label $L708 in HEAD, $L2338 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?Helper_00c1bd80@@YGXPAX@Z -> ?SetRolloffCurve@@YGXM@Z
+LEAFEQ_EH map line used: ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z -> ?SetRolloffCurve@CSoundEventManager@@UAEHM@Z
+LEAFEQ_EH map line used: __ehhandler$?SetRolloffCurve@CSoundEventManager@@UAEHM@Z -> __ehhandler$?SetRolloffCurve@CSoundEventManager@@UAEHM@Z
+LEAFEQ_EH other functions in the objects, not compared: 1 in HEAD, 0 in new
+LEAFEQ PASS (--eh: leaf 119 bytes, 2 tied and 0 named sections, 54 bytes, 13 relocations, 3 map lines used)

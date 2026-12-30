@@ -1,90 +1,42 @@
-// CStreamBuffer::RemoveUsers(CPanel* panel, long users) -- take the buffer off the busy queue and drop the users; requeue it busy while users remain, else unlock its pool block, stamp it and queue it idle
-// Leaf: RemoveUsers
+// CStreamBuffer::RemoveUsers(CSoundEventManager* manager, long users) -- take the buffer off the busy queue and drop the users; requeue it busy while users remain, else unlock its pool block, stamp it and queue it idle
+// Leaf: ?RemoveUsers@CStreamBuffer@@QAEXPAUCSoundEventManager@@J@Z
 // Vendor naming wave V1 (one address, one name): 0x00C283E0 ?Unlock@PKCHandleBasedMemoryPool@@QAEXJ@Z (was ?Unlock@CHandleBasedMemoryPool@@QAEXJ@Z)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C26480, 122 bytes (`ret 8`). Descriptive names (no PDB covers the libpk audio
-//   library): the manifest's "CTCInventoryItem_SetUnequipped" is propagated. Callers: the panel item state handlers
+//   library): the manifest's "CTCInventoryItem_SetUnequipped" is propagated. Callers: functions of CSoundEvent
 //   0x00C209DD, 0x00C20B8B, 0x00C20D14, 0x00C20D54.
-// Callees: the panel's busy (+0x2E4, kept in ebx) / idle (+0x2B4) queues Remove (slot 8) / Add (slot 9),
-//   PKCHandleBasedMemoryPool::Unlock @ 0x00C283E0 on the panel's pool (+0x360).
-// Shape: the stamp is read twice (`m_lastUse = panel->m_useStamp; ++panel->m_useStamp;`: the store through this may
-//   alias the panel), and the users-left arm is the fall-through with its own epilogue.
+// Callees: the manager's busy (+0x2E4, kept in ebx) / idle (+0x2B4) queues Remove (slot 8) / Add (slot 9),
+//   PKCHandleBasedMemoryPool::Unlock @ 0x00C283E0 on the manager's pool (+0x360).
+// Shape: the stamp is read twice (`m_lastUse = ..UseStamp; ++..UseStamp;`: the store through this may
+//   alias the manager), and the users-left arm is the fall-through with its own epilogue.
+#define FABLE_RETAIL_EVENT_BUFFER_QUEUE_PASS33
+#include "libpk/CAudioFormat.h"
+#define FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG
+#define FABLE_RETAIL_STATE_OWNER_PASS33
+#define FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_RETRY_QUEUE_PASS33
+#define FABLE_RETAIL_EVENT_RESUME_QUEUE_PASS33
+#define FABLE_RETAIL_SOUND_EVENT_INITIALISE_PASS33
+#define FABLE_RETAIL_EVENT_RESUME_PASS33
+#define FABLE_RETAIL_CSOUNDEVENT_LAYOUT_PASS32
+#define FABLE_RETAIL_CSOUNDEVENTGROUP
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+#include "libpk/CSoundEventGroup.h"
+#include "libpk/CSoundEventManager.h"
+#include "libpk/CStreamBuffer.h"
 
-struct SSampleFormat {                          // 0x14-byte sample format record (the buffer ctor 0x00C262A0 sets
-    long           m_dataSize;                  // +0x00         1 channel / 44100 Hz)
-    long           m_04;                        // +0x04
-    long           m_08;                        // +0x08
-    unsigned short m_channels;                  // +0x0c
-    unsigned short m_0e;                        // +0x0e
-    long           m_sampleRate;                // +0x10
-};
-
-struct CSoundSample {                           // the sample a stream buffer holds (refcount word +0x1E)
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool IsLooping();                   // slot 4 (+0x10)
-    virtual long GetHeaderSize();               // slot 5 (+0x14)
-    void*          m_pData;                     // +0x04
-    SSampleFormat  m_format;                    // +0x08
-    unsigned short m_1c;                        // +0x1c
-    unsigned short m_refCount;                  // +0x1e
-    void AddRef();                              // 0x00C1EA30 (`inc word [ecx+1Eh]`)
-    void Release();                             // 0x00C1EA40 (`dec word [ecx+1Eh]`)
-    long GetDataSize();                         // 0x00C1E9C0
-};
-
-struct CStreamBuffer;
-
-struct CStreamBufferQueue {                     // 0x30-byte polymorphic buffer queue of the panel
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void Remove(CStreamBuffer* buffer); // slot 8 (+0x20)
-    virtual void Add(CStreamBuffer* buffer);    // slot 9 (+0x24)
-    virtual void v10();
-    virtual CStreamBuffer* GetFirst();          // slot 11 (+0x2C)
-    unsigned char _pad04[0x2c];
-};
-
-class PKCHandleBasedMemoryPool { public:                 // this library's pool variant (Handles table +0x440)
-    void Lock(long handle);                     // 0x00C283C0
-    void Unlock(long handle);                   // 0x00C283E0
-    void Free(long handle);                     // 0x00C28690
-};
-
-struct CPanel {
-    unsigned char          _pad000[0x284];
-    CStreamBufferQueue     m_cachedBuffers;     // +0x284 every cached (state 3) buffer
-    CStreamBufferQueue     m_idleBuffers;       // +0x2B4 state 3: loaded, no users, unlocked
-    CStreamBufferQueue     m_busyBuffers;       // +0x2E4 state 2: loaded, in use, locked
-    CStreamBufferQueue     m_loadingBuffers;    // +0x314 state 1: being filled
-    unsigned char          _pad344[0x35c - 0x344];
-    long                   m_useStamp;          // +0x35C LRU stamp given to buffers going idle
-    PKCHandleBasedMemoryPool m_pool;              // +0x360
-};
-
-struct CStreamBuffer {                          // 0x2C-byte stream buffer (operator new(0x2c) + ctor 0x00C262A0)
-    CSoundSample*  m_pSample;                   // +0x00
-    long           m_handle;                    // +0x04 pool handle, -1 when none
-    long           m_dataSize;                  // +0x08
-    long           m_lastUse;                   // +0x0c LRU stamp
-    long           m_users;                     // +0x10
-    unsigned char  m_state;                     // +0x14 0 free, 1 loading, 2 busy, 3 idle
-    bool           m_bLooping;                  // +0x15
-    unsigned char  m_16, m_17;                  // +0x16
-    SSampleFormat  m_format;                    // +0x18
-    void RemoveUsers(CPanel* panel, long users);
-};
-
-void CStreamBuffer::RemoveUsers(CPanel* panel, long users)
+void CStreamBuffer::RemoveUsers(CSoundEventManager* manager, long users)
 {
-    panel->m_busyBuffers.Remove(this);
+    manager->m_events.BusyBuffers.Remove(this);
     m_users -= users;
     if (m_users != 0) {
-        panel->m_busyBuffers.Add(this);
+        manager->m_events.BusyBuffers.Add(this);
         m_state = 2;
     } else {
-        panel->m_pool.Unlock(m_handle);
-        m_lastUse = panel->m_useStamp;
-        ++panel->m_useStamp;
-        panel->m_idleBuffers.Add(this);
+        manager->m_events.Pool.Unlock(m_handle);
+        m_lastUse = manager->m_events.UseStamp;
+        ++manager->m_events.UseStamp;
+        manager->m_events.IdleBuffers.Add(this);
         m_state = 3;
     }
 }

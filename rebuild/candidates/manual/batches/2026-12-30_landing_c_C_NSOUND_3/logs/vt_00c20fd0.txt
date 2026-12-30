@@ -1,0 +1,3 @@
+00c20fd0.obj ??_7CSoundEvent@@6B@ retail 012b3674 slots 12 OK notes 0
+  BOUND 012b3674 from the landed bindings; stored by the instruction at 00c207f2, 00c21bc1
+GATE2 OK

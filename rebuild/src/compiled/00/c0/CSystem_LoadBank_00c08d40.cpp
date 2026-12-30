@@ -14,10 +14,11 @@
 #include "libpk/CStreamSoundBank.h"
 #include "libpk/CSoundSystemOwner.h"
 #include "libpk/PKCAutoDelete.h"
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23           // the class of the file manager
+#include "libpk/PKCFileManager.h"
 
 extern PKCCriticalSection g_soundSystemLock;                              // 0x0143BB14
 void __fastcall WideToMultiByte(const unsigned short* source, char* dest, int destSize);   // 0x00C16760
-class PKCFileManager;
 bool __fastcall OpenBankFile(PKCFileManager* files, const unsigned short* path, CStreamSoundBank* bank, const SBankRequest* request);        // 0x00C17640
 
 LHA::CBank* CSoundSystem::LoadBank(const unsigned short* fileName, const LHA::CLoadBankOptions& options)
@@ -56,7 +57,7 @@ LHA::CBank* CSoundSystem::LoadBank(const unsigned short* fileName, const LHA::CL
     if (request.NumberTriggers)
         request.NumberTriggers->Lock();
     bank->Lock();
-    bool loaded = OpenBankFile(reinterpret_cast<PKCFileManager*>(Loader), fileName, owner.GetChecked(), &request);
+    bool loaded = OpenBankFile(Loader, fileName, owner.GetChecked(), &request);
     bank->Unlock();
     if (request.CriteriaTriggers)
         request.CriteriaTriggers->Unlock();
@@ -69,7 +70,7 @@ LHA::CBank* CSoundSystem::LoadBank(const unsigned short* fileName, const LHA::CL
     WideToMultiByte(fileName, buffer, 0x100);
     name = buffer;
     if (name.Right(4).CompareNoCase(".lug") == 0 || name.Right(4).CompareNoCase(".lut") == 0) {
-        CStreamBlockReader* stream = static_cast<CStreamBlockReader*>(Loader->Open(fileName));
+        CStreamBlockReader* stream = reinterpret_cast<CStreamBlockReader*>(Loader->Open(fileName));
         if (stream == 0)
             return 0;
         bank->m_pStream = stream;

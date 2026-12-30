@@ -1,0 +1,13 @@
+# leaf ??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Init@CString@@QAEXXZ
+EQ	EQ	00c4bab0	a,b,c	pickany	76	76	y	y	??1PKCMailbox@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L608
+EQ	EQ	01215cb8	a2	static	10	-	n	y	__ehhandler$??1PKCMailbox@@QAE@XZ
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L633
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L634
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L635
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L636
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L637
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L638
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0PKCBufferedReader@@QAE@PAXABUPKCBufferedReaderParams@@@Z

@@ -1,0 +1,9 @@
+# leaf ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3594
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L3595
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3596
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3597
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3598
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L3599
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z

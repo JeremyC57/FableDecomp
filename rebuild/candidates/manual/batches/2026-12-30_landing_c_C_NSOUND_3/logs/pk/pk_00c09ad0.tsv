@@ -1,0 +1,7 @@
+# leaf ??1PKCBinaryDataWriterStream@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1PKSerialiseCWriter@@UAE@XZ
+EQ	EQ	00c09860	b,c	pickany	31	31	n	y	??_GPKSerialiseCWriter@@UAEPAXI@Z
+EQ	EQ	00c09110	b,c	strong	141	141	n	n	?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3169
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L3170
+EQ	EQ	01210b2c	a2	static	10	-	n	n	__ehhandler$?ExtractMetaData@CSoundSystem@@UAE_NPBGAAVCBinaryDataWriter@LHA@@@Z

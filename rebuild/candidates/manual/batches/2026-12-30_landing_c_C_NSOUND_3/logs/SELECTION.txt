@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00c17740 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+SELECTION_CHANGE 01211ea0 NODUPLICATES -> ANY NOT STATED (template) ?GetChecked@?$PKCAutoDelete@UCBankData@@@@QAEPAUCBankData@@XZ
+SELECTION_CHANGE summary: 298 rows measured, 296 unchanged, 2 changed, 0 not measured

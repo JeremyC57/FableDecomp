@@ -5,12 +5,56 @@ class CAudioFile;
 // External declarations only; no manager fields or complete size are asserted.
 #ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
 #include "libpk/PKCFileManager.h"
+#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+// Opt-in (rows 0x00C1A510 and 0x00C1AC40): the members between the class table and the unit size. Descriptive names.
+#ifndef FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+#define FABLE_RETAIL_PKCMAILBOX_TEMPLATE
+#endif
+#include "libpk/PKCMailbox.h"                  // with PKCStaticQueue, PKCSemaphore and PKCCriticalSection
+#include "libpk/PKCTRRedblackMap.h"
+struct SOpenFile {                                       // the value of the open-file map, 8 bytes
+    void* m_hFile;                                       // +0x00 Win32 handle
+    unsigned long m_refCount;                            // +0x04
+};
+struct SFileRequest {                                    // 0x1C bytes: handle, key and five qualifiers
+    void* m_hFile;
+    void* m_pKey;
+    long m_a;
+    long m_b;
+    long m_c;
+    long m_d;
+    long m_e;
+};
+class CRequestQueue {                                    // 0x34 bytes: the queue and its mailbox
+public:
+    CRequestQueue(long capacity);                        // 0x00C1B6D0
+    ~CRequestQueue();                                    // 0x00C1B2A0
+    PKCStaticQueue<SFileRequest> m_queue;                // +0x00
+    PKCMailbox<SFileRequest> m_mailbox;                  // +0x14
+};
+#endif
 class PKCDefaultFileManager : public PKCFileManager {   // class table 0x012B30E4: slot 0 Open, slot 1 the deleting destructor
 public:
     virtual CAudioFile* Open(const unsigned short* name);              // slot 0: 0x00C1ABB0
     virtual ~PKCDefaultFileManager();
+#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_CTOR
+    PKCDefaultFileManager(unsigned long unitSize);                     // 0x00C1AC40
+#endif
+#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+    static unsigned long __stdcall ThreadProc(void* manager);   // 0x00C1AC30
+#endif
 private:
+#ifdef FABLE_RETAIL_PKCDEFAULTFILEMANAGER_MEMBERS
+    PKCCriticalSection m_lock;                       // +0x04
+    CMapNodeAllocator m_allocator;                   // +0x1C, for the map
+    PKCTRRedblackMap m_files;                        // +0x20, from file key to SOpenFile
+    CRequestQueue m_requests;                        // +0x44
+    PKCSemaphore m_done;                             // +0x78
+    void* m_hThread;                                 // +0x7C
+    unsigned long m_nextKey;                         // +0x80, of the next file
+#else
     unsigned char _pad04[0x80];                     // members not modelled here
+#endif
     unsigned long m_unitSize;                        // +0x84
 public:
 #else

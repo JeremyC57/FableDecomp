@@ -13,10 +13,7 @@ class CSoundSample;
 class CSampleRef {
 public:
  CSampleRef();
-#ifdef FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33
- struct CSample* GetSample();
-#endif
-#ifdef FABLE_RETAIL_CSAMPLEREF_GETSAMPLE
+#if defined(FABLE_RETAIL_EVENT_PLAY_QUEUE_PASS33) || defined(FABLE_RETAIL_CSAMPLEREF_GETSAMPLE)
  struct CSample* GetSample() const;                  // 0x00C25C60
 #endif
  ~CSampleRef();

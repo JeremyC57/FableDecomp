@@ -70,6 +70,9 @@ struct CSoundEventManager {                              // vtable 0x012B2748
  virtual void SetReverbFadeDownTimeMS(float);                                         // +136 0x00C117F0
  virtual bool SetReverbParameters(const LHA::CReverbParameters&);                     // +140 0x00C11860
  virtual void SetReverbLevel(float,float);                                            // +144 0x00C118E0
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_ASSIGN_PENDING   // opt-in: the pending-item pass (row 0x00C11330)
+ void AssignPendingItems();                                                          // 0x00C10CD0
+#endif
  CSoundSystem* Owner;                                    // +0x004
  unsigned char Listener[0x24];                           // +0x008 position, front, top
  unsigned char EventSetStorage[0x784];                   // +0x02C the event set (libpk/CSoundEventSet.h)
@@ -184,6 +187,9 @@ struct CSoundEventManager {                              // vtable 0x012B2748
 #endif
  ~CSoundEventManager();                                  // 0x00C13470 (not virtual, R-NFB17-1)
  void Shutdown();                                        // 0x00C123B0 (landed spelling; table slot 19)
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_PASSES
+ void Update();                                          // 0x00C12880
+#endif
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_RELEASE_BANK
  void ReleaseBank(class CStreamSoundBank* bank);         // 0x00C12140
 #endif
@@ -376,7 +382,16 @@ struct CSoundEventManager {
  unsigned char Unrecovered7b0[8];
  long StreamOwner;
  CAudioResources* Resources;                            // +7BC, constructed in 00C11D00
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_PASSES
+ float Gain;                                            // +7C0
+ unsigned char Unrecovered7c4[4];
+ unsigned long Member7c8;                               // +7C8, the changes that Update hands to every event
+ unsigned char Unrecovered7cc[4];
+ float FadeInTime, FadeOutTime;                         // +7D0, +7D4: in ms; CPhysicalPlayer::Play 0x00C271F0 makes the attack and the release of the level envelope of them
+ unsigned char Unrecovered7d8[0xAD];
+#else
  unsigned char Unrecovered7c0[0xC5];
+#endif
  bool HemisphereMirroringEnabled;
  unsigned char Unrecovered886[6];
 #elif defined(FABLE_RETAIL_STREAMED_TYPED_MANAGER_PASS23)
@@ -403,6 +418,15 @@ struct CSoundEventManager {
 #endif
 #endif
  long m_nextId;
+#ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_EVENT_PASSES     // opt-in, declarations only: the walks over the event pool that every frame makes
+ void Update();                                                       // 0x00C12880
+ void UpdateItems();                                                  // 0x00C11CB0
+ void TraceEvents();                                                  // 0x00C12720
+ void DetachBuffer(struct CStreamBuffer* buffer);                     // 0x00C12270
+ void GetEventStatistics(struct CSoundEventStats* stats);             // 0x00C12300
+ void AssignPendingItems();                                           // 0x00C10CD0
+ void UpdateReverb();                                                 // 0x00C12040
+#endif
  CSoundEvent* PlayDriver(void*,long,const CPKVoiceParams*,long);
 #ifdef FABLE_RETAIL_CSOUNDEVENTMANAGER_DTOR
  // R-NFB17-1 opt-in (run sndsys, row 0x00C09380 / 0x00C09810): the destructor 0x00C13470 is NOT virtual. Vtable 0x012B2748 has no
