@@ -25,6 +25,7 @@ address	head_leaf	new_leaf	map_old	map_new
 00563480	?DownloadScoreboardForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	?DownloadScoreboardForSelectedClan@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ
 00569c30	??1LHHttpHeaders@LHNetworkLib@@QAE@XZ	??1LHHttpHeaders@LHNetworkLib@@QAE@XZ
 006b55a0	??_GCOwner_006b55a0@@QAEPAXI@Z	??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z	??1CMember_008814c0@@QAE@XZ	??1CScreenEffectPriorityStack@NScreenEffect@@UAE@XZ
+00749810	??0CTCNoise@@QAE@AAVCThing@@@Z	??0CTCNoise@@QAE@AAVCThing@@@Z
 00833ba0	?OnLevelUnload@CThingAICreature@@UAEXXZ	?OnLevelUnload@CThingAICreature@@UAEXXZ	?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	?insert_unique@?$_Rb_tree@PAXPAXU?$_Identity@PAX@std@@U?$less@PAX@2@V?$allocator@PAX@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAXU?$_Nonconst_traits@PAX@std@@@std@@_N@2@ABQAX@Z
 0084d270	?AllocMain@CBaseInit@@QAEPAUCBase@@PAVCGameCameraManager@@AAUCDefPointer_CCameraModeDef@@@Z	?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
 0084dfe0	?Reset@CBase@NCameraModes@@QAEXXZ	?Reset@CBase@NCameraModes@@QAEXXZ	?ForEachReset@@YI?AUCCallResetMFInSubComponent@@PAUCCountedSubComponent@@0U1@@Z	??$for_each@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@VCCallResetMFInSubComponent@NCameraModes@@@std@@YI?AVCCallResetMFInSubComponent@NCameraModes@@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0V12@@Z

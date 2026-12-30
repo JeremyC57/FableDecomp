@@ -4,6 +4,7 @@
 00663490	EQUAL	115 bytes in 1 sections, all targets proven
 00698470	EQUAL	33 bytes in 1 sections, all targets proven
 006b55a0	EQUAL	36 bytes in 1 sections, all targets proven
+00749810	EQUAL	79 bytes in 1 sections, all targets proven
 0081ed90	EQUAL	98 bytes in 1 sections, all targets proven
 00833ba0	EQUAL	92 bytes in 1 sections, all targets proven
 0084d270	EQUAL	49 bytes in 1 sections, all targets proven
@@ -175,4 +176,4 @@
 00bbd200	EQUAL	190 bytes in 1 sections, all targets proven
 00bbdcb0	EQUAL	132 bytes in 1 sections, all targets proven
 00f37390	EQUAL	162 bytes in 1 sections, all targets proven
-RETAIL rows 177 {'EQUAL': 177}
+RETAIL rows 178 {'EQUAL': 178}

@@ -75,7 +75,6 @@ template <class T> class CArray { public:                            // 12 bytes
 };
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
-#define FABLE_RETAIL_STLP_MAP_FORCEINLINE_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "fable_compiler.h"
 #include "stlport/fable_map.h"

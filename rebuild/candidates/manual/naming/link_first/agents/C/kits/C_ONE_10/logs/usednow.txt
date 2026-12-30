@@ -1,5 +1,5 @@
-new 160 177 19:29:21
-new 177 177 19:29:25
+new 160 178 22:27:24
+new 178 178 22:27:28
 unused 008dae10 ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ home 00485033 at HEAD: unused ?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
 unused 008dae10 ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ home 0048550c at HEAD: unused ??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
 unused 00914aa0 ?IsIncludedInThingScans@CThing@@QBE_NXZ home 0048bc40 at HEAD: unused ?IsIncludedInThingScans@CThing@@QBE_NXZ
@@ -19,4 +19,4 @@ unused 009f8290 ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ home 004194b5 a
 unused 009f8920 ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ home 004194b5 at HEAD: unused ??1?$CCountedPointer@VCGraphicDataBank@@@@QAE@XZ
 unused 00a09dc0 ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ home 00429bf9 at HEAD: unused ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
 unused 00a0a650 ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ home 00429bf9 at HEAD: unused ??1?$CCountedPointer@VCMeshDataBank@@@@QAE@XZ
-USEDNOW rows 177 differing 19 used-now 9 NEW 0
+USEDNOW rows 178 differing 19 used-now 9 NEW 0

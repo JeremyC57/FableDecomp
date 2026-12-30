@@ -23,6 +23,7 @@ address	leaf
 00663490	?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z
 00698470	?SetProjectileWeaponFired@CGameCameraManager@@QAEXXZ
 006b55a0	??_GCEnvironmentSpellEffectInterpolator@@QAEPAXI@Z
+00749810	??0CTCNoise@@QAE@AAVCThing@@@Z
 0081ed90	?InitHeightMap@CMap@@IAEXXZ
 00833ba0	?OnLevelUnload@CThingAICreature@@UAEXXZ
 0084d270	?AllocMain@CBaseInit@NCameraModes@@QBEPAVCBase@2@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
