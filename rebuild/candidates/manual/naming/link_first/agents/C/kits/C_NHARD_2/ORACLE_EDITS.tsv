@@ -1,0 +1,25 @@
+address	field	old	new
+006a98d0	name	CThingCreatureBase::Get_1e8	CThingPlayerCreature::GetHeroCombatDef
+006d6530	name	_unattributed::GetFloatThrough_0x58_0xf4_006d6530	CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplierLimitLow
+006d6540	name	_unattributed::GetFloatThrough_0x58_0xf0_006d6540	CTCHeroExperience::GetMeleeStrikeAnimationSpeedMultiplierLimitHigh
+006e7c40	name	std::_Rb_tree<long, std::pair<long const, long>, std::_Select1st<std::pair<long const, long>>, std::less<long>, std::allocator<std::pair<long const, long>>>::find	std::_Rb_tree::find
+006eab60	name	CAttachingThingsDialog::SetAttachingThingTypeName	CCombatManager::RegisterSequence
+006eba60	name	CCombatManager::CCombatManager_RebuildCombatLists	GetClosestAttackersToPos
+006efc30	name	_unattributed::FreeTree_CTreeOwner_006efc30	std::_Rb_tree::_M_erase
+006f0a20	name	_global::RbTree_Clear_006f0a20	std::_Rb_tree::clear
+006f1410	name	_global::Move_CountedPointer_006f1410	std::__copy
+006f19a0	name	CRetailTree_erase006efc30::~CRetailTree_erase006efc30	std::_Rb_tree::~_Rb_tree
+006f2350	name	CRetailTree_erase006efc30::~CRetailTree_erase006efc30	std::map::~map
+0071fac0	name	std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, CDateAndTime>>, std::_Select1st<std::pair<CCharString const, std::pair<long, CDateAndTime>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, CDateAndTime>>>>::_M_find	std::_Rb_tree::_M_find
+00738d10	name	std::_Rb_tree<ECombatAbilityDataType, std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility>>, std::_Select1st<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility>>>, std::less<ECombatAbilityDataType>, std::allocator<std::pair<ECombatAbilityDataType const, std::pair<CCountedPointer<CCombatAbilityData>, CCombatAbility>>>>::lower_bound	std::_Rb_tree::lower_bound
+00751b70	name	_unattributed::GetFloatThrough_0x14_0x44_00751b70	CTCLook::GetAnimationTurningSpeedMultiplier
+0098f0e0	name	_global::Static_SetObjectPriority_on_013bc870_0098f0e0	CThreadedFile::SetObjectPriority
+0098f370	name	_global::Static_WaitForObjectToFinish_on_013bc870_0098f370	CThreadedFile::WaitForObjectToFinish
+0098fe70	name	std::_Rb_tree<CThreadedFileManager::CPendingObjectSortKey,std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*>,std::_Select1st<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> >,std::less<CThreadedFileManager::CPendingObjectSortKey>,std::allocator<std::pair<CThreadedFileManager::CPendingObjectSortKey const,CThreadedFileManager::CFileObject*> > >::_M_find	std::_Rb_tree::_M_find
+009902d0	name	std::_Rb_tree<unsigned long, std::pair<unsigned long const, CThreadedFileManager::CFileObject *>, std::_Select1st<std::pair<unsigned long const, CThreadedFileManager::CFileObject *>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CThreadedFileManager::CFileObject *>>>::find	std::_Rb_tree::find
+009e6270	name	_global::UninitCopy_PairCharStringSymbolInfo_009e6270	std::__uninitialized_copy
+009e72c0	name	std::vector<pair<CCharString,CSymbolInfo>>::reserve	std::vector::reserve
+009e7c70	name	CArray<std::pair<CCharString, CSymbolMap::CSymbolInfo>>::DeallocateUnusedMemory	CArray::DeallocateUnusedMemory
+00cfee30	name	COracleTablet::RemoveCursedTablets	NScript::CQ_AwakeningTheOracleScript::COracleTablet::RemoveCursedTablets
+00d3a9b0	name	CFH_Prisoner::MakeRoundStartComment	NScript::CQ_FireHeartScript::CFH_Prisoner::MakeRoundStartComment
+00d3ace0	name	CFishCompOrganiser::SpeakConversationLine	NScript::CQ_FireHeartScript::CFH_Prisoner::MakeComment
