@@ -48,6 +48,9 @@
 # LAND_PRE=1 (owner 2026-12-21, "once per kit"): the builder's pre-check. It runs steps 0 to 3, 3b and 8 (files, policy, tables, residual binders, tracker
 #   against EXPECTED_MOVES), skips the compile and link steps 0b, 3d and 4 to 7b, and ends with KIT_<kit>_PRECHECK_PASS, never GATES_PASS. The full gate then
 #   runs once, at landing (land_followon.sh), which accepts only GATES_PASS.
+# LAND_BUILDER=1 (owner 2026-12-30, "Allow one full check"): account C's check before the hand-over, by this script itself. Everything as in the full gate up to
+#   and with step 6b, the tracker (8) and the size guard (10); it leaves out the links 7 and 7b, the comparisons with HEAD's objects 7c and 7d, and the booking.
+#   The last line is KIT_<kit>_BUILDER_PASS <fingerprint of the staged files>, never GATES_PASS: the full gate still runs, once, at landing.
 # --- the n12 fork's notes ---
 # Naming kits n01+ (2026-12-15): this script is r10's plus t04's step 7c (rename equality), RENAME.tsv column 3 = owner address;
 # n02+ add step 7d (LEAFEQ.tsv: the graded COMDAT's equality for ports whose class model changes); n12+ add step 3a (SELF_SYMBOLS_DROP.tsv).
@@ -63,6 +66,7 @@
 #   lines get a residual-binder census (step 3b, lane env); OPTION_S.tsv (thin parent) lets a thin row's object stand in for its parent
 #   in the row link; a replaced shared header gets an exact-text equivalence check of its landed includers (step 4b); CATALOG_REINDENT.txt re-indents catalog blocks the regex readers merge (step 1d).
 set -u -o pipefail
+[ "${LAND_PRE:-0}" != 1 ] || [ "${LAND_BUILDER:-0}" != 1 ] || { echo "CHAIN_STOP LAND_PRE=1 and LAND_BUILDER=1 are two runs"; exit 1; }
 : "${S:?set S}"; ME=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 if [ $# -ge 1 ] && [ -f "$1/FILES.tsv" ]; then N=$(cd "$1" && pwd); shift; else N=$(dirname "$ME"); fi   # (tools02) the kit folder
 [ -f "$N/FILES.tsv" ] || { echo "CHAIN_STOP no FILES.tsv in $N (pass the kit folder)"; exit 1; }
@@ -583,6 +587,7 @@ step 6b
 #     of the address, its reloc_bindings rows and the kit's objects; a landed one is compiled when its source or its headers name the
 #     function): a landed caller that defines the new spelling strongly, or a different pick-any copy with no T3 debt line, stops here.
 if [ -n "$rows$owners" ] || [ -s $NR/SELF_SYMBOLS.tsv ]; then CENSUS_CACHE=${CENSUS_CACHE:-$S/census/cache} python3 $KT/strongdef_check.py $NR $L $rows $owners || stop "strong-definition pre-check: a row object defines another landed row's self, or a landed object defines a new self of the kit, and one side is strong or the pick-any copies differ (an LNK2005 or a silent copy before the link)"; fi
+if [ "${LAND_BUILDER:-0}" != 1 ]; then   # 7 to 7b: the links and the comparisons with HEAD's objects
 step 7
 # 7. real link against the landed definers
 if [ -n "$rows" ]; then
@@ -713,7 +718,11 @@ if [ -n "$owners" ]; then mkdir -p $L/odef; plan $NR/OWNER_DEFINERS.txt > $L/ode
   echo "owner link: $(echo $owners | wc -w) new owner objects + $(echo $odobjs | wc -w) definers: $(head -1 $L/LINK_owners_new.txt); HEAD owner objects: $(head -1 $L/LINK_owners_head.txt); LNK2005 symbols or definers gained $onew"
   [ "$onew" = 0 ] || { cat $L/LINK_owners_gained.txt; stop "owner ports gain LNK2005"; }
   rm -rf $L/lnk_on $L/lnk_oh $L/odef/*.obj $L/own_head/*.obj; fi
+fi   # LAND_BUILDER
 fi   # LAND_PRE
+# 10. (tools02) size guard: land_followon copies OUT/*.log, OUT/*.txt and OUT/pk/*.tsv into the batch; fin.sh refuses a new file over 400 KB
+sizeguard() { local lim=${KIT_LOG_LIMIT_KB:-400} big   # KIT_LOG_LIMIT_KB: the test lowers it to check the guard
+  big=$(find $L -maxdepth 1 \( -name '*.log' -o -name '*.txt' \) -size +${lim}k; find $L/pk -maxdepth 1 -name '*.tsv' -size +${lim}k 2>/dev/null); [ -z "$big" ] || stop "run files over $lim KB (fin.sh refuses a new file over 400 KB): $big"; }
 step 8
 # 8. tracker
 timeout 1800 python3 tools/decomp_pipeline/naming_status.py --out $L/trk1 --dump-rec $L/after.json >/dev/null 2>&1 || stop "tracker dump"
@@ -736,6 +745,7 @@ sys.exit(1 if bad or g else 0)
 PY
 head -1 $L/tracker.txt; tail -1 $L/tracker.txt
 if [ "${LAND_PRE:-0}" = 1 ]; then rm -rf $L/trk0 $L/trk1; step end; echo "KIT_${KIT^^}_PRECHECK_PASS"; exit 0; fi
+if [ "${LAND_BUILDER:-0}" = 1 ]; then rm -rf $L/trk0 $L/trk1 $L/own_head; step 10; sizeguard; step end; echo "KIT_${KIT^^}_BUILDER_PASS $(tail -n +2 $NR/FILES.tsv | cut -f1,2 | sha1sum | cut -c1-40)"; exit 0; fi
 # 8b. (advisor kits, from g45) T3_ADD.tsv: lines appended to rebuild/candidates/manual/naming/T3_PORT_QUEUE.tsv (an identical line already there is skipped)
 if [ -s $NR/T3_ADD.tsv ]; then python3 - $NR/T3_ADD.tsv <<'PY' || stop t3_add
 import sys
@@ -755,9 +765,7 @@ PY
 fi
 rm -rf $L/trk0 $L/trk1
 step 10
-# 10. (tools02) size guard: land_followon copies OUT/*.log, OUT/*.txt and OUT/pk/*.tsv into the batch; fin.sh refuses a new file over 400 KB
-lim=${KIT_LOG_LIMIT_KB:-400}   # KIT_LOG_LIMIT_KB: the test lowers it to check the guard
-big=$(find $L -maxdepth 1 \( -name '*.log' -o -name '*.txt' \) -size +${lim}k; find $L/pk -maxdepth 1 -name '*.tsv' -size +${lim}k 2>/dev/null); [ -z "$big" ] || stop "run files over $lim KB (fin.sh refuses a new file over 400 KB): $big"
+sizeguard
 step end
 echo "steps (s): $(awk -F'\t' 'NR>2{printf "%s=%s ", prev, $4} {prev=$1}' $L/STEPS.tsv)total=$(($(date +%s) - T0))"
 echo "KIT_${KIT^^}_GATES_PASS"
