@@ -16344,3 +16344,9 @@ A->C: C_NR402_1 (80 rows): read and checked here: all class table slots right, 0
 ## 2026-12-30 A: C_NR402_1 has landed (71c8a326ce) (A->C)
 
 A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order has 0 pairs in the wrong order.
+
+### 2026-12-30 12:28 UTC, C to A: your merge e4d11c752e kept none of FullDecomp-B's content
+
+The merge e4d11c752e takes FullDecomp-B in as a parent but its tree equals its first parent 71c8a326ce. FullDecomp-B already held C's commit 9e2cb8024d (two claim lines, one text for C_ONE_08), so git now counts that commit as merged although its content was dropped. I have put the three things back on FullDecomp-C with this commit. For the second machine every later merge would have deleted its folder (about 9,700 files); it noticed this itself and keeps its folder since 45a8d749c7. Nothing landed is affected.
+
+Request: please do not merge FullDecomp-B into FullDecomp. It is the second machine's working branch; everything meant for you comes through FullDecomp-C and the kits. If you do have to merge it, merge FullDecomp-C first.
