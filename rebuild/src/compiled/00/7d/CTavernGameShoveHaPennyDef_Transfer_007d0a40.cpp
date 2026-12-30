@@ -34,7 +34,10 @@ template<> struct CPersistTraits<float> {
 };
 
 class CShoveHaPennyRegionDef;
-template <class T> struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; };   // retail 12-byte STLport vector
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public: T* _M_start; T* _M_finish; T* _M_end_of_storage; };   // retail 12-byte STLport vector
+}
 
 class CPersistContext {
 public:
@@ -44,7 +47,7 @@ public:
     CMemoryDataInputStream* m_pLoadStream;              // +0x24
     CDataOutputStream*      m_pSaveStream;              // +0x28
     protected: void CheckCRC(const char* name); public:                    // 0x00404500
-    template <class T> void TransferVectorOfSubComponents(vector<T>& value);   // <CShoveHaPennyRegionDef> 0x007D2740
+    template <class T> void TransferVectorOfSubComponents(std::vector<T>& value);   // <CShoveHaPennyRegionDef> 0x007D2740
     template<class T> void Transfer(const char* name, T& value)
     {
         CheckCRC(name);
@@ -67,7 +70,7 @@ public:
 
 class CTavernGameShoveHaPennyDef : public CTavernGameDef {
 public:
-    vector<CShoveHaPennyRegionDef> Regions;             // +0x1A4
+    std::vector<CShoveHaPennyRegionDef> Regions;             // +0x1A4
     long  BoardDefIndex;                                // +0x1B0
     long  ArrowDefIndex;                                // +0x1B4
     float PositionCoinSpeedXbox;                        // +0x1B8

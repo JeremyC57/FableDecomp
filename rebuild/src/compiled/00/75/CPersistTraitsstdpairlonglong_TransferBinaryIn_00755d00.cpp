@@ -1,5 +1,5 @@
 // CPersistTraits<std::pair<long,long> >::TransferBinaryIn(CMemoryDataInputStream* stream, std::pair<long,long>* value) -- binary read of one (long, long) pair: first then second through the inlined 4-byte stream read
-// Leaf: TransferBinaryIn
+// Leaf: ?TransferBinaryIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCMemoryDataInputStream@@AAU?$pair@JJ@std@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00755D00, 225 bytes, `ret 8`.
 // Called only from GFSerialiseMapBinaryIn<std::pair<long,long>, CCharString> (landed 0x007565E0, call at 0x007566BA) for
 // the mapped values of a map<CCharString, pair<long,long> >, so the manifest's `CPersistTraits<CCrimeWaitingForBribe>`
@@ -11,57 +11,26 @@
 // an inline CPersistTraits<long>::TransferBinaryIn(stream, &member) whose scalar local (a dword move from the chunk)
 // shares the dead stream-argument slot; two block locals in the body cost a `push ecx` frame word. `value` is loaded
 // into edi once, after the first read. No frame pointer.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_PAIR_LONG_BINARYIN_ONE
+#define FABLE_RETAIL_CPERSISTTRAITS_CCHARSTRING_BINARYIN
+#define FABLE_RETAIL_GFSERIALISEMAPBINARYIN
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#define FABLE_RETAIL_STLP_TREE_INSERT_UNIQUE_DECL_ONLY
+#include "fable_string.h"
 #include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_map.h"
+#include "engine/CPersistTraits.h"
 
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
+// As in the row of 0x007565E0.
 
-// Method view over the shared engine header (Ego_r.pdb layout: position +4, chunkBase +0xC = current chunk read
-// pointer, chunkLength +0x14 = bytes left in the chunk); the overflow reader is CDataInputStream's.
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
-
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<long> {
-    FABLE_FORCEINLINE void TransferBinaryIn(CMemoryDataInputStream* stream, long* value)
-    {
-        long number;
-        static_cast<CMemoryDataInputStreamReader*>(stream)->Read(&number, sizeof(number));
-        *value = number;
-    }
-};
-template <> struct CPersistTraits<pair<long, long> > {
-    pair<long, long> DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStream* stream, pair<long, long>* value);
-};
-
-void CPersistTraits<pair<long, long> >::TransferBinaryIn(CMemoryDataInputStream* stream, pair<long, long>* value)
-{
-    CPersistTraits<long> longTraits;
-    longTraits.TransferBinaryIn(stream, &value->first);
-    longTraits.TransferBinaryIn(stream, &value->second);
+// Fidelity: scaffolding, not retail: makes the compiler write the pick-any reader of this specialisation; internal to this TU, never called.
+namespace {
+void EmitPairReader(CPersistTraits<std::pair<long, long> >& traits, CMemoryDataInputStream& is, std::pair<long, long>& value) { traits.TransferBinaryIn(is, value); }
 }

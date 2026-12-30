@@ -1,0 +1,13 @@
+# leaf ?GFSerialiseMapBinaryIn@X_007565e0@@YIXAAUCMemoryDataInputStreamAdapter@1@AAUmap@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamAdapter@X_007565e0@@QAEXPAXH@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadWord@CMemoryDataInputStreamAdapter@X_007565e0@@QAEIXZ
+NEQ	NEQ	0099e4b0	a,b,c	pickany	9	15	y	y	??0CCharString@@QAE@XZ
+NEQ	NEQ	0099ec30	a,b,c	pickany	30	61	y	y	??0CCharString@@QAE@ABV0@@Z
+NEQ	NEQ	0099eae0	a,b,c	pickany	18	12	y	y	??1CCharString@@QAE@XZ
+NEQ	NEQ	0099efb0	a,b,c	pickany	37	40	y	y	??4CCharString@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@U?$pair@HH@std@X_007565e0@@@std@X_007565e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??0?$pair@VCCharString@@U?$pair@HH@std@X_007565e0@@@std@X_007565e0@@QAE@ABVCCharString@@ABU?$pair@HH@12@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$pair@HH@std@X_007565e0@@QAE@XZ
+EQ	EQ	00755d00	a	pickany	225	225	y	y	?TransferBinaryIn@?$CPersistTraits@U?$pair@HH@std@X_007565e0@@@X_007565e0@@QAEXAAUCMemoryDataInputStreamAdapter@2@PAU?$pair@HH@std@2@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@U?$pair@HH@std@X_007565e0@@@X_007565e0@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$pair@VCCharString@@U?$pair@HH@std@X_007565e0@@@std@X_007565e0@@QAE@XZ

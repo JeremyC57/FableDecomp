@@ -1,14 +1,5 @@
-class CTCOracleMinigame { public:
-    void* vftable;
-};
-
-void __fastcall CTCOracleMinigame_dtor(CTCOracleMinigame* minigame);
-void operator delete(void*);
-
-void* __fastcall CTCOracleMinigame_scalar_deleting_destructor(CTCOracleMinigame* minigame, int edx_unused, unsigned int flags)
-{
-    CTCOracleMinigame_dtor(minigame);
-    if (flags & 1)
-        operator delete(minigame);
-    return minigame;
-}
+// CTCOracleMinigame::`scalar deleting destructor'(unsigned int)
+// Leaf: ??_GCTCOracleMinigame@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007E7010.
+// Unit: thin row of 0x007E5F00: that file writes the class table and with it this function.
+#include "../src/compiled/00/7e/CTCOracleMinigame_CTCOracleMinigame_007e5f00.cpp"

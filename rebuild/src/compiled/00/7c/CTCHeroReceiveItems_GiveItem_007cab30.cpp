@@ -21,6 +21,9 @@ class CBaseObject;
 
 #include "engine/C3DVector.h"
 
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
 class CThingObject : public CThing { };
@@ -35,26 +38,10 @@ class CTCBase { public:
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #include "engine/CIntelligentPointer.h"
-template <class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-    pair(const T1& a, const T2& b) : first(a), second(b) { }
-};
-typedef pair<CIntelligentPointer<CThingObject>, bool> SItemEntry;
+typedef std::pair<CIntelligentPointer<CThingObject>, bool> SItemEntry;
 #pragma pack(pop)
 
-struct SItemNode { SItemNode* _M_next; SItemNode* _M_prev; SItemEntry _M_data; };
-struct CItemListIterator {                              // STLport _List_iterator
-    SItemNode* _M_node;
-    CItemListIterator(SItemNode* node) : _M_node(node) { }
-    CItemListIterator(const CItemListIterator& other) : _M_node(other._M_node) { }
-};
-struct CItemList {                                      // STLport list (retail: the node pointer only)
-    SItemNode* _M_node;
-    CItemListIterator end() { return CItemListIterator(_M_node); }
-    CItemListIterator insert(CItemListIterator position, const SItemEntry& x);   // 0x007CBBC0
-    void push_back(const SItemEntry& x) { insert(end(), x); }
-};
+typedef std::list<SItemEntry, std::allocator<SItemEntry> > CItemList;
 
 class CTCHeroReceiveItems : public CTCBase { public:
     CItemList Items;                                    // +0x0c

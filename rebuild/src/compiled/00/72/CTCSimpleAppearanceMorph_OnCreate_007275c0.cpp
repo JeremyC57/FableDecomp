@@ -13,39 +13,21 @@
 // Shape: the thing def is read through a by-value CDefPointer getter (add-ref and release of the temporary, both count
 // stores kept) into a raw pointer; the replacement def out pointer is released once at the end; the loop re-reads the entries and passes each blend as a frame temporary whose diffuse colour is built in
 // place by the R,G,B,A-assigning CRGBColour constructor (a by-component blend constructor; opaque black, no specular).
-#include <stddef.h>
-void* operator new(size_t size);                        // 0x00BFEA1A
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour(const CRGBColour& o) : B(o.B), G(o.G), R(o.R), A(o.A) {}
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-class CCompositeBlendDesc { public:
-    unsigned long TextureIndex;                         // +0x00
-    long          BlendType;                            // +0x04 ECompositeBlendType
-    CRGBColour    DiffuseColour;                        // +0x08
-    CRGBColour    SpecularColour;                       // +0x0c
-    CCompositeBlendDesc(unsigned long texture, long type, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
-        : TextureIndex(texture), BlendType(type), DiffuseColour(r, g, b, a), SpecularColour(0, 0, 0, 0) {}
-};
-class CEngineTextureMorph;
-class CEngineTextureMorphSet { public:                                 // vector<CEngineTextureMorph>
-    CEngineTextureMorph* m_first;
-    CEngineTextureMorph* m_last;
-    CEngineTextureMorph* m_end;
-    CEngineTextureMorphSet() : m_first(0), m_last(0), m_end(0) { }
-public:
-    void AddTextureMorph(long, const CCompositeBlendDesc&);   // 0x006CA950
-};
-struct CMeshMorphSetParts;
-struct CMeshMorphSet {                                  // CTCAppearanceMorphBase::CMeshMorphSet
-    struct CPartArray {                                 // CArray<CMeshMorphSetParts> (12 bytes)
-        CMeshMorphSetParts* m_first; CMeshMorphSetParts* m_last; CMeshMorphSetParts* m_end;
-        CPartArray() : m_first(0), m_last(0), m_end(0) { }
-    } MeshParts;                                        // +0x00
-    CEngineTextureMorphSet OriginalMeshTextureMorphs;           // +0x0c
-};
-#include "engine/CCountedPointer.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_HPORT_006CA950
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_CTOR_PASS26
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_ORIGINAL_IMPLICIT_COPY_PASS26
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "engine/CCompositeBlendDesc.h"
+#include "engine/CTCSimpleAppearanceMorph.h"
 // HP16 item 3 (route-2 pilot, R502-2): the local CDefBase / CDefPointer / CDefOut / CDefHolder / CTextureReplacementDef / CDefClassBase
 //   models and the same-TU noinline GetSubDef_007086f0 stand-in body are gone: the retail def headers (CDefPointer.h, CDefClassBase.h,
 //   CTextureReplacementDef.h) and the genuine member-template body (CDefClassBase_GetSubDef.h, NOINLINE variant), so the TU's copy is
@@ -56,7 +38,6 @@ struct CMeshMorphSet {                                  // CTCAppearanceMorphBas
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
 #define FABLE_RETAIL_CDEFINITIONMANAGER                // the manager the template body calls (as the landed 0x0066BC10)
 #define FABLE_RETAIL_CRESOURCELIST
-#include "fable_string.h"
 #include "engine/CDefPointer.h"
 #include "engine/CDefClassBase.h"
 #include "engine/CTextureReplacementDef.h"
@@ -66,23 +47,16 @@ class CThing { public:
     CDefPointer<CDefClassBase> PDef;                    // +0x70
     CDefPointer<CDefClassBase> GetPDef() const { return PDef; }
 };
-struct CTCSimpleAppearanceMorph {
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _pad08[0x0c - 0x08];
-    CCountedPointer<CMeshMorphSet> PMeshMorphSet;       // +0x0c
-    virtual void OnCreate();
-};
 
 void CTCSimpleAppearanceMorph::OnCreate()
 {
-    PMeshMorphSet.Reset(new CMeshMorphSet);
+    PMeshMorphSet.Reset(new CTCAppearanceMorphBase::CMeshMorphSet);
     CDefClassBase* thingDef = ParentThing->GetPDef().Get();
     CDefPointer<const CTextureReplacementDef> replacements;
     thingDef->GetSubDef(&replacements);
     for (long i = 0; i < replacements->GetNoEntries(); ++i) {
         const CTextureReplacementDef::CEntry& entry = replacements->GetEntry(i);
         PMeshMorphSet->OriginalMeshTextureMorphs.AddTextureMorph(entry.OriginalTexture,
-            CCompositeBlendDesc(entry.NewTexture, 3, 0, 0, 0, 255));
+            CCompositeBlendDesc(COMPOSITE_BLEND_SOLID, entry.NewTexture, CRGBColour(0, 0, 0, 255), CRGBColour(0, 0, 0, 0)));
     }
 }

@@ -1,32 +1,42 @@
-// _global::_Push_heap(SLongKeyedRecord40*, int, int, SLongKeyedRecord40, SKeyLess) -- STLport heap sift-up: move the hole toward the top while the parent orders before the value, then drop the value in
-// Leaf: _Push_heap
+// void std::__push_heap<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, int, int, std::pair<EHeroMorphType, CParticleMorphs
+// Leaf: ??$__push_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00819BC0, 95 bytes, `ret 0x30`.  No callees.
-// Element: unnamed 40-byte record keyed by a signed long at +0 (its sort is reached from 0x0081D620, manifest-labelled OnInitLeaf; the PDB's 40-byte CEntry {EBodyLocation Location, ...} has the right size and key type -- unconfirmed; label propagated).
-// Link-time __fastcall (the algorithm TUs are /Gr): first in ecx, hole in edx, then top, the
-// 40-byte record by value and the empty 4-byte comparator on the stack (4 + 40 + 4 = 0x30).
-// The record is trivially copyable, so both element moves are `rep movsd` x10.
-// Predicate: `cmp [parent],value.key ; jge` = signed `parent.m_key < value.m_key`.
-// Shape: SGI/STLport `__push_heap` -- `parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`
-// (the Dinkumware `_Top < _Hole` spelling flips the compare to `cmp ebp,edi ; jge`).
-namespace N00819bc0 {
-struct SLongKeyedRecord40 {
-    long m_key;                   // +0x0 sort key
-    long m_words[9];              // +0x4 payload
-};
-
-struct SKeyLess {
-    char m_tag;
-    bool operator()(const SLongKeyedRecord40& a, const SLongKeyedRecord40& b) const { return a.m_key < b.m_key; }
-};
-
-void __fastcall _Push_heap(SLongKeyedRecord40* first, int hole, int top, SLongKeyedRecord40 value, SKeyLess comp)
-{
-    int parent = (hole - 1) / 2;
-    while (hole > top && comp(first[parent], value)) {
-        first[hole] = first[parent];
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    first[hole] = value;
-}
-}
+// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
+//   it.
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
+#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
+#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
+#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
+typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
+typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
+typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
+template void __fastcall std::__push_heap(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, int, int, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);

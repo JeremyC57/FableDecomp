@@ -15,6 +15,7 @@
 // Shape: the group name is an implicit CCharString conversion temporary built BEFORE the base chain (it is the inline
 // CModeDragonBase ctor's argument) and destroyed after it; the counted pointer's raw-pointer ctor is inline
 // (object stored, block new'd only for a non-null action, as the landed 0x00695880).
+#define FABLE_RETAIL_CMODEINTANGIBLE_VIRTUAL_DTOR
 class CThing;
 class CThingCreatureBase;
 class CBaseObject;
@@ -31,7 +32,9 @@ class CCharString { public:
     ~CCharString();                        // 0x0099EAE0
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
     unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
+    const char* GetPString() const { return m_pData == 0 ? &NullChar : m_pData->m_pData; }
+protected:    static const char NullChar;            // 0x0129AAF4
+public:
 };
 
 class CCRC {
@@ -67,7 +70,7 @@ public:
 #include "engine/CIntelligentPointer.h"
 
 // Shared header (editor ED2, 2026-12-23): CModeBase from engine/CTCCreatureModeManager.h, with the slots of the vtables; was a local class. The local
-// CCharString stays: retail reads the literal "" (0x0122D70E) and NullChar (0x0129AAF4) here, and the row's own proof names both by the literal.
+// CCharString stays: retail reads the literal "" (0x0122D70E) and NullChar (0x0129AAF4) here.
 #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
 #define FABLE_RETAIL_CMODEBASE_CTOR
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS

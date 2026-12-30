@@ -1,145 +1,80 @@
-// Behaviour test for 0x008650E0: UpdateHitNotification erases every flash whose CreationFrame is before the world frame,
-// shifting the survivors down by element assignment (list operator= + frame) and destroying the vacated last element.
-#include <cstdio>
-#include <cstdlib>
+// Behaviour test for 0x008650E0, on the row's own object: UpdateHitNotification erases every flash whose CreationFrame is before the
+// world frame, shifting the survivors down by element assignment (list operator= + frame) and destroying the vacated last element.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_UPDATE_ONE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST_ASSIGN_BODY
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
+#define FABLE_RETAIL_WEAPON_TRAIL_LIST_BASE_DTOR_SIZE_BODY
+#include "fable_string.h"
+#include "engine/CTCCreatureHitNotification.h"
+#include "engine/CWorld.h"
+#include <stdio.h>
+#include <string.h>
+typedef std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> CWeaponTrailList;
 
-static long g_worldFrame = 0;
-static int  g_liveNodes = 0;
-
-struct CWeaponTrailEntry { unsigned long m_data[7]; };
-struct SListNodeBase { SListNodeBase* m_next; SListNodeBase* m_prev; };
-struct SListNode : SListNodeBase { CWeaponTrailEntry m_data; };
-
-static SListNode* NewNode()
+struct SNode { SNode* Next; SNode* Prev; unsigned char Data[sizeof(CEnginePrimitiveWeaponTrail::CWeaponTrailEntry)]; };
+static SNode g_pool[32]; static bool g_used[32]; static int g_live = 0, g_worlds = 0; static const void* g_component = 0;
+static SNode* NewNode() { for (int i = 0; i < 32; ++i) if (!g_used[i]) { g_used[i] = true; ++g_live; return &g_pool[i]; } return 0; }
+extern "C" void __cdecl free(void* p)                     // what the row's object calls; blocks of the C library are left alone
 {
-    SListNode* n = (SListNode*)std::malloc(sizeof(SListNode));
-    ++g_liveNodes;
-    return n;
+    SNode* n = (SNode*)p;
+    if (n >= g_pool && n < g_pool + 32 && g_used[n - g_pool]) { g_used[n - g_pool] = false; --g_live; memset(n, 0xdd, sizeof(SNode)); }
 }
-static void FreeNode(void* p) { --g_liveNodes; std::free(p); }
 
-struct CWeaponTrailList {
-    SListNode* m_node;
-    void init() { m_node = NewNode(); m_node->m_next = m_node; m_node->m_prev = m_node; }
-    void push_back(unsigned long v)
-    {
-        SListNode* n = NewNode();
-        n->m_data.m_data[0] = v;
-        n->m_next = m_node;
-        n->m_prev = m_node->m_prev;
-        m_node->m_prev->m_next = n;
-        m_node->m_prev = n;
-    }
-    int size() const { int c = 0; for (SListNodeBase* p = m_node->m_next; p != m_node; p = p->m_next) ++c; return c; }
-    unsigned long front() const { return ((SListNode*)m_node->m_next)->m_data.m_data[0]; }
-    void clear()
-    {
-        SListNode* cur = (SListNode*)m_node->m_next;
-        while (cur != m_node) {
-            SListNode* tmp = cur;
-            cur = (SListNode*)cur->m_next;
-            FreeNode(tmp);
-        }
-        m_node->m_next = m_node;
-        m_node->m_prev = m_node;
-    }
-    CWeaponTrailList& operator=(const CWeaponTrailList& other)
-    {
-        if (this != &other) {
-            clear();
-            for (SListNodeBase* p = other.m_node->m_next; p != other.m_node; p = p->m_next)
-                push_back(((SListNode*)p)->m_data.m_data[0]);
-        }
-        return *this;
-    }
-    ~CWeaponTrailList()
-    {
-        clear();
-        if (m_node)
-            FreeNode(m_node);
-    }
-};
+static void Init(void* list) { SNode* n = NewNode(); n->Next = n->Prev = n; *(SNode**)list = n; }
+static void PushBack(void* list, unsigned char v)
+{
+    SNode* head = *(SNode**)list; SNode* n = NewNode(); memset(n->Data, v, sizeof(n->Data));
+    n->Next = head; n->Prev = head->Prev; head->Prev->Next = n; head->Prev = n;
+}
+static int Size(void* list) { SNode* head = *(SNode**)list; int c = 0; for (SNode* n = head->Next; n != head; n = n->Next) ++c; return c; }
+static int Front(void* list) { return (*(SNode**)list)->Next->Data[0]; }
 
-struct CFlash {
-    CWeaponTrailList FlashGeometry;
-    long             CreationFrame;
-};
-
-template <class T> inline void Destroy(T* p) { p->~T(); }
-
-struct CFlashVector {
-    CFlash* _M_start;
-    CFlash* _M_finish;
-    CFlash* _M_end_of_storage;
-    CFlash* begin() { return _M_start; }
-    CFlash* end() { return _M_finish; }
-    CFlash* erase(CFlash* pos)
-    {
-        if (pos + 1 != end()) {
-            CFlash* first = pos + 1;
-            CFlash* result = pos;
-            for (int n = int(_M_finish - first); n > 0; --n) {
-                *result = *first;
-                ++first;
-                ++result;
-            }
-        }
-        --_M_finish;
-        Destroy(_M_finish);
-        return pos;
+static long g_frame = 0;
+long __fastcall CWorld::GetFrame() { return g_frame; }
+CWorld& CTCBase::GetWorld() const { ++g_worlds; g_component = this; return *(CWorld*)g_pool; }
+template <> CWeaponTrailList& CWeaponTrailList::operator=(const CWeaponTrailList& other)
+{
+    if (this != &other) {
+        SNode* head = *(SNode**)this;
+        for (SNode* n = head->Next; n != head; ) { SNode* next = n->Next; free(n); n = next; }
+        head->Next = head->Prev = head;
+        SNode* from = *(SNode**)&other;
+        for (SNode* n = from->Next; n != from; n = n->Next) PushBack(this, n->Data[0]);
     }
-};
+    return *this;
+}
 
-class CTCCreatureHitNotification { public:
-    CFlashVector Flashes;
-    void UpdateHitNotification()
-    {
-        long frame = g_worldFrame;
-        for (CFlash* it = Flashes.begin(); it != Flashes.end(); ) {
-            if (it->CreationFrame < frame)
-                it = Flashes.erase(it);
-            else
-                ++it;
-        }
-    }
-};
+struct SFlash { void* List; long Frame; };
+struct SComponent { unsigned char Base[12]; SFlash* First; SFlash* Last; SFlash* End; };
 
 int main()
 {
-    // raw storage for four flashes (constructed in place by hand, as the STLport vector would)
-    CFlash* storage = (CFlash*)std::malloc(4 * sizeof(CFlash));
-    long frames[4] = { 5, 10, 3, 12 };
-    for (int i = 0; i < 4; ++i) {
-        storage[i].FlashGeometry.init();
-        storage[i].FlashGeometry.push_back(100 + i);
-        if (i == 1)
-            storage[i].FlashGeometry.push_back(200);
-        storage[i].CreationFrame = frames[i];
-    }
-    CTCCreatureHitNotification tc;
-    tc.Flashes._M_start = storage;
-    tc.Flashes._M_finish = storage + 4;
-    tc.Flashes._M_end_of_storage = storage + 4;
-
+    SFlash flash[4]; long frames[4] = { 5, 10, 3, 12 };
+    for (int i = 0; i < 4; ++i) { Init(&flash[i].List); PushBack(&flash[i].List, (unsigned char)(100 + i)); if (i == 1) PushBack(&flash[i].List, 200); flash[i].Frame = frames[i]; }
+    SComponent c; memset(&c, 0, sizeof(c)); c.First = flash; c.Last = c.End = flash + 4;
+    CTCCreatureHitNotification* tc = (CTCCreatureHitNotification*)&c;
     int fails = 0;
-    g_worldFrame = 6;                                     // frames 5 and 3 are older: erased
-    tc.UpdateHitNotification();
-    if (tc.Flashes._M_finish - tc.Flashes._M_start != 2) ++fails;
-    if (storage[0].CreationFrame != 10 || storage[0].FlashGeometry.size() != 2 || storage[0].FlashGeometry.front() != 101) ++fails;
-    if (storage[1].CreationFrame != 12 || storage[1].FlashGeometry.size() != 1 || storage[1].FlashGeometry.front() != 103) ++fails;
-    if (g_liveNodes != 2 + 3) ++fails;                    // two sentinels + three entries survive
+    if (sizeof(SComponent) != sizeof(CTCCreatureHitNotification) || g_live != 9) ++fails;
 
-    g_worldFrame = 10;                                    // nothing is older than frame 10
-    tc.UpdateHitNotification();
-    if (tc.Flashes._M_finish - tc.Flashes._M_start != 2) ++fails;
+    g_frame = 6; tc->UpdateHitNotification();             // frames 5 and 3 are older: erased
+    if (c.First != flash || c.Last != flash + 2 || c.End != flash + 4) ++fails;
+    if (flash[0].Frame != 10 || Size(&flash[0].List) != 2 || Front(&flash[0].List) != 101) ++fails;
+    if (flash[1].Frame != 12 || Size(&flash[1].List) != 1 || Front(&flash[1].List) != 103) ++fails;
+    if (g_live != 2 + 3) ++fails;                         // two heads and three entries stay
+    if (g_worlds != 1 || g_component != tc) ++fails;
 
-    g_worldFrame = 100;                                   // everything goes
-    tc.UpdateHitNotification();
-    if (tc.Flashes._M_finish != tc.Flashes._M_start) ++fails;
-    if (g_liveNodes != 0) ++fails;
-    std::free(storage);
+    g_frame = 10; tc->UpdateHitNotification();            // nothing is older than frame 10
+    if (c.Last != flash + 2 || g_live != 5) ++fails;
 
-    if (fails) { std::printf("008650e0_TEST FAIL\n"); return 1; }
-    std::printf("008650e0_TEST PASS\n");
-    return 0;
+    g_frame = 100; tc->UpdateHitNotification();           // everything goes
+    if (c.Last != flash || g_live != 0) ++fails;
+
+    printf(fails ? "008650e0_TEST FAIL %d\n" : "008650e0_TEST PASS\n", fails);
+    return fails ? 1 : 0;
 }

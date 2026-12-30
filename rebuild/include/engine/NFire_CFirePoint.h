@@ -29,6 +29,10 @@ public:
 #ifdef FABLE_RETAIL_FLAMMABLE_INIT_FIRE_POINTS_PASS29
 private:
 #endif
+#ifdef FABLE_RETAIL_NFIRE_CFIREPOINT_COPY_DECL_ONE
+public:
+    CFirePoint(const CFirePoint& other);                                 // 0x007813D0 ??0CFirePoint@NFire@@QAE@ABV01@@Z
+#endif
     CCharString                 HelperName;                              // +0x00
     long                        HelperIndex;                             // +0x04
     long                        EffectIndex;                             // +0x08

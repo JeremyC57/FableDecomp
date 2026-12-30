@@ -1,0 +1,6 @@
+?_M_clear@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEXXZ
+?_M_set@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QAEXPAU?$pair@VC2DVector@@E@2@00@Z
+?allocate@?$vector@U?$pair@VC2DVector@@E@std@@@std@@SAPAU?$pair@VC2DVector@@E@2@K@Z
+?capacity@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QBEKXZ
+?deallocate@?$vector@U?$pair@VC2DVector@@E@std@@@std@@SAXPAU?$pair@VC2DVector@@E@2@@Z
+?size@?$vector@U?$pair@VC2DVector@@E@std@@@std@@QBEKXZ

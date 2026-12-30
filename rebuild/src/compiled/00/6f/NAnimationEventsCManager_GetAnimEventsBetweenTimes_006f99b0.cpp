@@ -1,5 +1,7 @@
+// public: bool __thiscall NAnimationEvents::CManager::GetAnimEventsBetweenTimes(unsigned long, class CSmallVector<class NAnimationEvents::CEvent, 32> &, float, float) const
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006F99B0.
 // NAnimationEvents::CManager::GetAnimEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float) const -- collect embedded and extra events across animation wrap.
-// Leaf: GetAnimEventsBetweenTimes
+// Leaf: ?GetAnimEventsBetweenTimes@CManager@NAnimationEvents@@QBE_NKAAV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@MM@Z
 // Native 0x006f9430 length146. PDB names prove namespace; engine/CManager.h is unrelated GUI manager.
 // PDB animation manager map +0x34 uses donor vectors; retail map +0x2c and flags+0x3c.
 // LowerBound 0x006faf80 unsigned key comparator verified. Float pool 0x0129ba3c=17b7d138=0.0001f.
@@ -22,8 +24,12 @@ struct EventMap {
 class CManager { public:
  CManager(const CMeshDataBank&,const CWideString&,bool); // FableWin023fa5c0
  unsigned char EventSymbolMapAndBank[0x2c]; EventMap AnimToExtraEventsMap; bool DifferentToSavedCopy,UseEmbeddedEvents;
- bool GetEmbeddedEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float)const; private: //006f9820
- bool GetExtraEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float)const; public: //006f95a0
+private:
+ bool GetEmbeddedEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float)const; //006f9820
+public:
+private:
+ bool GetExtraEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float)const; //006f95a0
+public:
  bool GetAnimEventsBetweenTimes(unsigned long,CSmallVector<CEvent,32>&,float,float)const;
 };
 inline const float& MinFloat(const float& a,const float& b){return a<b?a:b;}

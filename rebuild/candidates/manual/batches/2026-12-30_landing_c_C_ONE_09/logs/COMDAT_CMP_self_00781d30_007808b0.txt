@@ -1,0 +1,8 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	a1090558b72bac1caaaed5940dd3227ae2cef8ee	a1090558b72bac1caaaed5940dd3227ae2cef8ee	same
+relocs	2	2	same
+  reloc	+15	type 20	??0CFirePoint@NFire@@QAE@ABV01@@Z
+  reloc	+33	type 20	?_M_insert_overflow@?$vector@VCFirePoint@NFire@@V?$allocator@VCFirePoint@NFire@@@std@@@std@@IAEXPAVCFirePoint@NFire@@ABV34@ABU__false_type@2@I_N@Z
+IDENTICAL

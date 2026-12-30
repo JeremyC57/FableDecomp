@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER_DEFPOINTERS
@@ -31,6 +32,22 @@
 #include "engine/CDefPointer.h"
 #include "engine/CGameDefinitionManager.h"
 #include "engine/CTCHeroExperience.h"
+
+// STLport's three list-base members of list<std::pair<long, long> >: their homes 0x0053C94A, 0x0053C965 and 0x0053C8A9 are size-mode copies,
+// so the bodies stand here in that mode for this object's copies.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template <> inline _List_base<pair<long, long>, allocator<pair<long, long> > >::_List_base(const allocator<pair<long, long> >&)
+    : _M_node(allocator<_List_node<pair<long, long> > >(), 0)
+{
+    _List_node<pair<long, long> >* n = _M_node.allocate(1); n->_M_next = n; n->_M_prev = n; _M_node._M_data = n;
+}
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 CTCHeroExperience::CTCHeroExperience(CThing& parent)
     : CTCBase(parent),

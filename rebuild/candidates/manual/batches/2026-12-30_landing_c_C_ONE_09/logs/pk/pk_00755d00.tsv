@@ -1,0 +1,5 @@
+# leaf ?TransferBinaryIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCMemoryDataInputStream@@AAU?$pair@JJ@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	strong	20	-	n	n	?EmitPairReader@?A0xb3017526@@YAXAAV?$CPersistTraits@U?$pair@JJ@std@@@@AAVCMemoryDataInputStream@@AAU?$pair@JJ@std@@@Z

@@ -1,0 +1,91 @@
+# C_ONE_09: 196 addresses get one name each
+
+Account C kit. 171 rows, 6 new or respelled tests, 17 shared headers with new text behind switches that are off by default. No own function changes a byte. No new row, no new header, no flag change, no new `_<address>` name.
+
+**On top: open work and what needs reading**
+
+- **OPEN WORK, 102 rows keep their old test, which holds its own copy of the function** (MODEL_TESTS.tsv, reason "own function unchanged, classes replaced"). These are not evidence and not counted as passed: a test on the row's own object is still to be written for each. The conditions were measured by script (logs/COPY_ROWS.tsv): own function equal to Fable.exe, bytes and every target, at HEAD and now; no flag change; every new or changed copy with a home equal to Fable.exe there; no copy without a home reached from the own function. 0x00733750 does not meet the copy condition, see "Copies that differ"; it has a test on its own object.
+- **62 rows change in names only** and keep the old test too (reason "names only"). Seven rows have a test that links their object: 0x006D6830 0x00719C30 0x00733750 0x007874C0 0x007B9FC0 0x008326A0 0x008650E0.
+- **Copies without a home: 744 in 100 rows** (logs/COPY_NOHOME.tsv, with the addresses). Same bytes found in Fable.exe: 370 (no proof of the name); not found: 112; too short to search: 262.
+- **92 of these copies in 24 rows stand with other bytes in at least one HEAD object as well** (last two columns of logs/COPY_NOHOME.tsv). For 6 of them, in 3 rows, no HEAD object has the bytes of this kit: 0x007275C0 0x00741EB0 0x007423D0. None is reached from an own function (condition of logs/COPY_ROWS.tsv). Why each differs was not looked at one by one, and no other variant was tried.
+- **The six copies that no HEAD object has, one try each; all stay as they are:**
+  - 0x007275C0 (`__destroy`, `_Destroy`, `~vector` and `~CArray` of `CMeshMorphSetParts`): the switch `FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL` gives all four the form of HEAD's 0x00722270. The file then writes and uses a copy of `__destroy_aux` (36 bytes) that differs from its home 0x00722130 (85 bytes), so it is not used.
+  - 0x00741EB0 (`CCharString::GetPString`): the parent's object at HEAD has the same 15 bytes; only the target is another, a string literal there and `CCharString::NullChar` now, as in Fable.exe.
+  - 0x007423D0 (`__pop_heap`): the other form comes from a local template in HEAD's 0x00743470, which this kit takes away. HEAD's object of 0x007423D0 has no such copy, and no switch gives that form.
+- **Copies that differ from their home** (`usedcopies.py` on the trial objects, on HEAD's tables with the kit's names; logs/usedcopies.log):
+  - Used, one row, as at HEAD: 0x00AED2F0 holds `CParticleEmitter::GetFadeAlpha` 0x00AECD70 (207 bytes; bytes, relocations and use as in HEAD's object; USED_OK.txt). Its cure is work of C_NCURE_21.
+  - Unused, new in the row: 0x00733750 holds `CThing::PeekTC<const CTCCarrying>` 0x0059422B and `PeekTC<const CTCWeapon>` 0x005C155B (67 and 69 bytes). It is a thin row of 0x00734C60, whose object at HEAD has the same two copies, bytes and relocations; nothing refers to them there or here. The homes are size functions and stand before the copies in link_order.txt (lines 10377 and 11190; copies 18259 and 18279). DIFFCOPY_OK.txt has the proof lines (logs/control/emu.txt).
+  - Cures tried for 0x00733750 0x0059422B: the size setting at the end of the file (the row equals Fable.exe, the copy has 59 bytes and still differs: it calls Find, the home LowerBound); a file of its own as at HEAD (no copy, but the function would stand in two files: FableWin.pdb has it in the file of 0x00734C60).
+  - Cures tried for 0x00733750 0x005C155B: the size setting at the end of the file (the row equals Fable.exe, the copy has 59 bytes and still differs: it calls Find, the home LowerBound); a file of its own as at HEAD (no copy, but the function would stand in two files: FableWin.pdb has it in the file of 0x00734C60).
+  - Unused, as at HEAD: 0x006F34B0 (0x004292C0), 0x007275C0 (0x00485033 0x0048550C), 0x007D0A40 (0x004110B0 0x004107E0), 0x007F4500 (0x0078915C), 0x00802D10 (0x004D6954 0x00485033 0x004D9947 0x0048550C 0x0059422B), 0x008039A0 (0x0059422B), 0x008650E0 (0x004DFD8A).
+  - 18 copies in 13 rows that differ at HEAD are equal now or gone, 11 of them used at HEAD: 0x006D7170 0x006FBFD0 0x006FC070 0x006FCEA0 0x0072F0F0 0x007565E0 0x007813D0 0x007874C0 0x007B4F20 0x007B5030 0x007B9FC0 0x007CBBC0 0x007F4500.
+- **0x008650E0 has no local class any more.** It takes engine/CTCCreatureHitNotification.h (new switch `FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_UPDATE_ONE`, one declaration), engine/CWorld.h, the shared vector and the shared list, with the size bodies of `_List_base<CWeaponTrailEntry>::clear` 0x004DA1A4 and `~_List_base` 0x004DB5BB from C_NHARD_4's switch in engine/CEnginePrimitiveWeaponTrail.h. New test on the row's own object; two wrong versions of the function (`<=` for `<`, one step too many after an erase) fail in it.
+  - 0x008650E0 keeps two copies exactly as HEAD's object has them, byte for byte. (a) The unused deleting destructor of `CFlash` 0x004DFD8A: 30 bytes, 28 in Fable.exe. (b) The destructor of the trail list, 62 bytes: HEAD's local class `CWeaponTrailList` is the shared `std::list<CWeaponTrailEntry>` now, so `??1CWeaponTrailList` is `~list` in the object. The kit has a map-only line for that name, `??1CWeaponTrailList` to `~list<CWeaponTrailEntry>` with the target `-` (it binds no address; RENAME.tsv, "a definition inside the object with no retail target"). Reason: only the name changed, both destructors have the same 62 bytes, and step 5 needs the line to read (a) against HEAD's own copy. Control: with the line in place, one changed byte in (a), another function for its destructor call or another name for its `operator delete` is each reported as a changed copy. This is no cure of (a) or (b). Only the object's copies of `erase`, `_Destroy` and `~CFlash` call (b); Fable.exe calls `~_List_base` 0x004DB5BB there. The own function calls none of them. Measured cures that were not taken: the helper of 0x004DFD8A in size mode makes (a) equal, but then (b) counts as a differing copy of 0x004DB5BB and the packer refuses the row; a size-mode `~list` makes (a) equal and (b) unused, but `erase` becomes 58 bytes instead of the 54 that stand at 0x00865770; `inline_depth` at the end of the file changes the own function.
+- **Five homes go from ordinary to pick-any, with a line in HOME_CHANGE.tsv and in the MAY list of home_change.py:** the destructors of `CCreatureAction_SummonerLightningOrbInto` 0x00719C30, `CTCDummyVillager` 0x00730440 and `CTCGuard` 0x007B5130 and the copy constructor of `NFire::CFirePoint` 0x007813D0 are compiler-generated in the type records of Ego_r.pdb and FableWin.pdb. `CThingFilter_IsAffectedByExplosions::operator()` 0x0080E480 is lines 124-134 of tcd_explosion.cpp, in the .cpp file, inside the class body: in FableWin's object it is function 75, directly behind its user 74, so it was written on demand. At HEAD and now it stands in the class body of engine/tcd_explosion_filters.h.
+- Homes that go from strong to pick-any because they are now what they are in retail (step 7d: "template", "deleting destructor"): 55 instances of the shared templates: 0x006FB960 0x006FBD60 0x006FBEE0 0x006FBFD0 0x006FC070 0x006FCB90 0x006FCEA0 0x0071EDD0 0x00721360 0x007218E0 0x00722070 0x007220C0 0x00727500 0x00728F80 0x0073D720 0x0073D7C0 0x00742360 0x007423D0 0x00743430 0x00743470 0x00743EC0 0x007441D0 0x007442D0 0x007442F0 0x00755D00 0x007565E0 0x007583F0 0x00758910 0x00758C90 0x00759420 0x0076BC70 0x00770230 0x00770CD0 0x00776750 0x00781D30 0x007B3B50 0x007B3FA0 0x007B9830 0x008170D0 0x00817950 0x00817FB0 0x00819BC0 0x00819EC0 0x0081BB50 0x0081BC90 0x0081BE30 0x0081C700 0x0081D4D0 0x0081E090 0x0081E170 0x0081E1D0 0x00824870 0x00824EB0 0x00825880 0x00825F70; 22 deleting destructors: 0x006DB7C0 0x00730420 0x00741EB0 0x007495B0 0x0076C790 0x00771F10 0x007783D0 0x00798CC0 0x007A9800 0x007AB5E0 0x007AFF50 0x007B5110 0x007BAB30 0x007C8100 0x007CC990 0x007CE1B0 0x007DFAD0 0x007E0600 0x007E0B00 0x007E24B0 0x007E3350 0x007E7010.
+- **One text constant becomes a named variable (TEXT_SITE.tsv, one line):** at 0x00741DB0 +0x4F HEAD names the compiler's empty text `??_C@_00CNPNBAHC@?$AA@`, Fable.exe has 0x0129AAF4 there, `CCharString::NullChar` (three PDBs); at +0x8, the argument `""`, Fable.exe has 0x0122D70E, and the text stays. The eight conditions of kit/text_site.py hold (the same case as 0x008D7C20 in C_MODETAB_3).
+- **No new inline control.** `CPersistTraits<std::pair<long, long> >::TransferBinaryIn` 0x00755D00 stands once in engine/CPersistTraits.h, behind its switch, as a plain inline member (users 0x00755D00 0x007565E0). HEAD's texts of both rows had a noinline; one try without it gave the same bytes and targets in both, so it is gone. 0x007874C0 keeps HEAD's forceinline on `~CTCSkeletalMorph`, on the shared class now.
+- **Spelling of 0x0080E480:** `??RCThingFilter_IsAffectedByExplosions@?A0x........@@QBE_NABVCThing@@@Z`. FableWin.pdb has the class in the unnamed namespace, and engine/tcd_explosion_filters.h defines it there, as at HEAD. The number behind `?A0x` comes from the name and folder of the compiled file, so it differs from file to file and from the PDB; all tools compare the name without it. The one landed caller, 0x0080ECC0, binds the same name with its own number. HEAD had another class here (`CThingFilter_IsAffectedByObstructions`, at global scope, with a pointer argument).
+- **New `#pragma optimize("s")` blocks, all between `#ifdef _MSC_VER` and `#endif`; the mode goes back at once, none changes the own function and none is an inline control.** Each gives a member of a shared template the size code that Fable.exe has at its home: 0x006D7170 (constructor of `_List_base<pair<long, long> >` 0x0053C94A; the destructor 0x0053C965 is only declared there, with a switch that HEAD has), 0x007C2B30 (`_Rb_tree<EObjectAugmentationType, ..>::_M_find`).
+- **22 deleting destructors, and 0x00733750, are thin rows now:** the compiler writes them with the class table, so the row includes the file of the constructor or destructor and has no code of its own. 0x0072F0F0 joined the kit for the thin row 0x00730420: with one more switch line (`FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32`, which HEAD has) its copy of the deleting destructor of `CIntelligentPointer<CThingAICreature>` is equal to 0x004D6931; at HEAD it differs and the class table uses it. Its own function and its name do not change. 0x007E3350 includes the file of 0x007E3370, which defines the constructor 0x007E3020 too, as at HEAD.
+- **Helper functions that only make the compiler write a member** stand in an unnamed namespace and are never called: 0x00719C30 0x00730440 0x00755D00 0x007813D0 0x007874C0 0x007B5130 0x00805890 0x008059F0 0x0080E480; 0x00802890 has a pointer for the same purpose.
+- **0x007874C0 has a new test on its own object:** the old one included the text of the row and defined a class of its own that the shared header now brings, so it no longer compiled. A wrong version (the array destroyed twice) fails in the new one.
+- **0x0081B510 is on the shared classes now:** `CParticleMorphs` and its `CEntry` from engine/CTCHeroMorph.h and `CMemoryDataInputStream` from its own header; HEAD had local views of all of them. The constructor of `CEntry` stands behind a new switch (`FABLE_RETAIL_CPARTICLEMORPHS_CENTRY_CTOR_ONE`): both PDBs have it as written by hand, and Fable.exe clears the nine words as one block, then sets the default name. With the members set one by one the function has other registers and 6 instructions more. No new local model in the kit.
+- **0x00820790 and 0x008209C0 have no local class any more.** They take engine/CMap.h, CWorld.h, CWorldMap.h, CThing.h, CThingManager.h and the shared list. engine/CScriptedMapBrush.h gets a new switch for them (`FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGLISTS`): the declarations of `GetThingsToDelete` 0x0082E910 and `GetThingsToAdd` 0x0082E9C0, names of the PDBs. HEAD's local views had three virtual members (`CWorld::GetThingManager`, `CWorld::PeekWorldMap`, `CWorldMap::GetMapNumberAt`) as ordinary ones, so their names had another letter than in the PDBs.
+- **Read, harmless:** `wrongclass.py` names the new switch of engine/CPersistTraits.h: it stands at namespace level, where the other specialisations are. engine/AttackParticleAndEndPoints.h gets three lines before a size assertion; the assertion has its old line number written in (`FABLE_STATIC_ASSERT_AT`).
+- **Declarations without layout and casts:** no row declares a class without layout; 9 rows have 10 casts that HEAD's text does not have. 42 rows still define classes of their own that have a shared header (150 classes, LOCAL_KEPT.tsv); they stood there before.
+- **Rows on shared headers in place of local stand-ins that stood in two or more files, each with one try and all of them right:** 0x006FB960 0x006FB9C0 0x006FBD60 0x006FBEE0 0x006FBFD0 0x006FC070 0x006FCB90 0x006FCEA0 (engine/NAnimationEvents_CEvent.h, engine/CSmallVector.h, engine/CVectorMap.h, stlport/fable_containers.h), 0x006E4D10 0x006E4E60 (engine/NSpeechGainManager.h), 0x006E65A0 0x006E65F0 0x006E6BC0 (engine/CScriptConversation.h), 0x007FB270 0x007FB4A0 0x007CA9E0 0x007CAB30 0x00767200 0x00820790 0x008209C0 (`std::list`, `std::vector`), 0x00755D00 0x007565E0 (engine/CPersistTraits.h), 0x00742360 0x0081BE30 (the shared `__linear_insert`), 0x00727500 (the shared `for_each`), 0x00825A80 0x008260C0 (stlport/fable_map.h). Three rows keep a full specialisation that stood at HEAD: 0x00767200 (`vector<CCharString>`), 0x007D0A40 (`CPersistTraits<long>`, `<float>`), 0x008326A0 (`CVectorMap`).
+- **80 names stand in DESCRIPTIVE.tsv; 23 of them rest on one source**, the binding of a landed caller. The names in unnamed namespaces that a PDB has (0x007F3D60 0x00802890 0x008028D0 0x00805890 0x008059F0 0x00805A90 0x008090E0 0x0080E480 0x008182E0) have no line there.
+
+## What it does
+
+- 0x0073A5D0 (destructor of `CModeDragonBase`) is no row of the kit: its old binder 0x00741EB0 has the right name now, so its catalog name (`CModeWithTwoFilters_0073a5d0`) is corrected with CATALOG_EDITS.tsv, ORACLE_EDITS.tsv and MANIFEST_RELABEL.tsv; its text does not change.
+- 196 addresses with more than one name, or with a stand-in, keep one: 11 of kind A, 63 of kind B, 122 of kind D (names1/PLAN.md).
+
+## Headers (all new text stands behind switches that are off by default)
+
+| Header | Rows that read it, on any way |
+|---|---|
+| engine/CThingAICreature.h | 991 |
+| engine/CPersistTraits.h | 896 |
+| engine/CAIBrain.h | 662 |
+| engine/NPlayerTargeting.h | 72 |
+| engine/CCombatManager.h | 71 |
+| engine/CTCCameraPointGeneralCase.h | 62 |
+| engine/AttackParticleAndEndPoints.h | 49 |
+| engine/CTCQuestCard.h | 42 |
+| engine/CTCBerserk.h | 22 |
+| engine/CTCHaste.h | 22 |
+| engine/CTCHeroMorph.h | 85 |
+| engine/CTCCreatureHitNotification.h | 11 |
+| engine/CTCDummyVillager.h | 17 |
+| engine/CTCBoastingPosition.h | 13 |
+| engine/CTCChest.h | 13 |
+| engine/NFire_CFirePoint.h | 7 |
+
+0x00825A80 and 0x008260C0 also use `FABLE_RETAIL_STLP_TREE_CLONE_NODE_PLAIN` of stlport/fable_map.h, which came with C_ONE_07.
+
+## Evidence, on trial objects (not the built ones)
+
+- Own functions: 171 of 171 equal to Fable.exe, bytes and every target; for 0x008065C0 one target has a name in an unnamed namespace that the script cannot look up; it was read by hand (`CGetBestTargetInDirection::operator()` 0x00805A90).
+- Tests: 171 of 171 pass with the kit's headers, 164 alone and 7 with the object of the row.
+- Class tables: 61 read, 0 wrong. Strong definitions (reader of step 6b): 0 clashes.
+- Header proof at a18735022b with a clean preprocessor cache: 2,583 rows read one of the 17 headers by source or by test, 0 preprocessed texts differ. A control with one added declaration at the top of CTCChest.h (at 3cab466c53) was found in all 15 rows that read it.
+- Pre-check on an own tree (tables, census, tracker, no link): PASS. 187 tracker moves, 89 of them by EXPECTED_ADD.tsv; 0 to an open state; four go to "unverified" (0x006A3F80 0x0076AC70 0x00817AF0 0x00A33800: other rows gave up the same name, their own name does not change). 0 addresses gain a name outside the list.
+
+## Not checked
+
+- Errors put into the built objects.
+
+**Gate.** The builder's check (LAND_BUILDER=1: steps 0 to 6b and the tracker) passed on FullDecomp-C ae229cd57f; stage sha 17108986896c0052724df9024d06e0e2785d9965.
+
+## Landing
+
+- engine/CTCBerserk.h: its base is the text C_ONE_02 landed (5aa0289143); this kit adds one declaration behind `FABLE_RETAIL_CTCBERSERK_DAMAGETOME_ONE` to it.
+- Link order: 0x0059422B and 0x005C155B, the homes of the two copies in 0x00733750, stand before 0x00733750 in link_order.txt (lines 10377 and 11190, the row 18259). No order_link line is needed.
+- After C_NHARD_4: 0x00AED2F0 has its text, 0x008650E0 uses its switch.
+- Old tests that stay (rule of 29 Dec 19:00 for the C_ONE kits): the old test of a row may stay when its own function equals Fable.exe, bytes and every target, at HEAD and now, no flag changes, and every new or changed copy with a home equals Fable.exe there. Each copy without a home must not be called by the row's own function, also not through another copy; its bytes are searched in Fable.exe (found, not found, too short). What still differs is named on top with address and symbol. These rows are open work, not evidence and not passed tests.
+- Header proof and pre-check: see above; both are to be repeated on the head of the build.
+- Homes that are pick-any now: the five of HOME_CHANGE.tsv (on top), the instances of templates, and 22 deleting destructors, written by the compiler.
+- Queue subject: `land: 196 addresses that had several names, or a stand-in, keep one name each (C_ONE_09)`
+- Body: `Homes take the names of the PDBs or of the templates that they are, and their callers use the same names. Rows take their types from the shared headers instead of local stand-ins. The headers only gain switches that are off by default. No own function changes a byte.`

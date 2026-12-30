@@ -8,7 +8,7 @@
 //   IsPushableByHero as the landed 0x00715710), NCreatureMode::IsPhysicsPushableBySelfAvoidance(const CThing&) 0x0085FE60
 //   (__fastcall), CTCPhysicsNavigator::GetPossibleCollidedWithAreaWithImpulse 0x007267C0 (landed), CTCPhysicsBase::
 //   GetThingSearchTools() const 0x006AFD40, CThingSearchTools::GetAllThingsInRoughArea<CThingFilter_IsNot> 0x00725F10,
-//   std::_For_each<CThingCreatureBase**, CApplyAdditionalImpulseIfInCombatAndTooClose> 0x00727500 (__fastcall, hidden
+//   std::for_each<CThingCreatureBase**, CApplyAdditionalImpulseIfInCombatAndTooClose> 0x00727500 (__fastcall, hidden
 //   result in ecx, first in edx, the 0x18-byte functor by value), free 0x00BFEA14.
 // Globals: the additional-impulse enable byte 0x0137574A (name descriptive).
 // Layout: Ego_r.pdb CTCPhysicsNavigator (pack 1: AdditionalImpulse +0x95); CTCPhysicsBase Position +0x0c, Radius +0x34;
@@ -78,7 +78,7 @@ class CApplyAdditionalImpulseIfInCombatAndTooClose { public:   // 0x18 bytes (Eg
 };
 namespace std {
 template <class TIterator, class TFunction>
-TFunction __fastcall _For_each(TIterator first, TIterator last, TFunction function);   // 0x00727500 (this instantiation)
+TFunction __fastcall for_each(TIterator first, TIterator last, TFunction function);   // 0x00727500 (this instantiation)
 }
 
 void CTCPhysicsNavigator::UpdateAdditionalImpulse()
@@ -91,7 +91,7 @@ void CTCPhysicsNavigator::UpdateAdditionalImpulse()
             std::vector<CThingCreatureBase*> creatures;
             C2DBoxI area = GetPossibleCollidedWithAreaWithImpulse(C3DVector(1.0f, 1.0f, 0.0f));
             GetThingSearchTools().GetAllThingsInRoughArea<CThingCreatureBase>(area, CThingFilter_IsNot(*ParentThing), creatures);   // 0x006AFD40
-            std::_For_each(creatures.begin(), creatures.end(),
+            std::for_each(creatures.begin(), creatures.end(),
                            CApplyAdditionalImpulseIfInCombatAndTooClose(Position, Radius, *this));
         }
     }

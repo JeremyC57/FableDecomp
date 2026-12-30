@@ -14,6 +14,7 @@
 // DayToBeRecreated +0x40, FrameToBeRecreated +0x44, Respawnable +0x48, Guard +0x49.
 // Shape: plain initialisers in declaration order; one zero register (ebx), each pointer member
 // addressed once in edi for its base ctor + vtable store.
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the pointer's scalar deleting destructor is the function at 0x004D6931
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;

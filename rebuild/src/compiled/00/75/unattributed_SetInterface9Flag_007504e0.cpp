@@ -1,3 +1,4 @@
+// Leaf: ?SetTargetable@CTCChest@@AAEX_N@Z
 // CThingOwner_007504e0::SetInterface9Flag(bool value) -- writes a flag byte (+0x10) on the owned thing's interface-9 component when the thing has that interface
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007504E0, length 63 bytes.
@@ -11,45 +12,23 @@
 // and `true` folds the caller's `if`. The type key lives in the `push ecx` frame slot and the
 // map pointer is a named local (esi). A direct `it->component->flag = value` allocates the
 // component in ecx instead; the out-parameter form is what keeps it in eax.
-class CTCBase;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCTARGETED
+#define FABLE_RETAIL_CTCCHEST_MEMBERS
+#define FABLE_RETAIL_CTCCHEST_SETTARGETABLE_ONE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCChest.h"
+#include "engine/CTCTargeted.h"
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CTCBase { public:
-    unsigned char _pad[0x10];
-    bool          m_flag;                   // +0x10
-};
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;             // +0x44
-    bool GetInterface(long type, CTCBase** out)   // inline: the landed GetInterface_0x.. family shape
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = it->second;
-            return true;
-        }
-        return false;
-    }
-};
-
-struct CThingOwner_007504e0 {
-    void*   __vftable;                      // +0x00
-    CThing* m_pThing;                       // +0x04
-    void SetInterface9Flag(bool value);
-};
-
-void CThingOwner_007504e0::SetInterface9Flag(bool value)
+void CTCChest::SetTargetable(bool targetable)
 {
-    CTCBase* component;
-    if (m_pThing->GetInterface(9, &component))
-        component->m_flag = value;
+    CTCTargeted* targeted;
+    if (ParentThing->GetTC(TCI_TARGETED, &targeted))
+        targeted->SetTargetable(targetable);
 }

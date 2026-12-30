@@ -1,0 +1,7 @@
+# leaf ?AddSkeletalMorph@CTCSkeletalMorph@@QAEXJABVCCharString@@M@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CSkeletalMorph@CTCSkeletalMorph@@QAE@JABVCCharString@@M@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CSkeletalMorph@CTCSkeletalMorph@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CSkeletalMorph@CTCSkeletalMorph@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	?push_back@?$CArray@VCSkeletalMorph@CTCSkeletalMorph@@@@QAEXABVCSkeletalMorph@CTCSkeletalMorph@@@Z

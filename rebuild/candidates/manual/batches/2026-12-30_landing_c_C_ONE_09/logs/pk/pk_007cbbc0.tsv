@@ -1,0 +1,10 @@
+# leaf ?insert@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@2@U32@ABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@2@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U?$_Nonconst_traits@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?allocate@?$allocator@U?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@I@Z
+EQ	EQ	0065d795	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z
+EQ	EQ	0065d7ba	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??$_Construct@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@U12@@std@@YAXPAU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?_M_create_node@?$list@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@V?$allocator@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@@std@@QAEPAU?$_List_node@U?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@std@@@2@ABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@2@@Z

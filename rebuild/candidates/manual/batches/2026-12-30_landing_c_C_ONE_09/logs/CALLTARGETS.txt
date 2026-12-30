@@ -1,0 +1,2 @@
+stand-in 00820790 -> 004c7770 ?SetAsActivated@CThing@@QAEX_N@Z | home self ?SetAsGameStatePersisted@@YIXPAVCThing@@PAX_N@Z
+CALLTARGETS C_ONE_09: 736 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

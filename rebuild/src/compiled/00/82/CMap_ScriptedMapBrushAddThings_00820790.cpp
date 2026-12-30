@@ -1,76 +1,46 @@
+// CMap::ScriptedMapBrushAddThings(const CScriptedMapBrush&) -- activates every thing the brush lists as added
 // Leaf: ?ScriptedMapBrushAddThings@CMap@@MAEXABVCScriptedMapBrush@@@Z
-// CMap::ScriptedMapBrushAddThings(const CScriptedMapBrush&) -- mark listed existing things activated.
-// Native00820790 length161. Original PDB map/brush/thing method identities; typed native world/worldmap PMFs, no synthetic virtual padding.
-#include "fable_compiler.h"
-#define CMap CMapDonor
-#define CThing CThingDonor
-#define CWorld CWorldDonor
-#define CWorldMap CWorldMapDonor
-#define CScriptedMapBrush CScriptedMapBrushDonor
-#include "engine/_quarantine/CMap.h"
-#include "engine/_quarantine/CThing.h"
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00820790, 161 bytes, slot 10 of the class table of CMap.
+// Callees: CScriptedMapBrush::GetThingsToAdd 0x0082E9C0, CWorld::GetThingManager (slot 3), CThingManager::GetPThingWithUID 0x0051ED80, CThing::SetAsActivated 0x004C7770.
+// Classes: engine/CMap.h, engine/CWorld.h, engine/CThing.h, engine/CThingManager.h, engine/CScriptedMapBrush.h and the shared list.
+#define FABLE_RETAIL_MAP_CACHED_VOLUMES_PASS26
+#define FABLE_RETAIL_CMAP_CLASS
+#define FABLE_RETAIL_CMAP_THEMEPALETTE
+#define FABLE_RETAIL_CIDRAWMAP
+#define FABLE_RETAIL_CIDRAWMAP_DRAW
+#define FABLE_RETAIL_CHEIGHTMAPCELL
+#define FABLE_RETAIL_CHEIGHTMAP_GETCELL
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH
+#define FABLE_RETAIL_CSCRIPTEDMAPBRUSH_THINGLISTS
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#include "stlport/fable_containers.h"
+#include "engine/CContainmentVolume.h"
+#include "engine/CMap.h"
 #include "engine/CWorld.h"
 #include "engine/CWorldMap.h"
+#include "engine/CThing.h"
+#include "engine/CThingManager.h"
 #include "engine/CScriptedMapBrush.h"
-#undef CScriptedMapBrush
-#undef CWorldMap
-#undef CWorld
-#undef CThing
-#undef CMap
-#include <stdlib.h>
-#ifndef _MSC_VER
-#define __forceinline inline
-typedef unsigned long long ThingUID;
-#else
-typedef unsigned __int64 ThingUID;
-#endif
-struct UIDNode {UIDNode*Next;UIDNode*Previous;ThingUID UID;};
-struct UIDList {
- UIDNode*Head;
- UIDList():Head(0){UIDNode* h=static_cast<UIDNode*>(malloc(sizeof(UIDNode)));h->Next=h;h->Previous=h;Head=h;}
- void Clear(){UIDNode* p=Head->Next;while(p!=Head){UIDNode* old=p;p=p->Next;free(old);}Head->Next=Head;Head->Previous=Head;}
- ~UIDList(){Clear();free(Head);}
-};
-class CScriptedMapBrush { public:
- void GetThingsToAdd(UIDList&)const; //0082E9C0 PDB007355A0
- void GetThingsToDelete(UIDList&)const; //0082E910 PDB00735500
-};
-class CThing { public:
- unsigned char NativeThingPrefix[0x91];unsigned char Dead:1;
- void SetAsActivated(bool); //004C7770
- void Kill(bool); //004C9B80
-};
-class CThingManager { public:CThing* GetPThingWithUID(ThingUID);}; //0051ED80 actual byvalue64bit lookup; PDB00529000
-class C2DCoordI { public:long X,Y;};
-class CWorldMap { public:
- void* VTable;typedef long(CWorldMap::*MapNumberMethod)(const C2DCoordI&)const;
- FABLE_FORCEINLINE long GetMapNumberAt(const C2DCoordI& p)const{return(this->*static_cast<MapNumberMethod*>(VTable)[17])(p);}
-};
-class CWorld { public:
- void* VTable;
- typedef CThingManager&(CWorld::*ThingManagerMethod)();
- typedef const CWorldMap&(CWorld::*WorldMapMethod)()const;
- FABLE_FORCEINLINE CThingManager& GetThingManager(){return(this->*static_cast<ThingManagerMethod*>(VTable)[3])();}
- FABLE_FORCEINLINE const CWorldMap& PeekWorldMap()const{return(this->*static_cast<WorldMapMethod*>(VTable)[13])();}
-};
-class CMap { public:
- unsigned char NativeMapPrefix[0x1c];CWorld* World;
- unsigned char NativeRippleAndMapState[0x1d24-0x20-sizeof(CWorld*)];C2DCoordI WorldPos;
- protected:
- virtual void ScriptedMapBrushAddThings(const CScriptedMapBrush&);
- public:
- void ScriptedMapBrushRemoveThings(const CScriptedMapBrush&);
-};
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(UIDNode)==16);
-FABLE_STATIC_ASSERT(sizeof(CWorld::ThingManagerMethod)==4);
-FABLE_STATIC_ASSERT(sizeof(CWorld::WorldMapMethod)==4);
-FABLE_STATIC_ASSERT(sizeof(CWorldMap::MapNumberMethod)==4);
-FABLE_STATIC_ASSERT(offsetof(CMap,World)==0x20);
-FABLE_STATIC_ASSERT(offsetof(CMap,WorldPos)==0x1d24);
-#endif
-void CMap::ScriptedMapBrushAddThings(const CScriptedMapBrush& brush){
- UIDList things;brush.GetThingsToAdd(things);
- CThingManager& manager=World->GetThingManager();
- for(UIDNode* p=things.Head->Next;p!=things.Head;p=p->Next){CThing* thing=manager.GetPThingWithUID(p->UID);if(thing)thing->SetAsActivated(true);}
+
+void CMap::ScriptedMapBrushAddThings(const CScriptedMapBrush& brush)
+{
+    std::list<unsigned __int64> things;
+    brush.GetThingsToAdd(things);
+    CThingManager& manager = World.GetThingManager();
+    for (std::list<unsigned __int64>::iterator it = things.begin(); it != things.end(); ++it) {
+        CThing* thing = manager.GetPThingWithUID(*it);
+        if (thing)
+            thing->SetAsActivated(true);
+    }
 }

@@ -1,5 +1,5 @@
 // std::remove_copy_if(NPlayerTargeting::CTargetPoint* first, NPlayerTargeting::CTargetPoint* last, NPlayerTargeting::CTargetPoint* result, CFilter_Bind2 pred) -- copy to result every target point that is outside the field of view or targetable from behind; returns the new end
-// Leaf: ??$remove_copy_if@
+// Leaf: ??$remove_copy_if@PAVCTargetPoint@NPlayerTargeting@@PAV12@V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0x04691be6@@@std@@@@@std@@YIPAVCTargetPoint@NPlayerTargeting@@PAV12@00V?$CFilter_Bind2@VCThingFilter_IsInFOV@@V?$unary_negate@VCThingFilter_IsTargetableBehind@?A0x04691be6@@@std@@@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080A850, 146 bytes, /Gr `__fastcall` (first in ecx, last in edx --
 //   spilled to the `push ecx` frame word), result and the 8-byte CFilter_Bind2 by value on the stack, `ret 0Ch`.
@@ -48,7 +48,7 @@ class CThingFilter_IsInFOV { public:
 };
 
 namespace {
-struct CThingFilter_IsTargetableBehind {
+class CThingFilter_IsTargetableBehind { public:
     typedef CTargetPoint argument_type;
     bool operator()(const CTargetPoint& point) const;     // 0x008091A0
 };

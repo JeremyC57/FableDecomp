@@ -1,0 +1,2 @@
+LEAFEQ_TEXT_SITE 00741db0 +0x4f: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB, Fable.exe 0129aaf4
+LEAFEQ PASS (226 bytes, 15 relocations, map 1 lines)

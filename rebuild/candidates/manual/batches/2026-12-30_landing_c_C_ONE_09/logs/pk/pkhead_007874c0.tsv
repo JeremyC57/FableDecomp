@@ -1,0 +1,4 @@
+# leaf ??_GCTCSkeletalMorph@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DSkeletalMorph@@@@QAE@XZ
+NEQ	NEQ	007865e0	b	pickany	41	98	n	n	??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	65	-	n	n	?Create_CTCSkeletalMorph@@YAPAVCTCSkeletalMorph@@AAVCThing@@@Z

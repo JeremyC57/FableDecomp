@@ -1,5 +1,5 @@
+// Leaf: ??$__insertion_sort@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
 // _global::InsertionSort_00721360(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x18-byte {key, 3 words, 2 colours} elements by linear insertion of each element
-// Leaf: InsertionSort_00721360
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00721360, length 158 bytes (`ret 4`).
 // Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
 //   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x00720CB0 (`__fastcall`; its manifest
@@ -13,29 +13,32 @@
 //   argument loads come before the stores, which needs three byte registers (bl/cl/dl) plus a spill byte in the frame
 //   (`sub esp,8`), so `first` is spilled too and re-read for the call. Byte-wise member copies give load/store pairs
 //   with no spill (tried).
-class CRGBColour { public:                             // B, G, R, A bytes; copy through Set (all four loads before the stores)
-    unsigned char B, G, R, A;
-    void Set(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-    CRGBColour(const CRGBColour& other) { Set(other.R, other.G, other.B, other.A); }
-};
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
+#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
+#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
+#include "engine/CThing.h"
+#include "engine/CTCHeroMorph.h"
 
-struct SPair {                                  // 0x18-byte element
-    long        first;                          // +0x00
-    long        m_4, m_8, m_c;                  // +0x04 .. +0x0c
-    CRGBColour  colour0;                        // +0x10
-    CRGBColour  colour1;                        // +0x14
-};
-
-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
-    void* m_context;
-};
-
-void __fastcall LinearInsert_00720cb0(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x00720CB0
-
-void __fastcall InsertionSort_00721360(SPair* first, SPair* last, SCompare comp)
-{
-    if (first == last)
-        return;
-    for (SPair* i = first + 1; i != last; ++i)
-        LinearInsert_00720cb0(first, i, *i, comp);
-}
+template void __fastcall std::__insertion_sort(std::pair<long, CTCHeroMorph::CTextureLayer>*, std::pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);

@@ -209,6 +209,11 @@ inline _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _Outpu
     return __copy_aux(__first, __last, __result, __false_type());
 }
 
+// 0x007B52B0, by name only: the row 0x007B5030 writes its body on the shared containers, with the __copy that goes with it.
+template <> back_insert_iterator<vector<CCrimeWaitingForBribe> > __fastcall
+    copy(_Deque_iterator<CCrimeWaitingForBribe, _Nonconst_traits<CCrimeWaitingForBribe> > first, _Deque_iterator<CCrimeWaitingForBribe, _Nonconst_traits<CCrimeWaitingForBribe> > last,
+         back_insert_iterator<vector<CCrimeWaitingForBribe> > result);
+
 }
 
 class CPersistContext {

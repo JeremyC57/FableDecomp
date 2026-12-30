@@ -1,0 +1,4 @@
+# leaf ??1CTCGuard@@UAE@XZ  source_a=yes  
+EQ	EQ	007b3950	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCGuardDef@@@@QAEXXZ
+EQ	EQ	007b3e70	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCGuardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?DestroyOne@?A0x2f4d4549@@YAXPAVCTCGuard@@@Z

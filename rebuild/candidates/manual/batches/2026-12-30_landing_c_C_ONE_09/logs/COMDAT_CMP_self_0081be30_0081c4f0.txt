@@ -1,0 +1,8 @@
+selection	2	2	same
+size	77	77	same
+value	0	0	same
+bytes	161834f38fec1439e8bf1aeceda811a8d4499041	161834f38fec1439e8bf1aeceda811a8d4499041	same
+relocs	2	2	same
+  reloc	+13	type 20	??$copy_backward@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@PAU12@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@00@Z
+  reloc	+44	type 20	??$__unguarded_linear_insert@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+IDENTICAL

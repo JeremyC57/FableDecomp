@@ -1,0 +1,5 @@
+007b9fc0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+007b9fc0.obj ??_7CTCTavernBar@@6B@ retail 0126dc4c slots 28 OK notes 0
+  0 OK 007bab30 ??_ECTCTavernBar@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

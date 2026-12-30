@@ -1,0 +1,8 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	d464e6a9185bbd951f7ac2244b7c8c665f5f3abb	d464e6a9185bbd951f7ac2244b7c8c665f5f3abb	same
+relocs	2	2	same
+  reloc	+1b	type 20	?resize@?$vector@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@V?$allocator@VCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@std@@@std@@QAEXIABVCMeshMorphSetParts@CMeshMorphSet@CTCAppearanceMorphBase@@@Z
+  reloc	+24	type 20	??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ
+IDENTICAL
