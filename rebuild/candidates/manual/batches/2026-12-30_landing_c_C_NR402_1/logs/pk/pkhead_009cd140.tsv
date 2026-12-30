@@ -1,0 +1,11 @@
+# leaf ?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z  source_a=yes  
+EQ	EQ	0099e4c0	b	pickany	15	15	n	n	??BCCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CArray@K@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CArray@K@@QAEAAKI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_STLP_alloc_proxy@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$_Vector_base@K@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$CArray@K@@QAE@PAK0@Z
+NEQ	NEQ	009ccef0	a,b,c	strong	53	592	y	y	?FindIndicesByFilename@CBankFile@@QBE?AV?$CArray@K@@ABVCCharString@@J_N@Z

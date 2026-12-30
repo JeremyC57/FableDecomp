@@ -1,0 +1,18 @@
+orphan check: 12 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13321 live self addresses added)
+orphan check: 12 symbols lose their last address
+orphan check: 1052 landed candidate objects
+orphan check: 4 names no text rule can read, candidates from the symbol cache only: _RegionExitTextHelper _g_emptyWideStringData _helper_4292c0 _sub
+orphan check: preprocessor cache 1013 hits, 99 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1052 hits (60 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?GetPrerequisitesString@CTCInventoryBase@NInventory@@QAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Successor@@YAPAUSNode@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WriteState_004618c9@@YIXPAVCDataOutputStream@@PAUSTree@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CClothingEntryVector@@QAEPAUSClothingEntry@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_emptyWideString@@3PAGA: 0 landed objects define or reference it, 0 not cleared
+  _RegionExitTextHelper: 0 landed objects define or reference it, 0 not cleared
+  _g_emptyWideStringData: 0 landed objects define or reference it, 0 not cleared
+  _helper_4292c0: 0 landed objects define or reference it, 0 not cleared
+  _sub: 0 landed objects define or reference it, 0 not cleared

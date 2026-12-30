@@ -1,0 +1,7 @@
+SELECTION_CHANGE 004615fb NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z
+SELECTION_CHANGE 00461660 NODUPLICATES -> ANY NOT STATED (template) ??$TransferMap@MW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
+SELECTION_CHANGE 00461894 NODUPLICATES -> ANY NOT STATED (template) ??$TransferMap@MW4EDamageAttribute@@@CPersistContext@@QAEXAAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+SELECTION_CHANGE 004618c9 NODUPLICATES -> ANY NOT STATED (template) ??$GFSerialiseMapBinaryOut@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z
+SELECTION_CHANGE 0059299d NODUPLICATES -> ANY NOT STATED (template) ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ
+SELECTION_CHANGE 00cd2410 NODUPLICATES -> ANY NOT STATED (template) ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ
+SELECTION_CHANGE summary: 80 rows measured, 74 unchanged, 6 changed, 0 not measured

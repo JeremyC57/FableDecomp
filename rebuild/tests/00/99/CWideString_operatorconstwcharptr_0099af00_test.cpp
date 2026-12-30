@@ -7,7 +7,7 @@
 #pragma comment(linker, "/alternatename:@GetText@4=??BCWideString@@QBEPBGXZ")
 #pragma comment(linker, "/alternatename:?reserve@?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@std@@QAEXI@Z=@Reserve@12")
 #pragma comment(linker, "/alternatename:?NoStrings@CWideString@@1JA=_g_strings")
-#pragma comment(linker, "/alternatename:?NullChar@CWideString@@1GB=_g_nullChar")
+#pragma comment(linker, "/alternatename:_g_nullChar=?NullChar@CWideString@@1GB")
 #pragma comment(linker, "/alternatename:??0CCharString@@QAE@PBDJ@Z=_Unexpected")
 
 extern "C" void Unexpected() { std::printf("FAIL unexpected call\n"); std::exit(2); }
@@ -17,7 +17,7 @@ struct Data { wchar_t* Start; wchar_t* Finish; wchar_t* End; long NoRefs; };    
 struct String { Data* PStringData; };
 struct Text { int Length; const wchar_t* Letters; };                               // what a string holds; Length -1: no block at all
 extern "C" { long g_strings; }                                                     // CWideString::NoStrings
-extern "C" const wchar_t g_nullChar = 0;                                               // CWideString::NullChar 0x0129A8E0, the text of a string without a block
+extern "C" const wchar_t g_nullChar;                                                   // CWideString::NullChar 0x0129A8E0 of the row's own object, the text of a string without a block
 
 // Every block and every letter buffer is noted. Nothing is given back, so a second free or a free of the wrong thing shows.
 static Data* g_blocks[64]; static int g_blockCount, g_deleted[64], g_newFails, g_bad;

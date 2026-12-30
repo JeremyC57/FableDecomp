@@ -1,0 +1,7 @@
+# leaf ?WorldUpdate@CGameScriptInterface@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0_Rb_tree_iterator@@QAE@PAU_Rb_tree_node_base@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??C_Rb_tree_iterator@@QBEPAUSTimerPair@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9_Rb_tree_iterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CScriptTimerMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CScriptTimerMap@@QAE?AU_Rb_tree_iterator@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ

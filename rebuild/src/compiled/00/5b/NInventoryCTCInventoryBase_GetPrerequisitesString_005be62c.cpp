@@ -1,123 +1,61 @@
 // NInventory::CTCInventoryBase::GetPrerequisitesString(CDefPointer<const CQuestCardDef>) -- "Prerequisites:" plus, per renown prerequisite, "Renown:<n>(<hero renown>)"
-// Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+// Leaf: ?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BE62C, frame-pointer size TU; protected in Ego_r.pdb and FableWin.pdb (tc_inventory_base.cpp, lines 3317-3351).
+// Layout: CQuestCardDef::Prerequisites (map<EQuestCardPrerequisite, long>) +0x5C; CTCHeroStats::RenownLevel +0x70.
 #include "fable_compiler.h"
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
-//   leaf's frame; T3 nf416 audit).
-#pragma optimize("s", on)
-// Layout (supersedes any local-model note above): engine/CTCHeroStats.h now has the retail STLport 4.6 offsets, so the data
-//   members come from the shared header; the class below keeps only the declarations this body needs.
-#define CTCHeroStats CTCHeroStatsDonor
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_GETRENOWNLEVEL
+#define FABLE_RETAIL_GFINTTOWIDESTRING_DECL_ONLY_PASS29
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/NGameText_CDataBank.h"
+#include "engine/GFIntToWideString.h"
 #include "engine/CTCHeroStats.h"
-#undef CTCHeroStats
-#include <stddef.h>
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString(const wchar_t* text);                   // 0x0099B6B0
-    CWideString(const CWideString& other);              // 0x0099B720
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator+=(const CWideString& other);  // 0x0099B8D0
-    static CWideString __fastcall CreateFromCharString(const CCharString& text);   // 0x0099B6A0
-};
-CWideString __fastcall operator+(const CWideString& a, const CWideString& b);  // 0x0099BE70
-CWideString __fastcall operator+(const CWideString& a, const wchar_t* b);      // 0x0099BF30
-CWideString __fastcall GFIntToWideString(long value);                            // 0x00405F00
+#include "engine/CQuestCardDef.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 
-namespace NGameText {
-class CDataBank { public:
-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
-};
-}
-using NGameText::CDataBank;
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    unsigned char _pad00[0x14];
-    CDataBank* TextBank;                                // +0x14
-};
-
-struct SNode {
-    long color; SNode* parent; SNode* left; SNode* right;
-    long first;                                         // +0x10 EQuestCardPrerequisite
-    long second;                                        // +0x14
-};
-SNode* __cdecl Successor(SNode* node);                  // 0x004292C0
-struct CPrerequisiteMap {                               // STLport map<EQuestCardPrerequisite,long> (12 bytes in retail)
-    SNode* header; long count; long compare;
-    FABLE_FORCEINLINE bool empty() const { return count == 0; }
-};
-class CDefPointeeBase { public: virtual void VFunc00(); virtual void Release(); long RefCount; };
-class CQuestCardDef : public CDefPointeeBase { public:
-    unsigned char _pad08[0x54];
-    CPrerequisiteMap Prerequisites;                     // +0x5c
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    FABLE_FORCEINLINE ~CDefPointer() { if (Object) { CDefPointeeBase* p = (CDefPointeeBase*)Object; if (--p->RefCount == 0) p->Release(); } }
-    FABLE_FORCEINLINE T* operator->() const { return Object; }
-};
-class CTCHeroStats : public CTCHeroStatsDonor {
- public:
-};
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> Entry;
-    Entry* first; Entry* last;
-    Entry* LowerBound(const ETCInterfaceType& key);                     // 0x0040F020
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-namespace std {                                                       // STLport 4.6 <bitset>: _Base_bitset<9> words + bitset<274>
-template <unsigned int _Nb> class bitset { public:
-    // the row lays the 9 words (36 bytes) out itself: the stand-in was an empty class
-    bool test(unsigned int __pos) const;                            // 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
-};
-}
-class CThing { public:
-    unsigned char _pad00[0x20]; std::bitset<274> present; unsigned char _pad21[0x23]; CInterfaceMap interfaces;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long kind) {
-        if (present.test(kind)) {
-            ETCInterfaceType key = (ETCInterfaceType)(kind); CInterfaceMap* map = &interfaces; CInterfaceMap::Entry* it = map->LowerBound(key);
-            *out = (T*)((void*)(it == map->last || kind < it->first ? map->last : it)->second);
-            return true;
-        }
-        return false;
-    }
-};
-namespace NInventory {
-class CTCInventoryBase { public:
-    void* __vftable; CThing* ParentThing;
-    CWideString GetPrerequisitesString(CDefPointer<const CQuestCardDef> def);
-};
-CWideString CTCInventoryBase::GetPrerequisitesString(CDefPointer<const CQuestCardDef> def)
+CWideString NInventory::CTCInventoryBase::GetPrerequisitesString(CDefPointer<const CQuestCardDef> pquest_def)
 {
     CWideString result = CWideString::CreateFromCharString("");
-    CDataBank* bank = CMainGameComponent::Get()->TextBank;
-    if (!def->Prerequisites.empty()) {
-        result += bank->GetTextBySymbol("TEXT_GUI_MENU_PREREQUISITES") + L":";
-        for (SNode* node = def->Prerequisites.header->left; node != def->Prerequisites.header; node = Successor(node)) {
-            if (node->first == 0) {
-                result += bank->GetTextBySymbol("TEXT_GUI_MENU_RENOWN") + L":" + GFIntToWideString(node->second);
+    const NGameText::CDataBank& text_bank = CMainGameComponent::Get()->GetTextBank();
+    if (!pquest_def->Prerequisites.empty()) {
+        result += text_bank.GetTextBySymbol("TEXT_GUI_MENU_PREREQUISITES") + L":";
+        for (std::map<EQuestCardPrerequisite, long>::const_iterator it = pquest_def->Prerequisites.begin(); it != pquest_def->Prerequisites.end(); ++it) {
+            if ((*it).first == QUEST_PREREQUISITE_RENOWN) {
+                result += text_bank.GetTextBySymbol("TEXT_GUI_MENU_RENOWN") + L":" + GFIntToWideString((*it).second);
                 CTCHeroStats* stats;
-                if (ParentThing->GetInterface(&stats, 4) && stats) {
-                    long renown = stats->RenownLevel;
-                    result += CWideString(L"(") + GFIntToWideString(renown) + CWideString(L")\n\n");
-                }
+                if (GetParentThing().GetTC(&stats) && stats)
+                    result += CWideString(L"(") + GFIntToWideString(stats->GetRenownLevel()) + CWideString(L")\n\n");
             }
         }
     }
     return result;
 }
-}
+#ifdef _MSC_VER
+#pragma optimize("", on)   // the mode at the end of the file is the mode of the template copies: 0x004B6B30 and 0x004B7D40 are speed code
+#endif

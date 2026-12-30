@@ -1,0 +1,16 @@
+??$_Destroy@PAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@YAXPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@0@Z
+??$_Destroy@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@YAXPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@Z
+??$__copy@PAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@PAV12@H@std@@YIPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+??$__copy_ptrs@PAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@PAV12@@std@@YAPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@PAV12@00ABU__false_type@0@@Z
+??$__destroy@PAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V12@@std@@YAXPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@00@Z
+??$__destroy_aux@PAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@YAXPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@0ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+??A?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAEAAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@1@I@Z
+?begin@?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@V?$allocator@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@@2@@std@@QAEPAV?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@2@XZ
+?begin@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@XZ
+?clear@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEXXZ
+?end@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@XZ
+?erase@?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEPAVCModifierEntry@CTCHeroAttachableAppearanceModifiers@@PAV34@0@Z

@@ -1,5 +1,5 @@
 // CPersistContext::TransferMap<float, EObjectAugmentationType>(map<EObjectAugmentationType, float>& map) -- unnamed binary-only map transfer: CRC check, then the binary map reader (Mode 2) or writer (Mode 3)
-// Leaf: ??$TransferMap@MW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@
+// Leaf: ??$TransferMap@MW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00461660, 53 bytes, `ret 4`; ecx = the context, one pushed map address; no frame.
 // Identity (V = float, K = EObjectAugmentationType): CArmourDef::Transfer +0x3C (map<EObjectAugmentationType,float>).
@@ -9,25 +9,6 @@
 //   parameter list is the established descriptive spelling of the unnamed retail-only transfer family (engine/CPersistContext.h
 //   `TransferMap(map&)`, the sibling of the landed `Transfer(T&)` rows 0x00431020 / 0x00431143): no PDB carries it (descriptive, NOTES).
 // Body: CheckCRC("") (0x00404500, the pooled empty literal 0x0122D70E), then the Mode switch (`dec;dec;je / dec;jne`).
-// Replaces a pad-model `CEngineLightingManager::UpdateShadowScene` stand-in (fake profiler callee for CheckCRC, free helper names).
-#include "fable_compiler.h"
-#pragma optimize("s", on)
-#define FABLE_RETAIL_CPERSISTCONTEXT
-#include "engine/CPersistContext.h"
-
-enum EObjectAugmentationType { };
-template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryIn(CMemoryDataInputStream& is, std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
-template <class V, class K, class C> void FABLE_FASTCALL GFSerialiseMapBinaryOut(CDataOutputStream& os, const std::map<K, V, C, std::allocator<std::pair<const K, V> > >& m);
-
-template <> void CPersistContext::TransferMap<float, EObjectAugmentationType>(std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>, std::allocator<std::pair<const EObjectAugmentationType, float> > >& map)
-{
-    CheckCRC("");
-    switch (Mode) {
-    case MODE_LOAD_BINARY:
-        GFSerialiseMapBinaryIn(*PLoadStream, map);
-        break;
-    case MODE_SAVE_BINARY:
-        GFSerialiseMapBinaryOut(*PSaveStream, map);
-        break;
-    }
-}
+//   Text: engine/CPersistContext.h (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERMAP_BINARY_BODY).
+// The function stands in the unit of CArmourDef's constructor 0x00458573, which is included here (class table, slot 18, Transfer, TransferMap, GFSerialiseMapBinaryOut).
+#include "../src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp"

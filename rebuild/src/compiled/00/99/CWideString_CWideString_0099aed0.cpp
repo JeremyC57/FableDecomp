@@ -5,18 +5,20 @@
 // Inline-budget: __forceinline on the constructor CWideStringData(const wchar_t*) (fable_string.h) -- AllocStringData 0x0099B3C0 and MakeOwnCopyOfData 0x0099B560 expand it, as in Fable.exe. Plain C++ calls it in both, and AllocStringData is expanded in six other functions of this file. The header has the mark on the constructor with a length too; nothing in this file changes without that one.
 // Inline-budget: __forceinline on CWideStringData::Append(wchar_t) (fable_string.h) -- operator+=(wchar_t) 0x0099B9A0 expands it. Plain C++ calls it there; the function has 74 bytes then and is expanded in operator+ 0x0099C120, where Fable.exe calls it.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0099AED0, 15 bytes. No callees.
-// This is the file of lib_wide_string.cpp: 28 rows, the functions in the order of the source lines of FableWin.pdb. The other 27 rows include it.
+// This is the file of lib_wide_string.cpp: 30 rows, the functions in the order of the source lines of FableWin.pdb. The other 29 rows include it.
 //   0x01223DA0 and 0x0122A550, start and end of NullString (line 18)
 //   0x0099AED0 constructor (lines 33-39)           0x0099B510 destructor (43-46)                  0x0099B6B0 constructor from a text (51-55)
 //   0x0099B720 copy constructor (60-64)            0x0099AF00 operator const wchar_t* (68-78)     0x0099AF10 GetAsCharArray (82-92)
 //   0x0099AF20 Contains (102-104)                  0x0099C1E0 Replace (108-130)                   0x0099B7D0 0x0099B800 0x0099B860 operator= (134-158)
 //   0x0099AF70 operator< (180-182)
 //   0x0099B8D0 0x0099B940 0x0099B9A0 operator+= (204-264)    0x0099B220 GetLength (268-277)    0x0099B240 GetByteLength (281-283)
+//   0x0099B070 FindCharPos (287-296)
 //   0x0099B560 MakeOwnCopyOfData (517-529)    0x0099B4D0 UnassignString (556-578, body in fable_string.h)
-//   0x0099B3C0 AllocStringData (598-615)           0x0099BE70 0x0099BF30 0x0099BFF0 0x0099C120 operator+ (819-866)    0x0099B2C0 ToCharString (878-891)
+//   0x0099B3C0 AllocStringData (598-615)    0x0099BDB0 GetSubString (630-636)           0x0099BE70 0x0099BF30 0x0099BFF0 0x0099C120 operator+ (819-866)    0x0099B2C0 ToCharString (878-891)
 //   0x0099CC40 CWideStringData(const wchar_t*, long) (lib_wide_string.hpp 54, body in fable_string.h)
 // /Gr: operator+=(wchar_t) calls std::uninitialized_fill_n 0x005123A0 with its arguments in ecx and edx; the library header names no calling convention for it.
-// CWideString::NullChar 0x0129A8E0 (protected static const wchar_t) is the text of a string without data. It is only declared (fable_string.h) and no row defines it, as CCharString::NullChar 0x0129AAF4: 28 rows include this file, and each object would define it again.
+// CWideString::NullChar 0x0129A8E0 (protected static const wchar_t, 2 bytes of 0 in .rdata) is the text of a string without data. It is defined here, as NullString is.
+//   Order: in FableWin.exe the read-only data of lib_wide_string.obj start with the L"" of NullString (line 18), NullChar follows at +4; VC7.1 writes them so only when NullString stands first.
 // Layout: CWideString is one pointer to a CWideStringData, a basic_string<unsigned short> and the number of its owners at +0xC. NoStrings 0x013BCA20 counts the living strings.
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CWIDESTRING_NULLSTRING
@@ -28,6 +30,7 @@
 #define FABLE_RETAIL_CWIDESTRING_RELATIONAL_PASS32
 #define FABLE_RETAIL_CWIDESTRING_SPRINTF_ORIGINAL
 #define FABLE_RETAIL_CWIDESTRING_SETSTRING_DECL
+#define FABLE_RETAIL_CWIDESTRING_SUBSTRING
 #define FABLE_RETAIL_CWIDESTRING_ASSIGNCHAR
 #define FABLE_RETAIL_CWIDESTRING_ADDCHAR
 #define FABLE_RETAIL_CWIDESTRINGDATA_APPEND_CHAR
@@ -43,6 +46,7 @@
 namespace std { template<> void basic_string<unsigned short>::reserve(size_type count); }   // 0x0099C990, a row of its own
 
 CWideString CWideString::NullString(L"");      // line 18, 0x013BCA24; the compiler writes 0x01223DA0 and 0x0122A550 for it
+const wchar_t CWideString::NullChar = 0;       // 0x0129A8E0
 
 CWideString::CWideString() : PStringData(0)
 {
@@ -175,6 +179,14 @@ long CWideString::GetByteLength() const
     return GetLength() * sizeof(wchar_t);
 }
 
+long CWideString::FindCharPos(wchar_t ch) const
+{
+    const wchar_t* pos = wcschr(GetAsCharArray(), ch);
+    if (pos)
+        return pos - GetAsCharArray();
+    return -1;
+}
+
 FABLE_FORCEINLINE void CWideString::SetString(const wchar_t* string, long length)
 {
     if (PStringData)
@@ -195,6 +207,13 @@ void CWideString::MakeOwnCopyOfData()
 CWideStringData* CWideString::AllocStringData(const wchar_t* str, long no_chars)
 {
     return no_chars == -1 ? new CWideStringData(str) : new CWideStringData(str, no_chars);
+}
+
+CWideString CWideString::GetSubString(unsigned long start, unsigned long end) const
+{
+    CWideString sub_string;
+    sub_string.SetString(GetAsCharArray() + start, end - start);
+    return sub_string;
 }
 
 CWideString FABLE_FASTCALL operator+(const CWideString& string1, const CWideString& string2)

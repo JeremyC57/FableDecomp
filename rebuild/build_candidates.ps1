@@ -32511,7 +32511,8 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CCharString_SetSubstring_0099bdb0.cpp'
         TestSource = '00/99/CCharString_SetSubstring_0099bdb0_test.cpp'
-        PassPattern = 'SETSUBSTRING_OK'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0099bdb0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0098dfd0'
@@ -194166,6 +194167,7 @@ $catalog = @(
         Module = 'CWideString'
         Source = '00/99/CWideString_FindCharPos_0099b070.cpp'
         TestSource = '00/99/CWideString_FindCharPos_0099b070_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0099b070_TEST PASS'
     }
     [pscustomobject]@{

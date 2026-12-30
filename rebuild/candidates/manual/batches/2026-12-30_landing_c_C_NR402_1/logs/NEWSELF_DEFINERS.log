@@ -1,0 +1,24 @@
+orphan check: 18 symbols to census (--symbols)
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ: 19679 class-token rows, 2330 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ: 19679 class-token rows, 2325 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 46895 landed candidate objects
+orphan check: preprocessor cache 84201 hits, 5616 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 46737 hits (4818 of them thin rows read from their unit), 158 compiled ($S/orphan_cache)
+  ??$GFSerialiseMapBinaryOut@MW4EDamageAttribute@@U?$less@W4EDamageAttribute@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferMap@MW4EDamageAttribute@@@CPersistContext@@QAEXAAV?$map@W4EDamageAttribute@@MU?$less@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@$$CBW4EDamageAttribute@@M@std@@@3@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$TransferMap@MW4EObjectAugmentationType@@@CPersistContext@@QAEXAAV?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_base@JV?$allocator@J@std@@@std@@QAE@ABV?$allocator@J@1@@Z: 64 landed objects define or reference it, 64 not cleared
+  ??0?$list@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z: 11 landed objects define or reference it, 11 not cleared
+  ??0CArmourDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??E?$_Rb_tree_iterator@U?$pair@$$CBJJ@std@@U?$_Nonconst_traits@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAU01@XZ: 8 landed objects define or reference it, 8 not cleared
+  ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ: 2 landed objects define or reference it, 2 not cleared
+  ?FindIndexByPathname@CBankFile@@QBEKABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FindIndicesByFilename@CBankFile@@QBE?AV?$CArray@K@@ABVCCharString@@J_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetNormalisedTimeLeftOnFines@CTCVillage@@QAEMXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@PAVCTCQuestCard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPrerequisitesString@CTCInventoryBase@NInventory@@IAE?AVCWideString@@V?$CDefPointer@$$CBVCQuestCardDef@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubString@CWideString@@QBE?AV1@KK@Z: 13 landed objects define or reference it, 13 not cleared
+  ?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXW4EHeroAttachableAppearanceModifierType@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ResetMannequin@CTCInventoryClothing@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?WorldUpdate@CGameScriptInterface@@QAEX_N@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,9 @@
+00579a1c no-home debt copy changed: ??0?$_STLP_alloc_proxy@PAU?$_List_node@J@std@@U12@V?$allocator@U?$_List_node@J@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@J@std@@@1@PAU?$_List_node@J@1@@Z
+00579a1c no-home debt copy changed: ?allocate@?$allocator@U?$_List_node@J@std@@@std@@QAEPAU?$_List_node@J@2@IPBX@Z
+00579a1c no-home debt copy changed: ?begin@?$list@JV?$allocator@J@std@@@std@@QAE?AU?$_List_iterator@JU?$_Nonconst_traits@J@std@@@2@XZ
+00579a1c no-home debt copy changed: ?begin@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ
+00579a1c no-home debt copy changed: ?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+00579a1c no-home debt copy changed: ?end@?$list@JV?$allocator@J@std@@@std@@QBE?AU?$_List_iterator@JU?$_Const_traits@J@std@@@2@XZ
+0065a28f no-home debt copy changed: ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+0065a686 no-home debt copy changed: ??1?$CDefPointer@$$CBVCOpinionDeedEffectsDef@@@@QAE@XZ
+009ccef0 no-home debt copy changed: ??$fill_n@PAKIK@std@@YAPAKPAKIABK@Z

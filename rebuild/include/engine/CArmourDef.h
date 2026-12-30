@@ -73,4 +73,21 @@ public:
 };
 FABLE_STATIC_ASSERT_AT(9, offsetof(CArmourDef,DamageTypeResponse)==0x48);
 FABLE_STATIC_ASSERT_AT(10, sizeof(CArmourDef)==0x6c);
+#ifdef FABLE_RETAIL_CARMOURDEF_TRANSFER_BODY
+// Opt-in (row 0x00458573 and the rows of its unit): the body of Transfer 0x004615FB. Retail has it in the class (FableWin.pdb: tc_hit_locations_def.hpp,
+// lines 129 to 140), so the unit that writes the class table writes it. Needs FABLE_RETAIL_CARMOURDEF_DTOR_DECL (the three maps with their types),
+// FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES (the declaration) and FABLE_RETAIL_CPERSISTCONTEXT. No layout change.
+#include "engine/CPersistContext.h"
+inline void CArmourDef::Transfer(CPersistContext& context)
+{
+    context.TransferMap(AugmentationResponse);
+    context.TransferMap(DamageTypeResponse);
+    context.TransferMap(ArmourThresholds);
+    context.Transfer(AllHitsKnockdown);
+    context.Transfer(AllHitsNegated);
+    context.Transfer(AllHitsCauseRecoil);
+    context.Transfer(DamageMaterial);
+    context.Transfer(BlockMaterial);
+}
+#endif
 #endif
