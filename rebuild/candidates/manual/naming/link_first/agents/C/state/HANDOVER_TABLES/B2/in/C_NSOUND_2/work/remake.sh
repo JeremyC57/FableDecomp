@@ -1,4 +1,0 @@
-# remake.sh: n2/st from the prepared texts (st.orig), the headers (hdr) and the hand work (edit1.py ..); then src again. C_NTEXT_10 and C_NHEAD_3 stand in the base
-S=SCRATCH; L=$S/lanes/CD2; cd $L/n2; rm -rf $L/n2/st; cp -r st.orig st; cp -r hdr/. st/rebuild/include/; for e in edit1 edit2 edit3 edit4 edit5 edit6 edit7 edit8; do python3 $e.py || exit 1; done; cp -r st/rebuild/include/. hdr/; rm -rf $L/n2/src
-mkdir -p keep/now; cp names6.py fill.sh fin.sh run7.sh expect.py objmut.py keep/now/; cd $L; bash d4/mklane.sh n2 C_NSOUND_2 "the decoder thread and the wide string of the sound library stand on shared classes" nsound2 2>&1 | grep ^rows; cp n2/keep/now/* n2/; bash tools/refresh.sh n2 > n2/refresh.log 2>&1
-cp $L/n2/keep/build1.sh $L/n2/build1.sh; cd $L/n2; python3 gent.py; python3 gent8.py; cp tests_only/00c47f10.landed tests/00c47f10.cpp; cp tests_only/00c259c0.new tests/00c259c0.cpp; bash $L/tools/ovsrc.sh $L/n2   # the tests, the kit's sources over the links

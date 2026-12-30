@@ -1,0 +1,87 @@
+00c0b4c0	own	none	?WrapAngle@@YGMM@Z
+00c0b510	own	none	?SetImmediate@CRampedParam@@QAEXM@Z
+00c16050	own	none	??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+00c167e0	DESCRIPTIVE	none	?GetBuffer@PKCWideString@@QAEPAGXZ
+00c16800	DESCRIPTIVE	none	?GetText@PKCWideString@@QBEPBGXZ
+00c16820	DESCRIPTIVE	none	?Assign@PKCWideString@@QAEXPBG@Z
+00c16890	DESCRIPTIVE	none	??BPKCWideString@@QBEPBGXZ
+00c168a0	DESCRIPTIVE	none	??BPKCWideString@@QAEPAGXZ
+00c168b0	DESCRIPTIVE	none	??0PKCWideString@@QAE@PBG@Z
+00c16900	DESCRIPTIVE	none	??0PKCWideString@@QAE@ABV0@@Z
+00c16950	DESCRIPTIVE	none	??4PKCWideString@@QAEAAV0@ABV0@@Z
+00c169d0	DESCRIPTIVE	none	?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z
+00c16b10	DESCRIPTIVE	none	??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z
+00c25c20	own	none	??1CTimerHost@@QAE@XZ
+00c25f00	own	none	?GetOutput@CFader@@QBEMXZ
+00c2d260	DESCRIPTIVE	none	?UseInstance@CInstanceManager@@QAEXIPBUSThemeRequest@@@Z
+00c2d2f0	DESCRIPTIVE	none	??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z
+00c2d420	own	none	?GetCurrentInfo@CInstanceManager@@QAEHPAJ00@Z
+00c2d490	own	none	?Update@CInstanceManager@@QAEXXZ
+00c2d520	own	none	?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+00c2d5e0	own	none	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+00c354a0	DESCRIPTIVE	none	??1PKCThreadManager@@QAE@XZ
+00c38510	DESCRIPTIVE	none	?GetGain@CSoundAtmosChannel@@QBEMXZ
+00c38830	DESCRIPTIVE	none	?IsFinished@CInstance@@QBE_NXZ
+00c38840	DESCRIPTIVE	none	?IsIdle@CInstance@@QBE_NXZ
+00c38870	DESCRIPTIVE	none	?GetLoopCount@CInstance@@QBEJXZ
+00c38880	DESCRIPTIVE	none	?GetPosition@CInstance@@QBEJXZ
+00c38890	DESCRIPTIVE	none	?GetLength@CInstance@@QBEJXZ
+00c38a20	DESCRIPTIVE	none	?Start@CInstance@@QAEXXZ
+00c38a40	own	none	?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z
+00c38ac0	own	none	?Current@CInstance@@QAEPAVCCodaFrame@@XZ
+00c38cd0	DESCRIPTIVE	none	?Setup@CInstance@@QAEXPAVPKCFileManager@@PBGJMJABUPKCBufferedReaderParams@@MM@Z
+00c38d60	own	none	?Update@CInstance@@QAEXKKK@Z
+00c39130	own	none	??0CInstance@@QAE@XZ
+00c3a8f0	DESCRIPTIVE	none	?IsSettledAtZero@CInterpolatedFloat@@QBE_NXZ
+00c44a90	own	none	?GetVolume@CAmbientEmitter@@QBEMXZ
+00c46f40	DESCRIPTIVE	none	?GetVolume@CAmbientSource@@QAEMXZ
+00c47ea0	own	none	??1SOpenArgs@@QAE@XZ
+00c47eb0	DESCRIPTIVE	none	?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+00c47ec0	DESCRIPTIVE	none	?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+00c47ed0	DESCRIPTIVE	none	?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+00c47ee0	DESCRIPTIVE	none	?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+00c47ef0	DESCRIPTIVE	none	?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+00c47f00	DESCRIPTIVE	none	?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z
+00c47f10	DESCRIPTIVE	none	?Run@CASyncDecoderWorker@@UAEXXZ
+00c48220	DESCRIPTIVE	none	??1CASyncDecoderWorker@@QAE@XZ
+00c48290	own	none	??1CASyncDecoder@@QAE@XZ
+00c48300	DESCRIPTIVE	none	?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z
+00c483a0	DESCRIPTIVE	none	?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+00c48430	DESCRIPTIVE	none	?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z
+00c484b0	DESCRIPTIVE	none	?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z
+00c48560	DESCRIPTIVE	none	?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z
+00c485e0	DESCRIPTIVE	none	??0CASyncDecoderWorker@@QAE@XZ
+00c48640	own	none	??0CASyncDecoder@@QAE@XZ
+00c48740	own	none	??1SDecoderMessage@@QAE@XZ
+00c48770	DESCRIPTIVE	none	??0SOpenArgs@@QAE@ABU0@@Z
+00c48800	DESCRIPTIVE	none	??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z
+00c48860	DESCRIPTIVE	none	?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+00c48960	DESCRIPTIVE	none	?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z
+00c48d90	DESCRIPTIVE	none	??0SOpenArgs@@QAE@XZ
+00c48db0	own	none	??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+00c48de0	DESCRIPTIVE	none	?GetCount@?$PKCStaticQueue@USDecoderMessage@@@@UAEKXZ
+00c48df0	DESCRIPTIVE	none	?IsFull@?$PKCStaticQueue@USDecoderMessage@@@@UAEJXZ
+00c48e00	own	none	?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+00c48f20	DESCRIPTIVE	none	?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ
+00c48f30	own	none	??0SDecoderMessage@@QAE@XZ
+00c48f80	own	none	??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+00c49100	DESCRIPTIVE	none	??4SDecoderMessage@@QAEAAU0@ABU0@@Z
+00c4b270	own	none	??1PKCBufferedReader@@QAE@XZ
+00c4b300	own	none	??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+00c4bb00	DESCRIPTIVE	none	??1?$PKCStaticQueue@K@@QAE@XZ
+00c4be80	DESCRIPTIVE	none	??0?$PKCStaticQueue@K@@QAE@J@Z
+012b8034	DESCRIPTIVE	none	??_7CASyncDecoderWorker@@6B@
+012b8364	DESCRIPTIVE	none	??_7?$PKCStaticQueue@K@@6B@
+word	PKCMailbox	Ego_r:0	FableWin:0	Ego_d:0
+word	PKCStaticQueue	Ego_r:0	FableWin:0	Ego_d:0
+word	PKCAutoDeleteArray	Ego_r:0	FableWin:0	Ego_d:0
+word	PKCWideString	Ego_r:0	FableWin:0	Ego_d:0
+word	PKCBufferedReader	Ego_r:0	FableWin:0	Ego_d:0
+word	CASyncDecoder	Ego_r:0	FableWin:0	Ego_d:0
+word	CInstanceManager	Ego_r:0	FableWin:0	Ego_d:0
+word	CSoundAtmos	Ego_r:131	FableWin:239	Ego_d:36
+word	CAmbientSource	Ego_r:0	FableWin:0	Ego_d:0
+word	PKCThreadManager	Ego_r:0	FableWin:0	Ego_d:0
+word	CMusicSystem	Ego_r:8	FableWin:8	Ego_d:8
+word	CMusicPlayOptions	Ego_r:7	FableWin:7	Ego_d:7
+word	GetEngineStatus	Ego_r:1	FableWin:1	Ego_d:1

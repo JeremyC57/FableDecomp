@@ -1,3 +1,0 @@
-00c169d0	NODUPLICATES	ANY	member of the class template PKCAutoDeleteArray: its trace text names libpk\PKCAutoDeleteArray.h line 57; the unsigned long instance is 0x00C31810; libpk has no PDB
-00c16b10	NODUPLICATES	ANY	member of the class template PKCAutoDeleteArray: its trace text names libpk\PKCAutoDeleteArray.h line 77; the unsigned long instance is 0x00C2EBC0; libpk has no PDB
-00c48860	NODUPLICATES	ANY	member of the class template PKCMailbox: its trace text names libpk\PKCMailbox.h line 63; another instance is 0x00C49FF0; libpk has no PDB

@@ -5,10 +5,10 @@ address	module	name	manifest_name_now	manifest_module_now
 00c16890	PKCWideString	operator const unsigned short*	TailJmp_GetNextRegionOnRouteTo_00c16890	_global
 00c168a0	PKCWideString	operator unsigned short*	TailJmp_GetNextRegionOnRouteTo_00c168a0	_global
 00c168b0	PKCWideString	PKCWideString	CIntelligentPointer_00c168b0	_unattributed
-00c16900	PKCWideString	PKCWideString	CIntelligentPointer_00c16900	_unattributed
 00c16950	PKCWideString	operator=	operator=	CIntelligentPointer<CThingCreatureBase>
 00c169d0	PKCAutoDeleteArray<unsigned short>	Resize	CDefStringWide_ReserveCapacity	_global
 00c16b10	PKCAutoDeleteArray<unsigned short>	operator[]	CDefString_GetBuffer	_global
+00c259c0	PKCThreadManager	`scalar deleting destructor'	ScalarDeletingDtor_00c259c0	_global
 00c25b10	CTimerHost	CTimerHost	CTimerHost	CTimerHost
 00c2d260	CInstanceManager	UseInstance	UseInstance	CInstanceManager
 00c2d2f0	CInstanceManager	CInstanceManager	CInstanceManager	CInstanceManager

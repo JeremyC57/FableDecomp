@@ -1,6 +1,0 @@
-address	from	to	rule
-00c48770	NODUPLICATES	ANY	compiler-generated copy constructor of SOpenArgs: Fable.exe calls it once, at 0x00C48ED2 in Pop 0x00C48E00, and expands the same copy in Run 0x00C47F10 (only the copy constructor 0x00C16900 of the name is called there, at 0x00C480E8); it stands among functions made on demand, between the destructor 0x00C48740 of the message and the mailbox template 0x00C48800; libpk has no PDB
-00c48d90	NODUPLICATES	ANY	compiler-generated default constructor of SOpenArgs: nothing in Fable.exe calls or refers to it; the five request functions 0x00C48300, 0x00C483A0, 0x00C48430, 0x00C484B0 and 0x00C48560 and the constructor 0x00C48F30 of the message have it expanded (their calls of 0x00C167B0); libpk has no PDB
-00c169d0	NODUPLICATES	ANY	member of the class template PKCAutoDeleteArray: its trace text names libpk\PKCAutoDeleteArray.h line 57; the unsigned long instance is 0x00C31810; libpk has no PDB
-00c16b10	NODUPLICATES	ANY	member of the class template PKCAutoDeleteArray: its trace text names libpk\PKCAutoDeleteArray.h line 77; the unsigned long instance is 0x00C2EBC0; libpk has no PDB
-00c48860	NODUPLICATES	ANY	member of the class template PKCMailbox: its trace text names libpk\PKCMailbox.h line 63; another instance is 0x00C49FF0; libpk has no PDB

@@ -1,0 +1,363 @@
+EQUAL 00c0b4c0 own  63 bytes 4 relocations ?WrapAngle@@YGMM@Z
+EQUAL 00c0b510 own  91 bytes 4 relocations ?SetImmediate@CRampedParam@@QAEXM@Z
+EQUAL 00c11d00 own  507 bytes 17 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 00c15b90 own  106 bytes 9 relocations ?UpdateGain@CSoundPlayer@@QAEXXZ
+EQUAL 00c15cd0 own  114 bytes 9 relocations ?Stop@CSoundPlayer@@UAEXI@Z
+EQUAL 00c16050 own  212 bytes 8 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 00c16130 own  97 bytes 8 relocations ??1CSoundPlayer@@UAE@XZ
+EQUAL 00c161a0 own  212 bytes 13 relocations ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+EQUAL 00c16280 own  30 bytes 2 relocations ??_GCInstanceManager@@QAEPAXI@Z
+EQUAL 00c162a0 own  8 bytes 1 relocations ??1SThemeRequest@@QAE@XZ
+EQUAL 00c162c0 thin 30 bytes 2 relocations ??_GCSoundPlayer@@UAEPAXI@Z
+EQUAL 00c167e0 own  18 bytes 1 relocations ?GetBuffer@PKCWideString@@QAEPAGXZ
+EQUAL 00c16800 own  18 bytes 1 relocations ?GetText@PKCWideString@@QBEPBGXZ
+EQUAL 00c16820 own  108 bytes 4 relocations ?Assign@PKCWideString@@QAEXPBG@Z
+EQUAL 00c16890 own  5 bytes 1 relocations ??BPKCWideString@@QBEPBGXZ
+EQUAL 00c168a0 own  5 bytes 1 relocations ??BPKCWideString@@QAEPAGXZ
+EQUAL 00c168b0 own  70 bytes 5 relocations ??0PKCWideString@@QAE@PBG@Z
+EQUAL 00c16900 own  77 bytes 6 relocations ??0PKCWideString@@QAE@ABV0@@Z
+EQUAL 00c16950 own  26 bytes 2 relocations ??4PKCWideString@@QAEAAV0@ABV0@@Z
+EQUAL 00c169d0 own  316 bytes 23 relocations ?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z
+EQUAL 00c16b10 own  241 bytes 25 relocations ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z
+EQUAL 00c259c0 own  30 bytes 2 relocations ??_GPKCThreadManager@@QAEPAXI@Z
+EQUAL 00c25b10 own  268 bytes 22 relocations ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z
+EQUAL 00c25c20 own  42 bytes 3 relocations ??1CTimerHost@@QAE@XZ
+EQUAL 00c25ea0 own  90 bytes 5 relocations ?FadeOut@CFader@@QAEXXZ
+EQUAL 00c25f00 own  56 bytes 4 relocations ?GetOutput@CFader@@QBEMXZ
+EQUAL 00c2d1a0 own  49 bytes 1 relocations ??0SThemeRequest@@QAE@XZ
+EQUAL 00c2d1e0 own  39 bytes 1 relocations ?SetScale@CInstanceManager@@QAEXM@Z
+EQUAL 00c2d260 own  66 bytes 2 relocations ?UseInstance@CInstanceManager@@QAEXIPBUSThemeRequest@@@Z
+EQUAL 00c2d2f0 own  192 bytes 9 relocations ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z
+EQUAL 00c2d3b0 own  105 bytes 8 relocations ??1CInstanceManager@@QAE@XZ
+EQUAL 00c2d420 own  102 bytes 4 relocations ?GetCurrentInfo@CInstanceManager@@QAEHPAJ00@Z
+EQUAL 00c2d490 own  130 bytes 5 relocations ?Update@CInstanceManager@@QAEXXZ
+EQUAL 00c2d520 own  181 bytes 9 relocations ?FindQuietestInstance@CInstanceManager@@QAEPAVCInstance@@XZ
+EQUAL 00c2d5e0 own  365 bytes 26 relocations ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+EQUAL 00c354a0 own  105 bytes 8 relocations ??1PKCThreadManager@@QAE@XZ
+EQUAL 00c35510 own  197 bytes 20 relocations ?PKCThreadProc@@YGKPAX@Z
+EQUAL 00c355e0 own  269 bytes 23 relocations ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z
+EQUAL 00c38510 own  50 bytes 4 relocations ?GetGain@CSoundAtmosChannel@@QBEMXZ
+EQUAL 00c38830 own  15 bytes 0 relocations ?IsFinished@CInstance@@QBE_NXZ
+EQUAL 00c38840 own  14 bytes 0 relocations ?IsIdle@CInstance@@QBE_NXZ
+EQUAL 00c38870 own  7 bytes 0 relocations ?GetLoopCount@CInstance@@QBEJXZ
+EQUAL 00c38880 own  7 bytes 0 relocations ?GetPosition@CInstance@@QBEJXZ
+EQUAL 00c38890 own  7 bytes 0 relocations ?GetLength@CInstance@@QBEJXZ
+EQUAL 00c38a20 own  30 bytes 1 relocations ?Start@CInstance@@QAEXXZ
+EQUAL 00c38a40 own  126 bytes 2 relocations ?Query@CInstance@@QAE_NPA_NPAUSStreamFormat@@@Z
+EQUAL 00c38ac0 own  48 bytes 1 relocations ?Current@CInstance@@QAEPAVCCodaFrame@@XZ
+EQUAL 00c38af0 own  18 bytes 1 relocations ?Stop@CInstance@@QAEXXZ
+EQUAL 00c38b10 own  15 bytes 1 relocations ?Final@CInstance@@QAEXXZ
+EQUAL 00c38b20 own  423 bytes 19 relocations ??1CInstance@@QAE@XZ
+EQUAL 00c38cd0 own  135 bytes 4 relocations ?Setup@CInstance@@QAEXPAVPKCFileManager@@PBGJMJABUPKCBufferedReaderParams@@MM@Z
+EQUAL 00c38d60 own  972 bytes 63 relocations ?Update@CInstance@@QAEXKKK@Z
+EQUAL 00c39130 own  265 bytes 16 relocations ??0CInstance@@QAE@XZ
+EQUAL 00c3a700 thin 23 bytes 2 relocations ??0CInstanceFinalChannel@@QAE@XZ
+EQUAL 00c3a720 thin 23 bytes 2 relocations ??0CInstanceFormatChannel@@QAE@XZ
+EQUAL 00c3a740 thin 23 bytes 2 relocations ??0CInstanceFrameChannel@@QAE@XZ
+EQUAL 00c3a760 thin 23 bytes 2 relocations ??0CInstanceStartChannel@@QAE@XZ
+EQUAL 00c3a780 thin 23 bytes 2 relocations ??0CInstanceStopChannel@@QAE@XZ
+EQUAL 00c3a7a0 own  1 bytes 0 relocations ??1CInterpolatedFloat@@QAE@XZ
+EQUAL 00c3a7d0 own  273 bytes 13 relocations ?ApplyGainToFrame@CInterpolatedFloat@@QAEXAAVCCodaFrame@@K@Z
+EQUAL 00c3a8f0 own  90 bytes 5 relocations ?IsSettledAtZero@CInterpolatedFloat@@QBE_NXZ
+EQUAL 00c44a90 own  21 bytes 1 relocations ?GetVolume@CAmbientEmitter@@QBEMXZ
+EQUAL 00c45940 own  56 bytes 4 relocations ?GetLevel@CAmbientCube@@QBEMXZ
+EQUAL 00c46f40 own  18 bytes 1 relocations ?GetVolume@CAmbientSource@@QAEMXZ
+EQUAL 00c47ea0 own  8 bytes 1 relocations ??1SOpenArgs@@QAE@XZ
+EQUAL 00c47eb0 own  4 bytes 0 relocations ?OpenArgs@SDecoderMessage@@QAEAAUSOpenArgs@@XZ
+EQUAL 00c47ec0 own  4 bytes 0 relocations ?CloseReply@SDecoderMessage@@QAEAAPAUCDecoderCloseReplyMailbox@@XZ
+EQUAL 00c47ed0 own  4 bytes 0 relocations ?SeekArgs@SDecoderMessage@@QAEAAUSSeekArgs@@XZ
+EQUAL 00c47ee0 own  4 bytes 0 relocations ?ReadArgs@SDecoderMessage@@QAEAAUSReadArgs@@XZ
+EQUAL 00c47ef0 own  4 bytes 0 relocations ?ExitReply@SDecoderMessage@@QAEAAPAUCDecoderExitReplyMailbox@@XZ
+EQUAL 00c47f00 own  8 bytes 1 relocations ?PostRequest@CASyncDecoder@@QAEXPAUSDecoderMessage@@@Z
+EQUAL 00c47f10 own  784 bytes 45 relocations ?Run@CASyncDecoderWorker@@UAEXXZ
+EQUAL 00c48220 own  111 bytes 8 relocations ??1CASyncDecoderWorker@@QAE@XZ
+EQUAL 00c48290 own  100 bytes 7 relocations ??1CASyncDecoder@@QAE@XZ
+EQUAL 00c48300 own  147 bytes 8 relocations ?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z
+EQUAL 00c483a0 own  133 bytes 8 relocations ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+EQUAL 00c48430 own  126 bytes 8 relocations ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z
+EQUAL 00c484b0 own  171 bytes 9 relocations ?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams
+EQUAL 00c48560 own  126 bytes 8 relocations ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z
+EQUAL 00c485e0 own  86 bytes 7 relocations ??0CASyncDecoderWorker@@QAE@XZ
+EQUAL 00c48640 own  254 bytes 22 relocations ??0CASyncDecoder@@QAE@XZ
+EQUAL 00c48740 own  8 bytes 1 relocations ??1SDecoderMessage@@QAE@XZ
+EQUAL 00c48770 own  59 bytes 1 relocations ??0SOpenArgs@@QAE@ABU0@@Z
+EQUAL 00c48800 own  84 bytes 6 relocations ??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z
+EQUAL 00c48860 own  254 bytes 22 relocations ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+EQUAL 00c48960 own  155 bytes 9 relocations ?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z
+EQUAL 00c48d90 own  26 bytes 1 relocations ??0SOpenArgs@@QAE@XZ
+EQUAL 00c48db0 own  45 bytes 4 relocations ??1?$PKCStaticQueue@USDecoderMessage@@@@QAE@XZ
+EQUAL 00c48de0 own  4 bytes 0 relocations ?GetCount@?$PKCStaticQueue@USDecoderMessage@@@@UAEKXZ
+EQUAL 00c48df0 own  10 bytes 0 relocations ?IsFull@?$PKCStaticQueue@USDecoderMessage@@@@UAEJXZ
+EQUAL 00c48e00 own  288 bytes 21 relocations ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+EQUAL 00c48f20 own  12 bytes 0 relocations ?OldestIndex@?$PKCStaticQueue@USDecoderMessage@@@@QAEHXZ
+EQUAL 00c48f30 own  28 bytes 1 relocations ??0SDecoderMessage@@QAE@XZ
+EQUAL 00c48f80 own  139 bytes 9 relocations ??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+EQUAL 00c49100 own  117 bytes 1 relocations ??4SDecoderMessage@@QAEAAU0@ABU0@@Z
+EQUAL 00c4b270 own  137 bytes 11 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 00c4b300 own  830 bytes 75 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 00c4bb00 own  17 bytes 2 relocations ??1?$PKCStaticQueue@K@@QAE@XZ
+EQUAL 00c4be80 own  45 bytes 2 relocations ??0?$PKCStaticQueue@K@@QAE@J@Z
+EQUAL 00c62780 own  15 bytes 0 relocations ?GetPosition@CPKDecompressedStream@@QAEJXZ
+EQUAL 00c628a0 own  19 bytes 0 relocations ?GetLength@CPKDecompressedStream@@QAEJXZ
+EQUAL 00c628c0 own  14 bytes 0 relocations ?GetUserData@CPKDecompressedStream@@QAEJXZ
+EQUAL 00c628d0 own  19 bytes 0 relocations ?GetRate@CPKDecompressedStream@@QAEJXZ
+EQUAL 00c628f0 own  19 bytes 0 relocations ?GetChannels@CPKDecompressedStream@@QAEJXZ
+EQUAL 0121162e thin 69 bytes 6 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211639 thin 58 bytes 5 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211647 thin 44 bytes 4 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211652 thin 33 bytes 3 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 0121165d thin 22 bytes 2 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211668 thin 11 bytes 1 relocations ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z
+EQUAL 01211bf4 thin 8 bytes 1 relocations ?UpdateGain@CSoundPlayer@@QAEXXZ
+EQUAL 01211c2a thin 8 bytes 1 relocations ?Stop@CSoundPlayer@@UAEXI@Z
+EQUAL 01211c72 thin 19 bytes 2 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 01211c7a thin 11 bytes 1 relocations ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z
+EQUAL 01211c8f thin 8 bytes 1 relocations ??1CSoundPlayer@@UAE@XZ
+EQUAL 01211ca1 thin 16 bytes 2 relocations ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+EQUAL 01211ca9 thin 8 bytes 1 relocations ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+EQUAL 01211d00 thin 8 bytes 1 relocations ?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z
+EQUAL 01211d20 thin 8 bytes 1 relocations ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z
+EQUAL 01211d40 thin 8 bytes 1 relocations ??0PKCWideString@@QAE@PBG@Z
+EQUAL 01211d52 thin 8 bytes 1 relocations ??0PKCWideString@@QAE@ABV0@@Z
+EQUAL 01213262 thin 19 bytes 2 relocations ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z
+EQUAL 0121326d thin 8 bytes 1 relocations ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z
+EQUAL 01213ac0 thin 39 bytes 3 relocations ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z
+EQUAL 01213ad9 thin 14 bytes 1 relocations ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z
+EQUAL 01213af1 thin 39 bytes 3 relocations ??1CInstanceManager@@QAE@XZ
+EQUAL 01213b0a thin 14 bytes 1 relocations ??1CInstanceManager@@QAE@XZ
+EQUAL 01213b22 thin 8 bytes 1 relocations ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+EQUAL 012143c0 thin 11 bytes 1 relocations ??1PKCThreadManager@@QAE@XZ
+EQUAL 012143d5 thin 8 bytes 1 relocations ?PKCThreadProc@@YGKPAX@Z
+EQUAL 012143e7 thin 19 bytes 2 relocations ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z
+EQUAL 012143f2 thin 8 bytes 1 relocations ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z
+EQUAL 01214a4a thin 86 bytes 7 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a52 thin 78 bytes 6 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a5d thin 67 bytes 5 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a68 thin 56 bytes 4 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a76 thin 42 bytes 3 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a84 thin 28 bytes 2 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214a92 thin 14 bytes 1 relocations ??1CInstance@@QAE@XZ
+EQUAL 01214aaa thin 27 bytes 3 relocations ?Update@CInstance@@QAEXKKK@Z
+EQUAL 01214ab5 thin 16 bytes 2 relocations ?Update@CInstance@@QAEXKKK@Z
+EQUAL 01214abd thin 8 bytes 1 relocations ?Update@CInstance@@QAEXKKK@Z
+EQUAL 01214acf thin 72 bytes 6 relocations ??0CInstance@@QAE@XZ
+EQUAL 01214ad7 thin 64 bytes 5 relocations ??0CInstance@@QAE@XZ
+EQUAL 01214ae2 thin 53 bytes 4 relocations ??0CInstance@@QAE@XZ
+EQUAL 01214aed thin 42 bytes 3 relocations ??0CInstance@@QAE@XZ
+EQUAL 01214afb thin 28 bytes 2 relocations ??0CInstance@@QAE@XZ
+EQUAL 01214b09 thin 14 bytes 1 relocations ??0CInstance@@QAE@XZ
+EQUAL 012157f0 thin 8 bytes 1 relocations ??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z
+EQUAL 01215810 thin 41 bytes 3 relocations ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+EQUAL 01215818 thin 33 bytes 2 relocations ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+EQUAL 01215820 thin 25 bytes 1 relocations ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ
+EQUAL 01215850 thin 8 bytes 1 relocations ?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z
+EQUAL 01215910 thin 41 bytes 4 relocations ?Run@CASyncDecoderWorker@@UAEXXZ
+EQUAL 01215918 thin 33 bytes 3 relocations ?Run@CASyncDecoderWorker@@UAEXXZ
+EQUAL 01215920 thin 25 bytes 2 relocations ?Run@CASyncDecoderWorker@@UAEXXZ
+EQUAL 0121592b thin 14 bytes 1 relocations ?Run@CASyncDecoderWorker@@UAEXXZ
+EQUAL 01215943 thin 19 bytes 2 relocations ??1CASyncDecoderWorker@@QAE@XZ
+EQUAL 0121594e thin 8 bytes 1 relocations ??1CASyncDecoderWorker@@QAE@XZ
+EQUAL 01215960 thin 8 bytes 1 relocations ??1CASyncDecoder@@QAE@XZ
+EQUAL 01215972 thin 8 bytes 1 relocations ?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z
+EQUAL 01215984 thin 8 bytes 1 relocations ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z
+EQUAL 01215996 thin 8 bytes 1 relocations ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z
+EQUAL 012159a8 thin 8 bytes 1 relocations ?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams
+EQUAL 012159ba thin 8 bytes 1 relocations ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z
+EQUAL 012159cc thin 11 bytes 1 relocations ??0CASyncDecoderWorker@@QAE@XZ
+EQUAL 012159e1 thin 27 bytes 3 relocations ??0CASyncDecoder@@QAE@XZ
+EQUAL 012159e9 thin 19 bytes 2 relocations ??0CASyncDecoder@@QAE@XZ
+EQUAL 012159f4 thin 8 bytes 1 relocations ??0CASyncDecoder@@QAE@XZ
+EQUAL 01215a10 thin 8 bytes 1 relocations ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ
+EQUAL 01215a30 thin 11 bytes 1 relocations ??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z
+EQUAL 01215db0 thin 30 bytes 3 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dbb thin 19 bytes 2 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dc6 thin 8 bytes 1 relocations ??1PKCBufferedReader@@QAE@XZ
+EQUAL 01215dd8 thin 54 bytes 6 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 01215de3 thin 43 bytes 5 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 01215dee thin 32 bytes 4 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 01215df6 thin 24 bytes 3 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 01215dfe thin 16 bytes 2 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EQUAL 01215e06 thin 8 bytes 1 relocations ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z
+EXE C_NSOUND_2 rows 180 equal to Fable.exe 180 other bytes 0 other target 0
+00c0b4c0	EQUAL	63 bytes in 1 sections, all targets proven
+00c0b510	EQUAL	91 bytes in 1 sections, all targets proven
+00c11d00	EQUAL	666 bytes in 4 sections, all targets proven
+00c15b90	EQUAL	160 bytes in 3 sections, all targets proven
+00c15cd0	EQUAL	172 bytes in 4 sections, all targets proven
+00c16050	EQUAL	285 bytes in 3 sections, all targets proven
+00c16130	EQUAL	151 bytes in 3 sections, all targets proven
+00c161a0	EQUAL	286 bytes in 4 sections, all targets proven
+00c16280	EQUAL	30 bytes in 1 sections, all targets proven
+00c162a0	EQUAL	8 bytes in 1 sections, all targets proven
+00c162c0	EQUAL	30 bytes in 1 sections, all targets proven
+00c167e0	EQUAL	18 bytes in 1 sections, all targets proven
+00c16800	EQUAL	18 bytes in 1 sections, all targets proven
+00c16820	EQUAL	108 bytes in 1 sections, all targets proven
+00c16890	EQUAL	5 bytes in 1 sections, all targets proven
+00c168a0	EQUAL	5 bytes in 1 sections, all targets proven
+00c168b0	EQUAL	124 bytes in 3 sections, all targets proven
+00c16900	EQUAL	131 bytes in 3 sections, all targets proven
+00c16950	EQUAL	26 bytes in 1 sections, all targets proven
+00c169d0	EQUAL	440 bytes in 8 sections, all targets proven
+00c16b10	EQUAL	388 bytes in 10 sections, all targets proven
+00c259c0	EQUAL	30 bytes in 1 sections, all targets proven
+00c25b10	EQUAL	377 bytes in 8 sections, all targets proven
+00c25c20	EQUAL	42 bytes in 1 sections, all targets proven
+00c25ea0	EQUAL	90 bytes in 1 sections, all targets proven
+00c25f00	EQUAL	56 bytes in 1 sections, all targets proven
+00c2d1a0	EQUAL	49 bytes in 1 sections, all targets proven
+00c2d1e0	EQUAL	39 bytes in 1 sections, all targets proven
+00c2d260	EQUAL	66 bytes in 1 sections, all targets proven
+00c2d2f0	EQUAL	285 bytes in 3 sections, all targets proven
+00c2d3b0	EQUAL	198 bytes in 3 sections, all targets proven
+00c2d420	EQUAL	102 bytes in 1 sections, all targets proven
+00c2d490	EQUAL	130 bytes in 1 sections, all targets proven
+00c2d520	EQUAL	181 bytes in 1 sections, all targets proven
+00c2d5e0	EQUAL	462 bytes in 8 sections, all targets proven
+00c354a0	EQUAL	162 bytes in 3 sections, all targets proven
+00c35510	EQUAL	303 bytes in 8 sections, all targets proven
+00c355e0	EQUAL	399 bytes in 8 sections, all targets proven
+00c38510	EQUAL	50 bytes in 1 sections, all targets proven
+00c38830	EQUAL	15 bytes in 1 sections, all targets proven
+00c38840	EQUAL	14 bytes in 1 sections, all targets proven
+00c38870	EQUAL	7 bytes in 1 sections, all targets proven
+00c38880	EQUAL	7 bytes in 1 sections, all targets proven
+00c38890	EQUAL	7 bytes in 1 sections, all targets proven
+00c38a20	EQUAL	30 bytes in 1 sections, all targets proven
+00c38a40	EQUAL	126 bytes in 1 sections, all targets proven
+00c38ac0	EQUAL	48 bytes in 1 sections, all targets proven
+00c38af0	EQUAL	18 bytes in 1 sections, all targets proven
+00c38b10	EQUAL	15 bytes in 1 sections, all targets proven
+00c38b20	EQUAL	603 bytes in 3 sections, all targets proven
+00c38cd0	EQUAL	135 bytes in 1 sections, all targets proven
+00c38d60	EQUAL	1158 bytes in 9 sections, all targets proven
+00c39130	EQUAL	423 bytes in 3 sections, all targets proven
+00c3a700	EQUAL	23 bytes in 1 sections, all targets proven
+00c3a720	EQUAL	23 bytes in 1 sections, all targets proven
+00c3a740	EQUAL	23 bytes in 1 sections, all targets proven
+00c3a760	EQUAL	23 bytes in 1 sections, all targets proven
+00c3a780	EQUAL	23 bytes in 1 sections, all targets proven
+00c3a7a0	EQUAL	1 bytes in 1 sections, all targets proven
+00c3a7d0	EQUAL	289 bytes in 5 sections, all targets proven
+00c3a8f0	EQUAL	90 bytes in 1 sections, all targets proven
+00c44a90	EQUAL	21 bytes in 1 sections, all targets proven
+00c45940	EQUAL	56 bytes in 1 sections, all targets proven
+00c46f40	EQUAL	18 bytes in 1 sections, all targets proven
+00c47ea0	EQUAL	8 bytes in 1 sections, all targets proven
+00c47eb0	EQUAL	4 bytes in 1 sections, all targets proven
+00c47ec0	EQUAL	4 bytes in 1 sections, all targets proven
+00c47ed0	EQUAL	4 bytes in 1 sections, all targets proven
+00c47ee0	EQUAL	4 bytes in 1 sections, all targets proven
+00c47ef0	EQUAL	4 bytes in 1 sections, all targets proven
+00c47f00	EQUAL	8 bytes in 1 sections, all targets proven
+00c47f10	EQUAL	895 bytes in 3 sections, all targets proven
+00c48220	EQUAL	184 bytes in 3 sections, all targets proven
+00c48290	EQUAL	154 bytes in 3 sections, all targets proven
+00c48300	EQUAL	201 bytes in 3 sections, all targets proven
+00c483a0	EQUAL	187 bytes in 3 sections, all targets proven
+00c48430	EQUAL	180 bytes in 3 sections, all targets proven
+00c484b0	EQUAL	225 bytes in 3 sections, all targets proven
+00c48560	EQUAL	180 bytes in 3 sections, all targets proven
+00c485e0	EQUAL	143 bytes in 3 sections, all targets proven
+00c48640	EQUAL	377 bytes in 8 sections, all targets proven
+00c48740	EQUAL	8 bytes in 1 sections, all targets proven
+00c48770	EQUAL	59 bytes in 1 sections, all targets proven
+00c48800	EQUAL	138 bytes in 3 sections, all targets proven
+00c48860	EQUAL	464 bytes in 8 sections, all targets proven
+00c48960	EQUAL	209 bytes in 3 sections, all targets proven
+00c48d90	EQUAL	26 bytes in 1 sections, all targets proven
+00c48db0	EQUAL	45 bytes in 1 sections, all targets proven
+00c48de0	EQUAL	4 bytes in 1 sections, all targets proven
+00c48df0	EQUAL	10 bytes in 1 sections, all targets proven
+00c48e00	EQUAL	458 bytes in 8 sections, all targets proven
+00c48f20	EQUAL	12 bytes in 1 sections, all targets proven
+00c48f30	EQUAL	28 bytes in 1 sections, all targets proven
+00c48f80	EQUAL	196 bytes in 3 sections, all targets proven
+00c49100	EQUAL	117 bytes in 1 sections, all targets proven
+00c4b270	EQUAL	229 bytes in 3 sections, all targets proven
+00c4b300	EQUAL	1102 bytes in 12 sections, all targets proven
+00c4bb00	EQUAL	17 bytes in 1 sections, all targets proven
+00c4be80	EQUAL	45 bytes in 1 sections, all targets proven
+00c62780	EQUAL	15 bytes in 1 sections, all targets proven
+00c628a0	EQUAL	19 bytes in 1 sections, all targets proven
+00c628c0	EQUAL	14 bytes in 1 sections, all targets proven
+00c628d0	EQUAL	19 bytes in 1 sections, all targets proven
+00c628f0	EQUAL	19 bytes in 1 sections, all targets proven
+0121162e	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211639	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211647	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211652	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+0121165d	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211668	EQUAL	unwind block of ??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z, 79 bytes, reached from its function at 00c11d00
+01211bf4	EQUAL	unwind block of ?UpdateGain@CSoundPlayer@@QAEXXZ, 18 bytes, reached from its function at 00c15b90
+01211c2a	EQUAL	unwind block of ?Stop@CSoundPlayer@@UAEXI@Z, 18 bytes, reached from its function at 00c15cd0
+01211c72	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211c7a	EQUAL	unwind block of ??0CSoundPlayer@@QAE@PAUCSoundSystem@@ABVCInitialiseMusicOptions@LHA@@J@Z, 29 bytes, reached from its function at 00c16050
+01211c8f	EQUAL	unwind block of ??1CSoundPlayer@@UAE@XZ, 18 bytes, reached from its function at 00c16130
+01211ca1	EQUAL	unwind block of ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z, 26 bytes, reached from its function at 00c161a0
+01211ca9	EQUAL	unwind block of ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z, 26 bytes, reached from its function at 00c161a0
+01211d00	EQUAL	unwind block of ?Resize@?$PKCAutoDeleteArray@G@@QAEXK@Z, 18 bytes, reached from its function at 00c169d0
+01211d20	EQUAL	unwind block of ??A?$PKCAutoDeleteArray@G@@QAEAAGK@Z, 18 bytes, reached from its function at 00c16b10
+01211d40	EQUAL	unwind block of ??0PKCWideString@@QAE@PBG@Z, 18 bytes, reached from its function at 00c168b0
+01211d52	EQUAL	unwind block of ??0PKCWideString@@QAE@ABV0@@Z, 18 bytes, reached from its function at 00c16900
+01213262	EQUAL	unwind block of ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z, 29 bytes, reached from its function at 00c25b10
+0121326d	EQUAL	unwind block of ??0CTimerHost@@QAE@MJPAUPKCTimerTarget@@PBUPKCThreadParams@@@Z, 29 bytes, reached from its function at 00c25b10
+01213ac0	EQUAL	unwind block of ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z, 49 bytes, reached from its function at 00c2d2f0
+01213ad9	EQUAL	unwind block of ??0CInstanceManager@@QAE@PAVPKCFileManager@@ABUPKCBufferedReaderParams@@KKKM@Z, 49 bytes, reached from its function at 00c2d2f0
+01213af1	EQUAL	unwind block of ??1CInstanceManager@@QAE@XZ, 49 bytes, reached from its function at 00c2d3b0
+01213b0a	EQUAL	unwind block of ??1CInstanceManager@@QAE@XZ, 49 bytes, reached from its function at 00c2d3b0
+01213b22	EQUAL	unwind block of ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z, 18 bytes, reached from its function at 00c2d5e0
+012143c0	EQUAL	unwind block of ??1PKCThreadManager@@QAE@XZ, 21 bytes, reached from its function at 00c354a0
+012143d5	EQUAL	unwind block of ?PKCThreadProc@@YGKPAX@Z, 18 bytes, reached from its function at 00c35510
+012143e7	EQUAL	unwind block of ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z, 29 bytes, reached from its function at 00c355e0
+012143f2	EQUAL	unwind block of ??0PKCThreadManager@@QAE@PAXPBUPKCThreadParams@@@Z, 29 bytes, reached from its function at 00c355e0
+01214a4a	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a52	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a5d	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a68	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a76	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a84	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214a92	EQUAL	unwind block of ??1CInstance@@QAE@XZ, 96 bytes, reached from its function at 00c38b20
+01214aaa	EQUAL	unwind block of ?Update@CInstance@@QAEXKKK@Z, 37 bytes, reached from its function at 00c38d60
+01214ab5	EQUAL	unwind block of ?Update@CInstance@@QAEXKKK@Z, 37 bytes, reached from its function at 00c38d60
+01214abd	EQUAL	unwind block of ?Update@CInstance@@QAEXKKK@Z, 37 bytes, reached from its function at 00c38d60
+01214acf	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+01214ad7	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+01214ae2	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+01214aed	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+01214afb	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+01214b09	EQUAL	unwind block of ??0CInstance@@QAE@XZ, 82 bytes, reached from its function at 00c39130
+012157f0	EQUAL	unwind block of ??0?$PKCMailbox@USDecoderMessage@@@@QAE@PAV?$PKCQueue@USDecoderMessage@@@@J@Z, 18 bytes, reached from its function at 00c48800
+01215810	EQUAL	unwind block of ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ, 51 bytes, reached from its function at 00c48860
+01215818	EQUAL	unwind block of ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ, 51 bytes, reached from its function at 00c48860
+01215820	EQUAL	unwind block of ?Receive@?$PKCMailbox@USDecoderMessage@@@@QAE?AUSDecoderMessage@@XZ, 51 bytes, reached from its function at 00c48860
+01215850	EQUAL	unwind block of ?Send@?$PKCMailbox@USDecoderMessage@@@@QAEJPBUSDecoderMessage@@@Z, 18 bytes, reached from its function at 00c48960
+01215910	EQUAL	unwind block of ?Run@CASyncDecoderWorker@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215918	EQUAL	unwind block of ?Run@CASyncDecoderWorker@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215920	EQUAL	unwind block of ?Run@CASyncDecoderWorker@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+0121592b	EQUAL	unwind block of ?Run@CASyncDecoderWorker@@UAEXXZ, 51 bytes, reached from its function at 00c47f10
+01215943	EQUAL	unwind block of ??1CASyncDecoderWorker@@QAE@XZ, 29 bytes, reached from its function at 00c48220
+0121594e	EQUAL	unwind block of ??1CASyncDecoderWorker@@QAE@XZ, 29 bytes, reached from its function at 00c48220
+01215960	EQUAL	unwind block of ??1CASyncDecoder@@QAE@XZ, 18 bytes, reached from its function at 00c48290
+01215972	EQUAL	unwind block of ?RequestSeek@CASyncDecoder@@QAEXJMJPAUCDecoderSeekReplyMailbox@@@Z, 18 bytes, reached from its function at 00c48300
+01215984	EQUAL	unwind block of ?RequestRead@CASyncDecoder@@QAEXPAVCCodaFrame@@PAUCDecoderReadReplyMailbox@@@Z, 18 bytes, reached from its function at 00c483a0
+01215996	EQUAL	unwind block of ?RequestExit@CASyncDecoder@@QAEXPAUCDecoderExitReplyMailbox@@@Z, 18 bytes, reached from its function at 00c48430
+012159a8	EQUAL	unwind block of ?RequestOpen@CASyncDecoder@@QAEXPAVPKCFileManager@@PBGABUPKCBufferedReaderParams@@PAUCDecoderOpenReplyMailbox@@@Z, 18 bytes, reached from its function at 00c484b0
+012159ba	EQUAL	unwind block of ?RequestClose@CASyncDecoder@@QAEXPAUCDecoderCloseReplyMailbox@@@Z, 18 bytes, reached from its function at 00c48560
+012159cc	EQUAL	unwind block of ??0CASyncDecoderWorker@@QAE@XZ, 21 bytes, reached from its function at 00c485e0
+012159e1	EQUAL	unwind block of ??0CASyncDecoder@@QAE@XZ, 37 bytes, reached from its function at 00c48640
+012159e9	EQUAL	unwind block of ??0CASyncDecoder@@QAE@XZ, 37 bytes, reached from its function at 00c48640
+012159f4	EQUAL	unwind block of ??0CASyncDecoder@@QAE@XZ, 37 bytes, reached from its function at 00c48640
+01215a10	EQUAL	unwind block of ?Pop@?$PKCStaticQueue@USDecoderMessage@@@@UAE?AUSDecoderMessage@@XZ, 18 bytes, reached from its function at 00c48e00
+01215a30	EQUAL	unwind block of ??0?$PKCStaticQueue@USDecoderMessage@@@@QAE@J@Z, 21 bytes, reached from its function at 00c48f80
+01215db0	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dbb	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dc6	EQUAL	unwind block of ??1PKCBufferedReader@@QAE@XZ, 40 bytes, reached from its function at 00c4b270
+01215dd8	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+01215de3	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dee	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+01215df6	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+01215dfe	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+01215e06	EQUAL	unwind block of ??0PKCBufferedReader@@QAE@PAXABUSStreamSegment@@@Z, 64 bytes, reached from its function at 00c4b300
+RETAIL rows 180 {'EQUAL': 180}
+rc 0 stage 20b68465b98e7bd2f6024e3489dcdbc05f7dd363

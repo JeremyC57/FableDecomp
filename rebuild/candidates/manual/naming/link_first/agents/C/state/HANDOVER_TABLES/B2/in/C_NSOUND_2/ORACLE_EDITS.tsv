@@ -5,10 +5,10 @@ address	field	old	new
 00c16890	name	_global::TailJmp_GetNextRegionOnRouteTo_00c16890	PKCWideString::operator const unsigned short*
 00c168a0	name	_global::TailJmp_GetNextRegionOnRouteTo_00c168a0	PKCWideString::operator unsigned short*
 00c168b0	name	_unattributed::CIntelligentPointer_00c168b0	PKCWideString::PKCWideString
-00c16900	name	_unattributed::CIntelligentPointer_00c16900	PKCWideString::PKCWideString
 00c16950	name	CIntelligentPointer<CThingCreatureBase>::operator=	PKCWideString::operator=
 00c169d0	name	_global::CDefStringWide_ReserveCapacity	PKCAutoDeleteArray<unsigned short>::Resize
 00c16b10	name	_global::CDefString_GetBuffer	PKCAutoDeleteArray<unsigned short>::operator[]
+00c259c0	name	_global::ScalarDeletingDtor_00c259c0	PKCThreadManager::`scalar deleting destructor'
 00c354a0	name	CInputObject_00c48290::~CInputObject_00c48290	PKCThreadManager::~PKCThreadManager
 00c35510	name	_global::ThreadManager_ValidateAndProcess	_global::PKCThreadProc
 00c355e0	name	CWorkerThread_00c355e0::CWorkerThread_00c355e0	PKCThreadManager::PKCThreadManager

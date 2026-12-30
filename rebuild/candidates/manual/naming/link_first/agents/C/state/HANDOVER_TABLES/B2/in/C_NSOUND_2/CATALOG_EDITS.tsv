@@ -5,10 +5,10 @@ address	field	old	new
 00c16890	Module	_global	PKCWideString
 00c168a0	Module	_global	PKCWideString
 00c168b0	Module	_unattributed	PKCWideString
-00c16900	Module	_unattributed	PKCWideString
 00c16950	Module	CIntelligentPointer<CThingCreatureBase>	PKCWideString
 00c169d0	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
 00c16b10	Module	PKCAutoDeleteArray	PKCAutoDeleteArray<unsigned short>
+00c259c0	Module	_global	PKCThreadManager
 00c354a0	Module	_unattributed	PKCThreadManager
 00c35510	Module	_unattributed	_global
 00c38510	Module	CRampedParamOwner_00c38510	CSoundAtmosChannel

@@ -1,5 +1,0 @@
-# edit7.py: 29 December, after 12:40: PKCThreadManager. The home 00c355e0 and the thread procedure 00c35510 come from C_NSOUND_3, 00c25b10 and 00c11d00 join; one class in libpk/PKCThreadManager.h (texts: keep/ptm/src)
-s=open('SCRATCH/lanes/CD2/n2/edit3.py').read(); exec(s[:s.index('for r in (')])
-for r in ('00c355e0','00c35510','00c25b10','00c11d00'): f=glob.glob(TR+'c?/*_%s.cpp'%r); assert len(f)==1; d=B+os.path.relpath(f[0],TR); os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy(f[0],d); os.chmod(d,0o644)
-for r in ('00c355e0','00c35510','00c25b10','00c11d00','00c354a0','00c48290','00c25c20','00c48640'): W(r,open('SCRATCH/lanes/CD2/n2/keep/ptm/src/%s.cpp'%r).read())
-print('ok 7')

@@ -1,2 +1,0 @@
-S=SCRATCH; L=$S/lanes/CD2; source $L/ht.sh >/dev/null; S=SCRATCH; L=$S/lanes/CD2; export S L FABLE_EXE; cd $L/n2/ptm
-for r in ${*:-00c355e0 00c354a0 00c48290 00c25c20 00c48640 00c25b10 00c11d00 00c35510}; do F="/O2 /Oy /W3 /EHsc"; [ $r = 00c11d00 ] && F="/O2 /Oy /EHsc"; [ $r = 00c25c20 ] && F="/O2 /Oy"; timeout 100 bash $L/n2/cc.sh $L/n2/ptm/src/$r.cpp $L/n2/ptm/obj/$r.obj $F | grep -v built; python3 $L/x5/fn.py $L/n2/ptm/obj/$r.obj $r "$(sed -n 's/^\/\/ Leaf: *//p' src/$r.cpp)"; done
