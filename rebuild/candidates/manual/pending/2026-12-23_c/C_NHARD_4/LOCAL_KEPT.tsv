@@ -1,0 +1,10 @@
+row	class	why it stays
+00aed2f0	C3DBoundingSphere	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CMatrix3x4	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CIEngine	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CEnginePrimitivePrepareInfo	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CParticleUpdateParameters	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CParticleSystem	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CParticleSystemPtr	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CVector	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21
+00aed2f0	CParticleEmitter	text of HEAD, the kit changes one name only; the port to the shared headers belongs to C_NCURE_21

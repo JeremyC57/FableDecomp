@@ -1,0 +1,5 @@
+address	from	to	rule
+00415d90	NODUPLICATES	ANY	inline member in lib_definition_string.hpp line 67 (FableWin.pdb, display_engine.obj); the row takes the shared body of engine/CDefString.h
+006614f0	NODUPLICATES	ANY	inline function in lib_world_coord_tools.hpp lines 24 to 29 (FableWin.pdb, thing_ai_creature.obj)
+006dfda0	NODUPLICATES	ANY	inline member in particle_emitter.hpp line 154 (FableWin.pdb, tcd_particle_emitter.obj)
+006e1b10	NODUPLICATES	ANY	inline member in particle_emitter.hpp line 43 (FableWin.pdb, tcd_particle_emitter.obj)

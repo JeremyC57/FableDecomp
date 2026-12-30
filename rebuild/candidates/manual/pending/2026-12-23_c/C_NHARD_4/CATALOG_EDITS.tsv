@@ -1,0 +1,11 @@
+address	field	old	new
+00567ac0	Module	CByteVector_00567ac0	std::vector<int>
+006bf700	Module	_global	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+006bf720	Module	_global	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+004c3760	Module	CRetailTree_ulongkey	std::_Rb_tree<void *, std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>, std::_Select1st<std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>>, std::less<void *>>
+004db5bb	Module	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>	std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>
+004e29ba	Module	CParticleAttachmentInfoVector	std::vector<NParticleAttachment::CParticleAttachmentInfo>
+004e2aec	Module	_unattributed	std::vector<NParticleAttachment::CParticleAttachmentInfo>
+00566330	Module	CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	CPersistContext_TransferableVector<int>
+006bf410	Module	CArray<pair<long,CRegisteredMusicEntry>>	std::vector<std::pair<long, CMusicManager::CRegisteredMusicEntry>>
+006bf500	Module	CLongKeyedWideRecordMap006bf500	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>

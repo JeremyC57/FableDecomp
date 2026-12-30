@@ -1,0 +1,23 @@
+address	field	old	new
+00567ac0	name	CByteVector_00567ac0::Clear	std::vector<int>::clear
+006bf700	name	_global::CVectorMap_Sort_006bf700	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>::Sort
+006bf720	name	_global::CVectorMap_SortIfDirty_006bf720	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>::Update
+004c3760	name	CRetailTree_ulongkey::find	std::_Rb_tree<void *, std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>, std::_Select1st<std::pair<void *const, NGraphicAppearance::CTCGraphicAppearance::CMeshEffectPriorityEntry>>, std::less<void *>>::find<void *>
+004db5bb	name	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::~list	std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>::~_List_base
+004e29ba	name	CParticleMorphs::operator_assign	std::vector<NParticleAttachment::CParticleAttachmentInfo>::operator=
+004e2aec	name	_unattributed::ReleaseFirstMember_004e2aec	std::vector<NParticleAttachment::CParticleAttachmentInfo>::_M_clear
+004e9bda	name	_global::CopyPtrs_CShopItemDef_004e9bda	std::__copy_ptrs<CShopItemDef const *, CShopItemDef *>
+004e9c63	name	_global::AllocateAndCopyPairStringDatetime	std::vector<CShopItemDef>::_M_allocate_and_copy<CShopItemDef const *>
+00565a70	name	std::fill<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity*,CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	std::fill<int *, int>
+00566330	name	CPersistContext_TransferableVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>::TransferIn	CPersistContext_TransferableVector<int>::TransferIn
+005665b0	name	GFSerialiseVectorBinaryOut<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	GFSerialiseVectorBinaryOut<int>
+005686c0	name	std::vector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::allocator<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>>::_M_fill_insert	std::vector<int>::_M_fill_insert
+00569b30	name	_global::GFSerialiseVectorBinaryIn<CQuestActivityRecord>	GFSerialiseVectorBinaryIn<int>
+00569f20	name	CPersistContext::TransferVector<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	CPersistContext::TransferVector<int>
+006bf2c0	name	_global::InsertionSort_006bf2c0	std::__insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+006bf410	name	CArray<pair<long,CRegisteredMusicEntry>>::push_back	std::vector<std::pair<long, CMusicManager::CRegisteredMusicEntry>>::push_back
+006bf480	name	_global::FinalInsertionSort_SElement24_006bf480	std::__final_insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+006bf500	name	CLongKeyedWideRecordMap006bf500::Add	CVectorMap<long, CMusicManager::CRegisteredMusicEntry, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>::Insert
+006bf6a0	name	_global::Sort_SElement24_006bf6a0	std::sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>
+00769ea0	name	_global::CopyBackward_PairULongUpdateParamDesc_00769ea0	std::__copy_backward<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, int>
+00b0f670	name	_global::UninitCopy_ParamDescPair_00b0f670	std::__uninitialized_copy<std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *, std::pair<unsigned long, NParticleEngine::CParticleUpdateParamDesc<unsigned long, unsigned long>> *>
