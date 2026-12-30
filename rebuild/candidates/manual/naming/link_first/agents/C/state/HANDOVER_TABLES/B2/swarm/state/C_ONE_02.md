@@ -1,4 +1,5 @@
 ## 30 Dec 02:36 (newest) prepared up to the pre-check
+02:55 PRECHECK_PASS 187/187 moves; EXPECTED_ADD, TABLE_ADD (3), RESIDUAL_ADD (3) saved in in/C_ONE_02
 - Input folder: names1/in/C_ONE_02 (made by mkinput.py from stage names1/w/C_ONE_02; spec.py wrote CATALOG_EDITS 64, ORACLE_EDITS 76, MANIFEST_RELABEL 73, LABELS 124). ALWAYS `source ./e2.sh` in names1 first.
 - Tests: 4 respelt (007ea2d0 008023a0 0098b230 009bd910); testchk 179 of 179 pass (175 alone, 4 with the row's object).
 - copyhome.py: 67 grade 2 rows, all 67 hold; 508 copies without a home (240 too short, 217 found, 51 not found), 4 with other bytes at HEAD.
