@@ -1,3 +1,4 @@
+// Leaf: ?Update@CDrawDamage@NPlayerGui@@QAEXXZ
 #pragma optimize("s", on)
 // NPlayerGui::CDrawDamage::Update() -- age every queued damage value by one tick and drop the ones whose countdown went negative
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00644CE2, length 44 bytes.
@@ -8,40 +9,30 @@
 // re-read from the member each iteration.
 extern "C" void* __cdecl malloc(unsigned int size);
 
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+#include "stlport/fable_containers.h"
+
 namespace NPlayerGui {
-
-struct SDamageValue {
-    long  m_frame;                                 // +0x00 (node +8)
-    float m_value;                                 // +0x04
-    unsigned char m_flag;                          // +0x08
-};
-
-struct CRetailDamageList {                         // VC6 Dinkumware list<SDamageValue>
-    struct node { node* next; node* prev; long m_countdown; float m_value; unsigned char m_flag; };
-    struct iterator {
-        node* m_pNode;
-        iterator(node* n) : m_pNode(n) { }
-        iterator(const iterator& o) : m_pNode(o.m_pNode) { }
+class CDrawDamage {
+public:
+    class SDamageValue { public:
+        long          Frames;                                // counted down by Update
+        float         Value;
+        unsigned char Flag;
     };
-    node* head;
-    iterator erase(iterator where);                // 0x00655125
-};
-
-class CDrawDamage { public:
-    unsigned char     _pad[0x28];
-    CRetailDamageList DamageValues;                // +0x28
+    unsigned char           _pad[0x28];
+    std::list<SDamageValue> DamageValues;                    // +0x28
     void Update();
 };
-
 void CDrawDamage::Update()
 {
-    CRetailDamageList::node* n = DamageValues.head->next;
-    while (n != DamageValues.head) {
-        if (--n->m_countdown < 0)
-            n = DamageValues.erase(CRetailDamageList::iterator(n)).m_pNode;
+    std::list<SDamageValue>::iterator it = DamageValues.begin();
+    while (it._M_node != DamageValues.end()._M_node) {
+        if (--it->Frames < 0)
+            it = DamageValues.erase(it);
         else
-            n = n->next;
+            it._M_node = it._M_node->_M_next;
     }
 }
-
 }

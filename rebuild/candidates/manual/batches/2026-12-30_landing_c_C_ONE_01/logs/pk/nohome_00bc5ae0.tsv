@@ -1,0 +1,5 @@
+??4CIVCountedPointer@@QAEAAV0@ABV0@@Z
+?ComputeRenderLayerMask@CEngineInternalPrimitiveChanger@@QAEKXZ
+?GetCount@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QBEKXZ
+?Release@CEnginePersistentPrimitiveBase@@QAEXXZ
+?UpdateRenderLayerMask@CEngineInternalPrimitiveChanger@@AAEXXZ

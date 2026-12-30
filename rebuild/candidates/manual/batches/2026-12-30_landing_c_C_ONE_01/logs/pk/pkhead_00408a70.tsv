@@ -1,0 +1,10 @@
+# leaf ?SetAllTutorialsAsGiven@CUserProfileManager@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetPlayerHeroLogBook@CPlayer@@QBEAAVCHeroLogBook@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CTutorialCategoryVector@@QAEXABW4ETutorialCategory@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@VCCharString@@@@QBEABVCCharString@@I@Z
+EQ	EQ	00403a00	b,c	pickany	11	11	n	n	?GetLength@CCharString@@QBEJXZ
+EQ	EQ	00403a10	b,c	pickany	15	15	n	n	?GetAsCharArray@CCharString@@QBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	143	-	n	n	?EndsWith@CCharString@@QBE_NABV1@@Z

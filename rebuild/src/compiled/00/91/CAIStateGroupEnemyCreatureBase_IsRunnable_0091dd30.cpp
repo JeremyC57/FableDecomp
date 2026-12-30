@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_EnemyCreatureBase@@UAE_NXZ
 // CAIStateGroup_EnemyCreatureBase::IsRunnable() -- runnable when an enemy is found (remembered in PEnemy) and the slot-15 validity check agrees
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0091DD30, length 99 bytes (+ int3 padding).
 // Callees: CAIStateGroup_EnemyCreatureBase::GetEnemy @ 0x0091DB50, CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor
@@ -47,13 +48,13 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase {
     CIntelligentPointer<CThingCreatureBase> PEnemy;             // +0x14
-    CThingCreatureBase* GetEnemy();                 // 0x0091DB50
+                     // 0x0091DB50
     virtual bool IsRunnable();
-};
+ protected: CThingCreatureBase* GetEnemy() const; public: };
 
 bool CAIStateGroup_EnemyCreatureBase::IsRunnable()
 {
-    CThingCreatureBase* enemy = GetEnemy();
+    CThingCreatureBase* enemy = ((CAIStateGroup_EnemyCreatureBase*)this)->GetEnemy();
     if (enemy != 0) {
         PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
         if (IsStateGroupStillValid())

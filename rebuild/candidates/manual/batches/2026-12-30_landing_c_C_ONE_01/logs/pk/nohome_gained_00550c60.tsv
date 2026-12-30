@@ -1,0 +1,11 @@
+??$_Destroy@PAK@std@@YAXPAK0@Z
+??$__destroy@PAKK@std@@YAXPAK00@Z
+??$__destroy_aux@PAK@std@@YAXPAK0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@XZ
+??1?$allocator@K@std@@QAE@XZ
+??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z
+??_G?$vector@KV?$allocator@K@std@@@std@@QAEPAXI@Z
+?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ
+?deallocate@?$allocator@K@std@@QAEXPAKI@Z
+?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QBEIXZ

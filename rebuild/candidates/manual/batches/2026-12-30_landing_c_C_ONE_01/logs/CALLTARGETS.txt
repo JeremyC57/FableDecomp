@@ -1,0 +1,8 @@
+stand-in 004b26b0 -> 00cb7d60 ?IsEntityScriptBound@CScriptBase@@QBE_NABVCCharString@@@Z | home self ?FindScriptBinding@CScriptManager@@QBEJABVCCharString@@@Z
+stand-in 00675820 -> 00675230 ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z | home self ??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBody
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 00675980 -> 00675850 ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@ | home self ?__destroy_aux@std@@YIXPAU?$CRetailVector@UCBodyPartMesh@FableDestroy_
+stand-in 007d8e20 -> 00777080 ??$random_shuffle@PAJ@std@@YIXPAJ0@Z | home self ??$random_shuffle@PAPAVCUnprovenElement_00777080@@@std@@YIXPAPAVCUnpro
+stand-in 0086e740 -> 00675230 ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z | home self ??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBody
+stand-in 0086eca0 -> 00675230 ??0?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@ABV0@@Z | home self ??0?$vector@VCBodyPartMesh@CRandomAppearanceMorph@@V?$allocator@VCBody
+CALLTARGETS C_ONE_01: 942 references, 0 BAD, 0 BAD VALUE, 7 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

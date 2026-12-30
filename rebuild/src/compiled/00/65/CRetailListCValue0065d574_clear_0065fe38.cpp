@@ -1,4 +1,11 @@
+// public: void __thiscall std::_List_base<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch>>>::clear(void)
+// Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065FE38.
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 #pragma optimize("s",on)
+namespace std { template <class T0, class T1> class _List_base; }
+namespace std { template <class T0> class allocator; }
+template <class T0> class CCountedPointer;
 // CRetailList_CValue_0065d574::clear() -- destroy every node's CValue_0065d574 value (@ 0x0065D574), free the node, re-link the head to itself
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FE38, oracle length 49 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
@@ -22,7 +29,9 @@ extern "C" void __cdecl free(void* block);
 class CVillageTaskTorch;
 
 
-struct CRetailList_CValue_0065d574 {
+// Scaffolding: the row's container model, spelled as the instance that Fable.exe calls.
+namespace std {
+template <> class _List_base<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch> > > { public:
     struct node {
         node* next;                        // +0
         node* prev;                        // +4
@@ -31,6 +40,8 @@ struct CRetailList_CValue_0065d574 {
     node* head;
     void clear();
 };
+}
+typedef std::_List_base<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch> > > CRetailList_CValue_0065d574;
 
 void CRetailList_CValue_0065d574::clear()
 {

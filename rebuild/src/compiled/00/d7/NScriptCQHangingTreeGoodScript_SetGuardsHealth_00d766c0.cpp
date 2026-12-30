@@ -1,3 +1,4 @@
+// Leaf: ?SetGuardsHealth@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
 // CQ_HangingTreeGoodScript::SetGuardsHealth() -- re-apply the saved guard health values: for every living guard with a non-zero saved value, change its health by (saved - current), then clear the saved list
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D766C0, length 291 bytes, plain `ret`.
 // Callees: CScriptBase::IsActiveThreadTerminating 0x00CB7940, CScriptThing::IsAlive (virtual slot 75, +0x12c),
@@ -20,7 +21,9 @@ class CCPPointerInfo;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
 
-template <class T> struct vector {                     // STLport vector (retail 12 bytes)
+namespace std {
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public:                     // STLport vector (retail 12 bytes)
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -28,13 +31,12 @@ template <class T> struct vector {                     // STLport vector (retail
     T& operator[](unsigned int n) { return *(_M_start + n); }
     T* begin() { return _M_start; }
     T* end() { return _M_finish; }
-    T* erase(T* first, T* last);                       // vector<float>: 0x00440550
-    void clear() { erase(begin(), end()); }
+    T* erase(T* first, T* last);                       // std::vector<float>: 0x00440550
 };
+}
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
@@ -47,9 +49,9 @@ public:
     CGameScriptInterface* m_pInterface;              // +0x40
     void*                 m_pOwner;                  // +0x44
     unsigned char         _pad48[0x64];
-    vector<CScriptThing>  CurrentGuardVector;        // +0xac
+    std::vector<CScriptThing>  CurrentGuardVector;        // +0xac
     unsigned char         _padb8[0x18];              // RegionsWhereSpawned, AreasSpawnedIn
-    vector<float>         GuardsHealthVector;        // +0xd0
+    std::vector<float>         GuardsHealthVector;        // +0xd0
     void SetGuardsHealth();
 };
 } // namespace NScript
@@ -57,7 +59,7 @@ using NScript::CQ_HangingTreeGoodScript;
 
 void NScript::CQ_HangingTreeGoodScript::SetGuardsHealth()
 {
-    vector<float>& health = GuardsHealthVector;
+    std::vector<float>& health = GuardsHealthVector;
     if (health.size() == 0)
         return;
     for (unsigned int i = 0; i < CurrentGuardVector.size(); ++i) {
@@ -73,5 +75,5 @@ void NScript::CQ_HangingTreeGoodScript::SetGuardsHealth()
     }
     if (IsActiveThreadTerminating())
         return;
-    health.clear();
+    health.erase(health.begin(), health.end());          // clear(), whose own copy at 0x0049BAE0 has erase expanded; not written as a member here
 }

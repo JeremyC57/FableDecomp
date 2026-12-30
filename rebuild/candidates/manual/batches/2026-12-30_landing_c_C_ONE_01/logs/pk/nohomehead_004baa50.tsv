@@ -1,0 +1,12 @@
+??$IsThingOfType@VCThing@@@@YA_NPBVCThing@@@Z
+??0iterator@?$CResultList@PAVCThing@@@@QAE@PAUSNode@1@@Z
+??0iterator@CThingList@@QAE@PAUSNode@1@@Z
+??9iterator@CThingList@@QBE_NABU01@@Z
+??Diterator@CThingList@@QBEPAVCThing@@XZ
+??Eiterator@CThingList@@QAEAAU01@XZ
+?_M_create_node@?$CResultList@PAVCThing@@@@QAEPAUSNode@1@ABQAVCThing@@@Z
+?begin@CThingList@@QAE?AUiterator@1@XZ
+?end@?$CResultList@PAVCThing@@@@QAE?AUiterator@1@XZ
+?end@CThingList@@QAE?AUiterator@1@XZ
+?insert@?$CResultList@PAVCThing@@@@QAE?AUiterator@1@U21@ABQAVCThing@@@Z
+?push_back@?$CResultList@PAVCThing@@@@QAEXABQAVCThing@@@Z

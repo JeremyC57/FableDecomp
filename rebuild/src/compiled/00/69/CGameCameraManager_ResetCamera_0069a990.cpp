@@ -1,5 +1,5 @@
 // CGameCameraManager::ResetCamera() -- re-target the camera on the hero, reset the world height band around the hero, clear the camera flags and the hero's projectile aiming mode, drop the current mode and both script modules, clear the earthquakes, snapshot the camera, push the manual mode, and tell the renderer the camera moved (not in fast mode)
-// Leaf: ResetCamera
+// Leaf: ?ResetCamera@CGameCameraManager@@QAEXXZ
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members Start/Finish are the header CArray base's begin() / end() (STLport vector start +0 / finish +4).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -95,18 +95,13 @@ template <class T> class CCountedPointer { public:
         Data = 0;
     }
 };
-struct CQuake { unsigned char Data[0x14]; };
-struct CQuakeVector {
-    CQuake* Start;
-    CQuake* Finish;
-    CQuake* EndOfStorage;
-    CQuake* erase(CQuake* first, CQuake* last);          // 0x0069D180
-    void clear() { erase(Start, Finish); }
-};
+
+
 class CCamera { public: unsigned char Data[0x38]; };
 struct CCameraModeBase;
 struct CScriptModuleBase;
 class CGameCameraManager { public:
+    public: class CQuake { public: unsigned char Data[0x14]; };
     virtual void v00();   // slot 0 (+0x0)
     virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008();
     virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016();
@@ -137,7 +132,7 @@ class CGameCameraManager { public:
     CCountedPointer<CScriptModuleBase>  PPendingScriptModule;    // +0xdc
     long                                ScriptedCameraRemoveTimer;   // +0xe4
     bool                                CameraPreload;           // +0xe8
-    CQuakeVector                        EarthQuakes;             // +0xec
+    std::vector<CQuake> EarthQuakes;             // +0xec
     float                               MinWorldHeight;          // +0xf8
     float                               MaxWorldHeight;          // +0xfc
     private: void ResetFlags(); public:                                   // 0x00699130
@@ -157,6 +152,7 @@ template <class T, long TYPE> FABLE_FORCEINLINE T* GetComponent(CThing* thing)
     return result;
 }
 
+namespace std { template <> CGameCameraManager::CQuake* vector<CGameCameraManager::CQuake>::erase(CGameCameraManager::CQuake*, CGameCameraManager::CQuake*); }   // 0x0069D180
 void CGameCameraManager::ResetCamera()
 {
     CThing* hero = CMainGameComponent::Get()->PlayerManager->GetMainPlayer().GetPControlledCreature();

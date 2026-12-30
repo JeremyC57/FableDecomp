@@ -1,0 +1,9 @@
+??$GetComponent@VCTCHeroRangedAttacks@@$0IB@@@YAPAVCTCHeroRangedAttacks@@PAVCThing@@@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?Reset@?$CCountedPointer@UCCameraModeBase@@@@QAEXXZ
+?Reset@?$CCountedPointer@UCScriptModuleBase@@@@QAEXXZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@QAEPAVCQuake@CGameCameraManager@@XZ
+?clear@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@QAEXXZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@VCQuake@CGameCameraManager@@V?$allocator@VCQuake@CGameCameraManager@@@std@@@std@@QAEPAVCQuake@CGameCameraManager@@XZ

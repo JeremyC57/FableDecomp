@@ -29,8 +29,8 @@ public:
 enum EWorldMapNameGraphic { };                              // enumerators not needed
 class CPersistContext {
 public:
-    void Transfer(std::map<EWorldMapNameGraphic, unsigned long >& value); // 0x004645AB
-    void Transfer(std::vector<unsigned long >& value);           // 0x00464841
+    template <class V, class K> void TransferMap(std::map<K, V>& value); // 0x004645AB
+    template <class T> void TransferVector(std::vector<T>& value);           // 0x00464841
     template <class T> void Transfer(T& value);                         // 0x00431020
 };
 namespace NUISystem {
@@ -46,7 +46,7 @@ public:
 
 void NUISystem::CUILocaleGraphicsDef::Transfer(CPersistContext& context)
 {
-    context.Transfer(WorldMapRegionName);
-    context.Transfer(HelpScreenGraphics);
+    context.TransferMap<unsigned long, EWorldMapNameGraphic>(WorldMapRegionName);
+    context.TransferVector<unsigned long>(HelpScreenGraphics);
     context.Transfer(HelpRingPic);
 }

@@ -1,0 +1,17 @@
+??$CopyRange@V?$CIntelligentPointer@VCThing@@@@@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV0@00@Z
+??$DestroyRange@V?$CIntelligentPointer@VCThing@@@@@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+??0iterator@CEffectVector@@QAE@PAV?$CIntelligentPointer@VCThing@@@@@Z
+??ACEffectVector@@QAEAAV?$CIntelligentPointer@VCThing@@@@K@Z
+??Diterator@CEffectVector@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+??Hiterator@CEffectVector@@QBE?AU01@J@Z
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCameraSource@CWorld@@QAEPAUCCameraManagerSource@@XZ
+?IsDead@CThing@@QBE_NXZ
+?back@CCardVector@@QAEAAPAVCCard@@XZ
+?begin@CEffectVector@@QAE?AUiterator@1@XZ
+?clear@CCardVector@@QAEXXZ
+?clear@CEffectVector@@QAEXXZ
+?pop_back@CCardVector@@QAEXXZ
+?size@CCardVector@@QBEKXZ
+?size@CEffectVector@@QBEKXZ

@@ -1,0 +1,19 @@
+# leaf ?LeaveGame@CTCTavernGameCardBase@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CEffectVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CEffectVector@@QAE@PAV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@CEffectVector@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@CEffectVector@@QBEAAV?$CIntelligentPointer@VCThing@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@CEffectVector@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACEffectVector@@QAEAAV?$CIntelligentPointer@VCThing@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CCardVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?back@CCardVector@@QAEAAPAVCCard@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?pop_back@CCardVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CCardVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCameraSource@CWorld@@QAEPAUCCameraManagerSource@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$DestroyRange@V?$CIntelligentPointer@VCThing@@@@@@YAXPAV?$CIntelligentPointer@VCThing@@@@0@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	??$CopyRange@V?$CIntelligentPointer@VCThing@@@@@@YAPAV?$CIntelligentPointer@VCThing@@@@PAV0@00@Z
+NOADDR	NOADDR	-	-	pickany	87	-	n	n	?clear@CEffectVector@@QAEXXZ

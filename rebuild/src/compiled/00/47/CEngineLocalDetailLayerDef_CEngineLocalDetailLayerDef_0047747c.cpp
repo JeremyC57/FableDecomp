@@ -10,27 +10,20 @@
 //   out-of-line storage release 0x004774AB (`if (_M_start) free(_M_start)`, its only caller), free 0x00BFEA14 (the float
 //   vector's storage, inlined), the def base destructor 0x00430300 (landed as CDefWithBuffer::~CDefWithBuffer).
 // Shape: members destroyed in reverse order (Objects +0x48, then SpacingFromLayer +0x3c), then the base; no vtable
-//   store of its own (`__declspec(novtable)`, as the landed model).  The two vector members keep the landed stand-in
-//   shapes (the STLport ~vector / ~_Vector_base split that leaves one storage release out of line is not modelled
-//   here); the range destroy now binds the renamed std::_Destroy symbol.
+//   store of its own (`__declspec(novtable)`, as the landed model).  Objects is the vector of
+//   stlport/fable_containers.h: ~vector expanded, the range _Destroy and ~_Vector_base called; the float vector keeps
+//   its landed stand-in.
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 extern "C" void __cdecl free(void* block);       // 0x00BFEA14
 
 class CEngineLocalDetailObjectDef;               // 0x88-byte polymorphic element
 
-namespace std {
-template <class _ForwardIterator>
-void __fastcall _Destroy(_ForwardIterator __first, _ForwardIterator __last);   // 0x004774B9
-}
-
-struct CObjectDefVector {                        // retail std::vector<CEngineLocalDetailObjectDef> (12 bytes)
-    CEngineLocalDetailObjectDef* _M_start;
-    CEngineLocalDetailObjectDef* _M_finish;
-    CEngineLocalDetailObjectDef* _M_end_of_storage;
-    void ReleaseStorage();                       // 0x004774AB
-    FABLE_FORCEINLINE ~CObjectDefVector() { std::_Destroy(_M_start, _M_finish); ReleaseStorage(); }
-};
+#define FABLE_RETAIL_STLP_DESTROY_RANGE_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_VECTOR_BASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
 
 struct CFloatVector {                            // retail std::vector<float> (12 bytes)
     float* _M_start;
@@ -48,7 +41,7 @@ struct CFloatVector {                            // retail std::vector<float> (1
 class __declspec(novtable) CEngineLocalDetailLayerDef : public CParentDefClassBase {
 public:
     CFloatVector     SpacingFromLayer;           // +0x3c
-    CObjectDefVector Objects;                    // +0x48
+    std::vector<CEngineLocalDetailObjectDef> Objects;                    // +0x48
     ~CEngineLocalDetailLayerDef();
 };
 

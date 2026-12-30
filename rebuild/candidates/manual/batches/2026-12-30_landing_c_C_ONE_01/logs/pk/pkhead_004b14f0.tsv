@@ -1,0 +1,6 @@
+# leaf ?RemoveThingActionParam@CManager@@QAEXJABVCCharString@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SParamIterator@@QAE@PAUSParamNode@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?push_back@CParamList@@QAEXABUSThingActionParam@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Find@CParamList@@QAEPAUSParamNode@@J@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0SThingActionParam@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1SThingActionParam@@QAE@XZ

@@ -101,10 +101,6 @@ bool __fastcall IsAwareOfThingImplementation(const CThingAICreature* creature, c
 namespace NCreatureAI {
 bool __fastcall IsBestTargetForAttack(const CThingAICreature& creature, const CThingCreatureBase* target);   // 0x00864840
 bool __fastcall IsOverridingFactionEnemyOnTarget(const CThingAICreature* creature, const CThing* target); // 0x00864B30
-inline bool __fastcall IsAwareOfThing(const CThingAICreature* creature, const CThing* thing, bool b)   // 0x008645E0
-{
-    return IsAwareOfThingImplementation(creature, thing, b, &CTCPerceiveThing::IsThingPerceived);
-}
 bool __fastcall IsToAttackTarget(CThingAICreature* creature, const CThingCreatureBase* target);
 }
 
@@ -124,7 +120,8 @@ bool __fastcall NCreatureAI::IsToAttackTarget(CThingAICreature* creature, const 
         }
         const CTCTargetingAI* targeting;
         if (creature->PeekTC(8, &targeting)) {
-            if (targeting->HasScriptTargetOverride() || IsAwareOfThing(creature, target, false))
+            if (targeting->HasScriptTargetOverride() ||
+                IsAwareOfThingImplementation(creature, target, false, &CTCPerceiveThing::IsThingPerceived))   // IsAwareOfThing 0x008645E0, expanded here
                 return true;
         }
     }

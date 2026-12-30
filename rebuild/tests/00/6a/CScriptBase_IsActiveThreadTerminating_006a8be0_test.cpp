@@ -12,7 +12,9 @@ class CScriptBase { public:
     SubThread* activeThread;
 };
 
-bool __stdcall IsActiveThreadTerminating(CScriptBase* self);
+class CThing;
+class CThingFilter_IsRegionEntranceActive { public: bool operator()(const CThing& thing) const; };
+static bool IsActiveThreadTerminating(CScriptBase* self) { CThingFilter_IsRegionEntranceActive filter; return filter((const CThing&)*self); }
 
 int main()
 {

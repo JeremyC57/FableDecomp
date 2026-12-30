@@ -1,32 +1,12 @@
-#pragma optimize("s",on)
-// Leaf: ?Destroy_range@@YIXPAUAnimPair@@0PAUAnimAlloc@@@Z
-// Reconstruction of std::_Destroy_range<allocator<pair<unsigned long, CAnimationEntry>>>
-// retail 0x00cd3625, __fastcall(first /*ecx*/, last /*edx*/, allocator* /*stack, ret 4*/)
-
-class CAnimationEntry { public:
-    // 12 bytes of members so the pair is 16 bytes total (key u32 + 12)
-    unsigned long a;
-    unsigned long b;
-    unsigned long c;
-    // destructor is the call target at 0x4aa840
-    ~CAnimationEntry();
-};
-
-struct AnimPair {
-    unsigned long first;
-    CAnimationEntry second;
-};
-
-struct AnimAlloc {
-    char dummy;
-};
-
-// The element destroy helper (call [0x4aa840]); modeled as a __fastcall taking this in ecx.
-void __fastcall DestroyPair_004d6902(AnimPair* self);
-
-void __fastcall Destroy_range(AnimPair* first, AnimPair* last, AnimAlloc* al)
-{
-    (void)al;
-    for (; first != last; ++first)
-        DestroyPair_004d6902(first);
-}
+// std::__destroy_aux for std::pair<CCharString, CTCBase::CRegisteredTCInfo> -- STLport 4.6
+// Leaf: ??$__destroy_aux@PAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@0@0ABU__false_type@0@@Z
+// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type (draft, not compiled).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CTCBase.h"
+template void __fastcall std::__destroy_aux(std::pair<CCharString, CTCBase::CRegisteredTCInfo>*, std::pair<CCharString, CTCBase::CRegisteredTCInfo>*, const std::__false_type&);

@@ -6,7 +6,7 @@
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50; CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const 0x004365B0
 //   and non-const 0x0040F020 (interface 0x6F CTCInventoryAbilities = presence word 3 bit 15, `test ch,ch ; jns`);
 //   CTCInventoryAbilities::GetButtonAbilityIsSetTo 0x005EDF33, IsAbilityQuickAccessEventInQueue 0x005EE99D and the empty
-//   0x005EDCEF (descriptive name ClearQuickAccessState: a bare `ret`); CThing::GetPlayer 0x004C7A30, CPlayer::GetJoystickDeviceNumber
+//   0x005EDCEF (descriptive name OnSpecialAbilityButtonReleased: a bare `ret`); CThing::GetPlayer 0x004C7A30, CPlayer::GetJoystickDeviceNumber
 //   0x00487510, CMainGameComponent::GetPPlayerInterface 0x00416359, CGamePlayerInterface::IsAssignableSpecialMoveButtonInQueue
 //   0x00445E90; CMainGameComponent::Get() 0x013B86A0.
 // Layout: Ego_r.pdb CWillButtonHelperTimer (56) with the retail 12-byte STLport vector: ButtonHeldDownTimer +0, WillAccumulatedLevel
@@ -34,6 +34,7 @@ public:
     bool IsAssignableSpecialMoveButtonInQueue(long button, EInputButtonEventType eventType, long playerNumber) const;   // 0x00445E90
 };
 #include "engine/CMainGameComponent.h"   // NF94 q11265: the shared header (GETPPLAYERINTERFACE) in place of the row-local model
+enum EHeroAbility;
 inline CMainGameComponent* GetMainGameComponent() { return CMainGameComponent::Get(); }
 
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -86,9 +87,9 @@ class CTCInventoryAbilities {
 public:
     unsigned char _pad[0x142];
     bool QuickAccessPending;                        // +0x142
-    bool GetButtonAbilityIsSetTo(long ability, long* button);   // 0x005EDF33
+    bool GetButtonAbilityIsSetTo(EHeroAbility ability, long& button) const;   // 0x005EDF33
     bool IsAbilityQuickAccessEventInQueue(EHeroAbility ability) const;        // 0x005EE99D
-    void ClearQuickAccessState();                   // 0x005EDCEF
+    void OnSpecialAbilityButtonReleased();                   // 0x005EDCEF
 };
 
 class CBaseIntelligentPointer {
@@ -152,7 +153,7 @@ void CWillButtonHelperTimer::FrameUpdate()
             if (creature->HasTC(0x6f))
                 abilities = (CTCInventoryAbilities*)creature->GetTC(0x6f);
             long button = -1;
-            if ((!abilities->QuickAccessPending && abilities->GetButtonAbilityIsSetTo(MyAbility, &button)
+            if ((!abilities->QuickAccessPending && abilities->GetButtonAbilityIsSetTo((EHeroAbility)MyAbility, *(&button))
                  && GetMainGameComponent()->GetPPlayerInterface()->IsAssignableSpecialMoveButtonInQueue(button, INPUT_BUTTON_TYPE_HELD, PCreature->GetPlayer().GetJoystickDeviceNumber()))
                 || (abilities->QuickAccessPending && abilities->IsAbilityQuickAccessEventInQueue(MyAbility))) {
                 ++ButtonHeldDownTimer;
@@ -171,6 +172,6 @@ void CWillButtonHelperTimer::FrameUpdate()
     if (!IsAICasting && CurrentState == 2) {
         CThing* creature = PCreature.Get();
         if (creature->HasTC(0x6f))
-            ((CTCInventoryAbilities*)creature->GetTC(0x6f))->ClearQuickAccessState();
+            ((CTCInventoryAbilities*)creature->GetTC(0x6f))->OnSpecialAbilityButtonReleased();
     }
 }

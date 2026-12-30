@@ -127,7 +127,7 @@
 #define FABLE_RETAIL_CHEROMARRIAGEINFO_DEFAULT_CTOR
 #define FABLE_RETAIL_COPINIONSET_SUBSCRIPT_CONST
 #define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_GREET
-#define FABLE_RETAIL_CTCPERCEIVETHING_CANSEEORSMELL
+#define FABLE_RETAIL_CTCPERCEIVETHING_ISTHINGPERCEIVED_DECL
 #define FABLE_RETAIL_CTCHEROSTATS_PEEKMARRIAGEINFO
 #define FABLE_RETAIL_COPINIONREACTIONMANAGER_REACTIONMATCHSTRENGTH
 #define FABLE_RETAIL_CTCSOUNDPLAYER_SETSPECIFICSAMPLEVOLUME
@@ -180,6 +180,17 @@ template <class T> const T& __fastcall GFLimitReturn(const T& value, const T& lo
 {
     return value < lo ? lo : value > hi ? hi : value;
 }
+// The copy that the married hours call is the size code of 0x0057EF86; the opinion terms expand it.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template <> inline const float& __fastcall GFLimitReturn(const float& value, const float& lo, const float& hi)
+{
+    return value < lo ? lo : value > hi ? hi : value;
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 extern const unsigned long INVALID_SAMPLE_ID;                                // 0x0129D25C
 // CThingAICreature::GetHomeBuilding (inline in retail; the header leaves its body to the includer, as landed 0x00958840 / 0x00946400).
 inline CThingBuilding* CThingAICreature::GetHomeBuilding() const { return HomeBuilding.Get(); }
@@ -270,7 +281,7 @@ void CTCWife::FrameUpdate()
                     deed_log->PostDeed((EOpinionDeedType)0x56, hero->GetPos(), 0, static_cast<CThingAICreature*>(&GetParentThing()), (EOpinionPostDeedType)1, false, false, 0, false, 0);
                     HouseDressingLevelLastCommentedOn = house->GetCurrentDressLevel();
                 }
-                if (perceive->CanSeeOrSmellPerceivedThing() && frame > FrameToCheckAppearanceChanges) {
+                if (perceive->IsThingPerceived() && frame > FrameToCheckAppearanceChanges) {
                     CheckAppearanceChanges(*hero);
                     FrameToCheckAppearanceChanges = frame + PHeroMarriageDef->SecondsBetweenCheckingPlayersAppearance * CMainGameComponent::GetConstantFPS();
                 }

@@ -108,9 +108,10 @@ public:
     void Uninitialise();                             // 0x0049BA20
 };
 enum EInputKey;                                      // MS forward enum (engine/CInputEvent.h defines it)
+#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+#include "engine/CTBaseSingleton.h"
 class CConsole {
 public:
-    static CConsole* Get();                          // 0x00414C90
     void Initialise(char a0, EInputKey a1, const CFontBank* a2);   // 0x009ED190 (Ego_r + FableWin ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z)
 };
 namespace NParticleEngine {
@@ -175,7 +176,7 @@ void CMainGameComponent::Shutdown()
     UninitEventPackageLoading();
     UninitEventPackageSaving();
     NParticleEngine::Uninitialise();
-    CConsole::Get()->Initialise(0x60, (EInputKey)0x29, PDebugFont.Data);
+    CTBaseSingleton<CConsole>::Get().Initialise(0x60, (EInputKey)0x29, PDebugFont.Data);
     PTextBank.ReleaseData();
     PTextBank.Data = 0;
     m_1c.reset();

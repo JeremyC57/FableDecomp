@@ -38,6 +38,10 @@ public: static CCharString FABLE_FASTCALL StatGetTypeName();
 // Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_OPERATORD_ONE
+public:
+    CTimeAppearanceFadeDef& operator=(CTimeAppearanceFadeDef const&);
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(33, sizeof(CTimeAppearanceFadeDef) == 0x38);
@@ -64,6 +68,10 @@ public:
     float         FadeInEnd;                                 // +0x2c
     float         FadeOutStart;                              // +0x30
     float         FadeOutEnd;                                // +0x34
+#ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_OPERATORD_ONE
+public:
+    CTimeAppearanceFadeDef& operator=(CTimeAppearanceFadeDef const&);
+#endif
 };
 #pragma pack(pop)
 

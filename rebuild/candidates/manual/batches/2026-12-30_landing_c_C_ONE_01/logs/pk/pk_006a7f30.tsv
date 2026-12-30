@@ -1,0 +1,4 @@
+# leaf ??RCThingFilter_HasTrackName@@QBE_NABVCThingTrackNode@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekTrackName@CThingTrackNode@@QBEABVCCharString@@XZ
+EQ	EQ	004a93c0	b,c	pickany	34	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

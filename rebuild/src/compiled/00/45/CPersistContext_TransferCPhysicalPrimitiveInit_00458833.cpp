@@ -45,7 +45,7 @@ template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<CPhysicalPrimitiveInit> {
     CPhysicalPrimitiveInit DefaultVal;                                                   // +0x00
     void TransferBinaryOut(CDataOutputStream& stream, const CPhysicalPrimitiveInit& value); // 0x0067F7D0
-    void TransferBinaryIn(CMemoryDataInputStream* stream, CPhysicalPrimitiveInit* value);   // 0x0067F870
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CPhysicalPrimitiveInit& value);   // 0x0067F870
 };
 
 class CPersistContext { public:
@@ -65,7 +65,7 @@ void CPersistContext::Transfer(T& value)
     CPersistTraits<T> traits;
     switch (Mode) {
     case 2:
-        traits.TransferBinaryIn(PLoadStream, &value);
+        traits.TransferBinaryIn(*PLoadStream, value);
         return;
     case 3:
         traits.TransferBinaryOut(*PSaveStream, value);

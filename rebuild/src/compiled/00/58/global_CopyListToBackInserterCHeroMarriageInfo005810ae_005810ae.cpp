@@ -1,57 +1,26 @@
-// _global::Copy_ListToBackInserter_CHeroMarriageInfo_005810ae(_List_iterator first, _List_iterator last, back_insert_iterator<vector<CHeroMarriageInfo>> result, const input_iterator_tag&, int*) -- STLport __copy (input iterators): push_back every CHeroMarriageInfo of a list range into a vector, return the back inserter
-// Leaf: Copy_ListToBackInserter_CHeroMarriageInfo_005810ae
+// Leaf: ??$__copy@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@std@@V?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@2@H@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@@0@U?$_List_iterator@VCHeroMarriageInfo@@U?$_Nonconst_traits@VCHeroMarriageInfo@@@std@@@0@0V10@ABUinput_iterator_tag@0@PAH@Z
+// std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>> std::__copy<std::_List_iterator<CHeroMarriageInfo, std::_Nonconst_traits<CHeroMarriageInfo>>, std::back_insert_iterator<std::vector<CHeroMarriageInfo, std::allocator<CHeroMarriageInfo>>>, int>(std::_List_ite
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005810AE, length 44 bytes, `ret 10h`; size-optimised TU.
-// Callees: vector<CHeroMarriageInfo>::push_back(const CHeroMarriageInfo&) @ 0x00580500 (landed, 24-byte elements).
-// Caller: copy(first, last, back_inserter(v)) @ 0x0058123A -- hidden result pointer in ecx, the tag reference in edx
-// (`lea edx,[ebp+13h]`, the first register-eligible argument after the hidden pointer), then on the stack the two list
-// iterators (each built in its slot by its user copy constructor: `mov eax,esp ; mov [eax],ecx`), the back inserter
-// (pushed as a plain word) and the null distance pointer.
-// Shape: STLport 4.x `__copy(first, last, result, const input_iterator_tag&, _Distance*)`:
-// `for (; first != last; ++first, ++result) *result = *first; return result;` -- the inserter's assignment is
-// container->push_back(node->_M_data) (`lea eax,[esi+8] ; push eax ; mov ecx,ebx ; call`), the list step node = node->_M_next,
-// `last` compared from its stack slot; the by-value back_insert_iterator (non-POD: user constructor) is returned through
-// the hidden pointer (`mov [edi],ebx ; mov eax,edi`). Under "s" the iterator members are __forceinline.
-// Label: the catalog's `_Copy_impl<_List_unchecked_iterator<..CHeroMarriageInfo..>, back_insert_iterator<vector<
-// CHeroMarriageInfo>>>` names the instantiation (Dinkumware spelling of the STLport __copy).
+// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 
 #include "engine/CHeroMarriageInfo.h"            // PDB layout, 0x18 bytes (only passed by reference here)
 
-struct CHeroMarriageInfoVector {                 // STLport vector<CHeroMarriageInfo>
-    CHeroMarriageInfo* _M_start;
-    CHeroMarriageInfo* _M_finish;
-    CHeroMarriageInfo* _M_end_of_storage;
-    void push_back(const CHeroMarriageInfo& x);  // 0x00580500
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_BACK_INSERTER
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#include "stlport/fable_containers.h"
 
-struct _List_node {
-    _List_node*       _M_next;                   // +0x00
-    _List_node*       _M_prev;                   // +0x04
-    CHeroMarriageInfo _M_data;                   // +0x08
-};
-
-struct _List_iterator {
-    _List_node* _M_node;
-    FABLE_FORCEINLINE _List_iterator(const _List_iterator& o) : _M_node(o._M_node) { }
-    FABLE_FORCEINLINE CHeroMarriageInfo& operator*() const { return _M_node->_M_data; }
-    FABLE_FORCEINLINE _List_iterator& operator++() { _M_node = _M_node->_M_next; return *this; }
-    FABLE_FORCEINLINE bool operator!=(const _List_iterator& o) const { return _M_node != o._M_node; }
-};
-
-struct back_insert_iterator {
-    CHeroMarriageInfoVector* container;
-    explicit back_insert_iterator(CHeroMarriageInfoVector& x) : container(&x) { }
-    FABLE_FORCEINLINE back_insert_iterator& operator=(const CHeroMarriageInfo& value) { container->push_back(value); return *this; }
-    FABLE_FORCEINLINE back_insert_iterator& operator*() { return *this; }
-    FABLE_FORCEINLINE back_insert_iterator& operator++() { return *this; }
-};
-
-struct input_iterator_tag { input_iterator_tag() { } };
-
-back_insert_iterator __fastcall Copy_ListToBackInserter_CHeroMarriageInfo_005810ae(_List_iterator first, _List_iterator last, back_insert_iterator result, const input_iterator_tag&, int*)
+namespace std {
+// STLport 4.6 _algobase.h; the list iterator's comparison and step are written out on its node.
+template <class I, class O, class D> O __fastcall __copy(I first, I last, O result, const input_iterator_tag&, D*)
 {
-    for (; first != last; ++first, ++result)
+    for (; first._M_node != last._M_node; first._M_node = first._M_node->_M_next, ++result)
         *result = *first;
     return result;
 }
+}
+typedef std::list<CHeroMarriageInfo>::iterator TIterator;
+typedef std::back_insert_iterator<std::vector<CHeroMarriageInfo> > TOut;
+template TOut __fastcall std::__copy(TIterator, TIterator, TOut, const std::input_iterator_tag&, int*);

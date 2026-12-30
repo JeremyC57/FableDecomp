@@ -1,0 +1,8 @@
+# leaf ?SelectItemOfType@CCategory@NInventory@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SItemMemFun@@QAE@P8CItem_Methods@@AE_NJ@Z@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ItemMemFunRef@@YA?AUSItemMemFun@@P8CItem_Methods@@AE_NJ@Z@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0SItemTypeBinder@@QAE@ABUSItemMemFun@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?BindItemType@@YA?AUSItemTypeBinder@@ABUSItemMemFun@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SSelectTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ

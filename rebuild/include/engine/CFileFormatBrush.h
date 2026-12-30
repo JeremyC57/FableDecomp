@@ -21,6 +21,12 @@
 #include "engine/C2DBoxI.h"
 #include "engine/C3DVector.h"
 #include "engine/C3DAngles.h"
+#ifdef FABLE_RETAIL_CFILELARGETHEMEPALETTEENTRY_CTOR_BODY
+#include <string.h>
+#ifdef _MSC_VER
+#pragma intrinsic(memset)
+#endif
+#endif
 #pragma pack(push,1)
 template<class T,unsigned short Version>class CBaseSerialise {public:
  unsigned long ByteLength;unsigned char SerialiseVersionNumber;
@@ -53,7 +59,13 @@ class COldFileFormatLevel3;class COldFileFormatBrush;
 class CFileFormatLevel:public CReplaceSerialise<CFileFormatLevel,COldFileFormatLevel3>{public:
  long MapDataOffset,ThingDataOffset,BrushDataOffset,NavigationDataOffset,NavigationSectionsOffset;
 };
+#ifdef FABLE_RETAIL_CFILELARGETHEMEPALETTEENTRY_CTOR_BODY   // opt-in (row 0x0050EE40): Fable.exe expands this constructor there
+class CFileLargeThemePaletteEntry {public:
+ CFileLargeThemePaletteEntry(){ThemePaletteThemeDefIndex=0;memset(ThemePaletteEntryName,0,sizeof(ThemePaletteEntryName));}
+ char ThemePaletteEntryName[128];long ThemePaletteThemeDefIndex;};
+#else
 class CFileLargeThemePaletteEntry {public:CFileLargeThemePaletteEntry();char ThemePaletteEntryName[128];long ThemePaletteThemeDefIndex;};
+#endif
 class CFileLargeThemePalette {CFileLargeThemePaletteEntry FileThemePaletteEntry[256];public:
  CFileLargeThemePalette();
  CFileLargeThemePaletteEntry&GetThemePaletteEntry(long index){return FileThemePaletteEntry[index];}

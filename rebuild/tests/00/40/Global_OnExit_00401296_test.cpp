@@ -6,7 +6,9 @@
 // as `__imp___onexit`, which is exactly the name `__declspec(dllimport) _onexit`
 // resolves to. That lets BOTH branches run here (the old test could only reach one).
 
-extern "C" _onexit_t __cdecl __onexit(_onexit_t function);
+// The row defines the CRT function _onexit itself (atonexit.obj); stdlib.h declares it. The library's onexit.obj defines _onexit and
+// atexit together: the atexit below keeps it out, so the call can only reach the row's object.
+extern "C" int __cdecl atexit(void (__cdecl *)(void)) { return 0; }
 extern "C" _onexit_t* __onexitend = 0;
 extern "C" _onexit_t* __onexitbegin = 0;
 
@@ -36,12 +38,12 @@ extern "C" _onexit_t (__cdecl *_imp___onexit)(_onexit_t) = &FakeOnExit;
 int main()
 {
     __onexitbegin = 0;
-    __onexit(&Callback);
+    _onexit(&Callback);
     if (g_dllCalls != 1 || g_seenFunction != &Callback) return 1;
     if (g_seenFirst != &__onexitbegin || g_seenLast != &__onexitend) return 2;
 
     __onexitbegin = reinterpret_cast<_onexit_t*>(-1);
-    if (__onexit(&Callback) != &Callback) return 3;
+    if (_onexit(&Callback) != &Callback) return 3;
     if (g_dllCalls != 1 || g_crtCalls != 1) return 4;
 
     printf("GLOBAL_ONEXIT_TEST PASS\n");

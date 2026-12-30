@@ -1,24 +1,17 @@
-#pragma optimize("y", off)
+// Leaf: ??$insert@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@std@@@?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXU?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Nonconst_traits@VCStringParserCommentBoundaries@@@std@@@1@U?$_List_iterator@VCStringParserCommentBoundaries@@U?$_Const_traits@VCStringParserCommentBoundaries@@@std@@@1@1@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004638A1.
+// Form: as row 0x00471C19 (the same template function), shared headers.
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO
+#define FABLE_RETAIL_CTCCREATUREOPINIONOFHERO_SERIALISE
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_BINARY
+#define FABLE_RETAIL_COPINIONTRANSIENTOFFSET_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
+#define FABLE_RETAIL_STLP_FALSE_TAG_POD
+#include "fable_compiler.h"
+#include "stlport/fable_containers.h"
+#include "engine/CTCCreatureOpinionOfHero.h"   // COpinionTransientOffset
+class CStringParserCommentBoundaries;
 #pragma optimize("s", on)
-// CRetailList_004638a1::Insert(SIterator where, SIterator first, SIterator last) -- the range insert forwarder: the three 4-byte iterator classes by value and a zero-initialised one-byte tag local (`stosb`)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004638A1, length 39 bytes.
-// Callees: the range insert @ 0x004638C8 (on the list: the position iterator by value -- its copy constructed in place in the reserved slot (`push ecx ; mov eax,esp ;
-// mov [eax],edx`) -- the two range words and the tag's address). Shape: a frame pointer (the game module), the tag local in the one-word frame (`push ecx`), edi saved for the `stosb`, `ret 0Ch`. The chunk label
-// "CEngineSceneGrid::GetCellBoundingBox" is propagated across the family; named by effect.
-struct STag_004638a1 { unsigned char m_tag; };   // POD: `STag()` value-initialises it (the `xor eax,eax ; stosb` into the frame byte)
-
-struct SIterator_004638a1 {                           // a 4-byte iterator class with a user copy constructor (passed by value through a reserved slot)
-    void* m_pNode;
-    SIterator_004638a1(const SIterator_004638a1& other) : m_pNode(other.m_pNode) { }
-};
-
-struct CRetailList_004638a1 {
-    void* m_pHead;
-    void InsertRange(SIterator_004638a1 where, void* first, void* last, const STag_004638a1& tag);   // 0x004638C8
-    void Insert(SIterator_004638a1 where, void* first, void* last);
-};
-
-void CRetailList_004638a1::Insert(SIterator_004638a1 where, void* first, void* last)
-{
-    InsertRange(where, first, last, STag_004638a1());
-}
+template void std::list<CStringParserCommentBoundaries, std::allocator<CStringParserCommentBoundaries> >::insert<std::_List_iterator<CStringParserCommentBoundaries, std::_Const_traits<CStringParserCommentBoundaries> > >(std::_List_iterator<CStringParserCommentBoundaries, std::_Nonconst_traits<CStringParserCommentBoundaries> >, std::_List_iterator<CStringParserCommentBoundaries, std::_Const_traits<CStringParserCommentBoundaries> >, std::_List_iterator<CStringParserCommentBoundaries, std::_Const_traits<CStringParserCommentBoundaries> >);

@@ -30,6 +30,9 @@ public:
     _List_node<_Tp>* _M_node;
 };
 }
+class CThing;
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ISTHINGINFOV_DECL
+#include "engine/CThingCreatureBase.h"
 class CThing { public:
     unsigned char _pad00[0x91];
     unsigned char StateBits;                        // +0x91 Dead 0x01 / IncludeInThingScans 0x04 / Activated 0x08 / InLimbo 0x20
@@ -116,7 +119,7 @@ EAIActionReturn CAIStateGroup_MinionWander::FaceAwayFromBuildings()
 {
     CThingBuilding* building = 0;
     PeekThingSearchTools().GetPBestLeafThing(CThingFilter_In2DRange(GetCreature().PeekPos(), 10.0f), CThingCompare_Nearest(GetCreature().PeekPos()), &building);
-    if (building && !building->IsDead() && GetCreature().IsThingInFOV(*building, true))
+    if (building && !building->IsDead() && ((const CThingCreatureBase&)GetCreature()).IsThingInFOV(*building, true))
         return AIAction_LookAtPos(AI_ACTION_REPEAT_ONCE, GetCreature().PeekPos() + (GetCreature().PeekPos() - building->PeekPos()), 0x11, 0.0027777f);
     return AI_ACTION_RETURN_DONE;
 }

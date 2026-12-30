@@ -10,6 +10,14 @@
 // a 0x18-byte frame; the result must be a non-POD (user constructors on the iterator) to come
 // back through a hidden pointer; the pair is built by its constructor from the key and &thing.
 #pragma pack(push, 4)                              // the __int64 after the vptr must not realign the class
+class CThing;
+namespace std { template <class T0> struct _Select1st; }
+namespace std { template <class T0> struct less; }
+namespace std { template <class T0> class allocator; }
+namespace std { template <class T0, class T1, class T2, class T3, class T4> class _Rb_tree; }
+namespace std { template <class T0, class T1> struct _Rb_tree_iterator; }
+namespace std { template <class T0, class T1> struct pair; }
+namespace std { template <class T0> struct _Nonconst_traits; }
 class CThing { public:
     virtual void v00();
     unsigned char    _pad04[0x14];
@@ -21,24 +29,24 @@ struct SUIDMapIterator {
     SUIDNode* m_pNode;
     SUIDMapIterator() { }
 };
-struct SUIDMapInsertResult {
+namespace std { template <> struct pair<std::_Rb_tree_iterator<std::pair<unsigned __int64 const, CThing*>, std::_Nonconst_traits<std::pair<unsigned __int64 const, CThing*> > >, bool> {
     SUIDMapIterator first;
     bool            second;
-};
-struct SUIDMapValue {
+}; }
+namespace std { template <> struct pair<unsigned __int64 const, CThing*> {
     const unsigned __int64 first;
     CThing*                second;
-    SUIDMapValue(const unsigned __int64& key, CThing* const& value) : first(key), second(value) { }
-};
-struct CUIDToThingMap {
+    pair(const unsigned __int64& key, CThing* const& value) : first(key), second(value) { }
+}; }
+namespace std { template <> class _Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing*>, std::_Select1st<std::pair<unsigned __int64 const, CThing*> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing*> > > { public:
     unsigned char _body[0x10];
-    SUIDMapInsertResult insert(const SUIDMapValue& value);   // 0x0052A200
-};
+    std::pair<std::_Rb_tree_iterator<std::pair<unsigned __int64 const, CThing*>, std::_Nonconst_traits<std::pair<unsigned __int64 const, CThing*> > >, bool> insert_unique(const std::pair<unsigned __int64 const, CThing*>& value);   // 0x0052A200
+}; }
 class CClass;
 class CThingManager { public:
     virtual void v00();
     unsigned char  _pad04[0x54];
-    CUIDToThingMap UIDToThingMap;                  // +0x58
+    std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CThing*>, std::_Select1st<std::pair<unsigned __int64 const, CThing*> >, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CThing*> > > UIDToThingMap;                  // +0x58
 protected:
     // N3 S1_LV1: ?OnCreateClass@CThingManager@@MAEXAAVCClass@@@Z (Ego_r + FableWin): protected virtual over the class observer's CClass&;
     // the thing is that object (offset 0), read through this row's CThing view.
@@ -49,5 +57,5 @@ public:
 void CThingManager::OnCreateClass(CClass& cls)
 {
     CThing& thing = reinterpret_cast<CThing&>(cls);
-    UIDToThingMap.insert(SUIDMapValue(thing.UniqueID, &thing));
+    UIDToThingMap.insert_unique(std::pair<unsigned __int64 const, CThing*>(thing.UniqueID, &thing));
 }

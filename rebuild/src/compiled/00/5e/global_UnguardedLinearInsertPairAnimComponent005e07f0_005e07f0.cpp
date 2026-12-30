@@ -1,5 +1,6 @@
 // _global::UnguardedLinearInsert_PairAnimComponent_005e07f0(pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*, pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >, CKeyPairCompareLess) -- SGI __unguarded_linear_insert over the anim-component pairs, ordered by key
-// Leaf: UnguardedLinearInsert_PairAnimComponent_005e07f0
+// Leaf: ??$__unguarded_linear_insert@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@U12@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@std@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@U10@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z
+// Leaf: __unguarded_linear_insert
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E07F0, length 141 bytes.
 // Identity: the manifest's `_Copy_backward<NGameText::CDataBankTextEntry*>` label is propagated and wrong -- this is the
 // SGI `__unguarded_linear_insert(last, T val, Compare comp)` (`ret 0Ch` = the 8-byte value + the 4-byte empty
@@ -13,7 +14,13 @@
 // reference). After `*last = val` the by-value `val` is destroyed by this callee (the pointer's release with the
 // pointee as `this`: `mov ecx,edi ; call [eax+4]`).
 // Callees: none direct (virtual slot 1 of the pointee).
+template <class K, class V> class CKeyPairCompareLess;
+namespace std {
+template <class _T1, class _T2> struct pair;
+template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
+}
 enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
+class CAnimComponentBase; template <class T> class CIVCountedPointer;
 
 class CAnimComponentBase { public:                  // CIVCountedPointeeBase-derived
     virtual void Destroy(int flags);         // slot 0
@@ -26,14 +33,18 @@ class CAnimComponentBase { public:                  // CIVCountedPointeeBase-der
     }
 };
 
-struct CIVCountedPointer {                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
+template <> class CIVCountedPointer<CAnimComponentBase> { public:                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
     CAnimComponentBase* Object;              // +0x00
-    ~CIVCountedPointer()
+    void Release()
     {
-        if (Object)
-            Object->Release();
+        CAnimComponentBase* old = Object;
+        if (old) {
+            old->Release();
+            Object = 0;
+        }
     }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+    ~CIVCountedPointer() { Release(); }
+    CIVCountedPointer<CAnimComponentBase>& operator=(const CIVCountedPointer<CAnimComponentBase>& other)
     {
         CAnimComponentBase* old = Object;
         if (old != other.Object) {
@@ -49,16 +60,19 @@ struct CIVCountedPointer {                   // CIVCountedPointer<CAnimComponent
     }
 };
 
-struct PairAnimComponent {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
+namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
     EAnimComponent    first;                 // +0x00
-    CIVCountedPointer second;                // +0x04
-};
+    CIVCountedPointer<CAnimComponentBase> second;                // +0x04
+}; }
+typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > PairAnimComponent;
 
-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
+template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public:                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
     bool operator()(const PairAnimComponent& a, const PairAnimComponent& b) const { return a.first < b.first; }
 };
+typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > CKeyPairCompareLess_T;
 
-void __fastcall UnguardedLinearInsert_PairAnimComponent_005e07f0(PairAnimComponent* last, PairAnimComponent val, CKeyPairCompareLess comp)
+namespace std {
+template <> void __fastcall __unguarded_linear_insert(PairAnimComponent* last, PairAnimComponent val, CKeyPairCompareLess_T comp)
 {
     PairAnimComponent* next = last;
     --next;
@@ -68,4 +82,5 @@ void __fastcall UnguardedLinearInsert_PairAnimComponent_005e07f0(PairAnimCompone
         --next;
     }
     *last = val;
+}
 }

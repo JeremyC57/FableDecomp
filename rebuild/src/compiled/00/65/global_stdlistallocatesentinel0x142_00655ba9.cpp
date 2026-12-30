@@ -1,3 +1,15 @@
-#pragma optimize("s",on)
-#include <stdlib.h>
-struct CircularNode_00655ba9{CircularNode_00655ba9* next;CircularNode_00655ba9* previous;};void** __fastcall std_list_allocate_sentinel_0x14_2(void** out,void* unusedRegister,void* unusedStack){(void)unusedRegister;(void)unusedStack;*(unsigned long*)out&=0;CircularNode_00655ba9* node=(CircularNode_00655ba9*)malloc(0x14);node->next=node;node->previous=node;*out=node;return out;}
+// Leaf: ??0?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00655BA9.
+// Form: as row 0x0057FDA2 (the same template function), the types as in row 0x00655495, shared headers.
+#define FABLE_RETAIL_NPLAYERGUI_CMULTISTATBAR_PASS23
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/CEnginePrimitive2DSprite.h"
+#include "engine/NPlayerGui_CMultiStatBar.h"
+#pragma optimize("s", on)
+template std::_List_base<NPlayerGui::CMultiStatBar::CStatUpdate, std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate > >::_List_base(std::allocator<NPlayerGui::CMultiStatBar::CStatUpdate > const &);

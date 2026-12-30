@@ -11,9 +11,9 @@ class CEnginePrimitive { public:
 
 // sub-object living at CEngineInternalPrimitiveGroup+0x50; the callee 0xbc5e90 is
 // a __fastcall member taking one int arg.
-struct CInner {
-    void Add(int v);  // 0xbc5e90 — real logic elsewhere
-};
+class CEnginePrimitiveHandle; namespace std { template <class> class allocator; template <class, class> class vector; template <> class vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > { public:
+    void reserve(unsigned int v);  // 0xbc5e90 — real logic elsewhere
+}; } typedef std::vector<class CEnginePrimitiveHandle, class std::allocator<class CEnginePrimitiveHandle> > CInner;
 
 struct CEngineInternalPrimitiveGroup {
     char pad_0[0x4c];   // +0x04 .. +0x4f (the vptr takes +0x00)
@@ -27,5 +27,5 @@ struct CEngineInternalPrimitiveGroup {
 void CEngineInternalPrimitiveGroup::Update(const CEnginePrimitive& prim, unsigned long a3)
 {
     m_5c = a3;
-    inner.Add(prim.fieldC);
+    inner.reserve((unsigned int)(prim.fieldC));
 }

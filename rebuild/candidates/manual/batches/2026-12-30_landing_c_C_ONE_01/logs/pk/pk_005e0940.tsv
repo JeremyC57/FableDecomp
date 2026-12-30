@@ -1,0 +1,10 @@
+# leaf ??$__push_heap@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@std@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??R?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBE_NABU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CIVCountedPointer@VCAnimComponentBase@@@@QBEPAVCIVCountedPointeeBase@@XZ
+EQ	EQ	005dfaa0	b,c	pickany	27	27	n	n	?Release@?$CIVCountedPointer@VCAnimComponentBase@@@@QAEXXZ
+EQ	EQ	005e0110	b,c	pickany	27	27	n	n	??1?$CIVCountedPointer@VCAnimComponentBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CIVCountedPointer@VCAnimComponentBase@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	61	-	n	n	??4?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@QAEAAU01@ABU01@@Z

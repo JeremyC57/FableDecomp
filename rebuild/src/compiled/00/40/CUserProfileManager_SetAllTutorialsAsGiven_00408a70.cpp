@@ -1,3 +1,4 @@
+// Leaf: ?SetAllTutorialsAsGiven@CUserProfileManager@@QAEXXZ
 // CUserProfileManager::SetAllTutorialsAsGiven() -- add every tutorial (1..94) with a text to the hero's log book under its _TITLE key (a "_PC" text key loses the suffix first) and mark each category as given
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -52,27 +53,10 @@ private: public:
     CPlayerManager* PlayerManager;                          // +0x1c
 };
 enum ETutorialCategory { TUTORIAL_CATEGORY_NONE };
-struct __true_type { };
-struct CTutorialCategoryVector {                            // STLport vector<ETutorialCategory>
-    ETutorialCategory* _M_start;
-    ETutorialCategory* _M_finish;
-    ETutorialCategory* _M_end_of_storage;
-    void _M_insert_overflow(ETutorialCategory* pos, const ETutorialCategory& x, const __true_type&, unsigned int count, bool atend);   // 0x00411A10
-    void push_back(const ETutorialCategory& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            if (_M_finish)
-                *_M_finish = x;
-            ++_M_finish;
-        } else {
-            __true_type trivial;
-            _M_insert_overflow(_M_finish, x, trivial, 1, true);
-        }
-    }
-};
+template <> void std::vector<ETutorialCategory>::_M_insert_overflow(ETutorialCategory*, const ETutorialCategory&, const std::__false_type&, unsigned int, bool);   // 0x00411A10
 class CUserProfileManager { public:
     unsigned char           _pad00[0x8c];
-    CTutorialCategoryVector GivenTutorialCategories;        // +0x8c
+    std::vector<ETutorialCategory> GivenTutorialCategories;        // +0x8c
     void SetAllTutorialsAsGiven();
 };
 

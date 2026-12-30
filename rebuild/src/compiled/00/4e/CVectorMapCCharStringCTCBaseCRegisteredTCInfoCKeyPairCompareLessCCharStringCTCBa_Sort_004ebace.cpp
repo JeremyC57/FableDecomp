@@ -1,19 +1,16 @@
-#include "rebuild_abi.h"
-// Leaf: TransferToGui
-
-class CGuiVarTransferBool { public:
-    void*        field_0;   // +0x00 -> ecx for callee
-    int          field_4;   // +0x04 -> edx for callee
-    char         pad_8[4];  // +0x08
-    unsigned char value;    // +0x0c -> pushed byte arg
-    unsigned char flag;     // +0x0d -> cleared to 0
-};
-
-// Callee: ecx = this->field_0, edx = this->field_4, one stack byte arg.
-extern void __fastcall CGuiVarTransferBool_Sink_004eb9a6(void* ecx, int edx, unsigned char val);
-
-void __fastcall CGuiVarTransferBool_TransferToGui(CGuiVarTransferBool* thisptr)
-{
-    CGuiVarTransferBool_Sink_004eb9a6(thisptr->field_0, thisptr->field_4, (unsigned char)thisptr->value);
-    thisptr->flag = 0;
-}
+// Leaf: ?Sort@?$CVectorMap@VCCharString@@VCRegisteredTCInfo@CTCBase@@V?$CKeyPairCompareLess@VCCharString@@VCRegisteredTCInfo@CTCBase@@@@@@QAEXXZ
+// public: void __thiscall CVectorMap<class CCharString, class CTCBase::CRegisteredTCInfo, class CKeyPairCompareLess<class CCharString, class CTCBase::CRegisteredTCInfo>>::Sort(void)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004EBACE.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_REGISTRY
+#include "fable_string.h"
+#include "engine/CVectorMap.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCBase.h"
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template void CVectorMap<CCharString, CTCBase::CRegisteredTCInfo>::Sort();

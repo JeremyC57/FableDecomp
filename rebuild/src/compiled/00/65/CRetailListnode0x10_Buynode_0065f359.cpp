@@ -1,28 +1,9 @@
-#pragma optimize("s",on)
-// Leaf: Buynode
-// CRetailList_node0x10::Buynode(const T&) -- malloc a 0x10-byte node and copy-construct the 8-byte value at +0x8 in place
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065F359, oracle length 33 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x10 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x8] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
-// copy-constructed in place with placement new (hence the null test on the value address) by the
-// out-of-line copy constructor @ 0x0065D87F; the node is returned. `this` (the list) is unused.
-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
-#include <new>
-extern "C" void* __cdecl malloc(unsigned int size);
-
-struct CRetailList_node0x10 {
-    struct value_type_0065d87f { unsigned char _body[0x8]; value_type_0065d87f(const value_type_0065d87f& other); };   // copy ctor 0x0065D87F
-    struct node { node* next; node* prev; value_type_0065d87f value; };
-    node* head;
-    node* Buynode(const value_type_0065d87f& value);
-};
-
-CRetailList_node0x10::node* CRetailList_node0x10::Buynode(const value_type_0065d87f& value)
-{
-    node* n = (node*)malloc(sizeof(node));
-    new (&n->value) value_type_0065d87f(value);
-    return n;
-}
+// Leaf: ?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskTorch@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskTorch@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskTorch@@@@@2@ABV?$CCountedPointer@VCVillageTaskTorch@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F359.
+// Form: as row 0x0065F37A (the same template function, other types), shared headers.
+#define FABLE_RETAIL_STLP_LIST
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+class CVillageTaskTorch;
+#pragma optimize("s", on)
+template std::_List_node<CCountedPointer<CVillageTaskTorch> > * std::list<CCountedPointer<CVillageTaskTorch>, std::allocator<CCountedPointer<CVillageTaskTorch> > >::_M_create_node(CCountedPointer<CVillageTaskTorch> const &);

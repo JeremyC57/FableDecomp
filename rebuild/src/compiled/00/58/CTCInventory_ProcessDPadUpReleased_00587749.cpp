@@ -1,3 +1,4 @@
+// Leaf: ?ProcessDPadUpReleased@CTCInventory@@UAEXXZ
 // CTCInventory::ProcessDPadUpReleased() -- D-pad-up release on the inventory screen: confirms a pending quick-access assignment, else cancels a pending quick-access removal, else falls back to the base behaviour
 #pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00587749, length 62 bytes.

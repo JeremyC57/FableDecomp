@@ -1,0 +1,4 @@
+00584157 no-home debt copy changed: ??$GetTC@VCTCHero@@@CThing@@QAEPAVCTCHero@@J@Z
+00584157 no-home debt copy changed: ??ACLongVector@@QAEAAJK@Z
+00584157 no-home debt copy changed: ?HasTC@CThing@@QAE_NJ@Z
+009ce050 no-home debt copy changed: ?IsEmpty@CCharString@@QBE_NXZ

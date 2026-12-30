@@ -1,5 +1,6 @@
 // GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStream& stream, vector<ENavigatorType>& value) -- write the element count, then every navigator type as a signed long
-// Leaf: ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@
+// Leaf: ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z
+// Naming (R1, 2026-12-24): the self was ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAUCDataOutputStreamWriter@@AAV?$vector@W4ENavigatorType@@@std@@@Z.
 //
 // Retail 0x006724F0, 55 bytes (+ int3 padding to 64), `ret` (__fastcall: the stream in ecx, the vector in edx).
 // Identity: the only caller is the binary transfer of CThingCreatureDef::NavigatorTypes (0x006724B0, called from
@@ -10,7 +11,7 @@
 // Shape: the landed generic template (0x0046AFF4 / 0x005C12A1): `count = value.size(); stream.WriteSLONG(count);
 //   for (i = 0; i < count; ++i) traits.TransferBinaryOut(stream, &value[i]);` with the enum traits inline; speed TU
 //   (aligned loop head, no frame).  `value._M_start` is re-read every pass because WriteSLONG is opaque.
-// Model: engine/CDataOutputStream.h + a methods-only writer adapter; the vector is STLport's three words.
+// Model: engine/CDataOutputStream.h + a methods-only writer adapter; the vector is the one of stlport/fable_containers.h.
 #define CDataOutputStream CDataOutputStreamLayout
 #include "engine/CDataOutputStream.h"
 #undef CDataOutputStream
@@ -21,34 +22,22 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-struct CDataOutputStreamWriter : CDataOutputStream {
-};
 
 enum ENavigatorType { NAVIGATOR_TYPE_NONE = -1, NAVIGATOR_TYPE_0 = 0 };
 
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    T* begin() { return _M_start; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
+#include "stlport/fable_containers.h"
 
 template <class T> struct CPersistTraits;
 template <> struct CPersistTraits<ENavigatorType> {
     ENavigatorType DefaultVal;
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const ENavigatorType* value) const
+    void TransferBinaryOut(CDataOutputStream& stream, const ENavigatorType* value) const
     {
         stream.WriteSLONG(*value);
     }
 };
 
 template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std::vector<T>& value)
+void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStream& stream, std::vector<T>& value)
 {
     CPersistTraits<T> traits;
     long count = value.size();
@@ -57,5 +46,5 @@ void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, std:
         traits.TransferBinaryOut(stream, &value[i]);
 }
 
-template void __fastcall GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStreamWriter& stream,
+template void __fastcall GFSerialiseVectorBinaryOut<ENavigatorType>(CDataOutputStream& stream,
                                                                     std::vector<ENavigatorType>& value);

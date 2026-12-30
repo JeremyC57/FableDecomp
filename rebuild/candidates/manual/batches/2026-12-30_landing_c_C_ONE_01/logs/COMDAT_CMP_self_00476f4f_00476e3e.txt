@@ -1,0 +1,8 @@
+selection	2	2	same
+size	76	76	same
+value	0	0	same
+bytes	041c8d0b91927f0b4f3c1b2d81cdab9c9747ef27	041c8d0b91927f0b4f3c1b2d81cdab9c9747ef27	same
+relocs	2	2	same
+  reloc	+29	type 20	?erase@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEPAVCEnvironmentThemeDef@@PAV3@0@Z
+  reloc	+42	type 20	?_M_fill_insert@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXPAVCEnvironmentThemeDef@@IABV3@@Z
+IDENTICAL

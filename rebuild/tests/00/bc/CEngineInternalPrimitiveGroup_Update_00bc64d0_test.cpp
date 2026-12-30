@@ -7,9 +7,10 @@ class CEnginePrimitive { public:
 static int g_lastAdd;
 static void* g_lastThis;
 
-struct CInner {
-    void Add(int v);
-};
+class CEnginePrimitiveHandle;
+namespace std { template <class> class allocator; template <class, class> class vector;
+template <> class vector<CEnginePrimitiveHandle, allocator<CEnginePrimitiveHandle> > { public: void reserve(unsigned int v); }; }
+typedef std::vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> > CInner;
 
 struct CEngineInternalPrimitiveGroup {
     char pad_0[0x4c];                   // +0x04 (the vptr takes +0x00)
@@ -21,7 +22,7 @@ struct CEngineInternalPrimitiveGroup {
 };
 
 // provide the extern the source calls
-void CInner::Add(int v) { g_lastAdd = v; g_lastThis = this; }
+void CInner::reserve(unsigned int v) { g_lastAdd = v; g_lastThis = this; }
 
 int main() {
     CEngineInternalPrimitiveGroup g;

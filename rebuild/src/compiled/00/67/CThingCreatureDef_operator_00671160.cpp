@@ -1,5 +1,5 @@
 // CThingCreatureDef::operator=(const CThingCreatureDef&) -- memberwise def assignment: CThingBaseDef part, the creature stun/speed/sense tuning, navigator-type vector, weapon/brain defs, the two engine graphics and the creature flag bits; returns *this
-// Leaf: ??4CThingCreatureDef
+// Leaf: ??4CThingCreatureDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00671160, length 848 bytes.
 // Callees: CThingBaseDef::operator= @ 0x00463950, vector<ENavigatorType>::operator= @ 0x006714B0.
 // Identity: reached through the jmp thunk 0x00671150 in slot 19 of vtable 0x0125B2DC =
@@ -18,12 +18,9 @@ class CThingBaseDef { public:
     CThingBaseDef& operator=(const CThingBaseDef& other);   // 0x00463950
 };
 
-struct CNavigatorTypeVector {           // retail std::vector<ENavigatorType> (12 bytes)
-    void* m_first;
-    void* m_last;
-    void* m_end;
-    CNavigatorTypeVector& operator=(const CNavigatorTypeVector& other);   // 0x006714B0
-};
+enum ENavigatorType { };
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "stlport/fable_containers.h"
 
 #pragma pack(push, 2)
 class CEngineGraphic { public:                 // 14 bytes, 2-aligned
@@ -58,7 +55,7 @@ class CThingCreatureDef : public CThingBaseDef { public:                        
     float FOV;                                  // +0xbc
     long Sex;                                   // +0xc0 ESex
     long CreatureType;                          // +0xc4 ECreatureType
-    CNavigatorTypeVector NavigatorTypes;        // +0xc8
+    std::vector<ENavigatorType> NavigatorTypes;        // +0xc8
     long InitialWeaponDef;                      // +0xd4
     long PrimaryMeleeWeaponDef;                 // +0xd8
     long SecondaryMeleeWeaponDef;               // +0xdc

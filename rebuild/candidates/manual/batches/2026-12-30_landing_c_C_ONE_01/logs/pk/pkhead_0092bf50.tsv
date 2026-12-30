@@ -1,0 +1,14 @@
+# leaf ?FaceAwayFromBuildings@CAIStateGroup_MinionWander@@AAE?AW4EAIActionReturn@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?GetSquaredMagnitude@C3DVector@@QBEMXZ
+NEQ	NEQ	0048bc40	b	pickany	33	36	n	n	?IsIncludedInThingScans@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CThingFilter_In2DRange@@QAE@ABVC3DVector@@M@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CThingCompare_Nearest@@QAE@ABVC3DVector@@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+EQ	EQ	0092be70	a2,b	pickany	177	177	n	y	??$?RVCThingBuilding@@@CThingCompare_Nearest@@QBEPAVCThingBuilding@@PAV1@0@Z
+EQ	EQ	0092c260	a,b	pickany	116	116	y	y	??$GetPBestLeafThing@VCThingFilter_In2DRange@@VCThingCompare_Nearest@@VCThingBuilding@@@CThingSearchTools@@QBE_NABVCThingFilter_In2DRange@@ABVCThingCompare_Nearest@@PAPAVCThingBuilding@@@Z

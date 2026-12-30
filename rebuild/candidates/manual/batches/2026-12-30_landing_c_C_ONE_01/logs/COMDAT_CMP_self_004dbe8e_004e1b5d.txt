@@ -1,0 +1,7 @@
+selection	2	2	same
+size	27	27	same
+value	0	0	same
+bytes	88b50190d18c7b1e80ff52a66e89a826d73caab6	88b50190d18c7b1e80ff52a66e89a826d73caab6	same
+relocs	1	1	same
+  reloc	+b	type 20	??1?$pair@VCCharString@@VCRegisteredTCInfo@CTCBase@@@std@@QAE@XZ
+IDENTICAL

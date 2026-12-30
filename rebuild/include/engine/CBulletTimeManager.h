@@ -63,6 +63,10 @@ public:
     // Declaration only, no layout change.
     void SetBulletTimeSlowdownMultiplier(long priority, void* key, float multiplier);   // 0x004C6170
 #endif
+#ifdef FABLE_RETAIL_CBULLETTIMEMANAGER_PREPAREFORLOAD
+    // Opt-in (row 0x004C6080): FableWin.pdb ?PrepareForLoad@CBulletTimeManager@@QAEXXZ. Declaration only.
+    void PrepareForLoad();                                       // 0x004C6080
+#endif
 #ifdef FABLE_RETAIL_CBULLETTIMEMANAGER_RECALCULATESOUNDPITCH
     // NF108 opt-in (2026-11-19, q5099, row 0x004C6140 RemoveBulletTimeSlowdownMultiplier): Ego_r.pdb
     // ?RecalculateSoundPitch@CBulletTimeManager@@AAEXXZ (private), out of line in retail at 0x004C5F10 (landed; 0x004C6170 binds this

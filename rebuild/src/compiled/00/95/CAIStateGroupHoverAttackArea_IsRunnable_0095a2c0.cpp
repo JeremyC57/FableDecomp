@@ -69,7 +69,9 @@ class CAIStateGroupBase { public:
 
 struct CAIStateGroup_EnemyCreatureBase : CAIStateGroupBase {
     CIntelligentPointer<CThingCreatureBase> PTargetThing;   // +0x14
-    CThingCreatureBase* GetEnemy();             // 0x0091DB50
+protected:
+    CThingCreatureBase* GetEnemy() const;   // 0x0091DB50
+public:
 };
 
 struct CAIStateGroup_HoverAttackArea : CAIStateGroup_EnemyCreatureBase {

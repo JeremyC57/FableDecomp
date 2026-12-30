@@ -1,4 +1,5 @@
 // CPlayer::InitPlayerGui() -- for the main player only: create the player GUI (component, world, player interface, player manager and the component's graphic bank), hand it to the global GUI holder and open it
+// Leaf: ?InitPlayerGui@CPlayer@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00487FB0, length 99 bytes.
 // Callees: CPlayerManager::GetMainPlayerNumber @ 0x00449700, operator new @ 0x00BFEA1A (0x338 bytes),
 // CPlayerGui::CPlayerGui(CMainGameComponent*, CWorld*, CGamePlayerInterface*, CPlayerManager*, CGraphicDataBank*)
@@ -10,6 +11,7 @@
 // the null result passed as 0 (`xor eax,eax` arm). The player interface and the graphic bank are assigned to locals
 // inside the argument list: retail loads bank/manager/interface into edi/ecx/ebx (ebx pushed in the arm) after the
 // null test and before the pushes; locals declared before `new` load before the call, plain arguments interleave.
+#define FABLE_RETAIL_CPLAYER_INITPLAYERGUI_DECL
 #include "engine/CPlayer.h"
 
 class CGraphicDataBank;
@@ -42,11 +44,8 @@ class CPlayerGui { public:
 #include "engine/CCountedPointer.h"
 #include "engine/CTBaseSingletonNoDefaultAlloc.h"
 
-struct CPlayer_Methods : CPlayer {
-    void InitPlayerGui();
-};
 
-void CPlayer_Methods::InitPlayerGui()
+void CPlayer::InitPlayerGui()
 {
     long number = Number;
     if (number == PlayerManager->GetMainPlayerNumber()) {

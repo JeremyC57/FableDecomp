@@ -1,0 +1,7 @@
+??A?$vector@VCCharString@@@@QBEABVCCharString@@I@Z
+?EndsWith@CCharString@@QBE_NABV1@@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetLength@?$CBasicString@D@@QBEKXZ
+?GetPlayerHeroLogBook@CPlayer@@QBEAAVCHeroLogBook@@XZ
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?push_back@CTutorialCategoryVector@@QAEXABW4ETutorialCategory@@@Z

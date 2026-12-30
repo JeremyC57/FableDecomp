@@ -1,6 +1,6 @@
 #pragma optimize("s",on)
 // __onexit(_onexit_t function) -- register an exit-time callback with the C runtime
-// Leaf: ___onexit
+// Leaf: __onexit
 // Library: msvcrt.lib(build\intel\dll_obj\atonexit.obj) __onexit
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00401296, 38 bytes. Callees: msvcr71!_onexit (import), __dllonexit (import).
 //
@@ -20,7 +20,7 @@
 typedef int (__cdecl* _onexit_t)(void);   // <stdlib.h>; the header is left out because it declares _onexit without dllimport outside /MD
 
 // The runtime DLL's registrar, reached through the import table.
-extern "C" __declspec(dllimport) _onexit_t __cdecl _onexit(_onexit_t function);
+extern "C" _onexit_t (__cdecl* _imp___onexit)(_onexit_t function);   // __imp___onexit, the import slot
 // Appends `function` to the module-private onexit table bounded by *first / *last.
 extern "C" _onexit_t __cdecl __dllonexit(
     _onexit_t function, _onexit_t** first, _onexit_t** last);
@@ -28,11 +28,11 @@ extern "C" _onexit_t __cdecl __dllonexit(
 extern "C" _onexit_t* __onexitend;
 extern "C" _onexit_t* __onexitbegin;
 
-extern "C" _onexit_t __cdecl __onexit(_onexit_t function)
+extern "C" _onexit_t __cdecl _onexit(_onexit_t function)
 {
     // No private table: hand the callback to the runtime DLL.
     if (__onexitbegin == reinterpret_cast<_onexit_t*>(-1))
-        return _onexit(function);
+        return _imp___onexit(function);
     // Otherwise record it in this module's own table.
     return __dllonexit(function, &__onexitbegin, &__onexitend);
 }

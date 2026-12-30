@@ -1,0 +1,5 @@
+# leaf ??$GFSerialiseVectorBinaryOut@W4ENavigatorType@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@W4ENavigatorType@@@@QBEXAAVCDataOutputStream@@PBW4ENavigatorType@@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEPAW4ENavigatorType@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@W4ENavigatorType@@V?$allocator@W4ENavigatorType@@@std@@@std@@QAEAAW4ENavigatorType@@I@Z

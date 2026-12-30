@@ -12,43 +12,9 @@
 // elements); retail CTable: Sprites +0x15c (Ego_r +0x18c), PHorizontalSeparations +0x168, PVerticalSeparations +0x16c
 // (Ego_r +0x19c / +0x1a0). The generated engine headers carry Ego_r offsets, so a local layout is used.
 // Opt: /O2 (16-aligned entry).
-#include <stdlib.h>
-namespace std {
-struct _Rb_tree_node_base {
-    int                 _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-template <class K, class V> class map {
-public:
-    _Rb_tree_node_base* _M_header;
-    unsigned int        _M_node_count;
-    int                 _M_key_compare;
-    void _M_erase(_Rb_tree_node_base* x);                // 0x00553690 for <ETableSprites, CCountedPointer<CComponent>>
-    void clear()
-    {
-        if (_M_node_count != 0)
-        {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-};
-template <class T> class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    ~vector() { if (_M_start) free(_M_start); }
-    T* begin() { return _M_start; }
-    unsigned int size() const { return unsigned int(_M_finish - _M_start); }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
 #include "engine/CCountedPointer.h"
 namespace NUISystem {
 enum ETableSprites { TABLE_SPRITE_0 };

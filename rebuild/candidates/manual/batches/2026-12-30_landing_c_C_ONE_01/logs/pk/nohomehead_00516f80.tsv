@@ -1,0 +1,7 @@
+??$_Construct@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@U12@@std@@YAXPAU?$pair@$$CBVCCharString@@VC2DVector@@@0@ABU10@@Z
+??0?$pair@$$CBVCCharString@@VC2DVector@@@std@@QAE@ABU01@@Z
+?_M_clone_node@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z
+?_M_create_node@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@ABU?$pair@$$CBVCCharString@@VC2DVector@@@std@@@Z
+?_S_left@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z
+?_S_right@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@@Z
+?allocate@CExitTextOffsetTree@@SAPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@I@Z

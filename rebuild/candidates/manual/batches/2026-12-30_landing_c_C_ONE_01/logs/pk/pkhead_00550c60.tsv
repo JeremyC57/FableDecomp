@@ -1,0 +1,8 @@
+# leaf ?Initialise@CTable@NUISystem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$map@W4ETableSprites@NUISystem@@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@K@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCComponent@NUISystem@@@@QBEPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_G?$vector@K@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@@I@Z

@@ -27,6 +27,8 @@ class CThingCreatureBase
 {
 public:
     bool HasAnim(const CCharString&, const CAnimFilterBase&) const;   // 0x00662C70
+protected:
+    void InitialiseMovementSpeed(float& speed, const CCharString& name) const;   // 0x00663510
 };
 
 class CThingAICreature : public CThingCreatureBase { public:
@@ -37,7 +39,6 @@ class CThingAICreature : public CThingCreatureBase { public:
     float         MaxJoggingSpeed;                   // +0x1bc
     float         MaxRunningSpeed;                   // +0x1c0
     float         MaxFlyingSpeed;                    // +0x1c4
-    void InitialiseMovementSpeed(float* speed, const CCharString& name);   // 0x00663510 (CThingCreatureBase)
 protected: void RandomiseMovementSpeed(float& speed); public:   // 0x00830260 (Ego_r + FableWin: protected, float&)
     void InitialiseMovementSpeeds();
 };
@@ -51,7 +52,7 @@ void CThingAICreature::InitialiseMovementSpeeds()
     }
     if (hasFlyAnim) {
         CCharString flyAnim("STANDARD_FLY", -1);
-        InitialiseMovementSpeed(&MaxFlyingSpeed, flyAnim);
+        InitialiseMovementSpeed(MaxFlyingSpeed, flyAnim);
     } else {
         MaxFlyingSpeed = 0.0f;
     }

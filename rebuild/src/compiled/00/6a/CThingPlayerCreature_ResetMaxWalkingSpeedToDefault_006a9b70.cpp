@@ -1,5 +1,5 @@
 // CThingPlayerCreature::ResetMaxWalkingSpeedToDefault() -- restores MaxWalkingSpeed from the creature def and re-initialises it under the "ST_WALK" speed table name
-// Leaf: ResetMaxWalkingSpeedToDefault
+// Leaf: ?ResetMaxWalkingSpeedToDefault@CThingPlayerCreature@@QAEXXZ
 // Retail: Fable.exe 0x006A9B70, 67 bytes. The catalog label "ResetMaxRunningSpeedToDefault" is propagated from
 // the same-shape 0x006A9BC0 (different member and literal); this body stores MaxWalkingSpeed and passes "ST_WALK".
 // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0, CThingCreatureBase::InitialiseMovementSpeed
@@ -28,7 +28,8 @@ template <class T> class CDefPointer { public:
 class CThingCreatureBase { public:
     unsigned char                   _pad00[0xe0];
     CDefPointer<CThingCreatureDef>  PDef;                // +0xe0
-    void InitialiseMovementSpeed(float* speed, const CCharString& name);   // 0x00663510
+protected:
+    void InitialiseMovementSpeed(float& speed, const CCharString& name) const;   // 0x00663510
 };
 
 class CThingPlayerCreature : public CThingCreatureBase { public:
@@ -41,5 +42,5 @@ void CThingPlayerCreature::ResetMaxWalkingSpeedToDefault()
 {
     MaxWalkingSpeed = PDef->MaxWalkingSpeed;
     CCharString name("ST_WALK", -1);
-    InitialiseMovementSpeed(&MaxWalkingSpeed, name);
+    InitialiseMovementSpeed(MaxWalkingSpeed, name);
 }

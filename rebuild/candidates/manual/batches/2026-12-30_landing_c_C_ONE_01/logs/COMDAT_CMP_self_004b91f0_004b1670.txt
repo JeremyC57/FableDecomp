@@ -1,0 +1,7 @@
+selection	2	2	same
+size	91	91	same
+value	0	0	same
+bytes	0f5d45ce47f1148e6a285c2d528a35f3cac1ffa4	0f5d45ce47f1148e6a285c2d528a35f3cac1ffa4	same
+relocs	1	1	same
+  reloc	+34	type 20	?Compare@?$CBasicString@D@@KIJPBD0@Z
+IDENTICAL

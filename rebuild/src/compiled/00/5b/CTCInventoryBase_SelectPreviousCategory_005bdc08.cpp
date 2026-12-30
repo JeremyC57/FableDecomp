@@ -1,5 +1,5 @@
 // CTCInventoryBase::SelectPreviousCategory() -- with at least one category and no selection in progress, deselects the current category, steps back (wrapping) and starts the category slide
-// Leaf: SelectPreviousCategory
+// Leaf: ?SelectPreviousCategory@CTCInventoryBase@NInventory@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BDC08, 111 bytes; size TU without a frame pointer here.
 // Shape: `size() >= 1` (`cmp eax,1 ; jb`); the index steps with `if (--SelectedCategoryIndex < 0)` (`dec ; jns`)
 // and wraps to `size() - 1`; the slide is Movement 1.0 (`fld1`), Moving true, Direction -1.0 (an immediate store).

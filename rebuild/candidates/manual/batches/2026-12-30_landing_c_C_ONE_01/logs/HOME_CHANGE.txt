@@ -1,0 +1,2 @@
+HOME_CHANGE 00661600 NODUPLICATES -> ANY, as measured (inline member: FableWin.pdb has CTCPerceiveThing::IsThingPerceived on line 41 of tc_perceive_thing.hpp; on the MAY list of home_change.py)
+HOME_CHANGE 006a92b0 NODUPLICATES -> ANY, as measured (constructor of CJoystick::CInitRumble, inline in engine/CJoystick.h: two PDBs take it from thing_player_creature.obj, the own functions of the class stand in lib_joystick.obj; expanded at 007a8681 and 007b0f32 in two other objects; on the MAY list of home_change.py)

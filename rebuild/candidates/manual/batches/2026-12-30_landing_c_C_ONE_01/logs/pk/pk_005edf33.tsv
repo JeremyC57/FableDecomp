@@ -1,0 +1,3 @@
+# leaf ?GetButtonAbilityIsSetTo@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@AAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CButtonMap@@QBEPAUSButtonEntry@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?FindAbility@@YAPAUSButtonEntry@@ABUCButtonMap@@J@Z
