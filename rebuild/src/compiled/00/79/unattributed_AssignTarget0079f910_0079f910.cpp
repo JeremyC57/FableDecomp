@@ -1,30 +1,27 @@
-// Leaf: ?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z
-// CClass_0079f910::AssignTarget_0079f910(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer<CThing> into the member pointer at +0x88
+// CTCWillLightning::SetTargetOverride(CThing&) -- sets PTargetOverride (+0x88) to the target through a temporary CIntelligentPointer<CThing>
+// Leaf: ?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F910, oracle length 74 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer<CThing>::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x88] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
-// A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
-// +0x88, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
-// One of 13 bodies of this shape.
-class CBaseObject;
-
+// The temporary (class table 0x01238C6C) is made with the inlined constructor (base constructor 0x00A01B10, SetPItem 0x00A01B90), its item is
+// read back with GetPItem 0x00A01B50 into the member, and it is destroyed with 0x00A01C10.
+// Name and signature: Ego_r.pdb and FableWin.pdb. The class and its member come from the shared header.
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCWILLLIGHTNING_CLASS
+#define FABLE_RETAIL_CTCWILLLIGHTNING_SETTARGETOVERRIDE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/CIntelligentPointer.h"
-class CThing;
+#include "engine/CTCWillLightning.h"
 
-struct CClass_0079f910 {
-    unsigned char _pad[0x88];
-    CBaseIntelligentPointer m_target;      // +0x88
-    void AssignTarget_0079f910(CBaseObject* thing);
-};
-
-void CClass_0079f910::AssignTarget_0079f910(CBaseObject* thing)
+void CTCWillLightning::SetTargetOverride(CThing& target)
 {
-    CIntelligentPointer<CThing> pointer;
-    pointer.SetPItem(thing);
-    m_target.SetPItem(pointer.GetPItem());
+    PTargetOverride = &target;
 }

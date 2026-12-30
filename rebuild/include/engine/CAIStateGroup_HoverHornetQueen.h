@@ -139,6 +139,11 @@ public:
     virtual bool IsCombatStateGroup() const;                                     // slot 20 0x00903134
 public:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_SETUPARENA   // opt-in (C_NIPT2_2, row 0x0095B5A0): ?SetupArena@CAIStateGroup_HoverHornetQueen@@IAEXXZ (Ego_r.pdb + FableWin.pdb); no layout change
+protected:
+    void SetupArena();                                                           // 0x0095B3E0
+public:
+#endif
     static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
     public: virtual void Update();
 #endif

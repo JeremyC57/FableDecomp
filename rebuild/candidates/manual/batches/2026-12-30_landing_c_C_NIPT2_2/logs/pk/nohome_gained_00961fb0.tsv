@@ -1,0 +1,16 @@
+??$GetTC@VCTCBoss@@@CThing@@QAE_NPAPAVCTCBoss@@@Z
+??$GetTC@VCTCBoss@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBoss@@@Z
+??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NPAPAVCTCTargetingBase@@@Z
+??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCTargetingBase@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?IsDead@CThing@@QBE_NXZ
+?StatGetInterfaceType@CTCBoss@@SI?AW4ETCInterfaceType@@XZ
+?StatGetInterfaceType@CTCTargetingBase@@SI?AW4ETCInterfaceType@@XZ
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z

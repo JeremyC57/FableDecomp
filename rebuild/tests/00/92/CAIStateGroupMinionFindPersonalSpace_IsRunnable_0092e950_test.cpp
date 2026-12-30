@@ -1,323 +1,136 @@
-// Behaviour test for 0092e950: src/0092e950.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. CAIStateGroup_MinionFindPersonalSpace::IsRunnable()
-#include "fable_compiler.h"
+// Links the row's object: CAIStateGroup_MinionFindPersonalSpace::IsRunnable(). When the creature itself passes IsSpaceInvader, the creatures in the box round its place (its whole numbers, the personal space on every side) are searched, itself left out; the first one that passes too
+// becomes the target (+14). The found list is freed. The search 00725F10 stands in the row's object; the test puts its own in its place.
 #include <cstdio>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CAIStateGroup_MinionFindPersonalSpace::IsRunnable() -- when the creature's personal space is being invaded, search the rough box of the personal-space radius around it for the invader and latch the first one found
-// Leaf: ?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0092E950, length 308 bytes (+ int3 padding).
-// Callees: IsSpaceInvader(CThingCreatureBase*) @ 0x0092E890, the creature's physics-info accessor @ 0x006A4D00
-// (+0x60 sub-object + 0xc; manifest "DoSizeof" is propagated), the static radius getter @ 0x00661CC0 (`fld [g] ; ret`,
-// so the object expression is evaluated and ignored), CThing::GetPosition @ 0x004C73D0, __ftol2 @ 0x00BFEA70 (x3),
-// CAIStateGroupBase::GetPWorld @ 0x008FCFC0, the world's thing-search tools (+0x20) GetThingsInRoughArea @ 0x00725F10,
-// free @ 0x00BFEA14 (the vector block), CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor (vtable 0x0123E7D8).
-// Shape: the box is built by a centre/radius C2DBoxI constructor from the truncated position and the truncated radius
-// (x and y then become the far corner in place); the result vector is a POD {first, last, end} with a freeing
-// destructor; the loop re-reads `last` each pass and returns from inside. The PCreature reads go through an inline
-// GetCreature() accessor and the world pointer is a named local (GetPWorld runs before the argument pushes).
-// GetThingsInRoughArea is written above as a same-TU stand-in (not a reconstruction of 0x00725F10): it takes the box
-// and filter by address (they escape, so PCreature is re-read after the filter store) but reads and rewrites the
-// result vector's three words by value, so `found` does not escape (its start stays in ebx across the loop, the zero
-// stays in ebp). The filter, box and search sit in a nested block: VC7.1 packs escaped locals by lexical scope, so
-// the latch temporary in the loop then shares the filter's frame slot as in retail.
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-class CTCBase;
-class CWorld;
-
-// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
-// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
-// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);       // 0x0040F020 / 0x004365B0 (per-TU copies)
-};
-
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x60 - 0x4c];
-    void* m_pSub60;                             // +0x60 (typed per use below)
-    unsigned char _pad2[0x91 - 0x64];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
-    {
-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
-    FABLE_FORCEINLINE CInterfaceMap::SEntry* FindEntry(long interfaceType)
-    {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        CInterfaceMap::SEntry* sel;
-        if (it == map->last) sel = map->last;
-        else if (it->type <= interfaceType) sel = it;
-        else sel = map->last;
-        return sel;
-    }
-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-        }
-    }
-};
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    void SetPItem(CThing* item);                // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-long __fastcall GFGetCurrentFrame();            // 0x0049D870
-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void v13();
-    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
-    virtual void v15(); virtual void v16(); virtual void v17();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    unsigned long* GetPWorldSeed();             // 0x008FCFD0
-    // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
-    unsigned long Random(unsigned long range)
-    {
-        unsigned long* seed = GetPWorldSeed();
-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
-        *seed = next;
-        unsigned long rotated = GFROR13(next);
-        *seed = rotated;
-        return rotated % range;
-    }
-};
-
-// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-class C3DVector { public: float x, y, z; };
-class CThingCreatureBase;
-struct CPersonalSpaceInfo {
-    static float GetPersonalSpaceRadius();      // 0x00661CC0
-};
-class CThingCreatureBase : public CThing { public:
-    CPersonalSpaceInfo* GetPersonalSpaceInfo(); // 0x006A4D00
-    const C3DVector& GetPosition();             // 0x004C73D0
-};
-class C2DCoordI { public:
-    long X, Y;
-    C2DCoordI(long x, long y) : X(x), Y(y) { }
-};
-class C2DBoxI { public:
-    long x0, y0, x1, y1;
-    C2DBoxI(const C2DCoordI& centre, long radius) : x0(centre.X - radius), y0(centre.Y - radius), x1(centre.X + radius), y1(centre.Y + radius) { }
-};
-extern "C" void __cdecl free(void* block);      // 0x00BFEA14
-struct CCreatureVector {                        // std::vector<CThingCreatureBase*> (STLport: first, last, end)
-    CThingCreatureBase** m_pFirst;
-    CThingCreatureBase** m_pLast;
-    CThingCreatureBase** m_pEnd;
-    CCreatureVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-    ~CCreatureVector() { if (m_pFirst) free(m_pFirst); }
-};
-class CThingFilter_IsNot { public:
-    CThing* m_pThing;
-    CThingFilter_IsNot(CThing* thing) : m_pThing(thing) { }
-};
-class CThingSearchTools { public:
-    bool GetThingsInRoughArea(const C2DBoxI& box, const CThingFilter_IsNot& filter, CCreatureVector& out);  // 0x00725F10
-};
-class CWorld { public:
-    unsigned char _pad[0x20];
-    CThingSearchTools* m_pSearchTools;          // +0x20
-};
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
-    virtual void v00();
-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem(item); }
-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
-    CIntelligentPointerCreature PSpaceInvader;  // +0x14
-    CWorld* GetPWorld();                        // 0x008FCFC0
-    bool IsSpaceInvader(CThingCreatureBase* creature);  // 0x0092E890
-    CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
-    virtual bool IsRunnable();
-};
-
-bool SearchRoughArea_00725f10(CThingSearchTools* tools, const C2DBoxI* box, const CThingFilter_IsNot* filter, CThingCreatureBase** first, CThingCreatureBase** last, CThingCreatureBase** end);
-CThingCreatureBase** SearchResultFirst_00725f10();
-CThingCreatureBase** SearchResultLast_00725f10();
-CThingCreatureBase** SearchResultEnd_00725f10();
-__declspec(noinline) bool CThingSearchTools::GetThingsInRoughArea(const C2DBoxI& box, const CThingFilter_IsNot& filter, CCreatureVector& out)
-{
-    bool found = SearchRoughArea_00725f10(this, &box, &filter, out.m_pFirst, out.m_pLast, out.m_pEnd);
-    out.m_pFirst = SearchResultFirst_00725f10();
-    out.m_pLast = SearchResultLast_00725f10();
-    out.m_pEnd = SearchResultEnd_00725f10();
-    return found;
-}
-
-bool CAIStateGroup_MinionFindPersonalSpace::IsRunnable()
-{
-    if (IsSpaceInvader(GetCreature())) {
-        float radius = GetCreature()->GetPersonalSpaceInfo()->GetPersonalSpaceRadius();
-        CCreatureVector found;
-        {
-            CThingFilter_IsNot notSelf(GetCreature());
-            const C3DVector& pos = GetCreature()->GetPosition();
-            long x = (long)pos.x;
-            long y = (long)pos.y;
-            C2DBoxI box(C2DCoordI(x, y), (long)radius);
-            CWorld* world = GetPWorld();
-            world->m_pSearchTools->GetThingsInRoughArea(box, notSelf, found);
-        }
-        for (CThingCreatureBase** it = found.m_pFirst; it != found.m_pLast; ++it) {
-            CThingCreatureBase* creature = *it;
-            if (IsSpaceInvader(creature)) {
-                PSpaceInvader = CIntelligentPointerCreature(creature);
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-// ---- stubs and driver ----
 #include <cstdlib>
-static CThingCreatureBase* g_invaders[4];
-static int g_invaderCount = 0, g_isCalls = 0, g_searches = 0, g_setItems = 0;
-static C2DBoxI g_lastBox(C2DCoordI(0, 0), 0);
-static CThing* g_lastNotThing = 0;
-static CThingCreatureBase** g_resultFirst = 0;
-static unsigned long g_resultCount = 0;
-static C3DVector g_pos;
-static CPersonalSpaceInfo g_info;
-static CWorld g_world;
-static CThingSearchTools g_tools;
-bool CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(CThingCreatureBase* creature)
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    ++g_isCalls;
-    for (int i = 0; i < g_invaderCount; ++i)
-        if (g_invaders[i] == creature) return true;
-    return false;
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-CPersonalSpaceInfo* CThingCreatureBase::GetPersonalSpaceInfo() { return &g_info; }
-float CPersonalSpaceInfo::GetPersonalSpaceRadius() { return 7.9f; }
-const C3DVector& CThingCreatureBase::GetPosition() { return g_pos; }
-CWorld* CAIStateGroup_MinionFindPersonalSpace::GetPWorld() { return &g_world; }
-bool SearchRoughArea_00725f10(CThingSearchTools* tools, const C2DBoxI* box, const CThingFilter_IsNot* filter,
-    CThingCreatureBase** first, CThingCreatureBase** last, CThingCreatureBase** end)
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
 {
-    ++g_searches; g_lastBox = *box; g_lastNotThing = filter->m_pThing;
-    return tools == &g_tools && first == 0 && last == 0 && end == 0;
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
 }
-CThingCreatureBase** SearchResultFirst_00725f10() { return g_resultFirst; }
-CThingCreatureBase** SearchResultLast_00725f10() { return g_resultFirst ? g_resultFirst + g_resultCount : 0; }
-CThingCreatureBase** SearchResultEnd_00725f10() { return g_resultFirst ? g_resultFirst + g_resultCount : 0; }
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { ++g_setItems; m_pItem = item; }
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointerCreature::v00() {}
-static CThingCreatureBase** Results(CThingCreatureBase* a, CThingCreatureBase* b, CThingCreatureBase* c)
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PtrMake@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@PtrSet@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PtrEnd@4")
+static void Brain() { W(At(0), 4) = (long)At(1); W(At(1), 0x18) = (long)At(2); }          // the state group, its brain (+4), the creature (+18)
+static Byte* Me() { return (Byte*)W(W(At(0), 4), 0x18); }
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_early[65536]; static size_t g_used = 0, g_early_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
 {
-    CThingCreatureBase** p = (CThingCreatureBase**)malloc(3 * sizeof(CThingCreatureBase*));
-    p[0] = a; p[1] = b; p[2] = c; return p;
+    if (!g_on) { char* p = (char*)g_early + g_early_used; g_early_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
 }
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+static int g_found;
+extern "C" long __fastcall IsInvader(long self, int, long a1) { Say("IsInvader %s %s\n", Val(self), Val(a1)); return ((Reply(3)) != 0) | 0x5A5A00; }
+#pragma comment(linker, "/alternatename:?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z=@IsInvader@12")
+extern "C" long __fastcall PeekPos(long self) { Say("PeekPos %s\n", Val(self)); return (long)(self + 0x100); }
+#pragma comment(linker, "/alternatename:?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ=@PeekPos@4")
+extern "C" float __fastcall GetRadius() { Say("GetRadius \n"); return (float)(Reply(20) * 0.3f); }
+#pragma comment(linker, "/alternatename:?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ=@GetRadius@0")
+extern "C" long __fastcall GetPos(long self) { Say("GetPos %s\n", Val(self)); return (long)(self + 0x100); }
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
+extern "C" long __fastcall GetWorld(long self) { Say("GetWorld %s\n", Val(self)); return (long)(At(5)); }
+#pragma comment(linker, "/alternatename:?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ=@GetWorld@4")
+extern "C" void __fastcall Search(void* self, int, const long* box, void** but, void*** list)
+{
+    int i, n = Reply(6); Say("search by %s in %ld %ld %ld %ld without %s; %d %d %d\n", Val((long)self), box[0], box[1], box[2], box[3], Val((long)*but), !list[0], !list[1], !list[2]); if (!n) return;
+    list[0] = (void**)malloc(4 * n); for (i = 0; i < n; ++i) list[0][i] = At(8 + i); list[1] = list[2] = list[0] + n;
+}
+extern "C" void __cdecl RealSearch();
+#pragma comment(linker, "/alternatename:_RealSearch=??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z")
+extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+static void Jump(void* from, void* to) { unsigned long old; Byte* p = (Byte*)from; VirtualProtect(p, 5, 0x40, &old); p[0] = 0xE9; *(long*)(p + 1) = (Byte*)to - p - 5; }
+static void Patches()                                                                  // these stand in the row's object; the test puts a jump to its own at their start
+{
+    static bool done = false; if (done) return; done = true;
+    Jump(RealSearch, Search);
+}
+extern "C" Byte __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ")
+static void Setup() { int i; Patches(); Brain(); W(At(5), 0x20) = (long)At(6); for (i = 0; i < 3; ++i) F(At(2), 0x100 + 4 * i) = (Any(400) - 200) * 0.37f; }
+static long Own() { long r; NewHeap(); r = Row(At(0)); CHECK(Live() == 0 && g_wrong == 0); return r; }
+static long Told()
+{
+    long s = (long)At(0), box[4], x, y, r; float* pos; void *me = Me(), **list[3] = { 0, 0, 0 }, **p; if (!(Byte)IsInvader(s, 0, (long)me)) return 0;
+    PeekPos((long)me); float radius = GetRadius(); pos = (float*)GetPos((long)me); x = (long)pos[0]; y = (long)pos[1]; r = (long)radius; box[0] = x - r; box[1] = y - r; box[2] = x + r; box[3] = y + r;
+    Search((void*)W(GetWorld(s), 0x20), 0, box, &me, list); for (p = list[0]; p != list[1]; ++p) if ((Byte)IsInvader(s, 0, (long)*p)) { Assign(At(0) + 0x14, *p); return 1; } return 0;
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+extern "C" unsigned long g_nothing[256]; unsigned long g_nothing[256];
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z=_Never")
+#pragma comment(linker, "/alternatename:??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z=_Never")
+#pragma comment(linker, "/alternatename:?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z=_Never")
+#pragma comment(linker, "/alternatename:?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B=_g_nothing")
+#pragma comment(linker, "/alternatename:?MaxLayers@NThingMap@@3JA=_g_nothing")
+#pragma comment(linker, "/alternatename:?NoThingsScanned@CThingSearchTools@@2KA=_g_nothing")
+#pragma comment(linker, "/alternatename:?SearchID@CThingSearchTools@@2KA=_g_nothing")
+#pragma comment(linker, "/alternatename:?NoLookups@CThingSearchTools@@2KA=_g_nothing")
+enum { CASES = 150 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    g_world.m_pSearchTools = &g_tools;
-    CThingCreatureBase* self = (CThingCreatureBase*)calloc(1, 0x100);
-    CThingCreatureBase* a = (CThingCreatureBase*)calloc(1, 0x100);
-    CThingCreatureBase* b = (CThingCreatureBase*)calloc(1, 0x100);
-    CAIBrain brain; memset(&brain, 0, sizeof(brain)); brain.PCreature = self;
-    CAIStateGroup_MinionFindPersonalSpace* group = (CAIStateGroup_MinionFindPersonalSpace*)calloc(1, sizeof(CAIStateGroup_MinionFindPersonalSpace));
-    group->PBrain = &brain;
-    // the creature itself is not being invaded: no search
-    g_invaderCount = 0;
-    CHECK(!group->CAIStateGroup_MinionFindPersonalSpace::IsRunnable() && g_searches == 0 && g_isCalls == 1);
-    // invaded, b is the invader: box is position +- truncated radius, filter excludes self, b latched
-    g_invaders[0] = self; g_invaders[1] = b; g_invaderCount = 2;
-    g_pos.x = 100.6f; g_pos.y = -20.4f; g_pos.z = 3.0f;
-    g_resultFirst = Results(a, b, self); g_resultCount = 3;
-    CHECK(group->CAIStateGroup_MinionFindPersonalSpace::IsRunnable());
-    CHECK(g_searches == 1 && g_lastNotThing == self && group->PSpaceInvader.m_pItem == b);
-    CHECK(g_lastBox.x0 == 93 && g_lastBox.y0 == -27 && g_lastBox.x1 == 107 && g_lastBox.y1 == -13);
-    // invaded but nobody in the box is an invader: false, nothing latched
-    group->PSpaceInvader.m_pItem = 0; g_invaders[1] = 0;
-    g_resultFirst = Results(a, b, a); g_resultCount = 2;
-    CHECK(!group->CAIStateGroup_MinionFindPersonalSpace::IsRunnable() && group->PSpaceInvader.m_pItem == 0 && g_searches == 2);
-    // empty result
-    g_resultFirst = 0; g_resultCount = 0;
-    CHECK(!group->CAIStateGroup_MinionFindPersonalSpace::IsRunnable() && g_searches == 3);
-    if (fails == 0) printf("0092e950_TEST PASS\n");
-    return fails;
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(answers[1] > 1 && answers[0] > 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0092e950_TEST PASS\n");
+    return 0;
 }

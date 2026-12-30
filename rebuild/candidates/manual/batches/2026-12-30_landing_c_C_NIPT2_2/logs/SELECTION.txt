@@ -1,0 +1,24 @@
+SELECTION_CHANGE 005ed440 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z
+SELECTION_CHANGE 006f17a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 0074d0d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z
+SELECTION_CHANGE 007898a3 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z
+SELECTION_CHANGE 00805fe0 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00806910 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00806990 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00807320 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00807520 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 008081b0 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x17850148@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x17850148@@PAH@Z
+SELECTION_CHANGE 00808230 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00808950 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00809650 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00809700 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 00809f30 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 0080a240 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 0080af70 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE 0080b4f0 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@Z
+SELECTION_CHANGE 0084b1c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z
+SELECTION_CHANGE 0085ab00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z
+SELECTION_CHANGE 008abc90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z
+SELECTION_CHANGE 008bd610 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
+SELECTION_CHANGE 0091c080 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ
+SELECTION_CHANGE summary: 71 rows measured, 60 unchanged, 11 changed, 12 not measured

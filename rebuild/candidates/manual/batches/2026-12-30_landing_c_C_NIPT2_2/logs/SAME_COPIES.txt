@@ -1,0 +1,7 @@
+SAME	0x005ED440 new self (pickany) v 0x0072E130 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x00772BB0 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x007B90F0 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x007BA550 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x005ED440 new self (pickany) v 0x00923510 (pickany): ?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z [comdat_cmp IDENTICAL]
+SAME	0x008BD610 new self (pickany) v 0x008B9C90 (pickany): ?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z [comdat_cmp IDENTICAL]
+SAME	0x0091C080 new self (pickany) v 0x0091C3D0 (pickany): ?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ [comdat_cmp IDENTICAL]

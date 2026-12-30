@@ -11,6 +11,9 @@
 //   asserts without a direction read (any count 1..7 at function / case / clock / either copy) do not match; the X-only test and 1..4
 //   copies of the three-component test match (1 kept).
 // FITTED: the assert condition (chosen by grading among plausible validity checks of a freshly computed direction).
+// Inline-budget: FABLE_STLP_OUTOFLINE_UNINIT_COPY, FABLE_STLP_OUTOFLINE_UNINIT_FILL_N -- the emitted copy of vector<pair<unsigned long,C3DVector> >::_M_insert_overflow 0x0076ADA0 calls 0x00768FC0 (0x0076ADEB, 0x0076AE46) and 0x00769000 (0x0076AE2A); expanded it differs at 0x43
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
 #define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_UPDATE_DECL_PASS26   // only declared: CParticleUpdateParameters::Update is 0x0076C750
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -59,6 +62,8 @@
 #include "engine/CThingGameObject.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CThingCreatureBase
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"   // the deleting destructor 0x004D6915 is size-mode code
 #include "engine/ThingAlive.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CMainGameComponent.h"

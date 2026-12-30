@@ -1,46 +1,106 @@
-// Behaviour test for 0092e890 (see src/0092e890.cpp); plain C++98, member access only.
+// Links the row's object: CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(const CThingCreatureBase&). A creature that is there and alive, stands still (the two vectors of its physics at +C and +18 differ
+// by no more than 0.0001 each way) and has a mode manager (31) in which neither mode 8 nor mode 9 runs.
 #include <cstdio>
-// shared test model: a thing with an interface table (sorted type -> component), a dead bit, and an
-// intelligent pointer; mirrors the HasTC / GetInterface / FindEntry shapes of the sources.
-struct TThing {
-    unsigned long bits[9];
-    long types[8];
-    void* comps[8];
-    int count;
-    unsigned char flags91;
-    TThing() : count(0), flags91(0) { for (int i = 0; i < 9; ++i) bits[i] = 0; }
-    void Add(long type, void* comp) { types[count] = type; comps[count] = comp; ++count; bits[type >> 5] |= 1UL << (type & 31); }
-    unsigned long HasTC(long type) const { return bits[type >> 5] & (1UL << (type & 31)); }
-    void* Find(long type) const { for (int i = 0; i < count; ++i) if (types[i] == type) return comps[i]; return 0; }
-    template<class T> bool GetInterface(T** out, long type) const { if (!HasTC(type)) return false; *out = (T*)Find(type); return true; }
-};
-struct TPtr {
-    TThing* item;
-    TPtr() : item(0) { }
-    TThing* GetPItem() const { return item; }
-    void SetPItem(TThing* t) { item = t; }
-};
-inline bool Alive(const TPtr& p) { return p.GetPItem() != 0 && !(p.GetPItem()->flags91 & 1); }
-inline bool AliveT(const TThing* t) { return t != 0 && !(t->flags91 & 1); }
-#define CHECK(c, addr) do { if (!(c)) { std::printf("%s_TEST FAIL\n", addr); return 1; } } while (0)
-// FindPersonalSpace::IsSpaceInvader: live, motionless (|dp| <= 1e-4 per axis), not in creature mode 8 or 9
-#include <math.h>
-struct TMotion { float pos[3]; float last[3]; };
-struct TModes { long mode; bool HasMode(long m) { return mode == m; } };
-static bool IsSpaceInvader(TThing* t, TMotion* motion) {
-    if (t != 0 && !(t->flags91 & 1)) {
-        if ((float)fabs(motion->pos[0] - motion->last[0]) <= 1e-4f && (float)fabs(motion->pos[1] - motion->last[1]) <= 1e-4f &&
-            (float)fabs(motion->pos[2] - motion->last[2]) <= 1e-4f && t->HasTC(0x31)) {
-            TModes* m = (TModes*)t->Find(0x31);
-            if (!m->HasMode(8) && !m->HasMode(9)) return true;
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
+{
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
+}
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
+{
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
+}
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+// the components of a thing: bit set at +20, sorted table {type, component} from +44 to +48
+enum { FIND_TOLD = 0 };                                                             // 1: the search is a function outside the row's object and writes its line
+struct Entry { long Type; void* Component; };
+extern "C" Entry* __fastcall Find(Entry** map, int, const long* type) { Entry* e = map[0]; if (FIND_TOLD) Say("find %s in %s\n", Val(*type), Val((long)map)); while (e != map[1] && e->Type < *type) ++e; return e; }
+static void NoComponents(Byte* thing) { std::memset(thing + 0x20, 0, 0x24); W(thing, 0x44) = W(thing, 0x48) = (long)(thing + 0x380); }
+static void Component(Byte* thing, long type, void* component)
+{
+    Entry* e = (Entry*)W(thing, 0x48); e[1] = e[0]; while (e != (Entry*)W(thing, 0x44) && e[-1].Type > type) { *e = e[-1]; --e; } e->Type = type; e->Component = component; W(thing, 0x48) += 8; W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32;
+}
+static bool Get(Byte* thing, long type, void* to)
+{
+    if (!(W(thing, 0x20 + type / 32 * 4) & 1 << type % 32)) return false;
+    Entry* e = Find((Entry**)(thing + 0x44), 0, &type); if (e == (Entry*)W(thing, 0x48) || type < e->Type) e = (Entry*)W(thing, 0x48); *(void**)to = e->Component; return true;
+}
+static void Lost(Byte* thing, long type, void* component)                                 // the bit is set, the table has no entry of the type (a neighbour stands there): the search answers with the place behind the last entry
+{
+    if (Any(2)) Component(thing, type + 1 + Any(3), At(15)); W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32; Entry* e = (Entry*)W(thing, 0x48); e->Type = Any(200); e->Component = component;
+}
+static bool Crowd(Byte* thing, long wanted, void* component)                              // some components, the wanted one among them when it is given (now and then only its bit: true)
+{
+    bool lost = component && !Any(5);
+    int i; NoComponents(thing); for (i = 0; i < 6; ++i) { long type = i * 45 + Any(45); if (type != wanted && Any(3)) Component(thing, type, At(15)); } if (lost) Lost(thing, wanted, component); else if (component) Component(thing, wanted, component); return lost;
+}
+extern "C" long __fastcall IsModeActive(long self, int, long a1) { Say("IsModeActive %s %s\n", Val(self), Val(a1)); return ((!Reply(4)) != 0) | 0x5A5A00; }
+#pragma comment(linker, "/alternatename:?IsModeActive@CTCCreatureModeManager@@QBE_NK@Z=@IsModeActive@12")
+extern "C" Byte __fastcall Row(const void* self, int, void* creature);
+#pragma comment(linker, "/alternatename:@Row@12=?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z")
+static void* g_item;
+static void Setup()
+{
+    int i; g_item = Any(12) ? At(1) : 0; B(At(1), 0x91) = (Byte)(Any(8) ? 0xFE : 1); W(At(1), 0x60) = (long)At(2); for (i = 0; i < 3; ++i) { F(At(2), 0xc + 4 * i) = (float)Any(9); F(At(2), 0x18 + 4 * i) = F(At(2), 0xc + 4 * i) + (Any(9) ? 0.00005f * (Any(3) - 1) : Any(2) ? 0.001f : -0.001f); }
+    F(At(2), 0x24) = 99; F(At(2), 8) = -99; NoComponents(At(1)); for (i = 0; i < 6; ++i) if (Any(2)) Component(At(1), 0x20 + 5 * i, At(3)); if (Any(8)) { if (Any(4)) Component(At(1), 0x31, At(4)); else Lost(At(1), 0x31, At(4)); }
+}
+static long Own() { return Row(At(0), 0, g_item); }
+static long Told()
+{
+    Byte *c = (Byte*)g_item, *p, *modes; int i; if (!c || B(c, 0x91) & 1) return 0;
+    for (p = (Byte*)W(c, 0x60), i = 0; i < 3; ++i) { float d = F(p, 0xc + 4 * i) - F(p, 0x18 + 4 * i); if (d < 0) d = -d; if (!(d <= 0.0001f)) return 0; }
+    return Get(c, 0x31, &modes) && !(Byte)IsModeActive((long)modes, 0, 8) && !(Byte)IsModeActive((long)modes, 0, 9);
+}
+enum { CASES = 150 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
+int main()
+{
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
         }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
     }
-    return false; }
-int main() {
-    TThing t; TModes m; m.mode = 0; t.Add(0x31, &m);
-    TMotion mo; for (int i = 0; i < 3; ++i) { mo.pos[i] = 1.0f; mo.last[i] = 1.0f; }
-    CHECK(IsSpaceInvader(&t, &mo), "0092e890");
-    m.mode = 9; CHECK(!IsSpaceInvader(&t, &mo), "0092e890");
-    m.mode = 0; mo.pos[2] = 2.0f; CHECK(!IsSpaceInvader(&t, &mo), "0092e890");
-    CHECK(!IsSpaceInvader(0, &mo), "0092e890");
-    std::printf("0092e890_TEST PASS\n"); return 0; }
+    CHECK(answers[1] > 1 && answers[0] > 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("0092e890_TEST PASS\n");
+    return 0;
+}

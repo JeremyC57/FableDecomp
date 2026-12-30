@@ -36,6 +36,11 @@ public:
   // (compiler-generated in both PDBs; retail 0x006EFF60). Use with FABLE_RETAIL_C3DVECTOR_PACKED: retail and the PDBs have Prong at +1.
   CProng(const C3DVector& prong) : Blocked(false), Prong(prong), ProngBlockageTimer(0) {}
 #endif
+#ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG_SETTERS
+  // Opt-in (C_NIPT2_2, rows 0x006E9140 / 0x006F17A0): the two public members of Ego_r.pdb / FableWin.pdb, out of line in retail. Declarations only.
+  void SetBlocked(bool blocked);                                                 // 0x006E9140
+  void SetPOccupyingAttacker(CThingCreatureBase& attacker);                      // 0x006F17A0
+#endif
   bool Blocked;C3DVector Prong;long ProngBlockageTimer;CIntelligentPointer<CThingCreatureBase> POccupier;};
 #else
  class CProng;
@@ -98,6 +103,10 @@ public:
   CCombatRing* GetRing(long index){if(index>=0 && (unsigned long)index<CombatRings.size())return &CombatRings[index];return 0;}
   CCombatRing& AddRing(const CCombatTypeDef&); //006EC7D0
   void Init(CCombatManager&,CWorldMap&,const std::map<CThingCreatureBase*,CAttackingCombatantInfo*>&,const CThingCreatureBase&);
+#endif
+#ifdef FABLE_RETAIL_CCOMBATWHEEL_RESETRINGS
+  // Opt-in (C_NIPT2_2, row 0x006E8BD0): ?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ of all three PDBs. Declaration only.
+  void ResetRings();                                                             // 0x006E8BD0
 #endif
 #ifdef FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_WHEEL
   // (same opt-in) ?GetRing@CCombatWheel@CDefendingCombatantInfo@@QBEPBVCCombatRing@2@J@Z (0x006E8520) and

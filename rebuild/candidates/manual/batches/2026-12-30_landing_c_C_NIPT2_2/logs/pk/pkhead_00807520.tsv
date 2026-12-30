@@ -1,0 +1,11 @@
+# leaf ?_Adjust_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@?A0xf26e95f7@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?Random@CRandomSeed@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??RCDoNotUseBinaryPredicate@?A0xf26e95f7@@QBE_NABV?$CIntelligentPointer@VCThing@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+EQ_AMBIG	EQ	004a9730	b,c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	004a9760	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z

@@ -1,135 +1,87 @@
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#endif
+// Links the row's object: CTCUnholyPower::OnCreate(). An obstruction is made at the thing's (+4) place with the physics' radius (+34); when it lives, the thing goes into the list of its obstruction component (+5C of it, +2C) and it into the pointer at +C8.
 #include <cstdio>
-class CTCBase;
-class CBaseObject;
-class CThing;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CThing* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer() {}                        // test only: lets the test build a CTCUnholyPower
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = other.GetPItem();
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
-
-template <class T> struct SRetailAllocProxy {       // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-};
-template <class T> struct CRetailVector {           // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    void push_back(const T& value);                 // 0x004AD520
-};
-
-class C3DVector { public: float X, Y, Z; };
-
-class CTCDriverBase { public:
-    unsigned char _pad00[0x2c];
-    CRetailVector< CIntelligentPointer<CThing> > Passengers;   // +0x2C (descriptive: the things riding/blocked by it)
-};
-
-class CTCPhysicsBase { public:
-    unsigned char _pad00[0x34];
-    float Radius;                                   // +0x34
-};
-
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    unsigned char _pad44[0x5c - 0x44];
-    CTCDriverBase* PTCDriver;                       // +0x5C
-    CTCPhysicsBase* PhysicsTC;                      // +0x60
-    unsigned char _pad64[0x91 - 0x64];
-    unsigned char m_flags91;                        // +0x91 bit 0: dead
-    const C3DVector& GetPosition() const;           // 0x004C73D0
-    CTCDriverBase* GetDriver() const
-    {
-        CTCDriverBase* driver;
-        if (m_presentBits[0xed >> 5] & (1UL << (0xed & 31)))
-            driver = PTCDriver;
-        return driver;
-    }
-};
-
-CThing* __fastcall CreatePhysicalBarrierThing(const C3DVector& start, const C3DVector& end, float radius);   // 0x007FD4B0
-
-class CTCUnholyPower { public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04
-    unsigned char _pad08[0xc8 - 0x08];
-    CIntelligentPointer<CThing> PObstruction;       // +0xC8
-    void OnCreate();
-};
-
-void CTCUnholyPower::OnCreate()
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    const C3DVector& position = ParentThing->GetPosition();
-    CTCPhysicsBase* physics = ParentThing->PhysicsTC;
-    CThing* barrier = CreatePhysicalBarrierThing(position, position, physics->Radius);
-    if (barrier && !(barrier->m_flags91 & 1)) {
-        CTCDriverBase* driver = barrier->GetDriver();
-        driver->Passengers.push_back(CIntelligentPointer<CThing>(ParentThing));
-        PObstruction = CIntelligentPointer<CThing>(barrier);
-    }
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-
-// ---- test stubs for the retail callees ----
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { m_pItem = (CThing*)item; }
-void CBaseIntelligentPointer::v00() {}
-template<class T> void CIntelligentPointer<T>::v00() {}
-static CThing* g_pushed[4]; static int g_pushCount;
-template<class T> void CRetailVector<T>::push_back(const T& value) { g_pushed[g_pushCount++] = value.GetPItem(); }
-static C3DVector g_pos; static const C3DVector* g_start; static const C3DVector* g_end; static float g_radius;
-static CThing* g_barrier;
-const C3DVector& CThing::GetPosition() const { return g_pos; }
-CThing* __fastcall CreatePhysicalBarrierThing(const C3DVector& start, const C3DVector& end, float radius)
-{ g_start = &start; g_end = &end; g_radius = radius; return g_barrier; }
-void CTCUnholyPower::v00() {}
-
-static void Zero(void* p, unsigned n) { for (unsigned i = 0; i < n; ++i) ((unsigned char*)p)[i] = 0; }
-
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
+{
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
+}
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PtrMake@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@PtrSet@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PtrEnd@4")
+extern "C" long __fastcall GetPos(long self) { Say("GetPos %s\n", Val(self)); return (long)(self + 0x100); }
+#pragma comment(linker, "/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=@GetPos@4")
+extern "C" long __fastcall Create(float* a0, float* a1, float a2) { Say("Create (%g %g %g) (%g %g %g) %g\n", a0[0], a0[1], a0[2], a1[0], a1[1], a1[2], a2); return (long)(Reply(6) ? At(4) : 0); }
+#pragma comment(linker, "/alternatename:?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z=@Create@12")
+extern "C" void __fastcall PushBack(void* self, int, Ptr* item) { Say("add {%s} to %s\n", Val((long)item->Item), Val((long)self)); }
+#pragma comment(linker, "/alternatename:?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z=@PushBack@12")
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?OnCreate@CTCUnholyPower@@UAEXXZ")
+static void Setup() { int i; W(At(0), 4) = (long)At(2); W(At(2), 0x60) = (long)At(3); F(At(3), 0x34) = Any(90) * 0.5f; for (i = 0; i < 3; ++i) F(At(2), 0x100 + 4 * i) = Any(99) * 0.25f; W(At(4), 0x5c) = (long)At(6); W(At(4), 0x3c) |= 0x2000; if (Any(6)) B(At(4), 0x91) &= ~1; }
+static long Own() { Row(At(0)); return 0; }
+static long Told()
+{
+    Byte *s = At(0), *made; float* pos = (float*)GetPos(W(s, 4)); Ptr t; made = (Byte*)Create(pos, pos, F(W(W(s, 4), 0x60), 0x34)); if (!made || B(made, 0x91) & 1) return 0;
+    PtrMake(&t); PtrSet(&t, 0, (void*)W(s, 4)); PushBack((void*)(W(made, 0x5c) + 0x2c), 0, &t); PtrEnd(&t); Assign(s + 0xc8, made); return 0;
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z=_Never")
+enum { CASES = 60 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    int ok = 1;
-    CTCPhysicsBase physics; physics.Radius = 2.5f;
-    CThing owner; Zero(&owner, sizeof(owner)); owner.PhysicsTC = &physics;
-    CTCDriverBase driver;
-    CThing barrier; Zero(&barrier, sizeof(barrier));
-    barrier.m_presentBits[7] = 1u << 13; barrier.PTCDriver = &driver;
-    CTCUnholyPower power; power.ParentThing = &owner; power.PObstruction.m_pItem = 0;
-    g_barrier = &barrier; g_pushCount = 0;
-    power.OnCreate();
-    if (g_start != &g_pos || g_end != &g_pos || g_radius != 2.5f) ok = 0;
-    if (g_pushCount != 1 || g_pushed[0] != &owner || power.PObstruction.GetPItem() != &barrier) ok = 0;
-    // dead barrier: nothing registered
-    barrier.m_flags91 = 1; power.PObstruction.m_pItem = 0; g_pushCount = 0;
-    power.OnCreate();
-    if (g_pushCount != 0 || power.PObstruction.GetPItem() != 0) ok = 0;
-    // no barrier made
-    g_barrier = 0;
-    power.OnCreate();
-    if (g_pushCount != 0 || power.PObstruction.GetPItem() != 0) ok = 0;
-    if (!ok) { std::printf("007949f0_TEST FAIL\n"); return 1; }
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(g_seen > g_least);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("007949f0_TEST PASS\n");
     return 0;
 }

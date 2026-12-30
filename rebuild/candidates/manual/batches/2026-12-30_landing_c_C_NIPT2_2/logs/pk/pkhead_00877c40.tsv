@@ -1,0 +1,14 @@
+# leaf ?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@@QAE@XZ
+NEQ	NEQ	0049c370	a	strong	96	216	y	y	?_M_insert_overflow@CThingConstVector@@QAEXPAPBVCThing@@ABQBV2@ABU__true_type@@K_N@Z
+NEQ	NEQ	00877840	a	strong	63	1023	y	y	?IsLineOfSight@CTools@NCameraModes@@QBE_NABUCThingConstVector@@ABVC3DVector@@1AAV4@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PBVCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@PBVCThing@@@@QAE@XZ
+NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAPBVCThing@@U?$allocator@PBVCThing@@@@@@QAE@ABU?$allocator@PBVCThing@@@@PAPBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?push_back@CThingConstVector@@QAEXABQBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CThingConstVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@PBVCThing@@@@QAE@ABU?$allocator@PBVCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CThingConstVector@@QAE@XZ

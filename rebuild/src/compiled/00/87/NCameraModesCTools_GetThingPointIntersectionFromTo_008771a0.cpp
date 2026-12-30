@@ -1,6 +1,5 @@
 // NCameraModes::CTools::GetThingPointIntersectionFromTo(const std::vector<const CThing*>& things, const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal, const CThing** hitThing, bool useCameraMeshes, ELOSTest test) const -- nearest camera-blocking thing on the segment from->to
 // Leaf: ?GetThingPointIntersectionFromTo@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2PAPBVCThing@@_NW4ELOSTest@12@@Z
-// Flags:
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008771A0, length 1264 bytes (`ret 20h`).
 // Naming: Ego_r.pdb 0x0085DBB0 / FableWin.pdb ?GetThingPointIntersectionFromTo@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@...
 //   _NW4ELOSTest@12@@Z (eight arguments = `ret 20h`; Ego_r orders it between PotentialFieldBufferPoints 0x0085DA60 = retail
@@ -19,100 +18,7 @@
 //   else accept;` (an `accept` flag variable shifts the frame by 67 lines); the re-test start point is a named local (computed
 //   before the `to - direction * 0.2f` argument); `hit = true` written first in the mesh branch (retail schedules `mov bl,1`
 //   between the copies).
-// Headers (chunk 724 round 3 overlay): new NCameraModes_CTools.h, CTCCameraCollision.h, CTCHitLocations.h; CThing.h
+// Headers: NCameraModes_CTools.h, CTCCameraCollision.h, CTCHitLocations.h; CThing.h
 //   FABLE_RETAIL_CTHING + GetTypeFlags; CThingPhysical.h FABLE_RETAIL_CTHINGPHYSICAL + IsThingAbleToComeBetweenCameraAndObservedThing.
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#include "engine/NCameraModes_CTools.h"
-#include "engine/CThingPhysical.h"
-#include "engine/CTCCameraCollision.h"
-#include "engine/CTCHitLocations.h"
-#include "engine/CPhysicsMeshObject.h"
-#include "engine/CMeshIntersectionData.h"
-#include "engine/C3DVector.h"
-
-namespace NCameraModes {
-bool CTools::GetThingPointIntersectionFromTo(const std::vector<const CThing*>& things, const C3DVector& from, const C3DVector& to,
-    C3DVector& hitPos, C3DVector& hitNormal, const CThing** hitThing, bool useCameraMeshes, ELOSTest test) const
-{
-    const CThing* closestThing = 0;
-    float closestDistanceSquared = (to - from).GetSquaredMagnitude();
-    C3DVector direction = to - from;
-    direction.AccurateNormalise();
-    C3DVector closestPos;
-    C3DVector closestNormal;
-    for (std::vector<const CThing*>::const_iterator it = things.begin(); it != things.end(); ++it) {
-        const CThing* thing = *it;
-        if (thing && !thing->IsDead()) {
-            unsigned long flags = thing->GetTypeFlags();
-            if ((!(flags & 8) || (test & 8)) && (flags & 2)) {
-                C3DVector pos;
-                C3DVector normal;
-                bool hit = false;
-                if (useCameraMeshes) {
-                    const CTCCameraCollision* cameraCollision;
-                    if (!thing->PeekTC(&cameraCollision) || !cameraCollision->HasCameraPhysicsMeshObject())
-                        cameraCollision = 0;
-                    if (cameraCollision) {
-                        CPhysicsMeshObject mesh = cameraCollision->GetCameraPhysicsMeshObject();
-                        CMeshIntersectionData data;
-                        if (mesh.GetPointIntersectionFromTo(from, to, data)) {
-                            hit = true;
-                            pos = data.IntersectionPosition;
-                            normal = data.Normal * -1.0f;
-
-                        }
-                    }
-                    if (!hit) {
-                        const CTCHitLocations* hitLocations;
-                        if (thing->PeekTC(&hitLocations)) {
-                            C3DVector locationPos;
-                            C3DVector locationNormal;
-                            if (hitLocations->GetPCombatFirstHitLocationIntersectionWithFiniteLine(from, to, locationPos, locationNormal, 0.25f)) {
-                                if (cameraCollision || static_cast<const CThingPhysical*>(thing)->IsThingAbleToComeBetweenCameraAndObservedThing()) {
-                                    C3DVector centre;
-                                    float radius;
-                                    hitLocations->GetBoundingSphere(centre, radius, true);
-                                    C3DVector testPos;
-                                    C3DVector testNormal;
-                                    C3DVector start = direction * radius * 2.5f + to;
-                                    if (hitLocations->GetPCombatFirstHitLocationIntersectionWithFiniteLine(start, to - direction * 0.2f, testPos, testNormal, 0.25f)) {
-                                        pos = locationPos;
-                                        normal = locationNormal;
-                                        hit = true;
-                                    }
-                                } else {
-                                    pos = locationPos;
-                                    normal = locationNormal;
-                                    hit = true;
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    const CTCHitLocations* hitLocations;
-                    if (thing->PeekTC(&hitLocations) &&
-                        hitLocations->GetPCombatFirstHitLocationIntersectionWithFiniteLine(from, to, pos, normal, 0.25f))
-                        hit = true;
-                }
-                if (hit) {
-                    float distanceSquared = (pos - from).GetSquaredMagnitude();
-                    if (distanceSquared < closestDistanceSquared) {
-                        closestDistanceSquared = distanceSquared;
-                        closestPos = pos;
-                        closestNormal = normal;
-                        closestThing = thing;
-                    }
-                }
-            }
-        }
-    }
-    if (closestThing) {
-        *hitThing = closestThing;
-        hitPos = closestPos;
-        hitNormal = closestNormal;
-        return true;
-    }
-    return false;
-}
-}
+// TU: Option S thin row: this function stands in the unit of 0x00877C40, its retail object file (cm_helper_functions.cpp in FableWin.pdb).
+#include "../src/compiled/00/87/NCameraModesCTools_IsLineOfSight_00877c40.cpp"

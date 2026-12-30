@@ -1,0 +1,52 @@
+moves 49 expected 49
+
+MOVE	0049c370	split_unknown	->	agree_std	1	?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z
+MOVE	004ad520	split_fixable	->	agree_pdb	1	?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+MOVE	004c08c0	split_fixable	->	agree_pdb	1	?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCCharString@@JKAAVC3DVector@@AAVCRightHandedSet@@M@Z
+MOVE	005ed440	split_unknown	->	agree_pdb	1	?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z
+MOVE	00665df0	split_fixable	->	agree_pdb	1	?AutoPlaceNear@CThingCreatureBase@@QAE_NABVC3DVector@@M@Z
+MOVE	00689270	split_fixable	->	agree_pdb	1	??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z
+MOVE	006e8b60	split_fixable	->	agree_pdb	1	?Reset@CCombatRing@CDefendingCombatantInfo@@QAEXXZ
+MOVE	006e8bd0	agree_unverified	->	agree_pdb	1	?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+MOVE	006e9140	split_fixable	->	agree_pdb	1	?SetBlocked@CProng@CDefendingCombatantInfo@@QAEX_N@Z
+MOVE	006ebee0	split_fixable	->	agree_pdb	1	?AssignAttackerToProng@CCombatRing@CDefendingCombatantInfo@@AAEXPAVCProng@2@PAVCThingCreatureBase@@PAVCAttackingCombatantInfo@@_N@Z
+MOVE	006f17a0	agree_unverified	->	agree_pdb	1	?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z
+MOVE	00701750	split_fixable	->	agree_pdb	1	?GetThingOpinionOfPlayer@COpinionReactionManager@@QBEMABVCThing@@W4EOpinion@@@Z
+MOVE	00725f10	split_fixable	->	agree_pdb	1	??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@VCThingFilter_IsNot@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABVCThingFilter_IsNot@@AAV?$vector@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@@Z
+MOVE	0072dd60	split_fixable	->	agree_pdb	1	?AddThingToOwnerTC@CTCMeshAutomaticEntityCreator@@AAEXAAVCThing@@@Z
+MOVE	0074d0d0	split_fixable	->	agree_pdb	1	?SetGenerator@CTCGeneratedCreature@@QAEXABVCThing@@@Z
+MOVE	0074da40	split_fixable	->	agree_pdb	1	?push_back@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+MOVE	0079f910	split_unknown	->	agree_pdb	1	?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z
+MOVE	0079fe90	split_fixable	->	agree_pdb	1	?Deactivate@CLightningBeam@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+MOVE	00805fe0	split_unknown	->	agree_descriptive	1	??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@Z
+MOVE	00806910	split_unknown	->	agree_descriptive	1	??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@Z
+MOVE	00806990	agree_unverified	->	agree_descriptive	1	??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@Z
+MOVE	00807320	split_unknown	->	agree_descriptive	1	??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@Z
+MOVE	00807520	split_unknown	->	agree_descriptive	1	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@Z
+MOVE	008081b0	agree_unverified	->	agree_descriptive	1	??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x17850148@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x17850148@@PAH@Z
+MOVE	00808230	agree_std	->	agree_descriptive	1	??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@0PAH@Z
+MOVE	00808950	agree_std	->	agree_descriptive	1	??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@Z
+MOVE	00809650	agree_std	->	agree_descriptive	1	??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@Z
+MOVE	00809700	agree_std	->	agree_pdb	1	??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x72dbe412@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x72dbe412@@@Z
+MOVE	00809f30	split_unknown	->	agree_descriptive	1	??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@Z
+MOVE	0080a240	agree_std	->	agree_descriptive	1	??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@Z
+MOVE	0080af70	split_unknown	->	agree_descriptive	1	??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@Z
+MOVE	0080b4f0	standin	->	agree_descriptive	1	??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@Z
+MOVE	0084b1c0	split_unknown	->	agree_pdb	1	?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z
+MOVE	0085ab00	split_fixable	->	agree_pdb	1	?SetAttacker@CTCFlourishTarget@@QAEXABVCThing@@@Z
+MOVE	00877840	split_fixable	->	agree_pdb	1	?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
+MOVE	008abc90	split_unknown	->	agree_pdb	1	?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z
+MOVE	0091c080	split_fixable	->	agree_pdb	1	?ClearReadyToAttackFlags@CTCNymph@@QAEXXZ
+MOVE	0092e890	split_fixable	->	agree_pdb	1	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z
+MOVE	009426d0	split_fixable	->	agree_pdb	1	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z
+MOVE	00942820	split_unknown	->	agree_pdb	1	?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+MOVE	009428a0	split_fixable	->	agree_pdb	1	?StandAndTeach@CAIStateGroup_WorkAtSchool@@IAE_NM@Z
+MOVE	0097d6f0	split_fixable	->	agree_pdb	1	?AIAction_LookAtThing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@JM@Z
+MOVE	00980bd0	split_fixable	->	agree_pdb	1	?AIAction_SpeakToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ3@Z
+MOVE	009812c0	split_fixable	->	agree_pdb	1	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$CIntelligentPointer@$$CBVCThing@@@@K_NJ@Z
+MOVE	0099a2d0	split_fixable	->	agree_pdb	1	??0CBaseClass@@QAE@XZ
+MOVE	01237f1c	split_fixable	->	agree_pdb	1	
+MOVE	01238c6c	split_fixable	->	agree_pdb	1	
+MOVE	0123e7d8	split_fixable	->	agree_pdb	1	
+MOVE	01244344	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

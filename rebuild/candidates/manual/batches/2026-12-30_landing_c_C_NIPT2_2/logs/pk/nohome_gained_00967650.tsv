@@ -1,0 +1,13 @@
+??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@H@Z
+??$?9VCThingObject@@@@YI_NABV?$CIntelligentPointer@VCThingObject@@@@H@Z
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+??C?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?Get@?$CIntelligentPointer@VCThingObject@@@@QBEPAVCThingObject@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z
+?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+?StatGetInterfaceType@CTCVillageMember@@SI?AW4ETCInterfaceType@@XZ

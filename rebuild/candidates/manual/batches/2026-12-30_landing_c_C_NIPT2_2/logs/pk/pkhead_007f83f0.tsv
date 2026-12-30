@@ -1,0 +1,7 @@
+# leaf ?SetTarget@CTCCreatureItemLevitationNymph@@QAEXPAVCThing@@MM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Set@C2DVector@@QAEXMM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerConstThing@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerConstThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerConstThing@@UAEPAXI@Z

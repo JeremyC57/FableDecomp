@@ -1,129 +1,47 @@
-// CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(CThing*) -- a live thing standing still (its motion block's
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+// CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(const CThingCreatureBase&) const -- a live thing standing still (its motion block's
+// Leaf: ?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@ABE_NABVCThingCreatureBase@@@Z
 // current and previous positions agree within 1e-4 on every axis) that is not in creature mode 8 or 9.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092E890, length 179 bytes (+ int3 padding). `ret 4`, `this` unused.
 // Callees: CVectorMap::LowerBound @ 0x004365B0 (inlined HasTC + entry lookup, type 0x31 = CTCCreatureModeManager,
 // bit 17 of the bitset dword at +0x24), CTCCreatureModeManager::IsModeActive @ 0x0073A8A0 (twice); 1e-4f @ 0x0129BA3C.
 // Shape: `(float)fabs(a - b) <= 1e-4f` gives `fcomp ; test ah,41h ; jp`; the motion block is the thing's +0x60
 // pointer with two C3DVectors at +0x0c / +0x18. The lookup key is stored in the dead argument slot ([esp+8]).
-// No engine header for this class.
-#include "fable_compiler.h"
-#include <math.h>
-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
-class CTCBase;
-class CThing;
-class CWorld;
-
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x004365B0.
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_LASTPOSITION
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#include <math.h>
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/NCreatureMode.h"
+#include "engine/CAIStateGroup_MinionFindPersonalSpace.h"
 
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad9[0x3d];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
-    {
-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
-    FABLE_FORCEINLINE const CInterfaceMap::value_type* FindEntry(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        const CInterfaceMap::value_type* sel;
-        if (it == map->end()) sel = map->end();
-        else if (it->first <= interfaceType) sel = it;
-        else sel = map->end();
-        return sel;
-    }
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();               // slot 0
-    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsStillValid();                // slot 5  (+0x14)
-    virtual void v06(); virtual void v07(); virtual void v08();
-    virtual void Cleanup();                     // slot 9  (+0x24)
-    virtual void OnReplace();                   // slot 10 (+0x28)
-    virtual bool IsRunnable();                  // slot 11 (+0x2c)
-    virtual void Update();                      // slot 12 (+0x30)
-    virtual void InitStateGroup();              // slot 13 (+0x34)
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-};
-
-struct CBaseIntelligentPointerCtor {            // CBaseIntelligentPointer (8 bytes: vptr + item)
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointerCtor();              // 0x00A01B10
-    CThing* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CThing* item);                // 0x00A01B90
-    ~CBaseIntelligentPointerCtor();             // 0x00A01C10
-};
-
-// `PThing = thing` is the converting-temporary + inline `SetPItem(other.GetPItem())` assignment.
-struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
-    FABLE_FORCEINLINE CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointerCtor() { SetPItem(item); }
-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
-};
-
-struct CThingMotion {
-    unsigned char _pad[0xc];
-    float PosX, PosY, PosZ;                     // +0x0c
-    float LastPosX, LastPosY, LastPosZ;         // +0x18
-};
-struct CThingWithMotion {
-    unsigned char _pad[0x60];
-    CThingMotion* PMotion;                      // +0x60
-};
-
-class CTCCreatureModeManager { public:
-public:
-    bool IsModeActive(unsigned long) const;   // 0x0073A8A0
-};
-
-struct CAIStateGroup_MinionFindPersonalSpace : CAIStateGroupBase {
-    bool IsSpaceInvader(CThing* thing);
-};
-
-bool CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(CThing* thing)
+bool CAIStateGroup_MinionFindPersonalSpace::IsSpaceInvader(const CThingCreatureBase& creature) const
 {
-    if (thing != 0 && !(thing->m_flags91 & 1)) {
-        CThingMotion* motion = ((CThingWithMotion*)thing)->PMotion;
-        if ((float)fabs(motion->PosX - motion->LastPosX) <= 1e-4f &&
-            (float)fabs(motion->PosY - motion->LastPosY) <= 1e-4f &&
-            (float)fabs(motion->PosZ - motion->LastPosZ) <= 1e-4f && thing->HasTC(0x31)) {
-            CTCCreatureModeManager* modes = (CTCCreatureModeManager*)thing->FindEntry(0x31)->second;
-            if (!modes->IsModeActive(8) && !modes->IsModeActive(9))
+    if (&creature && !creature.IsDead()) {
+        const CTCPhysicsBase* physics = creature.GetPhysicsTC();
+        if ((float)fabs(physics->GetPosition().X - physics->GetLastPosition().X) <= 1e-4f
+            && (float)fabs(physics->GetPosition().Y - physics->GetLastPosition().Y) <= 1e-4f
+            && (float)fabs(physics->GetPosition().Z - physics->GetLastPosition().Z) <= 1e-4f) {
+            const CTCCreatureModeManager* modes;
+            if (creature.PeekTC(&modes) && !modes->IsModeActive(NCreatureMode::MODE_SIT_CHAIR) && !modes->IsModeActive(NCreatureMode::MODE_SIT_BENCH))
                 return true;
         }
     }

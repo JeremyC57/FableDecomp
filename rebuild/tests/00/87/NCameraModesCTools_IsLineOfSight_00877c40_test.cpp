@@ -1,172 +1,121 @@
-// Behaviour test for 00877c40: the renamed source copied verbatim, callees stubbed below so calls and arguments are
-// observable. NCameraModes::CTools::IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const
+// Links the row's object: NCameraModes::CTools::IsLineOfSight(from, to, place, distance, thing, test, two sizes, flag). The living things of the list at +4 (pointers of 8 bytes) are gathered and given to the other IsLineOfSight 00877840 with everything else; its answer comes back
+// and the gathered list is freed. The other function stands in the row's object; the test puts its own in its place.
 #include <cstdio>
 #include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NCameraModes::CTools::IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const -- collect the live things of the camera scan list and run the thing-vector IsLineOfSight overload with them
-// Leaf: ?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00877C40, length 215 bytes (`ret 20h`; 224 with padding).
-// Naming: Ego_r.pdb has two NCameraModes::CTools::IsLineOfSight overloads, in this TU order: the thing-vector one
-//   ?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z
-//   (0x85E280 = retail 0x00877840, called here) and this one without the vector (0x85E770; eight arguments = `ret 20h`).
-//   "IsLineOfSightFiltered" is the forge autoname, not a PDB name; the landed AddIncidentalAttractorLookAt 0x0084E2C0 already
-//   calls this address as the plain overload. FINDINGS chunk 401.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (x3 per element), the vector's _M_insert_overflow(pos, x,
-// __true_type, 1, true) @ 0x0049C370 (manifest "Std_Vector_Insert_Range"), CTools::IsLineOfSight(const
-// vector<const CThing*>&, ...) const @ 0x00877840, free @ 0x00BFEA14 (the vector storage).
-// Layout (Ego_r.pdb, as the landed CTools::FrameUpdate 0x00877D20): CTools ScanThings (vector<CIntelligentPointer<
-// CThing const> >, 8-byte elements) +0x04; retail CThing state bits +0x91 (Dead = bit 0).
-// Shape: the STLport `_Vector_base` + alloc-proxy local (one zero register), the landed inline push_back (placement
-// new under its null test; the empty __true_type temporary homed in a dead argument slot); the end pointer is
-// re-read every step; the eight arguments are passed straight through. Retail keeps the vector's finish in edi across the
-// GetPItem calls: the local does not escape, because _M_insert_overflow and IsLineOfSight are in retail's TU (VC7.1 escape
-// is flow-insensitive) -> same-TU stand-ins for both that pass the bounds by value.
-extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
-inline void* operator new(unsigned int, void* where) { return where; }
-class C3DVector { public: float x, y, z; };
-class CThing {
-public:
-    unsigned char _pad00[0x91];
-    unsigned char Dead : 1;                                 // +0x91 bit 0
-};
-struct CBaseIntelligentPointer {
-    void*  m_vtable;
-    void*  m_pItem;
-    const CThing* GetPItem() const;                         // 0x00A01B50
-};
-struct __true_type { __true_type() {} };
-
-template <class T> struct allocator { allocator() { } };
-template <class T, class A> struct _STLP_alloc_proxy : A {
-    T _M_data;
-    _STLP_alloc_proxy(const A& a, T p) : A(a), _M_data(p) { }
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
-    _Vector_base(const allocator<T>& a) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) { }
-    ~_Vector_base() { if (_M_start) free(_M_start); }
-};
-struct CThingConstVector : _Vector_base<const CThing*> {   // STLport vector<const CThing*>, 12 bytes
-    CThingConstVector() : _Vector_base<const CThing*>(allocator<const CThing*>()) { }
-    void _M_insert_overflow(const CThing** position, const CThing* const& x, const __true_type&, unsigned long fill_len, bool atend);   // 0x0049C370
-    void push_back(const CThing* const& x)
-    {
-        if (_M_finish != _M_end_of_storage._M_data) {
-            new (_M_finish) const CThing*(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-struct CScanVector {                                        // STLport vector<CIntelligentPointer<CThing const> >
-    CBaseIntelligentPointer* _M_start;
-    CBaseIntelligentPointer* _M_finish;
-    CBaseIntelligentPointer* _M_end_of_storage;
-};
-
-namespace NCameraModes {
-class CTools {
-public:
-    enum ELOSTest { };
-    void*       CameraManager;                              // +0x00
-    CScanVector ScanThings;                                 // +0x04
-    bool IsLineOfSight(const CThingConstVector& things, const C3DVector& from, const C3DVector& to, C3DVector& hitPos,
-                       C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const;   // 0x00877840
-    bool IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal,
-                       float& distance, const CThing** hitThing, ELOSTest test, bool flag) const;
-};
-}
-using NCameraModes::CTools;
-
-void InsertOverflow_0049c370(const CThing*** start, const CThing*** finish, const CThing*** endOfStorage, const CThing** position,
-                             const CThing* const& x, unsigned long fillLength, bool atEnd);
-bool IsLineOfSight_00877840(const CTools* tools, const CThing* const* first, const CThing* const* last, const C3DVector& from, const C3DVector& to,
-                            C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, CTools::ELOSTest test, bool flag);
-// Stand-ins for the vector<const CThing*> _M_insert_overflow instantiation (0x0049C370) and CTools::IsLineOfSight (0x00877840),
-// both in retail's TU: the bounds pass by value, so the local vector does not escape.
-__declspec(noinline) void CThingConstVector::_M_insert_overflow(const CThing** position, const CThing* const& x, const __true_type&, unsigned long fill_len, bool atend)
-{
-    const CThing** start = _M_start;
-    const CThing** finish = _M_finish;
-    const CThing** endOfStorage = _M_end_of_storage._M_data;
-    InsertOverflow_0049c370(&start, &finish, &endOfStorage, position, x, fill_len, atend);
-    _M_start = start;
-    _M_finish = finish;
-    _M_end_of_storage._M_data = endOfStorage;
-}
-__declspec(noinline) bool CTools::IsLineOfSight(const CThingConstVector& things, const C3DVector& from, const C3DVector& to, C3DVector& hitPos,
-                                                C3DVector& hitNormal, float& distance, const CThing** hitThing, ELOSTest test, bool flag) const
-{
-    return IsLineOfSight_00877840(this, things._M_start, things._M_finish, from, to, hitPos, hitNormal, distance, hitThing, test, flag);
-}
-
-bool CTools::IsLineOfSight(const C3DVector& from, const C3DVector& to, C3DVector& hitPos, C3DVector& hitNormal,
-                           float& distance, const CThing** hitThing, ELOSTest test, bool flag) const
-{
-    CThingConstVector things;
-    for (CBaseIntelligentPointer* it = ScanThings._M_start; it != ScanThings._M_finish; ++it) {
-        if (it->GetPItem() && !it->GetPItem()->Dead)
-            things.push_back(it->GetPItem());
-    }
-    return IsLineOfSight(things, from, to, hitPos, hitNormal, distance, hitThing, test, flag);
-}
-// ---- stubs and driver ----
 #include <cstdlib>
-static int g_getCalls = 0, g_overflows = 0, g_los = 0;
-static const CThing* g_seen[8]; static long g_seenCount = 0;
-static const C3DVector* g_from; static const C3DVector* g_to; static C3DVector* g_hitPos; static C3DVector* g_hitNormal;
-static float* g_dist; static const CThing** g_hitThing; static long g_test; static bool g_flag; static const CTools* g_tools;
-const CThing* CBaseIntelligentPointer::GetPItem() const { ++g_getCalls; return (const CThing*)m_pItem; }
-void InsertOverflow_0049c370(const CThing*** start, const CThing*** finish, const CThing*** endOfStorage, const CThing** position,
-                             const CThing* const& x, unsigned long fillLength, bool atEnd)
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    ++g_overflows;
-    CHECK(position == *finish && fillLength == 1 && atEnd);
-    long size = (long)(*finish - *start); long cap = size ? size * 2 : 1;
-    const CThing** p = (const CThing**)malloc(cap * sizeof(const CThing*));
-    for (long i = 0; i < size; ++i) p[i] = (*start)[i];
-    p[size] = x;
-    if (*start) free(*start);
-    *start = p; *finish = p + size + 1; *endOfStorage = p + cap;
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-bool IsLineOfSight_00877840(const CTools* tools, const CThing* const* first, const CThing* const* last, const C3DVector& from, const C3DVector& to,
-                            C3DVector& hitPos, C3DVector& hitNormal, float& distance, const CThing** hitThing, CTools::ELOSTest test, bool flag)
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
 {
-    ++g_los; g_tools = tools; g_seenCount = (long)(last - first);
-    for (long i = 0; i < g_seenCount && i < 8; ++i) g_seen[i] = first[i];
-    g_from = &from; g_to = &to; g_hitPos = &hitPos; g_hitNormal = &hitNormal; g_dist = &distance; g_hitThing = hitThing; g_test = (long)test; g_flag = flag;
-    return g_seenCount == 3;
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
 }
-static CThing* MakeThing(bool dead) { CThing* t = (CThing*)calloc(1, sizeof(CThing)); t->Dead = dead; return t; }
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+// malloc and free of this program: every block is written down, a wrong free is counted
+struct Block { char* at; size_t size; bool live; };
+static Block g_blocks[8192]; static int g_count = 0, g_wrong = 0; static double g_room[65536], g_early[65536]; static size_t g_used = 0, g_early_used = 0; static bool g_on = false;
+extern "C" void* __cdecl malloc(size_t size)
+{
+    if (!g_on) { char* p = (char*)g_early + g_early_used; g_early_used += (size + 15) & ~15u; return p; }   // the C library's own, before the first NewHeap
+    char* at = (char*)g_room + g_used; g_used += (size + 31) & ~15u; std::memset(at, 0xCD, size);
+    Block b = { at, size, true }; g_blocks[g_count++] = b; return at;
+}
+extern "C" void __cdecl free(void* p)
+{
+    int i; if (!p || !g_on) return; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) { g_blocks[i].live = false; std::memset(p, 0xDD, g_blocks[i].size); return; }
+    ++g_wrong;
+}
+static int Live() { int i, n = 0; for (i = 0; i < g_count; ++i) n += g_blocks[i].live; return n; }
+static size_t SizeOf(const void* p) { int i; for (i = 0; i < g_count; ++i) if (g_blocks[i].at == p && g_blocks[i].live) return g_blocks[i].size; return 0; }
+static void NewHeap() { if (!g_on) std::setvbuf(stdout, 0, _IONBF, 0); g_on = true; g_count = g_wrong = 0; g_used = 0; }
+extern "C" long __fastcall Inner(void* self, int, void*** things, long a, long b, long c, long d, long e, long f, long g, long h)
+{
+    void** p; Say("line of %s:", Val((long)self)); for (p = things[0]; p != things[1]; ++p) Say(" {%s}", Val((long)*p)); Say(" %ld %ld %ld %ld %ld %ld %ld %d\n", a, b, c, d, e, f, g, (Byte)h); return Reply(2) ? 0x5A5A01 : 0x5A5A00;
+}
+extern "C" void __cdecl RealInner();
+#pragma comment(linker, "/alternatename:_RealInner=?IsLineOfSight@CTools@NCameraModes@@QBE_NABV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@ABVC3DVector@@1AAV5@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z")
+extern "C" __declspec(dllimport) int __stdcall VirtualProtect(void*, unsigned long, unsigned long, unsigned long*);
+static void Jump(void* from, void* to) { unsigned long old; Byte* p = (Byte*)from; VirtualProtect(p, 5, 0x40, &old); p[0] = 0xE9; *(long*)(p + 1) = (Byte*)to - p - 5; }
+static void Patches()                                                                  // these stand in the row's object; the test puts a jump to its own at their start
+{
+    static bool done = false; if (done) return; done = true;
+    Jump(RealInner, Inner);
+}
+extern "C" Byte __fastcall Row(void* self, int, long a, long b, long c, long d, long e, long f, long g, long h);
+#pragma comment(linker, "/alternatename:@Row@40=?IsLineOfSight@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1AAMPAPBVCThing@@W4ELOSTest@12@_N@Z")
+static long g_a[8];
+static void Setup() { int i, n = Any(9); Patches(); for (i = 0; i < 8; ++i) g_a[i] = 1 + Any(9999); g_a[7] = Any(2); W(At(0), 4) = (long)At(1); W(At(0), 8) = (long)At(1) + 8 * n; for (i = 0; i < n; ++i) W(At(1), 8 * i + 4) = Any(6) ? (long)At(2 + i) : 0; for (i = 2; i < 11; ++i) B(At(i), 0x91) = (Byte)(Any(5) ? 0xfe : 1); }
+static long Own() { long r; NewHeap(); r = Row(At(0), 0, g_a[0], g_a[1], g_a[2], g_a[3], g_a[4], g_a[5], g_a[6], g_a[7]); CHECK(Live() == 0 && g_wrong == 0); return r; }
+static long Told()
+{
+    void *found[16], **ends[2] = { found, found }; Ptr* p; for (p = (Ptr*)W(At(0), 4); p != (Ptr*)W(At(0), 8); ++p) if (PtrGet(p) && !(B(PtrGet(p), 0x91) & 1)) *ends[1]++ = PtrGet(p);
+    return (Byte)Inner(At(0), 0, ends, g_a[0], g_a[1], g_a[2], g_a[3], g_a[4], g_a[5], g_a[6], g_a[7]);
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+extern "C" unsigned long g_nothing[256]; unsigned long g_nothing[256];
+#pragma comment(linker, "/alternatename:?GetBoundingSphere@CTCHitLocations@@QBEXAAVC3DVector@@AAM_N@Z=_Never")
+#pragma comment(linker, "/alternatename:?IsThingAbleToComeBetweenCameraAndObservedThing@CThingPhysical@@QBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:??1CPhysicsMeshObject@@UAE@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetCameraPhysicsMeshObject@CTCCameraCollision@@QBE?AVCPhysicsMeshObject@@XZ=_Never")
+#pragma comment(linker, "/alternatename:?HasCameraPhysicsMeshObject@CTCCameraCollision@@QBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?AccurateNormalise@C3DVector@@QAEAAV1@XZ=_Never")
+#pragma comment(linker, "/alternatename:?GetPCombatFirstHitLocationIntersectionWithFiniteLine@CTCHitLocations@@QBEPBVCHitLocation@NHitLocations@@ABVC3DVector@@0AAV4@1M@Z=_g_nothing")
+#pragma comment(linker, "/alternatename:?GetPointIntersectionFromTo@CPhysicsMeshObject@@QBE_NABVC3DVector@@0AAVCMeshIntersectionData@@@Z=_g_nothing")
+#pragma comment(linker, "/alternatename:?GetLandscapePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z=_g_nothing")
+#pragma comment(linker, "/alternatename:?GetThemePointIntersectionFromTo@CTools@NCameraModes@@QBE_NABVC3DVector@@0AAV3@1_N@Z=_g_nothing")
+#pragma comment(linker, "/alternatename:?DELTA_NOTIONAL_ZERO@@3MB=_g_nothing")
+enum { CASES = 100 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    CTools tools; tools.CameraManager = 0;
-    CThing* a = MakeThing(false); CThing* b = MakeThing(true); CThing* c = MakeThing(false); CThing* d = MakeThing(false); CThing* e = MakeThing(false);
-    CBaseIntelligentPointer scan[6];
-    CThing* items[6] = { a, b, 0, c, d, e };
-    for (int i = 0; i < 6; ++i) { scan[i].m_vtable = 0; scan[i].m_pItem = items[i]; }
-    C3DVector from = { 1, 2, 3 }, to = { 4, 5, 6 }, hp, hn; float dist; const CThing* hit;
-    // empty scan list: IsLineOfSight with no things
-    tools.ScanThings._M_start = scan; tools.ScanThings._M_finish = scan; tools.ScanThings._M_end_of_storage = scan;
-    CHECK(!tools.IsLineOfSight(from, to, hp, hn, dist, &hit, (CTools::ELOSTest)2, true));
-    CHECK(g_los == 1 && g_seenCount == 0 && g_overflows == 0 && g_getCalls == 0);
-    // live things only (b is dead, the null pointer is skipped); arguments pass straight through
-    tools.ScanThings._M_finish = scan + 5;
-    CHECK(tools.IsLineOfSight(from, to, hp, hn, dist, &hit, (CTools::ELOSTest)5, false));
-    CHECK(g_los == 2 && g_seenCount == 3 && g_seen[0] == a && g_seen[1] == c && g_seen[2] == d);
-    CHECK(g_tools == &tools && g_from == &from && g_to == &to && g_hitPos == &hp && g_hitNormal == &hn && g_dist == &dist && g_hitThing == &hit);
-    CHECK(g_test == 5 && !g_flag);
-    CHECK(g_getCalls == 3 * 3 + 2 + 1);    // live: 3 calls each; dead: 2; null: 1
-    // growth: capacity 1 -> 2 -> 4 takes three overflow calls for five things, the fourth placement-stored
-    g_overflows = 0;
-    tools.ScanThings._M_finish = scan + 6;
-    CHECK(!tools.IsLineOfSight(from, to, hp, hn, dist, &hit, (CTools::ELOSTest)1, true));
-    CHECK(g_seenCount == 4 && g_seen[0] == a && g_seen[1] == c && g_seen[2] == d && g_seen[3] == e && g_overflows == 3);
-    if (fails == 0) printf("00877c40_TEST PASS\n");
-    return fails;
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(answers[1] > 1 && answers[0] > 1);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
+    std::printf("00877c40_TEST PASS\n");
+    return 0;
 }

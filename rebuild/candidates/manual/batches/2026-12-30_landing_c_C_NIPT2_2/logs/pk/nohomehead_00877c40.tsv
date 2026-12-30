@@ -1,0 +1,9 @@
+??0?$_STLP_alloc_proxy@PAPBVCThing@@U?$allocator@PBVCThing@@@@@@QAE@ABU?$allocator@PBVCThing@@@@PAPBVCThing@@@Z
+??0?$_Vector_base@PBVCThing@@@@QAE@ABU?$allocator@PBVCThing@@@@@Z
+??0?$allocator@PBVCThing@@@@QAE@XZ
+??0CThingConstVector@@QAE@XZ
+??0__true_type@@QAE@XZ
+??1?$_Vector_base@PBVCThing@@@@QAE@XZ
+??1CThingConstVector@@QAE@XZ
+?IsDead@CThing@@QBE_NXZ
+?push_back@CThingConstVector@@QAEXABQBVCThing@@@Z

@@ -1,0 +1,9 @@
+??$?9VCThingBuilding@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@H@Z
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?Get@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ
+?GetWorkBuilding@CThingAICreature@@QBEPAVCThingBuilding@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThingBuilding@@@@AAEXPBVCThingBuilding@@@Z

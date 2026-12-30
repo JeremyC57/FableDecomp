@@ -242,6 +242,10 @@ public:
     void WorldUpdateThings();                                           // 0x0051FCC0
     void UpdateDeaths();                                                // 0x0051F070
     bool IsNonScriptedEntitesPauseMode() const { return NonScriptedEntitesPauseMode; }
+#ifdef FABLE_RETAIL_CTHINGMANAGER_SETERRORFLAG
+    // Opt-in (C_NIPT2_2, row 0x0072DF50): FableWin.pdb ?SetErrorFlag@CThingManager@@QAEX_N@Z, inline in retail (the row stores 1 at +0xC8).
+    void SetErrorFlag(bool error) { ErrorFlag = error; }
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_ALLPAUSE
     // Nested opt-in (chunk 758, row 0x00725B70 CTCPhysicsControlled::UpdateAdditionalImpulse): FableWin.pdb
     // ?IsAllEntitesPauseMode@CThingManager@@QBE_NXZ, inline in retail (the row reads +0x55 in place). No layout change.

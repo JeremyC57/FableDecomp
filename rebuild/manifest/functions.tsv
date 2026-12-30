@@ -17644,13 +17644,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e8850	GetRingRadius	CDefendingCombatantInfo::CCombatWheel	unknown	undefined	0		0	yes	accepted									
 006e89b0	GetAttackerPlacementVector	CDefendingCombatantInfo::CCombatWheel	unknown	undefined	0		0	yes	accepted									
 006e8b10	Reset	CDefendingCombatantInfo::CProng	__thiscall	void	1	CAIStateGroup_MinionPutOutFires *	1	yes	accepted									
-006e8b60	Reset	CCombatRing	__thiscall	void	1	CCombatRing *	1	yes	accepted									
-006e8bd0	ResetRings	CCombatWheel	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
+006e8b60	Reset	CDefendingCombatantInfo::CCombatRing	__thiscall	void	1	CCombatRing *	1	yes	accepted									
+006e8bd0	ResetRings	CDefendingCombatantInfo::CCombatWheel	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 006e8c30	ResetDefenderAttackPattern	CCombatManager	__thiscall	void	3	CCombatManager *,CCombatantInfo *,CDefPointer<CAttackPatternDef_const_>	1	yes	accepted									
 006e8ce0	GetBestAttackerForPlacementVector	_global	__fastcall	CThingCreatureBase *	3	list<CThingCreatureBase_const*,std::allocator<CThingCreatureBase_const*>_> *,C3DVector *,C3DVector *	1	yes	accepted									
 006e8e10	GetFirstAttackerAlignedWithPlacementVector	_global	__fastcall	CThingCreatureBase *	3	list<CThingCreatureBase_const*,std::allocator<CThingCreatureBase_const*>_> *,C3DVector *,C3DVector *	1	yes	accepted									
 006e8ee0	GetClosestUnassignedProng	`anonymous namespace'	unknown	undefined	0		0	yes	accepted									
-006e9140	SetBlocked	CProng	__thiscall	void	2	CProng *,bool	1	yes	accepted									
+006e9140	SetBlocked	CDefendingCombatantInfo::CProng	__thiscall	void	2	CProng *,bool	1	yes	accepted									
 006e9200	SetAttackerProngAsBlocked	CDefendingCombatantInfo::CCombatWheel	unknown	undefined	0		0	yes	accepted									
 006e9270	IsAttacked	CCombatManager	__thiscall	bool	1	CPersistContext *	1	yes	accepted									
 006e92c0	IsAttacker	CCombatManager	__thiscall	bool	1	CPersistContext *	1	yes	accepted									
@@ -17691,7 +17691,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006eb9f0	HasSequenceAgainstAttacked	CCombatManager	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,C3DBoundingSphere *	1	yes	accepted									
 006eba60	CCombatManager_RebuildCombatLists	CCombatManager	unknown	undefined	0		0	yes	accepted									
 006ebdd0	CreatureUnsheathWeapon	_global	__thiscall	void	3	CCombatManager *,CThingCreatureBase *,EUnsheatheWeaponType	1	yes	accepted									
-006ebee0	AssignAttackerToProng	CCombatRing	__thiscall	void	5	CCombatRing *,CProng *,CThingCreatureBase *,CAttackingCombatantInfo *,bool	1	yes	accepted									
+006ebee0	AssignAttackerToProng	CDefendingCombatantInfo::CCombatRing	__thiscall	void	5	CCombatRing *,CProng *,CThingCreatureBase *,CAttackingCombatantInfo *,bool	1	yes	accepted									
 006ebf70	AssignAttackersToRing	CCombatRing	__thiscall	void	5	CCombatRing *,CWorldMap *,CCombatWheel *,map<CThingCreatureBase*,CAttackingCombatantInfo*,std::less<CThingCreatureBase*>,std::allocator<std::pair<CThingCreatureBase*_const,CAttackingCombatantInfo*>_>_> *,CThingCreatureBase *	1	yes	accepted									
 006ec380	CCombatRing	CDefendingCombatantInfo::CCombatRing	__thiscall	undefined	3	CCombatRing *,long,CCombatTypeDef *	0	yes	accepted									
 006ec4f0	FillCombatSequenceList	CCombatManager	__thiscall	void	4	CCombatManager *,CThingCreatureBase *,CThingCreatureBase *,vector<CCountedPointer<CCombatSequenceBase>,std::allocator<CCountedPointer<CCombatSequenceBase>_>_> *	1	yes	accepted									
@@ -17793,7 +17793,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006f16b0	CCountedPointer_Release_006f16b0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_006f16b0.cpp
 006f1750	`scalar_deleting_destructor'	CCombatSequenceGeneric	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CLandscapeBackgroundPatch_vectordeletingdestructor_006f1750.cpp
 006f1770	~CCombatSequenceGeneric	CCombatSequenceGeneric	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
-006f17a0	SetPOccupyingAttacker	CProng	__thiscall	void	2	CProng *,CThingCreatureBase *	1	yes	accepted									
+006f17a0	SetPOccupyingAttacker	CDefendingCombatantInfo::CProng	__thiscall	void	2	CProng *,CThingCreatureBase *	1	yes	accepted									
 006f1890	Remove_006f1890	_unattributed	unknown	undefined	0		0	yes	accepted									
 006f18f0	ListHead_InitCircular_0xc_006f18f0	_global	unknown	undefined	0		0	yes	review-medium						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\global_ListHeadInitCircular0xc006f18f0_006f18f0.cpp
 006f19a0	~CRetailTree_erase006efc30	CRetailTree_erase006efc30	unknown	undefined	0		0	yes	accepted									
@@ -21843,7 +21843,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0079f730	AllChildrenInactive	CTCWillLightning::CLightningBeam	__thiscall	bool	1	CTCWillLightning *	1	yes	accepted									
 0079f7a0	AllBeamsInactive	CTCWillLightning	__thiscall	bool	1	CTCWillLightning *	1	yes	accepted									
 0079f810	SetLevel	CTCWillLightning	__thiscall	void	2	CTCWillLightning *,long	1	yes	accepted									
-0079f910	AssignTarget_0079f910	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+0079f910	SetTargetOverride	CTCWillLightning	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 0079f960	SetAICasting	CTCWillLightning	__thiscall	bool	2	CEditInputProcessCopyPaste *,CInputProcessManager *	1	yes	accepted									
 0079f970	UpdatePositions	CTCWillLightning::CLightningBeam	__thiscall	void	1	CLightningBeam *	1	yes	accepted									
 0079fd90	IsTargetValid	CTCWillLightning::CLightningBeam	__thiscall	bool	1	CLightningBeam *	1	yes	accepted									
@@ -23830,7 +23830,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00806850	__copy_ptrs	std	unknown	undefined	0		0			discovered	gapscan							
 008068b0	swap<std::pair<C3DVector,long> >	std	__thiscall	undefined	2	CNearestBuildingWithProperty *,CNearestBuildingWithProperty *	0	yes	accepted									
 00806910	__unguarded_linear_insert	std	__fastcall	void	5	CIntelligentPointer<CThing> *,int,int,CIntelligentPointer<class_CThing> *,CDoNotUseBinaryPredicate	1	yes	accepted									
-00806990	_Push_heap	_global	__fastcall	void	5	CIntelligentPointer<CThing> *,int,int,CIntelligentPointer<class_CThing> *,CDoNotUseBinaryPredicate	1	yes	accepted									
+00806990	__push_heap	std	__fastcall	void	5	CIntelligentPointer<CThing> *,int,int,CIntelligentPointer<class_CThing> *,CDoNotUseBinaryPredicate	1	yes	accepted									
 00806ae0	CTargetPoint	NPlayerTargeting::CTargetPoint	__thiscall	undefined	2	CIcicleData *,CIcicleData *	0	yes	accepted									
 00806c00	__uninitialized_copy<NPlayerTargeting::CTargetPoint*, NPlayerTargeting::CTargetPoint*>	std	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00806c80	__uninitialized_fill_n<NPlayerTargeting::CTargetPoint *, unsigned int, NPlayerTargeting::CTargetPoint>	std	__fastcall	void	3	C3DAnimationStateAlpha *,C3DAnimationStateAlpha *,C3DAnimationStateAlpha *	1	yes	accepted									
@@ -23845,7 +23845,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00807370	swap	std	__fastcall	void	2	CIntelligentPointer<CThing> *,CIntelligentPointer<CThing> *	1	yes	accepted									
 008073d0	swap	std	__fastcall	void	2	CTargetPoint *,CTargetPoint *	1	yes	accepted									
 008074a0	UnguardedLinearInsert_PairVectorLong_008074a0	_global	__fastcall	CVertexDef *	4	CVertexDef *,CVertexDef *,CVertexDef *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00807520	_Adjust_heap	_global	__fastcall	void	5	CIntelligentPointer<CThing> *,int,int,CIntelligentPointer<class_CThing> *,CDoNotUseBinaryPredicate	1	yes	accepted									
+00807520	__adjust_heap	std	__fastcall	void	5	CIntelligentPointer<CThing> *,int,int,CIntelligentPointer<class_CThing> *,CDoNotUseBinaryPredicate	1	yes	accepted									
 00807620	__push_heap<std::pair<C3DVector,long>*,int,std::pair<C3DVector,long>,CCompareTargetedPositionsForFirstPersonTargeting>	std	__fastcall	void	5	pair<C3DVector,long> *,int,int,pair<class_C3DVector,long> *,CCompareTargetedPositionsForFirstPersonTargeting	1	yes	accepted									
 008076d0	__copy_backward	std	__fastcall	CTargetPoint *	4	CTargetPoint *,CTargetPoint *,CTargetPoint *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 008077b0	operator	CThingFilter_ViableProjectileAimingTarget	__thiscall	bool	2	CThingFilter_ViableProjectileAimingTarget *,CThing *	1	yes	accepted									
@@ -23857,7 +23857,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00807c30	__find_if<NPlayerTargeting::CTargetPoint *, CFilter_Bind3<CThingFilter_IsInFOV, `anonymous namespace'::CTargetPointFilter_FurtherFromPosThan, std::unary_negate<`anonymous namespace'::CTargetPointFilter_IsLockedTarget>>>	std	unknown	undefined	0		0	yes	accepted									
 00807f20	__find_if<NPlayerTargeting::CTargetPoint *, `anonymous namespace'::CTargetPointIsNotEnemyOfThing>	std	unknown	undefined	0		0	yes	accepted									
 00808120	__unguarded_insertion_sort_aux	std	__fastcall	CNavigationPosition *	3	CNavigationPosition *,CNavigationPosition *,CNavigationPosition *	1	yes	accepted									
-008081b0	__pop_heap	_global	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted									
+008081b0	__pop_heap	std	__thiscall	void	4	CTCInventoryBase *,CWideString *,long,bool	1	yes	accepted									
 00808230	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 008082c0	_Adjust_heap<std::pair<C3DVector,long>*,int,std::pair<class_C3DVector,long>,_anon_58ED6966::CCompareTargetedPositionsForFirstPersonTargeting>	_Adjust_heap<std::pair<C3DVector,long>*,int,std::pair<class_C3DVector,long>,_anon_58ED6966	__fastcall	void	5	pair<C3DVector,long> *,int,int,pair<class_C3DVector,long> *,CCompareTargetedPositionsForFirstPersonTargeting	1	yes	accepted									
 00808470	vector	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -23912,7 +23912,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0080b210	__pop_heap	std	__fastcall	void	6	CTargetPoint *,CTargetPoint *,CTargetPoint *,CTargetPoint *,CThingCompare_BestForTargeting2,int *	1	yes	accepted									
 0080b330	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 0080b430	__pop_heap_aux	std	unknown	undefined	0		0	yes	accepted									
-0080b4f0	Sort_SElement8_0080b4f0	_global	unknown	undefined	0		0			discovered	gapscan							
+0080b4f0	sort	std	unknown	undefined	0		0			discovered	gapscan							
 0080b5a0	__final_insertion_sort	std	unknown	undefined	0		0	yes	accepted									
 0080b620	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 0080b810	make_heap	std	unknown	undefined	0		0	yes	accepted									
@@ -25185,7 +25185,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0084b100	CEventTalkedToAnyone	NEntityEvents::CEventTalkedToAnyone	__thiscall	undefined	2	CEventFiredShot *,CThing *	0	yes	accepted									
 0084b140	GetType	NEntityEvents::CEventTalkedToAnyone	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0084b150	`scalar deleting destructor'	NEntityEvents::CEventTalkedToAnyone	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
-0084b1c0	AssignTarget_0084b1c0	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+0084b1c0	SetMostRecentValidUsedTarget	CQuestManager	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 0084b210	PerformAction	CCreatureAction_BlowHorn	__thiscall	void	1	CCreatureAction_BlowHorn *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CCreatureActionBlowHorn_PerformAction_0084b210.cpp
 0084b220	IsToHaveEmptyHands	CCreatureAction_BlowHorn	__thiscall	bool	1	CCreatureAction_BlowHorn *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CCreatureActionBlowHorn_IsToHaveEmptyHands_0084b220.cpp
 0084b230	IsToReplaceItemIfRemoved	CCreatureAction_BlowHorn	__thiscall	bool	1	CCreatureAction_BlowHorn *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\84\CCreatureActionBlowHorn_IsToReplaceItemIfRemoved_0084b230.cpp
@@ -27546,7 +27546,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008abb50	SetPScriptOverrideRangedTarget	CTCTargetingBase	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 008abba0	SetScriptTargetOverride	CTCTargetingAI	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 008abbf0	SetPrice	CTCStockItem	__thiscall	void	2	CTCStockItem *,long	1	yes	accepted									
-008abc90	AssignTarget_008abc90	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+008abc90	SetPTargetOnlyThing	CTCTargetingPlayer	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 008abd10	operator=	CScriptGameResourceObjectScriptedThingBase	__thiscall	CScriptGameResourceObjectScriptedThingBase *	2	CScriptGameResourceObjectScriptedThingBase *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
 008abd80	_M_upper_bound	std::_Rb_tree<CCharString, std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString>>>, std::_Select1st<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString>>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::vector<CCharString, std::allocator<CCharString>>>>>	__thiscall	_Node *	2	_Tree<std::_Tmap_traits<CCharString,unsigned_long,std::less<CCharString>,std::allocator<std::pair<CCharString_const_,unsigned_long>_>,1>_> *,CCharString *	1	yes	accepted									
 008abdf0	GetPFirstThing<CFilter_Bind2<CThingFilter_HasScriptName, CThingFilter_InMap >, CThingGameObject>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_HasScriptName,CThingFilter_InMap> *,CThingGameObject * *	1	yes	accepted									
@@ -31979,7 +31979,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009425f0	MoveAndFace	CAIStateGroup_WorkAtSchool	__thiscall	bool	4	CAIStateGroup_WorkAtSchool *,C3DVector,float,C3DVector	1	yes	accepted									
 009426d0	PlayLoop	CAIStateGroup_WorkAtSchool	__thiscall	bool	5	CAIStateGroup_WorkAtSchool *,float,CCharString *,CCharString *,CCharString *	1	yes	accepted									
 00942820	CrouchAndTalk	CAIStateGroup_WorkAtSchool	__thiscall	bool	2	CAIStateGroup_WorkAtSchool *,float	1	yes	accepted									
-009428a0	Teach	CAIStateGroup_WorkAtSchool	__thiscall	bool	2	CAIStateGroup_WorkAtSchool *,float	1	yes	accepted									
+009428a0	StandAndTeach	CAIStateGroup_WorkAtSchool	__thiscall	bool	2	CAIStateGroup_WorkAtSchool *,float	1	yes	accepted									
 00942920	StandAndAct	CAIStateGroup_TellStory	__thiscall	void	2	CAIStateGroup_TellStory *,float	1	yes	accepted									
 009429c0	InitCreaturePosition	CAIStateGroup_WorkAtSchool	__thiscall	bool	1	CAIStateGroup_PrepareMeal *	1	yes	accepted									
 00942a00	IsRunnable	CAIStateGroup_WorkAtSchool	__thiscall	bool	1	CAIStateGroup_WorkAtSchool *	1	yes	accepted									

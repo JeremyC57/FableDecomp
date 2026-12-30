@@ -1,190 +1,116 @@
-#include "fable_compiler.h"
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-class CTCBase;
-class CThing;
-class CBaseObject;
-
-#pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CThing* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
-    virtual void v00();
-    CIntelligentPointerConstThing() { SetPItem(0); }
-    CIntelligentPointerConstThing(const CThing* item);              // 0x00668B60
-    FABLE_FORCEINLINE CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other)
-    {
-        CThing* item = other.GetPItem();
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
-#pragma pack(pop)
-
-struct CInterfaceMap {                              // CVectorMap<ETCInterfaceType, CTCBase*> {first, last}
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const;     // 0x004365B0
-};
-
-class CPlayer { public:
-    unsigned char _pad00[0x20a];
-    bool ZTargeting;                                // +0x20A
-};
-
-class CThing { public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad4c[0x6c - 0x4c];
-    unsigned long ThingTypeFlags;                   // +0x6C (bit 3 creature, bit 5 player creature)
-    unsigned char _pad70[0x91 - 0x70];
-    unsigned char m_flags91;                        // +0x91 bit 0: dead
-    CPlayer* GetPlayer();                           // 0x004C7A10
-
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
-    {
-        long key = type;
-        const CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&key);
-        CInterfaceMap::SEntry* end = map->last;
-        return (it == end || type < it->type ? end : it)->component;
-    }
-};
-
-struct CTCTargeting {                               // interface type 8 component
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32();
-    virtual CThing* GetZTarget();                   // slot 33 (+0x84)
-};
-
-class CTCUnholyPower { public:
-    virtual void v00();
-    CThing* ParentThing;                            // +0x04
-    unsigned char _pad08[0x6d - 0x08];
-    CIntelligentPointerConstThing PTarget;          // +0x6D CIntelligentPointer<CThingCreatureBase>
-    bool IsZTargetting;                             // +0x75
-    void SetPTarget();
-};
-
-void CTCUnholyPower::SetPTarget()
-{
-    PTarget = CIntelligentPointerConstThing();
-    IsZTargetting = false;
-    if (ParentThing->HasTC(8)) {
-        CThing* target = ((CTCTargeting*)ParentThing->GetTC(8))->GetZTarget();
-        if (target && !(target->m_flags91 & 1) && (target->ThingTypeFlags & 8)
-            && (ParentThing->ThingTypeFlags & 0x20)) {
-            {
-                CIntelligentPointerConstThing newTarget(target);
-                PTarget = newTarget;
-            }
-            IsZTargetting = ParentThing->GetPlayer()->ZTargeting;
-        }
-    }
-}
-
-// ---- test stubs for the retail callees ----
+// Links the row's object: CTCUnholyPower::SetPTarget(). The target (+6D, an odd place) is emptied and the flag (+75) cleared; then the thing the targeting component (8, slot 33) of the parent (+4) aims at becomes the target when it is alive,
+// a creature (type bit 3) and the parent a player's creature (type bit 5); the flag takes the player's Z targeting (+20A).
 #include <cstdio>
-CBaseIntelligentPointer::CBaseIntelligentPointer() : m_pItem(0) {}
-CBaseIntelligentPointer::~CBaseIntelligentPointer() {}
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CBaseObject* item) { m_pItem = (CThing*)item; }
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointerConstThing::v00() {}
-CIntelligentPointerConstThing::CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
+#include <cstring>
+#include <cstdlib>
+#include <cstdarg>
+static int g_bad = 0;
+#define CHECK(c) do { if (!(c)) { ++g_bad; std::printf("line %d: %s\n", __LINE__, #c); } } while (0)
+typedef unsigned char Byte;
+enum { ROOM = 0x4000, STEP = 0x400 };
+static double g_align[ROOM / 8]; static Byte* const g_mem = (Byte*)g_align;       // every object of the test, STEP bytes each; both tellings start from the same bytes
+static Byte g_first[ROOM], g_after[ROOM];
+static char g_logs[2][20000], *g_log = g_logs[0]; static int g_said = 0, g_temps = 0, g_live = 0; static void* g_temp[256];
+static unsigned long g_random = 1, g_replies = 1;
+static int Any(int n) { g_random = g_random * 1103515245 + 12345; return (int)((g_random >> 16) % (unsigned)n); }          // the state of a case
+static int Reply(int n) { g_replies = g_replies * 1103515245 + 12345; return (int)((g_replies >> 16) % (unsigned)n); }     // the answers of the functions the row calls
+static Byte* At(int object) { return g_mem + object * STEP; }
+#define W(p, at) (*(long*)((Byte*)(p) + (at)))
+#define B(p, at) (*((Byte*)(p) + (at)))
+#define F(p, at) (*(float*)((Byte*)(p) + (at)))
+static const char* Val(long v)                                                     // a place in an object, a live temporary, or the number itself
 {
-    SEntry* it = first;
-    while (it != last && it->type < *type) ++it;
-    return it;
+    static char text[8][32]; static int k = 0; char* t = text[k++ % 8]; Byte* p = (Byte*)v; int i;
+    for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { std::sprintf(t, "temporary %d", i); return t; }
+    if (p >= g_mem && p < g_mem + ROOM) std::sprintf(t, "object %d+%x", (p - g_mem) / STEP, (p - g_mem) % STEP); else if (v > -0x10000 && v < 0x20000) std::sprintf(t, "%ld", v); else if ((unsigned long)v >= 0x02000000) std::sprintf(t, "%lx", v); else std::strcpy(t, "elsewhere");   // small addresses: stack and program
+    return t;
 }
-static CPlayer g_player;
-CPlayer* CThing::GetPlayer() { return &g_player; }
-static CThing* g_zTarget;
-struct CTestTargeting : CTCTargeting { virtual CThing* GetZTarget() { return g_zTarget; } };
-void CTCTargeting::v00() {} void CTCTargeting::v01() {} void CTCTargeting::v02() {} void CTCTargeting::v03() {}
-void CTCTargeting::v04() {} void CTCTargeting::v05() {} void CTCTargeting::v06() {} void CTCTargeting::v07() {}
-void CTCTargeting::v08() {} void CTCTargeting::v09() {} void CTCTargeting::v10() {} void CTCTargeting::v11() {}
-void CTCTargeting::v12() {} void CTCTargeting::v13() {} void CTCTargeting::v14() {} void CTCTargeting::v15() {}
-void CTCTargeting::v16() {} void CTCTargeting::v17() {} void CTCTargeting::v18() {} void CTCTargeting::v19() {}
-void CTCTargeting::v20() {} void CTCTargeting::v21() {} void CTCTargeting::v22() {} void CTCTargeting::v23() {}
-void CTCTargeting::v24() {} void CTCTargeting::v25() {} void CTCTargeting::v26() {} void CTCTargeting::v27() {}
-void CTCTargeting::v28() {} void CTCTargeting::v29() {} void CTCTargeting::v30() {} void CTCTargeting::v31() {}
-void CTCTargeting::v32() {} CThing* CTCTargeting::GetZTarget() { return 0; }
-void CTCUnholyPower::v00() {}
-
-static void MakeThing(CThing& t, unsigned long typeFlags)
+static void Say(const char* form, ...) { va_list v; va_start(v, form); if (g_said < 19000) g_said += std::vsprintf(g_log + g_said, form, v); va_end(v); }
+// CBaseIntelligentPointer: its four functions; the test keeps the item itself at +4
+struct Ptr { const void* Table; void* Item; };
+extern "C" void __fastcall PtrMake(Ptr* p) { if (g_temps < 256) g_temp[g_temps++] = p; ++g_live; p->Table = 0; p->Item = (void*)0x5A5A5A5A; Say("make %s\n", Val((long)p)); }
+extern "C" void __fastcall PtrSet(Ptr* p, int, void* item) { Say("set %s to %s\n", Val((long)p), Val((long)item)); if (g_log == g_logs[0] && !p->Table) Say("the temporary has no table\n"); p->Item = item; }
+extern "C" void* __fastcall PtrGet(const Ptr* p) { Say("get %s\n", Val((long)p)); return p->Item; }
+extern "C" void __fastcall PtrEnd(Ptr* p) { int i; Say("end %s\n", Val((long)p)); for (i = g_temps; i-- > 0;) if (g_temp[i] == p) { g_temp[i] = 0; break; } --g_live; p->Item = (void*)0x5A5A5A5A; }
+extern "C" Ptr* __fastcall PtrFrom(Ptr* p, int, void* item) { PtrMake(p); p->Table = p; PtrSet(p, 0, item); return p; }      // the constructor from an item
+static void PtrGone(Ptr* p)                                                         // a pointer that came by value: the function that got it ends it
 {
-    for (unsigned i = 0; i < sizeof(t); ++i) ((unsigned char*)&t)[i] = 0;
-    t.ThingTypeFlags = typeFlags;
+    int i, at = -1; for (i = 0; i < g_temps; ++i) if (g_temp[i] == p) at = i;
+    if (at < 0) for (i = 0; i < g_temps; ++i) if (g_temp[i] && ((Ptr*)g_temp[i])->Item == p->Item) at = i;
+    PtrEnd(at < 0 ? p : (Ptr*)g_temp[at]);
 }
-
+static Ptr Copy(void* item, Ptr* t) { PtrMake(t); PtrSet(t, 0, item); return *t; }        // a pointer made for a parameter
+static void Assign(void* member, void* item) { Ptr t; PtrMake(&t); PtrSet(&t, 0, item); PtrSet((Ptr*)member, 0, PtrGet(&t)); PtrEnd(&t); }      // member = item
+#pragma comment(linker, "/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=@PtrMake@4")
+#pragma comment(linker, "/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=@PtrSet@12")
+#pragma comment(linker, "/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=@PtrGet@4")
+#pragma comment(linker, "/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@PtrEnd@4")
+// the components of a thing: bit set at +20, sorted table {type, component} from +44 to +48
+enum { FIND_TOLD = 0 };                                                             // 1: the search is a function outside the row's object and writes its line
+struct Entry { long Type; void* Component; };
+extern "C" Entry* __fastcall Find(Entry** map, int, const long* type) { Entry* e = map[0]; if (FIND_TOLD) Say("find %s in %s\n", Val(*type), Val((long)map)); while (e != map[1] && e->Type < *type) ++e; return e; }
+static void NoComponents(Byte* thing) { std::memset(thing + 0x20, 0, 0x24); W(thing, 0x44) = W(thing, 0x48) = (long)(thing + 0x380); }
+static void Component(Byte* thing, long type, void* component)
+{
+    Entry* e = (Entry*)W(thing, 0x48); e[1] = e[0]; while (e != (Entry*)W(thing, 0x44) && e[-1].Type > type) { *e = e[-1]; --e; } e->Type = type; e->Component = component; W(thing, 0x48) += 8; W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32;
+}
+static bool Get(Byte* thing, long type, void* to)
+{
+    if (!(W(thing, 0x20 + type / 32 * 4) & 1 << type % 32)) return false;
+    Entry* e = Find((Entry**)(thing + 0x44), 0, &type); if (e == (Entry*)W(thing, 0x48) || type < e->Type) e = (Entry*)W(thing, 0x48); *(void**)to = e->Component; return true;
+}
+static void Lost(Byte* thing, long type, void* component)                                 // the bit is set, the table has no entry of the type (a neighbour stands there): the search answers with the place behind the last entry
+{
+    if (Any(2)) Component(thing, type + 1 + Any(3), At(15)); W(thing, 0x20 + type / 32 * 4) |= 1 << type % 32; Entry* e = (Entry*)W(thing, 0x48); e->Type = Any(200); e->Component = component;
+}
+static bool Crowd(Byte* thing, long wanted, void* component)                              // some components, the wanted one among them when it is given (now and then only its bit: true)
+{
+    bool lost = component && !Any(5);
+    int i; NoComponents(thing); for (i = 0; i < 6; ++i) { long type = i * 45 + Any(45); if (type != wanted && Any(3)) Component(thing, type, At(15)); } if (lost) Lost(thing, wanted, component); else if (component) Component(thing, wanted, component); return lost;
+}
+static const void* g_aim[160];
+extern "C" long __fastcall Targeted(long self) { Say("Targeted %s\n", Val(self)); return (long)(Reply(7) ? At(5) : 0); }
+extern "C" long __fastcall PeekPlayer(long self) { Say("PeekPlayer %s\n", Val(self)); return (long)(At(6)); }
+#pragma comment(linker, "/alternatename:?PeekPlayer@CThing@@QBEABVCPlayer@@XZ=@PeekPlayer@4")
+static void __fastcall NoSlot() { std::printf("a slot that this row does not call\nFAIL\n"); std::exit(1); }
+static void Tables()
+{
+    int i;
+    for (i = 0; i < 160; ++i) g_aim[i] = NoSlot;
+    g_aim[33] = Targeted;
+}
+extern "C" void __fastcall Row(void* self);
+#pragma comment(linker, "/alternatename:@Row@4=?SetPTarget@CTCUnholyPower@@AAEXXZ")
+static void Setup() { Tables(); W(At(0), 4) = (long)At(2); Crowd(At(2), 8, Any(7) ? At(3) : 0); W(At(3), 0) = (long)g_aim; if (Any(6)) B(At(5), 0x91) &= ~1; if (Any(6)) B(At(5), 0x6c) |= 8; else B(At(5), 0x6c) &= ~8; if (Any(6)) B(At(2), 0x6c) |= 0x20; }
+static long Own() { Row(At(0)); return 0; }
+static long Told()
+{
+    Byte *s = At(0), *me = (Byte*)W(s, 4), *thing; long aim; Assign(s + 0x6d, 0); B(s, 0x75) = 0; if (!Get(me, 8, &aim)) return 0; thing = (Byte*)Targeted(aim);
+    if (thing && !(B(thing, 0x91) & 1) && B(thing, 0x6c) & 8 && B(me, 0x6c) & 0x20) { Assign(s + 0x6d, thing); B(s, 0x75) = B(PeekPlayer((long)me), 0x20a); } return 0;
+}
+// what the object names beside, for other functions and copies in it; the row does not get there
+extern "C" void __cdecl Never() { std::printf("a function that this row does not call\n"); std::exit(1); }
+#pragma comment(linker, "/alternatename:??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z=_Never")
+enum { CASES = 100 }; static int g_seen = 0, g_least = 1 << 30;
+static Byte g_dirt; static void Dirt(int fill) { Byte room[0x800]; std::memset(room, fill, sizeof room); g_dirt = room[fill]; }      // a pattern on the stack below, where the row's frame will stand
 int main()
 {
-    int ok = 1;
-    CTestTargeting targeting;
-    CInterfaceMap::SEntry entries[2];
-    entries[0].type = 3; entries[0].component = 0;
-    entries[1].type = 8; entries[1].component = (CTCBase*)(CTCTargeting*)&targeting;
-    CThing owner; MakeThing(owner, 0x20 | 8);
-    owner.m_presentBits[0] = 1u << 8;
-    owner.m_interfaces.first = entries; owner.m_interfaces.last = entries + 2;
-    CThing creature; MakeThing(creature, 8);
-    g_player.ZTargeting = true;
-
-    CTCUnholyPower power;
-    power.ParentThing = &owner;
-    power.IsZTargetting = false;
-    // 1: live creature target, player owner -> taken, z-target flag copied
-    g_zTarget = &creature;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != &creature || power.IsZTargetting != true) ok = 0;
-    // 2: dead target -> cleared
-    creature.m_flags91 = 1;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != 0 || power.IsZTargetting != false) ok = 0;
-    creature.m_flags91 = 0;
-    // 3: owner not the player creature -> cleared
-    power.SetPTarget(); if (power.PTarget.GetPItem() != &creature) ok = 0;
-    owner.ThingTypeFlags = 8;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != 0) ok = 0;
-    owner.ThingTypeFlags = 0x28;
-    // 4: target not a creature
-    creature.ThingTypeFlags = 1;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != 0) ok = 0;
-    creature.ThingTypeFlags = 8;
-    // 5: no targeting component -> cleared
-    owner.m_presentBits[0] = 0;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != 0 || power.IsZTargetting) ok = 0;
-    // 6: no z-target
-    owner.m_presentBits[0] = 1u << 8; g_zTarget = 0;
-    power.SetPTarget();
-    if (power.PTarget.GetPItem() != 0) ok = 0;
-    if (!ok) { std::printf("00793d20_TEST FAIL\n"); return 1; }
+    int seed, i, answers[4] = { 0, 0, 0, 0 };
+    for (seed = 1; seed <= CASES; ++seed) {
+        g_random = seed * 0x9E3779B1u; for (i = 0; i < ROOM; ++i) g_mem[i] = (Byte)(Any(255) + 1);
+        Setup(); std::memcpy(g_first, g_mem, ROOM); long result[2]; int live[2], said[2];
+        for (i = 0; i < 2; ++i) {
+            std::memcpy(g_mem, g_first, ROOM); g_log = g_logs[i]; g_said = g_temps = g_live = 0; g_log[0] = 0; g_replies = seed * 0x85EBCA6Bu;
+            if (i) result[1] = Told(); else { Dirt(seed % 2 ? 0x5A : 0xC3); __try { result[0] = Own(); } __except (1) { std::printf("case %d: the row crashed\nFAIL\n", seed); return 1; } std::memcpy(g_after, g_mem, ROOM); }
+            live[i] = g_live; said[i] = g_said;
+        }
+        if (std::strcmp(g_logs[0], g_logs[1]) || said[0] != said[1]) { std::printf("case %d: other calls\n-- row\n%s-- told\n%s", seed, g_logs[0], g_logs[1]); ++g_bad; }
+        for (i = 0; i < ROOM; ++i) if (g_after[i] != g_mem[i]) { std::printf("case %d: object %d+%x other byte\n", seed, i / STEP, i % STEP); ++g_bad; break; }
+        if (result[0] != result[1] || live[0] != live[1]) { std::printf("case %d: answer %ld, wanted %ld; live pointers %d, wanted %d\n", seed, result[0], result[1], live[0], live[1]); ++g_bad; }
+        if (g_bad) break; ++answers[result[1] & 3]; if (g_seen < g_said) g_seen = g_said; if (g_least > g_said) g_least = g_said;
+    }
+    CHECK(g_seen > g_least);
+    if (g_bad) { std::printf("FAIL\n"); return 1; }
     std::printf("00793d20_TEST PASS\n");
     return 0;
 }

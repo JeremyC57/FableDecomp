@@ -1,5 +1,3 @@
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 // CTCDPhysicalObstruction::SetThingToIgnoreObstruction(CThing*) -- appends an intelligent pointer to the thing to the ThingsToIgnoreObstruction vector at +0x2C
 // Leaf: ?SetThingToIgnoreObstruction@CTCDPhysicalObstruction@@QAEXPAVCThing@@@Z
 // Name fix (NF382): was CTCTrapBase::SetThingAsImmune (its own body is 0x0078839A, ImmuneThings at +0x18). The retail callers
@@ -9,41 +7,37 @@
 //   ThingsToIgnoreObstruction (vector<CIntelligentPointer<CThing> >) at +0x2C. The argument is a pointer (same bytes as a reference).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007898A3, length 41 bytes. Frame-pointer size TU (`push ebp ; mov ebp,esp`,
 // `push dword ptr [ebp+8]` pass-through, `leave`): `optimize("y",off)` + `("s",on)`.
-// Callees: CIntelligentPointer<CThing>::CIntelligentPointer(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
+// Form: an inline member, tcd_physical_obstruction.hpp line 29 (line records of FableWin.pdb).
+// Callees: CIntelligentPointer<CThing>::CIntelligentPointer<CThing>(CThing*) @ 0x004A96F0, vector<CIntelligentPointer<CThing> >::
 // push_back(const T&) @ 0x004AD520, ~CBaseIntelligentPointer @ 0x00A01C10.
-// Label: the catalog/manifest name is the propagated CTCTrapBase one; the only callers (e.g. the trap's activation
-// code at 0x0078836B) call it on the thing component fetched from the trap's obstruction thing (GetTC @ 0x007890EA),
-// passing each of the trap's own ImmuneThings. So this is SetThingAsImmune of the obstruction's component class,
-// whose ImmuneThings vector sits at +0x2C (the trap's own is at +0x18, see 0x0078839A). The model keeps the catalog
-// class name with a descriptive layout.
-// Shape: the bare temporary `CIntelligentPointer(&thing)` in the 8-byte frame, the constructor's returned `this` (eax)
+// Shape: the bare temporary `CIntelligentPointer<CThing>(thing)` in the 8-byte frame, the constructor's returned `this` (eax)
 // pushed straight into push_back; the temporary dies after the call.
-class CThing;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
+#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_IGNORE_VECTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CTCDPhysicalObstruction.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 
-struct CBaseIntelligentPointer {
-    void* PData;                            // +0x04
-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    CIntelligentPointer(CThing* thing);     // 0x004A96F0
-};
-
-struct CIntelligentPointerVector {          // retail STLport vector, 12 bytes
-    CIntelligentPointer* _M_start;
-    CIntelligentPointer* _M_finish;
-    CIntelligentPointer* _M_end_of_storage;
-    void push_back(const CIntelligentPointer& value);   // 0x004AD520
-};
-
-class CTCDPhysicalObstruction { public:
-    void*                     __vftable;    // +0x00
-    unsigned char             _pad_0x04[0x28];
-    CIntelligentPointerVector ThingsToIgnoreObstruction; // +0x2C
-    void SetThingToIgnoreObstruction(CThing* thing);
-};
-
-void CTCDPhysicalObstruction::SetThingToIgnoreObstruction(CThing* thing)
+inline void CTCDPhysicalObstruction::SetThingToIgnoreObstruction(CThing* thing)
 {
-    ThingsToIgnoreObstruction.push_back(CIntelligentPointer(thing));
+    ThingsToIgnoreObstruction.push_back(CIntelligentPointer<CThing>(thing));
+}
+
+namespace {
+// Fidelity: scaffolding, not retail: takes the address of the inline member so that this object holds its copy (pick-any). Internal to this file, never called.
+void (CTCDPhysicalObstruction::* ReferenceSetThingToIgnoreObstruction())(CThing*)
+{
+    return &CTCDPhysicalObstruction::SetThingToIgnoreObstruction;
+}
 }

@@ -1,48 +1,57 @@
-// SGI sort<SElement8*, Compare>(8-byte elements) -- introsort loop @ 0x0080AF70 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+// void std::sort<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
+// Leaf: ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080B4F0, oracle length 115 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 8) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x80] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
-// propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
+// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
+//   counterpart (_X for STLport's __x).
+// TU: one unit with 0x00805FE0, 0x00806910, 0x00806990, 0x00807320, 0x00807520, 0x008081B0, 0x00808230, 0x00808950, 0x00809650,
+//   0x00809700, 0x00809F30, 0x0080A240, 0x0080AF70 (Option S thin rows): caller and function carry the same names, as in one
+//   retail object file.
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_INTROSORT_LOOP
+#define FABLE_RETAIL_STLP_SORT_INTERNALS
+#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
+#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
+#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_CGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-struct SElement8 {
-    unsigned char _body[0x8];
-};
+#include "stlport/fable_containers.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/GFRandom.h"
 
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
+class CThing;
 
-template<class Size> inline Size Lg(Size n)
-{
-    Size k;
-    for (k = 0; n != 1; n >>= 1)
-        ++k;
-    return k;
+namespace std {
+template <> CIntelligentPointer<CThing>* FABLE_FASTCALL __copy_backward(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*,
+                                                                        CIntelligentPointer<CThing>*, const random_access_iterator_tag&, int*);   // 0x00655884
 }
 
-void __fastcall IntrosortLoop_0080af70(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x0080AF70
-void __fastcall InsertionSort_00809f30(SElement8* first, SElement8* last, SCompare comp);   // 0x00809F30
-void __fastcall UnguardedInsertionSortAux_00807320(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x00807320
-FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_00809f30(first, first + 16, comp);
-        UnguardedInsertionSortAux_00807320(first + 16, last, (SElement8*)0, comp);
+namespace {
+class CDoNotUseBinaryPredicate {   // Ego_r.pdb / FableWin.pdb: the comparator of a random order
+public:
+    bool operator()(const CIntelligentPointer<CThing>& a, const CIntelligentPointer<CThing>& b) const
+    {
+        if (GFRandom(2, CMainGameComponent::Get()->GetWorldSeed()))
+            return false;
+        return true;
     }
-    else
-        InsertionSort_00809f30(first, last, comp);
+};
 }
-void __fastcall Sort_SElement8_0080b4f0(SElement8* first, SElement8* last, SCompare comp)
-{
-    if (first != last) {
-        IntrosortLoop_0080af70(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
-        FinalInsertionSort(first, last, comp);
-    }
-}
+
+namespace std { template void FABLE_FASTCALL sort(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate); }
+namespace std { template void FABLE_FASTCALL __pop_heap(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int*); }

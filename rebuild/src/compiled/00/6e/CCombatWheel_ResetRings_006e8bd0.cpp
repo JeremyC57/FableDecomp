@@ -1,46 +1,35 @@
 // CCombatWheel::ResetRings() -- reset every ring of the wheel
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E8BD0, length 36 bytes.
+// Leaf: ?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006E8BD0, length 36 bytes. No direct call and no stored address in Fable.exe.
 // Callees: CCombatRing::Reset @ 0x006E8B60 on each 28-byte ring.
-// The vector's `last` is re-read after every call; the `jmp` into the aligned loop head is VC7.1's loop
-// layout. This is the one row of the five "ResetRings"-labelled bodies in the chunk that really is this
-// function (0x006E8xxx is the CCombatWheel module; the other four are propagated vector shapes).
-// Retail std::vector is {first, last, end_of_storage} (12 bytes, no allocator slot; the Ego_r
-// PDB layouts carry a 16-byte vector, so every member after one sits 4 bytes lower in retail).
-template<class T> struct CRetailVector {
-    T* first;
-    T* last;
-    T* end_of_storage;
-    unsigned long size() const { return (unsigned long)(last - first); }
-};
-class CThing;
-
+// Shape: the vector's end pointer is read again after every call; the `jmp` into the aligned loop head is VC7.1's loop layout.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PRONG
+#define FABLE_RETAIL_CDEFENDINGCOMBATANTINFO_PASS22_INIT
+#define FABLE_RETAIL_CCOMBATWHEEL_RESETRINGS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CDefendingCombatantInfo.h"
 
-struct CProng {                                // CDefendingCombatantInfo::CProng, 28 bytes (PDB)
-    bool  Blocked;                             // +0x00
-    float Prong_X, Prong_Y, Prong_Z;           // +0x04 C3DVector Prong (PDB +1, packed)
-    long  ProngBlockageTimer;                  // +0x10
-    CBaseIntelligentPointer POccupier;         // +0x14 CIntelligentPointer<CThingCreatureBase>
-};
-
-struct CCombatRing {                           // CDefendingCombatantInfo::CCombatRing, 28 bytes in retail (PDB 32)
-    float RotationAngle;                       // +0x00
-    float DeltaRotation;                       // +0x04
-    long  Index;                               // +0x08
-    float RingThickness;                       // +0x0c
-    CRetailVector<CProng> Prongs;              // +0x10
-    void Reset();                              // 0x006E8B60
-};
-
-struct CCombatWheel {                          // CDefendingCombatantInfo::CCombatWheel: one vector of rings
-    CRetailVector<CCombatRing> CombatRings;    // +0x00
-    void ResetRings();
-};
-
-void CCombatWheel::ResetRings()
+void CDefendingCombatantInfo::CCombatWheel::ResetRings()
 {
-    for (CCombatRing* ring = CombatRings.first; ring != CombatRings.last; ++ring)
+    for (std::vector<CCombatRing>::iterator ring = CombatRings.begin(); ring != CombatRings.end(); ++ring)
         ring->Reset();
 }

@@ -24,6 +24,12 @@ public:
     virtual bool IsComponentSerialisable() const;
     virtual void OnSerialise(CPersistContext&,bool);
     const CShopItem* FindDefaultStockItem(long) const;
+#ifdef FABLE_RETAIL_CTCSHOP_ADDSHOPPER
+    // Opt-in (row 0x00773DC0): Ego_r.pdb and FableWin.pdb ?AddShopper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z and ?RemoveShopper@ of the same type.
+    // Declarations only.
+    void AddShopper(CThingCreatureBase* shopper);                        // 0x00773DC0
+    void RemoveShopper(CThingCreatureBase* shopper);                     // 0x00772120
+#endif
 #ifdef FABLE_RETAIL_CTCSHOP_VALIDSTOCK
     bool IsValidStockItem(long)const;
 #endif

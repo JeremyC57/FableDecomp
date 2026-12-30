@@ -1,0 +1,105 @@
+action	symbol	target	witness	note
+delete	??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ	0099a2d0	00891610	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00891610)
+rewitness	??0CIntelligentPointer@@QAE@PAVCThing@@@Z	004a96f0	00902233	respell_batch: 0x00902233 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	??0CIntelligentPointerConstThing@@QAE@PAVCThing@@@Z	004a96f0	00961e80	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00961e80)
+delete	??9@YI_NABUCBaseIntelligentPointer@@PBVCThing@@@Z	00689270	00688eb0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00688eb0)
+delete	??_7CIntelligentPointer@@6B@	01237f1c	005ed440	respell_batch C_NIPT2_2: every binder of this spelling is respelt (005ed440,00688eb0,007446b0,0074d0d0,007509d0,007e3490,0085ab00,00860a00,00860e70)
+delete	??_7CIntelligentPointer@@6B@	0123e7d8	0079fe90	respell_batch C_NIPT2_2: every binder of this spelling is respelt (006624f0,006e8b60,006e9140,006f17a0,00773dc0,00798e10,0079fe90,007a0310,0091c080,0094bad0)
+delete	??_7CIntelligentPointerConstThing@@6B@	01237f1c	007f83f0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (007f83f0,00929820,009352c0,0094ce60,009857d0,009859a0)
+delete	??_7CIntelligentPointerConstThing@@6B@	0123e7d8	00793d20	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00793d20)
+delete	??_7CIntelligentPointerCreature@@6B@	0123e7d8	009352c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0078e820,00929820,0092e950,009352c0,0094ce60,0094dac0,00952e80,0095aa60,0095b5a0,00972280,009723d0,009725b0,009812c0,009857d0,009859a0)
+delete	??_7CIntelligentPointerThing@@6B@	01237f1c	009812c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009812c0)
+delete	??_7CIntelligentPointerThing@@6B@	01238c6c	008081b0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (008081b0)
+delete	??_7CIntelligentPointerThing@@6B@	01244344	009432c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009432c0,0094c7e0,0094c850,00967650)
+delete	?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z	0097d6f0	009352c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009352c0)
+delete	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z	009812c0	0094ce60	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0094ce60,009857d0,009859a0)
+delete	?AIAction_SpeakAISpeechToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ@Z	009812c0	00929820	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00929820)
+delete	?AIAction_SpeakToTarget@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@W4EAIActionRepeat@@UCIntelligentPointerCreature@@UCIntelligentPointerThing@@K_NJ3@Z	00980bd0	009812c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009812c0)
+delete	?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z	00980bd0	009352c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009352c0)
+delete	?AddOwnedEntityTC@CTCMeshAutomaticEntityCreator@@QAEXPAVCThing@@@Z	0072dd60	0072df50	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0072df50)
+delete	?AssignCreatureToTask@CVillageTaskCarryCrate@@QAEXPAVCThing@@@Z	0084b1c0	00891610	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00891610)
+delete	?AssignTarget_0079f910@CClass_0079f910@@QAEXPAVCBaseObject@@@Z	0079f910	0079f910	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0079f910)
+delete	?AssignTarget_0084b1c0@CClass_0084b1c0@@QAEXPAVCBaseObject@@@Z	0084b1c0	0084b1c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0084b1c0)
+delete	?AssignTarget_008abc90@CClass_008abc90@@QAEXPAVCBaseObject@@@Z	008abc90	008abc90	respell_batch C_NIPT2_2: every binder of this spelling is respelt (008abc90)
+delete	?AutoPlaceNear@CCreaturePlacementMethods@@QAE_NABVC3DVector@@M@Z	00665df0	0094c850	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0094c850)
+delete	?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z	009428a0	009432c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009432c0)
+delete	?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	0079fe90	007a0310	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0079fe90,007a0310)
+delete	?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVector@@PAVCRightHandedSet@@M@Z	004c08c0	0080f5e0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0080f5e0,008db620,008e9460,009432c0)
+delete	?GetOpinionValue@COpinionManager@@QAEMPAVCThing@@J@Z	00701750	00929820	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00929820)
+delete	?GetThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAUCCreatureVector@@@Z	00725f10	0092e950	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0092e950)
+delete	?InsertionSort_00809f30@@YIXPAUSElement8@@0USCompare@@@Z	00809f30	0080b4f0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0080b4f0)
+delete	?IntrosortLoop_0080af70@@YIXPAUSElement8@@00JUSCompare@@@Z	0080af70	0080b4f0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0080b4f0)
+delete	?IsLineOfSight@CTools@NCameraModes@@QBE_NABUCThingConstVector@@ABVC3DVector@@1AAV4@2AAMPAPBVCThing@@W4ELOSTest@12@_N@Z	00877840	00877c40	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00877c40)
+delete	?IsSpaceInvader@CAIStateGroup_MinionFindPersonalSpace@@QAE_NPAVCThingCreatureBase@@@Z	0092e890	0092e950	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0092e950)
+delete	?PlayLoop@CAIStateGroup_WorkAtSchool_Methods@@QAE_NJABVCCharString@@00@Z	009426d0	00942820	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00942820,009428a0)
+delete	?PushBack@CShopperList@@QAEXABUCIntelligentPointer@@@Z	0074da40	00773dc0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00773dc0)
+delete	?Reset@CCombatRing@@QAEXXZ	006e8b60	006e8bd0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (006e8b60,006e8bd0)
+delete	?SetOnlyTarget@CTCTargetingBase@@QAEXPAVCThing@@@Z	008abc90	00899e10	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00899e10,00899e90)
+delete	?SetPCreator@CTCCreatedEntity@@QAEXPAVCThing@@@Z	005ed440	0072ddb0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0072ddb0,0072df50)
+delete	?SetPOccupyingAttacker@CProng@@QAEXPAVCThingCreatureBase@@@Z	006f17a0	006ebee0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (006ebee0,006f17a0)
+delete	?SetTargetOverride@CTCWillLightning@@QAEXPAVCThing@@@Z	0079f910	008b9c90	respell_batch C_NIPT2_2: every binder of this spelling is respelt (008b9c90)
+delete	?SitAndTalk@CAIStateGroup_WorkAtSchool@@QAE_NM@Z	00942820	009432c0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (009432c0)
+delete	?UnguardedInsertionSortAux_00807320@@YIXPAUSElement8@@00USCompare@@@Z	00807320	0080b4f0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0080b4f0)
+delete	?_M_insert_overflow@CThingConstVector@@QAEXPAPBVCThing@@ABQBV2@ABU__true_type@@K_N@Z	0049c370	00877c40	respell_batch C_NIPT2_2: every binder of this spelling is respelt (00877c40)
+delete	?__adjust_heap@@YIXPAUCIntelligentPointerThing@@JJU1@UCDoNotUseBinaryPredicate@@@Z	00807520	008081b0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (008081b0)
+delete	?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	007949f0	respell_batch C_NIPT2_2: every binder of this spelling is respelt (007949f0,007cdd10)
+delete	?push_back@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	0074da40	0074ac80	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0074ac80)
+delete	?push_back@CIntelligentPointerVector@@QAEXABUCIntelligentPointer@@@Z	004ad520	0078839a	respell_batch C_NIPT2_2: every binder of this spelling is respelt (0078839a,007898a3)
+add	?SetPCreator@CTCCreatedEntity@@QAEXABVCThing@@@Z	005ed440	005ed440	respell_batch C_NIPT2_2: the PDB spelling, bound by 005ed440
+add	??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@PBVCBaseObject@@@Z	00689270	00688eb0	respell_batch C_NIPT2_2: the PDB spelling, bound by 00688eb0
+add	?ProcessInput@CInputProcessZTarget@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00688eb0	00688eb0	respell_batch C_NIPT2_2: the PDB spelling, bound by 00688eb0
+add	?ResetRings@CCombatWheel@CDefendingCombatantInfo@@QAEXXZ	006e8bd0	006e8bd0	respell_batch C_NIPT2_2: the PDB spelling, bound by 006e8bd0
+add	?SetPOccupyingAttacker@CProng@CDefendingCombatantInfo@@QAEXAAVCThingCreatureBase@@@Z	006f17a0	006ebee0	respell_batch C_NIPT2_2: the PDB spelling, bound by 006ebee0
+add	?push_back@?$vector@V?$CIntelligentPointer@VCThingCreatureBase@@@@V?$allocator@V?$CIntelligentPointer@VCThingCreatureBase@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z	0074da40	0074ac80	respell_batch C_NIPT2_2: the PDB spelling, bound by 0074ac80
+add	?OnCreate@CTCUnholyPower@@UAEXXZ	007949f0	007949f0	respell_batch C_NIPT2_2: the PDB spelling, bound by 007949f0
+add	?SetTargetOverride@CTCWillLightning@@QAEXAAVCThing@@@Z	0079f910	0079f910	respell_batch C_NIPT2_2: the PDB spelling, bound by 0079f910
+add	?SetTarget@CTCCreatureItemLevitationNymph@@QAEXPAVCThing@@MM@Z	007f83f0	007f83f0	respell_batch C_NIPT2_2: the PDB spelling, bound by 007f83f0
+add	??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x7c8e224e@@@Z	00805fe0	00805fe0	respell_batch C_NIPT2_2: the PDB spelling, bound by 00805fe0
+add	??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x1e9f3245@@@Z	00806910	00806910	respell_batch C_NIPT2_2: the PDB spelling, bound by 00806910
+add	??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x2d707c22@@@Z	00806990	00806990	respell_batch C_NIPT2_2: the PDB spelling, bound by 00806990
+add	??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0xa9cc2053@@@Z	00807320	00807320	respell_batch C_NIPT2_2: the PDB spelling, bound by 00807320
+add	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x6fa329d4@@@Z	00807520	00807520	respell_batch C_NIPT2_2: the PDB spelling, bound by 00807520
+add	??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x17850148@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x17850148@@PAH@Z	008081b0	008081b0	respell_batch C_NIPT2_2: the PDB spelling, bound by 008081b0
+add	??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x1ca8e4a8@@0PAH@Z	00808230	00808230	respell_batch C_NIPT2_2: the PDB spelling, bound by 00808230
+add	??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x2212cdc4@@@Z	00808950	00808950	respell_batch C_NIPT2_2: the PDB spelling, bound by 00808950
+add	??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0xec49cb2b@@@Z	00809650	00809650	respell_batch C_NIPT2_2: the PDB spelling, bound by 00809650
+add	??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x72dbe412@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x72dbe412@@@Z	00809700	00809700	respell_batch C_NIPT2_2: the PDB spelling, bound by 00809700
+add	??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0xdabf0dd7@@@Z	00809f30	00809f30	respell_batch C_NIPT2_2: the PDB spelling, bound by 00809f30
+add	??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x07fe2d0b@@@Z	0080a240	0080a240	respell_batch C_NIPT2_2: the PDB spelling, bound by 0080a240
+add	??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0xe77acaaa@@@Z	0080af70	0080af70	respell_batch C_NIPT2_2: the PDB spelling, bound by 0080af70
+add	??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x4c56e0d7@@@Z	0080b4f0	0080b4f0	respell_batch C_NIPT2_2: the PDB spelling, bound by 0080b4f0
+add	?SetMostRecentValidUsedTarget@CQuestManager@@QAEXPAVCThing@@@Z	0084b1c0	0084b1c0	respell_batch C_NIPT2_2: the PDB spelling, bound by 0084b1c0
+add	?AssignCreatureToTask@CVillageTaskPatrol@@UAEXABVCThing@@@Z	00860a00	00860a00	respell_batch C_NIPT2_2: the PDB spelling, bound by 00860a00
+add	?GetMostRecentValidUsedTarget@CGameScriptInterface@@UBE?AVCScriptThing@@XZ	00891610	00891610	respell_batch C_NIPT2_2: the PDB spelling, bound by 00891610
+add	?SetPTargetOnlyThing@CTCTargetingPlayer@@QAEXPAVCThing@@@Z	008abc90	00899e10	respell_batch C_NIPT2_2: the PDB spelling, bound by 00899e10
+add	?SetPlayerCreatureOnlyTarget@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	00899e10	00899e10	respell_batch C_NIPT2_2: the PDB spelling, bound by 00899e10
+add	?ResetPlayerCreatureOnlyTarget@CGameScriptInterface@@UBEXXZ	00899e90	00899e90	respell_batch C_NIPT2_2: the PDB spelling, bound by 00899e90
+add	?SetPItemRemoved@CTCWillLightning@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z	008bd610	008bd610	respell_batch C_NIPT2_2: the PDB spelling, bound by 008bd610
+add	?IsRunnable@CAIStateGroup_MinionFindPersonalSpace@@UAE_NXZ	0092e950	0092e950	respell_batch C_NIPT2_2: the PDB spelling, bound by 0092e950
+add	?Update@CAIStateGroup_PerformAction@@UAEXXZ	009352c0	009352c0	respell_batch C_NIPT2_2: the PDB spelling, bound by 009352c0
+add	?CrouchAndTalk@CAIStateGroup_WorkAtSchool@@IAE_NM@Z	00942820	00942820	respell_batch C_NIPT2_2: the PDB spelling, bound by 00942820
+add	?PlayLoop@CAIStateGroup_WorkAtSchool@@IAE_NMABVCCharString@@00@Z	009426d0	00942820	respell_batch C_NIPT2_2: the PDB spelling, bound by 00942820
+add	?StandAndTeach@CAIStateGroup_WorkAtSchool@@IAE_NM@Z	009428a0	009428a0	respell_batch C_NIPT2_2: the PDB spelling, bound by 009428a0
+add	?OnReplace@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ	0094bad0	0094bad0	respell_batch C_NIPT2_2: the PDB spelling, bound by 0094bad0
+add	?IsRunnable@CAIStateGroup_RockTroll@@MAE_NXZ	0094dac0	0094dac0	respell_batch C_NIPT2_2: the PDB spelling, bound by 0094dac0
+add	?Update@CAIStateGroup_JackDragon@@MAEXXZ	00952e80	00952e80	respell_batch C_NIPT2_2: the PDB spelling, bound by 00952e80
+add	?IsRunnable@CAIStateGroup_HoverHornetQueenTakeDamage@@UAE_NXZ	0095aa60	0095aa60	respell_batch C_NIPT2_2: the PDB spelling, bound by 0095aa60
+add	?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ	0095b5a0	0095b5a0	respell_batch C_NIPT2_2: the PDB spelling, bound by 0095b5a0
+add	?IsRunnable@CAIStateGroup_IceTrollPoundGroundAttack@@MAE_NXZ	00961e80	00961e80	respell_batch C_NIPT2_2: the PDB spelling, bound by 00961e80
+add	?IsRunnable@CAIStateGroup_IceTrollIcicleAssault@@MAE_NXZ	00961fb0	00961fb0	respell_batch C_NIPT2_2: the PDB spelling, bound by 00961fb0
+add	?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ	00967650	00967650	respell_batch C_NIPT2_2: the PDB spelling, bound by 00967650
+add	?IsRunnable@CAIStateGroup_JackOfBladesStage1@@MAE_NXZ	00972280	00972280	respell_batch C_NIPT2_2: the PDB spelling, bound by 00972280
+add	?IsRunnable@CAIStateGroup_JackOfBladesStage2@@MAE_NXZ	009723d0	009723d0	respell_batch C_NIPT2_2: the PDB spelling, bound by 009723d0
+delete	?_Push_heap@@YIXPAV?$CIntelligentPointer@VCThing@@@@JJV1@UCDoNotUseBinaryPredicate@?A0x90142fe1@@@Z	00806990	00807520	names1 C_NIPT2_2: every binder of this name is respelt (00807520); the line holds another number of the unnamed namespace
+delete	??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HUCDoNotUseBinaryPredicate@?A0x12387f55@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HUCDoNotUseBinaryPredicate@?A0x12387f55@@@Z	0080af70	0080af70	names1 C_NIPT2_2: every binder of this name is respelt (0080af70); the line holds another number of the unnamed namespace
+delete	??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x12387f55@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000UCDoNotUseBinaryPredicate@?A0x12387f55@@@Z	0080a240	0080af70	names1 C_NIPT2_2: every binder of this name is respelt (0080af70); the line holds another number of the unnamed namespace
+delete	??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x12387f55@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@UCDoNotUseBinaryPredicate@?A0x12387f55@@@Z	00808950	0080af70	names1 C_NIPT2_2: every binder of this name is respelt (0080af70); the line holds another number of the unnamed namespace
+delete	??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@UCDoNotUseBinaryPredicate@?A0x37f132b3@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0UCDoNotUseBinaryPredicate@?A0x37f132b3@@0PAH@Z	00808230	0080a240	names1 C_NIPT2_2: every binder of this name is respelt (0080a240); the line holds another number of the unnamed namespace
+delete	??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@UCDoNotUseBinaryPredicate@?A0x37f132b3@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0UCDoNotUseBinaryPredicate@?A0x37f132b3@@@Z	00809700	0080a240	names1 C_NIPT2_2: every binder of this name is respelt (0080a240); the line holds another number of the unnamed namespace
+delete	??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x861af7bc@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@UCDoNotUseBinaryPredicate@?A0x861af7bc@@@Z	00809650	00809f30	names1 C_NIPT2_2: every binder of this name is respelt (00809f30); the line holds another number of the unnamed namespace
+delete	?__unguarded_linear_insert@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V2@UCDoNotUseBinaryPredicate@?A0x377e2f54@@@Z	00806910	00807320	names1 C_NIPT2_2: every binder of this name is respelt (00807320); the line holds another number of the unnamed namespace
+delete	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0x68e9f203@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0x68e9f203@@@Z	00807520	00808230	names1 C_NIPT2_2: every binder of this name is respelt (00808230); the line holds another number of the unnamed namespace
+delete	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0x34ae1c26@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0x34ae1c26@@@Z	00807520	00809700	names1 C_NIPT2_2: every binder of this name is respelt (00809700); the line holds another number of the unnamed namespace
+delete	??$__median@V?$CIntelligentPointer@VCThing@@@@UCDoNotUseBinaryPredicate@?A0x12387f55@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00UCDoNotUseBinaryPredicate@?A0x12387f55@@@Z	00805fe0	0080af70	names1 C_NIPT2_2: every binder of this name is respelt (0080af70); the line holds another number of the unnamed namespace
+delete	??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@UCDoNotUseBinaryPredicate@?A0x37f132b3@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@UCDoNotUseBinaryPredicate@?A0x37f132b3@@@Z	00807520	0080a240	names1 C_NIPT2_2: every binder of this name is respelt (0080a240); the line holds another number of the unnamed namespace
+delete	??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x6f383f1e@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@?A0x6f383f1e@@@Z	00806910	00809650	names1 C_NIPT2_2: every binder of this name is respelt (00809650); the line holds another number of the unnamed namespace

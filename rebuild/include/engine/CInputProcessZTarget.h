@@ -20,6 +20,11 @@ public:
 #endif
     CIntelligentPointer<const CThingPlayerCreature> PCreature;   // +0x28
     CDefPointer<const CHeroCombatDef> PHeroCombatDef;              // +0x30
+#ifdef FABLE_RETAIL_CINPUTPROCESSZTARGET_DEACTIVATEZTARGET_ONE
+private:
+    void DeactivateZTarget(CProcessedInput& processed_input);       // opt-in (row 0x00688C40): both PDBs, private. Declaration only.
+public:
+#endif
     long DeactivateHoldTimer;                                       // +0x34
     CIntelligentPointer<const CThing> PTarget;                      // +0x38
 #ifdef FABLE_RETAIL_INPUTPROCESS_VTABLE
