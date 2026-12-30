@@ -1,0 +1,368 @@
+[gate_slot] slot 1 23:49:08 nice -n 10 bash $S/wt_gate/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_WCURE_16/land_check.sh $S/lanes/GATE/run_C_WCURE_16
+[step 0] 23:49:09 +0s
+[step 0b] 23:49:19 +10s
+[step 0e] 23:49:35 +26s
+header snapshot: 156 staged sources / tests (0 new); HDR_AS_HEAD 42 rows
+[step 1] 23:49:37 +28s
+include_gate: 156 changed path(s), 0 includer line(s) (0 not carried, 0 flags_differ); 19 src/compiled include(s) checked in 162 file(s)
+placeholder_gate: 162 staged files, 0 new placeholder identifiers
+[step 1e] 23:50:01 +52s
+header policy: 156 staged sources / tests, 0 gained warnings, 584 notes (HDR_GATE.txt)
+[step 1b] 23:50:02 +53s
+catalog edits 1
+oracle edits 0
+rows: 0; owners: 78
+[step 2] 23:50:02 +53s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 23:50:05 +56s
+strict headers: 78 rows, 42 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 78 owners, 0 the regrade refuses
+[step 3] 23:50:07 +58s
+table lines 0 to apply; 0 adds already in the table
+self_symbols lines added 0 replaced (in-place rows) 0
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 766, now 766; widened or new 0
+respelt selves 0; descriptive lines left on an old spelling 0
+names with several addresses: 19 (HEAD 19)
+[step 3d] 23:50:07 +58s
+orphan check: 0 symbols lose their last address
+[step 3b] 23:50:08 +59s
+# residual binders: 0
+[step 4] 23:50:09 +60s
+regrade 78 / 78 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 23:51:16 +127s
+CALLTARGETS C_WCURE_16: 5719 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 23:51:17 +128s
+ROWDATA C_WCURE_16: 78 rows read, 903 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 23:51:17 +128s
+header includers to check 3792 via 106 headers
+header equivalence: 3792 includers, 15 differ (kit rows only: yes)
+[step 4w] 23:51:58 +169s
+datum witnesses: none
+[step 4p] 23:51:58 +169s
+einit proc anchors: none; einit thunks: none
+[step 5] 23:51:58 +169s
+00e6ea30 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 0)
+00e6fc40 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00e70460 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 3)
+00e70bc0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00e740c0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00e7bb30 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 3)
+00e801a0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00e8bef0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00e95e80 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00e998f0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 3)
+00e9e420 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ea0090 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00ea0b10 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00ea59e0 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ea8f40 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eaafe0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eabb30 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eac5b0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eacf00 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eadbb0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00eae820 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 1)
+00eaed90 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 0)
+00eb7b00 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00eb8900 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00ebe620 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 4)
+00ebfd10 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00ec0ba0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 3)
+00ec1ef0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 3)
+00ec42f0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ec4a00 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ec5de0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 5)
+00ec68a0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 6)
+00ec8300 no-home debt copy changed: ??1CPredicateBase@NScript@@UAE@XZ
+00ec8300 no-home pick-any copies gained 5: booked and graded EQ 1, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 3)
+00ec9d30 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 4)
+00ecb0e0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 5)
+00ecd530 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ecd9e0 no-home pick-any copies gained 5: booked and graded EQ 0, listed (unbooked, unreached) 5, stopping 0 (static / strong copies with no address, not graded: 4)
+00ece7f0 no-home pick-any copies gained 4: booked and graded EQ 0, listed (unbooked, unreached) 4, stopping 0 (static / strong copies with no address, not graded: 4)
+00ee06b0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ee0a20 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ee3b20 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 2)
+00ee3ee0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ee3fc0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ee8390 no-home pick-any copies gained 1: booked and graded EQ 0, listed (unbooked, unreached) 1, stopping 0 (static / strong copies with no address, not graded: 0)
+00eea020 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 1)
+00eed8b0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef12f0 no-home pick-any copies gained 2: booked and graded EQ 0, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef1690 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef1e10 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef2290 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef25e0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef2ba0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef3200 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef34a0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 3)
+00ef3840 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef3aa0 no-home pick-any copies gained 3: booked and graded EQ 0, listed (unbooked, unreached) 3, stopping 0 (static / strong copies with no address, not graded: 3)
+00ef4320 no-home pick-any copies gained 3: booked and graded EQ 1, listed (unbooked, unreached) 2, stopping 0 (static / strong copies with no address, not graded: 2)
+00ef45b0 no-home pick-any copies gained 6: booked and graded EQ 0, listed (unbooked, unreached) 6, stopping 0 (static / strong copies with no address, not graded: 3)
+00ef4b40 no-home pick-any copies gained 0: booked and graded EQ 0, listed (unbooked, unreached) 0, stopping 0 (static / strong copies with no address, not graded: 0)
+00ef54a0 no-home pick-any copies gained 21: booked and graded EQ 0, listed (unbooked, unreached) 21, stopping 0 (static / strong copies with no address, not graded: 4)
+00ef5670 no-home pick-any copies gained 21: booked and graded EQ 0, listed (unbooked, unreached) 21, stopping 0 (static / strong copies with no address, not graded: 4)
+00ef5b50 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef5bc0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef5c00 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef5c40 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6d50 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6d90 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6de0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6e40 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6ea0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6ec0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6f00 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef6fa0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef7020 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef70b0 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef7100 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef7160 no-home pick-any copies gained 22: booked and graded EQ 0, listed (unbooked, unreached) 22, stopping 0 (static / strong copies with no address, not graded: 5)
+00ef71e0 no-home pick-any copies gained 23: booked and graded EQ 0, listed (unbooked, unreached) 23, stopping 0 (static / strong copies with no address, not graded: 6)
+pk_all EQ 2151 NOADDR 1229 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 38; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 581 listed (unbooked, unreached; NOHOME_gained.txt)
+NOHOME_gained.txt: 583 lines in 85 (copies of one unit grouped)
+[step 6] 23:53:20 +251s
+  NEW_OK ??_7CDF_Dragon@CV_DemonDoorsScript@NScript@@6B@ 012e8db4
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00e6fc40 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 3, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistLeader@CV_MurderTwistScript@NScript@@6B@ 012ee758
+VTBETTER 00ea8f40 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistBrother@CV_MurderTwistScript@NScript@@6B@ 012ef2dc
+VTBETTER 00eaafe0 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@6B@ 012ef4d4
+VTBETTER 00eabb30 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@6B@ 012ef604
+VTBETTER 00eac5b0 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@6B@ 012ef6c4
+VTBETTER 00eacf00 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@6B@ 012ef2c0
+VTBETTER 00eadbb0 tables compared: HEAD 6 of 6, now 8 of 8; cured or new 2, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@6B@ 012f0720
+  CURED ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+  NEW_OK ??_7CScriptThing@@6B@ 01238c8c
+VTBETTER 00eb8900 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 4, gone 0, stopping 0
+  NEW_OK ??_7CEntityScriptBase@@6B@ 012c3224
+  NEW_OK ??_7CScriptGameResourceObjectScriptedThingBase@@6B@ 0127094c
+  NEW_OK ??_7CWitch@CV_SickChildScript@NScript@@6B@ 012f1a78
+VTBETTER 00ece7f0 tables compared: HEAD 5 of 5, now 8 of 8; cured or new 3, gone 0, stopping 0
+vtgate2: 78 objects with a vftable, 78 OK, 0 as recorded in VT_ACCEPT.tsv
+vtgate2: 0 deleting destructors in these tables whose own row has another name (reported, HOME_NAME lines of land_*/vt_*.txt)
+[step 6b] 23:55:16 +367s
+new-self definers (N4_TOOLS3): 0 landed objects outside the kit define 0 of the 51 new selves (orphan cache census)
+strong-definition pre-check: 78 row objects, 1808 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 51 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 51 new selves (0 homes define no copy, 0 anonymous-namespace), 3909 candidate objects read (0 landed compiled, 0 not compilable), 0 define the self: 0 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 23:56:00 +411s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 23:56:00 +411s
+[step 7d] 23:56:01 +412s
+SELECTION_CHANGE 00e6fc40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CDF_Dragon@CV_DemonDoorsScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e70460 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CDF_BeEvil@CV_DemonDoorsScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e70bc0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CDF_DoDamage@CV_DemonDoorsScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e740c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CDF_KeyHoarder@CV_DemonDoorsScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e7bb30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CFishermanWasp@CV_FishermanScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e8bef0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CGhostGrannyDaughterInLaw@CV_GhostGrannyNecklaceScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e95e80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CHHUndead@CV_HauntedHouseScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00e998f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSpectator@CV_HeroDuelScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ea0090 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CKGG_VillagerOutside@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ea0b10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ea8f40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistLeader@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eaafe0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistBrother@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eabb30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistBrotherOlder@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eac5b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistBrotherFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eacf00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistBrotherOlderFriend@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eadbb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMurderTwistBrotherYounger@CV_MurderTwistScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eb7b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CWiseVillager@CV_MayorsInvitationScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eb8900 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMI_InfoKeeper@CV_MayorsInvitationScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ebe620 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CVO_Woman@CV_OracleScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ebfd10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec0ba0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSecretWhisperingFriend@CV_ParanoidWhispersScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec1ef0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec42f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CM_RTFERockTrollTrigger@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec5de0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSickChild@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec68a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSickChildsSister@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec8300 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CManInLove@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ec9d30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CMansLover@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ecb0e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CIngredientOwner@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ecd530 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSickChildFishingSpot@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ecd9e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ece7f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CWitch@CV_SickChildScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ee06b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTH_Trigger_Oakvale_Gossip@CV_TravellingHeroesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ee0a20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTH_Trigger_Oakvale@CV_TravellingHeroesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ee3b20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTH_Trigger_Guild_Maze@CV_TravellingHeroesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ee3ee0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTH_Trigger_Guild_Rose@CV_TravellingHeroesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ee3fc0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTH_Trigger_NorthernWastes@CV_TravellingHeroesScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00eed8b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CStopDrawing@CPersonalScript_alextestScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef12f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CCrateDeathMarker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef1690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CWhispie@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef1e10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTrappedMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef2290 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CSwordChest@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef25e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTriggerCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef2ba0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CScrumpyCrate@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef3200 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CBeggar@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef34a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CUndeadDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef3840 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CTestPos@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef3aa0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CWalker@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef45b0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CGhostDude@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef54a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CCrate1@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef5670 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CCrate2@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE 00ef71e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ?Main@CArcherMan@CPersonalScript_EmptyScript@NScript@@EAEXXZ
+SELECTION_CHANGE summary: 78 rows measured, 27 unchanged, 51 changed, 0 not measured
+HOME_CHANGE 00e6fc40 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_demondoors.hpp 203-253 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e70460 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_demondoors.hpp 351-416 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e70bc0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_demondoors.hpp 426-490 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e740c0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_demondoors.hpp 853-938 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e7bb30 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_fisherman.hpp 454-461 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e8bef0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_ghostgrannynecklace.hpp 432-528 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e95e80 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_hauntedhouse.hpp 436-448 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00e998f0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_heroduel.hpp 720-849 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ea0090 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_knotholegladegates.hpp 402-493 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ea0b10 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_knotholegladegates.hpp 509-551 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ea8f40 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 160-302 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eaafe0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 409-467 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eabb30 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 489-546 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eac5b0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 575-619 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eacf00 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 640-684 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eadbb0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_murdertwist.hpp 326-386 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eb7b00 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_mayorsinvitation.hpp 752-838 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eb8900 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_mayorsinvitation.hpp 862-945 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ebe620 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_oracle.hpp 234-274 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ebfd10 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_paranoidwhispers.hpp 178-333 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec0ba0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_paranoidwhispers.hpp 386-445 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec1ef0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_randompopulationsim.hpp 564-614 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec42f0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_rocktrollfirstencounter.hpp 113-135 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec5de0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 216-295 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec68a0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 318-426 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec8300 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 632-832 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ec9d30 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 862-1030 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ecb0e0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 1066-1157 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ecd530 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 1636-1651 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ecd9e0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 119-202 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ece7f0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_sickchild.hpp 461-595 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ee06b0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_travellingheroes.hpp 790-823 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ee0a20 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_travellingheroes.hpp 841-869 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ee3b20 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_travellingheroes.hpp 669-738 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ee3ee0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_travellingheroes.hpp 755-772 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ee3fc0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in v_travellingheroes.hpp 1053-1066 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00eed8b0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in alex_test_scripts.hpp 726-741 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef12f0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 692-714 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef1690 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 723-758 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef1e10 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 820-836 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef2290 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 917-929 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef25e0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 968-983 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef2ba0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1054-1082 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef3200 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1112-1125 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef34a0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1134-1153 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef3840 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1202-1262 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef3aa0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1271-1291 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef45b0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 1467-1486 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef54a0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 652-663 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef5670 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 672-683 (register_scripts.obj; MAY list, A 2026-12-28))
+HOME_CHANGE 00ef71e0 NODUPLICATES -> ANY, as measured (inline function of a header: FableWin.pdb has its lines in jonathan_test_scripts.hpp 941-959 (register_scripts.obj; MAY list, A 2026-12-28))
+leaf equality 00e6ea30: LEAFEQ PASS (1549 bytes, 74 relocations, map 1 lines)
+leaf equality 00e6fc40: LEAFEQ PASS (1664 bytes, 93 relocations, map 7 lines)
+leaf equality 00e70460: LEAFEQ PASS (1665 bytes, 83 relocations, map 1 lines)
+leaf equality 00e70bc0: LEAFEQ PASS (1970 bytes, 93 relocations, map 1 lines)
+leaf equality 00e740c0: LEAFEQ PASS (2812 bytes, 143 relocations, map 1 lines)
+leaf equality 00e7bb30: LEAFEQ PASS (162 bytes, 9 relocations, map 1 lines)
+leaf equality 00e801a0: LEAFEQ PASS (2653 bytes, 151 relocations, map 1 lines)
+leaf equality 00e8bef0: LEAFEQ PASS (2922 bytes, 133 relocations, map 1 lines)
+leaf equality 00e95e80: LEAFEQ PASS (137 bytes, 7 relocations, map 1 lines)
+leaf equality 00e998f0: LEAFEQ PASS (2019 bytes, 112 relocations, map 1 lines)
+leaf equality 00e9e420: LEAFEQ PASS (5915 bytes, 298 relocations, map 1 lines)
+leaf equality 00ea0090: LEAFEQ PASS (2392 bytes, 107 relocations, map 1 lines)
+leaf equality 00ea0b10: LEAFEQ PASS (997 bytes, 49 relocations, map 1 lines)
+leaf equality 00ea59e0: LEAFEQ PASS (6780 bytes, 342 relocations, map 6 lines)
+leaf equality 00ea8f40: LEAFEQ PASS (7933 bytes, 421 relocations, map 1 lines)
+leaf equality 00eaafe0: LEAFEQ PASS (2598 bytes, 132 relocations, map 1 lines)
+leaf equality 00eabb30: LEAFEQ PASS (2468 bytes, 123 relocations, map 1 lines)
+leaf equality 00eac5b0: LEAFEQ PASS (2089 bytes, 108 relocations, map 1 lines)
+leaf equality 00eacf00: LEAFEQ PASS (2089 bytes, 108 relocations, map 1 lines)
+leaf equality 00eadbb0: LEAFEQ PASS (2452 bytes, 125 relocations, map 1 lines)
+leaf equality 00eae820: LEAFEQ PASS (103 bytes, 2 relocations, map 1 lines)
+leaf equality 00eaed90: LEAFEQ PASS (97 bytes, 6 relocations, map 1 lines)
+leaf equality 00eb7b00: LEAFEQ PASS (3334 bytes, 158 relocations, map 1 lines)
+leaf equality 00eb8900: LEAFEQ PASS (2964 bytes, 152 relocations, map 1 lines)
+leaf equality 00ebe620: LEAFEQ PASS (1482 bytes, 70 relocations, map 1 lines)
+leaf equality 00ebfd10: LEAFEQ PASS (3046 bytes, 131 relocations, map 1 lines)
+leaf equality 00ec0ba0: LEAFEQ PASS (1114 bytes, 54 relocations, map 1 lines)
+leaf equality 00ec1ef0: LEAFEQ PASS (836 bytes, 41 relocations, map 1 lines)
+leaf equality 00ec42f0: LEAFEQ PASS (412 bytes, 25 relocations, map 1 lines)
+leaf equality 00ec4a00: LEAFEQ PASS (1540 bytes, 102 relocations, map 1 lines)
+leaf equality 00ec5de0: LEAFEQ PASS (2499 bytes, 123 relocations, map 1 lines)
+leaf equality 00ec68a0: LEAFEQ PASS (5962 bytes, 289 relocations, map 1 lines)
+leaf equality 00ec8300: LEAFEQ PASS (6394 bytes, 317 relocations, map 1 lines)
+leaf equality 00ec9d30: LEAFEQ PASS (4708 bytes, 235 relocations, map 1 lines)
+leaf equality 00ecb0e0: LEAFEQ PASS (2963 bytes, 141 relocations, map 1 lines)
+leaf equality 00ecd530: LEAFEQ PASS (145 bytes, 8 relocations, map 1 lines)
+leaf equality 00ecd9e0: LEAFEQ PASS (2679 bytes, 119 relocations, map 1 lines)
+leaf equality 00ece7f0: LEAFEQ PASS (4086 bytes, 193 relocations, map 1 lines)
+leaf equality 00ee06b0: LEAFEQ PASS (298 bytes, 18 relocations, map 1 lines)
+leaf equality 00ee0a20: LEAFEQ PASS (307 bytes, 15 relocations, map 1 lines)
+leaf equality 00ee3b20: LEAFEQ PASS (952 bytes, 47 relocations, map 1 lines)
+leaf equality 00ee3ee0: LEAFEQ PASS (224 bytes, 13 relocations, map 1 lines)
+leaf equality 00ee3fc0: LEAFEQ PASS (219 bytes, 12 relocations, map 1 lines)
+leaf equality 00ee8390: LEAFEQ PASS (1240 bytes, 54 relocations, map 1 lines)
+leaf equality 00eea020: LEAFEQ PASS (543 bytes, 29 relocations, map 1 lines)
+leaf equality 00eed8b0: LEAFEQ PASS (391 bytes, 20 relocations, map 1 lines)
+leaf equality 00ef12f0: LEAFEQ PASS (693 bytes, 30 relocations, map 1 lines)
+leaf equality 00ef1690: LEAFEQ PASS (1237 bytes, 57 relocations, map 1 lines)
+leaf equality 00ef1e10: LEAFEQ PASS (384 bytes, 23 relocations, map 1 lines)
+leaf equality 00ef2290: LEAFEQ PASS (394 bytes, 20 relocations, map 1 lines)
+leaf equality 00ef25e0: LEAFEQ PASS (568 bytes, 33 relocations, map 1 lines)
+leaf equality 00ef2ba0: LEAFEQ PASS (882 bytes, 48 relocations, map 1 lines)
+leaf equality 00ef3200: LEAFEQ PASS (443 bytes, 24 relocations, map 1 lines)
+leaf equality 00ef34a0: LEAFEQ PASS (441 bytes, 24 relocations, map 1 lines)
+leaf equality 00ef3840: LEAFEQ PASS (372 bytes, 15 relocations, map 1 lines)
+leaf equality 00ef3aa0: LEAFEQ PASS (444 bytes, 25 relocations, map 1 lines)
+leaf equality 00ef4320: LEAFEQ PASS (420 bytes, 17 relocations, map 1 lines)
+leaf equality 00ef45b0: LEAFEQ PASS (518 bytes, 24 relocations, map 1 lines)
+leaf equality 00ef4b40: LEAFEQ PASS (1268 bytes, 75 relocations, map 1 lines)
+leaf equality 00ef54a0: LEAFEQ PASS (463 bytes, 29 relocations, map 1 lines)
+leaf equality 00ef5670: LEAFEQ PASS (457 bytes, 30 relocations, map 1 lines)
+leaf equality 00ef5b50: LEAFEQ PASS (33 bytes, 4 relocations, map 1 lines)
+leaf equality 00ef5bc0: LEAFEQ PASS (51 bytes, 4 relocations, map 1 lines)
+leaf equality 00ef5c00: LEAFEQ PASS (59 bytes, 5 relocations, map 1 lines)
+leaf equality 00ef5c40: LEAFEQ PASS (100 bytes, 9 relocations, map 1 lines)
+leaf equality 00ef6d50: LEAFEQ PASS (55 bytes, 7 relocations, map 1 lines)
+leaf equality 00ef6d90: LEAFEQ PASS (70 bytes, 8 relocations, map 1 lines)
+leaf equality 00ef6de0: LEAFEQ PASS (88 bytes, 10 relocations, map 1 lines)
+leaf equality 00ef6e40: LEAFEQ PASS (90 bytes, 9 relocations, map 1 lines)
+leaf equality 00ef6ea0: LEAFEQ PASS (30 bytes, 2 relocations, map 1 lines)
+leaf equality 00ef6ec0: LEAFEQ PASS (53 bytes, 5 relocations, map 1 lines)
+leaf equality 00ef6f00: LEAFEQ PASS (51 bytes, 4 relocations, map 1 lines)
+leaf equality 00ef6fa0: LEAFEQ PASS (51 bytes, 4 relocations, map 1 lines)
+leaf equality 00ef7020: LEAFEQ PASS (51 bytes, 4 relocations, map 1 lines)
+leaf equality 00ef70b0: LEAFEQ PASS (67 bytes, 5 relocations, map 1 lines)
+leaf equality 00ef7100: LEAFEQ PASS (93 bytes, 8 relocations, map 1 lines)
+leaf equality 00ef7160: LEAFEQ PASS (119 bytes, 11 relocations, map 1 lines)
+leaf equality 00ef71e0: LEAFEQ PASS (1051 bytes, 61 relocations, map 1 lines)
+[step 7b] 23:56:36 +447s
+owner link: 78 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=0 LNK2005/LNK1169 lines=0; LNK2005 symbols or definers gained 0
+[step 8] 23:56:40 +451s
+moves 0 expected 0
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 23:56:50 +461s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 1
+RESERVED marked 0
+[step 10] 23:56:50 +461s
+[step end] 23:56:51 +462s
+steps (s): 0=10 0b=16 0e=2 1=24 1e=1 1b=0 2=3 2b=2 3=0 3d=1 3b=1 4=67 4c=1 4d=0 4b=41 4w=0 4p=0 5=82 6=116 6b=44 7=0 7c=1 7d=35 7b=4 8=10 9=0 10=1 total=462
+KIT_C_WCURE_16_GATES_PASS
