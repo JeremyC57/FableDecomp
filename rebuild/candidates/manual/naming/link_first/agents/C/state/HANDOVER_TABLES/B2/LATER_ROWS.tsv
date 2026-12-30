@@ -14,3 +14,4 @@ rows	stopped_by	what	texts
 0061b610 0061e6d0 00622a00	-	CBasicString::Compare written out three times: once into a shared header	-
 00c4aa30 00c4aa40 004dcec1 007751a0 00477428 004773f1	-	names, see STATE.md	-
 see in/LATER_DRAFTS	-	drafts of other work folders (hn nc6 ne1 ws2 mo nc17 sa sb so t8 x24); not sorted, some rows may have landed since: compare with the head first	in/LATER_DRAFTS
+0063fd40 0066a1e0	C_NCURE_6 (left it on 30 Dec, gate step 5)	texts with /d2inlT200 cure the USED copy of 0063ef50 but change the unused copies of 0063f2c0 (49 -> 118 bytes) and 00669040 (59 -> 183), which still differ: home and copy differ in 4 instructions, the order of the two squares. Fable.exe has ONE text of CThingFilter_OverlappingCircle::operator(): a text is to be found that squares dx first out of line and dy first where the rows expand it. Tried: head comments of 0063fd40	in/C_NCURE_6 (stage 971e7666c5)

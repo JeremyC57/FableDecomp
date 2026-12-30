@@ -4,3 +4,5 @@
 - 02:35: 57 write-list texts being written new on shared headers: scripts names1/n1a.py n1b.py n2.py .. (order), own header switches ownhdr.py -> t/own -> hdrmin.py; bash gow.sh ROWS compiles and grades. First 28 rows done.
 - 02:50: all but 00968230 00984b40 00995eb0 of the 57 texts are right (n1a n1b n2 n3 n4 n5 in this order)
 - 02:58: all 57 texts of the write list right (n1a n1b n2 n3 n4 n5 n6 n7 n8). Running: onename.py GRADE1=1 on kits/C_ONE_02.grade2 -> w/C_ONE_02.g1 (one try for grade 1)
+- 03:20: all 179 texts right except 006ca8b0 under repair; n9.py = last script on texts (comments). all.sh = grades of all. w/C_ONE_02.bk1 = before n9. g1 try done: 4 of 39 grade 1, only 008ac180 taken (0081c4f0: casts; 0081d580 00836260: prepared text cures a copy).
+- 03:35: all 179 right (112 grade 1, 67 grade 2; w/C_ONE_02/rows, g2). Next: sample.py -> w/C_ONE_02/one, exe.py, retail.sh, aligncheck, testchk, tables, copyhome, header readers (equiv_check with own S for stubs), 6b on real files, sim/pre-check.
