@@ -1,0 +1,27 @@
+address	field	old	new
+009c75a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a01290	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a0f040	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a13af0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a48f10	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a725d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a72cc0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a75010	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a750e0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a752a0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a793d0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a79680	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a81790	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a83d70	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84270	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84500	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84690	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a84940	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a852b0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a85560	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a85b90	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00a90900	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00a97830	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
+00a9d2c0	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ad9980	CompilerFlags	-	/O2 /Oy /W3 /Gr
+00ae3c30	CompilerFlags	-	/O2 /Oy /W3 /Gr /GS
