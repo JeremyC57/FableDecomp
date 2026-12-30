@@ -6611,3 +6611,4 @@ date	account	item	kind	status	note
 2026-12-30	C	fable_threaded_file.h	naming	claimed	C_NHARD_2, built at 30 Dec, goes to A next
 2026-12-30	C	stlport/fable_map.h	naming	claimed	C_NHARD_2, built at 30 Dec, goes to A next
 2026-12-30	C	engine/CGetMaxComboStage.h	naming	claimed	C_NHARD_2, built at 30 Dec, goes to A next
+2026-12-30	C	009913d0	naming	claimed	C_NHARD_2: only operator[] is instantiated, the unused find under the old name goes
