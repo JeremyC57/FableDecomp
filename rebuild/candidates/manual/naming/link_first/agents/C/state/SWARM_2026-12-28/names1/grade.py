@@ -4,6 +4,9 @@
  0 not done (reason)"""
 from evalx import *
 D=pickle.load(open(HERE+'dec.pkl','rb'))
+for _l in open(HERE+'ADDR.tsv',encoding='utf-8'):                    # ADDR.tsv is newer than dec.pkl: its name counts
+    _q=_l.rstrip('\n').split('\t')
+    if len(_q)>9 and re.fullmatch('[0-9a-f]{8}',_q[0]): D.setdefault(_q[0],{'a':_q[0]})['right']=_q[2]
 if os.path.exists(HERE+'choice.tsv'):                   # names chosen later (placeholders for double names, better evidence): address TAB name
     for l in open(HERE+'choice.tsv'):
         q=l.rstrip('\n').split('\t')

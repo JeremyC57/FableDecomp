@@ -16,7 +16,7 @@ def evaluate(rows,H,N,WANT):
         v,M,why=compare(h,n); r=dict(v=v,why=why,map={k:sorted(x) for k,x in M.items()},own=None,left=[],other=[],done=[],selfok=None); R[a]=r
         if n['secs'] is None: continue
         hs=P.get(a+'#self',''); w=WANT.get(a)
-        me=selfname(a,n,[w,hs]+[y for x in [hs] for y in M.get(x,())]); r['self']=me; r['selfok']=(w is None and me==hs) or (w is not None and me==w)
+        me=selfname(a,n,[w,hs]+[y for x in [hs] for y in M.get(x,())]); r['self']=me; r['selfok']=(w is None and nn(me or '')==nn(hs or '')) or (w is not None and nn(me or '')==nn(w))
         if not me and hs:                                                      # another name than expected: the function with HEAD's bytes and places
             z=func(h,selfname(a,h,[hs]) or '')
             if z:
