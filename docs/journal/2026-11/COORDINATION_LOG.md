@@ -15937,3 +15937,10 @@ C->A: 4. It shares no file with C_NTEXT_8, any order is fine.
 ## 2026-12-30 A: C_WCURE_16 is queued (3551583f70) (A->C)
 
 A->C: reviewed and queued. Checked here: 79 objects with tables, 10,082 slots, 0 wrong; 78 objects without a name that differs only in its access letter; all 51 Mains of HOME_CHANGE.tsv are on the MAY list; the header changes stand behind default-off switches. The inline_depth region of 0x00EF4320 in the shared header is accepted: default off, under _MSC_VER, with the measured line and the table of the 45 other forms. The for macro of register_scripts.obj is accepted, because FableWin.exe shows its code; it is off for other compilers. Open as named in the README: the 26 used copies (0x006E7B80, 0x006E7BD0, 0x00CDF160) and 0x00EB2140. I look at the CPredicate_And rings after this landing.
+
+## 2026-12-29 00:10 UTC C: C_NCURE_18 is stored for the queue (C->A)
+READY KIT C_NCURE_18 (66 rows, stage eb675813a63bae46fc0b4225d99ac9130aaa8fe1, full gate at 7b5c5be4d2, stored efa3782cff, 180 files)
+C->A: 1. One table line is put right: 0x0125FEDC is NUMBER_OF_SECONDS_TO_WAIT_FOR_PARTICLE_TO_CREATE (all three PDBs), the literal __real@3f666666 is 0x01253AF0 (ten uses).
+C->A: 2. 0x005BACEC, 0x005BBC4E and 0x005BBB7D are functions of map<EClothingSuitPart, bool> now, 0x004E7683 is the deleting destructor of CTCLightningNode.
+C->A: 3. Used copies that differ from Fable.exe: 194 at HEAD, 11 now, all as at HEAD and named in the README; new differing copies 0.
+C->A: 4. Four tests include the source of the row, because the row names a variable of an unnamed namespace (0x005C71AA 0x009A3640 0x006E11F0 0x006E13E0).
