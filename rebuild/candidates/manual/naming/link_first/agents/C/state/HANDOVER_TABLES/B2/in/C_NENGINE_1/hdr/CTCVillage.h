@@ -340,6 +340,16 @@ public:
 public:
     long GetRegionLeavingDurationForCurrentCrimes();         // 0x0065A5BB
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_TIMELEFTONFINES
+    // Opt-in (row 0x0065A28F): Ego_r.pdb and FableWin.pdb ?GetNormalisedTimeLeftOnFines@CTCVillage@@QAEMXZ. Declaration only: no layout change.
+public:
+    float GetNormalisedTimeLeftOnFines();                    // 0x0065A28F
+#endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_CANAPOLOGISE
+    // Opt-in (row 0x0065A686): Ego_r.pdb and FableWin.pdb ?PlayerCanApologiseForCurrentCrimes@CTCVillage@@QAE_NJ@Z. Declaration only: no layout change.
+public:
+    bool PlayerCanApologiseForCurrentCrimes(long seconds);   // 0x0065A686
+#endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_WITNESSEDCRIME
     // e09 opt-in (row 0x007993F0 CTCShopKeeper::WitnessedCrime): Ego_r.pdb / FableWin.pdb ?HasCrimeBeenReported@CTCVillage@@QAE_NJ@Z
     // (retail 0x0065914B, landed), ?ReportCrime@CTCVillage@@QAEXJ@Z (0x0065CB6B) and ?StartSecuritySweep@CTCVillage@@QAEX_N@Z (0x00659C32,

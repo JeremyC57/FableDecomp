@@ -102,6 +102,10 @@ public:
     void AddAppearanceModifier(long defIndex);               // 0x00706880
     void RemoveAppearanceModifiersCoveringBodyArea(long bodyAreaFlags, EHeroAttachableAppearanceModifierType type);   // 0x007066A0
 #endif
+#ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_REMOVEALL
+    // Opt-in (rows 0x005B3D7A / 0x005B406D / 0x005B425B / 0x005B43A2 / 0x00706640; needs _LIST for the enum): Ego_r.pdb and FableWin.pdb, public. Declaration only: no layout change.
+    void RemoveAllAppearanceModifiers(EHeroAttachableAppearanceModifierType type);           // 0x00706640
+#endif
 #ifdef FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_ADDWITHREPLACE
     // NF91 opt-in (round 7, q11198 row 0x0059D9C2 CTCInventoryTrade::ApplyHairCard): Ego_r.pdb (0x0055BD50) + FableWin.pdb
     // ?AddAppearanceModifierWithReplace@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z (public; the long overload), out of line in retail

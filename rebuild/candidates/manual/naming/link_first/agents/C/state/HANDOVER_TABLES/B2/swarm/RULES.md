@@ -234,3 +234,4 @@ The control changes field offsets of BOTH lengths, one byte and four (another ma
 - 30 Dec 12:05 (C): a register or dead-store difference with a plain form: first see whether a callee is only DECLARED; give it its body (switch .._BODY) before any cast, stand-in struct or Exchange helper (005e3920 reserve, 005bf414 find_if).
 - 30 Dec 12:15: merge with swarm/syncmerge.sh only (B2 folder stays ours).
 - 30 Dec 12:40 (C): dry pass also debtname.py (old differing copies keep bytes AND relocation names of HEAD; NAMES or OTHER = gate step 5 stops).
+- 30 Dec 12:45 (C): records in a pp_cache with full paths into another tree make orphan_check / 6b read the wrong headers; swarm/ppclean.py [CACHE] counts them (0 in all our caches today); run it before a build.
