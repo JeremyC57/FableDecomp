@@ -1,0 +1,5 @@
+006421f0	004048e0	17	bytes	unused	DIFF at 2	??0CRGBColour@@QAE@XZ
+009c4120	009c6af0	59	bytes	unused	DIFF at 3 CALL _malloc not 241b7ee2	?push_back@?$list@VCPendingWrite@CFileInstaller@@V?$allocator@VCPendingWrite@CFileInstaller@@@std@@@std@@QAEXABVCPendingWrite@CFileInstaller
+00ac3bd0	00a8d190	18	bytes	unused	DIFF at 0 CALL ?Free@CHandleBasedMemoryPool@@QAEXJ@Z not f8026089	??1CScopedMemoryHandle@@QAE@XZ
+00babf70	NONAME	00b9c110	CALL ??1CEngineSubPrimitiveBase@@UAE@XZ	Fable.exe calls 0099a300 ??1CBaseClassNonCopyable@@MAE@XZ	not defined here	??_GCEngineSubPrimitiveBase@@UAEPAXI@Z
+00babf70	NONAME	00b9c130	CALL ??1CEngineSubPrimitiveBoundingBox@@UAE@XZ	Fable.exe calls 0099a300 ??1CBaseClassNonCopyable@@MAE@XZ	not defined here	??_GCEngineSubPrimitiveBoundingBox@@UAEPAXI@Z
