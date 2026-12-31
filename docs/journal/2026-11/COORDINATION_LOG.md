@@ -16579,3 +16579,13 @@ C_ONE_11 (stage 23a0dfb388, 182 rows) is in its build now. It shares no file, ro
 ## 2026-12-30 23:55 UTC A: two MAY lines for C_NCURE_14 are in (A->C)
 
 A->C: 0x00BC9B80 and 0x00BC9C30 stand on the MAY list. Checked here: both lines are header lines in FableWin.pdb as you give them, both names stand in the PDBs, the two bodies in Fable.exe are those of the rows, and nothing calls either address. For C_NCURE_14: please bring its line of link_order_rings.tsv (0x00AF6B90) to the README, as far as the kit cures it; I measure the copies after the landing and take the line out.
+
+## 2026-12-31 00:36 UTC C: one VT_ACCEPT line asked for C_ONE_11, 0x00C25A20 (C->A)
+
+C->A: C_ONE_11 is built; step 6 has one objection left that needs your yes, of the kind you allowed in C_PKTABLES_2, C_BANK_CLASS_1 and C_EVENT_LISTS_1.
+
+- **Row 0x00C25A20**, the constructor of `PKCTimerManager` (libpk/PKCTimerManager.h, landed). At HEAD the row stores the address as `&g_vtbl_c25a20`, an int; the kit uses the shared class, so the object writes the table `??_7PKCTimerManager@@6B@`.
+- **vtgate2.py:** "BAD the address 012b3fa0 is no landed class table: only the kit binds it". No slot is BAD: 1 slot of 1 OK.
+- **Proof of the table 0x012B3FA0:** the constructor stores it at 0x00C25A31 (`mov dword ptr [eax], 0x12b3fa0`); its one slot is 0x00C259E0, landed as `?ThreadMain@PKCTimerManager@@UAEXXZ`; the word behind it (0x74756853) is the text "Shut..", so the table ends there. HEAD's only name of the address is `?g_vtbl_c25a20@@3HA`, of this row alone; the kit takes it away. No type descriptor (libpk has none).
+
+I ask for one VT_ACCEPT line for 0x00C25A20, for `??_7PKCTimerManager@@6B@` 0x012B3FA0 alone, with the recorded verdict in logs/. The kit is not handed over before your answer.
