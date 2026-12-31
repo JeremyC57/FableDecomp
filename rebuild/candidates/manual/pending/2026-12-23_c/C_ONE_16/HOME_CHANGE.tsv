@@ -1,0 +1,11 @@
+address	from	to	rule
+007b80b0	NODUPLICATES	ANY	compiler-generated destructor: FableWin.pdb has ??1CTCOverheadDisplay@@UAE@XZ in tc_overhead_display.obj (function 6) without source lines
+00a5eb70	NODUPLICATES	ANY	compiler-generated destructor: FableWin.pdb has ??1CVertexShaderInput@@UAE@XZ in engine_resource_manager.obj (function 203) without source lines
+00a98640	NODUPLICATES	ANY	compiler-generated destructor: FableWin.pdb has ??1CVertexShaderInputStatic@N3DPrimitive@@UAE@XZ in engine_resource_manager.obj (function 204) without source lines
+00a98680	NODUPLICATES	ANY	written in the class: FableWin.pdb has ??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@K_N@Z at lib_3d_primitive_2.hpp 485
+00a986b0	NODUPLICATES	ANY	written in the class: FableWin.pdb has ??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ at lib_3d_primitive_2.hpp 486
+00a986d0	NODUPLICATES	ANY	compiler-generated destructor: FableWin.pdb has ??1CVertexShaderInputAnimated@N3DPrimitive@@UAE@XZ in engine_resource_manager.obj (function 207) without source lines
+00a98710	NODUPLICATES	ANY	written in the class: FableWin.pdb has ??0CVertexShaderInputStatic@N3DPrimitive@@QAE@K_N@Z at lib_3d_primitive_2.hpp 474
+00a98740	NODUPLICATES	ANY	written in the class: FableWin.pdb has ??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ at lib_3d_primitive_2.hpp 475
+00b1b4d0	NODUPLICATES	ANY	written in the class: FableWin.pdb has ??0CEnginePrimitiveParticleDecalGroup@@QAE@J_NW4EEnginePrimitiveBlendMode@@W4EEnginePrimitiveBlendOp@@MK@Z at engine_primitive.hpp 639
+00b93eb0	NODUPLICATES	ANY	not inline in Fable.exe: the constructor is an ordinary function of engine_scene_grid.cpp (208-211 in FableWin.pdb); pick-any because ResizeLevels 0x00B94540 of the same .cpp expands it and so needs the body in its unit, and its object holds an identical copy; strong again when the rows of the file are one unit (MAY list, home_change.py)
