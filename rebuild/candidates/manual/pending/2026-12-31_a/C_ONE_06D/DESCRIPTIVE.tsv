@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+add	0051d350	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	best-evidence:header-template-instance	Home is vector<CRegion>::resize(unsigned int, const CRegion&).

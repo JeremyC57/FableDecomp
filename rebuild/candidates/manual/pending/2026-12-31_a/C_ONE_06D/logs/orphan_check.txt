@@ -1,0 +1,6 @@
+lines out 2 of 2
+orphan_check rc 0
+orphan check: symbol cache 33408 hits (3319 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict

@@ -1,0 +1,31 @@
+00675e20	two members swapped	FAIL with object
+0045228f	no key check	FAIL with object
+005079c0	starts at region 0	FAIL with object
+00431020	no key check	FAIL with object
+00431102	no key check	FAIL with object
+0043314a	no key check	FAIL with object
+00675e20	spread left out	FAIL with object
+0045228f	other key	FAIL with object
+005079c0	region 0 loaded from text	FAIL with object
+00431020	other key	FAIL with object
+00431102	other key	FAIL with object
+0043314a	other key	FAIL with object
+00675e20	group read twice	FAIL with object
+0045228f	load and save swapped	FAIL with object
+005079c0	unknown block not skipped	FAIL with object
+00431020	modes swapped	FAIL with object
+00431102	modes swapped	FAIL with object
+0043314a	modes swapped	FAIL with object
+00675e20	CDefString without its key check	FAIL with object
+005079c0	other marker	FAIL with object
+00431020	default not zero	FAIL with object
+00431102	default not zero	FAIL with object
+0043314a	default not zero	FAIL with object
+00675e20	voices instead of modifiers	FAIL with object
+005079c0	state before the name	FAIL with object
+00675e20	other key for the wounds	FAIL with object
+005079c0	defaults off	FAIL with object
+005079c0	block loaded from the outer context	FAIL with object
+00675e20	one member left out	FAIL with object
+005079c0	count written as 1	FAIL with object
+005079c0	saves when loading	FAIL with object

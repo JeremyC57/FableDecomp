@@ -1,0 +1,13 @@
+0043314a   RELOCATION_MATCH PASS   Transfer<bool>
+0045228f   RELOCATION_MATCH PASS   Transfer<CDefString>
+00675e20   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EHeroTrainableStatType@@U?$less@W4EHeroTrainableStatType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EHeroTrainableStatType@@MU?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@M@std@@@3@@std@@@Z -> 00466848 labelled '_global::GFSerialiseMapBinaryOut<float,EHeroTrainableStatType,std::less<EHeroTrainableStatType>>'
+00675e20   RELOCATION_MATCH PASS   Transfer
+00431020   RELOCATION_MATCH PASS   Transfer<unsigned long>
+005079c0   RELOCATION_MATCH PASS   LoadGameState
+00431102   RELOCATION_MATCH PASS   Transfer<long>
+004fde80   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004fde80   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004fde80   RELOCATION_MATCH PASS   SaveGameState
+strict leaf + headers: 7 / 7 MATCH or RELOCATION_MATCH with PASS

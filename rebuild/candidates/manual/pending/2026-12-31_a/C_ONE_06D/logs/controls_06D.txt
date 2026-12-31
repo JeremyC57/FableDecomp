@@ -1,0 +1,14 @@
+# what was taken out in each run of controls.py (part 06D)
+# The runs are of the text before three controls that change nothing went out: the forced inline in 0x005079C0, "y" off / on in 0x00431020 and 0x00431102.
+D=lambda n: (n,lambda t: t.replace('#define FABLE_RETAIL_'+n+'\n',''))
+def L(n,s,r): return (n,lambda t: t.replace(s,r))
+BODY='''template<> inline void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value)
+{
+    value = stream.ReadULONG();                    // 0x0040F8A0, called: the body has to be visible, else the count stays in memory
+}
+'''
+go('005079c0',[L('body of TransferBinaryIn not visible (declaration only)',BODY,'template<> void CPersistTraits<unsigned long>::TransferBinaryIn(CMemoryDataInputStream& stream, unsigned long& value);\n'),L('Transfer<unsigned long> plain inline','template<> FABLE_FORCEINLINE void CPersistContext::Transfer','template<> inline void CPersistContext::Transfer'),L('speed state for Transfer<unsigned long>','#pragma optimize("s", on)\n#pragma optimize("y", off)\n#endif\ntemplate<> FABLE','#endif\ntemplate<> FABLE')],())
+go('00675e20',[D('CPERSISTTRAITS_BINARYIN_BODY'),D('CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE'),D('CPERSISTTRAITS_BOOL_CLASS_CTOR'),L('speed state','#pragma optimize("s", on)\n','')],())
+for a in ('00431020','00431102','0043314a'): go(a,[L('frame pointer state left as it is','#pragma optimize("y", off)\n',''),L('speed state','#pragma optimize("s", on)\n','')],())
+for a in ('00431020','00431102'): go(a,[L('no "y" on at the end of the unit',[l for l in open(glob.glob('w/06D/rebuild/src/compiled/00/43/*%s.cpp'%a)[0]).read().split('\n') if l.startswith('#pragma optimize("y", on)')][0]+'\n','')],())
+go('0045228f',[L('speed state','#pragma optimize("s", on)\n','')],())

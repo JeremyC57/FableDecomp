@@ -1,0 +1,56 @@
+== copy in 00675e20, Transfer<K>
+copy 60 home 65 bytes: same, 120 runs, blocks run in home and copy 5/5 5/5
+  call     +0b call 0x10                        found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok []
+  constant +10 mov eax, dword ptr [esi + 0x18]  found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0', '0x8000300', '0x8000200')] | ok [('0x404500',
+  branch   +15 je 0x29                          found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0',
+  branch   +18 jne 0x37                         found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0',
+  constant +1a mov eax, dword ptr [ebp + 8]     found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | fault [('0x4045
+  constant +1f mov ecx, dword ptr [esi + 0x28]  found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  call     +22 call 0x27                        found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  constant +2c lea ecx, [ebp + 8]               NOT FOUND
+  call     +32 call 0x37                        found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0', '0x8000300', '0x8000200')] | fault [('0x40450
+mistakes found 8 of 9
+reader 0x40f8a0 with two different this: 200 of 200 runs equal (path, stack, registers, memory); ends {'ok': 200}
+reader up to its first write of ecx: 40f8a0 mov ecx, dword ptr [esp + 4]
+== copy in 00675e20, Transfer<J>
+copy 60 home 65 bytes: same, 120 runs, blocks run in home and copy 5/5 5/5
+  call     +0b call 0x10                        found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok []
+  constant +10 mov eax, dword ptr [esi + 0x18]  found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40fe60', '0x8000300', '0x8000200')] | ok [('0x404500',
+  branch   +15 je 0x29                          found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40fe60',
+  branch   +18 jne 0x37                         found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0',
+  constant +1a mov eax, dword ptr [ebp + 8]     found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | fault [('0x4045
+  constant +1f mov ecx, dword ptr [esi + 0x28]  found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  call     +22 call 0x27                        found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  constant +2c lea ecx, [ebp + 8]               NOT FOUND
+  call     +32 call 0x37                        found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40fe60', '0x8000300', '0x8000200')] | fault [('0x40450
+mistakes found 8 of 9
+reader 0x40fe60 with two different this: 200 of 200 runs equal (path, stack, registers, memory); ends {'ok': 200}
+reader up to its first write of ecx: 40fe60 mov ecx, dword ptr [esp + 4]
+== copy in 00675e20, Transfer<_N>
+copy 62 home 67 bytes: same, 120 runs, blocks run in home and copy 5/5 5/5
+  call     +0b call 0x10                        found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok []
+  constant +10 mov eax, dword ptr [esi + 0x18]  found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x403eb0', '0x8000300', '0x8000200')] | ok [('0x404500',
+  branch   +15 je 0x2b                          found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x403eb0',
+  branch   +18 jne 0x39                         found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993e30',
+  constant +1a mov eax, dword ptr [ebp + 8]     found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993e30', '0x8000400', '0x42')] | fault [('0x404500', '
+  constant +20 mov ecx, dword ptr [esi + 0x28]  found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993e30', '0x8000400', '0x42')] | ok [('0x404500', '0x8
+  call     +24 call 0x29                        found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993e30', '0x8000400', '0x42')] | ok [('0x404500', '0x8
+  constant +2e lea ecx, [ebp + 8]               NOT FOUND
+  call     +34 call 0x39                        found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x403eb0', '0x8000300', '0x8000200')] | fault [('0x40450
+mistakes found 8 of 9
+reader 0x403eb0 with two different this: 200 of 200 runs equal (path, stack, registers, memory); ends {'ok': 200}
+reader up to its first write of ecx: 403eb0 mov ecx, dword ptr [esp + 4]
+== copy in 005079c0, Transfer<K>
+copy 60 home 65 bytes: same, 120 runs, blocks run in home and copy 5/5 5/5
+  call     +0b call 0x10                        found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok []
+  constant +10 mov eax, dword ptr [esi + 0x18]  found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0', '0x8000300', '0x8000200')] | ok [('0x404500',
+  branch   +15 je 0x29                          found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0',
+  branch   +18 jne 0x37                         found: mode 0: ok [('0x404500', '0x8000100', '0x122d70e')] | ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0',
+  constant +1a mov eax, dword ptr [ebp + 8]     found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | fault [('0x4045
+  constant +1f mov ecx, dword ptr [esi + 0x28]  found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  call     +22 call 0x27                        found: mode 3: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x993eb0', '0x8000400', '0xb96a0e42')] | ok [('0x404500'
+  constant +2c lea ecx, [ebp + 8]               NOT FOUND
+  call     +32 call 0x37                        found: mode 2: ok [('0x404500', '0x8000100', '0x122d70e'), ('0x40f8a0', '0x8000300', '0x8000200')] | fault [('0x40450
+mistakes found 8 of 9
+reader 0x40f8a0 with two different this: 200 of 200 runs equal (path, stack, registers, memory); ends {'ok': 200}
+reader up to its first write of ecx: 40f8a0 mov ecx, dword ptr [esp + 4]

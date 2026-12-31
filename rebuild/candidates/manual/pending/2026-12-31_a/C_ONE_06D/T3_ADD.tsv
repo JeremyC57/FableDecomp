@@ -1,0 +1,4 @@
+source	address	unit	reason
+C_ONE_06D	0x00431020	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$Transfer@K@CPersistContext@@QAEXAAK@Z (60 bytes), emitted by 2 row(s): 005079c0 00675e20; the readers' body has to be visible there, so the store of zero into DefaultVal goes; same behaviour shown in DIFFCOPY_OK.txt (coordinator, 2026-12-31)
+C_ONE_06D	0x00431102	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$Transfer@J@CPersistContext@@QAEXAAJ@Z (60 bytes), emitted by 1 row(s): 00675e20; the readers' body has to be visible there, so the store of zero into DefaultVal goes; same behaviour shown in DIFFCOPY_OK.txt (coordinator, 2026-12-31)
+C_ONE_06D	0x0043314A	pick-any debt (copy)	unreferenced pick-any NEQ copy ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z (62 bytes), emitted by 1 row(s): 00675e20; the readers' body has to be visible there, so the store of zero into DefaultVal goes; same behaviour shown in DIFFCOPY_OK.txt (coordinator, 2026-12-31)

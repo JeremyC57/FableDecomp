@@ -1,0 +1,6 @@
+old	new	address	note
+?PrepShadow@@YGXH@Z	?CheckCRC@CPersistContext@@IAEXPBD@Z	0045228f	the call / reference to 0x00404500 (respell_batch)
+?Put@CShadowSceneB@@QAEXH@Z	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z	0045228f	the call / reference to 0x0044FC00 (respell_batch)
+?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	004fde80	the call / reference to 0x0040F8A0 (respell_batch)
+?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z	005079c0	the call / reference to 0x0040F8A0 (respell_batch)
+?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z	005079c0	the call / reference to 0x0051D350 (respell_batch)

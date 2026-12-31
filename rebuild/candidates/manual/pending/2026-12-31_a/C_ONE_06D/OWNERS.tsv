@@ -1,0 +1,8 @@
+address	leaf
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0045228f	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z
+004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+005079c0	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z
+00675e20	?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z

@@ -1,0 +1,4 @@
+005079c0 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@K@CPersistContext@@QAEXAAK@Z @ 00431020
+00675e20 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@J@CPersistContext@@QAEXAAJ@Z @ 00431102
+00675e20 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@K@CPersistContext@@QAEXAAK@Z @ 00431020
+00675e20 harmless copy (EXTRA_RULES 2026-12-23): ??$Transfer@_N@CPersistContext@@QAEXAA_N@Z @ 0043314a

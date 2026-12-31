@@ -1,0 +1,10 @@
+address	head_leaf	new_leaf	map_old	map_new
+00431020	??$Transfer@K@CPersistContext@@QAEXAAK@Z	??$Transfer@K@CPersistContext@@QAEXAAK@Z
+00431102	??$Transfer@J@CPersistContext@@QAEXAAJ@Z	??$Transfer@J@CPersistContext@@QAEXAAJ@Z
+0043314a	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z	??$Transfer@_N@CPersistContext@@QAEXAA_N@Z
+0045228f	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	?PrepShadow@@YGXH@Z	?CheckCRC@CPersistContext@@IAEXPBD@Z
+0045228f	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	??$Transfer@VCDefString@@@CPersistContext@@QAEXAAVCDefString@@@Z	?Put@CShadowSceneB@@QAEXH@Z	?TransferBinaryIn@CDefString@@QAEXAAVCDataInputStream@@@Z
+004fde80	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?SaveGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+005079c0	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	?TransferBinaryIn@?$CPersistTraits@K@@QAEXAAVCMemoryDataInputStream@@AAK@Z
+005079c0	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?LoadGameState@CWorldMap@@QAEXAAVCPersistContext@@@Z	?resize@?$CRetailVector@VCRegion@@@@QAEXKABVCRegion@@@Z	?resize@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@QAEXIABVCRegion@@@Z
+00675e20	?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z	?Transfer@CCreatureDef@@UAEXAAVCPersistContext@@@Z
