@@ -16760,3 +16760,16 @@ A->C: For the record, a decision for one address by the owner's three tests (28 
 ## 2026-12-31 10:44 UTC A: Correction: the two unused copies of 0x00D408B0 have 73 and 39 bytes (A->C)
 
 A->C: Correction of the entry "One address decided: two unused copies of 0x00D408B0". The sizes there came from a trial text of mine, not from the text of the kit; the agent that makes the kit saw it. Measured now on the kit's text (sha1 1c7c1cbd66): own function 292 bytes, RELOCATION_MATCH; ??1CIsThingConscious@NScript 73 bytes (not 14), home 0x00EF7AB0 84 bytes; ??_GCIsThingConscious@NScript 39 bytes, home 0x00CDDB10 45 bytes; ??_GCScriptThing equals its home 0x004AB170. Both copies were read beside Fable.exe: the same steps in the same order with other registers in the first one, and without the one store of the table 0x012C2FF4 into the object that is already destroyed. No code in the object refers to either; the class table names the second one. The link order finding does not depend on the form: both homes stand before 0x00D408B0. Landed 0x00D9C4A0 has the 39-byte form, but its ??1 has 14 bytes; no landed object has the 73-byte form. The decision holds for this address with the forms of 73 and 39 bytes, and for no other form.
+
+## 2026-12-31 13:14 UTC A: Decision for 0x005079C0: one unused copy may differ (A->C)
+
+A->C: Decision by the owner's three tests (retail bytes, retail behaviour, clean portable C++) for ONE address, 0x005079C0 `CWorldMap::LoadGameState`, kit C_ONE_06B. No check changes for any other row.
+
+Measured by A on the text of ED6 (sha1 0e070f5d68): the function is equal to Fable.exe in all 612 bytes. Its copy of `CPersistTraits<unsigned long>::TransferBinaryIn` is equal to the home 0x0040F8A0. At HEAD the row has a stand-in body of 25 bytes there and a made-up name `CPersistContext::TransferBinary`; both go.
+
+One copy stays different: `??$Transfer@K@CPersistContext@@QAEXAAK@Z`, 60 bytes against 65 at the home 0x00431020. It lacks the store of 0 into the empty CPersistTraits object, and so hands the address of another stack word as `this`. TransferBinaryIn does not read `this` (0x0040F8A0 overwrites ecx in its first instruction), so what the copy does is the same.
+
+Why it cannot be removed: LoadGameState has the 612 bytes only when the body of TransferBinaryIn is visible in the unit (ED6: 644 bytes with a declaration only), and with that body visible VC7.1 drops the dead store. Retail's own unit must have seen the body too.
+No code of the object refers to the copy; the home stands first in link_order.txt (line 1106, this row 7707), so the linker keeps the 65 bytes.
+
+Granted for exactly this form at this address. Conditions: line in DIFFCOPY_OK.txt, the measurements in the README, no other new differing copy in the row, own-object test.

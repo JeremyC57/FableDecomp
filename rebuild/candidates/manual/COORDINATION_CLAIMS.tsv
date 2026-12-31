@@ -6684,3 +6684,5 @@ date	account	item	kind	status	note
 2026-12-31	A	stlport/fable_containers.h,engine/CHeroLogBook.h,engine/CSymbolMap.h,engine/NGameComponentHelpers_CCaseInsensitiveStringCompare.h	naming	claimed	C_ONE_06A (ED6): headers, additions behind new switches that are off by default
 2026-12-31	A	00675e20	naming	claimed	C_ONE_06C (ED6): Transfer<CDefString>, together with 0045228f
 2026-12-31	A	stlport/fable_containers.h	naming	released	C_ONE_06A (ED6): the kit does not change it after all
+2026-12-31	A	stlport/fable_containers.h,engine/CEnvironmentThemeDef.h,engine/CRegion.h	naming	claimed	C_ONE_06B (ED6): headers, new switches that are off by default
+2026-12-31	A	00472e83	naming	claimed	C_ONE_06B (ED6): it calls 00472eda, which gets its PDB name
