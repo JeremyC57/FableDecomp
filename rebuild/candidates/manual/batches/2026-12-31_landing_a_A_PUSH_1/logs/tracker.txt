@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00726340	agree_unverified	->	agree_pdb	1	??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z
+MOVE	00727500	split_fixable	->	agree_descriptive	1	??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

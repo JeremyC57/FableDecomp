@@ -5,7 +5,7 @@
 // Label correction: the catalog "_For_each<CThingCreatureBase**,CApplyAdditionalImpulseIfInCombatAndTooClose>" is
 //   propagated from the 24-byte twin 0x00727500; this body calls CApplyAdditionalPlayerImpulseIfTooClose::operator()
 //   (landed 0x00726340) and copies a 20-byte functor (Ego_r.pdb: Position, Radius, Owner).
-// Callee: CApplyAdditionalPlayerImpulseIfTooClose::operator()(CThingCreatureBase*) @ 0x00726340 (called in place on
+// Callee: CApplyAdditionalPlayerImpulseIfTooClose::operator()(CThing*) const @ 0x00726340 (called in place on
 //   the by-value functor's argument slot).
 // Convention: /Gr (link-time __fastcall) returning a class with a user constructor: hidden result pointer in ecx
 //   (ebx), first in edx, then last and the 20-byte functor on the stack (4 + 0x14 = 0x18).
@@ -13,20 +13,21 @@
 //   MEMBERWISE copy (C3DVector has a user copy constructor, as in the landed 0x007FA290 comparator model): the three
 //   position words are loaded into ecx/edx/eax before the first store, then Radius and Owner rotate through ecx/edx;
 //   with a trivially copyable C3DVector VC7.1 emits a block copy through ecx instead (79 v 77 bytes).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_algorithm.h"
 #include "engine/C3DVector.h"
-class CThingCreatureBase;
-class CTCPhysicsBase;
-
-class CApplyAdditionalPlayerImpulseIfTooClose { public:    // 20 bytes (PDB)
-    C3DVector       Position;                       // +0x00
-    float           Radius;                         // +0x0c
-    CTCPhysicsBase* Owner;                          // +0x10
-    CApplyAdditionalPlayerImpulseIfTooClose(const C3DVector& position, float radius, CTCPhysicsBase* owner)
-        : Position(position), Radius(radius), Owner(owner) {}
-    void operator()(CThingCreatureBase* other);     // 0x00726340
-};
-
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CApplyAdditionalPlayerImpulseIfTooClose.h"
 template CApplyAdditionalPlayerImpulseIfTooClose __fastcall std::for_each(CThingCreatureBase**, CThingCreatureBase**, CApplyAdditionalPlayerImpulseIfTooClose);

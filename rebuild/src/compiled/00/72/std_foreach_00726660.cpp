@@ -7,7 +7,7 @@
 //   PAPAVCThingCreatureBase@@0V1@@Z (Ego_r 0x0073D380, FableWin 0x0252ABF0), the spelling the landed caller 0x00725B70 binds here.
 //   The functor's operator() is the sole callee: 0x00726160 is ??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@
 //   QBEXPAVCThing@@@Z (FableWin.pdb; landed row 0x00726160), so the element is CThingCreatureBase* converted to CThing* (offset 0) and
-//   the functor is the 4-byte one (Ego_r.pdb layout: CTCPhysicsBase* Player); the earlier CApplyAdditionalImpulseIfInCombatAndTooClose
+//   the functor is the 4-byte one (Ego_r.pdb layout: CTCPhysicsBase& Player); the earlier CApplyAdditionalImpulseIfInCombatAndTooClose
 //   spelling (a 24-byte functor whose operator() is another address) was the propagated manifest label.
 // Callee: CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature::operator()(CThing*) const @ 0x00726160.
 // STLport worker `for (; first != last; ++first) f(*first); return f;`, compiled /Gr in retail so it is `__fastcall`: the functor is
@@ -26,14 +26,7 @@
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
-
-class CTCPhysicsBase;
-class CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature {
-public:
-    CTCPhysicsBase* Player;                                  // +0x00 (Ego_r.pdb layout: the only member)
-    CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature(CTCPhysicsBase& player) : Player(&player) { }   // FableWin.pdb ??0 (inline)
-    void operator()(CThing* thing) const;                    // 0x00726160
-};
+#include "engine/CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature.h"
 
 namespace std {
 template <class _InputIter, class _Function>

@@ -1,95 +1,81 @@
-// CTCPhysicsControlled::UpdateAdditionalImpulse() -- unless the thing manager pauses entities: gather the creatures (other than the owner) in the body's possible collision area and apply the in-combat-and-too-close impulse and the player-inside-unpushable-creature impulse to each
+// CTCPhysicsControlled::UpdateAdditionalImpulse() -- unless the thing manager pauses entities: gather the creatures (other than the owner) in the body's possible collision area, push away those that stand too close to the player, then push the player out of a creature that cannot be pushed
 // Leaf: ?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00725B70, 201 bytes (plain `ret`; PDB ?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ).
-// Callees: CTCBase::GetThingManager() @ 0x00686AE0 (NonScriptedEntitesPauseMode +0x54, AllEntitesPauseMode +0x55; PDB +0x68/+0x69),
-//   virtual GetPossibleCollidedWithArea() const slot 98 (+0x188, C2DBoxI by hidden pointer), CTCBase::PeekThingSearchTools() const
-//   @ 0x006AFD40, CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, ...> @ 0x00725F10, std::_For_each<CThingCreatureBase**,
-//   CApplyAdditionalImpulseIfInCombatAndTooClose> @ 0x00726610 and <..., CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature>
-//   @ 0x00726660 (both `__fastcall`, PDB YI; the manifest labels of 0x00725F10/0x00726660 are other instantiations), free @ 0x00BFEA14.
-// Shape: the area box is a function-scope named local; the same-TU bodies of the GetAllThingsInRoughArea instantiation (a
-//   stand-in: the real one is 0x00725F10 of this TU, not graded) and of the two std::_For_each instantiations let VC7.1 see that
-//   the vector's address never escapes, so begin/end stay in edi/ebp across both calls, the first functor result temporary
-//   reuses the vector's words and the storage is freed through edi.
+// Callees: CTCBase::GetThingManager() @ 0x00686AE0, virtual GetPossibleCollidedWithArea() const slot 98 (+0x188, C2DBoxI by hidden pointer),
+//   CTCPhysicsBase::GetThingSearchTools() const @ 0x006AFD40, CThingSearchTools::GetAllThingsInRoughArea<CThingCreatureBase, ...> @ 0x00725F10,
+//   for_each over CApplyAdditionalPlayerImpulseIfTooClose @ 0x00726610 (call at 0x00725C13), _For_each over
+//   CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature @ 0x00726660 (call at 0x00725C20), free @ 0x00BFEA14.
+// Correction (2026-12-31): the first functor was written as CApplyAdditionalImpulseIfInCombatAndTooClose, which belongs to CTCPhysicsNavigator
+//   (24 bytes, 0x00726BE0 and 0x00727500). The loop at 0x00726610 calls 0x00726340, and FableWin.pdb has CApplyAdditionalPlayerImpulseIfTooClose
+//   (20 bytes) in tc_physics_controlled.obj.
+// Shape: the body of GetAllThingsInRoughArea and of both loops stand in the unit, so VC7.1 sees that the vector's address does not escape:
+//   begin / end stay in edi / ebp across both calls and the storage is freed through edi.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_COMPONENT
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCPHYSICSBASE
-#define FABLE_RETAIL_CTCPHYSICSBASE_SEARCHTOOLS
-#define FABLE_RETAIL_CCLASSFACTORY
-#define FABLE_RETAIL_CTHINGMANAGER
-#define FABLE_RETAIL_CTHINGMANAGER_ALLPAUSE
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_STATTYPEFLAGS
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_SEARCHTOOLS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED_MOVE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_ALLPAUSE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#include "fable_compiler.h"
+class CTCMapwho;
 #include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/C2DBoxI.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
 #include "engine/CTCBase.h"
-#include "engine/CTCPhysicsBase.h"
 #include "engine/CThingManager.h"
 #include "engine/CThingCreatureBase.h"
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
 #include "engine/CThingSearchTools.h"
-class CThingFilter_IsNot { public:
-    const CThing* Thing;
-    CThingFilter_IsNot(const CThing* thing) : Thing(thing) { }
-    bool operator()(const CThing& thing) const;         // Ego_r.pdb ??RCThingFilter_IsNot@@QBE_NABVCThing@@@Z
-};
-// Stand-in body for the same-TU GetAllThingsInRoughArea<CThingCreatureBase, vector, CThingFilter_IsNot> instantiation (retail
-// 0x00725F10, the map-cell walk; not graded): it touches the result vector only through its inline members, so VC7.1 sees that
-// the caller's vector address does not escape the call (the chunk 756 GetAllLeafThings idiom).
-template <class T, class Container, class Filter>
-__declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const Filter& filter, Container& result) const
-{
-    const std::list<CClass*>& things = PeekTypeList(area.TLX);   // stand-in: the real body walks the map cells of the area
-    for (std::list<CClass*>::const_iterator it = things.begin(); it != things.end(); ++it) {
-        T* thing = static_cast<T*>(*it);
-        if (thing->IsIncludedInThingScans() && filter(*thing))
-            result.push_back(thing);
-    }
-}
-class CTCPhysicsControlled;
-class CApplyAdditionalImpulseIfInCombatAndTooClose {   // 0x14 bytes, passed by value
-public:
-    C3DVector Position;
-    float     Radius;
-    CTCPhysicsControlled* Physics;
-    CApplyAdditionalImpulseIfInCombatAndTooClose(const C3DVector& position, float radius, CTCPhysicsControlled* physics)
-        : Position(position), Radius(radius), Physics(physics) { }
-    CApplyAdditionalImpulseIfInCombatAndTooClose(const CApplyAdditionalImpulseIfInCombatAndTooClose& other)
-        : Position(other.Position), Radius(other.Radius), Physics(other.Physics) { }
-    void operator()(CThing* thing) const;               // Ego_r.pdb ??RCApplyAdditionalImpulseIfInCombatAndTooClose@@QBEXPAVCThing@@@Z
-};
-class CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature {
-public:
-    CTCPhysicsControlled* Physics;
-    CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature(CTCPhysicsControlled* physics) : Physics(physics) { }
-    void operator()(CThing* thing) const;
-};
+#include "engine/C2DBoxI.h"
+#include "engine/CThingFilter_IsNot.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCPhysicsStandard.h"
+#include "engine/CTCPhysicsControlled.h"
+#include "engine/CApplyAdditionalPlayerImpulseIfTooClose.h"
+#include "engine/CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature.h"
+
 namespace std {
-// STLport's for_each worker, instantiated in this TU (0x00726610 / 0x00726660; Ego_r.pdb
-// ??$_For_each@PAPAVCThingCreatureBase@@V...@@@std@@YI?AV...@PAPAVCThingCreatureBase@@0V1@@Z, __fastcall).
+// The worker of the STL that both PDBs name for this instance; 0x00726660.
 template <class _InputIter, class _Function>
-__declspec(noinline) _Function __fastcall _For_each(_InputIter __first, _InputIter __last, _Function __f)
+_Function FABLE_FASTCALL _For_each(_InputIter __first, _InputIter __last, _Function __f)
 {
     for ( ; __first != __last; ++__first)
         __f(*__first);
     return __f;
 }
 }
-class CTCPhysicsControlled : public CTCPhysicsBase {
-private:
-    virtual void UpdateOnSurface(std::vector<CThing*>& things, C3DVector& pos);   // slot 97 0x00725290 (Ego_r.pdb, EAE)
-public:
-    virtual C2DBoxI GetPossibleCollidedWithArea() const;   // slot 98 (+0x188) Ego_r.pdb ?GetPossibleCollidedWithArea@CTCPhysicsControlled@@UBE?AVC2DBoxI@@XZ
-private:
-    void UpdateAdditionalImpulse();
-};
 
 void CTCPhysicsControlled::UpdateAdditionalImpulse()
 {
@@ -99,7 +85,7 @@ void CTCPhysicsControlled::UpdateAdditionalImpulse()
         return;
     std::vector<CThingCreatureBase*> creatures;
     C2DBoxI area = GetPossibleCollidedWithArea();
-    GetThingSearchTools().GetAllThingsInRoughArea<CThingCreatureBase>(area, CThingFilter_IsNot(ParentThing), creatures);
-    std::_For_each(creatures.begin(), creatures.end(), CApplyAdditionalImpulseIfInCombatAndTooClose(Position, Radius, this));
-    std::_For_each(creatures.begin(), creatures.end(), CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature(this));
+    GetThingSearchTools().GetAllThingsInRoughArea<CThingCreatureBase>(area, CThingFilter_IsNot(*ParentThing), creatures);   // 0x00725F10
+    std::for_each(creatures.begin(), creatures.end(), CApplyAdditionalPlayerImpulseIfTooClose(Position, Radius, *this));   // 0x00726610
+    std::_For_each(creatures.begin(), creatures.end(), CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature(*this));   // 0x00726660
 }

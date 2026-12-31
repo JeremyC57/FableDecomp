@@ -1,33 +1,27 @@
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#endif
-namespace std {
-template <class InputIter, class Function>
-Function __fastcall for_each(InputIter first, InputIter last, Function f)
-{
-    for ( ; first != last; ++first)
-        f(*first);
-    return f;
-}
-}
-class CThing { public: int m_rent; };
-class CApplyAdditionalImpulseIfInCombatAndTooClose {
-public:
-    int* m_pTotal;
-    CApplyAdditionalImpulseIfInCombatAndTooClose(int* total) : m_pTotal(total) {}
-    void operator()(CThing* thing) { *m_pTotal += thing->m_rent; }
-};
+// Behaviour test for 0x00726660, run on the object of the row: _For_each(first, last, functor) -- the functor of 4 bytes is called on every creature in order and comes back by value
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static char g_log[2048]; static void Log(const char* what) { strcat(g_log, what); strcat(g_log, " "); }
+#define EXPECT(s) do { if (strcmp(g_log, s)) { ++g_fails; printf("line %d: ran      %s\n   expected %s\n", __LINE__, g_log, s); } g_log[0] = 0; } while (0)
+template<class T> static T& At(void* object, int offset) { return *(T*)((char*)object + offset); }
+struct Functor { void* Player; Functor() { } Functor(const Functor& o) : Player(o.Player) { } }; static const void* g_at; static int g_player;
+extern "C" void __fastcall Call(Functor* self, void*, void* thing) { CHECK((!g_at || g_at == self) && self->Player == &g_player); g_at = self; char b[32]; sprintf(b, "%ld", *(long*)thing); Log(b); }
+#pragma comment(linker, "/alternatename:??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z=@Call@12")
+extern "C" Functor* __fastcall Function(Functor* result, void** first, void** last, Functor f);
+#pragma comment(linker, "/alternatename:@Function@16=??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z")
+
 int main()
 {
-    int total = 0;
-    CThing t[3]; t[0].m_rent = 5; t[1].m_rent = 7; t[2].m_rent = 100;
-    CThing* v[3] = { &t[0], &t[1], &t[2] };
-    CApplyAdditionalImpulseIfInCombatAndTooClose f = std::for_each(v, v + 2, CApplyAdditionalImpulseIfInCombatAndTooClose(&total));
-    if (total != 12 || f.m_pTotal != &total) { std::printf("00726660_TEST FAIL\n"); return 1; }
-    std::for_each(v + 2, v + 2, f);
-    if (total != 12) { std::printf("00726660_TEST FAIL\n"); return 1; }
-    std::printf("00726660_TEST PASS\n");
-    return 0;
+    long things[5] = { 11, 22, 33, 44, 55 }; void* list[5]; for (int i = 0; i < 5; ++i) list[i] = &things[i];
+    for (int from = 0; from <= 5; ++from) for (int to = from; to <= 5; ++to) {
+        Functor f; f.Player = &g_player; void* back[3] = { 0, 0, 0 }; g_at = 0;
+        char want[256]; want[0] = 0; for (int i = from; i < to; ++i) sprintf(want + strlen(want), "%ld ", things[i]);
+        CHECK(Function((Functor*)&back[1], list + from, list + to, f) == (Functor*)&back[1]); EXPECT(want); CHECK(back[1] == &g_player && !back[0] && !back[2]);
+    }
+    printf(g_fails ? "00726660_TEST FAIL\n" : "00726660_TEST PASS\n");
+    return g_fails ? 1 : 0;
 }

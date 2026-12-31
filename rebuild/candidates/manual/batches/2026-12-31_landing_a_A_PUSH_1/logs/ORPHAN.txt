@@ -1,0 +1,8 @@
+orphan check: 2 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13177 live self addresses added)
+orphan check: 2 symbols lose their last address
+orphan check: operator ??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z: 4 class-token rows, 4 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 38545 landed candidate objects
+orphan check: preprocessor cache 40801 hits, 1650 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 38511 hits (3905 of them thin rows read from their unit), 34 compiled ($S/orphan_cache)
+  ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared

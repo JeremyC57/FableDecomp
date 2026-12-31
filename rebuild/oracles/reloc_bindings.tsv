@@ -4145,7 +4145,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ??$__copy@PAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCThingBaseDef@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0071fa60	0071de20
 ?IsBlocking@CThingCreatureBase@@QBE_NXZ	00664d00	007249c0
 ??RCIsCreatureIsIntersecting@@QBE_NPAVCThing@@@Z	007249c0	00724a50
-??RCApplyAdditionalPlayerImpulseIfTooClose@@QAEXPAVCThingCreatureBase@@@Z	00726340	00726610
 ?UnsetBlocking@CTCCombat@@QAEXXZ	007338a0	00733f70
 ?CancelCurrentMutexAbility@CTCSpecialAbilities@@QAEXXZ	0072b420	007340b0
 ?SetBodyReorienterActive@CThingCreatureBase@@QAEX_N@Z	00663490	007340b0
@@ -23801,7 +23800,6 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ?GetAllCarriedThings@CTCCarrying@@QBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	006a2220	006c3ca0
 ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	006c3ca0
 ?_M_insert_overflow@?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@IAEXPAVCGenerationPos@CTCSmokeGenerator@@ABV34@ABU__false_type@2@I_N@Z	00723110	00723270
-??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00727500	00725b70
 ?IsPhysicsPushableBySelfAvoidance@NCreatureMode@@YI_NABVCThing@@@Z	0085fe60	00726be0
 ?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	006a4ba0	0083bf90
 ?GetMissileLoadCarrySlot@CTCWeapon@@QBEJXZ	005da920	008d5790
@@ -48066,3 +48064,4 @@ _CODA_2DSourceSetPan@8	00c35f20	00c271f0
 _CODA_SourceReleaseQueue@4	00c35d50	00c35d50
 ?Main@CATO_MagicBarrier@CQ_AwakeningTheOracleScript@NScript@@EAEXXZ	00cfd6c0	00cfd6c0
 ?Main@CHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@EAEXXZ	00d6aea0	00d6aea0
+??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z	00726340	00726340

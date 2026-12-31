@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00725b70   RELOCATION_MATCH PASS   UpdateAdditionalImpulse
+00726610   RELOCATION_MATCH PASS   for_each
+
+WINS: 2
+  00725b70 RELOCATION_MATCH CTCPhysicsControlled::?UpdateAdditionalImpulse@CTCPhysicsControlled@@AAEXXZ
+  00726610 RELOCATION_MATCH std::??$for_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseIfTooClose@@@std@@YI?AVCApplyAdditionalPlayerImpulseIfTooClose@@PAPAVCThingCreatureBase@@0V1@@Z
+addr       parity           behav  name
+00726160   RELOCATION_MATCH PASS   operator()
+00726660   RELOCATION_MATCH PASS   _For_each
+
+WINS: 2
+  00726160 RELOCATION_MATCH CApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature::??RCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@QBEXPAVCThing@@@Z
+  00726660 RELOCATION_MATCH std::??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@@std@@YI?AVCApplyAdditionalPlayerImpulseToPlayerIfInsideUnpushableCreature@@PAPAVCThingCreatureBase@@0V1@@Z
+addr       parity           behav  name
+00726340   RELOCATION_MATCH PASS   operator()
+
+WINS: 1
+  00726340 RELOCATION_MATCH CApplyAdditionalPlayerImpulseIfTooClose::??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z

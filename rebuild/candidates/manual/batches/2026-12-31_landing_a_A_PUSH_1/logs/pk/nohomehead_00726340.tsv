@@ -1,0 +1,12 @@
+??0C3DVector@@QAE@MMM@Z
+??XC3DVector@@QAEAAV0@M@Z
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetLengthSquared@C2DVector@@QBEMXZ
+?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+?GetXYLengthSquared@C3DVector@@QBEMXZ
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?sqrt@@YAMM@Z
+_fabsf
+_sqrtf

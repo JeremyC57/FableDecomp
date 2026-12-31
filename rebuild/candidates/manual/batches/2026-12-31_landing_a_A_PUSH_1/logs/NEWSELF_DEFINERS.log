@@ -1,0 +1,6 @@
+orphan check: 1 symbols to census (--symbols)
+orphan check: operator ??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z: 4 class-token rows, 4 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 1 landed candidate objects
+orphan check: preprocessor cache 2 hits, 0 preprocessed, 2 hits repeated in full, 0 differ
+orphan check: symbol cache 1 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??RCApplyAdditionalPlayerImpulseIfTooClose@@QBEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

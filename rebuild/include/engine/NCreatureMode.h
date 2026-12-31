@@ -177,6 +177,13 @@ namespace NCreatureMode {
 bool __fastcall IsTransmogrified(const CThing& thing);                  // 0x0085EE10
 }
 #endif
+#ifdef FABLE_RETAIL_NCREATUREMODE_PUSHABLEBYHERO_ONE
+// Opt-in (row 0x00726340), off by default: ?IsPhysicsPushableByHero@NCreatureMode@@YI_NABVCThing@@@Z of Ego_r.pdb. Declaration only.
+class CThing;
+namespace NCreatureMode {
+bool __fastcall IsPhysicsPushableByHero(const CThing& thing);  // 0x0085FD70
+}
+#endif
 #ifdef FABLE_RETAIL_NCREATUREMODE_PUSHABLEBYSELFAVOIDANCE
 // Opt-in (hand4d 2026-11-19, row 0x00727220 CApplyAdditionalImpulseIfInCombatAndTooClose::operator()): Ego_r.pdb / FableWin.pdb
 // ?IsPhysicsPushableBySelfAvoidance@NCreatureMode@@YI_NABVCThing@@@Z (FableWin 0x02832390), the static `__fastcall` thing query out of

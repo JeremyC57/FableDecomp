@@ -129,6 +129,10 @@ public:
     // SetStateGroupEnabled 0x005370F0 / SetAllStateGroupsEnabled 0x00537100). Declaration only.
     void SetStateGroupEnabled(const CCharString& name, bool enabled);   // 0x008302D0
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ONHEROPUSH_ONE
+    // Opt-in (row 0x00726340), off by default: ?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z of Ego_r.pdb. Declaration only, no layout change.
+    void OnHeroPush(const CThing& pusher, float distance, const C3DVector& direction);   // 0x008328D0
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_SETALLSTATEGROUPSENABLED
     // Opt-in (NF433, row 0x0088F6E0 CGameScriptInterface::EntitySetAllStategroupsEnabled): Ego_r.pdb / FableWin.pdb
     // ?SetAllStateGroupsEnabled@CThingAICreature@@QAEX_N@Z, out of line in retail at 0x008302E0 (the row's call). Declaration only.
