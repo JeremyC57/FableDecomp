@@ -6652,3 +6652,6 @@ date	account	item	kind	status	note
 2026-12-30	C	00aa5c80,00bf7f70	naming	claimed	C_ONE_11: used copies of two deleting destructors
 2026-12-30	C	012133c0	naming	claimed	C_ONE_11 (comment of the unwind row)
 2026-12-30	C	00c621b0	naming	claimed	C_ONE_11; taken from ED1, given by A 2026-12-27 21:07 (ED1 to ED4 have ended)
+2026-12-31	C	0049f4c0,004a5a40,0057f70f,005c0e81,00641260	naming	claimed	C_ONE_13
+2026-12-31	C	004a21f0,004a3740,005aecc0,0093fa30,00940530,00940750	naming	claimed	C_ONE_13 (after C_NCURE_18, C_NCURE_2, C_SHARED_1B, C_NR3P3_2)
+2026-12-31	C	engine/CAIStateGroup_MeleeCombatNearby2.h engine/CCombatManager.h engine/CEnvironmentSpellEffectInterpolator.h engine/CTCHeroStats.h engine/CTCTavernGame.h engine/CThingFilter_OverlappingCircle.h engine/CWorld.h engine/NScreenEffect_CScreenEffectPriorityStack.h	naming	claimed	C_ONE_13 (switches off by default)
