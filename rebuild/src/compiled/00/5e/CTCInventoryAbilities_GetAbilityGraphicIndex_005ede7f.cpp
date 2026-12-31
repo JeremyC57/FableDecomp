@@ -1,29 +1,16 @@
-// Leaf: ?CTCInventoryAbilities_GetAbilityGraphicIndex@@YIHPAVCTCInventoryAbilities@@PAXH@Z
-#pragma optimize("s",on)
-// GetAbilityGraphicIndex @ 0x005ede7f (CTCInventoryAbilities)
-// __fastcall(int index):
-//   mov eax,[ecx+0x160]     ; entries array base
-//   mov ecx,[esp+4]         ; index
-//   mov eax,[eax+ecx*8+4]   ; entries[index].def (stride 8, ptr at +4)
-//   mov eax,[eax+0x44]      ; def->graphicIndex
-//   ret 4
+// Leaf: ?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z
+// CTCInventoryAbilities::GetAbilityGraphicIndex(EHeroAbility ability) const -- the graphic index (+0x44) of the ability's def
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005EDE7F (`mov eax,[ecx+160h] ; mov ecx,[esp+4] ; mov eax,[eax+ecx*8+4] ; mov eax,[eax+44h] ; ret 4`). Name: Ego_r.pdb and FableWin.pdb.
+// Layout: engine/CTCInventoryAbilities.h: Abilities +0x160 is vector<pair<long, CDefPointer<const CHeroAbilityDef> > >, as in GetAbilityLevel 0x005EDE93.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInventoryAbilities.h"
+#include "engine/CHeroAbilityDef.h"
 
-struct AbilityDef {
-    char pad[0x44];
-    int  graphicIndex;   // +0x44
-};
-
-struct AbilityEntry {    // 8-byte stride
-    int         pad0;    // +0
-    AbilityDef* def;     // +4
-};
-
-class CTCInventoryAbilities { public:
-    char          pad[0x160];
-    AbilityEntry* entries; // +0x160
-};
-
-int __fastcall CTCInventoryAbilities_GetAbilityGraphicIndex(CTCInventoryAbilities* abilities, void* /*edx*/, int index)
+long CTCInventoryAbilities::GetAbilityGraphicIndex(EHeroAbility ability) const
 {
-    return abilities->entries[index].def->graphicIndex;
+    return Abilities[ability].second->IconGraphicIndex;
 }

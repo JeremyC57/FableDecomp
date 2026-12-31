@@ -16,6 +16,7 @@
 //   ForceToHaveNoTarget via CThing::GetTCOfLeafType<CTCTargetingPlayer> (Ego_r.pdb; its temporaries share slots as retail's);
 //   the two quest-lock tests name the region first (`const CRegion& region = ...; if (Q.M(region))`: retail loads the quest manager
 //   at the call, 0x004A3810 / 0x004A4666); case-5 `CTCCreatureOpinionOfHero* opinion; if (GetTC(id, &opinion))` (0x004A4A83).
+#define FABLE_RETAIL_CWORLD_FRAME_ONE
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_ASSERT_DEAD_ARM
 #include "fable_assert.h"
@@ -265,14 +266,13 @@ public:
     bool operator()(const CThing& thing) const;
 };
 
-// Same-TU callees defined above the row in retail's World.cpp (bodies = the landed rows' text / the retail bytes), so VC7.1 can expand
-// them as retail does: SetGuildSealRecallPos
+// Inline members of world.hpp (FableWin.pdb: lines 596 and 599), so VC7.1 can expand them as retail does: SetGuildSealRecallPos
 // 0x0049C9B0 (expanded at 0x004A42xx, called at 0x004A45E7), SetGuildSealRecallAngleXY 0x0049C9D0 (expanded at 0x004A45F7).
-void CWorld::SetGuildSealRecallPos(const C3DVector& pos)
+inline void CWorld::SetGuildSealRecallPos(const C3DVector& pos)
 {
     GuildSealRecallPos = pos;
 }
-void CWorld::SetGuildSealRecallAngleXY(float angle)
+inline void CWorld::SetGuildSealRecallAngleXY(float angle)
 {
     GuildSealRecallAngleXY = angle;
 }

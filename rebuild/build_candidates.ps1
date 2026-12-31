@@ -30908,7 +30908,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049c9b0'
-        Module = 'CTCCoopSpirit'
+        Module = 'CWorld'
         Source = '00/49/CTCCoopSpirit_ApplyMovementVector_0049c9b0.cpp'
         TestSource = '00/49/CTCCoopSpirit_ApplyMovementVector_0049c9b0_test.cpp'
         PassPattern = 'OK_0x0049c9b0'
@@ -156375,7 +156375,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00487b80'
-        Module = '_unattributed'
+        Module = 'CPlayer'
         Source = '00/48/unattributed_AssignTarget00487b80_00487b80.cpp'
         TestSource = '00/48/unattributed_AssignTarget00487b80_00487b80_test.cpp'
         PassPattern = '00487b80_TEST PASS'
@@ -159151,7 +159151,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b8410'
-        Module = '_unattributed'
+        Module = 'CEnvironmentSpellEffectInterpolator'
         Source = '00/6b/unattributed_GetTarget006b8410_006b8410.cpp'
         TestSource = '00/6b/unattributed_GetTarget006b8410_006b8410_test.cpp'
         PassPattern = '006b8410_TEST PASS'
@@ -176504,7 +176504,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042ce29'
-        Module = '_unattributed'
+        Module = 'std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>'
         Source = '00/42/unattributed_ForwardCForwarder0042ce29_0042ce29.cpp'
         TestSource = '00/42/unattributed_ForwardCForwarder0042ce29_0042ce29_test.cpp'
         PassPattern = '0042ce29_TEST PASS'
@@ -190624,7 +190624,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0094d480'
-        Module = 'CAIStateGroupWithBuilding_0094d480'
+        Module = 'CTCTavernGame'
         Source = '00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480.cpp'
         TestSource = '00/94/CAIStateGroupWithBuilding0094d480_Cleanup_0094d480_test.cpp'
         PassPattern = '0094d480_TEST PASS'
@@ -260659,7 +260659,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042d201'
-        Module = 'std::map<NUISystem::CManager::EUsedKeys, long>'
+        Module = 'std::map<NUISystem::CManager::EUsedKeys, long, std::less<NUISystem::CManager::EUsedKeys>, std::allocator<std::pair<NUISystem::CManager::EUsedKeys const, long>>>'
         Source = '00/42/stdmapNUISystemCManagerEUsedKeyslong_operator_0042d201.cpp'
         TestSource = '00/42/stdmapNUISystemCManagerEUsedKeyslong_operator_0042d201_test.cpp'
         PassPattern = '0042d201_TEST PASS'
@@ -327912,14 +327912,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005b1a43'
-        Module = 'std::_Rb_tree'
+        Module = 'std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, NUISystem::CList *>, std::_Select1st<std::pair<NUISystem::CComponent *const, NUISystem::CList *>>, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, NUISystem::CList *>>>'
         Source = '00/5b/stdRbtree_Mfind_005b1a43.cpp'
         TestSource = '00/5b/stdRbtree_Mfind_005b1a43_test.cpp'
         PassPattern = '005b1a43_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005b1a8d'
-        Module = 'std::_Rb_tree'
+        Module = 'std::_Rb_tree<NUISystem::CComponent *, std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>, std::_Select1st<std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>>, std::less<NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *const, std::pair<CWideString, long>>>>'
         Source = '00/5b/stdRbtree_Mfind_005b1a8d.cpp'
         TestSource = '00/5b/stdRbtree_Mfind_005b1a8d_test.cpp'
         PassPattern = '005b1a8d_TEST PASS'

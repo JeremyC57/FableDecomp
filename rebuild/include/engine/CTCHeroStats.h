@@ -5,6 +5,10 @@
 // polymorphic CTCBase (define FABLE_RETAIL_CTCBASE), interface type TCI_HERO_STATS = 4 (the rows' inline CThing::GetTC key),
 // sizeof 0x1DC (the generated retail layout below; members opaque). ?GetMoralityPercentage@CTCHeroStats@@QBEMXZ (Ego_r.pdb,
 // out of line at 0x0057A690).
+#ifdef FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_ONE
+class CRegion;
+class C3DVector;
+#endif
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
 #ifdef FABLE_RETAIL_CTCHEROSTATS_RENDERDRUNKENNESS_PASS26
@@ -703,6 +707,10 @@ public:
     long GetRenownTotal() const { return RenownTotal; }
     long GetTotalMoneyEarned() const { return TotalMoneyEarned; }
 #endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_ONE
+public:
+    void RemoveHousePosition(CRegion const&, C3DVector const&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(405, sizeof(CTCHeroStats) == 0x1dc);
 #endif
@@ -849,6 +857,10 @@ public:
     // Opt-in (kit P2_HS_2): the retail branch's CONFISCATE declaration for the script-interface binders that include this generated
     // model (no FABLE_RETAIL_CTCHEROSTATS). Ego_r.pdb / FableWin.pdb ?SetMoneyAsConfiscated@CTCHeroStats@@QAEX_N@Z. No layout change.
     void SetMoneyAsConfiscated(bool confiscated);                        // 0x0057C999
+#endif
+#ifdef FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_ONE
+public:
+    void RemoveHousePosition(CRegion const&, C3DVector const&);
 #endif
 };
 #pragma pack(pop)

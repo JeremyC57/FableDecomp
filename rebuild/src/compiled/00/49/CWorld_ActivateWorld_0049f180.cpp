@@ -1,7 +1,7 @@
 // CWorld::ActivateWorld(bool loadedGame) -- staged world start-up: make sure the hero character exists, refresh the
 // environment's spell-effect screen stack, activate the player GUI, activate the initial quests, then post the
 // "world activated" game event for the main player and stamp the 3D-rendering start frame
-// Leaf: ActivateWorld
+// Leaf: ?ActivateWorld@CWorld@@QAEX_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Naming wave 18: the global stand-in g_pQuestManager (0x013B89FC) is the private static CCountedPointer<CQuestManager>
@@ -48,7 +48,7 @@ public:
     CPlayer& GetMainPlayer();   // 0x00449970
 };
 class CEnvironmentSpellEffectInterpolator { public:
-    void RefreshScreenEffects();                         // 0x006B8410
+    void ClearScreenFilters();                         // 0x006B8410
 };
 class CEnvironment { public:
     unsigned char _pad00[0x1964];
@@ -89,9 +89,8 @@ public:
 private: public:
     void AddGameEvent(const CGameEvent& event);          // 0x0041649C
 };
-extern long g_WorldFrame;                                // 0x013B89BC
 enum { GAME_EVENT_WORLD_ACTIVATED = 9 };
-class CWorld : public CWorld_PDB { public:
+class CWorld : public CWorld_PDB { protected: static long Frame; public:   // 0x013B89BC
     void ActivateWorld(bool loadedGame);
 };
 void CWorld::ActivateWorld(bool loadedGame)
@@ -100,7 +99,7 @@ void CWorld::ActivateWorld(bool loadedGame)
     CThing* hero = PlayerManager->GetMainPlayer().GetPControlledCreature();
     if (!hero || hero->IsDead())
         PlayerManager->InitPlayerCharacter(loadedGame);
-    PEnvironment_ptr->SpellEffectInterpolator->RefreshScreenEffects();
+    PEnvironment_ptr->SpellEffectInterpolator->ClearScreenFilters();
     NProfileTimer::StartProfile("Init GUI", 0);
     CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().InitialActivate();
     NProfileTimer::StartProfile("Init Quests", 0);
@@ -111,5 +110,5 @@ void CWorld::ActivateWorld(bool loadedGame)
     event.Add(false);
     event.Player = (signed char)((CPlayerManager*)PlayerManager)->GetMainPlayerNumber();
     CMainGameComponent::Get()->AddGameEvent(event);
-    FrameStarted3DRendering = g_WorldFrame;
+    FrameStarted3DRendering = Frame;
 }

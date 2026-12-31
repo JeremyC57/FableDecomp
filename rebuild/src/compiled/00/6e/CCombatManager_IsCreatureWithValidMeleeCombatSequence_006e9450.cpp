@@ -1,5 +1,5 @@
+// Leaf: ?IsCreatureWithValidMeleeCombatSequence@CCombatManager@@QBE_NABVCThingCreatureBase@@@Z
 // CCombatManager::IsCreatureWithValidMeleeCombatSequence(const CThingCreatureBase&) -- whether any of the creature's combat sequences is a valid melee sequence in a valid zone
-// Leaf: IsCreatureWithValidMeleeCombatSequence
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006E9450, 117 bytes of code (`ret 4`).
 // Callees: the combatant map's find @ 0x006F0250 (STLport tree lookup on the 64-bit UniqueID; label "RedblackTree_FindLE"),
 //          each sequence's virtual IsMeleeSequence (slot 7) and IsValid (slot 12), CCombatSequenceBase::IsZoneValid @ 0x008B0610.
@@ -10,83 +10,33 @@
 // Name fix (NF185, 2026-11-20, q4389): the invented CRetailRbMap_UID_CombatantInfo stand-in is replaced in place by the STLport
 //   map<unsigned __int64, CCombatantInfo> (stlport/fable_map.h); its _M_find<unsigned __int64> 0x006F0250 is declared only
 //   (FABLE_RETAIL_STLP_TREE_MFIND_DECL), as the stand-in find was; FABLE_RETAIL_STLP_TREE_CONSTFIND gives the const find body.
-#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#include "fable_compiler.h"
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATMANAGER
+#define FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREWITHVALIDMELEECOMBATSEQUENCE_ONE
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND
-#include "stlport/fable_map.h"
-struct CThingCreatureBase_Retail {
-    unsigned char _pad[0x18];
-    unsigned __int64 UniqueID;                  // +0x18
-    unsigned __int64 GetUID() const { return UniqueID; }
-};
+#define FABLE_RETAIL_STLP_TREE_MFIND_DECL
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/C2DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCombatSequenceBase.h"
+#include "engine/CCombatManager.h"
 
-class CCombatSequenceBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06();
-    virtual bool IsMeleeSequence();             // slot 7 (+0x1c): 0x006F0700
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual bool IsValid();                     // slot 12 (+0x30): 0x008B32B0
-public:
-    bool IsZoneValid() const;   // 0x008B0610
-};
-
-struct CSequencePointer {                       // CCountedPointer<CCombatSequenceBase>
-    CCombatSequenceBase* Object;
-    void* Count;
-};
-
-template<class T> struct CRetailVector {        // retail std::vector: {first, last, end_of_storage}, 12 bytes
-    T* first;
-    T* last;
-    T* end_of_storage;
-};
-
-class CWorld;
-class C3DVector;
-struct CCombatantInfo;
-
-struct CCombatWheel {                           // CDefendingCombatantInfo::CCombatWheel
-    unsigned char CombatRings[12];              // +0x00 vector<CCombatRing>
-    void BlockAttackerProng(const CThingCreatureBase_Retail& attacker, const void* attackerInfo);   // 0x006E9200
-    void ReassignAttacker(CWorld* world, CCombatantInfo* attacker, CCombatantInfo* defender, const C3DVector* position);   // 0x006E80F0
-};
-
-class CAttackingCombatantInfo { public:                // retail 0x30 bytes (PDB 0x34)
-    CThingCreatureBase_Retail* Attacked;        // +0x00
-    long AttackerNumber;                        // +0x04
-    long CombatWheelRingIndex;                  // +0x08
-    bool PreferredAttackDollySet;               // +0x0c
-    long PreferredAttackDollyTimer;             // +0x10
-    float PreferredAttackDollyVector[2];        // +0x14
-    bool UsingCombatWheel;                      // +0x1c
-    long CurrentSequence;                       // +0x20
-    CRetailVector<CSequencePointer> CombatSequences;   // +0x24
-};
-
-struct CCombatantInfo {                         // retail layout (Ego_r.pdb names; 12-byte vectors/maps)
-    CThingCreatureBase_Retail* Parent;          // +0x00
-    CAttackingCombatantInfo AttackerInfo;       // +0x04
-    unsigned char Attackers[0x0c];              // +0x34 DefenderInfo.Attackers (map)
-    CCombatWheel CombatWheel;                   // +0x40 DefenderInfo.CombatWheel
-    unsigned char _rest[0x70 - 0x4c];
-};
-
-
-struct CCombatManager_Retail {
-    virtual void v00();
-    unsigned char _sequences[0xc];              // +0x04 RegisteredCombatSequences
-    std::map<unsigned __int64, CCombatantInfo> Combatants;  // +0x10
-    CCombatantInfo& GetCombatantInfo(const CThingCreatureBase_Retail& creature)
-    {
-        return Combatants.find(creature.GetUID())->second;
-    }
-    bool IsCreatureWithValidMeleeCombatSequence(const CThingCreatureBase_Retail& creature);
-};
-
-bool CCombatManager_Retail::IsCreatureWithValidMeleeCombatSequence(const CThingCreatureBase_Retail& creature)
+bool CCombatManager::IsCreatureWithValidMeleeCombatSequence(const CThingCreatureBase& creature) const
 {
-    CCombatantInfo& info = GetCombatantInfo(creature);
-    for (CSequencePointer* it = info.AttackerInfo.CombatSequences.first; it != info.AttackerInfo.CombatSequences.last; ++it) {
-        CCombatSequenceBase* sequence = it->Object;
+    const CCombatantInfo& info = Combatants.find(creature.GetUniqueID())->second;
+    for (std::vector<CCountedPointer<CCombatSequenceBase> >::const_iterator it = info.AttackerInfo.CombatSequences.begin(); it != info.AttackerInfo.CombatSequences.end(); ++it) {
+        const CCombatSequenceBase* sequence = &**it;
         if (sequence->IsMeleeSequence() && sequence->IsValid() && sequence->IsZoneValid())
             return true;
     }

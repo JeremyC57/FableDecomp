@@ -1,0 +1,6 @@
+# leaf ??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStreamReader@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?Read@CMemoryDataInputStreamReader@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	121	-	n	n	?ReadCount@@YAXAAUCMemoryDataInputStreamReader@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCAttackHistoryCombo@@@std@@QAEPAVCAttackHistoryCombo@@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCAttackHistoryCombo@@@std@@QAEAAVCAttackHistoryCombo@@I@Z

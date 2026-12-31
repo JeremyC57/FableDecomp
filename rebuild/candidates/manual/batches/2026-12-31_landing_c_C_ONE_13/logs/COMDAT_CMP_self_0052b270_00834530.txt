@@ -1,0 +1,8 @@
+selection	2	2	same
+size	131	131	same
+value	0	0	same
+bytes	a36f9fb54625658eb13361cc03b58209d5bc4268	a36f9fb54625658eb13361cc03b58209d5bc4268	same
+relocs	2	2	same
+  reloc	+3	type 20	?PeekClassList@CThingSearchTools@@IBEABV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ
+  reloc	+72	type 20	?_M_insert_overflow@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@IAEXPAPAVCThingAICreature@@ABQAV3@ABU__true_type@2@I_N@Z
+IDENTICAL

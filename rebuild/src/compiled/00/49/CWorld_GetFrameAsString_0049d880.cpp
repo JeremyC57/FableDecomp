@@ -19,7 +19,7 @@ CCharString __fastcall GFIntToCharString(long value);  // 0x0099F830
 class CWorld {
 public:
     static CCharString __fastcall GetFrameAsString();
-private:
+protected:
     static long Frame;                                  // 0x013B89BC (descriptive: the static is not in the PDB name sets)
 };
 

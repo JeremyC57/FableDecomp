@@ -1,15 +1,20 @@
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Leaf: ?CTCCoopSpirit_ApplyMovementVector@@YIXPAVCTCCoopSpirit@@HPBVC3DVector@@@Z
+// Leaf: ?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z
+// CWorld::SetGuildSealRecallPos(const C3DVector& pos) -- stores the recall position of the guild seal (+0x154)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0049C9B0, thiscall, `ret 4`. Name: Ego_r.pdb and FableWin.pdb.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_TYPED_SAVE
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CWORLD_UPDATEREGIONLOAD_CALLEES
 #include "engine/C3DVector.h"
+#include "engine/CWorld.h"
 
-class CTCCoopSpirit { public:
-    char pad[0x154];
-    C3DVector movement;
-};
-
-// Retail is __fastcall: this=ecx, source ptr on stack, ret 4.
-// Emulate with __fastcall + an unused edx slot so the real arg stays on the stack.
-void __fastcall CTCCoopSpirit_ApplyMovementVector(CTCCoopSpirit* self, int /*edx_unused*/, const C3DVector* pos)
+// Inline in world.hpp (FableWin.pdb: line 596), so the object holds it as a pick-any function.
+inline void CWorld::SetGuildSealRecallPos(const C3DVector& pos)
 {
-    self->movement = *pos;
+    GuildSealRecallPos = pos;
+}
+// Fidelity: scaffolding, not retail. The unused helper makes the compiler write the inline function.
+namespace {
+void SetPos(CWorld& world, const C3DVector& pos) { world.SetGuildSealRecallPos(pos); }
 }

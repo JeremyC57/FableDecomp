@@ -1,6 +1,9 @@
 #ifndef FABLE_ENGINE_CCOMBATMANAGER_H
 #define FABLE_ENGINE_CCOMBATMANAGER_H
 // Original PDB type and retail layout evidence: Codex pass 11 row 0x007355F0 NAMING_EVIDENCE.md.
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREWITHVALIDMELEECOMBATSEQUENCE_ONE
+class CThingCreatureBase;
+#endif
 #include "engine/CBaseClassNonCopyable.h"
 #include "engine/CCombatantInfo.h"
 #include "engine/CombatDialogueManager.h"
@@ -262,6 +265,10 @@ private:
  std::map<unsigned __int64,CCombatantInfo> Combatants;bool CombatStrafeTurningEnabled;CWorld& World;
  bool DrawDebug;bool TraceDebug;float ProximityForNavigation;bool EnableAINonAttackMode;float AttackPatternIdleStandardInterval;
  bool AttacksFromNearestCombatantOnly;CombatDialogueManager DialogueManager;
+#ifdef FABLE_RETAIL_CCOMBATMANAGER_ISCREATUREWITHVALIDMELEECOMBATSEQUENCE_ONE
+public:
+    bool IsCreatureWithValidMeleeCombatSequence(CThingCreatureBase const&) const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(103, sizeof(CCombatManager)==0x5c);
 #endif

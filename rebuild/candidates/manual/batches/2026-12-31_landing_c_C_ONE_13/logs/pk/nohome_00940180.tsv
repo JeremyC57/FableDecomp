@@ -1,0 +1,6 @@
+??$GetInterface@UCTCVillager@@@CThing@@QAE_NPAPAUCTCVillager@@J@Z
+??1?$CIntelligentPointer@VCVillageTaskPickCrops@@@@UAE@XZ
+?GetVillagerTC@@YAPAUCTCVillager@@PAVCThing@@@Z
+?SetPointer@?$CIntelligentPointer@VCVillageTaskPickCrops@@@@AAEXPBVCVillageTaskPickCrops@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

@@ -197,7 +197,7 @@ template<> void CPersistContext::Transfer<bool>(const char* name, bool& value, c
 #pragma comment(linker, "/alternatename:?Close@CDiskFileWin32@@UAEXXZ=@M31_Close@8")
 #pragma comment(linker, "/alternatename:?DeactivateAllQuests@CQuestManager@@QAEXXZ=@M32_DeactivateAllQuests@8")
 #pragma comment(linker, "/alternatename:?DeleteFileW@CDriveManager@@QAE?AW4EDriveReturn@@ABVCWideString@@@Z=@M33_DeleteFileW@12")
-#pragma comment(linker, "/alternatename:?Frame@CWorld@@0JA=_g_frame")
+#pragma comment(linker, "/alternatename:?Frame@CWorld@@1JA=_g_frame")
 #pragma comment(linker, "/alternatename:?GFGetTime@@YINXZ=@M35_GFGetTime@0")
 #pragma comment(linker, "/alternatename:?Get@CUserProfileManager@@SIAAV1@XZ=@M36_Get@0")
 #pragma comment(linker, "/alternatename:?GetAutoSaveRegionLeavingPathName@CUserProfileManager@@QBE?AVCWideString@@XZ=@M37_GetAutoSaveRegionLeavingPathName@12")

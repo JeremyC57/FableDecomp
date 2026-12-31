@@ -1,0 +1,2 @@
+HOME_CHANGE 0049c9b0 NODUPLICATES -> ANY, as measured (inline member: FableWin.pdb line 596 of world.hpp (home_change.py MAY list))
+HOME_CHANGE 00960f80 NODUPLICATES -> ANY, as measured (constructor written in the class body: in Fable.exe it stands behind all ordinary functions of its file, in front of the template function 0x00961080 (home_change.py MAY list))

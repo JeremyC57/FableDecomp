@@ -1,0 +1,8 @@
+# leaf ?TransferOut@?$CPersistTraits@VCItem@NInventory@@@@QAEXAAVCPersistContext@@AAVCCharString@@ABVCItem@NInventory@@@Z  source_a=yes  
+EQ	EQ	005cc6c0	b,c	pickany	31	31	n	n	?TransferOut@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?TransferOut@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCCharString@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+EQ	EQ	0040f220	b,c	pickany	12	12	n	n	??A?$vector@JV?$allocator@J@std@@@std@@QBEABJI@Z

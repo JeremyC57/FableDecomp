@@ -1,0 +1,8 @@
+??$_Destroy@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@YAXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@0@Z
+??$__copy_ptrs@PAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@@std@@YAPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV123@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+?begin@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@XZ
+?end@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@XZ
+?erase@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@PAV345@0@Z
+?insert@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXPAVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@IABV345@@Z
+?size@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QBEIXZ

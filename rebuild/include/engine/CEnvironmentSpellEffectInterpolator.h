@@ -105,6 +105,10 @@ public:
     // Opt-in (rows 0x006B84E0, 0x006B8550): the parameter-block overload of both PDBs, 0x006B84E0. Declaration only.
     void* RadialBlurFadeTo(float time, NScreenEffect::ScreenEffectPriority priority, const CEnvironmentSpellEffectInterface::CRadialBlurParams& params);
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENTSPELLEFFECTINTERPOLATOR_CLEARSCREENFILTERS_ONE
+public:
+    void ClearScreenFilters();
+#endif
 };
 struct CEnvironmentSpellEffectInterpolatorLayout {
     enum { StackOffset = offsetof(CEnvironmentSpellEffectInterpolator, ScreenEffectPriorityStack) };

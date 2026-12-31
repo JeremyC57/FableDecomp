@@ -1,0 +1,1 @@
+005aecc0.obj : error LNK2005: "private: class NUISystem::CComponent * __thiscall CTCInventoryTrade::GetMenuBranchFromDefIndex(long,class NUISystem::CComponent *,enum CTCInventoryTrade::EItem_Menu_Type &)" (?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z) already defined in 005a3734.obj

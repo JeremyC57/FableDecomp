@@ -48,6 +48,7 @@
 #define FABLE_RETAIL_PLAYER_REMOVEMODE
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+#define FABLE_RETAIL_EXPL_RESPONSE_PASS29   // the non-const GetComponent
 #define FABLE_RETAIL_CANIMATIONENTRY
 #define FABLE_RETAIL_ANIMCOMPONENT
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -163,7 +164,7 @@ void CCombatAction_GenericStrikeResponseKnockdown::Initialise()
     PCreature->GetTC(TCI_ENTITY_MODE_MANAGER,&ptc_mode_manager);
     if (ptc_mode_manager->GetCurrentMode().GetType() != 0x1d)
         PCreature->GetPhysicsTC()->ResetRHSet(CRightHandedSet(C3DVector(0,0,1),new_facing_dir));
-    const CAnimComponentFollowingOnAnimFilter* pfilt_comp;
+    CAnimComponentFollowingOnAnimFilter* pfilt_comp;
     PAnimEntry->GetComponent(&pfilt_comp);
     CCharString val(pfilt_comp->GetNextAnimFilter());
     ptc_mode_manager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeKnockedDown(*PCreature,val)));

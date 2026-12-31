@@ -31,6 +31,19 @@ public:
         CPersistTraitsSLONG::TransferOut(context, out, temp);
     }
 };
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+// Fidelity: scaffolding, not retail. The copy of 0x005CC6C0 is built with the mode of its home, not with the size mode of this file.
+template <> FABLE_FORCEINLINE void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
+{
+    long temp = value;
+    CPersistTraitsSLONG::TransferOut(context, out, temp);
+}
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 namespace std {
 template <class _Tp> class allocator { public: allocator() { } };
 template <class _Tp, class _Alloc = allocator<_Tp> > class vector {

@@ -1,3 +1,4 @@
+// Leaf: ?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z
 // CThingPhysical::IsInRange(const C3DVector&, float) -- nonzero when the thing's physics position lies strictly inside `range` of `pos`
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
 // Retail: Fable.exe 0x006A4DF0, 79 bytes, no callees.
@@ -16,10 +17,10 @@ class CTCPhysicsBase { public:
 class CThingPhysical { public:
     unsigned char   _pad00[0x60];
     CTCPhysicsBase* PhysicsTC;                           // +0x60
-    long IsInRange(const C3DVector& pos, float range);
+    bool IsInRange(C3DVector const&, float) const;
 };
 
-long CThingPhysical::IsInRange(const C3DVector& pos, float range)
+bool CThingPhysical::IsInRange(C3DVector const& pos, float range) const
 {
     C3DVector d = PhysicsTC->Position - pos;
     return d.GetSquaredMagnitude() < range * range;

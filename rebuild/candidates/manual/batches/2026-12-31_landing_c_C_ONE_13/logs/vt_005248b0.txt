@@ -1,0 +1,6 @@
+005248b0.obj ??_7?$CPersistContext_TransferableComponent@K@@6B@ retail 0122e004 slots 2 OK notes 0
+005248b0.obj ??_7?$CPersistContext_TransferableComponent@_K@@6B@ retail 01231c80 slots 2 OK notes 0
+005248b0.obj ??_7CPersistContext_TransferableComponentGenericType@@6B@ retail 0122d644 slots 2 OK notes 0
+005248b0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+GATE2 OK

@@ -1,0 +1,5 @@
+rc=145 LNK2005/LNK1169 lines=4
+005aecc0.obj : error LNK2005: "private: class NUISystem::CComponent * __thiscall CTCInventoryTrade::GetMenuBranchFromDefIndex(long,class NUISystem::CComponent *,enum CTCInventoryTrade::EItem_Menu_Type &)" (?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z) already defined in 005a3734.obj
+005cc6c0.obj : error LNK2005: "public: void __thiscall CPersistTraits<long>::TransferOut(class CPersistContext &,class CCharString &,long const *)const " (?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z) already defined in 0057f78f.obj
+0093e090.obj : error LNK2005: "public: struct CInterfaceMap::SEntry * __thiscall CInterfaceMap::LowerBound(long const *)" (?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z) already defined in 006412b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ONE_13\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

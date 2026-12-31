@@ -10,7 +10,7 @@
 class CWorld {
 public:
     static long __fastcall GetFrame();
-private:
+protected:
     static long Frame;                          // 0x013B89BC (descriptive name: the static is not in the PDB name sets)
 };
 

@@ -109,3 +109,7 @@ void CTCInventoryTrade::FinalRefreshSubtitles(CComponent* component, std::map<CC
     }
     static_cast<CText*>(component->FindChild("UI_ONE_OFF_SUBTITLE"))->SetValue(text, true, true);
 }
+// The template members are written with the mode that stands at the end: Fable.exe holds them without a frame pointer (0x005B1A8D).
+#ifdef _MSC_VER
+#pragma optimize("y", on)
+#endif

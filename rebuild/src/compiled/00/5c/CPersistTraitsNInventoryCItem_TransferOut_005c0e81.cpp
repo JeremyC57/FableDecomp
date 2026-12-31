@@ -102,12 +102,20 @@ template <class T> class CPersistTraits;
 template <> class CPersistTraits<long> {
 public:
     long DefaultVal;
-    FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const long& value)
-    {
-        long copy = value;
-        CPersistTraitsSLONG::TransferOut(context, out, copy);
-    }
+    void TransferOut(CPersistContext& context, CCharString& out, const long& value);
 };
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+// Fidelity: scaffolding, not retail. The copy of 0x005CC6C0 is built with the mode of its home, not with the size mode of this file.
+FABLE_FORCEINLINE void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
+{
+    long copy = value;
+    CPersistTraitsSLONG::TransferOut(context, out, copy);
+}
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
 template <> class CPersistTraits<bool> {
 public:
     bool DefaultVal;

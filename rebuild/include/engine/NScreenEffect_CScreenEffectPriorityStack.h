@@ -222,6 +222,10 @@ public:
     // DeleteScreenFilterEntry run above). Declaration only.
     void DeleteRadialBlurEntry(void* handle, float fadeTime);         // 0x00881820
 #endif
+#ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_CLEAR_ONE
+    // Opt-in (row 0x006B8410): Ego_r.pdb / FableWin.pdb ?Clear@CScreenEffectPriorityStack@NScreenEffect@@QAEXXZ. Declaration only.
+    void Clear();                                                     // 0x00881210
+#endif
 #ifdef FABLE_RETAIL_CSCREENEFFECTPRIORITYSTACK_PROCESSES
 // agentFAM05 (2026-11-11): the per-effect custom process interface and its three processes (Ego_r / FableWin
 // name sets: ??_EICustomProcessInterface@CScreenEffectPriorityStack@NScreenEffect@@, ?OnErase@CScreenFilterProcess@..@@UAEXPAUCStackEntry@23@@Z,

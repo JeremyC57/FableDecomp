@@ -7,11 +7,16 @@
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009614A0, length 169 bytes (+ int3 padding).
-// Callees: CAIStateGroupBase::GetPPlayerManager @ 0x008FCF90, CPlayerManager::GetMainPlayer @ 0x00449970,
+// Callees: CAIStateGroupBase::GetPlayerManager @ 0x008FCF90, CPlayerManager::GetMainPlayer @ 0x00449970,
 // CPlayer::GetHeroThing @ 0x00487DC0, CAIStateGroup_BanditKingLunge::CanLungeAtPlayer(CThing*) @ 0x009613A0,
 // CThing::GetPos @ 0x004C73D0, CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10.
 // Shape: `dist2 < R` gives `fcomp ; test ah,5 ; jp`; PTargetThing = CIntelligentPointer<..>(hero) (vtable 0x01231C4C).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#include "engine/CAIStateGroupBase.h"
 #include "engine/C3DVector.h"
 
 #include "engine/CThing.h"
@@ -31,17 +36,8 @@ class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThingCreatureBase>, vtable 0x01231C4C
-{
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
-};
 
-class CAIBrain
-{ public:
-    unsigned char _pad[0x18];
-    CThing* Creature;                               // +0x18
-};
+#include "engine/CAIBrain.h"
 
 // squared XY distance between two positions (Y term evaluated first by VC7.1; arguments evaluate right to left,
 // so `b` -- the creature -- is fetched first and kept in esi)
@@ -52,13 +48,9 @@ FABLE_FORCEINLINE float GetDistanceSquaredXY(const C3DVector& a, const C3DVector
     return dx * dx + dy * dy;
 }
 
-struct CAIStateGroup_BanditKingLunge
+struct CAIStateGroup_BanditKingLunge : CAIStateGroupBase
 {
-    virtual void v00();
-    CAIBrain* PBrain;                               // +0x04
-    unsigned char _pad08[0x0c];                     // +0x08
     CBaseIntelligentPointer PTargetThing;           // +0x14
-    CPlayerManager* GetPPlayerManager();            // 0x008FCF90
 protected:
     bool CanLungeAtPlayer(CThing* hero);            // 0x009613A0 ?CanLungeAtPlayer@CAIStateGroup_BanditKingLunge@@IAE_NPAVCThing@@@Z (protected)
     virtual bool IsRunnable();                      // ?IsRunnable@CAIStateGroup_BanditKingLunge@@MAE_NXZ (protected virtual)
@@ -67,11 +59,11 @@ public:
 
 bool CAIStateGroup_BanditKingLunge::IsRunnable()
 {
-    CThing* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+    CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (CanLungeAtPlayer(hero)
-        && GetDistanceSquaredXY(hero->GetPos(), PBrain->Creature->GetPos()) < 16.0f)
+        && GetDistanceSquaredXY(hero->GetPos(), ((CThing*)PBrain->Creature)->GetPos()) < 16.0f)
     {
-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointerThing(hero).GetPItem())));
+        PTargetThing.SetPItem(CIntelligentPointer<CThingPlayerCreature>(hero).GetPItem());
         return true;
     }
     return false;

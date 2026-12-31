@@ -5215,7 +5215,7 @@ va	section	kind	evidence
 0x013B89AC	.data	bound	?NoThingsScanned@CThingSearchTools@@2KA (witness 00959380)
 0x013B89B0	.data	bound	?SearchID@CThingSearchTools@@2KA (witness 00959380)
 0x013B89B8	.data	bound	?g_ProgressDebugDisplaySaved@@3_NA (witness 004a2f10)
-0x013B89BC	.data	bound	?g_WorldChecksumSalt@@3KA (witness 0049e200)
+0x013B89BC	.data	bound	?Frame@CWorld@@1JA (witness 0049d870)
 0x013B89C0	.data	bound	?g_bSaveLoadFailed@@3_NA (witness 00416953)
 0x013B89C1	.data	bound	?GDisplaySavingGameState@@3_NA (witness 00498490)
 0x013B89C8	.data	bound	?g_AutoSaveProgressEndTime@@3NA (witness 0049e8c0)

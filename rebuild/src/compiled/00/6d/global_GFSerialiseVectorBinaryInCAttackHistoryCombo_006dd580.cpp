@@ -1,5 +1,5 @@
+// Leaf: ??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@VCAttackHistoryCombo@@V?$allocator@VCAttackHistoryCombo@@@std@@@std@@@Z
 // GFSerialiseVectorBinaryIn<CAttackHistoryCombo>(CMemoryDataInputStream& stream, vector<CAttackHistoryCombo>& out) -- read the element count, resize the vector to it, then read every 16-byte combo in place through its persist traits
-// Leaf: ??$GFSerialiseVectorBinaryIn
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006DD580, 133 bytes, `__fastcall` (stream in ecx, vector in edx), plain `ret`; a
 //   speed TU (no frame pointer: `sub esp,14h` = the count word at +0 and the 16-byte traits object at +4).
 // Callers: CHeroExperienceDef's transfer 0x006D91B9 (load arm of its +0xA8 AttackHistoryCombos member) and the two
@@ -15,71 +15,28 @@
 // Shape: the landed GFSerialiseVectorBinaryIn template (0x00569B30 speed form): the inline 4-byte count Read (64-bit
 //   position range check, the fast path forwards the chunk word straight into ebx), the one-argument resize called out
 //   of line, then `traits.TransferBinaryIn(stream, &out[i])` with a byte offset in edi and a down-counter in ebx.
-#include "fable_compiler.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPARSEDITEM
+#define FABLE_RETAIL_CSTRINGPARSER
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_READ_ISVALIDPOSITION
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_GFSERIALISEVECTORBINARYIN
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "fable_string.h"
 #include "engine/CMemoryDataInputStream.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CDataInputStream { friend struct CMemoryDataInputStreamReader;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(unsigned long)(position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-};
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_containers.h"
+#include "engine/CPersistTraits.h"
 
 class CAttackHistoryCombo { public:                                // 16 bytes
+    CAttackHistoryCombo() { }                               // Fidelity: scaffolding, not retail. Fable.exe does not write the traits object, so its default value stays unset here.
     void* AttackCombo[3];                                   // +0x00 vector<pair<EAttackHistoryType, EDamageAttribute> > words
     float Multiplier;                                       // +0x0C
 };
-
-namespace std {
-template <class T> class vector {
-public:
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    void resize(unsigned int newSize);                      // 0x006DD4A0
-    T* begin() { return _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
-}
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStreamReader& stream, T* out) const;   // 0x006DC6A0
-};
-
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
-{
-    long value;
-    stream.Read(&value, sizeof(value));
-    *out = value;
-}
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
-{
-    CPersistTraits<T> traits;
-    long count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (long i = 0; i < count; ++i)
-        traits.TransferBinaryIn(stream, &out[i]);
-}
-
-template void __fastcall GFSerialiseVectorBinaryIn<CAttackHistoryCombo>(CMemoryDataInputStreamReader& stream,
-                                                                        std::vector<CAttackHistoryCombo>& out);
+template<> void CPersistTraits<CAttackHistoryCombo>::TransferBinaryIn(CMemoryDataInputStream& stream, CAttackHistoryCombo& value);   // 0x006DC6A0
+template void FABLE_FASTCALL GFSerialiseVectorBinaryIn<CAttackHistoryCombo>(CMemoryDataInputStream&, std::vector<CAttackHistoryCombo, std::allocator<CAttackHistoryCombo> >&);

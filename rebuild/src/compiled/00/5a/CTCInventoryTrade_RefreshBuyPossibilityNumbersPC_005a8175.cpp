@@ -81,6 +81,27 @@ using namespace NUISystem;
 using NGameText::CDataBank;
 
 
+// Fidelity: scaffolding, not retail. This tree's _M_find with the mode of its landed row 0x005B1A8D: size, no frame pointer.
+#ifdef _MSC_VER
+#pragma optimize("y", on)
+#endif
+typedef std::pair<NUISystem::CComponent* const, std::pair<CWideString, long> > CSubtitleValue;
+typedef std::_Rb_tree<NUISystem::CComponent*, CSubtitleValue, std::_Select1st<CSubtitleValue>, std::less<NUISystem::CComponent*>, std::allocator<CSubtitleValue> > CSubtitleTree;
+template<> template<> inline std::_Rb_tree_node<CSubtitleValue>* CSubtitleTree::_M_find<NUISystem::CComponent*>(NUISystem::CComponent* const& key) const
+{
+    _Link_type y = this->_M_header._M_data;
+    _Link_type x = _M_root();
+    while (x != 0) {
+        if (!_M_key_compare(_S_key(x), key)) { y = x; x = _S_left(x); }
+        else x = _S_right(x);
+    }
+    if (y == this->_M_header._M_data || _M_key_compare(key, _S_key(y))) y = this->_M_header._M_data;
+    return y;
+}
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#endif
+
 class CThingPlayerCreature : public CThing { };
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00

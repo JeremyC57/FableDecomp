@@ -56,12 +56,21 @@ template <> struct CPersistTraits<unsigned __int64> {
     }
 };
 template <> struct CPersistTraits<long> {
-    FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const long* value) const
-    {
-        long copy = *value;
-        CPersistTraitsSLONG::TransferOut(context, out, copy);
-    }
+    void TransferOut(CPersistContext& context, CCharString& out, const long& value);   // 0x005CC6C0
 };
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+// Fidelity: scaffolding, not retail. The copy of 0x005CC6C0 is built with the mode of its home, not with the size mode of this file.
+FABLE_FORCEINLINE void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
+{
+    long copy = value;
+    CPersistTraitsSLONG::TransferOut(context, out, copy);
+}
+#ifdef _MSC_VER
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#endif
 template <> struct CPersistTraits<bool> {
     FABLE_FORCEINLINE void TransferOut(CPersistContext& context, CCharString& out, const bool* value) const
     {
@@ -88,7 +97,7 @@ void CPersistTraits<CHeroMarriageInfo>::TransferOut(CPersistContext& context, CC
     out += ",";
     uidTraits.TransferOut(context, out, &value.MaritalHomeUID);
     out += ",";
-    stateTraits.TransferOut(context, out, (const long*)value.State);
+    stateTraits.TransferOut(context, out, (const long&)value.State);
     out += ",";
     flagTraits.TransferOut(context, out, &value.GayMarriage);
     out += ")";

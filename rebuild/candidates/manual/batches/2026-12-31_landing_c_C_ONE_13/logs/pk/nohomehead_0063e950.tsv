@@ -1,0 +1,10 @@
+??0C2DBoxI@@QAE@JJJJ@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CBoundThingFilter@@QAE@ABVCThingFilter_OverlappingCircle@@ABVCThingFilterBase@CWorldMap@@@Z
+??0CMeshIntersectionData@@QAE@XZ
+??0CThingFilter_OverlappingCircle@@QAE@ABVC3DVector@@M@Z
+??0CThingList@@QAE@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?push_back@CThingList@@QAEXPAVCThing@@@Z

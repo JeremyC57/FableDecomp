@@ -13,20 +13,14 @@
 // StartTime +0xd0 / EndTime +0xd4 (PDB build: +0xe4/+0xe8; retail CCombatActionBase is 0x114 bytes, local model).
 // Shape: `fld [40h] ; fcom [D0h] ; test ah,41h ; jne` (time <= start: skip) then `fcomp [D4h] ; test ah,5 ; jp`
 // (time >= end: skip); the product is `fld t ; fmul [handle+8]`.
-struct CSpeedVariation {
-    unsigned char _pad[8];
-    float Multiplier;                           // +0x08
-};
-
-struct CSpeedVariationHandle {                  // 4-byte class with a constructor: returned via the hidden pointer
-    const CSpeedVariation* m_pVariation;
-    CSpeedVariationHandle(const CSpeedVariation* pVariation) : m_pVariation(pVariation) { }
-};
-
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "fable_string.h"
+#include "engine/CAnimComponentStrikeSpeedMultiplier.h"
 class CAnimationEntry { public:
-    CSpeedVariationHandle GetSpeedVariation();  // 0x0085AD30
+    template <class T> void GetComponent(T** component);   // 0x0085AD30 for CAnimComponentStrikeSpeedMultiplier
 };
-
 class CCreatureActionBase {
 public:
     virtual ~CCreatureActionBase();
@@ -51,10 +45,11 @@ float CCombatActionBase::GetFrameUpdateTime() const
 {
     float frameTime = CCreatureActionBase::GetFrameUpdateTime();
     if (PAnimEntry != 0) {
-        CSpeedVariationHandle variation = PAnimEntry->GetSpeedVariation();
+        CAnimComponentStrikeSpeedMultiplier* component;
+        PAnimEntry->GetComponent(&component);
         float runningTime = RunningTimeSeconds;       // one x87 load: `fcom` keeps it for the second compare
         if (runningTime > StrikeSpeedVariationStartTime && runningTime < StrikeSpeedVariationEndTime)
-            return frameTime * variation.m_pVariation->Multiplier;
+            return frameTime * component->AnimationSpeedMultiplier;
     }
     return frameTime;
 }

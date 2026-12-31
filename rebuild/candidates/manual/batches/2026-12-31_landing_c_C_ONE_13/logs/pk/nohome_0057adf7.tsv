@@ -1,0 +1,8 @@
+??$_Destroy@U?$pair@PBVCRegion@@VC3DVector@@@std@@@std@@YAXPAU?$pair@PBVCRegion@@VC3DVector@@@0@@Z
+??$__copy_ptrs@PAU?$pair@PBVCRegion@@VC3DVector@@@std@@PAU12@@std@@YAPAU?$pair@PBVCRegion@@VC3DVector@@@0@PAU10@00ABU__false_type@0@@Z
+??0__false_type@std@@QAE@XZ
+??0bidirectional_iterator_tag@std@@QAE@XZ
+??0forward_iterator_tag@std@@QAE@XZ
+??0random_access_iterator_tag@std@@QAE@XZ
+?begin@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@V?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@2@@std@@QAEPAU?$pair@PBVCRegion@@VC3DVector@@@2@XZ
+?end@?$vector@U?$pair@PBVCRegion@@VC3DVector@@@std@@V?$allocator@U?$pair@PBVCRegion@@VC3DVector@@@std@@@2@@std@@QAEPAU?$pair@PBVCRegion@@VC3DVector@@@2@XZ

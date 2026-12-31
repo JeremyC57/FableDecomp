@@ -1,0 +1,60 @@
+orphan check: 52 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13207 live self addresses added)
+orphan check: 52 symbols lose their last address
+orphan check: operator ??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z: 45558 class-token rows, 5165 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: operator ??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z: 1 class-token rows, 0 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 41221 landed candidate objects
+orphan check: 81 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: preprocessor cache 82378 hits, 7804 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 41065 hits (4021 of them thin rows read from their unit), 156 compiled ($S/orphan_cache)
+  ??$GFSerialiseVectorBinaryIn@VCAttackHistoryCombo@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCAttackHistoryCombo@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetAllThings@VCThingAICreature@@U?$CResultVector@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultVector@PAVCThingAICreature@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry@@QBEXPAPBVCAnimComponentFollowingOnAnimFilter@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__copy@PAUCEntityScriptInfo@NThingManager@@PAU12@H@std@@YIPAUCEntityScriptInfo@NThingManager@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CThingFilter_IsOpinionSourceWithFreshDeed@@QAE@PAVCBaseObject@@J_K@Z: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointer@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerCreature@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CIntelligentPointerThing@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?AssignTarget_00487b80@CClass_00487b80@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AttachParticles@CTCLight@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Cleanup@CAIStateGroupWithBuilding_0094d480@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ForEachInRoughArea@CThingSearchTools@@QAEXABVC2DBoxI@@ABUCBoundThingFilter@@AAUCThingList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Forward_CForwarder_0042ce29@CForwarder_0042ce29@@QAE?AUSResult@@USHandle@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Frame@CWorld@@0JA: 0 landed objects define or reference it, 0 not cleared
+  ?GetChecksum@CWorld_Methods@@QAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetCropField@CTCVillage@@QAEPAVCThing@@PAV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetHornForCreature@CTCVillage@@QAEPAVCThing@@PAV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_BanditKingLunge@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetPPlayerManager@CAIStateGroup_ShopkeeperWatchPlayer@@QAEPAVCPlayerManager@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSecuritySweepThing@CTCVillage@@QAEPAVCThing@@PAV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTarget_006b8410@CClass_006b8410@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Helper@CForwarder_0042ce29@@QAE?AUSResult@@USHandle@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreatureWithValidMeleeCombatSequence@CCombatManager_Retail@@QAE_NABUCThingCreatureBase_Retail@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsCreatureWithValidMeleeCombatSequence@CCombatPositionMethods@@QAE_NPAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsEnemyCreatureInCombatPosition@CAIStateGroup_MeleeCombatNearby2@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsEnemyCreatureInCombatPosition@CCombatStateMethods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsInRange@CThing@@QAE_NABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsInRange@CThingPhysical@@QAEJABVC3DVector@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@ABW4EAnimComponent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?LowerBound@?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@QBEPBU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@ABW4EAnimComponent@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnReplace@CAIStateGroup_SeatBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?RefreshScreenEffects@CEnvironmentSpellEffectInterpolator@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ReleaseGameMaster@CTCGameTable@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?RemoveHousePosition@CTCHeroStats_Retail@@QAEXPBVCRegion@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferBinaryIn@?$CPersistTraits@VCAttackHistoryCombo@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCAttackHistoryCombo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$CResultVector@PAVCThingAICreature@@@@QAEXPAPAVCThingAICreature@@ABQAV2@ABU__true_type@@K_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EUsedKeys@CManager@NUISystem@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?erase@CHousePositionVector@@QAEPAUCHousePosition@@PAU2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?f1@@YIPAUChickenBegStageA@@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?f4@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_DefaultAnimComponents@@3VCAnimComponentMap@@A: 0 landed objects define or reference it, 0 not cleared
+  ?g_WorldChecksumSalt@@3KA: 0 landed objects define or reference it, 0 not cleared
+  ?g_WorldFrame@@3JA: 0 landed objects define or reference it, 0 not cleared
+  ?insert@?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@U32@ABU?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCAttackHistoryCombo@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

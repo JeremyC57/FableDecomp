@@ -11,7 +11,7 @@
 //   (both PDBs). The row-local CThing / CTCLight / CPrimitiveVector / CTCGraphicAppearance models are unchanged (debt).
 // Naming wave 31 (family srtf): 0x004C7590 is ?SetAsRenderedThisFrame@CThing@@QAEXK@Z (Ego_r.pdb block order at 0x004C9150 + FableWin.pdb; was the
 //   invented ?UpdateGraphicAppearance@CThing@@QAEXJ@Z)
-// Shape (LowerBound): the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation is defined in this TU (noinline),
+// Shape (LowerBound): the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation has its body in this TU (engine/CVectorMap.h),
 //   as retail compiled it in the caller's TU; with its body visible VC7.1 packs the lookup keys and temporaries as retail.
 #include "fable_compiler.h"
 extern "C" void* __cdecl memmove(void* dest, const void* source, unsigned int count);   // 0x00BFEAE6
@@ -56,55 +56,30 @@ namespace NGraphicAppearance { class CTCGraphicAppearance { public:   // NF302: 
     void RemovePrimitive(CPrimitive* primitive);        // 0x004BF920
 }; }
 
-struct CInterfaceMap {                                  // CVectorMap<ETCInterfaceType, CTCBase*>
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);               // 0x0040F020
-    const SEntry* LowerBound(const long* type) const    // STLport lower_bound (inlined in this TU)
-    {
-        return LowerBoundRange(first, last, *type);
-    }
-    static FABLE_FORCEINLINE const SEntry* LowerBoundRange(const SEntry* it, const SEntry* end, const long& type)
-    {
-        int len = int(end - it);
-        while (len > 0) {
-            int half = len / 2;
-            const SEntry* middle = it + half;
-            if (middle->type < type) {
-                it = middle + 1;
-                len = len - half - 1;
-            } else
-                len = half;
-        }
-        return it;
-    }
-};
-#pragma auto_inline(off)
-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation (a template member, compiled in the
-// caller's TU): binary search for the first entry whose type is not below the key read through the pointer.
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // CThing::Components
+// The const lookup of the map, expanded in this function (STLport lower_bound).
+static const CInterfaceMap::value_type* LowerBoundRange(const CInterfaceMap::value_type* it, const CInterfaceMap::value_type* end, const ETCInterfaceType& type)
 {
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < *type) {
-            it += half + 1;
-            count -= half + 1;
+    int len = int(end - it);
+    while (len > 0) {
+        int half = len / 2;
+        const CInterfaceMap::value_type* middle = it + half;
+        if (middle->first < type) {
+            it = middle + 1;
+            len = len - half - 1;
         } else
-            count = half;
+            len = half;
     }
     return it;
 }
-#pragma auto_inline(on)
 
 class CThing {
 public:
     unsigned char  _pad00[0x20];
     unsigned long  m_presentBits[9];                    // +0x20 interface-present bitset
     CInterfaceMap  m_interfaces;                        // +0x44
-    unsigned char  _pad4c[0x64 - 0x4c];
+    unsigned char  _pad54[0x64 - 0x54];
     NGraphicAppearance::CTCGraphicAppearance* PGraphicAppearance;           // +0x64
     void SetAsRenderedThisFrame(unsigned long reasons);       // 0x004C7590
     void SetAsFrameUpdated();                           // 0x004C7C40
@@ -117,27 +92,27 @@ public:
     template <class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
         if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
+            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
             CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
             return true;
         }
         return false;
     }
     template <class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
     {
-        long type = interfaceType;
+        ETCInterfaceType type = (ETCInterfaceType)interfaceType;
         CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        return (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
     }
     template <class T> FABLE_FORCEINLINE T* GetTC(long interfaceType) const
     {
-        long type = interfaceType;
-        const CInterfaceMap::SEntry* last = m_interfaces.last;
-        const CInterfaceMap::SEntry* it = CInterfaceMap::LowerBoundRange(m_interfaces.first, last, type);
-        return (T*)((it == last || interfaceType < it->type) ? last : it)->component;
+        ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+        const CInterfaceMap::value_type* last = m_interfaces.end();
+        const CInterfaceMap::value_type* it = LowerBoundRange(m_interfaces.begin(), last, type);
+        return (T*)((it == last || interfaceType < it->first) ? last : it)->second;
     }
 };
 
@@ -152,7 +127,9 @@ class CTCLight { public:
     bool             Initialised;                       // +0x28
     CPrimitiveVector FlareSprites;                      // +0x2c
     CPrimitiveVector Lights;                            // +0x38
-    void AttachParticles();                             // 0x00641260 (name descriptive)
+protected:
+    void AttachParticles();                             // 0x00641260
+public:
     void SetActive(bool active);
 };
 

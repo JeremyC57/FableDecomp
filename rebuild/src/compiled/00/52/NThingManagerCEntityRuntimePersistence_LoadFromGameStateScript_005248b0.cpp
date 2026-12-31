@@ -23,6 +23,8 @@
 //   TRANSFER_BODY, the body of the landed 0x0044BB00 / 0x004106F0, which this TU's instances reproduce RELOCATION_MATCH) VC7.1
 //   knows the out-of-line call only reads them and hoists their zero stores into the loop preheader with the zero constant in
 //   edi (0x00524C6B..0x00524C7B); declaration-only Transfer keeps the stores in the loop and colours `this` into edi instead.
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CSTRINGPARSER
 #define FABLE_RETAIL_CSTRINGPARSER_INLINE_CTOR

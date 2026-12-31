@@ -126,7 +126,7 @@ class CAIBrain { public:
 struct CAIStateGroup_MeleeCombatNearby2 : CAIStateGroupBase {
     virtual bool IsStillRunnable(bool checkEnemy);  // slot 14 (+0x38), first after the base's 14 slots (0..13)
     CIntelligentPointerCreature PEnemy;         // +0x14
-    bool IsEnemyCreatureInCombatPosition();     // 0x0093DCD0
+    private: bool IsEnemyCreatureInCombatPosition() const; public:     // 0x0093DCD0
     private:
     bool MoveToEnemyCreatureCombatPosition();
     public:

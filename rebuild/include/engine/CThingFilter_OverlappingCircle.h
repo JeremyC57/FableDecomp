@@ -8,6 +8,10 @@
 #include "stlport/fable_containers.h"
 class CThing;
 class CThingFilter_OverlappingCircle : public std::unary_function<CThing,bool> {
+#ifdef FABLE_RETAIL_CTHINGFILTER_OVERLAPPINGCIRCLE_BIND2_ACCESS_ONE
+    // Opt-in (row 0x0063E950): the expanded test of the bound filter 0x0063F2C0 reads the two members. Access only: no layout change.
+    template<class First,class Second> friend class CFilter_Bind2;
+#endif
 private:
     C3DVector SpherePos;                                                 // +0x00
     float Radius;                                                        // +0x0C

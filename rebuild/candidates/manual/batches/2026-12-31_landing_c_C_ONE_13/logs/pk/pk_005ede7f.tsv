@@ -1,0 +1,5 @@
+# leaf ?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEPBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QBEPBVCHeroAbilityDef@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroAbilityDef@@@@QBEPBVCHeroAbilityDef@@XZ

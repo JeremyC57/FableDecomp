@@ -6,8 +6,8 @@
 // Leaf: ?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ
 // Retail: Fable.exe 0x00854DD0, 720 bytes, plain `ret` (tail duplicated), no frame pointer, no EH state. Flags: none.
 // Shape: the natural source (`direction = target - creature; direction.Normalise(); CHitParameters hit(0, creature, 0,
-//   creaturePos - direction, direction, ...)`) only gives retail's bytes when the compiler SEES the bodies of three callees that
-//   retail still calls out of line (inline functions of the headers, emitted as COMDATs):
+//   creaturePos - direction, direction, ...)`) only gives retail's bytes when the compiler SEES the body of a callee that retail
+//   still calls out of line (an inline function of the header, emitted as a COMDAT):
 //   - CHitParameters' nine-argument constructor 0x00789238 (header opt-in FABLE_RETAIL_CHITPARAMETERS_HIT_CTOR_BODY: the landed
 //     row's initialiser list in declaration order, Position(position) / Direction(direction) on the real C3DVector members): VC7.1 then
 //     knows from the callee's mod/ref that the two `const C3DVector&` arguments are only read, so `direction` and the position
@@ -15,9 +15,9 @@
 //     is homed in direction.Z (`fst [esp+28h] ; fmul [esp+28h]`, 0x00854F14..0x00854FAD), and the position's three stores are
 //     interleaved with the constructor's argument pushes (0x00854FBD..0x00854FEF). With a declaration only, both vectors are
 //     built Z, Y, X as escaped objects (710v720).
-//   - CThing::GetPos 0x004C73D0 and CThingPhysical::IsInRange 0x006A4DF0 (real bodies below; this TU's copies of both compile
-//     to the retail bytes of 0x004C73D0 / 0x006A4DF0 exactly): with them the range sum is `fld range ; fadd [physics+34h]`
-//     (0x00854ED2) instead of the radius loaded first.
+//   - CThing::GetPos 0x004C73D0 and CThingPhysical::IsInRange 0x006A4DF0 are only declared. The radius is the member itself: retail
+//     holds the target's physics TC in edi across GetPItem and reads the radius after that call (`fld range ; fadd [edi+34h]`,
+//     0x00854ED2); the inline by-value GetRadius() is loaded first (CTCPhysicsBase.h, FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS).
 //   The range, the target's physics TC and the creature are read into locals in that order (retail: GetMeleeTargetRange call,
 //   `mov edi,[esi+60h]`, GetPItem, then the sum); the first spirit TC lives in the target block, the final strike re-reads it.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 / ctor 0x00A01B10 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (temp vtable
@@ -40,6 +40,7 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_RADIUS_ACCESS
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
@@ -65,6 +66,37 @@
 #include "engine/EDamageAttribute.h"
 #include "stlport/fable_map.h"
 // The nine-argument constructor 0x00789238 is size-optimised in retail with a frame pointer: its copy here equals it.
+// Fidelity: scaffolding, not retail. The damage map's tree members with the mode of their landed rows 0x00450903, 0x0045128D and
+// 0x00451AC6 (size, no frame pointer).
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+typedef std::pair<const EDamageAttribute, float> CDamageValue;
+typedef std::_Rb_tree<EDamageAttribute, CDamageValue, std::_Select1st<CDamageValue>, std::less<EDamageAttribute>, std::allocator<CDamageValue> > CDamageTree;
+template<> inline void CDamageTree::_M_erase(std::_Rb_tree_node<CDamageValue>* node)
+{
+    while (node != 0) {
+        _M_erase(static_cast<std::_Rb_tree_node<CDamageValue>*>(node->_M_right));
+        std::_Rb_tree_node<CDamageValue>* left = static_cast<std::_Rb_tree_node<CDamageValue>*>(node->_M_left);
+        std::_Destroy(&node->_M_value_field);
+        this->_M_header.deallocate(node, 1);
+        node = left;
+    }
+}
+template<> inline void CDamageTree::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<std::_Rb_tree_node<CDamageValue>*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
+    }
+}
+template<> inline CDamageTree::~_Rb_tree() { clear(); }
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 #ifdef _MSC_VER
 #pragma optimize("s", on)
 #pragma optimize("y", off)
@@ -91,25 +123,6 @@ public:
     void OnStrike();                            // 0x006707E0
 };
 
-// CThing::GetPos() const 0x004C73D0 -- real body (landed row CThing_GetPosition_004c73d0.cpp): out of line in retail, but
-// visible to the compiler (an inline of the header emitted as a COMDAT).
-inline __declspec(noinline) const C3DVector& CThing::GetPos() const
-{
-    return PhysicsTC->GetPosition();
-}
-
-// CThingPhysical::IsInRange(const C3DVector&, float) const 0x006A4DF0 -- real body, out of line in retail but visible to the
-// compiler. Spelled as the landed row CThingPhysical_IsInRange_006a4df0.cpp spells it: the physics TC's position read in place
-// (retail `mov eax,[ecx+60h] ; fld [eax+0Ch] ; fsub [ecx]`, no callee -- not through the out-of-line GetPos), here through the
-// shared header's inline accessor CTCPhysicsBase::GetPosition(). The result is `bool` as both PDBs have it
-// (?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z; the caller tests `al`, 0x00854EEC); the landed row's local model says
-// `long`, and both spellings give retail's `mov eax,1` / `xor eax,eax` (this copy grades MATCH against 0x006A4DF0).
-inline __declspec(noinline) bool CThingPhysical::IsInRange(const C3DVector& pos, float range) const
-{
-    C3DVector d = PhysicsTC->GetPosition() - pos;
-    return d.GetSquaredMagnitude() < range * range;
-}
-
 void CCreatureAction_SpiritAttack::PerformAction()
 {
     CTCTargetingBase* tc_targeting;
@@ -122,7 +135,7 @@ void CCreatureAction_SpiritAttack::PerformAction()
         float range = tc_spirit->GetMeleeTargetRange();
         CTCPhysicsBase* physics = target->GetPhysicsTC();
         CThingCreatureBase* creature = PCreature.Get();
-        if (static_cast<CThingCreatureBase*>(target)->IsInRange(creature->GetPos(), range + physics->GetRadius())) {
+        if (static_cast<CThingCreatureBase*>(target)->IsInRange(creature->GetPos(), range + physics->Radius)) {
             CreateAttackEffect();
             C3DVector direction = target->GetPos() - PCreature->GetPos();
             direction.Normalise();

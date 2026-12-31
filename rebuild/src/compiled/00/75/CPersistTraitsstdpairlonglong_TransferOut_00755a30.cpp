@@ -34,12 +34,12 @@ template <class T1, class T2> struct pair {
 template <class T> struct CPersistTraits {
     T DefaultVal;
     CPersistTraits() : DefaultVal() { }
-    void TransferOut(CPersistContext& context, CCharString& out, const T* value) const;
+    void TransferOut(CPersistContext& context, CCharString& out, const T& value);
 };
 
-template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long* value) const
+template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)
 {
-    long copy = *value;
+    long copy = value;
     CPersistTraitsSLONG::TransferOut(context, out, copy);
 }
 
@@ -50,9 +50,9 @@ template <class T1, class T2> struct CPersistTraits<std::pair<T1, T2> > {
         CPersistTraits<T1> firstTraits;
         CPersistTraits<T2> secondTraits;
         out += "(";
-        firstTraits.TransferOut(context, out, &value.first);
+        firstTraits.TransferOut(context, out, value.first);
         out += ",";
-        secondTraits.TransferOut(context, out, &value.second);
+        secondTraits.TransferOut(context, out, value.second);
         out += ")";
     }
 };

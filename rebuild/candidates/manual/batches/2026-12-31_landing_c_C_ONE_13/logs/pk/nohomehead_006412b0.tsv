@@ -1,0 +1,9 @@
+??$GetInterface@VCTCBase@@@CThing@@QAE_NPAPAVCTCBase@@J@Z
+??$GetTC@VCTCParticleAttacher@@@CThing@@QBEPAVCTCParticleAttacher@@J@Z
+??8CCharString@@QBE_NABV0@@Z
+?CopyTrivial@@YAPAXPBX0PAX@Z
+?HasTC@CThing@@QBE_NJ@Z
+?LowerBoundRange@CInterfaceMap@@SAPBUSEntry@1@PBU21@0ABJ@Z
+?begin@CPrimitiveVector@@QBEPAPAVCPrimitive@NGraphicAppearance@@XZ
+?clear@CPrimitiveVector@@QAEXXZ
+?end@CPrimitiveVector@@QBEPAPAVCPrimitive@NGraphicAppearance@@XZ

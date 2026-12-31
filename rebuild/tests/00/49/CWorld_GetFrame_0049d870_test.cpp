@@ -4,7 +4,7 @@ class CWorld {
 public:
     static long __fastcall GetFrame();
     static void SetFrameForTest(long frame) { Frame = frame; }
-private:
+protected:
     static long Frame;
 };
 long CWorld::Frame = 0;

@@ -3,7 +3,7 @@
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00961550, length 240 bytes.
-// Callees: CAIStateGroupBase::GetPPlayerManager @ 0x008FCF90, CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetHeroThing
+// Callees: CAIStateGroupBase::GetPlayerManager @ 0x008FCF90, CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetHeroThing
 // @ 0x00487DC0, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (type 0xAD = word 5 bit 13),
 // CTCBoss::IsOnFinalPhase @ 0x007AEDE0, CTCBoss::IsReadyForPhaseChange @ 0x007AEE90, CThing::GetPos @ 0x004C73D0,
 // CIntelligentPointer<CThingPlayerCreature>::CIntelligentPointer(CThingPlayerCreature*) @ 0x0048BD00 and ::operator= @ 0x0048BD20
@@ -11,6 +11,12 @@
 // Shape: the boss component kept in esi (named local from the lookup); `d = dx*dx; d += dy*dy;` gives retail's X-term-first x87
 // order (a single sum puts the Y term first); the pointer is a named local (a temporary reuses the ctor's eax); `> R` gives `test ah,41h ; jne`.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
 #include "engine/C3DVector.h"
 
 class CThing { public:
@@ -41,11 +47,6 @@ struct CBaseIntelligentPointer
 };
 
 
-class CAIBrain
-{ public:
-    unsigned char _pad[0x18];
-    CThing* Creature;                               // +0x18
-};
 
 
 template <class T> class CIntelligentPointer;
@@ -93,13 +94,9 @@ class CTCBoss
     bool IsReadyForPhaseChange() const;                   // 0x007AEE90
 };
 
-struct CAIStateGroup_BanditKingThrowWeapons
+struct CAIStateGroup_BanditKingThrowWeapons : CAIStateGroupBase
 {
-    virtual void v00();
-    CAIBrain* PBrain;                               // +0x04
-    unsigned char _pad08[0x0c];                     // +0x08
     CIntelligentPointer<CThingPlayerCreature> PTargetThing;       // +0x14
-    CPlayerManager* GetPPlayerManager();            // 0x008FCF90
     protected:
     virtual bool IsRunnable();
     public:
@@ -107,7 +104,7 @@ struct CAIStateGroup_BanditKingThrowWeapons
 
 bool CAIStateGroup_BanditKingThrowWeapons::IsRunnable()
 {
-    CThingPlayerCreature* hero = GetPPlayerManager()->GetMainPlayer().GetPControlledCreature();
+    CThingPlayerCreature* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
     if (hero && !(hero->m_flags91 & 1))
     {
         CThingWithTCs* creature = (CThingWithTCs*)PBrain->Creature;
@@ -116,7 +113,7 @@ bool CAIStateGroup_BanditKingThrowWeapons::IsRunnable()
             CTCBoss* boss = (CTCBoss*)creature->FindEntry(0xad)->second;
             if (!boss->IsOnFinalPhase() && boss->IsReadyForPhaseChange())
             {
-                const C3DVector& from = PBrain->Creature->GetPos();
+                const C3DVector& from = ((CThing*)PBrain->Creature)->GetPos();
                 const C3DVector& to = hero->GetPos();
                 float dx = to.X - from.X;
                 float dy = to.Y - from.Y;

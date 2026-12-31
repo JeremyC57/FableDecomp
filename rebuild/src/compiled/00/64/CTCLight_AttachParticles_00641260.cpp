@@ -1,5 +1,5 @@
 // CTCLight::AttachParticles() -- when the light's thing has a particle attacher (interface 0x82) that holds no particles yet, attach them
-// Leaf: ?AttachParticles@CTCLight@
+// Leaf: ?AttachParticles@CTCLight@@IAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00641260, 70 bytes (+ int3 padding), plain `ret`.
 // Identity: Ego_r.pdb `?AttachParticles@CTCLight@@IAEXXZ` (protected); the caller at 0x00641394 is in the CTCLight TU
@@ -38,7 +38,7 @@ class CTCParticleAttacher : public CTCBase { public:
     void AttachParticles();                             // 0x007F8890
 };
 
-class CTCLight : public CTCBase { public:
+class CTCLight : public CTCBase { protected:
     void AttachParticles();
 };
 

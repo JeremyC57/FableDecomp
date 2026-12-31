@@ -11,16 +11,39 @@
 // 0x0052B300) on World->ThingSearchTools (+0x20) into a local vector (empty filter temporary in the dead `things` slot); things.reserve(count) (0x008ACD30, no early-out); then an index loop pushing back
 // creature->GetScriptThing() (0x004C7E50; push_back inlined, overflow 0x008AD5F0; the temporary destroyed inline);
 // return things.size(); the found vector is freed (0x00BFEA14).
-// Layout / shape: the models of the landed siblings GetAllThingsWithScriptName 0x008A8570 and
-// GetAllCreaturesInAreaWithScriptName 0x008A86C0 (write-only same-TU stand-in for the search template so the found
-// vector stays unescaped and its start pointer lives in ebp across the loop).
+// Shape: as the sibling GetAllThingsWithScriptName 0x008A8570, with the search template of engine/CThingSearchTools.h (the text of 0x0052B270) in view.
 void __cdecl operator delete(void* p);                  // 0x00BFE9BC
-inline void* operator new(unsigned int, void* where) { return where; }
 extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+#include "fable_compiler.h"
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 #include "engine/CCountedPointer.h"                    // CCountedPointer<T> retail model (PImp of CScriptThing)
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CWORLD
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_None.h"
+#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
+// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #include "engine/CScriptThing.h"
 // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
 inline CScriptThing::CScriptThing() {}
@@ -28,7 +51,6 @@ inline CScriptThing::~CScriptThing() {}
 inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
 inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
 namespace std {
-struct __false_type { __false_type() {} };
 // STLport 4.6 vector<CScriptThing> (12-byte elements): the members and the two out-of-line instantiations this row calls.
 template <> class vector<CScriptThing, allocator<CScriptThing> > {
 public:
@@ -50,47 +72,7 @@ protected:
     void _M_insert_overflow(CScriptThing* position, const CScriptThing& x, const __false_type&,
                             unsigned int fill_len, bool atend);   // 0x008AD5F0
 };
-// STLport 4.6 vector<T*> (malloc-backed storage, freed with free()).
-template <class T> class vector<T*, allocator<T*> > {
-public:
-    T** _M_start;
-    T** _M_finish;
-    T** _M_end_of_storage;
-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~vector() { if (_M_start) free(_M_start); }
-    bool empty() const { return _M_start == _M_finish; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T* operator[](unsigned int n) const { return _M_start[n]; }
-};
 }
-class CThingFilter_None { public:
-    CThingFilter_None() {}
-};
-class CThing { public:
-    CScriptThing GetScriptThing() const;                // 0x004C7E50
-};
-class CThingAICreature : public CThing { };             // (CThingAICreature's bases above CThing sit at offset 0)
-CThingAICreature** FindThings_AICreatures(CThingAICreature** capacity);
-class CThingSearchTools { public:
-    template <class T, class TVector, class TFilter>
-    void GetAllThings(const TFilter& filter, TVector& out) const;   // 0x0052B270 for <CThingAICreature, vector<CThingAICreature*>, CThingFilter_None>
-};
-// Same-TU stand-in (see the siblings): only writes the output vector's words and never takes the filter's address, so
-// the empty filter temporary is homed in the dead `things` argument slot as in retail.
-#pragma auto_inline(off)
-template <>
-void CThingSearchTools::GetAllThings<CThingAICreature, std::vector<CThingAICreature*, std::allocator<CThingAICreature*> >, CThingFilter_None>(
-    const CThingFilter_None& filter, std::vector<CThingAICreature*, std::allocator<CThingAICreature*> >& out) const
-{
-    CThingAICreature** p = FindThings_AICreatures(out._M_end_of_storage);
-    out._M_start = p;
-    out._M_finish = p;
-}
-#pragma auto_inline(on)
-#include "engine/CWorld.h"                             // PThingSearchTools_ptr (scoped_ptr<CThingSearchTools>) +0x20
-#define CThingSearchTools CThingSearchToolsLayout
-#include "engine/CThingSearchTools.h"
-#undef CThingSearchTools
 #include "engine/CGameScriptInterface.h"               // FABLE_RETAIL_NSCRIPT: World +0x04 and the GetAll* slots
 
 long CGameScriptInterface::GetAllCreaturesExcludingHero(std::vector<CScriptThing, std::allocator<CScriptThing> >& things) const
@@ -99,7 +81,9 @@ long CGameScriptInterface::GetAllCreaturesExcludingHero(std::vector<CScriptThing
     World->PThingSearchTools_ptr->GetAllThings<CThingAICreature>(CThingFilter_None(), found);
     const unsigned long count = found.size();
     things.reserve(count);
-    for (unsigned long i = 0; i < count; ++i)
-        things.push_back(found[i]->GetScriptThing());
+    for (unsigned long i = 0; i < count; ++i) {
+        CThingAICreature* creature = found[i];
+        things.push_back(creature->GetScriptThing());
+    }
     return things.size();
 }

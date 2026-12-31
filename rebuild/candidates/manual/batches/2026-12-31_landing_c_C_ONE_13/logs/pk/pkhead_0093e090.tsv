@@ -1,0 +1,6 @@
+# leaf ?MoveToEnemyCreatureCombatPosition@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	0040f020	b	pickany	60	60	n	n	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?HasTC@CThing@@QBEEJ@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPCombatManager@CWorld@@QBEPAVCCombatManager@@XZ
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??$GetInterface@VCTCCreatureNavigation@@@CThing@@QAE_NPAPAVCTCCreatureNavigation@@J@Z

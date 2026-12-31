@@ -1,0 +1,5 @@
+??1?$CIntelligentPointer@VCThingPlayerCreature@@@@UAE@XZ
+?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ
+?GetDistanceSquaredXY@@YAMABVC3DVector@@0@Z
+?IsDead@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThingPlayerCreature@@@@AAEXPBVCThingPlayerCreature@@@Z

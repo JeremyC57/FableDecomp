@@ -1,0 +1,12 @@
+# leaf ?SetActive@CTCLight@@QAEX_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?CopyTrivial@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CPrimitiveVector@@QBEPAPAVCPrimitive@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@CPrimitiveVector@@QBEPAPAVCPrimitive@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?clear@CPrimitiveVector@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	68	-	n	n	?LowerBoundRange@CInterfaceMap@@SAPBUSEntry@1@PBU21@0ABJ@Z
+EQ	EQ	0040f020	a,b	strong	60	60	y	y	?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+EQ	EQ	004a93c0	b,c	pickany	34	34	n	n	??8?$CBasicString@D@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCBase@@@CThing@@QAE_NPAPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	81	-	n	n	??$GetTC@VCTCParticleAttacher@@@CThing@@QBEPAVCTCParticleAttacher@@J@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z

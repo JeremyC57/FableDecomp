@@ -1,3 +1,4 @@
+// Leaf: ?IsRunnable@CAIStateGroup_VillageTaskPickCrops@@UAE_NXZ
 // CAIStateGroup_VillageTaskPickCrops::IsRunnable() -- in working hours, ask the creature's village for a crop
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
@@ -14,12 +15,21 @@
 // No engine-header member names beyond the padding; local model.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 #include "fable_compiler.h"
-class CTCBase;
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_POINTEE_OPAQUE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCVILLAGE
+#define FABLE_RETAIL_CTCVILLAGE_GETBESTTASKS
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCVillage.h"
+#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskPickCrops
+#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
 struct CTCVillager;
-class CTCVillage;
 class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007EE540 (Ego_r.pdb CTCVillageMember::GetPVillage, const)
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -42,16 +52,6 @@ class CThing { public:
     }
 };
 
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x0128B0A0
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18
@@ -66,10 +66,6 @@ class CAIStateGroupBase { public:
     unsigned char Priority;                     // +0x11
     unsigned char Enabled;                      // +0x12
     unsigned char _pad_0x13;
-};
-
-class CTCVillage { public:
-    CThing* GetCropField(CThing* creature);     // 0x006590E4
 };
 
 // inline villager accessor: the out-parameter lookup plus the village check on the hit path
@@ -88,7 +84,7 @@ struct CAIStateGroup_WorkBase : CAIStateGroupBase {
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x00940120 ?IsTimeForWork@CAIStateGroup_VillageTaskPickCrops@@IBE_NXZ (was ?IsInSchoolHours@CAIStateGroup_WorkBase@@QAE_NXZ)
 struct CAIStateGroup_VillageTaskPickCrops : CAIStateGroup_WorkBase {
-    CIntelligentPointerThing PTaskThing;        // +0x14 CIntelligentPointer<CThing>
+    CIntelligentPointer<CVillageTaskPickCrops> PTask;   // +0x14
     virtual bool IsRunnable();
  protected: bool IsTimeForWork() const; public:  };
 
@@ -96,9 +92,9 @@ bool CAIStateGroup_VillageTaskPickCrops::IsRunnable()
 {
     if (reinterpret_cast<const CAIStateGroup_VillageTaskPickCrops*>(this)->IsTimeForWork()) {
         CTCVillager* villager = GetVillagerTC(PBrain->PCreature);
-        CThing* field = ((CTCVillageMember*)villager)->GetPVillage()->GetCropField(PBrain->PCreature);
-        if (field != 0) {
-            PTaskThing = field;
+        CVillageTaskPickCrops* task = ((CTCVillageMember*)villager)->GetPVillage()->GetBestCropTaskForThing(*PBrain->PCreature);
+        if (task != 0) {
+            PTask = task;
             return true;
         }
     }

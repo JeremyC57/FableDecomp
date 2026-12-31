@@ -226,6 +226,10 @@ public:
     long                Mult;                                // +0xe4
     bool                BetIncreasing;                       // +0xe8
     bool                HasPrizeBeenGiven;                   // +0xe9
+#ifdef FABLE_RETAIL_CTCTAVERNGAME_UNREGISTERGAMEMASTER_ONE
+public:
+    void UnRegisterGameMaster();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(187,sizeof(CTCTavernGame) == 0xf0);
 FABLE_STATIC_ASSERT_AT(188,offsetof(CTCTavernGame, UIComponents) == 0xc);
@@ -314,6 +318,10 @@ public:
     bool                BetIncreasing;                       // +0xe8
     bool                HasPrizeBeenGiven;                   // +0xe9
     unsigned char       _pad_0xea[0x6];                      // +0xea
+#ifdef FABLE_RETAIL_CTCTAVERNGAME_UNREGISTERGAMEMASTER_ONE
+public:
+    void UnRegisterGameMaster();
+#endif
 };
 #pragma pack(pop)
 

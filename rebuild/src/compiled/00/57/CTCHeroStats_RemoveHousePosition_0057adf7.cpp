@@ -1,3 +1,4 @@
+// Leaf: ?RemoveHousePosition@CTCHeroStats@@QAEXABVCRegion@@ABVC3DVector@@@Z
 // CTCHeroStats::RemoveHousePosition(const CRegion*, const C3DVector&) -- forgets the remembered house of this region that lies within one unit (2D) of the position
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0057ADF7, 92 bytes. Single caller 0x006C18F6.
@@ -14,37 +15,29 @@
 // erases the record and returns.
 // Layout: retail HousePositions is +0x160 (PDB +0x174: the map, three vectors and nothing else ahead are 4 bytes
 // smaller each in retail -- 0x14 lower here); record = pair<const CRegion*, C3DVector> (0x10 bytes).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCHEROSTATS
+#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
+#define FABLE_RETAIL_CTCHEROSTATS_HOUSEPOSITIONS_ONE
+#define FABLE_RETAIL_CTCHEROSTATS_REMOVEHOUSEPOSITION_ONE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCHeroStats.h"
 #pragma optimize("s", on)
 
-class CRegion;
+typedef std::vector<std::pair<const CRegion*, C3DVector> > CHousePositionVector;
 
-#include "engine/C3DVector.h"
-
-struct CHousePosition {                        // std::pair<const CRegion*, C3DVector>
-    const CRegion* first;
-    C3DVector      second;
-};
-
-struct CHousePositionVector {                  // retail std::vector: first, last, end
-    CHousePosition* m_pFirst;
-    CHousePosition* m_pLast;
-    CHousePosition* m_pEnd;
-    CHousePosition* begin() { return m_pFirst; }
-    CHousePosition* end() { return m_pLast; }
-    CHousePosition* erase(CHousePosition* where);   // 0x0057FD32
-};
-
-struct CTCHeroStats_Retail {
-    unsigned char        _pad_0x00[0x160];
-    CHousePositionVector HousePositions;       // +0x160 (PDB +0x174)
-
-    void RemoveHousePosition(const CRegion* region, const C3DVector& position);
-};
-
-void CTCHeroStats_Retail::RemoveHousePosition(const CRegion* region, const C3DVector& position)
+void CTCHeroStats::RemoveHousePosition(const CRegion& region, const C3DVector& position)
 {
-    for (CHousePosition* it = HousePositions.begin(); it != HousePositions.end(); ++it) {
-        if (it->first == region) {
+    for (CHousePositionVector::iterator it = HousePositions.begin(); it != HousePositions.end(); ++it) {
+        if (it->first == &region) {
             float dx = it->second.X - position.X;
             float dy = it->second.Y - position.Y;
             float distanceSquared = dx * dx;

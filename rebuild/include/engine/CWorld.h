@@ -689,7 +689,12 @@ public:
 protected:
 #endif
     bool AutoLoadInternal(const CWideString& name, bool loadNow);   // 0x004A3730 ?AutoLoadInternal@CWorld@@IAE_NABVCWideString@@_N@Z
+#ifdef FABLE_RETAIL_CWORLD_FRAME_ONE
+protected:   // Ego_d.pdb: ?Frame@CWorld@@1JA
+#endif
+#ifndef FABLE_RETAIL_CWORLD_FRAME_ONE
 private:
+#endif
     // The world frame counter behind the static GetFrame / SetFrame (0x013B89BC, read by 806 call sites). No PDB data symbol:
     // descriptive name, as the landed GetFrame 0x0049D870.
     static long Frame;                                           // 0x013B89BC
@@ -914,7 +919,13 @@ public:
 #ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
     // Retail opt-in (row 0x0049E200): declaration of 0x0049E200 only, under its decided name and types; off by default, no layout change.
 public:
+#ifndef FABLE_RETAIL_CWORLD_GETCHECKSUM_ONE
     unsigned long GetChecksum() const;   // 0x0049E200
+#endif
+#endif
+#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_ONE
+public:
+    unsigned long GetChecksum() const;
 #endif
 };
 FABLE_STATIC_ASSERT_AT(536, sizeof(CWorld) == 0x198);
@@ -1099,7 +1110,18 @@ public:
 #ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_DECL
     // Retail opt-in (row 0x0049E200): declaration of 0x0049E200 only, under its decided name and types; off by default, no layout change.
 public:
+#ifndef FABLE_RETAIL_CWORLD_GETCHECKSUM_ONE
     unsigned long GetChecksum() const;   // 0x0049E200
+#endif
+#endif
+#ifdef FABLE_RETAIL_CWORLD_FRAME_ONE
+protected:
+    static long Frame;                                           // 0x013B89BC, Ego_d.pdb ?Frame@CWorld@@1JA; opt-in (row 0x0049E200)
+public:
+#endif
+#ifdef FABLE_RETAIL_CWORLD_GETCHECKSUM_ONE
+public:
+    unsigned long GetChecksum() const;
 #endif
 };
 #pragma pack(pop)

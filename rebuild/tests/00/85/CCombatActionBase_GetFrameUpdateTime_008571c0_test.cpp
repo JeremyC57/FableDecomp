@@ -1,13 +1,12 @@
 // behaviour test for 0x008571C0 CCombatActionBase::GetFrameUpdateTime() const, linked against the built override: the
-// base CCreatureActionBase frame time, scaled by the speed variation's multiplier only strictly inside the strike window
+// base CCreatureActionBase frame time, scaled by the strike speed multiplier component only strictly inside the strike window
 // and only when there is an animation entry
 #include <cstdio>
 #include <cstring>
-struct CSpeedVariation { unsigned char _pad[8]; float Multiplier; };
-struct CSpeedVariationHandle { const CSpeedVariation* m_pVariation; CSpeedVariationHandle(const CSpeedVariation* p) : m_pVariation(p) { } };
-static CSpeedVariation g_var; static int g_handleCalls = 0; static int g_baseCalls = 0;
-class CAnimationEntry { public: CSpeedVariationHandle GetSpeedVariation(); };
-CSpeedVariationHandle CAnimationEntry::GetSpeedVariation() { ++g_handleCalls; return CSpeedVariationHandle(&g_var); }
+class CAnimComponentStrikeSpeedMultiplier { public: unsigned char _pad[8]; float Multiplier; };
+static CAnimComponentStrikeSpeedMultiplier g_var; static int g_componentCalls = 0; static int g_baseCalls = 0;
+class CAnimationEntry { public: template <class T> void GetComponent(T** component); };
+template <> void CAnimationEntry::GetComponent<CAnimComponentStrikeSpeedMultiplier>(CAnimComponentStrikeSpeedMultiplier** component) { ++g_componentCalls; *component = &g_var; }
 class CCreatureActionBase {
 public:
     virtual ~CCreatureActionBase();
@@ -29,9 +28,9 @@ int main()
     CCombatActionBase* a = (CCombatActionBase*)mem;
     g_var.Multiplier = 3.0f; CAnimationEntry e;
     a->PAnimEntry = 0; a->RunningTimeSeconds = 2.0f; a->StrikeSpeedVariationStartTime = 1.0f; a->StrikeSpeedVariationEndTime = 3.0f;
-    bool ok = a->CCombatActionBase::GetFrameUpdateTime() == 0.5f && g_handleCalls == 0 && g_baseCalls == 1;
+    bool ok = a->CCombatActionBase::GetFrameUpdateTime() == 0.5f && g_componentCalls == 0 && g_baseCalls == 1;
     a->PAnimEntry = &e;
-    ok = ok && a->CCombatActionBase::GetFrameUpdateTime() == 1.5f && g_handleCalls == 1;
+    ok = ok && a->CCombatActionBase::GetFrameUpdateTime() == 1.5f && g_componentCalls == 1;
     a->RunningTimeSeconds = 1.0f; ok = ok && a->CCombatActionBase::GetFrameUpdateTime() == 0.5f;
     a->RunningTimeSeconds = 3.0f; ok = ok && a->CCombatActionBase::GetFrameUpdateTime() == 0.5f && g_baseCalls == 4;
     if (!ok) { std::printf("008571c0_TEST FAIL\n"); return 1; }

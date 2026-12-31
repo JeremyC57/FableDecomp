@@ -164,7 +164,7 @@ _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(
 template<> ListsTree::_Link_type ListsTree::_M_upper_bound(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(_M_key_compare(key,_S_key(x))) {y=x;x=_S_left(x);}else x=_S_right(x);}return y;
 }
-template<> template<> std::_Rb_tree_node<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >* ListsTree::_M_find<NUISystem::CComponent*>(NUISystem::CComponent* const& key)const {
+template<> template<> inline std::_Rb_tree_node<std::pair<NUISystem::CComponent* const,NUISystem::CList* > >* ListsTree::_M_find<NUISystem::CComponent*>(NUISystem::CComponent* const& key)const {
 _Link_type y=this->_M_header._M_data,x=_M_root();while(x!=0){if(!_M_key_compare(_S_key(x),key)){y=x;x=_S_left(x);}else x=_S_right(x);}
 if(y==this->_M_header._M_data || _M_key_compare(key,_S_key(y)))y=this->_M_header._M_data;return y;
 }
