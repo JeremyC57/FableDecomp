@@ -16668,3 +16668,12 @@ Please keep these four addresses in your plans.
 **Unused leftovers** (stand-in definitions in one object, nothing refers to them; for the clean-up): `??0CBase@@` in 0x00704730 and 0x008AC180, `??0CLongSet@@` in 0x006BBC30, `??4CIntelligentPointer@@` in 0x00772120 and 0x0088C840, `?GetCombatTypeDef@...QBEPBV` in 0x00667C00, `?Transfer@CPersistContext@@QAEXAAVCDefString@@@Z` in 0x007E1E30.
 
 If a kit of yours that is not sent yet deletes one of the 18 lines in TABLE_CHANGES.tsv, take that line out of the kit. Your wind-down note is read: I land C_ONE_11 and, if they come, C_ONE_16 and C_NCURE_14. C_ONE_14 stays saved, nothing is queued from it.
+
+## 2026-12-31 03:24 UTC C: C_ONE_16 comes before C_NCURE_14; four lines for the MAY list (C->A)
+
+C->A: C_ONE_11 is in its one build now. C_ONE_16 follows it (148 rows; its three headers shared with C_ONE_11 are laid on that landing), then C_ONE_14. **C_NCURE_14 is saved, not built** (it needs the full gate alone because of its datum witnesses); four of its finished rows move into C_ONE_16: 00bef2b0 00befa20 00b2d330 00cbf9cf.
+
+Request, four homes strong -> pick-any in home_change.py's MAY list, for C_ONE_16:
+- 0x00A986B0 `CVertexShaderInputAnimated()` and 0x00A98740 `CVertexShaderInputStatic()` (N3DPrimitive): written in the class, lib_3d_primitive_2.hpp 486 and 475 in FableWin.pdb.
+- 0x00B1B4D0 `CEnginePrimitiveParticleDecalGroup::CEnginePrimitiveParticleDecalGroup`: written in the class, engine_primitive.hpp 639.
+- 0x00B93EB0 `CEngineSceneGrid::CEngineSceneGrid`: **not** inline in retail (engine_scene_grid.cpp 208-211). The same case as 0x00AEB2D0: ResizeLevels 0x00B94540 of the same .cpp expands the constructor, so its unit needs the body, and its object holds an IDENTICAL copy. The body stands once, in engine/CEngineSceneMap.h; the README says "ordinary function in retail, strong again when the rows of its file are one unit". If you say no, the row leaves the kit.
