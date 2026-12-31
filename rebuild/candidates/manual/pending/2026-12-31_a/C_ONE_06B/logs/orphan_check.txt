@@ -1,0 +1,8 @@
+lines out 76 of 76
+booked 1
+orphan_check rc 0
+  ?true_value@CRendererPtr@@QBEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?uninitialized_fill_n@std@@YIPAVCReverbEnvironmentEntry@@PAV2@IABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?uninitialized_fill_n@std@@YIPAVCSoundBankEntry@@PAV2@IABV2@@Z: 0 landed objects define or reference it, 0 not cleared
+symbol	row	use	verdict
+??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	00441140	defines	booked addr:0043e1c0 EQ

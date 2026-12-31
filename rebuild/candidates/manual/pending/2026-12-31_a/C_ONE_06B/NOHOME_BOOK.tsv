@@ -1,0 +1,2 @@
+symbol	shape	source	note
+??1?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@QAE@XZ	addr:0043e1c0	C_ONE_06B	the unused copy of the destructor in 0x00441140, 0x0064A3ED and 0x00655EEA expands ReleaseData, so it has the 53 bytes of ReleaseData 0x0043E1C0 (all three PDBs). Fable.exe calls that address twice, both times as ReleaseData; no address holds the destructor under its own name

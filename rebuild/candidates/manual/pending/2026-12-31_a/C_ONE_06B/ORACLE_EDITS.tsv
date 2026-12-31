@@ -1,0 +1,26 @@
+address	field	old	new
+00407360	name	NInventory::CTCInventoryBase::GetCategoryWithIndex	CUserProfileManager::GetSaveSlotFileName
+00408360	name	CPlayerGui::ForceClose	CUserProfileManager::SetDefaultValuesGameplay
+0040d870	name	sub_0040d870	boost::scoped_ptr<CDisplayEngine>::get
+00413120	name	CGameInitialiser::SetupProgressDisplay	CGame::Initialise
+0042d45d	name	std::map<CCharString, CCountedPointer<NUISystem::CComponent> >::operator[]	std::map<CCharString, CCountedPointer<NUISystem::CComponent>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NUISystem::CComponent>>>>::operator[]
+00434dd0	name	_global::Nop_ret4_00434dd0	CDisplayEngine::ChangeMaxTextureSize
+004364c0	name	std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	CDisplayEngine::GetScreenFadeOutAlpha
+0043f450	name	C3DAnimationBlendState::C3DAnimationBlendState	CEnginePrimitiveHandle::CEnginePrimitiveHandle
+00447390	name	Catch@0040d959	CGamePlayerInterface::ReapplyControlScheme
+0045bcf2	name	CActiveFile_AllocateAndCopy	std::vector<unsigned long, std::allocator<unsigned long>>::_M_allocate_and_copy
+00465e44	name	std::vector<EWeaponClass>::_M_range_initialize	std::vector<EWeaponClass, std::allocator<EWeaponClass>>::_M_range_initialize
+0046ad59	name	std::vector<CSoundBankEntry>::_M_fill_insert	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>::_M_fill_insert
+0046aecc	name	std::vector<CSoundBankEntry>::_M_insert_overflow	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>::_M_insert_overflow
+0046c022	name	std::vector<CReverbEnvironmentEntry>::_M_fill_insert	std::vector<CReverbEnvironmentEntry, std::allocator<CReverbEnvironmentEntry>>::_M_fill_insert
+00472eda	name	CEnvironmentThemeDefVector::operator=	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>::operator=
+00477169	name	std::vector<CEnvironmentThemeDef>::_M_insert_overflow	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>::_M_insert_overflow
+0047e186	name	CTCInventoryAbilities::AddLearnedExpression	CTCInGameMenu::GetFileNameList
+00493617	name	_unattributed::operator=	CSubtitleRenderer::CEmbeddedHighlight::CEmbeddedHighlight
+00493c58	name	_unattributed::Forward_CForwarder_00493c58	std::__copy_ptrs
+0049d820	name	_global::Nop_ret12_0049d820	CWorld::ChangeResolution
+0049d840	name	_global::Nop_ret4_0049d840	CWorld::ChangeMaxTextureSize
+004ed2f1	name	_global::CopyBackwardPtrs_Element48_004ed2f1	std::__copy_backward_ptrs
+005ed940	name	CEnginePrimitiveRenderer::AddPrimitive	CArray<CEnginePrimitiveHandle>::push_back
+005f80a1	name	CRetailList_node0xc::Buynode	std::list<CWideString, std::allocator<CWideString>>::_M_create_node
+005f891f	name	_global::StdList_Insert_005f891f	std::list<CWideString, std::allocator<CWideString>>::insert

@@ -1,0 +1,26 @@
+address	module	name	manifest_name_now	manifest_module_now
+00407360	CUserProfileManager	GetSaveSlotFileName	GetCategoryWithIndex	NInventory::CTCInventoryBase
+00408360	CUserProfileManager	SetDefaultValuesGameplay	ForceClose	CPlayerGui
+0040d870	boost::scoped_ptr<CDisplayEngine>	get	sub_0040d870	_global
+00413120	CGame	Initialise	SetupProgressDisplay	CGameInitialiser
+0042d45d	std::map<CCharString, CCountedPointer<NUISystem::CComponent>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NUISystem::CComponent>>>>	operator[]	operator[]	std::map<CCharString, CCountedPointer<NUISystem::CComponent> >
+00434dd0	CDisplayEngine	ChangeMaxTextureSize	Nop_ret4_00434dd0	_global
+004364c0	CDisplayEngine	GetScreenFadeOutAlpha	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std
+0043f450	CEnginePrimitiveHandle	CEnginePrimitiveHandle	C3DAnimationBlendState	C3DAnimationBlendState
+00447390	CGamePlayerInterface	ReapplyControlScheme	Catch@0040d959	_global
+0045bcf2	std::vector<unsigned long, std::allocator<unsigned long>>	_M_allocate_and_copy	CActiveFile_AllocateAndCopy	_global
+00465e44	std::vector<EWeaponClass, std::allocator<EWeaponClass>>	_M_range_initialize	_M_range_initialize	std::vector<EWeaponClass>
+0046ad59	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>	_M_fill_insert	_M_fill_insert	std::vector<CSoundBankEntry>
+0046aecc	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>	_M_insert_overflow	_M_insert_overflow	std::vector<CSoundBankEntry>
+0046c022	std::vector<CReverbEnvironmentEntry, std::allocator<CReverbEnvironmentEntry>>	_M_fill_insert	_M_fill_insert	std::vector<CReverbEnvironmentEntry>
+00472eda	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>	operator=	operator=	CEnvironmentThemeDefVector
+00477169	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>	_M_insert_overflow	_M_insert_overflow	std::vector<CEnvironmentThemeDef>
+0047e186	CTCInGameMenu	GetFileNameList	AddLearnedExpression	CTCInventoryAbilities
+00493617	CSubtitleRenderer::CEmbeddedHighlight	CEmbeddedHighlight	operator=	_unattributed
+00493c58	std	__copy_ptrs	Forward_CForwarder_00493c58	_unattributed
+0049d820	CWorld	ChangeResolution	Nop_ret12_0049d820	_global
+0049d840	CWorld	ChangeMaxTextureSize	Nop_ret4_0049d840	_global
+004ed2f1	std	__copy_backward_ptrs	CopyBackwardPtrs_Element48_004ed2f1	_global
+005ed940	CArray<CEnginePrimitiveHandle>	push_back	AddPrimitive	CEnginePrimitiveRenderer
+005f80a1	std::list<CWideString, std::allocator<CWideString>>	_M_create_node	Buynode	CRetailList_node0xc
+005f891f	std::list<CWideString, std::allocator<CWideString>>	insert	StdList_Insert_005f891f	_global

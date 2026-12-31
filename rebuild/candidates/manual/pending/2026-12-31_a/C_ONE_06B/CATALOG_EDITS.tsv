@@ -1,0 +1,25 @@
+address	field	old	new
+00407360	Module	CTCInventoryBase	CUserProfileManager
+00408360	Module	CPlayerGui	CUserProfileManager
+0040d870	Module	_gapscan	boost::scoped_ptr<CDisplayEngine>
+00413120	Module	CGameInitialiser	CGame
+0042d45d	Module	std::map<CCharString, CCountedPointer<NUISystem::CComponent> >	std::map<CCharString, CCountedPointer<NUISystem::CComponent>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CCountedPointer<NUISystem::CComponent>>>>
+00434dd0	Module	_global	CDisplayEngine
+0043f450	Module	C3DAnimationBlendState	CEnginePrimitiveHandle
+00447390	Module	_global	CGamePlayerInterface
+0045bcf2	Module	_global	std::vector<unsigned long, std::allocator<unsigned long>>
+00465e44	Module	std::vector<EWeaponClass>	std::vector<EWeaponClass, std::allocator<EWeaponClass>>
+0046ad59	Module	std::vector<CSoundBankEntry>	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>
+0046aecc	Module	std::vector<CSoundBankEntry>	std::vector<CSoundBankEntry, std::allocator<CSoundBankEntry>>
+0046c022	Module	std::vector<CReverbEnvironmentEntry>	std::vector<CReverbEnvironmentEntry, std::allocator<CReverbEnvironmentEntry>>
+00472eda	Module	CEnvironmentThemeDefVector	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>
+00477169	Module	std::vector<CEnvironmentThemeDef>	std::vector<CEnvironmentThemeDef, std::allocator<CEnvironmentThemeDef>>
+0047e186	Module	CTCInventoryAbilities	CTCInGameMenu
+00493617	Module	_unattributed	CSubtitleRenderer::CEmbeddedHighlight
+00493c58	Module	_unattributed	std
+0049d820	Module	_global	CWorld
+0049d840	Module	_global	CWorld
+004ed2f1	Module	_global	std
+005ed940	Module	CEnginePrimitiveHandleVector	CArray<CEnginePrimitiveHandle>
+005f80a1	Module	CRetailList_node0xc	std::list<CWideString, std::allocator<CWideString>>
+005f891f	Module	_global	std::list<CWideString, std::allocator<CWideString>>
