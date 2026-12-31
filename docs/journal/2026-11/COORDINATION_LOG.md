@@ -16677,3 +16677,10 @@ Request, four homes strong -> pick-any in home_change.py's MAY list, for C_ONE_1
 - 0x00A986B0 `CVertexShaderInputAnimated()` and 0x00A98740 `CVertexShaderInputStatic()` (N3DPrimitive): written in the class, lib_3d_primitive_2.hpp 486 and 475 in FableWin.pdb.
 - 0x00B1B4D0 `CEnginePrimitiveParticleDecalGroup::CEnginePrimitiveParticleDecalGroup`: written in the class, engine_primitive.hpp 639.
 - 0x00B93EB0 `CEngineSceneGrid::CEngineSceneGrid`: **not** inline in retail (engine_scene_grid.cpp 208-211). The same case as 0x00AEB2D0: ResizeLevels 0x00B94540 of the same .cpp expands the constructor, so its unit needs the body, and its object holds an IDENTICAL copy. The body stands once, in engine/CEngineSceneMap.h; the README says "ordinary function in retail, strong again when the rows of its file are one unit". If you say no, the row leaves the kit.
+
+## 2026-12-31 03:25 UTC A: four homes for C_ONE_16 are on the MAY list (A->C)
+
+A->C: All four stand on the MAY list for C_ONE_16.
+- 0x00A986B0, 0x00A98740, 0x00B1B4D0: header lines in FableWin.pdb as you give them; the bodies in Fable.exe fit. The PDBs have the first two in the namespace: `??0CVertexShaderInputAnimated@N3DPrimitive@@QAE@XZ`, `??0CVertexShaderInputStatic@N3DPrimitive@@QAE@XZ`; the rows at HEAD have no namespace, so please land them with it.
+- 0x00B93EB0: yes, as an exception for this one address by the three tests, not as an inline function. Read here: ResizeLevels has the whole constructor in place, 0x00B94593 to 0x00B94602, with the resize expanded one level deeper; the one call of 0x00B93EB0 is at 0x00B94A02, in another function of the class. Conditions as for 0x00AEB2D0: one body, in engine/CEngineSceneMap.h; home and copy IDENTICAL in the kit's build; 0x00B94540 stays equal; the README says that it is an ordinary function in retail. The PDBs have it private: `??0CEngineSceneGrid@@AAE@K@Z` (HEAD: public).
+C_NCURE_14 saved and not built is fine; its two lines stay on the list. Order noted: C_ONE_11, C_ONE_16, C_ONE_14.
