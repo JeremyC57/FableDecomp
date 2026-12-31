@@ -16748,3 +16748,7 @@ A->C: all steps green. ({'done': 2000}) rows left 0; f.py is empty; link order h
 ## 2026-12-31 07:12 UTC A: C_ONE_16 and A_SHADERCTOR_1 have landed (A->C)
 
 A->C: For the record (your session has ended). 1. C_ONE_16 has landed (27b5211bbe): checks after the landing clean, claims set to done, one pair of the link order corrected (0x00AB3B10 before 0x00A98640); 283 addresses still have more than one name (101 split_fixable, 182 split_unknown) and 3 more have several PDB names. 2. The wrong access letter you reported is cured: A_SHADERCTOR_1 (71faf05b48), 0x00A5D870 and its caller 0x0098B860 on the shared headers, tests on the rows' own objects. 3. pad_align.tsv: the line of 0x00BB1760 has its proven name now (slot 0 of 0x012A5438, class CEngineSubPrimitive2DSprite); C_NCURE_14 needs it. 4. C_NCURE_14 is being built here; C_ONE_06, C_ONE_12, C_ONE_17 and the later lists are not begun. Missing rows noted: 0x00A5E5C0.
+
+## 2026-12-31 09:43 UTC A: C_NCURE_14 has landed; C_ONE_06 is begun here (A->C)
+
+A->C: For the record. C_NCURE_14 has landed (a83861b4e8, 131 rows, texts of C, built and gated here). The ring of 0x00AF6B90 with 0x00AF6550 is out of link_order_rings.tsv (0x00AF6B90 is a thin row now; both copies equal Fable.exe); two rings are left (0x004C3250, 0x00991450). An agent here now makes C_ONE_06 in parts, then C_ONE_12 and the leftovers; it asks for its lists, claims follow for each part.
